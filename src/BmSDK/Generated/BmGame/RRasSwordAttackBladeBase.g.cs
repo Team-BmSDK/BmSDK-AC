@@ -83,7 +83,7 @@ public partial class RRasSwordAttackBladeBase : BmSDK.Engine.Actor, BmSDK.IGameO
     /// </summary>
     public unsafe override void Tick(float DeltaTime)
     {
-        var funcManaged = BmSDK.GameObject.StaticFindObjectChecked<BmSDK.Function>(BmSDK.Function.StaticClass(), null, "BmGame.RRasSwordAttackBladeBase.Tick", true);
+        var funcManaged = this.FindFunction("Tick", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -95,7 +95,7 @@ public partial class RRasSwordAttackBladeBase : BmSDK.Engine.Actor, BmSDK.IGameO
     /// </summary>
     public unsafe virtual void UpdateLifetime(float DeltaTime)
     {
-        var funcManaged = BmSDK.GameObject.StaticFindObjectChecked<BmSDK.Function>(BmSDK.Function.StaticClass(), null, "BmGame.RRasSwordAttackBladeBase.UpdateLifetime", true);
+        var funcManaged = this.FindFunction("UpdateLifetime", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -107,7 +107,7 @@ public partial class RRasSwordAttackBladeBase : BmSDK.Engine.Actor, BmSDK.IGameO
     /// </summary>
     public unsafe virtual void UpdateHit()
     {
-        var funcManaged = BmSDK.GameObject.StaticFindObjectChecked<BmSDK.Function>(BmSDK.Function.StaticClass(), null, "BmGame.RRasSwordAttackBladeBase.UpdateHit", true);
+        var funcManaged = this.FindFunction("UpdateHit", false);
         byte* paramsPtr = stackalloc byte[268];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -118,7 +118,7 @@ public partial class RRasSwordAttackBladeBase : BmSDK.Engine.Actor, BmSDK.IGameO
     /// </summary>
     public unsafe override void Destroyed()
     {
-        var funcManaged = BmSDK.GameObject.StaticFindObjectChecked<BmSDK.Function>(BmSDK.Function.StaticClass(), null, "BmGame.RRasSwordAttackBladeBase.Destroyed", true);
+        var funcManaged = this.FindFunction("Destroyed", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -129,7 +129,7 @@ public partial class RRasSwordAttackBladeBase : BmSDK.Engine.Actor, BmSDK.IGameO
     /// </summary>
     public unsafe virtual void StartCutting()
     {
-        var funcManaged = BmSDK.GameObject.StaticFindObjectChecked<BmSDK.Function>(BmSDK.Function.StaticClass(), null, "BmGame.RRasSwordAttackBladeBase.StartCutting", true);
+        var funcManaged = this.FindFunction("StartCutting", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -140,7 +140,7 @@ public partial class RRasSwordAttackBladeBase : BmSDK.Engine.Actor, BmSDK.IGameO
     /// </summary>
     public unsafe virtual void Go()
     {
-        var funcManaged = BmSDK.GameObject.StaticFindObjectChecked<BmSDK.Function>(BmSDK.Function.StaticClass(), null, "BmGame.RRasSwordAttackBladeBase.Go", true);
+        var funcManaged = this.FindFunction("Go", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -151,7 +151,7 @@ public partial class RRasSwordAttackBladeBase : BmSDK.Engine.Actor, BmSDK.IGameO
     /// </summary>
     public unsafe virtual void Initialise(BmSDK.BmGame.RPawnBossRasBase RasPawn, float Delay, System.Numerics.Vector3 Dir, float GoDelay, bool bMain)
     {
-        var funcManaged = BmSDK.GameObject.StaticFindObjectChecked<BmSDK.Function>(BmSDK.Function.StaticClass(), null, "BmGame.RRasSwordAttackBladeBase.Initialise", true);
+        var funcManaged = this.FindFunction("Initialise", false);
         byte* paramsPtr = stackalloc byte[28];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(RasPawn, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Delay, paramsPtr + 4);

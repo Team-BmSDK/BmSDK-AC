@@ -83,7 +83,7 @@ public partial class RRope2 : BmSDK.BmGame.RRope2Base, BmSDK.IGameObject
     /// </summary>
     public unsafe override BmSDK.BmGame.RRope2Base SpawnRope()
     {
-        var funcManaged = BmSDK.GameObject.StaticFindObjectChecked<BmSDK.Function>(BmSDK.Function.StaticClass(), null, "BmScript.RRope2.SpawnRope", true);
+        var funcManaged = this.FindFunction("SpawnRope", false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RRope2Base>(paramsPtr + 0);

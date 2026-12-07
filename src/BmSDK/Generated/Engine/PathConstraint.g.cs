@@ -83,7 +83,7 @@ public partial class PathConstraint : BmSDK.GameObject, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual void Recycle()
     {
-        var funcManaged = BmSDK.GameObject.StaticFindObjectChecked<BmSDK.Function>(BmSDK.Function.StaticClass(), null, "Engine.PathConstraint.Recycle", true);
+        var funcManaged = this.FindFunction("Recycle", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

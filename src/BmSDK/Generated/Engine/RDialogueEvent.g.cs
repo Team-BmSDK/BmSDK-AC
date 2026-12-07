@@ -83,7 +83,7 @@ public partial class RDialogueEvent : BmSDK.GameObject, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual float GetCueDuration()
     {
-        var funcManaged = BmSDK.GameObject.StaticFindObjectChecked<BmSDK.Function>(BmSDK.Function.StaticClass(), null, "Engine.RDialogueEvent.GetCueDuration", true);
+        var funcManaged = this.FindFunction("GetCueDuration", false);
         byte* paramsPtr = stackalloc byte[4];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
