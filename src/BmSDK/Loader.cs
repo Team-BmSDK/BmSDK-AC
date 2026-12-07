@@ -231,6 +231,10 @@ internal static class Loader
             {
                 RedirectManager.TryConfigureFunction(func);
             }
+            else if (obj is Class cls)
+            {
+                RedirectManager.Global.ResolveStateRedirectors(cls);
+            }
 
             // Auto-attach script components to serialized objs
             if (!obj.IsClassDefaultObject && ScriptComponentManager.HasAutoAttachTypes())

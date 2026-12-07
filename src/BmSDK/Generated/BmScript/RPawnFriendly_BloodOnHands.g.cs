@@ -83,7 +83,7 @@ public partial class RPawnFriendly_BloodOnHands : BmSDK.BmGame.RPawnFriendly, Bm
     /// </summary>
     public unsafe override void SetInXrayMode(bool show, bool bForceOff)
     {
-        var funcManaged = BmSDK.GameObject.StaticFindObjectChecked<BmSDK.Function>(BmSDK.Function.StaticClass(), null, "BmScript.RPawnFriendly_BloodOnHands.SetInXrayMode", true);
+        var funcManaged = this.FindFunction("SetInXrayMode", false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(show, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bForceOff, paramsPtr + 4);

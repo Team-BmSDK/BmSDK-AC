@@ -83,7 +83,7 @@ public partial class RSeqAct_PYLCStats : BmSDK.BmScript.RSeqAct_StartCombatChall
     /// </summary>
     public unsafe override void PublishStats(BmSDK.BmGame.RGFxMovieChallengeHUD GFXHud)
     {
-        var funcManaged = BmSDK.GameObject.StaticFindObjectChecked<BmSDK.Function>(BmSDK.Function.StaticClass(), null, "BmScript.RSeqAct_PYLCStats.PublishStats", true);
+        var funcManaged = this.FindFunction("PublishStats", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(GFXHud, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -95,7 +95,7 @@ public partial class RSeqAct_PYLCStats : BmSDK.BmScript.RSeqAct_StartCombatChall
     /// </summary>
     public unsafe virtual void EnemyDefeated(BmSDK.BmGame.RPawnVillain Enemy)
     {
-        var funcManaged = BmSDK.GameObject.StaticFindObjectChecked<BmSDK.Function>(BmSDK.Function.StaticClass(), null, "BmScript.RSeqAct_PYLCStats.EnemyDefeated", true);
+        var funcManaged = this.FindFunction("EnemyDefeated", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Enemy, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -107,7 +107,7 @@ public partial class RSeqAct_PYLCStats : BmSDK.BmScript.RSeqAct_StartCombatChall
     /// </summary>
     public unsafe virtual void UpdateCombo(int NewCombo)
     {
-        var funcManaged = BmSDK.GameObject.StaticFindObjectChecked<BmSDK.Function>(BmSDK.Function.StaticClass(), null, "BmScript.RSeqAct_PYLCStats.UpdateCombo", true);
+        var funcManaged = this.FindFunction("UpdateCombo", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewCombo, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -119,7 +119,7 @@ public partial class RSeqAct_PYLCStats : BmSDK.BmScript.RSeqAct_StartCombatChall
     /// </summary>
     public unsafe virtual void MaxGaugeBanked(int Points)
     {
-        var funcManaged = BmSDK.GameObject.StaticFindObjectChecked<BmSDK.Function>(BmSDK.Function.StaticClass(), null, "BmScript.RSeqAct_PYLCStats.MaxGaugeBanked", true);
+        var funcManaged = this.FindFunction("MaxGaugeBanked", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Points, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -131,7 +131,7 @@ public partial class RSeqAct_PYLCStats : BmSDK.BmScript.RSeqAct_StartCombatChall
     /// </summary>
     public unsafe virtual void AddTime(int Time)
     {
-        var funcManaged = BmSDK.GameObject.StaticFindObjectChecked<BmSDK.Function>(BmSDK.Function.StaticClass(), null, "BmScript.RSeqAct_PYLCStats.AddTime", true);
+        var funcManaged = this.FindFunction("AddTime", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Time, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -143,7 +143,7 @@ public partial class RSeqAct_PYLCStats : BmSDK.BmScript.RSeqAct_StartCombatChall
     /// </summary>
     public unsafe virtual void AddPoints(int Points)
     {
-        var funcManaged = BmSDK.GameObject.StaticFindObjectChecked<BmSDK.Function>(BmSDK.Function.StaticClass(), null, "BmScript.RSeqAct_PYLCStats.AddPoints", true);
+        var funcManaged = this.FindFunction("AddPoints", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Points, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -155,7 +155,7 @@ public partial class RSeqAct_PYLCStats : BmSDK.BmScript.RSeqAct_StartCombatChall
     /// </summary>
     public unsafe virtual void BankedLevel(int NewLevel)
     {
-        var funcManaged = BmSDK.GameObject.StaticFindObjectChecked<BmSDK.Function>(BmSDK.Function.StaticClass(), null, "BmScript.RSeqAct_PYLCStats.BankedLevel", true);
+        var funcManaged = this.FindFunction("BankedLevel", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewLevel, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -167,7 +167,7 @@ public partial class RSeqAct_PYLCStats : BmSDK.BmScript.RSeqAct_StartCombatChall
     /// </summary>
     public unsafe virtual void ReachedLevel(int NewLevel)
     {
-        var funcManaged = BmSDK.GameObject.StaticFindObjectChecked<BmSDK.Function>(BmSDK.Function.StaticClass(), null, "BmScript.RSeqAct_PYLCStats.ReachedLevel", true);
+        var funcManaged = this.FindFunction("ReachedLevel", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewLevel, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -179,7 +179,7 @@ public partial class RSeqAct_PYLCStats : BmSDK.BmScript.RSeqAct_StartCombatChall
     /// </summary>
     public unsafe override void ClearChallengeStats()
     {
-        var funcManaged = BmSDK.GameObject.StaticFindObjectChecked<BmSDK.Function>(BmSDK.Function.StaticClass(), null, "BmScript.RSeqAct_PYLCStats.ClearChallengeStats", true);
+        var funcManaged = this.FindFunction("ClearChallengeStats", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -190,7 +190,7 @@ public partial class RSeqAct_PYLCStats : BmSDK.BmScript.RSeqAct_StartCombatChall
     /// </summary>
     public unsafe override void OutputMoveScores()
     {
-        var funcManaged = BmSDK.GameObject.StaticFindObjectChecked<BmSDK.Function>(BmSDK.Function.StaticClass(), null, "BmScript.RSeqAct_PYLCStats.OutputMoveScores", true);
+        var funcManaged = this.FindFunction("OutputMoveScores", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -201,7 +201,7 @@ public partial class RSeqAct_PYLCStats : BmSDK.BmScript.RSeqAct_StartCombatChall
     /// </summary>
     public unsafe override void AddCombatMove(BmSDK.BmGame.RGameInfo.EComboMoveType MoveType, int MoveScore, int MoveMultiplier)
     {
-        var funcManaged = BmSDK.GameObject.StaticFindObjectChecked<BmSDK.Function>(BmSDK.Function.StaticClass(), null, "BmScript.RSeqAct_PYLCStats.AddCombatMove", true);
+        var funcManaged = this.FindFunction("AddCombatMove", false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(MoveType, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(MoveScore, paramsPtr + 4);

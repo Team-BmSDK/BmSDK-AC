@@ -115,6 +115,19 @@ public partial class GameObject
         return result;
     }
 
+    /// <summary>
+    /// Finds the function that a script call by name runs on this object: the one in the current state
+    /// (or its super states) if it has one, else the class's. <paramref name="global"/> skips the state, like
+    /// <c>global.Func()</c>. Used by the generated bindings.
+    /// </summary>
+    internal unsafe Function FindFunction(string name, bool global)
+    {
+        // Native UObject::FindFunctionChecked(), which calls the virtual (state-aware) FindFunction()
+        // shortcut: FName doesn't split a "_N" suffix, so a function named like Foo_2 would fail fatally; none exist in AC.
+        var result = GameFunctions.FindFunction(Ptr, new FName(name), global ? 1 : 0);
+        return MarshalUtil.ToManaged<Function>(&result);
+    }
+
     /// <inheritdoc cref="ICloneable.Clone"/>
     public GameObject Clone()
     {

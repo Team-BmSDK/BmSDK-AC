@@ -83,7 +83,7 @@ public partial class RBatarangProjectileBm : BmSDK.BmGame.RBatarangProjectile, B
     /// </summary>
     public unsafe override void StartSpinSound()
     {
-        var funcManaged = BmSDK.GameObject.StaticFindObjectChecked<BmSDK.Function>(BmSDK.Function.StaticClass(), null, "BmScript.RBatarangProjectileBm.StartSpinSound", true);
+        var funcManaged = this.FindFunction("StartSpinSound", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

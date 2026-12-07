@@ -66,4 +66,32 @@ internal static partial class StaticInit
         var declaringTypePath = GetClassPathForManagedType(declaringType);
         return $"{declaringTypePath}:{methodName}";
     }
+
+    /// <summary>
+    /// Finds the UFunction that an instance of <paramref name="cls"/> runs for <paramref name="methodName"/>
+    /// while in the state <paramref name="stateName"/>, as UStateObject::FindFunction() does:
+    /// the state is looked up from the most derived class, then the method in the state and its super states.
+    /// </summary>
+    /// <exception cref="ArgumentException">If the state or its method couldn't be found.</exception>
+    public static Function GetStateFunc(Class cls, string stateName, string methodName)
+    {
+        var state = Guard.NotNull(
+            cls.EnumerateSupersAndSelf()
+                .SelectMany(c => c.EnumerateFields().OfType<State>())
+                .FirstOrDefault(s => NameEquals(s.Name, stateName)),
+            $"{cls.GetPathName()} and its supers have no state '{stateName}'."
+        );
+
+        return Guard.NotNull(
+            state
+                .EnumerateSupersAndSelf()
+                .SelectMany(s => s.EnumerateFields().OfType<Function>())
+                .FirstOrDefault(f => NameEquals(f.Name, methodName)),
+            $"State '{stateName}' of {cls.GetPathName()} and its super states have no declaration of the method '{methodName}'."
+        );
+    }
+
+    // FNames compare case-insensitively.
+    private static bool NameEquals(FName name, string str) =>
+        string.Equals(name.ToString(), str, StringComparison.OrdinalIgnoreCase);
 }

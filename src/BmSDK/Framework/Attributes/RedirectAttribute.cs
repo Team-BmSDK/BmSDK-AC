@@ -36,4 +36,19 @@ public sealed class RedirectAttribute(Type targetType, string targetMethod) : At
     /// particular child type.
     /// </summary>
     public bool AllowSubtypes { get; init; } = true;
+
+    /// <summary>
+    /// The name of a state to redirect the method in, instead of the class-level method.
+    /// The redirect then applies to the version an instance of the target type runs while in that state:
+    /// the one declared in the state or, if the state doesn't declare it, in the state it extends.
+    /// Calling the method on self from the redirect runs the state's original implementation.
+    /// </summary>
+    /// <remarks>
+    /// The redirect also runs in other states that use the same version; check <c>self.IsInState(...)</c> to limit it.
+    /// If no state in the chain declares the method, redirect the class-level method instead and check the state there.
+    /// </remarks>
+    /// <example>
+    /// [Redirect(typeof(RPlayerController), nameof(RPlayerController.PlayerTick), State = "WalkingMode")]
+    /// </example>
+    public string? State { get; init; }
 }

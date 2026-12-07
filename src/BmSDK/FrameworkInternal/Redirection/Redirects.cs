@@ -82,12 +82,15 @@ internal sealed record LocalRedirectorInfo(
 /// </summary>
 /// <param name="TargetType">Type that the redirect applies to</param>
 /// <param name="FuncPath">The UE3 declaration path of the method to redirect.
-/// If the method is not defined in <see cref="TargetType"/>, path could lead to super.</param>
+/// If the method is not defined in <see cref="TargetType"/>, path could lead to super.
+/// For a state redirect, the method's name instead: its path is only known once the class is loaded.</param>
 /// <param name="RedirectMethod">Method to call on redirect</param>
+/// <param name="State">The state to redirect the method in, or null for the class-level method</param>
 internal readonly record struct CachedLocalRedirector(
     Type TargetType,
     string FuncPath,
-    MethodInfo RedirectMethod
+    MethodInfo RedirectMethod,
+    string? State = null
 )
 {
     public MethodInvoker Invoker { get; } = MethodInvoker.Create(RedirectMethod);

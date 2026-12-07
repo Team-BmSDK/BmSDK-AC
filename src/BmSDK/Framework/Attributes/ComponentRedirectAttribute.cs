@@ -34,4 +34,7 @@ namespace BmSDK.Framework;
 public sealed class ComponentRedirectAttribute(string targetMethod) : Attribute
 {
     public string TargetMethod { get; } = targetMethod;
+
+    /// <inheritdoc cref="RedirectAttribute.State"/>
+    public string? State { get; init; }
 }

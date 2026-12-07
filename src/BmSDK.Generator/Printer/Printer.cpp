@@ -510,10 +510,21 @@ void Printer::PrintFunction(const FunctionInfo& func, bool isInInterface, ostrea
     {
         string ptrText = func.IsStatic ? "StaticClass().DefaultObject.Ptr" : "Ptr";
 
-        Printer::Indent(out) << "var funcManaged = "
-            "BmSDK.GameObject.StaticFindObjectChecked<BmSDK."
-            "Function>(BmSDK.Function.StaticClass(), null, \""
-            << func.PathName << "\", true);" << endl;
+        if (func.IsPrivate)
+        {
+            // A subclass may declare its own function of the same name, so keep the exact path.
+            Printer::Indent(out) << "var funcManaged = "
+                "BmSDK.GameObject.StaticFindObjectChecked<BmSDK."
+                "Function>(BmSDK.Function.StaticClass(), null, \""
+                << func.PathName << "\", true);" << endl;
+        }
+        else
+        {
+            // Look the function up by name like a script call, so the current state's version runs (statics skip states).
+            // A state may override a native in script: the native flag juggling below is then a no-op that gets restored.
+            Printer::Indent(out) << "var funcManaged = " << (func.IsStatic ? "StaticClass().DefaultObject" : "this")
+                << ".FindFunction(\"" << func.Name << "\", " << (func.IsStatic ? "true" : "false") << ");" << endl;
+        }
 
         Printer::Indent(out) << "byte* paramsPtr = stackalloc byte[" << func.PropertiesSize << "];"
             << endl;

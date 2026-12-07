@@ -78,7 +78,7 @@ public partial class RCreeperVineBase : BmSDK.Engine.Actor, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual void StartAttack(float DelayDuration)
     {
-        var funcManaged = BmSDK.GameObject.StaticFindObjectChecked<BmSDK.Function>(BmSDK.Function.StaticClass(), null, "BmGame.RCreeperVineBase.StartAttack", true);
+        var funcManaged = this.FindFunction("StartAttack", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DelayDuration, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;

@@ -9,6 +9,17 @@ public static class GlobalRedirects
         Debug.Log($"Global: [xp={xp}, teethXp={teethXp}]");
         self.ExperienceAwarded(xp, teethXp);
     }
+
+    // State redirect: WalkingMode inherits CanEvade from BatmanWalkingBase, so this replaces BatmanWalkingBase's
+    // version and also runs in the other states that share it (RunningMode, StealthMoveMode, ...)
+    [Redirect(typeof(RPlayerController), nameof(RPlayerController.CanEvade), State = "WalkingMode")]
+    static bool CanEvadeRedirect(RPlayerController self)
+    {
+        // Runs BatmanWalkingBase's CanEvade, not the class-level one
+        var canEvade = self.CanEvade();
+        Debug.Log($"{self.GetStateName()}: [canEvade={canEvade}]");
+        return canEvade;
+    }
 }
 
 [ScriptComponent]
