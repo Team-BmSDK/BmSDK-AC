@@ -115,6 +115,18 @@ public partial class GameObject
         return result;
     }
 
+    /// <summary>
+    /// Gets the version of <paramref name="func"/> that a virtual script call by name runs on this object:
+    /// the one in the current state (or its super states) if it has one, else the class's.
+    /// Used by the generated bindings.
+    /// </summary>
+    internal unsafe Function FindVirtualFunction(Function func)
+    {
+        // Native UObject::FindFunctionChecked(), which calls the virtual (state-aware) FindFunction()
+        var result = GameFunctions.FindFunction(Ptr, func.Name, 0);
+        return MarshalUtil.ToManaged<Function>(&result);
+    }
+
     /// <inheritdoc cref="ICloneable.Clone"/>
     public GameObject Clone()
     {

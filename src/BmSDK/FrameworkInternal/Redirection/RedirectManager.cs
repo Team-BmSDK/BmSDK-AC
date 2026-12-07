@@ -91,7 +91,7 @@ internal static class RedirectManager
         {
             // Atp we know this func is called by a redirect
             // Therefore, it's okay and necessary to check for function overrides
-            if (lastCall.TargetObj == selfObj && lastCall.IsReentry(funcObj))
+            if (lastCall.TargetObj == selfObj && funcObj.EnumerateSupersAndSelf().Contains(lastCall.TargetFunc))
             {
                 // Call redirect if exists
                 var redir = lastCall.NextRedirect();
