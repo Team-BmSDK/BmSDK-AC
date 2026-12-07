@@ -58,6 +58,15 @@ internal sealed class LocalRedirectManager(BindingFlags genericRedirSearchFlags)
                 continue;
             }
 
+            // States aren't in the managed bindings: the path is resolved on attach.
+            if (redirAttr.State is not null)
+            {
+                redirectors.Add(
+                    new CachedLocalRedirector(targetType, redirAttr.TargetMethod, func, redirAttr.State)
+                );
+                continue;
+            }
+
             // Get actual path that will be called by UE3
             var targetFuncPath = StaticInit.GetDeclaringFuncPath(
                 targetType,
@@ -89,7 +98,7 @@ internal sealed class LocalRedirectManager(BindingFlags genericRedirSearchFlags)
     /// <param name="cachedRedir">The redirect to register</param>
     private void RegisterRedirector(IScriptComponent component, CachedLocalRedirector cachedRedir)
     {
-        var key = (component.Owner.Ptr, cachedRedir.FuncPath);
+        var key = (component.Owner.Ptr, GetFuncPath(component.Owner, cachedRedir));
 
         var info = new LocalRedirectorInfo(
             component,
@@ -114,6 +123,31 @@ internal sealed class LocalRedirectManager(BindingFlags genericRedirSearchFlags)
         }
 
         keys.Add(key);
+    }
+
+    /// <summary>
+    /// Gets the declaring path of the redirected function, resolving and configuring state functions
+    /// from the owner's class, which is loaded by now.
+    /// </summary>
+    private static string GetFuncPath(GameObject owner, CachedLocalRedirector cachedRedir)
+    {
+        if (cachedRedir.State is null)
+        {
+            return cachedRedir.FuncPath;
+        }
+
+        // shortcut: resolved on every attach, cache it per component type if auto-attach to many objects gets slow.
+        var targetClassPath = StaticInit.GetClassPathForManagedType(cachedRedir.TargetType);
+        var targetClass = owner
+            .Class.EnumerateSupersAndSelf()
+            .OfType<Class>()
+            .First(cls => cls.GetPathName() == targetClassPath);
+
+        var func = StaticInit.GetStateFunc(targetClass, cachedRedir.State, cachedRedir.FuncPath);
+        var funcPath = func.GetPathName();
+        RedirectManager.QueueConfigureFunction(funcPath);
+        RedirectManager.ConfigureFunction(func);
+        return funcPath;
     }
 
     /// <summary>

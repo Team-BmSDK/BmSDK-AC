@@ -82,12 +82,15 @@ internal sealed record LocalRedirectorInfo(
 /// </summary>
 /// <param name="TargetType">Type that the redirect applies to</param>
 /// <param name="FuncPath">The UE3 declaration path of the method to redirect.
-/// If the method is not defined in <see cref="TargetType"/>, path could lead to super.</param>
+/// If the method is not defined in <see cref="TargetType"/>, path could lead to super.
+/// For a state redirect, the method's name instead: its path is only known once the class is loaded.</param>
 /// <param name="RedirectMethod">Method to call on redirect</param>
+/// <param name="State">The state to redirect the method in, or null for the class-level method</param>
 internal readonly record struct CachedLocalRedirector(
     Type TargetType,
     string FuncPath,
-    MethodInfo RedirectMethod
+    MethodInfo RedirectMethod,
+    string? State = null
 )
 {
     public MethodInvoker Invoker { get; } = MethodInvoker.Create(RedirectMethod);
@@ -108,11 +111,38 @@ internal sealed record RedirectCall(
 )
 {
     private int _currIndex = 0;
+    private bool _runningOriginal = false;
 
     public IGenericRedirect? NextRedirect() =>
         _currIndex < Redirs.Length ? Redirs[_currIndex++] : null;
 
+    /// <summary>
+    /// Whether a call of <paramref name="func"/> on <see cref="TargetObj"/> is a redirector calling "itself".
+    /// </summary>
+    public bool IsReentry(Function func) =>
+        func.EnumerateSupersAndSelf().Contains(TargetFunc)
+        // Bindings call the class-level function, which a state function overrides.
+        // The state's original may call it too (super/global), but then it isn't a re-entry.
+        || (
+            !_runningOriginal
+            && TargetFunc.Outer is not Class
+            && TargetFunc.EnumerateSupersAndSelf().Contains(func)
+        );
+
     public unsafe void RunOriginal(FFrame* stackPtr, IntPtr result)
+    {
+        _runningOriginal = true;
+        try
+        {
+            RunOriginalInternal(stackPtr, result);
+        }
+        finally
+        {
+            _runningOriginal = false;
+        }
+    }
+
+    private unsafe void RunOriginalInternal(FFrame* stackPtr, IntPtr result)
     {
         // Copy over args to new buffer for call to original function
         var paramsSize = TargetFunc.EnumerateParams().Sum(p => p.ElementSize);
