@@ -510,9 +510,9 @@ void Printer::PrintFunction(const FunctionInfo& func, bool isInInterface, ostrea
     {
         string ptrText = func.IsStatic ? "StaticClass().DefaultObject.Ptr" : "Ptr";
 
-        // Resolve script functions on the object like a virtual script call does, so the current state's version runs.
-        // shortcut: natives keep the class-level function, as the native flag juggling below must not touch a state override.
-        bool isVirtual = !func.IsStatic && !func.IsNative;
+        // Resolve the function on the object like a virtual script call does, so the current state's version runs.
+        // A state may override a native in script: the native flag juggling below is then a no-op that gets restored.
+        bool isVirtual = !func.IsStatic;
         Printer::Indent(out) << "var funcManaged = " << (isVirtual ? "FindVirtualFunction(" : "")
             << "BmSDK.GameObject.StaticFindObjectChecked<BmSDK."
             "Function>(BmSDK.Function.StaticClass(), null, \""
