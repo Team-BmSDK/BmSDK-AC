@@ -1,5 +1,21 @@
 # Changelog
 
+## [0.22.0](https://github.com/Team-BmSDK/BmSDK-AC/compare/v0.21.0...v0.22.0) (2026-12-10)
+
+
+### ⚠ BREAKING CHANGES
+
+* calls from C# now run the version of a function for the object's current state, so mods that relied on the class-level version may behave differently.
+
+### Features
+
+* Make function calls and redirects state-aware ([#147](https://github.com/Team-BmSDK/BmSDK-AC/issues/147)) ([5aa9623](https://github.com/Team-BmSDK/BmSDK-AC/commit/5aa962367bd01c9b48f4ee884a2310e8cc1227b3))
+
+
+### Bug Fixes
+
+* Give objects created with new() one wrapper ([#149](https://github.com/Team-BmSDK/BmSDK-AC/issues/149)) ([ec3f612](https://github.com/Team-BmSDK/BmSDK-AC/commit/ec3f612103b55e46268fdd6f8bdbfba73fb17ad7))
+
 ## [0.21.0](https://github.com/Team-BmSDK/BmSDK-AC/compare/v0.20.2...v0.21.0) (2026-09-12)
 
 
