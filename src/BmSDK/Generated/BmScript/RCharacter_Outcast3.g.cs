@@ -31,7 +31,7 @@ public partial class RCharacter_Outcast3 : BmSDK.BmScript.RCharacter_OutcastBase
     /// <summary>
     /// Constructs a new RCharacter_Outcast3
     /// </summary>
-    public RCharacter_Outcast3(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RCharacter_Outcast3 Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RCharacter_Outcast3(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RCharacter_Outcast3 Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

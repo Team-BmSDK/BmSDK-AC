@@ -31,7 +31,7 @@ public partial class MetaData : BmSDK.GameObject, BmSDK.IGameObject
     /// <summary>
     /// Constructs a new MetaData
     /// </summary>
-    public MetaData(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, MetaData Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public MetaData(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, MetaData Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

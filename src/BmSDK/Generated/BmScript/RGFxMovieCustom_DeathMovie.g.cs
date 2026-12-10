@@ -31,7 +31,7 @@ public partial class RGFxMovieCustom_DeathMovie : BmSDK.BmGame.RGFxMovieCustom, 
     /// <summary>
     /// Constructs a new RGFxMovieCustom_DeathMovie
     /// </summary>
-    public RGFxMovieCustom_DeathMovie(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RGFxMovieCustom_DeathMovie Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RGFxMovieCustom_DeathMovie(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RGFxMovieCustom_DeathMovie Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

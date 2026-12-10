@@ -31,7 +31,7 @@ public partial class RGFxMovieUI_PDLC1_Map : BmSDK.BmGame.RGFxMovieUI_CustomBack
     /// <summary>
     /// Constructs a new RGFxMovieUI_PDLC1_Map
     /// </summary>
-    public RGFxMovieUI_PDLC1_Map(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RGFxMovieUI_PDLC1_Map Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RGFxMovieUI_PDLC1_Map(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RGFxMovieUI_PDLC1_Map Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

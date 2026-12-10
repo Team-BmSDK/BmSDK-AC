@@ -31,7 +31,7 @@ public partial class ParticleModuleMeshRotation_Seeded : BmSDK.Engine.ParticleMo
     /// <summary>
     /// Constructs a new ParticleModuleMeshRotation_Seeded
     /// </summary>
-    public ParticleModuleMeshRotation_Seeded(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, ParticleModuleMeshRotation_Seeded Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public ParticleModuleMeshRotation_Seeded(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, ParticleModuleMeshRotation_Seeded Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

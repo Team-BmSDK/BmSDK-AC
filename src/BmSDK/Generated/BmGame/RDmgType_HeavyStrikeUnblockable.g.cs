@@ -31,7 +31,7 @@ public partial class RDmgType_HeavyStrikeUnblockable : BmSDK.BmGame.RDmgType_Hea
     /// <summary>
     /// Constructs a new RDmgType_HeavyStrikeUnblockable
     /// </summary>
-    public RDmgType_HeavyStrikeUnblockable(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RDmgType_HeavyStrikeUnblockable Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RDmgType_HeavyStrikeUnblockable(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RDmgType_HeavyStrikeUnblockable Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

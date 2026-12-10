@@ -31,7 +31,7 @@ public partial class RSeqEvent_JokerAnnouncedTakedown : BmSDK.Engine.SequenceEve
     /// <summary>
     /// Constructs a new RSeqEvent_JokerAnnouncedTakedown
     /// </summary>
-    public RSeqEvent_JokerAnnouncedTakedown(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RSeqEvent_JokerAnnouncedTakedown Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RSeqEvent_JokerAnnouncedTakedown(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RSeqEvent_JokerAnnouncedTakedown Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

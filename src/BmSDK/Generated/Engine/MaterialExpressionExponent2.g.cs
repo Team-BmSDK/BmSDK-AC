@@ -31,7 +31,7 @@ public partial class MaterialExpressionExponent2 : BmSDK.Engine.MaterialExpressi
     /// <summary>
     /// Constructs a new MaterialExpressionExponent2
     /// </summary>
-    public MaterialExpressionExponent2(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, MaterialExpressionExponent2 Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public MaterialExpressionExponent2(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, MaterialExpressionExponent2 Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

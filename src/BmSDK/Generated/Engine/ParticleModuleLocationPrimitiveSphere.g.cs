@@ -31,7 +31,7 @@ public partial class ParticleModuleLocationPrimitiveSphere : BmSDK.Engine.Partic
     /// <summary>
     /// Constructs a new ParticleModuleLocationPrimitiveSphere
     /// </summary>
-    public ParticleModuleLocationPrimitiveSphere(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, ParticleModuleLocationPrimitiveSphere Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public ParticleModuleLocationPrimitiveSphere(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, ParticleModuleLocationPrimitiveSphere Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

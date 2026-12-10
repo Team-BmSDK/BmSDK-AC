@@ -31,7 +31,7 @@ public partial class RDistributionVectorParticleArrayParameter : BmSDK.Engine.Di
     /// <summary>
     /// Constructs a new RDistributionVectorParticleArrayParameter
     /// </summary>
-    public RDistributionVectorParticleArrayParameter(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RDistributionVectorParticleArrayParameter Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RDistributionVectorParticleArrayParameter(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RDistributionVectorParticleArrayParameter Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

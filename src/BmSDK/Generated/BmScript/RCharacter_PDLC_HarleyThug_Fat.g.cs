@@ -31,7 +31,7 @@ public partial class RCharacter_PDLC_HarleyThug_Fat : BmSDK.BmGame.RCharacter_PD
     /// <summary>
     /// Constructs a new RCharacter_PDLC_HarleyThug_Fat
     /// </summary>
-    public RCharacter_PDLC_HarleyThug_Fat(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RCharacter_PDLC_HarleyThug_Fat Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RCharacter_PDLC_HarleyThug_Fat(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RCharacter_PDLC_HarleyThug_Fat Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

@@ -31,7 +31,7 @@ public partial class RSeqAct_SetMeshInvestigationInfo : BmSDK.Engine.SequenceAct
     /// <summary>
     /// Constructs a new RSeqAct_SetMeshInvestigationInfo
     /// </summary>
-    public RSeqAct_SetMeshInvestigationInfo(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RSeqAct_SetMeshInvestigationInfo Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RSeqAct_SetMeshInvestigationInfo(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RSeqAct_SetMeshInvestigationInfo Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

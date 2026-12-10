@@ -31,7 +31,7 @@ public partial class RParticleModuleWaitForDeath : BmSDK.BmGame.RParticleModuleO
     /// <summary>
     /// Constructs a new RParticleModuleWaitForDeath
     /// </summary>
-    public RParticleModuleWaitForDeath(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RParticleModuleWaitForDeath Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RParticleModuleWaitForDeath(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RParticleModuleWaitForDeath Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

@@ -31,7 +31,7 @@ public partial class RDmgType_BoilingWater : BmSDK.BmGame.RDmgType_Fell, BmSDK.I
     /// <summary>
     /// Constructs a new RDmgType_BoilingWater
     /// </summary>
-    public RDmgType_BoilingWater(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RDmgType_BoilingWater Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RDmgType_BoilingWater(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RDmgType_BoilingWater Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

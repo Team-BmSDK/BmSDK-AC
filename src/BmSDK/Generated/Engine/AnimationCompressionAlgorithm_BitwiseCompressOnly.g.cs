@@ -31,7 +31,7 @@ public partial class AnimationCompressionAlgorithm_BitwiseCompressOnly : BmSDK.E
     /// <summary>
     /// Constructs a new AnimationCompressionAlgorithm_BitwiseCompressOnly
     /// </summary>
-    public AnimationCompressionAlgorithm_BitwiseCompressOnly(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, AnimationCompressionAlgorithm_BitwiseCompressOnly Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public AnimationCompressionAlgorithm_BitwiseCompressOnly(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, AnimationCompressionAlgorithm_BitwiseCompressOnly Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

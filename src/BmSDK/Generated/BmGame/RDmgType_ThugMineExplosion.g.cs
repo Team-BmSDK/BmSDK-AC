@@ -31,7 +31,7 @@ public partial class RDmgType_ThugMineExplosion : BmSDK.BmGame.RDmgType_Explosio
     /// <summary>
     /// Constructs a new RDmgType_ThugMineExplosion
     /// </summary>
-    public RDmgType_ThugMineExplosion(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RDmgType_ThugMineExplosion Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RDmgType_ThugMineExplosion(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RDmgType_ThugMineExplosion Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

@@ -31,7 +31,7 @@ public partial class RNavMeshPath_BlockDirection : BmSDK.Engine.NavMeshPathConst
     /// <summary>
     /// Constructs a new RNavMeshPath_BlockDirection
     /// </summary>
-    public RNavMeshPath_BlockDirection(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RNavMeshPath_BlockDirection Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RNavMeshPath_BlockDirection(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RNavMeshPath_BlockDirection Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

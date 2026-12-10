@@ -31,7 +31,7 @@ public partial class MaterialExpressionPixelDepth : BmSDK.Engine.MaterialExpress
     /// <summary>
     /// Constructs a new MaterialExpressionPixelDepth
     /// </summary>
-    public MaterialExpressionPixelDepth(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, MaterialExpressionPixelDepth Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public MaterialExpressionPixelDepth(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, MaterialExpressionPixelDepth Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

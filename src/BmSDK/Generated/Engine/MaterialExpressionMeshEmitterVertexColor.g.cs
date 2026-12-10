@@ -31,7 +31,7 @@ public partial class MaterialExpressionMeshEmitterVertexColor : BmSDK.Engine.Mat
     /// <summary>
     /// Constructs a new MaterialExpressionMeshEmitterVertexColor
     /// </summary>
-    public MaterialExpressionMeshEmitterVertexColor(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, MaterialExpressionMeshEmitterVertexColor Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public MaterialExpressionMeshEmitterVertexColor(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, MaterialExpressionMeshEmitterVertexColor Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

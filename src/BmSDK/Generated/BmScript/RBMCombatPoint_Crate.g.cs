@@ -31,7 +31,7 @@ public partial class RBMCombatPoint_Crate : BmSDK.BmGame.RBMCombatPoint_Environm
     /// <summary>
     /// Constructs a new RBMCombatPoint_Crate
     /// </summary>
-    public RBMCombatPoint_Crate(System.Numerics.Vector3 Location = default, BmSDK.Rotator Rotation = default, BmSDK.Engine.Actor Template = null, BmSDK.GameObject Owner = null, BmSDK.GameObject Instigator = null, BmSDK.Engine.Level Level = null) : base(BmSDK.Framework.Game.SpawnActorInternal(StaticClass(), default, Location, Rotation, Template, Owner, Instigator, Level)) { }
+    public RBMCombatPoint_Crate(System.Numerics.Vector3 Location = default, BmSDK.Rotator Rotation = default, BmSDK.Engine.Actor Template = null, BmSDK.GameObject Owner = null, BmSDK.GameObject Instigator = null, BmSDK.Engine.Level Level = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => BmSDK.Framework.Game.SpawnActorInternal(StaticClass(), default, Location, Rotation, Template, Owner, Instigator, Level)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

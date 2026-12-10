@@ -31,7 +31,7 @@ public partial class RSeqEvent_PlacingSnapFlash : BmSDK.Engine.SequenceEvent, Bm
     /// <summary>
     /// Constructs a new RSeqEvent_PlacingSnapFlash
     /// </summary>
-    public RSeqEvent_PlacingSnapFlash(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RSeqEvent_PlacingSnapFlash Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RSeqEvent_PlacingSnapFlash(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RSeqEvent_PlacingSnapFlash Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

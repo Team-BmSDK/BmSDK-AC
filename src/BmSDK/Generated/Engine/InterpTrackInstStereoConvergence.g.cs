@@ -31,7 +31,7 @@ public partial class InterpTrackInstStereoConvergence : BmSDK.Engine.InterpTrack
     /// <summary>
     /// Constructs a new InterpTrackInstStereoConvergence
     /// </summary>
-    public InterpTrackInstStereoConvergence(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, InterpTrackInstStereoConvergence Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public InterpTrackInstStereoConvergence(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, InterpTrackInstStereoConvergence Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

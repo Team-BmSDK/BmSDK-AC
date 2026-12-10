@@ -31,7 +31,7 @@ public partial class RAnimNotify_IK_Offset_Hit : BmSDK.BmGame.RAnimNotify_IK, Bm
     /// <summary>
     /// Constructs a new RAnimNotify_IK_Offset_Hit
     /// </summary>
-    public RAnimNotify_IK_Offset_Hit(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RAnimNotify_IK_Offset_Hit Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RAnimNotify_IK_Offset_Hit(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RAnimNotify_IK_Offset_Hit Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

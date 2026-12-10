@@ -31,7 +31,7 @@ public partial class RSeqAct_CheckDifficulty : BmSDK.Engine.SequenceAction, BmSD
     /// <summary>
     /// Constructs a new RSeqAct_CheckDifficulty
     /// </summary>
-    public RSeqAct_CheckDifficulty(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RSeqAct_CheckDifficulty Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RSeqAct_CheckDifficulty(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RSeqAct_CheckDifficulty Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

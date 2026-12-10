@@ -31,7 +31,7 @@ public partial class RBMSeqAct_AttachPawnToBehaviour : BmSDK.Engine.SequenceActi
     /// <summary>
     /// Constructs a new RBMSeqAct_AttachPawnToBehaviour
     /// </summary>
-    public RBMSeqAct_AttachPawnToBehaviour(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RBMSeqAct_AttachPawnToBehaviour Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RBMSeqAct_AttachPawnToBehaviour(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RBMSeqAct_AttachPawnToBehaviour Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

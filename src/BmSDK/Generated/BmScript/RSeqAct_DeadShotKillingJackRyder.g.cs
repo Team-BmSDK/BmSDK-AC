@@ -31,7 +31,7 @@ public partial class RSeqAct_DeadShotKillingJackRyder : BmSDK.Engine.SeqAct_Late
     /// <summary>
     /// Constructs a new RSeqAct_DeadShotKillingJackRyder
     /// </summary>
-    public RSeqAct_DeadShotKillingJackRyder(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RSeqAct_DeadShotKillingJackRyder Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RSeqAct_DeadShotKillingJackRyder(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RSeqAct_DeadShotKillingJackRyder Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

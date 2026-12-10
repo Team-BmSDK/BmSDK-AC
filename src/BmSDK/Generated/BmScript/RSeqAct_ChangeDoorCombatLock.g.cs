@@ -31,7 +31,7 @@ public partial class RSeqAct_ChangeDoorCombatLock : BmSDK.Engine.SequenceAction,
     /// <summary>
     /// Constructs a new RSeqAct_ChangeDoorCombatLock
     /// </summary>
-    public RSeqAct_ChangeDoorCombatLock(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RSeqAct_ChangeDoorCombatLock Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RSeqAct_ChangeDoorCombatLock(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RSeqAct_ChangeDoorCombatLock Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

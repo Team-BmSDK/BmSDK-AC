@@ -31,7 +31,7 @@ public partial class ActorFactorySpotLightToggleable : BmSDK.Engine.ActorFactory
     /// <summary>
     /// Constructs a new ActorFactorySpotLightToggleable
     /// </summary>
-    public ActorFactorySpotLightToggleable(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, ActorFactorySpotLightToggleable Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public ActorFactorySpotLightToggleable(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, ActorFactorySpotLightToggleable Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

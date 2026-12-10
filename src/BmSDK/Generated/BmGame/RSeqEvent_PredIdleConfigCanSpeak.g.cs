@@ -31,7 +31,7 @@ public partial class RSeqEvent_PredIdleConfigCanSpeak : BmSDK.Engine.SequenceEve
     /// <summary>
     /// Constructs a new RSeqEvent_PredIdleConfigCanSpeak
     /// </summary>
-    public RSeqEvent_PredIdleConfigCanSpeak(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RSeqEvent_PredIdleConfigCanSpeak Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RSeqEvent_PredIdleConfigCanSpeak(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RSeqEvent_PredIdleConfigCanSpeak Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

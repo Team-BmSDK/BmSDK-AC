@@ -31,7 +31,7 @@ public partial class RCharacter_JokerThugTwoFace : BmSDK.BmGame.RCharacter_Joker
     /// <summary>
     /// Constructs a new RCharacter_JokerThugTwoFace
     /// </summary>
-    public RCharacter_JokerThugTwoFace(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RCharacter_JokerThugTwoFace Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RCharacter_JokerThugTwoFace(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RCharacter_JokerThugTwoFace Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

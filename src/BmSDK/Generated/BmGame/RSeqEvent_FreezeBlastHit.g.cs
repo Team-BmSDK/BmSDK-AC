@@ -31,7 +31,7 @@ public partial class RSeqEvent_FreezeBlastHit : BmSDK.Engine.SequenceEvent, BmSD
     /// <summary>
     /// Constructs a new RSeqEvent_FreezeBlastHit
     /// </summary>
-    public RSeqEvent_FreezeBlastHit(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RSeqEvent_FreezeBlastHit Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RSeqEvent_FreezeBlastHit(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RSeqEvent_FreezeBlastHit Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

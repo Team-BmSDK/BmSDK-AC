@@ -31,7 +31,7 @@ public partial class RCharacter_PenguinThug1_Head3 : BmSDK.BmScript.RCharacter_P
     /// <summary>
     /// Constructs a new RCharacter_PenguinThug1_Head3
     /// </summary>
-    public RCharacter_PenguinThug1_Head3(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RCharacter_PenguinThug1_Head3 Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RCharacter_PenguinThug1_Head3(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RCharacter_PenguinThug1_Head3 Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

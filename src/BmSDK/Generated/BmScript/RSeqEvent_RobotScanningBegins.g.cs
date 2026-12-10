@@ -31,7 +31,7 @@ public partial class RSeqEvent_RobotScanningBegins : BmSDK.Engine.SequenceEvent,
     /// <summary>
     /// Constructs a new RSeqEvent_RobotScanningBegins
     /// </summary>
-    public RSeqEvent_RobotScanningBegins(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RSeqEvent_RobotScanningBegins Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RSeqEvent_RobotScanningBegins(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RSeqEvent_RobotScanningBegins Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

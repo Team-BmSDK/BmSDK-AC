@@ -31,7 +31,7 @@ public partial class RSeqAct_ForceAudioOcclude : BmSDK.Engine.SeqAct_Latent, BmS
     /// <summary>
     /// Constructs a new RSeqAct_ForceAudioOcclude
     /// </summary>
-    public RSeqAct_ForceAudioOcclude(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RSeqAct_ForceAudioOcclude Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RSeqAct_ForceAudioOcclude(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RSeqAct_ForceAudioOcclude Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

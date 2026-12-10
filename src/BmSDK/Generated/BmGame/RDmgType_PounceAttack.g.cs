@@ -31,7 +31,7 @@ public partial class RDmgType_PounceAttack : BmSDK.BmGame.RDmgType_Strike, BmSDK
     /// <summary>
     /// Constructs a new RDmgType_PounceAttack
     /// </summary>
-    public RDmgType_PounceAttack(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RDmgType_PounceAttack Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RDmgType_PounceAttack(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RDmgType_PounceAttack Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

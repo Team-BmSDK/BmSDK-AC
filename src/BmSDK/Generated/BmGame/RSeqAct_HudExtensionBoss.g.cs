@@ -31,7 +31,7 @@ public partial class RSeqAct_HudExtensionBoss : BmSDK.Engine.SequenceAction, BmS
     /// <summary>
     /// Constructs a new RSeqAct_HudExtensionBoss
     /// </summary>
-    public RSeqAct_HudExtensionBoss(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RSeqAct_HudExtensionBoss Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RSeqAct_HudExtensionBoss(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RSeqAct_HudExtensionBoss Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

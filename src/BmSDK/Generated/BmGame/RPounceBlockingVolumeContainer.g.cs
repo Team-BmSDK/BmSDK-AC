@@ -31,7 +31,7 @@ public partial class RPounceBlockingVolumeContainer : BmSDK.GameObject, BmSDK.IG
     /// <summary>
     /// Constructs a new RPounceBlockingVolumeContainer
     /// </summary>
-    public RPounceBlockingVolumeContainer(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RPounceBlockingVolumeContainer Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RPounceBlockingVolumeContainer(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RPounceBlockingVolumeContainer Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

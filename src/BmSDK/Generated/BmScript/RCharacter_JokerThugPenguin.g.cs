@@ -31,7 +31,7 @@ public partial class RCharacter_JokerThugPenguin : BmSDK.BmGame.RCharacter_Pengu
     /// <summary>
     /// Constructs a new RCharacter_JokerThugPenguin
     /// </summary>
-    public RCharacter_JokerThugPenguin(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RCharacter_JokerThugPenguin Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RCharacter_JokerThugPenguin(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RCharacter_JokerThugPenguin Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

@@ -31,7 +31,7 @@ public partial class RHudExtensionDownloadingCodes : BmSDK.BmGame.RHudExtension,
     /// <summary>
     /// Constructs a new RHudExtensionDownloadingCodes
     /// </summary>
-    public RHudExtensionDownloadingCodes(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RHudExtensionDownloadingCodes Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RHudExtensionDownloadingCodes(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RHudExtensionDownloadingCodes Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

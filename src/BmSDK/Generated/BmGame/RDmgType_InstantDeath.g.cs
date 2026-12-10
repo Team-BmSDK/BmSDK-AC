@@ -31,7 +31,7 @@ public partial class RDmgType_InstantDeath : BmSDK.BmGame.RDamageType, BmSDK.IGa
     /// <summary>
     /// Constructs a new RDmgType_InstantDeath
     /// </summary>
-    public RDmgType_InstantDeath(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RDmgType_InstantDeath Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RDmgType_InstantDeath(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RDmgType_InstantDeath Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

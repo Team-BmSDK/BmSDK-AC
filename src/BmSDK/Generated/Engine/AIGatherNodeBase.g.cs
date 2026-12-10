@@ -31,7 +31,7 @@ public partial class AIGatherNodeBase : BmSDK.Engine.K2NodeBase, BmSDK.IGameObje
     /// <summary>
     /// Constructs a new AIGatherNodeBase
     /// </summary>
-    public AIGatherNodeBase(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, AIGatherNodeBase Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public AIGatherNodeBase(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, AIGatherNodeBase Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

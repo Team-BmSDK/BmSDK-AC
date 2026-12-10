@@ -31,7 +31,7 @@ public partial class RSeqAct_SecretsLeft : BmSDK.Engine.SequenceAction, BmSDK.IG
     /// <summary>
     /// Constructs a new RSeqAct_SecretsLeft
     /// </summary>
-    public RSeqAct_SecretsLeft(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RSeqAct_SecretsLeft Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RSeqAct_SecretsLeft(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RSeqAct_SecretsLeft Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

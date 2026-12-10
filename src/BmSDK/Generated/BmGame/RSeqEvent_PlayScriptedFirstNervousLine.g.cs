@@ -31,7 +31,7 @@ public partial class RSeqEvent_PlayScriptedFirstNervousLine : BmSDK.Engine.Seque
     /// <summary>
     /// Constructs a new RSeqEvent_PlayScriptedFirstNervousLine
     /// </summary>
-    public RSeqEvent_PlayScriptedFirstNervousLine(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RSeqEvent_PlayScriptedFirstNervousLine Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RSeqEvent_PlayScriptedFirstNervousLine(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RSeqEvent_PlayScriptedFirstNervousLine Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

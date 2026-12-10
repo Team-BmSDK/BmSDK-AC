@@ -31,7 +31,7 @@ public partial class RSeqEvent_FreezeBeatdownStarted : BmSDK.Engine.SequenceEven
     /// <summary>
     /// Constructs a new RSeqEvent_FreezeBeatdownStarted
     /// </summary>
-    public RSeqEvent_FreezeBeatdownStarted(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RSeqEvent_FreezeBeatdownStarted Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RSeqEvent_FreezeBeatdownStarted(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RSeqEvent_FreezeBeatdownStarted Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

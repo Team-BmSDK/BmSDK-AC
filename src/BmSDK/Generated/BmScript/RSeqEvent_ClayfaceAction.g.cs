@@ -31,7 +31,7 @@ public partial class RSeqEvent_ClayfaceAction : BmSDK.Engine.SequenceEvent, BmSD
     /// <summary>
     /// Constructs a new RSeqEvent_ClayfaceAction
     /// </summary>
-    public RSeqEvent_ClayfaceAction(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RSeqEvent_ClayfaceAction Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RSeqEvent_ClayfaceAction(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RSeqEvent_ClayfaceAction Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

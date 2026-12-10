@@ -31,7 +31,7 @@ public partial class RBMIncapacitatedPawnCounter : BmSDK.Engine.SeqAct_Latent, B
     /// <summary>
     /// Constructs a new RBMIncapacitatedPawnCounter
     /// </summary>
-    public RBMIncapacitatedPawnCounter(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RBMIncapacitatedPawnCounter Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RBMIncapacitatedPawnCounter(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RBMIncapacitatedPawnCounter Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

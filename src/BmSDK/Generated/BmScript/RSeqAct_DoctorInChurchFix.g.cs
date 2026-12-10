@@ -31,7 +31,7 @@ public partial class RSeqAct_DoctorInChurchFix : BmSDK.Engine.SeqAct_Latent, BmS
     /// <summary>
     /// Constructs a new RSeqAct_DoctorInChurchFix
     /// </summary>
-    public RSeqAct_DoctorInChurchFix(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RSeqAct_DoctorInChurchFix Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RSeqAct_DoctorInChurchFix(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RSeqAct_DoctorInChurchFix Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

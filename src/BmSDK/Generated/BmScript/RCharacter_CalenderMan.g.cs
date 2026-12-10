@@ -31,7 +31,7 @@ public partial class RCharacter_CalenderMan : BmSDK.BmGame.RCharacter, BmSDK.IGa
     /// <summary>
     /// Constructs a new RCharacter_CalenderMan
     /// </summary>
-    public RCharacter_CalenderMan(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RCharacter_CalenderMan Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RCharacter_CalenderMan(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RCharacter_CalenderMan Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

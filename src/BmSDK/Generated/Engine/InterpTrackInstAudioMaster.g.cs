@@ -31,7 +31,7 @@ public partial class InterpTrackInstAudioMaster : BmSDK.Engine.InterpTrackInst, 
     /// <summary>
     /// Constructs a new InterpTrackInstAudioMaster
     /// </summary>
-    public InterpTrackInstAudioMaster(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, InterpTrackInstAudioMaster Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public InterpTrackInstAudioMaster(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, InterpTrackInstAudioMaster Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

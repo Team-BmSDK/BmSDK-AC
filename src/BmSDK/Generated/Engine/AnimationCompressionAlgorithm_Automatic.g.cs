@@ -31,7 +31,7 @@ public partial class AnimationCompressionAlgorithm_Automatic : BmSDK.Engine.Anim
     /// <summary>
     /// Constructs a new AnimationCompressionAlgorithm_Automatic
     /// </summary>
-    public AnimationCompressionAlgorithm_Automatic(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, AnimationCompressionAlgorithm_Automatic Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public AnimationCompressionAlgorithm_Automatic(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, AnimationCompressionAlgorithm_Automatic Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

@@ -31,7 +31,7 @@ public partial class RSeqEvent_MasterHelicopterBoarded : BmSDK.Engine.SequenceEv
     /// <summary>
     /// Constructs a new RSeqEvent_MasterHelicopterBoarded
     /// </summary>
-    public RSeqEvent_MasterHelicopterBoarded(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RSeqEvent_MasterHelicopterBoarded Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RSeqEvent_MasterHelicopterBoarded(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RSeqEvent_MasterHelicopterBoarded Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

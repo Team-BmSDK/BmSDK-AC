@@ -31,7 +31,7 @@ public partial class RDmgType_HeavySwordStrike : BmSDK.BmGame.RDmgType_HeavyStri
     /// <summary>
     /// Constructs a new RDmgType_HeavySwordStrike
     /// </summary>
-    public RDmgType_HeavySwordStrike(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RDmgType_HeavySwordStrike Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RDmgType_HeavySwordStrike(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RDmgType_HeavySwordStrike Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

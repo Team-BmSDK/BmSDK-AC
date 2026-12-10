@@ -31,7 +31,7 @@ public partial class RDmgType_SuperStun : BmSDK.BmGame.RDmgType_BlockBreaker, Bm
     /// <summary>
     /// Constructs a new RDmgType_SuperStun
     /// </summary>
-    public RDmgType_SuperStun(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RDmgType_SuperStun Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RDmgType_SuperStun(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RDmgType_SuperStun Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

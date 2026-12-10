@@ -31,7 +31,7 @@ public partial class RGFxMovieUI_CatwomanEPs : BmSDK.BmGame.RGFxMovieUI, BmSDK.I
     /// <summary>
     /// Constructs a new RGFxMovieUI_CatwomanEPs
     /// </summary>
-    public RGFxMovieUI_CatwomanEPs(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RGFxMovieUI_CatwomanEPs Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RGFxMovieUI_CatwomanEPs(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RGFxMovieUI_CatwomanEPs Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

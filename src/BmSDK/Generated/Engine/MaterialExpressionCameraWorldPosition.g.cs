@@ -31,7 +31,7 @@ public partial class MaterialExpressionCameraWorldPosition : BmSDK.Engine.Materi
     /// <summary>
     /// Constructs a new MaterialExpressionCameraWorldPosition
     /// </summary>
-    public MaterialExpressionCameraWorldPosition(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, MaterialExpressionCameraWorldPosition Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public MaterialExpressionCameraWorldPosition(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, MaterialExpressionCameraWorldPosition Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

@@ -31,7 +31,7 @@ public partial class RCharacter_RobotThug : BmSDK.BmGame.RCharacter, BmSDK.IGame
     /// <summary>
     /// Constructs a new RCharacter_RobotThug
     /// </summary>
-    public RCharacter_RobotThug(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RCharacter_RobotThug Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RCharacter_RobotThug(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RCharacter_RobotThug Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

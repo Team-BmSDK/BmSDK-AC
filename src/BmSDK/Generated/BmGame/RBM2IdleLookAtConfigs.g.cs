@@ -31,7 +31,7 @@ public partial class RBM2IdleLookAtConfigs : BmSDK.GameObject, BmSDK.IGameObject
     /// <summary>
     /// Constructs a new RBM2IdleLookAtConfigs
     /// </summary>
-    public RBM2IdleLookAtConfigs(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RBM2IdleLookAtConfigs Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RBM2IdleLookAtConfigs(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RBM2IdleLookAtConfigs Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

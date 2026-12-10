@@ -31,7 +31,7 @@ public partial class CodecMovieFallback : BmSDK.Engine.CodecMovie, BmSDK.IGameOb
     /// <summary>
     /// Constructs a new CodecMovieFallback
     /// </summary>
-    public CodecMovieFallback(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, CodecMovieFallback Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public CodecMovieFallback(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, CodecMovieFallback Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

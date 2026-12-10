@@ -31,7 +31,7 @@ public partial class RAnimNotify_CapeOpen : BmSDK.Engine.AnimNotify, BmSDK.IGame
     /// <summary>
     /// Constructs a new RAnimNotify_CapeOpen
     /// </summary>
-    public RAnimNotify_CapeOpen(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RAnimNotify_CapeOpen Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RAnimNotify_CapeOpen(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RAnimNotify_CapeOpen Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

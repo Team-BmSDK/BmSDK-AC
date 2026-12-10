@@ -31,7 +31,7 @@ public partial class RB_ActualDistanceConstraintSetup : BmSDK.Engine.RB_Constrai
     /// <summary>
     /// Constructs a new RB_ActualDistanceConstraintSetup
     /// </summary>
-    public RB_ActualDistanceConstraintSetup(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RB_ActualDistanceConstraintSetup Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RB_ActualDistanceConstraintSetup(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RB_ActualDistanceConstraintSetup Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

@@ -31,7 +31,7 @@ public partial class SeqAct_SetBlockRigidBody : BmSDK.Engine.SequenceAction, BmS
     /// <summary>
     /// Constructs a new SeqAct_SetBlockRigidBody
     /// </summary>
-    public SeqAct_SetBlockRigidBody(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, SeqAct_SetBlockRigidBody Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public SeqAct_SetBlockRigidBody(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, SeqAct_SetBlockRigidBody Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

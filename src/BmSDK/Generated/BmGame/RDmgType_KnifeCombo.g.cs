@@ -31,7 +31,7 @@ public partial class RDmgType_KnifeCombo : BmSDK.BmGame.RDamageType, BmSDK.IGame
     /// <summary>
     /// Constructs a new RDmgType_KnifeCombo
     /// </summary>
-    public RDmgType_KnifeCombo(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RDmgType_KnifeCombo Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RDmgType_KnifeCombo(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RDmgType_KnifeCombo Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

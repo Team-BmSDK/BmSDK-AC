@@ -31,7 +31,7 @@ public partial class MaterialExpressionOcclusionPercentage : BmSDK.Engine.Materi
     /// <summary>
     /// Constructs a new MaterialExpressionOcclusionPercentage
     /// </summary>
-    public MaterialExpressionOcclusionPercentage(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, MaterialExpressionOcclusionPercentage Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public MaterialExpressionOcclusionPercentage(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, MaterialExpressionOcclusionPercentage Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

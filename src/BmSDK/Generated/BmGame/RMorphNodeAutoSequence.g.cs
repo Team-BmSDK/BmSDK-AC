@@ -31,7 +31,7 @@ public partial class RMorphNodeAutoSequence : BmSDK.Engine.MorphNodeBase, BmSDK.
     /// <summary>
     /// Constructs a new RMorphNodeAutoSequence
     /// </summary>
-    public RMorphNodeAutoSequence(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RMorphNodeAutoSequence Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RMorphNodeAutoSequence(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RMorphNodeAutoSequence Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

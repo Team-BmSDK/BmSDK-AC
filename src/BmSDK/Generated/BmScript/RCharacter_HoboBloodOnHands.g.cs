@@ -31,7 +31,7 @@ public partial class RCharacter_HoboBloodOnHands : BmSDK.BmGame.RCharacter_Joker
     /// <summary>
     /// Constructs a new RCharacter_HoboBloodOnHands
     /// </summary>
-    public RCharacter_HoboBloodOnHands(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RCharacter_HoboBloodOnHands Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RCharacter_HoboBloodOnHands(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RCharacter_HoboBloodOnHands Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

@@ -31,7 +31,7 @@ public partial class RSpecialMoveConfig_CwCeilingToCatwalk : BmSDK.BmGame.RSpeci
     /// <summary>
     /// Constructs a new RSpecialMoveConfig_CwCeilingToCatwalk
     /// </summary>
-    public RSpecialMoveConfig_CwCeilingToCatwalk(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RSpecialMoveConfig_CwCeilingToCatwalk Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RSpecialMoveConfig_CwCeilingToCatwalk(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RSpecialMoveConfig_CwCeilingToCatwalk Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

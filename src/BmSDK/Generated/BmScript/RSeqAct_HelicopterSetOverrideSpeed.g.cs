@@ -31,7 +31,7 @@ public partial class RSeqAct_HelicopterSetOverrideSpeed : BmSDK.Engine.SequenceA
     /// <summary>
     /// Constructs a new RSeqAct_HelicopterSetOverrideSpeed
     /// </summary>
-    public RSeqAct_HelicopterSetOverrideSpeed(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RSeqAct_HelicopterSetOverrideSpeed Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RSeqAct_HelicopterSetOverrideSpeed(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RSeqAct_HelicopterSetOverrideSpeed Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

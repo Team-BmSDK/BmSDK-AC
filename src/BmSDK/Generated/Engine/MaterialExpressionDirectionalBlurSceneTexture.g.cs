@@ -31,7 +31,7 @@ public partial class MaterialExpressionDirectionalBlurSceneTexture : BmSDK.Engin
     /// <summary>
     /// Constructs a new MaterialExpressionDirectionalBlurSceneTexture
     /// </summary>
-    public MaterialExpressionDirectionalBlurSceneTexture(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, MaterialExpressionDirectionalBlurSceneTexture Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public MaterialExpressionDirectionalBlurSceneTexture(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, MaterialExpressionDirectionalBlurSceneTexture Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

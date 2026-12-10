@@ -31,7 +31,7 @@ public partial class LevelGridVolumeRenderingComponent : BmSDK.Engine.PrimitiveC
     /// <summary>
     /// Constructs a new LevelGridVolumeRenderingComponent
     /// </summary>
-    public LevelGridVolumeRenderingComponent(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, LevelGridVolumeRenderingComponent Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public LevelGridVolumeRenderingComponent(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, LevelGridVolumeRenderingComponent Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

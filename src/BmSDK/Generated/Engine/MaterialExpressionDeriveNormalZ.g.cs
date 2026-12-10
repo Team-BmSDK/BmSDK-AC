@@ -31,7 +31,7 @@ public partial class MaterialExpressionDeriveNormalZ : BmSDK.Engine.MaterialExpr
     /// <summary>
     /// Constructs a new MaterialExpressionDeriveNormalZ
     /// </summary>
-    public MaterialExpressionDeriveNormalZ(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, MaterialExpressionDeriveNormalZ Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public MaterialExpressionDeriveNormalZ(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, MaterialExpressionDeriveNormalZ Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

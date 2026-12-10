@@ -31,7 +31,7 @@ public partial class SeqAct_ModifyObjectList : BmSDK.Engine.SeqAct_SetSequenceVa
     /// <summary>
     /// Constructs a new SeqAct_ModifyObjectList
     /// </summary>
-    public SeqAct_ModifyObjectList(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, SeqAct_ModifyObjectList Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public SeqAct_ModifyObjectList(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, SeqAct_ModifyObjectList Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

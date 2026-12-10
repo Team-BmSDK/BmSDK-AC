@@ -31,7 +31,7 @@ public partial class SeqEvent_PickupStatusChange : BmSDK.Engine.SequenceEvent, B
     /// <summary>
     /// Constructs a new SeqEvent_PickupStatusChange
     /// </summary>
-    public SeqEvent_PickupStatusChange(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, SeqEvent_PickupStatusChange Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public SeqEvent_PickupStatusChange(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, SeqEvent_PickupStatusChange Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

@@ -31,7 +31,7 @@ public partial class LightMapTexture2D : BmSDK.Engine.Texture2D, BmSDK.IGameObje
     /// <summary>
     /// Constructs a new LightMapTexture2D
     /// </summary>
-    public LightMapTexture2D(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, LightMapTexture2D Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public LightMapTexture2D(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, LightMapTexture2D Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

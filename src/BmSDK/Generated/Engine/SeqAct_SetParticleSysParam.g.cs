@@ -31,7 +31,7 @@ public partial class SeqAct_SetParticleSysParam : BmSDK.Engine.SequenceAction, B
     /// <summary>
     /// Constructs a new SeqAct_SetParticleSysParam
     /// </summary>
-    public SeqAct_SetParticleSysParam(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, SeqAct_SetParticleSysParam Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public SeqAct_SetParticleSysParam(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, SeqAct_SetParticleSysParam Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

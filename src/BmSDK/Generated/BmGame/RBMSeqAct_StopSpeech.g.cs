@@ -31,7 +31,7 @@ public partial class RBMSeqAct_StopSpeech : BmSDK.Engine.SequenceAction, BmSDK.I
     /// <summary>
     /// Constructs a new RBMSeqAct_StopSpeech
     /// </summary>
-    public RBMSeqAct_StopSpeech(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RBMSeqAct_StopSpeech Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RBMSeqAct_StopSpeech(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RBMSeqAct_StopSpeech Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

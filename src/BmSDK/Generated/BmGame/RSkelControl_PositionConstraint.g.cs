@@ -31,7 +31,7 @@ public partial class RSkelControl_PositionConstraint : BmSDK.Engine.SkelControlB
     /// <summary>
     /// Constructs a new RSkelControl_PositionConstraint
     /// </summary>
-    public RSkelControl_PositionConstraint(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RSkelControl_PositionConstraint Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RSkelControl_PositionConstraint(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RSkelControl_PositionConstraint Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

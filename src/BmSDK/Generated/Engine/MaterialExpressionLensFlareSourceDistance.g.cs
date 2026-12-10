@@ -31,7 +31,7 @@ public partial class MaterialExpressionLensFlareSourceDistance : BmSDK.Engine.Ma
     /// <summary>
     /// Constructs a new MaterialExpressionLensFlareSourceDistance
     /// </summary>
-    public MaterialExpressionLensFlareSourceDistance(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, MaterialExpressionLensFlareSourceDistance Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public MaterialExpressionLensFlareSourceDistance(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, MaterialExpressionLensFlareSourceDistance Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

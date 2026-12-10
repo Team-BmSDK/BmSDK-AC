@@ -31,7 +31,7 @@ public partial class RBMSeqEvent_ControllerActivated : BmSDK.BmGame.RBMSeqEvent_
     /// <summary>
     /// Constructs a new RBMSeqEvent_ControllerActivated
     /// </summary>
-    public RBMSeqEvent_ControllerActivated(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RBMSeqEvent_ControllerActivated Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RBMSeqEvent_ControllerActivated(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RBMSeqEvent_ControllerActivated Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

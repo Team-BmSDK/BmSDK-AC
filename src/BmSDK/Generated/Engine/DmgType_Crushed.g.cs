@@ -31,7 +31,7 @@ public partial class DmgType_Crushed : BmSDK.Engine.DamageType, BmSDK.IGameObjec
     /// <summary>
     /// Constructs a new DmgType_Crushed
     /// </summary>
-    public DmgType_Crushed(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, DmgType_Crushed Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public DmgType_Crushed(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, DmgType_Crushed Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

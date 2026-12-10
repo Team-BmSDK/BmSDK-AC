@@ -31,7 +31,7 @@ public partial class RDmgType_ComboBatarang : BmSDK.BmGame.RDmgType_Batarang, Bm
     /// <summary>
     /// Constructs a new RDmgType_ComboBatarang
     /// </summary>
-    public RDmgType_ComboBatarang(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RDmgType_ComboBatarang Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RDmgType_ComboBatarang(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RDmgType_ComboBatarang Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

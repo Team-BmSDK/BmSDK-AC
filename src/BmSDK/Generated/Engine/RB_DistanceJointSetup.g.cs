@@ -31,7 +31,7 @@ public partial class RB_DistanceJointSetup : BmSDK.Engine.RB_ConstraintSetup, Bm
     /// <summary>
     /// Constructs a new RB_DistanceJointSetup
     /// </summary>
-    public RB_DistanceJointSetup(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RB_DistanceJointSetup Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RB_DistanceJointSetup(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RB_DistanceJointSetup Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

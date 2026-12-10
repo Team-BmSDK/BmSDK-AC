@@ -31,7 +31,7 @@ public partial class RDmgType_SonicBatarangShock : BmSDK.BmGame.RDamageType, BmS
     /// <summary>
     /// Constructs a new RDmgType_SonicBatarangShock
     /// </summary>
-    public RDmgType_SonicBatarangShock(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RDmgType_SonicBatarangShock Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RDmgType_SonicBatarangShock(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RDmgType_SonicBatarangShock Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

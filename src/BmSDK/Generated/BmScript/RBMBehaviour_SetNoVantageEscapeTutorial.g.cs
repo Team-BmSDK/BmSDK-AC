@@ -31,7 +31,7 @@ public partial class RBMBehaviour_SetNoVantageEscapeTutorial : BmSDK.BmGame.RBMB
     /// <summary>
     /// Constructs a new RBMBehaviour_SetNoVantageEscapeTutorial
     /// </summary>
-    public RBMBehaviour_SetNoVantageEscapeTutorial(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RBMBehaviour_SetNoVantageEscapeTutorial Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RBMBehaviour_SetNoVantageEscapeTutorial(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RBMBehaviour_SetNoVantageEscapeTutorial Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

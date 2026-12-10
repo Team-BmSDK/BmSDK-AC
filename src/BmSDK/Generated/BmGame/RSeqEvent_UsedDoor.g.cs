@@ -31,7 +31,7 @@ public partial class RSeqEvent_UsedDoor : BmSDK.Engine.SequenceEvent, BmSDK.IGam
     /// <summary>
     /// Constructs a new RSeqEvent_UsedDoor
     /// </summary>
-    public RSeqEvent_UsedDoor(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RSeqEvent_UsedDoor Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RSeqEvent_UsedDoor(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RSeqEvent_UsedDoor Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

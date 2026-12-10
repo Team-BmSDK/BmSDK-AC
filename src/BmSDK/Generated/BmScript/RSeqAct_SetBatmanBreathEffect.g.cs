@@ -31,7 +31,7 @@ public partial class RSeqAct_SetBatmanBreathEffect : BmSDK.Engine.SeqAct_Latent,
     /// <summary>
     /// Constructs a new RSeqAct_SetBatmanBreathEffect
     /// </summary>
-    public RSeqAct_SetBatmanBreathEffect(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RSeqAct_SetBatmanBreathEffect Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RSeqAct_SetBatmanBreathEffect(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RSeqAct_SetBatmanBreathEffect Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

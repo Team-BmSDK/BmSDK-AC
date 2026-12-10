@@ -31,7 +31,7 @@ public partial class RCharacter_TwoFaceScarred : BmSDK.BmGame.RCharacter, BmSDK.
     /// <summary>
     /// Constructs a new RCharacter_TwoFaceScarred
     /// </summary>
-    public RCharacter_TwoFaceScarred(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RCharacter_TwoFaceScarred Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RCharacter_TwoFaceScarred(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RCharacter_TwoFaceScarred Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

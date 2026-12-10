@@ -31,7 +31,7 @@ public partial class RSpecialMoveConfig_HarpoonDragBoat : BmSDK.BmGame.RSpecialM
     /// <summary>
     /// Constructs a new RSpecialMoveConfig_HarpoonDragBoat
     /// </summary>
-    public RSpecialMoveConfig_HarpoonDragBoat(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RSpecialMoveConfig_HarpoonDragBoat Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RSpecialMoveConfig_HarpoonDragBoat(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RSpecialMoveConfig_HarpoonDragBoat Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

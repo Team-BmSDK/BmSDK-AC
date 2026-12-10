@@ -31,7 +31,7 @@ public partial class FogVolumeSphericalDensityComponent : BmSDK.Engine.FogVolume
     /// <summary>
     /// Constructs a new FogVolumeSphericalDensityComponent
     /// </summary>
-    public FogVolumeSphericalDensityComponent(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, FogVolumeSphericalDensityComponent Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public FogVolumeSphericalDensityComponent(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, FogVolumeSphericalDensityComponent Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

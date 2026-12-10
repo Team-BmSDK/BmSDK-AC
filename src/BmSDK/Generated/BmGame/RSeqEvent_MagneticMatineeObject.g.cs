@@ -31,7 +31,7 @@ public partial class RSeqEvent_MagneticMatineeObject : BmSDK.Engine.SequenceEven
     /// <summary>
     /// Constructs a new RSeqEvent_MagneticMatineeObject
     /// </summary>
-    public RSeqEvent_MagneticMatineeObject(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RSeqEvent_MagneticMatineeObject Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RSeqEvent_MagneticMatineeObject(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RSeqEvent_MagneticMatineeObject Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

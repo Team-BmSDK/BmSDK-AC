@@ -31,7 +31,7 @@ public partial class RSeqAct_SetControlChopper : BmSDK.Engine.SequenceAction, Bm
     /// <summary>
     /// Constructs a new RSeqAct_SetControlChopper
     /// </summary>
-    public RSeqAct_SetControlChopper(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RSeqAct_SetControlChopper Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RSeqAct_SetControlChopper(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RSeqAct_SetControlChopper Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

@@ -31,7 +31,7 @@ public partial class RSeqAct_GiveTopHealthForDemo : BmSDK.Engine.SequenceAction,
     /// <summary>
     /// Constructs a new RSeqAct_GiveTopHealthForDemo
     /// </summary>
-    public RSeqAct_GiveTopHealthForDemo(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RSeqAct_GiveTopHealthForDemo Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RSeqAct_GiveTopHealthForDemo(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RSeqAct_GiveTopHealthForDemo Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

@@ -31,7 +31,7 @@ public partial class RSkeletalMeshDrivenMaterialParameterConfig : BmSDK.GameObje
     /// <summary>
     /// Constructs a new RSkeletalMeshDrivenMaterialParameterConfig
     /// </summary>
-    public RSkeletalMeshDrivenMaterialParameterConfig(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RSkeletalMeshDrivenMaterialParameterConfig Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RSkeletalMeshDrivenMaterialParameterConfig(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RSkeletalMeshDrivenMaterialParameterConfig Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

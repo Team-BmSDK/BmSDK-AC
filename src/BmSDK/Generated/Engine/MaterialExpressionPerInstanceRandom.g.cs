@@ -31,7 +31,7 @@ public partial class MaterialExpressionPerInstanceRandom : BmSDK.Engine.Material
     /// <summary>
     /// Constructs a new MaterialExpressionPerInstanceRandom
     /// </summary>
-    public MaterialExpressionPerInstanceRandom(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, MaterialExpressionPerInstanceRandom Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public MaterialExpressionPerInstanceRandom(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, MaterialExpressionPerInstanceRandom Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

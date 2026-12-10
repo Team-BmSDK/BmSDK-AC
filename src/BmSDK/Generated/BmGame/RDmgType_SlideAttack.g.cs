@@ -31,7 +31,7 @@ public partial class RDmgType_SlideAttack : BmSDK.BmGame.RDmgType_HeavyStrike, B
     /// <summary>
     /// Constructs a new RDmgType_SlideAttack
     /// </summary>
-    public RDmgType_SlideAttack(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RDmgType_SlideAttack Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RDmgType_SlideAttack(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RDmgType_SlideAttack Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

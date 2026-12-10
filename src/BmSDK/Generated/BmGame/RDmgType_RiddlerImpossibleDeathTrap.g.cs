@@ -31,7 +31,7 @@ public partial class RDmgType_RiddlerImpossibleDeathTrap : BmSDK.BmGame.RDmgType
     /// <summary>
     /// Constructs a new RDmgType_RiddlerImpossibleDeathTrap
     /// </summary>
-    public RDmgType_RiddlerImpossibleDeathTrap(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RDmgType_RiddlerImpossibleDeathTrap Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RDmgType_RiddlerImpossibleDeathTrap(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RDmgType_RiddlerImpossibleDeathTrap Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

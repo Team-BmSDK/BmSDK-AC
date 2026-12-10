@@ -31,7 +31,7 @@ public partial class RB_FixedJointSetup : BmSDK.Engine.RB_BSJointSetup, BmSDK.IG
     /// <summary>
     /// Constructs a new RB_FixedJointSetup
     /// </summary>
-    public RB_FixedJointSetup(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RB_FixedJointSetup Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RB_FixedJointSetup(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RB_FixedJointSetup Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

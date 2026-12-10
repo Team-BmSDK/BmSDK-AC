@@ -31,7 +31,7 @@ public partial class RSeqAct_CanBatmanSeeNPC : BmSDK.Engine.SeqAct_Latent, BmSDK
     /// <summary>
     /// Constructs a new RSeqAct_CanBatmanSeeNPC
     /// </summary>
-    public RSeqAct_CanBatmanSeeNPC(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RSeqAct_CanBatmanSeeNPC Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RSeqAct_CanBatmanSeeNPC(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RSeqAct_CanBatmanSeeNPC Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

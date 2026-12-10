@@ -31,7 +31,7 @@ public partial class RSeqEvent_SuccessfullyInteracted : BmSDK.Engine.SequenceEve
     /// <summary>
     /// Constructs a new RSeqEvent_SuccessfullyInteracted
     /// </summary>
-    public RSeqEvent_SuccessfullyInteracted(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RSeqEvent_SuccessfullyInteracted Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RSeqEvent_SuccessfullyInteracted(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RSeqEvent_SuccessfullyInteracted Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

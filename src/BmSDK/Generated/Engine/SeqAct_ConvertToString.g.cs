@@ -31,7 +31,7 @@ public partial class SeqAct_ConvertToString : BmSDK.Engine.SequenceAction, BmSDK
     /// <summary>
     /// Constructs a new SeqAct_ConvertToString
     /// </summary>
-    public SeqAct_ConvertToString(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, SeqAct_ConvertToString Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public SeqAct_ConvertToString(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, SeqAct_ConvertToString Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

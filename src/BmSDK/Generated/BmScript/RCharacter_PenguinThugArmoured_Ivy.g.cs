@@ -31,7 +31,7 @@ public partial class RCharacter_PenguinThugArmoured_Ivy : BmSDK.BmScript.RCharac
     /// <summary>
     /// Constructs a new RCharacter_PenguinThugArmoured_Ivy
     /// </summary>
-    public RCharacter_PenguinThugArmoured_Ivy(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RCharacter_PenguinThugArmoured_Ivy Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RCharacter_PenguinThugArmoured_Ivy(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RCharacter_PenguinThugArmoured_Ivy Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

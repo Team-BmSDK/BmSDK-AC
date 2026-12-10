@@ -31,7 +31,7 @@ public partial class RSeqEvent_CustomBackscreenRequested_NoCinematicMode : BmSDK
     /// <summary>
     /// Constructs a new RSeqEvent_CustomBackscreenRequested_NoCinematicMode
     /// </summary>
-    public RSeqEvent_CustomBackscreenRequested_NoCinematicMode(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RSeqEvent_CustomBackscreenRequested_NoCinematicMode Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RSeqEvent_CustomBackscreenRequested_NoCinematicMode(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RSeqEvent_CustomBackscreenRequested_NoCinematicMode Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

@@ -31,7 +31,7 @@ public partial class InterpTrackInstAkRTPC : BmSDK.Engine.InterpTrackInst, BmSDK
     /// <summary>
     /// Constructs a new InterpTrackInstAkRTPC
     /// </summary>
-    public InterpTrackInstAkRTPC(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, InterpTrackInstAkRTPC Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public InterpTrackInstAkRTPC(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, InterpTrackInstAkRTPC Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

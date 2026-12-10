@@ -31,7 +31,7 @@ public partial class SeqAct_SetSkelControlTarget : BmSDK.Engine.SequenceAction, 
     /// <summary>
     /// Constructs a new SeqAct_SetSkelControlTarget
     /// </summary>
-    public SeqAct_SetSkelControlTarget(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, SeqAct_SetSkelControlTarget Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public SeqAct_SetSkelControlTarget(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, SeqAct_SetSkelControlTarget Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

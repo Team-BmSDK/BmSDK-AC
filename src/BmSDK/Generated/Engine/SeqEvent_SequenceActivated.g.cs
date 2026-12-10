@@ -31,7 +31,7 @@ public partial class SeqEvent_SequenceActivated : BmSDK.Engine.SequenceEvent, Bm
     /// <summary>
     /// Constructs a new SeqEvent_SequenceActivated
     /// </summary>
-    public SeqEvent_SequenceActivated(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, SeqEvent_SequenceActivated Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public SeqEvent_SequenceActivated(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, SeqEvent_SequenceActivated Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

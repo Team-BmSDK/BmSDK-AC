@@ -31,7 +31,7 @@ public partial class RSeqEvent_HarleyPDLC : BmSDK.Engine.SequenceEvent, BmSDK.IG
     /// <summary>
     /// Constructs a new RSeqEvent_HarleyPDLC
     /// </summary>
-    public RSeqEvent_HarleyPDLC(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RSeqEvent_HarleyPDLC Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RSeqEvent_HarleyPDLC(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RSeqEvent_HarleyPDLC Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

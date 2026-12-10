@@ -31,7 +31,7 @@ public partial class RSeqEvent_PenguinAction : BmSDK.Engine.SequenceEvent, BmSDK
     /// <summary>
     /// Constructs a new RSeqEvent_PenguinAction
     /// </summary>
-    public RSeqEvent_PenguinAction(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RSeqEvent_PenguinAction Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RSeqEvent_PenguinAction(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RSeqEvent_PenguinAction Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

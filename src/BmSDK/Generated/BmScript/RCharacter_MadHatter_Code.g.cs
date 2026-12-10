@@ -31,7 +31,7 @@ public partial class RCharacter_MadHatter_Code : BmSDK.BmScript.RCharacter_MadHa
     /// <summary>
     /// Constructs a new RCharacter_MadHatter_Code
     /// </summary>
-    public RCharacter_MadHatter_Code(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RCharacter_MadHatter_Code Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RCharacter_MadHatter_Code(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RCharacter_MadHatter_Code Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

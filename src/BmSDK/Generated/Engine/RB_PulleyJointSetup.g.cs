@@ -31,7 +31,7 @@ public partial class RB_PulleyJointSetup : BmSDK.Engine.RB_ConstraintSetup, BmSD
     /// <summary>
     /// Constructs a new RB_PulleyJointSetup
     /// </summary>
-    public RB_PulleyJointSetup(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RB_PulleyJointSetup Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RB_PulleyJointSetup(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RB_PulleyJointSetup Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

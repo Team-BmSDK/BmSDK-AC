@@ -31,7 +31,7 @@ public partial class RSeqAct_MuseumBoothActivated : BmSDK.Engine.SequenceAction,
     /// <summary>
     /// Constructs a new RSeqAct_MuseumBoothActivated
     /// </summary>
-    public RSeqAct_MuseumBoothActivated(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RSeqAct_MuseumBoothActivated Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RSeqAct_MuseumBoothActivated(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RSeqAct_MuseumBoothActivated Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

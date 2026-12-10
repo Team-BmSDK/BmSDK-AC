@@ -31,7 +31,7 @@ public partial class RBMBehaviour_HarleyDodgeProjectile : BmSDK.BmGame.RBMBehavi
     /// <summary>
     /// Constructs a new RBMBehaviour_HarleyDodgeProjectile
     /// </summary>
-    public RBMBehaviour_HarleyDodgeProjectile(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RBMBehaviour_HarleyDodgeProjectile Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RBMBehaviour_HarleyDodgeProjectile(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RBMBehaviour_HarleyDodgeProjectile Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

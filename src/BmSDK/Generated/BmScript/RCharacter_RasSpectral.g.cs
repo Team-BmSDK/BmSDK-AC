@@ -31,7 +31,7 @@ public partial class RCharacter_RasSpectral : BmSDK.BmScript.RCharacter_Ras, BmS
     /// <summary>
     /// Constructs a new RCharacter_RasSpectral
     /// </summary>
-    public RCharacter_RasSpectral(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RCharacter_RasSpectral Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RCharacter_RasSpectral(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RCharacter_RasSpectral Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

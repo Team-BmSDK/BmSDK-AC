@@ -31,7 +31,7 @@ public partial class RDmgType_QuickSwordStrike : BmSDK.BmGame.RDmgType_QuickStri
     /// <summary>
     /// Constructs a new RDmgType_QuickSwordStrike
     /// </summary>
-    public RDmgType_QuickSwordStrike(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RDmgType_QuickSwordStrike Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RDmgType_QuickSwordStrike(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RDmgType_QuickSwordStrike Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

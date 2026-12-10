@@ -31,7 +31,7 @@ public partial class RBMBehaviour_CombatMiniSledgehammer : BmSDK.BmGame.RBMBehav
     /// <summary>
     /// Constructs a new RBMBehaviour_CombatMiniSledgehammer
     /// </summary>
-    public RBMBehaviour_CombatMiniSledgehammer(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RBMBehaviour_CombatMiniSledgehammer Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RBMBehaviour_CombatMiniSledgehammer(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RBMBehaviour_CombatMiniSledgehammer Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

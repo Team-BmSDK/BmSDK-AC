@@ -31,7 +31,7 @@ public partial class RSeqEvent_CatwomanJewelleryFound : BmSDK.Engine.SequenceEve
     /// <summary>
     /// Constructs a new RSeqEvent_CatwomanJewelleryFound
     /// </summary>
-    public RSeqEvent_CatwomanJewelleryFound(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RSeqEvent_CatwomanJewelleryFound Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RSeqEvent_CatwomanJewelleryFound(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RSeqEvent_CatwomanJewelleryFound Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

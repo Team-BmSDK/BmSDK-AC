@@ -31,7 +31,7 @@ public partial class SkelControlFootPlacement : BmSDK.Engine.SkelControlLimb, Bm
     /// <summary>
     /// Constructs a new SkelControlFootPlacement
     /// </summary>
-    public SkelControlFootPlacement(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, SkelControlFootPlacement Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public SkelControlFootPlacement(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, SkelControlFootPlacement Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

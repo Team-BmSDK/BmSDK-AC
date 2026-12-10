@@ -31,7 +31,7 @@ public partial class RSpecialMoveConfig_IceEscape : BmSDK.BmGame.RSpecialMoveCon
     /// <summary>
     /// Constructs a new RSpecialMoveConfig_IceEscape
     /// </summary>
-    public RSpecialMoveConfig_IceEscape(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RSpecialMoveConfig_IceEscape Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RSpecialMoveConfig_IceEscape(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RSpecialMoveConfig_IceEscape Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

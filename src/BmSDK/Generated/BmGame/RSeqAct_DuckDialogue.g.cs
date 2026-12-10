@@ -31,7 +31,7 @@ public partial class RSeqAct_DuckDialogue : BmSDK.Engine.SeqAct_Latent, BmSDK.IG
     /// <summary>
     /// Constructs a new RSeqAct_DuckDialogue
     /// </summary>
-    public RSeqAct_DuckDialogue(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RSeqAct_DuckDialogue Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RSeqAct_DuckDialogue(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RSeqAct_DuckDialogue Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

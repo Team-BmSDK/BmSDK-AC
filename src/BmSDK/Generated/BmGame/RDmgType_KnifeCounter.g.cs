@@ -31,7 +31,7 @@ public partial class RDmgType_KnifeCounter : BmSDK.BmGame.RDamageType, BmSDK.IGa
     /// <summary>
     /// Constructs a new RDmgType_KnifeCounter
     /// </summary>
-    public RDmgType_KnifeCounter(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RDmgType_KnifeCounter Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RDmgType_KnifeCounter(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RDmgType_KnifeCounter Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

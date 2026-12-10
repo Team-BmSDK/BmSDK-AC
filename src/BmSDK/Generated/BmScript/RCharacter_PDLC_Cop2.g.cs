@@ -31,7 +31,7 @@ public partial class RCharacter_PDLC_Cop2 : BmSDK.BmScript.RCharacter_Cop, BmSDK
     /// <summary>
     /// Constructs a new RCharacter_PDLC_Cop2
     /// </summary>
-    public RCharacter_PDLC_Cop2(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RCharacter_PDLC_Cop2 Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RCharacter_PDLC_Cop2(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RCharacter_PDLC_Cop2 Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.
