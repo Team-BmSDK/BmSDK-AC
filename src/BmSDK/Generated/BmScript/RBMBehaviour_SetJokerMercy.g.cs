@@ -31,7 +31,7 @@ public partial class RBMBehaviour_SetJokerMercy : BmSDK.BmGame.RBMBehaviour, BmS
     /// <summary>
     /// Constructs a new RBMBehaviour_SetJokerMercy
     /// </summary>
-    public RBMBehaviour_SetJokerMercy(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RBMBehaviour_SetJokerMercy Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RBMBehaviour_SetJokerMercy(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RBMBehaviour_SetJokerMercy Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

@@ -31,7 +31,7 @@ public partial class RDmgType_HitByTrain : BmSDK.BmGame.RDmgType_PodExplosion, B
     /// <summary>
     /// Constructs a new RDmgType_HitByTrain
     /// </summary>
-    public RDmgType_HitByTrain(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RDmgType_HitByTrain Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RDmgType_HitByTrain(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RDmgType_HitByTrain Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

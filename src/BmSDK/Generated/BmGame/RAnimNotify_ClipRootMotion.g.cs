@@ -31,7 +31,7 @@ public partial class RAnimNotify_ClipRootMotion : BmSDK.BmGame.RAnimNotify_Begin
     /// <summary>
     /// Constructs a new RAnimNotify_ClipRootMotion
     /// </summary>
-    public RAnimNotify_ClipRootMotion(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RAnimNotify_ClipRootMotion Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RAnimNotify_ClipRootMotion(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RAnimNotify_ClipRootMotion Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

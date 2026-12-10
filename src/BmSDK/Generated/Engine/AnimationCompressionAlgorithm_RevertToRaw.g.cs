@@ -31,7 +31,7 @@ public partial class AnimationCompressionAlgorithm_RevertToRaw : BmSDK.Engine.An
     /// <summary>
     /// Constructs a new AnimationCompressionAlgorithm_RevertToRaw
     /// </summary>
-    public AnimationCompressionAlgorithm_RevertToRaw(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, AnimationCompressionAlgorithm_RevertToRaw Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public AnimationCompressionAlgorithm_RevertToRaw(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, AnimationCompressionAlgorithm_RevertToRaw Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

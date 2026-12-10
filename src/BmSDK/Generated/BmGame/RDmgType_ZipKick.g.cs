@@ -31,7 +31,7 @@ public partial class RDmgType_ZipKick : BmSDK.BmGame.RDamageType, BmSDK.IGameObj
     /// <summary>
     /// Constructs a new RDmgType_ZipKick
     /// </summary>
-    public RDmgType_ZipKick(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RDmgType_ZipKick Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RDmgType_ZipKick(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RDmgType_ZipKick Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

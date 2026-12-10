@@ -31,7 +31,7 @@ public partial class RDmgType_Poison : BmSDK.BmGame.RDamageType, BmSDK.IGameObje
     /// <summary>
     /// Constructs a new RDmgType_Poison
     /// </summary>
-    public RDmgType_Poison(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RDmgType_Poison Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RDmgType_Poison(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RDmgType_Poison Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

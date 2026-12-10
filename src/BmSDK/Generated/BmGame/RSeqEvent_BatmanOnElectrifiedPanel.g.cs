@@ -31,7 +31,7 @@ public partial class RSeqEvent_BatmanOnElectrifiedPanel : BmSDK.Engine.SequenceE
     /// <summary>
     /// Constructs a new RSeqEvent_BatmanOnElectrifiedPanel
     /// </summary>
-    public RSeqEvent_BatmanOnElectrifiedPanel(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RSeqEvent_BatmanOnElectrifiedPanel Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RSeqEvent_BatmanOnElectrifiedPanel(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RSeqEvent_BatmanOnElectrifiedPanel Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

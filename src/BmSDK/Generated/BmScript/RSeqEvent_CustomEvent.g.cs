@@ -31,7 +31,7 @@ public partial class RSeqEvent_CustomEvent : BmSDK.Engine.SequenceEvent, BmSDK.I
     /// <summary>
     /// Constructs a new RSeqEvent_CustomEvent
     /// </summary>
-    public RSeqEvent_CustomEvent(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RSeqEvent_CustomEvent Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RSeqEvent_CustomEvent(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RSeqEvent_CustomEvent Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

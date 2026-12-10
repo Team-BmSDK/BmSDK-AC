@@ -31,7 +31,7 @@ public partial class RBMBehaviour_RunToCombatNoPoseChange : BmSDK.BmGame.RBMBeha
     /// <summary>
     /// Constructs a new RBMBehaviour_RunToCombatNoPoseChange
     /// </summary>
-    public RBMBehaviour_RunToCombatNoPoseChange(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RBMBehaviour_RunToCombatNoPoseChange Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RBMBehaviour_RunToCombatNoPoseChange(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RBMBehaviour_RunToCombatNoPoseChange Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

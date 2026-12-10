@@ -31,7 +31,7 @@ public partial class RCharacter_MadHatterThug_Combat6 : BmSDK.BmScript.RCharacte
     /// <summary>
     /// Constructs a new RCharacter_MadHatterThug_Combat6
     /// </summary>
-    public RCharacter_MadHatterThug_Combat6(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RCharacter_MadHatterThug_Combat6 Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RCharacter_MadHatterThug_Combat6(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RCharacter_MadHatterThug_Combat6 Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

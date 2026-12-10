@@ -31,7 +31,7 @@ public partial class RSpecialMoveConfig_PDLCLedgeCounter : BmSDK.BmGame.RSpecial
     /// <summary>
     /// Constructs a new RSpecialMoveConfig_PDLCLedgeCounter
     /// </summary>
-    public RSpecialMoveConfig_PDLCLedgeCounter(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RSpecialMoveConfig_PDLCLedgeCounter Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RSpecialMoveConfig_PDLCLedgeCounter(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RSpecialMoveConfig_PDLCLedgeCounter Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

@@ -31,7 +31,7 @@ public partial class RBMSeqEvent_GenericBackToBehaviours : BmSDK.BmGame.RBMSeqEv
     /// <summary>
     /// Constructs a new RBMSeqEvent_GenericBackToBehaviours
     /// </summary>
-    public RBMSeqEvent_GenericBackToBehaviours(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RBMSeqEvent_GenericBackToBehaviours Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RBMSeqEvent_GenericBackToBehaviours(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RBMSeqEvent_GenericBackToBehaviours Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

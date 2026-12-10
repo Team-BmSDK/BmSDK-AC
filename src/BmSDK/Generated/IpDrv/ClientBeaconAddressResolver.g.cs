@@ -31,7 +31,7 @@ public partial class ClientBeaconAddressResolver : BmSDK.GameObject, BmSDK.IGame
     /// <summary>
     /// Constructs a new ClientBeaconAddressResolver
     /// </summary>
-    public ClientBeaconAddressResolver(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, ClientBeaconAddressResolver Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public ClientBeaconAddressResolver(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, ClientBeaconAddressResolver Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

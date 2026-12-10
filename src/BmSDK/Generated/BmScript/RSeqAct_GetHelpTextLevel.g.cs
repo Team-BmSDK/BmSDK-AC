@@ -31,7 +31,7 @@ public partial class RSeqAct_GetHelpTextLevel : BmSDK.Engine.SequenceAction, BmS
     /// <summary>
     /// Constructs a new RSeqAct_GetHelpTextLevel
     /// </summary>
-    public RSeqAct_GetHelpTextLevel(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RSeqAct_GetHelpTextLevel Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RSeqAct_GetHelpTextLevel(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RSeqAct_GetHelpTextLevel Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

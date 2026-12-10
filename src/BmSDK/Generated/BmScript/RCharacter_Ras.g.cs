@@ -31,7 +31,7 @@ public partial class RCharacter_Ras : BmSDK.BmScript.RCharacter_Ninja, BmSDK.IGa
     /// <summary>
     /// Constructs a new RCharacter_Ras
     /// </summary>
-    public RCharacter_Ras(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RCharacter_Ras Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RCharacter_Ras(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RCharacter_Ras Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

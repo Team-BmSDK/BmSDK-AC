@@ -31,7 +31,7 @@ public partial class RSeqEvent_TVBroken : BmSDK.Engine.SequenceEvent, BmSDK.IGam
     /// <summary>
     /// Constructs a new RSeqEvent_TVBroken
     /// </summary>
-    public RSeqEvent_TVBroken(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RSeqEvent_TVBroken Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RSeqEvent_TVBroken(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RSeqEvent_TVBroken Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

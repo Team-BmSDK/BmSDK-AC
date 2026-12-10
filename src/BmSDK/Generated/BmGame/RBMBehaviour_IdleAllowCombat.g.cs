@@ -31,7 +31,7 @@ public partial class RBMBehaviour_IdleAllowCombat : BmSDK.BmGame.RBMBehaviour_Id
     /// <summary>
     /// Constructs a new RBMBehaviour_IdleAllowCombat
     /// </summary>
-    public RBMBehaviour_IdleAllowCombat(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RBMBehaviour_IdleAllowCombat Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RBMBehaviour_IdleAllowCombat(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RBMBehaviour_IdleAllowCombat Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

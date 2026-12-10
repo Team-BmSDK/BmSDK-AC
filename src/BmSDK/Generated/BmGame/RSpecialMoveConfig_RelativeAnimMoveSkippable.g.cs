@@ -31,7 +31,7 @@ public partial class RSpecialMoveConfig_RelativeAnimMoveSkippable : BmSDK.BmGame
     /// <summary>
     /// Constructs a new RSpecialMoveConfig_RelativeAnimMoveSkippable
     /// </summary>
-    public RSpecialMoveConfig_RelativeAnimMoveSkippable(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RSpecialMoveConfig_RelativeAnimMoveSkippable Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RSpecialMoveConfig_RelativeAnimMoveSkippable(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RSpecialMoveConfig_RelativeAnimMoveSkippable Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

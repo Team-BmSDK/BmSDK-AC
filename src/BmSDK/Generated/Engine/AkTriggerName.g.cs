@@ -31,7 +31,7 @@ public partial class AkTriggerName : BmSDK.Engine.AkAsset, BmSDK.IGameObject
     /// <summary>
     /// Constructs a new AkTriggerName
     /// </summary>
-    public AkTriggerName(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, AkTriggerName Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public AkTriggerName(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, AkTriggerName Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

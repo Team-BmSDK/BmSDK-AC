@@ -31,7 +31,7 @@ public partial class RTemperatureViewPostProcess : BmSDK.BmGame.RViewPostProcess
     /// <summary>
     /// Constructs a new RTemperatureViewPostProcess
     /// </summary>
-    public RTemperatureViewPostProcess(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RTemperatureViewPostProcess Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RTemperatureViewPostProcess(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RTemperatureViewPostProcess Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

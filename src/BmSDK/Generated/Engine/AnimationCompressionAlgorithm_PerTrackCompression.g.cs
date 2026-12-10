@@ -31,7 +31,7 @@ public partial class AnimationCompressionAlgorithm_PerTrackCompression : BmSDK.E
     /// <summary>
     /// Constructs a new AnimationCompressionAlgorithm_PerTrackCompression
     /// </summary>
-    public AnimationCompressionAlgorithm_PerTrackCompression(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, AnimationCompressionAlgorithm_PerTrackCompression Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public AnimationCompressionAlgorithm_PerTrackCompression(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, AnimationCompressionAlgorithm_PerTrackCompression Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

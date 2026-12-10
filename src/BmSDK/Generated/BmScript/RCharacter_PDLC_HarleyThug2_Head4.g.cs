@@ -31,7 +31,7 @@ public partial class RCharacter_PDLC_HarleyThug2_Head4 : BmSDK.BmScript.RCharact
     /// <summary>
     /// Constructs a new RCharacter_PDLC_HarleyThug2_Head4
     /// </summary>
-    public RCharacter_PDLC_HarleyThug2_Head4(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RCharacter_PDLC_HarleyThug2_Head4 Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RCharacter_PDLC_HarleyThug2_Head4(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RCharacter_PDLC_HarleyThug2_Head4 Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

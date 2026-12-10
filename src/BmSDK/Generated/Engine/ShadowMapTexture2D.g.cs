@@ -31,7 +31,7 @@ public partial class ShadowMapTexture2D : BmSDK.Engine.Texture2D, BmSDK.IGameObj
     /// <summary>
     /// Constructs a new ShadowMapTexture2D
     /// </summary>
-    public ShadowMapTexture2D(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, ShadowMapTexture2D Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public ShadowMapTexture2D(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, ShadowMapTexture2D Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

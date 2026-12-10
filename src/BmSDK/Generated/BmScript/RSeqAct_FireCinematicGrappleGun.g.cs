@@ -31,7 +31,7 @@ public partial class RSeqAct_FireCinematicGrappleGun : BmSDK.Engine.SequenceActi
     /// <summary>
     /// Constructs a new RSeqAct_FireCinematicGrappleGun
     /// </summary>
-    public RSeqAct_FireCinematicGrappleGun(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RSeqAct_FireCinematicGrappleGun Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RSeqAct_FireCinematicGrappleGun(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RSeqAct_FireCinematicGrappleGun Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

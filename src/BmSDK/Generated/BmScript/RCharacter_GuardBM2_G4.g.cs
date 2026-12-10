@@ -31,7 +31,7 @@ public partial class RCharacter_GuardBM2_G4 : BmSDK.BmScript.RCharacter_GuardBM2
     /// <summary>
     /// Constructs a new RCharacter_GuardBM2_G4
     /// </summary>
-    public RCharacter_GuardBM2_G4(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RCharacter_GuardBM2_G4 Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RCharacter_GuardBM2_G4(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RCharacter_GuardBM2_G4 Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

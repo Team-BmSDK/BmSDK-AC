@@ -31,7 +31,7 @@ public partial class SeqEvent_RigidBodyCollision : BmSDK.Engine.SequenceEvent, B
     /// <summary>
     /// Constructs a new SeqEvent_RigidBodyCollision
     /// </summary>
-    public SeqEvent_RigidBodyCollision(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, SeqEvent_RigidBodyCollision Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public SeqEvent_RigidBodyCollision(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, SeqEvent_RigidBodyCollision Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

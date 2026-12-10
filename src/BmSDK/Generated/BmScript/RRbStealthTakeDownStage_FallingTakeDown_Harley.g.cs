@@ -31,7 +31,7 @@ public partial class RRbStealthTakeDownStage_FallingTakeDown_Harley : BmSDK.BmGa
     /// <summary>
     /// Constructs a new RRbStealthTakeDownStage_FallingTakeDown_Harley
     /// </summary>
-    public RRbStealthTakeDownStage_FallingTakeDown_Harley(System.Numerics.Vector3 Location = default, BmSDK.Rotator Rotation = default, BmSDK.Engine.Actor Template = null, BmSDK.GameObject Owner = null, BmSDK.GameObject Instigator = null, BmSDK.Engine.Level Level = null) : base(BmSDK.Framework.Game.SpawnActorInternal(StaticClass(), default, Location, Rotation, Template, Owner, Instigator, Level)) { }
+    public RRbStealthTakeDownStage_FallingTakeDown_Harley(System.Numerics.Vector3 Location = default, BmSDK.Rotator Rotation = default, BmSDK.Engine.Actor Template = null, BmSDK.GameObject Owner = null, BmSDK.GameObject Instigator = null, BmSDK.Engine.Level Level = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => BmSDK.Framework.Game.SpawnActorInternal(StaticClass(), default, Location, Rotation, Template, Owner, Instigator, Level)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

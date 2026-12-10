@@ -31,7 +31,7 @@ public partial class DmgType_Telefragged : BmSDK.Engine.DamageType, BmSDK.IGameO
     /// <summary>
     /// Constructs a new DmgType_Telefragged
     /// </summary>
-    public DmgType_Telefragged(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, DmgType_Telefragged Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public DmgType_Telefragged(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, DmgType_Telefragged Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

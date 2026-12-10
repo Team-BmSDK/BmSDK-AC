@@ -31,7 +31,7 @@ public partial class RCombatEvent_QuickStrikeHit : BmSDK.BmGame.RCombatEvent, Bm
     /// <summary>
     /// Constructs a new RCombatEvent_QuickStrikeHit
     /// </summary>
-    public RCombatEvent_QuickStrikeHit(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RCombatEvent_QuickStrikeHit Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RCombatEvent_QuickStrikeHit(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RCombatEvent_QuickStrikeHit Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

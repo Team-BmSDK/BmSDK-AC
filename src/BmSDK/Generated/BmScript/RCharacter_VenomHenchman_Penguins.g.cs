@@ -31,7 +31,7 @@ public partial class RCharacter_VenomHenchman_Penguins : BmSDK.BmScript.RCharact
     /// <summary>
     /// Constructs a new RCharacter_VenomHenchman_Penguins
     /// </summary>
-    public RCharacter_VenomHenchman_Penguins(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RCharacter_VenomHenchman_Penguins Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RCharacter_VenomHenchman_Penguins(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RCharacter_VenomHenchman_Penguins Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

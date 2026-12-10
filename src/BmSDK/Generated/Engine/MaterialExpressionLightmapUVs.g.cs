@@ -31,7 +31,7 @@ public partial class MaterialExpressionLightmapUVs : BmSDK.Engine.MaterialExpres
     /// <summary>
     /// Constructs a new MaterialExpressionLightmapUVs
     /// </summary>
-    public MaterialExpressionLightmapUVs(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, MaterialExpressionLightmapUVs Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public MaterialExpressionLightmapUVs(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, MaterialExpressionLightmapUVs Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

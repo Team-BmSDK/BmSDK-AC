@@ -31,7 +31,7 @@ public partial class RSeqAct_SetThugBarkState : BmSDK.Engine.SequenceAction, BmS
     /// <summary>
     /// Constructs a new RSeqAct_SetThugBarkState
     /// </summary>
-    public RSeqAct_SetThugBarkState(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RSeqAct_SetThugBarkState Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RSeqAct_SetThugBarkState(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RSeqAct_SetThugBarkState Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

@@ -31,7 +31,7 @@ public partial class RRope2AutoLengthUpdater : BmSDK.BmGame.RRope2Updater, BmSDK
     /// <summary>
     /// Constructs a new RRope2AutoLengthUpdater
     /// </summary>
-    public RRope2AutoLengthUpdater(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RRope2AutoLengthUpdater Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RRope2AutoLengthUpdater(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RRope2AutoLengthUpdater Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

@@ -31,7 +31,7 @@ public partial class RSeqEvent_ShotAt : BmSDK.Engine.SequenceEvent, BmSDK.IGameO
     /// <summary>
     /// Constructs a new RSeqEvent_ShotAt
     /// </summary>
-    public RSeqEvent_ShotAt(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RSeqEvent_ShotAt Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RSeqEvent_ShotAt(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RSeqEvent_ShotAt Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

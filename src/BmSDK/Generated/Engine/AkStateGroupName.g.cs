@@ -31,7 +31,7 @@ public partial class AkStateGroupName : BmSDK.Engine.AkAsset, BmSDK.IGameObject
     /// <summary>
     /// Constructs a new AkStateGroupName
     /// </summary>
-    public AkStateGroupName(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, AkStateGroupName Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public AkStateGroupName(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, AkStateGroupName Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

@@ -31,7 +31,7 @@ public partial class SeqAct_ToggleConstraintDrive : BmSDK.Engine.SequenceAction,
     /// <summary>
     /// Constructs a new SeqAct_ToggleConstraintDrive
     /// </summary>
-    public SeqAct_ToggleConstraintDrive(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, SeqAct_ToggleConstraintDrive Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public SeqAct_ToggleConstraintDrive(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, SeqAct_ToggleConstraintDrive Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

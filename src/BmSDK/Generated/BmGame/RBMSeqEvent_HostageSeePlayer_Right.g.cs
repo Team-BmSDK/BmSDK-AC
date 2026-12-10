@@ -31,7 +31,7 @@ public partial class RBMSeqEvent_HostageSeePlayer_Right : BmSDK.BmGame.RBMSeqEve
     /// <summary>
     /// Constructs a new RBMSeqEvent_HostageSeePlayer_Right
     /// </summary>
-    public RBMSeqEvent_HostageSeePlayer_Right(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RBMSeqEvent_HostageSeePlayer_Right Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RBMSeqEvent_HostageSeePlayer_Right(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RBMSeqEvent_HostageSeePlayer_Right Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

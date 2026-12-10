@@ -31,7 +31,7 @@ public partial class RDmgType_WhipDisarm : BmSDK.BmGame.RDamageType, BmSDK.IGame
     /// <summary>
     /// Constructs a new RDmgType_WhipDisarm
     /// </summary>
-    public RDmgType_WhipDisarm(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RDmgType_WhipDisarm Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RDmgType_WhipDisarm(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RDmgType_WhipDisarm Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

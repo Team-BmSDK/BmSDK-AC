@@ -31,7 +31,7 @@ public partial class RInterpTrackFaceFXLookAt : BmSDK.Engine.InterpTrackFloatBas
     /// <summary>
     /// Constructs a new RInterpTrackFaceFXLookAt
     /// </summary>
-    public RInterpTrackFaceFXLookAt(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RInterpTrackFaceFXLookAt Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RInterpTrackFaceFXLookAt(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RInterpTrackFaceFXLookAt Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

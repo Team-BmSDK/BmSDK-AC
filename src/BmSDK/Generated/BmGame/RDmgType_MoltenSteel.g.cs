@@ -31,7 +31,7 @@ public partial class RDmgType_MoltenSteel : BmSDK.BmGame.RDmgType_KillZone, BmSD
     /// <summary>
     /// Constructs a new RDmgType_MoltenSteel
     /// </summary>
-    public RDmgType_MoltenSteel(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RDmgType_MoltenSteel Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RDmgType_MoltenSteel(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RDmgType_MoltenSteel Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

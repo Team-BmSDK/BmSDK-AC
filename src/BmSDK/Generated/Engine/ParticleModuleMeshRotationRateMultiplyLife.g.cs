@@ -31,7 +31,7 @@ public partial class ParticleModuleMeshRotationRateMultiplyLife : BmSDK.Engine.P
     /// <summary>
     /// Constructs a new ParticleModuleMeshRotationRateMultiplyLife
     /// </summary>
-    public ParticleModuleMeshRotationRateMultiplyLife(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, ParticleModuleMeshRotationRateMultiplyLife Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public ParticleModuleMeshRotationRateMultiplyLife(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, ParticleModuleMeshRotationRateMultiplyLife Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

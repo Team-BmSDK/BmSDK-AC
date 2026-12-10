@@ -31,7 +31,7 @@ public partial class RGameSearchCoop : BmSDK.Engine.OnlineGameSearch, BmSDK.IGam
     /// <summary>
     /// Constructs a new RGameSearchCoop
     /// </summary>
-    public RGameSearchCoop(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RGameSearchCoop Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RGameSearchCoop(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RGameSearchCoop Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

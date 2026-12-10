@@ -31,7 +31,7 @@ public partial class AkDrawSoundRadiusComponent : BmSDK.Engine.DrawSphereCompone
     /// <summary>
     /// Constructs a new AkDrawSoundRadiusComponent
     /// </summary>
-    public AkDrawSoundRadiusComponent(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, AkDrawSoundRadiusComponent Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public AkDrawSoundRadiusComponent(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, AkDrawSoundRadiusComponent Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

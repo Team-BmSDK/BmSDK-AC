@@ -31,7 +31,7 @@ public partial class RSeqAct_CombatChallengeWave : BmSDK.Engine.SeqAct_Latent, B
     /// <summary>
     /// Constructs a new RSeqAct_CombatChallengeWave
     /// </summary>
-    public RSeqAct_CombatChallengeWave(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RSeqAct_CombatChallengeWave Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RSeqAct_CombatChallengeWave(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RSeqAct_CombatChallengeWave Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

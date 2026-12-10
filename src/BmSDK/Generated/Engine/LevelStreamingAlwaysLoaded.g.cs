@@ -31,7 +31,7 @@ public partial class LevelStreamingAlwaysLoaded : BmSDK.Engine.LevelStreaming, B
     /// <summary>
     /// Constructs a new LevelStreamingAlwaysLoaded
     /// </summary>
-    public LevelStreamingAlwaysLoaded(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, LevelStreamingAlwaysLoaded Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public LevelStreamingAlwaysLoaded(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, LevelStreamingAlwaysLoaded Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

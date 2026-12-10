@@ -31,7 +31,7 @@ public partial class SphericalHarmonicLightComponent : BmSDK.Engine.LightCompone
     /// <summary>
     /// Constructs a new SphericalHarmonicLightComponent
     /// </summary>
-    public SphericalHarmonicLightComponent(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, SphericalHarmonicLightComponent Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public SphericalHarmonicLightComponent(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, SphericalHarmonicLightComponent Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

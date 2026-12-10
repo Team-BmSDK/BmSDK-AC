@@ -31,7 +31,7 @@ public partial class RAnimNotify_AnimSpeech : BmSDK.BmGame.RAnimNotify_Script, B
     /// <summary>
     /// Constructs a new RAnimNotify_AnimSpeech
     /// </summary>
-    public RAnimNotify_AnimSpeech(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RAnimNotify_AnimSpeech Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RAnimNotify_AnimSpeech(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RAnimNotify_AnimSpeech Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

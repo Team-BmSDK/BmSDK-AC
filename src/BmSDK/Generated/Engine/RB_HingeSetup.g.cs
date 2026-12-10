@@ -31,7 +31,7 @@ public partial class RB_HingeSetup : BmSDK.Engine.RB_ConstraintSetup, BmSDK.IGam
     /// <summary>
     /// Constructs a new RB_HingeSetup
     /// </summary>
-    public RB_HingeSetup(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RB_HingeSetup Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RB_HingeSetup(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RB_HingeSetup Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

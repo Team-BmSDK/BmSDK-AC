@@ -31,7 +31,7 @@ public partial class RSeqAct_CheckAggressiveHelicopter : BmSDK.Engine.SequenceAc
     /// <summary>
     /// Constructs a new RSeqAct_CheckAggressiveHelicopter
     /// </summary>
-    public RSeqAct_CheckAggressiveHelicopter(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RSeqAct_CheckAggressiveHelicopter Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RSeqAct_CheckAggressiveHelicopter(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RSeqAct_CheckAggressiveHelicopter Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

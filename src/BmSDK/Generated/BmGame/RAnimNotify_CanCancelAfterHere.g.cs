@@ -31,7 +31,7 @@ public partial class RAnimNotify_CanCancelAfterHere : BmSDK.Engine.AnimNotify, B
     /// <summary>
     /// Constructs a new RAnimNotify_CanCancelAfterHere
     /// </summary>
-    public RAnimNotify_CanCancelAfterHere(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RAnimNotify_CanCancelAfterHere Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RAnimNotify_CanCancelAfterHere(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RAnimNotify_CanCancelAfterHere Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

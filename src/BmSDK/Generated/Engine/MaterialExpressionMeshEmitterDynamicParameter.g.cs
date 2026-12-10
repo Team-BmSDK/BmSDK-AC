@@ -31,7 +31,7 @@ public partial class MaterialExpressionMeshEmitterDynamicParameter : BmSDK.Engin
     /// <summary>
     /// Constructs a new MaterialExpressionMeshEmitterDynamicParameter
     /// </summary>
-    public MaterialExpressionMeshEmitterDynamicParameter(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, MaterialExpressionMeshEmitterDynamicParameter Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public MaterialExpressionMeshEmitterDynamicParameter(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, MaterialExpressionMeshEmitterDynamicParameter Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

@@ -31,7 +31,7 @@ public partial class RSeqEvent_RobinHitBySteam : BmSDK.Engine.SequenceEvent, BmS
     /// <summary>
     /// Constructs a new RSeqEvent_RobinHitBySteam
     /// </summary>
-    public RSeqEvent_RobinHitBySteam(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RSeqEvent_RobinHitBySteam Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RSeqEvent_RobinHitBySteam(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RSeqEvent_RobinHitBySteam Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

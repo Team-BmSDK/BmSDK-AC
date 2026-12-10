@@ -31,7 +31,7 @@ public partial class RSeqEvent_CreatedRaft : BmSDK.Engine.SequenceEvent, BmSDK.I
     /// <summary>
     /// Constructs a new RSeqEvent_CreatedRaft
     /// </summary>
-    public RSeqEvent_CreatedRaft(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RSeqEvent_CreatedRaft Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RSeqEvent_CreatedRaft(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RSeqEvent_CreatedRaft Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

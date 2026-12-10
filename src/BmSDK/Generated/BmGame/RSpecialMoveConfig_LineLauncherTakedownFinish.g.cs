@@ -31,7 +31,7 @@ public partial class RSpecialMoveConfig_LineLauncherTakedownFinish : BmSDK.BmGam
     /// <summary>
     /// Constructs a new RSpecialMoveConfig_LineLauncherTakedownFinish
     /// </summary>
-    public RSpecialMoveConfig_LineLauncherTakedownFinish(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RSpecialMoveConfig_LineLauncherTakedownFinish Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RSpecialMoveConfig_LineLauncherTakedownFinish(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RSpecialMoveConfig_LineLauncherTakedownFinish Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

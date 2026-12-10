@@ -31,7 +31,7 @@ public partial class RBMExitCondition_Triggered : BmSDK.BmGame.RBMExitCondition,
     /// <summary>
     /// Constructs a new RBMExitCondition_Triggered
     /// </summary>
-    public RBMExitCondition_Triggered(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RBMExitCondition_Triggered Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RBMExitCondition_Triggered(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RBMExitCondition_Triggered Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

@@ -31,7 +31,7 @@ public partial class RDmgType_CounterWeak : BmSDK.BmGame.RDmgType_Counter, BmSDK
     /// <summary>
     /// Constructs a new RDmgType_CounterWeak
     /// </summary>
-    public RDmgType_CounterWeak(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RDmgType_CounterWeak Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RDmgType_CounterWeak(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RDmgType_CounterWeak Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

@@ -31,7 +31,7 @@ public partial class AkAudioActionAmbience : BmSDK.Engine.AkAudioAction, BmSDK.I
     /// <summary>
     /// Constructs a new AkAudioActionAmbience
     /// </summary>
-    public AkAudioActionAmbience(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, AkAudioActionAmbience Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public AkAudioActionAmbience(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, AkAudioActionAmbience Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

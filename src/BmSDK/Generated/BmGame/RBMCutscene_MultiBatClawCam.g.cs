@@ -31,7 +31,7 @@ public partial class RBMCutscene_MultiBatClawCam : BmSDK.BmGame.RBMCutscene_BatC
     /// <summary>
     /// Constructs a new RBMCutscene_MultiBatClawCam
     /// </summary>
-    public RBMCutscene_MultiBatClawCam(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RBMCutscene_MultiBatClawCam Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RBMCutscene_MultiBatClawCam(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RBMCutscene_MultiBatClawCam Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

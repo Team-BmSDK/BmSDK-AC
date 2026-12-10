@@ -31,7 +31,7 @@ public partial class RCharacter_GuardBM2_TigerBase : BmSDK.BmGame.RCharacter_Gua
     /// <summary>
     /// Constructs a new RCharacter_GuardBM2_TigerBase
     /// </summary>
-    public RCharacter_GuardBM2_TigerBase(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RCharacter_GuardBM2_TigerBase Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RCharacter_GuardBM2_TigerBase(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RCharacter_GuardBM2_TigerBase Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

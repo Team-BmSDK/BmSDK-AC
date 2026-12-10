@@ -31,7 +31,7 @@ public partial class RBMBehaviour_DoctorWithPipe : BmSDK.BmGame.RBMBehaviour_Com
     /// <summary>
     /// Constructs a new RBMBehaviour_DoctorWithPipe
     /// </summary>
-    public RBMBehaviour_DoctorWithPipe(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RBMBehaviour_DoctorWithPipe Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RBMBehaviour_DoctorWithPipe(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RBMBehaviour_DoctorWithPipe Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

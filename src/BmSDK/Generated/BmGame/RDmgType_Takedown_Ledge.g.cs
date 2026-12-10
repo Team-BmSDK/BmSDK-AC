@@ -31,7 +31,7 @@ public partial class RDmgType_Takedown_Ledge : BmSDK.BmGame.RDmgType_Takedown, B
     /// <summary>
     /// Constructs a new RDmgType_Takedown_Ledge
     /// </summary>
-    public RDmgType_Takedown_Ledge(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RDmgType_Takedown_Ledge Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RDmgType_Takedown_Ledge(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RDmgType_Takedown_Ledge Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

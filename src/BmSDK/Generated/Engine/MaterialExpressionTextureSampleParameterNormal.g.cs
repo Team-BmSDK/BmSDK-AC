@@ -31,7 +31,7 @@ public partial class MaterialExpressionTextureSampleParameterNormal : BmSDK.Engi
     /// <summary>
     /// Constructs a new MaterialExpressionTextureSampleParameterNormal
     /// </summary>
-    public MaterialExpressionTextureSampleParameterNormal(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, MaterialExpressionTextureSampleParameterNormal Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public MaterialExpressionTextureSampleParameterNormal(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, MaterialExpressionTextureSampleParameterNormal Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

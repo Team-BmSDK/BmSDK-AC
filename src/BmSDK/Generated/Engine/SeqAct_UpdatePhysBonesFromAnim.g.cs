@@ -31,7 +31,7 @@ public partial class SeqAct_UpdatePhysBonesFromAnim : BmSDK.Engine.SequenceActio
     /// <summary>
     /// Constructs a new SeqAct_UpdatePhysBonesFromAnim
     /// </summary>
-    public SeqAct_UpdatePhysBonesFromAnim(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, SeqAct_UpdatePhysBonesFromAnim Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public SeqAct_UpdatePhysBonesFromAnim(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, SeqAct_UpdatePhysBonesFromAnim Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

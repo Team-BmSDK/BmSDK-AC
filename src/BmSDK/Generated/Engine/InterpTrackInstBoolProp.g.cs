@@ -31,7 +31,7 @@ public partial class InterpTrackInstBoolProp : BmSDK.Engine.InterpTrackInstPrope
     /// <summary>
     /// Constructs a new InterpTrackInstBoolProp
     /// </summary>
-    public InterpTrackInstBoolProp(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, InterpTrackInstBoolProp Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public InterpTrackInstBoolProp(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, InterpTrackInstBoolProp Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

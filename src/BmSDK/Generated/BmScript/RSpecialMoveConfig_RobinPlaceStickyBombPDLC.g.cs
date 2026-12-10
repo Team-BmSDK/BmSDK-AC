@@ -31,7 +31,7 @@ public partial class RSpecialMoveConfig_RobinPlaceStickyBombPDLC : BmSDK.BmScrip
     /// <summary>
     /// Constructs a new RSpecialMoveConfig_RobinPlaceStickyBombPDLC
     /// </summary>
-    public RSpecialMoveConfig_RobinPlaceStickyBombPDLC(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RSpecialMoveConfig_RobinPlaceStickyBombPDLC Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RSpecialMoveConfig_RobinPlaceStickyBombPDLC(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RSpecialMoveConfig_RobinPlaceStickyBombPDLC Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

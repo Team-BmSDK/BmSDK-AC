@@ -31,7 +31,7 @@ public partial class ExponentialHeightFogComponent : BmSDK.Engine.ActorComponent
     /// <summary>
     /// Constructs a new ExponentialHeightFogComponent
     /// </summary>
-    public ExponentialHeightFogComponent(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, ExponentialHeightFogComponent Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public ExponentialHeightFogComponent(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, ExponentialHeightFogComponent Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

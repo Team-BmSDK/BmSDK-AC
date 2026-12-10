@@ -31,7 +31,7 @@ public partial class RSeqEvent_FreezeLosesHealth : BmSDK.Engine.SequenceEvent, B
     /// <summary>
     /// Constructs a new RSeqEvent_FreezeLosesHealth
     /// </summary>
-    public RSeqEvent_FreezeLosesHealth(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RSeqEvent_FreezeLosesHealth Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RSeqEvent_FreezeLosesHealth(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RSeqEvent_FreezeLosesHealth Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

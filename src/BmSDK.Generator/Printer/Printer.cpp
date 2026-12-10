@@ -163,8 +163,9 @@ void Printer::PrintClass(const ClassInfo& _class, ostream& out)
                     "BmSDK.GameObject Owner = null, "
                     "BmSDK.GameObject Instigator = null, "
                     "BmSDK.Engine.Level Level = null) "
-                    ": base(BmSDK.Framework.Game.SpawnActorInternal(StaticClass(), "
-                    "default, Location, Rotation, Template, Owner, Instigator, Level)) { }"
+                    "{ BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => "
+                    "BmSDK.Framework.Game.SpawnActorInternal(StaticClass(), "
+                    "default, Location, Rotation, Template, Owner, Instigator, Level)); }"
                     << endl
                     << endl;
             }
@@ -175,8 +176,8 @@ void Printer::PrintClass(const ClassInfo& _class, ostream& out)
                     << "(BmSDK.GameObject Outer, string Name = null, "
                     "BmSDK.GameObject.EObjectFlags SetFlags = 0, "
                     << _class.ManagedName
-                    << " Template = null) : base(ConstructObjectInternal(StaticClass(), "
-                    "Outer, Name, SetFlags, Template)) { }"
+                    << " Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => "
+                    "ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }"
                     << endl
                     << endl;
             }

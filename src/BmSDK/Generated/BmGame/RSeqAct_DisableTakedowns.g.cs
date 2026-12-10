@@ -31,7 +31,7 @@ public partial class RSeqAct_DisableTakedowns : BmSDK.Engine.SequenceAction, BmS
     /// <summary>
     /// Constructs a new RSeqAct_DisableTakedowns
     /// </summary>
-    public RSeqAct_DisableTakedowns(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RSeqAct_DisableTakedowns Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RSeqAct_DisableTakedowns(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RSeqAct_DisableTakedowns Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

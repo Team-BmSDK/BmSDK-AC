@@ -31,7 +31,7 @@ public partial class MaterialExpressionSceneWorldPos : BmSDK.Engine.MaterialExpr
     /// <summary>
     /// Constructs a new MaterialExpressionSceneWorldPos
     /// </summary>
-    public MaterialExpressionSceneWorldPos(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, MaterialExpressionSceneWorldPos Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public MaterialExpressionSceneWorldPos(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, MaterialExpressionSceneWorldPos Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

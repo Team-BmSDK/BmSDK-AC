@@ -31,7 +31,7 @@ public partial class RSeqAct_CombatThugTutorial : BmSDK.Engine.SequenceAction, B
     /// <summary>
     /// Constructs a new RSeqAct_CombatThugTutorial
     /// </summary>
-    public RSeqAct_CombatThugTutorial(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RSeqAct_CombatThugTutorial Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RSeqAct_CombatThugTutorial(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RSeqAct_CombatThugTutorial Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

@@ -31,7 +31,7 @@ public partial class RSeqEvent_ObjectCountIsZero : BmSDK.Engine.SequenceEvent, B
     /// <summary>
     /// Constructs a new RSeqEvent_ObjectCountIsZero
     /// </summary>
-    public RSeqEvent_ObjectCountIsZero(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RSeqEvent_ObjectCountIsZero Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RSeqEvent_ObjectCountIsZero(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RSeqEvent_ObjectCountIsZero Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

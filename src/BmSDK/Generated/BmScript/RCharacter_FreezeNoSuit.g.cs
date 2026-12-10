@@ -31,7 +31,7 @@ public partial class RCharacter_FreezeNoSuit : BmSDK.BmGame.RCharacter, BmSDK.IG
     /// <summary>
     /// Constructs a new RCharacter_FreezeNoSuit
     /// </summary>
-    public RCharacter_FreezeNoSuit(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RCharacter_FreezeNoSuit Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RCharacter_FreezeNoSuit(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RCharacter_FreezeNoSuit Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

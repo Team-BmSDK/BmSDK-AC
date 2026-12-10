@@ -31,7 +31,7 @@ public partial class RFlashNightWingViewPostProcess : BmSDK.BmGame.RViewPostProc
     /// <summary>
     /// Constructs a new RFlashNightWingViewPostProcess
     /// </summary>
-    public RFlashNightWingViewPostProcess(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RFlashNightWingViewPostProcess Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RFlashNightWingViewPostProcess(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RFlashNightWingViewPostProcess Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

@@ -31,7 +31,7 @@ public partial class MaterialExpressionTwoSidedSign : BmSDK.Engine.MaterialExpre
     /// <summary>
     /// Constructs a new MaterialExpressionTwoSidedSign
     /// </summary>
-    public MaterialExpressionTwoSidedSign(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, MaterialExpressionTwoSidedSign Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public MaterialExpressionTwoSidedSign(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, MaterialExpressionTwoSidedSign Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

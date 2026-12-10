@@ -31,7 +31,7 @@ public partial class K2Node_ForLoop : BmSDK.Engine.K2Node_Code, BmSDK.IGameObjec
     /// <summary>
     /// Constructs a new K2Node_ForLoop
     /// </summary>
-    public K2Node_ForLoop(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, K2Node_ForLoop Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public K2Node_ForLoop(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, K2Node_ForLoop Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

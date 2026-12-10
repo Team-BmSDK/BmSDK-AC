@@ -31,7 +31,7 @@ public partial class RDmgType_Takedown_ReverseLedge : BmSDK.BmGame.RDmgType_Take
     /// <summary>
     /// Constructs a new RDmgType_Takedown_ReverseLedge
     /// </summary>
-    public RDmgType_Takedown_ReverseLedge(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RDmgType_Takedown_ReverseLedge Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RDmgType_Takedown_ReverseLedge(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RDmgType_Takedown_ReverseLedge Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

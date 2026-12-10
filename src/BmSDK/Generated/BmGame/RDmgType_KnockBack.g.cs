@@ -31,7 +31,7 @@ public partial class RDmgType_KnockBack : BmSDK.BmGame.RDamageType, BmSDK.IGameO
     /// <summary>
     /// Constructs a new RDmgType_KnockBack
     /// </summary>
-    public RDmgType_KnockBack(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RDmgType_KnockBack Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RDmgType_KnockBack(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RDmgType_KnockBack Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

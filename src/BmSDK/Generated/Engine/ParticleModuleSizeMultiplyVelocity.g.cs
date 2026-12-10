@@ -31,7 +31,7 @@ public partial class ParticleModuleSizeMultiplyVelocity : BmSDK.Engine.ParticleM
     /// <summary>
     /// Constructs a new ParticleModuleSizeMultiplyVelocity
     /// </summary>
-    public ParticleModuleSizeMultiplyVelocity(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, ParticleModuleSizeMultiplyVelocity Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public ParticleModuleSizeMultiplyVelocity(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, ParticleModuleSizeMultiplyVelocity Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

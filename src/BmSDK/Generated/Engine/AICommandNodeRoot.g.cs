@@ -31,7 +31,7 @@ public partial class AICommandNodeRoot : BmSDK.Engine.AICommandNodeBase, BmSDK.I
     /// <summary>
     /// Constructs a new AICommandNodeRoot
     /// </summary>
-    public AICommandNodeRoot(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, AICommandNodeRoot Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public AICommandNodeRoot(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, AICommandNodeRoot Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

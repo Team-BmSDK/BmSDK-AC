@@ -31,7 +31,7 @@ public partial class RBMSeqEvent_BMSpotted : BmSDK.BmGame.RBMSeqEvent_BehaviourR
     /// <summary>
     /// Constructs a new RBMSeqEvent_BMSpotted
     /// </summary>
-    public RBMSeqEvent_BMSpotted(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RBMSeqEvent_BMSpotted Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RBMSeqEvent_BMSpotted(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RBMSeqEvent_BMSpotted Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

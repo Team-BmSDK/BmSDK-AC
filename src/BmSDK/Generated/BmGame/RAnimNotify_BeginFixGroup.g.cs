@@ -31,7 +31,7 @@ public partial class RAnimNotify_BeginFixGroup : BmSDK.Engine.AnimNotify, BmSDK.
     /// <summary>
     /// Constructs a new RAnimNotify_BeginFixGroup
     /// </summary>
-    public RAnimNotify_BeginFixGroup(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RAnimNotify_BeginFixGroup Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RAnimNotify_BeginFixGroup(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RAnimNotify_BeginFixGroup Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

@@ -31,7 +31,7 @@ public partial class RCharacter_JokerThug1_MaskPhysics : BmSDK.BmScript.RCharact
     /// <summary>
     /// Constructs a new RCharacter_JokerThug1_MaskPhysics
     /// </summary>
-    public RCharacter_JokerThug1_MaskPhysics(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RCharacter_JokerThug1_MaskPhysics Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RCharacter_JokerThug1_MaskPhysics(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RCharacter_JokerThug1_MaskPhysics Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

@@ -31,7 +31,7 @@ public partial class RCharacter_KillerCrocDrugged : BmSDK.BmGame.RCharacter, BmS
     /// <summary>
     /// Constructs a new RCharacter_KillerCrocDrugged
     /// </summary>
-    public RCharacter_KillerCrocDrugged(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RCharacter_KillerCrocDrugged Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RCharacter_KillerCrocDrugged(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RCharacter_KillerCrocDrugged Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

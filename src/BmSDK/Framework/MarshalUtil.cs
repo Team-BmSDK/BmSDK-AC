@@ -229,10 +229,42 @@ public static unsafe class MarshalUtil
     private static IntPtr GetSuperStruct(IntPtr structPtr) =>
         *(IntPtr*)(structPtr + GameDefine.MemberOffsets.Struct__SuperStruct).ToPointer();
 
+    /// <summary>
+    /// Creates an object for a wrapper being constructed with <c>new</c>, and makes that wrapper the object's
+    /// only one, so it is the one invalidated when the object is destroyed.
+    /// </summary>
+    internal static void InitNewWrapper(GameObject wrapper, Func<IntPtr> create)
+    {
+        var outer = s_newWrapper;
+        s_newWrapper = wrapper;
+        IntPtr objPtr;
+        try
+        {
+            objPtr = create();
+        }
+        finally
+        {
+            s_newWrapper = outer;
+        }
+        Guard.Require(wrapper.Ptr == objPtr, $"{wrapper.GetType().Name} wasn't registered for its new object");
+    }
+
+    // The wrapper InitNewWrapper is creating an object for, until the AddObject detour wraps that object.
+    [ThreadStatic]
+    private static GameObject? s_newWrapper;
+
     private static GameObject CreateManagedWrapper(IntPtr objPtr, Type managedType)
     {
+        // Take the wrapper `new` is constructing, if this is its object: the first one allocated of its type
+        GameObject? newObj = null;
+        if (s_newWrapper is not null && managedType.IsInstanceOfType(s_newWrapper))
+        {
+            newObj = s_newWrapper;
+            s_newWrapper = null;
+        }
+
         // Create a new managed object
-        var newObj = s_managedObjects[objPtr] = Guard.NotNull(
+        newObj = s_managedObjects[objPtr] = newObj ?? Guard.NotNull(
             (GameObject?)Activator.CreateInstance(managedType, true),
             $"Couldn't create an instance of managed type {managedType.Name}"
         );

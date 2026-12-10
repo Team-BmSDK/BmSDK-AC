@@ -31,7 +31,7 @@ public partial class AkAudioActionAltitude : BmSDK.Engine.AkAudioAction, BmSDK.I
     /// <summary>
     /// Constructs a new AkAudioActionAltitude
     /// </summary>
-    public AkAudioActionAltitude(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, AkAudioActionAltitude Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public AkAudioActionAltitude(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, AkAudioActionAltitude Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

@@ -31,7 +31,7 @@ public partial class RCharacter_Thug_ZsaszBruised : BmSDK.BmScript.RCharacter_Th
     /// <summary>
     /// Constructs a new RCharacter_Thug_ZsaszBruised
     /// </summary>
-    public RCharacter_Thug_ZsaszBruised(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RCharacter_Thug_ZsaszBruised Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RCharacter_Thug_ZsaszBruised(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RCharacter_Thug_ZsaszBruised Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

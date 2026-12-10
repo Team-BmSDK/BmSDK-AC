@@ -31,7 +31,7 @@ public partial class WindDirectionalSourceComponent : BmSDK.Engine.ActorComponen
     /// <summary>
     /// Constructs a new WindDirectionalSourceComponent
     /// </summary>
-    public WindDirectionalSourceComponent(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, WindDirectionalSourceComponent Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public WindDirectionalSourceComponent(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, WindDirectionalSourceComponent Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

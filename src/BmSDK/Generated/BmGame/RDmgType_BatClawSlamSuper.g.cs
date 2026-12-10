@@ -31,7 +31,7 @@ public partial class RDmgType_BatClawSlamSuper : BmSDK.BmGame.RDmgType_BatClawSl
     /// <summary>
     /// Constructs a new RDmgType_BatClawSlamSuper
     /// </summary>
-    public RDmgType_BatClawSlamSuper(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RDmgType_BatClawSlamSuper Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RDmgType_BatClawSlamSuper(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RDmgType_BatClawSlamSuper Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

@@ -31,7 +31,7 @@ public partial class PackageMapSeekFree : BmSDK.Engine.PackageMapLevel, BmSDK.IG
     /// <summary>
     /// Constructs a new PackageMapSeekFree
     /// </summary>
-    public PackageMapSeekFree(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, PackageMapSeekFree Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public PackageMapSeekFree(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, PackageMapSeekFree Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

@@ -31,7 +31,7 @@ public partial class SkelControlHandlebars : BmSDK.Engine.SkelControlSingleBone,
     /// <summary>
     /// Constructs a new SkelControlHandlebars
     /// </summary>
-    public SkelControlHandlebars(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, SkelControlHandlebars Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public SkelControlHandlebars(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, SkelControlHandlebars Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

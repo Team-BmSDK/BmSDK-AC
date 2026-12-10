@@ -31,7 +31,7 @@ public partial class SeqCond_SwitchPlatform : BmSDK.Engine.SequenceCondition, Bm
     /// <summary>
     /// Constructs a new SeqCond_SwitchPlatform
     /// </summary>
-    public SeqCond_SwitchPlatform(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, SeqCond_SwitchPlatform Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public SeqCond_SwitchPlatform(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, SeqCond_SwitchPlatform Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

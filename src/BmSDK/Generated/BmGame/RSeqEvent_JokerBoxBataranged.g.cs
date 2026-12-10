@@ -31,7 +31,7 @@ public partial class RSeqEvent_JokerBoxBataranged : BmSDK.Engine.SequenceEvent, 
     /// <summary>
     /// Constructs a new RSeqEvent_JokerBoxBataranged
     /// </summary>
-    public RSeqEvent_JokerBoxBataranged(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RSeqEvent_JokerBoxBataranged Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RSeqEvent_JokerBoxBataranged(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RSeqEvent_JokerBoxBataranged Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

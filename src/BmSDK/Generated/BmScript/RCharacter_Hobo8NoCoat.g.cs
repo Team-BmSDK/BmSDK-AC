@@ -31,7 +31,7 @@ public partial class RCharacter_Hobo8NoCoat : BmSDK.BmGame.RCharacter_JokerThug,
     /// <summary>
     /// Constructs a new RCharacter_Hobo8NoCoat
     /// </summary>
-    public RCharacter_Hobo8NoCoat(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RCharacter_Hobo8NoCoat Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RCharacter_Hobo8NoCoat(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RCharacter_Hobo8NoCoat Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

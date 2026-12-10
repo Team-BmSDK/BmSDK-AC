@@ -31,7 +31,7 @@ public partial class RSeqAct_NvidiaFireFreezeGunAt : BmSDK.Engine.SequenceAction
     /// <summary>
     /// Constructs a new RSeqAct_NvidiaFireFreezeGunAt
     /// </summary>
-    public RSeqAct_NvidiaFireFreezeGunAt(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RSeqAct_NvidiaFireFreezeGunAt Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RSeqAct_NvidiaFireFreezeGunAt(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RSeqAct_NvidiaFireFreezeGunAt Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

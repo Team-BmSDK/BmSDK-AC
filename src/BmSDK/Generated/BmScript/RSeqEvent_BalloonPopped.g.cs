@@ -31,7 +31,7 @@ public partial class RSeqEvent_BalloonPopped : BmSDK.Engine.SequenceEvent, BmSDK
     /// <summary>
     /// Constructs a new RSeqEvent_BalloonPopped
     /// </summary>
-    public RSeqEvent_BalloonPopped(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RSeqEvent_BalloonPopped Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RSeqEvent_BalloonPopped(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RSeqEvent_BalloonPopped Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

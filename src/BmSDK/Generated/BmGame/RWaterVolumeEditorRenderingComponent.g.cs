@@ -31,7 +31,7 @@ public partial class RWaterVolumeEditorRenderingComponent : BmSDK.Engine.Primiti
     /// <summary>
     /// Constructs a new RWaterVolumeEditorRenderingComponent
     /// </summary>
-    public RWaterVolumeEditorRenderingComponent(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RWaterVolumeEditorRenderingComponent Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RWaterVolumeEditorRenderingComponent(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RWaterVolumeEditorRenderingComponent Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

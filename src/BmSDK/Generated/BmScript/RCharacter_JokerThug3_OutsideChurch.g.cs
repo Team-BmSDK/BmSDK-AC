@@ -31,7 +31,7 @@ public partial class RCharacter_JokerThug3_OutsideChurch : BmSDK.BmScript.RChara
     /// <summary>
     /// Constructs a new RCharacter_JokerThug3_OutsideChurch
     /// </summary>
-    public RCharacter_JokerThug3_OutsideChurch(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RCharacter_JokerThug3_OutsideChurch Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RCharacter_JokerThug3_OutsideChurch(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RCharacter_JokerThug3_OutsideChurch Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

@@ -31,7 +31,7 @@ public partial class RSeqAct_InfiniteCombatStats : BmSDK.BmScript.RSeqAct_StartC
     /// <summary>
     /// Constructs a new RSeqAct_InfiniteCombatStats
     /// </summary>
-    public RSeqAct_InfiniteCombatStats(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RSeqAct_InfiniteCombatStats Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RSeqAct_InfiniteCombatStats(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RSeqAct_InfiniteCombatStats Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

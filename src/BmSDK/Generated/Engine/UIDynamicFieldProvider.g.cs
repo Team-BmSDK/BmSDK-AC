@@ -31,7 +31,7 @@ public partial class UIDynamicFieldProvider : BmSDK.Engine.UIDataProvider, BmSDK
     /// <summary>
     /// Constructs a new UIDynamicFieldProvider
     /// </summary>
-    public UIDynamicFieldProvider(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, UIDynamicFieldProvider Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public UIDynamicFieldProvider(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, UIDynamicFieldProvider Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

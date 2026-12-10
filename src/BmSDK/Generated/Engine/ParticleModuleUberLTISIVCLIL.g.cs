@@ -31,7 +31,7 @@ public partial class ParticleModuleUberLTISIVCLIL : BmSDK.Engine.ParticleModuleU
     /// <summary>
     /// Constructs a new ParticleModuleUberLTISIVCLIL
     /// </summary>
-    public ParticleModuleUberLTISIVCLIL(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, ParticleModuleUberLTISIVCLIL Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public ParticleModuleUberLTISIVCLIL(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, ParticleModuleUberLTISIVCLIL Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

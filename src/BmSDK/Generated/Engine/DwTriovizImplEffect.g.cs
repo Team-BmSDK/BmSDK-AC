@@ -31,7 +31,7 @@ public partial class DwTriovizImplEffect : BmSDK.Engine.PostProcessEffect, BmSDK
     /// <summary>
     /// Constructs a new DwTriovizImplEffect
     /// </summary>
-    public DwTriovizImplEffect(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, DwTriovizImplEffect Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public DwTriovizImplEffect(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, DwTriovizImplEffect Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

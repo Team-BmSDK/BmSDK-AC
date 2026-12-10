@@ -31,7 +31,7 @@ public partial class RSeqAct_OpenPDLCBackscreen : BmSDK.Engine.SequenceAction, B
     /// <summary>
     /// Constructs a new RSeqAct_OpenPDLCBackscreen
     /// </summary>
-    public RSeqAct_OpenPDLCBackscreen(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RSeqAct_OpenPDLCBackscreen Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RSeqAct_OpenPDLCBackscreen(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RSeqAct_OpenPDLCBackscreen Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

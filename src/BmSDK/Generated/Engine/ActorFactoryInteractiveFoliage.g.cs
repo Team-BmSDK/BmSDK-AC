@@ -31,7 +31,7 @@ public partial class ActorFactoryInteractiveFoliage : BmSDK.Engine.ActorFactoryS
     /// <summary>
     /// Constructs a new ActorFactoryInteractiveFoliage
     /// </summary>
-    public ActorFactoryInteractiveFoliage(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, ActorFactoryInteractiveFoliage Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public ActorFactoryInteractiveFoliage(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, ActorFactoryInteractiveFoliage Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

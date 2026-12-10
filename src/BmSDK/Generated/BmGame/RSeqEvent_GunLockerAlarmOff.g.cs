@@ -31,7 +31,7 @@ public partial class RSeqEvent_GunLockerAlarmOff : BmSDK.Engine.SequenceEvent, B
     /// <summary>
     /// Constructs a new RSeqEvent_GunLockerAlarmOff
     /// </summary>
-    public RSeqEvent_GunLockerAlarmOff(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RSeqEvent_GunLockerAlarmOff Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RSeqEvent_GunLockerAlarmOff(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RSeqEvent_GunLockerAlarmOff Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

@@ -31,7 +31,7 @@ public partial class RSeqEvt_PressurePad : BmSDK.Engine.SequenceEvent, BmSDK.IGa
     /// <summary>
     /// Constructs a new RSeqEvt_PressurePad
     /// </summary>
-    public RSeqEvt_PressurePad(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RSeqEvt_PressurePad Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RSeqEvt_PressurePad(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RSeqEvt_PressurePad Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

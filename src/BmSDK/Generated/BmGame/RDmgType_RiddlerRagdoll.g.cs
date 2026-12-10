@@ -31,7 +31,7 @@ public partial class RDmgType_RiddlerRagdoll : BmSDK.BmGame.RDmgType_Ragdoll, Bm
     /// <summary>
     /// Constructs a new RDmgType_RiddlerRagdoll
     /// </summary>
-    public RDmgType_RiddlerRagdoll(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RDmgType_RiddlerRagdoll Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RDmgType_RiddlerRagdoll(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RDmgType_RiddlerRagdoll Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

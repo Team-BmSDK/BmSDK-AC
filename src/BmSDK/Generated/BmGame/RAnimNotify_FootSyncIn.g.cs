@@ -31,7 +31,7 @@ public partial class RAnimNotify_FootSyncIn : BmSDK.Engine.AnimNotify, BmSDK.IGa
     /// <summary>
     /// Constructs a new RAnimNotify_FootSyncIn
     /// </summary>
-    public RAnimNotify_FootSyncIn(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RAnimNotify_FootSyncIn Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RAnimNotify_FootSyncIn(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RAnimNotify_FootSyncIn Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

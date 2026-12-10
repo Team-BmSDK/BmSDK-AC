@@ -31,7 +31,7 @@ public partial class RBMSeqEvent_StartleFired : BmSDK.Engine.SequenceEvent, BmSD
     /// <summary>
     /// Constructs a new RBMSeqEvent_StartleFired
     /// </summary>
-    public RBMSeqEvent_StartleFired(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RBMSeqEvent_StartleFired Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RBMSeqEvent_StartleFired(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RBMSeqEvent_StartleFired Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

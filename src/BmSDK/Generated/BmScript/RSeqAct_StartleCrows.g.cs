@@ -31,7 +31,7 @@ public partial class RSeqAct_StartleCrows : BmSDK.Engine.SequenceAction, BmSDK.I
     /// <summary>
     /// Constructs a new RSeqAct_StartleCrows
     /// </summary>
-    public RSeqAct_StartleCrows(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RSeqAct_StartleCrows Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RSeqAct_StartleCrows(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RSeqAct_StartleCrows Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

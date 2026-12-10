@@ -31,7 +31,7 @@ public partial class SeqAct_SetVectorComponents : BmSDK.Engine.SequenceAction, B
     /// <summary>
     /// Constructs a new SeqAct_SetVectorComponents
     /// </summary>
-    public SeqAct_SetVectorComponents(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, SeqAct_SetVectorComponents Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public SeqAct_SetVectorComponents(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, SeqAct_SetVectorComponents Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

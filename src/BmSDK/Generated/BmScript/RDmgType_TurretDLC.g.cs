@@ -31,7 +31,7 @@ public partial class RDmgType_TurretDLC : BmSDK.BmGame.RDmgType_Ranged, BmSDK.IG
     /// <summary>
     /// Constructs a new RDmgType_TurretDLC
     /// </summary>
-    public RDmgType_TurretDLC(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RDmgType_TurretDLC Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RDmgType_TurretDLC(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RDmgType_TurretDLC Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

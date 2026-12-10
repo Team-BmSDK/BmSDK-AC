@@ -31,7 +31,7 @@ public partial class SeqCond_IsConsole : BmSDK.Engine.SequenceCondition, BmSDK.I
     /// <summary>
     /// Constructs a new SeqCond_IsConsole
     /// </summary>
-    public SeqCond_IsConsole(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, SeqCond_IsConsole Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public SeqCond_IsConsole(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, SeqCond_IsConsole Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

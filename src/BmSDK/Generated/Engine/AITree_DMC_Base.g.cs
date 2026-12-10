@@ -31,7 +31,7 @@ public partial class AITree_DMC_Base : BmSDK.GameObject, BmSDK.IGameObject
     /// <summary>
     /// Constructs a new AITree_DMC_Base
     /// </summary>
-    public AITree_DMC_Base(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, AITree_DMC_Base Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public AITree_DMC_Base(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, AITree_DMC_Base Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

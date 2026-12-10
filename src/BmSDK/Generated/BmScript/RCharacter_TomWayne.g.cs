@@ -31,7 +31,7 @@ public partial class RCharacter_TomWayne : BmSDK.BmGame.RCharacter, BmSDK.IGameO
     /// <summary>
     /// Constructs a new RCharacter_TomWayne
     /// </summary>
-    public RCharacter_TomWayne(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RCharacter_TomWayne Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RCharacter_TomWayne(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RCharacter_TomWayne Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

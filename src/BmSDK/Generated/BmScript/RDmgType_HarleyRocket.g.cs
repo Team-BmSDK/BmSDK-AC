@@ -31,7 +31,7 @@ public partial class RDmgType_HarleyRocket : BmSDK.BmGame.RDamageType, BmSDK.IGa
     /// <summary>
     /// Constructs a new RDmgType_HarleyRocket
     /// </summary>
-    public RDmgType_HarleyRocket(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RDmgType_HarleyRocket Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RDmgType_HarleyRocket(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RDmgType_HarleyRocket Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

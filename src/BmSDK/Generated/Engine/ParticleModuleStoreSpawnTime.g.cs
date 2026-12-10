@@ -31,7 +31,7 @@ public partial class ParticleModuleStoreSpawnTime : BmSDK.Engine.ParticleModuleS
     /// <summary>
     /// Constructs a new ParticleModuleStoreSpawnTime
     /// </summary>
-    public ParticleModuleStoreSpawnTime(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, ParticleModuleStoreSpawnTime Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public ParticleModuleStoreSpawnTime(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, ParticleModuleStoreSpawnTime Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

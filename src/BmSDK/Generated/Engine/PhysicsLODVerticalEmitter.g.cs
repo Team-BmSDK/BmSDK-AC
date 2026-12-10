@@ -31,7 +31,7 @@ public partial class PhysicsLODVerticalEmitter : BmSDK.GameObject, BmSDK.IGameOb
     /// <summary>
     /// Constructs a new PhysicsLODVerticalEmitter
     /// </summary>
-    public PhysicsLODVerticalEmitter(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, PhysicsLODVerticalEmitter Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public PhysicsLODVerticalEmitter(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, PhysicsLODVerticalEmitter Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

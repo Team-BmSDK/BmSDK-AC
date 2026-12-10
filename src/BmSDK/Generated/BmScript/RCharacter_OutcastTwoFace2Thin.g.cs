@@ -31,7 +31,7 @@ public partial class RCharacter_OutcastTwoFace2Thin : BmSDK.BmGame.RCharacter_Tw
     /// <summary>
     /// Constructs a new RCharacter_OutcastTwoFace2Thin
     /// </summary>
-    public RCharacter_OutcastTwoFace2Thin(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RCharacter_OutcastTwoFace2Thin Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RCharacter_OutcastTwoFace2Thin(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RCharacter_OutcastTwoFace2Thin Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

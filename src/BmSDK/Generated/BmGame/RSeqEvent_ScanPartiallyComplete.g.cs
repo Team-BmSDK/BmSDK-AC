@@ -31,7 +31,7 @@ public partial class RSeqEvent_ScanPartiallyComplete : BmSDK.Engine.SequenceEven
     /// <summary>
     /// Constructs a new RSeqEvent_ScanPartiallyComplete
     /// </summary>
-    public RSeqEvent_ScanPartiallyComplete(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RSeqEvent_ScanPartiallyComplete Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RSeqEvent_ScanPartiallyComplete(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RSeqEvent_ScanPartiallyComplete Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

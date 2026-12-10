@@ -31,7 +31,7 @@ public partial class InterpTrackFaceFXRegister : BmSDK.Engine.InterpTrackFloatBa
     /// <summary>
     /// Constructs a new InterpTrackFaceFXRegister
     /// </summary>
-    public InterpTrackFaceFXRegister(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, InterpTrackFaceFXRegister Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public InterpTrackFaceFXRegister(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, InterpTrackFaceFXRegister Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

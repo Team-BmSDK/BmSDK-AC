@@ -31,7 +31,7 @@ public partial class RSpecialMoveConfig_EnterClayface : BmSDK.BmGame.RSpecialMov
     /// <summary>
     /// Constructs a new RSpecialMoveConfig_EnterClayface
     /// </summary>
-    public RSpecialMoveConfig_EnterClayface(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RSpecialMoveConfig_EnterClayface Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RSpecialMoveConfig_EnterClayface(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RSpecialMoveConfig_EnterClayface Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

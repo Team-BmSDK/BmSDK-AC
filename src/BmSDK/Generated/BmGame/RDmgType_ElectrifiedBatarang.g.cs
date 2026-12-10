@@ -31,7 +31,7 @@ public partial class RDmgType_ElectrifiedBatarang : BmSDK.BmGame.RDmgType_Electr
     /// <summary>
     /// Constructs a new RDmgType_ElectrifiedBatarang
     /// </summary>
-    public RDmgType_ElectrifiedBatarang(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RDmgType_ElectrifiedBatarang Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RDmgType_ElectrifiedBatarang(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RDmgType_ElectrifiedBatarang Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

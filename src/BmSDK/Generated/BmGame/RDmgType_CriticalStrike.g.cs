@@ -31,7 +31,7 @@ public partial class RDmgType_CriticalStrike : BmSDK.BmGame.RDmgType_HeavyStrike
     /// <summary>
     /// Constructs a new RDmgType_CriticalStrike
     /// </summary>
-    public RDmgType_CriticalStrike(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RDmgType_CriticalStrike Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RDmgType_CriticalStrike(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RDmgType_CriticalStrike Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

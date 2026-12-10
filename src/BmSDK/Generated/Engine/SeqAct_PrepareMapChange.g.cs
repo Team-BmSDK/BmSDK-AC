@@ -31,7 +31,7 @@ public partial class SeqAct_PrepareMapChange : BmSDK.Engine.SeqAct_Latent, BmSDK
     /// <summary>
     /// Constructs a new SeqAct_PrepareMapChange
     /// </summary>
-    public SeqAct_PrepareMapChange(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, SeqAct_PrepareMapChange Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public SeqAct_PrepareMapChange(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, SeqAct_PrepareMapChange Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

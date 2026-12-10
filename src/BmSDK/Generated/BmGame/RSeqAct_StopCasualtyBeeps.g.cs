@@ -31,7 +31,7 @@ public partial class RSeqAct_StopCasualtyBeeps : BmSDK.Engine.SequenceAction, Bm
     /// <summary>
     /// Constructs a new RSeqAct_StopCasualtyBeeps
     /// </summary>
-    public RSeqAct_StopCasualtyBeeps(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RSeqAct_StopCasualtyBeeps Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RSeqAct_StopCasualtyBeeps(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RSeqAct_StopCasualtyBeeps Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

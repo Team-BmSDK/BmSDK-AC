@@ -31,7 +31,7 @@ public partial class RDmgType_Grundy : BmSDK.BmGame.RDmgType_NoXP, BmSDK.IGameOb
     /// <summary>
     /// Constructs a new RDmgType_Grundy
     /// </summary>
-    public RDmgType_Grundy(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RDmgType_Grundy Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RDmgType_Grundy(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RDmgType_Grundy Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

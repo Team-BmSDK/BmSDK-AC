@@ -31,7 +31,7 @@ public partial class RActorFactoryRPathNode : BmSDK.Engine.ActorFactory, BmSDK.I
     /// <summary>
     /// Constructs a new RActorFactoryRPathNode
     /// </summary>
-    public RActorFactoryRPathNode(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RActorFactoryRPathNode Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RActorFactoryRPathNode(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RActorFactoryRPathNode Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

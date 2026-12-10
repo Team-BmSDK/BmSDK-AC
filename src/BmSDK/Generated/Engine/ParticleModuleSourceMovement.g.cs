@@ -31,7 +31,7 @@ public partial class ParticleModuleSourceMovement : BmSDK.Engine.ParticleModuleL
     /// <summary>
     /// Constructs a new ParticleModuleSourceMovement
     /// </summary>
-    public ParticleModuleSourceMovement(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, ParticleModuleSourceMovement Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public ParticleModuleSourceMovement(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, ParticleModuleSourceMovement Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

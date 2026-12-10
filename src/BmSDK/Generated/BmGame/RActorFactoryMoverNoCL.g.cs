@@ -31,7 +31,7 @@ public partial class RActorFactoryMoverNoCL : BmSDK.Engine.ActorFactoryMover, Bm
     /// <summary>
     /// Constructs a new RActorFactoryMoverNoCL
     /// </summary>
-    public RActorFactoryMoverNoCL(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RActorFactoryMoverNoCL Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RActorFactoryMoverNoCL(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RActorFactoryMoverNoCL Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

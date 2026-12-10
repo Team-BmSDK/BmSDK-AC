@@ -31,7 +31,7 @@ public partial class RDmgType_Challenge_TimeOut : BmSDK.BmGame.RDamageType, BmSD
     /// <summary>
     /// Constructs a new RDmgType_Challenge_TimeOut
     /// </summary>
-    public RDmgType_Challenge_TimeOut(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RDmgType_Challenge_TimeOut Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RDmgType_Challenge_TimeOut(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RDmgType_Challenge_TimeOut Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

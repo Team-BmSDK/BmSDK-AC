@@ -31,7 +31,7 @@ public partial class K2Node_Func_NewComp : BmSDK.Engine.K2Node_Func, BmSDK.IGame
     /// <summary>
     /// Constructs a new K2Node_Func_NewComp
     /// </summary>
-    public K2Node_Func_NewComp(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, K2Node_Func_NewComp Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public K2Node_Func_NewComp(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, K2Node_Func_NewComp Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

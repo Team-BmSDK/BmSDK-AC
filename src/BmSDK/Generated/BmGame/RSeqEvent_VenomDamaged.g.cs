@@ -31,7 +31,7 @@ public partial class RSeqEvent_VenomDamaged : BmSDK.Engine.SequenceEvent, BmSDK.
     /// <summary>
     /// Constructs a new RSeqEvent_VenomDamaged
     /// </summary>
-    public RSeqEvent_VenomDamaged(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RSeqEvent_VenomDamaged Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RSeqEvent_VenomDamaged(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RSeqEvent_VenomDamaged Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

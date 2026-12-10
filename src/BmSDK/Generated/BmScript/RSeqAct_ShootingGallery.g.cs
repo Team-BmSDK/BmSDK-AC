@@ -31,7 +31,7 @@ public partial class RSeqAct_ShootingGallery : BmSDK.Engine.SeqAct_Latent, BmSDK
     /// <summary>
     /// Constructs a new RSeqAct_ShootingGallery
     /// </summary>
-    public RSeqAct_ShootingGallery(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RSeqAct_ShootingGallery Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RSeqAct_ShootingGallery(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RSeqAct_ShootingGallery Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

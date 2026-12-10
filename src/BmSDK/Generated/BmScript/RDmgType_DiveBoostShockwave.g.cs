@@ -31,7 +31,7 @@ public partial class RDmgType_DiveBoostShockwave : BmSDK.BmGame.RDmgType_HeavySt
     /// <summary>
     /// Constructs a new RDmgType_DiveBoostShockwave
     /// </summary>
-    public RDmgType_DiveBoostShockwave(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RDmgType_DiveBoostShockwave Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RDmgType_DiveBoostShockwave(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RDmgType_DiveBoostShockwave Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

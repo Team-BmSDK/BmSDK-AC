@@ -31,7 +31,7 @@ public partial class RSpecialMoveConfig_CwPounceToTarget : BmSDK.BmGame.RSpecial
     /// <summary>
     /// Constructs a new RSpecialMoveConfig_CwPounceToTarget
     /// </summary>
-    public RSpecialMoveConfig_CwPounceToTarget(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RSpecialMoveConfig_CwPounceToTarget Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RSpecialMoveConfig_CwPounceToTarget(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RSpecialMoveConfig_CwPounceToTarget Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

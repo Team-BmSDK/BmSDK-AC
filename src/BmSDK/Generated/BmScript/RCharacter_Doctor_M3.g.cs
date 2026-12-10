@@ -31,7 +31,7 @@ public partial class RCharacter_Doctor_M3 : BmSDK.BmGame.RCharacter_CopBase, BmS
     /// <summary>
     /// Constructs a new RCharacter_Doctor_M3
     /// </summary>
-    public RCharacter_Doctor_M3(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RCharacter_Doctor_M3 Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RCharacter_Doctor_M3(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RCharacter_Doctor_M3 Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

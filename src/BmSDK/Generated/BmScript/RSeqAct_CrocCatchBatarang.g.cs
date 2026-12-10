@@ -31,7 +31,7 @@ public partial class RSeqAct_CrocCatchBatarang : BmSDK.Engine.SeqAct_Latent, BmS
     /// <summary>
     /// Constructs a new RSeqAct_CrocCatchBatarang
     /// </summary>
-    public RSeqAct_CrocCatchBatarang(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RSeqAct_CrocCatchBatarang Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RSeqAct_CrocCatchBatarang(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RSeqAct_CrocCatchBatarang Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

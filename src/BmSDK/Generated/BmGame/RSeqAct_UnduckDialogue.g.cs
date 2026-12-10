@@ -31,7 +31,7 @@ public partial class RSeqAct_UnduckDialogue : BmSDK.Engine.SeqAct_Latent, BmSDK.
     /// <summary>
     /// Constructs a new RSeqAct_UnduckDialogue
     /// </summary>
-    public RSeqAct_UnduckDialogue(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RSeqAct_UnduckDialogue Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RSeqAct_UnduckDialogue(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RSeqAct_UnduckDialogue Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

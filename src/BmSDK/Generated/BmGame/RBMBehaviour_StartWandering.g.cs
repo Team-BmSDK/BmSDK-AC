@@ -31,7 +31,7 @@ public partial class RBMBehaviour_StartWandering : BmSDK.BmGame.RBMBehaviour, Bm
     /// <summary>
     /// Constructs a new RBMBehaviour_StartWandering
     /// </summary>
-    public RBMBehaviour_StartWandering(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RBMBehaviour_StartWandering Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RBMBehaviour_StartWandering(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RBMBehaviour_StartWandering Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

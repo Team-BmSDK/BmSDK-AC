@@ -31,7 +31,7 @@ public partial class RCharacter_GuardBM2_Tiger1NoseBreak : BmSDK.BmScript.RChara
     /// <summary>
     /// Constructs a new RCharacter_GuardBM2_Tiger1NoseBreak
     /// </summary>
-    public RCharacter_GuardBM2_Tiger1NoseBreak(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RCharacter_GuardBM2_Tiger1NoseBreak Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RCharacter_GuardBM2_Tiger1NoseBreak(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RCharacter_GuardBM2_Tiger1NoseBreak Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.

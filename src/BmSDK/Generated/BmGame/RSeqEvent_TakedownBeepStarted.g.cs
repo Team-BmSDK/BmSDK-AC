@@ -31,7 +31,7 @@ public partial class RSeqEvent_TakedownBeepStarted : BmSDK.Engine.SequenceEvent,
     /// <summary>
     /// Constructs a new RSeqEvent_TakedownBeepStarted
     /// </summary>
-    public RSeqEvent_TakedownBeepStarted(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RSeqEvent_TakedownBeepStarted Template = null) : base(ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)) { }
+    public RSeqEvent_TakedownBeepStarted(BmSDK.GameObject Outer, string Name = null, BmSDK.GameObject.EObjectFlags SetFlags = 0, RSeqEvent_TakedownBeepStarted Template = null) { BmSDK.Framework.MarshalUtil.InitNewWrapper(this, () => ConstructObjectInternal(StaticClass(), Outer, Name, SetFlags, Template)); }
 
     /// <summary>
     /// Constructs a new wrapper instance from the given object pointer.
