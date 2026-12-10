@@ -58,6 +58,9 @@ internal static class ScriptManager
         platform: Platform.X86,
         allowUnsafe: true
     );
+    public static readonly EmitOptions EmitOptions = new(
+        debugInformationFormat: DebugInformationFormat.PortablePdb
+    );
 
     private record LoadedMod(Mod Mod, AssemblyLoadContext Alc, List<Script> Scripts);
 
@@ -332,7 +335,7 @@ internal static class ScriptManager
 
         var peStream = new MemoryStream();
         var pdbStream = new MemoryStream();
-        var emitResult = compilation.Emit(peStream, pdbStream);
+        var emitResult = compilation.Emit(peStream, pdbStream, options: EmitOptions);
 
         if (!emitResult.Success)
         {
