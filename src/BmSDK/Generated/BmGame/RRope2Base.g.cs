@@ -339,25 +339,6 @@ public partial class RRope2Base : BmSDK.Engine.Actor, BmSDK.BmGame.RBatarangable
     }
 
     /// <summary>
-    /// Function: CopyRopeActorParams
-    /// </summary>
-    public unsafe virtual void CopyRopeActorParams(BmSDK.BmGame.RRope2Base CopyParams)
-    {
-        var funcManaged = this.FindFunction("CopyRopeActorParams", false);
-        byte* paramsPtr = stackalloc byte[4];
-        BmSDK.Framework.MarshalUtil.ToUnmanaged(CopyParams, paramsPtr + 0);
-        var oldFlags = funcManaged.FunctionFlags;
-        var oldNative = funcManaged.iNative;
-        funcManaged.FunctionFlags &= ~BmSDK.Function.EFunctionFlags.FUNC_Native;
-        funcManaged.FunctionFlags |= BmSDK.Function.EFunctionFlags.FUNC_Defined;
-        funcManaged.iNative = 0;
-        BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
-        funcManaged.iNative = oldNative;
-        funcManaged.FunctionFlags = oldFlags;
-        return;
-    }
-
-    /// <summary>
     /// Function: SpawnRope
     /// </summary>
     public unsafe virtual BmSDK.BmGame.RRope2Base SpawnRope()

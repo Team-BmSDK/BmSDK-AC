@@ -79,87 +79,6 @@ public partial class Canvas : BmSDK.GameObject, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// Function: DrawTextureDoubleLine
-    /// </summary>
-    public unsafe virtual void DrawTextureDoubleLine(System.Numerics.Vector3 StartPoint, System.Numerics.Vector3 EndPoint, float Perc, float Spacing, float Width, BmSDK.GameObject.FColor LineColor, BmSDK.GameObject.FColor AltLineColor, BmSDK.Engine.Texture Tex, float U, float V, float UL, float VL)
-    {
-        var funcManaged = this.FindFunction("DrawTextureDoubleLine", false);
-        byte* paramsPtr = stackalloc byte[64];
-        BmSDK.Framework.MarshalUtil.ToUnmanaged(StartPoint, paramsPtr + 0);
-        BmSDK.Framework.MarshalUtil.ToUnmanaged(EndPoint, paramsPtr + 12);
-        BmSDK.Framework.MarshalUtil.ToUnmanaged(Perc, paramsPtr + 24);
-        BmSDK.Framework.MarshalUtil.ToUnmanaged(Spacing, paramsPtr + 28);
-        BmSDK.Framework.MarshalUtil.ToUnmanaged(Width, paramsPtr + 32);
-        BmSDK.Framework.MarshalUtil.ToUnmanaged(LineColor, paramsPtr + 36);
-        BmSDK.Framework.MarshalUtil.ToUnmanaged(AltLineColor, paramsPtr + 40);
-        BmSDK.Framework.MarshalUtil.ToUnmanaged(Tex, paramsPtr + 44);
-        BmSDK.Framework.MarshalUtil.ToUnmanaged(U, paramsPtr + 48);
-        BmSDK.Framework.MarshalUtil.ToUnmanaged(V, paramsPtr + 52);
-        BmSDK.Framework.MarshalUtil.ToUnmanaged(UL, paramsPtr + 56);
-        BmSDK.Framework.MarshalUtil.ToUnmanaged(VL, paramsPtr + 60);
-        var oldFlags = funcManaged.FunctionFlags;
-        var oldNative = funcManaged.iNative;
-        funcManaged.FunctionFlags &= ~BmSDK.Function.EFunctionFlags.FUNC_Native;
-        funcManaged.FunctionFlags |= BmSDK.Function.EFunctionFlags.FUNC_Defined;
-        funcManaged.iNative = 0;
-        BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
-        funcManaged.iNative = oldNative;
-        funcManaged.FunctionFlags = oldFlags;
-        return;
-    }
-
-    /// <summary>
-    /// Function: DrawTextureLine
-    /// </summary>
-    public unsafe virtual void DrawTextureLine(System.Numerics.Vector3 StartPoint, System.Numerics.Vector3 EndPoint, float Perc, float Width, BmSDK.GameObject.FColor LineColor, BmSDK.Engine.Texture LineTexture, float U, float V, float UL, float VL)
-    {
-        var funcManaged = this.FindFunction("DrawTextureLine", false);
-        byte* paramsPtr = stackalloc byte[56];
-        BmSDK.Framework.MarshalUtil.ToUnmanaged(StartPoint, paramsPtr + 0);
-        BmSDK.Framework.MarshalUtil.ToUnmanaged(EndPoint, paramsPtr + 12);
-        BmSDK.Framework.MarshalUtil.ToUnmanaged(Perc, paramsPtr + 24);
-        BmSDK.Framework.MarshalUtil.ToUnmanaged(Width, paramsPtr + 28);
-        BmSDK.Framework.MarshalUtil.ToUnmanaged(LineColor, paramsPtr + 32);
-        BmSDK.Framework.MarshalUtil.ToUnmanaged(LineTexture, paramsPtr + 36);
-        BmSDK.Framework.MarshalUtil.ToUnmanaged(U, paramsPtr + 40);
-        BmSDK.Framework.MarshalUtil.ToUnmanaged(V, paramsPtr + 44);
-        BmSDK.Framework.MarshalUtil.ToUnmanaged(UL, paramsPtr + 48);
-        BmSDK.Framework.MarshalUtil.ToUnmanaged(VL, paramsPtr + 52);
-        var oldFlags = funcManaged.FunctionFlags;
-        var oldNative = funcManaged.iNative;
-        funcManaged.FunctionFlags &= ~BmSDK.Function.EFunctionFlags.FUNC_Native;
-        funcManaged.FunctionFlags |= BmSDK.Function.EFunctionFlags.FUNC_Defined;
-        funcManaged.iNative = 0;
-        BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
-        funcManaged.iNative = oldNative;
-        funcManaged.FunctionFlags = oldFlags;
-        return;
-    }
-
-    /// <summary>
-    /// Function: Draw2DLine
-    /// </summary>
-    public unsafe virtual void Draw2DLine(float X1, float Y1, float X2, float Y2, BmSDK.GameObject.FColor LineColor)
-    {
-        var funcManaged = this.FindFunction("Draw2DLine", false);
-        byte* paramsPtr = stackalloc byte[20];
-        BmSDK.Framework.MarshalUtil.ToUnmanaged(X1, paramsPtr + 0);
-        BmSDK.Framework.MarshalUtil.ToUnmanaged(Y1, paramsPtr + 4);
-        BmSDK.Framework.MarshalUtil.ToUnmanaged(X2, paramsPtr + 8);
-        BmSDK.Framework.MarshalUtil.ToUnmanaged(Y2, paramsPtr + 12);
-        BmSDK.Framework.MarshalUtil.ToUnmanaged(LineColor, paramsPtr + 16);
-        var oldFlags = funcManaged.FunctionFlags;
-        var oldNative = funcManaged.iNative;
-        funcManaged.FunctionFlags &= ~BmSDK.Function.EFunctionFlags.FUNC_Native;
-        funcManaged.FunctionFlags |= BmSDK.Function.EFunctionFlags.FUNC_Defined;
-        funcManaged.iNative = 0;
-        BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
-        funcManaged.iNative = oldNative;
-        funcManaged.FunctionFlags = oldFlags;
-        return;
-    }
-
-    /// <summary>
     /// Function: SetDrawColor
     /// </summary>
     public unsafe virtual void SetDrawColor(byte R, byte G, byte B, byte A = default)
@@ -242,86 +161,6 @@ public partial class Canvas : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Function: PopTransform
-    /// </summary>
-    public unsafe virtual void PopTransform()
-    {
-        var funcManaged = this.FindFunction("PopTransform", false);
-        byte* paramsPtr = stackalloc byte[0];
-        var oldFlags = funcManaged.FunctionFlags;
-        var oldNative = funcManaged.iNative;
-        funcManaged.FunctionFlags &= ~BmSDK.Function.EFunctionFlags.FUNC_Native;
-        funcManaged.FunctionFlags |= BmSDK.Function.EFunctionFlags.FUNC_Defined;
-        funcManaged.iNative = 0;
-        BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
-        funcManaged.iNative = oldNative;
-        funcManaged.FunctionFlags = oldFlags;
-        return;
-    }
-
-    /// <summary>
-    /// Function: PushTranslationMatrix
-    /// </summary>
-    public unsafe virtual void PushTranslationMatrix(System.Numerics.Vector3 TranslationVector)
-    {
-        var funcManaged = this.FindFunction("PushTranslationMatrix", false);
-        byte* paramsPtr = stackalloc byte[12];
-        BmSDK.Framework.MarshalUtil.ToUnmanaged(TranslationVector, paramsPtr + 0);
-        var oldFlags = funcManaged.FunctionFlags;
-        var oldNative = funcManaged.iNative;
-        funcManaged.FunctionFlags &= ~BmSDK.Function.EFunctionFlags.FUNC_Native;
-        funcManaged.FunctionFlags |= BmSDK.Function.EFunctionFlags.FUNC_Defined;
-        funcManaged.iNative = 0;
-        BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
-        funcManaged.iNative = oldNative;
-        funcManaged.FunctionFlags = oldFlags;
-        return;
-    }
-
-    /// <summary>
-    /// Function: ProjectSphereBounds
-    /// </summary>
-    public unsafe virtual void ProjectSphereBounds(System.Numerics.Vector3 Center, float Radius, out System.Numerics.Vector2 Min, out System.Numerics.Vector2 Max)
-    {
-        var funcManaged = this.FindFunction("ProjectSphereBounds", false);
-        byte* paramsPtr = stackalloc byte[32];
-        BmSDK.Framework.MarshalUtil.ToUnmanaged(Center, paramsPtr + 0);
-        BmSDK.Framework.MarshalUtil.ToUnmanaged(Radius, paramsPtr + 12);
-        var oldFlags = funcManaged.FunctionFlags;
-        var oldNative = funcManaged.iNative;
-        funcManaged.FunctionFlags &= ~BmSDK.Function.EFunctionFlags.FUNC_Native;
-        funcManaged.FunctionFlags |= BmSDK.Function.EFunctionFlags.FUNC_Defined;
-        funcManaged.iNative = 0;
-        BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
-        funcManaged.iNative = oldNative;
-        funcManaged.FunctionFlags = oldFlags;
-        Min = BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector2>(paramsPtr + 16);
-        Max = BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector2>(paramsPtr + 24);
-        return;
-    }
-
-    /// <summary>
-    /// Function: ProjectStaticMeshBounds
-    /// </summary>
-    public unsafe virtual bool ProjectStaticMeshBounds(BmSDK.Engine.StaticMeshComponent MeshComponent, out System.Numerics.Vector2 Min, out System.Numerics.Vector2 Max)
-    {
-        var funcManaged = this.FindFunction("ProjectStaticMeshBounds", false);
-        byte* paramsPtr = stackalloc byte[24];
-        BmSDK.Framework.MarshalUtil.ToUnmanaged(MeshComponent, paramsPtr + 0);
-        var oldFlags = funcManaged.FunctionFlags;
-        var oldNative = funcManaged.iNative;
-        funcManaged.FunctionFlags &= ~BmSDK.Function.EFunctionFlags.FUNC_Native;
-        funcManaged.FunctionFlags |= BmSDK.Function.EFunctionFlags.FUNC_Defined;
-        funcManaged.iNative = 0;
-        BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
-        funcManaged.iNative = oldNative;
-        funcManaged.FunctionFlags = oldFlags;
-        Min = BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector2>(paramsPtr + 4);
-        Max = BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector2>(paramsPtr + 12);
-        return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 20);
-    }
-
-    /// <summary>
     /// Function: WorldToPixel
     /// </summary>
     public unsafe virtual bool WorldToPixel(System.Numerics.Vector3 InPosition, out System.Numerics.Vector3 OutPosition)
@@ -339,27 +178,6 @@ public partial class Canvas : BmSDK.GameObject, BmSDK.IGameObject
         funcManaged.FunctionFlags = oldFlags;
         OutPosition = BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 12);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 24);
-    }
-
-    /// <summary>
-    /// Function: DeProject
-    /// </summary>
-    public unsafe virtual void DeProject(System.Numerics.Vector2 ScreenPos, out System.Numerics.Vector3 WorldOrigin, out System.Numerics.Vector3 WorldDirection)
-    {
-        var funcManaged = this.FindFunction("DeProject", false);
-        byte* paramsPtr = stackalloc byte[32];
-        BmSDK.Framework.MarshalUtil.ToUnmanaged(ScreenPos, paramsPtr + 0);
-        var oldFlags = funcManaged.FunctionFlags;
-        var oldNative = funcManaged.iNative;
-        funcManaged.FunctionFlags &= ~BmSDK.Function.EFunctionFlags.FUNC_Native;
-        funcManaged.FunctionFlags |= BmSDK.Function.EFunctionFlags.FUNC_Defined;
-        funcManaged.iNative = 0;
-        BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
-        funcManaged.iNative = oldNative;
-        funcManaged.FunctionFlags = oldFlags;
-        WorldOrigin = BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 8);
-        WorldDirection = BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 20);
-        return;
     }
 
     /// <summary>
@@ -460,55 +278,6 @@ public partial class Canvas : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Function: DrawTris
-    /// </summary>
-    public unsafe virtual void DrawTris(BmSDK.Engine.Texture Tex, BmSDK.TArray<BmSDK.Engine.Canvas.FCanvasUVTri> Triangles)
-    {
-        var funcManaged = this.FindFunction("DrawTris", false);
-        byte* paramsPtr = stackalloc byte[16];
-        BmSDK.Framework.MarshalUtil.ToUnmanaged(Tex, paramsPtr + 0);
-        BmSDK.Framework.MarshalUtil.ToUnmanaged(Triangles, paramsPtr + 4);
-        var oldFlags = funcManaged.FunctionFlags;
-        var oldNative = funcManaged.iNative;
-        funcManaged.FunctionFlags &= ~BmSDK.Function.EFunctionFlags.FUNC_Native;
-        funcManaged.FunctionFlags |= BmSDK.Function.EFunctionFlags.FUNC_Defined;
-        funcManaged.iNative = 0;
-        BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
-        funcManaged.iNative = oldNative;
-        funcManaged.FunctionFlags = oldFlags;
-        return;
-    }
-
-    /// <summary>
-    /// Function: DrawTileStretched
-    /// </summary>
-    public unsafe virtual void DrawTileStretched(BmSDK.Engine.Texture Tex, float XL, float YL, float U, float V, float UL, float VL, BmSDK.GameObject.FLinearColor LColor = default, bool bStretchHorizontally = default, bool bStretchVertically = default, float ScalingFactor = default)
-    {
-        var funcManaged = this.FindFunction("DrawTileStretched", false);
-        byte* paramsPtr = stackalloc byte[56];
-        BmSDK.Framework.MarshalUtil.ToUnmanaged(Tex, paramsPtr + 0);
-        BmSDK.Framework.MarshalUtil.ToUnmanaged(XL, paramsPtr + 4);
-        BmSDK.Framework.MarshalUtil.ToUnmanaged(YL, paramsPtr + 8);
-        BmSDK.Framework.MarshalUtil.ToUnmanaged(U, paramsPtr + 12);
-        BmSDK.Framework.MarshalUtil.ToUnmanaged(V, paramsPtr + 16);
-        BmSDK.Framework.MarshalUtil.ToUnmanaged(UL, paramsPtr + 20);
-        BmSDK.Framework.MarshalUtil.ToUnmanaged(VL, paramsPtr + 24);
-        BmSDK.Framework.MarshalUtil.ToUnmanaged(LColor, paramsPtr + 28);
-        BmSDK.Framework.MarshalUtil.ToUnmanaged(bStretchHorizontally, paramsPtr + 44);
-        BmSDK.Framework.MarshalUtil.ToUnmanaged(bStretchVertically, paramsPtr + 48);
-        BmSDK.Framework.MarshalUtil.ToUnmanaged(ScalingFactor, paramsPtr + 52);
-        var oldFlags = funcManaged.FunctionFlags;
-        var oldNative = funcManaged.iNative;
-        funcManaged.FunctionFlags &= ~BmSDK.Function.EFunctionFlags.FUNC_Native;
-        funcManaged.FunctionFlags |= BmSDK.Function.EFunctionFlags.FUNC_Defined;
-        funcManaged.iNative = 0;
-        BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
-        funcManaged.iNative = oldNative;
-        funcManaged.FunctionFlags = oldFlags;
-        return;
-    }
-
-    /// <summary>
     /// Function: DrawRotatedMaterialTile
     /// </summary>
     public unsafe virtual void DrawRotatedMaterialTile(BmSDK.Engine.MaterialInterface Mat, BmSDK.Rotator Rotation, float XL, float YL, float U = default, float V = default, float UL = default, float VL = default, float AnchorX = default, float AnchorY = default)
@@ -516,34 +285,6 @@ public partial class Canvas : BmSDK.GameObject, BmSDK.IGameObject
         var funcManaged = this.FindFunction("DrawRotatedMaterialTile", false);
         byte* paramsPtr = stackalloc byte[48];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Mat, paramsPtr + 0);
-        BmSDK.Framework.MarshalUtil.ToUnmanaged(Rotation, paramsPtr + 4);
-        BmSDK.Framework.MarshalUtil.ToUnmanaged(XL, paramsPtr + 16);
-        BmSDK.Framework.MarshalUtil.ToUnmanaged(YL, paramsPtr + 20);
-        BmSDK.Framework.MarshalUtil.ToUnmanaged(U, paramsPtr + 24);
-        BmSDK.Framework.MarshalUtil.ToUnmanaged(V, paramsPtr + 28);
-        BmSDK.Framework.MarshalUtil.ToUnmanaged(UL, paramsPtr + 32);
-        BmSDK.Framework.MarshalUtil.ToUnmanaged(VL, paramsPtr + 36);
-        BmSDK.Framework.MarshalUtil.ToUnmanaged(AnchorX, paramsPtr + 40);
-        BmSDK.Framework.MarshalUtil.ToUnmanaged(AnchorY, paramsPtr + 44);
-        var oldFlags = funcManaged.FunctionFlags;
-        var oldNative = funcManaged.iNative;
-        funcManaged.FunctionFlags &= ~BmSDK.Function.EFunctionFlags.FUNC_Native;
-        funcManaged.FunctionFlags |= BmSDK.Function.EFunctionFlags.FUNC_Defined;
-        funcManaged.iNative = 0;
-        BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
-        funcManaged.iNative = oldNative;
-        funcManaged.FunctionFlags = oldFlags;
-        return;
-    }
-
-    /// <summary>
-    /// Function: DrawRotatedTile
-    /// </summary>
-    public unsafe virtual void DrawRotatedTile(BmSDK.Engine.Texture Tex, BmSDK.Rotator Rotation, float XL, float YL, float U, float V, float UL, float VL, float AnchorX = default, float AnchorY = default)
-    {
-        var funcManaged = this.FindFunction("DrawRotatedTile", false);
-        byte* paramsPtr = stackalloc byte[48];
-        BmSDK.Framework.MarshalUtil.ToUnmanaged(Tex, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Rotation, paramsPtr + 4);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(XL, paramsPtr + 16);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(YL, paramsPtr + 20);
@@ -579,27 +320,6 @@ public partial class Canvas : BmSDK.GameObject, BmSDK.IGameObject
         BmSDK.Framework.MarshalUtil.ToUnmanaged(UL, paramsPtr + 20);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(VL, paramsPtr + 24);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bClipTile, paramsPtr + 28);
-        var oldFlags = funcManaged.FunctionFlags;
-        var oldNative = funcManaged.iNative;
-        funcManaged.FunctionFlags &= ~BmSDK.Function.EFunctionFlags.FUNC_Native;
-        funcManaged.FunctionFlags |= BmSDK.Function.EFunctionFlags.FUNC_Defined;
-        funcManaged.iNative = 0;
-        BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
-        funcManaged.iNative = oldNative;
-        funcManaged.FunctionFlags = oldFlags;
-        return;
-    }
-
-    /// <summary>
-    /// Function: PreOptimizeDrawTiles
-    /// </summary>
-    public unsafe virtual void PreOptimizeDrawTiles(int Num, BmSDK.Engine.Texture Tex, BmSDK.Engine.EngineTypes.EBlendMode Blend = default)
-    {
-        var funcManaged = this.FindFunction("PreOptimizeDrawTiles", false);
-        byte* paramsPtr = stackalloc byte[9];
-        BmSDK.Framework.MarshalUtil.ToUnmanaged(Num, paramsPtr + 0);
-        BmSDK.Framework.MarshalUtil.ToUnmanaged(Tex, paramsPtr + 4);
-        BmSDK.Framework.MarshalUtil.ToUnmanaged(Blend, paramsPtr + 8);
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
         funcManaged.FunctionFlags &= ~BmSDK.Function.EFunctionFlags.FUNC_Native;
