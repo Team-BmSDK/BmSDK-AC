@@ -97,25 +97,6 @@ public partial class DownloadableContentEnumerator : BmSDK.GameObject, BmSDK.IGa
     }
 
     /// <summary>
-    /// Function: InstallDLC
-    /// </summary>
-    public unsafe virtual void InstallDLC(BmSDK.FString DLCName)
-    {
-        var funcManaged = this.FindFunction("InstallDLC", false);
-        byte* paramsPtr = stackalloc byte[12];
-        BmSDK.Framework.MarshalUtil.ToUnmanaged(DLCName, paramsPtr + 0);
-        var oldFlags = funcManaged.FunctionFlags;
-        var oldNative = funcManaged.iNative;
-        funcManaged.FunctionFlags &= ~BmSDK.Function.EFunctionFlags.FUNC_Native;
-        funcManaged.FunctionFlags |= BmSDK.Function.EFunctionFlags.FUNC_Defined;
-        funcManaged.iNative = 0;
-        BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
-        funcManaged.iNative = oldNative;
-        funcManaged.FunctionFlags = oldFlags;
-        return;
-    }
-
-    /// <summary>
     /// Function: InstallAllDLC
     /// </summary>
     public unsafe virtual void InstallAllDLC()
@@ -123,25 +104,6 @@ public partial class DownloadableContentEnumerator : BmSDK.GameObject, BmSDK.IGa
         var funcManaged = this.FindFunction("InstallAllDLC", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
-        return;
-    }
-
-    /// <summary>
-    /// Function: DeleteDLC
-    /// </summary>
-    public unsafe virtual void DeleteDLC(BmSDK.FString DLCName)
-    {
-        var funcManaged = this.FindFunction("DeleteDLC", false);
-        byte* paramsPtr = stackalloc byte[12];
-        BmSDK.Framework.MarshalUtil.ToUnmanaged(DLCName, paramsPtr + 0);
-        var oldFlags = funcManaged.FunctionFlags;
-        var oldNative = funcManaged.iNative;
-        funcManaged.FunctionFlags &= ~BmSDK.Function.EFunctionFlags.FUNC_Native;
-        funcManaged.FunctionFlags |= BmSDK.Function.EFunctionFlags.FUNC_Defined;
-        funcManaged.iNative = 0;
-        BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
-        funcManaged.iNative = oldNative;
-        funcManaged.FunctionFlags = oldFlags;
         return;
     }
 

@@ -93,25 +93,6 @@ public partial class StateObject : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Function: Enable
-    /// </summary>
-    public unsafe virtual void Enable(BmSDK.FName ProbeFunc)
-    {
-        var funcManaged = this.FindFunction("Enable", false);
-        byte* paramsPtr = stackalloc byte[8];
-        BmSDK.Framework.MarshalUtil.ToUnmanaged(ProbeFunc, paramsPtr + 0);
-        var oldFlags = funcManaged.FunctionFlags;
-        var oldNative = funcManaged.iNative;
-        funcManaged.FunctionFlags &= ~BmSDK.Function.EFunctionFlags.FUNC_Native;
-        funcManaged.FunctionFlags |= BmSDK.Function.EFunctionFlags.FUNC_Defined;
-        funcManaged.iNative = 0;
-        BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
-        funcManaged.iNative = oldNative;
-        funcManaged.FunctionFlags = oldFlags;
-        return;
-    }
-
-    /// <summary>
     /// Function: ContinuedState
     /// </summary>
     public unsafe virtual void ContinuedState()

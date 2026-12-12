@@ -231,50 +231,6 @@ public partial class RBatarangProjectile_Controllable : BmSDK.BmGame.RBatarangPr
     }
 
     /// <summary>
-    /// Function: CheckLevelLimitsForRCBatarang
-    /// </summary>
-    public unsafe virtual bool CheckLevelLimitsForRCBatarang(BmSDK.BmGame.RLevelVolume PlayerLevelVolume, BmSDK.FName BatarangLevelName, BmSDK.BmGame.RLevelVolume FromLevelVolume, BmSDK.FName ToLevelName)
-    {
-        var funcManaged = this.FindFunction("CheckLevelLimitsForRCBatarang", false);
-        byte* paramsPtr = stackalloc byte[28];
-        BmSDK.Framework.MarshalUtil.ToUnmanaged(PlayerLevelVolume, paramsPtr + 0);
-        BmSDK.Framework.MarshalUtil.ToUnmanaged(BatarangLevelName, paramsPtr + 4);
-        BmSDK.Framework.MarshalUtil.ToUnmanaged(FromLevelVolume, paramsPtr + 12);
-        BmSDK.Framework.MarshalUtil.ToUnmanaged(ToLevelName, paramsPtr + 16);
-        var oldFlags = funcManaged.FunctionFlags;
-        var oldNative = funcManaged.iNative;
-        funcManaged.FunctionFlags &= ~BmSDK.Function.EFunctionFlags.FUNC_Native;
-        funcManaged.FunctionFlags |= BmSDK.Function.EFunctionFlags.FUNC_Defined;
-        funcManaged.iNative = 0;
-        BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
-        funcManaged.iNative = oldNative;
-        funcManaged.FunctionFlags = oldFlags;
-        return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 24);
-    }
-
-    /// <summary>
-    /// Function: GetLevelBorderHit
-    /// </summary>
-    public unsafe virtual bool GetLevelBorderHit(out System.Numerics.Vector3 HitLocation, System.Numerics.Vector3 Loc, System.Numerics.Vector3 Dir, float Range)
-    {
-        var funcManaged = this.FindFunction("GetLevelBorderHit", false);
-        byte* paramsPtr = stackalloc byte[44];
-        BmSDK.Framework.MarshalUtil.ToUnmanaged(Loc, paramsPtr + 12);
-        BmSDK.Framework.MarshalUtil.ToUnmanaged(Dir, paramsPtr + 24);
-        BmSDK.Framework.MarshalUtil.ToUnmanaged(Range, paramsPtr + 36);
-        var oldFlags = funcManaged.FunctionFlags;
-        var oldNative = funcManaged.iNative;
-        funcManaged.FunctionFlags &= ~BmSDK.Function.EFunctionFlags.FUNC_Native;
-        funcManaged.FunctionFlags |= BmSDK.Function.EFunctionFlags.FUNC_Defined;
-        funcManaged.iNative = 0;
-        BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
-        funcManaged.iNative = oldNative;
-        funcManaged.FunctionFlags = oldFlags;
-        HitLocation = BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 0);
-        return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 40);
-    }
-
-    /// <summary>
     /// Function: CalculateHeightLimit
     /// </summary>
     public unsafe virtual void CalculateHeightLimit()
@@ -455,25 +411,6 @@ public partial class RBatarangProjectile_Controllable : BmSDK.BmGame.RBatarangPr
     {
         var funcManaged = this.FindFunction("ExtraHitCheck", false);
         byte* paramsPtr = stackalloc byte[0];
-        var oldFlags = funcManaged.FunctionFlags;
-        var oldNative = funcManaged.iNative;
-        funcManaged.FunctionFlags &= ~BmSDK.Function.EFunctionFlags.FUNC_Native;
-        funcManaged.FunctionFlags |= BmSDK.Function.EFunctionFlags.FUNC_Defined;
-        funcManaged.iNative = 0;
-        BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
-        funcManaged.iNative = oldNative;
-        funcManaged.FunctionFlags = oldFlags;
-        return;
-    }
-
-    /// <summary>
-    /// Function: PlayFlipAnimation
-    /// </summary>
-    public unsafe virtual void PlayFlipAnimation(float InPosition)
-    {
-        var funcManaged = this.FindFunction("PlayFlipAnimation", false);
-        byte* paramsPtr = stackalloc byte[4];
-        BmSDK.Framework.MarshalUtil.ToUnmanaged(InPosition, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
         funcManaged.FunctionFlags &= ~BmSDK.Function.EFunctionFlags.FUNC_Native;

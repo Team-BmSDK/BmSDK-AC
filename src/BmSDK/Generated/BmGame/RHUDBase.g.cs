@@ -142,26 +142,6 @@ public partial class RHUDBase : BmSDK.Engine.HUD, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Function: GetPromptYPosition
-    /// </summary>
-    public unsafe virtual int GetPromptYPosition(int scr_width, int scr_height)
-    {
-        var funcManaged = this.FindFunction("GetPromptYPosition", false);
-        byte* paramsPtr = stackalloc byte[12];
-        BmSDK.Framework.MarshalUtil.ToUnmanaged(scr_width, paramsPtr + 0);
-        BmSDK.Framework.MarshalUtil.ToUnmanaged(scr_height, paramsPtr + 4);
-        var oldFlags = funcManaged.FunctionFlags;
-        var oldNative = funcManaged.iNative;
-        funcManaged.FunctionFlags &= ~BmSDK.Function.EFunctionFlags.FUNC_Native;
-        funcManaged.FunctionFlags |= BmSDK.Function.EFunctionFlags.FUNC_Defined;
-        funcManaged.iNative = 0;
-        BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
-        funcManaged.iNative = oldNative;
-        funcManaged.FunctionFlags = oldFlags;
-        return BmSDK.Framework.MarshalUtil.ToManaged<int>(paramsPtr + 8);
-    }
-
-    /// <summary>
     /// Function: DumpAssets
     /// </summary>
     public unsafe virtual void DumpAssets(bool bViewIt = default)
