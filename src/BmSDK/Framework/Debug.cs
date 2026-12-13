@@ -9,11 +9,14 @@ public static class Debug
     private static readonly ConsoleColor s_defaultColor = Console.ForegroundColor;
 
     /// <summary>
-    /// Mirrors log output to BmSDK.log.
+    /// Mirrors log output to BmSDK.log, after the lines BmSDK.Host wrote there.
     /// </summary>
     internal static void InitFileLog()
     {
-        var writer = new StreamWriter(Path.Combine(FileUtils.GetBinariesPath(), "BmSDK.log"))
+        var writer = new StreamWriter(
+            Path.Combine(FileUtils.GetBinariesPath(), "BmSDK.log"),
+            append: true
+        )
         {
             AutoFlush = true,
         };
