@@ -1048,24 +1048,6 @@ public partial class RPersistentOptions : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Function: SavePS3LeaderboardCache
-    /// </summary>
-    public unsafe virtual void SavePS3LeaderboardCache()
-    {
-        var funcManaged = this.FindFunction("SavePS3LeaderboardCache", false);
-        byte* paramsPtr = stackalloc byte[0];
-        var oldFlags = funcManaged.FunctionFlags;
-        var oldNative = funcManaged.iNative;
-        funcManaged.FunctionFlags &= ~BmSDK.Function.EFunctionFlags.FUNC_Native;
-        funcManaged.FunctionFlags |= BmSDK.Function.EFunctionFlags.FUNC_Defined;
-        funcManaged.iNative = 0;
-        BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
-        funcManaged.iNative = oldNative;
-        funcManaged.FunctionFlags = oldFlags;
-        return;
-    }
-
-    /// <summary>
     /// Function: ClearPS3LeaderboardCache
     /// </summary>
     public unsafe virtual void ClearPS3LeaderboardCache()

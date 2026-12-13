@@ -91,24 +91,6 @@ public partial class AkProximityTracker : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Function: EvaluateAudioActivation
-    /// </summary>
-    public unsafe override float EvaluateAudioActivation()
-    {
-        var funcManaged = this.FindFunction("EvaluateAudioActivation", false);
-        byte* paramsPtr = stackalloc byte[4];
-        var oldFlags = funcManaged.FunctionFlags;
-        var oldNative = funcManaged.iNative;
-        funcManaged.FunctionFlags &= ~BmSDK.Function.EFunctionFlags.FUNC_Native;
-        funcManaged.FunctionFlags |= BmSDK.Function.EFunctionFlags.FUNC_Defined;
-        funcManaged.iNative = 0;
-        BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
-        funcManaged.iNative = oldNative;
-        funcManaged.FunctionFlags = oldFlags;
-        return BmSDK.Framework.MarshalUtil.ToManaged<float>(paramsPtr + 0);
-    }
-
-    /// <summary>
     /// ByteProperty: ProximityFollowListener
     /// </summary>
     public unsafe BmSDK.Engine.AkWwise.EListenerID ProximityFollowListener

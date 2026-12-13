@@ -125,24 +125,6 @@ public partial class RCapeSkeletalMeshComponent : BmSDK.Engine.SkeletalMeshCompo
     }
 
     /// <summary>
-    /// Function: GetCapeComponent
-    /// </summary>
-    public unsafe virtual BmSDK.BmGame.RCapeComponent GetCapeComponent()
-    {
-        var funcManaged = this.FindFunction("GetCapeComponent", false);
-        byte* paramsPtr = stackalloc byte[4];
-        var oldFlags = funcManaged.FunctionFlags;
-        var oldNative = funcManaged.iNative;
-        funcManaged.FunctionFlags &= ~BmSDK.Function.EFunctionFlags.FUNC_Native;
-        funcManaged.FunctionFlags |= BmSDK.Function.EFunctionFlags.FUNC_Defined;
-        funcManaged.iNative = 0;
-        BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
-        funcManaged.iNative = oldNative;
-        funcManaged.FunctionFlags = oldFlags;
-        return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RCapeComponent>(paramsPtr + 0);
-    }
-
-    /// <summary>
     /// ArrayProperty: CoreAnimSets
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.AnimSet> CoreAnimSets

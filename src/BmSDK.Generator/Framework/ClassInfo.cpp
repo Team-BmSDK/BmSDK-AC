@@ -237,7 +237,9 @@ ClassInfo::ClassInfo(UClass* _class) : StructInfo((UStruct*)_class)
         {
             auto func = (UFunction*)field;
             auto flags = (uint32_t)func->FunctionFlags;
-            if (flags & ((uint32_t)EFunctionFlags::FUNC_Operator | (uint32_t)EFunctionFlags::FUNC_Iterator))
+            // The cooker left FUNC_Unreferenced functions out of FuncMap, so FindFunction can't find them.
+            if (flags & ((uint32_t)EFunctionFlags::FUNC_Operator | (uint32_t)EFunctionFlags::FUNC_Iterator |
+                    (uint32_t)EFunctionFlags::FUNC_Unreferenced))
             {
                 continue;
             }

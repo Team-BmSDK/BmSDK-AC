@@ -79,48 +79,6 @@ public partial class RB_Spring : BmSDK.Engine.ActorComponent, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// Function: Clear
-    /// </summary>
-    public unsafe virtual void Clear()
-    {
-        var funcManaged = this.FindFunction("Clear", false);
-        byte* paramsPtr = stackalloc byte[0];
-        var oldFlags = funcManaged.FunctionFlags;
-        var oldNative = funcManaged.iNative;
-        funcManaged.FunctionFlags &= ~BmSDK.Function.EFunctionFlags.FUNC_Native;
-        funcManaged.FunctionFlags |= BmSDK.Function.EFunctionFlags.FUNC_Defined;
-        funcManaged.iNative = 0;
-        BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
-        funcManaged.iNative = oldNative;
-        funcManaged.FunctionFlags = oldFlags;
-        return;
-    }
-
-    /// <summary>
-    /// Function: SetComponents
-    /// </summary>
-    public unsafe virtual void SetComponents(BmSDK.Engine.PrimitiveComponent InComponent1, BmSDK.FName InBoneName1, System.Numerics.Vector3 Position1, BmSDK.Engine.PrimitiveComponent InComponent2, BmSDK.FName InBoneName2, System.Numerics.Vector3 Position2)
-    {
-        var funcManaged = this.FindFunction("SetComponents", false);
-        byte* paramsPtr = stackalloc byte[48];
-        BmSDK.Framework.MarshalUtil.ToUnmanaged(InComponent1, paramsPtr + 0);
-        BmSDK.Framework.MarshalUtil.ToUnmanaged(InBoneName1, paramsPtr + 4);
-        BmSDK.Framework.MarshalUtil.ToUnmanaged(Position1, paramsPtr + 12);
-        BmSDK.Framework.MarshalUtil.ToUnmanaged(InComponent2, paramsPtr + 24);
-        BmSDK.Framework.MarshalUtil.ToUnmanaged(InBoneName2, paramsPtr + 28);
-        BmSDK.Framework.MarshalUtil.ToUnmanaged(Position2, paramsPtr + 36);
-        var oldFlags = funcManaged.FunctionFlags;
-        var oldNative = funcManaged.iNative;
-        funcManaged.FunctionFlags &= ~BmSDK.Function.EFunctionFlags.FUNC_Native;
-        funcManaged.FunctionFlags |= BmSDK.Function.EFunctionFlags.FUNC_Defined;
-        funcManaged.iNative = 0;
-        BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
-        funcManaged.iNative = oldNative;
-        funcManaged.FunctionFlags = oldFlags;
-        return;
-    }
-
-    /// <summary>
     /// ComponentProperty: Component1
     /// </summary>
     public unsafe BmSDK.Engine.PrimitiveComponent Component1

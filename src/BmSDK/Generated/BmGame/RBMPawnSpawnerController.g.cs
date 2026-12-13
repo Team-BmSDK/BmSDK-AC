@@ -112,25 +112,6 @@ public partial class RBMPawnSpawnerController : BmSDK.Engine.SeqAct_Latent, BmSD
     }
 
     /// <summary>
-    /// Function: GetPawnSpawner
-    /// </summary>
-    public unsafe virtual BmSDK.BmGame.RBmPawnSpawner GetPawnSpawner(int Index)
-    {
-        var funcManaged = this.FindFunction("GetPawnSpawner", false);
-        byte* paramsPtr = stackalloc byte[8];
-        BmSDK.Framework.MarshalUtil.ToUnmanaged(Index, paramsPtr + 0);
-        var oldFlags = funcManaged.FunctionFlags;
-        var oldNative = funcManaged.iNative;
-        funcManaged.FunctionFlags &= ~BmSDK.Function.EFunctionFlags.FUNC_Native;
-        funcManaged.FunctionFlags |= BmSDK.Function.EFunctionFlags.FUNC_Defined;
-        funcManaged.iNative = 0;
-        BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
-        funcManaged.iNative = oldNative;
-        funcManaged.FunctionFlags = oldFlags;
-        return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RBmPawnSpawner>(paramsPtr + 4);
-    }
-
-    /// <summary>
     /// Function: GetNumberActive
     /// </summary>
     public unsafe virtual int GetNumberActive(int Index)

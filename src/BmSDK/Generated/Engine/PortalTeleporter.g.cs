@@ -86,24 +86,6 @@ public partial class PortalTeleporter : BmSDK.Engine.SceneCapturePortalActor, Bm
     }
 
     /// <summary>
-    /// Function: CreatePortalTexture
-    /// </summary>
-    public unsafe virtual BmSDK.Engine.TextureRenderTarget2D CreatePortalTexture()
-    {
-        var funcManaged = this.FindFunction("CreatePortalTexture", false);
-        byte* paramsPtr = stackalloc byte[4];
-        var oldFlags = funcManaged.FunctionFlags;
-        var oldNative = funcManaged.iNative;
-        funcManaged.FunctionFlags &= ~BmSDK.Function.EFunctionFlags.FUNC_Native;
-        funcManaged.FunctionFlags |= BmSDK.Function.EFunctionFlags.FUNC_Defined;
-        funcManaged.iNative = 0;
-        BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
-        funcManaged.iNative = oldNative;
-        funcManaged.FunctionFlags = oldFlags;
-        return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.TextureRenderTarget2D>(paramsPtr + 0);
-    }
-
-    /// <summary>
     /// Function: TransformHitLocation
     /// </summary>
     public unsafe virtual System.Numerics.Vector3 TransformHitLocation(System.Numerics.Vector3 HitLocation)

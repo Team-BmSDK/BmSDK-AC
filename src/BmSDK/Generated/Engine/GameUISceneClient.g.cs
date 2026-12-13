@@ -180,24 +180,6 @@ public partial class GameUISceneClient : BmSDK.Engine.UISceneClient, BmSDK.IGame
     }
 
     /// <summary>
-    /// Function: GetCurrentNetMode
-    /// </summary>
-    public unsafe static BmSDK.Engine.WorldInfo.ENetMode GetCurrentNetMode()
-    {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("GetCurrentNetMode", true);
-        byte* paramsPtr = stackalloc byte[1];
-        var oldFlags = funcManaged.FunctionFlags;
-        var oldNative = funcManaged.iNative;
-        funcManaged.FunctionFlags &= ~BmSDK.Function.EFunctionFlags.FUNC_Native;
-        funcManaged.FunctionFlags |= BmSDK.Function.EFunctionFlags.FUNC_Defined;
-        funcManaged.iNative = 0;
-        BmSDK.Framework.GameFunctions.ProcessEvent(StaticClass().DefaultObject.Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
-        funcManaged.iNative = oldNative;
-        funcManaged.FunctionFlags = oldFlags;
-        return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.WorldInfo.ENetMode>(paramsPtr + 0);
-    }
-
-    /// <summary>
     /// FloatProperty: LatestDeltaTime
     /// </summary>
     public unsafe float LatestDeltaTime

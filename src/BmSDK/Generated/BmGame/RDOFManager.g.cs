@@ -128,25 +128,6 @@ public partial class RDOFManager : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Function: SetDof
-    /// </summary>
-    public unsafe virtual void SetDof(out BmSDK.Engine.PostProcessVolume.FPostProcessSettings PP)
-    {
-        var funcManaged = this.FindFunction("SetDof", false);
-        byte* paramsPtr = stackalloc byte[400];
-        var oldFlags = funcManaged.FunctionFlags;
-        var oldNative = funcManaged.iNative;
-        funcManaged.FunctionFlags &= ~BmSDK.Function.EFunctionFlags.FUNC_Native;
-        funcManaged.FunctionFlags |= BmSDK.Function.EFunctionFlags.FUNC_Defined;
-        funcManaged.iNative = 0;
-        BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
-        funcManaged.iNative = oldNative;
-        funcManaged.FunctionFlags = oldFlags;
-        PP = BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.PostProcessVolume.FPostProcessSettings>(paramsPtr + 0);
-        return;
-    }
-
-    /// <summary>
     /// Function: ResetBlurs
     /// </summary>
     public unsafe virtual void ResetBlurs()

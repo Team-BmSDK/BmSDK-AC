@@ -198,24 +198,6 @@ public partial class RGFxGameViewportClient : BmSDK.Engine.GameViewportClient, B
     }
 
     /// <summary>
-    /// Function: GetDisplayGammaReferenceBrightness
-    /// </summary>
-    public unsafe virtual float GetDisplayGammaReferenceBrightness()
-    {
-        var funcManaged = this.FindFunction("GetDisplayGammaReferenceBrightness", false);
-        byte* paramsPtr = stackalloc byte[4];
-        var oldFlags = funcManaged.FunctionFlags;
-        var oldNative = funcManaged.iNative;
-        funcManaged.FunctionFlags &= ~BmSDK.Function.EFunctionFlags.FUNC_Native;
-        funcManaged.FunctionFlags |= BmSDK.Function.EFunctionFlags.FUNC_Defined;
-        funcManaged.iNative = 0;
-        BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
-        funcManaged.iNative = oldNative;
-        funcManaged.FunctionFlags = oldFlags;
-        return BmSDK.Framework.MarshalUtil.ToManaged<float>(paramsPtr + 0);
-    }
-
-    /// <summary>
     /// Function: InstallOurGFxHandlers
     /// </summary>
     public unsafe virtual bool InstallOurGFxHandlers()
@@ -231,24 +213,6 @@ public partial class RGFxGameViewportClient : BmSDK.Engine.GameViewportClient, B
         funcManaged.iNative = oldNative;
         funcManaged.FunctionFlags = oldFlags;
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
-    }
-
-    /// <summary>
-    /// Function: SetupGameFonts
-    /// </summary>
-    public unsafe virtual void SetupGameFonts()
-    {
-        var funcManaged = this.FindFunction("SetupGameFonts", false);
-        byte* paramsPtr = stackalloc byte[0];
-        var oldFlags = funcManaged.FunctionFlags;
-        var oldNative = funcManaged.iNative;
-        funcManaged.FunctionFlags &= ~BmSDK.Function.EFunctionFlags.FUNC_Native;
-        funcManaged.FunctionFlags |= BmSDK.Function.EFunctionFlags.FUNC_Defined;
-        funcManaged.iNative = 0;
-        BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
-        funcManaged.iNative = oldNative;
-        funcManaged.FunctionFlags = oldFlags;
-        return;
     }
 
     /// <summary>

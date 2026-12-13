@@ -10,8 +10,4 @@ namespace BmSDK.Engine;
 /// </summary>
 public partial interface UIDataStorePublisher : BmSDK.Engine.UIDataStoreSubscriber
 {
-    /// <summary>
-    /// Function: SaveSubscriberValue
-    /// </summary>
-    public unsafe bool SaveSubscriberValue(out BmSDK.TArray<BmSDK.Engine.UIDataStore> out_BoundDataStores, int BindingIndex = default);
 }

@@ -10,6 +10,7 @@ enum class EFunctionFlags : DWORD
     FUNC_Operator = 0x1000,
     FUNC_Static = 0x2000,
     FUNC_Private = 0x40000,
+    FUNC_Unreferenced = 0x80000000,
 };
 
 class UFunction : public UStruct

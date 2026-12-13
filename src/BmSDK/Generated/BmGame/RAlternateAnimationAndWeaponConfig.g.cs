@@ -127,24 +127,6 @@ public partial class RAlternateAnimationAndWeaponConfig : BmSDK.BmGame.RConfig, 
     }
 
     /// <summary>
-    /// Function: FixBrokenDefault
-    /// </summary>
-    public unsafe virtual void FixBrokenDefault()
-    {
-        var funcManaged = this.FindFunction("FixBrokenDefault", false);
-        byte* paramsPtr = stackalloc byte[0];
-        var oldFlags = funcManaged.FunctionFlags;
-        var oldNative = funcManaged.iNative;
-        funcManaged.FunctionFlags &= ~BmSDK.Function.EFunctionFlags.FUNC_Native;
-        funcManaged.FunctionFlags |= BmSDK.Function.EFunctionFlags.FUNC_Defined;
-        funcManaged.iNative = 0;
-        BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
-        funcManaged.iNative = oldNative;
-        funcManaged.FunctionFlags = oldFlags;
-        return;
-    }
-
-    /// <summary>
     /// Struct: FAdditiveOverlayAnimNames
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 16)]
