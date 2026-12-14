@@ -2,15 +2,18 @@
 
 #include "Framework/offsets.h"
 #include "Framework/detour_manager.h"
+#include "log.h"
+#include "runtime.h"
 
 static void init_runtime() {
-    // Bail out on unsupported builds rather than detouring a bogus address
-    if (!offsets::init()) {
-        return;
+    logging::init(runtime::get_exe_dir());
+    try {
+        offsets::init();
+        DetourRestoreAfterWith();
+        DetourManager::RegisterEngineLoopPreInitDetour();
+    } catch (const logging::Error& e) {
+        logging::report_failure(e.message, true);
     }
-
-    DetourRestoreAfterWith();
-    DetourManager::RegisterEngineLoopPreInitDetour();
 }
 
 BOOL APIENTRY DllMain(HMODULE hModule, DWORD ul_reason_for_call, LPVOID lpReserved) {

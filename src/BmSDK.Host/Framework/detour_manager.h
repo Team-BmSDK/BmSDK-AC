@@ -4,6 +4,8 @@
 
 #include <detours/detours.h>
 
+#include "../log.h"
+
 #define DECLARE_DETOUR(NAME, RETURN, CONV, ...) \
     using NAME##Func = RETURN (CONV*)(__VA_ARGS__); \
     NAME##Func NAME = nullptr;
@@ -14,15 +16,23 @@ private:
 
 public:
     template <typename TFunc>
-    inline static bool Attach(uintptr_t pOrigAddr, TFunc* pOrigFunc, TFunc pDetourFunc) {
+    inline static void Attach(uintptr_t pOrigAddr, TFunc* pOrigFunc, TFunc pDetourFunc) {
         // Set original function reference
         *pOrigFunc = (TFunc)pOrigAddr;
 
         // Register detour
         DetourTransactionBegin();
         DetourUpdateThread(GetCurrentThread());
-        DetourAttach(&(PVOID&)*pOrigFunc, pDetourFunc);
-        return DetourTransactionCommit() == NO_ERROR;
+        LONG rc = DetourAttach(&(PVOID&)*pOrigFunc, pDetourFunc);
+        if (rc != NO_ERROR) {
+            DetourTransactionAbort();
+            logging::throw_error(L"Failed to detour 0x{:08X} ({})", pOrigAddr, logging::describe_win32_error(rc));
+        }
+
+        rc = DetourTransactionCommit();
+        if (rc != NO_ERROR) {
+            logging::throw_error(L"Failed to commit the detour of 0x{:08X} ({})", pOrigAddr, logging::describe_win32_error(rc));
+        }
     }
 
     static void RegisterEngineLoopPreInitDetour();
