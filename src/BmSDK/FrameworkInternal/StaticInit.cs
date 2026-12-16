@@ -5,7 +5,7 @@ namespace BmSDK.Framework;
 
 internal static partial class StaticInit
 {
-    public const BindingFlags FuncSearchFlags =
+    private const BindingFlags FuncSearchFlags =
         BindingFlags.Instance | BindingFlags.Static | BindingFlags.Public;
 
     public static bool TryGetManagedTypeForClassPath(
@@ -38,6 +38,16 @@ internal static partial class StaticInit
     }
 
     /// <summary>
+    /// Finds the binding of an engine function by name, or null if there is none.
+    /// </summary>
+    public static MethodInfo? FindBinding(Type type, string methodName) =>
+        type.GetMember(methodName, MemberTypes.Method, FuncSearchFlags)
+            .Cast<MethodInfo>()
+            // Handwritten overloads, e.g. of RBMPawnAI.InitCharacter, aren't virtual.
+            .OrderByDescending(m => m.IsVirtual)
+            .FirstOrDefault();
+
+    /// <summary>
     /// This function enumerates all supers until it finds the first class that declares the requested method.
     /// This is necessary so a method of a non-declaring subclass can be redirected.
     /// </summary>
@@ -47,7 +57,7 @@ internal static partial class StaticInit
     /// <exception cref="ArgumentException">If the method couldn't be found.</exception>
     public static Type GetDeclaringTypeForMethod(Type type, string methodName) =>
         Guard.NotNull(
-            type.GetMethod(methodName, FuncSearchFlags)?.DeclaringType,
+            FindBinding(type, methodName)?.DeclaringType,
             $"{type} and its supers have no declaration of the method '{methodName}'."
         );
 

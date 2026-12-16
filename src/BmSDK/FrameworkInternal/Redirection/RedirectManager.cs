@@ -37,7 +37,7 @@ internal static class RedirectManager
     public static bool CheckSignature(MethodInfo redirect, Type targetType, string targetMethod)
     {
         // Methods that only exist in a state have no binding to compare with.
-        var target = targetType.GetMethod(targetMethod, StaticInit.FuncSearchFlags);
+        var target = StaticInit.FindBinding(targetType, targetMethod);
         if (target is null)
         {
             return true;
