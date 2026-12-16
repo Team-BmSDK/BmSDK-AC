@@ -32,10 +32,10 @@ internal sealed class LocalRedirectManager(BindingFlags genericRedirSearchFlags)
     > _localRedirsDict = [];
 
     /// <summary>
-    /// Maps ScriptComponents to Lists of keys for <see cref="_localRedirsDict"/>.
+    /// Maps ScriptComponents to sets of keys for <see cref="_localRedirsDict"/>.
     /// This is used for cleanup inside of <see cref="GameObject.DetachScriptComponent(IScriptComponent)"/>
     /// </summary>
-    private readonly Dictionary<IScriptComponent, List<(IntPtr, string)>> _componentRedirsDict = [];
+    private readonly Dictionary<IScriptComponent, HashSet<(IntPtr, string)>> _componentRedirsDict = [];
 
     /// <summary>
     /// Finds and stores component redirector methods defined on the specified ScriptComponent type.
