@@ -203,11 +203,14 @@ internal sealed class LocalRedirectManager(BindingFlags genericRedirSearchFlags)
     {
         var redirFunc = localRedirInfo.RedirectMethod;
 
-        // Marshal args
-        var args = stackPtr->ParamsToManaged(localRedirInfo.ParamTypes).ToArray();
-
         // Execute detour
-        var result = localRedirInfo.Invoker.Invoke(obj: localRedirInfo.Component, arguments: args);
+        var result = RedirectManager.InvokeRedirect(
+            localRedirInfo.Invoker,
+            localRedirInfo.Component,
+            self: null,
+            localRedirInfo.ParamTypes,
+            stackPtr
+        );
 
         // Marshal result back (if non-void)
         if (redirFunc.ReturnType != typeof(void))

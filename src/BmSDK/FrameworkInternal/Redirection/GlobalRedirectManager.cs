@@ -204,15 +204,14 @@ internal sealed class GlobalRedirectManager(BindingFlags genericRedirSearchFlags
     {
         var redirMethod = redirInfo.RedirectMethod;
 
-        // Marshal args, add self as first arg if needed.
-        var args = stackPtr->ParamsToManaged(redirInfo.GetParamTypes(funcObj));
-        if (!funcObj.IsStatic)
-        {
-            args = args.Prepend(selfObj);
-        }
-
-        // Execute detour
-        var result = redirInfo.Invoker.Invoke(obj: null, arguments: args.ToArray());
+        // Execute detour, add self as first arg if needed
+        var result = RedirectManager.InvokeRedirect(
+            redirInfo.Invoker,
+            component: null,
+            self: funcObj.IsStatic ? null : selfObj,
+            redirInfo.GetParamTypes(funcObj),
+            stackPtr
+        );
 
         // Marshal result back (if non-void)
         if (redirMethod.ReturnType != typeof(void))

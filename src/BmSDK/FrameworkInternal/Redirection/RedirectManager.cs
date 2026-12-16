@@ -30,7 +30,8 @@ internal static class RedirectManager
     /// <summary>
     /// Checks a redirect's signature against the generated binding of its target method and logs an error
     /// if they differ, because the mismatch would otherwise only show once the game calls the function.
-    /// Objects may be declared as a base or derived type, and enums as their underlying type.
+    /// Objects may be declared as a base or derived type, enums as their underlying type, and out parameters
+    /// by value if the redirect only reads them.
     /// </summary>
     /// <returns>False, if the redirect must not be registered</returns>
     public static bool CheckSignature(MethodInfo redirect, Type targetType, string targetMethod)
@@ -43,10 +44,7 @@ internal static class RedirectManager
         }
 
         var actual = redirect.GetParameters().Select(p => p.ParameterType).ToList();
-        var expected = target
-            .GetParameters()
-            .Select(p => p.ParameterType.IsByRef ? p.ParameterType.GetElementType()! : p.ParameterType)
-            .ToList();
+        var expected = target.GetParameters().Select(p => p.ParameterType).ToList();
 
         // Global redirects take the instance as their first parameter.
         if (redirect.IsStatic && !target.IsStatic)
@@ -73,6 +71,14 @@ internal static class RedirectManager
 
     private static bool AreTypesCompatible(Type actual, Type expected)
     {
+        if (actual.IsByRef && !expected.IsByRef)
+        {
+            return false;
+        }
+
+        actual = GetValueType(actual);
+        expected = GetValueType(expected);
+
         if (actual.IsAssignableTo(typeof(GameObject)) && expected.IsAssignableTo(typeof(GameObject)))
         {
             return actual.IsAssignableFrom(expected) || expected.IsAssignableFrom(actual);
@@ -191,6 +197,43 @@ internal static class RedirectManager
 
         return true;
     }
+
+    /// <summary>
+    /// Calls a redirect method with the arguments of the redirected call,
+    /// then writes the out parameters it changed back to the caller.
+    /// <paramref name="self"/> is passed as the first argument, unless it's null.
+    /// </summary>
+    public static unsafe object? InvokeRedirect(
+        MethodInvoker invoker,
+        IScriptComponent? component,
+        GameObject? self,
+        Type[] paramTypes,
+        FFrame* stackPtr
+    )
+    {
+        var parameters = stackPtr->GetParams();
+        var values = parameters
+            .Select((p, i) => MarshalUtil.ToManaged(p.Address, GetValueType(paramTypes[i])))
+            .ToArray();
+
+        object?[] args = self is null ? [.. values] : [self, .. values];
+        var result = invoker.Invoke(component, args);
+
+        var firstParam = args.Length - values.Length;
+        for (var i = 0; i < values.Length; i++)
+        {
+            // Skip unchanged values: the redirect may have changed the caller's variable by other means.
+            var newValue = args[firstParam + i];
+            if (paramTypes[i].IsByRef && !Equals(newValue, values[i]))
+            {
+                MarshalUtil.ToUnmanaged(newValue, parameters[i].Address, GetValueType(paramTypes[i]));
+            }
+        }
+
+        return result;
+    }
+
+    private static Type GetValueType(Type type) => type.IsByRef ? type.GetElementType()! : type;
 
     /// <summary>
     /// Creates a collection of all redirects that apply to a specific object and method.

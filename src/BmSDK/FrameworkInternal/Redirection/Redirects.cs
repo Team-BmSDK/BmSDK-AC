@@ -119,15 +119,11 @@ internal sealed record RedirectCall(
     {
         // Copy over args to new buffer for call to original function
         var argsPtr = stackalloc byte[TargetFunc.PropertiesSize];
-        foreach (var param in TargetFunc.EnumerateParams())
+        var parameters = stackPtr->GetParams();
+        foreach (var (param, address) in parameters)
         {
             var size = param.ElementSize * param.ArrayDim;
-            Buffer.MemoryCopy(
-                (stackPtr->Locals + param.Offset).ToPointer(),
-                argsPtr + param.Offset,
-                size,
-                size
-            );
+            Buffer.MemoryCopy(address.ToPointer(), argsPtr + param.Offset, size, size);
         }
 
         // Call the actual target function and not an override
@@ -137,6 +133,13 @@ internal sealed record RedirectCall(
             (IntPtr)argsPtr,
             IntPtr.Zero
         );
+
+        // Pass out parameters back to the caller
+        foreach (var (param, address) in parameters.Where(p => p.Param.IsOut))
+        {
+            var size = param.ElementSize * param.ArrayDim;
+            Buffer.MemoryCopy(argsPtr + param.Offset, address.ToPointer(), size, size);
+        }
 
         // If there is a return value, pass it through
         var returnField = TargetFunc.GetReturnParam();
