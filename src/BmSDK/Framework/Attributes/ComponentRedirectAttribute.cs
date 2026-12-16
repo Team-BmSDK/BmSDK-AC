@@ -16,6 +16,7 @@ namespace BmSDK.Framework;
 /// The redirect's function signature must match the original's one-to-one:
 /// Return type, parameter types and parameter order must remain.
 /// Declare <see langword="out"/> parameters as <see langword="ref"/> to also get the value that the caller passed in.
+/// Native functions can't be redirected.
 /// Names and the access modifier are both irrelevant.</remarks>
 /// <example>
 /// [ScriptComponent]

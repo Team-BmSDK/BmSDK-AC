@@ -115,9 +115,20 @@ internal static class RedirectManager
     /// <summary>
     /// Configures any given UFunction for redirects. Should only be run, when sure that
     /// the function is actually redirected and after the function has been serialized.
+    /// Native functions are dequeued with a warning, because they never reach UObject::ProcessInternal().
     /// </summary>
-    public static void ConfigureFunction(Function func) =>
+    public static void ConfigureFunction(Function func)
+    {
+        if (func.FunctionFlags.HasFlag(Function.EFunctionFlags.FUNC_Native))
+        {
+            var funcPath = func.GetPathName();
+            s_redirectFuncs.Remove(funcPath);
+            Debug.LogWarning($"{funcPath} is native, so its redirects will never run.");
+            return;
+        }
+
         func.FunctionFlags |= Function.EFunctionFlags.FUNC_Defined;
+    }
 
     /// <summary>
     /// Configures every registered UFunction object for redirection.
@@ -129,6 +140,7 @@ internal static class RedirectManager
         s_redirectFuncs
             .Select(Game.FindObject<Function>)
             .OfType<Function>()
+            .ToList()
             .ForEach(ConfigureFunction);
     }
 
