@@ -5,7 +5,7 @@ namespace BmSDK.Framework;
 
 internal static partial class StaticInit
 {
-    private const BindingFlags FuncSearchFlags =
+    public const BindingFlags FuncSearchFlags =
         BindingFlags.Instance | BindingFlags.Static | BindingFlags.Public;
 
     public static bool TryGetManagedTypeForClassPath(

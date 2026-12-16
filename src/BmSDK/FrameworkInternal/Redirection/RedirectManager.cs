@@ -28,6 +28,62 @@ internal static class RedirectManager
     private static readonly Stack<RedirectCall> s_redirectCalls = [];
 
     /// <summary>
+    /// Checks a redirect's signature against the generated binding of its target method and logs an error
+    /// if they differ, because the mismatch would otherwise only show once the game calls the function.
+    /// Objects may be declared as a base or derived type, and enums as their underlying type.
+    /// </summary>
+    /// <returns>False, if the redirect must not be registered</returns>
+    public static bool CheckSignature(MethodInfo redirect, Type targetType, string targetMethod)
+    {
+        // Methods that only exist in a state have no binding to compare with.
+        var target = targetType.GetMethod(targetMethod, StaticInit.FuncSearchFlags);
+        if (target is null)
+        {
+            return true;
+        }
+
+        var actual = redirect.GetParameters().Select(p => p.ParameterType).ToList();
+        var expected = target
+            .GetParameters()
+            .Select(p => p.ParameterType.IsByRef ? p.ParameterType.GetElementType()! : p.ParameterType)
+            .ToList();
+
+        // Global redirects take the instance as their first parameter.
+        if (redirect.IsStatic && !target.IsStatic)
+        {
+            expected.Insert(0, targetType);
+        }
+
+        if (
+            actual.Count == expected.Count
+            && actual.Zip(expected).All(pair => AreTypesCompatible(pair.First, pair.Second))
+            && AreTypesCompatible(redirect.ReturnType, target.ReturnType)
+        )
+        {
+            return true;
+        }
+
+        Debug.LogError(
+            $"Dropped redirect {redirect.DeclaringType!.Name}.{redirect.Name}: to redirect "
+                + $"{targetType.Name}.{targetMethod}, it must take ({string.Join(", ", expected.Select(t => t.Name))}) "
+                + $"and return {target.ReturnType.Name}."
+        );
+        return false;
+    }
+
+    private static bool AreTypesCompatible(Type actual, Type expected)
+    {
+        if (actual.IsAssignableTo(typeof(GameObject)) && expected.IsAssignableTo(typeof(GameObject)))
+        {
+            return actual.IsAssignableFrom(expected) || expected.IsAssignableFrom(actual);
+        }
+
+        return GetUnderlyingType(actual) == GetUnderlyingType(expected);
+
+        static Type GetUnderlyingType(Type type) => type.IsEnum ? type.GetEnumUnderlyingType() : type;
+    }
+
+    /// <summary>
     /// Queues a function path to be configured for redirections after
     /// the UFunction object is created. This should be run during mod initialization.
     /// </summary>

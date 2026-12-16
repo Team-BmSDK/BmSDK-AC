@@ -61,6 +61,11 @@ internal sealed class GlobalRedirectManager(BindingFlags genericRedirSearchFlags
             );
         }
 
+        if (!RedirectManager.CheckSignature(redirectMi, targetType, redirAttr.TargetMethod))
+        {
+            return;
+        }
+
         // Store the redirect for later use.
         var redirInfo = new GlobalRedirectorInfo(
             targetType,

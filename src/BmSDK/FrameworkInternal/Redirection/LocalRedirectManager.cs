@@ -53,7 +53,10 @@ internal sealed class LocalRedirectManager(BindingFlags genericRedirSearchFlags)
         foreach (var func in componentType.GetMethods(_localRedirSearchFlags))
         {
             var redirAttr = func.GetCustomAttribute<ComponentRedirectAttribute>();
-            if (redirAttr == null)
+            if (
+                redirAttr == null
+                || !RedirectManager.CheckSignature(func, targetType, redirAttr.TargetMethod)
+            )
             {
                 continue;
             }
