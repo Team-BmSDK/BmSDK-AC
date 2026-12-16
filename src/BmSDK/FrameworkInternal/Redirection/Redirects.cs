@@ -118,14 +118,17 @@ internal sealed record RedirectCall(
     public unsafe void RunOriginal(FFrame* stackPtr, IntPtr result)
     {
         // Copy over args to new buffer for call to original function
-        var paramsSize = TargetFunc.EnumerateParams().Sum(p => p.ElementSize);
         var argsPtr = stackalloc byte[TargetFunc.PropertiesSize];
-        Buffer.MemoryCopy(
-            stackPtr->Locals.ToPointer(),
-            argsPtr,
-            paramsSize,
-            paramsSize
-        );
+        foreach (var param in TargetFunc.EnumerateParams())
+        {
+            var size = param.ElementSize * param.ArrayDim;
+            Buffer.MemoryCopy(
+                (stackPtr->Locals + param.Offset).ToPointer(),
+                argsPtr + param.Offset,
+                size,
+                size
+            );
+        }
 
         // Call the actual target function and not an override
         GameFunctions.ProcessEvent(
