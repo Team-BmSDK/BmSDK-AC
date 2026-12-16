@@ -207,7 +207,7 @@ internal sealed class LocalRedirectManager(BindingFlags genericRedirSearchFlags)
         var result = localRedirInfo.Invoker.Invoke(obj: localRedirInfo.Component, arguments: args);
 
         // Marshal result back (if non-void)
-        if (result != null && redirFunc.ReturnType != typeof(void))
+        if (redirFunc.ReturnType != typeof(void))
         {
             MarshalUtil.ToUnmanaged(result, Result, redirFunc.ReturnType);
         }

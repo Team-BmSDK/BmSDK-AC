@@ -210,7 +210,7 @@ internal sealed class GlobalRedirectManager(BindingFlags genericRedirSearchFlags
         var result = redirInfo.Invoker.Invoke(obj: null, arguments: args.ToArray());
 
         // Marshal result back (if non-void)
-        if (result != null && redirMethod.ReturnType != typeof(void))
+        if (redirMethod.ReturnType != typeof(void))
         {
             MarshalUtil.ToUnmanaged(result, Result, redirMethod.ReturnType);
         }
