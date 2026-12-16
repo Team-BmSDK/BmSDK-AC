@@ -98,11 +98,11 @@ internal readonly record struct CachedLocalRedirector(
 
 /// <summary>
 /// Record storing the data necessary to call multiple redirectors recursively.
-/// Used in <see cref="RedirectManager.ExecuteRedirector(GameObject, Function, string, FFrame*, nint)"/>.
+/// Used in <see cref="RedirectManager.ExecuteRedirector(GameObject, Function, string, FFrame*, nint, GameFunctions.ProcessInternalDelegate)"/>.
 /// </summary>
 /// <param name="TargetObj">Object the method is run on</param>
 /// <param name="TargetFunc">Method being redirected</param>
-/// <param name="Redirs">Each redirect that still exists for the
+/// <param name="Redirs">Each redirect that applies to the
 /// particular call of <paramref name="TargetFunc"/></param>
 internal sealed record RedirectCall(
     GameObject TargetObj,
@@ -110,12 +110,53 @@ internal sealed record RedirectCall(
     IGenericRedirect[] Redirs
 )
 {
-    private int _currIndex = 0;
+    private int _nextIndex = 0;
 
-    public IGenericRedirect? NextRedirect() =>
-        _currIndex < Redirs.Length ? Redirs[_currIndex++] : null;
+    public bool IsOriginalRunning { get; private set; }
 
-    public unsafe void RunOriginal(FFrame* stackPtr, IntPtr result)
+    /// <summary>
+    /// Runs the redirect after the one that is currently running, or the original after the last one.
+    /// <paramref name="funcObj"/> is the called function: <see cref="TargetFunc"/> or an override of it.
+    /// </summary>
+    public unsafe void RunNext(
+        Function funcObj,
+        FFrame* stackPtr,
+        IntPtr result,
+        GameFunctions.ProcessInternalDelegate original
+    )
+    {
+        if (_nextIndex < Redirs.Length)
+        {
+            var redir = Redirs[_nextIndex++];
+            try
+            {
+                redir.Run(TargetObj, funcObj, stackPtr, result);
+            }
+            finally
+            {
+                _nextIndex--;
+            }
+        }
+        else if (funcObj != TargetFunc)
+        {
+            // Comes back here with TargetFunc itself
+            RunOriginal(stackPtr, result);
+        }
+        else
+        {
+            IsOriginalRunning = true;
+            try
+            {
+                original(TargetObj.Ptr, (IntPtr)stackPtr, result);
+            }
+            finally
+            {
+                IsOriginalRunning = false;
+            }
+        }
+    }
+
+    private unsafe void RunOriginal(FFrame* stackPtr, IntPtr result)
     {
         // Copy over args to new buffer for call to original function
         var argsPtr = stackalloc byte[TargetFunc.PropertiesSize];

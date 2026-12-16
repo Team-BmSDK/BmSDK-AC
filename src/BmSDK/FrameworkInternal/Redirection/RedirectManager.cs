@@ -133,10 +133,14 @@ internal static class RedirectManager
     }
 
     /// <summary>
-    /// Executes the redirects from the UObject::ProcessInternal() context.
-    /// This is done by queuing the local redirects first and then the global ones.
-    /// After the initial setup, the next redirect is dequeued on re-entry.
+    /// Executes the redirects from the UObject::ProcessInternal() context: local redirects first, then global ones.
     /// </summary>
+    /// <remarks>
+    /// While a redirect runs, calling the same function on the same object continues to the next redirect and
+    /// finally to the original, no matter how often it's called or how deep the call is nested.
+    /// While the original runs, such a call is a new one that goes through all redirects again.
+    /// So a redirect never restarts itself, but recursion of the original function is still redirected.
+    /// </remarks>
     /// <returns>True, if any redirector was found and executed; false if not.
     /// As a consequence, the original should be called if false is returned.</returns>
     /// <see cref="Loader.ProcessInternalDetour(nint, nint, nint)"/>
@@ -145,49 +149,30 @@ internal static class RedirectManager
         Function funcObj,
         string funcPath,
         FFrame* stackPtr,
-        IntPtr Result
+        IntPtr Result,
+        GameFunctions.ProcessInternalDelegate original
     )
     {
-        // Prevent infinite recursion: if top of stack is the function object, treat as reentry
-        if (s_redirectCalls.TryPeek(out var lastCall))
+        if (FindRunningCall(selfObj, funcObj) is { } runningCall)
         {
-            // Atp we know this func is called by a redirect
-            // Therefore, it's okay and necessary to check for function overrides
-            if (lastCall.TargetObj == selfObj && funcObj.EnumerateSupersAndSelf().Contains(lastCall.TargetFunc))
-            {
-                // Call redirect if exists
-                var redir = lastCall.NextRedirect();
-                if (redir is not null)
-                {
-                    redir.Run(selfObj, funcObj, stackPtr, Result);
-                    return true;
-                }
-                // Call base implementation only once after redirects
-                else if (lastCall.TargetFunc != funcObj)
-                {
-                    lastCall.RunOriginal(stackPtr, Result);
-                    return true;
-                }
-
-                // Let base implementation run from RunOriginal call
-                return false;
-            }
+            runningCall.RunNext(funcObj, stackPtr, Result, original);
+            return true;
         }
 
         // Get redirects applicable to current function
-        var redirs = AcquireRedirects(selfObj, funcPath);
-        if (!redirs.Any())
+        var redirs = AcquireRedirects(selfObj, funcPath).ToArray();
+        if (redirs.Length == 0)
         {
             return false;
         }
 
         // Push this func to mark it as being actively redirected during this invocation
-        var newCall = new RedirectCall(selfObj, funcObj, redirs.ToArray());
+        var newCall = new RedirectCall(selfObj, funcObj, redirs);
         s_redirectCalls.Push(newCall);
 
         try
         {
-            newCall.NextRedirect()!.Run(selfObj, funcObj, stackPtr, Result);
+            newCall.RunNext(funcObj, stackPtr, Result, original);
         }
         finally
         {
@@ -196,6 +181,38 @@ internal static class RedirectManager
         }
 
         return true;
+    }
+
+    /// <summary>
+    /// Gets the innermost call of the function on the object, if one of its redirects is running.
+    /// </summary>
+    private static RedirectCall? FindRunningCall(GameObject selfObj, Function funcObj)
+    {
+        var isInnermost = true;
+        foreach (var call in s_redirectCalls)
+        {
+            if (call.TargetObj == selfObj)
+            {
+                if (call.TargetFunc == funcObj)
+                {
+                    return call.IsOriginalRunning ? null : call;
+                }
+
+                // A redirect that calls its target by name gets the override, if there is one.
+                if (
+                    isInnermost
+                    && !call.IsOriginalRunning
+                    && funcObj.EnumerateSupersAndSelf().Contains(call.TargetFunc)
+                )
+                {
+                    return call;
+                }
+            }
+
+            isInnermost = false;
+        }
+
+        return null;
     }
 
     /// <summary>
