@@ -1,5 +1,27 @@
 # Changelog
 
+## [0.22.0](https://github.com/Team-BmSDK/BmSDK-AC/compare/v0.21.0...v0.22.0) (2026-12-17)
+
+
+### ⚠ BREAKING CHANGES
+
+* redirects whose parameters or return type don't match the original method are no longer registered. This was always required, but e.g. a void redirect of a function with a return value used to run.
+* Some native functions aren't generated anymore because calling them would crash the game (they don't have a backing implementation). Mods couldn't have used them but the API surface does change here.
+* calls from C# now run the version of a function for the object's current state, so mods that relied on the class-level version may behave differently.
+
+### Features
+
+* Make function calls and redirects state-aware ([#147](https://github.com/Team-BmSDK/BmSDK-AC/issues/147)) (@Samuil1337) ([5aa9623](https://github.com/Team-BmSDK/BmSDK-AC/commit/5aa962367bd01c9b48f4ee884a2310e8cc1227b3))
+
+
+### Bug Fixes
+
+* Don't generate unreferenced functions ([#150](https://github.com/Team-BmSDK/BmSDK-AC/issues/150)) (@Samuil1337) ([29039ba](https://github.com/Team-BmSDK/BmSDK-AC/commit/29039ba6a03a4748d83507c22ef18c3f720dae98))
+* Emit portable PDBs for compiled mods ([#152](https://github.com/Team-BmSDK/BmSDK-AC/issues/152)) (@Samuil1337) ([1883c32](https://github.com/Team-BmSDK/BmSDK-AC/commit/1883c321572545aef52e54bfba88eba6ab1b6bf4))
+* Give objects created with new() one wrapper ([#149](https://github.com/Team-BmSDK/BmSDK-AC/issues/149)) (@Samuil1337) ([ec3f612](https://github.com/Team-BmSDK/BmSDK-AC/commit/ec3f612103b55e46268fdd6f8bdbfba73fb17ad7))
+* Harden BmSDK.Host and fix its Release build ([#151](https://github.com/Team-BmSDK/BmSDK-AC/issues/151)) (@Samuil1337) ([c1785a9](https://github.com/Team-BmSDK/BmSDK-AC/commit/c1785a9b30376b30a27f2d4d82685d6766889a51))
+* Make redirects safe for out params, nesting and shared functions ([#153](https://github.com/Team-BmSDK/BmSDK-AC/issues/153)) (@Samuil1337) ([1972c91](https://github.com/Team-BmSDK/BmSDK-AC/commit/1972c918613ff80f9b13bed93700f3144fc14c31))
+
 ## [0.21.0](https://github.com/Team-BmSDK/BmSDK-AC/compare/v0.20.2...v0.21.0) (2026-09-12)
 
 
