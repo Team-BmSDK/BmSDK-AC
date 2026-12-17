@@ -32,10 +32,10 @@ internal sealed class LocalRedirectManager(BindingFlags genericRedirSearchFlags)
     > _localRedirsDict = [];
 
     /// <summary>
-    /// Maps ScriptComponents to Lists of keys for <see cref="_localRedirsDict"/>.
+    /// Maps ScriptComponents to sets of keys for <see cref="_localRedirsDict"/>.
     /// This is used for cleanup inside of <see cref="GameObject.DetachScriptComponent(IScriptComponent)"/>
     /// </summary>
-    private readonly Dictionary<IScriptComponent, List<(IntPtr, string)>> _componentRedirsDict = [];
+    private readonly Dictionary<IScriptComponent, HashSet<(IntPtr, string)>> _componentRedirsDict = [];
 
     /// <summary>
     /// Finds and stores component redirector methods defined on the specified ScriptComponent type.
@@ -53,7 +53,10 @@ internal sealed class LocalRedirectManager(BindingFlags genericRedirSearchFlags)
         foreach (var func in componentType.GetMethods(_localRedirSearchFlags))
         {
             var redirAttr = func.GetCustomAttribute<ComponentRedirectAttribute>();
-            if (redirAttr == null)
+            if (
+                redirAttr == null
+                || !RedirectManager.CheckSignature(func, targetType, redirAttr.TargetMethod)
+            )
             {
                 continue;
             }
@@ -200,14 +203,17 @@ internal sealed class LocalRedirectManager(BindingFlags genericRedirSearchFlags)
     {
         var redirFunc = localRedirInfo.RedirectMethod;
 
-        // Marshal args
-        var args = stackPtr->ParamsToManaged(localRedirInfo.ParamTypes).ToArray();
-
         // Execute detour
-        var result = localRedirInfo.Invoker.Invoke(obj: localRedirInfo.Component, arguments: args);
+        var result = RedirectManager.InvokeRedirect(
+            localRedirInfo.Invoker,
+            localRedirInfo.Component,
+            self: null,
+            localRedirInfo.ParamTypes,
+            stackPtr
+        );
 
         // Marshal result back (if non-void)
-        if (result != null && redirFunc.ReturnType != typeof(void))
+        if (redirFunc.ReturnType != typeof(void))
         {
             MarshalUtil.ToUnmanaged(result, Result, redirFunc.ReturnType);
         }

@@ -32,6 +32,8 @@ public partial class Property
         set => MarshalUtil.ToUnmanaged(value, (Ptr + 52).ToPointer());
     }
 
+    public bool IsOut => PropertyFlags.HasFlag(EPropertyFlags.CPF_OutParm);
+
     /// <summary>
     /// Property: ElementSize
     /// </summary>

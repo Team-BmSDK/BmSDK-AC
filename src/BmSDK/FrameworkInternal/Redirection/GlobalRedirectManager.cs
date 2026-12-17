@@ -48,8 +48,6 @@ internal sealed class GlobalRedirectManager(BindingFlags genericRedirSearchFlags
     /// <param name="redirectMi">The MethodInfo of the custom detour</param>
     /// <exception cref="ArgumentException">Thrown if the target class does not inherit GameObject.
     /// Only methods of in-game classes may be overriden.</exception>
-    /// <exception cref="InvalidOperationException">Thrown if the exact redirect method,
-    /// has been attached to the same function path again.</exception>
     private void RegisterRedirector(RedirectAttribute redirAttr, MethodInfo redirectMi)
     {
         var targetType = redirAttr.TargetType;
@@ -61,6 +59,11 @@ internal sealed class GlobalRedirectManager(BindingFlags genericRedirSearchFlags
                 $"{targetType.FullName} is not a managed type of"
                     + $"an in-game unmanaged type and cannot be redirected."
             );
+        }
+
+        if (!RedirectManager.CheckSignature(redirectMi, targetType, redirAttr.TargetMethod))
+        {
+            return;
         }
 
         // Store the redirect for later use.
@@ -83,15 +86,14 @@ internal sealed class GlobalRedirectManager(BindingFlags genericRedirSearchFlags
     }
 
     /// <summary>
-    /// Adds a redirector for the function with the given declaring path.
+    /// Adds a redirector for the function with the given declaring path, unless the same redirect
+    /// is already there: states can share a function, so redirecting it in two states resolves to one path.
     /// </summary>
     private void AddRedirector(string declaringFuncPath, GlobalRedirectorInfo redirInfo)
     {
         // Add new redirect to the target function's redirect list
         if (_globalRedirsDict.TryGetValue(declaringFuncPath, out var redirects))
         {
-            // Prevent the same managed function from being used on the same target type
-            // as that would likely be a bug
             if (
                 redirects.Any(r =>
                     r.RedirectMethod == redirInfo.RedirectMethod
@@ -99,9 +101,10 @@ internal sealed class GlobalRedirectManager(BindingFlags genericRedirSearchFlags
                 )
             )
             {
-                throw new InvalidOperationException(
-                    $"{redirInfo} has already been registered once on {declaringFuncPath}!"
+                Debug.LogWarning(
+                    $"{redirInfo.RedirectMethod.Name} already redirects {declaringFuncPath}, ignoring the duplicate."
                 );
+                return;
             }
         }
         else
@@ -201,18 +204,17 @@ internal sealed class GlobalRedirectManager(BindingFlags genericRedirSearchFlags
     {
         var redirMethod = redirInfo.RedirectMethod;
 
-        // Marshal args, add self as first arg if needed.
-        var args = stackPtr->ParamsToManaged(redirInfo.GetParamTypes(funcObj));
-        if (!funcObj.IsStatic)
-        {
-            args = args.Prepend(selfObj);
-        }
-
-        // Execute detour
-        var result = redirInfo.Invoker.Invoke(obj: null, arguments: args.ToArray());
+        // Execute detour, add self as first arg if needed
+        var result = RedirectManager.InvokeRedirect(
+            redirInfo.Invoker,
+            component: null,
+            self: funcObj.IsStatic ? null : selfObj,
+            redirInfo.GetParamTypes(funcObj),
+            stackPtr
+        );
 
         // Marshal result back (if non-void)
-        if (result != null && redirMethod.ReturnType != typeof(void))
+        if (redirMethod.ReturnType != typeof(void))
         {
             MarshalUtil.ToUnmanaged(result, Result, redirMethod.ReturnType);
         }

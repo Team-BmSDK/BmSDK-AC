@@ -164,12 +164,21 @@ internal static class Loader
             }
 
             // Run redirect and skip base implementation if applicable to this function
-            if (RedirectManager.ExecuteRedirector(selfObj, funcObj, funcName, stackPtr, Result))
+            if (
+                RedirectManager.ExecuteRedirector(
+                    selfObj,
+                    funcObj,
+                    funcName,
+                    stackPtr,
+                    Result,
+                    _ProcessInternalDetourBase!
+                )
+            )
             {
                 return;
             }
 
-            // Call base impl. Redirected implementations are expected to reach this by calling "themselves" a second time.
+            // Call base impl
             _ProcessInternalDetourBase!.Invoke(self, Stack, Result);
         });
     }

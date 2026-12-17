@@ -28,6 +28,70 @@ internal static class RedirectManager
     private static readonly Stack<RedirectCall> s_redirectCalls = [];
 
     /// <summary>
+    /// Checks a redirect's signature against the generated binding of its target method and logs an error
+    /// if they differ, because the mismatch would otherwise only show once the game calls the function.
+    /// Objects may be declared as a base or derived type, enums as their underlying type, and out parameters
+    /// by value if the redirect only reads them. The self parameter must accept every instance of the target type.
+    /// </summary>
+    /// <returns>False, if the redirect must not be registered</returns>
+    public static bool CheckSignature(MethodInfo redirect, Type targetType, string targetMethod)
+    {
+        // Methods that only exist in a state have no binding to compare with.
+        var target = StaticInit.FindBinding(targetType, targetMethod);
+        if (target is null)
+        {
+            return true;
+        }
+
+        var actual = redirect.GetParameters().Select(p => p.ParameterType).ToList();
+        var expected = target.GetParameters().Select(p => p.ParameterType).ToList();
+
+        // Global redirects take the instance as their first parameter.
+        var takesSelf = redirect.IsStatic && !target.IsStatic;
+        if (takesSelf)
+        {
+            expected.Insert(0, targetType);
+        }
+
+        if (
+            actual.Count == expected.Count
+            && (!takesSelf || actual[0].IsAssignableFrom(targetType))
+            && actual.Zip(expected).All(pair => AreTypesCompatible(pair.First, pair.Second))
+            && AreTypesCompatible(redirect.ReturnType, target.ReturnType)
+        )
+        {
+            return true;
+        }
+
+        Debug.LogError(
+            $"Dropped redirect {redirect.DeclaringType!.Name}.{redirect.Name}: to redirect "
+                + $"{targetType.Name}.{targetMethod}, it must take ({string.Join(", ", expected.Select(t => t.Name))}) "
+                + $"and return {target.ReturnType.Name}."
+        );
+        return false;
+    }
+
+    private static bool AreTypesCompatible(Type actual, Type expected)
+    {
+        if (actual.IsByRef && !expected.IsByRef)
+        {
+            return false;
+        }
+
+        actual = GetValueType(actual);
+        expected = GetValueType(expected);
+
+        if (actual.IsAssignableTo(typeof(GameObject)) && expected.IsAssignableTo(typeof(GameObject)))
+        {
+            return actual.IsAssignableFrom(expected) || expected.IsAssignableFrom(actual);
+        }
+
+        return GetUnderlyingType(actual) == GetUnderlyingType(expected);
+
+        static Type GetUnderlyingType(Type type) => type.IsEnum ? type.GetEnumUnderlyingType() : type;
+    }
+
+    /// <summary>
     /// Queues a function path to be configured for redirections after
     /// the UFunction object is created. This should be run during mod initialization.
     /// </summary>
@@ -53,9 +117,20 @@ internal static class RedirectManager
     /// <summary>
     /// Configures any given UFunction for redirects. Should only be run, when sure that
     /// the function is actually redirected and after the function has been serialized.
+    /// Native functions are dequeued with a warning, because they never reach UObject::ProcessInternal().
     /// </summary>
-    public static void ConfigureFunction(Function func) =>
+    public static void ConfigureFunction(Function func)
+    {
+        if (func.FunctionFlags.HasFlag(Function.EFunctionFlags.FUNC_Native))
+        {
+            var funcPath = func.GetPathName();
+            s_redirectFuncs.Remove(funcPath);
+            Debug.LogWarning($"{funcPath} is native, so its redirects will never run.");
+            return;
+        }
+
         func.FunctionFlags |= Function.EFunctionFlags.FUNC_Defined;
+    }
 
     /// <summary>
     /// Configures every registered UFunction object for redirection.
@@ -67,14 +142,19 @@ internal static class RedirectManager
         s_redirectFuncs
             .Select(Game.FindObject<Function>)
             .OfType<Function>()
+            .ToList()
             .ForEach(ConfigureFunction);
     }
 
     /// <summary>
-    /// Executes the redirects from the UObject::ProcessInternal() context.
-    /// This is done by queuing the local redirects first and then the global ones.
-    /// After the initial setup, the next redirect is dequeued on re-entry.
+    /// Executes the redirects from the UObject::ProcessInternal() context: local redirects first, then global ones.
     /// </summary>
+    /// <remarks>
+    /// While a redirect runs, calling the same function on the same object continues to the next redirect and
+    /// finally to the original, no matter how often it's called or how deep the call is nested.
+    /// While the original runs, such a call is a new one that goes through all redirects again.
+    /// So a redirect never restarts itself, but recursion of the original function is still redirected.
+    /// </remarks>
     /// <returns>True, if any redirector was found and executed; false if not.
     /// As a consequence, the original should be called if false is returned.</returns>
     /// <see cref="Loader.ProcessInternalDetour(nint, nint, nint)"/>
@@ -83,49 +163,30 @@ internal static class RedirectManager
         Function funcObj,
         string funcPath,
         FFrame* stackPtr,
-        IntPtr Result
+        IntPtr Result,
+        GameFunctions.ProcessInternalDelegate original
     )
     {
-        // Prevent infinite recursion: if top of stack is the function object, treat as reentry
-        if (s_redirectCalls.TryPeek(out var lastCall))
+        if (FindRunningCall(selfObj, funcObj) is { } runningCall)
         {
-            // Atp we know this func is called by a redirect
-            // Therefore, it's okay and necessary to check for function overrides
-            if (lastCall.TargetObj == selfObj && funcObj.EnumerateSupersAndSelf().Contains(lastCall.TargetFunc))
-            {
-                // Call redirect if exists
-                var redir = lastCall.NextRedirect();
-                if (redir is not null)
-                {
-                    redir.Run(selfObj, funcObj, stackPtr, Result);
-                    return true;
-                }
-                // Call base implementation only once after redirects
-                else if (lastCall.TargetFunc != funcObj)
-                {
-                    lastCall.RunOriginal(stackPtr, Result);
-                    return true;
-                }
-
-                // Let base implementation run from RunOriginal call
-                return false;
-            }
+            runningCall.RunNext(funcObj, stackPtr, Result, original);
+            return true;
         }
 
         // Get redirects applicable to current function
-        var redirs = AcquireRedirects(selfObj, funcPath);
-        if (!redirs.Any())
+        var redirs = AcquireRedirects(selfObj, funcPath).ToArray();
+        if (redirs.Length == 0)
         {
             return false;
         }
 
         // Push this func to mark it as being actively redirected during this invocation
-        var newCall = new RedirectCall(selfObj, funcObj, redirs.ToArray());
+        var newCall = new RedirectCall(selfObj, funcObj, redirs);
         s_redirectCalls.Push(newCall);
 
         try
         {
-            newCall.NextRedirect()!.Run(selfObj, funcObj, stackPtr, Result);
+            newCall.RunNext(funcObj, stackPtr, Result, original);
         }
         finally
         {
@@ -135,6 +196,75 @@ internal static class RedirectManager
 
         return true;
     }
+
+    /// <summary>
+    /// Gets the innermost call of the function on the object, if one of its redirects is running.
+    /// </summary>
+    private static RedirectCall? FindRunningCall(GameObject selfObj, Function funcObj)
+    {
+        var isInnermost = true;
+        foreach (var call in s_redirectCalls)
+        {
+            if (call.TargetObj == selfObj)
+            {
+                if (call.TargetFunc == funcObj)
+                {
+                    return call.IsOriginalRunning ? null : call;
+                }
+
+                // A redirect that calls its target by name gets the override, if there is one.
+                if (
+                    isInnermost
+                    && !call.IsOriginalRunning
+                    && funcObj.EnumerateSupersAndSelf().Contains(call.TargetFunc)
+                )
+                {
+                    return call;
+                }
+            }
+
+            isInnermost = false;
+        }
+
+        return null;
+    }
+
+    /// <summary>
+    /// Calls a redirect method with the arguments of the redirected call,
+    /// then writes the out parameters it changed back to the caller.
+    /// <paramref name="self"/> is passed as the first argument, unless it's null.
+    /// </summary>
+    public static unsafe object? InvokeRedirect(
+        MethodInvoker invoker,
+        IScriptComponent? component,
+        GameObject? self,
+        Type[] paramTypes,
+        FFrame* stackPtr
+    )
+    {
+        var parameters = stackPtr->GetParams();
+        var values = parameters
+            .Select((p, i) => MarshalUtil.ToManaged(p.Address, GetValueType(paramTypes[i])))
+            .ToArray();
+
+        object?[] args = self is null ? [.. values] : [self, .. values];
+        var result = invoker.Invoke(component, args);
+
+        var firstParam = args.Length - values.Length;
+        for (var i = 0; i < values.Length; i++)
+        {
+            // Skip unchanged values: the redirect may have changed the caller's variable by other means.
+            var newValue = args[firstParam + i];
+            if (paramTypes[i].IsByRef && !Equals(newValue, values[i]))
+            {
+                MarshalUtil.ToUnmanaged(newValue, parameters[i].Address, GetValueType(paramTypes[i]));
+            }
+        }
+
+        return result;
+    }
+
+    private static Type GetValueType(Type type) => type.IsByRef ? type.GetElementType()! : type;
 
     /// <summary>
     /// Creates a collection of all redirects that apply to a specific object and method.

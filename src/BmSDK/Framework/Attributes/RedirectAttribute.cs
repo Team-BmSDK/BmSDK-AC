@@ -9,6 +9,8 @@ namespace BmSDK.Framework;
 /// the detour must take an artificial self parameter  of the <see cref="TargetType"/> as the first argument.
 /// The return type and the parameter types that follow (the function signature) must match the actual method exactly
 /// (both types and order). Names and the method's access modifier are irrelevant.
+/// Declare <see langword="out"/> parameters as <see langword="ref"/> to also get the value that the caller passed in.
+/// Native functions can't be redirected.
 /// Multiple RedirectAttributes are allowed on the same function as long as the target type and/or (less commonly)
 /// target UFunction is altered. In that case, multiple, independent redirects will be registered.</remarks>
 /// <example>
