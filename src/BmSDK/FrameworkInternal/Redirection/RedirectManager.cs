@@ -31,7 +31,7 @@ internal static class RedirectManager
     /// Checks a redirect's signature against the generated binding of its target method and logs an error
     /// if they differ, because the mismatch would otherwise only show once the game calls the function.
     /// Objects may be declared as a base or derived type, enums as their underlying type, and out parameters
-    /// by value if the redirect only reads them.
+    /// by value if the redirect only reads them. The self parameter must accept every instance of the target type.
     /// </summary>
     /// <returns>False, if the redirect must not be registered</returns>
     public static bool CheckSignature(MethodInfo redirect, Type targetType, string targetMethod)
@@ -47,13 +47,15 @@ internal static class RedirectManager
         var expected = target.GetParameters().Select(p => p.ParameterType).ToList();
 
         // Global redirects take the instance as their first parameter.
-        if (redirect.IsStatic && !target.IsStatic)
+        var takesSelf = redirect.IsStatic && !target.IsStatic;
+        if (takesSelf)
         {
             expected.Insert(0, targetType);
         }
 
         if (
             actual.Count == expected.Count
+            && (!takesSelf || actual[0].IsAssignableFrom(targetType))
             && actual.Zip(expected).All(pair => AreTypesCompatible(pair.First, pair.Second))
             && AreTypesCompatible(redirect.ReturnType, target.ReturnType)
         )
