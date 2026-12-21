@@ -137,8 +137,8 @@ static void AddStructMembers(UStruct* _struct, vector<MemberInfo*>& members)
 
 StructInfo::StructInfo(UScriptStruct* _struct) : StructInfo((UStruct*)_struct)
 {
-    // Arrays space their elements by the aligned size, as in UStructProperty::Link().
-    PropertiesSize = (PropertiesSize + _struct->MinAlignment - 1) & ~(_struct->MinAlignment - 1);
+    // Same rounding as UStructProperty::Link().
+    Stride = (PropertiesSize + _struct->MinAlignment - 1) & ~(_struct->MinAlignment - 1);
 
     AddStructMembers(_struct, Members);
 }

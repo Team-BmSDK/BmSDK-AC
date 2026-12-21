@@ -282,7 +282,7 @@ void Printer::PrintStruct(const StructInfo& _struct, ostream& out)
     Printer::Indent(out) << "/// </summary>" << endl;
 
     // Print struct declaration
-    Printer::Indent(out) << "[StructLayout(LayoutKind.Explicit, Size = " << _struct.PropertiesSize
+    Printer::Indent(out) << "[StructLayout(LayoutKind.Explicit, Size = " << _struct.Stride
         << ")]" << endl;
     Printer::Indent(out) << "public partial record struct " << _struct.ManagedName << endl;
 
