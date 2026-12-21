@@ -1120,7 +1120,7 @@ public partial class RPersistentOptions : BmSDK.GameObject, BmSDK.IGameObject
     /// <summary>
     /// Struct: FUnlockedChallengePerCharacter
     /// </summary>
-    [StructLayout(LayoutKind.Explicit, Size = 19)]
+    [StructLayout(LayoutKind.Explicit, Size = 20)]
     public partial record struct FUnlockedChallengePerCharacter
     {
         /// <summary>

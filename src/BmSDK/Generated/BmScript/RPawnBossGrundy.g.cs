@@ -2389,7 +2389,7 @@ public partial class RPawnBossGrundy : BmSDK.BmGame.RPawnBossGrundyBase, BmSDK.I
     /// <summary>
     /// Struct: FmeshSavedXrayMats
     /// </summary>
-    [StructLayout(LayoutKind.Explicit, Size = 13)]
+    [StructLayout(LayoutKind.Explicit, Size = 16)]
     public partial record struct FmeshSavedXrayMats
     {
         /// <summary>

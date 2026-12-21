@@ -101,7 +101,7 @@ public partial class RAnimUtil_AdditiveAnimOutput : BmSDK.GameObject, BmSDK.IGam
     /// <summary>
     /// Struct: FFinalAdditiveAnimArray
     /// </summary>
-    [StructLayout(LayoutKind.Explicit, Size = 1540)]
+    [StructLayout(LayoutKind.Explicit, Size = 1552)]
     public partial record struct FFinalAdditiveAnimArray
     {
         /// <summary>
@@ -246,7 +246,7 @@ public partial class RAnimUtil_AdditiveAnimOutput : BmSDK.GameObject, BmSDK.IGam
     /// <summary>
     /// Struct: FFinalAdditiveAnim
     /// </summary>
-    [StructLayout(LayoutKind.Explicit, Size = 84)]
+    [StructLayout(LayoutKind.Explicit, Size = 96)]
     public partial record struct FFinalAdditiveAnim
     {
         /// <summary>

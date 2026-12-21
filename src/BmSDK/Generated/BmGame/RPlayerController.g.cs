@@ -14490,7 +14490,7 @@ public partial class RPlayerController : BmSDK.BmGame.RPlayerControllerBase, BmS
     /// <summary>
     /// Struct: FRiddleData
     /// </summary>
-    [StructLayout(LayoutKind.Explicit, Size = 50)]
+    [StructLayout(LayoutKind.Explicit, Size = 52)]
     public partial record struct FRiddleData
     {
         /// <summary>
@@ -14603,7 +14603,7 @@ public partial class RPlayerController : BmSDK.BmGame.RPlayerControllerBase, BmS
     /// <summary>
     /// Struct: FUpgradeItem
     /// </summary>
-    [StructLayout(LayoutKind.Explicit, Size = 49)]
+    [StructLayout(LayoutKind.Explicit, Size = 52)]
     public partial record struct FUpgradeItem
     {
         /// <summary>

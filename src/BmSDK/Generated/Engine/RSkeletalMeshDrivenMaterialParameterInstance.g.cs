@@ -106,7 +106,7 @@ public partial class RSkeletalMeshDrivenMaterialParameterInstance : BmSDK.GameOb
     /// <summary>
     /// Struct: FBoneRotationInstance
     /// </summary>
-    [StructLayout(LayoutKind.Explicit, Size = 76)]
+    [StructLayout(LayoutKind.Explicit, Size = 80)]
     public partial record struct FBoneRotationInstance
     {
         /// <summary>
