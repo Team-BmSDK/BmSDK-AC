@@ -39,6 +39,7 @@ struct StructInfo : MemberInfo
 
     string ManagedName;
     int32_t PropertiesSize = 0;
+    int32_t Stride = 0; // PropertiesSize rounded up to MinAlignment, the spacing of array elements
     vector<MemberInfo*> Members;
 };
 

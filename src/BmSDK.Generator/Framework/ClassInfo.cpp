@@ -117,18 +117,30 @@ StructInfo::StructInfo(UStruct* _struct)
     PropertiesSize = _struct->PropertiesSize;
 }
 
-StructInfo::StructInfo(UScriptStruct* _struct) : StructInfo((UStruct*)_struct)
+// A struct that extends another holds its parent's members at the same offsets, but Children lists
+// only its own. Adds the whole chain, parents first: C# structs can't inherit.
+static void AddStructMembers(UStruct* _struct, vector<MemberInfo*>& members)
 {
-    // Arrays space their elements by the aligned size, as in UStructProperty::Link().
-    PropertiesSize = (PropertiesSize + _struct->MinAlignment - 1) & ~(_struct->MinAlignment - 1);
+    if (_struct->SuperStruct)
+    {
+        AddStructMembers(_struct->SuperStruct, members);
+    }
 
     for (auto field = _struct->Children; field; field = field->Next)
     {
         if (field->IsA(UProperty::StaticClass()))
         {
-            Members.push_back(new PropertyInfo((UProperty*)field, true));
+            members.push_back(new PropertyInfo((UProperty*)field, true));
         }
     }
+}
+
+StructInfo::StructInfo(UScriptStruct* _struct) : StructInfo((UStruct*)_struct)
+{
+    // Same rounding as UStructProperty::Link().
+    Stride = (PropertiesSize + _struct->MinAlignment - 1) & ~(_struct->MinAlignment - 1);
+
+    AddStructMembers(_struct, Members);
 }
 
 EnumInfo::EnumInfo(UEnum* _enum)
