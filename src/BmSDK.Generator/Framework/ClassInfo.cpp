@@ -119,6 +119,9 @@ StructInfo::StructInfo(UStruct* _struct)
 
 StructInfo::StructInfo(UScriptStruct* _struct) : StructInfo((UStruct*)_struct)
 {
+    // Arrays space their elements by the aligned size, as in UStructProperty::Link().
+    PropertiesSize = (PropertiesSize + _struct->MinAlignment - 1) & ~(_struct->MinAlignment - 1);
+
     for (auto field = _struct->Children; field; field = field->Next)
     {
         if (field->IsA(UProperty::StaticClass()))
