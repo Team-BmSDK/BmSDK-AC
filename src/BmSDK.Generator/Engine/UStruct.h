@@ -10,7 +10,7 @@ class UStruct : public UField
     FIELD(UStruct*, SuperStruct)
         FIELD(UField*, Children)
         FIELD(WORD, PropertiesSize)
-        WORD MinAlignment;
+        FIELD(WORD, MinAlignment)
 
     BYTE UNK2[40];
 

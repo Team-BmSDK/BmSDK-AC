@@ -3646,7 +3646,7 @@ public partial class RPawnVillain : BmSDK.BmGame.RBMPawnAI, BmSDK.BmGame.RSpotab
     /// <summary>
     /// Struct: FDynamicallyLoadedAnimsetDef
     /// </summary>
-    [StructLayout(LayoutKind.Explicit, Size = 21)]
+    [StructLayout(LayoutKind.Explicit, Size = 24)]
     public partial record struct FDynamicallyLoadedAnimsetDef
     {
         /// <summary>

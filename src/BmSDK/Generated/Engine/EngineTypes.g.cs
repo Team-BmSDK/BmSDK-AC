@@ -517,7 +517,7 @@ public partial class EngineTypes : BmSDK.GameObject, BmSDK.IGameObject
     /// <summary>
     /// Struct: FDominantShadowInfo
     /// </summary>
-    [StructLayout(LayoutKind.Explicit, Size = 164)]
+    [StructLayout(LayoutKind.Explicit, Size = 176)]
     public partial record struct FDominantShadowInfo
     {
         /// <summary>

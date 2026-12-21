@@ -1395,7 +1395,7 @@ public partial class RAnimUtil_PosePlayer : BmSDK.GameObject, BmSDK.IGameObject
     /// <summary>
     /// Struct: FMoveToChange
     /// </summary>
-    [StructLayout(LayoutKind.Explicit, Size = 21)]
+    [StructLayout(LayoutKind.Explicit, Size = 24)]
     public partial record struct FMoveToChange
     {
         /// <summary>
@@ -2490,7 +2490,7 @@ public partial class RAnimUtil_PosePlayer : BmSDK.GameObject, BmSDK.IGameObject
     /// <summary>
     /// Struct: FAutomaticTransitionInstance
     /// </summary>
-    [StructLayout(LayoutKind.Explicit, Size = 43)]
+    [StructLayout(LayoutKind.Explicit, Size = 44)]
     public partial record struct FAutomaticTransitionInstance
     {
         /// <summary>

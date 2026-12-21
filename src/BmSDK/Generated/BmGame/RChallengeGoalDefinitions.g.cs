@@ -154,7 +154,7 @@ public partial class RChallengeGoalDefinitions : BmSDK.Engine.Actor, BmSDK.IGame
     /// <summary>
     /// Struct: FCharacterGoalDef
     /// </summary>
-    [StructLayout(LayoutKind.Explicit, Size = 23)]
+    [StructLayout(LayoutKind.Explicit, Size = 24)]
     public partial record struct FCharacterGoalDef
     {
         /// <summary>

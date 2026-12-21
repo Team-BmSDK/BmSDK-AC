@@ -230,7 +230,7 @@ public partial class RAnimNotify_StrikeContact : BmSDK.Engine.AnimNotify, BmSDK.
     /// <summary>
     /// Struct: FNotifyDamageInfo
     /// </summary>
-    [StructLayout(LayoutKind.Explicit, Size = 49)]
+    [StructLayout(LayoutKind.Explicit, Size = 52)]
     public partial record struct FNotifyDamageInfo
     {
         /// <summary>
@@ -427,7 +427,7 @@ public partial class RAnimNotify_StrikeContact : BmSDK.Engine.AnimNotify, BmSDK.
     /// <summary>
     /// Struct: FNotifyStrikeInfo
     /// </summary>
-    [StructLayout(LayoutKind.Explicit, Size = 9)]
+    [StructLayout(LayoutKind.Explicit, Size = 12)]
     public partial record struct FNotifyStrikeInfo
     {
         /// <summary>

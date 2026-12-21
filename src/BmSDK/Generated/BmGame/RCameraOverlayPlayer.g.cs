@@ -175,7 +175,7 @@ public partial class RCameraOverlayPlayer : BmSDK.GameObject, BmSDK.IGameObject
     /// <summary>
     /// Struct: FCameraOverlayLayer
     /// </summary>
-    [StructLayout(LayoutKind.Explicit, Size = 124)]
+    [StructLayout(LayoutKind.Explicit, Size = 128)]
     public partial record struct FCameraOverlayLayer
     {
         /// <summary>

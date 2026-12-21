@@ -161,7 +161,7 @@ public partial class AnimSequence : BmSDK.GameObject, BmSDK.IGameObject
     /// <summary>
     /// Struct: FAnimCollisionOptions
     /// </summary>
-    [StructLayout(LayoutKind.Explicit, Size = 7)]
+    [StructLayout(LayoutKind.Explicit, Size = 8)]
     public partial record struct FAnimCollisionOptions
     {
         /// <summary>

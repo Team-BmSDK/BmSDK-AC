@@ -327,7 +327,7 @@ public partial class RCapeStateController : BmSDK.GameObject, BmSDK.IGameObject
     /// <summary>
     /// Struct: FSkinningLocalToWorlds
     /// </summary>
-    [StructLayout(LayoutKind.Explicit, Size = 152)]
+    [StructLayout(LayoutKind.Explicit, Size = 160)]
     public partial record struct FSkinningLocalToWorlds
     {
         /// <summary>
@@ -614,7 +614,7 @@ public partial class RCapeStateController : BmSDK.GameObject, BmSDK.IGameObject
     /// <summary>
     /// Struct: FCapeBoneFakeSkinningData
     /// </summary>
-    [StructLayout(LayoutKind.Explicit, Size = 9)]
+    [StructLayout(LayoutKind.Explicit, Size = 12)]
     public partial record struct FCapeBoneFakeSkinningData
     {
         /// <summary>
