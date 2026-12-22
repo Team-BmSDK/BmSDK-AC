@@ -444,8 +444,27 @@ void Printer::PrintProperty(const PropertyInfo& prop, ostream& out)
     }
 }
 
+static bool UsesCachedFunction(const FunctionInfo& func)
+{
+    // These final functions still need FindFunction(): the state RPlayerController.InKillZone has its own version of the
+    // first one, and native FindFunction() overrides react to the names of the other two.
+    if (func.PathName == "BmGame.RPlayerControllerCombat.GrappleOrStrikeGadgetPressed"
+        || func.PathName == "BmGame.RPlayerControllerCombat.AddCombatXPBonus"
+        || func.PathName == "BmGame.RPawnVillain.DelayedAwardXP")
+    {
+        return false;
+    }
+
+    return func.IsStatic || func.IsFinal;
+}
+
 void Printer::PrintFunction(const FunctionInfo& func, bool isInInterface, ostream& out)
 {
+    if (!isInInterface && UsesCachedFunction(func))
+    {
+        Printer::Indent(out) << "private static BmSDK.Function __fn_" << func.ManagedName << ";" << endl;
+    }
+
     // Print func comment
     Printer::Indent(out) << "/// <summary>" << endl;
     Printer::Indent(out) << "/// Function: " << func.Name << endl;
@@ -511,13 +530,14 @@ void Printer::PrintFunction(const FunctionInfo& func, bool isInInterface, ostrea
     {
         string ptrText = func.IsStatic ? "StaticClass().DefaultObject.Ptr" : "Ptr";
 
-        if (func.IsPrivate)
+        if (UsesCachedFunction(func))
         {
-            // A subclass may declare its own function of the same name, so keep the exact path.
-            Printer::Indent(out) << "var funcManaged = "
-                "BmSDK.GameObject.StaticFindObjectChecked<BmSDK."
-                "Function>(BmSDK.Function.StaticClass(), null, \""
-                << func.PathName << "\", true);" << endl;
+            // A subclass may reuse a private function's name, so search from the declaring class like for statics.
+            auto slot = "__fn_" + func.ManagedName;
+            Printer::Indent(out) << "if (" << slot << "?.IsValid != true) " << slot << " = "
+                << (func.IsStatic || func.IsPrivate ? "StaticClass().DefaultObject" : "this")
+                << ".FindFunction(\"" << func.Name << "\", true);" << endl;
+            Printer::Indent(out) << "var funcManaged = " << slot << ";" << endl;
         }
         else
         {

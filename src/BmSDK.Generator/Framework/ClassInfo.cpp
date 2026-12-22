@@ -175,6 +175,7 @@ FunctionInfo::FunctionInfo(UFunction* func)
     IsStatic = Flags & (uint32_t)EFunctionFlags::FUNC_Static;
     IsNative = Flags & (uint32_t)EFunctionFlags::FUNC_Native;
     IsPrivate = Flags & (uint32_t)EFunctionFlags::FUNC_Private;
+    IsFinal = Flags & (uint32_t)EFunctionFlags::FUNC_Final;
     IsOverride = func->SuperStruct && func->SuperStruct->IsA(UFunction::StaticClass());
 
     for (auto field = func->Children; field; field = field->Next)

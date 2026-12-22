@@ -4,6 +4,7 @@
 
 enum class EFunctionFlags : DWORD
 {
+    FUNC_Final = 0x1,
     FUNC_Iterator = 0x4,
     FUNC_Native = 0x400,
     FUNC_Event = 0x800,
