@@ -78,35 +78,38 @@ public partial class RLevelTransitionPath : BmSDK.BmGame.RLevelTransition, BmSDK
         where TComponent : class, Framework.IScriptComponent<RLevelTransitionPath>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_ResetStreaming;
     /// <summary>
     /// Function: ResetStreaming
     /// </summary>
     public unsafe override void ResetStreaming()
     {
-        var funcManaged = this.FindFunction("ResetStreaming", false);
+        var funcManaged = this.FindFunction(ref __name_ResetStreaming, "ResetStreaming", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_Tick;
     /// <summary>
     /// Function: Tick
     /// </summary>
     public unsafe override void Tick(float TimeDelta)
     {
-        var funcManaged = this.FindFunction("Tick", false);
+        var funcManaged = this.FindFunction(ref __name_Tick, "Tick", false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(TimeDelta, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_HandleKismetAction;
     /// <summary>
     /// Function: HandleKismetAction
     /// </summary>
     public unsafe override void HandleKismetAction(int Index, BmSDK.BmGame.RSeqAct_LockDown Action)
     {
-        var funcManaged = this.FindFunction("HandleKismetAction", false);
+        var funcManaged = this.FindFunction(ref __name_HandleKismetAction, "HandleKismetAction", false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Index, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Action, paramsPtr + 4);
@@ -114,57 +117,63 @@ public partial class RLevelTransitionPath : BmSDK.BmGame.RLevelTransition, BmSDK
         return;
     }
 
+    private static BmSDK.FName __name_MovePlayerHere;
     /// <summary>
     /// Function: MovePlayerHere
     /// </summary>
     public unsafe override void MovePlayerHere()
     {
-        var funcManaged = this.FindFunction("MovePlayerHere", false);
+        var funcManaged = this.FindFunction(ref __name_MovePlayerHere, "MovePlayerHere", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_CheckPlayerStart;
     /// <summary>
     /// Function: CheckPlayerStart
     /// </summary>
     public unsafe override void CheckPlayerStart(BmSDK.Engine.PlayerController PC)
     {
-        var funcManaged = this.FindFunction("CheckPlayerStart", false);
+        var funcManaged = this.FindFunction(ref __name_CheckPlayerStart, "CheckPlayerStart", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(PC, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_FinishPreloadingLevelsForEntering;
     /// <summary>
     /// Function: FinishPreloadingLevelsForEntering
     /// </summary>
     public unsafe override void FinishPreloadingLevelsForEntering()
     {
-        var funcManaged = this.FindFunction("FinishPreloadingLevelsForEntering", false);
+        var funcManaged = this.FindFunction(ref __name_FinishPreloadingLevelsForEntering, "FinishPreloadingLevelsForEntering", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_PreloadLevelsForEntering;
     /// <summary>
     /// Function: PreloadLevelsForEntering
     /// </summary>
     public unsafe override void PreloadLevelsForEntering()
     {
-        var funcManaged = this.FindFunction("PreloadLevelsForEntering", false);
+        var funcManaged = this.FindFunction(ref __name_PreloadLevelsForEntering, "PreloadLevelsForEntering", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_IsInActivationRange;
     /// <summary>
     /// Function: IsInActivationRange
     /// </summary>
     public unsafe virtual bool IsInActivationRange(System.Numerics.Vector3 pos, float ExtraSize = default)
     {
-        var funcManaged = this.FindFunction("IsInActivationRange", false);
+        if (__fn_IsInActivationRange?.IsValid != true) __fn_IsInActivationRange = this.FindFunction("IsInActivationRange", true);
+        var funcManaged = __fn_IsInActivationRange;
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(pos, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ExtraSize, paramsPtr + 12);

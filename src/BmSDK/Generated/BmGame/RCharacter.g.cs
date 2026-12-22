@@ -73,12 +73,14 @@ public partial class RCharacter : BmSDK.GameObject, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<RCharacter>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_StaticCreatePawn;
     /// <summary>
     /// Function: StaticCreatePawn
     /// </summary>
     public unsafe static BmSDK.BmGame.RBMPawnAI StaticCreatePawn(System.Numerics.Vector3 Location, BmSDK.Rotator Rotation, BmSDK.Engine.Actor UseSpawnPoint, BmSDK.Class SpawnPawnClass, BmSDK.Class SpawnCharactersType, bool SnapToGround, BmSDK.FName InitialMovementStance, BmSDK.FName InitialWeaponStance)
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("StaticCreatePawn", true);
+        if (__fn_StaticCreatePawn?.IsValid != true) __fn_StaticCreatePawn = StaticClass().DefaultObject.FindFunction("StaticCreatePawn", true);
+        var funcManaged = __fn_StaticCreatePawn;
         byte* paramsPtr = stackalloc byte[60];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Location, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Rotation, paramsPtr + 12);
@@ -99,111 +101,131 @@ public partial class RCharacter : BmSDK.GameObject, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RBMPawnAI>(paramsPtr + 56);
     }
 
+    private static BmSDK.Function __fn_GetCustomFallingSoundEvent;
     /// <summary>
     /// Function: GetCustomFallingSoundEvent
     /// </summary>
     public unsafe static BmSDK.Engine.RDialogueLine GetCustomFallingSoundEvent()
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("GetCustomFallingSoundEvent", true);
+        if (__fn_GetCustomFallingSoundEvent?.IsValid != true) __fn_GetCustomFallingSoundEvent = StaticClass().DefaultObject.FindFunction("GetCustomFallingSoundEvent", true);
+        var funcManaged = __fn_GetCustomFallingSoundEvent;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(StaticClass().DefaultObject.Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.RDialogueLine>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_GetRunningToCombatSoundEvent;
     /// <summary>
     /// Function: GetRunningToCombatSoundEvent
     /// </summary>
     public unsafe static BmSDK.Engine.RDialogueLine GetRunningToCombatSoundEvent()
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("GetRunningToCombatSoundEvent", true);
+        if (__fn_GetRunningToCombatSoundEvent?.IsValid != true) __fn_GetRunningToCombatSoundEvent = StaticClass().DefaultObject.FindFunction("GetRunningToCombatSoundEvent", true);
+        var funcManaged = __fn_GetRunningToCombatSoundEvent;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(StaticClass().DefaultObject.Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.RDialogueLine>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_GetEnterCombatSoundEvent;
     /// <summary>
     /// Function: GetEnterCombatSoundEvent
     /// </summary>
     public unsafe static BmSDK.Engine.RDialogueLine GetEnterCombatSoundEvent()
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("GetEnterCombatSoundEvent", true);
+        if (__fn_GetEnterCombatSoundEvent?.IsValid != true) __fn_GetEnterCombatSoundEvent = StaticClass().DefaultObject.FindFunction("GetEnterCombatSoundEvent", true);
+        var funcManaged = __fn_GetEnterCombatSoundEvent;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(StaticClass().DefaultObject.Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.RDialogueLine>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_GetStrikeImpactCue_BodyKick;
     /// <summary>
     /// Function: GetStrikeImpactCue_BodyKick
     /// </summary>
     public unsafe static BmSDK.Engine.AkEvent GetStrikeImpactCue_BodyKick()
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("GetStrikeImpactCue_BodyKick", true);
+        if (__fn_GetStrikeImpactCue_BodyKick?.IsValid != true) __fn_GetStrikeImpactCue_BodyKick = StaticClass().DefaultObject.FindFunction("GetStrikeImpactCue_BodyKick", true);
+        var funcManaged = __fn_GetStrikeImpactCue_BodyKick;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(StaticClass().DefaultObject.Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AkEvent>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_GetStrikeImpactCue_BodyPunch;
     /// <summary>
     /// Function: GetStrikeImpactCue_BodyPunch
     /// </summary>
     public unsafe static BmSDK.Engine.AkEvent GetStrikeImpactCue_BodyPunch()
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("GetStrikeImpactCue_BodyPunch", true);
+        if (__fn_GetStrikeImpactCue_BodyPunch?.IsValid != true) __fn_GetStrikeImpactCue_BodyPunch = StaticClass().DefaultObject.FindFunction("GetStrikeImpactCue_BodyPunch", true);
+        var funcManaged = __fn_GetStrikeImpactCue_BodyPunch;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(StaticClass().DefaultObject.Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AkEvent>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_GetStrikeImpactCue_HeadKick;
     /// <summary>
     /// Function: GetStrikeImpactCue_HeadKick
     /// </summary>
     public unsafe static BmSDK.Engine.AkEvent GetStrikeImpactCue_HeadKick()
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("GetStrikeImpactCue_HeadKick", true);
+        if (__fn_GetStrikeImpactCue_HeadKick?.IsValid != true) __fn_GetStrikeImpactCue_HeadKick = StaticClass().DefaultObject.FindFunction("GetStrikeImpactCue_HeadKick", true);
+        var funcManaged = __fn_GetStrikeImpactCue_HeadKick;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(StaticClass().DefaultObject.Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AkEvent>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_GetStrikeImpactCue_HeadPunch;
     /// <summary>
     /// Function: GetStrikeImpactCue_HeadPunch
     /// </summary>
     public unsafe static BmSDK.Engine.AkEvent GetStrikeImpactCue_HeadPunch()
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("GetStrikeImpactCue_HeadPunch", true);
+        if (__fn_GetStrikeImpactCue_HeadPunch?.IsValid != true) __fn_GetStrikeImpactCue_HeadPunch = StaticClass().DefaultObject.FindFunction("GetStrikeImpactCue_HeadPunch", true);
+        var funcManaged = __fn_GetStrikeImpactCue_HeadPunch;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(StaticClass().DefaultObject.Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AkEvent>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_GetStrikeImpactCue_CounterBlock;
     /// <summary>
     /// Function: GetStrikeImpactCue_CounterBlock
     /// </summary>
     public unsafe static BmSDK.Engine.AkEvent GetStrikeImpactCue_CounterBlock()
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("GetStrikeImpactCue_CounterBlock", true);
+        if (__fn_GetStrikeImpactCue_CounterBlock?.IsValid != true) __fn_GetStrikeImpactCue_CounterBlock = StaticClass().DefaultObject.FindFunction("GetStrikeImpactCue_CounterBlock", true);
+        var funcManaged = __fn_GetStrikeImpactCue_CounterBlock;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(StaticClass().DefaultObject.Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AkEvent>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_GetStrikeImpactCue_FinishingBlow;
     /// <summary>
     /// Function: GetStrikeImpactCue_FinishingBlow
     /// </summary>
     public unsafe static BmSDK.Engine.AkEvent GetStrikeImpactCue_FinishingBlow()
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("GetStrikeImpactCue_FinishingBlow", true);
+        if (__fn_GetStrikeImpactCue_FinishingBlow?.IsValid != true) __fn_GetStrikeImpactCue_FinishingBlow = StaticClass().DefaultObject.FindFunction("GetStrikeImpactCue_FinishingBlow", true);
+        var funcManaged = __fn_GetStrikeImpactCue_FinishingBlow;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(StaticClass().DefaultObject.Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AkEvent>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_UpdateCustomPhysics;
     /// <summary>
     /// Function: UpdateCustomPhysics
     /// </summary>
     public unsafe static bool UpdateCustomPhysics(BmSDK.BmGame.RBMPawnAI Pawn, float DeltaTime)
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("UpdateCustomPhysics", true);
+        if (__fn_UpdateCustomPhysics?.IsValid != true) __fn_UpdateCustomPhysics = StaticClass().DefaultObject.FindFunction("UpdateCustomPhysics", true);
+        var funcManaged = __fn_UpdateCustomPhysics;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Pawn, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 4);
@@ -211,12 +233,14 @@ public partial class RCharacter : BmSDK.GameObject, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 8);
     }
 
+    private static BmSDK.Function __fn_SetupCustomPhysics;
     /// <summary>
     /// Function: SetupCustomPhysics
     /// </summary>
     public unsafe static void SetupCustomPhysics(BmSDK.BmGame.RBMPawnAI Pawn)
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("SetupCustomPhysics", true);
+        if (__fn_SetupCustomPhysics?.IsValid != true) __fn_SetupCustomPhysics = StaticClass().DefaultObject.FindFunction("SetupCustomPhysics", true);
+        var funcManaged = __fn_SetupCustomPhysics;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Pawn, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(StaticClass().DefaultObject.Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);

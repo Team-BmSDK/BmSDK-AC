@@ -78,34 +78,38 @@ public partial class RStealthTakeDownStage_VentAttack : BmSDK.BmGame.RStealthTak
         where TComponent : class, Framework.IScriptComponent<RStealthTakeDownStage_VentAttack>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_OpenGrate;
     /// <summary>
     /// Function: OpenGrate
     /// </summary>
     public unsafe virtual void OpenGrate()
     {
-        var funcManaged = this.FindFunction("OpenGrate", false);
+        if (__fn_OpenGrate?.IsValid != true) __fn_OpenGrate = this.FindFunction("OpenGrate", true);
+        var funcManaged = __fn_OpenGrate;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_Begin;
     /// <summary>
     /// Function: Begin
     /// </summary>
     public unsafe override void Begin()
     {
-        var funcManaged = this.FindFunction("Begin", false);
+        var funcManaged = this.FindFunction(ref __name_Begin, "Begin", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_GetReferencePosition;
     /// <summary>
     /// Function: GetReferencePosition
     /// </summary>
     public unsafe override void GetReferencePosition(out System.Numerics.Vector3 ReferencePosition, out BmSDK.Rotator ReferenceRotation)
     {
-        var funcManaged = this.FindFunction("GetReferencePosition", false);
+        var funcManaged = this.FindFunction(ref __name_GetReferencePosition, "GetReferencePosition", false);
         byte* paramsPtr = stackalloc byte[24];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         ReferencePosition = BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 0);

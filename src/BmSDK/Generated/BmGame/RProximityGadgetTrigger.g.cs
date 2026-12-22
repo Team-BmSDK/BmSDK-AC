@@ -78,12 +78,14 @@ public partial class RProximityGadgetTrigger : BmSDK.BmGame.RThugTrap, BmSDK.IGa
         where TComponent : class, Framework.IScriptComponent<RProximityGadgetTrigger>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_SetCylinderSize;
     /// <summary>
     /// Function: SetCylinderSize
     /// </summary>
     public unsafe virtual void SetCylinderSize(float Radius = default, float Height = default)
     {
-        var funcManaged = this.FindFunction("SetCylinderSize", false);
+        if (__fn_SetCylinderSize?.IsValid != true) __fn_SetCylinderSize = this.FindFunction("SetCylinderSize", true);
+        var funcManaged = __fn_SetCylinderSize;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Radius, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Height, paramsPtr + 4);
@@ -91,24 +93,27 @@ public partial class RProximityGadgetTrigger : BmSDK.BmGame.RThugTrap, BmSDK.IGa
         return;
     }
 
+    private static BmSDK.Function __fn_CheckExplode;
     /// <summary>
     /// Function: CheckExplode
     /// </summary>
     public unsafe virtual void CheckExplode(BmSDK.BmGame.RPawnVillain VillainTouched)
     {
-        var funcManaged = this.FindFunction("CheckExplode", false);
+        if (__fn_CheckExplode?.IsValid != true) __fn_CheckExplode = this.FindFunction("CheckExplode", true);
+        var funcManaged = __fn_CheckExplode;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(VillainTouched, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_Touch;
     /// <summary>
     /// Function: Touch
     /// </summary>
     public unsafe override void Touch(BmSDK.Engine.Actor Other, BmSDK.Engine.PrimitiveComponent OtherComp, System.Numerics.Vector3 HitLocation, System.Numerics.Vector3 HitNormal)
     {
-        var funcManaged = this.FindFunction("Touch", false);
+        var funcManaged = this.FindFunction(ref __name_Touch, "Touch", false);
         byte* paramsPtr = stackalloc byte[36];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Other, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(OtherComp, paramsPtr + 4);

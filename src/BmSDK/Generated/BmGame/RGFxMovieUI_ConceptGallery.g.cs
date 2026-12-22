@@ -78,12 +78,14 @@ public partial class RGFxMovieUI_ConceptGallery : BmSDK.BmGame.RGFxMovieUI, BmSD
         where TComponent : class, Framework.IScriptComponent<RGFxMovieUI_ConceptGallery>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_LoadingBar_Load;
     /// <summary>
     /// Function: LoadingBar_Load
     /// </summary>
     public unsafe virtual void LoadingBar_Load(BmSDK.FString inItem, BmSDK.FString inFlash_Callback)
     {
-        var funcManaged = this.FindFunction("LoadingBar_Load", false);
+        if (__fn_LoadingBar_Load?.IsValid != true) __fn_LoadingBar_Load = this.FindFunction("LoadingBar_Load", true);
+        var funcManaged = __fn_LoadingBar_Load;
         byte* paramsPtr = stackalloc byte[24];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(inItem, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(inFlash_Callback, paramsPtr + 12);
@@ -91,46 +93,54 @@ public partial class RGFxMovieUI_ConceptGallery : BmSDK.BmGame.RGFxMovieUI, BmSD
         return;
     }
 
+    private static BmSDK.Function __fn_LoadingBar_FetchLoadList;
     /// <summary>
     /// Function: LoadingBar_FetchLoadList
     /// </summary>
     public unsafe virtual void LoadingBar_FetchLoadList(BmSDK.FString TargetPath)
     {
-        var funcManaged = this.FindFunction("LoadingBar_FetchLoadList", false);
+        if (__fn_LoadingBar_FetchLoadList?.IsValid != true) __fn_LoadingBar_FetchLoadList = this.FindFunction("LoadingBar_FetchLoadList", true);
+        var funcManaged = __fn_LoadingBar_FetchLoadList;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(TargetPath, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_IsBusy;
     /// <summary>
     /// Function: IsBusy
     /// </summary>
     public unsafe virtual bool IsBusy()
     {
-        var funcManaged = this.FindFunction("IsBusy", false);
+        if (__fn_IsBusy?.IsValid != true) __fn_IsBusy = this.FindFunction("IsBusy", true);
+        var funcManaged = __fn_IsBusy;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_BuildLoadList;
     /// <summary>
     /// Function: BuildLoadList
     /// </summary>
     public unsafe virtual bool BuildLoadList()
     {
-        var funcManaged = this.FindFunction("BuildLoadList", false);
+        if (__fn_BuildLoadList?.IsValid != true) __fn_BuildLoadList = this.FindFunction("BuildLoadList", true);
+        var funcManaged = __fn_BuildLoadList;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_LoadPackage;
     /// <summary>
     /// Function: LoadPackage
     /// </summary>
     public unsafe virtual void LoadPackage(BmSDK.FString PkgName)
     {
-        var funcManaged = this.FindFunction("LoadPackage", false);
+        if (__fn_LoadPackage?.IsValid != true) __fn_LoadPackage = this.FindFunction("LoadPackage", true);
+        var funcManaged = __fn_LoadPackage;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(PkgName, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -144,36 +154,41 @@ public partial class RGFxMovieUI_ConceptGallery : BmSDK.BmGame.RGFxMovieUI, BmSD
         return;
     }
 
+    private static BmSDK.Function __fn_LoadPackages_CB;
     /// <summary>
     /// Function: LoadPackages_CB
     /// </summary>
     public unsafe virtual void LoadPackages_CB(BmSDK.GameObject pkg)
     {
-        var funcManaged = this.FindFunction("LoadPackages_CB", false);
+        if (__fn_LoadPackages_CB?.IsValid != true) __fn_LoadPackages_CB = this.FindFunction("LoadPackages_CB", true);
+        var funcManaged = __fn_LoadPackages_CB;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(pkg, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_SetScreenPrompts;
     /// <summary>
     /// Function: SetScreenPrompts
     /// </summary>
     public unsafe virtual void SetScreenPrompts(int PromptType)
     {
-        var funcManaged = this.FindFunction("SetScreenPrompts", false);
+        var funcManaged = this.FindFunction(ref __name_SetScreenPrompts, "SetScreenPrompts", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(PromptType, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_ClearNew;
     /// <summary>
     /// Function: ClearNew
     /// </summary>
     public unsafe virtual void ClearNew(int PageId, int IndexId)
     {
-        var funcManaged = this.FindFunction("ClearNew", false);
+        if (__fn_ClearNew?.IsValid != true) __fn_ClearNew = this.FindFunction("ClearNew", true);
+        var funcManaged = __fn_ClearNew;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(PageId, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(IndexId, paramsPtr + 4);
@@ -181,12 +196,14 @@ public partial class RGFxMovieUI_ConceptGallery : BmSDK.BmGame.RGFxMovieUI, BmSD
         return;
     }
 
+    private static BmSDK.Function __fn_FetchPageList;
     /// <summary>
     /// Function: FetchPageList
     /// </summary>
     public unsafe virtual BmSDK.FString FetchPageList(int PageId, BmSDK.FString TargetPath)
     {
-        var funcManaged = this.FindFunction("FetchPageList", false);
+        if (__fn_FetchPageList?.IsValid != true) __fn_FetchPageList = this.FindFunction("FetchPageList", true);
+        var funcManaged = __fn_FetchPageList;
         byte* paramsPtr = stackalloc byte[88];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(PageId, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(TargetPath, paramsPtr + 4);
@@ -194,69 +211,81 @@ public partial class RGFxMovieUI_ConceptGallery : BmSDK.BmGame.RGFxMovieUI, BmSD
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(paramsPtr + 16);
     }
 
+    private static BmSDK.Function __fn_FetchPageTotalCount;
     /// <summary>
     /// Function: FetchPageTotalCount
     /// </summary>
     public unsafe virtual int FetchPageTotalCount()
     {
-        var funcManaged = this.FindFunction("FetchPageTotalCount", false);
+        if (__fn_FetchPageTotalCount?.IsValid != true) __fn_FetchPageTotalCount = this.FindFunction("FetchPageTotalCount", true);
+        var funcManaged = __fn_FetchPageTotalCount;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<int>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_ShowB;
     /// <summary>
     /// Function: ShowB
     /// </summary>
     public unsafe virtual void ShowB()
     {
-        var funcManaged = this.FindFunction("ShowB", false);
+        if (__fn_ShowB?.IsValid != true) __fn_ShowB = this.FindFunction("ShowB", true);
+        var funcManaged = __fn_ShowB;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_OnImageClose;
     /// <summary>
     /// Function: OnImageClose
     /// </summary>
     public unsafe virtual void OnImageClose()
     {
-        var funcManaged = this.FindFunction("OnImageClose", false);
+        if (__fn_OnImageClose?.IsValid != true) __fn_OnImageClose = this.FindFunction("OnImageClose", true);
+        var funcManaged = __fn_OnImageClose;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_ShowImage;
     /// <summary>
     /// Function: ShowImage
     /// </summary>
     public unsafe virtual void ShowImage(int ImageId)
     {
-        var funcManaged = this.FindFunction("ShowImage", false);
+        if (__fn_ShowImage?.IsValid != true) __fn_ShowImage = this.FindFunction("ShowImage", true);
+        var funcManaged = __fn_ShowImage;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ImageId, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_LoadedGalleryPackage;
     /// <summary>
     /// Function: LoadedGalleryPackage
     /// </summary>
     public unsafe virtual void LoadedGalleryPackage(BmSDK.GFxUI.SwfMovie TheMovieInfo)
     {
-        var funcManaged = this.FindFunction("LoadedGalleryPackage", false);
+        if (__fn_LoadedGalleryPackage?.IsValid != true) __fn_LoadedGalleryPackage = this.FindFunction("LoadedGalleryPackage", true);
+        var funcManaged = __fn_LoadedGalleryPackage;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(TheMovieInfo, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_LoadConceptGallerySF;
     /// <summary>
     /// Function: LoadConceptGallerySF
     /// </summary>
     public unsafe virtual void LoadConceptGallerySF(BmSDK.FString PackageName)
     {
-        var funcManaged = this.FindFunction("LoadConceptGallerySF", false);
+        if (__fn_LoadConceptGallerySF?.IsValid != true) __fn_LoadConceptGallerySF = this.FindFunction("LoadConceptGallerySF", true);
+        var funcManaged = __fn_LoadConceptGallerySF;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(PackageName, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -270,12 +299,14 @@ public partial class RGFxMovieUI_ConceptGallery : BmSDK.BmGame.RGFxMovieUI, BmSD
         return;
     }
 
+    private static BmSDK.Function __fn_CancelGalleryPackagesSF;
     /// <summary>
     /// Function: CancelGalleryPackagesSF
     /// </summary>
     public unsafe virtual void CancelGalleryPackagesSF()
     {
-        var funcManaged = this.FindFunction("CancelGalleryPackagesSF", false);
+        if (__fn_CancelGalleryPackagesSF?.IsValid != true) __fn_CancelGalleryPackagesSF = this.FindFunction("CancelGalleryPackagesSF", true);
+        var funcManaged = __fn_CancelGalleryPackagesSF;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -288,46 +319,51 @@ public partial class RGFxMovieUI_ConceptGallery : BmSDK.BmGame.RGFxMovieUI, BmSD
         return;
     }
 
+    private static BmSDK.Function __fn_SetBasePath;
     /// <summary>
     /// Function: SetBasePath
     /// </summary>
     public unsafe virtual void SetBasePath(BmSDK.FString TheBasePath)
     {
-        var funcManaged = this.FindFunction("SetBasePath", false);
+        if (__fn_SetBasePath?.IsValid != true) __fn_SetBasePath = this.FindFunction("SetBasePath", true);
+        var funcManaged = __fn_SetBasePath;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(TheBasePath, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_OnBack;
     /// <summary>
     /// Function: OnBack
     /// </summary>
     public unsafe override void OnBack()
     {
-        var funcManaged = this.FindFunction("OnBack", false);
+        var funcManaged = this.FindFunction(ref __name_OnBack, "OnBack", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_CloseScreen;
     /// <summary>
     /// Function: CloseScreen
     /// </summary>
     public unsafe override void CloseScreen()
     {
-        var funcManaged = this.FindFunction("CloseScreen", false);
+        var funcManaged = this.FindFunction(ref __name_CloseScreen, "CloseScreen", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_Init;
     /// <summary>
     /// Function: Init
     /// </summary>
     public unsafe override void Init(BmSDK.Engine.LocalPlayer LocPlay = default)
     {
-        var funcManaged = this.FindFunction("Init", false);
+        var funcManaged = this.FindFunction(ref __name_Init, "Init", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(LocPlay, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);

@@ -78,12 +78,14 @@ public partial class IniLocPatcher : BmSDK.GameObject, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<IniLocPatcher>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_ProcessIniLocFile;
     /// <summary>
     /// Function: ProcessIniLocFile
     /// </summary>
     public unsafe virtual void ProcessIniLocFile(BmSDK.FString Filename, out BmSDK.TArray<byte> FileData)
     {
-        var funcManaged = this.FindFunction("ProcessIniLocFile", false);
+        if (__fn_ProcessIniLocFile?.IsValid != true) __fn_ProcessIniLocFile = this.FindFunction("ProcessIniLocFile", true);
+        var funcManaged = __fn_ProcessIniLocFile;
         byte* paramsPtr = stackalloc byte[24];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Filename, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -98,12 +100,14 @@ public partial class IniLocPatcher : BmSDK.GameObject, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_OnReadFileComplete;
     /// <summary>
     /// Function: OnReadFileComplete
     /// </summary>
     public unsafe virtual void OnReadFileComplete(bool bWasSuccessful, BmSDK.FString Filename)
     {
-        var funcManaged = this.FindFunction("OnReadFileComplete", false);
+        if (__fn_OnReadFileComplete?.IsValid != true) __fn_OnReadFileComplete = this.FindFunction("OnReadFileComplete", true);
+        var funcManaged = __fn_OnReadFileComplete;
         byte* paramsPtr = stackalloc byte[32];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bWasSuccessful, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Filename, paramsPtr + 4);
@@ -111,23 +115,26 @@ public partial class IniLocPatcher : BmSDK.GameObject, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_Init;
     /// <summary>
     /// Function: Init
     /// </summary>
     public unsafe virtual void Init()
     {
-        var funcManaged = this.FindFunction("Init", false);
+        if (__fn_Init?.IsValid != true) __fn_Init = this.FindFunction("Init", true);
+        var funcManaged = __fn_Init;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_OnReadTitleFileComplete;
     /// <summary>
     /// Function: OnReadTitleFileComplete
     /// </summary>
     public unsafe virtual void OnReadTitleFileComplete(bool bWasSuccessful, BmSDK.FString Filename)
     {
-        var funcManaged = this.FindFunction("OnReadTitleFileComplete", false);
+        var funcManaged = this.FindFunction(ref __name_OnReadTitleFileComplete, "OnReadTitleFileComplete", false);
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bWasSuccessful, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Filename, paramsPtr + 4);

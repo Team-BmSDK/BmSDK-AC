@@ -78,101 +78,118 @@ public partial class RSeqAct_CinematicMode : BmSDK.Engine.SequenceAction, BmSDK.
         where TComponent : class, Framework.IScriptComponent<RSeqAct_CinematicMode>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_GetObjClassVersion;
     /// <summary>
     /// Function: GetObjClassVersion
     /// </summary>
     public unsafe static int GetObjClassVersion()
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("GetObjClassVersion", true);
+        if (__fn_GetObjClassVersion?.IsValid != true) __fn_GetObjClassVersion = StaticClass().DefaultObject.FindFunction("GetObjClassVersion", true);
+        var funcManaged = __fn_GetObjClassVersion;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(StaticClass().DefaultObject.Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<int>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_Skip;
     /// <summary>
     /// Function: Skip
     /// </summary>
     public unsafe virtual bool Skip()
     {
-        var funcManaged = this.FindFunction("Skip", false);
+        if (__fn_Skip?.IsValid != true) __fn_Skip = this.FindFunction("Skip", true);
+        var funcManaged = __fn_Skip;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_IsSkippable;
     /// <summary>
     /// Function: IsSkippable
     /// </summary>
     public unsafe virtual bool IsSkippable()
     {
-        var funcManaged = this.FindFunction("IsSkippable", false);
+        if (__fn_IsSkippable?.IsValid != true) __fn_IsSkippable = this.FindFunction("IsSkippable", true);
+        var funcManaged = __fn_IsSkippable;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_IsPotentiallySkippable;
     /// <summary>
     /// Function: IsPotentiallySkippable
     /// </summary>
     public unsafe virtual bool IsPotentiallySkippable()
     {
-        var funcManaged = this.FindFunction("IsPotentiallySkippable", false);
+        if (__fn_IsPotentiallySkippable?.IsValid != true) __fn_IsPotentiallySkippable = this.FindFunction("IsPotentiallySkippable", true);
+        var funcManaged = __fn_IsPotentiallySkippable;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_CutsceneJustStarted;
     /// <summary>
     /// Function: CutsceneJustStarted
     /// </summary>
     public unsafe virtual bool CutsceneJustStarted()
     {
-        var funcManaged = this.FindFunction("CutsceneJustStarted", false);
+        if (__fn_CutsceneJustStarted?.IsValid != true) __fn_CutsceneJustStarted = this.FindFunction("CutsceneJustStarted", true);
+        var funcManaged = __fn_CutsceneJustStarted;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_IsLoadingLevel;
     /// <summary>
     /// Function: IsLoadingLevel
     /// </summary>
     public unsafe virtual bool IsLoadingLevel()
     {
-        var funcManaged = this.FindFunction("IsLoadingLevel", false);
+        if (__fn_IsLoadingLevel?.IsValid != true) __fn_IsLoadingLevel = this.FindFunction("IsLoadingLevel", true);
+        var funcManaged = __fn_IsLoadingLevel;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_SetObjectiveHudAllowed;
     /// <summary>
     /// Function: SetObjectiveHudAllowed
     /// </summary>
     public unsafe virtual void SetObjectiveHudAllowed(bool is_allowed)
     {
-        var funcManaged = this.FindFunction("SetObjectiveHudAllowed", false);
+        if (__fn_SetObjectiveHudAllowed?.IsValid != true) __fn_SetObjectiveHudAllowed = this.FindFunction("SetObjectiveHudAllowed", true);
+        var funcManaged = __fn_SetObjectiveHudAllowed;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(is_allowed, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_Activated;
     /// <summary>
     /// Function: Activated
     /// </summary>
     public unsafe override void Activated()
     {
-        var funcManaged = this.FindFunction("Activated", false);
+        var funcManaged = this.FindFunction(ref __name_Activated, "Activated", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_AllowGadget;
     /// <summary>
     /// Function: AllowGadget
     /// </summary>
     public unsafe virtual bool AllowGadget(BmSDK.Class TestClass)
     {
-        var funcManaged = this.FindFunction("AllowGadget", false);
+        if (__fn_AllowGadget?.IsValid != true) __fn_AllowGadget = this.FindFunction("AllowGadget", true);
+        var funcManaged = __fn_AllowGadget;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(TestClass, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);

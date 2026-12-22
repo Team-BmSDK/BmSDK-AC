@@ -78,12 +78,14 @@ public partial class Input : BmSDK.Engine.Interaction, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<Input>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_SetBind;
     /// <summary>
     /// Function: SetBind
     /// </summary>
     public unsafe virtual void SetBind(BmSDK.FName BindName, BmSDK.FString Command)
     {
-        var funcManaged = this.FindFunction("SetBind", false);
+        if (__fn_SetBind?.IsValid != true) __fn_SetBind = this.FindFunction("SetBind", true);
+        var funcManaged = __fn_SetBind;
         byte* paramsPtr = stackalloc byte[48];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(BindName, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Command, paramsPtr + 8);
@@ -91,12 +93,14 @@ public partial class Input : BmSDK.Engine.Interaction, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_ResetInput;
     /// <summary>
     /// Function: ResetInput
     /// </summary>
     public unsafe virtual void ResetInput()
     {
-        var funcManaged = this.FindFunction("ResetInput", false);
+        if (__fn_ResetInput?.IsValid != true) __fn_ResetInput = this.FindFunction("ResetInput", true);
+        var funcManaged = __fn_ResetInput;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;

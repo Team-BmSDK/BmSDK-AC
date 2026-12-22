@@ -78,45 +78,53 @@ public partial class RSeqEvent_RiddleScanned : BmSDK.Engine.SequenceEvent, BmSDK
         where TComponent : class, Framework.IScriptComponent<RSeqEvent_RiddleScanned>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_GetObjClassVersion;
     /// <summary>
     /// Function: GetObjClassVersion
     /// </summary>
     public unsafe static int GetObjClassVersion()
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("GetObjClassVersion", true);
+        if (__fn_GetObjClassVersion?.IsValid != true) __fn_GetObjClassVersion = StaticClass().DefaultObject.FindFunction("GetObjClassVersion", true);
+        var funcManaged = __fn_GetObjClassVersion;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(StaticClass().DefaultObject.Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<int>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_ShouldActivateForAnyPickupScanned;
     /// <summary>
     /// Function: ShouldActivateForAnyPickupScanned
     /// </summary>
     public unsafe virtual bool ShouldActivateForAnyPickupScanned()
     {
-        var funcManaged = this.FindFunction("ShouldActivateForAnyPickupScanned", false);
+        if (__fn_ShouldActivateForAnyPickupScanned?.IsValid != true) __fn_ShouldActivateForAnyPickupScanned = this.FindFunction("ShouldActivateForAnyPickupScanned", true);
+        var funcManaged = __fn_ShouldActivateForAnyPickupScanned;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_PickupActor;
     /// <summary>
     /// Function: PickupActor
     /// </summary>
     public unsafe virtual BmSDK.BmGame.RPickupBase PickupActor()
     {
-        var funcManaged = this.FindFunction("PickupActor", false);
+        if (__fn_PickupActor?.IsValid != true) __fn_PickupActor = this.FindFunction("PickupActor", true);
+        var funcManaged = __fn_PickupActor;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPickupBase>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_RiddleActor;
     /// <summary>
     /// Function: RiddleActor
     /// </summary>
     public unsafe virtual BmSDK.BmGame.RRiddleBase RiddleActor()
     {
-        var funcManaged = this.FindFunction("RiddleActor", false);
+        if (__fn_RiddleActor?.IsValid != true) __fn_RiddleActor = this.FindFunction("RiddleActor", true);
+        var funcManaged = __fn_RiddleActor;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RRiddleBase>(paramsPtr + 0);

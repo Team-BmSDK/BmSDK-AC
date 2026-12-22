@@ -78,24 +78,26 @@ public partial class RFreezeHighBoxVolume : BmSDK.Engine.Volume, BmSDK.IGameObje
         where TComponent : class, Framework.IScriptComponent<RFreezeHighBoxVolume>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_UnTouch;
     /// <summary>
     /// Function: UnTouch
     /// </summary>
     public unsafe override void UnTouch(BmSDK.Engine.Actor Other)
     {
-        var funcManaged = this.FindFunction("UnTouch", false);
+        var funcManaged = this.FindFunction(ref __name_UnTouch, "UnTouch", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Other, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_Touch;
     /// <summary>
     /// Function: Touch
     /// </summary>
     public unsafe override void Touch(BmSDK.Engine.Actor Other, BmSDK.Engine.PrimitiveComponent OtherComp, System.Numerics.Vector3 HitLocation, System.Numerics.Vector3 HitNormal)
     {
-        var funcManaged = this.FindFunction("Touch", false);
+        var funcManaged = this.FindFunction(ref __name_Touch, "Touch", false);
         byte* paramsPtr = stackalloc byte[32];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Other, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(OtherComp, paramsPtr + 4);
@@ -105,12 +107,14 @@ public partial class RFreezeHighBoxVolume : BmSDK.Engine.Volume, BmSDK.IGameObje
         return;
     }
 
+    private static BmSDK.Function __fn_GetFreezePawn;
     /// <summary>
     /// Function: GetFreezePawn
     /// </summary>
     public unsafe virtual BmSDK.BmScript.RPawnVillainFreeze GetFreezePawn()
     {
-        var funcManaged = this.FindFunction("GetFreezePawn", false);
+        if (__fn_GetFreezePawn?.IsValid != true) __fn_GetFreezePawn = this.FindFunction("GetFreezePawn", true);
+        var funcManaged = __fn_GetFreezePawn;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmScript.RPawnVillainFreeze>(paramsPtr + 0);

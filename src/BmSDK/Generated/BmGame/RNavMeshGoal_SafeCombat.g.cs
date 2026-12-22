@@ -78,35 +78,40 @@ public partial class RNavMeshGoal_SafeCombat : BmSDK.Engine.NavMeshPathGoalEvalu
         where TComponent : class, Framework.IScriptComponent<RNavMeshGoal_SafeCombat>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_Recycle;
     /// <summary>
     /// Function: Recycle
     /// </summary>
     public unsafe override void Recycle()
     {
-        var funcManaged = this.FindFunction("Recycle", false);
+        var funcManaged = this.FindFunction(ref __name_Recycle, "Recycle", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_FindSafeArea;
     /// <summary>
     /// Function: FindSafeArea
     /// </summary>
     public unsafe static bool FindSafeArea(BmSDK.BmGame.RNavigationHandle NewNavHandle)
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("FindSafeArea", true);
+        if (__fn_FindSafeArea?.IsValid != true) __fn_FindSafeArea = StaticClass().DefaultObject.FindFunction("FindSafeArea", true);
+        var funcManaged = __fn_FindSafeArea;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewNavHandle, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(StaticClass().DefaultObject.Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 4);
     }
 
+    private static BmSDK.Function __fn_RecycleNative;
     /// <summary>
     /// Function: RecycleNative
     /// </summary>
     public unsafe virtual void RecycleNative()
     {
-        var funcManaged = this.FindFunction("RecycleNative", false);
+        if (__fn_RecycleNative?.IsValid != true) __fn_RecycleNative = this.FindFunction("RecycleNative", true);
+        var funcManaged = __fn_RecycleNative;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;

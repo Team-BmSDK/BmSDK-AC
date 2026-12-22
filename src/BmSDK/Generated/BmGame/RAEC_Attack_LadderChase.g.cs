@@ -78,45 +78,53 @@ public partial class RAEC_Attack_LadderChase : BmSDK.BmGame.RAEC_SubGroup, BmSDK
         where TComponent : class, Framework.IScriptComponent<RAEC_Attack_LadderChase>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_DropPriorityDueToVantageEscape;
     /// <summary>
     /// Function: DropPriorityDueToVantageEscape
     /// </summary>
     public unsafe virtual void DropPriorityDueToVantageEscape()
     {
-        var funcManaged = this.FindFunction("DropPriorityDueToVantageEscape", false);
+        if (__fn_DropPriorityDueToVantageEscape?.IsValid != true) __fn_DropPriorityDueToVantageEscape = this.FindFunction("DropPriorityDueToVantageEscape", true);
+        var funcManaged = __fn_DropPriorityDueToVantageEscape;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_TopOfLadderChecked;
     /// <summary>
     /// Function: TopOfLadderChecked
     /// </summary>
     public unsafe virtual void TopOfLadderChecked()
     {
-        var funcManaged = this.FindFunction("TopOfLadderChecked", false);
+        if (__fn_TopOfLadderChecked?.IsValid != true) __fn_TopOfLadderChecked = this.FindFunction("TopOfLadderChecked", true);
+        var funcManaged = __fn_TopOfLadderChecked;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_ClearTestRequests;
     /// <summary>
     /// Function: ClearTestRequests
     /// </summary>
     public unsafe virtual void ClearTestRequests()
     {
-        var funcManaged = this.FindFunction("ClearTestRequests", false);
+        if (__fn_ClearTestRequests?.IsValid != true) __fn_ClearTestRequests = this.FindFunction("ClearTestRequests", true);
+        var funcManaged = __fn_ClearTestRequests;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_PrepChaseWithLadder;
     /// <summary>
     /// Function: PrepChaseWithLadder
     /// </summary>
     public unsafe virtual void PrepChaseWithLadder(BmSDK.BmGame.RLadder NewDangerLadder, System.Numerics.Vector3 NewChasePoint)
     {
-        var funcManaged = this.FindFunction("PrepChaseWithLadder", false);
+        if (__fn_PrepChaseWithLadder?.IsValid != true) __fn_PrepChaseWithLadder = this.FindFunction("PrepChaseWithLadder", true);
+        var funcManaged = __fn_PrepChaseWithLadder;
         byte* paramsPtr = stackalloc byte[28];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewDangerLadder, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewChasePoint, paramsPtr + 4);
@@ -124,24 +132,26 @@ public partial class RAEC_Attack_LadderChase : BmSDK.BmGame.RAEC_SubGroup, BmSDK
         return;
     }
 
+    private static BmSDK.FName __name_RemoveChild;
     /// <summary>
     /// Function: RemoveChild
     /// </summary>
     public unsafe override void RemoveChild(BmSDK.BmGame.RAlertEventCoordinatorBase RemAEC)
     {
-        var funcManaged = this.FindFunction("RemoveChild", false);
+        var funcManaged = this.FindFunction(ref __name_RemoveChild, "RemoveChild", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(RemAEC, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_PreStreamOut;
     /// <summary>
     /// Function: PreStreamOut
     /// </summary>
     public unsafe override void PreStreamOut()
     {
-        var funcManaged = this.FindFunction("PreStreamOut", false);
+        var funcManaged = this.FindFunction(ref __name_PreStreamOut, "PreStreamOut", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

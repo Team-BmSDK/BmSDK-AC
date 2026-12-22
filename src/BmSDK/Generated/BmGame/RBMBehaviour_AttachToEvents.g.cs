@@ -78,23 +78,26 @@ public partial class RBMBehaviour_AttachToEvents : BmSDK.BmGame.RBMBehaviour, Bm
         where TComponent : class, Framework.IScriptComponent<RBMBehaviour_AttachToEvents>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_OnActivate;
     /// <summary>
     /// Function: OnActivate
     /// </summary>
     public unsafe override void OnActivate()
     {
-        var funcManaged = this.FindFunction("OnActivate", false);
+        var funcManaged = this.FindFunction(ref __name_OnActivate, "OnActivate", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_AttachToEvents;
     /// <summary>
     /// Function: AttachToEvents
     /// </summary>
     public unsafe virtual void AttachToEvents()
     {
-        var funcManaged = this.FindFunction("AttachToEvents", false);
+        if (__fn_AttachToEvents?.IsValid != true) __fn_AttachToEvents = this.FindFunction("AttachToEvents", true);
+        var funcManaged = __fn_AttachToEvents;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;

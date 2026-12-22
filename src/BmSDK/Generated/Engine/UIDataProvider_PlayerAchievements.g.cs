@@ -78,82 +78,93 @@ public partial class UIDataProvider_PlayerAchievements : BmSDK.Engine.UIDataProv
         where TComponent : class, Framework.IScriptComponent<UIDataProvider_PlayerAchievements>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_UpdateAchievements;
     /// <summary>
     /// Function: UpdateAchievements
     /// </summary>
     public unsafe virtual void UpdateAchievements()
     {
-        var funcManaged = this.FindFunction("UpdateAchievements", false);
+        if (__fn_UpdateAchievements?.IsValid != true) __fn_UpdateAchievements = this.FindFunction("UpdateAchievements", true);
+        var funcManaged = __fn_UpdateAchievements;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_OnLoginChange;
     /// <summary>
     /// Function: OnLoginChange
     /// </summary>
     public unsafe virtual void OnLoginChange(byte LocalUserNum)
     {
-        var funcManaged = this.FindFunction("OnLoginChange", false);
+        if (__fn_OnLoginChange?.IsValid != true) __fn_OnLoginChange = this.FindFunction("OnLoginChange", true);
+        var funcManaged = __fn_OnLoginChange;
         byte* paramsPtr = stackalloc byte[1];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(LocalUserNum, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_OnUnregister;
     /// <summary>
     /// Function: OnUnregister
     /// </summary>
     public unsafe override void OnUnregister()
     {
-        var funcManaged = this.FindFunction("OnUnregister", false);
+        var funcManaged = this.FindFunction(ref __name_OnUnregister, "OnUnregister", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_OnRegister;
     /// <summary>
     /// Function: OnRegister
     /// </summary>
     public unsafe override void OnRegister(BmSDK.Engine.LocalPlayer InPlayer)
     {
-        var funcManaged = this.FindFunction("OnRegister", false);
+        var funcManaged = this.FindFunction(ref __name_OnRegister, "OnRegister", false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(InPlayer, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_OnPlayerAchievementUnlocked;
     /// <summary>
     /// Function: OnPlayerAchievementUnlocked
     /// </summary>
     public unsafe virtual void OnPlayerAchievementUnlocked(bool bWasSuccessful)
     {
-        var funcManaged = this.FindFunction("OnPlayerAchievementUnlocked", false);
+        if (__fn_OnPlayerAchievementUnlocked?.IsValid != true) __fn_OnPlayerAchievementUnlocked = this.FindFunction("OnPlayerAchievementUnlocked", true);
+        var funcManaged = __fn_OnPlayerAchievementUnlocked;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bWasSuccessful, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_OnPlayerAchievementsChanged;
     /// <summary>
     /// Function: OnPlayerAchievementsChanged
     /// </summary>
     public unsafe virtual void OnPlayerAchievementsChanged(int TitleId)
     {
-        var funcManaged = this.FindFunction("OnPlayerAchievementsChanged", false);
+        if (__fn_OnPlayerAchievementsChanged?.IsValid != true) __fn_OnPlayerAchievementsChanged = this.FindFunction("OnPlayerAchievementsChanged", true);
+        var funcManaged = __fn_OnPlayerAchievementsChanged;
         byte* paramsPtr = stackalloc byte[9];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(TitleId, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_PopulateAchievementIcons;
     /// <summary>
     /// Function: PopulateAchievementIcons
     /// </summary>
     public unsafe virtual void PopulateAchievementIcons()
     {
-        var funcManaged = this.FindFunction("PopulateAchievementIcons", false);
+        var funcManaged = this.FindFunction(ref __name_PopulateAchievementIcons, "PopulateAchievementIcons", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

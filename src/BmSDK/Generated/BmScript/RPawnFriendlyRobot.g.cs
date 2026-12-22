@@ -78,68 +78,77 @@ public partial class RPawnFriendlyRobot : BmSDK.BmGame.RPawnFriendlyRobotBase, B
         where TComponent : class, Framework.IScriptComponent<RPawnFriendlyRobot>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_SetBrainElectricityActive;
     /// <summary>
     /// Function: SetBrainElectricityActive
     /// </summary>
     public unsafe virtual void SetBrainElectricityActive(bool make_active)
     {
-        var funcManaged = this.FindFunction("SetBrainElectricityActive", false);
+        if (__fn_SetBrainElectricityActive?.IsValid != true) __fn_SetBrainElectricityActive = this.FindFunction("SetBrainElectricityActive", true);
+        var funcManaged = __fn_SetBrainElectricityActive;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(make_active, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_ExplodeFx;
     /// <summary>
     /// Function: ExplodeFx
     /// </summary>
     public unsafe virtual void ExplodeFx()
     {
-        var funcManaged = this.FindFunction("ExplodeFx", false);
+        if (__fn_ExplodeFx?.IsValid != true) __fn_ExplodeFx = this.FindFunction("ExplodeFx", true);
+        var funcManaged = __fn_ExplodeFx;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_ScanComplete;
     /// <summary>
     /// Function: ScanComplete
     /// </summary>
     public unsafe override void ScanComplete()
     {
-        var funcManaged = this.FindFunction("ScanComplete", false);
+        var funcManaged = this.FindFunction(ref __name_ScanComplete, "ScanComplete", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_SetInDisabledState;
     /// <summary>
     /// Function: SetInDisabledState
     /// </summary>
     public unsafe virtual void SetInDisabledState()
     {
-        var funcManaged = this.FindFunction("SetInDisabledState", false);
+        if (__fn_SetInDisabledState?.IsValid != true) __fn_SetInDisabledState = this.FindFunction("SetInDisabledState", true);
+        var funcManaged = __fn_SetInDisabledState;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_ScanningBegins;
     /// <summary>
     /// Function: ScanningBegins
     /// </summary>
     public unsafe override void ScanningBegins()
     {
-        var funcManaged = this.FindFunction("ScanningBegins", false);
+        var funcManaged = this.FindFunction(ref __name_ScanningBegins, "ScanningBegins", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_SetInXrayMode;
     /// <summary>
     /// Function: SetInXrayMode
     /// </summary>
     public unsafe override void SetInXrayMode(bool show, bool bForceOff)
     {
-        var funcManaged = this.FindFunction("SetInXrayMode", false);
+        var funcManaged = this.FindFunction(ref __name_SetInXrayMode, "SetInXrayMode", false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(show, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bForceOff, paramsPtr + 4);
@@ -147,34 +156,37 @@ public partial class RPawnFriendlyRobot : BmSDK.BmGame.RPawnFriendlyRobotBase, B
         return;
     }
 
+    private static BmSDK.FName __name_InitDisabledRobot;
     /// <summary>
     /// Function: InitDisabledRobot
     /// </summary>
     public unsafe override void InitDisabledRobot()
     {
-        var funcManaged = this.FindFunction("InitDisabledRobot", false);
+        var funcManaged = this.FindFunction(ref __name_InitDisabledRobot, "InitDisabledRobot", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_InitRobot;
     /// <summary>
     /// Function: InitRobot
     /// </summary>
     public unsafe override void InitRobot()
     {
-        var funcManaged = this.FindFunction("InitRobot", false);
+        var funcManaged = this.FindFunction(ref __name_InitRobot, "InitRobot", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_PostBeginPlay;
     /// <summary>
     /// Function: PostBeginPlay
     /// </summary>
     public unsafe override void PostBeginPlay()
     {
-        var funcManaged = this.FindFunction("PostBeginPlay", false);
+        var funcManaged = this.FindFunction(ref __name_PostBeginPlay, "PostBeginPlay", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

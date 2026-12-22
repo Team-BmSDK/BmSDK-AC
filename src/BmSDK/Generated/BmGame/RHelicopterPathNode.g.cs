@@ -78,36 +78,40 @@ public partial class RHelicopterPathNode : BmSDK.Engine.PathNode, BmSDK.Engine.E
         where TComponent : class, Framework.IScriptComponent<RHelicopterPathNode>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_UnlinkToActor;
     /// <summary>
     /// Function: UnlinkToActor
     /// </summary>
     public unsafe override bool UnlinkToActor(BmSDK.Engine.Actor LinkTarget)
     {
-        var funcManaged = this.FindFunction("UnlinkToActor", false);
+        var funcManaged = this.FindFunction(ref __name_UnlinkToActor, "UnlinkToActor", false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(LinkTarget, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 4);
     }
 
+    private static BmSDK.FName __name_LinkToActor;
     /// <summary>
     /// Function: LinkToActor
     /// </summary>
     public unsafe override bool LinkToActor(BmSDK.Engine.Actor LinkTarget)
     {
-        var funcManaged = this.FindFunction("LinkToActor", false);
+        var funcManaged = this.FindFunction(ref __name_LinkToActor, "LinkToActor", false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(LinkTarget, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 4);
     }
 
+    private static BmSDK.Function __fn_UnLinkPath;
     /// <summary>
     /// Function: UnLinkPath
     /// </summary>
     public unsafe virtual void UnLinkPath(BmSDK.BmGame.RHelicopterPathNode Target)
     {
-        var funcManaged = this.FindFunction("UnLinkPath", false);
+        if (__fn_UnLinkPath?.IsValid != true) __fn_UnLinkPath = this.FindFunction("UnLinkPath", true);
+        var funcManaged = __fn_UnLinkPath;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Target, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -121,12 +125,14 @@ public partial class RHelicopterPathNode : BmSDK.Engine.PathNode, BmSDK.Engine.E
         return;
     }
 
+    private static BmSDK.Function __fn_LinkPath;
     /// <summary>
     /// Function: LinkPath
     /// </summary>
     public unsafe virtual void LinkPath(BmSDK.BmGame.RHelicopterPathNode Target)
     {
-        var funcManaged = this.FindFunction("LinkPath", false);
+        if (__fn_LinkPath?.IsValid != true) __fn_LinkPath = this.FindFunction("LinkPath", true);
+        var funcManaged = __fn_LinkPath;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Target, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;

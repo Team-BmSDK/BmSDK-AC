@@ -78,80 +78,93 @@ public partial class RRiddlePlayer : BmSDK.Engine.Actor, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<RRiddlePlayer>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_Pause;
     /// <summary>
     /// Function: Pause
     /// </summary>
     public unsafe virtual void Pause()
     {
-        var funcManaged = this.FindFunction("Pause", false);
+        if (__fn_Pause?.IsValid != true) __fn_Pause = this.FindFunction("Pause", true);
+        var funcManaged = __fn_Pause;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_Unpause;
     /// <summary>
     /// Function: Unpause
     /// </summary>
     public unsafe virtual void Unpause()
     {
-        var funcManaged = this.FindFunction("Unpause", false);
+        if (__fn_Unpause?.IsValid != true) __fn_Unpause = this.FindFunction("Unpause", true);
+        var funcManaged = __fn_Unpause;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_SetGameSpeechPlaying;
     /// <summary>
     /// Function: SetGameSpeechPlaying
     /// </summary>
     public unsafe virtual void SetGameSpeechPlaying()
     {
-        var funcManaged = this.FindFunction("SetGameSpeechPlaying", false);
+        if (__fn_SetGameSpeechPlaying?.IsValid != true) __fn_SetGameSpeechPlaying = this.FindFunction("SetGameSpeechPlaying", true);
+        var funcManaged = __fn_SetGameSpeechPlaying;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_ResetRiddleVars;
     /// <summary>
     /// Function: ResetRiddleVars
     /// </summary>
     public unsafe virtual void ResetRiddleVars(bool bDoCallback)
     {
-        var funcManaged = this.FindFunction("ResetRiddleVars", false);
+        if (__fn_ResetRiddleVars?.IsValid != true) __fn_ResetRiddleVars = this.FindFunction("ResetRiddleVars", true);
+        var funcManaged = __fn_ResetRiddleVars;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bDoCallback, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_Tick;
     /// <summary>
     /// Function: Tick
     /// </summary>
     public unsafe override void Tick(float DeltaTime)
     {
-        var funcManaged = this.FindFunction("Tick", false);
+        var funcManaged = this.FindFunction(ref __name_Tick, "Tick", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_TryStart;
     /// <summary>
     /// Function: TryStart
     /// </summary>
     public unsafe virtual void TryStart()
     {
-        var funcManaged = this.FindFunction("TryStart", false);
+        if (__fn_TryStart?.IsValid != true) __fn_TryStart = this.FindFunction("TryStart", true);
+        var funcManaged = __fn_TryStart;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_RiddlePlayerFinished;
     /// <summary>
     /// Function: RiddlePlayerFinished
     /// </summary>
     public unsafe virtual void RiddlePlayerFinished(int CallbackFlags, BmSDK.Engine.AkWwise.FAkSoundHandle SoundHandle, int MarkerID)
     {
-        var funcManaged = this.FindFunction("RiddlePlayerFinished", false);
+        if (__fn_RiddlePlayerFinished?.IsValid != true) __fn_RiddlePlayerFinished = this.FindFunction("RiddlePlayerFinished", true);
+        var funcManaged = __fn_RiddlePlayerFinished;
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(CallbackFlags, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(SoundHandle, paramsPtr + 4);
@@ -160,24 +173,27 @@ public partial class RRiddlePlayer : BmSDK.Engine.Actor, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_AddPacks;
     /// <summary>
     /// Function: AddPacks
     /// </summary>
     public unsafe virtual void AddPacks(BmSDK.TArray<BmSDK.Engine.AkAssetPack> Packs)
     {
-        var funcManaged = this.FindFunction("AddPacks", false);
+        if (__fn_AddPacks?.IsValid != true) __fn_AddPacks = this.FindFunction("AddPacks", true);
+        var funcManaged = __fn_AddPacks;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Packs, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_StopConversation;
     /// <summary>
     /// Function: StopConversation
     /// </summary>
     public unsafe virtual void StopConversation(bool bDoCallback = default, bool FromMapScreen = default)
     {
-        var funcManaged = this.FindFunction("StopConversation", false);
+        var funcManaged = this.FindFunction(ref __name_StopConversation, "StopConversation", false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bDoCallback, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(FromMapScreen, paramsPtr + 4);
@@ -185,23 +201,27 @@ public partial class RRiddlePlayer : BmSDK.Engine.Actor, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_PlayRiddle;
     /// <summary>
     /// Function: PlayRiddle
     /// </summary>
     public unsafe virtual void PlayRiddle()
     {
-        var funcManaged = this.FindFunction("PlayRiddle", false);
+        if (__fn_PlayRiddle?.IsValid != true) __fn_PlayRiddle = this.FindFunction("PlayRiddle", true);
+        var funcManaged = __fn_PlayRiddle;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_PlaybackConversation;
     /// <summary>
     /// Function: PlaybackConversation
     /// </summary>
     public unsafe virtual void PlaybackConversation(BmSDK.FString RiddleName, bool bIsATape = default, bool bPlaysInBio = default, bool bStopOnGameSpeech = default, bool bStopWhenExiting = default)
     {
-        var funcManaged = this.FindFunction("PlaybackConversation", false);
+        if (__fn_PlaybackConversation?.IsValid != true) __fn_PlaybackConversation = this.FindFunction("PlaybackConversation", true);
+        var funcManaged = __fn_PlaybackConversation;
         byte* paramsPtr = stackalloc byte[28];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(RiddleName, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bIsATape, paramsPtr + 12);
@@ -212,12 +232,13 @@ public partial class RRiddlePlayer : BmSDK.Engine.Actor, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.FName __name_HighPriority;
     /// <summary>
     /// Function: HighPriority
     /// </summary>
     public unsafe virtual bool HighPriority()
     {
-        var funcManaged = this.FindFunction("HighPriority", false);
+        var funcManaged = this.FindFunction(ref __name_HighPriority, "HighPriority", false);
         byte* paramsPtr = stackalloc byte[4];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -230,12 +251,13 @@ public partial class RRiddlePlayer : BmSDK.Engine.Actor, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
+    private static BmSDK.FName __name_IsActive;
     /// <summary>
     /// Function: IsActive
     /// </summary>
     public unsafe virtual bool IsActive()
     {
-        var funcManaged = this.FindFunction("IsActive", false);
+        var funcManaged = this.FindFunction(ref __name_IsActive, "IsActive", false);
         byte* paramsPtr = stackalloc byte[4];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -248,12 +270,13 @@ public partial class RRiddlePlayer : BmSDK.Engine.Actor, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
+    private static BmSDK.FName __name_FindValidConversation;
     /// <summary>
     /// Function: FindValidConversation
     /// </summary>
     public unsafe virtual bool FindValidConversation(bool DoBanks, bool FromPackageLoad)
     {
-        var funcManaged = this.FindFunction("FindValidConversation", false);
+        var funcManaged = this.FindFunction(ref __name_FindValidConversation, "FindValidConversation", false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DoBanks, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(FromPackageLoad, paramsPtr + 4);
@@ -268,12 +291,14 @@ public partial class RRiddlePlayer : BmSDK.Engine.Actor, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 8);
     }
 
+    private static BmSDK.Function __fn_SetPause;
     /// <summary>
     /// Function: SetPause
     /// </summary>
     public unsafe virtual void SetPause(bool bPause)
     {
-        var funcManaged = this.FindFunction("SetPause", false);
+        if (__fn_SetPause?.IsValid != true) __fn_SetPause = this.FindFunction("SetPause", true);
+        var funcManaged = __fn_SetPause;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bPause, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -287,12 +312,14 @@ public partial class RRiddlePlayer : BmSDK.Engine.Actor, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_UnloadBanks;
     /// <summary>
     /// Function: UnloadBanks
     /// </summary>
     public unsafe virtual void UnloadBanks()
     {
-        var funcManaged = this.FindFunction("UnloadBanks", false);
+        if (__fn_UnloadBanks?.IsValid != true) __fn_UnloadBanks = this.FindFunction("UnloadBanks", true);
+        var funcManaged = __fn_UnloadBanks;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -305,12 +332,13 @@ public partial class RRiddlePlayer : BmSDK.Engine.Actor, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.FName __name_CheckBanksAndTrigger;
     /// <summary>
     /// Function: CheckBanksAndTrigger
     /// </summary>
     public unsafe virtual void CheckBanksAndTrigger(float Delta)
     {
-        var funcManaged = this.FindFunction("CheckBanksAndTrigger", false);
+        var funcManaged = this.FindFunction(ref __name_CheckBanksAndTrigger, "CheckBanksAndTrigger", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Delta, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -324,12 +352,13 @@ public partial class RRiddlePlayer : BmSDK.Engine.Actor, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.FName __name_ClearSubtitle;
     /// <summary>
     /// Function: ClearSubtitle
     /// </summary>
     public unsafe virtual void ClearSubtitle()
     {
-        var funcManaged = this.FindFunction("ClearSubtitle", false);
+        var funcManaged = this.FindFunction(ref __name_ClearSubtitle, "ClearSubtitle", false);
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -342,12 +371,14 @@ public partial class RRiddlePlayer : BmSDK.Engine.Actor, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_DisplaySubtitle;
     /// <summary>
     /// Function: DisplaySubtitle
     /// </summary>
     public unsafe virtual void DisplaySubtitle(BmSDK.Engine.RDialogueEvent DialogueEvent)
     {
-        var funcManaged = this.FindFunction("DisplaySubtitle", false);
+        if (__fn_DisplaySubtitle?.IsValid != true) __fn_DisplaySubtitle = this.FindFunction("DisplaySubtitle", true);
+        var funcManaged = __fn_DisplaySubtitle;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DialogueEvent, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -361,12 +392,13 @@ public partial class RRiddlePlayer : BmSDK.Engine.Actor, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.FName __name_LoadPackage;
     /// <summary>
     /// Function: LoadPackage
     /// </summary>
     public unsafe virtual void LoadPackage()
     {
-        var funcManaged = this.FindFunction("LoadPackage", false);
+        var funcManaged = this.FindFunction(ref __name_LoadPackage, "LoadPackage", false);
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -379,12 +411,14 @@ public partial class RRiddlePlayer : BmSDK.Engine.Actor, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_LoadConversation;
     /// <summary>
     /// Function: LoadConversation
     /// </summary>
     public unsafe virtual void LoadConversation(BmSDK.FString RiddleName)
     {
-        var funcManaged = this.FindFunction("LoadConversation", false);
+        if (__fn_LoadConversation?.IsValid != true) __fn_LoadConversation = this.FindFunction("LoadConversation", true);
+        var funcManaged = __fn_LoadConversation;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(RiddleName, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;

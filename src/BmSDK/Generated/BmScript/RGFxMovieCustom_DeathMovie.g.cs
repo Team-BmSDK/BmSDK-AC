@@ -78,23 +78,27 @@ public partial class RGFxMovieCustom_DeathMovie : BmSDK.BmGame.RGFxMovieCustom, 
         where TComponent : class, Framework.IScriptComponent<RGFxMovieCustom_DeathMovie>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_HideDeathHint;
     /// <summary>
     /// Function: HideDeathHint
     /// </summary>
     public unsafe virtual void HideDeathHint()
     {
-        var funcManaged = this.FindFunction("HideDeathHint", false);
+        if (__fn_HideDeathHint?.IsValid != true) __fn_HideDeathHint = this.FindFunction("HideDeathHint", true);
+        var funcManaged = __fn_HideDeathHint;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_GetDeathHint;
     /// <summary>
     /// Function: GetDeathHint
     /// </summary>
     public unsafe virtual BmSDK.FString GetDeathHint()
     {
-        var funcManaged = this.FindFunction("GetDeathHint", false);
+        if (__fn_GetDeathHint?.IsValid != true) __fn_GetDeathHint = this.FindFunction("GetDeathHint", true);
+        var funcManaged = __fn_GetDeathHint;
         byte* paramsPtr = stackalloc byte[32];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(paramsPtr + 0);

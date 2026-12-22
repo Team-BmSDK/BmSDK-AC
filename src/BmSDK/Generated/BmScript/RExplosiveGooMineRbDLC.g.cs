@@ -78,35 +78,38 @@ public partial class RExplosiveGooMineRbDLC : BmSDK.BmScript.RExplosiveGooMineRb
         where TComponent : class, Framework.IScriptComponent<RExplosiveGooMineRbDLC>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_DamageVictim;
     /// <summary>
     /// Function: DamageVictim
     /// </summary>
     public unsafe override void DamageVictim(BmSDK.BmGame.RPawnVillain Victim)
     {
-        var funcManaged = this.FindFunction("DamageVictim", false);
+        var funcManaged = this.FindFunction(ref __name_DamageVictim, "DamageVictim", false);
         byte* paramsPtr = stackalloc byte[300];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Victim, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_CheckWallBase;
     /// <summary>
     /// Function: CheckWallBase
     /// </summary>
     public unsafe virtual void CheckWallBase()
     {
-        var funcManaged = this.FindFunction("CheckWallBase", false);
+        var funcManaged = this.FindFunction(ref __name_CheckWallBase, "CheckWallBase", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_Explode;
     /// <summary>
     /// Function: Explode
     /// </summary>
     public unsafe override void Explode()
     {
-        var funcManaged = this.FindFunction("Explode", false);
+        var funcManaged = this.FindFunction(ref __name_Explode, "Explode", false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

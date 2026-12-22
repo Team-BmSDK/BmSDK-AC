@@ -78,46 +78,52 @@ public partial class RBMAIAction_LookAtHole : BmSDK.BmGame.RBMAIAction, BmSDK.IG
         where TComponent : class, Framework.IScriptComponent<RBMAIAction_LookAtHole>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_GetInvestigateMoveStanceName;
     /// <summary>
     /// Function: GetInvestigateMoveStanceName
     /// </summary>
     public unsafe virtual BmSDK.FName GetInvestigateMoveStanceName()
     {
-        var funcManaged = this.FindFunction("GetInvestigateMoveStanceName", false);
+        if (__fn_GetInvestigateMoveStanceName?.IsValid != true) __fn_GetInvestigateMoveStanceName = this.FindFunction("GetInvestigateMoveStanceName", true);
+        var funcManaged = __fn_GetInvestigateMoveStanceName;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(paramsPtr + 0);
     }
 
+    private static BmSDK.FName __name_ActionTick;
     /// <summary>
     /// Function: ActionTick
     /// </summary>
     public unsafe override BmSDK.BmGame.RBMAIAction.ActionTickResult ActionTick(float DeltaTime)
     {
-        var funcManaged = this.FindFunction("ActionTick", false);
+        var funcManaged = this.FindFunction(ref __name_ActionTick, "ActionTick", false);
         byte* paramsPtr = stackalloc byte[5];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RBMAIAction.ActionTickResult>(paramsPtr + 4);
     }
 
+    private static BmSDK.FName __name_OnActivate;
     /// <summary>
     /// Function: OnActivate
     /// </summary>
     public unsafe override void OnActivate()
     {
-        var funcManaged = this.FindFunction("OnActivate", false);
+        var funcManaged = this.FindFunction(ref __name_OnActivate, "OnActivate", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_SetHoleLoc;
     /// <summary>
     /// Function: SetHoleLoc
     /// </summary>
     public unsafe virtual void SetHoleLoc(System.Numerics.Vector3 NewHoleLoc, bool bNewIsHorizontal)
     {
-        var funcManaged = this.FindFunction("SetHoleLoc", false);
+        if (__fn_SetHoleLoc?.IsValid != true) __fn_SetHoleLoc = this.FindFunction("SetHoleLoc", true);
+        var funcManaged = __fn_SetHoleLoc;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewHoleLoc, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bNewIsHorizontal, paramsPtr + 12);

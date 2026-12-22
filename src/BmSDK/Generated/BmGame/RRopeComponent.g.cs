@@ -78,12 +78,13 @@ public partial class RRopeComponent : BmSDK.BmGame.RRopeComponentBase, BmSDK.IGa
         where TComponent : class, Framework.IScriptComponent<RRopeComponent>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_FinaliseRope;
     /// <summary>
     /// Function: FinaliseRope
     /// </summary>
     public unsafe override void FinaliseRope()
     {
-        var funcManaged = this.FindFunction("FinaliseRope", false);
+        var funcManaged = this.FindFunction(ref __name_FinaliseRope, "FinaliseRope", false);
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -96,12 +97,13 @@ public partial class RRopeComponent : BmSDK.BmGame.RRopeComponentBase, BmSDK.IGa
         return;
     }
 
+    private static BmSDK.FName __name_InitialiseRope;
     /// <summary>
     /// Function: InitialiseRope
     /// </summary>
     public unsafe override void InitialiseRope()
     {
-        var funcManaged = this.FindFunction("InitialiseRope", false);
+        var funcManaged = this.FindFunction(ref __name_InitialiseRope, "InitialiseRope", false);
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -114,12 +116,13 @@ public partial class RRopeComponent : BmSDK.BmGame.RRopeComponentBase, BmSDK.IGa
         return;
     }
 
+    private static BmSDK.FName __name_GetMinRopeLength;
     /// <summary>
     /// Function: GetMinRopeLength
     /// </summary>
     public unsafe override float GetMinRopeLength()
     {
-        var funcManaged = this.FindFunction("GetMinRopeLength", false);
+        var funcManaged = this.FindFunction(ref __name_GetMinRopeLength, "GetMinRopeLength", false);
         byte* paramsPtr = stackalloc byte[4];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -132,12 +135,13 @@ public partial class RRopeComponent : BmSDK.BmGame.RRopeComponentBase, BmSDK.IGa
         return BmSDK.Framework.MarshalUtil.ToManaged<float>(paramsPtr + 0);
     }
 
+    private static BmSDK.FName __name_UpdateRope;
     /// <summary>
     /// Function: UpdateRope
     /// </summary>
     public unsafe override void UpdateRope()
     {
-        var funcManaged = this.FindFunction("UpdateRope", false);
+        var funcManaged = this.FindFunction(ref __name_UpdateRope, "UpdateRope", false);
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;

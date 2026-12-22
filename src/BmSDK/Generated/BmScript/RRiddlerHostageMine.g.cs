@@ -78,23 +78,25 @@ public partial class RRiddlerHostageMine : BmSDK.BmScript.RThugMine, BmSDK.IGame
         where TComponent : class, Framework.IScriptComponent<RRiddlerHostageMine>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_ExplodeFx;
     /// <summary>
     /// Function: ExplodeFx
     /// </summary>
     public unsafe override void ExplodeFx()
     {
-        var funcManaged = this.FindFunction("ExplodeFx", false);
+        var funcManaged = this.FindFunction(ref __name_ExplodeFx, "ExplodeFx", false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_SetInXrayMode;
     /// <summary>
     /// Function: SetInXrayMode
     /// </summary>
     public unsafe override void SetInXrayMode(bool On, bool bForceOff)
     {
-        var funcManaged = this.FindFunction("SetInXrayMode", false);
+        var funcManaged = this.FindFunction(ref __name_SetInXrayMode, "SetInXrayMode", false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(On, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bForceOff, paramsPtr + 4);
@@ -102,47 +104,51 @@ public partial class RRiddlerHostageMine : BmSDK.BmScript.RThugMine, BmSDK.IGame
         return;
     }
 
+    private static BmSDK.FName __name_BlowUp;
     /// <summary>
     /// Function: BlowUp
     /// </summary>
     public unsafe override void BlowUp(bool bByJammerGadget = default)
     {
-        var funcManaged = this.FindFunction("BlowUp", false);
+        var funcManaged = this.FindFunction(ref __name_BlowUp, "BlowUp", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bByJammerGadget, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_SetDangerEffects;
     /// <summary>
     /// Function: SetDangerEffects
     /// </summary>
     public unsafe override void SetDangerEffects(float NewSpeed)
     {
-        var funcManaged = this.FindFunction("SetDangerEffects", false);
+        var funcManaged = this.FindFunction(ref __name_SetDangerEffects, "SetDangerEffects", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewSpeed, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_StopTick;
     /// <summary>
     /// Function: StopTick
     /// </summary>
     public unsafe override void StopTick()
     {
-        var funcManaged = this.FindFunction("StopTick", false);
+        var funcManaged = this.FindFunction(ref __name_StopTick, "StopTick", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_Tick;
     /// <summary>
     /// Function: Tick
     /// </summary>
     public unsafe override void Tick(float DeltaTime)
     {
-        var funcManaged = this.FindFunction("Tick", false);
+        var funcManaged = this.FindFunction(ref __name_Tick, "Tick", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);

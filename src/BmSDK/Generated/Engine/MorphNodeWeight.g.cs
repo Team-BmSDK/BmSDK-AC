@@ -78,12 +78,14 @@ public partial class MorphNodeWeight : BmSDK.Engine.MorphNodeWeightBase, BmSDK.I
         where TComponent : class, Framework.IScriptComponent<MorphNodeWeight>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_SetNodeWeight;
     /// <summary>
     /// Function: SetNodeWeight
     /// </summary>
     public unsafe virtual void SetNodeWeight(float NewWeight)
     {
-        var funcManaged = this.FindFunction("SetNodeWeight", false);
+        if (__fn_SetNodeWeight?.IsValid != true) __fn_SetNodeWeight = this.FindFunction("SetNodeWeight", true);
+        var funcManaged = __fn_SetNodeWeight;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewWeight, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;

@@ -78,45 +78,51 @@ public partial class RClayfaceProjectile : BmSDK.BmGame.RClayfaceProjectileBase,
         where TComponent : class, Framework.IScriptComponent<RClayfaceProjectile>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_RemoveBomb;
     /// <summary>
     /// Function: RemoveBomb
     /// </summary>
     public unsafe virtual void RemoveBomb()
     {
-        var funcManaged = this.FindFunction("RemoveBomb", false);
+        if (__fn_RemoveBomb?.IsValid != true) __fn_RemoveBomb = this.FindFunction("RemoveBomb", true);
+        var funcManaged = __fn_RemoveBomb;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_HurtBatman;
     /// <summary>
     /// Function: HurtBatman
     /// </summary>
     public unsafe virtual bool HurtBatman()
     {
-        var funcManaged = this.FindFunction("HurtBatman", false);
+        var funcManaged = this.FindFunction(ref __name_HurtBatman, "HurtBatman", false);
         byte* paramsPtr = stackalloc byte[116];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
+    private static BmSDK.FName __name_Explode;
     /// <summary>
     /// Function: Explode
     /// </summary>
     public unsafe virtual void Explode()
     {
-        var funcManaged = this.FindFunction("Explode", false);
+        var funcManaged = this.FindFunction(ref __name_Explode, "Explode", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_InitialiseProj;
     /// <summary>
     /// Function: InitialiseProj
     /// </summary>
     public unsafe virtual void InitialiseProj(BmSDK.BmGame.RPawnBossClayfaceBase CF, float FlightSpd, float Damage, bool bMakeDrone)
     {
-        var funcManaged = this.FindFunction("InitialiseProj", false);
+        if (__fn_InitialiseProj?.IsValid != true) __fn_InitialiseProj = this.FindFunction("InitialiseProj", true);
+        var funcManaged = __fn_InitialiseProj;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(CF, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(FlightSpd, paramsPtr + 4);
@@ -126,24 +132,26 @@ public partial class RClayfaceProjectile : BmSDK.BmGame.RClayfaceProjectileBase,
         return;
     }
 
+    private static BmSDK.FName __name_Tick;
     /// <summary>
     /// Function: Tick
     /// </summary>
     public unsafe override void Tick(float DeltaTime)
     {
-        var funcManaged = this.FindFunction("Tick", false);
+        var funcManaged = this.FindFunction(ref __name_Tick, "Tick", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_HitLevel;
     /// <summary>
     /// Function: HitLevel
     /// </summary>
     public unsafe override void HitLevel(System.Numerics.Vector3 HitLocation, System.Numerics.Vector3 HitNormal)
     {
-        var funcManaged = this.FindFunction("HitLevel", false);
+        var funcManaged = this.FindFunction(ref __name_HitLevel, "HitLevel", false);
         byte* paramsPtr = stackalloc byte[24];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(HitLocation, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(HitNormal, paramsPtr + 12);
@@ -151,24 +159,26 @@ public partial class RClayfaceProjectile : BmSDK.BmGame.RClayfaceProjectileBase,
         return;
     }
 
+    private static BmSDK.FName __name_UpdateMoveTarget;
     /// <summary>
     /// Function: UpdateMoveTarget
     /// </summary>
     public unsafe virtual void UpdateMoveTarget(float DeltaTime)
     {
-        var funcManaged = this.FindFunction("UpdateMoveTarget", false);
+        var funcManaged = this.FindFunction(ref __name_UpdateMoveTarget, "UpdateMoveTarget", false);
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_CheckDistanceToTargets;
     /// <summary>
     /// Function: CheckDistanceToTargets
     /// </summary>
     public unsafe virtual void CheckDistanceToTargets()
     {
-        var funcManaged = this.FindFunction("CheckDistanceToTargets", false);
+        var funcManaged = this.FindFunction(ref __name_CheckDistanceToTargets, "CheckDistanceToTargets", false);
         byte* paramsPtr = stackalloc byte[24];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

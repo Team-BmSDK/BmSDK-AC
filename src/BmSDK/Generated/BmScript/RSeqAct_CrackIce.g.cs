@@ -78,45 +78,52 @@ public partial class RSeqAct_CrackIce : BmSDK.Engine.SequenceAction, BmSDK.IGame
         where TComponent : class, Framework.IScriptComponent<RSeqAct_CrackIce>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_GetObjClassVersion;
     /// <summary>
     /// Function: GetObjClassVersion
     /// </summary>
     public unsafe static int GetObjClassVersion()
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("GetObjClassVersion", true);
+        if (__fn_GetObjClassVersion?.IsValid != true) __fn_GetObjClassVersion = StaticClass().DefaultObject.FindFunction("GetObjClassVersion", true);
+        var funcManaged = __fn_GetObjClassVersion;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(StaticClass().DefaultObject.Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<int>(paramsPtr + 0);
     }
 
+    private static BmSDK.FName __name_Activated;
     /// <summary>
     /// Function: Activated
     /// </summary>
     public unsafe override void Activated()
     {
-        var funcManaged = this.FindFunction("Activated", false);
+        var funcManaged = this.FindFunction(ref __name_Activated, "Activated", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_BreakTile;
     /// <summary>
     /// Function: BreakTile
     /// </summary>
     public unsafe virtual void BreakTile()
     {
-        var funcManaged = this.FindFunction("BreakTile", false);
+        if (__fn_BreakTile?.IsValid != true) __fn_BreakTile = this.FindFunction("BreakTile", true);
+        var funcManaged = __fn_BreakTile;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_CrackTile;
     /// <summary>
     /// Function: CrackTile
     /// </summary>
     public unsafe virtual void CrackTile()
     {
-        var funcManaged = this.FindFunction("CrackTile", false);
+        if (__fn_CrackTile?.IsValid != true) __fn_CrackTile = this.FindFunction("CrackTile", true);
+        var funcManaged = __fn_CrackTile;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

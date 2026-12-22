@@ -78,12 +78,14 @@ public partial class RProjectile_GrenadeBase : BmSDK.Engine.Projectile, BmSDK.IG
         where TComponent : class, Framework.IScriptComponent<RProjectile_GrenadeBase>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_SetInitialThrow;
     /// <summary>
     /// Function: SetInitialThrow
     /// </summary>
     public unsafe virtual void SetInitialThrow(System.Numerics.Vector3 StartingVelocity, System.Numerics.Vector3 NewTargetCentre)
     {
-        var funcManaged = this.FindFunction("SetInitialThrow", false);
+        if (__fn_SetInitialThrow?.IsValid != true) __fn_SetInitialThrow = this.FindFunction("SetInitialThrow", true);
+        var funcManaged = __fn_SetInitialThrow;
         byte* paramsPtr = stackalloc byte[24];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(StartingVelocity, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewTargetCentre, paramsPtr + 12);
@@ -91,12 +93,13 @@ public partial class RProjectile_GrenadeBase : BmSDK.Engine.Projectile, BmSDK.IG
         return;
     }
 
+    private static BmSDK.FName __name_ProcessTouch;
     /// <summary>
     /// Function: ProcessTouch
     /// </summary>
     public unsafe override void ProcessTouch(BmSDK.Engine.Actor Other, System.Numerics.Vector3 HitLocation, System.Numerics.Vector3 HitNormal)
     {
-        var funcManaged = this.FindFunction("ProcessTouch", false);
+        var funcManaged = this.FindFunction(ref __name_ProcessTouch, "ProcessTouch", false);
         byte* paramsPtr = stackalloc byte[28];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Other, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(HitLocation, paramsPtr + 4);

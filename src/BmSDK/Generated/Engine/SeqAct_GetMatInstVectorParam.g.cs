@@ -78,23 +78,26 @@ public partial class SeqAct_GetMatInstVectorParam : BmSDK.Engine.SequenceAction,
         where TComponent : class, Framework.IScriptComponent<SeqAct_GetMatInstVectorParam>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_Activated;
     /// <summary>
     /// Function: Activated
     /// </summary>
     public unsafe override void Activated()
     {
-        var funcManaged = this.FindFunction("Activated", false);
+        var funcManaged = this.FindFunction(ref __name_Activated, "Activated", false);
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_GetColour;
     /// <summary>
     /// Function: GetColour
     /// </summary>
     public unsafe virtual void GetColour(out BmSDK.GameObject.FLinearColor Colour)
     {
-        var funcManaged = this.FindFunction("GetColour", false);
+        if (__fn_GetColour?.IsValid != true) __fn_GetColour = this.FindFunction("GetColour", true);
+        var funcManaged = __fn_GetColour;
         byte* paramsPtr = stackalloc byte[16];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;

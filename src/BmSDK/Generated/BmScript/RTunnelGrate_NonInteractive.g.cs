@@ -78,12 +78,13 @@ public partial class RTunnelGrate_NonInteractive : BmSDK.BmScript.RTunnelGrate, 
         where TComponent : class, Framework.IScriptComponent<RTunnelGrate_NonInteractive>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_IsActive;
     /// <summary>
     /// Function: IsActive
     /// </summary>
     public unsafe override bool IsActive(BmSDK.BmGame.RPlayerController PC)
     {
-        var funcManaged = this.FindFunction("IsActive", false);
+        var funcManaged = this.FindFunction(ref __name_IsActive, "IsActive", false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(PC, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);

@@ -73,23 +73,26 @@ public partial class UISceneClient : BmSDK.Engine.UIRoot, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<UISceneClient>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_InitializeSceneClient;
     /// <summary>
     /// Function: InitializeSceneClient
     /// </summary>
     public unsafe virtual void InitializeSceneClient()
     {
-        var funcManaged = this.FindFunction("InitializeSceneClient", false);
+        var funcManaged = this.FindFunction(ref __name_InitializeSceneClient, "InitializeSceneClient", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_IsUIActive;
     /// <summary>
     /// Function: IsUIActive
     /// </summary>
     public unsafe virtual bool IsUIActive(int Flags = default)
     {
-        var funcManaged = this.FindFunction("IsUIActive", false);
+        if (__fn_IsUIActive?.IsValid != true) __fn_IsUIActive = this.FindFunction("IsUIActive", true);
+        var funcManaged = __fn_IsUIActive;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Flags, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;

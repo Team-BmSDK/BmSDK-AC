@@ -78,12 +78,14 @@ public partial class GameViewportClient : BmSDK.GameObject, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<GameViewportClient>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_DebugSetUISystemEnabled;
     /// <summary>
     /// Function: DebugSetUISystemEnabled
     /// </summary>
     public unsafe virtual void DebugSetUISystemEnabled(bool bOldUISystemActive, bool bGFxUISystemActive)
     {
-        var funcManaged = this.FindFunction("DebugSetUISystemEnabled", false);
+        if (__fn_DebugSetUISystemEnabled?.IsValid != true) __fn_DebugSetUISystemEnabled = this.FindFunction("DebugSetUISystemEnabled", true);
+        var funcManaged = __fn_DebugSetUISystemEnabled;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bOldUISystemActive, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bGFxUISystemActive, paramsPtr + 4);
@@ -98,12 +100,14 @@ public partial class GameViewportClient : BmSDK.GameObject, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_SetDynamicShadows;
     /// <summary>
     /// Function: SetDynamicShadows
     /// </summary>
     public unsafe virtual void SetDynamicShadows(bool OnOrOff)
     {
-        var funcManaged = this.FindFunction("SetDynamicShadows", false);
+        if (__fn_SetDynamicShadows?.IsValid != true) __fn_SetDynamicShadows = this.FindFunction("SetDynamicShadows", true);
+        var funcManaged = __fn_SetDynamicShadows;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(OnOrOff, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -117,35 +121,41 @@ public partial class GameViewportClient : BmSDK.GameObject, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_ClearProgressMessages;
     /// <summary>
     /// Function: ClearProgressMessages
     /// </summary>
     public unsafe virtual void ClearProgressMessages()
     {
-        var funcManaged = this.FindFunction("ClearProgressMessages", false);
+        if (__fn_ClearProgressMessages?.IsValid != true) __fn_ClearProgressMessages = this.FindFunction("ClearProgressMessages", true);
+        var funcManaged = __fn_ClearProgressMessages;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_SetProgressTime;
     /// <summary>
     /// Function: SetProgressTime
     /// </summary>
     public unsafe virtual void SetProgressTime(float T)
     {
-        var funcManaged = this.FindFunction("SetProgressTime", false);
+        if (__fn_SetProgressTime?.IsValid != true) __fn_SetProgressTime = this.FindFunction("SetProgressTime", true);
+        var funcManaged = __fn_SetProgressTime;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(T, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_NotifyConnectionError;
     /// <summary>
     /// Function: NotifyConnectionError
     /// </summary>
     public unsafe virtual void NotifyConnectionError(BmSDK.FString Message = default, BmSDK.FString Title = default)
     {
-        var funcManaged = this.FindFunction("NotifyConnectionError", false);
+        if (__fn_NotifyConnectionError?.IsValid != true) __fn_NotifyConnectionError = this.FindFunction("NotifyConnectionError", true);
+        var funcManaged = __fn_NotifyConnectionError;
         byte* paramsPtr = stackalloc byte[28];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Message, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Title, paramsPtr + 12);
@@ -153,12 +163,13 @@ public partial class GameViewportClient : BmSDK.GameObject, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.FName __name_SetProgressMessage;
     /// <summary>
     /// Function: SetProgressMessage
     /// </summary>
     public unsafe virtual void SetProgressMessage(BmSDK.Engine.PlayerController.EProgressMessageType MessageType, BmSDK.FString Message, BmSDK.FString Title = default, bool bIgnoreFutureNetworkMessages = default)
     {
-        var funcManaged = this.FindFunction("SetProgressMessage", false);
+        var funcManaged = this.FindFunction(ref __name_SetProgressMessage, "SetProgressMessage", false);
         byte* paramsPtr = stackalloc byte[36];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(MessageType, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Message, paramsPtr + 4);
@@ -168,36 +179,42 @@ public partial class GameViewportClient : BmSDK.GameObject, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_RemoveLocalPlayer;
     /// <summary>
     /// Function: RemoveLocalPlayer
     /// </summary>
     public unsafe int RemoveLocalPlayer(BmSDK.Engine.LocalPlayer ExistingPlayer)
     {
-        var funcManaged = BmSDK.GameObject.StaticFindObjectChecked<BmSDK.Function>(BmSDK.Function.StaticClass(), null, "Engine.GameViewportClient.RemoveLocalPlayer", true);
+        if (__fn_RemoveLocalPlayer?.IsValid != true) __fn_RemoveLocalPlayer = StaticClass().DefaultObject.FindFunction("RemoveLocalPlayer", true);
+        var funcManaged = __fn_RemoveLocalPlayer;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ExistingPlayer, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<int>(paramsPtr + 4);
     }
 
+    private static BmSDK.Function __fn_AddLocalPlayer;
     /// <summary>
     /// Function: AddLocalPlayer
     /// </summary>
     public unsafe int AddLocalPlayer(BmSDK.Engine.LocalPlayer NewPlayer)
     {
-        var funcManaged = BmSDK.GameObject.StaticFindObjectChecked<BmSDK.Function>(BmSDK.Function.StaticClass(), null, "Engine.GameViewportClient.AddLocalPlayer", true);
+        if (__fn_AddLocalPlayer?.IsValid != true) __fn_AddLocalPlayer = StaticClass().DefaultObject.FindFunction("AddLocalPlayer", true);
+        var funcManaged = __fn_AddLocalPlayer;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewPlayer, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<int>(paramsPtr + 4);
     }
 
+    private static BmSDK.Function __fn_NotifyPlayerRemoved;
     /// <summary>
     /// Function: NotifyPlayerRemoved
     /// </summary>
     public unsafe virtual void NotifyPlayerRemoved(int PlayerIndex, BmSDK.Engine.LocalPlayer RemovedPlayer)
     {
-        var funcManaged = this.FindFunction("NotifyPlayerRemoved", false);
+        if (__fn_NotifyPlayerRemoved?.IsValid != true) __fn_NotifyPlayerRemoved = this.FindFunction("NotifyPlayerRemoved", true);
+        var funcManaged = __fn_NotifyPlayerRemoved;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(PlayerIndex, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(RemovedPlayer, paramsPtr + 4);
@@ -205,12 +222,14 @@ public partial class GameViewportClient : BmSDK.GameObject, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_NotifyPlayerAdded;
     /// <summary>
     /// Function: NotifyPlayerAdded
     /// </summary>
     public unsafe virtual void NotifyPlayerAdded(int PlayerIndex, BmSDK.Engine.LocalPlayer AddedPlayer)
     {
-        var funcManaged = this.FindFunction("NotifyPlayerAdded", false);
+        if (__fn_NotifyPlayerAdded?.IsValid != true) __fn_NotifyPlayerAdded = this.FindFunction("NotifyPlayerAdded", true);
+        var funcManaged = __fn_NotifyPlayerAdded;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(PlayerIndex, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(AddedPlayer, paramsPtr + 4);
@@ -218,12 +237,14 @@ public partial class GameViewportClient : BmSDK.GameObject, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_DrawTransitionMessage;
     /// <summary>
     /// Function: DrawTransitionMessage
     /// </summary>
     public unsafe virtual void DrawTransitionMessage(BmSDK.Engine.Canvas Canvas, BmSDK.FString Message)
     {
-        var funcManaged = this.FindFunction("DrawTransitionMessage", false);
+        if (__fn_DrawTransitionMessage?.IsValid != true) __fn_DrawTransitionMessage = this.FindFunction("DrawTransitionMessage", true);
+        var funcManaged = __fn_DrawTransitionMessage;
         byte* paramsPtr = stackalloc byte[24];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Canvas, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Message, paramsPtr + 4);
@@ -231,60 +252,68 @@ public partial class GameViewportClient : BmSDK.GameObject, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.FName __name_DrawTransition;
     /// <summary>
     /// Function: DrawTransition
     /// </summary>
     public unsafe virtual void DrawTransition(BmSDK.Engine.Canvas Canvas)
     {
-        var funcManaged = this.FindFunction("DrawTransition", false);
+        var funcManaged = this.FindFunction(ref __name_DrawTransition, "DrawTransition", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Canvas, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_PostRender;
     /// <summary>
     /// Function: PostRender
     /// </summary>
     public unsafe virtual void PostRender(BmSDK.Engine.Canvas Canvas)
     {
-        var funcManaged = this.FindFunction("PostRender", false);
+        if (__fn_PostRender?.IsValid != true) __fn_PostRender = this.FindFunction("PostRender", true);
+        var funcManaged = __fn_PostRender;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Canvas, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_DrawTitleSafeArea;
     /// <summary>
     /// Function: DrawTitleSafeArea
     /// </summary>
     public unsafe virtual void DrawTitleSafeArea(BmSDK.Engine.Canvas Canvas)
     {
-        var funcManaged = this.FindFunction("DrawTitleSafeArea", false);
+        if (__fn_DrawTitleSafeArea?.IsValid != true) __fn_DrawTitleSafeArea = this.FindFunction("DrawTitleSafeArea", true);
+        var funcManaged = __fn_DrawTitleSafeArea;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Canvas, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_Tick;
     /// <summary>
     /// Function: Tick
     /// </summary>
     public unsafe virtual void Tick(float DeltaTime)
     {
-        var funcManaged = this.FindFunction("Tick", false);
+        var funcManaged = this.FindFunction(ref __name_Tick, "Tick", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_GetSubtitleRegion;
     /// <summary>
     /// Function: GetSubtitleRegion
     /// </summary>
     public unsafe virtual void GetSubtitleRegion(out System.Numerics.Vector2 MinPos, out System.Numerics.Vector2 MaxPos)
     {
-        var funcManaged = this.FindFunction("GetSubtitleRegion", false);
+        if (__fn_GetSubtitleRegion?.IsValid != true) __fn_GetSubtitleRegion = this.FindFunction("GetSubtitleRegion", true);
+        var funcManaged = __fn_GetSubtitleRegion;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         MinPos = BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector2>(paramsPtr + 0);
@@ -292,68 +321,80 @@ public partial class GameViewportClient : BmSDK.GameObject, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_LayoutPlayers;
     /// <summary>
     /// Function: LayoutPlayers
     /// </summary>
     public unsafe virtual void LayoutPlayers()
     {
-        var funcManaged = this.FindFunction("LayoutPlayers", false);
+        if (__fn_LayoutPlayers?.IsValid != true) __fn_LayoutPlayers = this.FindFunction("LayoutPlayers", true);
+        var funcManaged = __fn_LayoutPlayers;
         byte* paramsPtr = stackalloc byte[5];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_UpdateActiveSplitscreenType;
     /// <summary>
     /// Function: UpdateActiveSplitscreenType
     /// </summary>
     public unsafe virtual void UpdateActiveSplitscreenType()
     {
-        var funcManaged = this.FindFunction("UpdateActiveSplitscreenType", false);
+        if (__fn_UpdateActiveSplitscreenType?.IsValid != true) __fn_UpdateActiveSplitscreenType = this.FindFunction("UpdateActiveSplitscreenType", true);
+        var funcManaged = __fn_UpdateActiveSplitscreenType;
         byte* paramsPtr = stackalloc byte[1];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_GetSplitscreenConfiguration;
     /// <summary>
     /// Function: GetSplitscreenConfiguration
     /// </summary>
     public unsafe virtual BmSDK.Engine.GameViewportClient.ESplitScreenType GetSplitscreenConfiguration()
     {
-        var funcManaged = this.FindFunction("GetSplitscreenConfiguration", false);
+        if (__fn_GetSplitscreenConfiguration?.IsValid != true) __fn_GetSplitscreenConfiguration = this.FindFunction("GetSplitscreenConfiguration", true);
+        var funcManaged = __fn_GetSplitscreenConfiguration;
         byte* paramsPtr = stackalloc byte[1];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.GameViewportClient.ESplitScreenType>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_SetSplitscreenConfiguration;
     /// <summary>
     /// Function: SetSplitscreenConfiguration
     /// </summary>
     public unsafe virtual void SetSplitscreenConfiguration(BmSDK.Engine.GameViewportClient.ESplitScreenType SplitType)
     {
-        var funcManaged = this.FindFunction("SetSplitscreenConfiguration", false);
+        if (__fn_SetSplitscreenConfiguration?.IsValid != true) __fn_SetSplitscreenConfiguration = this.FindFunction("SetSplitscreenConfiguration", true);
+        var funcManaged = __fn_SetSplitscreenConfiguration;
         byte* paramsPtr = stackalloc byte[1];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(SplitType, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_GameSessionEnded;
     /// <summary>
     /// Function: GameSessionEnded
     /// </summary>
     public unsafe virtual void GameSessionEnded()
     {
-        var funcManaged = this.FindFunction("GameSessionEnded", false);
+        if (__fn_GameSessionEnded?.IsValid != true) __fn_GameSessionEnded = this.FindFunction("GameSessionEnded", true);
+        var funcManaged = __fn_GameSessionEnded;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_InsertInteraction;
     /// <summary>
     /// Function: InsertInteraction
     /// </summary>
     public unsafe virtual int InsertInteraction(BmSDK.Engine.Interaction NewInteraction, int InIndex = default)
     {
-        var funcManaged = this.FindFunction("InsertInteraction", false);
+        if (__fn_InsertInteraction?.IsValid != true) __fn_InsertInteraction = this.FindFunction("InsertInteraction", true);
+        var funcManaged = __fn_InsertInteraction;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewInteraction, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(InIndex, paramsPtr + 4);
@@ -361,60 +402,69 @@ public partial class GameViewportClient : BmSDK.GameObject, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<int>(paramsPtr + 8);
     }
 
+    private static BmSDK.Function __fn_CreateInitialPlayer;
     /// <summary>
     /// Function: CreateInitialPlayer
     /// </summary>
     public unsafe virtual bool CreateInitialPlayer(out BmSDK.FString OutError)
     {
-        var funcManaged = this.FindFunction("CreateInitialPlayer", false);
+        if (__fn_CreateInitialPlayer?.IsValid != true) __fn_CreateInitialPlayer = this.FindFunction("CreateInitialPlayer", true);
+        var funcManaged = __fn_CreateInitialPlayer;
         byte* paramsPtr = stackalloc byte[28];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         OutError = BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(paramsPtr + 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 12);
     }
 
+    private static BmSDK.FName __name_Init;
     /// <summary>
     /// Function: Init
     /// </summary>
     public unsafe virtual bool Init(out BmSDK.FString OutError)
     {
-        var funcManaged = this.FindFunction("Init", false);
+        var funcManaged = this.FindFunction(ref __name_Init, "Init", false);
         byte* paramsPtr = stackalloc byte[36];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         OutError = BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(paramsPtr + 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 12);
     }
 
+    private static BmSDK.Function __fn_FindPlayerByControllerId;
     /// <summary>
     /// Function: FindPlayerByControllerId
     /// </summary>
     public unsafe virtual BmSDK.Engine.LocalPlayer FindPlayerByControllerId(int ControllerId)
     {
-        var funcManaged = this.FindFunction("FindPlayerByControllerId", false);
+        if (__fn_FindPlayerByControllerId?.IsValid != true) __fn_FindPlayerByControllerId = this.FindFunction("FindPlayerByControllerId", true);
+        var funcManaged = __fn_FindPlayerByControllerId;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ControllerId, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.LocalPlayer>(paramsPtr + 4);
     }
 
+    private static BmSDK.Function __fn_RemovePlayer;
     /// <summary>
     /// Function: RemovePlayer
     /// </summary>
     public unsafe virtual bool RemovePlayer(BmSDK.Engine.LocalPlayer ExPlayer)
     {
-        var funcManaged = this.FindFunction("RemovePlayer", false);
+        if (__fn_RemovePlayer?.IsValid != true) __fn_RemovePlayer = this.FindFunction("RemovePlayer", true);
+        var funcManaged = __fn_RemovePlayer;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ExPlayer, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 4);
     }
 
+    private static BmSDK.Function __fn_CreatePlayer;
     /// <summary>
     /// Function: CreatePlayer
     /// </summary>
     public unsafe virtual BmSDK.Engine.LocalPlayer CreatePlayer(int ControllerId, out BmSDK.FString OutError, bool bSpawnActor)
     {
-        var funcManaged = this.FindFunction("CreatePlayer", false);
+        if (__fn_CreatePlayer?.IsValid != true) __fn_CreatePlayer = this.FindFunction("CreatePlayer", true);
+        var funcManaged = __fn_CreatePlayer;
         byte* paramsPtr = stackalloc byte[32];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ControllerId, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bSpawnActor, paramsPtr + 16);
@@ -423,12 +473,14 @@ public partial class GameViewportClient : BmSDK.GameObject, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.LocalPlayer>(paramsPtr + 20);
     }
 
+    private static BmSDK.Function __fn_SetCustomInteractionObject;
     /// <summary>
     /// Function: SetCustomInteractionObject
     /// </summary>
     public unsafe virtual void SetCustomInteractionObject(BmSDK.Engine.Interaction InInteraction)
     {
-        var funcManaged = this.FindFunction("SetCustomInteractionObject", false);
+        if (__fn_SetCustomInteractionObject?.IsValid != true) __fn_SetCustomInteractionObject = this.FindFunction("SetCustomInteractionObject", true);
+        var funcManaged = __fn_SetCustomInteractionObject;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(InInteraction, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -442,12 +494,14 @@ public partial class GameViewportClient : BmSDK.GameObject, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_GetCustomInteractionClass;
     /// <summary>
     /// Function: GetCustomInteractionClass
     /// </summary>
     public unsafe virtual BmSDK.Class GetCustomInteractionClass(int InIndex)
     {
-        var funcManaged = this.FindFunction("GetCustomInteractionClass", false);
+        if (__fn_GetCustomInteractionClass?.IsValid != true) __fn_GetCustomInteractionClass = this.FindFunction("GetCustomInteractionClass", true);
+        var funcManaged = __fn_GetCustomInteractionClass;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(InIndex, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -461,12 +515,14 @@ public partial class GameViewportClient : BmSDK.GameObject, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Class>(paramsPtr + 4);
     }
 
+    private static BmSDK.Function __fn_GetNumCustomInteractions;
     /// <summary>
     /// Function: GetNumCustomInteractions
     /// </summary>
     public unsafe virtual int GetNumCustomInteractions()
     {
-        var funcManaged = this.FindFunction("GetNumCustomInteractions", false);
+        if (__fn_GetNumCustomInteractions?.IsValid != true) __fn_GetNumCustomInteractions = this.FindFunction("GetNumCustomInteractions", true);
+        var funcManaged = __fn_GetNumCustomInteractions;
         byte* paramsPtr = stackalloc byte[4];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -479,12 +535,14 @@ public partial class GameViewportClient : BmSDK.GameObject, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<int>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_GetViewportSize;
     /// <summary>
     /// Function: GetViewportSize
     /// </summary>
     public unsafe virtual void GetViewportSize(out System.Numerics.Vector2 out_ViewportSize)
     {
-        var funcManaged = this.FindFunction("GetViewportSize", false);
+        if (__fn_GetViewportSize?.IsValid != true) __fn_GetViewportSize = this.FindFunction("GetViewportSize", true);
+        var funcManaged = __fn_GetViewportSize;
         byte* paramsPtr = stackalloc byte[8];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -498,12 +556,14 @@ public partial class GameViewportClient : BmSDK.GameObject, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_ConsoleCommand;
     /// <summary>
     /// Function: ConsoleCommand
     /// </summary>
     public unsafe virtual BmSDK.FString ConsoleCommand(BmSDK.FString Command)
     {
-        var funcManaged = this.FindFunction("ConsoleCommand", false);
+        if (__fn_ConsoleCommand?.IsValid != true) __fn_ConsoleCommand = this.FindFunction("ConsoleCommand", true);
+        var funcManaged = __fn_ConsoleCommand;
         byte* paramsPtr = stackalloc byte[24];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Command, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -517,12 +577,13 @@ public partial class GameViewportClient : BmSDK.GameObject, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(paramsPtr + 12);
     }
 
+    private static BmSDK.FName __name_HandleInputChar;
     /// <summary>
     /// Function: HandleInputChar
     /// </summary>
     public unsafe virtual bool HandleInputChar(int ControllerId, BmSDK.FString Unicode)
     {
-        var funcManaged = this.FindFunction("HandleInputChar", false);
+        var funcManaged = this.FindFunction(ref __name_HandleInputChar, "HandleInputChar", false);
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ControllerId, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Unicode, paramsPtr + 4);
@@ -530,12 +591,13 @@ public partial class GameViewportClient : BmSDK.GameObject, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 16);
     }
 
+    private static BmSDK.FName __name_HandleInputAxis;
     /// <summary>
     /// Function: HandleInputAxis
     /// </summary>
     public unsafe virtual bool HandleInputAxis(int ControllerId, BmSDK.FName Key, float Delta, float DeltaTime, bool bGamepad)
     {
-        var funcManaged = this.FindFunction("HandleInputAxis", false);
+        var funcManaged = this.FindFunction(ref __name_HandleInputAxis, "HandleInputAxis", false);
         byte* paramsPtr = stackalloc byte[28];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ControllerId, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Key, paramsPtr + 4);
@@ -546,12 +608,13 @@ public partial class GameViewportClient : BmSDK.GameObject, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 24);
     }
 
+    private static BmSDK.FName __name_HandleInputKey;
     /// <summary>
     /// Function: HandleInputKey
     /// </summary>
     public unsafe virtual bool HandleInputKey(int ControllerId, BmSDK.FName Key, BmSDK.GameObject.EInputEvent EventType, float AmountDepressed, bool bGamepad = default)
     {
-        var funcManaged = this.FindFunction("HandleInputKey", false);
+        var funcManaged = this.FindFunction(ref __name_HandleInputKey, "HandleInputKey", false);
         byte* paramsPtr = stackalloc byte[28];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ControllerId, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Key, paramsPtr + 4);

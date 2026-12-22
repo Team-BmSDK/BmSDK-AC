@@ -78,12 +78,13 @@ public partial class RPawnVillainNinjaDemonTrial : BmSDK.BmScript.RPawnVillainNi
         where TComponent : class, Framework.IScriptComponent<RPawnVillainNinjaDemonTrial>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_Died;
     /// <summary>
     /// Function: Died
     /// </summary>
     public unsafe override bool Died(BmSDK.Engine.Controller Killer, BmSDK.Class DamageType, System.Numerics.Vector3 HitLocation)
     {
-        var funcManaged = this.FindFunction("Died", false);
+        var funcManaged = this.FindFunction(ref __name_Died, "Died", false);
         byte* paramsPtr = stackalloc byte[24];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Killer, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DamageType, paramsPtr + 4);
@@ -92,48 +93,55 @@ public partial class RPawnVillainNinjaDemonTrial : BmSDK.BmScript.RPawnVillainNi
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 20);
     }
 
+    private static BmSDK.Function __fn_SpawnDesintegrateParticles;
     /// <summary>
     /// Function: SpawnDesintegrateParticles
     /// </summary>
     public unsafe virtual void SpawnDesintegrateParticles(bool bPlaySfx = default)
     {
-        var funcManaged = this.FindFunction("SpawnDesintegrateParticles", false);
+        if (__fn_SpawnDesintegrateParticles?.IsValid != true) __fn_SpawnDesintegrateParticles = this.FindFunction("SpawnDesintegrateParticles", true);
+        var funcManaged = __fn_SpawnDesintegrateParticles;
         byte* paramsPtr = stackalloc byte[24];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bPlaySfx, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_Tick;
     /// <summary>
     /// Function: Tick
     /// </summary>
     public unsafe override void Tick(float DeltaTime)
     {
-        var funcManaged = this.FindFunction("Tick", false);
+        var funcManaged = this.FindFunction(ref __name_Tick, "Tick", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_SetSandCloneVisibilityFx;
     /// <summary>
     /// Function: SetSandCloneVisibilityFx
     /// </summary>
     public unsafe virtual void SetSandCloneVisibilityFx(float Param)
     {
-        var funcManaged = this.FindFunction("SetSandCloneVisibilityFx", false);
+        if (__fn_SetSandCloneVisibilityFx?.IsValid != true) __fn_SetSandCloneVisibilityFx = this.FindFunction("SetSandCloneVisibilityFx", true);
+        var funcManaged = __fn_SetSandCloneVisibilityFx;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Param, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_UpdateDesintegrate;
     /// <summary>
     /// Function: UpdateDesintegrate
     /// </summary>
     public unsafe virtual bool UpdateDesintegrate(float DeltaTime)
     {
-        var funcManaged = this.FindFunction("UpdateDesintegrate", false);
+        if (__fn_UpdateDesintegrate?.IsValid != true) __fn_UpdateDesintegrate = this.FindFunction("UpdateDesintegrate", true);
+        var funcManaged = __fn_UpdateDesintegrate;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);

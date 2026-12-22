@@ -78,23 +78,26 @@ public partial class RSeqAct_StopPlayerUsingGadgets : BmSDK.Engine.SequenceActio
         where TComponent : class, Framework.IScriptComponent<RSeqAct_StopPlayerUsingGadgets>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_TriedToUseGadget;
     /// <summary>
     /// Function: TriedToUseGadget
     /// </summary>
     public unsafe virtual void TriedToUseGadget()
     {
-        var funcManaged = this.FindFunction("TriedToUseGadget", false);
+        if (__fn_TriedToUseGadget?.IsValid != true) __fn_TriedToUseGadget = this.FindFunction("TriedToUseGadget", true);
+        var funcManaged = __fn_TriedToUseGadget;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_Activated;
     /// <summary>
     /// Function: Activated
     /// </summary>
     public unsafe override void Activated()
     {
-        var funcManaged = this.FindFunction("Activated", false);
+        var funcManaged = this.FindFunction(ref __name_Activated, "Activated", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

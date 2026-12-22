@@ -78,227 +78,253 @@ public partial class RPlayerControllerBase : BmSDK.Engine.PlayerController, BmSD
         where TComponent : class, Framework.IScriptComponent<RPlayerControllerBase>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_CheatDown;
     /// <summary>
     /// Function: CheatDown
     /// </summary>
     public unsafe virtual void CheatDown()
     {
-        var funcManaged = this.FindFunction("CheatDown", false);
+        var funcManaged = this.FindFunction(ref __name_CheatDown, "CheatDown", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_CheatUp;
     /// <summary>
     /// Function: CheatUp
     /// </summary>
     public unsafe virtual void CheatUp()
     {
-        var funcManaged = this.FindFunction("CheatUp", false);
+        var funcManaged = this.FindFunction(ref __name_CheatUp, "CheatUp", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_CheatRight;
     /// <summary>
     /// Function: CheatRight
     /// </summary>
     public unsafe virtual void CheatRight()
     {
-        var funcManaged = this.FindFunction("CheatRight", false);
+        var funcManaged = this.FindFunction(ref __name_CheatRight, "CheatRight", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_CheatLeft;
     /// <summary>
     /// Function: CheatLeft
     /// </summary>
     public unsafe virtual void CheatLeft()
     {
-        var funcManaged = this.FindFunction("CheatLeft", false);
+        var funcManaged = this.FindFunction(ref __name_CheatLeft, "CheatLeft", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_PostBeginPlay;
     /// <summary>
     /// Function: PostBeginPlay
     /// </summary>
     public unsafe override void PostBeginPlay()
     {
-        var funcManaged = this.FindFunction("PostBeginPlay", false);
+        var funcManaged = this.FindFunction(ref __name_PostBeginPlay, "PostBeginPlay", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_OnDynamicPostProcess;
     /// <summary>
     /// Function: OnDynamicPostProcess
     /// </summary>
     public unsafe virtual void OnDynamicPostProcess(BmSDK.BmGame.RSeqAct_DynamicPostProcess inAction)
     {
-        var funcManaged = this.FindFunction("OnDynamicPostProcess", false);
+        if (__fn_OnDynamicPostProcess?.IsValid != true) __fn_OnDynamicPostProcess = this.FindFunction("OnDynamicPostProcess", true);
+        var funcManaged = __fn_OnDynamicPostProcess;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(inAction, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_DrawHUD;
     /// <summary>
     /// Function: DrawHUD
     /// </summary>
     public unsafe override void DrawHUD(BmSDK.Engine.HUD H)
     {
-        var funcManaged = this.FindFunction("DrawHUD", false);
+        var funcManaged = this.FindFunction(ref __name_DrawHUD, "DrawHUD", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(H, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_PlayerTick;
     /// <summary>
     /// Function: PlayerTick
     /// </summary>
     public unsafe override void PlayerTick(float DeltaTime)
     {
-        var funcManaged = this.FindFunction("PlayerTick", false);
+        var funcManaged = this.FindFunction(ref __name_PlayerTick, "PlayerTick", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_DisableCinematicMode;
     /// <summary>
     /// Function: DisableCinematicMode
     /// </summary>
     public unsafe virtual void DisableCinematicMode()
     {
-        var funcManaged = this.FindFunction("DisableCinematicMode", false);
+        if (__fn_DisableCinematicMode?.IsValid != true) __fn_DisableCinematicMode = this.FindFunction("DisableCinematicMode", true);
+        var funcManaged = __fn_DisableCinematicMode;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_OnSkippedCutscene;
     /// <summary>
     /// Function: OnSkippedCutscene
     /// </summary>
     public unsafe virtual void OnSkippedCutscene()
     {
-        var funcManaged = this.FindFunction("OnSkippedCutscene", false);
+        var funcManaged = this.FindFunction(ref __name_OnSkippedCutscene, "OnSkippedCutscene", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_SkipCutscene;
     /// <summary>
     /// Function: SkipCutscene
     /// </summary>
     public unsafe virtual void SkipCutscene()
     {
-        var funcManaged = this.FindFunction("SkipCutscene", false);
+        var funcManaged = this.FindFunction(ref __name_SkipCutscene, "SkipCutscene", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_OnCinematicMode;
     /// <summary>
     /// Function: OnCinematicMode
     /// </summary>
     public unsafe virtual void OnCinematicMode(BmSDK.BmGame.RSeqAct_CinematicMode Action)
     {
-        var funcManaged = this.FindFunction("OnCinematicMode", false);
+        if (__fn_OnCinematicMode?.IsValid != true) __fn_OnCinematicMode = this.FindFunction("OnCinematicMode", true);
+        var funcManaged = __fn_OnCinematicMode;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Action, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_ServerCauseEvent;
     /// <summary>
     /// Function: ServerCauseEvent
     /// </summary>
     public unsafe override void ServerCauseEvent(BmSDK.FName EventName)
     {
-        var funcManaged = this.FindFunction("ServerCauseEvent", false);
+        var funcManaged = this.FindFunction(ref __name_ServerCauseEvent, "ServerCauseEvent", false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(EventName, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_ToggleLookInvertControls;
     /// <summary>
     /// Function: ToggleLookInvertControls
     /// </summary>
     public unsafe virtual void ToggleLookInvertControls()
     {
-        var funcManaged = this.FindFunction("ToggleLookInvertControls", false);
+        var funcManaged = this.FindFunction(ref __name_ToggleLookInvertControls, "ToggleLookInvertControls", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_DebugCamNormalSpeed;
     /// <summary>
     /// Function: DebugCamNormalSpeed
     /// </summary>
     public unsafe virtual void DebugCamNormalSpeed()
     {
-        var funcManaged = this.FindFunction("DebugCamNormalSpeed", false);
+        var funcManaged = this.FindFunction(ref __name_DebugCamNormalSpeed, "DebugCamNormalSpeed", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_DebugCamMoreSpeed;
     /// <summary>
     /// Function: DebugCamMoreSpeed
     /// </summary>
     public unsafe virtual void DebugCamMoreSpeed()
     {
-        var funcManaged = this.FindFunction("DebugCamMoreSpeed", false);
+        var funcManaged = this.FindFunction(ref __name_DebugCamMoreSpeed, "DebugCamMoreSpeed", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_DebugCamSingleFrameStep;
     /// <summary>
     /// Function: DebugCamSingleFrameStep
     /// </summary>
     public unsafe virtual void DebugCamSingleFrameStep()
     {
-        var funcManaged = this.FindFunction("DebugCamSingleFrameStep", false);
+        var funcManaged = this.FindFunction(ref __name_DebugCamSingleFrameStep, "DebugCamSingleFrameStep", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_ToggleSpeed;
     /// <summary>
     /// Function: ToggleSpeed
     /// </summary>
     public unsafe virtual void ToggleSpeed(float Value)
     {
-        var funcManaged = this.FindFunction("ToggleSpeed", false);
+        if (__fn_ToggleSpeed?.IsValid != true) __fn_ToggleSpeed = this.FindFunction("ToggleSpeed", true);
+        var funcManaged = __fn_ToggleSpeed;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Value, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_QuickLoad;
     /// <summary>
     /// Function: QuickLoad
     /// </summary>
     public unsafe virtual void QuickLoad()
     {
-        var funcManaged = this.FindFunction("QuickLoad", false);
+        if (__fn_QuickLoad?.IsValid != true) __fn_QuickLoad = this.FindFunction("QuickLoad", true);
+        var funcManaged = __fn_QuickLoad;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_ToggleGfx;
     /// <summary>
     /// Function: ToggleGfx
     /// </summary>
     public unsafe virtual void ToggleGfx()
     {
-        var funcManaged = this.FindFunction("ToggleGfx", false);
+        if (__fn_ToggleGfx?.IsValid != true) __fn_ToggleGfx = this.FindFunction("ToggleGfx", true);
+        var funcManaged = __fn_ToggleGfx;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -311,12 +337,14 @@ public partial class RPlayerControllerBase : BmSDK.Engine.PlayerController, BmSD
         return;
     }
 
+    private static BmSDK.Function __fn_GPU;
     /// <summary>
     /// Function: GPU
     /// </summary>
     public unsafe virtual void GPU()
     {
-        var funcManaged = this.FindFunction("GPU", false);
+        if (__fn_GPU?.IsValid != true) __fn_GPU = this.FindFunction("GPU", true);
+        var funcManaged = __fn_GPU;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -329,12 +357,14 @@ public partial class RPlayerControllerBase : BmSDK.Engine.PlayerController, BmSD
         return;
     }
 
+    private static BmSDK.Function __fn_ToggleMute;
     /// <summary>
     /// Function: ToggleMute
     /// </summary>
     public unsafe virtual void ToggleMute()
     {
-        var funcManaged = this.FindFunction("ToggleMute", false);
+        if (__fn_ToggleMute?.IsValid != true) __fn_ToggleMute = this.FindFunction("ToggleMute", true);
+        var funcManaged = __fn_ToggleMute;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -347,12 +377,14 @@ public partial class RPlayerControllerBase : BmSDK.Engine.PlayerController, BmSD
         return;
     }
 
+    private static BmSDK.Function __fn_FlushPressedKeys;
     /// <summary>
     /// Function: FlushPressedKeys
     /// </summary>
     public unsafe virtual void FlushPressedKeys()
     {
-        var funcManaged = this.FindFunction("FlushPressedKeys", false);
+        if (__fn_FlushPressedKeys?.IsValid != true) __fn_FlushPressedKeys = this.FindFunction("FlushPressedKeys", true);
+        var funcManaged = __fn_FlushPressedKeys;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -365,243 +397,286 @@ public partial class RPlayerControllerBase : BmSDK.Engine.PlayerController, BmSD
         return;
     }
 
+    private static BmSDK.FName __name_ResetPlayerMovementInput;
     /// <summary>
     /// Function: ResetPlayerMovementInput
     /// </summary>
     public unsafe override void ResetPlayerMovementInput()
     {
-        var funcManaged = this.FindFunction("ResetPlayerMovementInput", false);
+        var funcManaged = this.FindFunction(ref __name_ResetPlayerMovementInput, "ResetPlayerMovementInput", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_DebugMenuStepDown;
     /// <summary>
     /// Function: DebugMenuStepDown
     /// </summary>
     public unsafe virtual void DebugMenuStepDown()
     {
-        var funcManaged = this.FindFunction("DebugMenuStepDown", false);
+        if (__fn_DebugMenuStepDown?.IsValid != true) __fn_DebugMenuStepDown = this.FindFunction("DebugMenuStepDown", true);
+        var funcManaged = __fn_DebugMenuStepDown;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_DebugMenuStepUp;
     /// <summary>
     /// Function: DebugMenuStepUp
     /// </summary>
     public unsafe virtual void DebugMenuStepUp()
     {
-        var funcManaged = this.FindFunction("DebugMenuStepUp", false);
+        if (__fn_DebugMenuStepUp?.IsValid != true) __fn_DebugMenuStepUp = this.FindFunction("DebugMenuStepUp", true);
+        var funcManaged = __fn_DebugMenuStepUp;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_DebugMenuDownReleased;
     /// <summary>
     /// Function: DebugMenuDownReleased
     /// </summary>
     public unsafe virtual void DebugMenuDownReleased()
     {
-        var funcManaged = this.FindFunction("DebugMenuDownReleased", false);
+        if (__fn_DebugMenuDownReleased?.IsValid != true) __fn_DebugMenuDownReleased = this.FindFunction("DebugMenuDownReleased", true);
+        var funcManaged = __fn_DebugMenuDownReleased;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_DebugMenuDownPressed;
     /// <summary>
     /// Function: DebugMenuDownPressed
     /// </summary>
     public unsafe virtual void DebugMenuDownPressed()
     {
-        var funcManaged = this.FindFunction("DebugMenuDownPressed", false);
+        if (__fn_DebugMenuDownPressed?.IsValid != true) __fn_DebugMenuDownPressed = this.FindFunction("DebugMenuDownPressed", true);
+        var funcManaged = __fn_DebugMenuDownPressed;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_DebugMenuUpReleased;
     /// <summary>
     /// Function: DebugMenuUpReleased
     /// </summary>
     public unsafe virtual void DebugMenuUpReleased()
     {
-        var funcManaged = this.FindFunction("DebugMenuUpReleased", false);
+        if (__fn_DebugMenuUpReleased?.IsValid != true) __fn_DebugMenuUpReleased = this.FindFunction("DebugMenuUpReleased", true);
+        var funcManaged = __fn_DebugMenuUpReleased;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_DebugMenuUpPressed;
     /// <summary>
     /// Function: DebugMenuUpPressed
     /// </summary>
     public unsafe virtual void DebugMenuUpPressed()
     {
-        var funcManaged = this.FindFunction("DebugMenuUpPressed", false);
+        if (__fn_DebugMenuUpPressed?.IsValid != true) __fn_DebugMenuUpPressed = this.FindFunction("DebugMenuUpPressed", true);
+        var funcManaged = __fn_DebugMenuUpPressed;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_DebugMenuRightReleased;
     /// <summary>
     /// Function: DebugMenuRightReleased
     /// </summary>
     public unsafe virtual void DebugMenuRightReleased()
     {
-        var funcManaged = this.FindFunction("DebugMenuRightReleased", false);
+        if (__fn_DebugMenuRightReleased?.IsValid != true) __fn_DebugMenuRightReleased = this.FindFunction("DebugMenuRightReleased", true);
+        var funcManaged = __fn_DebugMenuRightReleased;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_DebugMenuRightPressed;
     /// <summary>
     /// Function: DebugMenuRightPressed
     /// </summary>
     public unsafe virtual void DebugMenuRightPressed()
     {
-        var funcManaged = this.FindFunction("DebugMenuRightPressed", false);
+        if (__fn_DebugMenuRightPressed?.IsValid != true) __fn_DebugMenuRightPressed = this.FindFunction("DebugMenuRightPressed", true);
+        var funcManaged = __fn_DebugMenuRightPressed;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_DebugMenuLeftReleased;
     /// <summary>
     /// Function: DebugMenuLeftReleased
     /// </summary>
     public unsafe virtual void DebugMenuLeftReleased()
     {
-        var funcManaged = this.FindFunction("DebugMenuLeftReleased", false);
+        if (__fn_DebugMenuLeftReleased?.IsValid != true) __fn_DebugMenuLeftReleased = this.FindFunction("DebugMenuLeftReleased", true);
+        var funcManaged = __fn_DebugMenuLeftReleased;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_DebugMenuLeftPressed;
     /// <summary>
     /// Function: DebugMenuLeftPressed
     /// </summary>
     public unsafe virtual void DebugMenuLeftPressed()
     {
-        var funcManaged = this.FindFunction("DebugMenuLeftPressed", false);
+        if (__fn_DebugMenuLeftPressed?.IsValid != true) __fn_DebugMenuLeftPressed = this.FindFunction("DebugMenuLeftPressed", true);
+        var funcManaged = __fn_DebugMenuLeftPressed;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_DebugMenuSelectY;
     /// <summary>
     /// Function: DebugMenuSelectY
     /// </summary>
     public unsafe virtual void DebugMenuSelectY()
     {
-        var funcManaged = this.FindFunction("DebugMenuSelectY", false);
+        if (__fn_DebugMenuSelectY?.IsValid != true) __fn_DebugMenuSelectY = this.FindFunction("DebugMenuSelectY", true);
+        var funcManaged = __fn_DebugMenuSelectY;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_DebugMenuSelectX;
     /// <summary>
     /// Function: DebugMenuSelectX
     /// </summary>
     public unsafe virtual void DebugMenuSelectX()
     {
-        var funcManaged = this.FindFunction("DebugMenuSelectX", false);
+        if (__fn_DebugMenuSelectX?.IsValid != true) __fn_DebugMenuSelectX = this.FindFunction("DebugMenuSelectX", true);
+        var funcManaged = __fn_DebugMenuSelectX;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_DebugMenuSelectB;
     /// <summary>
     /// Function: DebugMenuSelectB
     /// </summary>
     public unsafe virtual void DebugMenuSelectB()
     {
-        var funcManaged = this.FindFunction("DebugMenuSelectB", false);
+        if (__fn_DebugMenuSelectB?.IsValid != true) __fn_DebugMenuSelectB = this.FindFunction("DebugMenuSelectB", true);
+        var funcManaged = __fn_DebugMenuSelectB;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_DebugMenuSelectA;
     /// <summary>
     /// Function: DebugMenuSelectA
     /// </summary>
     public unsafe virtual void DebugMenuSelectA()
     {
-        var funcManaged = this.FindFunction("DebugMenuSelectA", false);
+        if (__fn_DebugMenuSelectA?.IsValid != true) __fn_DebugMenuSelectA = this.FindFunction("DebugMenuSelectA", true);
+        var funcManaged = __fn_DebugMenuSelectA;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_DebugMenuNextPage;
     /// <summary>
     /// Function: DebugMenuNextPage
     /// </summary>
     public unsafe virtual void DebugMenuNextPage()
     {
-        var funcManaged = this.FindFunction("DebugMenuNextPage", false);
+        if (__fn_DebugMenuNextPage?.IsValid != true) __fn_DebugMenuNextPage = this.FindFunction("DebugMenuNextPage", true);
+        var funcManaged = __fn_DebugMenuNextPage;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_DebugMenuPrevPage;
     /// <summary>
     /// Function: DebugMenuPrevPage
     /// </summary>
     public unsafe virtual void DebugMenuPrevPage()
     {
-        var funcManaged = this.FindFunction("DebugMenuPrevPage", false);
+        if (__fn_DebugMenuPrevPage?.IsValid != true) __fn_DebugMenuPrevPage = this.FindFunction("DebugMenuPrevPage", true);
+        var funcManaged = __fn_DebugMenuPrevPage;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_ToggleDebugMenu;
     /// <summary>
     /// Function: ToggleDebugMenu
     /// </summary>
     public unsafe virtual void ToggleDebugMenu()
     {
-        var funcManaged = this.FindFunction("ToggleDebugMenu", false);
+        if (__fn_ToggleDebugMenu?.IsValid != true) __fn_ToggleDebugMenu = this.FindFunction("ToggleDebugMenu", true);
+        var funcManaged = __fn_ToggleDebugMenu;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_DebugMenuOff;
     /// <summary>
     /// Function: DebugMenuOff
     /// </summary>
     public unsafe virtual void DebugMenuOff()
     {
-        var funcManaged = this.FindFunction("DebugMenuOff", false);
+        if (__fn_DebugMenuOff?.IsValid != true) __fn_DebugMenuOff = this.FindFunction("DebugMenuOff", true);
+        var funcManaged = __fn_DebugMenuOff;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_DebugMenuOn;
     /// <summary>
     /// Function: DebugMenuOn
     /// </summary>
     public unsafe virtual void DebugMenuOn()
     {
-        var funcManaged = this.FindFunction("DebugMenuOn", false);
+        if (__fn_DebugMenuOn?.IsValid != true) __fn_DebugMenuOn = this.FindFunction("DebugMenuOn", true);
+        var funcManaged = __fn_DebugMenuOn;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_DebugMenuQualifyOff;
     /// <summary>
     /// Function: DebugMenuQualifyOff
     /// </summary>
     public unsafe virtual void DebugMenuQualifyOff()
     {
-        var funcManaged = this.FindFunction("DebugMenuQualifyOff", false);
+        if (__fn_DebugMenuQualifyOff?.IsValid != true) __fn_DebugMenuQualifyOff = this.FindFunction("DebugMenuQualifyOff", true);
+        var funcManaged = __fn_DebugMenuQualifyOff;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_DebugMenuQualifyOn;
     /// <summary>
     /// Function: DebugMenuQualifyOn
     /// </summary>
     public unsafe virtual void DebugMenuQualifyOn()
     {
-        var funcManaged = this.FindFunction("DebugMenuQualifyOn", false);
+        if (__fn_DebugMenuQualifyOn?.IsValid != true) __fn_DebugMenuQualifyOn = this.FindFunction("DebugMenuQualifyOn", true);
+        var funcManaged = __fn_DebugMenuQualifyOn;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

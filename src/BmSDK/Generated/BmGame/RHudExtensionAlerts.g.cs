@@ -78,35 +78,41 @@ public partial class RHudExtensionAlerts : BmSDK.BmGame.RHudExtension, BmSDK.IGa
         where TComponent : class, Framework.IScriptComponent<RHudExtensionAlerts>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_SetInvestigateModeActive;
     /// <summary>
     /// Function: SetInvestigateModeActive
     /// </summary>
     public unsafe virtual void SetInvestigateModeActive(bool InvModeActive)
     {
-        var funcManaged = this.FindFunction("SetInvestigateModeActive", false);
+        if (__fn_SetInvestigateModeActive?.IsValid != true) __fn_SetInvestigateModeActive = this.FindFunction("SetInvestigateModeActive", true);
+        var funcManaged = __fn_SetInvestigateModeActive;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(InvModeActive, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_SetIsInvestigateModeAuto;
     /// <summary>
     /// Function: SetIsInvestigateModeAuto
     /// </summary>
     public unsafe virtual void SetIsInvestigateModeAuto()
     {
-        var funcManaged = this.FindFunction("SetIsInvestigateModeAuto", false);
+        if (__fn_SetIsInvestigateModeAuto?.IsValid != true) __fn_SetIsInvestigateModeAuto = this.FindFunction("SetIsInvestigateModeAuto", true);
+        var funcManaged = __fn_SetIsInvestigateModeAuto;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_SetMovieState;
     /// <summary>
     /// Function: SetMovieState
     /// </summary>
     public unsafe virtual void SetMovieState(BmSDK.FString movie_name, BmSDK.FString target_frame)
     {
-        var funcManaged = this.FindFunction("SetMovieState", false);
+        if (__fn_SetMovieState?.IsValid != true) __fn_SetMovieState = this.FindFunction("SetMovieState", true);
+        var funcManaged = __fn_SetMovieState;
         byte* paramsPtr = stackalloc byte[24];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(movie_name, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(target_frame, paramsPtr + 12);
@@ -114,46 +120,54 @@ public partial class RHudExtensionAlerts : BmSDK.BmGame.RHudExtension, BmSDK.IGa
         return;
     }
 
+    private static BmSDK.Function __fn_HideForensicAlert;
     /// <summary>
     /// Function: HideForensicAlert
     /// </summary>
     public unsafe virtual void HideForensicAlert()
     {
-        var funcManaged = this.FindFunction("HideForensicAlert", false);
+        if (__fn_HideForensicAlert?.IsValid != true) __fn_HideForensicAlert = this.FindFunction("HideForensicAlert", true);
+        var funcManaged = __fn_HideForensicAlert;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_SetForensicAlert;
     /// <summary>
     /// Function: SetForensicAlert
     /// </summary>
     public unsafe virtual void SetForensicAlert(BmSDK.FString forensic_text)
     {
-        var funcManaged = this.FindFunction("SetForensicAlert", false);
+        if (__fn_SetForensicAlert?.IsValid != true) __fn_SetForensicAlert = this.FindFunction("SetForensicAlert", true);
+        var funcManaged = __fn_SetForensicAlert;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(forensic_text, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_HideAudioAlert;
     /// <summary>
     /// Function: HideAudioAlert
     /// </summary>
     public unsafe virtual void HideAudioAlert()
     {
-        var funcManaged = this.FindFunction("HideAudioAlert", false);
+        if (__fn_HideAudioAlert?.IsValid != true) __fn_HideAudioAlert = this.FindFunction("HideAudioAlert", true);
+        var funcManaged = __fn_HideAudioAlert;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_SetRingingPhoneAngleAndDistance;
     /// <summary>
     /// Function: SetRingingPhoneAngleAndDistance
     /// </summary>
     public unsafe virtual void SetRingingPhoneAngleAndDistance(float the_angle, int distance_metres)
     {
-        var funcManaged = this.FindFunction("SetRingingPhoneAngleAndDistance", false);
+        if (__fn_SetRingingPhoneAngleAndDistance?.IsValid != true) __fn_SetRingingPhoneAngleAndDistance = this.FindFunction("SetRingingPhoneAngleAndDistance", true);
+        var funcManaged = __fn_SetRingingPhoneAngleAndDistance;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(the_angle, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(distance_metres, paramsPtr + 4);
@@ -161,24 +175,28 @@ public partial class RHudExtensionAlerts : BmSDK.BmGame.RHudExtension, BmSDK.IGa
         return;
     }
 
+    private static BmSDK.Function __fn_SetRingingPhoneDetail;
     /// <summary>
     /// Function: SetRingingPhoneDetail
     /// </summary>
     public unsafe virtual void SetRingingPhoneDetail(BmSDK.FString telephone_number)
     {
-        var funcManaged = this.FindFunction("SetRingingPhoneDetail", false);
+        if (__fn_SetRingingPhoneDetail?.IsValid != true) __fn_SetRingingPhoneDetail = this.FindFunction("SetRingingPhoneDetail", true);
+        var funcManaged = __fn_SetRingingPhoneDetail;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(telephone_number, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_SetInterceptAngleAndRange;
     /// <summary>
     /// Function: SetInterceptAngleAndRange
     /// </summary>
     public unsafe virtual void SetInterceptAngleAndRange(float intercept_angle, int distance_metres)
     {
-        var funcManaged = this.FindFunction("SetInterceptAngleAndRange", false);
+        if (__fn_SetInterceptAngleAndRange?.IsValid != true) __fn_SetInterceptAngleAndRange = this.FindFunction("SetInterceptAngleAndRange", true);
+        var funcManaged = __fn_SetInterceptAngleAndRange;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(intercept_angle, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(distance_metres, paramsPtr + 4);
@@ -186,12 +204,14 @@ public partial class RHudExtensionAlerts : BmSDK.BmGame.RHudExtension, BmSDK.IGa
         return;
     }
 
+    private static BmSDK.Function __fn_SetRadioInterceptAlert;
     /// <summary>
     /// Function: SetRadioInterceptAlert
     /// </summary>
     public unsafe virtual void SetRadioInterceptAlert(BmSDK.FString text1, BmSDK.FString text2)
     {
-        var funcManaged = this.FindFunction("SetRadioInterceptAlert", false);
+        if (__fn_SetRadioInterceptAlert?.IsValid != true) __fn_SetRadioInterceptAlert = this.FindFunction("SetRadioInterceptAlert", true);
+        var funcManaged = __fn_SetRadioInterceptAlert;
         byte* paramsPtr = stackalloc byte[24];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(text1, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(text2, paramsPtr + 12);
@@ -199,35 +219,39 @@ public partial class RHudExtensionAlerts : BmSDK.BmGame.RHudExtension, BmSDK.IGa
         return;
     }
 
+    private static BmSDK.Function __fn_SetAudioFrame;
     /// <summary>
     /// Function: SetAudioFrame
     /// </summary>
     public unsafe virtual void SetAudioFrame(BmSDK.FString new_frame)
     {
-        var funcManaged = this.FindFunction("SetAudioFrame", false);
+        if (__fn_SetAudioFrame?.IsValid != true) __fn_SetAudioFrame = this.FindFunction("SetAudioFrame", true);
+        var funcManaged = __fn_SetAudioFrame;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(new_frame, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_Close;
     /// <summary>
     /// Function: Close
     /// </summary>
     public unsafe override void Close()
     {
-        var funcManaged = this.FindFunction("Close", false);
+        var funcManaged = this.FindFunction(ref __name_Close, "Close", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_Init;
     /// <summary>
     /// Function: Init
     /// </summary>
     public unsafe override bool Init(BmSDK.BmGame.RPlayerController _RPC, BmSDK.FString _ExtensionName, BmSDK.FString _ExtensionPath)
     {
-        var funcManaged = this.FindFunction("Init", false);
+        var funcManaged = this.FindFunction(ref __name_Init, "Init", false);
         byte* paramsPtr = stackalloc byte[32];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(_RPC, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(_ExtensionName, paramsPtr + 4);

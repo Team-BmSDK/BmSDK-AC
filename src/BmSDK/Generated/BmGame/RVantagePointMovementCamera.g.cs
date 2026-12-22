@@ -78,58 +78,67 @@ public partial class RVantagePointMovementCamera : BmSDK.BmGame.RCameraActor, Bm
         where TComponent : class, Framework.IScriptComponent<RVantagePointMovementCamera>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_CalculateControlPoints;
     /// <summary>
     /// Function: CalculateControlPoints
     /// </summary>
     public unsafe virtual void CalculateControlPoints()
     {
-        var funcManaged = this.FindFunction("CalculateControlPoints", false);
+        if (__fn_CalculateControlPoints?.IsValid != true) __fn_CalculateControlPoints = this.FindFunction("CalculateControlPoints", true);
+        var funcManaged = __fn_CalculateControlPoints;
         byte* paramsPtr = stackalloc byte[52];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_GetPosition;
     /// <summary>
     /// Function: GetPosition
     /// </summary>
     public unsafe virtual System.Numerics.Vector3 GetPosition(float Proportion)
     {
-        var funcManaged = this.FindFunction("GetPosition", false);
+        if (__fn_GetPosition?.IsValid != true) __fn_GetPosition = this.FindFunction("GetPosition", true);
+        var funcManaged = __fn_GetPosition;
         byte* paramsPtr = stackalloc byte[52];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Proportion, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 4);
     }
 
+    private static BmSDK.FName __name_Tick;
     /// <summary>
     /// Function: Tick
     /// </summary>
     public unsafe override void Tick(float DeltaTime)
     {
-        var funcManaged = this.FindFunction("Tick", false);
+        var funcManaged = this.FindFunction(ref __name_Tick, "Tick", false);
         byte* paramsPtr = stackalloc byte[36];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_BeginMovement;
     /// <summary>
     /// Function: BeginMovement
     /// </summary>
     public unsafe virtual void BeginMovement()
     {
-        var funcManaged = this.FindFunction("BeginMovement", false);
+        if (__fn_BeginMovement?.IsValid != true) __fn_BeginMovement = this.FindFunction("BeginMovement", true);
+        var funcManaged = __fn_BeginMovement;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_Init;
     /// <summary>
     /// Function: Init
     /// </summary>
     public unsafe virtual void Init(BmSDK.BmGame.RPlayerController PC, BmSDK.BmGame.RHidePoint DestHidePoint)
     {
-        var funcManaged = this.FindFunction("Init", false);
+        if (__fn_Init?.IsValid != true) __fn_Init = this.FindFunction("Init", true);
+        var funcManaged = __fn_Init;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(PC, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DestHidePoint, paramsPtr + 4);

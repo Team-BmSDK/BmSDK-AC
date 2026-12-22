@@ -73,12 +73,14 @@ public partial class Inventory : BmSDK.Engine.Actor, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<Inventory>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_GetLocalString;
     /// <summary>
     /// Function: GetLocalString
     /// </summary>
     public unsafe static BmSDK.FString GetLocalString(int Switch = default, BmSDK.Engine.PlayerReplicationInfo RelatedPRI_1 = default, BmSDK.Engine.PlayerReplicationInfo RelatedPRI_2 = default)
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("GetLocalString", true);
+        if (__fn_GetLocalString?.IsValid != true) __fn_GetLocalString = StaticClass().DefaultObject.FindFunction("GetLocalString", true);
+        var funcManaged = __fn_GetLocalString;
         byte* paramsPtr = stackalloc byte[24];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Switch, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(RelatedPRI_1, paramsPtr + 4);
@@ -87,12 +89,13 @@ public partial class Inventory : BmSDK.Engine.Actor, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(paramsPtr + 12);
     }
 
+    private static BmSDK.FName __name_DropFrom;
     /// <summary>
     /// Function: DropFrom
     /// </summary>
     public unsafe virtual void DropFrom(System.Numerics.Vector3 StartLocation, System.Numerics.Vector3 StartVelocity)
     {
-        var funcManaged = this.FindFunction("DropFrom", false);
+        var funcManaged = this.FindFunction(ref __name_DropFrom, "DropFrom", false);
         byte* paramsPtr = stackalloc byte[28];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(StartLocation, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(StartVelocity, paramsPtr + 12);
@@ -100,12 +103,13 @@ public partial class Inventory : BmSDK.Engine.Actor, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.FName __name_DenyPickupQuery;
     /// <summary>
     /// Function: DenyPickupQuery
     /// </summary>
     public unsafe virtual bool DenyPickupQuery(BmSDK.Class ItemClass, BmSDK.Engine.Actor Pickup)
     {
-        var funcManaged = this.FindFunction("DenyPickupQuery", false);
+        var funcManaged = this.FindFunction(ref __name_DenyPickupQuery, "DenyPickupQuery", false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ItemClass, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Pickup, paramsPtr + 4);
@@ -113,23 +117,25 @@ public partial class Inventory : BmSDK.Engine.Actor, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 8);
     }
 
+    private static BmSDK.FName __name_ItemRemovedFromInvManager;
     /// <summary>
     /// Function: ItemRemovedFromInvManager
     /// </summary>
     public unsafe virtual void ItemRemovedFromInvManager()
     {
-        var funcManaged = this.FindFunction("ItemRemovedFromInvManager", false);
+        var funcManaged = this.FindFunction(ref __name_ItemRemovedFromInvManager, "ItemRemovedFromInvManager", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_ClientGivenTo;
     /// <summary>
     /// Function: ClientGivenTo
     /// </summary>
     public unsafe virtual void ClientGivenTo(BmSDK.Engine.Pawn NewOwner, bool bDoNotActivate)
     {
-        var funcManaged = this.FindFunction("ClientGivenTo", false);
+        var funcManaged = this.FindFunction(ref __name_ClientGivenTo, "ClientGivenTo", false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewOwner, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bDoNotActivate, paramsPtr + 4);
@@ -137,12 +143,13 @@ public partial class Inventory : BmSDK.Engine.Actor, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.FName __name_GivenTo;
     /// <summary>
     /// Function: GivenTo
     /// </summary>
     public unsafe virtual void GivenTo(BmSDK.Engine.Pawn thisPawn, bool bDoNotActivate = default)
     {
-        var funcManaged = this.FindFunction("GivenTo", false);
+        var funcManaged = this.FindFunction(ref __name_GivenTo, "GivenTo", false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(thisPawn, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bDoNotActivate, paramsPtr + 4);
@@ -150,36 +157,42 @@ public partial class Inventory : BmSDK.Engine.Actor, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_AnnouncePickup;
     /// <summary>
     /// Function: AnnouncePickup
     /// </summary>
     public unsafe virtual void AnnouncePickup(BmSDK.Engine.Pawn Other)
     {
-        var funcManaged = this.FindFunction("AnnouncePickup", false);
+        if (__fn_AnnouncePickup?.IsValid != true) __fn_AnnouncePickup = this.FindFunction("AnnouncePickup", true);
+        var funcManaged = __fn_AnnouncePickup;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Other, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_GiveTo;
     /// <summary>
     /// Function: GiveTo
     /// </summary>
     public unsafe virtual void GiveTo(BmSDK.Engine.Pawn Other)
     {
-        var funcManaged = this.FindFunction("GiveTo", false);
+        if (__fn_GiveTo?.IsValid != true) __fn_GiveTo = this.FindFunction("GiveTo", true);
+        var funcManaged = __fn_GiveTo;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Other, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_DetourWeight;
     /// <summary>
     /// Function: DetourWeight
     /// </summary>
     public unsafe static float DetourWeight(BmSDK.Engine.Pawn Other, float PathWeight)
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("DetourWeight", true);
+        if (__fn_DetourWeight?.IsValid != true) __fn_DetourWeight = StaticClass().DefaultObject.FindFunction("DetourWeight", true);
+        var funcManaged = __fn_DetourWeight;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Other, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(PathWeight, paramsPtr + 4);
@@ -187,23 +200,25 @@ public partial class Inventory : BmSDK.Engine.Actor, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<float>(paramsPtr + 8);
     }
 
+    private static BmSDK.FName __name_Destroyed;
     /// <summary>
     /// Function: Destroyed
     /// </summary>
     public unsafe override void Destroyed()
     {
-        var funcManaged = this.FindFunction("Destroyed", false);
+        var funcManaged = this.FindFunction(ref __name_Destroyed, "Destroyed", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_GetHumanReadableName;
     /// <summary>
     /// Function: GetHumanReadableName
     /// </summary>
     public unsafe override BmSDK.FString GetHumanReadableName()
     {
-        var funcManaged = this.FindFunction("GetHumanReadableName", false);
+        var funcManaged = this.FindFunction(ref __name_GetHumanReadableName, "GetHumanReadableName", false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(paramsPtr + 0);

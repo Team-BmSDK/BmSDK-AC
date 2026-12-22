@@ -78,12 +78,14 @@ public partial class RForensicsInvestigator : BmSDK.GameObject, BmSDK.IGameObjec
         where TComponent : class, Framework.IScriptComponent<RForensicsInvestigator>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_DrawHUD;
     /// <summary>
     /// Function: DrawHUD
     /// </summary>
     public unsafe virtual void DrawHUD(BmSDK.Engine.HUD H, BmSDK.BmGame.RPlayerController RPC)
     {
-        var funcManaged = this.FindFunction("DrawHUD", false);
+        if (__fn_DrawHUD?.IsValid != true) __fn_DrawHUD = this.FindFunction("DrawHUD", true);
+        var funcManaged = __fn_DrawHUD;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(H, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(RPC, paramsPtr + 4);
@@ -91,48 +93,56 @@ public partial class RForensicsInvestigator : BmSDK.GameObject, BmSDK.IGameObjec
         return;
     }
 
+    private static BmSDK.Function __fn_CastVillain;
     /// <summary>
     /// Function: CastVillain
     /// </summary>
     public unsafe virtual BmSDK.BmGame.RPawnVillain CastVillain(BmSDK.Engine.Actor A)
     {
-        var funcManaged = this.FindFunction("CastVillain", false);
+        if (__fn_CastVillain?.IsValid != true) __fn_CastVillain = this.FindFunction("CastVillain", true);
+        var funcManaged = __fn_CastVillain;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(A, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPawnVillain>(paramsPtr + 4);
     }
 
+    private static BmSDK.Function __fn_CastDeadBody;
     /// <summary>
     /// Function: CastDeadBody
     /// </summary>
     public unsafe virtual BmSDK.BmGame.RDeadBody CastDeadBody(BmSDK.Engine.Actor A)
     {
-        var funcManaged = this.FindFunction("CastDeadBody", false);
+        if (__fn_CastDeadBody?.IsValid != true) __fn_CastDeadBody = this.FindFunction("CastDeadBody", true);
+        var funcManaged = __fn_CastDeadBody;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(A, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RDeadBody>(paramsPtr + 4);
     }
 
+    private static BmSDK.Function __fn_CastPawn;
     /// <summary>
     /// Function: CastPawn
     /// </summary>
     public unsafe virtual BmSDK.BmGame.RBMPawnAI CastPawn(BmSDK.Engine.Actor A)
     {
-        var funcManaged = this.FindFunction("CastPawn", false);
+        if (__fn_CastPawn?.IsValid != true) __fn_CastPawn = this.FindFunction("CastPawn", true);
+        var funcManaged = __fn_CastPawn;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(A, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RBMPawnAI>(paramsPtr + 4);
     }
 
+    private static BmSDK.Function __fn_UpdateNPCCounts;
     /// <summary>
     /// Function: UpdateNPCCounts
     /// </summary>
     public unsafe virtual void UpdateNPCCounts(BmSDK.BmGame.RPlayerController RPC, int ArmedNPCs, int UnarmedNPCs)
     {
-        var funcManaged = this.FindFunction("UpdateNPCCounts", false);
+        if (__fn_UpdateNPCCounts?.IsValid != true) __fn_UpdateNPCCounts = this.FindFunction("UpdateNPCCounts", true);
+        var funcManaged = __fn_UpdateNPCCounts;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(RPC, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ArmedNPCs, paramsPtr + 4);
@@ -141,24 +151,28 @@ public partial class RForensicsInvestigator : BmSDK.GameObject, BmSDK.IGameObjec
         return;
     }
 
+    private static BmSDK.Function __fn_TriggerInvestigateEvent;
     /// <summary>
     /// Function: TriggerInvestigateEvent
     /// </summary>
     public unsafe virtual void TriggerInvestigateEvent(BmSDK.BmGame.RPlayerController RPC)
     {
-        var funcManaged = this.FindFunction("TriggerInvestigateEvent", false);
+        if (__fn_TriggerInvestigateEvent?.IsValid != true) __fn_TriggerInvestigateEvent = this.FindFunction("TriggerInvestigateEvent", true);
+        var funcManaged = __fn_TriggerInvestigateEvent;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(RPC, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_SetNPCInfoCursor;
     /// <summary>
     /// Function: SetNPCInfoCursor
     /// </summary>
     public unsafe virtual void SetNPCInfoCursor(BmSDK.BmGame.RPlayerController RPC, int HeartBeatType, int WeaponType, float ViewDepth)
     {
-        var funcManaged = this.FindFunction("SetNPCInfoCursor", false);
+        if (__fn_SetNPCInfoCursor?.IsValid != true) __fn_SetNPCInfoCursor = this.FindFunction("SetNPCInfoCursor", true);
+        var funcManaged = __fn_SetNPCInfoCursor;
         byte* paramsPtr = stackalloc byte[44];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(RPC, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(HeartBeatType, paramsPtr + 4);
@@ -168,36 +182,42 @@ public partial class RForensicsInvestigator : BmSDK.GameObject, BmSDK.IGameObjec
         return;
     }
 
+    private static BmSDK.Function __fn_SetBlankInfoCursor;
     /// <summary>
     /// Function: SetBlankInfoCursor
     /// </summary>
     public unsafe virtual void SetBlankInfoCursor(BmSDK.BmGame.RPlayerController RPC)
     {
-        var funcManaged = this.FindFunction("SetBlankInfoCursor", false);
+        if (__fn_SetBlankInfoCursor?.IsValid != true) __fn_SetBlankInfoCursor = this.FindFunction("SetBlankInfoCursor", true);
+        var funcManaged = __fn_SetBlankInfoCursor;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(RPC, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_CheckSetBlankInfoCursor;
     /// <summary>
     /// Function: CheckSetBlankInfoCursor
     /// </summary>
     public unsafe virtual bool CheckSetBlankInfoCursor(BmSDK.BmGame.RPlayerController RPC)
     {
-        var funcManaged = this.FindFunction("CheckSetBlankInfoCursor", false);
+        if (__fn_CheckSetBlankInfoCursor?.IsValid != true) __fn_CheckSetBlankInfoCursor = this.FindFunction("CheckSetBlankInfoCursor", true);
+        var funcManaged = __fn_CheckSetBlankInfoCursor;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(RPC, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 4);
     }
 
+    private static BmSDK.Function __fn_DrawHUDNative;
     /// <summary>
     /// Function: DrawHUDNative
     /// </summary>
     public unsafe virtual void DrawHUDNative(BmSDK.Engine.HUD H, BmSDK.BmGame.RPlayerController RPC)
     {
-        var funcManaged = this.FindFunction("DrawHUDNative", false);
+        if (__fn_DrawHUDNative?.IsValid != true) __fn_DrawHUDNative = this.FindFunction("DrawHUDNative", true);
+        var funcManaged = __fn_DrawHUDNative;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(H, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(RPC, paramsPtr + 4);
@@ -212,35 +232,41 @@ public partial class RForensicsInvestigator : BmSDK.GameObject, BmSDK.IGameObjec
         return;
     }
 
+    private static BmSDK.Function __fn_ClearStored;
     /// <summary>
     /// Function: ClearStored
     /// </summary>
     public unsafe virtual void ClearStored()
     {
-        var funcManaged = this.FindFunction("ClearStored", false);
+        if (__fn_ClearStored?.IsValid != true) __fn_ClearStored = this.FindFunction("ClearStored", true);
+        var funcManaged = __fn_ClearStored;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_SortInfoEntryList;
     /// <summary>
     /// Function: SortInfoEntryList
     /// </summary>
     public unsafe virtual void SortInfoEntryList(BmSDK.BmGame.RPlayerController RPC)
     {
-        var funcManaged = this.FindFunction("SortInfoEntryList", false);
+        if (__fn_SortInfoEntryList?.IsValid != true) __fn_SortInfoEntryList = this.FindFunction("SortInfoEntryList", true);
+        var funcManaged = __fn_SortInfoEntryList;
         byte* paramsPtr = stackalloc byte[56];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(RPC, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_CanSeeItemTest;
     /// <summary>
     /// Function: CanSeeItemTest
     /// </summary>
     public unsafe virtual bool CanSeeItemTest(BmSDK.Engine.Actor Bats, BmSDK.Engine.Actor Item, System.Numerics.Vector3 ViewPoint, System.Numerics.Vector3 InvestigateLocation, bool bAllowBats = default, bool bComplex = default)
     {
-        var funcManaged = this.FindFunction("CanSeeItemTest", false);
+        if (__fn_CanSeeItemTest?.IsValid != true) __fn_CanSeeItemTest = this.FindFunction("CanSeeItemTest", true);
+        var funcManaged = __fn_CanSeeItemTest;
         byte* paramsPtr = stackalloc byte[44];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Bats, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Item, paramsPtr + 4);

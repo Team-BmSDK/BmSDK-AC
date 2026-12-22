@@ -73,34 +73,38 @@ public partial class RBMAIAction_PatrolWaitBase : BmSDK.BmGame.RBMAIAction, BmSD
         where TComponent : class, Framework.IScriptComponent<RBMAIAction_PatrolWaitBase>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_PlayShortOverlayAnim;
     /// <summary>
     /// Function: PlayShortOverlayAnim
     /// </summary>
     public unsafe virtual void PlayShortOverlayAnim()
     {
-        var funcManaged = this.FindFunction("PlayShortOverlayAnim", false);
+        var funcManaged = this.FindFunction(ref __name_PlayShortOverlayAnim, "PlayShortOverlayAnim", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_PlayLongOverlayAnim;
     /// <summary>
     /// Function: PlayLongOverlayAnim
     /// </summary>
     public unsafe virtual void PlayLongOverlayAnim()
     {
-        var funcManaged = this.FindFunction("PlayLongOverlayAnim", false);
+        var funcManaged = this.FindFunction(ref __name_PlayLongOverlayAnim, "PlayLongOverlayAnim", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_SetWaitTime;
     /// <summary>
     /// Function: SetWaitTime
     /// </summary>
     public unsafe virtual void SetWaitTime(float MinTime = default, float Range = default)
     {
-        var funcManaged = this.FindFunction("SetWaitTime", false);
+        if (__fn_SetWaitTime?.IsValid != true) __fn_SetWaitTime = this.FindFunction("SetWaitTime", true);
+        var funcManaged = __fn_SetWaitTime;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(MinTime, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Range, paramsPtr + 4);
@@ -108,12 +112,14 @@ public partial class RBMAIAction_PatrolWaitBase : BmSDK.BmGame.RBMAIAction, BmSD
         return;
     }
 
+    private static BmSDK.Function __fn_SetAimAtTime;
     /// <summary>
     /// Function: SetAimAtTime
     /// </summary>
     public unsafe virtual void SetAimAtTime(float MinTime = default, float Range = default)
     {
-        var funcManaged = this.FindFunction("SetAimAtTime", false);
+        if (__fn_SetAimAtTime?.IsValid != true) __fn_SetAimAtTime = this.FindFunction("SetAimAtTime", true);
+        var funcManaged = __fn_SetAimAtTime;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(MinTime, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Range, paramsPtr + 4);
@@ -121,24 +127,27 @@ public partial class RBMAIAction_PatrolWaitBase : BmSDK.BmGame.RBMAIAction, BmSD
         return;
     }
 
+    private static BmSDK.FName __name_ActionTick;
     /// <summary>
     /// Function: ActionTick
     /// </summary>
     public unsafe override BmSDK.BmGame.RBMAIAction.ActionTickResult ActionTick(float DeltaTime)
     {
-        var funcManaged = this.FindFunction("ActionTick", false);
+        var funcManaged = this.FindFunction(ref __name_ActionTick, "ActionTick", false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RBMAIAction.ActionTickResult>(paramsPtr + 4);
     }
 
+    private static BmSDK.Function __fn_SetAimTargets;
     /// <summary>
     /// Function: SetAimTargets
     /// </summary>
     public unsafe virtual void SetAimTargets(BmSDK.TArray<BmSDK.Engine.Actor> NewAimTargets, bool bNewSetAimOnce, bool bNewCanDoLongOverlay)
     {
-        var funcManaged = this.FindFunction("SetAimTargets", false);
+        if (__fn_SetAimTargets?.IsValid != true) __fn_SetAimTargets = this.FindFunction("SetAimTargets", true);
+        var funcManaged = __fn_SetAimTargets;
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewAimTargets, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bNewSetAimOnce, paramsPtr + 12);

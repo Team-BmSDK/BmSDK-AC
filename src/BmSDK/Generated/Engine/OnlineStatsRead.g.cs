@@ -73,12 +73,13 @@ public partial class OnlineStatsRead : BmSDK.Engine.OnlineStats, BmSDK.IGameObje
         where TComponent : class, Framework.IScriptComponent<OnlineStatsRead>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_OnReadComplete;
     /// <summary>
     /// Function: OnReadComplete
     /// </summary>
     public unsafe virtual void OnReadComplete()
     {
-        var funcManaged = this.FindFunction("OnReadComplete", false);
+        var funcManaged = this.FindFunction(ref __name_OnReadComplete, "OnReadComplete", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

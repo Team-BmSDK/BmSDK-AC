@@ -78,23 +78,27 @@ public partial class RSeqEvent_BreakablePropDamage : BmSDK.Engine.SequenceEvent,
         where TComponent : class, Framework.IScriptComponent<RSeqEvent_BreakablePropDamage>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_GetObjClassVersion;
     /// <summary>
     /// Function: GetObjClassVersion
     /// </summary>
     public unsafe static int GetObjClassVersion()
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("GetObjClassVersion", true);
+        if (__fn_GetObjClassVersion?.IsValid != true) __fn_GetObjClassVersion = StaticClass().DefaultObject.FindFunction("GetObjClassVersion", true);
+        var funcManaged = __fn_GetObjClassVersion;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(StaticClass().DefaultObject.Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<int>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_HandleDamage;
     /// <summary>
     /// Function: HandleDamage
     /// </summary>
     public unsafe virtual void HandleDamage(BmSDK.Engine.Actor InOriginator, BmSDK.Engine.Actor InInstigator, int DmgStage)
     {
-        var funcManaged = this.FindFunction("HandleDamage", false);
+        if (__fn_HandleDamage?.IsValid != true) __fn_HandleDamage = this.FindFunction("HandleDamage", true);
+        var funcManaged = __fn_HandleDamage;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(InOriginator, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(InInstigator, paramsPtr + 4);
@@ -103,12 +107,14 @@ public partial class RSeqEvent_BreakablePropDamage : BmSDK.Engine.SequenceEvent,
         return;
     }
 
+    private static BmSDK.Function __fn_IsValidDamageStage;
     /// <summary>
     /// Function: IsValidDamageStage
     /// </summary>
     public unsafe virtual bool IsValidDamageStage(int DmgStage)
     {
-        var funcManaged = this.FindFunction("IsValidDamageStage", false);
+        if (__fn_IsValidDamageStage?.IsValid != true) __fn_IsValidDamageStage = this.FindFunction("IsValidDamageStage", true);
+        var funcManaged = __fn_IsValidDamageStage;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DmgStage, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);

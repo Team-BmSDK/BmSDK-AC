@@ -78,23 +78,27 @@ public partial class RSeqEvent_RiddlerProgressionAdvanced : BmSDK.Engine.Sequenc
         where TComponent : class, Framework.IScriptComponent<RSeqEvent_RiddlerProgressionAdvanced>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_GetObjClassVersion;
     /// <summary>
     /// Function: GetObjClassVersion
     /// </summary>
     public unsafe static int GetObjClassVersion()
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("GetObjClassVersion", true);
+        if (__fn_GetObjClassVersion?.IsValid != true) __fn_GetObjClassVersion = StaticClass().DefaultObject.FindFunction("GetObjClassVersion", true);
+        var funcManaged = __fn_GetObjClassVersion;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(StaticClass().DefaultObject.Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<int>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_CheckRequiredFlags;
     /// <summary>
     /// Function: CheckRequiredFlags
     /// </summary>
     public unsafe virtual bool CheckRequiredFlags(int CriterionIndex, BmSDK.BmGame.RFlagManager FlagMan)
     {
-        var funcManaged = this.FindFunction("CheckRequiredFlags", false);
+        if (__fn_CheckRequiredFlags?.IsValid != true) __fn_CheckRequiredFlags = this.FindFunction("CheckRequiredFlags", true);
+        var funcManaged = __fn_CheckRequiredFlags;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(CriterionIndex, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(FlagMan, paramsPtr + 4);
@@ -102,12 +106,14 @@ public partial class RSeqEvent_RiddlerProgressionAdvanced : BmSDK.Engine.Sequenc
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 8);
     }
 
+    private static BmSDK.Function __fn_CheckAlreadyUnlocked;
     /// <summary>
     /// Function: CheckAlreadyUnlocked
     /// </summary>
     public unsafe virtual bool CheckAlreadyUnlocked(int CriterionIndex, BmSDK.BmGame.RFlagManager FlagMan)
     {
-        var funcManaged = this.FindFunction("CheckAlreadyUnlocked", false);
+        if (__fn_CheckAlreadyUnlocked?.IsValid != true) __fn_CheckAlreadyUnlocked = this.FindFunction("CheckAlreadyUnlocked", true);
+        var funcManaged = __fn_CheckAlreadyUnlocked;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(CriterionIndex, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(FlagMan, paramsPtr + 4);
@@ -115,12 +121,14 @@ public partial class RSeqEvent_RiddlerProgressionAdvanced : BmSDK.Engine.Sequenc
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 8);
     }
 
+    private static BmSDK.Function __fn_SetFlagsTrue;
     /// <summary>
     /// Function: SetFlagsTrue
     /// </summary>
     public unsafe virtual void SetFlagsTrue(int CriterionIndex, BmSDK.BmGame.RFlagManager FlagMan)
     {
-        var funcManaged = this.FindFunction("SetFlagsTrue", false);
+        if (__fn_SetFlagsTrue?.IsValid != true) __fn_SetFlagsTrue = this.FindFunction("SetFlagsTrue", true);
+        var funcManaged = __fn_SetFlagsTrue;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(CriterionIndex, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(FlagMan, paramsPtr + 4);
@@ -128,12 +136,14 @@ public partial class RSeqEvent_RiddlerProgressionAdvanced : BmSDK.Engine.Sequenc
         return;
     }
 
+    private static BmSDK.Function __fn_ShouldLockdownPreventUnlock;
     /// <summary>
     /// Function: ShouldLockdownPreventUnlock
     /// </summary>
     public unsafe virtual bool ShouldLockdownPreventUnlock(BmSDK.BmGame.RFlagManager FlagMan, BmSDK.BmGame.RGameRI RGRI, byte GameChapter)
     {
-        var funcManaged = this.FindFunction("ShouldLockdownPreventUnlock", false);
+        if (__fn_ShouldLockdownPreventUnlock?.IsValid != true) __fn_ShouldLockdownPreventUnlock = this.FindFunction("ShouldLockdownPreventUnlock", true);
+        var funcManaged = __fn_ShouldLockdownPreventUnlock;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(FlagMan, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(RGRI, paramsPtr + 4);
@@ -142,24 +152,28 @@ public partial class RSeqEvent_RiddlerProgressionAdvanced : BmSDK.Engine.Sequenc
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 12);
     }
 
+    private static BmSDK.Function __fn_SyncWithPdata;
     /// <summary>
     /// Function: SyncWithPdata
     /// </summary>
     public unsafe virtual void SyncWithPdata(BmSDK.BmGame.RFlagManager FlagMan)
     {
-        var funcManaged = this.FindFunction("SyncWithPdata", false);
+        if (__fn_SyncWithPdata?.IsValid != true) __fn_SyncWithPdata = this.FindFunction("SyncWithPdata", true);
+        var funcManaged = __fn_SyncWithPdata;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(FlagMan, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_CheckForUnlocks;
     /// <summary>
     /// Function: CheckForUnlocks
     /// </summary>
     public unsafe virtual void CheckForUnlocks(BmSDK.BmGame.RPlayerController RPC, int RiddlerUnlockTotal)
     {
-        var funcManaged = this.FindFunction("CheckForUnlocks", false);
+        if (__fn_CheckForUnlocks?.IsValid != true) __fn_CheckForUnlocks = this.FindFunction("CheckForUnlocks", true);
+        var funcManaged = __fn_CheckForUnlocks;
         byte* paramsPtr = stackalloc byte[41];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(RPC, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(RiddlerUnlockTotal, paramsPtr + 4);

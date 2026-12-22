@@ -78,23 +78,26 @@ public partial class RCombatMove_BaneSwing : BmSDK.BmScript.RCombatMove_BaneAtta
         where TComponent : class, Framework.IScriptComponent<RCombatMove_BaneSwing>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_GetAttackAnimName;
     /// <summary>
     /// Function: GetAttackAnimName
     /// </summary>
     public unsafe virtual BmSDK.FName GetAttackAnimName()
     {
-        var funcManaged = this.FindFunction("GetAttackAnimName", false);
+        if (__fn_GetAttackAnimName?.IsValid != true) __fn_GetAttackAnimName = this.FindFunction("GetAttackAnimName", true);
+        var funcManaged = __fn_GetAttackAnimName;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(paramsPtr + 0);
     }
 
+    private static BmSDK.FName __name_Initialise;
     /// <summary>
     /// Function: Initialise
     /// </summary>
     public unsafe override void Initialise()
     {
-        var funcManaged = this.FindFunction("Initialise", false);
+        var funcManaged = this.FindFunction(ref __name_Initialise, "Initialise", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

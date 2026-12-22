@@ -78,34 +78,39 @@ public partial class RBatSignalBase : BmSDK.Engine.Actor, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<RBatSignalBase>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_UpdateBeamStartPoint;
     /// <summary>
     /// Function: UpdateBeamStartPoint
     /// </summary>
     public unsafe virtual void UpdateBeamStartPoint()
     {
-        var funcManaged = this.FindFunction("UpdateBeamStartPoint", false);
+        if (__fn_UpdateBeamStartPoint?.IsValid != true) __fn_UpdateBeamStartPoint = this.FindFunction("UpdateBeamStartPoint", true);
+        var funcManaged = __fn_UpdateBeamStartPoint;
         byte* paramsPtr = stackalloc byte[48];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_UpdateBeamStartPointFirstTime;
     /// <summary>
     /// Function: UpdateBeamStartPointFirstTime
     /// </summary>
     public unsafe virtual void UpdateBeamStartPointFirstTime()
     {
-        var funcManaged = this.FindFunction("UpdateBeamStartPointFirstTime", false);
+        if (__fn_UpdateBeamStartPointFirstTime?.IsValid != true) __fn_UpdateBeamStartPointFirstTime = this.FindFunction("UpdateBeamStartPointFirstTime", true);
+        var funcManaged = __fn_UpdateBeamStartPointFirstTime;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_PostBeginPlay;
     /// <summary>
     /// Function: PostBeginPlay
     /// </summary>
     public unsafe override void PostBeginPlay()
     {
-        var funcManaged = this.FindFunction("PostBeginPlay", false);
+        var funcManaged = this.FindFunction(ref __name_PostBeginPlay, "PostBeginPlay", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

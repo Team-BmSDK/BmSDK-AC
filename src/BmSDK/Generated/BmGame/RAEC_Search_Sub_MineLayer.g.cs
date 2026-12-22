@@ -78,23 +78,26 @@ public partial class RAEC_Search_Sub_MineLayer : BmSDK.BmGame.RAEC_Search_Sub, B
         where TComponent : class, Framework.IScriptComponent<RAEC_Search_Sub_MineLayer>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_AtUltimateDest;
     /// <summary>
     /// Function: AtUltimateDest
     /// </summary>
     public unsafe override void AtUltimateDest()
     {
-        var funcManaged = this.FindFunction("AtUltimateDest", false);
+        var funcManaged = this.FindFunction(ref __name_AtUltimateDest, "AtUltimateDest", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_SetNextMinePoint;
     /// <summary>
     /// Function: SetNextMinePoint
     /// </summary>
     public unsafe virtual bool SetNextMinePoint()
     {
-        var funcManaged = this.FindFunction("SetNextMinePoint", false);
+        if (__fn_SetNextMinePoint?.IsValid != true) __fn_SetNextMinePoint = this.FindFunction("SetNextMinePoint", true);
+        var funcManaged = __fn_SetNextMinePoint;
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);

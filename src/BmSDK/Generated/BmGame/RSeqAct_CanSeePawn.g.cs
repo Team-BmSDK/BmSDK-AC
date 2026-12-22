@@ -78,80 +78,93 @@ public partial class RSeqAct_CanSeePawn : BmSDK.Engine.SeqAct_Latent, BmSDK.IGam
         where TComponent : class, Framework.IScriptComponent<RSeqAct_CanSeePawn>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_GetObjClassVersion;
     /// <summary>
     /// Function: GetObjClassVersion
     /// </summary>
     public unsafe static int GetObjClassVersion()
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("GetObjClassVersion", true);
+        if (__fn_GetObjClassVersion?.IsValid != true) __fn_GetObjClassVersion = StaticClass().DefaultObject.FindFunction("GetObjClassVersion", true);
+        var funcManaged = __fn_GetObjClassVersion;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(StaticClass().DefaultObject.Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<int>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_ReverseFovCheck;
     /// <summary>
     /// Function: ReverseFovCheck
     /// </summary>
     public unsafe virtual bool ReverseFovCheck()
     {
-        var funcManaged = this.FindFunction("ReverseFovCheck", false);
+        if (__fn_ReverseFovCheck?.IsValid != true) __fn_ReverseFovCheck = this.FindFunction("ReverseFovCheck", true);
+        var funcManaged = __fn_ReverseFovCheck;
         byte* paramsPtr = stackalloc byte[36];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_CheckForSightChange;
     /// <summary>
     /// Function: CheckForSightChange
     /// </summary>
     public unsafe virtual BmSDK.BmGame.RSeqAct_CanSeePawn.SightCheckResult CheckForSightChange(float DeltaTime)
     {
-        var funcManaged = this.FindFunction("CheckForSightChange", false);
+        if (__fn_CheckForSightChange?.IsValid != true) __fn_CheckForSightChange = this.FindFunction("CheckForSightChange", true);
+        var funcManaged = __fn_CheckForSightChange;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RSeqAct_CanSeePawn.SightCheckResult>(paramsPtr + 4);
     }
 
+    private static BmSDK.Function __fn_LOS_Lost;
     /// <summary>
     /// Function: LOS_Lost
     /// </summary>
     public unsafe virtual void LOS_Lost()
     {
-        var funcManaged = this.FindFunction("LOS_Lost", false);
+        if (__fn_LOS_Lost?.IsValid != true) __fn_LOS_Lost = this.FindFunction("LOS_Lost", true);
+        var funcManaged = __fn_LOS_Lost;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_LOS_Gained;
     /// <summary>
     /// Function: LOS_Gained
     /// </summary>
     public unsafe virtual void LOS_Gained()
     {
-        var funcManaged = this.FindFunction("LOS_Gained", false);
+        if (__fn_LOS_Gained?.IsValid != true) __fn_LOS_Gained = this.FindFunction("LOS_Gained", true);
+        var funcManaged = __fn_LOS_Gained;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_LOS_NoChange;
     /// <summary>
     /// Function: LOS_NoChange
     /// </summary>
     public unsafe virtual void LOS_NoChange(float DeltaTime)
     {
-        var funcManaged = this.FindFunction("LOS_NoChange", false);
+        if (__fn_LOS_NoChange?.IsValid != true) __fn_LOS_NoChange = this.FindFunction("LOS_NoChange", true);
+        var funcManaged = __fn_LOS_NoChange;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_Update;
     /// <summary>
     /// Function: Update
     /// </summary>
     public unsafe override bool Update(float DeltaTime)
     {
-        var funcManaged = this.FindFunction("Update", false);
+        var funcManaged = this.FindFunction(ref __name_Update, "Update", false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);

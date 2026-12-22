@@ -78,47 +78,54 @@ public partial class RBreakableTV : BmSDK.Engine.StaticMeshActor, BmSDK.IGameObj
         where TComponent : class, Framework.IScriptComponent<RBreakableTV>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_OnSetMaterial;
     /// <summary>
     /// Function: OnSetMaterial
     /// </summary>
     public unsafe virtual void OnSetMaterial(BmSDK.Engine.SeqAct_SetMaterial Action)
     {
-        var funcManaged = this.FindFunction("OnSetMaterial", false);
+        if (__fn_OnSetMaterial?.IsValid != true) __fn_OnSetMaterial = this.FindFunction("OnSetMaterial", true);
+        var funcManaged = __fn_OnSetMaterial;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Action, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_SetStatic;
     /// <summary>
     /// Function: SetStatic
     /// </summary>
     public unsafe virtual void SetStatic()
     {
-        var funcManaged = this.FindFunction("SetStatic", false);
+        if (__fn_SetStatic?.IsValid != true) __fn_SetStatic = this.FindFunction("SetStatic", true);
+        var funcManaged = __fn_SetStatic;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_SetTexture;
     /// <summary>
     /// Function: SetTexture
     /// </summary>
     public unsafe virtual void SetTexture(BmSDK.Engine.Texture NewTexture)
     {
-        var funcManaged = this.FindFunction("SetTexture", false);
+        if (__fn_SetTexture?.IsValid != true) __fn_SetTexture = this.FindFunction("SetTexture", true);
+        var funcManaged = __fn_SetTexture;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewTexture, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_TakeDamage;
     /// <summary>
     /// Function: TakeDamage
     /// </summary>
     public unsafe override void TakeDamage(int Damage, BmSDK.Engine.Controller InstigatedBy, System.Numerics.Vector3 HitLocation, System.Numerics.Vector3 Momentum, BmSDK.Class DamageType, BmSDK.Engine.Actor.FTraceHitInfo HitInfo = default, BmSDK.Engine.Actor DamageCauser = default)
     {
-        var funcManaged = this.FindFunction("TakeDamage", false);
+        var funcManaged = this.FindFunction(ref __name_TakeDamage, "TakeDamage", false);
         byte* paramsPtr = stackalloc byte[76];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Damage, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(InstigatedBy, paramsPtr + 4);
@@ -131,35 +138,40 @@ public partial class RBreakableTV : BmSDK.Engine.StaticMeshActor, BmSDK.IGameObj
         return;
     }
 
+    private static BmSDK.Function __fn_SetDistortion;
     /// <summary>
     /// Function: SetDistortion
     /// </summary>
     public unsafe virtual void SetDistortion(bool bUseFX)
     {
-        var funcManaged = this.FindFunction("SetDistortion", false);
+        if (__fn_SetDistortion?.IsValid != true) __fn_SetDistortion = this.FindFunction("SetDistortion", true);
+        var funcManaged = __fn_SetDistortion;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bUseFX, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_SetOverrideMaterial;
     /// <summary>
     /// Function: SetOverrideMaterial
     /// </summary>
     public unsafe virtual void SetOverrideMaterial()
     {
-        var funcManaged = this.FindFunction("SetOverrideMaterial", false);
+        if (__fn_SetOverrideMaterial?.IsValid != true) __fn_SetOverrideMaterial = this.FindFunction("SetOverrideMaterial", true);
+        var funcManaged = __fn_SetOverrideMaterial;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_PreBeginPlay;
     /// <summary>
     /// Function: PreBeginPlay
     /// </summary>
     public unsafe override void PreBeginPlay()
     {
-        var funcManaged = this.FindFunction("PreBeginPlay", false);
+        var funcManaged = this.FindFunction(ref __name_PreBeginPlay, "PreBeginPlay", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

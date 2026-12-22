@@ -78,35 +78,41 @@ public partial class CameraModifier_CameraShake : BmSDK.Engine.CameraModifier, B
         where TComponent : class, Framework.IScriptComponent<CameraModifier_CameraShake>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_RemoveAllCameraShakes;
     /// <summary>
     /// Function: RemoveAllCameraShakes
     /// </summary>
     public unsafe virtual void RemoveAllCameraShakes()
     {
-        var funcManaged = this.FindFunction("RemoveAllCameraShakes", false);
+        if (__fn_RemoveAllCameraShakes?.IsValid != true) __fn_RemoveAllCameraShakes = this.FindFunction("RemoveAllCameraShakes", true);
+        var funcManaged = __fn_RemoveAllCameraShakes;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_RemoveCameraShake;
     /// <summary>
     /// Function: RemoveCameraShake
     /// </summary>
     public unsafe virtual void RemoveCameraShake(BmSDK.Engine.CameraShake Shake)
     {
-        var funcManaged = this.FindFunction("RemoveCameraShake", false);
+        if (__fn_RemoveCameraShake?.IsValid != true) __fn_RemoveCameraShake = this.FindFunction("RemoveCameraShake", true);
+        var funcManaged = __fn_RemoveCameraShake;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Shake, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_AddCameraShake;
     /// <summary>
     /// Function: AddCameraShake
     /// </summary>
     public unsafe virtual void AddCameraShake(BmSDK.Engine.CameraShake NewShake, float Scale, BmSDK.Engine.Camera.ECameraAnimPlaySpace PlaySpace = default, BmSDK.Rotator UserPlaySpaceRot = default)
     {
-        var funcManaged = this.FindFunction("AddCameraShake", false);
+        if (__fn_AddCameraShake?.IsValid != true) __fn_AddCameraShake = this.FindFunction("AddCameraShake", true);
+        var funcManaged = __fn_AddCameraShake;
         byte* paramsPtr = stackalloc byte[32];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewShake, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Scale, paramsPtr + 4);
@@ -116,12 +122,14 @@ public partial class CameraModifier_CameraShake : BmSDK.Engine.CameraModifier, B
         return;
     }
 
+    private static BmSDK.Function __fn_InitializeShake;
     /// <summary>
     /// Function: InitializeShake
     /// </summary>
     public unsafe virtual BmSDK.Engine.CameraModifier_CameraShake.FCameraShakeInstance InitializeShake(BmSDK.Engine.CameraShake NewShake, float Scale, BmSDK.Engine.Camera.ECameraAnimPlaySpace PlaySpace, BmSDK.Rotator UserPlaySpaceRot = default)
     {
-        var funcManaged = this.FindFunction("InitializeShake", false);
+        if (__fn_InitializeShake?.IsValid != true) __fn_InitializeShake = this.FindFunction("InitializeShake", true);
+        var funcManaged = __fn_InitializeShake;
         byte* paramsPtr = stackalloc byte[332];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewShake, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Scale, paramsPtr + 4);
@@ -131,12 +139,14 @@ public partial class CameraModifier_CameraShake : BmSDK.Engine.CameraModifier, B
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.CameraModifier_CameraShake.FCameraShakeInstance>(paramsPtr + 32);
     }
 
+    private static BmSDK.Function __fn_ReinitShake;
     /// <summary>
     /// Function: ReinitShake
     /// </summary>
     public unsafe virtual void ReinitShake(int ActiveShakeIdx, float Scale)
     {
-        var funcManaged = this.FindFunction("ReinitShake", false);
+        if (__fn_ReinitShake?.IsValid != true) __fn_ReinitShake = this.FindFunction("ReinitShake", true);
+        var funcManaged = __fn_ReinitShake;
         byte* paramsPtr = stackalloc byte[24];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ActiveShakeIdx, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Scale, paramsPtr + 4);
@@ -144,12 +154,14 @@ public partial class CameraModifier_CameraShake : BmSDK.Engine.CameraModifier, B
         return;
     }
 
+    private static BmSDK.Function __fn_InitializeOffset;
     /// <summary>
     /// Function: InitializeOffset
     /// </summary>
     public unsafe static float InitializeOffset(out BmSDK.Engine.CameraShake.FFOscillator Param)
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("InitializeOffset", true);
+        if (__fn_InitializeOffset?.IsValid != true) __fn_InitializeOffset = StaticClass().DefaultObject.FindFunction("InitializeOffset", true);
+        var funcManaged = __fn_InitializeOffset;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.GameFunctions.ProcessEvent(StaticClass().DefaultObject.Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         Param = BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.CameraShake.FFOscillator>(paramsPtr + 0);

@@ -78,136 +78,158 @@ public partial class RGrundyDrumPad : BmSDK.BmGame.RGrundyDrumPadBase, BmSDK.IGa
         where TComponent : class, Framework.IScriptComponent<RGrundyDrumPad>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_SetInvestigateData;
     /// <summary>
     /// Function: SetInvestigateData
     /// </summary>
     public unsafe virtual void SetInvestigateData()
     {
-        var funcManaged = this.FindFunction("SetInvestigateData", false);
+        if (__fn_SetInvestigateData?.IsValid != true) __fn_SetInvestigateData = this.FindFunction("SetInvestigateData", true);
+        var funcManaged = __fn_SetInvestigateData;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_ClearInvestigateData;
     /// <summary>
     /// Function: ClearInvestigateData
     /// </summary>
     public unsafe virtual void ClearInvestigateData()
     {
-        var funcManaged = this.FindFunction("ClearInvestigateData", false);
+        if (__fn_ClearInvestigateData?.IsValid != true) __fn_ClearInvestigateData = this.FindFunction("ClearInvestigateData", true);
+        var funcManaged = __fn_ClearInvestigateData;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_Tick;
     /// <summary>
     /// Function: Tick
     /// </summary>
     public unsafe override void Tick(float DeltaTime)
     {
-        var funcManaged = this.FindFunction("Tick", false);
+        var funcManaged = this.FindFunction(ref __name_Tick, "Tick", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_UpdateGodRay;
     /// <summary>
     /// Function: UpdateGodRay
     /// </summary>
     public unsafe virtual void UpdateGodRay(float DeltaTime)
     {
-        var funcManaged = this.FindFunction("UpdateGodRay", false);
+        if (__fn_UpdateGodRay?.IsValid != true) __fn_UpdateGodRay = this.FindFunction("UpdateGodRay", true);
+        var funcManaged = __fn_UpdateGodRay;
         byte* paramsPtr = stackalloc byte[32];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_UpdateAnim;
     /// <summary>
     /// Function: UpdateAnim
     /// </summary>
     public unsafe virtual void UpdateAnim()
     {
-        var funcManaged = this.FindFunction("UpdateAnim", false);
+        if (__fn_UpdateAnim?.IsValid != true) __fn_UpdateAnim = this.FindFunction("UpdateAnim", true);
+        var funcManaged = __fn_UpdateAnim;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_IsPlayingAnim;
     /// <summary>
     /// Function: IsPlayingAnim
     /// </summary>
     public unsafe virtual bool IsPlayingAnim()
     {
-        var funcManaged = this.FindFunction("IsPlayingAnim", false);
+        if (__fn_IsPlayingAnim?.IsValid != true) __fn_IsPlayingAnim = this.FindFunction("IsPlayingAnim", true);
+        var funcManaged = __fn_IsPlayingAnim;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
+    private static BmSDK.FName __name_HitByExplosion;
     /// <summary>
     /// Function: HitByExplosion
     /// </summary>
     public unsafe override void HitByExplosion()
     {
-        var funcManaged = this.FindFunction("HitByExplosion", false);
+        var funcManaged = this.FindFunction(ref __name_HitByExplosion, "HitByExplosion", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_LidShouldBeOpen;
     /// <summary>
     /// Function: LidShouldBeOpen
     /// </summary>
     public unsafe virtual bool LidShouldBeOpen()
     {
-        var funcManaged = this.FindFunction("LidShouldBeOpen", false);
+        if (__fn_LidShouldBeOpen?.IsValid != true) __fn_LidShouldBeOpen = this.FindFunction("LidShouldBeOpen", true);
+        var funcManaged = __fn_LidShouldBeOpen;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_SwitchToCurrentDamageState;
     /// <summary>
     /// Function: SwitchToCurrentDamageState
     /// </summary>
     public unsafe virtual void SwitchToCurrentDamageState()
     {
-        var funcManaged = this.FindFunction("SwitchToCurrentDamageState", false);
+        if (__fn_SwitchToCurrentDamageState?.IsValid != true) __fn_SwitchToCurrentDamageState = this.FindFunction("SwitchToCurrentDamageState", true);
+        var funcManaged = __fn_SwitchToCurrentDamageState;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_SwitchToNextDamageState;
     /// <summary>
     /// Function: SwitchToNextDamageState
     /// </summary>
     public unsafe virtual void SwitchToNextDamageState()
     {
-        var funcManaged = this.FindFunction("SwitchToNextDamageState", false);
+        if (__fn_SwitchToNextDamageState?.IsValid != true) __fn_SwitchToNextDamageState = this.FindFunction("SwitchToNextDamageState", true);
+        var funcManaged = __fn_SwitchToNextDamageState;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_SwitchToDamageState;
     /// <summary>
     /// Function: SwitchToDamageState
     /// </summary>
     public unsafe virtual void SwitchToDamageState(int stateNum)
     {
-        var funcManaged = this.FindFunction("SwitchToDamageState", false);
+        if (__fn_SwitchToDamageState?.IsValid != true) __fn_SwitchToDamageState = this.FindFunction("SwitchToDamageState", true);
+        var funcManaged = __fn_SwitchToDamageState;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(stateNum, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_SetLightState;
     /// <summary>
     /// Function: SetLightState
     /// </summary>
     public unsafe virtual void SetLightState(BmSDK.BmScript.RGrundyDrumPad.eDrumPadLightStates newLightState, bool ForceChange = default)
     {
-        var funcManaged = this.FindFunction("SetLightState", false);
+        if (__fn_SetLightState?.IsValid != true) __fn_SetLightState = this.FindFunction("SetLightState", true);
+        var funcManaged = __fn_SetLightState;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(newLightState, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ForceChange, paramsPtr + 4);
@@ -215,12 +237,14 @@ public partial class RGrundyDrumPad : BmSDK.BmGame.RGrundyDrumPadBase, BmSDK.IGa
         return;
     }
 
+    private static BmSDK.Function __fn_SetBlownUp;
     /// <summary>
     /// Function: SetBlownUp
     /// </summary>
     public unsafe virtual void SetBlownUp(bool isBlownUp, bool playExplodeFX)
     {
-        var funcManaged = this.FindFunction("SetBlownUp", false);
+        if (__fn_SetBlownUp?.IsValid != true) __fn_SetBlownUp = this.FindFunction("SetBlownUp", true);
+        var funcManaged = __fn_SetBlownUp;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(isBlownUp, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(playExplodeFX, paramsPtr + 4);
@@ -228,24 +252,28 @@ public partial class RGrundyDrumPad : BmSDK.BmGame.RGrundyDrumPadBase, BmSDK.IGa
         return;
     }
 
+    private static BmSDK.Function __fn_SetSmokeState;
     /// <summary>
     /// Function: SetSmokeState
     /// </summary>
     public unsafe virtual void SetSmokeState(bool bEnabled)
     {
-        var funcManaged = this.FindFunction("SetSmokeState", false);
+        if (__fn_SetSmokeState?.IsValid != true) __fn_SetSmokeState = this.FindFunction("SetSmokeState", true);
+        var funcManaged = __fn_SetSmokeState;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bEnabled, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_Initialise;
     /// <summary>
     /// Function: Initialise
     /// </summary>
     public unsafe virtual void Initialise(BmSDK.BmScript.RPawnBossGrundy Grund)
     {
-        var funcManaged = this.FindFunction("Initialise", false);
+        if (__fn_Initialise?.IsValid != true) __fn_Initialise = this.FindFunction("Initialise", true);
+        var funcManaged = __fn_Initialise;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Grund, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);

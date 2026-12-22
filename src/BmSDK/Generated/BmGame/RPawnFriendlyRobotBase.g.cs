@@ -78,45 +78,49 @@ public partial class RPawnFriendlyRobotBase : BmSDK.BmGame.RPawnFriendly, BmSDK.
         where TComponent : class, Framework.IScriptComponent<RPawnFriendlyRobotBase>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_InitDisabledRobot;
     /// <summary>
     /// Function: InitDisabledRobot
     /// </summary>
     public unsafe virtual void InitDisabledRobot()
     {
-        var funcManaged = this.FindFunction("InitDisabledRobot", false);
+        var funcManaged = this.FindFunction(ref __name_InitDisabledRobot, "InitDisabledRobot", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_InitRobot;
     /// <summary>
     /// Function: InitRobot
     /// </summary>
     public unsafe virtual void InitRobot()
     {
-        var funcManaged = this.FindFunction("InitRobot", false);
+        var funcManaged = this.FindFunction(ref __name_InitRobot, "InitRobot", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_ScanningBegins;
     /// <summary>
     /// Function: ScanningBegins
     /// </summary>
     public unsafe virtual void ScanningBegins()
     {
-        var funcManaged = this.FindFunction("ScanningBegins", false);
+        var funcManaged = this.FindFunction(ref __name_ScanningBegins, "ScanningBegins", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_ScanComplete;
     /// <summary>
     /// Function: ScanComplete
     /// </summary>
     public unsafe virtual void ScanComplete()
     {
-        var funcManaged = this.FindFunction("ScanComplete", false);
+        var funcManaged = this.FindFunction(ref __name_ScanComplete, "ScanComplete", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

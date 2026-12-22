@@ -78,151 +78,174 @@ public partial class RBMAIAction_PauseCheckVerts : BmSDK.BmGame.RBMAIAction, BmS
         where TComponent : class, Framework.IScriptComponent<RBMAIAction_PauseCheckVerts>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_DebugShowVerts;
     /// <summary>
     /// Function: DebugShowVerts
     /// </summary>
     public unsafe virtual void DebugShowVerts()
     {
-        var funcManaged = this.FindFunction("DebugShowVerts", false);
+        if (__fn_DebugShowVerts?.IsValid != true) __fn_DebugShowVerts = this.FindFunction("DebugShowVerts", true);
+        var funcManaged = __fn_DebugShowVerts;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_ActionTick;
     /// <summary>
     /// Function: ActionTick
     /// </summary>
     public unsafe override BmSDK.BmGame.RBMAIAction.ActionTickResult ActionTick(float DeltaTime)
     {
-        var funcManaged = this.FindFunction("ActionTick", false);
+        var funcManaged = this.FindFunction(ref __name_ActionTick, "ActionTick", false);
         byte* paramsPtr = stackalloc byte[28];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RBMAIAction.ActionTickResult>(paramsPtr + 4);
     }
 
+    private static BmSDK.Function __fn_GetNextAimIndex_Checked;
     /// <summary>
     /// Function: GetNextAimIndex_Checked
     /// </summary>
     public unsafe virtual int GetNextAimIndex_Checked(out System.Numerics.Vector3 FaceAtDir)
     {
-        var funcManaged = this.FindFunction("GetNextAimIndex_Checked", false);
+        if (__fn_GetNextAimIndex_Checked?.IsValid != true) __fn_GetNextAimIndex_Checked = this.FindFunction("GetNextAimIndex_Checked", true);
+        var funcManaged = __fn_GetNextAimIndex_Checked;
         byte* paramsPtr = stackalloc byte[68];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         FaceAtDir = BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<int>(paramsPtr + 12);
     }
 
+    private static BmSDK.Function __fn_GetNextAimIndex_Unchecked;
     /// <summary>
     /// Function: GetNextAimIndex_Unchecked
     /// </summary>
     public unsafe virtual int GetNextAimIndex_Unchecked(out System.Numerics.Vector3 FaceAtDir)
     {
-        var funcManaged = this.FindFunction("GetNextAimIndex_Unchecked", false);
+        if (__fn_GetNextAimIndex_Unchecked?.IsValid != true) __fn_GetNextAimIndex_Unchecked = this.FindFunction("GetNextAimIndex_Unchecked", true);
+        var funcManaged = __fn_GetNextAimIndex_Unchecked;
         byte* paramsPtr = stackalloc byte[68];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         FaceAtDir = BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<int>(paramsPtr + 12);
     }
 
+    private static BmSDK.Function __fn_PointIsBehind;
     /// <summary>
     /// Function: PointIsBehind
     /// </summary>
     public unsafe virtual bool PointIsBehind(System.Numerics.Vector3 TestDir)
     {
-        var funcManaged = this.FindFunction("PointIsBehind", false);
+        if (__fn_PointIsBehind?.IsValid != true) __fn_PointIsBehind = this.FindFunction("PointIsBehind", true);
+        var funcManaged = __fn_PointIsBehind;
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(TestDir, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 12);
     }
 
+    private static BmSDK.Function __fn_MoveCheckedPointsToCheckedArray;
     /// <summary>
     /// Function: MoveCheckedPointsToCheckedArray
     /// </summary>
     public unsafe virtual void MoveCheckedPointsToCheckedArray()
     {
-        var funcManaged = this.FindFunction("MoveCheckedPointsToCheckedArray", false);
+        if (__fn_MoveCheckedPointsToCheckedArray?.IsValid != true) __fn_MoveCheckedPointsToCheckedArray = this.FindFunction("MoveCheckedPointsToCheckedArray", true);
+        var funcManaged = __fn_MoveCheckedPointsToCheckedArray;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_ProcessUntraced_Checked;
     /// <summary>
     /// Function: ProcessUntraced_Checked
     /// </summary>
     public unsafe virtual void ProcessUntraced_Checked(out int ChecksLeft)
     {
-        var funcManaged = this.FindFunction("ProcessUntraced_Checked", false);
+        if (__fn_ProcessUntraced_Checked?.IsValid != true) __fn_ProcessUntraced_Checked = this.FindFunction("ProcessUntraced_Checked", true);
+        var funcManaged = __fn_ProcessUntraced_Checked;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         ChecksLeft = BmSDK.Framework.MarshalUtil.ToManaged<int>(paramsPtr + 0);
         return;
     }
 
+    private static BmSDK.Function __fn_ProcessUntraced_Unchecked;
     /// <summary>
     /// Function: ProcessUntraced_Unchecked
     /// </summary>
     public unsafe virtual void ProcessUntraced_Unchecked(out int ChecksLeft)
     {
-        var funcManaged = this.FindFunction("ProcessUntraced_Unchecked", false);
+        if (__fn_ProcessUntraced_Unchecked?.IsValid != true) __fn_ProcessUntraced_Unchecked = this.FindFunction("ProcessUntraced_Unchecked", true);
+        var funcManaged = __fn_ProcessUntraced_Unchecked;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         ChecksLeft = BmSDK.Framework.MarshalUtil.ToManaged<int>(paramsPtr + 0);
         return;
     }
 
+    private static BmSDK.Function __fn_StartPause;
     /// <summary>
     /// Function: StartPause
     /// </summary>
     public unsafe virtual void StartPause()
     {
-        var funcManaged = this.FindFunction("StartPause", false);
+        if (__fn_StartPause?.IsValid != true) __fn_StartPause = this.FindFunction("StartPause", true);
+        var funcManaged = __fn_StartPause;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_Cleanup;
     /// <summary>
     /// Function: Cleanup
     /// </summary>
     public unsafe override void Cleanup()
     {
-        var funcManaged = this.FindFunction("Cleanup", false);
+        var funcManaged = this.FindFunction(ref __name_Cleanup, "Cleanup", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_OnActivate;
     /// <summary>
     /// Function: OnActivate
     /// </summary>
     public unsafe override void OnActivate()
     {
-        var funcManaged = this.FindFunction("OnActivate", false);
+        var funcManaged = this.FindFunction(ref __name_OnActivate, "OnActivate", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_SetValidFaceAtPoints;
     /// <summary>
     /// Function: SetValidFaceAtPoints
     /// </summary>
     public unsafe virtual void SetValidFaceAtPoints(BmSDK.TArray<System.Numerics.Vector3> NewFaceDirList)
     {
-        var funcManaged = this.FindFunction("SetValidFaceAtPoints", false);
+        if (__fn_SetValidFaceAtPoints?.IsValid != true) __fn_SetValidFaceAtPoints = this.FindFunction("SetValidFaceAtPoints", true);
+        var funcManaged = __fn_SetValidFaceAtPoints;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewFaceDirList, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_SetVertsToCheck;
     /// <summary>
     /// Function: SetVertsToCheck
     /// </summary>
     public unsafe virtual void SetVertsToCheck(BmSDK.TArray<int> NewUnchecked, BmSDK.TArray<int> NewChecked, BmSDK.Engine.Pylon NewVertPylon, float NewCheckingStartTime)
     {
-        var funcManaged = this.FindFunction("SetVertsToCheck", false);
+        if (__fn_SetVertsToCheck?.IsValid != true) __fn_SetVertsToCheck = this.FindFunction("SetVertsToCheck", true);
+        var funcManaged = __fn_SetVertsToCheck;
         byte* paramsPtr = stackalloc byte[32];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewUnchecked, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewChecked, paramsPtr + 12);

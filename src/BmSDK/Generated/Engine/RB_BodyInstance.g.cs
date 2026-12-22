@@ -78,12 +78,14 @@ public partial class RB_BodyInstance : BmSDK.GameObject, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<RB_BodyInstance>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_GetUnrealCoMWorldPosition;
     /// <summary>
     /// Function: GetUnrealCoMWorldPosition
     /// </summary>
     public unsafe virtual System.Numerics.Vector3 GetUnrealCoMWorldPosition()
     {
-        var funcManaged = this.FindFunction("GetUnrealCoMWorldPosition", false);
+        if (__fn_GetUnrealCoMWorldPosition?.IsValid != true) __fn_GetUnrealCoMWorldPosition = this.FindFunction("GetUnrealCoMWorldPosition", true);
+        var funcManaged = __fn_GetUnrealCoMWorldPosition;
         byte* paramsPtr = stackalloc byte[12];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -96,12 +98,14 @@ public partial class RB_BodyInstance : BmSDK.GameObject, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_GetUnrealWorldAngularVelocity;
     /// <summary>
     /// Function: GetUnrealWorldAngularVelocity
     /// </summary>
     public unsafe virtual System.Numerics.Vector3 GetUnrealWorldAngularVelocity()
     {
-        var funcManaged = this.FindFunction("GetUnrealWorldAngularVelocity", false);
+        if (__fn_GetUnrealWorldAngularVelocity?.IsValid != true) __fn_GetUnrealWorldAngularVelocity = this.FindFunction("GetUnrealWorldAngularVelocity", true);
+        var funcManaged = __fn_GetUnrealWorldAngularVelocity;
         byte* paramsPtr = stackalloc byte[12];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -114,12 +118,14 @@ public partial class RB_BodyInstance : BmSDK.GameObject, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_GetUnrealWorldVelocity;
     /// <summary>
     /// Function: GetUnrealWorldVelocity
     /// </summary>
     public unsafe virtual System.Numerics.Vector3 GetUnrealWorldVelocity()
     {
-        var funcManaged = this.FindFunction("GetUnrealWorldVelocity", false);
+        if (__fn_GetUnrealWorldVelocity?.IsValid != true) __fn_GetUnrealWorldVelocity = this.FindFunction("GetUnrealWorldVelocity", true);
+        var funcManaged = __fn_GetUnrealWorldVelocity;
         byte* paramsPtr = stackalloc byte[12];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -132,12 +138,14 @@ public partial class RB_BodyInstance : BmSDK.GameObject, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_GetBodyMass;
     /// <summary>
     /// Function: GetBodyMass
     /// </summary>
     public unsafe virtual float GetBodyMass()
     {
-        var funcManaged = this.FindFunction("GetBodyMass", false);
+        if (__fn_GetBodyMass?.IsValid != true) __fn_GetBodyMass = this.FindFunction("GetBodyMass", true);
+        var funcManaged = __fn_GetBodyMass;
         byte* paramsPtr = stackalloc byte[4];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;

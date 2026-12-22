@@ -78,12 +78,14 @@ public partial class CameraAnimInst : BmSDK.GameObject, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<CameraAnimInst>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_SetPlaySpace;
     /// <summary>
     /// Function: SetPlaySpace
     /// </summary>
     public unsafe virtual void SetPlaySpace(BmSDK.Engine.Camera.ECameraAnimPlaySpace NewSpace, BmSDK.Rotator UserPlaySpace = default)
     {
-        var funcManaged = this.FindFunction("SetPlaySpace", false);
+        if (__fn_SetPlaySpace?.IsValid != true) __fn_SetPlaySpace = this.FindFunction("SetPlaySpace", true);
+        var funcManaged = __fn_SetPlaySpace;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewSpace, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(UserPlaySpace, paramsPtr + 4);

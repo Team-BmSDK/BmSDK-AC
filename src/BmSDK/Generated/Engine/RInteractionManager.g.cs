@@ -78,12 +78,14 @@ public partial class RInteractionManager : BmSDK.Component, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<RInteractionManager>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_GetInteractionClass;
     /// <summary>
     /// Function: GetInteractionClass
     /// </summary>
     public unsafe virtual BmSDK.Engine.RInteractionClass GetInteractionClass(BmSDK.FName ClassName)
     {
-        var funcManaged = this.FindFunction("GetInteractionClass", false);
+        if (__fn_GetInteractionClass?.IsValid != true) __fn_GetInteractionClass = this.FindFunction("GetInteractionClass", true);
+        var funcManaged = __fn_GetInteractionClass;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ClassName, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;

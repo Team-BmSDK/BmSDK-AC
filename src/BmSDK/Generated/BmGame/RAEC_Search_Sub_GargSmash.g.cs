@@ -78,67 +78,76 @@ public partial class RAEC_Search_Sub_GargSmash : BmSDK.BmGame.RAEC_Search_Sub, B
         where TComponent : class, Framework.IScriptComponent<RAEC_Search_Sub_GargSmash>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_BuildGargSearch;
     /// <summary>
     /// Function: BuildGargSearch
     /// </summary>
     public unsafe virtual void BuildGargSearch()
     {
-        var funcManaged = this.FindFunction("BuildGargSearch", false);
+        if (__fn_BuildGargSearch?.IsValid != true) __fn_BuildGargSearch = this.FindFunction("BuildGargSearch", true);
+        var funcManaged = __fn_BuildGargSearch;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_ClearGargSearch;
     /// <summary>
     /// Function: ClearGargSearch
     /// </summary>
     public unsafe virtual void ClearGargSearch()
     {
-        var funcManaged = this.FindFunction("ClearGargSearch", false);
+        if (__fn_ClearGargSearch?.IsValid != true) __fn_ClearGargSearch = this.FindFunction("ClearGargSearch", true);
+        var funcManaged = __fn_ClearGargSearch;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_AtUltimateDest;
     /// <summary>
     /// Function: AtUltimateDest
     /// </summary>
     public unsafe override void AtUltimateDest()
     {
-        var funcManaged = this.FindFunction("AtUltimateDest", false);
+        var funcManaged = this.FindFunction(ref __name_AtUltimateDest, "AtUltimateDest", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_ImmiediateSmash;
     /// <summary>
     /// Function: ImmiediateSmash
     /// </summary>
     public unsafe virtual void ImmiediateSmash()
     {
-        var funcManaged = this.FindFunction("ImmiediateSmash", false);
+        if (__fn_ImmiediateSmash?.IsValid != true) __fn_ImmiediateSmash = this.FindFunction("ImmiediateSmash", true);
+        var funcManaged = __fn_ImmiediateSmash;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_NotifyGunEmpty;
     /// <summary>
     /// Function: NotifyGunEmpty
     /// </summary>
     public unsafe override void NotifyGunEmpty()
     {
-        var funcManaged = this.FindFunction("NotifyGunEmpty", false);
+        var funcManaged = this.FindFunction(ref __name_NotifyGunEmpty, "NotifyGunEmpty", false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_PreStreamOut;
     /// <summary>
     /// Function: PreStreamOut
     /// </summary>
     public unsafe override void PreStreamOut()
     {
-        var funcManaged = this.FindFunction("PreStreamOut", false);
+        var funcManaged = this.FindFunction(ref __name_PreStreamOut, "PreStreamOut", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

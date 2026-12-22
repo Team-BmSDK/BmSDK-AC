@@ -78,12 +78,13 @@ public partial class RBMAIAction_ThermalCheck_Cocky : BmSDK.BmGame.RBMAIAction_T
         where TComponent : class, Framework.IScriptComponent<RBMAIAction_ThermalCheck_Cocky>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_GetInTransName;
     /// <summary>
     /// Function: GetInTransName
     /// </summary>
     public unsafe override BmSDK.FName GetInTransName()
     {
-        var funcManaged = this.FindFunction("GetInTransName", false);
+        var funcManaged = this.FindFunction(ref __name_GetInTransName, "GetInTransName", false);
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(paramsPtr + 0);

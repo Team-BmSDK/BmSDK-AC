@@ -73,12 +73,14 @@ public partial class NxForceFieldComponent : BmSDK.Engine.PrimitiveComponent, Bm
         where TComponent : class, Framework.IScriptComponent<NxForceFieldComponent>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_DoInitRBPhys;
     /// <summary>
     /// Function: DoInitRBPhys
     /// </summary>
     public unsafe virtual void DoInitRBPhys()
     {
-        var funcManaged = this.FindFunction("DoInitRBPhys", false);
+        if (__fn_DoInitRBPhys?.IsValid != true) __fn_DoInitRBPhys = this.FindFunction("DoInitRBPhys", true);
+        var funcManaged = __fn_DoInitRBPhys;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;

@@ -78,23 +78,26 @@ public partial class RNavMeshPath_AvoidBlockedEdges : BmSDK.Engine.NavMeshPathCo
         where TComponent : class, Framework.IScriptComponent<RNavMeshPath_AvoidBlockedEdges>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_Recycle;
     /// <summary>
     /// Function: Recycle
     /// </summary>
     public unsafe override void Recycle()
     {
-        var funcManaged = this.FindFunction("Recycle", false);
+        var funcManaged = this.FindFunction(ref __name_Recycle, "Recycle", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_AvoidEdgesInHandle;
     /// <summary>
     /// Function: AvoidEdgesInHandle
     /// </summary>
     public unsafe static bool AvoidEdgesInHandle(BmSDK.BmGame.RNavigationHandle NewNavHandle)
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("AvoidEdgesInHandle", true);
+        if (__fn_AvoidEdgesInHandle?.IsValid != true) __fn_AvoidEdgesInHandle = StaticClass().DefaultObject.FindFunction("AvoidEdgesInHandle", true);
+        var funcManaged = __fn_AvoidEdgesInHandle;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewNavHandle, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(StaticClass().DefaultObject.Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);

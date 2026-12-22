@@ -78,12 +78,14 @@ public partial class FluidSurfaceComponent : BmSDK.Engine.PrimitiveComponent, Bm
         where TComponent : class, Framework.IScriptComponent<FluidSurfaceComponent>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_ApplyForce;
     /// <summary>
     /// Function: ApplyForce
     /// </summary>
     public unsafe virtual void ApplyForce(System.Numerics.Vector3 WorldPos, float Strength, float Radius, bool bImpulse = default)
     {
-        var funcManaged = this.FindFunction("ApplyForce", false);
+        if (__fn_ApplyForce?.IsValid != true) __fn_ApplyForce = this.FindFunction("ApplyForce", true);
+        var funcManaged = __fn_ApplyForce;
         byte* paramsPtr = stackalloc byte[24];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(WorldPos, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Strength, paramsPtr + 12);

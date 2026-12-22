@@ -73,91 +73,103 @@ public partial class RAEC_Sub_Formation : BmSDK.BmGame.RAlertEventCoordinatorBas
         where TComponent : class, Framework.IScriptComponent<RAEC_Sub_Formation>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_WantsLeaderToWait;
     /// <summary>
     /// Function: WantsLeaderToWait
     /// </summary>
     public unsafe virtual bool WantsLeaderToWait()
     {
-        var funcManaged = this.FindFunction("WantsLeaderToWait", false);
+        var funcManaged = this.FindFunction(ref __name_WantsLeaderToWait, "WantsLeaderToWait", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
+    private static BmSDK.FName __name_IsInFormation;
     /// <summary>
     /// Function: IsInFormation
     /// </summary>
     public unsafe virtual bool IsInFormation()
     {
-        var funcManaged = this.FindFunction("IsInFormation", false);
+        var funcManaged = this.FindFunction(ref __name_IsInFormation, "IsInFormation", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
+    private static BmSDK.FName __name_FollowTargetChanged;
     /// <summary>
     /// Function: FollowTargetChanged
     /// </summary>
     public unsafe virtual void FollowTargetChanged()
     {
-        var funcManaged = this.FindFunction("FollowTargetChanged", false);
+        var funcManaged = this.FindFunction(ref __name_FollowTargetChanged, "FollowTargetChanged", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_UnChain;
     /// <summary>
     /// Function: UnChain
     /// </summary>
     public unsafe virtual void UnChain()
     {
-        var funcManaged = this.FindFunction("UnChain", false);
+        if (__fn_UnChain?.IsValid != true) __fn_UnChain = this.FindFunction("UnChain", true);
+        var funcManaged = __fn_UnChain;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_HandlePushIn;
     /// <summary>
     /// Function: HandlePushIn
     /// </summary>
     public unsafe virtual void HandlePushIn(BmSDK.BmGame.RAEC_Sub_Formation Pushee)
     {
-        var funcManaged = this.FindFunction("HandlePushIn", false);
+        if (__fn_HandlePushIn?.IsValid != true) __fn_HandlePushIn = this.FindFunction("HandlePushIn", true);
+        var funcManaged = __fn_HandlePushIn;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Pushee, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_StopFollowing;
     /// <summary>
     /// Function: StopFollowing
     /// </summary>
     public unsafe virtual void StopFollowing()
     {
-        var funcManaged = this.FindFunction("StopFollowing", false);
+        if (__fn_StopFollowing?.IsValid != true) __fn_StopFollowing = this.FindFunction("StopFollowing", true);
+        var funcManaged = __fn_StopFollowing;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_Follow;
     /// <summary>
     /// Function: Follow
     /// </summary>
     public unsafe virtual void Follow(BmSDK.BmGame.RAEC_Sub_Formation NewTarget)
     {
-        var funcManaged = this.FindFunction("Follow", false);
+        if (__fn_Follow?.IsValid != true) __fn_Follow = this.FindFunction("Follow", true);
+        var funcManaged = __fn_Follow;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewTarget, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_GetThoughts;
     /// <summary>
     /// Function: GetThoughts
     /// </summary>
     public unsafe override void GetThoughts(out BmSDK.TArray<BmSDK.Engine.Actor.FThought> ThoughtList)
     {
-        var funcManaged = this.FindFunction("GetThoughts", false);
+        var funcManaged = this.FindFunction(ref __name_GetThoughts, "GetThoughts", false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         ThoughtList = BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.Actor.FThought>>(paramsPtr + 0);

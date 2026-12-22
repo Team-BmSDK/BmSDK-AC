@@ -78,12 +78,14 @@ public partial class Player : BmSDK.GameObject, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<Player>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_SwitchController;
     /// <summary>
     /// Function: SwitchController
     /// </summary>
     public unsafe virtual void SwitchController(BmSDK.Engine.PlayerController PC)
     {
-        var funcManaged = this.FindFunction("SwitchController", false);
+        if (__fn_SwitchController?.IsValid != true) __fn_SwitchController = this.FindFunction("SwitchController", true);
+        var funcManaged = __fn_SwitchController;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(PC, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;

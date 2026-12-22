@@ -78,23 +78,27 @@ public partial class RSwordRasBase : BmSDK.BmGame.RInventoryGadget, BmSDK.IGameO
         where TComponent : class, Framework.IScriptComponent<RSwordRasBase>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_ProjectileCam;
     /// <summary>
     /// Function: ProjectileCam
     /// </summary>
     public unsafe virtual void ProjectileCam()
     {
-        var funcManaged = this.FindFunction("ProjectileCam", false);
+        if (__fn_ProjectileCam?.IsValid != true) __fn_ProjectileCam = this.FindFunction("ProjectileCam", true);
+        var funcManaged = __fn_ProjectileCam;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_SpawnProjectile;
     /// <summary>
     /// Function: SpawnProjectile
     /// </summary>
     public unsafe virtual BmSDK.BmGame.RSwordProjectile SpawnProjectile(BmSDK.Class SpawnProjectileClass, System.Numerics.Vector3 LaunchLoc, bool Managed = default)
     {
-        var funcManaged = this.FindFunction("SpawnProjectile", false);
+        if (__fn_SpawnProjectile?.IsValid != true) __fn_SpawnProjectile = this.FindFunction("SpawnProjectile", true);
+        var funcManaged = __fn_SpawnProjectile;
         byte* paramsPtr = stackalloc byte[28];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(SpawnProjectileClass, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(LaunchLoc, paramsPtr + 4);
@@ -103,12 +107,14 @@ public partial class RSwordRasBase : BmSDK.BmGame.RInventoryGadget, BmSDK.IGameO
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RSwordProjectile>(paramsPtr + 20);
     }
 
+    private static BmSDK.Function __fn_ThrowSwordHand;
     /// <summary>
     /// Function: ThrowSwordHand
     /// </summary>
     public unsafe virtual void ThrowSwordHand()
     {
-        var funcManaged = this.FindFunction("ThrowSwordHand", false);
+        if (__fn_ThrowSwordHand?.IsValid != true) __fn_ThrowSwordHand = this.FindFunction("ThrowSwordHand", true);
+        var funcManaged = __fn_ThrowSwordHand;
         byte* paramsPtr = stackalloc byte[36];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

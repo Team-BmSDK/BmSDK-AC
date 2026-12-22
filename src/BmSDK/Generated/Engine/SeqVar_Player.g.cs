@@ -78,23 +78,26 @@ public partial class SeqVar_Player : BmSDK.Engine.SeqVar_Object, BmSDK.IGameObje
         where TComponent : class, Framework.IScriptComponent<SeqVar_Player>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_GetObjectValue;
     /// <summary>
     /// Function: GetObjectValue
     /// </summary>
     public unsafe override BmSDK.GameObject GetObjectValue()
     {
-        var funcManaged = this.FindFunction("GetObjectValue", false);
+        var funcManaged = this.FindFunction(ref __name_GetObjectValue, "GetObjectValue", false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.GameObject>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_UpdatePlayersList;
     /// <summary>
     /// Function: UpdatePlayersList
     /// </summary>
     public unsafe virtual void UpdatePlayersList()
     {
-        var funcManaged = this.FindFunction("UpdatePlayersList", false);
+        if (__fn_UpdatePlayersList?.IsValid != true) __fn_UpdatePlayersList = this.FindFunction("UpdatePlayersList", true);
+        var funcManaged = __fn_UpdatePlayersList;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;

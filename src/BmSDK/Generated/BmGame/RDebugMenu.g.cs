@@ -78,67 +78,78 @@ public partial class RDebugMenu : BmSDK.BmGame.RDynamicMenu, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<RDebugMenu>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_RenderStatesMenu;
     /// <summary>
     /// Function: RenderStatesMenu
     /// </summary>
     public unsafe virtual void RenderStatesMenu()
     {
-        var funcManaged = this.FindFunction("RenderStatesMenu", false);
+        if (__fn_RenderStatesMenu?.IsValid != true) __fn_RenderStatesMenu = this.FindFunction("RenderStatesMenu", true);
+        var funcManaged = __fn_RenderStatesMenu;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_RenderingDebugMenu;
     /// <summary>
     /// Function: RenderingDebugMenu
     /// </summary>
     public unsafe virtual void RenderingDebugMenu()
     {
-        var funcManaged = this.FindFunction("RenderingDebugMenu", false);
+        if (__fn_RenderingDebugMenu?.IsValid != true) __fn_RenderingDebugMenu = this.FindFunction("RenderingDebugMenu", true);
+        var funcManaged = __fn_RenderingDebugMenu;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_EngineDebugMenu;
     /// <summary>
     /// Function: EngineDebugMenu
     /// </summary>
     public unsafe virtual void EngineDebugMenu()
     {
-        var funcManaged = this.FindFunction("EngineDebugMenu", false);
+        if (__fn_EngineDebugMenu?.IsValid != true) __fn_EngineDebugMenu = this.FindFunction("EngineDebugMenu", true);
+        var funcManaged = __fn_EngineDebugMenu;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_PlayerDebugMenu;
     /// <summary>
     /// Function: PlayerDebugMenu
     /// </summary>
     public unsafe virtual void PlayerDebugMenu()
     {
-        var funcManaged = this.FindFunction("PlayerDebugMenu", false);
+        if (__fn_PlayerDebugMenu?.IsValid != true) __fn_PlayerDebugMenu = this.FindFunction("PlayerDebugMenu", true);
+        var funcManaged = __fn_PlayerDebugMenu;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_RefreshPaths;
     /// <summary>
     /// Function: RefreshPaths
     /// </summary>
     public unsafe virtual void RefreshPaths()
     {
-        var funcManaged = this.FindFunction("RefreshPaths", false);
+        if (__fn_RefreshPaths?.IsValid != true) __fn_RefreshPaths = this.FindFunction("RefreshPaths", true);
+        var funcManaged = __fn_RefreshPaths;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_DoMenu;
     /// <summary>
     /// Function: DoMenu
     /// </summary>
     public unsafe override bool DoMenu(BmSDK.Engine.Canvas C, float DeltaTime)
     {
-        var funcManaged = this.FindFunction("DoMenu", false);
+        var funcManaged = this.FindFunction(ref __name_DoMenu, "DoMenu", false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(C, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 4);
@@ -146,23 +157,26 @@ public partial class RDebugMenu : BmSDK.BmGame.RDynamicMenu, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 8);
     }
 
+    private static BmSDK.FName __name_ShowVersionInfo;
     /// <summary>
     /// Function: ShowVersionInfo
     /// </summary>
     public unsafe virtual void ShowVersionInfo()
     {
-        var funcManaged = this.FindFunction("ShowVersionInfo", false);
+        var funcManaged = this.FindFunction(ref __name_ShowVersionInfo, "ShowVersionInfo", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_GetSubclasses;
     /// <summary>
     /// Function: GetSubclasses
     /// </summary>
     public unsafe virtual BmSDK.TArray<BmSDK.Class> GetSubclasses(BmSDK.Class Superclass)
     {
-        var funcManaged = this.FindFunction("GetSubclasses", false);
+        if (__fn_GetSubclasses?.IsValid != true) __fn_GetSubclasses = this.FindFunction("GetSubclasses", true);
+        var funcManaged = __fn_GetSubclasses;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Superclass, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -176,12 +190,14 @@ public partial class RDebugMenu : BmSDK.BmGame.RDynamicMenu, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Class>>(paramsPtr + 4);
     }
 
+    private static BmSDK.Function __fn_ConsoleCommandButton;
     /// <summary>
     /// Function: ConsoleCommandButton
     /// </summary>
     public unsafe virtual void ConsoleCommandButton(BmSDK.FString MenuText, BmSDK.FString ConsoleCommand)
     {
-        var funcManaged = this.FindFunction("ConsoleCommandButton", false);
+        if (__fn_ConsoleCommandButton?.IsValid != true) __fn_ConsoleCommandButton = this.FindFunction("ConsoleCommandButton", true);
+        var funcManaged = __fn_ConsoleCommandButton;
         byte* paramsPtr = stackalloc byte[24];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(MenuText, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ConsoleCommand, paramsPtr + 12);
@@ -196,12 +212,14 @@ public partial class RDebugMenu : BmSDK.BmGame.RDynamicMenu, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_BreatherBufferToggle;
     /// <summary>
     /// Function: BreatherBufferToggle
     /// </summary>
     public unsafe virtual void BreatherBufferToggle()
     {
-        var funcManaged = this.FindFunction("BreatherBufferToggle", false);
+        if (__fn_BreatherBufferToggle?.IsValid != true) __fn_BreatherBufferToggle = this.FindFunction("BreatherBufferToggle", true);
+        var funcManaged = __fn_BreatherBufferToggle;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -214,12 +232,14 @@ public partial class RDebugMenu : BmSDK.BmGame.RDynamicMenu, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_GetVersionInfo;
     /// <summary>
     /// Function: GetVersionInfo
     /// </summary>
     public unsafe virtual BmSDK.FString GetVersionInfo()
     {
-        var funcManaged = this.FindFunction("GetVersionInfo", false);
+        if (__fn_GetVersionInfo?.IsValid != true) __fn_GetVersionInfo = this.FindFunction("GetVersionInfo", true);
+        var funcManaged = __fn_GetVersionInfo;
         byte* paramsPtr = stackalloc byte[12];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -232,12 +252,14 @@ public partial class RDebugMenu : BmSDK.BmGame.RDynamicMenu, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_DoDLECMenu;
     /// <summary>
     /// Function: DoDLECMenu
     /// </summary>
     public unsafe virtual void DoDLECMenu()
     {
-        var funcManaged = this.FindFunction("DoDLECMenu", false);
+        if (__fn_DoDLECMenu?.IsValid != true) __fn_DoDLECMenu = this.FindFunction("DoDLECMenu", true);
+        var funcManaged = __fn_DoDLECMenu;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -250,12 +272,14 @@ public partial class RDebugMenu : BmSDK.BmGame.RDynamicMenu, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_DoSecuROMMenu;
     /// <summary>
     /// Function: DoSecuROMMenu
     /// </summary>
     public unsafe virtual void DoSecuROMMenu()
     {
-        var funcManaged = this.FindFunction("DoSecuROMMenu", false);
+        if (__fn_DoSecuROMMenu?.IsValid != true) __fn_DoSecuROMMenu = this.FindFunction("DoSecuROMMenu", true);
+        var funcManaged = __fn_DoSecuROMMenu;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -268,12 +292,14 @@ public partial class RDebugMenu : BmSDK.BmGame.RDynamicMenu, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_DoFrameRateLimitingSetting;
     /// <summary>
     /// Function: DoFrameRateLimitingSetting
     /// </summary>
     public unsafe virtual void DoFrameRateLimitingSetting()
     {
-        var funcManaged = this.FindFunction("DoFrameRateLimitingSetting", false);
+        if (__fn_DoFrameRateLimitingSetting?.IsValid != true) __fn_DoFrameRateLimitingSetting = this.FindFunction("DoFrameRateLimitingSetting", true);
+        var funcManaged = __fn_DoFrameRateLimitingSetting;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -286,12 +312,14 @@ public partial class RDebugMenu : BmSDK.BmGame.RDynamicMenu, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_DoFlagsMenu;
     /// <summary>
     /// Function: DoFlagsMenu
     /// </summary>
     public unsafe virtual void DoFlagsMenu()
     {
-        var funcManaged = this.FindFunction("DoFlagsMenu", false);
+        if (__fn_DoFlagsMenu?.IsValid != true) __fn_DoFlagsMenu = this.FindFunction("DoFlagsMenu", true);
+        var funcManaged = __fn_DoFlagsMenu;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -304,12 +332,14 @@ public partial class RDebugMenu : BmSDK.BmGame.RDynamicMenu, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_DoViewModeMenu;
     /// <summary>
     /// Function: DoViewModeMenu
     /// </summary>
     public unsafe virtual void DoViewModeMenu()
     {
-        var funcManaged = this.FindFunction("DoViewModeMenu", false);
+        if (__fn_DoViewModeMenu?.IsValid != true) __fn_DoViewModeMenu = this.FindFunction("DoViewModeMenu", true);
+        var funcManaged = __fn_DoViewModeMenu;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -322,12 +352,14 @@ public partial class RDebugMenu : BmSDK.BmGame.RDynamicMenu, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_DoBrightnessMenu;
     /// <summary>
     /// Function: DoBrightnessMenu
     /// </summary>
     public unsafe virtual void DoBrightnessMenu()
     {
-        var funcManaged = this.FindFunction("DoBrightnessMenu", false);
+        if (__fn_DoBrightnessMenu?.IsValid != true) __fn_DoBrightnessMenu = this.FindFunction("DoBrightnessMenu", true);
+        var funcManaged = __fn_DoBrightnessMenu;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -340,12 +372,14 @@ public partial class RDebugMenu : BmSDK.BmGame.RDynamicMenu, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_DoRenderingMenu;
     /// <summary>
     /// Function: DoRenderingMenu
     /// </summary>
     public unsafe virtual void DoRenderingMenu()
     {
-        var funcManaged = this.FindFunction("DoRenderingMenu", false);
+        if (__fn_DoRenderingMenu?.IsValid != true) __fn_DoRenderingMenu = this.FindFunction("DoRenderingMenu", true);
+        var funcManaged = __fn_DoRenderingMenu;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -358,12 +392,14 @@ public partial class RDebugMenu : BmSDK.BmGame.RDynamicMenu, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_DoProfileAndMemoryMenu;
     /// <summary>
     /// Function: DoProfileAndMemoryMenu
     /// </summary>
     public unsafe virtual void DoProfileAndMemoryMenu()
     {
-        var funcManaged = this.FindFunction("DoProfileAndMemoryMenu", false);
+        if (__fn_DoProfileAndMemoryMenu?.IsValid != true) __fn_DoProfileAndMemoryMenu = this.FindFunction("DoProfileAndMemoryMenu", true);
+        var funcManaged = __fn_DoProfileAndMemoryMenu;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -376,12 +412,14 @@ public partial class RDebugMenu : BmSDK.BmGame.RDynamicMenu, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_DoFPSMenu;
     /// <summary>
     /// Function: DoFPSMenu
     /// </summary>
     public unsafe virtual void DoFPSMenu()
     {
-        var funcManaged = this.FindFunction("DoFPSMenu", false);
+        if (__fn_DoFPSMenu?.IsValid != true) __fn_DoFPSMenu = this.FindFunction("DoFPSMenu", true);
+        var funcManaged = __fn_DoFPSMenu;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -394,12 +432,14 @@ public partial class RDebugMenu : BmSDK.BmGame.RDynamicMenu, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_DoDebugMenu;
     /// <summary>
     /// Function: DoDebugMenu
     /// </summary>
     public unsafe virtual void DoDebugMenu()
     {
-        var funcManaged = this.FindFunction("DoDebugMenu", false);
+        if (__fn_DoDebugMenu?.IsValid != true) __fn_DoDebugMenu = this.FindFunction("DoDebugMenu", true);
+        var funcManaged = __fn_DoDebugMenu;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;

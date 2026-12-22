@@ -78,36 +78,42 @@ public partial class RCapeComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
         where TComponent : class, Framework.IScriptComponent<RCapeComponent>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_CapeSetOwnerNoSee;
     /// <summary>
     /// Function: CapeSetOwnerNoSee
     /// </summary>
     public unsafe virtual void CapeSetOwnerNoSee(bool bNewIsOwnerNoSee)
     {
-        var funcManaged = this.FindFunction("CapeSetOwnerNoSee", false);
+        if (__fn_CapeSetOwnerNoSee?.IsValid != true) __fn_CapeSetOwnerNoSee = this.FindFunction("CapeSetOwnerNoSee", true);
+        var funcManaged = __fn_CapeSetOwnerNoSee;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bNewIsOwnerNoSee, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_CapeSetHiddenGame;
     /// <summary>
     /// Function: CapeSetHiddenGame
     /// </summary>
     public unsafe virtual void CapeSetHiddenGame(bool bNewIsHidden)
     {
-        var funcManaged = this.FindFunction("CapeSetHiddenGame", false);
+        if (__fn_CapeSetHiddenGame?.IsValid != true) __fn_CapeSetHiddenGame = this.FindFunction("CapeSetHiddenGame", true);
+        var funcManaged = __fn_CapeSetHiddenGame;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bNewIsHidden, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_RemoveCoreAnimSet;
     /// <summary>
     /// Function: RemoveCoreAnimSet
     /// </summary>
     public unsafe virtual void RemoveCoreAnimSet(BmSDK.Engine.AnimSet TheAnimSet)
     {
-        var funcManaged = this.FindFunction("RemoveCoreAnimSet", false);
+        if (__fn_RemoveCoreAnimSet?.IsValid != true) __fn_RemoveCoreAnimSet = this.FindFunction("RemoveCoreAnimSet", true);
+        var funcManaged = __fn_RemoveCoreAnimSet;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(TheAnimSet, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -121,12 +127,14 @@ public partial class RCapeComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
         return;
     }
 
+    private static BmSDK.Function __fn_AddCoreAnimSet;
     /// <summary>
     /// Function: AddCoreAnimSet
     /// </summary>
     public unsafe virtual void AddCoreAnimSet(BmSDK.Engine.AnimSet TheAnimSet)
     {
-        var funcManaged = this.FindFunction("AddCoreAnimSet", false);
+        if (__fn_AddCoreAnimSet?.IsValid != true) __fn_AddCoreAnimSet = this.FindFunction("AddCoreAnimSet", true);
+        var funcManaged = __fn_AddCoreAnimSet;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(TheAnimSet, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -140,12 +148,14 @@ public partial class RCapeComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
         return;
     }
 
+    private static BmSDK.Function __fn_InternalChangeCapeStateGeneral;
     /// <summary>
     /// Function: InternalChangeCapeStateGeneral
     /// </summary>
     public unsafe virtual bool InternalChangeCapeStateGeneral(BmSDK.BmGame.RPhysUtil.FCapeStateChangeData StateChangeData)
     {
-        var funcManaged = this.FindFunction("InternalChangeCapeStateGeneral", false);
+        if (__fn_InternalChangeCapeStateGeneral?.IsValid != true) __fn_InternalChangeCapeStateGeneral = this.FindFunction("InternalChangeCapeStateGeneral", true);
+        var funcManaged = __fn_InternalChangeCapeStateGeneral;
         byte* paramsPtr = stackalloc byte[64];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(StateChangeData, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -159,12 +169,14 @@ public partial class RCapeComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 60);
     }
 
+    private static BmSDK.Function __fn_GetAvailableStateNames;
     /// <summary>
     /// Function: GetAvailableStateNames
     /// </summary>
     public unsafe virtual void GetAvailableStateNames(out BmSDK.TArray<BmSDK.FName> OutStateNames, bool bSorted = default)
     {
-        var funcManaged = this.FindFunction("GetAvailableStateNames", false);
+        if (__fn_GetAvailableStateNames?.IsValid != true) __fn_GetAvailableStateNames = this.FindFunction("GetAvailableStateNames", true);
+        var funcManaged = __fn_GetAvailableStateNames;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bSorted, paramsPtr + 12);
         var oldFlags = funcManaged.FunctionFlags;
@@ -179,12 +191,14 @@ public partial class RCapeComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
         return;
     }
 
+    private static BmSDK.Function __fn_GetThoughts;
     /// <summary>
     /// Function: GetThoughts
     /// </summary>
     public unsafe virtual void GetThoughts(out BmSDK.TArray<BmSDK.Engine.Actor.FThought> OutThoughts)
     {
-        var funcManaged = this.FindFunction("GetThoughts", false);
+        if (__fn_GetThoughts?.IsValid != true) __fn_GetThoughts = this.FindFunction("GetThoughts", true);
+        var funcManaged = __fn_GetThoughts;
         byte* paramsPtr = stackalloc byte[12];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -198,12 +212,14 @@ public partial class RCapeComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
         return;
     }
 
+    private static BmSDK.Function __fn_CalculateAngularVelocity;
     /// <summary>
     /// Function: CalculateAngularVelocity
     /// </summary>
     public unsafe virtual float CalculateAngularVelocity()
     {
-        var funcManaged = this.FindFunction("CalculateAngularVelocity", false);
+        if (__fn_CalculateAngularVelocity?.IsValid != true) __fn_CalculateAngularVelocity = this.FindFunction("CalculateAngularVelocity", true);
+        var funcManaged = __fn_CalculateAngularVelocity;
         byte* paramsPtr = stackalloc byte[4];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -216,12 +232,14 @@ public partial class RCapeComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
         return BmSDK.Framework.MarshalUtil.ToManaged<float>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_CalculateCapeLocalToWorld;
     /// <summary>
     /// Function: CalculateCapeLocalToWorld
     /// </summary>
     public unsafe virtual BmSDK.GameObject.FMatrix CalculateCapeLocalToWorld()
     {
-        var funcManaged = this.FindFunction("CalculateCapeLocalToWorld", false);
+        if (__fn_CalculateCapeLocalToWorld?.IsValid != true) __fn_CalculateCapeLocalToWorld = this.FindFunction("CalculateCapeLocalToWorld", true);
+        var funcManaged = __fn_CalculateCapeLocalToWorld;
         byte* paramsPtr = stackalloc byte[64];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -234,12 +252,14 @@ public partial class RCapeComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.GameObject.FMatrix>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_DoubleFrameTeleport;
     /// <summary>
     /// Function: DoubleFrameTeleport
     /// </summary>
     public unsafe virtual void DoubleFrameTeleport()
     {
-        var funcManaged = this.FindFunction("DoubleFrameTeleport", false);
+        if (__fn_DoubleFrameTeleport?.IsValid != true) __fn_DoubleFrameTeleport = this.FindFunction("DoubleFrameTeleport", true);
+        var funcManaged = __fn_DoubleFrameTeleport;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -252,12 +272,14 @@ public partial class RCapeComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
         return;
     }
 
+    private static BmSDK.Function __fn_OnTeleport;
     /// <summary>
     /// Function: OnTeleport
     /// </summary>
     public unsafe virtual void OnTeleport()
     {
-        var funcManaged = this.FindFunction("OnTeleport", false);
+        if (__fn_OnTeleport?.IsValid != true) __fn_OnTeleport = this.FindFunction("OnTeleport", true);
+        var funcManaged = __fn_OnTeleport;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -270,12 +292,14 @@ public partial class RCapeComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
         return;
     }
 
+    private static BmSDK.Function __fn_ResumeCape;
     /// <summary>
     /// Function: ResumeCape
     /// </summary>
     public unsafe virtual void ResumeCape()
     {
-        var funcManaged = this.FindFunction("ResumeCape", false);
+        if (__fn_ResumeCape?.IsValid != true) __fn_ResumeCape = this.FindFunction("ResumeCape", true);
+        var funcManaged = __fn_ResumeCape;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -288,12 +312,14 @@ public partial class RCapeComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
         return;
     }
 
+    private static BmSDK.Function __fn_PauseCape;
     /// <summary>
     /// Function: PauseCape
     /// </summary>
     public unsafe virtual void PauseCape()
     {
-        var funcManaged = this.FindFunction("PauseCape", false);
+        if (__fn_PauseCape?.IsValid != true) __fn_PauseCape = this.FindFunction("PauseCape", true);
+        var funcManaged = __fn_PauseCape;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -306,12 +332,14 @@ public partial class RCapeComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
         return;
     }
 
+    private static BmSDK.Function __fn_SetAnimTreeNodeBlendValue;
     /// <summary>
     /// Function: SetAnimTreeNodeBlendValue
     /// </summary>
     public unsafe virtual void SetAnimTreeNodeBlendValue(BmSDK.FName setNodeName, float blendValue)
     {
-        var funcManaged = this.FindFunction("SetAnimTreeNodeBlendValue", false);
+        if (__fn_SetAnimTreeNodeBlendValue?.IsValid != true) __fn_SetAnimTreeNodeBlendValue = this.FindFunction("SetAnimTreeNodeBlendValue", true);
+        var funcManaged = __fn_SetAnimTreeNodeBlendValue;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(setNodeName, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(blendValue, paramsPtr + 8);
@@ -326,12 +354,14 @@ public partial class RCapeComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
         return;
     }
 
+    private static BmSDK.Function __fn_GetAnimTreeNodeBlendValue;
     /// <summary>
     /// Function: GetAnimTreeNodeBlendValue
     /// </summary>
     public unsafe virtual float GetAnimTreeNodeBlendValue(BmSDK.FName getNodeName)
     {
-        var funcManaged = this.FindFunction("GetAnimTreeNodeBlendValue", false);
+        if (__fn_GetAnimTreeNodeBlendValue?.IsValid != true) __fn_GetAnimTreeNodeBlendValue = this.FindFunction("GetAnimTreeNodeBlendValue", true);
+        var funcManaged = __fn_GetAnimTreeNodeBlendValue;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(getNodeName, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -345,24 +375,28 @@ public partial class RCapeComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
         return BmSDK.Framework.MarshalUtil.ToManaged<float>(paramsPtr + 8);
     }
 
+    private static BmSDK.Function __fn_ChangeCapeGeneral;
     /// <summary>
     /// Function: ChangeCapeGeneral
     /// </summary>
     public unsafe virtual void ChangeCapeGeneral(BmSDK.BmGame.RPhysUtil.FCapeChangeData ChangeData)
     {
-        var funcManaged = this.FindFunction("ChangeCapeGeneral", false);
+        if (__fn_ChangeCapeGeneral?.IsValid != true) __fn_ChangeCapeGeneral = this.FindFunction("ChangeCapeGeneral", true);
+        var funcManaged = __fn_ChangeCapeGeneral;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ChangeData, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_ChangeCapeStateGeneral;
     /// <summary>
     /// Function: ChangeCapeStateGeneral
     /// </summary>
     public unsafe virtual int ChangeCapeStateGeneral(BmSDK.BmGame.RPhysUtil.FCapeStateChangeData StateChangeData, bool bDebugChange = default)
     {
-        var funcManaged = this.FindFunction("ChangeCapeStateGeneral", false);
+        if (__fn_ChangeCapeStateGeneral?.IsValid != true) __fn_ChangeCapeStateGeneral = this.FindFunction("ChangeCapeStateGeneral", true);
+        var funcManaged = __fn_ChangeCapeStateGeneral;
         byte* paramsPtr = stackalloc byte[72];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(StateChangeData, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bDebugChange, paramsPtr + 60);
@@ -370,12 +404,14 @@ public partial class RCapeComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
         return BmSDK.Framework.MarshalUtil.ToManaged<int>(paramsPtr + 64);
     }
 
+    private static BmSDK.Function __fn_GetMirroredTypeFromBool;
     /// <summary>
     /// Function: GetMirroredTypeFromBool
     /// </summary>
     public unsafe static BmSDK.BmGame.RPhysUtil.ECapeMirroredType GetMirroredTypeFromBool(bool bMirrored)
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("GetMirroredTypeFromBool", true);
+        if (__fn_GetMirroredTypeFromBool?.IsValid != true) __fn_GetMirroredTypeFromBool = StaticClass().DefaultObject.FindFunction("GetMirroredTypeFromBool", true);
+        var funcManaged = __fn_GetMirroredTypeFromBool;
         byte* paramsPtr = stackalloc byte[5];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bMirrored, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -389,12 +425,14 @@ public partial class RCapeComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPhysUtil.ECapeMirroredType>(paramsPtr + 4);
     }
 
+    private static BmSDK.Function __fn_GetIsCurrentCapeStateMirrored;
     /// <summary>
     /// Function: GetIsCurrentCapeStateMirrored
     /// </summary>
     public unsafe virtual bool GetIsCurrentCapeStateMirrored()
     {
-        var funcManaged = this.FindFunction("GetIsCurrentCapeStateMirrored", false);
+        if (__fn_GetIsCurrentCapeStateMirrored?.IsValid != true) __fn_GetIsCurrentCapeStateMirrored = this.FindFunction("GetIsCurrentCapeStateMirrored", true);
+        var funcManaged = __fn_GetIsCurrentCapeStateMirrored;
         byte* paramsPtr = stackalloc byte[4];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -407,12 +445,14 @@ public partial class RCapeComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_GetCinematicCapeStateName;
     /// <summary>
     /// Function: GetCinematicCapeStateName
     /// </summary>
     public unsafe virtual BmSDK.FName GetCinematicCapeStateName()
     {
-        var funcManaged = this.FindFunction("GetCinematicCapeStateName", false);
+        if (__fn_GetCinematicCapeStateName?.IsValid != true) __fn_GetCinematicCapeStateName = this.FindFunction("GetCinematicCapeStateName", true);
+        var funcManaged = __fn_GetCinematicCapeStateName;
         byte* paramsPtr = stackalloc byte[8];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -425,12 +465,14 @@ public partial class RCapeComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_GetCurrentCapeStateName;
     /// <summary>
     /// Function: GetCurrentCapeStateName
     /// </summary>
     public unsafe virtual BmSDK.FName GetCurrentCapeStateName()
     {
-        var funcManaged = this.FindFunction("GetCurrentCapeStateName", false);
+        if (__fn_GetCurrentCapeStateName?.IsValid != true) __fn_GetCurrentCapeStateName = this.FindFunction("GetCurrentCapeStateName", true);
+        var funcManaged = __fn_GetCurrentCapeStateName;
         byte* paramsPtr = stackalloc byte[8];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -443,12 +485,14 @@ public partial class RCapeComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_InitUpdate;
     /// <summary>
     /// Function: InitUpdate
     /// </summary>
     public unsafe virtual void InitUpdate()
     {
-        var funcManaged = this.FindFunction("InitUpdate", false);
+        if (__fn_InitUpdate?.IsValid != true) __fn_InitUpdate = this.FindFunction("InitUpdate", true);
+        var funcManaged = __fn_InitUpdate;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -461,12 +505,14 @@ public partial class RCapeComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
         return;
     }
 
+    private static BmSDK.Function __fn_InitEnable;
     /// <summary>
     /// Function: InitEnable
     /// </summary>
     public unsafe virtual void InitEnable(BmSDK.BmGame.RCapeComponent.EInitterType InitType, bool IsEnableInit)
     {
-        var funcManaged = this.FindFunction("InitEnable", false);
+        if (__fn_InitEnable?.IsValid != true) __fn_InitEnable = this.FindFunction("InitEnable", true);
+        var funcManaged = __fn_InitEnable;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(InitType, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(IsEnableInit, paramsPtr + 4);
@@ -481,12 +527,14 @@ public partial class RCapeComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
         return;
     }
 
+    private static BmSDK.Function __fn_GetIsInitialised;
     /// <summary>
     /// Function: GetIsInitialised
     /// </summary>
     public unsafe virtual bool GetIsInitialised()
     {
-        var funcManaged = this.FindFunction("GetIsInitialised", false);
+        if (__fn_GetIsInitialised?.IsValid != true) __fn_GetIsInitialised = this.FindFunction("GetIsInitialised", true);
+        var funcManaged = __fn_GetIsInitialised;
         byte* paramsPtr = stackalloc byte[4];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;

@@ -78,90 +78,104 @@ public partial class DownloadableContentManager : BmSDK.GameObject, BmSDK.IGameO
         where TComponent : class, Framework.IScriptComponent<DownloadableContentManager>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_RefreshDLCEnumComplete;
     /// <summary>
     /// Function: RefreshDLCEnumComplete
     /// </summary>
     public unsafe virtual void RefreshDLCEnumComplete()
     {
-        var funcManaged = this.FindFunction("RefreshDLCEnumComplete", false);
+        var funcManaged = this.FindFunction(ref __name_RefreshDLCEnumComplete, "RefreshDLCEnumComplete", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_RefreshDLC;
     /// <summary>
     /// Function: RefreshDLC
     /// </summary>
     public unsafe virtual void RefreshDLC()
     {
-        var funcManaged = this.FindFunction("RefreshDLC", false);
+        var funcManaged = this.FindFunction(ref __name_RefreshDLC, "RefreshDLC", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_GetListOfBadBundles;
     /// <summary>
     /// Function: GetListOfBadBundles
     /// </summary>
     public unsafe virtual BmSDK.TArray<BmSDK.FString> GetListOfBadBundles(bool bCorrupt)
     {
-        var funcManaged = this.FindFunction("GetListOfBadBundles", false);
+        if (__fn_GetListOfBadBundles?.IsValid != true) __fn_GetListOfBadBundles = this.FindFunction("GetListOfBadBundles", true);
+        var funcManaged = __fn_GetListOfBadBundles;
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bCorrupt, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.FString>>(paramsPtr + 4);
     }
 
+    private static BmSDK.Function __fn_AreAnyBundlesInvalidUser;
     /// <summary>
     /// Function: AreAnyBundlesInvalidUser
     /// </summary>
     public unsafe virtual bool AreAnyBundlesInvalidUser()
     {
-        var funcManaged = this.FindFunction("AreAnyBundlesInvalidUser", false);
+        if (__fn_AreAnyBundlesInvalidUser?.IsValid != true) __fn_AreAnyBundlesInvalidUser = this.FindFunction("AreAnyBundlesInvalidUser", true);
+        var funcManaged = __fn_AreAnyBundlesInvalidUser;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_AreAnyBundlesCorrupt;
     /// <summary>
     /// Function: AreAnyBundlesCorrupt
     /// </summary>
     public unsafe virtual bool AreAnyBundlesCorrupt()
     {
-        var funcManaged = this.FindFunction("AreAnyBundlesCorrupt", false);
+        if (__fn_AreAnyBundlesCorrupt?.IsValid != true) __fn_AreAnyBundlesCorrupt = this.FindFunction("AreAnyBundlesCorrupt", true);
+        var funcManaged = __fn_AreAnyBundlesCorrupt;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_ClearALLDLC;
     /// <summary>
     /// Function: ClearALLDLC
     /// </summary>
     public unsafe virtual void ClearALLDLC()
     {
-        var funcManaged = this.FindFunction("ClearALLDLC", false);
+        if (__fn_ClearALLDLC?.IsValid != true) __fn_ClearALLDLC = this.FindFunction("ClearALLDLC", true);
+        var funcManaged = __fn_ClearALLDLC;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_Init;
     /// <summary>
     /// Function: Init
     /// </summary>
     public unsafe virtual void Init()
     {
-        var funcManaged = this.FindFunction("Init", false);
+        if (__fn_Init?.IsValid != true) __fn_Init = this.FindFunction("Init", true);
+        var funcManaged = __fn_Init;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_FlushOpenHandles;
     /// <summary>
     /// Function: FlushOpenHandles
     /// </summary>
     public unsafe virtual void FlushOpenHandles()
     {
-        var funcManaged = this.FindFunction("FlushOpenHandles", false);
+        if (__fn_FlushOpenHandles?.IsValid != true) __fn_FlushOpenHandles = this.FindFunction("FlushOpenHandles", true);
+        var funcManaged = __fn_FlushOpenHandles;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -174,12 +188,14 @@ public partial class DownloadableContentManager : BmSDK.GameObject, BmSDK.IGameO
         return;
     }
 
+    private static BmSDK.Function __fn_ClearDLC;
     /// <summary>
     /// Function: ClearDLC
     /// </summary>
     public unsafe virtual void ClearDLC()
     {
-        var funcManaged = this.FindFunction("ClearDLC", false);
+        if (__fn_ClearDLC?.IsValid != true) __fn_ClearDLC = this.FindFunction("ClearDLC", true);
+        var funcManaged = __fn_ClearDLC;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -192,12 +208,14 @@ public partial class DownloadableContentManager : BmSDK.GameObject, BmSDK.IGameO
         return;
     }
 
+    private static BmSDK.Function __fn_InstallDLCs;
     /// <summary>
     /// Function: InstallDLCs
     /// </summary>
     public unsafe virtual void InstallDLCs(out BmSDK.TArray<BmSDK.Engine.OnlineSubsystem.FOnlineContent> DLCBundles)
     {
-        var funcManaged = this.FindFunction("InstallDLCs", false);
+        if (__fn_InstallDLCs?.IsValid != true) __fn_InstallDLCs = this.FindFunction("InstallDLCs", true);
+        var funcManaged = __fn_InstallDLCs;
         byte* paramsPtr = stackalloc byte[12];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;

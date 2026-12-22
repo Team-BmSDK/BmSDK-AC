@@ -78,80 +78,93 @@ public partial class RSeqAct_InfiniteCombatSpawner : BmSDK.BmGame.RSeqAct_Combat
         where TComponent : class, Framework.IScriptComponent<RSeqAct_InfiniteCombatSpawner>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_GetObjClassVersion;
     /// <summary>
     /// Function: GetObjClassVersion
     /// </summary>
     public unsafe static int GetObjClassVersion()
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("GetObjClassVersion", true);
+        if (__fn_GetObjClassVersion?.IsValid != true) __fn_GetObjClassVersion = StaticClass().DefaultObject.FindFunction("GetObjClassVersion", true);
+        var funcManaged = __fn_GetObjClassVersion;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(StaticClass().DefaultObject.Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<int>(paramsPtr + 0);
     }
 
+    private static BmSDK.FName __name_Update;
     /// <summary>
     /// Function: Update
     /// </summary>
     public unsafe override bool Update(float DeltaTime)
     {
-        var funcManaged = this.FindFunction("Update", false);
+        var funcManaged = this.FindFunction(ref __name_Update, "Update", false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 4);
     }
 
+    private static BmSDK.Function __fn_UpdateWaitingSpawns;
     /// <summary>
     /// Function: UpdateWaitingSpawns
     /// </summary>
     public unsafe virtual void UpdateWaitingSpawns(float DeltaTime)
     {
-        var funcManaged = this.FindFunction("UpdateWaitingSpawns", false);
+        if (__fn_UpdateWaitingSpawns?.IsValid != true) __fn_UpdateWaitingSpawns = this.FindFunction("UpdateWaitingSpawns", true);
+        var funcManaged = __fn_UpdateWaitingSpawns;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_AddSpawn;
     /// <summary>
     /// Function: AddSpawn
     /// </summary>
     public unsafe virtual void AddSpawn()
     {
-        var funcManaged = this.FindFunction("AddSpawn", false);
+        if (__fn_AddSpawn?.IsValid != true) __fn_AddSpawn = this.FindFunction("AddSpawn", true);
+        var funcManaged = __fn_AddSpawn;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_GetPawnCount;
     /// <summary>
     /// Function: GetPawnCount
     /// </summary>
     public unsafe virtual int GetPawnCount()
     {
-        var funcManaged = this.FindFunction("GetPawnCount", false);
+        if (__fn_GetPawnCount?.IsValid != true) __fn_GetPawnCount = this.FindFunction("GetPawnCount", true);
+        var funcManaged = __fn_GetPawnCount;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<int>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_GetSpawnPoint;
     /// <summary>
     /// Function: GetSpawnPoint
     /// </summary>
     public unsafe virtual BmSDK.Engine.Actor GetSpawnPoint()
     {
-        var funcManaged = this.FindFunction("GetSpawnPoint", false);
+        if (__fn_GetSpawnPoint?.IsValid != true) __fn_GetSpawnPoint = this.FindFunction("GetSpawnPoint", true);
+        var funcManaged = __fn_GetSpawnPoint;
         byte* paramsPtr = stackalloc byte[28];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Actor>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_GetScoreForSpawnPoint;
     /// <summary>
     /// Function: GetScoreForSpawnPoint
     /// </summary>
     public unsafe virtual float GetScoreForSpawnPoint(BmSDK.Engine.Actor TestPoint, BmSDK.BmGame.RPawnPlayerCombat Batman)
     {
-        var funcManaged = this.FindFunction("GetScoreForSpawnPoint", false);
+        if (__fn_GetScoreForSpawnPoint?.IsValid != true) __fn_GetScoreForSpawnPoint = this.FindFunction("GetScoreForSpawnPoint", true);
+        var funcManaged = __fn_GetScoreForSpawnPoint;
         byte* paramsPtr = stackalloc byte[24];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(TestPoint, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Batman, paramsPtr + 4);
@@ -159,23 +172,26 @@ public partial class RSeqAct_InfiniteCombatSpawner : BmSDK.BmGame.RSeqAct_Combat
         return BmSDK.Framework.MarshalUtil.ToManaged<float>(paramsPtr + 8);
     }
 
+    private static BmSDK.Function __fn_SpawnNextPawn;
     /// <summary>
     /// Function: SpawnNextPawn
     /// </summary>
     public unsafe virtual void SpawnNextPawn()
     {
-        var funcManaged = this.FindFunction("SpawnNextPawn", false);
+        if (__fn_SpawnNextPawn?.IsValid != true) __fn_SpawnNextPawn = this.FindFunction("SpawnNextPawn", true);
+        var funcManaged = __fn_SpawnNextPawn;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_Activated;
     /// <summary>
     /// Function: Activated
     /// </summary>
     public unsafe override void Activated()
     {
-        var funcManaged = this.FindFunction("Activated", false);
+        var funcManaged = this.FindFunction(ref __name_Activated, "Activated", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

@@ -78,24 +78,26 @@ public partial class RExplosiveGooMineRb : BmSDK.BmScript.RExplosiveGooMineBm, B
         where TComponent : class, Framework.IScriptComponent<RExplosiveGooMineRb>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_TickAudio;
     /// <summary>
     /// Function: TickAudio
     /// </summary>
     public unsafe override void TickAudio(float DeltaTime)
     {
-        var funcManaged = this.FindFunction("TickAudio", false);
+        var funcManaged = this.FindFunction(ref __name_TickAudio, "TickAudio", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_PlayExplosionSound;
     /// <summary>
     /// Function: PlayExplosionSound
     /// </summary>
     public unsafe override void PlayExplosionSound()
     {
-        var funcManaged = this.FindFunction("PlayExplosionSound", false);
+        var funcManaged = this.FindFunction(ref __name_PlayExplosionSound, "PlayExplosionSound", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

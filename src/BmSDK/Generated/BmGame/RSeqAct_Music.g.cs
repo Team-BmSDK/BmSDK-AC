@@ -78,67 +78,79 @@ public partial class RSeqAct_Music : BmSDK.Engine.SeqAct_Latent, BmSDK.IGameObje
         where TComponent : class, Framework.IScriptComponent<RSeqAct_Music>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_GetObjClassVersion;
     /// <summary>
     /// Function: GetObjClassVersion
     /// </summary>
     public unsafe static int GetObjClassVersion()
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("GetObjClassVersion", true);
+        if (__fn_GetObjClassVersion?.IsValid != true) __fn_GetObjClassVersion = StaticClass().DefaultObject.FindFunction("GetObjClassVersion", true);
+        var funcManaged = __fn_GetObjClassVersion;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(StaticClass().DefaultObject.Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<int>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_AdvanceResetCue;
     /// <summary>
     /// Function: AdvanceResetCue
     /// </summary>
     public unsafe virtual void AdvanceResetCue()
     {
-        var funcManaged = this.FindFunction("AdvanceResetCue", false);
+        if (__fn_AdvanceResetCue?.IsValid != true) __fn_AdvanceResetCue = this.FindFunction("AdvanceResetCue", true);
+        var funcManaged = __fn_AdvanceResetCue;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_AdvanceCue;
     /// <summary>
     /// Function: AdvanceCue
     /// </summary>
     public unsafe virtual void AdvanceCue()
     {
-        var funcManaged = this.FindFunction("AdvanceCue", false);
+        if (__fn_AdvanceCue?.IsValid != true) __fn_AdvanceCue = this.FindFunction("AdvanceCue", true);
+        var funcManaged = __fn_AdvanceCue;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_StopCue;
     /// <summary>
     /// Function: StopCue
     /// </summary>
     public unsafe virtual void StopCue()
     {
-        var funcManaged = this.FindFunction("StopCue", false);
+        if (__fn_StopCue?.IsValid != true) __fn_StopCue = this.FindFunction("StopCue", true);
+        var funcManaged = __fn_StopCue;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_StartCue;
     /// <summary>
     /// Function: StartCue
     /// </summary>
     public unsafe virtual void StartCue()
     {
-        var funcManaged = this.FindFunction("StartCue", false);
+        if (__fn_StartCue?.IsValid != true) __fn_StartCue = this.FindFunction("StartCue", true);
+        var funcManaged = __fn_StartCue;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_OnAudioMarker;
     /// <summary>
     /// Function: OnAudioMarker
     /// </summary>
     public unsafe virtual void OnAudioMarker(BmSDK.Engine.AudioComponent AC, BmSDK.FString MarkerName)
     {
-        var funcManaged = this.FindFunction("OnAudioMarker", false);
+        if (__fn_OnAudioMarker?.IsValid != true) __fn_OnAudioMarker = this.FindFunction("OnAudioMarker", true);
+        var funcManaged = __fn_OnAudioMarker;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(AC, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(MarkerName, paramsPtr + 4);
@@ -146,12 +158,14 @@ public partial class RSeqAct_Music : BmSDK.Engine.SeqAct_Latent, BmSDK.IGameObje
         return;
     }
 
+    private static BmSDK.Function __fn_OnAudioFinished;
     /// <summary>
     /// Function: OnAudioFinished
     /// </summary>
     public unsafe virtual void OnAudioFinished(BmSDK.Engine.AudioComponent AC)
     {
-        var funcManaged = this.FindFunction("OnAudioFinished", false);
+        if (__fn_OnAudioFinished?.IsValid != true) __fn_OnAudioFinished = this.FindFunction("OnAudioFinished", true);
+        var funcManaged = __fn_OnAudioFinished;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(AC, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);

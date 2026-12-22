@@ -78,56 +78,65 @@ public partial class RBMBehaviour_FreezeBlastHitLieutenant : BmSDK.BmGame.RBMBeh
         where TComponent : class, Framework.IScriptComponent<RBMBehaviour_FreezeBlastHitLieutenant>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_LieutenantHit;
     /// <summary>
     /// Function: LieutenantHit
     /// </summary>
     public unsafe virtual void LieutenantHit()
     {
-        var funcManaged = this.FindFunction("LieutenantHit", false);
+        if (__fn_LieutenantHit?.IsValid != true) __fn_LieutenantHit = this.FindFunction("LieutenantHit", true);
+        var funcManaged = __fn_LieutenantHit;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_BreakTorso;
     /// <summary>
     /// Function: BreakTorso
     /// </summary>
     public unsafe virtual void BreakTorso()
     {
-        var funcManaged = this.FindFunction("BreakTorso", false);
+        if (__fn_BreakTorso?.IsValid != true) __fn_BreakTorso = this.FindFunction("BreakTorso", true);
+        var funcManaged = __fn_BreakTorso;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_BreakRight;
     /// <summary>
     /// Function: BreakRight
     /// </summary>
     public unsafe virtual void BreakRight()
     {
-        var funcManaged = this.FindFunction("BreakRight", false);
+        if (__fn_BreakRight?.IsValid != true) __fn_BreakRight = this.FindFunction("BreakRight", true);
+        var funcManaged = __fn_BreakRight;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_BreakLeft;
     /// <summary>
     /// Function: BreakLeft
     /// </summary>
     public unsafe virtual void BreakLeft()
     {
-        var funcManaged = this.FindFunction("BreakLeft", false);
+        if (__fn_BreakLeft?.IsValid != true) __fn_BreakLeft = this.FindFunction("BreakLeft", true);
+        var funcManaged = __fn_BreakLeft;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_Initialise;
     /// <summary>
     /// Function: Initialise
     /// </summary>
     public unsafe override void Initialise(BmSDK.BmGame.RPawnPlayer Instigator, System.Numerics.Vector3 HitNorm, bool bInstantFreeze = default, BmSDK.BmGame.RFreezeSprayProjectile Proj = default, bool bShouldAlwaysRagdoll = default)
     {
-        var funcManaged = this.FindFunction("Initialise", false);
+        var funcManaged = this.FindFunction(ref __name_Initialise, "Initialise", false);
         byte* paramsPtr = stackalloc byte[28];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Instigator, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(HitNorm, paramsPtr + 4);

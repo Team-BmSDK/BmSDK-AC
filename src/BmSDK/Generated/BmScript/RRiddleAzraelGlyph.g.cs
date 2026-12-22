@@ -78,70 +78,78 @@ public partial class RRiddleAzraelGlyph : BmSDK.BmGame.RRiddleSolutionBase, BmSD
         where TComponent : class, Framework.IScriptComponent<RRiddleAzraelGlyph>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_PostBeginPlay;
     /// <summary>
     /// Function: PostBeginPlay
     /// </summary>
     public unsafe override void PostBeginPlay()
     {
-        var funcManaged = this.FindFunction("PostBeginPlay", false);
+        var funcManaged = this.FindFunction(ref __name_PostBeginPlay, "PostBeginPlay", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_FinalGlyphScan;
     /// <summary>
     /// Function: FinalGlyphScan
     /// </summary>
     public unsafe virtual void FinalGlyphScan(BmSDK.BmGame.RPlayerController PC)
     {
-        var funcManaged = this.FindFunction("FinalGlyphScan", false);
+        if (__fn_FinalGlyphScan?.IsValid != true) __fn_FinalGlyphScan = this.FindFunction("FinalGlyphScan", true);
+        var funcManaged = __fn_FinalGlyphScan;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(PC, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_RiddleReScanned;
     /// <summary>
     /// Function: RiddleReScanned
     /// </summary>
     public unsafe override void RiddleReScanned(BmSDK.BmGame.RPlayerController PC)
     {
-        var funcManaged = this.FindFunction("RiddleReScanned", false);
+        var funcManaged = this.FindFunction(ref __name_RiddleReScanned, "RiddleReScanned", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(PC, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_TurnOnMinigame;
     /// <summary>
     /// Function: TurnOnMinigame
     /// </summary>
     public unsafe virtual void TurnOnMinigame()
     {
-        var funcManaged = this.FindFunction("TurnOnMinigame", false);
+        if (__fn_TurnOnMinigame?.IsValid != true) __fn_TurnOnMinigame = this.FindFunction("TurnOnMinigame", true);
+        var funcManaged = __fn_TurnOnMinigame;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_RiddleFound;
     /// <summary>
     /// Function: RiddleFound
     /// </summary>
     public unsafe override void RiddleFound(BmSDK.BmGame.RPlayerController PC)
     {
-        var funcManaged = this.FindFunction("RiddleFound", false);
+        var funcManaged = this.FindFunction(ref __name_RiddleFound, "RiddleFound", false);
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(PC, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_CheckVisibility;
     /// <summary>
     /// Function: CheckVisibility
     /// </summary>
     public unsafe override bool CheckVisibility(BmSDK.GameObject.FTPOV CameraPOV, out BmSDK.BmGame.RRiddleBase.FVisibilityResult ReasonItFailed)
     {
-        var funcManaged = this.FindFunction("CheckVisibility", false);
+        var funcManaged = this.FindFunction(ref __name_CheckVisibility, "CheckVisibility", false);
         byte* paramsPtr = stackalloc byte[36];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(CameraPOV, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -149,23 +157,25 @@ public partial class RRiddleAzraelGlyph : BmSDK.BmGame.RRiddleSolutionBase, BmSD
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 32);
     }
 
+    private static BmSDK.FName __name_IsAzraelGlyph;
     /// <summary>
     /// Function: IsAzraelGlyph
     /// </summary>
     public unsafe override bool IsAzraelGlyph()
     {
-        var funcManaged = this.FindFunction("IsAzraelGlyph", false);
+        var funcManaged = this.FindFunction(ref __name_IsAzraelGlyph, "IsAzraelGlyph", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
+    private static BmSDK.FName __name_GetObjectName;
     /// <summary>
     /// Function: GetObjectName
     /// </summary>
     public unsafe override BmSDK.FString GetObjectName()
     {
-        var funcManaged = this.FindFunction("GetObjectName", false);
+        var funcManaged = this.FindFunction(ref __name_GetObjectName, "GetObjectName", false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(paramsPtr + 0);

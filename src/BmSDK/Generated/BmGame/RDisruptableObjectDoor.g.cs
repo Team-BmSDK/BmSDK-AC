@@ -78,57 +78,64 @@ public partial class RDisruptableObjectDoor : BmSDK.Engine.Actor, BmSDK.Engine.I
         where TComponent : class, Framework.IScriptComponent<RDisruptableObjectDoor>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_PlayShockedSound;
     /// <summary>
     /// Function: PlayShockedSound
     /// </summary>
     public unsafe virtual void PlayShockedSound()
     {
-        var funcManaged = this.FindFunction("PlayShockedSound", false);
+        var funcManaged = this.FindFunction(ref __name_PlayShockedSound, "PlayShockedSound", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_GetHitNormal;
     /// <summary>
     /// Function: GetHitNormal
     /// </summary>
     public unsafe virtual System.Numerics.Vector3 GetHitNormal(System.Numerics.Vector3 TestLocation)
     {
-        var funcManaged = this.FindFunction("GetHitNormal", false);
+        if (__fn_GetHitNormal?.IsValid != true) __fn_GetHitNormal = this.FindFunction("GetHitNormal", true);
+        var funcManaged = __fn_GetHitNormal;
         byte* paramsPtr = stackalloc byte[36];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(TestLocation, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 12);
     }
 
+    private static BmSDK.FName __name_PreStreamOut;
     /// <summary>
     /// Function: PreStreamOut
     /// </summary>
     public unsafe override void PreStreamOut()
     {
-        var funcManaged = this.FindFunction("PreStreamOut", false);
+        var funcManaged = this.FindFunction(ref __name_PreStreamOut, "PreStreamOut", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_Destroyed;
     /// <summary>
     /// Function: Destroyed
     /// </summary>
     public unsafe override void Destroyed()
     {
-        var funcManaged = this.FindFunction("Destroyed", false);
+        var funcManaged = this.FindFunction(ref __name_Destroyed, "Destroyed", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_SetSplitNavMesh;
     /// <summary>
     /// Function: SetSplitNavMesh
     /// </summary>
     public unsafe virtual void SetSplitNavMesh(bool bSplit)
     {
-        var funcManaged = this.FindFunction("SetSplitNavMesh", false);
+        if (__fn_SetSplitNavMesh?.IsValid != true) __fn_SetSplitNavMesh = this.FindFunction("SetSplitNavMesh", true);
+        var funcManaged = __fn_SetSplitNavMesh;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bSplit, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -142,12 +149,14 @@ public partial class RDisruptableObjectDoor : BmSDK.Engine.Actor, BmSDK.Engine.I
         return;
     }
 
+    private static BmSDK.Function __fn_CalcCharge;
     /// <summary>
     /// Function: CalcCharge
     /// </summary>
     public unsafe virtual float CalcCharge(System.Numerics.Vector3 InLoc, out float Dist)
     {
-        var funcManaged = this.FindFunction("CalcCharge", false);
+        if (__fn_CalcCharge?.IsValid != true) __fn_CalcCharge = this.FindFunction("CalcCharge", true);
+        var funcManaged = __fn_CalcCharge;
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(InLoc, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -162,24 +171,26 @@ public partial class RDisruptableObjectDoor : BmSDK.Engine.Actor, BmSDK.Engine.I
         return BmSDK.Framework.MarshalUtil.ToManaged<float>(paramsPtr + 16);
     }
 
+    private static BmSDK.FName __name_StopExtraEffects;
     /// <summary>
     /// Function: StopExtraEffects
     /// </summary>
     public unsafe virtual void StopExtraEffects(bool IsBats = default)
     {
-        var funcManaged = this.FindFunction("StopExtraEffects", false);
+        var funcManaged = this.FindFunction(ref __name_StopExtraEffects, "StopExtraEffects", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(IsBats, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_StartExtraEffects;
     /// <summary>
     /// Function: StartExtraEffects
     /// </summary>
     public unsafe virtual void StartExtraEffects(bool IsBats = default)
     {
-        var funcManaged = this.FindFunction("StartExtraEffects", false);
+        var funcManaged = this.FindFunction(ref __name_StartExtraEffects, "StartExtraEffects", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(IsBats, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);

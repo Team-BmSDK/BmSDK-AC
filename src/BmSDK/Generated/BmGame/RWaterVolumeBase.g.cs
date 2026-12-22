@@ -78,12 +78,14 @@ public partial class RWaterVolumeBase : BmSDK.BmGame.RWaterRescueVolumeBase, BmS
         where TComponent : class, Framework.IScriptComponent<RWaterVolumeBase>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_ApplyDefaultFloatingForcesToComponent;
     /// <summary>
     /// Function: ApplyDefaultFloatingForcesToComponent
     /// </summary>
     public unsafe virtual bool ApplyDefaultFloatingForcesToComponent(BmSDK.Engine.PrimitiveComponent pComponent, float zbias, float DeltaTime, bool DontApplyDragTorque)
     {
-        var funcManaged = this.FindFunction("ApplyDefaultFloatingForcesToComponent", false);
+        if (__fn_ApplyDefaultFloatingForcesToComponent?.IsValid != true) __fn_ApplyDefaultFloatingForcesToComponent = this.FindFunction("ApplyDefaultFloatingForcesToComponent", true);
+        var funcManaged = __fn_ApplyDefaultFloatingForcesToComponent;
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(pComponent, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(zbias, paramsPtr + 4);
@@ -100,12 +102,14 @@ public partial class RWaterVolumeBase : BmSDK.BmGame.RWaterRescueVolumeBase, BmS
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 16);
     }
 
+    private static BmSDK.Function __fn_GetWaterLinearVelocityAtPosition;
     /// <summary>
     /// Function: GetWaterLinearVelocityAtPosition
     /// </summary>
     public unsafe virtual System.Numerics.Vector3 GetWaterLinearVelocityAtPosition(System.Numerics.Vector3 Position)
     {
-        var funcManaged = this.FindFunction("GetWaterLinearVelocityAtPosition", false);
+        if (__fn_GetWaterLinearVelocityAtPosition?.IsValid != true) __fn_GetWaterLinearVelocityAtPosition = this.FindFunction("GetWaterLinearVelocityAtPosition", true);
+        var funcManaged = __fn_GetWaterLinearVelocityAtPosition;
         byte* paramsPtr = stackalloc byte[24];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Position, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -119,12 +123,14 @@ public partial class RWaterVolumeBase : BmSDK.BmGame.RWaterRescueVolumeBase, BmS
         return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 12);
     }
 
+    private static BmSDK.Function __fn_PlaySplashAtLocation;
     /// <summary>
     /// Function: PlaySplashAtLocation
     /// </summary>
     public unsafe virtual bool PlaySplashAtLocation(System.Numerics.Vector3 SplashLocation, BmSDK.Rotator SplashRotation = default)
     {
-        var funcManaged = this.FindFunction("PlaySplashAtLocation", false);
+        if (__fn_PlaySplashAtLocation?.IsValid != true) __fn_PlaySplashAtLocation = this.FindFunction("PlaySplashAtLocation", true);
+        var funcManaged = __fn_PlaySplashAtLocation;
         byte* paramsPtr = stackalloc byte[28];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(SplashLocation, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(SplashRotation, paramsPtr + 12);
@@ -132,24 +138,26 @@ public partial class RWaterVolumeBase : BmSDK.BmGame.RWaterRescueVolumeBase, BmS
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 24);
     }
 
+    private static BmSDK.FName __name_UnTouch;
     /// <summary>
     /// Function: UnTouch
     /// </summary>
     public unsafe override void UnTouch(BmSDK.Engine.Actor Other)
     {
-        var funcManaged = this.FindFunction("UnTouch", false);
+        var funcManaged = this.FindFunction(ref __name_UnTouch, "UnTouch", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Other, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_Touch;
     /// <summary>
     /// Function: Touch
     /// </summary>
     public unsafe override void Touch(BmSDK.Engine.Actor Other, BmSDK.Engine.PrimitiveComponent OtherComp, System.Numerics.Vector3 HitLocation, System.Numerics.Vector3 HitNormal)
     {
-        var funcManaged = this.FindFunction("Touch", false);
+        var funcManaged = this.FindFunction(ref __name_Touch, "Touch", false);
         byte* paramsPtr = stackalloc byte[32];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Other, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(OtherComp, paramsPtr + 4);
@@ -159,12 +167,14 @@ public partial class RWaterVolumeBase : BmSDK.BmGame.RWaterRescueVolumeBase, BmS
         return;
     }
 
+    private static BmSDK.Function __fn_GetWaterDepth;
     /// <summary>
     /// Function: GetWaterDepth
     /// </summary>
     public unsafe virtual float GetWaterDepth()
     {
-        var funcManaged = this.FindFunction("GetWaterDepth", false);
+        if (__fn_GetWaterDepth?.IsValid != true) __fn_GetWaterDepth = this.FindFunction("GetWaterDepth", true);
+        var funcManaged = __fn_GetWaterDepth;
         byte* paramsPtr = stackalloc byte[4];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;

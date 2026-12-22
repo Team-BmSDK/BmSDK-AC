@@ -78,12 +78,14 @@ public partial class RB_ConstraintInstance : BmSDK.GameObject, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<RB_ConstraintInstance>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_SetAngularDOFLimitScale;
     /// <summary>
     /// Function: SetAngularDOFLimitScale
     /// </summary>
     public unsafe virtual void SetAngularDOFLimitScale(float InSwing1LimitScale, float InSwing2LimitScale, float InTwistLimitScale, BmSDK.Engine.RB_ConstraintSetup InSetup)
     {
-        var funcManaged = this.FindFunction("SetAngularDOFLimitScale", false);
+        if (__fn_SetAngularDOFLimitScale?.IsValid != true) __fn_SetAngularDOFLimitScale = this.FindFunction("SetAngularDOFLimitScale", true);
+        var funcManaged = __fn_SetAngularDOFLimitScale;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(InSwing1LimitScale, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(InSwing2LimitScale, paramsPtr + 4);
@@ -100,12 +102,14 @@ public partial class RB_ConstraintInstance : BmSDK.GameObject, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_SetAngularDriveParams;
     /// <summary>
     /// Function: SetAngularDriveParams
     /// </summary>
     public unsafe virtual void SetAngularDriveParams(float InSpring, float InDamping, float InForceLimit)
     {
-        var funcManaged = this.FindFunction("SetAngularDriveParams", false);
+        if (__fn_SetAngularDriveParams?.IsValid != true) __fn_SetAngularDriveParams = this.FindFunction("SetAngularDriveParams", true);
+        var funcManaged = __fn_SetAngularDriveParams;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(InSpring, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(InDamping, paramsPtr + 4);
@@ -121,12 +125,14 @@ public partial class RB_ConstraintInstance : BmSDK.GameObject, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_SetAngularVelocityDrive;
     /// <summary>
     /// Function: SetAngularVelocityDrive
     /// </summary>
     public unsafe virtual void SetAngularVelocityDrive(bool bEnableSwingDrive, bool bEnableTwistDrive)
     {
-        var funcManaged = this.FindFunction("SetAngularVelocityDrive", false);
+        if (__fn_SetAngularVelocityDrive?.IsValid != true) __fn_SetAngularVelocityDrive = this.FindFunction("SetAngularVelocityDrive", true);
+        var funcManaged = __fn_SetAngularVelocityDrive;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bEnableSwingDrive, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bEnableTwistDrive, paramsPtr + 4);
@@ -141,12 +147,14 @@ public partial class RB_ConstraintInstance : BmSDK.GameObject, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_SetAngularPositionDrive;
     /// <summary>
     /// Function: SetAngularPositionDrive
     /// </summary>
     public unsafe virtual void SetAngularPositionDrive(bool bEnableSwingDrive, bool bEnableTwistDrive)
     {
-        var funcManaged = this.FindFunction("SetAngularPositionDrive", false);
+        if (__fn_SetAngularPositionDrive?.IsValid != true) __fn_SetAngularPositionDrive = this.FindFunction("SetAngularPositionDrive", true);
+        var funcManaged = __fn_SetAngularPositionDrive;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bEnableSwingDrive, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bEnableTwistDrive, paramsPtr + 4);
@@ -161,12 +169,14 @@ public partial class RB_ConstraintInstance : BmSDK.GameObject, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_SetLinearVelocityDrive;
     /// <summary>
     /// Function: SetLinearVelocityDrive
     /// </summary>
     public unsafe virtual void SetLinearVelocityDrive(bool bEnableXDrive, bool bEnableYDrive, bool bEnableZDrive)
     {
-        var funcManaged = this.FindFunction("SetLinearVelocityDrive", false);
+        if (__fn_SetLinearVelocityDrive?.IsValid != true) __fn_SetLinearVelocityDrive = this.FindFunction("SetLinearVelocityDrive", true);
+        var funcManaged = __fn_SetLinearVelocityDrive;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bEnableXDrive, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bEnableYDrive, paramsPtr + 4);
@@ -182,12 +192,14 @@ public partial class RB_ConstraintInstance : BmSDK.GameObject, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_SetLinearPositionDrive;
     /// <summary>
     /// Function: SetLinearPositionDrive
     /// </summary>
     public unsafe virtual void SetLinearPositionDrive(bool bEnableXDrive, bool bEnableYDrive, bool bEnableZDrive)
     {
-        var funcManaged = this.FindFunction("SetLinearPositionDrive", false);
+        if (__fn_SetLinearPositionDrive?.IsValid != true) __fn_SetLinearPositionDrive = this.FindFunction("SetLinearPositionDrive", true);
+        var funcManaged = __fn_SetLinearPositionDrive;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bEnableXDrive, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bEnableYDrive, paramsPtr + 4);
@@ -203,12 +215,14 @@ public partial class RB_ConstraintInstance : BmSDK.GameObject, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_TermConstraint;
     /// <summary>
     /// Function: TermConstraint
     /// </summary>
     public unsafe virtual void TermConstraint()
     {
-        var funcManaged = this.FindFunction("TermConstraint", false);
+        if (__fn_TermConstraint?.IsValid != true) __fn_TermConstraint = this.FindFunction("TermConstraint", true);
+        var funcManaged = __fn_TermConstraint;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;

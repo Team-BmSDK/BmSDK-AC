@@ -78,36 +78,42 @@ public partial class RClayfaceDrips : BmSDK.GameObject, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<RClayfaceDrips>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_Initialise;
     /// <summary>
     /// Function: Initialise
     /// </summary>
     public unsafe virtual void Initialise(BmSDK.Engine.Actor Ri)
     {
-        var funcManaged = this.FindFunction("Initialise", false);
+        if (__fn_Initialise?.IsValid != true) __fn_Initialise = this.FindFunction("Initialise", true);
+        var funcManaged = __fn_Initialise;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Ri, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_Update;
     /// <summary>
     /// Function: Update
     /// </summary>
     public unsafe virtual void Update(float DeltaTime)
     {
-        var funcManaged = this.FindFunction("Update", false);
+        if (__fn_Update?.IsValid != true) __fn_Update = this.FindFunction("Update", true);
+        var funcManaged = __fn_Update;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_SpawnEmitter;
     /// <summary>
     /// Function: SpawnEmitter
     /// </summary>
     public unsafe virtual BmSDK.BmGame.REmitter SpawnEmitter(BmSDK.Engine.ParticleSystem Template, BmSDK.Engine.SkeletalMeshComponent AttachMesh, BmSDK.FName BoneName, float BoneTranslationScale = default, float DrawScale = default)
     {
-        var funcManaged = this.FindFunction("SpawnEmitter", false);
+        if (__fn_SpawnEmitter?.IsValid != true) __fn_SpawnEmitter = this.FindFunction("SpawnEmitter", true);
+        var funcManaged = __fn_SpawnEmitter;
         byte* paramsPtr = stackalloc byte[40];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Template, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(AttachMesh, paramsPtr + 4);

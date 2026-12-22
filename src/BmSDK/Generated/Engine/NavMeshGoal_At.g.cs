@@ -78,34 +78,38 @@ public partial class NavMeshGoal_At : BmSDK.Engine.NavMeshPathGoalEvaluator, BmS
         where TComponent : class, Framework.IScriptComponent<NavMeshGoal_At>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_RestartPathFind;
     /// <summary>
     /// Function: RestartPathFind
     /// </summary>
     public unsafe override void RestartPathFind()
     {
-        var funcManaged = this.FindFunction("RestartPathFind", false);
+        var funcManaged = this.FindFunction(ref __name_RestartPathFind, "RestartPathFind", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_Recycle;
     /// <summary>
     /// Function: Recycle
     /// </summary>
     public unsafe override void Recycle()
     {
-        var funcManaged = this.FindFunction("Recycle", false);
+        var funcManaged = this.FindFunction(ref __name_Recycle, "Recycle", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_AtLocation;
     /// <summary>
     /// Function: AtLocation
     /// </summary>
     public unsafe static bool AtLocation(BmSDK.Engine.NavigationHandle NavHandle, System.Numerics.Vector3 GoalLocation, float Dist = default, bool bReturnPartial = default)
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("AtLocation", true);
+        if (__fn_AtLocation?.IsValid != true) __fn_AtLocation = StaticClass().DefaultObject.FindFunction("AtLocation", true);
+        var funcManaged = __fn_AtLocation;
         byte* paramsPtr = stackalloc byte[32];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NavHandle, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(GoalLocation, paramsPtr + 4);
@@ -115,12 +119,14 @@ public partial class NavMeshGoal_At : BmSDK.Engine.NavMeshPathGoalEvaluator, BmS
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 24);
     }
 
+    private static BmSDK.Function __fn_AtActor;
     /// <summary>
     /// Function: AtActor
     /// </summary>
     public unsafe static bool AtActor(BmSDK.Engine.NavigationHandle NavHandle, BmSDK.Engine.Actor GoalActor, float Dist = default, bool bReturnPartial = default)
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("AtActor", true);
+        if (__fn_AtActor?.IsValid != true) __fn_AtActor = StaticClass().DefaultObject.FindFunction("AtActor", true);
+        var funcManaged = __fn_AtActor;
         byte* paramsPtr = stackalloc byte[48];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NavHandle, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(GoalActor, paramsPtr + 4);
@@ -130,12 +136,14 @@ public partial class NavMeshGoal_At : BmSDK.Engine.NavMeshPathGoalEvaluator, BmS
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 16);
     }
 
+    private static BmSDK.Function __fn_RecycleNative;
     /// <summary>
     /// Function: RecycleNative
     /// </summary>
     public unsafe virtual void RecycleNative()
     {
-        var funcManaged = this.FindFunction("RecycleNative", false);
+        if (__fn_RecycleNative?.IsValid != true) __fn_RecycleNative = this.FindFunction("RecycleNative", true);
+        var funcManaged = __fn_RecycleNative;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;

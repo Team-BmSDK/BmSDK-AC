@@ -78,47 +78,55 @@ public partial class DataStoreClient : BmSDK.Engine.UIRoot, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<DataStoreClient>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_NotifyGameSessionEnded;
     /// <summary>
     /// Function: NotifyGameSessionEnded
     /// </summary>
     public unsafe virtual void NotifyGameSessionEnded()
     {
-        var funcManaged = this.FindFunction("NotifyGameSessionEnded", false);
+        if (__fn_NotifyGameSessionEnded?.IsValid != true) __fn_NotifyGameSessionEnded = this.FindFunction("NotifyGameSessionEnded", true);
+        var funcManaged = __fn_NotifyGameSessionEnded;
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_FindDataStoreClass;
     /// <summary>
     /// Function: FindDataStoreClass
     /// </summary>
     public unsafe virtual BmSDK.Class FindDataStoreClass(BmSDK.Class RequiredMetaClass)
     {
-        var funcManaged = this.FindFunction("FindDataStoreClass", false);
+        if (__fn_FindDataStoreClass?.IsValid != true) __fn_FindDataStoreClass = this.FindFunction("FindDataStoreClass", true);
+        var funcManaged = __fn_FindDataStoreClass;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(RequiredMetaClass, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Class>(paramsPtr + 4);
     }
 
+    private static BmSDK.Function __fn_GetPlayerDataStoreClasses;
     /// <summary>
     /// Function: GetPlayerDataStoreClasses
     /// </summary>
     public unsafe virtual void GetPlayerDataStoreClasses(out BmSDK.TArray<BmSDK.Class> out_DataStoreClasses)
     {
-        var funcManaged = this.FindFunction("GetPlayerDataStoreClasses", false);
+        if (__fn_GetPlayerDataStoreClasses?.IsValid != true) __fn_GetPlayerDataStoreClasses = this.FindFunction("GetPlayerDataStoreClasses", true);
+        var funcManaged = __fn_GetPlayerDataStoreClasses;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         out_DataStoreClasses = BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Class>>(paramsPtr + 0);
         return;
     }
 
+    private static BmSDK.Function __fn_UnregisterDataStore;
     /// <summary>
     /// Function: UnregisterDataStore
     /// </summary>
     public unsafe virtual bool UnregisterDataStore(BmSDK.Engine.UIDataStore DataStore)
     {
-        var funcManaged = this.FindFunction("UnregisterDataStore", false);
+        if (__fn_UnregisterDataStore?.IsValid != true) __fn_UnregisterDataStore = this.FindFunction("UnregisterDataStore", true);
+        var funcManaged = __fn_UnregisterDataStore;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DataStore, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -132,12 +140,14 @@ public partial class DataStoreClient : BmSDK.Engine.UIRoot, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 4);
     }
 
+    private static BmSDK.Function __fn_RegisterDataStore;
     /// <summary>
     /// Function: RegisterDataStore
     /// </summary>
     public unsafe virtual bool RegisterDataStore(BmSDK.Engine.UIDataStore DataStore, BmSDK.Engine.LocalPlayer PlayerOwner = default)
     {
-        var funcManaged = this.FindFunction("RegisterDataStore", false);
+        if (__fn_RegisterDataStore?.IsValid != true) __fn_RegisterDataStore = this.FindFunction("RegisterDataStore", true);
+        var funcManaged = __fn_RegisterDataStore;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DataStore, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(PlayerOwner, paramsPtr + 4);
@@ -152,12 +162,14 @@ public partial class DataStoreClient : BmSDK.Engine.UIRoot, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 8);
     }
 
+    private static BmSDK.Function __fn_CreateDataStore;
     /// <summary>
     /// Function: CreateDataStore
     /// </summary>
     public unsafe virtual BmSDK.Engine.UIDataStore CreateDataStore(BmSDK.Class DataStoreClass)
     {
-        var funcManaged = this.FindFunction("CreateDataStore", false);
+        if (__fn_CreateDataStore?.IsValid != true) __fn_CreateDataStore = this.FindFunction("CreateDataStore", true);
+        var funcManaged = __fn_CreateDataStore;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DataStoreClass, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -171,12 +183,14 @@ public partial class DataStoreClient : BmSDK.Engine.UIRoot, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.UIDataStore>(paramsPtr + 4);
     }
 
+    private static BmSDK.Function __fn_FindDataStore;
     /// <summary>
     /// Function: FindDataStore
     /// </summary>
     public unsafe virtual BmSDK.Engine.UIDataStore FindDataStore(BmSDK.FName DataStoreTag, BmSDK.Engine.LocalPlayer PlayerOwner = default)
     {
-        var funcManaged = this.FindFunction("FindDataStore", false);
+        if (__fn_FindDataStore?.IsValid != true) __fn_FindDataStore = this.FindFunction("FindDataStore", true);
+        var funcManaged = __fn_FindDataStore;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DataStoreTag, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(PlayerOwner, paramsPtr + 8);

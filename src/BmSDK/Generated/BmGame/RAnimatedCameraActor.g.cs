@@ -78,24 +78,26 @@ public partial class RAnimatedCameraActor : BmSDK.BmGame.RCameraActor, BmSDK.IGa
         where TComponent : class, Framework.IScriptComponent<RAnimatedCameraActor>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_Tick;
     /// <summary>
     /// Function: Tick
     /// </summary>
     public unsafe override void Tick(float DeltaTime)
     {
-        var funcManaged = this.FindFunction("Tick", false);
+        var funcManaged = this.FindFunction(ref __name_Tick, "Tick", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_OnAnimEnd;
     /// <summary>
     /// Function: OnAnimEnd
     /// </summary>
     public unsafe override void OnAnimEnd(BmSDK.Engine.AnimNodeSequence SeqNode, float PlayedTime, float ExcessTime)
     {
-        var funcManaged = this.FindFunction("OnAnimEnd", false);
+        var funcManaged = this.FindFunction(ref __name_OnAnimEnd, "OnAnimEnd", false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(SeqNode, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(PlayedTime, paramsPtr + 4);
@@ -104,12 +106,14 @@ public partial class RAnimatedCameraActor : BmSDK.BmGame.RCameraActor, BmSDK.IGa
         return;
     }
 
+    private static BmSDK.Function __fn_SetFOV;
     /// <summary>
     /// Function: SetFOV
     /// </summary>
     public unsafe virtual void SetFOV(float DesiredValue, float TimeToChange)
     {
-        var funcManaged = this.FindFunction("SetFOV", false);
+        if (__fn_SetFOV?.IsValid != true) __fn_SetFOV = this.FindFunction("SetFOV", true);
+        var funcManaged = __fn_SetFOV;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DesiredValue, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(TimeToChange, paramsPtr + 4);
@@ -117,12 +121,14 @@ public partial class RAnimatedCameraActor : BmSDK.BmGame.RCameraActor, BmSDK.IGa
         return;
     }
 
+    private static BmSDK.Function __fn_SetGameSpeed;
     /// <summary>
     /// Function: SetGameSpeed
     /// </summary>
     public unsafe virtual void SetGameSpeed(float DesiredValue, float TimeToChange)
     {
-        var funcManaged = this.FindFunction("SetGameSpeed", false);
+        if (__fn_SetGameSpeed?.IsValid != true) __fn_SetGameSpeed = this.FindFunction("SetGameSpeed", true);
+        var funcManaged = __fn_SetGameSpeed;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DesiredValue, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(TimeToChange, paramsPtr + 4);
@@ -130,12 +136,13 @@ public partial class RAnimatedCameraActor : BmSDK.BmGame.RCameraActor, BmSDK.IGa
         return;
     }
 
+    private static BmSDK.FName __name_GetCameraView;
     /// <summary>
     /// Function: GetCameraView
     /// </summary>
     public unsafe override void GetCameraView(float DeltaTime, out BmSDK.GameObject.FTPOV OutPOV)
     {
-        var funcManaged = this.FindFunction("GetCameraView", false);
+        var funcManaged = this.FindFunction(ref __name_GetCameraView, "GetCameraView", false);
         byte* paramsPtr = stackalloc byte[56];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -143,23 +150,27 @@ public partial class RAnimatedCameraActor : BmSDK.BmGame.RCameraActor, BmSDK.IGa
         return;
     }
 
+    private static BmSDK.Function __fn_GetCameraDummyRotation;
     /// <summary>
     /// Function: GetCameraDummyRotation
     /// </summary>
     public unsafe virtual BmSDK.Rotator GetCameraDummyRotation()
     {
-        var funcManaged = this.FindFunction("GetCameraDummyRotation", false);
+        if (__fn_GetCameraDummyRotation?.IsValid != true) __fn_GetCameraDummyRotation = this.FindFunction("GetCameraDummyRotation", true);
+        var funcManaged = __fn_GetCameraDummyRotation;
         byte* paramsPtr = stackalloc byte[32];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Rotator>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_RotateQuat;
     /// <summary>
     /// Function: RotateQuat
     /// </summary>
     public unsafe virtual BmSDK.GameObject.FQuat RotateQuat(BmSDK.GameObject.FQuat Q, int YawAmount)
     {
-        var funcManaged = this.FindFunction("RotateQuat", false);
+        if (__fn_RotateQuat?.IsValid != true) __fn_RotateQuat = this.FindFunction("RotateQuat", true);
+        var funcManaged = __fn_RotateQuat;
         byte* paramsPtr = stackalloc byte[60];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Q, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(YawAmount, paramsPtr + 16);
@@ -167,12 +178,13 @@ public partial class RAnimatedCameraActor : BmSDK.BmGame.RCameraActor, BmSDK.IGa
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.GameObject.FQuat>(paramsPtr + 32);
     }
 
+    private static BmSDK.FName __name_PostInitAnimTree;
     /// <summary>
     /// Function: PostInitAnimTree
     /// </summary>
     public unsafe override void PostInitAnimTree(BmSDK.Engine.SkeletalMeshComponent SkelComp)
     {
-        var funcManaged = this.FindFunction("PostInitAnimTree", false);
+        var funcManaged = this.FindFunction(ref __name_PostInitAnimTree, "PostInitAnimTree", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(SkelComp, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);

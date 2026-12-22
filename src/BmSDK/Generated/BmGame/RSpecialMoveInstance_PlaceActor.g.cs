@@ -78,23 +78,26 @@ public partial class RSpecialMoveInstance_PlaceActor : BmSDK.BmGame.RSpecialMove
         where TComponent : class, Framework.IScriptComponent<RSpecialMoveInstance_PlaceActor>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_PlaceActor;
     /// <summary>
     /// Function: PlaceActor
     /// </summary>
     public unsafe virtual void PlaceActor()
     {
-        var funcManaged = this.FindFunction("PlaceActor", false);
+        var funcManaged = this.FindFunction(ref __name_PlaceActor, "PlaceActor", false);
         byte* paramsPtr = stackalloc byte[64];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_GetSpawnedOwner;
     /// <summary>
     /// Function: GetSpawnedOwner
     /// </summary>
     public unsafe virtual BmSDK.Engine.Actor GetSpawnedOwner()
     {
-        var funcManaged = this.FindFunction("GetSpawnedOwner", false);
+        if (__fn_GetSpawnedOwner?.IsValid != true) __fn_GetSpawnedOwner = this.FindFunction("GetSpawnedOwner", true);
+        var funcManaged = __fn_GetSpawnedOwner;
         byte* paramsPtr = stackalloc byte[4];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;

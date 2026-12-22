@@ -78,80 +78,91 @@ public partial class RAEC_ConvergeMine : BmSDK.BmGame.RAlertEventCoordinatorBase
         where TComponent : class, Framework.IScriptComponent<RAEC_ConvergeMine>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_ThugSeenTarget;
     /// <summary>
     /// Function: ThugSeenTarget
     /// </summary>
     public unsafe virtual void ThugSeenTarget()
     {
-        var funcManaged = this.FindFunction("ThugSeenTarget", false);
+        if (__fn_ThugSeenTarget?.IsValid != true) __fn_ThugSeenTarget = this.FindFunction("ThugSeenTarget", true);
+        var funcManaged = __fn_ThugSeenTarget;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_StartConvergeNavRequests;
     /// <summary>
     /// Function: StartConvergeNavRequests
     /// </summary>
     public unsafe virtual void StartConvergeNavRequests()
     {
-        var funcManaged = this.FindFunction("StartConvergeNavRequests", false);
+        if (__fn_StartConvergeNavRequests?.IsValid != true) __fn_StartConvergeNavRequests = this.FindFunction("StartConvergeNavRequests", true);
+        var funcManaged = __fn_StartConvergeNavRequests;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_SetMineLocation;
     /// <summary>
     /// Function: SetMineLocation
     /// </summary>
     public unsafe virtual void SetMineLocation(System.Numerics.Vector3 NewTargetLoc)
     {
-        var funcManaged = this.FindFunction("SetMineLocation", false);
+        if (__fn_SetMineLocation?.IsValid != true) __fn_SetMineLocation = this.FindFunction("SetMineLocation", true);
+        var funcManaged = __fn_SetMineLocation;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewTargetLoc, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_ClearConvergeNavReqs;
     /// <summary>
     /// Function: ClearConvergeNavReqs
     /// </summary>
     public unsafe virtual void ClearConvergeNavReqs()
     {
-        var funcManaged = this.FindFunction("ClearConvergeNavReqs", false);
+        if (__fn_ClearConvergeNavReqs?.IsValid != true) __fn_ClearConvergeNavReqs = this.FindFunction("ClearConvergeNavReqs", true);
+        var funcManaged = __fn_ClearConvergeNavReqs;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_RemoveChild;
     /// <summary>
     /// Function: RemoveChild
     /// </summary>
     public unsafe override void RemoveChild(BmSDK.BmGame.RAlertEventCoordinatorBase RemAEC)
     {
-        var funcManaged = this.FindFunction("RemoveChild", false);
+        var funcManaged = this.FindFunction(ref __name_RemoveChild, "RemoveChild", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(RemAEC, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_PreStreamOut;
     /// <summary>
     /// Function: PreStreamOut
     /// </summary>
     public unsafe override void PreStreamOut()
     {
-        var funcManaged = this.FindFunction("PreStreamOut", false);
+        var funcManaged = this.FindFunction(ref __name_PreStreamOut, "PreStreamOut", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_PostBeginPlay;
     /// <summary>
     /// Function: PostBeginPlay
     /// </summary>
     public unsafe override void PostBeginPlay()
     {
-        var funcManaged = this.FindFunction("PostBeginPlay", false);
+        var funcManaged = this.FindFunction(ref __name_PostBeginPlay, "PostBeginPlay", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

@@ -78,12 +78,14 @@ public partial class RLevelTransitionDoorBunkerNativeBase : BmSDK.BmGame.RLevelT
         where TComponent : class, Framework.IScriptComponent<RLevelTransitionDoorBunkerNativeBase>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_IsLookingAt;
     /// <summary>
     /// Function: IsLookingAt
     /// </summary>
     public unsafe virtual bool IsLookingAt(System.Numerics.Vector3 PlayerPos, BmSDK.Rotator CamRot)
     {
-        var funcManaged = this.FindFunction("IsLookingAt", false);
+        if (__fn_IsLookingAt?.IsValid != true) __fn_IsLookingAt = this.FindFunction("IsLookingAt", true);
+        var funcManaged = __fn_IsLookingAt;
         byte* paramsPtr = stackalloc byte[28];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(PlayerPos, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(CamRot, paramsPtr + 12);
@@ -91,71 +93,79 @@ public partial class RLevelTransitionDoorBunkerNativeBase : BmSDK.BmGame.RLevelT
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 24);
     }
 
+    private static BmSDK.Function __fn_AllowedToOpenIfNotAlreadyOpen;
     /// <summary>
     /// Function: AllowedToOpenIfNotAlreadyOpen
     /// </summary>
     public unsafe virtual bool AllowedToOpenIfNotAlreadyOpen(BmSDK.BmGame.RPlayerController PC)
     {
-        var funcManaged = this.FindFunction("AllowedToOpenIfNotAlreadyOpen", false);
+        if (__fn_AllowedToOpenIfNotAlreadyOpen?.IsValid != true) __fn_AllowedToOpenIfNotAlreadyOpen = this.FindFunction("AllowedToOpenIfNotAlreadyOpen", true);
+        var funcManaged = __fn_AllowedToOpenIfNotAlreadyOpen;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(PC, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 4);
     }
 
+    private static BmSDK.FName __name_PassedThroughDoor;
     /// <summary>
     /// Function: PassedThroughDoor
     /// </summary>
     public unsafe virtual void PassedThroughDoor(BmSDK.BmGame.RPlayerController PC)
     {
-        var funcManaged = this.FindFunction("PassedThroughDoor", false);
+        var funcManaged = this.FindFunction(ref __name_PassedThroughDoor, "PassedThroughDoor", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(PC, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_FinishedClosingDoor;
     /// <summary>
     /// Function: FinishedClosingDoor
     /// </summary>
     public unsafe virtual void FinishedClosingDoor()
     {
-        var funcManaged = this.FindFunction("FinishedClosingDoor", false);
+        var funcManaged = this.FindFunction(ref __name_FinishedClosingDoor, "FinishedClosingDoor", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_AttemptToCloseDoor;
     /// <summary>
     /// Function: AttemptToCloseDoor
     /// </summary>
     public unsafe virtual bool AttemptToCloseDoor(bool Instantly = default)
     {
-        var funcManaged = this.FindFunction("AttemptToCloseDoor", false);
+        var funcManaged = this.FindFunction(ref __name_AttemptToCloseDoor, "AttemptToCloseDoor", false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Instantly, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 4);
     }
 
+    private static BmSDK.FName __name_AttemptToOpenDoor;
     /// <summary>
     /// Function: AttemptToOpenDoor
     /// </summary>
     public unsafe virtual void AttemptToOpenDoor(BmSDK.BmGame.RPlayerController PC)
     {
-        var funcManaged = this.FindFunction("AttemptToOpenDoor", false);
+        var funcManaged = this.FindFunction(ref __name_AttemptToOpenDoor, "AttemptToOpenDoor", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(PC, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_IsInActivationRange;
     /// <summary>
     /// Function: IsInActivationRange
     /// </summary>
     public unsafe virtual bool IsInActivationRange(BmSDK.BmGame.RPlayerController PC)
     {
-        var funcManaged = this.FindFunction("IsInActivationRange", false);
+        if (__fn_IsInActivationRange?.IsValid != true) __fn_IsInActivationRange = this.FindFunction("IsInActivationRange", true);
+        var funcManaged = __fn_IsInActivationRange;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(PC, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;

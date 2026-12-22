@@ -73,12 +73,14 @@ public partial class RNinjaSpawnPointBase : BmSDK.Engine.Actor, BmSDK.IGameObjec
         where TComponent : class, Framework.IScriptComponent<RNinjaSpawnPointBase>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_SpawnNinja;
     /// <summary>
     /// Function: SpawnNinja
     /// </summary>
     public unsafe virtual BmSDK.BmGame.RBMPawnAI SpawnNinja()
     {
-        var funcManaged = this.FindFunction("SpawnNinja", false);
+        if (__fn_SpawnNinja?.IsValid != true) __fn_SpawnNinja = this.FindFunction("SpawnNinja", true);
+        var funcManaged = __fn_SpawnNinja;
         byte* paramsPtr = stackalloc byte[4];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;

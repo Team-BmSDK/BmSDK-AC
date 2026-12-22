@@ -78,12 +78,14 @@ public partial class ROceanAttachedToCameraBase : BmSDK.Engine.Actor, BmSDK.IGam
         where TComponent : class, Framework.IScriptComponent<ROceanAttachedToCameraBase>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_StopPlayerOceanEffect;
     /// <summary>
     /// Function: StopPlayerOceanEffect
     /// </summary>
     public unsafe virtual void StopPlayerOceanEffect()
     {
-        var funcManaged = this.FindFunction("StopPlayerOceanEffect", false);
+        if (__fn_StopPlayerOceanEffect?.IsValid != true) __fn_StopPlayerOceanEffect = this.FindFunction("StopPlayerOceanEffect", true);
+        var funcManaged = __fn_StopPlayerOceanEffect;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;

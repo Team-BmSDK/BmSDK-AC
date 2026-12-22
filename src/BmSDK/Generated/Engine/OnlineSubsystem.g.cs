@@ -73,12 +73,13 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<OnlineSubsystem>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_OnlineDebugCommand;
     /// <summary>
     /// Function: OnlineDebugCommand
     /// </summary>
     public unsafe virtual bool OnlineDebugCommand(int Command, int Parameter = default)
     {
-        var funcManaged = this.FindFunction("OnlineDebugCommand", false);
+        var funcManaged = this.FindFunction(ref __name_OnlineDebugCommand, "OnlineDebugCommand", false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Command, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Parameter, paramsPtr + 4);
@@ -86,58 +87,65 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 8);
     }
 
+    private static BmSDK.FName __name_SetDebugSpewLevel;
     /// <summary>
     /// Function: SetDebugSpewLevel
     /// </summary>
     public unsafe virtual void SetDebugSpewLevel(int DebugSpewLevel)
     {
-        var funcManaged = this.FindFunction("SetDebugSpewLevel", false);
+        var funcManaged = this.FindFunction(ref __name_SetDebugSpewLevel, "SetDebugSpewLevel", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DebugSpewLevel, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_DumpVoiceRegistration;
     /// <summary>
     /// Function: DumpVoiceRegistration
     /// </summary>
     public unsafe virtual void DumpVoiceRegistration()
     {
-        var funcManaged = this.FindFunction("DumpVoiceRegistration", false);
+        var funcManaged = this.FindFunction(ref __name_DumpVoiceRegistration, "DumpVoiceRegistration", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_DumpSessionState;
     /// <summary>
     /// Function: DumpSessionState
     /// </summary>
     public unsafe virtual void DumpSessionState()
     {
-        var funcManaged = this.FindFunction("DumpSessionState", false);
+        var funcManaged = this.FindFunction(ref __name_DumpSessionState, "DumpSessionState", false);
         byte* paramsPtr = stackalloc byte[24];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_DumpGameSettings;
     /// <summary>
     /// Function: DumpGameSettings
     /// </summary>
     public unsafe static void DumpGameSettings(BmSDK.Engine.OnlineGameSettings GameSettings)
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("DumpGameSettings", true);
+        if (__fn_DumpGameSettings?.IsValid != true) __fn_DumpGameSettings = StaticClass().DefaultObject.FindFunction("DumpGameSettings", true);
+        var funcManaged = __fn_DumpGameSettings;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(GameSettings, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(StaticClass().DefaultObject.Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_UniqueNetIdToString;
     /// <summary>
     /// Function: UniqueNetIdToString
     /// </summary>
     public unsafe static BmSDK.FString UniqueNetIdToString(out BmSDK.Engine.OnlineSubsystem.FUniqueNetId IdToConvert)
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("UniqueNetIdToString", true);
+        if (__fn_UniqueNetIdToString?.IsValid != true) __fn_UniqueNetIdToString = StaticClass().DefaultObject.FindFunction("UniqueNetIdToString", true);
+        var funcManaged = __fn_UniqueNetIdToString;
         byte* paramsPtr = stackalloc byte[20];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -151,166 +159,191 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(paramsPtr + 8);
     }
 
+    private static BmSDK.Function __fn_GetNamedInterface;
     /// <summary>
     /// Function: GetNamedInterface
     /// </summary>
     public unsafe virtual BmSDK.GameObject GetNamedInterface(BmSDK.FName InterfaceName)
     {
-        var funcManaged = this.FindFunction("GetNamedInterface", false);
+        if (__fn_GetNamedInterface?.IsValid != true) __fn_GetNamedInterface = this.FindFunction("GetNamedInterface", true);
+        var funcManaged = __fn_GetNamedInterface;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(InterfaceName, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.GameObject>(paramsPtr + 8);
     }
 
+    private static BmSDK.Function __fn_SetTitleFileInterface;
     /// <summary>
     /// Function: SetTitleFileInterface
     /// </summary>
     public unsafe virtual bool SetTitleFileInterface(BmSDK.GameObject NewInterface)
     {
-        var funcManaged = this.FindFunction("SetTitleFileInterface", false);
+        if (__fn_SetTitleFileInterface?.IsValid != true) __fn_SetTitleFileInterface = this.FindFunction("SetTitleFileInterface", true);
+        var funcManaged = __fn_SetTitleFileInterface;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewInterface, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 4);
     }
 
+    private static BmSDK.Function __fn_SetPartyChatInterface;
     /// <summary>
     /// Function: SetPartyChatInterface
     /// </summary>
     public unsafe virtual bool SetPartyChatInterface(BmSDK.GameObject NewInterface)
     {
-        var funcManaged = this.FindFunction("SetPartyChatInterface", false);
+        if (__fn_SetPartyChatInterface?.IsValid != true) __fn_SetPartyChatInterface = this.FindFunction("SetPartyChatInterface", true);
+        var funcManaged = __fn_SetPartyChatInterface;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewInterface, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 4);
     }
 
+    private static BmSDK.Function __fn_SetStatsInterface;
     /// <summary>
     /// Function: SetStatsInterface
     /// </summary>
     public unsafe virtual bool SetStatsInterface(BmSDK.GameObject NewInterface)
     {
-        var funcManaged = this.FindFunction("SetStatsInterface", false);
+        if (__fn_SetStatsInterface?.IsValid != true) __fn_SetStatsInterface = this.FindFunction("SetStatsInterface", true);
+        var funcManaged = __fn_SetStatsInterface;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewInterface, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 4);
     }
 
+    private static BmSDK.Function __fn_SetVoiceInterface;
     /// <summary>
     /// Function: SetVoiceInterface
     /// </summary>
     public unsafe virtual bool SetVoiceInterface(BmSDK.GameObject NewInterface)
     {
-        var funcManaged = this.FindFunction("SetVoiceInterface", false);
+        if (__fn_SetVoiceInterface?.IsValid != true) __fn_SetVoiceInterface = this.FindFunction("SetVoiceInterface", true);
+        var funcManaged = __fn_SetVoiceInterface;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewInterface, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 4);
     }
 
+    private static BmSDK.Function __fn_SetContentInterface;
     /// <summary>
     /// Function: SetContentInterface
     /// </summary>
     public unsafe virtual bool SetContentInterface(BmSDK.GameObject NewInterface)
     {
-        var funcManaged = this.FindFunction("SetContentInterface", false);
+        if (__fn_SetContentInterface?.IsValid != true) __fn_SetContentInterface = this.FindFunction("SetContentInterface", true);
+        var funcManaged = __fn_SetContentInterface;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewInterface, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 4);
     }
 
+    private static BmSDK.Function __fn_SetGameInterface;
     /// <summary>
     /// Function: SetGameInterface
     /// </summary>
     public unsafe virtual bool SetGameInterface(BmSDK.GameObject NewInterface)
     {
-        var funcManaged = this.FindFunction("SetGameInterface", false);
+        if (__fn_SetGameInterface?.IsValid != true) __fn_SetGameInterface = this.FindFunction("SetGameInterface", true);
+        var funcManaged = __fn_SetGameInterface;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewInterface, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 4);
     }
 
+    private static BmSDK.Function __fn_SetSystemInterface;
     /// <summary>
     /// Function: SetSystemInterface
     /// </summary>
     public unsafe virtual bool SetSystemInterface(BmSDK.GameObject NewInterface)
     {
-        var funcManaged = this.FindFunction("SetSystemInterface", false);
+        if (__fn_SetSystemInterface?.IsValid != true) __fn_SetSystemInterface = this.FindFunction("SetSystemInterface", true);
+        var funcManaged = __fn_SetSystemInterface;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewInterface, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 4);
     }
 
+    private static BmSDK.Function __fn_SetPlayerInterfaceEx;
     /// <summary>
     /// Function: SetPlayerInterfaceEx
     /// </summary>
     public unsafe virtual bool SetPlayerInterfaceEx(BmSDK.GameObject NewInterface)
     {
-        var funcManaged = this.FindFunction("SetPlayerInterfaceEx", false);
+        if (__fn_SetPlayerInterfaceEx?.IsValid != true) __fn_SetPlayerInterfaceEx = this.FindFunction("SetPlayerInterfaceEx", true);
+        var funcManaged = __fn_SetPlayerInterfaceEx;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewInterface, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 4);
     }
 
+    private static BmSDK.Function __fn_SetPlayerInterface;
     /// <summary>
     /// Function: SetPlayerInterface
     /// </summary>
     public unsafe virtual bool SetPlayerInterface(BmSDK.GameObject NewInterface)
     {
-        var funcManaged = this.FindFunction("SetPlayerInterface", false);
+        if (__fn_SetPlayerInterface?.IsValid != true) __fn_SetPlayerInterface = this.FindFunction("SetPlayerInterface", true);
+        var funcManaged = __fn_SetPlayerInterface;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewInterface, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 4);
     }
 
+    private static BmSDK.FName __name_SetAccountInterface;
     /// <summary>
     /// Function: SetAccountInterface
     /// </summary>
     public unsafe virtual bool SetAccountInterface(BmSDK.GameObject NewInterface)
     {
-        var funcManaged = this.FindFunction("SetAccountInterface", false);
+        var funcManaged = this.FindFunction(ref __name_SetAccountInterface, "SetAccountInterface", false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewInterface, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 4);
     }
 
+    private static BmSDK.FName __name_Exit;
     /// <summary>
     /// Function: Exit
     /// </summary>
     public unsafe virtual void Exit()
     {
-        var funcManaged = this.FindFunction("Exit", false);
+        var funcManaged = this.FindFunction(ref __name_Exit, "Exit", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_PostInit;
     /// <summary>
     /// Function: PostInit
     /// </summary>
     public unsafe virtual bool PostInit()
     {
-        var funcManaged = this.FindFunction("PostInit", false);
+        if (__fn_PostInit?.IsValid != true) __fn_PostInit = this.FindFunction("PostInit", true);
+        var funcManaged = __fn_PostInit;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
+    private static BmSDK.FName __name_Init;
     /// <summary>
     /// Function: Init
     /// </summary>
     public unsafe virtual bool Init()
     {
-        var funcManaged = this.FindFunction("Init", false);
+        var funcManaged = this.FindFunction(ref __name_Init, "Init", false);
         byte* paramsPtr = stackalloc byte[4];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;

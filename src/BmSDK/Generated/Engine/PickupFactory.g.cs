@@ -73,125 +73,143 @@ public partial class PickupFactory : BmSDK.Engine.NavigationPoint, BmSDK.IGameOb
         where TComponent : class, Framework.IScriptComponent<PickupFactory>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_DelayRespawn;
     /// <summary>
     /// Function: DelayRespawn
     /// </summary>
     public unsafe virtual bool DelayRespawn()
     {
-        var funcManaged = this.FindFunction("DelayRespawn", false);
+        if (__fn_DelayRespawn?.IsValid != true) __fn_DelayRespawn = this.FindFunction("DelayRespawn", true);
+        var funcManaged = __fn_DelayRespawn;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
+    private static BmSDK.FName __name_Destroyed;
     /// <summary>
     /// Function: Destroyed
     /// </summary>
     public unsafe override void Destroyed()
     {
-        var funcManaged = this.FindFunction("Destroyed", false);
+        var funcManaged = this.FindFunction(ref __name_Destroyed, "Destroyed", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_SetPickupVisible;
     /// <summary>
     /// Function: SetPickupVisible
     /// </summary>
     public unsafe virtual void SetPickupVisible()
     {
-        var funcManaged = this.FindFunction("SetPickupVisible", false);
+        if (__fn_SetPickupVisible?.IsValid != true) __fn_SetPickupVisible = this.FindFunction("SetPickupVisible", true);
+        var funcManaged = __fn_SetPickupVisible;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_SetPickupHidden;
     /// <summary>
     /// Function: SetPickupHidden
     /// </summary>
     public unsafe virtual void SetPickupHidden()
     {
-        var funcManaged = this.FindFunction("SetPickupHidden", false);
+        if (__fn_SetPickupHidden?.IsValid != true) __fn_SetPickupHidden = this.FindFunction("SetPickupHidden", true);
+        var funcManaged = __fn_SetPickupHidden;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_RespawnEffect;
     /// <summary>
     /// Function: RespawnEffect
     /// </summary>
     public unsafe virtual void RespawnEffect()
     {
-        var funcManaged = this.FindFunction("RespawnEffect", false);
+        var funcManaged = this.FindFunction(ref __name_RespawnEffect, "RespawnEffect", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_GetRespawnTime;
     /// <summary>
     /// Function: GetRespawnTime
     /// </summary>
     public unsafe virtual float GetRespawnTime()
     {
-        var funcManaged = this.FindFunction("GetRespawnTime", false);
+        if (__fn_GetRespawnTime?.IsValid != true) __fn_GetRespawnTime = this.FindFunction("GetRespawnTime", true);
+        var funcManaged = __fn_GetRespawnTime;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<float>(paramsPtr + 0);
     }
 
+    private static BmSDK.FName __name_RecheckValidTouch;
     /// <summary>
     /// Function: RecheckValidTouch
     /// </summary>
     public unsafe virtual void RecheckValidTouch()
     {
-        var funcManaged = this.FindFunction("RecheckValidTouch", false);
+        var funcManaged = this.FindFunction(ref __name_RecheckValidTouch, "RecheckValidTouch", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_PickedUpBy;
     /// <summary>
     /// Function: PickedUpBy
     /// </summary>
     public unsafe virtual void PickedUpBy(BmSDK.Engine.Pawn P)
     {
-        var funcManaged = this.FindFunction("PickedUpBy", false);
+        if (__fn_PickedUpBy?.IsValid != true) __fn_PickedUpBy = this.FindFunction("PickedUpBy", true);
+        var funcManaged = __fn_PickedUpBy;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(P, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_GiveTo;
     /// <summary>
     /// Function: GiveTo
     /// </summary>
     public unsafe virtual void GiveTo(BmSDK.Engine.Pawn P)
     {
-        var funcManaged = this.FindFunction("GiveTo", false);
+        if (__fn_GiveTo?.IsValid != true) __fn_GiveTo = this.FindFunction("GiveTo", true);
+        var funcManaged = __fn_GiveTo;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(P, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_SpawnCopyFor;
     /// <summary>
     /// Function: SpawnCopyFor
     /// </summary>
     public unsafe virtual void SpawnCopyFor(BmSDK.Engine.Pawn Recipient)
     {
-        var funcManaged = this.FindFunction("SpawnCopyFor", false);
+        if (__fn_SpawnCopyFor?.IsValid != true) __fn_SpawnCopyFor = this.FindFunction("SpawnCopyFor", true);
+        var funcManaged = __fn_SpawnCopyFor;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Recipient, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_DetourWeight;
     /// <summary>
     /// Function: DetourWeight
     /// </summary>
     public unsafe override float DetourWeight(BmSDK.Engine.Pawn Other, float PathWeight)
     {
-        var funcManaged = this.FindFunction("DetourWeight", false);
+        var funcManaged = this.FindFunction(ref __name_DetourWeight, "DetourWeight", false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Other, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(PathWeight, paramsPtr + 4);
@@ -199,111 +217,124 @@ public partial class PickupFactory : BmSDK.Engine.NavigationPoint, BmSDK.IGameOb
         return BmSDK.Framework.MarshalUtil.ToManaged<float>(paramsPtr + 8);
     }
 
+    private static BmSDK.FName __name_StartSleeping;
     /// <summary>
     /// Function: StartSleeping
     /// </summary>
     public unsafe virtual void StartSleeping()
     {
-        var funcManaged = this.FindFunction("StartSleeping", false);
+        var funcManaged = this.FindFunction(ref __name_StartSleeping, "StartSleeping", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_SetRespawn;
     /// <summary>
     /// Function: SetRespawn
     /// </summary>
     public unsafe virtual void SetRespawn()
     {
-        var funcManaged = this.FindFunction("SetRespawn", false);
+        if (__fn_SetRespawn?.IsValid != true) __fn_SetRespawn = this.FindFunction("SetRespawn", true);
+        var funcManaged = __fn_SetRespawn;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_CheckForErrors;
     /// <summary>
     /// Function: CheckForErrors
     /// </summary>
     public unsafe override bool CheckForErrors()
     {
-        var funcManaged = this.FindFunction("CheckForErrors", false);
+        var funcManaged = this.FindFunction(ref __name_CheckForErrors, "CheckForErrors", false);
         byte* paramsPtr = stackalloc byte[32];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
+    private static BmSDK.FName __name_Reset;
     /// <summary>
     /// Function: Reset
     /// </summary>
     public unsafe override void Reset()
     {
-        var funcManaged = this.FindFunction("Reset", false);
+        var funcManaged = this.FindFunction(ref __name_Reset, "Reset", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_SetPickupMesh;
     /// <summary>
     /// Function: SetPickupMesh
     /// </summary>
     public unsafe virtual void SetPickupMesh()
     {
-        var funcManaged = this.FindFunction("SetPickupMesh", false);
+        if (__fn_SetPickupMesh?.IsValid != true) __fn_SetPickupMesh = this.FindFunction("SetPickupMesh", true);
+        var funcManaged = __fn_SetPickupMesh;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_ShutDown;
     /// <summary>
     /// Function: ShutDown
     /// </summary>
     public unsafe override void ShutDown()
     {
-        var funcManaged = this.FindFunction("ShutDown", false);
+        var funcManaged = this.FindFunction(ref __name_ShutDown, "ShutDown", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_SetInitialState;
     /// <summary>
     /// Function: SetInitialState
     /// </summary>
     public unsafe override void SetInitialState()
     {
-        var funcManaged = this.FindFunction("SetInitialState", false);
+        var funcManaged = this.FindFunction(ref __name_SetInitialState, "SetInitialState", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_InitializePickup;
     /// <summary>
     /// Function: InitializePickup
     /// </summary>
     public unsafe virtual void InitializePickup()
     {
-        var funcManaged = this.FindFunction("InitializePickup", false);
+        if (__fn_InitializePickup?.IsValid != true) __fn_InitializePickup = this.FindFunction("InitializePickup", true);
+        var funcManaged = __fn_InitializePickup;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_PreBeginPlay;
     /// <summary>
     /// Function: PreBeginPlay
     /// </summary>
     public unsafe override void PreBeginPlay()
     {
-        var funcManaged = this.FindFunction("PreBeginPlay", false);
+        var funcManaged = this.FindFunction(ref __name_PreBeginPlay, "PreBeginPlay", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_ReplicatedEvent;
     /// <summary>
     /// Function: ReplicatedEvent
     /// </summary>
     public unsafe override void ReplicatedEvent(BmSDK.FName VarName)
     {
-        var funcManaged = this.FindFunction("ReplicatedEvent", false);
+        var funcManaged = this.FindFunction(ref __name_ReplicatedEvent, "ReplicatedEvent", false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(VarName, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);

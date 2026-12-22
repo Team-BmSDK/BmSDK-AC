@@ -78,12 +78,14 @@ public partial class Font : BmSDK.GameObject, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<Font>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_StrWidth;
     /// <summary>
     /// Function: StrWidth
     /// </summary>
     public unsafe virtual float StrWidth(BmSDK.FString Text)
     {
-        var funcManaged = this.FindFunction("StrWidth", false);
+        if (__fn_StrWidth?.IsValid != true) __fn_StrWidth = this.FindFunction("StrWidth", true);
+        var funcManaged = __fn_StrWidth;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Text, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -97,12 +99,14 @@ public partial class Font : BmSDK.GameObject, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<float>(paramsPtr + 12);
     }
 
+    private static BmSDK.Function __fn_GetMaxCharHeight;
     /// <summary>
     /// Function: GetMaxCharHeight
     /// </summary>
     public unsafe virtual float GetMaxCharHeight()
     {
-        var funcManaged = this.FindFunction("GetMaxCharHeight", false);
+        if (__fn_GetMaxCharHeight?.IsValid != true) __fn_GetMaxCharHeight = this.FindFunction("GetMaxCharHeight", true);
+        var funcManaged = __fn_GetMaxCharHeight;
         byte* paramsPtr = stackalloc byte[4];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;

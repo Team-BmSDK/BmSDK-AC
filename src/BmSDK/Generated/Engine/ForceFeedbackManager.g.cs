@@ -73,12 +73,14 @@ public partial class ForceFeedbackManager : BmSDK.GameObject, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<ForceFeedbackManager>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_PlayForceFeedbackWaveform;
     /// <summary>
     /// Function: PlayForceFeedbackWaveform
     /// </summary>
     public unsafe virtual void PlayForceFeedbackWaveform(BmSDK.Engine.ForceFeedbackWaveform WaveForm, BmSDK.Engine.Actor WaveInstigator)
     {
-        var funcManaged = this.FindFunction("PlayForceFeedbackWaveform", false);
+        if (__fn_PlayForceFeedbackWaveform?.IsValid != true) __fn_PlayForceFeedbackWaveform = this.FindFunction("PlayForceFeedbackWaveform", true);
+        var funcManaged = __fn_PlayForceFeedbackWaveform;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(WaveForm, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(WaveInstigator, paramsPtr + 4);
@@ -93,24 +95,28 @@ public partial class ForceFeedbackManager : BmSDK.GameObject, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_PauseWaveform;
     /// <summary>
     /// Function: PauseWaveform
     /// </summary>
     public unsafe virtual void PauseWaveform(bool bPause = default)
     {
-        var funcManaged = this.FindFunction("PauseWaveform", false);
+        if (__fn_PauseWaveform?.IsValid != true) __fn_PauseWaveform = this.FindFunction("PauseWaveform", true);
+        var funcManaged = __fn_PauseWaveform;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bPause, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_StopForceFeedbackWaveform;
     /// <summary>
     /// Function: StopForceFeedbackWaveform
     /// </summary>
     public unsafe virtual void StopForceFeedbackWaveform(BmSDK.Engine.ForceFeedbackWaveform WaveForm = default)
     {
-        var funcManaged = this.FindFunction("StopForceFeedbackWaveform", false);
+        if (__fn_StopForceFeedbackWaveform?.IsValid != true) __fn_StopForceFeedbackWaveform = this.FindFunction("StopForceFeedbackWaveform", true);
+        var funcManaged = __fn_StopForceFeedbackWaveform;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(WaveForm, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);

@@ -78,23 +78,27 @@ public partial class RSeqAct_RandomSwitchForGameOver : BmSDK.Engine.SeqAct_Switc
         where TComponent : class, Framework.IScriptComponent<RSeqAct_RandomSwitchForGameOver>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_CopyOutState;
     /// <summary>
     /// Function: CopyOutState
     /// </summary>
     public unsafe virtual void CopyOutState()
     {
-        var funcManaged = this.FindFunction("CopyOutState", false);
+        if (__fn_CopyOutState?.IsValid != true) __fn_CopyOutState = this.FindFunction("CopyOutState", true);
+        var funcManaged = __fn_CopyOutState;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_CopyInState;
     /// <summary>
     /// Function: CopyInState
     /// </summary>
     public unsafe virtual void CopyInState()
     {
-        var funcManaged = this.FindFunction("CopyInState", false);
+        if (__fn_CopyInState?.IsValid != true) __fn_CopyInState = this.FindFunction("CopyInState", true);
+        var funcManaged = __fn_CopyInState;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

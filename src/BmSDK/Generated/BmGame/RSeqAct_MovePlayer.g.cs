@@ -78,67 +78,78 @@ public partial class RSeqAct_MovePlayer : BmSDK.Engine.SeqAct_Latent, BmSDK.IGam
         where TComponent : class, Framework.IScriptComponent<RSeqAct_MovePlayer>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_GetObjClassVersion;
     /// <summary>
     /// Function: GetObjClassVersion
     /// </summary>
     public unsafe static int GetObjClassVersion()
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("GetObjClassVersion", true);
+        if (__fn_GetObjClassVersion?.IsValid != true) __fn_GetObjClassVersion = StaticClass().DefaultObject.FindFunction("GetObjClassVersion", true);
+        var funcManaged = __fn_GetObjClassVersion;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(StaticClass().DefaultObject.Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<int>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_HasReachedDestination;
     /// <summary>
     /// Function: HasReachedDestination
     /// </summary>
     public unsafe virtual void HasReachedDestination()
     {
-        var funcManaged = this.FindFunction("HasReachedDestination", false);
+        if (__fn_HasReachedDestination?.IsValid != true) __fn_HasReachedDestination = this.FindFunction("HasReachedDestination", true);
+        var funcManaged = __fn_HasReachedDestination;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_Stop;
     /// <summary>
     /// Function: Stop
     /// </summary>
     public unsafe virtual void Stop()
     {
-        var funcManaged = this.FindFunction("Stop", false);
+        if (__fn_Stop?.IsValid != true) __fn_Stop = this.FindFunction("Stop", true);
+        var funcManaged = __fn_Stop;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_UpdateMoveSpeed;
     /// <summary>
     /// Function: UpdateMoveSpeed
     /// </summary>
     public unsafe virtual void UpdateMoveSpeed()
     {
-        var funcManaged = this.FindFunction("UpdateMoveSpeed", false);
+        if (__fn_UpdateMoveSpeed?.IsValid != true) __fn_UpdateMoveSpeed = this.FindFunction("UpdateMoveSpeed", true);
+        var funcManaged = __fn_UpdateMoveSpeed;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_Move;
     /// <summary>
     /// Function: Move
     /// </summary>
     public unsafe virtual void Move()
     {
-        var funcManaged = this.FindFunction("Move", false);
+        if (__fn_Move?.IsValid != true) __fn_Move = this.FindFunction("Move", true);
+        var funcManaged = __fn_Move;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_SelectForensicModePressed;
     /// <summary>
     /// Function: SelectForensicModePressed
     /// </summary>
     public unsafe virtual void SelectForensicModePressed()
     {
-        var funcManaged = this.FindFunction("SelectForensicModePressed", false);
+        var funcManaged = this.FindFunction(ref __name_SelectForensicModePressed, "SelectForensicModePressed", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

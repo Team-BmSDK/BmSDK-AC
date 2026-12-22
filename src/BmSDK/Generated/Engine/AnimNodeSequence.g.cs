@@ -78,12 +78,14 @@ public partial class AnimNodeSequence : BmSDK.Engine.AnimNode, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<AnimNodeSequence>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_GetAnimPlaybackLength;
     /// <summary>
     /// Function: GetAnimPlaybackLength
     /// </summary>
     public unsafe virtual float GetAnimPlaybackLength()
     {
-        var funcManaged = this.FindFunction("GetAnimPlaybackLength", false);
+        if (__fn_GetAnimPlaybackLength?.IsValid != true) __fn_GetAnimPlaybackLength = this.FindFunction("GetAnimPlaybackLength", true);
+        var funcManaged = __fn_GetAnimPlaybackLength;
         byte* paramsPtr = stackalloc byte[4];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -96,12 +98,14 @@ public partial class AnimNodeSequence : BmSDK.Engine.AnimNode, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<float>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_GetNormalizedPosition;
     /// <summary>
     /// Function: GetNormalizedPosition
     /// </summary>
     public unsafe virtual float GetNormalizedPosition()
     {
-        var funcManaged = this.FindFunction("GetNormalizedPosition", false);
+        if (__fn_GetNormalizedPosition?.IsValid != true) __fn_GetNormalizedPosition = this.FindFunction("GetNormalizedPosition", true);
+        var funcManaged = __fn_GetNormalizedPosition;
         byte* paramsPtr = stackalloc byte[4];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -114,12 +118,14 @@ public partial class AnimNodeSequence : BmSDK.Engine.AnimNode, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<float>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_SetPosition;
     /// <summary>
     /// Function: SetPosition
     /// </summary>
     public unsafe virtual void SetPosition(float NewTime, bool bFireNotifies)
     {
-        var funcManaged = this.FindFunction("SetPosition", false);
+        if (__fn_SetPosition?.IsValid != true) __fn_SetPosition = this.FindFunction("SetPosition", true);
+        var funcManaged = __fn_SetPosition;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewTime, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bFireNotifies, paramsPtr + 4);
@@ -134,12 +140,13 @@ public partial class AnimNodeSequence : BmSDK.Engine.AnimNode, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.FName __name_StopAnim;
     /// <summary>
     /// Function: StopAnim
     /// </summary>
     public unsafe override void StopAnim()
     {
-        var funcManaged = this.FindFunction("StopAnim", false);
+        var funcManaged = this.FindFunction(ref __name_StopAnim, "StopAnim", false);
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -152,12 +159,13 @@ public partial class AnimNodeSequence : BmSDK.Engine.AnimNode, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.FName __name_PlayAnim;
     /// <summary>
     /// Function: PlayAnim
     /// </summary>
     public unsafe override void PlayAnim(bool bLoop = default, float InRate = default, float StartTime = default)
     {
-        var funcManaged = this.FindFunction("PlayAnim", false);
+        var funcManaged = this.FindFunction(ref __name_PlayAnim, "PlayAnim", false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bLoop, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(InRate, paramsPtr + 4);
@@ -173,12 +181,14 @@ public partial class AnimNodeSequence : BmSDK.Engine.AnimNode, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_SetAnim;
     /// <summary>
     /// Function: SetAnim
     /// </summary>
     public unsafe virtual void SetAnim(BmSDK.FName Sequence)
     {
-        var funcManaged = this.FindFunction("SetAnim", false);
+        if (__fn_SetAnim?.IsValid != true) __fn_SetAnim = this.FindFunction("SetAnim", true);
+        var funcManaged = __fn_SetAnim;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Sequence, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;

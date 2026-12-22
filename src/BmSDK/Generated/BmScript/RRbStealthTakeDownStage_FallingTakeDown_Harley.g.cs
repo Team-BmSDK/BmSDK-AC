@@ -78,12 +78,13 @@ public partial class RRbStealthTakeDownStage_FallingTakeDown_Harley : BmSDK.BmGa
         where TComponent : class, Framework.IScriptComponent<RRbStealthTakeDownStage_FallingTakeDown_Harley>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_Begin;
     /// <summary>
     /// Function: Begin
     /// </summary>
     public unsafe override void Begin()
     {
-        var funcManaged = this.FindFunction("Begin", false);
+        var funcManaged = this.FindFunction(ref __name_Begin, "Begin", false);
         byte* paramsPtr = stackalloc byte[32];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

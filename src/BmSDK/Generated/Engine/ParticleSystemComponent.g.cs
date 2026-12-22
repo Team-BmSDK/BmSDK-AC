@@ -78,12 +78,14 @@ public partial class ParticleSystemComponent : BmSDK.Engine.PrimitiveComponent, 
         where TComponent : class, Framework.IScriptComponent<ParticleSystemComponent>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_SetActive;
     /// <summary>
     /// Function: SetActive
     /// </summary>
     public unsafe virtual void SetActive(bool bNowActive, bool bFlagAsJustAttached = default)
     {
-        var funcManaged = this.FindFunction("SetActive", false);
+        if (__fn_SetActive?.IsValid != true) __fn_SetActive = this.FindFunction("SetActive", true);
+        var funcManaged = __fn_SetActive;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bNowActive, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bFlagAsJustAttached, paramsPtr + 4);
@@ -98,12 +100,14 @@ public partial class ParticleSystemComponent : BmSDK.Engine.PrimitiveComponent, 
         return;
     }
 
+    private static BmSDK.Function __fn_SetSpawnScale;
     /// <summary>
     /// Function: SetSpawnScale
     /// </summary>
     public unsafe virtual void SetSpawnScale(float Value)
     {
-        var funcManaged = this.FindFunction("SetSpawnScale", false);
+        if (__fn_SetSpawnScale?.IsValid != true) __fn_SetSpawnScale = this.FindFunction("SetSpawnScale", true);
+        var funcManaged = __fn_SetSpawnScale;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Value, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -117,12 +121,14 @@ public partial class ParticleSystemComponent : BmSDK.Engine.PrimitiveComponent, 
         return;
     }
 
+    private static BmSDK.Function __fn_GetSpawnScale;
     /// <summary>
     /// Function: GetSpawnScale
     /// </summary>
     public unsafe virtual float GetSpawnScale()
     {
-        var funcManaged = this.FindFunction("GetSpawnScale", false);
+        if (__fn_GetSpawnScale?.IsValid != true) __fn_GetSpawnScale = this.FindFunction("GetSpawnScale", true);
+        var funcManaged = __fn_GetSpawnScale;
         byte* paramsPtr = stackalloc byte[4];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -135,12 +141,14 @@ public partial class ParticleSystemComponent : BmSDK.Engine.PrimitiveComponent, 
         return BmSDK.Framework.MarshalUtil.ToManaged<float>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_SetMaterialParameter;
     /// <summary>
     /// Function: SetMaterialParameter
     /// </summary>
     public unsafe virtual void SetMaterialParameter(BmSDK.FName ParameterName, BmSDK.Engine.MaterialInterface Param)
     {
-        var funcManaged = this.FindFunction("SetMaterialParameter", false);
+        if (__fn_SetMaterialParameter?.IsValid != true) __fn_SetMaterialParameter = this.FindFunction("SetMaterialParameter", true);
+        var funcManaged = __fn_SetMaterialParameter;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ParameterName, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Param, paramsPtr + 8);
@@ -155,12 +163,14 @@ public partial class ParticleSystemComponent : BmSDK.Engine.PrimitiveComponent, 
         return;
     }
 
+    private static BmSDK.Function __fn_SetVectorParameter;
     /// <summary>
     /// Function: SetVectorParameter
     /// </summary>
     public unsafe virtual void SetVectorParameter(BmSDK.FName ParameterName, System.Numerics.Vector3 Param)
     {
-        var funcManaged = this.FindFunction("SetVectorParameter", false);
+        if (__fn_SetVectorParameter?.IsValid != true) __fn_SetVectorParameter = this.FindFunction("SetVectorParameter", true);
+        var funcManaged = __fn_SetVectorParameter;
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ParameterName, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Param, paramsPtr + 8);
@@ -175,12 +185,14 @@ public partial class ParticleSystemComponent : BmSDK.Engine.PrimitiveComponent, 
         return;
     }
 
+    private static BmSDK.Function __fn_SetFloatParameter;
     /// <summary>
     /// Function: SetFloatParameter
     /// </summary>
     public unsafe virtual void SetFloatParameter(BmSDK.FName ParameterName, float Param)
     {
-        var funcManaged = this.FindFunction("SetFloatParameter", false);
+        if (__fn_SetFloatParameter?.IsValid != true) __fn_SetFloatParameter = this.FindFunction("SetFloatParameter", true);
+        var funcManaged = __fn_SetFloatParameter;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ParameterName, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Param, paramsPtr + 8);
@@ -195,12 +207,14 @@ public partial class ParticleSystemComponent : BmSDK.Engine.PrimitiveComponent, 
         return;
     }
 
+    private static BmSDK.Function __fn_SetBaseVelocityRadial;
     /// <summary>
     /// Function: SetBaseVelocityRadial
     /// </summary>
     public unsafe virtual void SetBaseVelocityRadial(System.Numerics.Vector3 pos, float velInner, float velOuter, float Radius)
     {
-        var funcManaged = this.FindFunction("SetBaseVelocityRadial", false);
+        if (__fn_SetBaseVelocityRadial?.IsValid != true) __fn_SetBaseVelocityRadial = this.FindFunction("SetBaseVelocityRadial", true);
+        var funcManaged = __fn_SetBaseVelocityRadial;
         byte* paramsPtr = stackalloc byte[24];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(pos, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(velInner, paramsPtr + 12);
@@ -217,12 +231,14 @@ public partial class ParticleSystemComponent : BmSDK.Engine.PrimitiveComponent, 
         return;
     }
 
+    private static BmSDK.Function __fn_SetBeamTargetTangent;
     /// <summary>
     /// Function: SetBeamTargetTangent
     /// </summary>
     public unsafe virtual void SetBeamTargetTangent(int EmitterIndex, System.Numerics.Vector3 NewTangentPoint, int TargetIndex)
     {
-        var funcManaged = this.FindFunction("SetBeamTargetTangent", false);
+        if (__fn_SetBeamTargetTangent?.IsValid != true) __fn_SetBeamTargetTangent = this.FindFunction("SetBeamTargetTangent", true);
+        var funcManaged = __fn_SetBeamTargetTangent;
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(EmitterIndex, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewTangentPoint, paramsPtr + 4);
@@ -238,12 +254,14 @@ public partial class ParticleSystemComponent : BmSDK.Engine.PrimitiveComponent, 
         return;
     }
 
+    private static BmSDK.Function __fn_SetBeamTargetPoint;
     /// <summary>
     /// Function: SetBeamTargetPoint
     /// </summary>
     public unsafe virtual void SetBeamTargetPoint(int EmitterIndex, System.Numerics.Vector3 NewTargetPoint, int TargetIndex)
     {
-        var funcManaged = this.FindFunction("SetBeamTargetPoint", false);
+        if (__fn_SetBeamTargetPoint?.IsValid != true) __fn_SetBeamTargetPoint = this.FindFunction("SetBeamTargetPoint", true);
+        var funcManaged = __fn_SetBeamTargetPoint;
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(EmitterIndex, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewTargetPoint, paramsPtr + 4);
@@ -259,12 +277,14 @@ public partial class ParticleSystemComponent : BmSDK.Engine.PrimitiveComponent, 
         return;
     }
 
+    private static BmSDK.Function __fn_SetBeamSourceTangent;
     /// <summary>
     /// Function: SetBeamSourceTangent
     /// </summary>
     public unsafe virtual void SetBeamSourceTangent(int EmitterIndex, System.Numerics.Vector3 NewTangentPoint, int SourceIndex)
     {
-        var funcManaged = this.FindFunction("SetBeamSourceTangent", false);
+        if (__fn_SetBeamSourceTangent?.IsValid != true) __fn_SetBeamSourceTangent = this.FindFunction("SetBeamSourceTangent", true);
+        var funcManaged = __fn_SetBeamSourceTangent;
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(EmitterIndex, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewTangentPoint, paramsPtr + 4);
@@ -280,12 +300,14 @@ public partial class ParticleSystemComponent : BmSDK.Engine.PrimitiveComponent, 
         return;
     }
 
+    private static BmSDK.Function __fn_SetBeamSourceActor;
     /// <summary>
     /// Function: SetBeamSourceActor
     /// </summary>
     public unsafe virtual void SetBeamSourceActor(int EmitterIndex, BmSDK.Engine.Actor Actor)
     {
-        var funcManaged = this.FindFunction("SetBeamSourceActor", false);
+        if (__fn_SetBeamSourceActor?.IsValid != true) __fn_SetBeamSourceActor = this.FindFunction("SetBeamSourceActor", true);
+        var funcManaged = __fn_SetBeamSourceActor;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(EmitterIndex, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Actor, paramsPtr + 4);
@@ -300,12 +322,14 @@ public partial class ParticleSystemComponent : BmSDK.Engine.PrimitiveComponent, 
         return;
     }
 
+    private static BmSDK.Function __fn_SetBeamSourcePoint;
     /// <summary>
     /// Function: SetBeamSourcePoint
     /// </summary>
     public unsafe virtual void SetBeamSourcePoint(int EmitterIndex, System.Numerics.Vector3 NewSourcePoint, int SourceIndex)
     {
-        var funcManaged = this.FindFunction("SetBeamSourcePoint", false);
+        if (__fn_SetBeamSourcePoint?.IsValid != true) __fn_SetBeamSourcePoint = this.FindFunction("SetBeamSourcePoint", true);
+        var funcManaged = __fn_SetBeamSourcePoint;
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(EmitterIndex, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewSourcePoint, paramsPtr + 4);
@@ -321,12 +345,14 @@ public partial class ParticleSystemComponent : BmSDK.Engine.PrimitiveComponent, 
         return;
     }
 
+    private static BmSDK.Function __fn_RewindEmitterInstances;
     /// <summary>
     /// Function: RewindEmitterInstances
     /// </summary>
     public unsafe virtual void RewindEmitterInstances()
     {
-        var funcManaged = this.FindFunction("RewindEmitterInstances", false);
+        if (__fn_RewindEmitterInstances?.IsValid != true) __fn_RewindEmitterInstances = this.FindFunction("RewindEmitterInstances", true);
+        var funcManaged = __fn_RewindEmitterInstances;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -339,12 +365,14 @@ public partial class ParticleSystemComponent : BmSDK.Engine.PrimitiveComponent, 
         return;
     }
 
+    private static BmSDK.Function __fn_SetKillOnCompleted;
     /// <summary>
     /// Function: SetKillOnCompleted
     /// </summary>
     public unsafe virtual void SetKillOnCompleted(int EmitterIndex, bool bKill)
     {
-        var funcManaged = this.FindFunction("SetKillOnCompleted", false);
+        if (__fn_SetKillOnCompleted?.IsValid != true) __fn_SetKillOnCompleted = this.FindFunction("SetKillOnCompleted", true);
+        var funcManaged = __fn_SetKillOnCompleted;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(EmitterIndex, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bKill, paramsPtr + 4);
@@ -359,12 +387,14 @@ public partial class ParticleSystemComponent : BmSDK.Engine.PrimitiveComponent, 
         return;
     }
 
+    private static BmSDK.Function __fn_SetKillOnDeactivate;
     /// <summary>
     /// Function: SetKillOnDeactivate
     /// </summary>
     public unsafe virtual void SetKillOnDeactivate(int EmitterIndex, bool bKill)
     {
-        var funcManaged = this.FindFunction("SetKillOnDeactivate", false);
+        if (__fn_SetKillOnDeactivate?.IsValid != true) __fn_SetKillOnDeactivate = this.FindFunction("SetKillOnDeactivate", true);
+        var funcManaged = __fn_SetKillOnDeactivate;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(EmitterIndex, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bKill, paramsPtr + 4);
@@ -379,12 +409,14 @@ public partial class ParticleSystemComponent : BmSDK.Engine.PrimitiveComponent, 
         return;
     }
 
+    private static BmSDK.Function __fn_ForceKillParticlesWithEvents;
     /// <summary>
     /// Function: ForceKillParticlesWithEvents
     /// </summary>
     public unsafe virtual void ForceKillParticlesWithEvents()
     {
-        var funcManaged = this.FindFunction("ForceKillParticlesWithEvents", false);
+        if (__fn_ForceKillParticlesWithEvents?.IsValid != true) __fn_ForceKillParticlesWithEvents = this.FindFunction("ForceKillParticlesWithEvents", true);
+        var funcManaged = __fn_ForceKillParticlesWithEvents;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -397,12 +429,14 @@ public partial class ParticleSystemComponent : BmSDK.Engine.PrimitiveComponent, 
         return;
     }
 
+    private static BmSDK.Function __fn_KillParticlesForced;
     /// <summary>
     /// Function: KillParticlesForced
     /// </summary>
     public unsafe virtual void KillParticlesForced()
     {
-        var funcManaged = this.FindFunction("KillParticlesForced", false);
+        if (__fn_KillParticlesForced?.IsValid != true) __fn_KillParticlesForced = this.FindFunction("KillParticlesForced", true);
+        var funcManaged = __fn_KillParticlesForced;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -415,12 +449,14 @@ public partial class ParticleSystemComponent : BmSDK.Engine.PrimitiveComponent, 
         return;
     }
 
+    private static BmSDK.Function __fn_DeactivateSystem;
     /// <summary>
     /// Function: DeactivateSystem
     /// </summary>
     public unsafe virtual void DeactivateSystem()
     {
-        var funcManaged = this.FindFunction("DeactivateSystem", false);
+        if (__fn_DeactivateSystem?.IsValid != true) __fn_DeactivateSystem = this.FindFunction("DeactivateSystem", true);
+        var funcManaged = __fn_DeactivateSystem;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -433,12 +469,14 @@ public partial class ParticleSystemComponent : BmSDK.Engine.PrimitiveComponent, 
         return;
     }
 
+    private static BmSDK.Function __fn_ActivateSystem;
     /// <summary>
     /// Function: ActivateSystem
     /// </summary>
     public unsafe virtual void ActivateSystem(bool bFlagAsJustAttached = default, bool DontUpdateTransform = default)
     {
-        var funcManaged = this.FindFunction("ActivateSystem", false);
+        if (__fn_ActivateSystem?.IsValid != true) __fn_ActivateSystem = this.FindFunction("ActivateSystem", true);
+        var funcManaged = __fn_ActivateSystem;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bFlagAsJustAttached, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DontUpdateTransform, paramsPtr + 4);
@@ -453,12 +491,14 @@ public partial class ParticleSystemComponent : BmSDK.Engine.PrimitiveComponent, 
         return;
     }
 
+    private static BmSDK.Function __fn_SetTemplate;
     /// <summary>
     /// Function: SetTemplate
     /// </summary>
     public unsafe virtual void SetTemplate(BmSDK.Engine.ParticleSystem NewTemplate)
     {
-        var funcManaged = this.FindFunction("SetTemplate", false);
+        if (__fn_SetTemplate?.IsValid != true) __fn_SetTemplate = this.FindFunction("SetTemplate", true);
+        var funcManaged = __fn_SetTemplate;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewTemplate, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -472,12 +512,13 @@ public partial class ParticleSystemComponent : BmSDK.Engine.PrimitiveComponent, 
         return;
     }
 
+    private static BmSDK.FName __name_OnSystemFinished;
     /// <summary>
     /// Function: OnSystemFinished
     /// </summary>
     public unsafe virtual void OnSystemFinished(BmSDK.Engine.ParticleSystemComponent PSystem)
     {
-        var funcManaged = this.FindFunction("OnSystemFinished", false);
+        var funcManaged = this.FindFunction(ref __name_OnSystemFinished, "OnSystemFinished", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(PSystem, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);

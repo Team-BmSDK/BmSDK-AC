@@ -78,45 +78,51 @@ public partial class RDownloadableContentManager : BmSDK.Engine.DownloadableCont
         where TComponent : class, Framework.IScriptComponent<RDownloadableContentManager>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_UnloadDLC;
     /// <summary>
     /// Function: UnloadDLC
     /// </summary>
     public unsafe virtual void UnloadDLC()
     {
-        var funcManaged = this.FindFunction("UnloadDLC", false);
+        if (__fn_UnloadDLC?.IsValid != true) __fn_UnloadDLC = this.FindFunction("UnloadDLC", true);
+        var funcManaged = __fn_UnloadDLC;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_RefreshDLCEnumComplete;
     /// <summary>
     /// Function: RefreshDLCEnumComplete
     /// </summary>
     public unsafe override void RefreshDLCEnumComplete()
     {
-        var funcManaged = this.FindFunction("RefreshDLCEnumComplete", false);
+        var funcManaged = this.FindFunction(ref __name_RefreshDLCEnumComplete, "RefreshDLCEnumComplete", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_RefreshDLC;
     /// <summary>
     /// Function: RefreshDLC
     /// </summary>
     public unsafe override void RefreshDLC()
     {
-        var funcManaged = this.FindFunction("RefreshDLC", false);
+        var funcManaged = this.FindFunction(ref __name_RefreshDLC, "RefreshDLC", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_IsScanInProgress;
     /// <summary>
     /// Function: IsScanInProgress
     /// </summary>
     public unsafe virtual bool IsScanInProgress()
     {
-        var funcManaged = this.FindFunction("IsScanInProgress", false);
+        if (__fn_IsScanInProgress?.IsValid != true) __fn_IsScanInProgress = this.FindFunction("IsScanInProgress", true);
+        var funcManaged = __fn_IsScanInProgress;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);

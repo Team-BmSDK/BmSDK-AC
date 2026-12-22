@@ -78,82 +78,91 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<GFxMoviePlayer>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_OnFocusLost;
     /// <summary>
     /// Function: OnFocusLost
     /// </summary>
     public unsafe virtual void OnFocusLost(int LocalPlayerIndex)
     {
-        var funcManaged = this.FindFunction("OnFocusLost", false);
+        var funcManaged = this.FindFunction(ref __name_OnFocusLost, "OnFocusLost", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(LocalPlayerIndex, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_OnFocusGained;
     /// <summary>
     /// Function: OnFocusGained
     /// </summary>
     public unsafe virtual void OnFocusGained(int LocalPlayerIndex)
     {
-        var funcManaged = this.FindFunction("OnFocusGained", false);
+        var funcManaged = this.FindFunction(ref __name_OnFocusGained, "OnFocusGained", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(LocalPlayerIndex, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_ConsoleCommand;
     /// <summary>
     /// Function: ConsoleCommand
     /// </summary>
     public unsafe virtual void ConsoleCommand(BmSDK.FString Command)
     {
-        var funcManaged = this.FindFunction("ConsoleCommand", false);
+        if (__fn_ConsoleCommand?.IsValid != true) __fn_ConsoleCommand = this.FindFunction("ConsoleCommand", true);
+        var funcManaged = __fn_ConsoleCommand;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Command, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_GetPC;
     /// <summary>
     /// Function: GetPC
     /// </summary>
     public unsafe virtual BmSDK.Engine.PlayerController GetPC()
     {
-        var funcManaged = this.FindFunction("GetPC", false);
+        var funcManaged = this.FindFunction(ref __name_GetPC, "GetPC", false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.PlayerController>(paramsPtr + 0);
     }
 
+    private static BmSDK.FName __name_GetLP;
     /// <summary>
     /// Function: GetLP
     /// </summary>
     public unsafe virtual BmSDK.Engine.LocalPlayer GetLP()
     {
-        var funcManaged = this.FindFunction("GetLP", false);
+        var funcManaged = this.FindFunction(ref __name_GetLP, "GetLP", false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.LocalPlayer>(paramsPtr + 0);
     }
 
+    private static BmSDK.FName __name_Init;
     /// <summary>
     /// Function: Init
     /// </summary>
     public unsafe virtual void Init(BmSDK.Engine.LocalPlayer LocPlay = default)
     {
-        var funcManaged = this.FindFunction("Init", false);
+        var funcManaged = this.FindFunction(ref __name_Init, "Init", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(LocPlay, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_SetWidgetPathBinding;
     /// <summary>
     /// Function: SetWidgetPathBinding
     /// </summary>
     public unsafe virtual void SetWidgetPathBinding(BmSDK.GFxUI.GFxObject WidgetToBind, BmSDK.FName Path)
     {
-        var funcManaged = this.FindFunction("SetWidgetPathBinding", false);
+        if (__fn_SetWidgetPathBinding?.IsValid != true) __fn_SetWidgetPathBinding = this.FindFunction("SetWidgetPathBinding", true);
+        var funcManaged = __fn_SetWidgetPathBinding;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(WidgetToBind, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Path, paramsPtr + 4);
@@ -168,23 +177,25 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.FName __name_PostWidgetInit;
     /// <summary>
     /// Function: PostWidgetInit
     /// </summary>
     public unsafe virtual void PostWidgetInit()
     {
-        var funcManaged = this.FindFunction("PostWidgetInit", false);
+        var funcManaged = this.FindFunction(ref __name_PostWidgetInit, "PostWidgetInit", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_WidgetUnloaded;
     /// <summary>
     /// Function: WidgetUnloaded
     /// </summary>
     public unsafe virtual bool WidgetUnloaded(BmSDK.FName WidgetName, BmSDK.FName WidgetPath, BmSDK.GFxUI.GFxObject Widget)
     {
-        var funcManaged = this.FindFunction("WidgetUnloaded", false);
+        var funcManaged = this.FindFunction(ref __name_WidgetUnloaded, "WidgetUnloaded", false);
         byte* paramsPtr = stackalloc byte[24];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(WidgetName, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(WidgetPath, paramsPtr + 8);
@@ -193,12 +204,13 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 20);
     }
 
+    private static BmSDK.FName __name_WidgetInitialized;
     /// <summary>
     /// Function: WidgetInitialized
     /// </summary>
     public unsafe virtual bool WidgetInitialized(BmSDK.FName WidgetName, BmSDK.FName WidgetPath, BmSDK.GFxUI.GFxObject Widget)
     {
-        var funcManaged = this.FindFunction("WidgetInitialized", false);
+        var funcManaged = this.FindFunction(ref __name_WidgetInitialized, "WidgetInitialized", false);
         byte* paramsPtr = stackalloc byte[24];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(WidgetName, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(WidgetPath, paramsPtr + 8);
@@ -207,12 +219,14 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 20);
     }
 
+    private static BmSDK.Function __fn_ActionScriptObject;
     /// <summary>
     /// Function: ActionScriptObject
     /// </summary>
     public unsafe virtual BmSDK.GFxUI.GFxObject ActionScriptObject(BmSDK.FString Path)
     {
-        var funcManaged = this.FindFunction("ActionScriptObject", false);
+        if (__fn_ActionScriptObject?.IsValid != true) __fn_ActionScriptObject = this.FindFunction("ActionScriptObject", true);
+        var funcManaged = __fn_ActionScriptObject;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Path, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -226,12 +240,14 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.GFxUI.GFxObject>(paramsPtr + 12);
     }
 
+    private static BmSDK.Function __fn_ActionScriptString;
     /// <summary>
     /// Function: ActionScriptString
     /// </summary>
     public unsafe virtual BmSDK.FString ActionScriptString(BmSDK.FString Path)
     {
-        var funcManaged = this.FindFunction("ActionScriptString", false);
+        if (__fn_ActionScriptString?.IsValid != true) __fn_ActionScriptString = this.FindFunction("ActionScriptString", true);
+        var funcManaged = __fn_ActionScriptString;
         byte* paramsPtr = stackalloc byte[24];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Path, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -245,12 +261,14 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(paramsPtr + 12);
     }
 
+    private static BmSDK.Function __fn_ActionScriptFloat;
     /// <summary>
     /// Function: ActionScriptFloat
     /// </summary>
     public unsafe virtual float ActionScriptFloat(BmSDK.FString Path)
     {
-        var funcManaged = this.FindFunction("ActionScriptFloat", false);
+        if (__fn_ActionScriptFloat?.IsValid != true) __fn_ActionScriptFloat = this.FindFunction("ActionScriptFloat", true);
+        var funcManaged = __fn_ActionScriptFloat;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Path, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -264,12 +282,14 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<float>(paramsPtr + 12);
     }
 
+    private static BmSDK.Function __fn_ActionScriptInt;
     /// <summary>
     /// Function: ActionScriptInt
     /// </summary>
     public unsafe virtual int ActionScriptInt(BmSDK.FString Path)
     {
-        var funcManaged = this.FindFunction("ActionScriptInt", false);
+        if (__fn_ActionScriptInt?.IsValid != true) __fn_ActionScriptInt = this.FindFunction("ActionScriptInt", true);
+        var funcManaged = __fn_ActionScriptInt;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Path, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -283,12 +303,14 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<int>(paramsPtr + 12);
     }
 
+    private static BmSDK.Function __fn_ActionScriptVoid;
     /// <summary>
     /// Function: ActionScriptVoid
     /// </summary>
     public unsafe virtual void ActionScriptVoid(BmSDK.FString Path)
     {
-        var funcManaged = this.FindFunction("ActionScriptVoid", false);
+        if (__fn_ActionScriptVoid?.IsValid != true) __fn_ActionScriptVoid = this.FindFunction("ActionScriptVoid", true);
+        var funcManaged = __fn_ActionScriptVoid;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Path, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -302,12 +324,14 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_Invoke;
     /// <summary>
     /// Function: Invoke
     /// </summary>
     public unsafe virtual BmSDK.GFxUI.GFxMoviePlayer.FASValue Invoke(BmSDK.FString method, BmSDK.TArray<BmSDK.GFxUI.GFxMoviePlayer.FASValue> args)
     {
-        var funcManaged = this.FindFunction("Invoke", false);
+        if (__fn_Invoke?.IsValid != true) __fn_Invoke = this.FindFunction("Invoke", true);
+        var funcManaged = __fn_Invoke;
         byte* paramsPtr = stackalloc byte[48];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(method, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(args, paramsPtr + 12);
@@ -322,12 +346,14 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.GFxUI.GFxMoviePlayer.FASValue>(paramsPtr + 24);
     }
 
+    private static BmSDK.Function __fn_ActionScriptSetFunction;
     /// <summary>
     /// Function: ActionScriptSetFunction
     /// </summary>
     public unsafe virtual void ActionScriptSetFunction(BmSDK.GFxUI.GFxObject Object, BmSDK.FString Member)
     {
-        var funcManaged = this.FindFunction("ActionScriptSetFunction", false);
+        if (__fn_ActionScriptSetFunction?.IsValid != true) __fn_ActionScriptSetFunction = this.FindFunction("ActionScriptSetFunction", true);
+        var funcManaged = __fn_ActionScriptSetFunction;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Object, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Member, paramsPtr + 4);
@@ -342,12 +368,14 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_CreateArray;
     /// <summary>
     /// Function: CreateArray
     /// </summary>
     public unsafe virtual BmSDK.GFxUI.GFxObject CreateArray()
     {
-        var funcManaged = this.FindFunction("CreateArray", false);
+        if (__fn_CreateArray?.IsValid != true) __fn_CreateArray = this.FindFunction("CreateArray", true);
+        var funcManaged = __fn_CreateArray;
         byte* paramsPtr = stackalloc byte[4];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -360,12 +388,14 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.GFxUI.GFxObject>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_CreateObject;
     /// <summary>
     /// Function: CreateObject
     /// </summary>
     public unsafe virtual BmSDK.GFxUI.GFxObject CreateObject(BmSDK.FString ASClass, BmSDK.Class Type = default)
     {
-        var funcManaged = this.FindFunction("CreateObject", false);
+        if (__fn_CreateObject?.IsValid != true) __fn_CreateObject = this.FindFunction("CreateObject", true);
+        var funcManaged = __fn_CreateObject;
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ASClass, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Type, paramsPtr + 12);
@@ -380,12 +410,14 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.GFxUI.GFxObject>(paramsPtr + 16);
     }
 
+    private static BmSDK.Function __fn_SetVariableStringArray;
     /// <summary>
     /// Function: SetVariableStringArray
     /// </summary>
     public unsafe virtual bool SetVariableStringArray(BmSDK.FString Path, int Index, BmSDK.TArray<BmSDK.FString> Arg)
     {
-        var funcManaged = this.FindFunction("SetVariableStringArray", false);
+        if (__fn_SetVariableStringArray?.IsValid != true) __fn_SetVariableStringArray = this.FindFunction("SetVariableStringArray", true);
+        var funcManaged = __fn_SetVariableStringArray;
         byte* paramsPtr = stackalloc byte[32];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Path, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Index, paramsPtr + 12);
@@ -401,12 +433,14 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 28);
     }
 
+    private static BmSDK.Function __fn_SetVariableFloatArray;
     /// <summary>
     /// Function: SetVariableFloatArray
     /// </summary>
     public unsafe virtual bool SetVariableFloatArray(BmSDK.FString Path, int Index, BmSDK.TArray<float> Arg)
     {
-        var funcManaged = this.FindFunction("SetVariableFloatArray", false);
+        if (__fn_SetVariableFloatArray?.IsValid != true) __fn_SetVariableFloatArray = this.FindFunction("SetVariableFloatArray", true);
+        var funcManaged = __fn_SetVariableFloatArray;
         byte* paramsPtr = stackalloc byte[32];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Path, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Index, paramsPtr + 12);
@@ -422,12 +456,14 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 28);
     }
 
+    private static BmSDK.Function __fn_SetVariableIntArray;
     /// <summary>
     /// Function: SetVariableIntArray
     /// </summary>
     public unsafe virtual bool SetVariableIntArray(BmSDK.FString Path, int Index, BmSDK.TArray<int> Arg)
     {
-        var funcManaged = this.FindFunction("SetVariableIntArray", false);
+        if (__fn_SetVariableIntArray?.IsValid != true) __fn_SetVariableIntArray = this.FindFunction("SetVariableIntArray", true);
+        var funcManaged = __fn_SetVariableIntArray;
         byte* paramsPtr = stackalloc byte[32];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Path, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Index, paramsPtr + 12);
@@ -443,12 +479,14 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 28);
     }
 
+    private static BmSDK.Function __fn_SetVariableArray;
     /// <summary>
     /// Function: SetVariableArray
     /// </summary>
     public unsafe virtual bool SetVariableArray(BmSDK.FString Path, int Index, BmSDK.TArray<BmSDK.GFxUI.GFxMoviePlayer.FASValue> Arg)
     {
-        var funcManaged = this.FindFunction("SetVariableArray", false);
+        if (__fn_SetVariableArray?.IsValid != true) __fn_SetVariableArray = this.FindFunction("SetVariableArray", true);
+        var funcManaged = __fn_SetVariableArray;
         byte* paramsPtr = stackalloc byte[32];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Path, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Index, paramsPtr + 12);
@@ -464,12 +502,14 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 28);
     }
 
+    private static BmSDK.Function __fn_GetVariableStringArray;
     /// <summary>
     /// Function: GetVariableStringArray
     /// </summary>
     public unsafe virtual bool GetVariableStringArray(BmSDK.FString Path, int Index, out BmSDK.TArray<BmSDK.FString> Arg)
     {
-        var funcManaged = this.FindFunction("GetVariableStringArray", false);
+        if (__fn_GetVariableStringArray?.IsValid != true) __fn_GetVariableStringArray = this.FindFunction("GetVariableStringArray", true);
+        var funcManaged = __fn_GetVariableStringArray;
         byte* paramsPtr = stackalloc byte[32];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Path, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Index, paramsPtr + 12);
@@ -485,12 +525,14 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 28);
     }
 
+    private static BmSDK.Function __fn_GetVariableFloatArray;
     /// <summary>
     /// Function: GetVariableFloatArray
     /// </summary>
     public unsafe virtual bool GetVariableFloatArray(BmSDK.FString Path, int Index, out BmSDK.TArray<float> Arg)
     {
-        var funcManaged = this.FindFunction("GetVariableFloatArray", false);
+        if (__fn_GetVariableFloatArray?.IsValid != true) __fn_GetVariableFloatArray = this.FindFunction("GetVariableFloatArray", true);
+        var funcManaged = __fn_GetVariableFloatArray;
         byte* paramsPtr = stackalloc byte[32];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Path, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Index, paramsPtr + 12);
@@ -506,12 +548,14 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 28);
     }
 
+    private static BmSDK.Function __fn_GetVariableIntArray;
     /// <summary>
     /// Function: GetVariableIntArray
     /// </summary>
     public unsafe virtual bool GetVariableIntArray(BmSDK.FString Path, int Index, out BmSDK.TArray<int> Arg)
     {
-        var funcManaged = this.FindFunction("GetVariableIntArray", false);
+        if (__fn_GetVariableIntArray?.IsValid != true) __fn_GetVariableIntArray = this.FindFunction("GetVariableIntArray", true);
+        var funcManaged = __fn_GetVariableIntArray;
         byte* paramsPtr = stackalloc byte[32];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Path, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Index, paramsPtr + 12);
@@ -527,12 +571,14 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 28);
     }
 
+    private static BmSDK.Function __fn_GetVariableArray;
     /// <summary>
     /// Function: GetVariableArray
     /// </summary>
     public unsafe virtual bool GetVariableArray(BmSDK.FString Path, int Index, out BmSDK.TArray<BmSDK.GFxUI.GFxMoviePlayer.FASValue> Arg)
     {
-        var funcManaged = this.FindFunction("GetVariableArray", false);
+        if (__fn_GetVariableArray?.IsValid != true) __fn_GetVariableArray = this.FindFunction("GetVariableArray", true);
+        var funcManaged = __fn_GetVariableArray;
         byte* paramsPtr = stackalloc byte[32];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Path, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Index, paramsPtr + 12);
@@ -548,12 +594,14 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 28);
     }
 
+    private static BmSDK.Function __fn_SetVariableObject;
     /// <summary>
     /// Function: SetVariableObject
     /// </summary>
     public unsafe virtual void SetVariableObject(BmSDK.FString Path, BmSDK.GFxUI.GFxObject Object)
     {
-        var funcManaged = this.FindFunction("SetVariableObject", false);
+        if (__fn_SetVariableObject?.IsValid != true) __fn_SetVariableObject = this.FindFunction("SetVariableObject", true);
+        var funcManaged = __fn_SetVariableObject;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Path, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Object, paramsPtr + 12);
@@ -568,12 +616,14 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_SetVariableString;
     /// <summary>
     /// Function: SetVariableString
     /// </summary>
     public unsafe virtual void SetVariableString(BmSDK.FString Path, BmSDK.FString S)
     {
-        var funcManaged = this.FindFunction("SetVariableString", false);
+        if (__fn_SetVariableString?.IsValid != true) __fn_SetVariableString = this.FindFunction("SetVariableString", true);
+        var funcManaged = __fn_SetVariableString;
         byte* paramsPtr = stackalloc byte[24];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Path, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(S, paramsPtr + 12);
@@ -588,12 +638,14 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_SetVariableNumber;
     /// <summary>
     /// Function: SetVariableNumber
     /// </summary>
     public unsafe virtual void SetVariableNumber(BmSDK.FString Path, float F)
     {
-        var funcManaged = this.FindFunction("SetVariableNumber", false);
+        if (__fn_SetVariableNumber?.IsValid != true) __fn_SetVariableNumber = this.FindFunction("SetVariableNumber", true);
+        var funcManaged = __fn_SetVariableNumber;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Path, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(F, paramsPtr + 12);
@@ -608,12 +660,14 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_SetVariableBool;
     /// <summary>
     /// Function: SetVariableBool
     /// </summary>
     public unsafe virtual void SetVariableBool(BmSDK.FString Path, bool B)
     {
-        var funcManaged = this.FindFunction("SetVariableBool", false);
+        if (__fn_SetVariableBool?.IsValid != true) __fn_SetVariableBool = this.FindFunction("SetVariableBool", true);
+        var funcManaged = __fn_SetVariableBool;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Path, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(B, paramsPtr + 12);
@@ -628,12 +682,14 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_SetVariable;
     /// <summary>
     /// Function: SetVariable
     /// </summary>
     public unsafe virtual void SetVariable(BmSDK.FString Path, BmSDK.GFxUI.GFxMoviePlayer.FASValue Arg)
     {
-        var funcManaged = this.FindFunction("SetVariable", false);
+        if (__fn_SetVariable?.IsValid != true) __fn_SetVariable = this.FindFunction("SetVariable", true);
+        var funcManaged = __fn_SetVariable;
         byte* paramsPtr = stackalloc byte[36];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Path, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Arg, paramsPtr + 12);
@@ -648,12 +704,14 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_GetVariableObject;
     /// <summary>
     /// Function: GetVariableObject
     /// </summary>
     public unsafe virtual BmSDK.GFxUI.GFxObject GetVariableObject(BmSDK.FString Path, BmSDK.Class Type = default)
     {
-        var funcManaged = this.FindFunction("GetVariableObject", false);
+        if (__fn_GetVariableObject?.IsValid != true) __fn_GetVariableObject = this.FindFunction("GetVariableObject", true);
+        var funcManaged = __fn_GetVariableObject;
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Path, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Type, paramsPtr + 12);
@@ -668,12 +726,14 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.GFxUI.GFxObject>(paramsPtr + 16);
     }
 
+    private static BmSDK.Function __fn_GetVariableString;
     /// <summary>
     /// Function: GetVariableString
     /// </summary>
     public unsafe virtual BmSDK.FString GetVariableString(BmSDK.FString Path)
     {
-        var funcManaged = this.FindFunction("GetVariableString", false);
+        if (__fn_GetVariableString?.IsValid != true) __fn_GetVariableString = this.FindFunction("GetVariableString", true);
+        var funcManaged = __fn_GetVariableString;
         byte* paramsPtr = stackalloc byte[24];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Path, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -687,12 +747,14 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(paramsPtr + 12);
     }
 
+    private static BmSDK.Function __fn_GetVariableNumber;
     /// <summary>
     /// Function: GetVariableNumber
     /// </summary>
     public unsafe virtual float GetVariableNumber(BmSDK.FString Path)
     {
-        var funcManaged = this.FindFunction("GetVariableNumber", false);
+        if (__fn_GetVariableNumber?.IsValid != true) __fn_GetVariableNumber = this.FindFunction("GetVariableNumber", true);
+        var funcManaged = __fn_GetVariableNumber;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Path, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -706,12 +768,14 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<float>(paramsPtr + 12);
     }
 
+    private static BmSDK.Function __fn_GetVariableBool;
     /// <summary>
     /// Function: GetVariableBool
     /// </summary>
     public unsafe virtual bool GetVariableBool(BmSDK.FString Path)
     {
-        var funcManaged = this.FindFunction("GetVariableBool", false);
+        if (__fn_GetVariableBool?.IsValid != true) __fn_GetVariableBool = this.FindFunction("GetVariableBool", true);
+        var funcManaged = __fn_GetVariableBool;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Path, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -725,12 +789,14 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 12);
     }
 
+    private static BmSDK.Function __fn_GetVariable;
     /// <summary>
     /// Function: GetVariable
     /// </summary>
     public unsafe virtual BmSDK.GFxUI.GFxMoviePlayer.FASValue GetVariable(BmSDK.FString Path)
     {
-        var funcManaged = this.FindFunction("GetVariable", false);
+        if (__fn_GetVariable?.IsValid != true) __fn_GetVariable = this.FindFunction("GetVariable", true);
+        var funcManaged = __fn_GetVariable;
         byte* paramsPtr = stackalloc byte[36];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Path, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -744,12 +810,13 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.GFxUI.GFxMoviePlayer.FASValue>(paramsPtr + 12);
     }
 
+    private static BmSDK.FName __name_FilterButtonInput;
     /// <summary>
     /// Function: FilterButtonInput
     /// </summary>
     public unsafe virtual bool FilterButtonInput(int ControllerId, BmSDK.FName ButtonName, BmSDK.GameObject.EInputEvent InputEvent)
     {
-        var funcManaged = this.FindFunction("FilterButtonInput", false);
+        var funcManaged = this.FindFunction(ref __name_FilterButtonInput, "FilterButtonInput", false);
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ControllerId, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ButtonName, paramsPtr + 4);
@@ -758,12 +825,14 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 16);
     }
 
+    private static BmSDK.Function __fn_FlushPlayerInput;
     /// <summary>
     /// Function: FlushPlayerInput
     /// </summary>
     public unsafe virtual void FlushPlayerInput(bool capturekeysonly)
     {
-        var funcManaged = this.FindFunction("FlushPlayerInput", false);
+        if (__fn_FlushPlayerInput?.IsValid != true) __fn_FlushPlayerInput = this.FindFunction("FlushPlayerInput", true);
+        var funcManaged = __fn_FlushPlayerInput;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(capturekeysonly, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -777,12 +846,14 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_ClearFocusIgnoreKeys;
     /// <summary>
     /// Function: ClearFocusIgnoreKeys
     /// </summary>
     public unsafe virtual void ClearFocusIgnoreKeys()
     {
-        var funcManaged = this.FindFunction("ClearFocusIgnoreKeys", false);
+        if (__fn_ClearFocusIgnoreKeys?.IsValid != true) __fn_ClearFocusIgnoreKeys = this.FindFunction("ClearFocusIgnoreKeys", true);
+        var funcManaged = __fn_ClearFocusIgnoreKeys;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -795,12 +866,14 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_AddFocusIgnoreKey;
     /// <summary>
     /// Function: AddFocusIgnoreKey
     /// </summary>
     public unsafe virtual void AddFocusIgnoreKey(BmSDK.FName Key)
     {
-        var funcManaged = this.FindFunction("AddFocusIgnoreKey", false);
+        if (__fn_AddFocusIgnoreKey?.IsValid != true) __fn_AddFocusIgnoreKey = this.FindFunction("AddFocusIgnoreKey", true);
+        var funcManaged = __fn_AddFocusIgnoreKey;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Key, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -814,12 +887,14 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_ClearCaptureKeys;
     /// <summary>
     /// Function: ClearCaptureKeys
     /// </summary>
     public unsafe virtual void ClearCaptureKeys()
     {
-        var funcManaged = this.FindFunction("ClearCaptureKeys", false);
+        if (__fn_ClearCaptureKeys?.IsValid != true) __fn_ClearCaptureKeys = this.FindFunction("ClearCaptureKeys", true);
+        var funcManaged = __fn_ClearCaptureKeys;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -832,12 +907,14 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_AddCaptureKey;
     /// <summary>
     /// Function: AddCaptureKey
     /// </summary>
     public unsafe virtual void AddCaptureKey(BmSDK.FName Key)
     {
-        var funcManaged = this.FindFunction("AddCaptureKey", false);
+        if (__fn_AddCaptureKey?.IsValid != true) __fn_AddCaptureKey = this.FindFunction("AddCaptureKey", true);
+        var funcManaged = __fn_AddCaptureKey;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Key, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -851,12 +928,14 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_SetMovieCanReceiveInput;
     /// <summary>
     /// Function: SetMovieCanReceiveInput
     /// </summary>
     public unsafe virtual void SetMovieCanReceiveInput(bool bCanReceiveInput)
     {
-        var funcManaged = this.FindFunction("SetMovieCanReceiveInput", false);
+        if (__fn_SetMovieCanReceiveInput?.IsValid != true) __fn_SetMovieCanReceiveInput = this.FindFunction("SetMovieCanReceiveInput", true);
+        var funcManaged = __fn_SetMovieCanReceiveInput;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bCanReceiveInput, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -870,12 +949,14 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_SetMovieCanReceiveFocus;
     /// <summary>
     /// Function: SetMovieCanReceiveFocus
     /// </summary>
     public unsafe virtual void SetMovieCanReceiveFocus(bool bCanReceiveFocus)
     {
-        var funcManaged = this.FindFunction("SetMovieCanReceiveFocus", false);
+        if (__fn_SetMovieCanReceiveFocus?.IsValid != true) __fn_SetMovieCanReceiveFocus = this.FindFunction("SetMovieCanReceiveFocus", true);
+        var funcManaged = __fn_SetMovieCanReceiveFocus;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bCanReceiveFocus, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -889,12 +970,14 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_SetFocus;
     /// <summary>
     /// Function: SetFocus
     /// </summary>
     public unsafe virtual void SetFocus(bool CaptureInput, bool Focus = default)
     {
-        var funcManaged = this.FindFunction("SetFocus", false);
+        if (__fn_SetFocus?.IsValid != true) __fn_SetFocus = this.FindFunction("SetFocus", true);
+        var funcManaged = __fn_SetFocus;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(CaptureInput, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Focus, paramsPtr + 4);
@@ -909,12 +992,14 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_GetStickMagAng;
     /// <summary>
     /// Function: GetStickMagAng
     /// </summary>
     public unsafe virtual System.Numerics.Vector2 GetStickMagAng(int Stick)
     {
-        var funcManaged = this.FindFunction("GetStickMagAng", false);
+        if (__fn_GetStickMagAng?.IsValid != true) __fn_GetStickMagAng = this.FindFunction("GetStickMagAng", true);
+        var funcManaged = __fn_GetStickMagAng;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Stick, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -928,12 +1013,14 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector2>(paramsPtr + 4);
     }
 
+    private static BmSDK.Function __fn_HasFocus;
     /// <summary>
     /// Function: HasFocus
     /// </summary>
     public unsafe virtual bool HasFocus()
     {
-        var funcManaged = this.FindFunction("HasFocus", false);
+        if (__fn_HasFocus?.IsValid != true) __fn_HasFocus = this.FindFunction("HasFocus", true);
+        var funcManaged = __fn_HasFocus;
         byte* paramsPtr = stackalloc byte[4];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -946,12 +1033,14 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_SetSceneDPG;
     /// <summary>
     /// Function: SetSceneDPG
     /// </summary>
     public unsafe virtual void SetSceneDPG(BmSDK.Engine.Scene.ESceneDepthPriorityGroup NewDPG)
     {
-        var funcManaged = this.FindFunction("SetSceneDPG", false);
+        if (__fn_SetSceneDPG?.IsValid != true) __fn_SetSceneDPG = this.FindFunction("SetSceneDPG", true);
+        var funcManaged = __fn_SetSceneDPG;
         byte* paramsPtr = stackalloc byte[1];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewDPG, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -965,12 +1054,14 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_SetPerspective3D;
     /// <summary>
     /// Function: SetPerspective3D
     /// </summary>
     public unsafe virtual void SetPerspective3D(out BmSDK.GameObject.FMatrix matPersp)
     {
-        var funcManaged = this.FindFunction("SetPerspective3D", false);
+        if (__fn_SetPerspective3D?.IsValid != true) __fn_SetPerspective3D = this.FindFunction("SetPerspective3D", true);
+        var funcManaged = __fn_SetPerspective3D;
         byte* paramsPtr = stackalloc byte[64];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -984,12 +1075,14 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_SetView3D;
     /// <summary>
     /// Function: SetView3D
     /// </summary>
     public unsafe virtual void SetView3D(out BmSDK.GameObject.FMatrix matView)
     {
-        var funcManaged = this.FindFunction("SetView3D", false);
+        if (__fn_SetView3D?.IsValid != true) __fn_SetView3D = this.FindFunction("SetView3D", true);
+        var funcManaged = __fn_SetView3D;
         byte* paramsPtr = stackalloc byte[64];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -1003,12 +1096,14 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_GetVisibleFrameRect;
     /// <summary>
     /// Function: GetVisibleFrameRect
     /// </summary>
     public unsafe virtual void GetVisibleFrameRect(out float x0, out float y0, out float X1, out float Y1)
     {
-        var funcManaged = this.FindFunction("GetVisibleFrameRect", false);
+        if (__fn_GetVisibleFrameRect?.IsValid != true) __fn_GetVisibleFrameRect = this.FindFunction("GetVisibleFrameRect", true);
+        var funcManaged = __fn_GetVisibleFrameRect;
         byte* paramsPtr = stackalloc byte[16];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -1025,12 +1120,14 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_SetAlignment;
     /// <summary>
     /// Function: SetAlignment
     /// </summary>
     public unsafe virtual void SetAlignment(BmSDK.GFxUI.GFxMoviePlayer.GFxAlign A)
     {
-        var funcManaged = this.FindFunction("SetAlignment", false);
+        if (__fn_SetAlignment?.IsValid != true) __fn_SetAlignment = this.FindFunction("SetAlignment", true);
+        var funcManaged = __fn_SetAlignment;
         byte* paramsPtr = stackalloc byte[1];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(A, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -1044,12 +1141,14 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_SetViewScaleMode;
     /// <summary>
     /// Function: SetViewScaleMode
     /// </summary>
     public unsafe virtual void SetViewScaleMode(BmSDK.GFxUI.GFxMoviePlayer.GFxScaleMode SM)
     {
-        var funcManaged = this.FindFunction("SetViewScaleMode", false);
+        if (__fn_SetViewScaleMode?.IsValid != true) __fn_SetViewScaleMode = this.FindFunction("SetViewScaleMode", true);
+        var funcManaged = __fn_SetViewScaleMode;
         byte* paramsPtr = stackalloc byte[1];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(SM, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -1063,12 +1162,14 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_SetViewport;
     /// <summary>
     /// Function: SetViewport
     /// </summary>
     public unsafe virtual void SetViewport(int X, int Y, int Width, int Height)
     {
-        var funcManaged = this.FindFunction("SetViewport", false);
+        if (__fn_SetViewport?.IsValid != true) __fn_SetViewport = this.FindFunction("SetViewport", true);
+        var funcManaged = __fn_SetViewport;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(X, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Y, paramsPtr + 4);
@@ -1085,12 +1186,14 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_GetGameViewportClient;
     /// <summary>
     /// Function: GetGameViewportClient
     /// </summary>
     public unsafe virtual BmSDK.Engine.GameViewportClient GetGameViewportClient()
     {
-        var funcManaged = this.FindFunction("GetGameViewportClient", false);
+        if (__fn_GetGameViewportClient?.IsValid != true) __fn_GetGameViewportClient = this.FindFunction("GetGameViewportClient", true);
+        var funcManaged = __fn_GetGameViewportClient;
         byte* paramsPtr = stackalloc byte[4];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -1103,12 +1206,14 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.GameViewportClient>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_SetPriority;
     /// <summary>
     /// Function: SetPriority
     /// </summary>
     public unsafe virtual void SetPriority(byte NewPriority)
     {
-        var funcManaged = this.FindFunction("SetPriority", false);
+        if (__fn_SetPriority?.IsValid != true) __fn_SetPriority = this.FindFunction("SetPriority", true);
+        var funcManaged = __fn_SetPriority;
         byte* paramsPtr = stackalloc byte[1];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewPriority, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -1122,12 +1227,14 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_PublishDataStoreValues;
     /// <summary>
     /// Function: PublishDataStoreValues
     /// </summary>
     public unsafe virtual void PublishDataStoreValues()
     {
-        var funcManaged = this.FindFunction("PublishDataStoreValues", false);
+        if (__fn_PublishDataStoreValues?.IsValid != true) __fn_PublishDataStoreValues = this.FindFunction("PublishDataStoreValues", true);
+        var funcManaged = __fn_PublishDataStoreValues;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -1140,12 +1247,14 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_RefreshDataStoreBindings;
     /// <summary>
     /// Function: RefreshDataStoreBindings
     /// </summary>
     public unsafe virtual void RefreshDataStoreBindings()
     {
-        var funcManaged = this.FindFunction("RefreshDataStoreBindings", false);
+        if (__fn_RefreshDataStoreBindings?.IsValid != true) __fn_RefreshDataStoreBindings = this.FindFunction("RefreshDataStoreBindings", true);
+        var funcManaged = __fn_RefreshDataStoreBindings;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -1158,12 +1267,14 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_SetExternalTexture;
     /// <summary>
     /// Function: SetExternalTexture
     /// </summary>
     public unsafe virtual bool SetExternalTexture(BmSDK.FString Resource, BmSDK.Engine.Texture Texture)
     {
-        var funcManaged = this.FindFunction("SetExternalTexture", false);
+        if (__fn_SetExternalTexture?.IsValid != true) __fn_SetExternalTexture = this.FindFunction("SetExternalTexture", true);
+        var funcManaged = __fn_SetExternalTexture;
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Resource, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Texture, paramsPtr + 12);
@@ -1178,24 +1289,28 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 16);
     }
 
+    private static BmSDK.Function __fn_SetExternalInterface;
     /// <summary>
     /// Function: SetExternalInterface
     /// </summary>
     public unsafe virtual void SetExternalInterface(BmSDK.GameObject H)
     {
-        var funcManaged = this.FindFunction("SetExternalInterface", false);
+        if (__fn_SetExternalInterface?.IsValid != true) __fn_SetExternalInterface = this.FindFunction("SetExternalInterface", true);
+        var funcManaged = __fn_SetExternalInterface;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(H, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_SetTimingMode;
     /// <summary>
     /// Function: SetTimingMode
     /// </summary>
     public unsafe virtual void SetTimingMode(BmSDK.GFxUI.GFxMoviePlayer.GFxTimingMode Mode)
     {
-        var funcManaged = this.FindFunction("SetTimingMode", false);
+        if (__fn_SetTimingMode?.IsValid != true) __fn_SetTimingMode = this.FindFunction("SetTimingMode", true);
+        var funcManaged = __fn_SetTimingMode;
         byte* paramsPtr = stackalloc byte[1];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Mode, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -1209,35 +1324,41 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_SetMovieInfo;
     /// <summary>
     /// Function: SetMovieInfo
     /// </summary>
     public unsafe virtual void SetMovieInfo(BmSDK.GFxUI.SwfMovie Data)
     {
-        var funcManaged = this.FindFunction("SetMovieInfo", false);
+        if (__fn_SetMovieInfo?.IsValid != true) __fn_SetMovieInfo = this.FindFunction("SetMovieInfo", true);
+        var funcManaged = __fn_SetMovieInfo;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Data, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_ConditionalClearPause;
     /// <summary>
     /// Function: ConditionalClearPause
     /// </summary>
     public unsafe virtual void ConditionalClearPause()
     {
-        var funcManaged = this.FindFunction("ConditionalClearPause", false);
+        if (__fn_ConditionalClearPause?.IsValid != true) __fn_ConditionalClearPause = this.FindFunction("ConditionalClearPause", true);
+        var funcManaged = __fn_ConditionalClearPause;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_SetViewportSplitscreenIndex;
     /// <summary>
     /// Function: SetViewportSplitscreenIndex
     /// </summary>
     public unsafe virtual void SetViewportSplitscreenIndex(int _ViewportSplitscreenIndex)
     {
-        var funcManaged = this.FindFunction("SetViewportSplitscreenIndex", false);
+        if (__fn_SetViewportSplitscreenIndex?.IsValid != true) __fn_SetViewportSplitscreenIndex = this.FindFunction("SetViewportSplitscreenIndex", true);
+        var funcManaged = __fn_SetViewportSplitscreenIndex;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(_ViewportSplitscreenIndex, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -1251,12 +1372,14 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_GetFocusMovie;
     /// <summary>
     /// Function: GetFocusMovie
     /// </summary>
     public unsafe virtual BmSDK.GFxUI.GFxMoviePlayer GetFocusMovie()
     {
-        var funcManaged = this.FindFunction("GetFocusMovie", false);
+        if (__fn_GetFocusMovie?.IsValid != true) __fn_GetFocusMovie = this.FindFunction("GetFocusMovie", true);
+        var funcManaged = __fn_GetFocusMovie;
         byte* paramsPtr = stackalloc byte[4];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -1269,12 +1392,14 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.GFxUI.GFxMoviePlayer>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_UpdateGamePadStatus;
     /// <summary>
     /// Function: UpdateGamePadStatus
     /// </summary>
     public unsafe virtual void UpdateGamePadStatus(bool bUsingPad)
     {
-        var funcManaged = this.FindFunction("UpdateGamePadStatus", false);
+        if (__fn_UpdateGamePadStatus?.IsValid != true) __fn_UpdateGamePadStatus = this.FindFunction("UpdateGamePadStatus", true);
+        var funcManaged = __fn_UpdateGamePadStatus;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bUsingPad, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -1288,12 +1413,13 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.FName __name_OnOutroClose;
     /// <summary>
     /// Function: OnOutroClose
     /// </summary>
     public unsafe virtual void OnOutroClose()
     {
-        var funcManaged = this.FindFunction("OnOutroClose", false);
+        var funcManaged = this.FindFunction(ref __name_OnOutroClose, "OnOutroClose", false);
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -1306,23 +1432,26 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.FName __name_OnClose;
     /// <summary>
     /// Function: OnClose
     /// </summary>
     public unsafe virtual void OnClose()
     {
-        var funcManaged = this.FindFunction("OnClose", false);
+        var funcManaged = this.FindFunction(ref __name_OnClose, "OnClose", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_Close;
     /// <summary>
     /// Function: Close
     /// </summary>
     public unsafe virtual void Close(bool Unload = default)
     {
-        var funcManaged = this.FindFunction("Close", false);
+        if (__fn_Close?.IsValid != true) __fn_Close = this.FindFunction("Close", true);
+        var funcManaged = __fn_Close;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Unload, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -1336,12 +1465,14 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_SetPause;
     /// <summary>
     /// Function: SetPause
     /// </summary>
     public unsafe virtual void SetPause(bool bPausePlayback = default)
     {
-        var funcManaged = this.FindFunction("SetPause", false);
+        if (__fn_SetPause?.IsValid != true) __fn_SetPause = this.FindFunction("SetPause", true);
+        var funcManaged = __fn_SetPause;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bPausePlayback, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -1355,24 +1486,27 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.FName __name_OnPostAdvance;
     /// <summary>
     /// Function: OnPostAdvance
     /// </summary>
     public unsafe virtual void OnPostAdvance(float DeltaTime)
     {
-        var funcManaged = this.FindFunction("OnPostAdvance", false);
+        var funcManaged = this.FindFunction(ref __name_OnPostAdvance, "OnPostAdvance", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_PostAdvance;
     /// <summary>
     /// Function: PostAdvance
     /// </summary>
     public unsafe virtual void PostAdvance(float DeltaTime)
     {
-        var funcManaged = this.FindFunction("PostAdvance", false);
+        if (__fn_PostAdvance?.IsValid != true) __fn_PostAdvance = this.FindFunction("PostAdvance", true);
+        var funcManaged = __fn_PostAdvance;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -1386,12 +1520,14 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_Advance;
     /// <summary>
     /// Function: Advance
     /// </summary>
     public unsafe virtual void Advance(float Time)
     {
-        var funcManaged = this.FindFunction("Advance", false);
+        if (__fn_Advance?.IsValid != true) __fn_Advance = this.FindFunction("Advance", true);
+        var funcManaged = __fn_Advance;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Time, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -1405,12 +1541,13 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.FName __name_Start;
     /// <summary>
     /// Function: Start
     /// </summary>
     public unsafe virtual bool Start(bool StartPaused = default)
     {
-        var funcManaged = this.FindFunction("Start", false);
+        var funcManaged = this.FindFunction(ref __name_Start, "Start", false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(StartPaused, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;

@@ -78,59 +78,67 @@ public partial class RSeqAct_SpeechEventManager : BmSDK.BmGame.RSeqAct_SpeechEve
         where TComponent : class, Framework.IScriptComponent<RSeqAct_SpeechEventManager>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_GetObjClassVersion;
     /// <summary>
     /// Function: GetObjClassVersion
     /// </summary>
     public unsafe static int GetObjClassVersion()
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("GetObjClassVersion", true);
+        if (__fn_GetObjClassVersion?.IsValid != true) __fn_GetObjClassVersion = StaticClass().DefaultObject.FindFunction("GetObjClassVersion", true);
+        var funcManaged = __fn_GetObjClassVersion;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(StaticClass().DefaultObject.Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<int>(paramsPtr + 0);
     }
 
+    private static BmSDK.FName __name_Update;
     /// <summary>
     /// Function: Update
     /// </summary>
     public unsafe override bool Update(float DeltaTime)
     {
-        var funcManaged = this.FindFunction("Update", false);
+        var funcManaged = this.FindFunction(ref __name_Update, "Update", false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 4);
     }
 
+    private static BmSDK.Function __fn_CheckPlayerClose;
     /// <summary>
     /// Function: CheckPlayerClose
     /// </summary>
     public unsafe virtual void CheckPlayerClose(float DeltaTime)
     {
-        var funcManaged = this.FindFunction("CheckPlayerClose", false);
+        if (__fn_CheckPlayerClose?.IsValid != true) __fn_CheckPlayerClose = this.FindFunction("CheckPlayerClose", true);
+        var funcManaged = __fn_CheckPlayerClose;
         byte* paramsPtr = stackalloc byte[24];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_QueuePlayerCloseLines;
     /// <summary>
     /// Function: QueuePlayerCloseLines
     /// </summary>
     public unsafe virtual void QueuePlayerCloseLines(BmSDK.BmGame.RPlayerController PC)
     {
-        var funcManaged = this.FindFunction("QueuePlayerCloseLines", false);
+        if (__fn_QueuePlayerCloseLines?.IsValid != true) __fn_QueuePlayerCloseLines = this.FindFunction("QueuePlayerCloseLines", true);
+        var funcManaged = __fn_QueuePlayerCloseLines;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(PC, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_InputActivated;
     /// <summary>
     /// Function: InputActivated
     /// </summary>
     public unsafe override void InputActivated(int InputID)
     {
-        var funcManaged = this.FindFunction("InputActivated", false);
+        var funcManaged = this.FindFunction(ref __name_InputActivated, "InputActivated", false);
         byte* paramsPtr = stackalloc byte[44];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(InputID, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);

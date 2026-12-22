@@ -78,57 +78,66 @@ public partial class RRescuePoint : BmSDK.BmGame.RGrapplePoint, BmSDK.IGameObjec
         where TComponent : class, Framework.IScriptComponent<RRescuePoint>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_DestroyTempRescuePoint;
     /// <summary>
     /// Function: DestroyTempRescuePoint
     /// </summary>
     public unsafe virtual void DestroyTempRescuePoint()
     {
-        var funcManaged = this.FindFunction("DestroyTempRescuePoint", false);
+        if (__fn_DestroyTempRescuePoint?.IsValid != true) __fn_DestroyTempRescuePoint = this.FindFunction("DestroyTempRescuePoint", true);
+        var funcManaged = __fn_DestroyTempRescuePoint;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_GetCentrePoint;
     /// <summary>
     /// Function: GetCentrePoint
     /// </summary>
     public unsafe virtual System.Numerics.Vector3 GetCentrePoint()
     {
-        var funcManaged = this.FindFunction("GetCentrePoint", false);
+        if (__fn_GetCentrePoint?.IsValid != true) __fn_GetCentrePoint = this.FindFunction("GetCentrePoint", true);
+        var funcManaged = __fn_GetCentrePoint;
         byte* paramsPtr = stackalloc byte[36];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_StartGrappleUp;
     /// <summary>
     /// Function: StartGrappleUp
     /// </summary>
     public unsafe virtual void StartGrappleUp()
     {
-        var funcManaged = this.FindFunction("StartGrappleUp", false);
+        if (__fn_StartGrappleUp?.IsValid != true) __fn_StartGrappleUp = this.FindFunction("StartGrappleUp", true);
+        var funcManaged = __fn_StartGrappleUp;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_RescueMe;
     /// <summary>
     /// Function: RescueMe
     /// </summary>
     public unsafe virtual void RescueMe(BmSDK.BmGame.RPlayerController PC)
     {
-        var funcManaged = this.FindFunction("RescueMe", false);
+        if (__fn_RescueMe?.IsValid != true) __fn_RescueMe = this.FindFunction("RescueMe", true);
+        var funcManaged = __fn_RescueMe;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(PC, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_PostBeginPlay;
     /// <summary>
     /// Function: PostBeginPlay
     /// </summary>
     public unsafe override void PostBeginPlay()
     {
-        var funcManaged = this.FindFunction("PostBeginPlay", false);
+        var funcManaged = this.FindFunction(ref __name_PostBeginPlay, "PostBeginPlay", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

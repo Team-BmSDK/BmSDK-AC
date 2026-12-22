@@ -78,92 +78,106 @@ public partial class RGFxMovieUI_FrontendCredits : BmSDK.BmGame.RGFxMovieUI, BmS
         where TComponent : class, Framework.IScriptComponent<RGFxMovieUI_FrontendCredits>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_CreditsTrigger;
     /// <summary>
     /// Function: CreditsTrigger
     /// </summary>
     public unsafe virtual void CreditsTrigger(int TriggerId)
     {
-        var funcManaged = this.FindFunction("CreditsTrigger", false);
+        if (__fn_CreditsTrigger?.IsValid != true) __fn_CreditsTrigger = this.FindFunction("CreditsTrigger", true);
+        var funcManaged = __fn_CreditsTrigger;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(TriggerId, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_ShowB;
     /// <summary>
     /// Function: ShowB
     /// </summary>
     public unsafe virtual void ShowB(bool bShow)
     {
-        var funcManaged = this.FindFunction("ShowB", false);
+        if (__fn_ShowB?.IsValid != true) __fn_ShowB = this.FindFunction("ShowB", true);
+        var funcManaged = __fn_ShowB;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bShow, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_SkipCredits;
     /// <summary>
     /// Function: SkipCredits
     /// </summary>
     public unsafe virtual void SkipCredits()
     {
-        var funcManaged = this.FindFunction("SkipCredits", false);
+        if (__fn_SkipCredits?.IsValid != true) __fn_SkipCredits = this.FindFunction("SkipCredits", true);
+        var funcManaged = __fn_SkipCredits;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_CreditsDone;
     /// <summary>
     /// Function: CreditsDone
     /// </summary>
     public unsafe virtual void CreditsDone()
     {
-        var funcManaged = this.FindFunction("CreditsDone", false);
+        if (__fn_CreditsDone?.IsValid != true) __fn_CreditsDone = this.FindFunction("CreditsDone", true);
+        var funcManaged = __fn_CreditsDone;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_RequestCredits;
     /// <summary>
     /// Function: RequestCredits
     /// </summary>
     public unsafe virtual void RequestCredits(BmSDK.FString TargetPath)
     {
-        var funcManaged = this.FindFunction("RequestCredits", false);
+        if (__fn_RequestCredits?.IsValid != true) __fn_RequestCredits = this.FindFunction("RequestCredits", true);
+        var funcManaged = __fn_RequestCredits;
         byte* paramsPtr = stackalloc byte[52];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(TargetPath, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_OnBackReal;
     /// <summary>
     /// Function: OnBackReal
     /// </summary>
     public unsafe virtual void OnBackReal()
     {
-        var funcManaged = this.FindFunction("OnBackReal", false);
+        if (__fn_OnBackReal?.IsValid != true) __fn_OnBackReal = this.FindFunction("OnBackReal", true);
+        var funcManaged = __fn_OnBackReal;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_OnBack;
     /// <summary>
     /// Function: OnBack
     /// </summary>
     public unsafe override void OnBack()
     {
-        var funcManaged = this.FindFunction("OnBack", false);
+        var funcManaged = this.FindFunction(ref __name_OnBack, "OnBack", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_Init;
     /// <summary>
     /// Function: Init
     /// </summary>
     public unsafe override void Init(BmSDK.Engine.LocalPlayer LocPlay = default)
     {
-        var funcManaged = this.FindFunction("Init", false);
+        var funcManaged = this.FindFunction(ref __name_Init, "Init", false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(LocPlay, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);

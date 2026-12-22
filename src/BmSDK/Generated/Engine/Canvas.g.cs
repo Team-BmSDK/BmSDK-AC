@@ -78,12 +78,14 @@ public partial class Canvas : BmSDK.GameObject, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<Canvas>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_SetDrawColor;
     /// <summary>
     /// Function: SetDrawColor
     /// </summary>
     public unsafe virtual void SetDrawColor(byte R, byte G, byte B, byte A = default)
     {
-        var funcManaged = this.FindFunction("SetDrawColor", false);
+        if (__fn_SetDrawColor?.IsValid != true) __fn_SetDrawColor = this.FindFunction("SetDrawColor", true);
+        var funcManaged = __fn_SetDrawColor;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(R, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(G, paramsPtr + 1);
@@ -100,12 +102,14 @@ public partial class Canvas : BmSDK.GameObject, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_DrawBox;
     /// <summary>
     /// Function: DrawBox
     /// </summary>
     public unsafe virtual void DrawBox(float Width, float Height)
     {
-        var funcManaged = this.FindFunction("DrawBox", false);
+        if (__fn_DrawBox?.IsValid != true) __fn_DrawBox = this.FindFunction("DrawBox", true);
+        var funcManaged = __fn_DrawBox;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Width, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Height, paramsPtr + 4);
@@ -113,12 +117,14 @@ public partial class Canvas : BmSDK.GameObject, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_DrawRect;
     /// <summary>
     /// Function: DrawRect
     /// </summary>
     public unsafe virtual void DrawRect(float RectX, float RectY, BmSDK.Engine.Texture Tex = default)
     {
-        var funcManaged = this.FindFunction("DrawRect", false);
+        if (__fn_DrawRect?.IsValid != true) __fn_DrawRect = this.FindFunction("DrawRect", true);
+        var funcManaged = __fn_DrawRect;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(RectX, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(RectY, paramsPtr + 4);
@@ -127,12 +133,14 @@ public partial class Canvas : BmSDK.GameObject, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_SetPos;
     /// <summary>
     /// Function: SetPos
     /// </summary>
     public unsafe virtual void SetPos(float PosX, float PosY, float PosZ = default)
     {
-        var funcManaged = this.FindFunction("SetPos", false);
+        if (__fn_SetPos?.IsValid != true) __fn_SetPos = this.FindFunction("SetPos", true);
+        var funcManaged = __fn_SetPos;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(PosX, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(PosY, paramsPtr + 4);
@@ -148,24 +156,28 @@ public partial class Canvas : BmSDK.GameObject, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_Reset;
     /// <summary>
     /// Function: Reset
     /// </summary>
     public unsafe virtual void Reset(bool bKeepOrigin = default)
     {
-        var funcManaged = this.FindFunction("Reset", false);
+        if (__fn_Reset?.IsValid != true) __fn_Reset = this.FindFunction("Reset", true);
+        var funcManaged = __fn_Reset;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bKeepOrigin, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_WorldToPixel;
     /// <summary>
     /// Function: WorldToPixel
     /// </summary>
     public unsafe virtual bool WorldToPixel(System.Numerics.Vector3 InPosition, out System.Numerics.Vector3 OutPosition)
     {
-        var funcManaged = this.FindFunction("WorldToPixel", false);
+        if (__fn_WorldToPixel?.IsValid != true) __fn_WorldToPixel = this.FindFunction("WorldToPixel", true);
+        var funcManaged = __fn_WorldToPixel;
         byte* paramsPtr = stackalloc byte[28];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(InPosition, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -180,12 +192,14 @@ public partial class Canvas : BmSDK.GameObject, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 24);
     }
 
+    private static BmSDK.Function __fn_Project;
     /// <summary>
     /// Function: Project
     /// </summary>
     public unsafe virtual System.Numerics.Vector3 Project(System.Numerics.Vector3 Location)
     {
-        var funcManaged = this.FindFunction("Project", false);
+        if (__fn_Project?.IsValid != true) __fn_Project = this.FindFunction("Project", true);
+        var funcManaged = __fn_Project;
         byte* paramsPtr = stackalloc byte[24];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Location, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -199,12 +213,14 @@ public partial class Canvas : BmSDK.GameObject, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 12);
     }
 
+    private static BmSDK.Function __fn_DrawTextRA;
     /// <summary>
     /// Function: DrawTextRA
     /// </summary>
     public unsafe virtual void DrawTextRA(BmSDK.FString Text, bool CR = default)
     {
-        var funcManaged = this.FindFunction("DrawTextRA", false);
+        if (__fn_DrawTextRA?.IsValid != true) __fn_DrawTextRA = this.FindFunction("DrawTextRA", true);
+        var funcManaged = __fn_DrawTextRA;
         byte* paramsPtr = stackalloc byte[24];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Text, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(CR, paramsPtr + 12);
@@ -212,12 +228,14 @@ public partial class Canvas : BmSDK.GameObject, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_DrawText;
     /// <summary>
     /// Function: DrawText
     /// </summary>
     public unsafe virtual void DrawText(BmSDK.FString Text, bool CR, float XScale, float YScale, out BmSDK.Engine.Canvas.FFontRenderInfo RenderInfo)
     {
-        var funcManaged = this.FindFunction("DrawText", false);
+        if (__fn_DrawText?.IsValid != true) __fn_DrawText = this.FindFunction("DrawText", true);
+        var funcManaged = __fn_DrawText;
         byte* paramsPtr = stackalloc byte[64];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Text, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(CR, paramsPtr + 12);
@@ -235,12 +253,14 @@ public partial class Canvas : BmSDK.GameObject, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_TextSize;
     /// <summary>
     /// Function: TextSize
     /// </summary>
     public unsafe virtual void TextSize(BmSDK.FString String, out float XL, out float YL)
     {
-        var funcManaged = this.FindFunction("TextSize", false);
+        if (__fn_TextSize?.IsValid != true) __fn_TextSize = this.FindFunction("TextSize", true);
+        var funcManaged = __fn_TextSize;
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(String, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -256,12 +276,14 @@ public partial class Canvas : BmSDK.GameObject, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_StrLen;
     /// <summary>
     /// Function: StrLen
     /// </summary>
     public unsafe virtual void StrLen(BmSDK.FString String, out float XL, out float YL)
     {
-        var funcManaged = this.FindFunction("StrLen", false);
+        if (__fn_StrLen?.IsValid != true) __fn_StrLen = this.FindFunction("StrLen", true);
+        var funcManaged = __fn_StrLen;
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(String, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -277,12 +299,14 @@ public partial class Canvas : BmSDK.GameObject, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_DrawRotatedMaterialTile;
     /// <summary>
     /// Function: DrawRotatedMaterialTile
     /// </summary>
     public unsafe virtual void DrawRotatedMaterialTile(BmSDK.Engine.MaterialInterface Mat, BmSDK.Rotator Rotation, float XL, float YL, float U = default, float V = default, float UL = default, float VL = default, float AnchorX = default, float AnchorY = default)
     {
-        var funcManaged = this.FindFunction("DrawRotatedMaterialTile", false);
+        if (__fn_DrawRotatedMaterialTile?.IsValid != true) __fn_DrawRotatedMaterialTile = this.FindFunction("DrawRotatedMaterialTile", true);
+        var funcManaged = __fn_DrawRotatedMaterialTile;
         byte* paramsPtr = stackalloc byte[48];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Mat, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Rotation, paramsPtr + 4);
@@ -305,12 +329,14 @@ public partial class Canvas : BmSDK.GameObject, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_DrawMaterialTile;
     /// <summary>
     /// Function: DrawMaterialTile
     /// </summary>
     public unsafe virtual void DrawMaterialTile(BmSDK.Engine.MaterialInterface Mat, float XL, float YL, float U = default, float V = default, float UL = default, float VL = default, bool bClipTile = default)
     {
-        var funcManaged = this.FindFunction("DrawMaterialTile", false);
+        if (__fn_DrawMaterialTile?.IsValid != true) __fn_DrawMaterialTile = this.FindFunction("DrawMaterialTile", true);
+        var funcManaged = __fn_DrawMaterialTile;
         byte* paramsPtr = stackalloc byte[32];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Mat, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(XL, paramsPtr + 4);
@@ -331,12 +357,14 @@ public partial class Canvas : BmSDK.GameObject, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_DrawTile;
     /// <summary>
     /// Function: DrawTile
     /// </summary>
     public unsafe virtual void DrawTile(BmSDK.Engine.Texture Tex, float XL, float YL, float U, float V, float UL, float VL, BmSDK.GameObject.FLinearColor LColor = default, bool ClipTile = default, BmSDK.Engine.EngineTypes.EBlendMode Blend = default)
     {
-        var funcManaged = this.FindFunction("DrawTile", false);
+        if (__fn_DrawTile?.IsValid != true) __fn_DrawTile = this.FindFunction("DrawTile", true);
+        var funcManaged = __fn_DrawTile;
         byte* paramsPtr = stackalloc byte[49];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Tex, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(XL, paramsPtr + 4);

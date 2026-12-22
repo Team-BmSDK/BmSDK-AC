@@ -78,46 +78,51 @@ public partial class RCwGrappleGun : BmSDK.BmGame.RCwGrappleGunBase, BmSDK.IGame
         where TComponent : class, Framework.IScriptComponent<RCwGrappleGun>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_CanAimGrapple;
     /// <summary>
     /// Function: CanAimGrapple
     /// </summary>
     public unsafe override bool CanAimGrapple()
     {
-        var funcManaged = this.FindFunction("CanAimGrapple", false);
+        var funcManaged = this.FindFunction(ref __name_CanAimGrapple, "CanAimGrapple", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_RecalculatePath;
     /// <summary>
     /// Function: RecalculatePath
     /// </summary>
     public unsafe virtual void RecalculatePath()
     {
-        var funcManaged = this.FindFunction("RecalculatePath", false);
+        if (__fn_RecalculatePath?.IsValid != true) __fn_RecalculatePath = this.FindFunction("RecalculatePath", true);
+        var funcManaged = __fn_RecalculatePath;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_IsWallClimbMove;
     /// <summary>
     /// Function: IsWallClimbMove
     /// </summary>
     public unsafe override bool IsWallClimbMove(BmSDK.BmGame.RSpecialMoveConfig Config)
     {
-        var funcManaged = this.FindFunction("IsWallClimbMove", false);
+        var funcManaged = this.FindFunction(ref __name_IsWallClimbMove, "IsWallClimbMove", false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Config, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 4);
     }
 
+    private static BmSDK.FName __name_FindGrapplePointMultipleCones;
     /// <summary>
     /// Function: FindGrapplePointMultipleCones
     /// </summary>
     public unsafe override BmSDK.BmGame.RGrapplePoint FindGrapplePointMultipleCones(out BmSDK.TArray<BmSDK.BmGame.RGrappleGun.FGrappleConeDefinition> Cones, float MinAngle)
     {
-        var funcManaged = this.FindFunction("FindGrapplePointMultipleCones", false);
+        var funcManaged = this.FindFunction(ref __name_FindGrapplePointMultipleCones, "FindGrapplePointMultipleCones", false);
         byte* paramsPtr = stackalloc byte[92];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(MinAngle, paramsPtr + 12);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -125,12 +130,14 @@ public partial class RCwGrappleGun : BmSDK.BmGame.RCwGrappleGunBase, BmSDK.IGame
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RGrapplePoint>(paramsPtr + 16);
     }
 
+    private static BmSDK.Function __fn_ModifyCone;
     /// <summary>
     /// Function: ModifyCone
     /// </summary>
     public unsafe virtual void ModifyCone(out BmSDK.TArray<BmSDK.BmGame.RGrappleGun.FGrappleConeDefinition> Cones, float MinAngle, System.Numerics.Vector3 CameraLocation, BmSDK.Rotator CameraRotation, System.Numerics.Vector3 PlayerLocation, bool bZoomed, float OverrideMaxDistance = default, BmSDK.FString Desc = default)
     {
-        var funcManaged = this.FindFunction("ModifyCone", false);
+        if (__fn_ModifyCone?.IsValid != true) __fn_ModifyCone = this.FindFunction("ModifyCone", true);
+        var funcManaged = __fn_ModifyCone;
         byte* paramsPtr = stackalloc byte[76];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(MinAngle, paramsPtr + 12);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(CameraLocation, paramsPtr + 16);
@@ -144,103 +151,118 @@ public partial class RCwGrappleGun : BmSDK.BmGame.RCwGrappleGunBase, BmSDK.IGame
         return;
     }
 
+    private static BmSDK.Function __fn_ResetAutoSwing;
     /// <summary>
     /// Function: ResetAutoSwing
     /// </summary>
     public unsafe virtual void ResetAutoSwing()
     {
-        var funcManaged = this.FindFunction("ResetAutoSwing", false);
+        if (__fn_ResetAutoSwing?.IsValid != true) __fn_ResetAutoSwing = this.FindFunction("ResetAutoSwing", true);
+        var funcManaged = __fn_ResetAutoSwing;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_StartAutoSwing;
     /// <summary>
     /// Function: StartAutoSwing
     /// </summary>
     public unsafe virtual void StartAutoSwing(bool bTriggeredFromEdge = default)
     {
-        var funcManaged = this.FindFunction("StartAutoSwing", false);
+        if (__fn_StartAutoSwing?.IsValid != true) __fn_StartAutoSwing = this.FindFunction("StartAutoSwing", true);
+        var funcManaged = __fn_StartAutoSwing;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bTriggeredFromEdge, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_ScriptTick;
     /// <summary>
     /// Function: ScriptTick
     /// </summary>
     public unsafe override void ScriptTick(float DeltaTime)
     {
-        var funcManaged = this.FindFunction("ScriptTick", false);
+        var funcManaged = this.FindFunction(ref __name_ScriptTick, "ScriptTick", false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_DrawClimbRoute;
     /// <summary>
     /// Function: DrawClimbRoute
     /// </summary>
     public unsafe override void DrawClimbRoute(bool bPersistent = default)
     {
-        var funcManaged = this.FindFunction("DrawClimbRoute", false);
+        var funcManaged = this.FindFunction(ref __name_DrawClimbRoute, "DrawClimbRoute", false);
         byte* paramsPtr = stackalloc byte[344];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bPersistent, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_CheckForSwingEdge;
     /// <summary>
     /// Function: CheckForSwingEdge
     /// </summary>
     public unsafe virtual void CheckForSwingEdge()
     {
-        var funcManaged = this.FindFunction("CheckForSwingEdge", false);
+        if (__fn_CheckForSwingEdge?.IsValid != true) __fn_CheckForSwingEdge = this.FindFunction("CheckForSwingEdge", true);
+        var funcManaged = __fn_CheckForSwingEdge;
         byte* paramsPtr = stackalloc byte[196];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_DrawDebugInfo;
     /// <summary>
     /// Function: DrawDebugInfo
     /// </summary>
     public unsafe virtual void DrawDebugInfo()
     {
-        var funcManaged = this.FindFunction("DrawDebugInfo", false);
+        if (__fn_DrawDebugInfo?.IsValid != true) __fn_DrawDebugInfo = this.FindFunction("DrawDebugInfo", true);
+        var funcManaged = __fn_DrawDebugInfo;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_ClearDebugInfo;
     /// <summary>
     /// Function: ClearDebugInfo
     /// </summary>
     public unsafe virtual void ClearDebugInfo()
     {
-        var funcManaged = this.FindFunction("ClearDebugInfo", false);
+        if (__fn_ClearDebugInfo?.IsValid != true) __fn_ClearDebugInfo = this.FindFunction("ClearDebugInfo", true);
+        var funcManaged = __fn_ClearDebugInfo;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_DumpTargetInfo;
     /// <summary>
     /// Function: DumpTargetInfo
     /// </summary>
     public unsafe virtual void DumpTargetInfo()
     {
-        var funcManaged = this.FindFunction("DumpTargetInfo", false);
+        if (__fn_DumpTargetInfo?.IsValid != true) __fn_DumpTargetInfo = this.FindFunction("DumpTargetInfo", true);
+        var funcManaged = __fn_DumpTargetInfo;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_GetIdealSwingParameters;
     /// <summary>
     /// Function: GetIdealSwingParameters
     /// </summary>
     public unsafe override void GetIdealSwingParameters(System.Numerics.Vector3 StartLocation, System.Numerics.Vector3 EndLocation, System.Numerics.Vector3 WallLocation, out float IdealSwingTime, out float IdealSwingLength)
     {
-        var funcManaged = this.FindFunction("GetIdealSwingParameters", false);
+        var funcManaged = this.FindFunction(ref __name_GetIdealSwingParameters, "GetIdealSwingParameters", false);
         byte* paramsPtr = stackalloc byte[48];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(StartLocation, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(EndLocation, paramsPtr + 12);
@@ -251,12 +273,14 @@ public partial class RCwGrappleGun : BmSDK.BmGame.RCwGrappleGunBase, BmSDK.IGame
         return;
     }
 
+    private static BmSDK.Function __fn_GetAerialWhipConfig;
     /// <summary>
     /// Function: GetAerialWhipConfig
     /// </summary>
     public unsafe virtual BmSDK.BmScript.RSpecialMoveConfig_CwAerialWhipPounce GetAerialWhipConfig(System.Numerics.Vector3 StartLocation, System.Numerics.Vector3 EndLocation, System.Numerics.Vector3 WallLocation, BmSDK.BmGame.RPawnPlayerCatwomanBase.ESwingDirection SwingDirection = default, bool bGetSafeMove = default)
     {
-        var funcManaged = this.FindFunction("GetAerialWhipConfig", false);
+        if (__fn_GetAerialWhipConfig?.IsValid != true) __fn_GetAerialWhipConfig = this.FindFunction("GetAerialWhipConfig", true);
+        var funcManaged = __fn_GetAerialWhipConfig;
         byte* paramsPtr = stackalloc byte[72];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(StartLocation, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(EndLocation, paramsPtr + 12);
@@ -267,34 +291,39 @@ public partial class RCwGrappleGun : BmSDK.BmGame.RCwGrappleGunBase, BmSDK.IGame
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmScript.RSpecialMoveConfig_CwAerialWhipPounce>(paramsPtr + 44);
     }
 
+    private static BmSDK.Function __fn_TriggerAerialWhipPounce;
     /// <summary>
     /// Function: TriggerAerialWhipPounce
     /// </summary>
     public unsafe virtual bool TriggerAerialWhipPounce()
     {
-        var funcManaged = this.FindFunction("TriggerAerialWhipPounce", false);
+        if (__fn_TriggerAerialWhipPounce?.IsValid != true) __fn_TriggerAerialWhipPounce = this.FindFunction("TriggerAerialWhipPounce", true);
+        var funcManaged = __fn_TriggerAerialWhipPounce;
         byte* paramsPtr = stackalloc byte[132];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_TriggerAerialAutoWhipPounce;
     /// <summary>
     /// Function: TriggerAerialAutoWhipPounce
     /// </summary>
     public unsafe virtual bool TriggerAerialAutoWhipPounce()
     {
-        var funcManaged = this.FindFunction("TriggerAerialAutoWhipPounce", false);
+        if (__fn_TriggerAerialAutoWhipPounce?.IsValid != true) __fn_TriggerAerialAutoWhipPounce = this.FindFunction("TriggerAerialAutoWhipPounce", true);
+        var funcManaged = __fn_TriggerAerialAutoWhipPounce;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
+    private static BmSDK.FName __name_StartWallClimbCamera;
     /// <summary>
     /// Function: StartWallClimbCamera
     /// </summary>
     public unsafe override void StartWallClimbCamera(System.Numerics.Vector3 CurrentLandLocation, int FirstClimbPointIndex = default, bool bEstimatedLandPoint = default, bool bFromSwing = default)
     {
-        var funcManaged = this.FindFunction("StartWallClimbCamera", false);
+        var funcManaged = this.FindFunction(ref __name_StartWallClimbCamera, "StartWallClimbCamera", false);
         byte* paramsPtr = stackalloc byte[24];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(CurrentLandLocation, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(FirstClimbPointIndex, paramsPtr + 12);
@@ -304,46 +333,53 @@ public partial class RCwGrappleGun : BmSDK.BmGame.RCwGrappleGunBase, BmSDK.IGame
         return;
     }
 
+    private static BmSDK.Function __fn_TriggerClawClimb;
     /// <summary>
     /// Function: TriggerClawClimb
     /// </summary>
     public unsafe virtual void TriggerClawClimb(bool bForceClawClimb)
     {
-        var funcManaged = this.FindFunction("TriggerClawClimb", false);
+        if (__fn_TriggerClawClimb?.IsValid != true) __fn_TriggerClawClimb = this.FindFunction("TriggerClawClimb", true);
+        var funcManaged = __fn_TriggerClawClimb;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bForceClawClimb, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_TriggerPounce;
     /// <summary>
     /// Function: TriggerPounce
     /// </summary>
     public unsafe virtual void TriggerPounce()
     {
-        var funcManaged = this.FindFunction("TriggerPounce", false);
+        if (__fn_TriggerPounce?.IsValid != true) __fn_TriggerPounce = this.FindFunction("TriggerPounce", true);
+        var funcManaged = __fn_TriggerPounce;
         byte* paramsPtr = stackalloc byte[116];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_TryAerialSwingMove;
     /// <summary>
     /// Function: TryAerialSwingMove
     /// </summary>
     public unsafe virtual bool TryAerialSwingMove()
     {
-        var funcManaged = this.FindFunction("TryAerialSwingMove", false);
+        if (__fn_TryAerialSwingMove?.IsValid != true) __fn_TryAerialSwingMove = this.FindFunction("TryAerialSwingMove", true);
+        var funcManaged = __fn_TryAerialSwingMove;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
+    private static BmSDK.FName __name_Grapple;
     /// <summary>
     /// Function: Grapple
     /// </summary>
     public unsafe override bool Grapple(BmSDK.BmGame.RSpecialMoveConfig OverrideGrappleMove = default, bool bForceSucced = default)
     {
-        var funcManaged = this.FindFunction("Grapple", false);
+        var funcManaged = this.FindFunction(ref __name_Grapple, "Grapple", false);
         byte* paramsPtr = stackalloc byte[1180];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(OverrideGrappleMove, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bForceSucced, paramsPtr + 4);

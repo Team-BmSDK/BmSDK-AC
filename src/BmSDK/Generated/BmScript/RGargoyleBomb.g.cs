@@ -78,90 +78,104 @@ public partial class RGargoyleBomb : BmSDK.BmGame.RGargoyleBombBase, BmSDK.BmGam
         where TComponent : class, Framework.IScriptComponent<RGargoyleBomb>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_OnToggle;
     /// <summary>
     /// Function: OnToggle
     /// </summary>
     public unsafe virtual void OnToggle(BmSDK.Engine.SeqAct_Toggle Action)
     {
-        var funcManaged = this.FindFunction("OnToggle", false);
+        if (__fn_OnToggle?.IsValid != true) __fn_OnToggle = this.FindFunction("OnToggle", true);
+        var funcManaged = __fn_OnToggle;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Action, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_ActivateBomb;
     /// <summary>
     /// Function: ActivateBomb
     /// </summary>
     public unsafe override void ActivateBomb()
     {
-        var funcManaged = this.FindFunction("ActivateBomb", false);
+        var funcManaged = this.FindFunction(ref __name_ActivateBomb, "ActivateBomb", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_TurnOn;
     /// <summary>
     /// Function: TurnOn
     /// </summary>
     public unsafe virtual void TurnOn()
     {
-        var funcManaged = this.FindFunction("TurnOn", false);
+        if (__fn_TurnOn?.IsValid != true) __fn_TurnOn = this.FindFunction("TurnOn", true);
+        var funcManaged = __fn_TurnOn;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_Explode;
     /// <summary>
     /// Function: Explode
     /// </summary>
     public unsafe virtual void Explode()
     {
-        var funcManaged = this.FindFunction("Explode", false);
+        if (__fn_Explode?.IsValid != true) __fn_Explode = this.FindFunction("Explode", true);
+        var funcManaged = __fn_Explode;
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_AlertThugs;
     /// <summary>
     /// Function: AlertThugs
     /// </summary>
     public unsafe virtual void AlertThugs()
     {
-        var funcManaged = this.FindFunction("AlertThugs", false);
+        if (__fn_AlertThugs?.IsValid != true) __fn_AlertThugs = this.FindFunction("AlertThugs", true);
+        var funcManaged = __fn_AlertThugs;
         byte* paramsPtr = stackalloc byte[24];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_PlayWarningBeep;
     /// <summary>
     /// Function: PlayWarningBeep
     /// </summary>
     public unsafe virtual void PlayWarningBeep()
     {
-        var funcManaged = this.FindFunction("PlayWarningBeep", false);
+        if (__fn_PlayWarningBeep?.IsValid != true) __fn_PlayWarningBeep = this.FindFunction("PlayWarningBeep", true);
+        var funcManaged = __fn_PlayWarningBeep;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_BatmanOnGargoyle;
     /// <summary>
     /// Function: BatmanOnGargoyle
     /// </summary>
     public unsafe override void BatmanOnGargoyle()
     {
-        var funcManaged = this.FindFunction("BatmanOnGargoyle", false);
+        var funcManaged = this.FindFunction(ref __name_BatmanOnGargoyle, "BatmanOnGargoyle", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_SetInXrayMode;
     /// <summary>
     /// Function: SetInXrayMode
     /// </summary>
     public unsafe virtual void SetInXrayMode(bool On, bool bForceOff)
     {
-        var funcManaged = this.FindFunction("SetInXrayMode", false);
+        if (__fn_SetInXrayMode?.IsValid != true) __fn_SetInXrayMode = this.FindFunction("SetInXrayMode", true);
+        var funcManaged = __fn_SetInXrayMode;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(On, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bForceOff, paramsPtr + 4);

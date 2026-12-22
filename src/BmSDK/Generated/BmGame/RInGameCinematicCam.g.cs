@@ -78,12 +78,14 @@ public partial class RInGameCinematicCam : BmSDK.BmGame.RCameraActor, BmSDK.IGam
         where TComponent : class, Framework.IScriptComponent<RInGameCinematicCam>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_LookAround;
     /// <summary>
     /// Function: LookAround
     /// </summary>
     public unsafe virtual void LookAround(float DeltaTime, BmSDK.Rotator LookInput)
     {
-        var funcManaged = this.FindFunction("LookAround", false);
+        if (__fn_LookAround?.IsValid != true) __fn_LookAround = this.FindFunction("LookAround", true);
+        var funcManaged = __fn_LookAround;
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(LookInput, paramsPtr + 4);
@@ -91,34 +93,40 @@ public partial class RInGameCinematicCam : BmSDK.BmGame.RCameraActor, BmSDK.IGam
         return;
     }
 
+    private static BmSDK.Function __fn_Finished;
     /// <summary>
     /// Function: Finished
     /// </summary>
     public unsafe virtual void Finished()
     {
-        var funcManaged = this.FindFunction("Finished", false);
+        if (__fn_Finished?.IsValid != true) __fn_Finished = this.FindFunction("Finished", true);
+        var funcManaged = __fn_Finished;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_DeferredFinish;
     /// <summary>
     /// Function: DeferredFinish
     /// </summary>
     public unsafe virtual void DeferredFinish()
     {
-        var funcManaged = this.FindFunction("DeferredFinish", false);
+        if (__fn_DeferredFinish?.IsValid != true) __fn_DeferredFinish = this.FindFunction("DeferredFinish", true);
+        var funcManaged = __fn_DeferredFinish;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_StaticAnim;
     /// <summary>
     /// Function: StaticAnim
     /// </summary>
     public unsafe virtual bool StaticAnim(BmSDK.FName AnimName, bool bNewMirrored = default, BmSDK.Engine.AnimSet NewCustomAnimSet = default, BmSDK.Engine.Actor CollisionTarget = default, float FOV = default, System.Numerics.Vector3 FallBackTargetOffset = default, float NewBlendTime = default)
     {
-        var funcManaged = this.FindFunction("StaticAnim", false);
+        if (__fn_StaticAnim?.IsValid != true) __fn_StaticAnim = this.FindFunction("StaticAnim", true);
+        var funcManaged = __fn_StaticAnim;
         byte* paramsPtr = stackalloc byte[44];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(AnimName, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bNewMirrored, paramsPtr + 8);
@@ -131,12 +139,14 @@ public partial class RInGameCinematicCam : BmSDK.BmGame.RCameraActor, BmSDK.IGam
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 40);
     }
 
+    private static BmSDK.Function __fn_PlayAnim;
     /// <summary>
     /// Function: PlayAnim
     /// </summary>
     public unsafe virtual bool PlayAnim(BmSDK.FName AnimName, bool bNewMirrored = default, bool bNewLooping = default, BmSDK.Engine.AnimSet NewCustomAnimSet = default, BmSDK.Engine.Actor CollisionTarget = default, float FOV = default, System.Numerics.Vector3 FallBackTargetOffset = default, bool bHardCut = default, float NewBlendTime = default, float StartTime = default)
     {
-        var funcManaged = this.FindFunction("PlayAnim", false);
+        if (__fn_PlayAnim?.IsValid != true) __fn_PlayAnim = this.FindFunction("PlayAnim", true);
+        var funcManaged = __fn_PlayAnim;
         byte* paramsPtr = stackalloc byte[56];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(AnimName, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bNewMirrored, paramsPtr + 8);
@@ -152,12 +162,14 @@ public partial class RInGameCinematicCam : BmSDK.BmGame.RCameraActor, BmSDK.IGam
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 52);
     }
 
+    private static BmSDK.Function __fn_IsCameraBlockedFromTarget;
     /// <summary>
     /// Function: IsCameraBlockedFromTarget
     /// </summary>
     public unsafe virtual bool IsCameraBlockedFromTarget(out BmSDK.Engine.Actor BlockActor, out float BlockTime, System.Numerics.Vector3 TestTarget, float NormalisedTime)
     {
-        var funcManaged = this.FindFunction("IsCameraBlockedFromTarget", false);
+        if (__fn_IsCameraBlockedFromTarget?.IsValid != true) __fn_IsCameraBlockedFromTarget = this.FindFunction("IsCameraBlockedFromTarget", true);
+        var funcManaged = __fn_IsCameraBlockedFromTarget;
         byte* paramsPtr = stackalloc byte[28];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(TestTarget, paramsPtr + 8);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NormalisedTime, paramsPtr + 20);
@@ -174,12 +186,14 @@ public partial class RInGameCinematicCam : BmSDK.BmGame.RCameraActor, BmSDK.IGam
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 24);
     }
 
+    private static BmSDK.Function __fn_FindCameraLocationAtTime;
     /// <summary>
     /// Function: FindCameraLocationAtTime
     /// </summary>
     public unsafe virtual bool FindCameraLocationAtTime(out System.Numerics.Vector3 CameraLocation, out BmSDK.Rotator CameraRotation, float NormalisedTime)
     {
-        var funcManaged = this.FindFunction("FindCameraLocationAtTime", false);
+        if (__fn_FindCameraLocationAtTime?.IsValid != true) __fn_FindCameraLocationAtTime = this.FindFunction("FindCameraLocationAtTime", true);
+        var funcManaged = __fn_FindCameraLocationAtTime;
         byte* paramsPtr = stackalloc byte[32];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NormalisedTime, paramsPtr + 24);
         var oldFlags = funcManaged.FunctionFlags;
@@ -195,12 +209,14 @@ public partial class RInGameCinematicCam : BmSDK.BmGame.RCameraActor, BmSDK.IGam
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 28);
     }
 
+    private static BmSDK.Function __fn_AnimStarted;
     /// <summary>
     /// Function: AnimStarted
     /// </summary>
     public unsafe virtual void AnimStarted()
     {
-        var funcManaged = this.FindFunction("AnimStarted", false);
+        if (__fn_AnimStarted?.IsValid != true) __fn_AnimStarted = this.FindFunction("AnimStarted", true);
+        var funcManaged = __fn_AnimStarted;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -213,12 +229,14 @@ public partial class RInGameCinematicCam : BmSDK.BmGame.RCameraActor, BmSDK.IGam
         return;
     }
 
+    private static BmSDK.Function __fn_CanFindAnimation;
     /// <summary>
     /// Function: CanFindAnimation
     /// </summary>
     public unsafe virtual bool CanFindAnimation(BmSDK.FName AnimName)
     {
-        var funcManaged = this.FindFunction("CanFindAnimation", false);
+        if (__fn_CanFindAnimation?.IsValid != true) __fn_CanFindAnimation = this.FindFunction("CanFindAnimation", true);
+        var funcManaged = __fn_CanFindAnimation;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(AnimName, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -232,12 +250,14 @@ public partial class RInGameCinematicCam : BmSDK.BmGame.RCameraActor, BmSDK.IGam
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 8);
     }
 
+    private static BmSDK.Function __fn_UpdateAnimation;
     /// <summary>
     /// Function: UpdateAnimation
     /// </summary>
     public unsafe virtual void UpdateAnimation(float DeltaTime)
     {
-        var funcManaged = this.FindFunction("UpdateAnimation", false);
+        if (__fn_UpdateAnimation?.IsValid != true) __fn_UpdateAnimation = this.FindFunction("UpdateAnimation", true);
+        var funcManaged = __fn_UpdateAnimation;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -251,12 +271,14 @@ public partial class RInGameCinematicCam : BmSDK.BmGame.RCameraActor, BmSDK.IGam
         return;
     }
 
+    private static BmSDK.Function __fn_GetSequenceLength;
     /// <summary>
     /// Function: GetSequenceLength
     /// </summary>
     public unsafe virtual float GetSequenceLength()
     {
-        var funcManaged = this.FindFunction("GetSequenceLength", false);
+        if (__fn_GetSequenceLength?.IsValid != true) __fn_GetSequenceLength = this.FindFunction("GetSequenceLength", true);
+        var funcManaged = __fn_GetSequenceLength;
         byte* paramsPtr = stackalloc byte[4];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -269,12 +291,14 @@ public partial class RInGameCinematicCam : BmSDK.BmGame.RCameraActor, BmSDK.IGam
         return BmSDK.Framework.MarshalUtil.ToManaged<float>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_SetNormalizedTime;
     /// <summary>
     /// Function: SetNormalizedTime
     /// </summary>
     public unsafe virtual void SetNormalizedTime(float NormTime)
     {
-        var funcManaged = this.FindFunction("SetNormalizedTime", false);
+        if (__fn_SetNormalizedTime?.IsValid != true) __fn_SetNormalizedTime = this.FindFunction("SetNormalizedTime", true);
+        var funcManaged = __fn_SetNormalizedTime;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NormTime, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -288,12 +312,13 @@ public partial class RInGameCinematicCam : BmSDK.BmGame.RCameraActor, BmSDK.IGam
         return;
     }
 
+    private static BmSDK.FName __name_Tick;
     /// <summary>
     /// Function: Tick
     /// </summary>
     public unsafe override void Tick(float DeltaTime)
     {
-        var funcManaged = this.FindFunction("Tick", false);
+        var funcManaged = this.FindFunction(ref __name_Tick, "Tick", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);

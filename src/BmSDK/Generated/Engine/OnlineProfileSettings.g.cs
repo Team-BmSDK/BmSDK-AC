@@ -78,12 +78,13 @@ public partial class OnlineProfileSettings : BmSDK.Engine.OnlinePlayerStorage, B
         where TComponent : class, Framework.IScriptComponent<OnlineProfileSettings>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_SetToDefaults;
     /// <summary>
     /// Function: SetToDefaults
     /// </summary>
     public unsafe override void SetToDefaults()
     {
-        var funcManaged = this.FindFunction("SetToDefaults", false);
+        var funcManaged = this.FindFunction(ref __name_SetToDefaults, "SetToDefaults", false);
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;

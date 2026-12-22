@@ -78,35 +78,41 @@ public partial class RExplosionPostProcess : BmSDK.GameObject, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<RExplosionPostProcess>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_Deactivate;
     /// <summary>
     /// Function: Deactivate
     /// </summary>
     public unsafe virtual void Deactivate()
     {
-        var funcManaged = this.FindFunction("Deactivate", false);
+        if (__fn_Deactivate?.IsValid != true) __fn_Deactivate = this.FindFunction("Deactivate", true);
+        var funcManaged = __fn_Deactivate;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_DrawUpdate;
     /// <summary>
     /// Function: DrawUpdate
     /// </summary>
     public unsafe virtual void DrawUpdate(BmSDK.Engine.HUD H)
     {
-        var funcManaged = this.FindFunction("DrawUpdate", false);
+        if (__fn_DrawUpdate?.IsValid != true) __fn_DrawUpdate = this.FindFunction("DrawUpdate", true);
+        var funcManaged = __fn_DrawUpdate;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(H, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_Update;
     /// <summary>
     /// Function: Update
     /// </summary>
     public unsafe virtual void Update(float DeltaTime)
     {
-        var funcManaged = this.FindFunction("Update", false);
+        if (__fn_Update?.IsValid != true) __fn_Update = this.FindFunction("Update", true);
+        var funcManaged = __fn_Update;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);

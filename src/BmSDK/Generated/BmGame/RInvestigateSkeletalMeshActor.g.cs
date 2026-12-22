@@ -78,23 +78,26 @@ public partial class RInvestigateSkeletalMeshActor : BmSDK.BmGame.RSkeletalMeshA
         where TComponent : class, Framework.IScriptComponent<RInvestigateSkeletalMeshActor>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_PostBeginPlay;
     /// <summary>
     /// Function: PostBeginPlay
     /// </summary>
     public unsafe override void PostBeginPlay()
     {
-        var funcManaged = this.FindFunction("PostBeginPlay", false);
+        var funcManaged = this.FindFunction(ref __name_PostBeginPlay, "PostBeginPlay", false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_HasActiveInvestigateInfoWithFlagCheck;
     /// <summary>
     /// Function: HasActiveInvestigateInfoWithFlagCheck
     /// </summary>
     public unsafe virtual bool HasActiveInvestigateInfoWithFlagCheck()
     {
-        var funcManaged = this.FindFunction("HasActiveInvestigateInfoWithFlagCheck", false);
+        if (__fn_HasActiveInvestigateInfoWithFlagCheck?.IsValid != true) __fn_HasActiveInvestigateInfoWithFlagCheck = this.FindFunction("HasActiveInvestigateInfoWithFlagCheck", true);
+        var funcManaged = __fn_HasActiveInvestigateInfoWithFlagCheck;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);

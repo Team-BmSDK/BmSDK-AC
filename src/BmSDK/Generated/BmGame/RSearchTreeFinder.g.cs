@@ -73,45 +73,50 @@ public partial class RSearchTreeFinder : BmSDK.Engine.Actor, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<RSearchTreeFinder>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_GetThoughtString;
     /// <summary>
     /// Function: GetThoughtString
     /// </summary>
     public unsafe virtual BmSDK.FString GetThoughtString()
     {
-        var funcManaged = this.FindFunction("GetThoughtString", false);
+        var funcManaged = this.FindFunction(ref __name_GetThoughtString, "GetThoughtString", false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(paramsPtr + 0);
     }
 
+    private static BmSDK.FName __name_Destroyed;
     /// <summary>
     /// Function: Destroyed
     /// </summary>
     public unsafe override void Destroyed()
     {
-        var funcManaged = this.FindFunction("Destroyed", false);
+        var funcManaged = this.FindFunction(ref __name_Destroyed, "Destroyed", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_Cleanup;
     /// <summary>
     /// Function: Cleanup
     /// </summary>
     public unsafe virtual void Cleanup()
     {
-        var funcManaged = this.FindFunction("Cleanup", false);
+        var funcManaged = this.FindFunction(ref __name_Cleanup, "Cleanup", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_RemoveDuplicateUnseenVerts;
     /// <summary>
     /// Function: RemoveDuplicateUnseenVerts
     /// </summary>
     public unsafe virtual void RemoveDuplicateUnseenVerts()
     {
-        var funcManaged = this.FindFunction("RemoveDuplicateUnseenVerts", false);
+        if (__fn_RemoveDuplicateUnseenVerts?.IsValid != true) __fn_RemoveDuplicateUnseenVerts = this.FindFunction("RemoveDuplicateUnseenVerts", true);
+        var funcManaged = __fn_RemoveDuplicateUnseenVerts;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -124,12 +129,14 @@ public partial class RSearchTreeFinder : BmSDK.Engine.Actor, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_CalculateBranchLengths;
     /// <summary>
     /// Function: CalculateBranchLengths
     /// </summary>
     public unsafe virtual void CalculateBranchLengths()
     {
-        var funcManaged = this.FindFunction("CalculateBranchLengths", false);
+        if (__fn_CalculateBranchLengths?.IsValid != true) __fn_CalculateBranchLengths = this.FindFunction("CalculateBranchLengths", true);
+        var funcManaged = __fn_CalculateBranchLengths;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -142,12 +149,14 @@ public partial class RSearchTreeFinder : BmSDK.Engine.Actor, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_CountBranchPoints;
     /// <summary>
     /// Function: CountBranchPoints
     /// </summary>
     public unsafe virtual void CountBranchPoints()
     {
-        var funcManaged = this.FindFunction("CountBranchPoints", false);
+        if (__fn_CountBranchPoints?.IsValid != true) __fn_CountBranchPoints = this.FindFunction("CountBranchPoints", true);
+        var funcManaged = __fn_CountBranchPoints;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -160,12 +169,14 @@ public partial class RSearchTreeFinder : BmSDK.Engine.Actor, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_BuildSearchPaths;
     /// <summary>
     /// Function: BuildSearchPaths
     /// </summary>
     public unsafe virtual void BuildSearchPaths()
     {
-        var funcManaged = this.FindFunction("BuildSearchPaths", false);
+        if (__fn_BuildSearchPaths?.IsValid != true) __fn_BuildSearchPaths = this.FindFunction("BuildSearchPaths", true);
+        var funcManaged = __fn_BuildSearchPaths;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -178,12 +189,14 @@ public partial class RSearchTreeFinder : BmSDK.Engine.Actor, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_AddUnseenVerts;
     /// <summary>
     /// Function: AddUnseenVerts
     /// </summary>
     public unsafe virtual void AddUnseenVerts()
     {
-        var funcManaged = this.FindFunction("AddUnseenVerts", false);
+        if (__fn_AddUnseenVerts?.IsValid != true) __fn_AddUnseenVerts = this.FindFunction("AddUnseenVerts", true);
+        var funcManaged = __fn_AddUnseenVerts;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -196,12 +209,14 @@ public partial class RSearchTreeFinder : BmSDK.Engine.Actor, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_ReduceBranches;
     /// <summary>
     /// Function: ReduceBranches
     /// </summary>
     public unsafe virtual void ReduceBranches()
     {
-        var funcManaged = this.FindFunction("ReduceBranches", false);
+        if (__fn_ReduceBranches?.IsValid != true) __fn_ReduceBranches = this.FindFunction("ReduceBranches", true);
+        var funcManaged = __fn_ReduceBranches;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -214,12 +229,14 @@ public partial class RSearchTreeFinder : BmSDK.Engine.Actor, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_ConnectVisitedEdges;
     /// <summary>
     /// Function: ConnectVisitedEdges
     /// </summary>
     public unsafe virtual void ConnectVisitedEdges()
     {
-        var funcManaged = this.FindFunction("ConnectVisitedEdges", false);
+        if (__fn_ConnectVisitedEdges?.IsValid != true) __fn_ConnectVisitedEdges = this.FindFunction("ConnectVisitedEdges", true);
+        var funcManaged = __fn_ConnectVisitedEdges;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -232,12 +249,14 @@ public partial class RSearchTreeFinder : BmSDK.Engine.Actor, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_DebugShowPaths;
     /// <summary>
     /// Function: DebugShowPaths
     /// </summary>
     public unsafe virtual void DebugShowPaths(bool bPersistent)
     {
-        var funcManaged = this.FindFunction("DebugShowPaths", false);
+        if (__fn_DebugShowPaths?.IsValid != true) __fn_DebugShowPaths = this.FindFunction("DebugShowPaths", true);
+        var funcManaged = __fn_DebugShowPaths;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bPersistent, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;

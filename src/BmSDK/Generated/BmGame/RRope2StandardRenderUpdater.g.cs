@@ -78,12 +78,13 @@ public partial class RRope2StandardRenderUpdater : BmSDK.BmGame.RRope2RenderUpda
         where TComponent : class, Framework.IScriptComponent<RRope2StandardRenderUpdater>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_SetMaterialOverride;
     /// <summary>
     /// Function: SetMaterialOverride
     /// </summary>
     public unsafe override void SetMaterialOverride(BmSDK.Engine.MaterialInstanceConstant OverrideMat)
     {
-        var funcManaged = this.FindFunction("SetMaterialOverride", false);
+        var funcManaged = this.FindFunction(ref __name_SetMaterialOverride, "SetMaterialOverride", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(OverrideMat, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;

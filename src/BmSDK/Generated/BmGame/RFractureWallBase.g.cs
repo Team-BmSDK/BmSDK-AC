@@ -78,36 +78,40 @@ public partial class RFractureWallBase : BmSDK.Engine.FracturedStaticMeshActor, 
         where TComponent : class, Framework.IScriptComponent<RFractureWallBase>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_UnlinkToActor;
     /// <summary>
     /// Function: UnlinkToActor
     /// </summary>
     public unsafe override bool UnlinkToActor(BmSDK.Engine.Actor LinkTarget)
     {
-        var funcManaged = this.FindFunction("UnlinkToActor", false);
+        var funcManaged = this.FindFunction(ref __name_UnlinkToActor, "UnlinkToActor", false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(LinkTarget, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 4);
     }
 
+    private static BmSDK.FName __name_LinkToActor;
     /// <summary>
     /// Function: LinkToActor
     /// </summary>
     public unsafe override bool LinkToActor(BmSDK.Engine.Actor LinkTarget)
     {
-        var funcManaged = this.FindFunction("LinkToActor", false);
+        var funcManaged = this.FindFunction(ref __name_LinkToActor, "LinkToActor", false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(LinkTarget, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 4);
     }
 
+    private static BmSDK.Function __fn_LinkToGrapplePoint;
     /// <summary>
     /// Function: LinkToGrapplePoint
     /// </summary>
     public unsafe virtual bool LinkToGrapplePoint(BmSDK.Engine.Actor LinkActor, bool LinkOrUnlink)
     {
-        var funcManaged = this.FindFunction("LinkToGrapplePoint", false);
+        if (__fn_LinkToGrapplePoint?.IsValid != true) __fn_LinkToGrapplePoint = this.FindFunction("LinkToGrapplePoint", true);
+        var funcManaged = __fn_LinkToGrapplePoint;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(LinkActor, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(LinkOrUnlink, paramsPtr + 4);
@@ -122,24 +126,28 @@ public partial class RFractureWallBase : BmSDK.Engine.FracturedStaticMeshActor, 
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 8);
     }
 
+    private static BmSDK.Function __fn_LoadFragmentRemovedState;
     /// <summary>
     /// Function: LoadFragmentRemovedState
     /// </summary>
     public unsafe virtual bool LoadFragmentRemovedState(int FragmentIndex)
     {
-        var funcManaged = this.FindFunction("LoadFragmentRemovedState", false);
+        if (__fn_LoadFragmentRemovedState?.IsValid != true) __fn_LoadFragmentRemovedState = this.FindFunction("LoadFragmentRemovedState", true);
+        var funcManaged = __fn_LoadFragmentRemovedState;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(FragmentIndex, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 4);
     }
 
+    private static BmSDK.Function __fn_DoFractureWallExplodeAlert;
     /// <summary>
     /// Function: DoFractureWallExplodeAlert
     /// </summary>
     public unsafe virtual void DoFractureWallExplodeAlert(System.Numerics.Vector3 ExplosionCentre, System.Numerics.Vector3 WallNormal)
     {
-        var funcManaged = this.FindFunction("DoFractureWallExplodeAlert", false);
+        if (__fn_DoFractureWallExplodeAlert?.IsValid != true) __fn_DoFractureWallExplodeAlert = this.FindFunction("DoFractureWallExplodeAlert", true);
+        var funcManaged = __fn_DoFractureWallExplodeAlert;
         byte* paramsPtr = stackalloc byte[24];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ExplosionCentre, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(WallNormal, paramsPtr + 12);
@@ -147,34 +155,40 @@ public partial class RFractureWallBase : BmSDK.Engine.FracturedStaticMeshActor, 
         return;
     }
 
+    private static BmSDK.Function __fn_LoadHasExplodedToSideState;
     /// <summary>
     /// Function: LoadHasExplodedToSideState
     /// </summary>
     public unsafe virtual void LoadHasExplodedToSideState()
     {
-        var funcManaged = this.FindFunction("LoadHasExplodedToSideState", false);
+        if (__fn_LoadHasExplodedToSideState?.IsValid != true) __fn_LoadHasExplodedToSideState = this.FindFunction("LoadHasExplodedToSideState", true);
+        var funcManaged = __fn_LoadHasExplodedToSideState;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_SaveHasExplodedToSideState;
     /// <summary>
     /// Function: SaveHasExplodedToSideState
     /// </summary>
     public unsafe virtual void SaveHasExplodedToSideState()
     {
-        var funcManaged = this.FindFunction("SaveHasExplodedToSideState", false);
+        if (__fn_SaveHasExplodedToSideState?.IsValid != true) __fn_SaveHasExplodedToSideState = this.FindFunction("SaveHasExplodedToSideState", true);
+        var funcManaged = __fn_SaveHasExplodedToSideState;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_SaveFragmentRemovedState;
     /// <summary>
     /// Function: SaveFragmentRemovedState
     /// </summary>
     public unsafe virtual void SaveFragmentRemovedState(int FragmentIndex, bool IsRemoved)
     {
-        var funcManaged = this.FindFunction("SaveFragmentRemovedState", false);
+        if (__fn_SaveFragmentRemovedState?.IsValid != true) __fn_SaveFragmentRemovedState = this.FindFunction("SaveFragmentRemovedState", true);
+        var funcManaged = __fn_SaveFragmentRemovedState;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(FragmentIndex, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(IsRemoved, paramsPtr + 4);
@@ -182,35 +196,39 @@ public partial class RFractureWallBase : BmSDK.Engine.FracturedStaticMeshActor, 
         return;
     }
 
+    private static BmSDK.Function __fn_TemporarilySuppressAIEvent;
     /// <summary>
     /// Function: TemporarilySuppressAIEvent
     /// </summary>
     public unsafe virtual void TemporarilySuppressAIEvent()
     {
-        var funcManaged = this.FindFunction("TemporarilySuppressAIEvent", false);
+        if (__fn_TemporarilySuppressAIEvent?.IsValid != true) __fn_TemporarilySuppressAIEvent = this.FindFunction("TemporarilySuppressAIEvent", true);
+        var funcManaged = __fn_TemporarilySuppressAIEvent;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_FallOverOnWall;
     /// <summary>
     /// Function: FallOverOnWall
     /// </summary>
     public unsafe virtual void FallOverOnWall(BmSDK.BmGame.RPawnCharacter PawnIter)
     {
-        var funcManaged = this.FindFunction("FallOverOnWall", false);
+        var funcManaged = this.FindFunction(ref __name_FallOverOnWall, "FallOverOnWall", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(PawnIter, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_TriggerWallCamera;
     /// <summary>
     /// Function: TriggerWallCamera
     /// </summary>
     public unsafe virtual void TriggerWallCamera(BmSDK.BmGame.RPlayerController PC, float TimeDelay, bool bForceCamera = default, bool bForLineLauncher = default)
     {
-        var funcManaged = this.FindFunction("TriggerWallCamera", false);
+        var funcManaged = this.FindFunction(ref __name_TriggerWallCamera, "TriggerWallCamera", false);
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(PC, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(TimeDelay, paramsPtr + 4);
@@ -220,24 +238,27 @@ public partial class RFractureWallBase : BmSDK.Engine.FracturedStaticMeshActor, 
         return;
     }
 
+    private static BmSDK.Function __fn_DisableNearbyTempGuardPoints;
     /// <summary>
     /// Function: DisableNearbyTempGuardPoints
     /// </summary>
     public unsafe virtual void DisableNearbyTempGuardPoints(System.Numerics.Vector3 ExplosionCentre)
     {
-        var funcManaged = this.FindFunction("DisableNearbyTempGuardPoints", false);
+        if (__fn_DisableNearbyTempGuardPoints?.IsValid != true) __fn_DisableNearbyTempGuardPoints = this.FindFunction("DisableNearbyTempGuardPoints", true);
+        var funcManaged = __fn_DisableNearbyTempGuardPoints;
         byte* paramsPtr = stackalloc byte[28];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ExplosionCentre, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_OnWallSmashed;
     /// <summary>
     /// Function: OnWallSmashed
     /// </summary>
     public unsafe virtual void OnWallSmashed(System.Numerics.Vector3 ExplosionCentre, int NumPiecesRemoved)
     {
-        var funcManaged = this.FindFunction("OnWallSmashed", false);
+        var funcManaged = this.FindFunction(ref __name_OnWallSmashed, "OnWallSmashed", false);
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ExplosionCentre, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NumPiecesRemoved, paramsPtr + 12);
@@ -245,45 +266,50 @@ public partial class RFractureWallBase : BmSDK.Engine.FracturedStaticMeshActor, 
         return;
     }
 
+    private static BmSDK.FName __name_PreStreamOut;
     /// <summary>
     /// Function: PreStreamOut
     /// </summary>
     public unsafe override void PreStreamOut()
     {
-        var funcManaged = this.FindFunction("PreStreamOut", false);
+        var funcManaged = this.FindFunction(ref __name_PreStreamOut, "PreStreamOut", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_Destroyed;
     /// <summary>
     /// Function: Destroyed
     /// </summary>
     public unsafe override void Destroyed()
     {
-        var funcManaged = this.FindFunction("Destroyed", false);
+        var funcManaged = this.FindFunction(ref __name_Destroyed, "Destroyed", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_PostBeginPlay;
     /// <summary>
     /// Function: PostBeginPlay
     /// </summary>
     public unsafe override void PostBeginPlay()
     {
-        var funcManaged = this.FindFunction("PostBeginPlay", false);
+        var funcManaged = this.FindFunction(ref __name_PostBeginPlay, "PostBeginPlay", false);
         byte* paramsPtr = stackalloc byte[24];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_IsHorizontal;
     /// <summary>
     /// Function: IsHorizontal
     /// </summary>
     public unsafe virtual bool IsHorizontal()
     {
-        var funcManaged = this.FindFunction("IsHorizontal", false);
+        if (__fn_IsHorizontal?.IsValid != true) __fn_IsHorizontal = this.FindFunction("IsHorizontal", true);
+        var funcManaged = __fn_IsHorizontal;
         byte* paramsPtr = stackalloc byte[4];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -296,12 +322,14 @@ public partial class RFractureWallBase : BmSDK.Engine.FracturedStaticMeshActor, 
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_GetNumVisibleFragments;
     /// <summary>
     /// Function: GetNumVisibleFragments
     /// </summary>
     public unsafe virtual int GetNumVisibleFragments()
     {
-        var funcManaged = this.FindFunction("GetNumVisibleFragments", false);
+        if (__fn_GetNumVisibleFragments?.IsValid != true) __fn_GetNumVisibleFragments = this.FindFunction("GetNumVisibleFragments", true);
+        var funcManaged = __fn_GetNumVisibleFragments;
         byte* paramsPtr = stackalloc byte[4];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -314,12 +342,14 @@ public partial class RFractureWallBase : BmSDK.Engine.FracturedStaticMeshActor, 
         return BmSDK.Framework.MarshalUtil.ToManaged<int>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_UpdateWallState;
     /// <summary>
     /// Function: UpdateWallState
     /// </summary>
     public unsafe virtual void UpdateWallState()
     {
-        var funcManaged = this.FindFunction("UpdateWallState", false);
+        if (__fn_UpdateWallState?.IsValid != true) __fn_UpdateWallState = this.FindFunction("UpdateWallState", true);
+        var funcManaged = __fn_UpdateWallState;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -332,12 +362,14 @@ public partial class RFractureWallBase : BmSDK.Engine.FracturedStaticMeshActor, 
         return;
     }
 
+    private static BmSDK.Function __fn_FindNearestPointOnEdge;
     /// <summary>
     /// Function: FindNearestPointOnEdge
     /// </summary>
     public unsafe virtual System.Numerics.Vector3 FindNearestPointOnEdge(System.Numerics.Vector3 TestPoint)
     {
-        var funcManaged = this.FindFunction("FindNearestPointOnEdge", false);
+        if (__fn_FindNearestPointOnEdge?.IsValid != true) __fn_FindNearestPointOnEdge = this.FindFunction("FindNearestPointOnEdge", true);
+        var funcManaged = __fn_FindNearestPointOnEdge;
         byte* paramsPtr = stackalloc byte[24];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(TestPoint, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -351,12 +383,14 @@ public partial class RFractureWallBase : BmSDK.Engine.FracturedStaticMeshActor, 
         return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 12);
     }
 
+    private static BmSDK.Function __fn_HandleExplode;
     /// <summary>
     /// Function: HandleExplode
     /// </summary>
     public unsafe virtual void HandleExplode(BmSDK.BmGame.RFractureWallBase.FRFractureWallExplosionTriggerData Explosion)
     {
-        var funcManaged = this.FindFunction("HandleExplode", false);
+        if (__fn_HandleExplode?.IsValid != true) __fn_HandleExplode = this.FindFunction("HandleExplode", true);
+        var funcManaged = __fn_HandleExplode;
         byte* paramsPtr = stackalloc byte[32];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Explosion, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -370,12 +404,14 @@ public partial class RFractureWallBase : BmSDK.Engine.FracturedStaticMeshActor, 
         return;
     }
 
+    private static BmSDK.Function __fn_GetWallSideForPoint;
     /// <summary>
     /// Function: GetWallSideForPoint
     /// </summary>
     public unsafe virtual BmSDK.BmGame.RFractureWallBase.EFractureWallSide GetWallSideForPoint(System.Numerics.Vector3 TestPoint)
     {
-        var funcManaged = this.FindFunction("GetWallSideForPoint", false);
+        if (__fn_GetWallSideForPoint?.IsValid != true) __fn_GetWallSideForPoint = this.FindFunction("GetWallSideForPoint", true);
+        var funcManaged = __fn_GetWallSideForPoint;
         byte* paramsPtr = stackalloc byte[13];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(TestPoint, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -389,12 +425,14 @@ public partial class RFractureWallBase : BmSDK.Engine.FracturedStaticMeshActor, 
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RFractureWallBase.EFractureWallSide>(paramsPtr + 12);
     }
 
+    private static BmSDK.Function __fn_GetWallNormalForSide;
     /// <summary>
     /// Function: GetWallNormalForSide
     /// </summary>
     public unsafe virtual System.Numerics.Vector3 GetWallNormalForSide(BmSDK.BmGame.RFractureWallBase.EFractureWallSide FractureWallSide)
     {
-        var funcManaged = this.FindFunction("GetWallNormalForSide", false);
+        if (__fn_GetWallNormalForSide?.IsValid != true) __fn_GetWallNormalForSide = this.FindFunction("GetWallNormalForSide", true);
+        var funcManaged = __fn_GetWallNormalForSide;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(FractureWallSide, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -408,23 +446,27 @@ public partial class RFractureWallBase : BmSDK.Engine.FracturedStaticMeshActor, 
         return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 4);
     }
 
+    private static BmSDK.Function __fn_GetGlanceScore;
     /// <summary>
     /// Function: GetGlanceScore
     /// </summary>
     public unsafe virtual int GetGlanceScore()
     {
-        var funcManaged = this.FindFunction("GetGlanceScore", false);
+        if (__fn_GetGlanceScore?.IsValid != true) __fn_GetGlanceScore = this.FindFunction("GetGlanceScore", true);
+        var funcManaged = __fn_GetGlanceScore;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<int>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_SetPathObstacleActive;
     /// <summary>
     /// Function: SetPathObstacleActive
     /// </summary>
     public unsafe virtual void SetPathObstacleActive(bool bNewActive)
     {
-        var funcManaged = this.FindFunction("SetPathObstacleActive", false);
+        if (__fn_SetPathObstacleActive?.IsValid != true) __fn_SetPathObstacleActive = this.FindFunction("SetPathObstacleActive", true);
+        var funcManaged = __fn_SetPathObstacleActive;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bNewActive, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -438,12 +480,14 @@ public partial class RFractureWallBase : BmSDK.Engine.FracturedStaticMeshActor, 
         return;
     }
 
+    private static BmSDK.Function __fn_LoadFractureState;
     /// <summary>
     /// Function: LoadFractureState
     /// </summary>
     public unsafe void LoadFractureState()
     {
-        var funcManaged = BmSDK.GameObject.StaticFindObjectChecked<BmSDK.Function>(BmSDK.Function.StaticClass(), null, "BmGame.RFractureWallBase.LoadFractureState", true);
+        if (__fn_LoadFractureState?.IsValid != true) __fn_LoadFractureState = StaticClass().DefaultObject.FindFunction("LoadFractureState", true);
+        var funcManaged = __fn_LoadFractureState;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -456,12 +500,14 @@ public partial class RFractureWallBase : BmSDK.Engine.FracturedStaticMeshActor, 
         return;
     }
 
+    private static BmSDK.Function __fn_SaveFractureState;
     /// <summary>
     /// Function: SaveFractureState
     /// </summary>
     public unsafe void SaveFractureState()
     {
-        var funcManaged = BmSDK.GameObject.StaticFindObjectChecked<BmSDK.Function>(BmSDK.Function.StaticClass(), null, "BmGame.RFractureWallBase.SaveFractureState", true);
+        if (__fn_SaveFractureState?.IsValid != true) __fn_SaveFractureState = StaticClass().DefaultObject.FindFunction("SaveFractureState", true);
+        var funcManaged = __fn_SaveFractureState;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -474,12 +520,14 @@ public partial class RFractureWallBase : BmSDK.Engine.FracturedStaticMeshActor, 
         return;
     }
 
+    private static BmSDK.Function __fn_KnockOverBasedPawns;
     /// <summary>
     /// Function: KnockOverBasedPawns
     /// </summary>
     public unsafe virtual int KnockOverBasedPawns()
     {
-        var funcManaged = this.FindFunction("KnockOverBasedPawns", false);
+        if (__fn_KnockOverBasedPawns?.IsValid != true) __fn_KnockOverBasedPawns = this.FindFunction("KnockOverBasedPawns", true);
+        var funcManaged = __fn_KnockOverBasedPawns;
         byte* paramsPtr = stackalloc byte[4];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -492,12 +540,14 @@ public partial class RFractureWallBase : BmSDK.Engine.FracturedStaticMeshActor, 
         return BmSDK.Framework.MarshalUtil.ToManaged<int>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_RegisterExplodeSide;
     /// <summary>
     /// Function: RegisterExplodeSide
     /// </summary>
     public unsafe virtual void RegisterExplodeSide(BmSDK.Engine.FracturedStaticMeshActor.FBreakOffPartsData BreakData)
     {
-        var funcManaged = this.FindFunction("RegisterExplodeSide", false);
+        if (__fn_RegisterExplodeSide?.IsValid != true) __fn_RegisterExplodeSide = this.FindFunction("RegisterExplodeSide", true);
+        var funcManaged = __fn_RegisterExplodeSide;
         byte* paramsPtr = stackalloc byte[84];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(BreakData, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -511,12 +561,14 @@ public partial class RFractureWallBase : BmSDK.Engine.FracturedStaticMeshActor, 
         return;
     }
 
+    private static BmSDK.Function __fn_GetHarpoonTargetLocation;
     /// <summary>
     /// Function: GetHarpoonTargetLocation
     /// </summary>
     public unsafe virtual System.Numerics.Vector3 GetHarpoonTargetLocation(int ChunkIndex, System.Numerics.Vector3 PlayerLocation)
     {
-        var funcManaged = this.FindFunction("GetHarpoonTargetLocation", false);
+        if (__fn_GetHarpoonTargetLocation?.IsValid != true) __fn_GetHarpoonTargetLocation = this.FindFunction("GetHarpoonTargetLocation", true);
+        var funcManaged = __fn_GetHarpoonTargetLocation;
         byte* paramsPtr = stackalloc byte[28];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ChunkIndex, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(PlayerLocation, paramsPtr + 4);
@@ -531,12 +583,14 @@ public partial class RFractureWallBase : BmSDK.Engine.FracturedStaticMeshActor, 
         return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 16);
     }
 
+    private static BmSDK.Function __fn_GetWallBasePos;
     /// <summary>
     /// Function: GetWallBasePos
     /// </summary>
     public unsafe virtual System.Numerics.Vector3 GetWallBasePos()
     {
-        var funcManaged = this.FindFunction("GetWallBasePos", false);
+        if (__fn_GetWallBasePos?.IsValid != true) __fn_GetWallBasePos = this.FindFunction("GetWallBasePos", true);
+        var funcManaged = __fn_GetWallBasePos;
         byte* paramsPtr = stackalloc byte[12];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -549,12 +603,14 @@ public partial class RFractureWallBase : BmSDK.Engine.FracturedStaticMeshActor, 
         return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_GetWallBoundsRadius;
     /// <summary>
     /// Function: GetWallBoundsRadius
     /// </summary>
     public unsafe virtual float GetWallBoundsRadius()
     {
-        var funcManaged = this.FindFunction("GetWallBoundsRadius", false);
+        if (__fn_GetWallBoundsRadius?.IsValid != true) __fn_GetWallBoundsRadius = this.FindFunction("GetWallBoundsRadius", true);
+        var funcManaged = __fn_GetWallBoundsRadius;
         byte* paramsPtr = stackalloc byte[4];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -567,12 +623,14 @@ public partial class RFractureWallBase : BmSDK.Engine.FracturedStaticMeshActor, 
         return BmSDK.Framework.MarshalUtil.ToManaged<float>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_GetWallBounds;
     /// <summary>
     /// Function: GetWallBounds
     /// </summary>
     public unsafe virtual System.Numerics.Vector3 GetWallBounds()
     {
-        var funcManaged = this.FindFunction("GetWallBounds", false);
+        if (__fn_GetWallBounds?.IsValid != true) __fn_GetWallBounds = this.FindFunction("GetWallBounds", true);
+        var funcManaged = __fn_GetWallBounds;
         byte* paramsPtr = stackalloc byte[12];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -585,12 +643,14 @@ public partial class RFractureWallBase : BmSDK.Engine.FracturedStaticMeshActor, 
         return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_GetWallCentreInLocalSpace;
     /// <summary>
     /// Function: GetWallCentreInLocalSpace
     /// </summary>
     public unsafe virtual System.Numerics.Vector3 GetWallCentreInLocalSpace()
     {
-        var funcManaged = this.FindFunction("GetWallCentreInLocalSpace", false);
+        if (__fn_GetWallCentreInLocalSpace?.IsValid != true) __fn_GetWallCentreInLocalSpace = this.FindFunction("GetWallCentreInLocalSpace", true);
+        var funcManaged = __fn_GetWallCentreInLocalSpace;
         byte* paramsPtr = stackalloc byte[12];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -603,12 +663,14 @@ public partial class RFractureWallBase : BmSDK.Engine.FracturedStaticMeshActor, 
         return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_GetWallCentre;
     /// <summary>
     /// Function: GetWallCentre
     /// </summary>
     public unsafe virtual System.Numerics.Vector3 GetWallCentre()
     {
-        var funcManaged = this.FindFunction("GetWallCentre", false);
+        if (__fn_GetWallCentre?.IsValid != true) __fn_GetWallCentre = this.FindFunction("GetWallCentre", true);
+        var funcManaged = __fn_GetWallCentre;
         byte* paramsPtr = stackalloc byte[12];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -621,12 +683,13 @@ public partial class RFractureWallBase : BmSDK.Engine.FracturedStaticMeshActor, 
         return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 0);
     }
 
+    private static BmSDK.FName __name_GetFOVCheckLocation;
     /// <summary>
     /// Function: GetFOVCheckLocation
     /// </summary>
     public unsafe override System.Numerics.Vector3 GetFOVCheckLocation()
     {
-        var funcManaged = this.FindFunction("GetFOVCheckLocation", false);
+        var funcManaged = this.FindFunction(ref __name_GetFOVCheckLocation, "GetFOVCheckLocation", false);
         byte* paramsPtr = stackalloc byte[12];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -639,12 +702,13 @@ public partial class RFractureWallBase : BmSDK.Engine.FracturedStaticMeshActor, 
         return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 0);
     }
 
+    private static BmSDK.FName __name_GetTargetLocation;
     /// <summary>
     /// Function: GetTargetLocation
     /// </summary>
     public unsafe override System.Numerics.Vector3 GetTargetLocation(BmSDK.Engine.Actor RequestedBy = default, bool bRequestAlternateLoc = default)
     {
-        var funcManaged = this.FindFunction("GetTargetLocation", false);
+        var funcManaged = this.FindFunction(ref __name_GetTargetLocation, "GetTargetLocation", false);
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(RequestedBy, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bRequestAlternateLoc, paramsPtr + 4);
@@ -659,12 +723,14 @@ public partial class RFractureWallBase : BmSDK.Engine.FracturedStaticMeshActor, 
         return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 8);
     }
 
+    private static BmSDK.Function __fn_GetFragmentSaveName;
     /// <summary>
     /// Function: GetFragmentSaveName
     /// </summary>
     public unsafe virtual BmSDK.FString GetFragmentSaveName(int FragmentIndex)
     {
-        var funcManaged = this.FindFunction("GetFragmentSaveName", false);
+        if (__fn_GetFragmentSaveName?.IsValid != true) __fn_GetFragmentSaveName = this.FindFunction("GetFragmentSaveName", true);
+        var funcManaged = __fn_GetFragmentSaveName;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(FragmentIndex, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -678,12 +744,14 @@ public partial class RFractureWallBase : BmSDK.Engine.FracturedStaticMeshActor, 
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(paramsPtr + 4);
     }
 
+    private static BmSDK.Function __fn_GetHasInvisibleWallParts;
     /// <summary>
     /// Function: GetHasInvisibleWallParts
     /// </summary>
     public unsafe virtual bool GetHasInvisibleWallParts()
     {
-        var funcManaged = this.FindFunction("GetHasInvisibleWallParts", false);
+        if (__fn_GetHasInvisibleWallParts?.IsValid != true) __fn_GetHasInvisibleWallParts = this.FindFunction("GetHasInvisibleWallParts", true);
+        var funcManaged = __fn_GetHasInvisibleWallParts;
         byte* paramsPtr = stackalloc byte[4];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;

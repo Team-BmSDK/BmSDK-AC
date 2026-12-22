@@ -78,12 +78,14 @@ public partial class RCameraActor : BmSDK.Engine.CameraActor, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<RCameraActor>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_ApplyCameraModifiers;
     /// <summary>
     /// Function: ApplyCameraModifiers
     /// </summary>
     public unsafe virtual void ApplyCameraModifiers(float DeltaTime, out BmSDK.GameObject.FTPOV OutPOV)
     {
-        var funcManaged = this.FindFunction("ApplyCameraModifiers", false);
+        if (__fn_ApplyCameraModifiers?.IsValid != true) __fn_ApplyCameraModifiers = this.FindFunction("ApplyCameraModifiers", true);
+        var funcManaged = __fn_ApplyCameraModifiers;
         byte* paramsPtr = stackalloc byte[32];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -91,12 +93,14 @@ public partial class RCameraActor : BmSDK.Engine.CameraActor, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_CorrectFOV;
     /// <summary>
     /// Function: CorrectFOV
     /// </summary>
     public unsafe virtual void CorrectFOV(out float CorrectedFOV, BmSDK.BmGame.R3rdPersonCamera OwnerCam)
     {
-        var funcManaged = this.FindFunction("CorrectFOV", false);
+        if (__fn_CorrectFOV?.IsValid != true) __fn_CorrectFOV = this.FindFunction("CorrectFOV", true);
+        var funcManaged = __fn_CorrectFOV;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(OwnerCam, paramsPtr + 4);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -104,12 +108,13 @@ public partial class RCameraActor : BmSDK.Engine.CameraActor, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.FName __name_GetCameraView;
     /// <summary>
     /// Function: GetCameraView
     /// </summary>
     public unsafe override void GetCameraView(float DeltaTime, out BmSDK.GameObject.FTPOV OutPOV)
     {
-        var funcManaged = this.FindFunction("GetCameraView", false);
+        var funcManaged = this.FindFunction(ref __name_GetCameraView, "GetCameraView", false);
         byte* paramsPtr = stackalloc byte[32];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -117,12 +122,14 @@ public partial class RCameraActor : BmSDK.Engine.CameraActor, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_CorrectedAspectRatioFOV;
     /// <summary>
     /// Function: CorrectedAspectRatioFOV
     /// </summary>
     public unsafe virtual float CorrectedAspectRatioFOV(out float CorrectedFOV, BmSDK.BmGame.R3rdPersonCamera OwnerCam)
     {
-        var funcManaged = this.FindFunction("CorrectedAspectRatioFOV", false);
+        if (__fn_CorrectedAspectRatioFOV?.IsValid != true) __fn_CorrectedAspectRatioFOV = this.FindFunction("CorrectedAspectRatioFOV", true);
+        var funcManaged = __fn_CorrectedAspectRatioFOV;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(OwnerCam, paramsPtr + 4);
         var oldFlags = funcManaged.FunctionFlags;

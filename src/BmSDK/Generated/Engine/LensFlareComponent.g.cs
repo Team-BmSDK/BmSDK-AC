@@ -78,12 +78,14 @@ public partial class LensFlareComponent : BmSDK.Engine.PrimitiveComponent, BmSDK
         where TComponent : class, Framework.IScriptComponent<LensFlareComponent>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_SetIsActive;
     /// <summary>
     /// Function: SetIsActive
     /// </summary>
     public unsafe virtual void SetIsActive(bool bInIsActive)
     {
-        var funcManaged = this.FindFunction("SetIsActive", false);
+        if (__fn_SetIsActive?.IsValid != true) __fn_SetIsActive = this.FindFunction("SetIsActive", true);
+        var funcManaged = __fn_SetIsActive;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bInIsActive, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -97,12 +99,14 @@ public partial class LensFlareComponent : BmSDK.Engine.PrimitiveComponent, BmSDK
         return;
     }
 
+    private static BmSDK.Function __fn_SetSourceColor;
     /// <summary>
     /// Function: SetSourceColor
     /// </summary>
     public unsafe virtual void SetSourceColor(BmSDK.GameObject.FLinearColor InSourceColor)
     {
-        var funcManaged = this.FindFunction("SetSourceColor", false);
+        if (__fn_SetSourceColor?.IsValid != true) __fn_SetSourceColor = this.FindFunction("SetSourceColor", true);
+        var funcManaged = __fn_SetSourceColor;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(InSourceColor, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;

@@ -73,46 +73,50 @@ public partial class RPawnVillainGunJammerBase : BmSDK.BmScript.RPawnVillainGun,
         where TComponent : class, Framework.IScriptComponent<RPawnVillainGunJammerBase>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_GetJammerLocation;
     /// <summary>
     /// Function: GetJammerLocation
     /// </summary>
     public unsafe override bool GetJammerLocation(out System.Numerics.Vector3 JammerLocation)
     {
-        var funcManaged = this.FindFunction("GetJammerLocation", false);
+        var funcManaged = this.FindFunction(ref __name_GetJammerLocation, "GetJammerLocation", false);
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         JammerLocation = BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 12);
     }
 
+    private static BmSDK.FName __name_GetParameterInterference;
     /// <summary>
     /// Function: GetParameterInterference
     /// </summary>
     public unsafe override BmSDK.Engine.AkParameterName GetParameterInterference()
     {
-        var funcManaged = this.FindFunction("GetParameterInterference", false);
+        var funcManaged = this.FindFunction(ref __name_GetParameterInterference, "GetParameterInterference", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AkParameterName>(paramsPtr + 0);
     }
 
+    private static BmSDK.FName __name_GetParameterAngle;
     /// <summary>
     /// Function: GetParameterAngle
     /// </summary>
     public unsafe override BmSDK.Engine.AkParameterName GetParameterAngle()
     {
-        var funcManaged = this.FindFunction("GetParameterAngle", false);
+        var funcManaged = this.FindFunction(ref __name_GetParameterAngle, "GetParameterAngle", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AkParameterName>(paramsPtr + 0);
     }
 
+    private static BmSDK.FName __name_Died;
     /// <summary>
     /// Function: Died
     /// </summary>
     public unsafe override bool Died(BmSDK.Engine.Controller Killer, BmSDK.Class DamageType, System.Numerics.Vector3 HitLocation)
     {
-        var funcManaged = this.FindFunction("Died", false);
+        var funcManaged = this.FindFunction(ref __name_Died, "Died", false);
         byte* paramsPtr = stackalloc byte[28];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Killer, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DamageType, paramsPtr + 4);
@@ -121,23 +125,25 @@ public partial class RPawnVillainGunJammerBase : BmSDK.BmScript.RPawnVillainGun,
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 20);
     }
 
+    private static BmSDK.FName __name_AttachProps;
     /// <summary>
     /// Function: AttachProps
     /// </summary>
     public unsafe override void AttachProps()
     {
-        var funcManaged = this.FindFunction("AttachProps", false);
+        var funcManaged = this.FindFunction(ref __name_AttachProps, "AttachProps", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_RECDisableEquipment;
     /// <summary>
     /// Function: RECDisableEquipment
     /// </summary>
     public unsafe override void RECDisableEquipment()
     {
-        var funcManaged = this.FindFunction("RECDisableEquipment", false);
+        var funcManaged = this.FindFunction(ref __name_RECDisableEquipment, "RECDisableEquipment", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

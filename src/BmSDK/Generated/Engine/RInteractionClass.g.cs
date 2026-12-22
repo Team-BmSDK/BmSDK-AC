@@ -78,12 +78,14 @@ public partial class RInteractionClass : BmSDK.GameObject, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<RInteractionClass>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_ContainsActor;
     /// <summary>
     /// Function: ContainsActor
     /// </summary>
     public unsafe virtual bool ContainsActor(BmSDK.Engine.Actor TestActor)
     {
-        var funcManaged = this.FindFunction("ContainsActor", false);
+        if (__fn_ContainsActor?.IsValid != true) __fn_ContainsActor = this.FindFunction("ContainsActor", true);
+        var funcManaged = __fn_ContainsActor;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(TestActor, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;

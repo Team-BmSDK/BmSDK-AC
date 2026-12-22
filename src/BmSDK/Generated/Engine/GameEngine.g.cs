@@ -78,12 +78,14 @@ public partial class GameEngine : BmSDK.Engine._Engine, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<GameEngine>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_GetDLCManager;
     /// <summary>
     /// Function: GetDLCManager
     /// </summary>
     public unsafe static BmSDK.Engine.DownloadableContentManager GetDLCManager()
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("GetDLCManager", true);
+        if (__fn_GetDLCManager?.IsValid != true) __fn_GetDLCManager = StaticClass().DefaultObject.FindFunction("GetDLCManager", true);
+        var funcManaged = __fn_GetDLCManager;
         byte* paramsPtr = stackalloc byte[4];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -96,12 +98,14 @@ public partial class GameEngine : BmSDK.Engine._Engine, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.DownloadableContentManager>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_GetDLCEnumerator;
     /// <summary>
     /// Function: GetDLCEnumerator
     /// </summary>
     public unsafe static BmSDK.Engine.DownloadableContentEnumerator GetDLCEnumerator()
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("GetDLCEnumerator", true);
+        if (__fn_GetDLCEnumerator?.IsValid != true) __fn_GetDLCEnumerator = StaticClass().DefaultObject.FindFunction("GetDLCEnumerator", true);
+        var funcManaged = __fn_GetDLCEnumerator;
         byte* paramsPtr = stackalloc byte[4];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -114,12 +118,14 @@ public partial class GameEngine : BmSDK.Engine._Engine, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.DownloadableContentEnumerator>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_GetOnlineSubsystem;
     /// <summary>
     /// Function: GetOnlineSubsystem
     /// </summary>
     public unsafe static BmSDK.Engine.OnlineSubsystem GetOnlineSubsystem()
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("GetOnlineSubsystem", true);
+        if (__fn_GetOnlineSubsystem?.IsValid != true) __fn_GetOnlineSubsystem = StaticClass().DefaultObject.FindFunction("GetOnlineSubsystem", true);
+        var funcManaged = __fn_GetOnlineSubsystem;
         byte* paramsPtr = stackalloc byte[4];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;

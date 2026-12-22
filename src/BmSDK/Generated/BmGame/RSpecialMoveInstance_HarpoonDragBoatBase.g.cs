@@ -73,12 +73,14 @@ public partial class RSpecialMoveInstance_HarpoonDragBoatBase : BmSDK.BmGame.RSp
         where TComponent : class, Framework.IScriptComponent<RSpecialMoveInstance_HarpoonDragBoatBase>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_UpdateConstraint;
     /// <summary>
     /// Function: UpdateConstraint
     /// </summary>
     public unsafe virtual void UpdateConstraint(System.Numerics.Vector3 WorldPositionConstraint, System.Numerics.Vector3 LocalPositionConstraint, BmSDK.Engine.Actor FloatingBoat)
     {
-        var funcManaged = this.FindFunction("UpdateConstraint", false);
+        if (__fn_UpdateConstraint?.IsValid != true) __fn_UpdateConstraint = this.FindFunction("UpdateConstraint", true);
+        var funcManaged = __fn_UpdateConstraint;
         byte* paramsPtr = stackalloc byte[28];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(WorldPositionConstraint, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(LocalPositionConstraint, paramsPtr + 12);
@@ -94,12 +96,14 @@ public partial class RSpecialMoveInstance_HarpoonDragBoatBase : BmSDK.BmGame.RSp
         return;
     }
 
+    private static BmSDK.Function __fn_SetupConstraint;
     /// <summary>
     /// Function: SetupConstraint
     /// </summary>
     public unsafe virtual void SetupConstraint(System.Numerics.Vector3 WorldPositionConstraint, System.Numerics.Vector3 LocalPositionConstraint, BmSDK.Engine.Actor FloatingBoat)
     {
-        var funcManaged = this.FindFunction("SetupConstraint", false);
+        if (__fn_SetupConstraint?.IsValid != true) __fn_SetupConstraint = this.FindFunction("SetupConstraint", true);
+        var funcManaged = __fn_SetupConstraint;
         byte* paramsPtr = stackalloc byte[28];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(WorldPositionConstraint, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(LocalPositionConstraint, paramsPtr + 12);

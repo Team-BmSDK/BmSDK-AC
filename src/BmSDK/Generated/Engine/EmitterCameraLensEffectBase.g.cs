@@ -73,12 +73,14 @@ public partial class EmitterCameraLensEffectBase : BmSDK.Engine.Emitter, BmSDK.I
         where TComponent : class, Framework.IScriptComponent<EmitterCameraLensEffectBase>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_UpdateLocation;
     /// <summary>
     /// Function: UpdateLocation
     /// </summary>
     public unsafe virtual void UpdateLocation(out System.Numerics.Vector3 CamLoc, out BmSDK.Rotator CamRot, float CamFOVDeg)
     {
-        var funcManaged = this.FindFunction("UpdateLocation", false);
+        if (__fn_UpdateLocation?.IsValid != true) __fn_UpdateLocation = this.FindFunction("UpdateLocation", true);
+        var funcManaged = __fn_UpdateLocation;
         byte* paramsPtr = stackalloc byte[28];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(CamFOVDeg, paramsPtr + 24);
         var oldFlags = funcManaged.FunctionFlags;
@@ -94,57 +96,64 @@ public partial class EmitterCameraLensEffectBase : BmSDK.Engine.Emitter, BmSDK.I
         return;
     }
 
+    private static BmSDK.Function __fn_ActivateLensEffect;
     /// <summary>
     /// Function: ActivateLensEffect
     /// </summary>
     public unsafe virtual void ActivateLensEffect()
     {
-        var funcManaged = this.FindFunction("ActivateLensEffect", false);
+        if (__fn_ActivateLensEffect?.IsValid != true) __fn_ActivateLensEffect = this.FindFunction("ActivateLensEffect", true);
+        var funcManaged = __fn_ActivateLensEffect;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_PostBeginPlay;
     /// <summary>
     /// Function: PostBeginPlay
     /// </summary>
     public unsafe override void PostBeginPlay()
     {
-        var funcManaged = this.FindFunction("PostBeginPlay", false);
+        var funcManaged = this.FindFunction(ref __name_PostBeginPlay, "PostBeginPlay", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_NotifyRetriggered;
     /// <summary>
     /// Function: NotifyRetriggered
     /// </summary>
     public unsafe virtual void NotifyRetriggered()
     {
-        var funcManaged = this.FindFunction("NotifyRetriggered", false);
+        var funcManaged = this.FindFunction(ref __name_NotifyRetriggered, "NotifyRetriggered", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_RegisterCamera;
     /// <summary>
     /// Function: RegisterCamera
     /// </summary>
     public unsafe virtual void RegisterCamera(BmSDK.Engine.Camera C)
     {
-        var funcManaged = this.FindFunction("RegisterCamera", false);
+        if (__fn_RegisterCamera?.IsValid != true) __fn_RegisterCamera = this.FindFunction("RegisterCamera", true);
+        var funcManaged = __fn_RegisterCamera;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(C, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_Destroyed;
     /// <summary>
     /// Function: Destroyed
     /// </summary>
     public unsafe override void Destroyed()
     {
-        var funcManaged = this.FindFunction("Destroyed", false);
+        var funcManaged = this.FindFunction(ref __name_Destroyed, "Destroyed", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

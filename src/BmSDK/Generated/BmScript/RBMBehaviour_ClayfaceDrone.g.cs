@@ -78,90 +78,103 @@ public partial class RBMBehaviour_ClayfaceDrone : BmSDK.BmGame.RBMBehaviour_Comb
         where TComponent : class, Framework.IScriptComponent<RBMBehaviour_ClayfaceDrone>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_Tick;
     /// <summary>
     /// Function: Tick
     /// </summary>
     public unsafe override void Tick(float DeltaTime)
     {
-        var funcManaged = this.FindFunction("Tick", false);
+        var funcManaged = this.FindFunction(ref __name_Tick, "Tick", false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_CanCounterEnd;
     /// <summary>
     /// Function: CanCounterEnd
     /// </summary>
     public unsafe virtual void CanCounterEnd()
     {
-        var funcManaged = this.FindFunction("CanCounterEnd", false);
+        if (__fn_CanCounterEnd?.IsValid != true) __fn_CanCounterEnd = this.FindFunction("CanCounterEnd", true);
+        var funcManaged = __fn_CanCounterEnd;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_CanCounterStart;
     /// <summary>
     /// Function: CanCounterStart
     /// </summary>
     public unsafe virtual void CanCounterStart()
     {
-        var funcManaged = this.FindFunction("CanCounterStart", false);
+        if (__fn_CanCounterStart?.IsValid != true) __fn_CanCounterStart = this.FindFunction("CanCounterStart", true);
+        var funcManaged = __fn_CanCounterStart;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_StopMovement;
     /// <summary>
     /// Function: StopMovement
     /// </summary>
     public unsafe virtual void StopMovement()
     {
-        var funcManaged = this.FindFunction("StopMovement", false);
+        if (__fn_StopMovement?.IsValid != true) __fn_StopMovement = this.FindFunction("StopMovement", true);
+        var funcManaged = __fn_StopMovement;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_MoveToBats;
     /// <summary>
     /// Function: MoveToBats
     /// </summary>
     public unsafe virtual void MoveToBats()
     {
-        var funcManaged = this.FindFunction("MoveToBats", false);
+        if (__fn_MoveToBats?.IsValid != true) __fn_MoveToBats = this.FindFunction("MoveToBats", true);
+        var funcManaged = __fn_MoveToBats;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_Attack;
     /// <summary>
     /// Function: Attack
     /// </summary>
     public unsafe virtual void Attack()
     {
-        var funcManaged = this.FindFunction("Attack", false);
+        if (__fn_Attack?.IsValid != true) __fn_Attack = this.FindFunction("Attack", true);
+        var funcManaged = __fn_Attack;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_OnEndInterrupt;
     /// <summary>
     /// Function: OnEndInterrupt
     /// </summary>
     public unsafe override void OnEndInterrupt()
     {
-        var funcManaged = this.FindFunction("OnEndInterrupt", false);
+        var funcManaged = this.FindFunction(ref __name_OnEndInterrupt, "OnEndInterrupt", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_OnActivate;
     /// <summary>
     /// Function: OnActivate
     /// </summary>
     public unsafe override void OnActivate()
     {
-        var funcManaged = this.FindFunction("OnActivate", false);
+        var funcManaged = this.FindFunction(ref __name_OnActivate, "OnActivate", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

@@ -78,35 +78,40 @@ public partial class RShimmyEdgeMarker : BmSDK.BmGame.RSnapToPositionActor, BmSD
         where TComponent : class, Framework.IScriptComponent<RShimmyEdgeMarker>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_SetupFromActor;
     /// <summary>
     /// Function: SetupFromActor
     /// </summary>
     public unsafe virtual void SetupFromActor(BmSDK.Engine.Actor inActor)
     {
-        var funcManaged = this.FindFunction("SetupFromActor", false);
+        if (__fn_SetupFromActor?.IsValid != true) __fn_SetupFromActor = this.FindFunction("SetupFromActor", true);
+        var funcManaged = __fn_SetupFromActor;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(inActor, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_PostBeginPlay;
     /// <summary>
     /// Function: PostBeginPlay
     /// </summary>
     public unsafe override void PostBeginPlay()
     {
-        var funcManaged = this.FindFunction("PostBeginPlay", false);
+        var funcManaged = this.FindFunction(ref __name_PostBeginPlay, "PostBeginPlay", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_RegisterShimmyEdgeMarker;
     /// <summary>
     /// Function: RegisterShimmyEdgeMarker
     /// </summary>
     public unsafe virtual void RegisterShimmyEdgeMarker()
     {
-        var funcManaged = this.FindFunction("RegisterShimmyEdgeMarker", false);
+        if (__fn_RegisterShimmyEdgeMarker?.IsValid != true) __fn_RegisterShimmyEdgeMarker = this.FindFunction("RegisterShimmyEdgeMarker", true);
+        var funcManaged = __fn_RegisterShimmyEdgeMarker;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -119,12 +124,14 @@ public partial class RShimmyEdgeMarker : BmSDK.BmGame.RSnapToPositionActor, BmSD
         return;
     }
 
+    private static BmSDK.Function __fn_SetupEndPoints;
     /// <summary>
     /// Function: SetupEndPoints
     /// </summary>
     public unsafe virtual void SetupEndPoints()
     {
-        var funcManaged = this.FindFunction("SetupEndPoints", false);
+        if (__fn_SetupEndPoints?.IsValid != true) __fn_SetupEndPoints = this.FindFunction("SetupEndPoints", true);
+        var funcManaged = __fn_SetupEndPoints;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;

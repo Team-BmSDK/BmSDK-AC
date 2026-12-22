@@ -78,47 +78,51 @@ public partial class RHelicopterGCPD : BmSDK.BmScript.RHelicopter, BmSDK.IGameOb
         where TComponent : class, Framework.IScriptComponent<RHelicopterGCPD>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_SetupPlayerGrapplePoint;
     /// <summary>
     /// Function: SetupPlayerGrapplePoint
     /// </summary>
     public unsafe override void SetupPlayerGrapplePoint()
     {
-        var funcManaged = this.FindFunction("SetupPlayerGrapplePoint", false);
+        var funcManaged = this.FindFunction(ref __name_SetupPlayerGrapplePoint, "SetupPlayerGrapplePoint", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_ApplyXrayMat;
     /// <summary>
     /// Function: ApplyXrayMat
     /// </summary>
     public unsafe override void ApplyXrayMat(BmSDK.Engine.MaterialInstanceConstant NewXrayMat)
     {
-        var funcManaged = this.FindFunction("ApplyXrayMat", false);
+        var funcManaged = this.FindFunction(ref __name_ApplyXrayMat, "ApplyXrayMat", false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewXrayMat, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_SetHighlightType;
     /// <summary>
     /// Function: SetHighlightType
     /// </summary>
     public unsafe override void SetHighlightType(BmSDK.BmScript.RHelicopter.HeliHighlightType new_type)
     {
-        var funcManaged = this.FindFunction("SetHighlightType", false);
+        var funcManaged = this.FindFunction(ref __name_SetHighlightType, "SetHighlightType", false);
         byte* paramsPtr = stackalloc byte[1];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(new_type, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_PostBeginPlay;
     /// <summary>
     /// Function: PostBeginPlay
     /// </summary>
     public unsafe override void PostBeginPlay()
     {
-        var funcManaged = this.FindFunction("PostBeginPlay", false);
+        var funcManaged = this.FindFunction(ref __name_PostBeginPlay, "PostBeginPlay", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

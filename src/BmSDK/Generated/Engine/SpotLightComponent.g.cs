@@ -78,12 +78,14 @@ public partial class SpotLightComponent : BmSDK.Engine.PointLightComponent, BmSD
         where TComponent : class, Framework.IScriptComponent<SpotLightComponent>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_SetAngleAndRadius;
     /// <summary>
     /// Function: SetAngleAndRadius
     /// </summary>
     public unsafe virtual void SetAngleAndRadius(float NewInnerConeAngle, float NewOuterConeAngle, float NewRadius)
     {
-        var funcManaged = this.FindFunction("SetAngleAndRadius", false);
+        if (__fn_SetAngleAndRadius?.IsValid != true) __fn_SetAngleAndRadius = this.FindFunction("SetAngleAndRadius", true);
+        var funcManaged = __fn_SetAngleAndRadius;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewInnerConeAngle, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewOuterConeAngle, paramsPtr + 4);
@@ -99,12 +101,14 @@ public partial class SpotLightComponent : BmSDK.Engine.PointLightComponent, BmSD
         return;
     }
 
+    private static BmSDK.Function __fn_SetRotation;
     /// <summary>
     /// Function: SetRotation
     /// </summary>
     public unsafe virtual void SetRotation(BmSDK.Rotator NewRotation)
     {
-        var funcManaged = this.FindFunction("SetRotation", false);
+        if (__fn_SetRotation?.IsValid != true) __fn_SetRotation = this.FindFunction("SetRotation", true);
+        var funcManaged = __fn_SetRotation;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewRotation, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;

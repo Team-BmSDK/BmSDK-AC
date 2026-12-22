@@ -73,12 +73,13 @@ public partial class RClayfaceProjectileBase : BmSDK.Engine.DynamicSMActor, BmSD
         where TComponent : class, Framework.IScriptComponent<RClayfaceProjectileBase>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_HitLevel;
     /// <summary>
     /// Function: HitLevel
     /// </summary>
     public unsafe virtual void HitLevel(System.Numerics.Vector3 HitLocation, System.Numerics.Vector3 HitNormal)
     {
-        var funcManaged = this.FindFunction("HitLevel", false);
+        var funcManaged = this.FindFunction(ref __name_HitLevel, "HitLevel", false);
         byte* paramsPtr = stackalloc byte[24];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(HitLocation, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(HitNormal, paramsPtr + 12);

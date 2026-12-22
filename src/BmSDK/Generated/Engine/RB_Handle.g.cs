@@ -78,12 +78,14 @@ public partial class RB_Handle : BmSDK.Engine.ActorComponent, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<RB_Handle>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_SetOrientation;
     /// <summary>
     /// Function: SetOrientation
     /// </summary>
     public unsafe virtual void SetOrientation(out BmSDK.GameObject.FQuat NewOrientation)
     {
-        var funcManaged = this.FindFunction("SetOrientation", false);
+        if (__fn_SetOrientation?.IsValid != true) __fn_SetOrientation = this.FindFunction("SetOrientation", true);
+        var funcManaged = __fn_SetOrientation;
         byte* paramsPtr = stackalloc byte[16];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -97,12 +99,14 @@ public partial class RB_Handle : BmSDK.Engine.ActorComponent, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_SetLocation;
     /// <summary>
     /// Function: SetLocation
     /// </summary>
     public unsafe virtual void SetLocation(System.Numerics.Vector3 NewLocation)
     {
-        var funcManaged = this.FindFunction("SetLocation", false);
+        if (__fn_SetLocation?.IsValid != true) __fn_SetLocation = this.FindFunction("SetLocation", true);
+        var funcManaged = __fn_SetLocation;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewLocation, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -116,12 +120,14 @@ public partial class RB_Handle : BmSDK.Engine.ActorComponent, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_ReleaseComponent;
     /// <summary>
     /// Function: ReleaseComponent
     /// </summary>
     public unsafe virtual void ReleaseComponent()
     {
-        var funcManaged = this.FindFunction("ReleaseComponent", false);
+        if (__fn_ReleaseComponent?.IsValid != true) __fn_ReleaseComponent = this.FindFunction("ReleaseComponent", true);
+        var funcManaged = __fn_ReleaseComponent;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -134,12 +140,14 @@ public partial class RB_Handle : BmSDK.Engine.ActorComponent, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_GrabComponent;
     /// <summary>
     /// Function: GrabComponent
     /// </summary>
     public unsafe virtual void GrabComponent(BmSDK.Engine.PrimitiveComponent Component, BmSDK.FName InBoneName, System.Numerics.Vector3 GrabLocation, bool bConstrainRotation)
     {
-        var funcManaged = this.FindFunction("GrabComponent", false);
+        if (__fn_GrabComponent?.IsValid != true) __fn_GrabComponent = this.FindFunction("GrabComponent", true);
+        var funcManaged = __fn_GrabComponent;
         byte* paramsPtr = stackalloc byte[28];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Component, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(InBoneName, paramsPtr + 4);

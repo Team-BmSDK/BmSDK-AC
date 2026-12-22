@@ -78,45 +78,53 @@ public partial class RAEC_BatarangReaction : BmSDK.BmGame.RAlertEventCoordinator
         where TComponent : class, Framework.IScriptComponent<RAEC_BatarangReaction>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_ClearTestRequests;
     /// <summary>
     /// Function: ClearTestRequests
     /// </summary>
     public unsafe virtual void ClearTestRequests()
     {
-        var funcManaged = this.FindFunction("ClearTestRequests", false);
+        if (__fn_ClearTestRequests?.IsValid != true) __fn_ClearTestRequests = this.FindFunction("ClearTestRequests", true);
+        var funcManaged = __fn_ClearTestRequests;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_GetRandomThugToSpeakIfNobodyIsRECed;
     /// <summary>
     /// Function: GetRandomThugToSpeakIfNobodyIsRECed
     /// </summary>
     public unsafe virtual BmSDK.BmGame.RBMAIController GetRandomThugToSpeakIfNobodyIsRECed()
     {
-        var funcManaged = this.FindFunction("GetRandomThugToSpeakIfNobodyIsRECed", false);
+        if (__fn_GetRandomThugToSpeakIfNobodyIsRECed?.IsValid != true) __fn_GetRandomThugToSpeakIfNobodyIsRECed = this.FindFunction("GetRandomThugToSpeakIfNobodyIsRECed", true);
+        var funcManaged = __fn_GetRandomThugToSpeakIfNobodyIsRECed;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RBMAIController>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_GetRandomThugToSpeak;
     /// <summary>
     /// Function: GetRandomThugToSpeak
     /// </summary>
     public unsafe virtual BmSDK.BmGame.RBMAIController GetRandomThugToSpeak()
     {
-        var funcManaged = this.FindFunction("GetRandomThugToSpeak", false);
+        if (__fn_GetRandomThugToSpeak?.IsValid != true) __fn_GetRandomThugToSpeak = this.FindFunction("GetRandomThugToSpeak", true);
+        var funcManaged = __fn_GetRandomThugToSpeak;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RBMAIController>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_ProcessThugSearch;
     /// <summary>
     /// Function: ProcessThugSearch
     /// </summary>
     public unsafe virtual bool ProcessThugSearch(BmSDK.TArray<BmSDK.BmGame.RMultiNavHandleWrapper> TargetThugSearch, bool bUncappedDist)
     {
-        var funcManaged = this.FindFunction("ProcessThugSearch", false);
+        if (__fn_ProcessThugSearch?.IsValid != true) __fn_ProcessThugSearch = this.FindFunction("ProcessThugSearch", true);
+        var funcManaged = __fn_ProcessThugSearch;
         byte* paramsPtr = stackalloc byte[56];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(TargetThugSearch, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bUncappedDist, paramsPtr + 12);
@@ -124,57 +132,66 @@ public partial class RAEC_BatarangReaction : BmSDK.BmGame.RAlertEventCoordinator
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 16);
     }
 
+    private static BmSDK.Function __fn_PawnCanSeeLastPoint;
     /// <summary>
     /// Function: PawnCanSeeLastPoint
     /// </summary>
     public unsafe virtual bool PawnCanSeeLastPoint(BmSDK.BmGame.RBMPawnAI TestPawn)
     {
-        var funcManaged = this.FindFunction("PawnCanSeeLastPoint", false);
+        if (__fn_PawnCanSeeLastPoint?.IsValid != true) __fn_PawnCanSeeLastPoint = this.FindFunction("PawnCanSeeLastPoint", true);
+        var funcManaged = __fn_PawnCanSeeLastPoint;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(TestPawn, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 4);
     }
 
+    private static BmSDK.Function __fn_InitThugSearch;
     /// <summary>
     /// Function: InitThugSearch
     /// </summary>
     public unsafe virtual void InitThugSearch()
     {
-        var funcManaged = this.FindFunction("InitThugSearch", false);
+        if (__fn_InitThugSearch?.IsValid != true) __fn_InitThugSearch = this.FindFunction("InitThugSearch", true);
+        var funcManaged = __fn_InitThugSearch;
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_StartResponderSearch;
     /// <summary>
     /// Function: StartResponderSearch
     /// </summary>
     public unsafe virtual void StartResponderSearch()
     {
-        var funcManaged = this.FindFunction("StartResponderSearch", false);
+        if (__fn_StartResponderSearch?.IsValid != true) __fn_StartResponderSearch = this.FindFunction("StartResponderSearch", true);
+        var funcManaged = __fn_StartResponderSearch;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_ResponderSearchActive;
     /// <summary>
     /// Function: ResponderSearchActive
     /// </summary>
     public unsafe virtual bool ResponderSearchActive()
     {
-        var funcManaged = this.FindFunction("ResponderSearchActive", false);
+        var funcManaged = this.FindFunction(ref __name_ResponderSearchActive, "ResponderSearchActive", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_DoJumpReaction;
     /// <summary>
     /// Function: DoJumpReaction
     /// </summary>
     public unsafe virtual void DoJumpReaction(System.Numerics.Vector3 HitLoc, System.Numerics.Vector3 ThrownFromPos, bool bThrownFromGarg, float JumpRange, int NewBRangID = default, bool bDueToBodyDrop = default, BmSDK.BmGame.RBMAIController BodyDodger = default, bool bTerrorShootStartle = default, bool bAwardRECScareMedal = default)
     {
-        var funcManaged = this.FindFunction("DoJumpReaction", false);
+        if (__fn_DoJumpReaction?.IsValid != true) __fn_DoJumpReaction = this.FindFunction("DoJumpReaction", true);
+        var funcManaged = __fn_DoJumpReaction;
         byte* paramsPtr = stackalloc byte[132];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(HitLoc, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ThrownFromPos, paramsPtr + 12);
@@ -189,58 +206,68 @@ public partial class RAEC_BatarangReaction : BmSDK.BmGame.RAlertEventCoordinator
         return;
     }
 
+    private static BmSDK.Function __fn_HasThugsReacting;
     /// <summary>
     /// Function: HasThugsReacting
     /// </summary>
     public unsafe virtual bool HasThugsReacting()
     {
-        var funcManaged = this.FindFunction("HasThugsReacting", false);
+        if (__fn_HasThugsReacting?.IsValid != true) __fn_HasThugsReacting = this.FindFunction("HasThugsReacting", true);
+        var funcManaged = __fn_HasThugsReacting;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_ExitIntoAttack;
     /// <summary>
     /// Function: ExitIntoAttack
     /// </summary>
     public unsafe virtual void ExitIntoAttack()
     {
-        var funcManaged = this.FindFunction("ExitIntoAttack", false);
+        if (__fn_ExitIntoAttack?.IsValid != true) __fn_ExitIntoAttack = this.FindFunction("ExitIntoAttack", true);
+        var funcManaged = __fn_ExitIntoAttack;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_ThugGotBatarangedOutOfFrozen;
     /// <summary>
     /// Function: ThugGotBatarangedOutOfFrozen
     /// </summary>
     public unsafe virtual void ThugGotBatarangedOutOfFrozen(BmSDK.BmGame.RBMAIController NewCon)
     {
-        var funcManaged = this.FindFunction("ThugGotBatarangedOutOfFrozen", false);
+        if (__fn_ThugGotBatarangedOutOfFrozen?.IsValid != true) __fn_ThugGotBatarangedOutOfFrozen = this.FindFunction("ThugGotBatarangedOutOfFrozen", true);
+        var funcManaged = __fn_ThugGotBatarangedOutOfFrozen;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewCon, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_ThugGotUpFromBatarang;
     /// <summary>
     /// Function: ThugGotUpFromBatarang
     /// </summary>
     public unsafe virtual void ThugGotUpFromBatarang(BmSDK.BmGame.RPawnVillain TestThug)
     {
-        var funcManaged = this.FindFunction("ThugGotUpFromBatarang", false);
+        if (__fn_ThugGotUpFromBatarang?.IsValid != true) __fn_ThugGotUpFromBatarang = this.FindFunction("ThugGotUpFromBatarang", true);
+        var funcManaged = __fn_ThugGotUpFromBatarang;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(TestThug, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_ManDownBodyDodge;
     /// <summary>
     /// Function: ManDownBodyDodge
     /// </summary>
     public unsafe virtual void ManDownBodyDodge(BmSDK.BmGame.RBMAIController Dodger, System.Numerics.Vector3 HitLoc, System.Numerics.Vector3 ThrownFromPos, bool bThrownFromGarg, int LaunchID)
     {
-        var funcManaged = this.FindFunction("ManDownBodyDodge", false);
+        if (__fn_ManDownBodyDodge?.IsValid != true) __fn_ManDownBodyDodge = this.FindFunction("ManDownBodyDodge", true);
+        var funcManaged = __fn_ManDownBodyDodge;
         byte* paramsPtr = stackalloc byte[36];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Dodger, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(HitLoc, paramsPtr + 4);
@@ -251,12 +278,14 @@ public partial class RAEC_BatarangReaction : BmSDK.BmGame.RAlertEventCoordinator
         return;
     }
 
+    private static BmSDK.Function __fn_ThugHit;
     /// <summary>
     /// Function: ThugHit
     /// </summary>
     public unsafe virtual void ThugHit(BmSDK.BmGame.RPawnVillain NewVictim, System.Numerics.Vector3 HitLoc, System.Numerics.Vector3 ThrownFromPos, bool bThrownFromGarg, BmSDK.BmGame.RBMAIController.BRAECReactionType Type, int NewLaunchID, bool bAwardRECScareMedal = default)
     {
-        var funcManaged = this.FindFunction("ThugHit", false);
+        if (__fn_ThugHit?.IsValid != true) __fn_ThugHit = this.FindFunction("ThugHit", true);
+        var funcManaged = __fn_ThugHit;
         byte* paramsPtr = stackalloc byte[52];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewVictim, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(HitLoc, paramsPtr + 4);
@@ -269,12 +298,14 @@ public partial class RAEC_BatarangReaction : BmSDK.BmGame.RAlertEventCoordinator
         return;
     }
 
+    private static BmSDK.Function __fn_MakeRicochetNoise;
     /// <summary>
     /// Function: MakeRicochetNoise
     /// </summary>
     public unsafe virtual void MakeRicochetNoise(System.Numerics.Vector3 HitLoc, System.Numerics.Vector3 ThrownFromPos, bool bThrownFromGarg, BmSDK.BmGame.RBMAIController.BRAECReactionType Type, int LaunchID, bool bTerrorShootStartle = default)
     {
-        var funcManaged = this.FindFunction("MakeRicochetNoise", false);
+        if (__fn_MakeRicochetNoise?.IsValid != true) __fn_MakeRicochetNoise = this.FindFunction("MakeRicochetNoise", true);
+        var funcManaged = __fn_MakeRicochetNoise;
         byte* paramsPtr = stackalloc byte[48];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(HitLoc, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ThrownFromPos, paramsPtr + 12);
@@ -286,12 +317,14 @@ public partial class RAEC_BatarangReaction : BmSDK.BmGame.RAlertEventCoordinator
         return;
     }
 
+    private static BmSDK.Function __fn_CheckForThrowReaction;
     /// <summary>
     /// Function: CheckForThrowReaction
     /// </summary>
     public unsafe virtual void CheckForThrowReaction(System.Numerics.Vector3 ThrownFromPos, BmSDK.BmGame.RBMAIController.BRAECReactionType Type, int LaunchID)
     {
-        var funcManaged = this.FindFunction("CheckForThrowReaction", false);
+        if (__fn_CheckForThrowReaction?.IsValid != true) __fn_CheckForThrowReaction = this.FindFunction("CheckForThrowReaction", true);
+        var funcManaged = __fn_CheckForThrowReaction;
         byte* paramsPtr = stackalloc byte[24];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ThrownFromPos, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Type, paramsPtr + 12);
@@ -300,12 +333,14 @@ public partial class RAEC_BatarangReaction : BmSDK.BmGame.RAlertEventCoordinator
         return;
     }
 
+    private static BmSDK.Function __fn_HandleHostageTakerReaction;
     /// <summary>
     /// Function: HandleHostageTakerReaction
     /// </summary>
     public unsafe virtual void HandleHostageTakerReaction(System.Numerics.Vector3 HitLoc, float JumpRange)
     {
-        var funcManaged = this.FindFunction("HandleHostageTakerReaction", false);
+        if (__fn_HandleHostageTakerReaction?.IsValid != true) __fn_HandleHostageTakerReaction = this.FindFunction("HandleHostageTakerReaction", true);
+        var funcManaged = __fn_HandleHostageTakerReaction;
         byte* paramsPtr = stackalloc byte[48];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(HitLoc, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(JumpRange, paramsPtr + 12);
@@ -313,12 +348,14 @@ public partial class RAEC_BatarangReaction : BmSDK.BmGame.RAlertEventCoordinator
         return;
     }
 
+    private static BmSDK.Function __fn_GetParamsFromReactionType;
     /// <summary>
     /// Function: GetParamsFromReactionType
     /// </summary>
     public unsafe virtual bool GetParamsFromReactionType(BmSDK.BmGame.RBMAIController.BRAECReactionType TestType, out float JumpRange)
     {
-        var funcManaged = this.FindFunction("GetParamsFromReactionType", false);
+        if (__fn_GetParamsFromReactionType?.IsValid != true) __fn_GetParamsFromReactionType = this.FindFunction("GetParamsFromReactionType", true);
+        var funcManaged = __fn_GetParamsFromReactionType;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(TestType, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -326,12 +363,14 @@ public partial class RAEC_BatarangReaction : BmSDK.BmGame.RAlertEventCoordinator
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 8);
     }
 
+    private static BmSDK.Function __fn_ThugSawThrow;
     /// <summary>
     /// Function: ThugSawThrow
     /// </summary>
     public unsafe virtual bool ThugSawThrow(System.Numerics.Vector3 ThrownFromPos, int NewLaunchID)
     {
-        var funcManaged = this.FindFunction("ThugSawThrow", false);
+        if (__fn_ThugSawThrow?.IsValid != true) __fn_ThugSawThrow = this.FindFunction("ThugSawThrow", true);
+        var funcManaged = __fn_ThugSawThrow;
         byte* paramsPtr = stackalloc byte[28];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ThrownFromPos, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewLaunchID, paramsPtr + 12);
@@ -339,60 +378,67 @@ public partial class RAEC_BatarangReaction : BmSDK.BmGame.RAlertEventCoordinator
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 16);
     }
 
+    private static BmSDK.Function __fn_UnregisterGuardAEC;
     /// <summary>
     /// Function: UnregisterGuardAEC
     /// </summary>
     public unsafe virtual void UnregisterGuardAEC(BmSDK.BmGame.RAEC_Search_Sub_Guard ExGuardAEC)
     {
-        var funcManaged = this.FindFunction("UnregisterGuardAEC", false);
+        if (__fn_UnregisterGuardAEC?.IsValid != true) __fn_UnregisterGuardAEC = this.FindFunction("UnregisterGuardAEC", true);
+        var funcManaged = __fn_UnregisterGuardAEC;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ExGuardAEC, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_RegisterGuardAEC;
     /// <summary>
     /// Function: RegisterGuardAEC
     /// </summary>
     public unsafe virtual void RegisterGuardAEC(BmSDK.BmGame.RAEC_Search_Sub_Guard NewGuardAEC)
     {
-        var funcManaged = this.FindFunction("RegisterGuardAEC", false);
+        if (__fn_RegisterGuardAEC?.IsValid != true) __fn_RegisterGuardAEC = this.FindFunction("RegisterGuardAEC", true);
+        var funcManaged = __fn_RegisterGuardAEC;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewGuardAEC, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_GetThoughts;
     /// <summary>
     /// Function: GetThoughts
     /// </summary>
     public unsafe override void GetThoughts(out BmSDK.TArray<BmSDK.Engine.Actor.FThought> ThoughtList)
     {
-        var funcManaged = this.FindFunction("GetThoughts", false);
+        var funcManaged = this.FindFunction(ref __name_GetThoughts, "GetThoughts", false);
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         ThoughtList = BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.Actor.FThought>>(paramsPtr + 0);
         return;
     }
 
+    private static BmSDK.FName __name_Tick;
     /// <summary>
     /// Function: Tick
     /// </summary>
     public unsafe override void Tick(float DeltaTime)
     {
-        var funcManaged = this.FindFunction("Tick", false);
+        var funcManaged = this.FindFunction(ref __name_Tick, "Tick", false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_PreStreamOut;
     /// <summary>
     /// Function: PreStreamOut
     /// </summary>
     public unsafe override void PreStreamOut()
     {
-        var funcManaged = this.FindFunction("PreStreamOut", false);
+        var funcManaged = this.FindFunction(ref __name_PreStreamOut, "PreStreamOut", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

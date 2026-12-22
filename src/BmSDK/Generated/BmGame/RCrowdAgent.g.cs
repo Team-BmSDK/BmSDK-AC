@@ -78,46 +78,53 @@ public partial class RCrowdAgent : BmSDK.Engine.Actor, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<RCrowdAgent>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_AdvanceFlockStage;
     /// <summary>
     /// Function: AdvanceFlockStage
     /// </summary>
     public unsafe virtual void AdvanceFlockStage(int StageNum = default)
     {
-        var funcManaged = this.FindFunction("AdvanceFlockStage", false);
+        if (__fn_AdvanceFlockStage?.IsValid != true) __fn_AdvanceFlockStage = this.FindFunction("AdvanceFlockStage", true);
+        var funcManaged = __fn_AdvanceFlockStage;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(StageNum, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_DestroyAgent;
     /// <summary>
     /// Function: DestroyAgent
     /// </summary>
     public unsafe virtual void DestroyAgent()
     {
-        var funcManaged = this.FindFunction("DestroyAgent", false);
+        if (__fn_DestroyAgent?.IsValid != true) __fn_DestroyAgent = this.FindFunction("DestroyAgent", true);
+        var funcManaged = __fn_DestroyAgent;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_KillAgent;
     /// <summary>
     /// Function: KillAgent
     /// </summary>
     public unsafe virtual void KillAgent()
     {
-        var funcManaged = this.FindFunction("KillAgent", false);
+        if (__fn_KillAgent?.IsValid != true) __fn_KillAgent = this.FindFunction("KillAgent", true);
+        var funcManaged = __fn_KillAgent;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_TakeDamage;
     /// <summary>
     /// Function: TakeDamage
     /// </summary>
     public unsafe override void TakeDamage(int DamageAmount, BmSDK.Engine.Controller EventInstigator, System.Numerics.Vector3 HitLocation, System.Numerics.Vector3 Momentum, BmSDK.Class DamageType, BmSDK.Engine.Actor.FTraceHitInfo HitInfo = default, BmSDK.Engine.Actor DamageCauser = default)
     {
-        var funcManaged = this.FindFunction("TakeDamage", false);
+        var funcManaged = this.FindFunction(ref __name_TakeDamage, "TakeDamage", false);
         byte* paramsPtr = stackalloc byte[76];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DamageAmount, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(EventInstigator, paramsPtr + 4);
@@ -130,23 +137,26 @@ public partial class RCrowdAgent : BmSDK.Engine.Actor, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.FName __name_PostBeginPlay;
     /// <summary>
     /// Function: PostBeginPlay
     /// </summary>
     public unsafe override void PostBeginPlay()
     {
-        var funcManaged = this.FindFunction("PostBeginPlay", false);
+        var funcManaged = this.FindFunction(ref __name_PostBeginPlay, "PostBeginPlay", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_CanRespondToAttractor;
     /// <summary>
     /// Function: CanRespondToAttractor
     /// </summary>
     public unsafe virtual bool CanRespondToAttractor(BmSDK.BmGame.RCrowdAttractor Attractor)
     {
-        var funcManaged = this.FindFunction("CanRespondToAttractor", false);
+        if (__fn_CanRespondToAttractor?.IsValid != true) __fn_CanRespondToAttractor = this.FindFunction("CanRespondToAttractor", true);
+        var funcManaged = __fn_CanRespondToAttractor;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Attractor, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;

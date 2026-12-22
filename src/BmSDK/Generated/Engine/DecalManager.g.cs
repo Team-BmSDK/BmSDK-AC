@@ -78,12 +78,14 @@ public partial class DecalManager : BmSDK.Engine.Actor, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<DecalManager>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_DecalFinished;
     /// <summary>
     /// Function: DecalFinished
     /// </summary>
     public unsafe virtual void DecalFinished(BmSDK.Engine.DecalComponent Decal)
     {
-        var funcManaged = this.FindFunction("DecalFinished", false);
+        if (__fn_DecalFinished?.IsValid != true) __fn_DecalFinished = this.FindFunction("DecalFinished", true);
+        var funcManaged = __fn_DecalFinished;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Decal, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);

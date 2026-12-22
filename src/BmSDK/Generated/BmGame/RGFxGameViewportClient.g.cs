@@ -78,12 +78,13 @@ public partial class RGFxGameViewportClient : BmSDK.Engine.GameViewportClient, B
         where TComponent : class, Framework.IScriptComponent<RGFxGameViewportClient>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_SetProgressMessage;
     /// <summary>
     /// Function: SetProgressMessage
     /// </summary>
     public unsafe override void SetProgressMessage(BmSDK.Engine.PlayerController.EProgressMessageType MessageType, BmSDK.FString Message, BmSDK.FString Title = default, bool bIgnoreFutureNetworkMessages = default)
     {
-        var funcManaged = this.FindFunction("SetProgressMessage", false);
+        var funcManaged = this.FindFunction(ref __name_SetProgressMessage, "SetProgressMessage", false);
         byte* paramsPtr = stackalloc byte[40];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(MessageType, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Message, paramsPtr + 4);
@@ -93,35 +94,41 @@ public partial class RGFxGameViewportClient : BmSDK.Engine.GameViewportClient, B
         return;
     }
 
+    private static BmSDK.Function __fn_ClosePopups;
     /// <summary>
     /// Function: ClosePopups
     /// </summary>
     public unsafe virtual void ClosePopups()
     {
-        var funcManaged = this.FindFunction("ClosePopups", false);
+        if (__fn_ClosePopups?.IsValid != true) __fn_ClosePopups = this.FindFunction("ClosePopups", true);
+        var funcManaged = __fn_ClosePopups;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_RemoveErrorPopup;
     /// <summary>
     /// Function: RemoveErrorPopup
     /// </summary>
     public unsafe virtual void RemoveErrorPopup(BmSDK.BmGame.RGFxMoviePopupRequester MovieRef)
     {
-        var funcManaged = this.FindFunction("RemoveErrorPopup", false);
+        if (__fn_RemoveErrorPopup?.IsValid != true) __fn_RemoveErrorPopup = this.FindFunction("RemoveErrorPopup", true);
+        var funcManaged = __fn_RemoveErrorPopup;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(MovieRef, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_OpenPopUpError;
     /// <summary>
     /// Function: OpenPopUpError
     /// </summary>
     public unsafe virtual BmSDK.BmGame.RGFxMoviePopupRequester OpenPopUpError(BmSDK.BmGame.RPlayerController RPC, BmSDK.BmGame.RGFxMoviePopupRequester.GPopup_Type TheType, BmSDK.BmGame.RGFxMovie RespondTo, BmSDK.FString Message, BmSDK.TArray<BmSDK.FString> Prompts)
     {
-        var funcManaged = this.FindFunction("OpenPopUpError", false);
+        if (__fn_OpenPopUpError?.IsValid != true) __fn_OpenPopUpError = this.FindFunction("OpenPopUpError", true);
+        var funcManaged = __fn_OpenPopUpError;
         byte* paramsPtr = stackalloc byte[44];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(RPC, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(TheType, paramsPtr + 4);
@@ -132,59 +139,67 @@ public partial class RGFxGameViewportClient : BmSDK.Engine.GameViewportClient, B
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RGFxMoviePopupRequester>(paramsPtr + 36);
     }
 
+    private static BmSDK.FName __name_DrawTransition;
     /// <summary>
     /// Function: DrawTransition
     /// </summary>
     public unsafe override void DrawTransition(BmSDK.Engine.Canvas Canvas)
     {
-        var funcManaged = this.FindFunction("DrawTransition", false);
+        var funcManaged = this.FindFunction(ref __name_DrawTransition, "DrawTransition", false);
         byte* paramsPtr = stackalloc byte[40];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Canvas, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_ShowSessionInfo;
     /// <summary>
     /// Function: ShowSessionInfo
     /// </summary>
     public unsafe virtual void ShowSessionInfo(BmSDK.Engine.Canvas C)
     {
-        var funcManaged = this.FindFunction("ShowSessionInfo", false);
+        if (__fn_ShowSessionInfo?.IsValid != true) __fn_ShowSessionInfo = this.FindFunction("ShowSessionInfo", true);
+        var funcManaged = __fn_ShowSessionInfo;
         byte* paramsPtr = stackalloc byte[40];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(C, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_ToggleSessionInfoDisplay;
     /// <summary>
     /// Function: ToggleSessionInfoDisplay
     /// </summary>
     public unsafe virtual void ToggleSessionInfoDisplay()
     {
-        var funcManaged = this.FindFunction("ToggleSessionInfoDisplay", false);
+        if (__fn_ToggleSessionInfoDisplay?.IsValid != true) __fn_ToggleSessionInfoDisplay = this.FindFunction("ToggleSessionInfoDisplay", true);
+        var funcManaged = __fn_ToggleSessionInfoDisplay;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_Init;
     /// <summary>
     /// Function: Init
     /// </summary>
     public unsafe override bool Init(out BmSDK.FString OutError)
     {
-        var funcManaged = this.FindFunction("Init", false);
+        var funcManaged = this.FindFunction(ref __name_Init, "Init", false);
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         OutError = BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(paramsPtr + 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 12);
     }
 
+    private static BmSDK.Function __fn_GetSubtitleMinY;
     /// <summary>
     /// Function: GetSubtitleMinY
     /// </summary>
     public unsafe virtual float GetSubtitleMinY()
     {
-        var funcManaged = this.FindFunction("GetSubtitleMinY", false);
+        if (__fn_GetSubtitleMinY?.IsValid != true) __fn_GetSubtitleMinY = this.FindFunction("GetSubtitleMinY", true);
+        var funcManaged = __fn_GetSubtitleMinY;
         byte* paramsPtr = stackalloc byte[4];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -197,12 +212,14 @@ public partial class RGFxGameViewportClient : BmSDK.Engine.GameViewportClient, B
         return BmSDK.Framework.MarshalUtil.ToManaged<float>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_InstallOurGFxHandlers;
     /// <summary>
     /// Function: InstallOurGFxHandlers
     /// </summary>
     public unsafe virtual bool InstallOurGFxHandlers()
     {
-        var funcManaged = this.FindFunction("InstallOurGFxHandlers", false);
+        if (__fn_InstallOurGFxHandlers?.IsValid != true) __fn_InstallOurGFxHandlers = this.FindFunction("InstallOurGFxHandlers", true);
+        var funcManaged = __fn_InstallOurGFxHandlers;
         byte* paramsPtr = stackalloc byte[4];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;

@@ -78,191 +78,224 @@ public partial class RExperienceSystem : BmSDK.Engine.Actor, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<RExperienceSystem>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_HideXPBar;
     /// <summary>
     /// Function: HideXPBar
     /// </summary>
     public unsafe virtual void HideXPBar()
     {
-        var funcManaged = this.FindFunction("HideXPBar", false);
+        if (__fn_HideXPBar?.IsValid != true) __fn_HideXPBar = this.FindFunction("HideXPBar", true);
+        var funcManaged = __fn_HideXPBar;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_ShowXPBar;
     /// <summary>
     /// Function: ShowXPBar
     /// </summary>
     public unsafe virtual void ShowXPBar()
     {
-        var funcManaged = this.FindFunction("ShowXPBar", false);
+        if (__fn_ShowXPBar?.IsValid != true) __fn_ShowXPBar = this.FindFunction("ShowXPBar", true);
+        var funcManaged = __fn_ShowXPBar;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_SpentXP;
     /// <summary>
     /// Function: SpentXP
     /// </summary>
     public unsafe virtual void SpentXP()
     {
-        var funcManaged = this.FindFunction("SpentXP", false);
+        if (__fn_SpentXP?.IsValid != true) __fn_SpentXP = this.FindFunction("SpentXP", true);
+        var funcManaged = __fn_SpentXP;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_AllowXPCutscene;
     /// <summary>
     /// Function: AllowXPCutscene
     /// </summary>
     public unsafe virtual void AllowXPCutscene()
     {
-        var funcManaged = this.FindFunction("AllowXPCutscene", false);
+        if (__fn_AllowXPCutscene?.IsValid != true) __fn_AllowXPCutscene = this.FindFunction("AllowXPCutscene", true);
+        var funcManaged = __fn_AllowXPCutscene;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_SuppressXPCutscene;
     /// <summary>
     /// Function: SuppressXPCutscene
     /// </summary>
     public unsafe virtual void SuppressXPCutscene()
     {
-        var funcManaged = this.FindFunction("SuppressXPCutscene", false);
+        if (__fn_SuppressXPCutscene?.IsValid != true) __fn_SuppressXPCutscene = this.FindFunction("SuppressXPCutscene", true);
+        var funcManaged = __fn_SuppressXPCutscene;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_SetActualXPBar;
     /// <summary>
     /// Function: SetActualXPBar
     /// </summary>
     public unsafe virtual void SetActualXPBar(int NewValue)
     {
-        var funcManaged = this.FindFunction("SetActualXPBar", false);
+        if (__fn_SetActualXPBar?.IsValid != true) __fn_SetActualXPBar = this.FindFunction("SetActualXPBar", true);
+        var funcManaged = __fn_SetActualXPBar;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewValue, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_ClearActualXPBar;
     /// <summary>
     /// Function: ClearActualXPBar
     /// </summary>
     public unsafe virtual void ClearActualXPBar()
     {
-        var funcManaged = this.FindFunction("ClearActualXPBar", false);
+        if (__fn_ClearActualXPBar?.IsValid != true) __fn_ClearActualXPBar = this.FindFunction("ClearActualXPBar", true);
+        var funcManaged = __fn_ClearActualXPBar;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_SetFadedXPBar;
     /// <summary>
     /// Function: SetFadedXPBar
     /// </summary>
     public unsafe virtual void SetFadedXPBar(int NewValue)
     {
-        var funcManaged = this.FindFunction("SetFadedXPBar", false);
+        if (__fn_SetFadedXPBar?.IsValid != true) __fn_SetFadedXPBar = this.FindFunction("SetFadedXPBar", true);
+        var funcManaged = __fn_SetFadedXPBar;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewValue, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_EndLevelUp;
     /// <summary>
     /// Function: EndLevelUp
     /// </summary>
     public unsafe virtual void EndLevelUp()
     {
-        var funcManaged = this.FindFunction("EndLevelUp", false);
+        if (__fn_EndLevelUp?.IsValid != true) __fn_EndLevelUp = this.FindFunction("EndLevelUp", true);
+        var funcManaged = __fn_EndLevelUp;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_LevelUp;
     /// <summary>
     /// Function: LevelUp
     /// </summary>
     public unsafe virtual void LevelUp()
     {
-        var funcManaged = this.FindFunction("LevelUp", false);
+        if (__fn_LevelUp?.IsValid != true) __fn_LevelUp = this.FindFunction("LevelUp", true);
+        var funcManaged = __fn_LevelUp;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_CheckXPAfterLoad;
     /// <summary>
     /// Function: CheckXPAfterLoad
     /// </summary>
     public unsafe virtual void CheckXPAfterLoad()
     {
-        var funcManaged = this.FindFunction("CheckXPAfterLoad", false);
+        if (__fn_CheckXPAfterLoad?.IsValid != true) __fn_CheckXPAfterLoad = this.FindFunction("CheckXPAfterLoad", true);
+        var funcManaged = __fn_CheckXPAfterLoad;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_EndUnbankedXP;
     /// <summary>
     /// Function: EndUnbankedXP
     /// </summary>
     public unsafe virtual void EndUnbankedXP()
     {
-        var funcManaged = this.FindFunction("EndUnbankedXP", false);
+        if (__fn_EndUnbankedXP?.IsValid != true) __fn_EndUnbankedXP = this.FindFunction("EndUnbankedXP", true);
+        var funcManaged = __fn_EndUnbankedXP;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_BankXP;
     /// <summary>
     /// Function: BankXP
     /// </summary>
     public unsafe virtual void BankXP(bool bForSave = default)
     {
-        var funcManaged = this.FindFunction("BankXP", false);
+        if (__fn_BankXP?.IsValid != true) __fn_BankXP = this.FindFunction("BankXP", true);
+        var funcManaged = __fn_BankXP;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bForSave, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_FlushPendingLevelUp;
     /// <summary>
     /// Function: FlushPendingLevelUp
     /// </summary>
     public unsafe virtual void FlushPendingLevelUp()
     {
-        var funcManaged = this.FindFunction("FlushPendingLevelUp", false);
+        var funcManaged = this.FindFunction(ref __name_FlushPendingLevelUp, "FlushPendingLevelUp", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_BankIfRoomClear;
     /// <summary>
     /// Function: BankIfRoomClear
     /// </summary>
     public unsafe virtual void BankIfRoomClear()
     {
-        var funcManaged = this.FindFunction("BankIfRoomClear", false);
+        if (__fn_BankIfRoomClear?.IsValid != true) __fn_BankIfRoomClear = this.FindFunction("BankIfRoomClear", true);
+        var funcManaged = __fn_BankIfRoomClear;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_ForceBankIfRoomClear;
     /// <summary>
     /// Function: ForceBankIfRoomClear
     /// </summary>
     public unsafe virtual void ForceBankIfRoomClear()
     {
-        var funcManaged = this.FindFunction("ForceBankIfRoomClear", false);
+        if (__fn_ForceBankIfRoomClear?.IsValid != true) __fn_ForceBankIfRoomClear = this.FindFunction("ForceBankIfRoomClear", true);
+        var funcManaged = __fn_ForceBankIfRoomClear;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_AddUnbankedXP;
     /// <summary>
     /// Function: AddUnbankedXP
     /// </summary>
     public unsafe virtual void AddUnbankedXP(int XPAwarded, bool bTeeth)
     {
-        var funcManaged = this.FindFunction("AddUnbankedXP", false);
+        if (__fn_AddUnbankedXP?.IsValid != true) __fn_AddUnbankedXP = this.FindFunction("AddUnbankedXP", true);
+        var funcManaged = __fn_AddUnbankedXP;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(XPAwarded, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bTeeth, paramsPtr + 4);
@@ -270,12 +303,14 @@ public partial class RExperienceSystem : BmSDK.Engine.Actor, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_SpawnXPSequence;
     /// <summary>
     /// Function: SpawnXPSequence
     /// </summary>
     public unsafe virtual void SpawnXPSequence(int XPAwarded, BmSDK.Engine.Actor XPTarget, BmSDK.BmGame.RGameInfo.EGameAction Type, float BatMultiplier = default)
     {
-        var funcManaged = this.FindFunction("SpawnXPSequence", false);
+        if (__fn_SpawnXPSequence?.IsValid != true) __fn_SpawnXPSequence = this.FindFunction("SpawnXPSequence", true);
+        var funcManaged = __fn_SpawnXPSequence;
         byte* paramsPtr = stackalloc byte[28];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(XPAwarded, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(XPTarget, paramsPtr + 4);
@@ -285,23 +320,27 @@ public partial class RExperienceSystem : BmSDK.Engine.Actor, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_ShowXPBarForUnbanked;
     /// <summary>
     /// Function: ShowXPBarForUnbanked
     /// </summary>
     public unsafe virtual void ShowXPBarForUnbanked()
     {
-        var funcManaged = this.FindFunction("ShowXPBarForUnbanked", false);
+        if (__fn_ShowXPBarForUnbanked?.IsValid != true) __fn_ShowXPBarForUnbanked = this.FindFunction("ShowXPBarForUnbanked", true);
+        var funcManaged = __fn_ShowXPBarForUnbanked;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_AddCombatXPBonus;
     /// <summary>
     /// Function: AddCombatXPBonus
     /// </summary>
     public unsafe virtual void AddCombatXPBonus(int MaxCombo, int MaxVariation, int MaxGadgetVariation, int IntimidationTakedowns, int PredatorVariation)
     {
-        var funcManaged = this.FindFunction("AddCombatXPBonus", false);
+        if (__fn_AddCombatXPBonus?.IsValid != true) __fn_AddCombatXPBonus = this.FindFunction("AddCombatXPBonus", true);
+        var funcManaged = __fn_AddCombatXPBonus;
         byte* paramsPtr = stackalloc byte[32];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(MaxCombo, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(MaxVariation, paramsPtr + 4);
@@ -312,12 +351,14 @@ public partial class RExperienceSystem : BmSDK.Engine.Actor, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_RegisterCombatKO;
     /// <summary>
     /// Function: RegisterCombatKO
     /// </summary>
     public unsafe virtual void RegisterCombatKO(BmSDK.BmGame.RGameInfo.EGameAction Type, BmSDK.Engine.Actor XPTarget, int XPAmount)
     {
-        var funcManaged = this.FindFunction("RegisterCombatKO", false);
+        if (__fn_RegisterCombatKO?.IsValid != true) __fn_RegisterCombatKO = this.FindFunction("RegisterCombatKO", true);
+        var funcManaged = __fn_RegisterCombatKO;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Type, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(XPTarget, paramsPtr + 4);
@@ -326,12 +367,14 @@ public partial class RExperienceSystem : BmSDK.Engine.Actor, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_RegisterSpecialAction;
     /// <summary>
     /// Function: RegisterSpecialAction
     /// </summary>
     public unsafe virtual void RegisterSpecialAction(BmSDK.BmGame.RGameInfo.EGameAction Type, BmSDK.Engine.Actor XPTarget, int XPAmount = default)
     {
-        var funcManaged = this.FindFunction("RegisterSpecialAction", false);
+        if (__fn_RegisterSpecialAction?.IsValid != true) __fn_RegisterSpecialAction = this.FindFunction("RegisterSpecialAction", true);
+        var funcManaged = __fn_RegisterSpecialAction;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Type, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(XPTarget, paramsPtr + 4);
@@ -340,12 +383,14 @@ public partial class RExperienceSystem : BmSDK.Engine.Actor, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_RegisterRepeatedAction;
     /// <summary>
     /// Function: RegisterRepeatedAction
     /// </summary>
     public unsafe virtual void RegisterRepeatedAction(BmSDK.BmGame.RGameInfo.EGameAction Type, BmSDK.Engine.Actor XPTarget, int XPAmount = default)
     {
-        var funcManaged = this.FindFunction("RegisterRepeatedAction", false);
+        if (__fn_RegisterRepeatedAction?.IsValid != true) __fn_RegisterRepeatedAction = this.FindFunction("RegisterRepeatedAction", true);
+        var funcManaged = __fn_RegisterRepeatedAction;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Type, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(XPTarget, paramsPtr + 4);
@@ -354,12 +399,14 @@ public partial class RExperienceSystem : BmSDK.Engine.Actor, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_RegisterTakedown;
     /// <summary>
     /// Function: RegisterTakedown
     /// </summary>
     public unsafe virtual void RegisterTakedown(BmSDK.BmGame.RGameInfo.EGameAction Type, BmSDK.Engine.Actor XPTarget, int XPAmount)
     {
-        var funcManaged = this.FindFunction("RegisterTakedown", false);
+        if (__fn_RegisterTakedown?.IsValid != true) __fn_RegisterTakedown = this.FindFunction("RegisterTakedown", true);
+        var funcManaged = __fn_RegisterTakedown;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Type, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(XPTarget, paramsPtr + 4);
@@ -368,23 +415,26 @@ public partial class RExperienceSystem : BmSDK.Engine.Actor, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_ShouldAwardCombatXP;
     /// <summary>
     /// Function: ShouldAwardCombatXP
     /// </summary>
     public unsafe virtual bool ShouldAwardCombatXP()
     {
-        var funcManaged = this.FindFunction("ShouldAwardCombatXP", false);
+        if (__fn_ShouldAwardCombatXP?.IsValid != true) __fn_ShouldAwardCombatXP = this.FindFunction("ShouldAwardCombatXP", true);
+        var funcManaged = __fn_ShouldAwardCombatXP;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
+    private static BmSDK.FName __name_PostBeginPlay;
     /// <summary>
     /// Function: PostBeginPlay
     /// </summary>
     public unsafe override void PostBeginPlay()
     {
-        var funcManaged = this.FindFunction("PostBeginPlay", false);
+        var funcManaged = this.FindFunction(ref __name_PostBeginPlay, "PostBeginPlay", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

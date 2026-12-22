@@ -78,12 +78,14 @@ public partial class RBMSpeechManager : BmSDK.Engine.ActorComponent, BmSDK.IGame
         where TComponent : class, Framework.IScriptComponent<RBMSpeechManager>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_SetOutOfConversation;
     /// <summary>
     /// Function: SetOutOfConversation
     /// </summary>
     public unsafe virtual void SetOutOfConversation()
     {
-        var funcManaged = this.FindFunction("SetOutOfConversation", false);
+        if (__fn_SetOutOfConversation?.IsValid != true) __fn_SetOutOfConversation = this.FindFunction("SetOutOfConversation", true);
+        var funcManaged = __fn_SetOutOfConversation;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -96,12 +98,14 @@ public partial class RBMSpeechManager : BmSDK.Engine.ActorComponent, BmSDK.IGame
         return;
     }
 
+    private static BmSDK.Function __fn_SetInConversation;
     /// <summary>
     /// Function: SetInConversation
     /// </summary>
     public unsafe virtual void SetInConversation()
     {
-        var funcManaged = this.FindFunction("SetInConversation", false);
+        if (__fn_SetInConversation?.IsValid != true) __fn_SetInConversation = this.FindFunction("SetInConversation", true);
+        var funcManaged = __fn_SetInConversation;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -114,34 +118,38 @@ public partial class RBMSpeechManager : BmSDK.Engine.ActorComponent, BmSDK.IGame
         return;
     }
 
+    private static BmSDK.FName __name_InternalIsEmoting;
     /// <summary>
     /// Function: InternalIsEmoting
     /// </summary>
     public unsafe virtual bool InternalIsEmoting()
     {
-        var funcManaged = this.FindFunction("InternalIsEmoting", false);
+        var funcManaged = this.FindFunction(ref __name_InternalIsEmoting, "InternalIsEmoting", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
+    private static BmSDK.FName __name_InternalIsSpeaking_Old;
     /// <summary>
     /// Function: InternalIsSpeaking_Old
     /// </summary>
     public unsafe virtual bool InternalIsSpeaking_Old()
     {
-        var funcManaged = this.FindFunction("InternalIsSpeaking_Old", false);
+        var funcManaged = this.FindFunction(ref __name_InternalIsSpeaking_Old, "InternalIsSpeaking_Old", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_InternalIsSpeaking;
     /// <summary>
     /// Function: InternalIsSpeaking
     /// </summary>
     public unsafe virtual bool InternalIsSpeaking()
     {
-        var funcManaged = this.FindFunction("InternalIsSpeaking", false);
+        if (__fn_InternalIsSpeaking?.IsValid != true) __fn_InternalIsSpeaking = this.FindFunction("InternalIsSpeaking", true);
+        var funcManaged = __fn_InternalIsSpeaking;
         byte* paramsPtr = stackalloc byte[4];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -154,36 +162,42 @@ public partial class RBMSpeechManager : BmSDK.Engine.ActorComponent, BmSDK.IGame
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_StopAllInternal;
     /// <summary>
     /// Function: StopAllInternal
     /// </summary>
     public unsafe virtual void StopAllInternal(bool Destroyed = default)
     {
-        var funcManaged = this.FindFunction("StopAllInternal", false);
+        if (__fn_StopAllInternal?.IsValid != true) __fn_StopAllInternal = this.FindFunction("StopAllInternal", true);
+        var funcManaged = __fn_StopAllInternal;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Destroyed, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_StopSpeechFromAction;
     /// <summary>
     /// Function: StopSpeechFromAction
     /// </summary>
     public unsafe virtual void StopSpeechFromAction(BmSDK.Engine.SequenceAction intSpeechAction)
     {
-        var funcManaged = this.FindFunction("StopSpeechFromAction", false);
+        if (__fn_StopSpeechFromAction?.IsValid != true) __fn_StopSpeechFromAction = this.FindFunction("StopSpeechFromAction", true);
+        var funcManaged = __fn_StopSpeechFromAction;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(intSpeechAction, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_PlaySpeech;
     /// <summary>
     /// Function: PlaySpeech
     /// </summary>
     public unsafe virtual bool PlaySpeech(BmSDK.Engine.RDialogueLine DialogueLine, BmSDK.BmGame.RGameInfo.VocalPriority Priority = default, BmSDK.Engine.SequenceAction intPlaySpeechAction = default, bool bCine = default, bool bPlayEarcon = default)
     {
-        var funcManaged = this.FindFunction("PlaySpeech", false);
+        if (__fn_PlaySpeech?.IsValid != true) __fn_PlaySpeech = this.FindFunction("PlaySpeech", true);
+        var funcManaged = __fn_PlaySpeech;
         byte* paramsPtr = stackalloc byte[32];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DialogueLine, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Priority, paramsPtr + 4);
@@ -194,12 +208,14 @@ public partial class RBMSpeechManager : BmSDK.Engine.ActorComponent, BmSDK.IGame
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 20);
     }
 
+    private static BmSDK.Function __fn_PlayBark;
     /// <summary>
     /// Function: PlayBark
     /// </summary>
     public unsafe virtual bool PlayBark(BmSDK.Engine.RDialogueLine DialogueLine, BmSDK.BmGame.RGameInfo.VocalPriority Priority = default, bool bSubtitles = default)
     {
-        var funcManaged = this.FindFunction("PlayBark", false);
+        if (__fn_PlayBark?.IsValid != true) __fn_PlayBark = this.FindFunction("PlayBark", true);
+        var funcManaged = __fn_PlayBark;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DialogueLine, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Priority, paramsPtr + 4);
@@ -208,12 +224,14 @@ public partial class RBMSpeechManager : BmSDK.Engine.ActorComponent, BmSDK.IGame
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 12);
     }
 
+    private static BmSDK.Function __fn_PlayEmote;
     /// <summary>
     /// Function: PlayEmote
     /// </summary>
     public unsafe virtual bool PlayEmote(BmSDK.Engine.RDialogueLine DialogueLine, BmSDK.BmGame.RGameInfo.VocalPriority Priority = default)
     {
-        var funcManaged = this.FindFunction("PlayEmote", false);
+        if (__fn_PlayEmote?.IsValid != true) __fn_PlayEmote = this.FindFunction("PlayEmote", true);
+        var funcManaged = __fn_PlayEmote;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DialogueLine, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Priority, paramsPtr + 4);
@@ -221,12 +239,14 @@ public partial class RBMSpeechManager : BmSDK.Engine.ActorComponent, BmSDK.IGame
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 8);
     }
 
+    private static BmSDK.Function __fn_StopActualEvent;
     /// <summary>
     /// Function: StopActualEvent
     /// </summary>
     public unsafe virtual void StopActualEvent(BmSDK.Engine.AkWwise.FAkSoundHandle Handle, bool Destroyed = default)
     {
-        var funcManaged = this.FindFunction("StopActualEvent", false);
+        if (__fn_StopActualEvent?.IsValid != true) __fn_StopActualEvent = this.FindFunction("StopActualEvent", true);
+        var funcManaged = __fn_StopActualEvent;
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Handle, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Destroyed, paramsPtr + 12);
@@ -234,35 +254,40 @@ public partial class RBMSpeechManager : BmSDK.Engine.ActorComponent, BmSDK.IGame
         return;
     }
 
+    private static BmSDK.Function __fn_StartActualEvent;
     /// <summary>
     /// Function: StartActualEvent
     /// </summary>
     public unsafe virtual void StartActualEvent(BmSDK.Engine.RDialogueEvent DialogueEvent)
     {
-        var funcManaged = this.FindFunction("StartActualEvent", false);
+        if (__fn_StartActualEvent?.IsValid != true) __fn_StartActualEvent = this.FindFunction("StartActualEvent", true);
+        var funcManaged = __fn_StartActualEvent;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DialogueEvent, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_StopActualEvent_FaceFX;
     /// <summary>
     /// Function: StopActualEvent_FaceFX
     /// </summary>
     public unsafe virtual void StopActualEvent_FaceFX()
     {
-        var funcManaged = this.FindFunction("StopActualEvent_FaceFX", false);
+        var funcManaged = this.FindFunction(ref __name_StopActualEvent_FaceFX, "StopActualEvent_FaceFX", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_DemoCheck;
     /// <summary>
     /// Function: DemoCheck
     /// </summary>
     public unsafe virtual bool DemoCheck(BmSDK.Engine.RDialogueEvent DialogueEvent)
     {
-        var funcManaged = this.FindFunction("DemoCheck", false);
+        if (__fn_DemoCheck?.IsValid != true) __fn_DemoCheck = this.FindFunction("DemoCheck", true);
+        var funcManaged = __fn_DemoCheck;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DialogueEvent, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -276,12 +301,14 @@ public partial class RBMSpeechManager : BmSDK.Engine.ActorComponent, BmSDK.IGame
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 4);
     }
 
+    private static BmSDK.Function __fn_IsVeryQuietAndFar;
     /// <summary>
     /// Function: IsVeryQuietAndFar
     /// </summary>
     public unsafe virtual bool IsVeryQuietAndFar(BmSDK.Engine.RDialogueEvent DialogueEvent)
     {
-        var funcManaged = this.FindFunction("IsVeryQuietAndFar", false);
+        if (__fn_IsVeryQuietAndFar?.IsValid != true) __fn_IsVeryQuietAndFar = this.FindFunction("IsVeryQuietAndFar", true);
+        var funcManaged = __fn_IsVeryQuietAndFar;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DialogueEvent, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -295,12 +322,14 @@ public partial class RBMSpeechManager : BmSDK.Engine.ActorComponent, BmSDK.IGame
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 4);
     }
 
+    private static BmSDK.Function __fn_IsVeryQuiet;
     /// <summary>
     /// Function: IsVeryQuiet
     /// </summary>
     public unsafe virtual bool IsVeryQuiet(BmSDK.Engine.RDialogueEvent DialogueEvent)
     {
-        var funcManaged = this.FindFunction("IsVeryQuiet", false);
+        if (__fn_IsVeryQuiet?.IsValid != true) __fn_IsVeryQuiet = this.FindFunction("IsVeryQuiet", true);
+        var funcManaged = __fn_IsVeryQuiet;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DialogueEvent, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -314,12 +343,14 @@ public partial class RBMSpeechManager : BmSDK.Engine.ActorComponent, BmSDK.IGame
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 4);
     }
 
+    private static BmSDK.Function __fn_AkOnVocalFinished;
     /// <summary>
     /// Function: AkOnVocalFinished
     /// </summary>
     public unsafe virtual void AkOnVocalFinished(int CallbackFlags, BmSDK.Engine.AkWwise.FAkSoundHandle SoundHandle, int MarkerID)
     {
-        var funcManaged = this.FindFunction("AkOnVocalFinished", false);
+        if (__fn_AkOnVocalFinished?.IsValid != true) __fn_AkOnVocalFinished = this.FindFunction("AkOnVocalFinished", true);
+        var funcManaged = __fn_AkOnVocalFinished;
         byte* paramsPtr = stackalloc byte[24];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(CallbackFlags, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(SoundHandle, paramsPtr + 4);
@@ -328,56 +359,65 @@ public partial class RBMSpeechManager : BmSDK.Engine.ActorComponent, BmSDK.IGame
         return;
     }
 
+    private static BmSDK.Function __fn_AkOnVocalFinished_NoSpeech;
     /// <summary>
     /// Function: AkOnVocalFinished_NoSpeech
     /// </summary>
     public unsafe virtual void AkOnVocalFinished_NoSpeech()
     {
-        var funcManaged = this.FindFunction("AkOnVocalFinished_NoSpeech", false);
+        if (__fn_AkOnVocalFinished_NoSpeech?.IsValid != true) __fn_AkOnVocalFinished_NoSpeech = this.FindFunction("AkOnVocalFinished_NoSpeech", true);
+        var funcManaged = __fn_AkOnVocalFinished_NoSpeech;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_StopSpeaking;
     /// <summary>
     /// Function: StopSpeaking
     /// </summary>
     public unsafe virtual void StopSpeaking()
     {
-        var funcManaged = this.FindFunction("StopSpeaking", false);
+        if (__fn_StopSpeaking?.IsValid != true) __fn_StopSpeaking = this.FindFunction("StopSpeaking", true);
+        var funcManaged = __fn_StopSpeaking;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_ClearSpeech;
     /// <summary>
     /// Function: ClearSpeech
     /// </summary>
     public unsafe virtual void ClearSpeech()
     {
-        var funcManaged = this.FindFunction("ClearSpeech", false);
+        var funcManaged = this.FindFunction(ref __name_ClearSpeech, "ClearSpeech", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_PlayNextVocal;
     /// <summary>
     /// Function: PlayNextVocal
     /// </summary>
     public unsafe void PlayNextVocal()
     {
-        var funcManaged = BmSDK.GameObject.StaticFindObjectChecked<BmSDK.Function>(BmSDK.Function.StaticClass(), null, "BmGame.RBMSpeechManager.PlayNextVocal", true);
+        if (__fn_PlayNextVocal?.IsValid != true) __fn_PlayNextVocal = StaticClass().DefaultObject.FindFunction("PlayNextVocal", true);
+        var funcManaged = __fn_PlayNextVocal;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_PlayIndex;
     /// <summary>
     /// Function: PlayIndex
     /// </summary>
     public unsafe virtual int PlayIndex(bool newLine = default, BmSDK.Engine.RDialogueLine DialogueLine = default)
     {
-        var funcManaged = this.FindFunction("PlayIndex", false);
+        if (__fn_PlayIndex?.IsValid != true) __fn_PlayIndex = this.FindFunction("PlayIndex", true);
+        var funcManaged = __fn_PlayIndex;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(newLine, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DialogueLine, paramsPtr + 4);
@@ -385,12 +425,14 @@ public partial class RBMSpeechManager : BmSDK.Engine.ActorComponent, BmSDK.IGame
         return BmSDK.Framework.MarshalUtil.ToManaged<int>(paramsPtr + 8);
     }
 
+    private static BmSDK.Function __fn_PlayVocal;
     /// <summary>
     /// Function: PlayVocal
     /// </summary>
     public unsafe virtual bool PlayVocal(BmSDK.BmGame.RGameInfo.VocalType VType, BmSDK.Engine.RDialogueLine DialogueLine, BmSDK.BmGame.RGameInfo.VocalPriority Priority, bool bSubtitles, bool bForcePlay, BmSDK.BmGame.RSeqAct_PlaySpeechBase PlaySpeechAction, bool bCine = default, bool bPlayEarcon = default)
     {
-        var funcManaged = this.FindFunction("PlayVocal", false);
+        if (__fn_PlayVocal?.IsValid != true) __fn_PlayVocal = this.FindFunction("PlayVocal", true);
+        var funcManaged = __fn_PlayVocal;
         byte* paramsPtr = stackalloc byte[64];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(VType, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DialogueLine, paramsPtr + 4);
@@ -404,12 +446,14 @@ public partial class RBMSpeechManager : BmSDK.Engine.ActorComponent, BmSDK.IGame
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 32);
     }
 
+    private static BmSDK.Function __fn_AnimationTriggerCallback;
     /// <summary>
     /// Function: AnimationTriggerCallback
     /// </summary>
     public unsafe virtual void AnimationTriggerCallback(BmSDK.FName TagName, BmSDK.TArray<BmSDK.FString> Params, BmSDK.Engine.AnimSet TagAnimSet, float Time)
     {
-        var funcManaged = this.FindFunction("AnimationTriggerCallback", false);
+        if (__fn_AnimationTriggerCallback?.IsValid != true) __fn_AnimationTriggerCallback = this.FindFunction("AnimationTriggerCallback", true);
+        var funcManaged = __fn_AnimationTriggerCallback;
         byte* paramsPtr = stackalloc byte[28];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(TagName, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Params, paramsPtr + 8);
@@ -419,12 +463,14 @@ public partial class RBMSpeechManager : BmSDK.Engine.ActorComponent, BmSDK.IGame
         return;
     }
 
+    private static BmSDK.Function __fn_GetFaceFXTime;
     /// <summary>
     /// Function: GetFaceFXTime
     /// </summary>
     public unsafe virtual float GetFaceFXTime()
     {
-        var funcManaged = this.FindFunction("GetFaceFXTime", false);
+        if (__fn_GetFaceFXTime?.IsValid != true) __fn_GetFaceFXTime = this.FindFunction("GetFaceFXTime", true);
+        var funcManaged = __fn_GetFaceFXTime;
         byte* paramsPtr = stackalloc byte[4];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -437,12 +483,14 @@ public partial class RBMSpeechManager : BmSDK.Engine.ActorComponent, BmSDK.IGame
         return BmSDK.Framework.MarshalUtil.ToManaged<float>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_Emote;
     /// <summary>
     /// Function: Emote
     /// </summary>
     public unsafe virtual bool Emote(BmSDK.BmGame.RAnimNotify_Emote.EEmoteType EmoteType)
     {
-        var funcManaged = this.FindFunction("Emote", false);
+        if (__fn_Emote?.IsValid != true) __fn_Emote = this.FindFunction("Emote", true);
+        var funcManaged = __fn_Emote;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(EmoteType, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -456,12 +504,14 @@ public partial class RBMSpeechManager : BmSDK.Engine.ActorComponent, BmSDK.IGame
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 4);
     }
 
+    private static BmSDK.Function __fn_GetDialogueManager;
     /// <summary>
     /// Function: GetDialogueManager
     /// </summary>
     public unsafe virtual BmSDK.BmGame.RDialogueManager GetDialogueManager()
     {
-        var funcManaged = this.FindFunction("GetDialogueManager", false);
+        if (__fn_GetDialogueManager?.IsValid != true) __fn_GetDialogueManager = this.FindFunction("GetDialogueManager", true);
+        var funcManaged = __fn_GetDialogueManager;
         byte* paramsPtr = stackalloc byte[4];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -474,12 +524,14 @@ public partial class RBMSpeechManager : BmSDK.Engine.ActorComponent, BmSDK.IGame
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RDialogueManager>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_GetRandDialogueLine;
     /// <summary>
     /// Function: GetRandDialogueLine
     /// </summary>
     public unsafe virtual int GetRandDialogueLine(BmSDK.Engine.RDialogueLine Line)
     {
-        var funcManaged = this.FindFunction("GetRandDialogueLine", false);
+        if (__fn_GetRandDialogueLine?.IsValid != true) __fn_GetRandDialogueLine = this.FindFunction("GetRandDialogueLine", true);
+        var funcManaged = __fn_GetRandDialogueLine;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Line, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;

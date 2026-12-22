@@ -78,12 +78,14 @@ public partial class OnlineGameSearch : BmSDK.Engine.Settings, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<OnlineGameSearch>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_SortSearchResults;
     /// <summary>
     /// Function: SortSearchResults
     /// </summary>
     public unsafe virtual void SortSearchResults()
     {
-        var funcManaged = this.FindFunction("SortSearchResults", false);
+        if (__fn_SortSearchResults?.IsValid != true) __fn_SortSearchResults = this.FindFunction("SortSearchResults", true);
+        var funcManaged = __fn_SortSearchResults;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;

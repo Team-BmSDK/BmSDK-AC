@@ -78,12 +78,14 @@ public partial class RTunnelGrateBase : BmSDK.BmGame.RSpecialMoveEnvironmentObje
         where TComponent : class, Framework.IScriptComponent<RTunnelGrateBase>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_GetFinalGrateRotAndTrans;
     /// <summary>
     /// Function: GetFinalGrateRotAndTrans
     /// </summary>
     public unsafe virtual void GetFinalGrateRotAndTrans(out BmSDK.Rotator GrateRot, out System.Numerics.Vector3 GrateTrans)
     {
-        var funcManaged = this.FindFunction("GetFinalGrateRotAndTrans", false);
+        if (__fn_GetFinalGrateRotAndTrans?.IsValid != true) __fn_GetFinalGrateRotAndTrans = this.FindFunction("GetFinalGrateRotAndTrans", true);
+        var funcManaged = __fn_GetFinalGrateRotAndTrans;
         byte* paramsPtr = stackalloc byte[24];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -98,12 +100,14 @@ public partial class RTunnelGrateBase : BmSDK.BmGame.RSpecialMoveEnvironmentObje
         return;
     }
 
+    private static BmSDK.Function __fn_UpdateCapeCollision;
     /// <summary>
     /// Function: UpdateCapeCollision
     /// </summary>
     public unsafe virtual void UpdateCapeCollision()
     {
-        var funcManaged = this.FindFunction("UpdateCapeCollision", false);
+        if (__fn_UpdateCapeCollision?.IsValid != true) __fn_UpdateCapeCollision = this.FindFunction("UpdateCapeCollision", true);
+        var funcManaged = __fn_UpdateCapeCollision;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -116,12 +120,14 @@ public partial class RTunnelGrateBase : BmSDK.BmGame.RSpecialMoveEnvironmentObje
         return;
     }
 
+    private static BmSDK.Function __fn_GetCwClimbDownLocator;
     /// <summary>
     /// Function: GetCwClimbDownLocator
     /// </summary>
     public unsafe virtual bool GetCwClimbDownLocator(out BmSDK.BmGame.RPawnPlayer.FEnvironmentSpecialMoveLocator Locator, BmSDK.BmGame.RPawnPlayer Player, bool bRotateGrate = default, float YawOffset = default)
     {
-        var funcManaged = this.FindFunction("GetCwClimbDownLocator", false);
+        if (__fn_GetCwClimbDownLocator?.IsValid != true) __fn_GetCwClimbDownLocator = this.FindFunction("GetCwClimbDownLocator", true);
+        var funcManaged = __fn_GetCwClimbDownLocator;
         byte* paramsPtr = stackalloc byte[128];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Player, paramsPtr + 112);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bRotateGrate, paramsPtr + 116);
@@ -131,12 +137,14 @@ public partial class RTunnelGrateBase : BmSDK.BmGame.RSpecialMoveEnvironmentObje
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 124);
     }
 
+    private static BmSDK.Function __fn_GetCwClimbUpLocator;
     /// <summary>
     /// Function: GetCwClimbUpLocator
     /// </summary>
     public unsafe virtual bool GetCwClimbUpLocator(out BmSDK.BmGame.RPawnPlayer.FEnvironmentSpecialMoveLocator Locator, BmSDK.BmGame.RPawnPlayer Player, bool bRotateGrate = default, float YawOffset = default)
     {
-        var funcManaged = this.FindFunction("GetCwClimbUpLocator", false);
+        if (__fn_GetCwClimbUpLocator?.IsValid != true) __fn_GetCwClimbUpLocator = this.FindFunction("GetCwClimbUpLocator", true);
+        var funcManaged = __fn_GetCwClimbUpLocator;
         byte* paramsPtr = stackalloc byte[128];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Player, paramsPtr + 112);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bRotateGrate, paramsPtr + 116);
@@ -146,12 +154,14 @@ public partial class RTunnelGrateBase : BmSDK.BmGame.RSpecialMoveEnvironmentObje
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 124);
     }
 
+    private static BmSDK.Function __fn_GetCwClimbLocator;
     /// <summary>
     /// Function: GetCwClimbLocator
     /// </summary>
     public unsafe virtual bool GetCwClimbLocator(out BmSDK.BmGame.RPawnPlayer.FEnvironmentSpecialMoveLocator Locator, BmSDK.BmGame.RPawnPlayer Player, bool bCheckDown, bool bRotateGrate = default, float YawOffset = default)
     {
-        var funcManaged = this.FindFunction("GetCwClimbLocator", false);
+        if (__fn_GetCwClimbLocator?.IsValid != true) __fn_GetCwClimbLocator = this.FindFunction("GetCwClimbLocator", true);
+        var funcManaged = __fn_GetCwClimbLocator;
         byte* paramsPtr = stackalloc byte[196];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Player, paramsPtr + 112);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bCheckDown, paramsPtr + 116);
@@ -162,12 +172,14 @@ public partial class RTunnelGrateBase : BmSDK.BmGame.RSpecialMoveEnvironmentObje
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 128);
     }
 
+    private static BmSDK.Function __fn_CheckCwTargetLocation;
     /// <summary>
     /// Function: CheckCwTargetLocation
     /// </summary>
     public unsafe virtual bool CheckCwTargetLocation(BmSDK.BmGame.RPlayerController PC, System.Numerics.Vector3 Dir, bool bCheckDown, bool bDebugDraw = default)
     {
-        var funcManaged = this.FindFunction("CheckCwTargetLocation", false);
+        if (__fn_CheckCwTargetLocation?.IsValid != true) __fn_CheckCwTargetLocation = this.FindFunction("CheckCwTargetLocation", true);
+        var funcManaged = __fn_CheckCwTargetLocation;
         byte* paramsPtr = stackalloc byte[88];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(PC, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Dir, paramsPtr + 4);
@@ -177,12 +189,14 @@ public partial class RTunnelGrateBase : BmSDK.BmGame.RSpecialMoveEnvironmentObje
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 24);
     }
 
+    private static BmSDK.Function __fn_CheckCwStartLocation;
     /// <summary>
     /// Function: CheckCwStartLocation
     /// </summary>
     public unsafe virtual bool CheckCwStartLocation(BmSDK.BmGame.RPlayerController PC, System.Numerics.Vector3 Dir, bool bCheckDown, bool bDebugDraw = default)
     {
-        var funcManaged = this.FindFunction("CheckCwStartLocation", false);
+        if (__fn_CheckCwStartLocation?.IsValid != true) __fn_CheckCwStartLocation = this.FindFunction("CheckCwStartLocation", true);
+        var funcManaged = __fn_CheckCwStartLocation;
         byte* paramsPtr = stackalloc byte[64];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(PC, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Dir, paramsPtr + 4);
@@ -192,35 +206,41 @@ public partial class RTunnelGrateBase : BmSDK.BmGame.RSpecialMoveEnvironmentObje
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 24);
     }
 
+    private static BmSDK.Function __fn_EndTimedCapeCollisionDisable;
     /// <summary>
     /// Function: EndTimedCapeCollisionDisable
     /// </summary>
     public unsafe virtual void EndTimedCapeCollisionDisable()
     {
-        var funcManaged = this.FindFunction("EndTimedCapeCollisionDisable", false);
+        if (__fn_EndTimedCapeCollisionDisable?.IsValid != true) __fn_EndTimedCapeCollisionDisable = this.FindFunction("EndTimedCapeCollisionDisable", true);
+        var funcManaged = __fn_EndTimedCapeCollisionDisable;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_BeginTimedCapeCollisionDisable;
     /// <summary>
     /// Function: BeginTimedCapeCollisionDisable
     /// </summary>
     public unsafe virtual void BeginTimedCapeCollisionDisable(float disabledTimer)
     {
-        var funcManaged = this.FindFunction("BeginTimedCapeCollisionDisable", false);
+        if (__fn_BeginTimedCapeCollisionDisable?.IsValid != true) __fn_BeginTimedCapeCollisionDisable = this.FindFunction("BeginTimedCapeCollisionDisable", true);
+        var funcManaged = __fn_BeginTimedCapeCollisionDisable;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(disabledTimer, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_PlayGrateAnim;
     /// <summary>
     /// Function: PlayGrateAnim
     /// </summary>
     public unsafe virtual void PlayGrateAnim(BmSDK.FName GrateAnim, float Rate = default)
     {
-        var funcManaged = this.FindFunction("PlayGrateAnim", false);
+        if (__fn_PlayGrateAnim?.IsValid != true) __fn_PlayGrateAnim = this.FindFunction("PlayGrateAnim", true);
+        var funcManaged = __fn_PlayGrateAnim;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(GrateAnim, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Rate, paramsPtr + 8);

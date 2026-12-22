@@ -78,12 +78,14 @@ public partial class RChasePoint : BmSDK.GameObject, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<RChasePoint>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_ShowChaseBranch;
     /// <summary>
     /// Function: ShowChaseBranch
     /// </summary>
     public unsafe virtual void ShowChaseBranch(BmSDK.Engine.Actor DrawActor, System.Numerics.Vector3 Offset, float ChaseDist, float ChaseTime, BmSDK.Engine.Actor TestActor = default)
     {
-        var funcManaged = this.FindFunction("ShowChaseBranch", false);
+        if (__fn_ShowChaseBranch?.IsValid != true) __fn_ShowChaseBranch = this.FindFunction("ShowChaseBranch", true);
+        var funcManaged = __fn_ShowChaseBranch;
         byte* paramsPtr = stackalloc byte[44];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DrawActor, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Offset, paramsPtr + 4);
@@ -94,93 +96,109 @@ public partial class RChasePoint : BmSDK.GameObject, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_RecursiveHasChecked;
     /// <summary>
     /// Function: RecursiveHasChecked
     /// </summary>
     public unsafe virtual bool RecursiveHasChecked()
     {
-        var funcManaged = this.FindFunction("RecursiveHasChecked", false);
+        if (__fn_RecursiveHasChecked?.IsValid != true) __fn_RecursiveHasChecked = this.FindFunction("RecursiveHasChecked", true);
+        var funcManaged = __fn_RecursiveHasChecked;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_FindNextBranchChild;
     /// <summary>
     /// Function: FindNextBranchChild
     /// </summary>
     public unsafe virtual BmSDK.BmGame.RChasePoint FindNextBranchChild(float TimeSinceStart)
     {
-        var funcManaged = this.FindFunction("FindNextBranchChild", false);
+        if (__fn_FindNextBranchChild?.IsValid != true) __fn_FindNextBranchChild = this.FindFunction("FindNextBranchChild", true);
+        var funcManaged = __fn_FindNextBranchChild;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(TimeSinceStart, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RChasePoint>(paramsPtr + 4);
     }
 
+    private static BmSDK.Function __fn_FindTipsFromCompletelyUncheckedBranches;
     /// <summary>
     /// Function: FindTipsFromCompletelyUncheckedBranches
     /// </summary>
     public unsafe virtual void FindTipsFromCompletelyUncheckedBranches(out BmSDK.TArray<BmSDK.BmGame.RChasePoint> UncheckedTips)
     {
-        var funcManaged = this.FindFunction("FindTipsFromCompletelyUncheckedBranches", false);
+        if (__fn_FindTipsFromCompletelyUncheckedBranches?.IsValid != true) __fn_FindTipsFromCompletelyUncheckedBranches = this.FindFunction("FindTipsFromCompletelyUncheckedBranches", true);
+        var funcManaged = __fn_FindTipsFromCompletelyUncheckedBranches;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         UncheckedTips = BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RChasePoint>>(paramsPtr + 0);
         return;
     }
 
+    private static BmSDK.Function __fn_GetNumAvailableAtBranch;
     /// <summary>
     /// Function: GetNumAvailableAtBranch
     /// </summary>
     public unsafe virtual int GetNumAvailableAtBranch()
     {
-        var funcManaged = this.FindFunction("GetNumAvailableAtBranch", false);
+        if (__fn_GetNumAvailableAtBranch?.IsValid != true) __fn_GetNumAvailableAtBranch = this.FindFunction("GetNumAvailableAtBranch", true);
+        var funcManaged = __fn_GetNumAvailableAtBranch;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<int>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_GetNumDownBranchRecursive;
     /// <summary>
     /// Function: GetNumDownBranchRecursive
     /// </summary>
     public unsafe virtual int GetNumDownBranchRecursive()
     {
-        var funcManaged = this.FindFunction("GetNumDownBranchRecursive", false);
+        if (__fn_GetNumDownBranchRecursive?.IsValid != true) __fn_GetNumDownBranchRecursive = this.FindFunction("GetNumDownBranchRecursive", true);
+        var funcManaged = __fn_GetNumDownBranchRecursive;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<int>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_UnregisterChaser;
     /// <summary>
     /// Function: UnregisterChaser
     /// </summary>
     public unsafe virtual void UnregisterChaser(BmSDK.BmGame.RAEC_Attack_Sub_Chase ExChaser)
     {
-        var funcManaged = this.FindFunction("UnregisterChaser", false);
+        if (__fn_UnregisterChaser?.IsValid != true) __fn_UnregisterChaser = this.FindFunction("UnregisterChaser", true);
+        var funcManaged = __fn_UnregisterChaser;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ExChaser, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_RegisterChaser;
     /// <summary>
     /// Function: RegisterChaser
     /// </summary>
     public unsafe virtual void RegisterChaser(BmSDK.BmGame.RAEC_Attack_Sub_Chase NewChaser)
     {
-        var funcManaged = this.FindFunction("RegisterChaser", false);
+        if (__fn_RegisterChaser?.IsValid != true) __fn_RegisterChaser = this.FindFunction("RegisterChaser", true);
+        var funcManaged = __fn_RegisterChaser;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewChaser, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_BranchContainsLocation;
     /// <summary>
     /// Function: BranchContainsLocation
     /// </summary>
     public unsafe virtual bool BranchContainsLocation(System.Numerics.Vector3 TestLocation)
     {
-        var funcManaged = this.FindFunction("BranchContainsLocation", false);
+        if (__fn_BranchContainsLocation?.IsValid != true) __fn_BranchContainsLocation = this.FindFunction("BranchContainsLocation", true);
+        var funcManaged = __fn_BranchContainsLocation;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(TestLocation, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -194,12 +212,14 @@ public partial class RChasePoint : BmSDK.GameObject, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 12);
     }
 
+    private static BmSDK.Function __fn_GetIntersectionWithHandlePath;
     /// <summary>
     /// Function: GetIntersectionWithHandlePath
     /// </summary>
     public unsafe virtual BmSDK.BmGame.RChasePoint GetIntersectionWithHandlePath(BmSDK.BmGame.RNavigationHandle TestHandle)
     {
-        var funcManaged = this.FindFunction("GetIntersectionWithHandlePath", false);
+        if (__fn_GetIntersectionWithHandlePath?.IsValid != true) __fn_GetIntersectionWithHandlePath = this.FindFunction("GetIntersectionWithHandlePath", true);
+        var funcManaged = __fn_GetIntersectionWithHandlePath;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(TestHandle, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;

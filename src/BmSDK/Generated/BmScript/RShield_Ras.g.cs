@@ -78,68 +78,80 @@ public partial class RShield_Ras : BmSDK.Engine.Actor, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<RShield_Ras>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_OnPartHit;
     /// <summary>
     /// Function: OnPartHit
     /// </summary>
     public unsafe virtual void OnPartHit()
     {
-        var funcManaged = this.FindFunction("OnPartHit", false);
+        if (__fn_OnPartHit?.IsValid != true) __fn_OnPartHit = this.FindFunction("OnPartHit", true);
+        var funcManaged = __fn_OnPartHit;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_TurnToProtect;
     /// <summary>
     /// Function: TurnToProtect
     /// </summary>
     public unsafe virtual void TurnToProtect()
     {
-        var funcManaged = this.FindFunction("TurnToProtect", false);
+        if (__fn_TurnToProtect?.IsValid != true) __fn_TurnToProtect = this.FindFunction("TurnToProtect", true);
+        var funcManaged = __fn_TurnToProtect;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_RestoreTurnRate;
     /// <summary>
     /// Function: RestoreTurnRate
     /// </summary>
     public unsafe virtual void RestoreTurnRate()
     {
-        var funcManaged = this.FindFunction("RestoreTurnRate", false);
+        if (__fn_RestoreTurnRate?.IsValid != true) __fn_RestoreTurnRate = this.FindFunction("RestoreTurnRate", true);
+        var funcManaged = __fn_RestoreTurnRate;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_SetTargetTurnRateDeg;
     /// <summary>
     /// Function: SetTargetTurnRateDeg
     /// </summary>
     public unsafe virtual void SetTargetTurnRateDeg(float RateDeg)
     {
-        var funcManaged = this.FindFunction("SetTargetTurnRateDeg", false);
+        if (__fn_SetTargetTurnRateDeg?.IsValid != true) __fn_SetTargetTurnRateDeg = this.FindFunction("SetTargetTurnRateDeg", true);
+        var funcManaged = __fn_SetTargetTurnRateDeg;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(RateDeg, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_Deactivate;
     /// <summary>
     /// Function: Deactivate
     /// </summary>
     public unsafe virtual void Deactivate()
     {
-        var funcManaged = this.FindFunction("Deactivate", false);
+        if (__fn_Deactivate?.IsValid != true) __fn_Deactivate = this.FindFunction("Deactivate", true);
+        var funcManaged = __fn_Deactivate;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_Activate;
     /// <summary>
     /// Function: Activate
     /// </summary>
     public unsafe virtual void Activate(bool bIsEasy)
     {
-        var funcManaged = this.FindFunction("Activate", false);
+        if (__fn_Activate?.IsValid != true) __fn_Activate = this.FindFunction("Activate", true);
+        var funcManaged = __fn_Activate;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bIsEasy, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);

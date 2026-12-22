@@ -73,23 +73,26 @@ public partial class RPawnVillainLunaticBase : BmSDK.BmGame.RPawnVillainCombat, 
         where TComponent : class, Framework.IScriptComponent<RPawnVillainLunaticBase>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_PairedAnimsSuccessfullyLoaded;
     /// <summary>
     /// Function: PairedAnimsSuccessfullyLoaded
     /// </summary>
     public unsafe override void PairedAnimsSuccessfullyLoaded()
     {
-        var funcManaged = this.FindFunction("PairedAnimsSuccessfullyLoaded", false);
+        var funcManaged = this.FindFunction(ref __name_PairedAnimsSuccessfullyLoaded, "PairedAnimsSuccessfullyLoaded", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_CreateRagdollWeaponConfigLoony;
     /// <summary>
     /// Function: CreateRagdollWeaponConfigLoony
     /// </summary>
     public unsafe static BmSDK.BmGame.RWeaponConfig CreateRagdollWeaponConfigLoony(BmSDK.GameObject NewOwner, BmSDK.Engine.AnimSet AnimSet1, BmSDK.Engine.AnimSet AnimSet2)
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("CreateRagdollWeaponConfigLoony", true);
+        if (__fn_CreateRagdollWeaponConfigLoony?.IsValid != true) __fn_CreateRagdollWeaponConfigLoony = StaticClass().DefaultObject.FindFunction("CreateRagdollWeaponConfigLoony", true);
+        var funcManaged = __fn_CreateRagdollWeaponConfigLoony;
         byte* paramsPtr = stackalloc byte[2404];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewOwner, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(AnimSet1, paramsPtr + 4);
@@ -98,12 +101,14 @@ public partial class RPawnVillainLunaticBase : BmSDK.BmGame.RPawnVillainCombat, 
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RWeaponConfig>(paramsPtr + 12);
     }
 
+    private static BmSDK.Function __fn_CreateCombatWeaponConfigLoony;
     /// <summary>
     /// Function: CreateCombatWeaponConfigLoony
     /// </summary>
     public unsafe static BmSDK.BmGame.RWeaponConfig CreateCombatWeaponConfigLoony(BmSDK.GameObject NewOwner, BmSDK.Engine.AnimSet Anims1)
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("CreateCombatWeaponConfigLoony", true);
+        if (__fn_CreateCombatWeaponConfigLoony?.IsValid != true) __fn_CreateCombatWeaponConfigLoony = StaticClass().DefaultObject.FindFunction("CreateCombatWeaponConfigLoony", true);
+        var funcManaged = __fn_CreateCombatWeaponConfigLoony;
         byte* paramsPtr = stackalloc byte[4168];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewOwner, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Anims1, paramsPtr + 4);
@@ -111,57 +116,63 @@ public partial class RPawnVillainLunaticBase : BmSDK.BmGame.RPawnVillainCombat, 
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RWeaponConfig>(paramsPtr + 8);
     }
 
+    private static BmSDK.FName __name_GroupAttackHit;
     /// <summary>
     /// Function: GroupAttackHit
     /// </summary>
     public unsafe override BmSDK.BmGame.RPawnCombat.DamageResult GroupAttackHit()
     {
-        var funcManaged = this.FindFunction("GroupAttackHit", false);
+        var funcManaged = this.FindFunction(ref __name_GroupAttackHit, "GroupAttackHit", false);
         byte* paramsPtr = stackalloc byte[252];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPawnCombat.DamageResult>(paramsPtr + 0);
     }
 
+    private static BmSDK.FName __name_GetSmokeBombReactionClass;
     /// <summary>
     /// Function: GetSmokeBombReactionClass
     /// </summary>
     public unsafe override BmSDK.Class GetSmokeBombReactionClass()
     {
-        var funcManaged = this.FindFunction("GetSmokeBombReactionClass", false);
+        var funcManaged = this.FindFunction(ref __name_GetSmokeBombReactionClass, "GetSmokeBombReactionClass", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Class>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_PlayAdditiveBatarangReaction;
     /// <summary>
     /// Function: PlayAdditiveBatarangReaction
     /// </summary>
     public unsafe virtual void PlayAdditiveBatarangReaction()
     {
-        var funcManaged = this.FindFunction("PlayAdditiveBatarangReaction", false);
+        if (__fn_PlayAdditiveBatarangReaction?.IsValid != true) __fn_PlayAdditiveBatarangReaction = this.FindFunction("PlayAdditiveBatarangReaction", true);
+        var funcManaged = __fn_PlayAdditiveBatarangReaction;
         byte* paramsPtr = stackalloc byte[44];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_PlayHitReaction;
     /// <summary>
     /// Function: PlayHitReaction
     /// </summary>
     public unsafe override void PlayHitReaction(BmSDK.BmGame.RPawnCombat.FDamageInfo DmgInfo)
     {
-        var funcManaged = this.FindFunction("PlayHitReaction", false);
+        var funcManaged = this.FindFunction(ref __name_PlayHitReaction, "PlayHitReaction", false);
         byte* paramsPtr = stackalloc byte[244];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DmgInfo, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_ShouldGoRagdoll;
     /// <summary>
     /// Function: ShouldGoRagdoll
     /// </summary>
     public unsafe override bool ShouldGoRagdoll(BmSDK.Class dmgType, float DamageAmount)
     {
-        var funcManaged = this.FindFunction("ShouldGoRagdoll", false);
+        var funcManaged = this.FindFunction(ref __name_ShouldGoRagdoll, "ShouldGoRagdoll", false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(dmgType, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DamageAmount, paramsPtr + 4);
@@ -169,12 +180,13 @@ public partial class RPawnVillainLunaticBase : BmSDK.BmGame.RPawnVillainCombat, 
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 8);
     }
 
+    private static BmSDK.FName __name_CanDodgeAttack;
     /// <summary>
     /// Function: CanDodgeAttack
     /// </summary>
     public unsafe override bool CanDodgeAttack(BmSDK.BmGame.RPawnCombat Attacker, BmSDK.Class dmgType, bool bFar)
     {
-        var funcManaged = this.FindFunction("CanDodgeAttack", false);
+        var funcManaged = this.FindFunction(ref __name_CanDodgeAttack, "CanDodgeAttack", false);
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Attacker, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(dmgType, paramsPtr + 4);
@@ -183,12 +195,13 @@ public partial class RPawnVillainLunaticBase : BmSDK.BmGame.RPawnVillainCombat, 
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 12);
     }
 
+    private static BmSDK.FName __name_CanPlayBark;
     /// <summary>
     /// Function: CanPlayBark
     /// </summary>
     public unsafe override bool CanPlayBark()
     {
-        var funcManaged = this.FindFunction("CanPlayBark", false);
+        var funcManaged = this.FindFunction(ref __name_CanPlayBark, "CanPlayBark", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);

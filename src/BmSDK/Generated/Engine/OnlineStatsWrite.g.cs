@@ -73,12 +73,14 @@ public partial class OnlineStatsWrite : BmSDK.Engine.OnlineStats, BmSDK.IGameObj
         where TComponent : class, Framework.IScriptComponent<OnlineStatsWrite>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_SetIntStat;
     /// <summary>
     /// Function: SetIntStat
     /// </summary>
     public unsafe virtual void SetIntStat(int StatId, int Value)
     {
-        var funcManaged = this.FindFunction("SetIntStat", false);
+        if (__fn_SetIntStat?.IsValid != true) __fn_SetIntStat = this.FindFunction("SetIntStat", true);
+        var funcManaged = __fn_SetIntStat;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(StatId, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Value, paramsPtr + 4);
@@ -93,12 +95,13 @@ public partial class OnlineStatsWrite : BmSDK.Engine.OnlineStats, BmSDK.IGameObj
         return;
     }
 
+    private static BmSDK.FName __name_OnStatsWriteComplete;
     /// <summary>
     /// Function: OnStatsWriteComplete
     /// </summary>
     public unsafe virtual void OnStatsWriteComplete()
     {
-        var funcManaged = this.FindFunction("OnStatsWriteComplete", false);
+        var funcManaged = this.FindFunction(ref __name_OnStatsWriteComplete, "OnStatsWriteComplete", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

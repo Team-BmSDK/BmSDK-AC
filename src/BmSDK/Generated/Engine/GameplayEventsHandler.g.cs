@@ -73,58 +73,66 @@ public partial class GameplayEventsHandler : BmSDK.GameObject, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<GameplayEventsHandler>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_IsEventFiltered;
     /// <summary>
     /// Function: IsEventFiltered
     /// </summary>
     public unsafe virtual bool IsEventFiltered(int EventID)
     {
-        var funcManaged = this.FindFunction("IsEventFiltered", false);
+        if (__fn_IsEventFiltered?.IsValid != true) __fn_IsEventFiltered = this.FindFunction("IsEventFiltered", true);
+        var funcManaged = __fn_IsEventFiltered;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(EventID, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 4);
     }
 
+    private static BmSDK.Function __fn_AddFilter;
     /// <summary>
     /// Function: AddFilter
     /// </summary>
     public unsafe virtual void AddFilter(int EventID)
     {
-        var funcManaged = this.FindFunction("AddFilter", false);
+        if (__fn_AddFilter?.IsValid != true) __fn_AddFilter = this.FindFunction("AddFilter", true);
+        var funcManaged = __fn_AddFilter;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(EventID, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_ResolveGroupFilters;
     /// <summary>
     /// Function: ResolveGroupFilters
     /// </summary>
     public unsafe virtual void ResolveGroupFilters()
     {
-        var funcManaged = this.FindFunction("ResolveGroupFilters", false);
+        if (__fn_ResolveGroupFilters?.IsValid != true) __fn_ResolveGroupFilters = this.FindFunction("ResolveGroupFilters", true);
+        var funcManaged = __fn_ResolveGroupFilters;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_PostProcessStream;
     /// <summary>
     /// Function: PostProcessStream
     /// </summary>
     public unsafe virtual void PostProcessStream()
     {
-        var funcManaged = this.FindFunction("PostProcessStream", false);
+        var funcManaged = this.FindFunction(ref __name_PostProcessStream, "PostProcessStream", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_PreProcessStream;
     /// <summary>
     /// Function: PreProcessStream
     /// </summary>
     public unsafe virtual void PreProcessStream()
     {
-        var funcManaged = this.FindFunction("PreProcessStream", false);
+        var funcManaged = this.FindFunction(ref __name_PreProcessStream, "PreProcessStream", false);
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -137,12 +145,14 @@ public partial class GameplayEventsHandler : BmSDK.GameObject, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_SetReader;
     /// <summary>
     /// Function: SetReader
     /// </summary>
     public unsafe virtual void SetReader(BmSDK.Engine.GameplayEventsReader NewReader)
     {
-        var funcManaged = this.FindFunction("SetReader", false);
+        if (__fn_SetReader?.IsValid != true) __fn_SetReader = this.FindFunction("SetReader", true);
+        var funcManaged = __fn_SetReader;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewReader, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);

@@ -78,70 +78,79 @@ public partial class RBMAIAction_PatrolWait : BmSDK.BmGame.RBMAIAction_PatrolWai
         where TComponent : class, Framework.IScriptComponent<RBMAIAction_PatrolWait>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_ChangeIdle;
     /// <summary>
     /// Function: ChangeIdle
     /// </summary>
     public unsafe virtual void ChangeIdle(BmSDK.FName NewIdle)
     {
-        var funcManaged = this.FindFunction("ChangeIdle", false);
+        if (__fn_ChangeIdle?.IsValid != true) __fn_ChangeIdle = this.FindFunction("ChangeIdle", true);
+        var funcManaged = __fn_ChangeIdle;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewIdle, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_PlayShortOverlayAnim;
     /// <summary>
     /// Function: PlayShortOverlayAnim
     /// </summary>
     public unsafe override void PlayShortOverlayAnim()
     {
-        var funcManaged = this.FindFunction("PlayShortOverlayAnim", false);
+        var funcManaged = this.FindFunction(ref __name_PlayShortOverlayAnim, "PlayShortOverlayAnim", false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_PlayIdleOverlay;
     /// <summary>
     /// Function: PlayIdleOverlay
     /// </summary>
     public unsafe virtual void PlayIdleOverlay(BmSDK.FName NewOverlay)
     {
-        var funcManaged = this.FindFunction("PlayIdleOverlay", false);
+        if (__fn_PlayIdleOverlay?.IsValid != true) __fn_PlayIdleOverlay = this.FindFunction("PlayIdleOverlay", true);
+        var funcManaged = __fn_PlayIdleOverlay;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewOverlay, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_PlayLongOverlayAnim;
     /// <summary>
     /// Function: PlayLongOverlayAnim
     /// </summary>
     public unsafe override void PlayLongOverlayAnim()
     {
-        var funcManaged = this.FindFunction("PlayLongOverlayAnim", false);
+        var funcManaged = this.FindFunction(ref __name_PlayLongOverlayAnim, "PlayLongOverlayAnim", false);
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_StartPause;
     /// <summary>
     /// Function: StartPause
     /// </summary>
     public unsafe virtual void StartPause(BmSDK.FName IdleName)
     {
-        var funcManaged = this.FindFunction("StartPause", false);
+        if (__fn_StartPause?.IsValid != true) __fn_StartPause = this.FindFunction("StartPause", true);
+        var funcManaged = __fn_StartPause;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(IdleName, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_OnActivate;
     /// <summary>
     /// Function: OnActivate
     /// </summary>
     public unsafe override void OnActivate()
     {
-        var funcManaged = this.FindFunction("OnActivate", false);
+        var funcManaged = this.FindFunction(ref __name_OnActivate, "OnActivate", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

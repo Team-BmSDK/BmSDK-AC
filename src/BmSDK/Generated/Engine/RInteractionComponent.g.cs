@@ -78,12 +78,14 @@ public partial class RInteractionComponent : BmSDK.Engine.ActorComponent, BmSDK.
         where TComponent : class, Framework.IScriptComponent<RInteractionComponent>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_RemoveRelevantInteraction;
     /// <summary>
     /// Function: RemoveRelevantInteraction
     /// </summary>
     public unsafe virtual void RemoveRelevantInteraction(BmSDK.FName InteractionToRemove)
     {
-        var funcManaged = this.FindFunction("RemoveRelevantInteraction", false);
+        if (__fn_RemoveRelevantInteraction?.IsValid != true) __fn_RemoveRelevantInteraction = this.FindFunction("RemoveRelevantInteraction", true);
+        var funcManaged = __fn_RemoveRelevantInteraction;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(InteractionToRemove, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -97,12 +99,14 @@ public partial class RInteractionComponent : BmSDK.Engine.ActorComponent, BmSDK.
         return;
     }
 
+    private static BmSDK.Function __fn_AddRelevantInteraction;
     /// <summary>
     /// Function: AddRelevantInteraction
     /// </summary>
     public unsafe virtual void AddRelevantInteraction(BmSDK.FName NewInteraction)
     {
-        var funcManaged = this.FindFunction("AddRelevantInteraction", false);
+        if (__fn_AddRelevantInteraction?.IsValid != true) __fn_AddRelevantInteraction = this.FindFunction("AddRelevantInteraction", true);
+        var funcManaged = __fn_AddRelevantInteraction;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewInteraction, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;

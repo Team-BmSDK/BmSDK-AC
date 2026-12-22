@@ -78,35 +78,40 @@ public partial class RJammerTowerLocation : BmSDK.Engine.Actor, BmSDK.IGameObjec
         where TComponent : class, Framework.IScriptComponent<RJammerTowerLocation>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_SetTowerEnabled;
     /// <summary>
     /// Function: SetTowerEnabled
     /// </summary>
     public unsafe virtual void SetTowerEnabled(bool _bIsBroadcasting)
     {
-        var funcManaged = this.FindFunction("SetTowerEnabled", false);
+        if (__fn_SetTowerEnabled?.IsValid != true) __fn_SetTowerEnabled = this.FindFunction("SetTowerEnabled", true);
+        var funcManaged = __fn_SetTowerEnabled;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(_bIsBroadcasting, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_UpdateCurrentWaypointVolume;
     /// <summary>
     /// Function: UpdateCurrentWaypointVolume
     /// </summary>
     public unsafe virtual void UpdateCurrentWaypointVolume()
     {
-        var funcManaged = this.FindFunction("UpdateCurrentWaypointVolume", false);
+        if (__fn_UpdateCurrentWaypointVolume?.IsValid != true) __fn_UpdateCurrentWaypointVolume = this.FindFunction("UpdateCurrentWaypointVolume", true);
+        var funcManaged = __fn_UpdateCurrentWaypointVolume;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_PostBeginPlay;
     /// <summary>
     /// Function: PostBeginPlay
     /// </summary>
     public unsafe override void PostBeginPlay()
     {
-        var funcManaged = this.FindFunction("PostBeginPlay", false);
+        var funcManaged = this.FindFunction(ref __name_PostBeginPlay, "PostBeginPlay", false);
         byte* paramsPtr = stackalloc byte[32];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

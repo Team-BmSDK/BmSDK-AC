@@ -78,59 +78,64 @@ public partial class RGFxMovieUI_PDLC1_Map : BmSDK.BmGame.RGFxMovieUI_CustomBack
         where TComponent : class, Framework.IScriptComponent<RGFxMovieUI_PDLC1_Map>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_GetStickAngMag;
     /// <summary>
     /// Function: GetStickAngMag
     /// </summary>
     public unsafe virtual void GetStickAngMag(BmSDK.FString TargetBasePath)
     {
-        var funcManaged = this.FindFunction("GetStickAngMag", false);
+        var funcManaged = this.FindFunction(ref __name_GetStickAngMag, "GetStickAngMag", false);
         byte* paramsPtr = stackalloc byte[48];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(TargetBasePath, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_GetCameraRotation;
     /// <summary>
     /// Function: GetCameraRotation
     /// </summary>
     public unsafe virtual float GetCameraRotation(int Axis)
     {
-        var funcManaged = this.FindFunction("GetCameraRotation", false);
+        var funcManaged = this.FindFunction(ref __name_GetCameraRotation, "GetCameraRotation", false);
         byte* paramsPtr = stackalloc byte[36];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Axis, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<float>(paramsPtr + 4);
     }
 
+    private static BmSDK.FName __name_GetPlayerRotation;
     /// <summary>
     /// Function: GetPlayerRotation
     /// </summary>
     public unsafe virtual float GetPlayerRotation(int Axis)
     {
-        var funcManaged = this.FindFunction("GetPlayerRotation", false);
+        var funcManaged = this.FindFunction(ref __name_GetPlayerRotation, "GetPlayerRotation", false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Axis, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<float>(paramsPtr + 4);
     }
 
+    private static BmSDK.FName __name_GetPlayerRoomDescription;
     /// <summary>
     /// Function: GetPlayerRoomDescription
     /// </summary>
     public unsafe virtual BmSDK.FString GetPlayerRoomDescription()
     {
-        var funcManaged = this.FindFunction("GetPlayerRoomDescription", false);
+        var funcManaged = this.FindFunction(ref __name_GetPlayerRoomDescription, "GetPlayerRoomDescription", false);
         byte* paramsPtr = stackalloc byte[36];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(paramsPtr + 0);
     }
 
+    private static BmSDK.FName __name_SetCustomWaypoint;
     /// <summary>
     /// Function: SetCustomWaypoint
     /// </summary>
     public unsafe virtual void SetCustomWaypoint(bool bEnabled, float atX, float atY, float atZ, BmSDK.FString WayPointName, BmSDK.FString WayPointTypeName, BmSDK.FString WayPointSubTypeName)
     {
-        var funcManaged = this.FindFunction("SetCustomWaypoint", false);
+        var funcManaged = this.FindFunction(ref __name_SetCustomWaypoint, "SetCustomWaypoint", false);
         byte* paramsPtr = stackalloc byte[56];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bEnabled, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(atX, paramsPtr + 4);
@@ -143,24 +148,26 @@ public partial class RGFxMovieUI_PDLC1_Map : BmSDK.BmGame.RGFxMovieUI_CustomBack
         return;
     }
 
+    private static BmSDK.FName __name_RemoveMapObj;
     /// <summary>
     /// Function: RemoveMapObj
     /// </summary>
     public unsafe virtual void RemoveMapObj(BmSDK.FString ItemName)
     {
-        var funcManaged = this.FindFunction("RemoveMapObj", false);
+        var funcManaged = this.FindFunction(ref __name_RemoveMapObj, "RemoveMapObj", false);
         byte* paramsPtr = stackalloc byte[24];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ItemName, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_RequestPMapIconData;
     /// <summary>
     /// Function: RequestPMapIconData
     /// </summary>
     public unsafe virtual void RequestPMapIconData(BmSDK.FString MapName, BmSDK.FString TargetBasePath)
     {
-        var funcManaged = this.FindFunction("RequestPMapIconData", false);
+        var funcManaged = this.FindFunction(ref __name_RequestPMapIconData, "RequestPMapIconData", false);
         byte* paramsPtr = stackalloc byte[144];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(MapName, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(TargetBasePath, paramsPtr + 12);
@@ -168,59 +175,64 @@ public partial class RGFxMovieUI_PDLC1_Map : BmSDK.BmGame.RGFxMovieUI_CustomBack
         return;
     }
 
+    private static BmSDK.FName __name_RequestMapFlagData;
     /// <summary>
     /// Function: RequestMapFlagData
     /// </summary>
     public unsafe virtual void RequestMapFlagData(BmSDK.FString TargetBasePath)
     {
-        var funcManaged = this.FindFunction("RequestMapFlagData", false);
+        var funcManaged = this.FindFunction(ref __name_RequestMapFlagData, "RequestMapFlagData", false);
         byte* paramsPtr = stackalloc byte[40];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(TargetBasePath, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_RequestMapData;
     /// <summary>
     /// Function: RequestMapData
     /// </summary>
     public unsafe virtual void RequestMapData(BmSDK.FString TargetBasePath)
     {
-        var funcManaged = this.FindFunction("RequestMapData", false);
+        var funcManaged = this.FindFunction(ref __name_RequestMapData, "RequestMapData", false);
         byte* paramsPtr = stackalloc byte[88];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(TargetBasePath, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_RequestObjectiveData;
     /// <summary>
     /// Function: RequestObjectiveData
     /// </summary>
     public unsafe virtual void RequestObjectiveData(BmSDK.FString TargetObjectiveNames)
     {
-        var funcManaged = this.FindFunction("RequestObjectiveData", false);
+        var funcManaged = this.FindFunction(ref __name_RequestObjectiveData, "RequestObjectiveData", false);
         byte* paramsPtr = stackalloc byte[44];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(TargetObjectiveNames, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_XI_FlashCallsCloseScreen;
     /// <summary>
     /// Function: XI_FlashCallsCloseScreen
     /// </summary>
     public unsafe virtual void XI_FlashCallsCloseScreen()
     {
-        var funcManaged = this.FindFunction("XI_FlashCallsCloseScreen", false);
+        var funcManaged = this.FindFunction(ref __name_XI_FlashCallsCloseScreen, "XI_FlashCallsCloseScreen", false);
         byte* paramsPtr = stackalloc byte[24];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_Init;
     /// <summary>
     /// Function: Init
     /// </summary>
     public unsafe override void Init(BmSDK.Engine.LocalPlayer LocPlay = default)
     {
-        var funcManaged = this.FindFunction("Init", false);
+        var funcManaged = this.FindFunction(ref __name_Init, "Init", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(LocPlay, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);

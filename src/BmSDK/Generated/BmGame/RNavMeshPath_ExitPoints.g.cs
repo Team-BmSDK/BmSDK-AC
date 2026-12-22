@@ -78,23 +78,26 @@ public partial class RNavMeshPath_ExitPoints : BmSDK.Engine.NavMeshPathConstrain
         where TComponent : class, Framework.IScriptComponent<RNavMeshPath_ExitPoints>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_Recycle;
     /// <summary>
     /// Function: Recycle
     /// </summary>
     public unsafe override void Recycle()
     {
-        var funcManaged = this.FindFunction("Recycle", false);
+        var funcManaged = this.FindFunction(ref __name_Recycle, "Recycle", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_BuildExitPointList;
     /// <summary>
     /// Function: BuildExitPointList
     /// </summary>
     public unsafe static void BuildExitPointList(BmSDK.Engine.NavigationHandle NavHandle, BmSDK.BmGame.RExitPoints NewExitPoint)
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("BuildExitPointList", true);
+        if (__fn_BuildExitPointList?.IsValid != true) __fn_BuildExitPointList = StaticClass().DefaultObject.FindFunction("BuildExitPointList", true);
+        var funcManaged = __fn_BuildExitPointList;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NavHandle, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewExitPoint, paramsPtr + 4);

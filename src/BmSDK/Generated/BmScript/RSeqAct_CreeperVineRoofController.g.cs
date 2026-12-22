@@ -78,23 +78,26 @@ public partial class RSeqAct_CreeperVineRoofController : BmSDK.Engine.SequenceAc
         where TComponent : class, Framework.IScriptComponent<RSeqAct_CreeperVineRoofController>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_Activated;
     /// <summary>
     /// Function: Activated
     /// </summary>
     public unsafe override void Activated()
     {
-        var funcManaged = this.FindFunction("Activated", false);
+        var funcManaged = this.FindFunction(ref __name_Activated, "Activated", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_CreateVineSpawn;
     /// <summary>
     /// Function: CreateVineSpawn
     /// </summary>
     public unsafe virtual BmSDK.BmScript.RCreeperVine CreateVineSpawn(System.Numerics.Vector3 SpawnPoint, BmSDK.Engine.Actor VineOwner)
     {
-        var funcManaged = this.FindFunction("CreateVineSpawn", false);
+        if (__fn_CreateVineSpawn?.IsValid != true) __fn_CreateVineSpawn = this.FindFunction("CreateVineSpawn", true);
+        var funcManaged = __fn_CreateVineSpawn;
         byte* paramsPtr = stackalloc byte[36];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(SpawnPoint, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(VineOwner, paramsPtr + 12);
@@ -102,34 +105,40 @@ public partial class RSeqAct_CreeperVineRoofController : BmSDK.Engine.SequenceAc
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmScript.RCreeperVine>(paramsPtr + 16);
     }
 
+    private static BmSDK.Function __fn_InitialiseVines;
     /// <summary>
     /// Function: InitialiseVines
     /// </summary>
     public unsafe virtual void InitialiseVines()
     {
-        var funcManaged = this.FindFunction("InitialiseVines", false);
+        if (__fn_InitialiseVines?.IsValid != true) __fn_InitialiseVines = this.FindFunction("InitialiseVines", true);
+        var funcManaged = __fn_InitialiseVines;
         byte* paramsPtr = stackalloc byte[48];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_RetractVines;
     /// <summary>
     /// Function: RetractVines
     /// </summary>
     public unsafe virtual void RetractVines()
     {
-        var funcManaged = this.FindFunction("RetractVines", false);
+        if (__fn_RetractVines?.IsValid != true) __fn_RetractVines = this.FindFunction("RetractVines", true);
+        var funcManaged = __fn_RetractVines;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_GetObjClassVersion;
     /// <summary>
     /// Function: GetObjClassVersion
     /// </summary>
     public unsafe static int GetObjClassVersion()
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("GetObjClassVersion", true);
+        if (__fn_GetObjClassVersion?.IsValid != true) __fn_GetObjClassVersion = StaticClass().DefaultObject.FindFunction("GetObjClassVersion", true);
+        var funcManaged = __fn_GetObjClassVersion;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(StaticClass().DefaultObject.Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<int>(paramsPtr + 0);

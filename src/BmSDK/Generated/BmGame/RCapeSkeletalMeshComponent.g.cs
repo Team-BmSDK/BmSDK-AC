@@ -78,46 +78,54 @@ public partial class RCapeSkeletalMeshComponent : BmSDK.Engine.SkeletalMeshCompo
         where TComponent : class, Framework.IScriptComponent<RCapeSkeletalMeshComponent>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_InternalUpdateMaterial;
     /// <summary>
     /// Function: InternalUpdateMaterial
     /// </summary>
     public unsafe virtual void InternalUpdateMaterial()
     {
-        var funcManaged = this.FindFunction("InternalUpdateMaterial", false);
+        if (__fn_InternalUpdateMaterial?.IsValid != true) __fn_InternalUpdateMaterial = this.FindFunction("InternalUpdateMaterial", true);
+        var funcManaged = __fn_InternalUpdateMaterial;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_SetupMaterialConstants;
     /// <summary>
     /// Function: SetupMaterialConstants
     /// </summary>
     public unsafe virtual void SetupMaterialConstants()
     {
-        var funcManaged = this.FindFunction("SetupMaterialConstants", false);
+        if (__fn_SetupMaterialConstants?.IsValid != true) __fn_SetupMaterialConstants = this.FindFunction("SetupMaterialConstants", true);
+        var funcManaged = __fn_SetupMaterialConstants;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_UpdateOverrideMaterial;
     /// <summary>
     /// Function: UpdateOverrideMaterial
     /// </summary>
     public unsafe virtual void UpdateOverrideMaterial(BmSDK.Engine.MaterialInterface NewMat)
     {
-        var funcManaged = this.FindFunction("UpdateOverrideMaterial", false);
+        if (__fn_UpdateOverrideMaterial?.IsValid != true) __fn_UpdateOverrideMaterial = this.FindFunction("UpdateOverrideMaterial", true);
+        var funcManaged = __fn_UpdateOverrideMaterial;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewMat, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_UpdateDefaultMaterial;
     /// <summary>
     /// Function: UpdateDefaultMaterial
     /// </summary>
     public unsafe virtual void UpdateDefaultMaterial(BmSDK.Engine.MaterialInterface NewMat)
     {
-        var funcManaged = this.FindFunction("UpdateDefaultMaterial", false);
+        if (__fn_UpdateDefaultMaterial?.IsValid != true) __fn_UpdateDefaultMaterial = this.FindFunction("UpdateDefaultMaterial", true);
+        var funcManaged = __fn_UpdateDefaultMaterial;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewMat, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);

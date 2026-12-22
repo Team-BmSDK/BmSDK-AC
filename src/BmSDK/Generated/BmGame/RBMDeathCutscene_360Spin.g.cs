@@ -78,47 +78,51 @@ public partial class RBMDeathCutscene_360Spin : BmSDK.BmGame.RBMDeathCutscene_Sh
         where TComponent : class, Framework.IScriptComponent<RBMDeathCutscene_360Spin>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_MoveCam_Linear;
     /// <summary>
     /// Function: MoveCam_Linear
     /// </summary>
     public unsafe override void MoveCam_Linear(float DeltaTime)
     {
-        var funcManaged = this.FindFunction("MoveCam_Linear", false);
+        var funcManaged = this.FindFunction(ref __name_MoveCam_Linear, "MoveCam_Linear", false);
         byte* paramsPtr = stackalloc byte[84];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_SetSpeed;
     /// <summary>
     /// Function: SetSpeed
     /// </summary>
     public unsafe override void SetSpeed(float DeltaTime)
     {
-        var funcManaged = this.FindFunction("SetSpeed", false);
+        var funcManaged = this.FindFunction(ref __name_SetSpeed, "SetSpeed", false);
         byte* paramsPtr = stackalloc byte[24];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_OnActivate;
     /// <summary>
     /// Function: OnActivate
     /// </summary>
     public unsafe override bool OnActivate()
     {
-        var funcManaged = this.FindFunction("OnActivate", false);
+        var funcManaged = this.FindFunction(ref __name_OnActivate, "OnActivate", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
+    private static BmSDK.FName __name_SetViewTarget;
     /// <summary>
     /// Function: SetViewTarget
     /// </summary>
     public unsafe override void SetViewTarget()
     {
-        var funcManaged = this.FindFunction("SetViewTarget", false);
+        var funcManaged = this.FindFunction(ref __name_SetViewTarget, "SetViewTarget", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

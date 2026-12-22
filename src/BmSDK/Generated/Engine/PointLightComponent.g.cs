@@ -78,23 +78,25 @@ public partial class PointLightComponent : BmSDK.Engine.LightComponent, BmSDK.IG
         where TComponent : class, Framework.IScriptComponent<PointLightComponent>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_OnUpdatePropertyBrightness;
     /// <summary>
     /// Function: OnUpdatePropertyBrightness
     /// </summary>
     public unsafe override void OnUpdatePropertyBrightness()
     {
-        var funcManaged = this.FindFunction("OnUpdatePropertyBrightness", false);
+        var funcManaged = this.FindFunction(ref __name_OnUpdatePropertyBrightness, "OnUpdatePropertyBrightness", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_OnUpdatePropertyLightColor;
     /// <summary>
     /// Function: OnUpdatePropertyLightColor
     /// </summary>
     public unsafe override void OnUpdatePropertyLightColor()
     {
-        var funcManaged = this.FindFunction("OnUpdatePropertyLightColor", false);
+        var funcManaged = this.FindFunction(ref __name_OnUpdatePropertyLightColor, "OnUpdatePropertyLightColor", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

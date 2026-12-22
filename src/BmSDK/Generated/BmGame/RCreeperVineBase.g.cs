@@ -73,12 +73,14 @@ public partial class RCreeperVineBase : BmSDK.Engine.Actor, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<RCreeperVineBase>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_StartAttack;
     /// <summary>
     /// Function: StartAttack
     /// </summary>
     public unsafe virtual void StartAttack(float DelayDuration)
     {
-        var funcManaged = this.FindFunction("StartAttack", false);
+        if (__fn_StartAttack?.IsValid != true) __fn_StartAttack = this.FindFunction("StartAttack", true);
+        var funcManaged = __fn_StartAttack;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DelayDuration, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;

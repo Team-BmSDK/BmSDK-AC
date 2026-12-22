@@ -78,70 +78,81 @@ public partial class RFreezeDynamicSMIceFormation : BmSDK.Engine.DynamicSMActor,
         where TComponent : class, Framework.IScriptComponent<RFreezeDynamicSMIceFormation>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_Tick;
     /// <summary>
     /// Function: Tick
     /// </summary>
     public unsafe override void Tick(float DeltaTime)
     {
-        var funcManaged = this.FindFunction("Tick", false);
+        var funcManaged = this.FindFunction(ref __name_Tick, "Tick", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_Rehide;
     /// <summary>
     /// Function: Rehide
     /// </summary>
     public unsafe virtual void Rehide()
     {
-        var funcManaged = this.FindFunction("Rehide", false);
+        if (__fn_Rehide?.IsValid != true) __fn_Rehide = this.FindFunction("Rehide", true);
+        var funcManaged = __fn_Rehide;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_TickRailFreezeEffect;
     /// <summary>
     /// Function: TickRailFreezeEffect
     /// </summary>
     public unsafe virtual void TickRailFreezeEffect(float DeltaTime)
     {
-        var funcManaged = this.FindFunction("TickRailFreezeEffect", false);
+        if (__fn_TickRailFreezeEffect?.IsValid != true) __fn_TickRailFreezeEffect = this.FindFunction("TickRailFreezeEffect", true);
+        var funcManaged = __fn_TickRailFreezeEffect;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_MakeResponsibleForRailFreezeEffect;
     /// <summary>
     /// Function: MakeResponsibleForRailFreezeEffect
     /// </summary>
     public unsafe virtual void MakeResponsibleForRailFreezeEffect(BmSDK.BmScript.RFreezeEnvironmentTarget _ParentForCallback)
     {
-        var funcManaged = this.FindFunction("MakeResponsibleForRailFreezeEffect", false);
+        if (__fn_MakeResponsibleForRailFreezeEffect?.IsValid != true) __fn_MakeResponsibleForRailFreezeEffect = this.FindFunction("MakeResponsibleForRailFreezeEffect", true);
+        var funcManaged = __fn_MakeResponsibleForRailFreezeEffect;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(_ParentForCallback, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_TriggerGrateEjection;
     /// <summary>
     /// Function: TriggerGrateEjection
     /// </summary>
     public unsafe virtual void TriggerGrateEjection()
     {
-        var funcManaged = this.FindFunction("TriggerGrateEjection", false);
+        if (__fn_TriggerGrateEjection?.IsValid != true) __fn_TriggerGrateEjection = this.FindFunction("TriggerGrateEjection", true);
+        var funcManaged = __fn_TriggerGrateEjection;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_MakeResponsibleForTriggeringGrateEjection;
     /// <summary>
     /// Function: MakeResponsibleForTriggeringGrateEjection
     /// </summary>
     public unsafe virtual void MakeResponsibleForTriggeringGrateEjection(BmSDK.BmScript.RFreezeEnvironmentTarget _ParentForCallback, float ejection_delay)
     {
-        var funcManaged = this.FindFunction("MakeResponsibleForTriggeringGrateEjection", false);
+        if (__fn_MakeResponsibleForTriggeringGrateEjection?.IsValid != true) __fn_MakeResponsibleForTriggeringGrateEjection = this.FindFunction("MakeResponsibleForTriggeringGrateEjection", true);
+        var funcManaged = __fn_MakeResponsibleForTriggeringGrateEjection;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(_ParentForCallback, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ejection_delay, paramsPtr + 4);
@@ -149,68 +160,79 @@ public partial class RFreezeDynamicSMIceFormation : BmSDK.Engine.DynamicSMActor,
         return;
     }
 
+    private static BmSDK.Function __fn_FreezeWithDelay;
     /// <summary>
     /// Function: FreezeWithDelay
     /// </summary>
     public unsafe virtual void FreezeWithDelay(float the_delay)
     {
-        var funcManaged = this.FindFunction("FreezeWithDelay", false);
+        if (__fn_FreezeWithDelay?.IsValid != true) __fn_FreezeWithDelay = this.FindFunction("FreezeWithDelay", true);
+        var funcManaged = __fn_FreezeWithDelay;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(the_delay, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_PostDelayFreeze;
     /// <summary>
     /// Function: PostDelayFreeze
     /// </summary>
     public unsafe virtual void PostDelayFreeze()
     {
-        var funcManaged = this.FindFunction("PostDelayFreeze", false);
+        if (__fn_PostDelayFreeze?.IsValid != true) __fn_PostDelayFreeze = this.FindFunction("PostDelayFreeze", true);
+        var funcManaged = __fn_PostDelayFreeze;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_FreezeNow;
     /// <summary>
     /// Function: FreezeNow
     /// </summary>
     public unsafe virtual void FreezeNow()
     {
-        var funcManaged = this.FindFunction("FreezeNow", false);
+        if (__fn_FreezeNow?.IsValid != true) __fn_FreezeNow = this.FindFunction("FreezeNow", true);
+        var funcManaged = __fn_FreezeNow;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_SetUnhidden;
     /// <summary>
     /// Function: SetUnhidden
     /// </summary>
     public unsafe virtual void SetUnhidden()
     {
-        var funcManaged = this.FindFunction("SetUnhidden", false);
+        if (__fn_SetUnhidden?.IsValid != true) __fn_SetUnhidden = this.FindFunction("SetUnhidden", true);
+        var funcManaged = __fn_SetUnhidden;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_CheckDisableTick;
     /// <summary>
     /// Function: CheckDisableTick
     /// </summary>
     public unsafe virtual void CheckDisableTick()
     {
-        var funcManaged = this.FindFunction("CheckDisableTick", false);
+        if (__fn_CheckDisableTick?.IsValid != true) __fn_CheckDisableTick = this.FindFunction("CheckDisableTick", true);
+        var funcManaged = __fn_CheckDisableTick;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_PreBeginPlay;
     /// <summary>
     /// Function: PreBeginPlay
     /// </summary>
     public unsafe override void PreBeginPlay()
     {
-        var funcManaged = this.FindFunction("PreBeginPlay", false);
+        var funcManaged = this.FindFunction(ref __name_PreBeginPlay, "PreBeginPlay", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

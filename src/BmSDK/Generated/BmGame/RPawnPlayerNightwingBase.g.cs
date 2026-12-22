@@ -78,12 +78,14 @@ public partial class RPawnPlayerNightwingBase : BmSDK.BmGame.RPawnPlayer, BmSDK.
         where TComponent : class, Framework.IScriptComponent<RPawnPlayerNightwingBase>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_UpdateGetRicochetTarget;
     /// <summary>
     /// Function: UpdateGetRicochetTarget
     /// </summary>
     public unsafe virtual BmSDK.Engine.Actor UpdateGetRicochetTarget(int maxIterations, BmSDK.BmGame.RInventoryGadget Gadget)
     {
-        var funcManaged = this.FindFunction("UpdateGetRicochetTarget", false);
+        if (__fn_UpdateGetRicochetTarget?.IsValid != true) __fn_UpdateGetRicochetTarget = this.FindFunction("UpdateGetRicochetTarget", true);
+        var funcManaged = __fn_UpdateGetRicochetTarget;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(maxIterations, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Gadget, paramsPtr + 4);
@@ -98,12 +100,14 @@ public partial class RPawnPlayerNightwingBase : BmSDK.BmGame.RPawnPlayer, BmSDK.
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Actor>(paramsPtr + 8);
     }
 
+    private static BmSDK.Function __fn_StartGetRicochetTarget;
     /// <summary>
     /// Function: StartGetRicochetTarget
     /// </summary>
     public unsafe virtual void StartGetRicochetTarget(System.Numerics.Vector3 CameraLoc, BmSDK.Rotator CameraRot, System.Numerics.Vector3 launchPos)
     {
-        var funcManaged = this.FindFunction("StartGetRicochetTarget", false);
+        if (__fn_StartGetRicochetTarget?.IsValid != true) __fn_StartGetRicochetTarget = this.FindFunction("StartGetRicochetTarget", true);
+        var funcManaged = __fn_StartGetRicochetTarget;
         byte* paramsPtr = stackalloc byte[36];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(CameraLoc, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(CameraRot, paramsPtr + 12);

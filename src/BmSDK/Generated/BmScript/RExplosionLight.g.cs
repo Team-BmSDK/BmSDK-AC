@@ -78,23 +78,27 @@ public partial class RExplosionLight : BmSDK.Engine.Actor, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<RExplosionLight>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_FastStartSlowEnd;
     /// <summary>
     /// Function: FastStartSlowEnd
     /// </summary>
     public unsafe virtual void FastStartSlowEnd()
     {
-        var funcManaged = this.FindFunction("FastStartSlowEnd", false);
+        if (__fn_FastStartSlowEnd?.IsValid != true) __fn_FastStartSlowEnd = this.FindFunction("FastStartSlowEnd", true);
+        var funcManaged = __fn_FastStartSlowEnd;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_UpdateLight;
     /// <summary>
     /// Function: UpdateLight
     /// </summary>
     public unsafe virtual void UpdateLight(float DeltaTime, System.Numerics.Vector3 Loc)
     {
-        var funcManaged = this.FindFunction("UpdateLight", false);
+        if (__fn_UpdateLight?.IsValid != true) __fn_UpdateLight = this.FindFunction("UpdateLight", true);
+        var funcManaged = __fn_UpdateLight;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Loc, paramsPtr + 4);
@@ -102,12 +106,14 @@ public partial class RExplosionLight : BmSDK.Engine.Actor, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_StartLight;
     /// <summary>
     /// Function: StartLight
     /// </summary>
     public unsafe virtual void StartLight()
     {
-        var funcManaged = this.FindFunction("StartLight", false);
+        if (__fn_StartLight?.IsValid != true) __fn_StartLight = this.FindFunction("StartLight", true);
+        var funcManaged = __fn_StartLight;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

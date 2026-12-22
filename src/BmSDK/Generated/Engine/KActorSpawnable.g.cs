@@ -78,12 +78,14 @@ public partial class KActorSpawnable : BmSDK.Engine.KActor, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<KActorSpawnable>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_ResetComponents;
     /// <summary>
     /// Function: ResetComponents
     /// </summary>
     public unsafe virtual void ResetComponents()
     {
-        var funcManaged = this.FindFunction("ResetComponents", false);
+        if (__fn_ResetComponents?.IsValid != true) __fn_ResetComponents = this.FindFunction("ResetComponents", true);
+        var funcManaged = __fn_ResetComponents;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -96,34 +98,40 @@ public partial class KActorSpawnable : BmSDK.Engine.KActor, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_RecycleInternal;
     /// <summary>
     /// Function: RecycleInternal
     /// </summary>
     public unsafe virtual void RecycleInternal()
     {
-        var funcManaged = this.FindFunction("RecycleInternal", false);
+        if (__fn_RecycleInternal?.IsValid != true) __fn_RecycleInternal = this.FindFunction("RecycleInternal", true);
+        var funcManaged = __fn_RecycleInternal;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_Recycle;
     /// <summary>
     /// Function: Recycle
     /// </summary>
     public unsafe virtual void Recycle()
     {
-        var funcManaged = this.FindFunction("Recycle", false);
+        if (__fn_Recycle?.IsValid != true) __fn_Recycle = this.FindFunction("Recycle", true);
+        var funcManaged = __fn_Recycle;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_Initialize;
     /// <summary>
     /// Function: Initialize
     /// </summary>
     public unsafe virtual void Initialize()
     {
-        var funcManaged = this.FindFunction("Initialize", false);
+        if (__fn_Initialize?.IsValid != true) __fn_Initialize = this.FindFunction("Initialize", true);
+        var funcManaged = __fn_Initialize;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

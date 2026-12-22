@@ -78,89 +78,99 @@ public partial class RPawnVillainGunThermal : BmSDK.BmScript.RPawnVillainGun, Bm
         where TComponent : class, Framework.IScriptComponent<RPawnVillainGunThermal>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_GetGargoyleScanFX;
     /// <summary>
     /// Function: GetGargoyleScanFX
     /// </summary>
     public unsafe override BmSDK.Engine.ParticleSystem GetGargoyleScanFX()
     {
-        var funcManaged = this.FindFunction("GetGargoyleScanFX", false);
+        var funcManaged = this.FindFunction(ref __name_GetGargoyleScanFX, "GetGargoyleScanFX", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.ParticleSystem>(paramsPtr + 0);
     }
 
+    private static BmSDK.FName __name_GetThermalAnimset;
     /// <summary>
     /// Function: GetThermalAnimset
     /// </summary>
     public unsafe override BmSDK.Engine.AnimSet GetThermalAnimset()
     {
-        var funcManaged = this.FindFunction("GetThermalAnimset", false);
+        var funcManaged = this.FindFunction(ref __name_GetThermalAnimset, "GetThermalAnimset", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AnimSet>(paramsPtr + 0);
     }
 
+    private static BmSDK.FName __name_PlayGoggleOffSFX;
     /// <summary>
     /// Function: PlayGoggleOffSFX
     /// </summary>
     public unsafe override void PlayGoggleOffSFX()
     {
-        var funcManaged = this.FindFunction("PlayGoggleOffSFX", false);
+        var funcManaged = this.FindFunction(ref __name_PlayGoggleOffSFX, "PlayGoggleOffSFX", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_FakeThermalSwitchOff;
     /// <summary>
     /// Function: FakeThermalSwitchOff
     /// </summary>
     public unsafe virtual void FakeThermalSwitchOff()
     {
-        var funcManaged = this.FindFunction("FakeThermalSwitchOff", false);
+        if (__fn_FakeThermalSwitchOff?.IsValid != true) __fn_FakeThermalSwitchOff = this.FindFunction("FakeThermalSwitchOff", true);
+        var funcManaged = __fn_FakeThermalSwitchOff;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_FakeThermalSwitchOn;
     /// <summary>
     /// Function: FakeThermalSwitchOn
     /// </summary>
     public unsafe virtual void FakeThermalSwitchOn()
     {
-        var funcManaged = this.FindFunction("FakeThermalSwitchOn", false);
+        if (__fn_FakeThermalSwitchOn?.IsValid != true) __fn_FakeThermalSwitchOn = this.FindFunction("FakeThermalSwitchOn", true);
+        var funcManaged = __fn_FakeThermalSwitchOn;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_PlayGoggleOnSFX;
     /// <summary>
     /// Function: PlayGoggleOnSFX
     /// </summary>
     public unsafe override void PlayGoggleOnSFX()
     {
-        var funcManaged = this.FindFunction("PlayGoggleOnSFX", false);
+        var funcManaged = this.FindFunction(ref __name_PlayGoggleOnSFX, "PlayGoggleOnSFX", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_AddPawnProps;
     /// <summary>
     /// Function: AddPawnProps
     /// </summary>
     public unsafe override void AddPawnProps()
     {
-        var funcManaged = this.FindFunction("AddPawnProps", false);
+        var funcManaged = this.FindFunction(ref __name_AddPawnProps, "AddPawnProps", false);
         byte* paramsPtr = stackalloc byte[72];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_PostInitCharacter;
     /// <summary>
     /// Function: PostInitCharacter
     /// </summary>
     public unsafe override void PostInitCharacter()
     {
-        var funcManaged = this.FindFunction("PostInitCharacter", false);
+        var funcManaged = this.FindFunction(ref __name_PostInitCharacter, "PostInitCharacter", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

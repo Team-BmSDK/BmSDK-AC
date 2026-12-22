@@ -78,69 +78,79 @@ public partial class RSeqAct_ChallengeModifiers : BmSDK.Engine.SeqAct_Latent, Bm
         where TComponent : class, Framework.IScriptComponent<RSeqAct_ChallengeModifiers>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_GetObjClassVersion;
     /// <summary>
     /// Function: GetObjClassVersion
     /// </summary>
     public unsafe static int GetObjClassVersion()
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("GetObjClassVersion", true);
+        if (__fn_GetObjClassVersion?.IsValid != true) __fn_GetObjClassVersion = StaticClass().DefaultObject.FindFunction("GetObjClassVersion", true);
+        var funcManaged = __fn_GetObjClassVersion;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(StaticClass().DefaultObject.Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<int>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_ActivateOutputs;
     /// <summary>
     /// Function: ActivateOutputs
     /// </summary>
     public unsafe virtual void ActivateOutputs()
     {
-        var funcManaged = this.FindFunction("ActivateOutputs", false);
+        if (__fn_ActivateOutputs?.IsValid != true) __fn_ActivateOutputs = this.FindFunction("ActivateOutputs", true);
+        var funcManaged = __fn_ActivateOutputs;
         byte* paramsPtr = stackalloc byte[28];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_Update;
     /// <summary>
     /// Function: Update
     /// </summary>
     public unsafe override bool Update(float DeltaTime)
     {
-        var funcManaged = this.FindFunction("Update", false);
+        var funcManaged = this.FindFunction(ref __name_Update, "Update", false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 4);
     }
 
+    private static BmSDK.Function __fn_SetUpPlayerController;
     /// <summary>
     /// Function: SetUpPlayerController
     /// </summary>
     public unsafe virtual void SetUpPlayerController()
     {
-        var funcManaged = this.FindFunction("SetUpPlayerController", false);
+        if (__fn_SetUpPlayerController?.IsValid != true) __fn_SetUpPlayerController = this.FindFunction("SetUpPlayerController", true);
+        var funcManaged = __fn_SetUpPlayerController;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_IsModifierAllowedForCustom;
     /// <summary>
     /// Function: IsModifierAllowedForCustom
     /// </summary>
     public unsafe virtual bool IsModifierAllowedForCustom(int ModifierEnum)
     {
-        var funcManaged = this.FindFunction("IsModifierAllowedForCustom", false);
+        if (__fn_IsModifierAllowedForCustom?.IsValid != true) __fn_IsModifierAllowedForCustom = this.FindFunction("IsModifierAllowedForCustom", true);
+        var funcManaged = __fn_IsModifierAllowedForCustom;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ModifierEnum, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 4);
     }
 
+    private static BmSDK.FName __name_Activated;
     /// <summary>
     /// Function: Activated
     /// </summary>
     public unsafe override void Activated()
     {
-        var funcManaged = this.FindFunction("Activated", false);
+        var funcManaged = this.FindFunction(ref __name_Activated, "Activated", false);
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

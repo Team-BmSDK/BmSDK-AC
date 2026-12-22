@@ -78,12 +78,14 @@ public partial class DecalComponent : BmSDK.Engine.PrimitiveComponent, BmSDK.IGa
         where TComponent : class, Framework.IScriptComponent<DecalComponent>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_GetDecalMaterial;
     /// <summary>
     /// Function: GetDecalMaterial
     /// </summary>
     public unsafe virtual BmSDK.Engine.MaterialInterface GetDecalMaterial()
     {
-        var funcManaged = this.FindFunction("GetDecalMaterial", false);
+        if (__fn_GetDecalMaterial?.IsValid != true) __fn_GetDecalMaterial = this.FindFunction("GetDecalMaterial", true);
+        var funcManaged = __fn_GetDecalMaterial;
         byte* paramsPtr = stackalloc byte[4];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -96,12 +98,14 @@ public partial class DecalComponent : BmSDK.Engine.PrimitiveComponent, BmSDK.IGa
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.MaterialInterface>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_SetDecalMaterial;
     /// <summary>
     /// Function: SetDecalMaterial
     /// </summary>
     public unsafe virtual void SetDecalMaterial(BmSDK.Engine.MaterialInterface NewDecalMaterial)
     {
-        var funcManaged = this.FindFunction("SetDecalMaterial", false);
+        if (__fn_SetDecalMaterial?.IsValid != true) __fn_SetDecalMaterial = this.FindFunction("SetDecalMaterial", true);
+        var funcManaged = __fn_SetDecalMaterial;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewDecalMaterial, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -115,12 +119,14 @@ public partial class DecalComponent : BmSDK.Engine.PrimitiveComponent, BmSDK.IGa
         return;
     }
 
+    private static BmSDK.Function __fn_ResetToDefaults;
     /// <summary>
     /// Function: ResetToDefaults
     /// </summary>
     public unsafe virtual void ResetToDefaults()
     {
-        var funcManaged = this.FindFunction("ResetToDefaults", false);
+        if (__fn_ResetToDefaults?.IsValid != true) __fn_ResetToDefaults = this.FindFunction("ResetToDefaults", true);
+        var funcManaged = __fn_ResetToDefaults;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;

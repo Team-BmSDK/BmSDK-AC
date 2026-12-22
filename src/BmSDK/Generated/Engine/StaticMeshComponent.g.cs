@@ -78,12 +78,14 @@ public partial class StaticMeshComponent : BmSDK.Engine.MeshComponent, BmSDK.IGa
         where TComponent : class, Framework.IScriptComponent<StaticMeshComponent>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_CanBecomeDynamic;
     /// <summary>
     /// Function: CanBecomeDynamic
     /// </summary>
     public unsafe virtual bool CanBecomeDynamic()
     {
-        var funcManaged = this.FindFunction("CanBecomeDynamic", false);
+        if (__fn_CanBecomeDynamic?.IsValid != true) __fn_CanBecomeDynamic = this.FindFunction("CanBecomeDynamic", true);
+        var funcManaged = __fn_CanBecomeDynamic;
         byte* paramsPtr = stackalloc byte[4];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -96,12 +98,14 @@ public partial class StaticMeshComponent : BmSDK.Engine.MeshComponent, BmSDK.IGa
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_SetForceStaticDecals;
     /// <summary>
     /// Function: SetForceStaticDecals
     /// </summary>
     public unsafe virtual void SetForceStaticDecals(bool bInForceStaticDecals)
     {
-        var funcManaged = this.FindFunction("SetForceStaticDecals", false);
+        if (__fn_SetForceStaticDecals?.IsValid != true) __fn_SetForceStaticDecals = this.FindFunction("SetForceStaticDecals", true);
+        var funcManaged = __fn_SetForceStaticDecals;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bInForceStaticDecals, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -115,12 +119,14 @@ public partial class StaticMeshComponent : BmSDK.Engine.MeshComponent, BmSDK.IGa
         return;
     }
 
+    private static BmSDK.Function __fn_DisableRBCollisionWithSMC;
     /// <summary>
     /// Function: DisableRBCollisionWithSMC
     /// </summary>
     public unsafe virtual void DisableRBCollisionWithSMC(BmSDK.Engine.PrimitiveComponent OtherSMC, bool bDisabled)
     {
-        var funcManaged = this.FindFunction("DisableRBCollisionWithSMC", false);
+        if (__fn_DisableRBCollisionWithSMC?.IsValid != true) __fn_DisableRBCollisionWithSMC = this.FindFunction("DisableRBCollisionWithSMC", true);
+        var funcManaged = __fn_DisableRBCollisionWithSMC;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(OtherSMC, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bDisabled, paramsPtr + 4);
@@ -135,12 +141,13 @@ public partial class StaticMeshComponent : BmSDK.Engine.MeshComponent, BmSDK.IGa
         return;
     }
 
+    private static BmSDK.FName __name_SetStaticMesh;
     /// <summary>
     /// Function: SetStaticMesh
     /// </summary>
     public unsafe virtual bool SetStaticMesh(BmSDK.Engine.StaticMesh NewMesh, bool bForce = default)
     {
-        var funcManaged = this.FindFunction("SetStaticMesh", false);
+        var funcManaged = this.FindFunction(ref __name_SetStaticMesh, "SetStaticMesh", false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewMesh, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bForce, paramsPtr + 4);

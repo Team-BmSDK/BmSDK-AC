@@ -78,12 +78,14 @@ public partial class RBMPathNode_128Step : BmSDK.BmGame.RBMPathNode_VariablePosi
         where TComponent : class, Framework.IScriptComponent<RBMPathNode_128Step>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_Use128Step;
     /// <summary>
     /// Function: Use128Step
     /// </summary>
     public unsafe virtual void Use128Step(BmSDK.BmGame.RBMPawnAI User, int EdgeType, System.Numerics.Vector3 JumpDirection, System.Numerics.Vector3 JumpLocation)
     {
-        var funcManaged = this.FindFunction("Use128Step", false);
+        if (__fn_Use128Step?.IsValid != true) __fn_Use128Step = this.FindFunction("Use128Step", true);
+        var funcManaged = __fn_Use128Step;
         byte* paramsPtr = stackalloc byte[36];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(User, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(EdgeType, paramsPtr + 4);

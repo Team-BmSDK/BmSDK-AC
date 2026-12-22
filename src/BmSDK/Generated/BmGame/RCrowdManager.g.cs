@@ -78,126 +78,148 @@ public partial class RCrowdManager : BmSDK.Engine.Actor, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<RCrowdManager>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_AdvanceAgentGroup;
     /// <summary>
     /// Function: AdvanceAgentGroup
     /// </summary>
     public unsafe virtual void AdvanceAgentGroup()
     {
-        var funcManaged = this.FindFunction("AdvanceAgentGroup", false);
+        if (__fn_AdvanceAgentGroup?.IsValid != true) __fn_AdvanceAgentGroup = this.FindFunction("AdvanceAgentGroup", true);
+        var funcManaged = __fn_AdvanceAgentGroup;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_GetNextAgentGroup;
     /// <summary>
     /// Function: GetNextAgentGroup
     /// </summary>
     public unsafe virtual int GetNextAgentGroup()
     {
-        var funcManaged = this.FindFunction("GetNextAgentGroup", false);
+        if (__fn_GetNextAgentGroup?.IsValid != true) __fn_GetNextAgentGroup = this.FindFunction("GetNextAgentGroup", true);
+        var funcManaged = __fn_GetNextAgentGroup;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<int>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_DestroyXPBats;
     /// <summary>
     /// Function: DestroyXPBats
     /// </summary>
     public unsafe virtual void DestroyXPBats()
     {
-        var funcManaged = this.FindFunction("DestroyXPBats", false);
+        if (__fn_DestroyXPBats?.IsValid != true) __fn_DestroyXPBats = this.FindFunction("DestroyXPBats", true);
+        var funcManaged = __fn_DestroyXPBats;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_ActivateAttractors;
     /// <summary>
     /// Function: ActivateAttractors
     /// </summary>
     public unsafe virtual void ActivateAttractors()
     {
-        var funcManaged = this.FindFunction("ActivateAttractors", false);
+        if (__fn_ActivateAttractors?.IsValid != true) __fn_ActivateAttractors = this.FindFunction("ActivateAttractors", true);
+        var funcManaged = __fn_ActivateAttractors;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_DeactivateAttractors;
     /// <summary>
     /// Function: DeactivateAttractors
     /// </summary>
     public unsafe virtual void DeactivateAttractors()
     {
-        var funcManaged = this.FindFunction("DeactivateAttractors", false);
+        if (__fn_DeactivateAttractors?.IsValid != true) __fn_DeactivateAttractors = this.FindFunction("DeactivateAttractors", true);
+        var funcManaged = __fn_DeactivateAttractors;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_RemoveAttractor;
     /// <summary>
     /// Function: RemoveAttractor
     /// </summary>
     public unsafe virtual void RemoveAttractor(BmSDK.BmGame.RCrowdAttractor RemoveCA)
     {
-        var funcManaged = this.FindFunction("RemoveAttractor", false);
+        if (__fn_RemoveAttractor?.IsValid != true) __fn_RemoveAttractor = this.FindFunction("RemoveAttractor", true);
+        var funcManaged = __fn_RemoveAttractor;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(RemoveCA, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_RegisterAttractor;
     /// <summary>
     /// Function: RegisterAttractor
     /// </summary>
     public unsafe virtual void RegisterAttractor(BmSDK.BmGame.RCrowdAttractor NewCA)
     {
-        var funcManaged = this.FindFunction("RegisterAttractor", false);
+        if (__fn_RegisterAttractor?.IsValid != true) __fn_RegisterAttractor = this.FindFunction("RegisterAttractor", true);
+        var funcManaged = __fn_RegisterAttractor;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewCA, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_RemoveAgent;
     /// <summary>
     /// Function: RemoveAgent
     /// </summary>
     public unsafe virtual void RemoveAgent(BmSDK.BmGame.RCrowdAgent OldAgent)
     {
-        var funcManaged = this.FindFunction("RemoveAgent", false);
+        if (__fn_RemoveAgent?.IsValid != true) __fn_RemoveAgent = this.FindFunction("RemoveAgent", true);
+        var funcManaged = __fn_RemoveAgent;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(OldAgent, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_RegisterAgent;
     /// <summary>
     /// Function: RegisterAgent
     /// </summary>
     public unsafe virtual void RegisterAgent(BmSDK.BmGame.RCrowdAgent NewAgent)
     {
-        var funcManaged = this.FindFunction("RegisterAgent", false);
+        if (__fn_RegisterAgent?.IsValid != true) __fn_RegisterAgent = this.FindFunction("RegisterAgent", true);
+        var funcManaged = __fn_RegisterAgent;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewAgent, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_GetNewFlockID;
     /// <summary>
     /// Function: GetNewFlockID
     /// </summary>
     public unsafe virtual int GetNewFlockID()
     {
-        var funcManaged = this.FindFunction("GetNewFlockID", false);
+        if (__fn_GetNewFlockID?.IsValid != true) __fn_GetNewFlockID = this.FindFunction("GetNewFlockID", true);
+        var funcManaged = __fn_GetNewFlockID;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<int>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_GetNumAgentsInFlock;
     /// <summary>
     /// Function: GetNumAgentsInFlock
     /// </summary>
     public unsafe virtual int GetNumAgentsInFlock(int FlockID)
     {
-        var funcManaged = this.FindFunction("GetNumAgentsInFlock", false);
+        if (__fn_GetNumAgentsInFlock?.IsValid != true) __fn_GetNumAgentsInFlock = this.FindFunction("GetNumAgentsInFlock", true);
+        var funcManaged = __fn_GetNumAgentsInFlock;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(FlockID, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;

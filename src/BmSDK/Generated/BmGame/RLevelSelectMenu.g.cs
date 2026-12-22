@@ -78,79 +78,92 @@ public partial class RLevelSelectMenu : BmSDK.BmGame.RDynamicMenu, BmSDK.IGameOb
         where TComponent : class, Framework.IScriptComponent<RLevelSelectMenu>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_DoMenuItems;
     /// <summary>
     /// Function: DoMenuItems
     /// </summary>
     public unsafe override void DoMenuItems()
     {
-        var funcManaged = this.FindFunction("DoMenuItems", false);
+        var funcManaged = this.FindFunction(ref __name_DoMenuItems, "DoMenuItems", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_FinalItems;
     /// <summary>
     /// Function: FinalItems
     /// </summary>
     public unsafe virtual void FinalItems()
     {
-        var funcManaged = this.FindFunction("FinalItems", false);
+        if (__fn_FinalItems?.IsValid != true) __fn_FinalItems = this.FindFunction("FinalItems", true);
+        var funcManaged = __fn_FinalItems;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_DoCharacterSelect;
     /// <summary>
     /// Function: DoCharacterSelect
     /// </summary>
     public unsafe virtual void DoCharacterSelect()
     {
-        var funcManaged = this.FindFunction("DoCharacterSelect", false);
+        if (__fn_DoCharacterSelect?.IsValid != true) __fn_DoCharacterSelect = this.FindFunction("DoCharacterSelect", true);
+        var funcManaged = __fn_DoCharacterSelect;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_PlayFromStartItem;
     /// <summary>
     /// Function: PlayFromStartItem
     /// </summary>
     public unsafe virtual void PlayFromStartItem()
     {
-        var funcManaged = this.FindFunction("PlayFromStartItem", false);
+        if (__fn_PlayFromStartItem?.IsValid != true) __fn_PlayFromStartItem = this.FindFunction("PlayFromStartItem", true);
+        var funcManaged = __fn_PlayFromStartItem;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_DoStartPointsMenu;
     /// <summary>
     /// Function: DoStartPointsMenu
     /// </summary>
     public unsafe virtual void DoStartPointsMenu(bool VS)
     {
-        var funcManaged = this.FindFunction("DoStartPointsMenu", false);
+        if (__fn_DoStartPointsMenu?.IsValid != true) __fn_DoStartPointsMenu = this.FindFunction("DoStartPointsMenu", true);
+        var funcManaged = __fn_DoStartPointsMenu;
         byte* paramsPtr = stackalloc byte[32];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(VS, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_DoSaveGameMenu;
     /// <summary>
     /// Function: DoSaveGameMenu
     /// </summary>
     public unsafe virtual void DoSaveGameMenu()
     {
-        var funcManaged = this.FindFunction("DoSaveGameMenu", false);
+        if (__fn_DoSaveGameMenu?.IsValid != true) __fn_DoSaveGameMenu = this.FindFunction("DoSaveGameMenu", true);
+        var funcManaged = __fn_DoSaveGameMenu;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_DoLevelsMenu;
     /// <summary>
     /// Function: DoLevelsMenu
     /// </summary>
     public unsafe virtual void DoLevelsMenu(BmSDK.TArray<BmSDK.BmGame.RLevelSelectMenu.FLevelDef> LevelDefs, BmSDK.FString ChapterName, BmSDK.FString AddLevels = default, BmSDK.FString AddParams = default)
     {
-        var funcManaged = this.FindFunction("DoLevelsMenu", false);
+        if (__fn_DoLevelsMenu?.IsValid != true) __fn_DoLevelsMenu = this.FindFunction("DoLevelsMenu", true);
+        var funcManaged = __fn_DoLevelsMenu;
         byte* paramsPtr = stackalloc byte[56];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(LevelDefs, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ChapterName, paramsPtr + 12);
@@ -160,12 +173,14 @@ public partial class RLevelSelectMenu : BmSDK.BmGame.RDynamicMenu, BmSDK.IGameOb
         return;
     }
 
+    private static BmSDK.Function __fn_LoadLevel;
     /// <summary>
     /// Function: LoadLevel
     /// </summary>
     public unsafe virtual void LoadLevel(BmSDK.BmGame.RLevelSelectMenu.FLevelDef L, BmSDK.FString ExtraParams = default, BmSDK.FString AddLevels = default)
     {
-        var funcManaged = this.FindFunction("LoadLevel", false);
+        if (__fn_LoadLevel?.IsValid != true) __fn_LoadLevel = this.FindFunction("LoadLevel", true);
+        var funcManaged = __fn_LoadLevel;
         byte* paramsPtr = stackalloc byte[108];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(L, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ExtraParams, paramsPtr + 72);
@@ -174,24 +189,27 @@ public partial class RLevelSelectMenu : BmSDK.BmGame.RDynamicMenu, BmSDK.IGameOb
         return;
     }
 
+    private static BmSDK.Function __fn_LoadSaveGame;
     /// <summary>
     /// Function: LoadSaveGame
     /// </summary>
     public unsafe virtual void LoadSaveGame(BmSDK.FString SaveName)
     {
-        var funcManaged = this.FindFunction("LoadSaveGame", false);
+        if (__fn_LoadSaveGame?.IsValid != true) __fn_LoadSaveGame = this.FindFunction("LoadSaveGame", true);
+        var funcManaged = __fn_LoadSaveGame;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(SaveName, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_DoMenu;
     /// <summary>
     /// Function: DoMenu
     /// </summary>
     public unsafe override bool DoMenu(BmSDK.Engine.Canvas C, float DeltaTime)
     {
-        var funcManaged = this.FindFunction("DoMenu", false);
+        var funcManaged = this.FindFunction(ref __name_DoMenu, "DoMenu", false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(C, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 4);
@@ -199,34 +217,39 @@ public partial class RLevelSelectMenu : BmSDK.BmGame.RDynamicMenu, BmSDK.IGameOb
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 8);
     }
 
+    private static BmSDK.Function __fn_EnableMenu;
     /// <summary>
     /// Function: EnableMenu
     /// </summary>
     public unsafe virtual void EnableMenu()
     {
-        var funcManaged = this.FindFunction("EnableMenu", false);
+        if (__fn_EnableMenu?.IsValid != true) __fn_EnableMenu = this.FindFunction("EnableMenu", true);
+        var funcManaged = __fn_EnableMenu;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_PostBeginPlay;
     /// <summary>
     /// Function: PostBeginPlay
     /// </summary>
     public unsafe override void PostBeginPlay()
     {
-        var funcManaged = this.FindFunction("PostBeginPlay", false);
+        var funcManaged = this.FindFunction(ref __name_PostBeginPlay, "PostBeginPlay", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_InvalidateMemorySave;
     /// <summary>
     /// Function: InvalidateMemorySave
     /// </summary>
     public unsafe virtual void InvalidateMemorySave()
     {
-        var funcManaged = this.FindFunction("InvalidateMemorySave", false);
+        if (__fn_InvalidateMemorySave?.IsValid != true) __fn_InvalidateMemorySave = this.FindFunction("InvalidateMemorySave", true);
+        var funcManaged = __fn_InvalidateMemorySave;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -239,12 +262,14 @@ public partial class RLevelSelectMenu : BmSDK.BmGame.RDynamicMenu, BmSDK.IGameOb
         return;
     }
 
+    private static BmSDK.Function __fn_KillAllSounds;
     /// <summary>
     /// Function: KillAllSounds
     /// </summary>
     public unsafe virtual void KillAllSounds()
     {
-        var funcManaged = this.FindFunction("KillAllSounds", false);
+        if (__fn_KillAllSounds?.IsValid != true) __fn_KillAllSounds = this.FindFunction("KillAllSounds", true);
+        var funcManaged = __fn_KillAllSounds;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -257,12 +282,14 @@ public partial class RLevelSelectMenu : BmSDK.BmGame.RDynamicMenu, BmSDK.IGameOb
         return;
     }
 
+    private static BmSDK.Function __fn_DoMoviesMenu;
     /// <summary>
     /// Function: DoMoviesMenu
     /// </summary>
     public unsafe virtual void DoMoviesMenu()
     {
-        var funcManaged = this.FindFunction("DoMoviesMenu", false);
+        if (__fn_DoMoviesMenu?.IsValid != true) __fn_DoMoviesMenu = this.FindFunction("DoMoviesMenu", true);
+        var funcManaged = __fn_DoMoviesMenu;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;

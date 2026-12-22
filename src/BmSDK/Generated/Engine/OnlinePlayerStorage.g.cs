@@ -78,12 +78,13 @@ public partial class OnlinePlayerStorage : BmSDK.GameObject, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<OnlinePlayerStorage>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_SetToDefaults;
     /// <summary>
     /// Function: SetToDefaults
     /// </summary>
     public unsafe virtual void SetToDefaults()
     {
-        var funcManaged = this.FindFunction("SetToDefaults", false);
+        var funcManaged = this.FindFunction(ref __name_SetToDefaults, "SetToDefaults", false);
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -96,12 +97,14 @@ public partial class OnlinePlayerStorage : BmSDK.GameObject, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_GetProfileSettingValueName;
     /// <summary>
     /// Function: GetProfileSettingValueName
     /// </summary>
     public unsafe virtual BmSDK.FName GetProfileSettingValueName(int ProfileSettingId)
     {
-        var funcManaged = this.FindFunction("GetProfileSettingValueName", false);
+        if (__fn_GetProfileSettingValueName?.IsValid != true) __fn_GetProfileSettingValueName = this.FindFunction("GetProfileSettingValueName", true);
+        var funcManaged = __fn_GetProfileSettingValueName;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ProfileSettingId, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -115,12 +118,14 @@ public partial class OnlinePlayerStorage : BmSDK.GameObject, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(paramsPtr + 4);
     }
 
+    private static BmSDK.Function __fn_GetProfileSettingValue;
     /// <summary>
     /// Function: GetProfileSettingValue
     /// </summary>
     public unsafe virtual bool GetProfileSettingValue(int ProfileSettingId, out BmSDK.FString Value, int ValueMapID = default)
     {
-        var funcManaged = this.FindFunction("GetProfileSettingValue", false);
+        if (__fn_GetProfileSettingValue?.IsValid != true) __fn_GetProfileSettingValue = this.FindFunction("GetProfileSettingValue", true);
+        var funcManaged = __fn_GetProfileSettingValue;
         byte* paramsPtr = stackalloc byte[24];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ProfileSettingId, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ValueMapID, paramsPtr + 16);
@@ -136,12 +141,14 @@ public partial class OnlinePlayerStorage : BmSDK.GameObject, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 20);
     }
 
+    private static BmSDK.Function __fn_GetProfileSettingName;
     /// <summary>
     /// Function: GetProfileSettingName
     /// </summary>
     public unsafe virtual BmSDK.FName GetProfileSettingName(int ProfileSettingId)
     {
-        var funcManaged = this.FindFunction("GetProfileSettingName", false);
+        if (__fn_GetProfileSettingName?.IsValid != true) __fn_GetProfileSettingName = this.FindFunction("GetProfileSettingName", true);
+        var funcManaged = __fn_GetProfileSettingName;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ProfileSettingId, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;

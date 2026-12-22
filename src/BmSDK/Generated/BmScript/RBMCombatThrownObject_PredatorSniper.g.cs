@@ -78,12 +78,13 @@ public partial class RBMCombatThrownObject_PredatorSniper : BmSDK.BmGame.RBMComb
         where TComponent : class, Framework.IScriptComponent<RBMCombatThrownObject_PredatorSniper>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_CanBePickedUpBy;
     /// <summary>
     /// Function: CanBePickedUpBy
     /// </summary>
     public unsafe override bool CanBePickedUpBy(BmSDK.BmGame.RBMPawnAI NewUser, bool bInCombat, bool bTaunting)
     {
-        var funcManaged = this.FindFunction("CanBePickedUpBy", false);
+        var funcManaged = this.FindFunction(ref __name_CanBePickedUpBy, "CanBePickedUpBy", false);
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewUser, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bInCombat, paramsPtr + 4);

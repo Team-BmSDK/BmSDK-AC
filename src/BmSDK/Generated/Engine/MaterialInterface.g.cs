@@ -73,12 +73,14 @@ public partial class MaterialInterface : BmSDK.Engine.Surface, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<MaterialInterface>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_SetForceMipLevelsToBeResident;
     /// <summary>
     /// Function: SetForceMipLevelsToBeResident
     /// </summary>
     public unsafe virtual void SetForceMipLevelsToBeResident(bool OverrideForceMiplevelsToBeResident, bool bForceMiplevelsToBeResidentValue, float ForceDuration, int CinematicTextureGroups = default)
     {
-        var funcManaged = this.FindFunction("SetForceMipLevelsToBeResident", false);
+        if (__fn_SetForceMipLevelsToBeResident?.IsValid != true) __fn_SetForceMipLevelsToBeResident = this.FindFunction("SetForceMipLevelsToBeResident", true);
+        var funcManaged = __fn_SetForceMipLevelsToBeResident;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(OverrideForceMiplevelsToBeResident, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bForceMiplevelsToBeResidentValue, paramsPtr + 4);
@@ -95,12 +97,14 @@ public partial class MaterialInterface : BmSDK.Engine.Surface, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_GetVectorParameterValue;
     /// <summary>
     /// Function: GetVectorParameterValue
     /// </summary>
     public unsafe virtual bool GetVectorParameterValue(BmSDK.FName ParameterName, out BmSDK.GameObject.FLinearColor OutValue)
     {
-        var funcManaged = this.FindFunction("GetVectorParameterValue", false);
+        if (__fn_GetVectorParameterValue?.IsValid != true) __fn_GetVectorParameterValue = this.FindFunction("GetVectorParameterValue", true);
+        var funcManaged = __fn_GetVectorParameterValue;
         byte* paramsPtr = stackalloc byte[28];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ParameterName, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -115,12 +119,14 @@ public partial class MaterialInterface : BmSDK.Engine.Surface, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 24);
     }
 
+    private static BmSDK.Function __fn_GetScalarParameterValue;
     /// <summary>
     /// Function: GetScalarParameterValue
     /// </summary>
     public unsafe virtual bool GetScalarParameterValue(BmSDK.FName ParameterName, out float OutValue)
     {
-        var funcManaged = this.FindFunction("GetScalarParameterValue", false);
+        if (__fn_GetScalarParameterValue?.IsValid != true) __fn_GetScalarParameterValue = this.FindFunction("GetScalarParameterValue", true);
+        var funcManaged = __fn_GetScalarParameterValue;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ParameterName, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -135,12 +141,14 @@ public partial class MaterialInterface : BmSDK.Engine.Surface, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 12);
     }
 
+    private static BmSDK.Function __fn_GetMaterial;
     /// <summary>
     /// Function: GetMaterial
     /// </summary>
     public unsafe virtual BmSDK.Engine.Material GetMaterial()
     {
-        var funcManaged = this.FindFunction("GetMaterial", false);
+        if (__fn_GetMaterial?.IsValid != true) __fn_GetMaterial = this.FindFunction("GetMaterial", true);
+        var funcManaged = __fn_GetMaterial;
         byte* paramsPtr = stackalloc byte[4];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;

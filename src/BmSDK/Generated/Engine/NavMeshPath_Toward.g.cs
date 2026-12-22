@@ -78,23 +78,26 @@ public partial class NavMeshPath_Toward : BmSDK.Engine.NavMeshPathConstraint, Bm
         where TComponent : class, Framework.IScriptComponent<NavMeshPath_Toward>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_Recycle;
     /// <summary>
     /// Function: Recycle
     /// </summary>
     public unsafe override void Recycle()
     {
-        var funcManaged = this.FindFunction("Recycle", false);
+        var funcManaged = this.FindFunction(ref __name_Recycle, "Recycle", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_TowardPoint;
     /// <summary>
     /// Function: TowardPoint
     /// </summary>
     public unsafe static bool TowardPoint(BmSDK.Engine.NavigationHandle NavHandle, System.Numerics.Vector3 Point)
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("TowardPoint", true);
+        if (__fn_TowardPoint?.IsValid != true) __fn_TowardPoint = StaticClass().DefaultObject.FindFunction("TowardPoint", true);
+        var funcManaged = __fn_TowardPoint;
         byte* paramsPtr = stackalloc byte[24];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NavHandle, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Point, paramsPtr + 4);
@@ -102,12 +105,14 @@ public partial class NavMeshPath_Toward : BmSDK.Engine.NavMeshPathConstraint, Bm
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 16);
     }
 
+    private static BmSDK.Function __fn_TowardGoal;
     /// <summary>
     /// Function: TowardGoal
     /// </summary>
     public unsafe static bool TowardGoal(BmSDK.Engine.NavigationHandle NavHandle, BmSDK.Engine.Actor Goal)
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("TowardGoal", true);
+        if (__fn_TowardGoal?.IsValid != true) __fn_TowardGoal = StaticClass().DefaultObject.FindFunction("TowardGoal", true);
+        var funcManaged = __fn_TowardGoal;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NavHandle, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Goal, paramsPtr + 4);

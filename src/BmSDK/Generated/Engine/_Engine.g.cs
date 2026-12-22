@@ -73,12 +73,14 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<_Engine>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_GetPhysXLevel;
     /// <summary>
     /// Function: GetPhysXLevel
     /// </summary>
     public unsafe static int GetPhysXLevel()
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("GetPhysXLevel", true);
+        if (__fn_GetPhysXLevel?.IsValid != true) __fn_GetPhysXLevel = StaticClass().DefaultObject.FindFunction("GetPhysXLevel", true);
+        var funcManaged = __fn_GetPhysXLevel;
         byte* paramsPtr = stackalloc byte[4];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -91,12 +93,14 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<int>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_GetEngine;
     /// <summary>
     /// Function: GetEngine
     /// </summary>
     public unsafe static BmSDK.Engine._Engine GetEngine()
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("GetEngine", true);
+        if (__fn_GetEngine?.IsValid != true) __fn_GetEngine = StaticClass().DefaultObject.FindFunction("GetEngine", true);
+        var funcManaged = __fn_GetEngine;
         byte* paramsPtr = stackalloc byte[4];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -109,12 +113,14 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine._Engine>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_GetDebugData;
     /// <summary>
     /// Function: GetDebugData
     /// </summary>
     public unsafe static BmSDK.Engine.PersistentDebugData GetDebugData()
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("GetDebugData", true);
+        if (__fn_GetDebugData?.IsValid != true) __fn_GetDebugData = StaticClass().DefaultObject.FindFunction("GetDebugData", true);
+        var funcManaged = __fn_GetDebugData;
         byte* paramsPtr = stackalloc byte[4];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -127,12 +133,14 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.PersistentDebugData>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_GetAudioDevice;
     /// <summary>
     /// Function: GetAudioDevice
     /// </summary>
     public unsafe static BmSDK.Engine.AudioDevice GetAudioDevice()
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("GetAudioDevice", true);
+        if (__fn_GetAudioDevice?.IsValid != true) __fn_GetAudioDevice = StaticClass().DefaultObject.FindFunction("GetAudioDevice", true);
+        var funcManaged = __fn_GetAudioDevice;
         byte* paramsPtr = stackalloc byte[4];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -145,12 +153,14 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AudioDevice>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_IsSplitScreen;
     /// <summary>
     /// Function: IsSplitScreen
     /// </summary>
     public unsafe static bool IsSplitScreen()
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("IsSplitScreen", true);
+        if (__fn_IsSplitScreen?.IsValid != true) __fn_IsSplitScreen = StaticClass().DefaultObject.FindFunction("IsSplitScreen", true);
+        var funcManaged = __fn_IsSplitScreen;
         byte* paramsPtr = stackalloc byte[4];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -163,12 +173,14 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_GetAdditionalFont;
     /// <summary>
     /// Function: GetAdditionalFont
     /// </summary>
     public unsafe static BmSDK.Engine.Font GetAdditionalFont(int AdditionalFontIndex)
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("GetAdditionalFont", true);
+        if (__fn_GetAdditionalFont?.IsValid != true) __fn_GetAdditionalFont = StaticClass().DefaultObject.FindFunction("GetAdditionalFont", true);
+        var funcManaged = __fn_GetAdditionalFont;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(AdditionalFontIndex, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -182,12 +194,14 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Font>(paramsPtr + 4);
     }
 
+    private static BmSDK.Function __fn_GetLargeFont;
     /// <summary>
     /// Function: GetLargeFont
     /// </summary>
     public unsafe static BmSDK.Engine.Font GetLargeFont()
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("GetLargeFont", true);
+        if (__fn_GetLargeFont?.IsValid != true) __fn_GetLargeFont = StaticClass().DefaultObject.FindFunction("GetLargeFont", true);
+        var funcManaged = __fn_GetLargeFont;
         byte* paramsPtr = stackalloc byte[4];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -200,12 +214,14 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Font>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_GetMediumFont;
     /// <summary>
     /// Function: GetMediumFont
     /// </summary>
     public unsafe static BmSDK.Engine.Font GetMediumFont()
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("GetMediumFont", true);
+        if (__fn_GetMediumFont?.IsValid != true) __fn_GetMediumFont = StaticClass().DefaultObject.FindFunction("GetMediumFont", true);
+        var funcManaged = __fn_GetMediumFont;
         byte* paramsPtr = stackalloc byte[4];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -218,12 +234,14 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Font>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_GetSmallFont;
     /// <summary>
     /// Function: GetSmallFont
     /// </summary>
     public unsafe static BmSDK.Engine.Font GetSmallFont()
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("GetSmallFont", true);
+        if (__fn_GetSmallFont?.IsValid != true) __fn_GetSmallFont = StaticClass().DefaultObject.FindFunction("GetSmallFont", true);
+        var funcManaged = __fn_GetSmallFont;
         byte* paramsPtr = stackalloc byte[4];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -236,12 +254,14 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Font>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_GetTinyFont;
     /// <summary>
     /// Function: GetTinyFont
     /// </summary>
     public unsafe static BmSDK.Engine.Font GetTinyFont()
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("GetTinyFont", true);
+        if (__fn_GetTinyFont?.IsValid != true) __fn_GetTinyFont = StaticClass().DefaultObject.FindFunction("GetTinyFont", true);
+        var funcManaged = __fn_GetTinyFont;
         byte* paramsPtr = stackalloc byte[4];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -254,12 +274,14 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Font>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_GetCurrentWorldInfo;
     /// <summary>
     /// Function: GetCurrentWorldInfo
     /// </summary>
     public unsafe static BmSDK.Engine.WorldInfo GetCurrentWorldInfo()
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("GetCurrentWorldInfo", true);
+        if (__fn_GetCurrentWorldInfo?.IsValid != true) __fn_GetCurrentWorldInfo = StaticClass().DefaultObject.FindFunction("GetCurrentWorldInfo", true);
+        var funcManaged = __fn_GetCurrentWorldInfo;
         byte* paramsPtr = stackalloc byte[4];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -272,12 +294,14 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.WorldInfo>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_IsGame;
     /// <summary>
     /// Function: IsGame
     /// </summary>
     public unsafe static bool IsGame()
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("IsGame", true);
+        if (__fn_IsGame?.IsValid != true) __fn_IsGame = StaticClass().DefaultObject.FindFunction("IsGame", true);
+        var funcManaged = __fn_IsGame;
         byte* paramsPtr = stackalloc byte[4];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -290,12 +314,14 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_IsEditor;
     /// <summary>
     /// Function: IsEditor
     /// </summary>
     public unsafe static bool IsEditor()
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("IsEditor", true);
+        if (__fn_IsEditor?.IsValid != true) __fn_IsEditor = StaticClass().DefaultObject.FindFunction("IsEditor", true);
+        var funcManaged = __fn_IsEditor;
         byte* paramsPtr = stackalloc byte[4];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;

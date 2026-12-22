@@ -73,46 +73,50 @@ public partial class RSeqAct_StartCombatChallengeBase : BmSDK.Engine.SeqAct_Late
         where TComponent : class, Framework.IScriptComponent<RSeqAct_StartCombatChallengeBase>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_PublishStats;
     /// <summary>
     /// Function: PublishStats
     /// </summary>
     public unsafe virtual void PublishStats(BmSDK.BmGame.RGFxMovieChallengeHUD GFXHud)
     {
-        var funcManaged = this.FindFunction("PublishStats", false);
+        var funcManaged = this.FindFunction(ref __name_PublishStats, "PublishStats", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(GFXHud, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_ClearChallengeStats;
     /// <summary>
     /// Function: ClearChallengeStats
     /// </summary>
     public unsafe virtual void ClearChallengeStats()
     {
-        var funcManaged = this.FindFunction("ClearChallengeStats", false);
+        var funcManaged = this.FindFunction(ref __name_ClearChallengeStats, "ClearChallengeStats", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_OutputMoveScores;
     /// <summary>
     /// Function: OutputMoveScores
     /// </summary>
     public unsafe virtual void OutputMoveScores()
     {
-        var funcManaged = this.FindFunction("OutputMoveScores", false);
+        var funcManaged = this.FindFunction(ref __name_OutputMoveScores, "OutputMoveScores", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_AddCombatMove;
     /// <summary>
     /// Function: AddCombatMove
     /// </summary>
     public unsafe virtual void AddCombatMove(BmSDK.BmGame.RGameInfo.EComboMoveType MoveType, int MoveScore, int MoveMultiplier)
     {
-        var funcManaged = this.FindFunction("AddCombatMove", false);
+        var funcManaged = this.FindFunction(ref __name_AddCombatMove, "AddCombatMove", false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(MoveType, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(MoveScore, paramsPtr + 4);

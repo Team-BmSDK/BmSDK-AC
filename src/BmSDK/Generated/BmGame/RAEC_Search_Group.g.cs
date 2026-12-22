@@ -78,104 +78,121 @@ public partial class RAEC_Search_Group : BmSDK.BmGame.RAEC_SubGroup, BmSDK.IGame
         where TComponent : class, Framework.IScriptComponent<RAEC_Search_Group>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_RearGuardLeftFormation;
     /// <summary>
     /// Function: RearGuardLeftFormation
     /// </summary>
     public unsafe virtual void RearGuardLeftFormation()
     {
-        var funcManaged = this.FindFunction("RearGuardLeftFormation", false);
+        if (__fn_RearGuardLeftFormation?.IsValid != true) __fn_RearGuardLeftFormation = this.FindFunction("RearGuardLeftFormation", true);
+        var funcManaged = __fn_RearGuardLeftFormation;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_SetLeadingBackwardsFollowerStances;
     /// <summary>
     /// Function: SetLeadingBackwardsFollowerStances
     /// </summary>
     public unsafe virtual void SetLeadingBackwardsFollowerStances()
     {
-        var funcManaged = this.FindFunction("SetLeadingBackwardsFollowerStances", false);
+        if (__fn_SetLeadingBackwardsFollowerStances?.IsValid != true) __fn_SetLeadingBackwardsFollowerStances = this.FindFunction("SetLeadingBackwardsFollowerStances", true);
+        var funcManaged = __fn_SetLeadingBackwardsFollowerStances;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_StopRearGuard;
     /// <summary>
     /// Function: StopRearGuard
     /// </summary>
     public unsafe virtual void StopRearGuard()
     {
-        var funcManaged = this.FindFunction("StopRearGuard", false);
+        if (__fn_StopRearGuard?.IsValid != true) __fn_StopRearGuard = this.FindFunction("StopRearGuard", true);
+        var funcManaged = __fn_StopRearGuard;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_ChildShouldWalkBackwards;
     /// <summary>
     /// Function: ChildShouldWalkBackwards
     /// </summary>
     public unsafe virtual bool ChildShouldWalkBackwards(BmSDK.BmGame.RAEC_Search_Sub_Follower TestSub)
     {
-        var funcManaged = this.FindFunction("ChildShouldWalkBackwards", false);
+        if (__fn_ChildShouldWalkBackwards?.IsValid != true) __fn_ChildShouldWalkBackwards = this.FindFunction("ChildShouldWalkBackwards", true);
+        var funcManaged = __fn_ChildShouldWalkBackwards;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(TestSub, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 4);
     }
 
+    private static BmSDK.Function __fn_AreFollowersInFormation;
     /// <summary>
     /// Function: AreFollowersInFormation
     /// </summary>
     public unsafe virtual bool AreFollowersInFormation()
     {
-        var funcManaged = this.FindFunction("AreFollowersInFormation", false);
+        if (__fn_AreFollowersInFormation?.IsValid != true) __fn_AreFollowersInFormation = this.FindFunction("AreFollowersInFormation", true);
+        var funcManaged = __fn_AreFollowersInFormation;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_InformFollowersOfNewPath;
     /// <summary>
     /// Function: InformFollowersOfNewPath
     /// </summary>
     public unsafe virtual void InformFollowersOfNewPath(BmSDK.BmGame.RNavigationHandle NewPath)
     {
-        var funcManaged = this.FindFunction("InformFollowersOfNewPath", false);
+        if (__fn_InformFollowersOfNewPath?.IsValid != true) __fn_InformFollowersOfNewPath = this.FindFunction("InformFollowersOfNewPath", true);
+        var funcManaged = __fn_InformFollowersOfNewPath;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewPath, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_Tick;
     /// <summary>
     /// Function: Tick
     /// </summary>
     public unsafe override void Tick(float DeltaTime)
     {
-        var funcManaged = this.FindFunction("Tick", false);
+        var funcManaged = this.FindFunction(ref __name_Tick, "Tick", false);
         byte* paramsPtr = stackalloc byte[24];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_RemoveFromCongaLineByIndex;
     /// <summary>
     /// Function: RemoveFromCongaLineByIndex
     /// </summary>
     public unsafe virtual void RemoveFromCongaLineByIndex(int RemIndex)
     {
-        var funcManaged = this.FindFunction("RemoveFromCongaLineByIndex", false);
+        if (__fn_RemoveFromCongaLineByIndex?.IsValid != true) __fn_RemoveFromCongaLineByIndex = this.FindFunction("RemoveFromCongaLineByIndex", true);
+        var funcManaged = __fn_RemoveFromCongaLineByIndex;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(RemIndex, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_AddToCongaLine;
     /// <summary>
     /// Function: AddToCongaLine
     /// </summary>
     public unsafe virtual void AddToCongaLine(BmSDK.BmGame.RAEC_Sub_Formation NewMember, int InsertIndex)
     {
-        var funcManaged = this.FindFunction("AddToCongaLine", false);
+        if (__fn_AddToCongaLine?.IsValid != true) __fn_AddToCongaLine = this.FindFunction("AddToCongaLine", true);
+        var funcManaged = __fn_AddToCongaLine;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewMember, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(InsertIndex, paramsPtr + 4);
@@ -183,36 +200,42 @@ public partial class RAEC_Search_Group : BmSDK.BmGame.RAEC_SubGroup, BmSDK.IGame
         return;
     }
 
+    private static BmSDK.Function __fn_CalcSpacesFromDist;
     /// <summary>
     /// Function: CalcSpacesFromDist
     /// </summary>
     public unsafe virtual int CalcSpacesFromDist(float TestDist)
     {
-        var funcManaged = this.FindFunction("CalcSpacesFromDist", false);
+        if (__fn_CalcSpacesFromDist?.IsValid != true) __fn_CalcSpacesFromDist = this.FindFunction("CalcSpacesFromDist", true);
+        var funcManaged = __fn_CalcSpacesFromDist;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(TestDist, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<int>(paramsPtr + 4);
     }
 
+    private static BmSDK.Function __fn_CheckForGroupSplits;
     /// <summary>
     /// Function: CheckForGroupSplits
     /// </summary>
     public unsafe virtual void CheckForGroupSplits(int EdgeID)
     {
-        var funcManaged = this.FindFunction("CheckForGroupSplits", false);
+        if (__fn_CheckForGroupSplits?.IsValid != true) __fn_CheckForGroupSplits = this.FindFunction("CheckForGroupSplits", true);
+        var funcManaged = __fn_CheckForGroupSplits;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(EdgeID, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_AbsorbFollowers;
     /// <summary>
     /// Function: AbsorbFollowers
     /// </summary>
     public unsafe virtual void AbsorbFollowers(BmSDK.BmGame.RAEC_Search_Group AbsorbedGroup, int MergePoint, BmSDK.BmGame.RNavigationHandle LeaderPath)
     {
-        var funcManaged = this.FindFunction("AbsorbFollowers", false);
+        if (__fn_AbsorbFollowers?.IsValid != true) __fn_AbsorbFollowers = this.FindFunction("AbsorbFollowers", true);
+        var funcManaged = __fn_AbsorbFollowers;
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(AbsorbedGroup, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(MergePoint, paramsPtr + 4);
@@ -221,12 +244,14 @@ public partial class RAEC_Search_Group : BmSDK.BmGame.RAEC_SubGroup, BmSDK.IGame
         return;
     }
 
+    private static BmSDK.Function __fn_AddFollower;
     /// <summary>
     /// Function: AddFollower
     /// </summary>
     public unsafe virtual void AddFollower(BmSDK.BmGame.RBMAIController NewFollower, BmSDK.BmGame.RNavigationHandle LeaderPath, BmSDK.BmGame.RAEC_Search_Sub.FRestoreSearchState SaveSearchState)
     {
-        var funcManaged = this.FindFunction("AddFollower", false);
+        if (__fn_AddFollower?.IsValid != true) __fn_AddFollower = this.FindFunction("AddFollower", true);
+        var funcManaged = __fn_AddFollower;
         byte* paramsPtr = stackalloc byte[40];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewFollower, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(LeaderPath, paramsPtr + 4);
@@ -235,12 +260,14 @@ public partial class RAEC_Search_Group : BmSDK.BmGame.RAEC_SubGroup, BmSDK.IGame
         return;
     }
 
+    private static BmSDK.Function __fn_SetLeaderAfterFollowSplit;
     /// <summary>
     /// Function: SetLeaderAfterFollowSplit
     /// </summary>
     public unsafe virtual void SetLeaderAfterFollowSplit(BmSDK.BmGame.RBMAIController NewLeader, BmSDK.BmGame.RAEC_Search_Sub.FRestoreSearchState OldState)
     {
-        var funcManaged = this.FindFunction("SetLeaderAfterFollowSplit", false);
+        if (__fn_SetLeaderAfterFollowSplit?.IsValid != true) __fn_SetLeaderAfterFollowSplit = this.FindFunction("SetLeaderAfterFollowSplit", true);
+        var funcManaged = __fn_SetLeaderAfterFollowSplit;
         byte* paramsPtr = stackalloc byte[32];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewLeader, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(OldState, paramsPtr + 4);
@@ -248,12 +275,14 @@ public partial class RAEC_Search_Group : BmSDK.BmGame.RAEC_SubGroup, BmSDK.IGame
         return;
     }
 
+    private static BmSDK.Function __fn_SetLeaderFromChase;
     /// <summary>
     /// Function: SetLeaderFromChase
     /// </summary>
     public unsafe virtual void SetLeaderFromChase(BmSDK.BmGame.RBMAIController NewLeader, System.Numerics.Vector3 NewUDestFromChase)
     {
-        var funcManaged = this.FindFunction("SetLeaderFromChase", false);
+        if (__fn_SetLeaderFromChase?.IsValid != true) __fn_SetLeaderFromChase = this.FindFunction("SetLeaderFromChase", true);
+        var funcManaged = __fn_SetLeaderFromChase;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewLeader, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewUDestFromChase, paramsPtr + 4);
@@ -261,24 +290,27 @@ public partial class RAEC_Search_Group : BmSDK.BmGame.RAEC_SubGroup, BmSDK.IGame
         return;
     }
 
+    private static BmSDK.Function __fn_SetLeader;
     /// <summary>
     /// Function: SetLeader
     /// </summary>
     public unsafe virtual void SetLeader(BmSDK.BmGame.RBMAIController NewLeader)
     {
-        var funcManaged = this.FindFunction("SetLeader", false);
+        if (__fn_SetLeader?.IsValid != true) __fn_SetLeader = this.FindFunction("SetLeader", true);
+        var funcManaged = __fn_SetLeader;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewLeader, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_RemoveChild;
     /// <summary>
     /// Function: RemoveChild
     /// </summary>
     public unsafe override void RemoveChild(BmSDK.BmGame.RAlertEventCoordinatorBase RemAEC)
     {
-        var funcManaged = this.FindFunction("RemoveChild", false);
+        var funcManaged = this.FindFunction(ref __name_RemoveChild, "RemoveChild", false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(RemAEC, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);

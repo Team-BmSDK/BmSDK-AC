@@ -78,12 +78,14 @@ public partial class RAEC_Search : BmSDK.BmGame.RAEC_SearchBase, BmSDK.IGameObje
         where TComponent : class, Framework.IScriptComponent<RAEC_Search>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_ReassignToPredatorPoint;
     /// <summary>
     /// Function: ReassignToPredatorPoint
     /// </summary>
     public unsafe virtual void ReassignToPredatorPoint(BmSDK.BmGame.RAEC_Search_Sub PointLeader, BmSDK.BmGame.RPredatorSpecialMovePointBase PredatorPoint)
     {
-        var funcManaged = this.FindFunction("ReassignToPredatorPoint", false);
+        if (__fn_ReassignToPredatorPoint?.IsValid != true) __fn_ReassignToPredatorPoint = this.FindFunction("ReassignToPredatorPoint", true);
+        var funcManaged = __fn_ReassignToPredatorPoint;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(PointLeader, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(PredatorPoint, paramsPtr + 4);
@@ -91,12 +93,14 @@ public partial class RAEC_Search : BmSDK.BmGame.RAEC_SearchBase, BmSDK.IGameObje
         return;
     }
 
+    private static BmSDK.Function __fn_ReassignToCornerTerrified;
     /// <summary>
     /// Function: ReassignToCornerTerrified
     /// </summary>
     public unsafe virtual void ReassignToCornerTerrified(BmSDK.BmGame.RAEC_Search_Sub_Terrified CornerLeader, BmSDK.BmGame.RCornerWallMarker StartCorner, BmSDK.BmGame.RCornerWallMarker EndCorner)
     {
-        var funcManaged = this.FindFunction("ReassignToCornerTerrified", false);
+        if (__fn_ReassignToCornerTerrified?.IsValid != true) __fn_ReassignToCornerTerrified = this.FindFunction("ReassignToCornerTerrified", true);
+        var funcManaged = __fn_ReassignToCornerTerrified;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(CornerLeader, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(StartCorner, paramsPtr + 4);
@@ -105,12 +109,14 @@ public partial class RAEC_Search : BmSDK.BmGame.RAEC_SearchBase, BmSDK.IGameObje
         return;
     }
 
+    private static BmSDK.Function __fn_ReassignToRailPeek;
     /// <summary>
     /// Function: ReassignToRailPeek
     /// </summary>
     public unsafe virtual void ReassignToRailPeek(BmSDK.BmGame.RAEC_Search_Sub PeekLeader, BmSDK.BmGame.RBMPathNode_FenceJump FenceNode, System.Numerics.Vector3 StartPoint)
     {
-        var funcManaged = this.FindFunction("ReassignToRailPeek", false);
+        if (__fn_ReassignToRailPeek?.IsValid != true) __fn_ReassignToRailPeek = this.FindFunction("ReassignToRailPeek", true);
+        var funcManaged = __fn_ReassignToRailPeek;
         byte* paramsPtr = stackalloc byte[24];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(PeekLeader, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(FenceNode, paramsPtr + 4);
@@ -119,12 +125,14 @@ public partial class RAEC_Search : BmSDK.BmGame.RAEC_SearchBase, BmSDK.IGameObje
         return;
     }
 
+    private static BmSDK.Function __fn_ReassignToCorner;
     /// <summary>
     /// Function: ReassignToCorner
     /// </summary>
     public unsafe virtual void ReassignToCorner(BmSDK.BmGame.RAEC_Search_Sub CornerLeader, BmSDK.BmGame.RCornerWallMarker StartCorner, BmSDK.BmGame.RCornerWallMarker EndCorner)
     {
-        var funcManaged = this.FindFunction("ReassignToCorner", false);
+        if (__fn_ReassignToCorner?.IsValid != true) __fn_ReassignToCorner = this.FindFunction("ReassignToCorner", true);
+        var funcManaged = __fn_ReassignToCorner;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(CornerLeader, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(StartCorner, paramsPtr + 4);
@@ -133,12 +141,14 @@ public partial class RAEC_Search : BmSDK.BmGame.RAEC_SearchBase, BmSDK.IGameObje
         return;
     }
 
+    private static BmSDK.Function __fn_AssignFromTerrorCorner;
     /// <summary>
     /// Function: AssignFromTerrorCorner
     /// </summary>
     public unsafe virtual void AssignFromTerrorCorner(BmSDK.BmGame.RBMAIController NewMember, BmSDK.BmGame.RAEC_Search_Sub.FRestoreSearchState OldState)
     {
-        var funcManaged = this.FindFunction("AssignFromTerrorCorner", false);
+        if (__fn_AssignFromTerrorCorner?.IsValid != true) __fn_AssignFromTerrorCorner = this.FindFunction("AssignFromTerrorCorner", true);
+        var funcManaged = __fn_AssignFromTerrorCorner;
         byte* paramsPtr = stackalloc byte[36];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewMember, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(OldState, paramsPtr + 4);
@@ -146,12 +156,13 @@ public partial class RAEC_Search : BmSDK.BmGame.RAEC_SearchBase, BmSDK.IGameObje
         return;
     }
 
+    private static BmSDK.FName __name_AssignFromFollow;
     /// <summary>
     /// Function: AssignFromFollow
     /// </summary>
     public unsafe override void AssignFromFollow(BmSDK.BmGame.RBMAIController NewMember, BmSDK.BmGame.RAEC_Search_Sub.FRestoreSearchState OldState)
     {
-        var funcManaged = this.FindFunction("AssignFromFollow", false);
+        var funcManaged = this.FindFunction(ref __name_AssignFromFollow, "AssignFromFollow", false);
         byte* paramsPtr = stackalloc byte[44];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewMember, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(OldState, paramsPtr + 4);
@@ -159,60 +170,69 @@ public partial class RAEC_Search : BmSDK.BmGame.RAEC_SearchBase, BmSDK.IGameObje
         return;
     }
 
+    private static BmSDK.Function __fn_AssignToSniperPoint;
     /// <summary>
     /// Function: AssignToSniperPoint
     /// </summary>
     public unsafe virtual void AssignToSniperPoint(BmSDK.BmGame.RBMAIController NewMember)
     {
-        var funcManaged = this.FindFunction("AssignToSniperPoint", false);
+        if (__fn_AssignToSniperPoint?.IsValid != true) __fn_AssignToSniperPoint = this.FindFunction("AssignToSniperPoint", true);
+        var funcManaged = __fn_AssignToSniperPoint;
         byte* paramsPtr = stackalloc byte[32];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewMember, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_AssignToSmashGenerators;
     /// <summary>
     /// Function: AssignToSmashGenerators
     /// </summary>
     public unsafe virtual void AssignToSmashGenerators(BmSDK.BmGame.RBMAIController NewMember)
     {
-        var funcManaged = this.FindFunction("AssignToSmashGenerators", false);
+        if (__fn_AssignToSmashGenerators?.IsValid != true) __fn_AssignToSmashGenerators = this.FindFunction("AssignToSmashGenerators", true);
+        var funcManaged = __fn_AssignToSmashGenerators;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewMember, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_AssignToSmashGargoyles;
     /// <summary>
     /// Function: AssignToSmashGargoyles
     /// </summary>
     public unsafe virtual void AssignToSmashGargoyles(BmSDK.BmGame.RBMAIController NewMember)
     {
-        var funcManaged = this.FindFunction("AssignToSmashGargoyles", false);
+        if (__fn_AssignToSmashGargoyles?.IsValid != true) __fn_AssignToSmashGargoyles = this.FindFunction("AssignToSmashGargoyles", true);
+        var funcManaged = __fn_AssignToSmashGargoyles;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewMember, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_AssignFromThermalFail;
     /// <summary>
     /// Function: AssignFromThermalFail
     /// </summary>
     public unsafe virtual void AssignFromThermalFail(BmSDK.BmGame.RBMAIController NewMember)
     {
-        var funcManaged = this.FindFunction("AssignFromThermalFail", false);
+        if (__fn_AssignFromThermalFail?.IsValid != true) __fn_AssignFromThermalFail = this.FindFunction("AssignFromThermalFail", true);
+        var funcManaged = __fn_AssignFromThermalFail;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewMember, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_Assign;
     /// <summary>
     /// Function: Assign
     /// </summary>
     public unsafe override void Assign(BmSDK.BmGame.RBMAIController NewMember, bool bFirstAttempt = default, bool bHasHintLoc = default, System.Numerics.Vector3 HintLoc = default)
     {
-        var funcManaged = this.FindFunction("Assign", false);
+        var funcManaged = this.FindFunction(ref __name_Assign, "Assign", false);
         byte* paramsPtr = stackalloc byte[64];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewMember, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bFirstAttempt, paramsPtr + 4);
@@ -222,36 +242,42 @@ public partial class RAEC_Search : BmSDK.BmGame.RAEC_SearchBase, BmSDK.IGameObje
         return;
     }
 
+    private static BmSDK.Function __fn_AssignToImmiediateSmash;
     /// <summary>
     /// Function: AssignToImmiediateSmash
     /// </summary>
     public unsafe virtual void AssignToImmiediateSmash(BmSDK.BmGame.RBMAIController NewMember)
     {
-        var funcManaged = this.FindFunction("AssignToImmiediateSmash", false);
+        if (__fn_AssignToImmiediateSmash?.IsValid != true) __fn_AssignToImmiediateSmash = this.FindFunction("AssignToImmiediateSmash", true);
+        var funcManaged = __fn_AssignToImmiediateSmash;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewMember, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_AssignToGuard;
     /// <summary>
     /// Function: AssignToGuard
     /// </summary>
     public unsafe virtual void AssignToGuard(BmSDK.BmGame.RBMAIController NewMember)
     {
-        var funcManaged = this.FindFunction("AssignToGuard", false);
+        if (__fn_AssignToGuard?.IsValid != true) __fn_AssignToGuard = this.FindFunction("AssignToGuard", true);
+        var funcManaged = __fn_AssignToGuard;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewMember, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_SendToGuardPoint;
     /// <summary>
     /// Function: SendToGuardPoint
     /// </summary>
     public unsafe virtual void SendToGuardPoint(BmSDK.BmGame.RBMAIController NewGuardCon, BmSDK.BmGame.RGuardPoint GuardPoint)
     {
-        var funcManaged = this.FindFunction("SendToGuardPoint", false);
+        if (__fn_SendToGuardPoint?.IsValid != true) __fn_SendToGuardPoint = this.FindFunction("SendToGuardPoint", true);
+        var funcManaged = __fn_SendToGuardPoint;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewGuardCon, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(GuardPoint, paramsPtr + 4);
@@ -259,23 +285,25 @@ public partial class RAEC_Search : BmSDK.BmGame.RAEC_SearchBase, BmSDK.IGameObje
         return;
     }
 
+    private static BmSDK.FName __name_CanSnipe;
     /// <summary>
     /// Function: CanSnipe
     /// </summary>
     public unsafe override bool CanSnipe()
     {
-        var funcManaged = this.FindFunction("CanSnipe", false);
+        var funcManaged = this.FindFunction(ref __name_CanSnipe, "CanSnipe", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
+    private static BmSDK.FName __name_SetNewFearLevel;
     /// <summary>
     /// Function: SetNewFearLevel
     /// </summary>
     public unsafe override void SetNewFearLevel(BmSDK.BmGame.RBMRoomAIState.VillainFearLevel FearLevel)
     {
-        var funcManaged = this.FindFunction("SetNewFearLevel", false);
+        var funcManaged = this.FindFunction(ref __name_SetNewFearLevel, "SetNewFearLevel", false);
         byte* paramsPtr = stackalloc byte[1];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(FearLevel, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);

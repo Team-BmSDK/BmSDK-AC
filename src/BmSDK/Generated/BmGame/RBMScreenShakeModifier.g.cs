@@ -78,12 +78,14 @@ public partial class RBMScreenShakeModifier : BmSDK.GameObject, BmSDK.IGameObjec
         where TComponent : class, Framework.IScriptComponent<RBMScreenShakeModifier>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_Update;
     /// <summary>
     /// Function: Update
     /// </summary>
     public unsafe virtual void Update(float DeltaTime, out System.Numerics.Vector3 Loc, out BmSDK.Rotator Rot, out float FOV)
     {
-        var funcManaged = this.FindFunction("Update", false);
+        if (__fn_Update?.IsValid != true) __fn_Update = this.FindFunction("Update", true);
+        var funcManaged = __fn_Update;
         byte* paramsPtr = stackalloc byte[32];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -93,12 +95,14 @@ public partial class RBMScreenShakeModifier : BmSDK.GameObject, BmSDK.IGameObjec
         return;
     }
 
+    private static BmSDK.Function __fn_OverrideShakeStrength;
     /// <summary>
     /// Function: OverrideShakeStrength
     /// </summary>
     public unsafe virtual void OverrideShakeStrength(int ShakeId, float NewStrength)
     {
-        var funcManaged = this.FindFunction("OverrideShakeStrength", false);
+        if (__fn_OverrideShakeStrength?.IsValid != true) __fn_OverrideShakeStrength = this.FindFunction("OverrideShakeStrength", true);
+        var funcManaged = __fn_OverrideShakeStrength;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ShakeId, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewStrength, paramsPtr + 4);
@@ -106,24 +110,28 @@ public partial class RBMScreenShakeModifier : BmSDK.GameObject, BmSDK.IGameObjec
         return;
     }
 
+    private static BmSDK.Function __fn_RemoveScreenShake;
     /// <summary>
     /// Function: RemoveScreenShake
     /// </summary>
     public unsafe virtual void RemoveScreenShake(int ShakeId)
     {
-        var funcManaged = this.FindFunction("RemoveScreenShake", false);
+        if (__fn_RemoveScreenShake?.IsValid != true) __fn_RemoveScreenShake = this.FindFunction("RemoveScreenShake", true);
+        var funcManaged = __fn_RemoveScreenShake;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ShakeId, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_AddScreenShake;
     /// <summary>
     /// Function: AddScreenShake
     /// </summary>
     public unsafe virtual int AddScreenShake(BmSDK.BmGame.RBMScreenShakeModifier.FBMScreenShakeStruct NewShake, float Scalar = default, System.Numerics.Vector3 ShakeSourcePos = default, float DistanceScalar = default)
     {
-        var funcManaged = this.FindFunction("AddScreenShake", false);
+        if (__fn_AddScreenShake?.IsValid != true) __fn_AddScreenShake = this.FindFunction("AddScreenShake", true);
+        var funcManaged = __fn_AddScreenShake;
         byte* paramsPtr = stackalloc byte[176];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewShake, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Scalar, paramsPtr + 144);
@@ -133,12 +141,14 @@ public partial class RBMScreenShakeModifier : BmSDK.GameObject, BmSDK.IGameObjec
         return BmSDK.Framework.MarshalUtil.ToManaged<int>(paramsPtr + 164);
     }
 
+    private static BmSDK.Function __fn_GetRandomValueForElement;
     /// <summary>
     /// Function: GetRandomValueForElement
     /// </summary>
     public unsafe virtual float GetRandomValueForElement(float Value, bool invertResult)
     {
-        var funcManaged = this.FindFunction("GetRandomValueForElement", false);
+        if (__fn_GetRandomValueForElement?.IsValid != true) __fn_GetRandomValueForElement = this.FindFunction("GetRandomValueForElement", true);
+        var funcManaged = __fn_GetRandomValueForElement;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Value, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(invertResult, paramsPtr + 4);
@@ -146,12 +156,14 @@ public partial class RBMScreenShakeModifier : BmSDK.GameObject, BmSDK.IGameObjec
         return BmSDK.Framework.MarshalUtil.ToManaged<float>(paramsPtr + 8);
     }
 
+    private static BmSDK.Function __fn_UpdateFast;
     /// <summary>
     /// Function: UpdateFast
     /// </summary>
     public unsafe virtual void UpdateFast(float DeltaTime, out System.Numerics.Vector3 Loc, out BmSDK.Rotator Rot, out float FOV)
     {
-        var funcManaged = this.FindFunction("UpdateFast", false);
+        if (__fn_UpdateFast?.IsValid != true) __fn_UpdateFast = this.FindFunction("UpdateFast", true);
+        var funcManaged = __fn_UpdateFast;
         byte* paramsPtr = stackalloc byte[32];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -168,12 +180,14 @@ public partial class RBMScreenShakeModifier : BmSDK.GameObject, BmSDK.IGameObjec
         return;
     }
 
+    private static BmSDK.Function __fn_Reset;
     /// <summary>
     /// Function: Reset
     /// </summary>
     public unsafe virtual void Reset()
     {
-        var funcManaged = this.FindFunction("Reset", false);
+        if (__fn_Reset?.IsValid != true) __fn_Reset = this.FindFunction("Reset", true);
+        var funcManaged = __fn_Reset;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

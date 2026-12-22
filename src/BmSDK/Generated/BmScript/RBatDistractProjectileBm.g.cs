@@ -78,12 +78,13 @@ public partial class RBatDistractProjectileBm : BmSDK.BmGame.RBatDistractProject
         where TComponent : class, Framework.IScriptComponent<RBatDistractProjectileBm>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_StartSpinSound;
     /// <summary>
     /// Function: StartSpinSound
     /// </summary>
     public unsafe override void StartSpinSound()
     {
-        var funcManaged = this.FindFunction("StartSpinSound", false);
+        var funcManaged = this.FindFunction(ref __name_StartSpinSound, "StartSpinSound", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

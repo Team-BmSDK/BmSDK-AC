@@ -78,12 +78,14 @@ public partial class RPathGateComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
         where TComponent : class, Framework.IScriptComponent<RPathGateComponent>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_OpenGate;
     /// <summary>
     /// Function: OpenGate
     /// </summary>
     public unsafe virtual void OpenGate()
     {
-        var funcManaged = this.FindFunction("OpenGate", false);
+        if (__fn_OpenGate?.IsValid != true) __fn_OpenGate = this.FindFunction("OpenGate", true);
+        var funcManaged = __fn_OpenGate;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -96,12 +98,14 @@ public partial class RPathGateComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
         return;
     }
 
+    private static BmSDK.Function __fn_CloseGate;
     /// <summary>
     /// Function: CloseGate
     /// </summary>
     public unsafe virtual void CloseGate()
     {
-        var funcManaged = this.FindFunction("CloseGate", false);
+        if (__fn_CloseGate?.IsValid != true) __fn_CloseGate = this.FindFunction("CloseGate", true);
+        var funcManaged = __fn_CloseGate;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;

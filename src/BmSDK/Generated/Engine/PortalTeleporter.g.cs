@@ -73,24 +73,27 @@ public partial class PortalTeleporter : BmSDK.Engine.SceneCapturePortalActor, Bm
         where TComponent : class, Framework.IScriptComponent<PortalTeleporter>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_StopsProjectile;
     /// <summary>
     /// Function: StopsProjectile
     /// </summary>
     public unsafe override bool StopsProjectile(BmSDK.Engine.Projectile P)
     {
-        var funcManaged = this.FindFunction("StopsProjectile", false);
+        var funcManaged = this.FindFunction(ref __name_StopsProjectile, "StopsProjectile", false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(P, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 4);
     }
 
+    private static BmSDK.Function __fn_TransformHitLocation;
     /// <summary>
     /// Function: TransformHitLocation
     /// </summary>
     public unsafe virtual System.Numerics.Vector3 TransformHitLocation(System.Numerics.Vector3 HitLocation)
     {
-        var funcManaged = this.FindFunction("TransformHitLocation", false);
+        if (__fn_TransformHitLocation?.IsValid != true) __fn_TransformHitLocation = this.FindFunction("TransformHitLocation", true);
+        var funcManaged = __fn_TransformHitLocation;
         byte* paramsPtr = stackalloc byte[24];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(HitLocation, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -104,12 +107,14 @@ public partial class PortalTeleporter : BmSDK.Engine.SceneCapturePortalActor, Bm
         return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 12);
     }
 
+    private static BmSDK.Function __fn_TransformVectorDir;
     /// <summary>
     /// Function: TransformVectorDir
     /// </summary>
     public unsafe virtual System.Numerics.Vector3 TransformVectorDir(System.Numerics.Vector3 V)
     {
-        var funcManaged = this.FindFunction("TransformVectorDir", false);
+        if (__fn_TransformVectorDir?.IsValid != true) __fn_TransformVectorDir = this.FindFunction("TransformVectorDir", true);
+        var funcManaged = __fn_TransformVectorDir;
         byte* paramsPtr = stackalloc byte[24];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(V, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -123,12 +128,14 @@ public partial class PortalTeleporter : BmSDK.Engine.SceneCapturePortalActor, Bm
         return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 12);
     }
 
+    private static BmSDK.Function __fn_TransformActor;
     /// <summary>
     /// Function: TransformActor
     /// </summary>
     public unsafe virtual bool TransformActor(BmSDK.Engine.Actor A)
     {
-        var funcManaged = this.FindFunction("TransformActor", false);
+        if (__fn_TransformActor?.IsValid != true) __fn_TransformActor = this.FindFunction("TransformActor", true);
+        var funcManaged = __fn_TransformActor;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(A, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;

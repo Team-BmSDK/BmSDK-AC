@@ -73,45 +73,52 @@ public partial class SequenceObject : BmSDK.StateObject, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<SequenceObject>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_GetObjClassVersion;
     /// <summary>
     /// Function: GetObjClassVersion
     /// </summary>
     public unsafe static int GetObjClassVersion()
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("GetObjClassVersion", true);
+        if (__fn_GetObjClassVersion?.IsValid != true) __fn_GetObjClassVersion = StaticClass().DefaultObject.FindFunction("GetObjClassVersion", true);
+        var funcManaged = __fn_GetObjClassVersion;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(StaticClass().DefaultObject.Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<int>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_IsPastingIntoLevelSequenceAllowed;
     /// <summary>
     /// Function: IsPastingIntoLevelSequenceAllowed
     /// </summary>
     public unsafe virtual bool IsPastingIntoLevelSequenceAllowed()
     {
-        var funcManaged = this.FindFunction("IsPastingIntoLevelSequenceAllowed", false);
+        if (__fn_IsPastingIntoLevelSequenceAllowed?.IsValid != true) __fn_IsPastingIntoLevelSequenceAllowed = this.FindFunction("IsPastingIntoLevelSequenceAllowed", true);
+        var funcManaged = __fn_IsPastingIntoLevelSequenceAllowed;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
+    private static BmSDK.FName __name_IsValidLevelSequenceObject;
     /// <summary>
     /// Function: IsValidLevelSequenceObject
     /// </summary>
     public unsafe virtual bool IsValidLevelSequenceObject()
     {
-        var funcManaged = this.FindFunction("IsValidLevelSequenceObject", false);
+        var funcManaged = this.FindFunction(ref __name_IsValidLevelSequenceObject, "IsValidLevelSequenceObject", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_GetWorldInfo;
     /// <summary>
     /// Function: GetWorldInfo
     /// </summary>
     public unsafe virtual BmSDK.Engine.WorldInfo GetWorldInfo()
     {
-        var funcManaged = this.FindFunction("GetWorldInfo", false);
+        if (__fn_GetWorldInfo?.IsValid != true) __fn_GetWorldInfo = this.FindFunction("GetWorldInfo", true);
+        var funcManaged = __fn_GetWorldInfo;
         byte* paramsPtr = stackalloc byte[4];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -124,12 +131,14 @@ public partial class SequenceObject : BmSDK.StateObject, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.WorldInfo>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_ScriptLog;
     /// <summary>
     /// Function: ScriptLog
     /// </summary>
     public unsafe virtual void ScriptLog(BmSDK.FString LogText, bool bWarning = default)
     {
-        var funcManaged = this.FindFunction("ScriptLog", false);
+        if (__fn_ScriptLog?.IsValid != true) __fn_ScriptLog = this.FindFunction("ScriptLog", true);
+        var funcManaged = __fn_ScriptLog;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(LogText, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bWarning, paramsPtr + 12);

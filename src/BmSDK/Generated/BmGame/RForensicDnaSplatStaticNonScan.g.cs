@@ -78,23 +78,25 @@ public partial class RForensicDnaSplatStaticNonScan : BmSDK.BmGame.RForensicDnaS
         where TComponent : class, Framework.IScriptComponent<RForensicDnaSplatStaticNonScan>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_RegisterEvidence;
     /// <summary>
     /// Function: RegisterEvidence
     /// </summary>
     public unsafe override void RegisterEvidence()
     {
-        var funcManaged = this.FindFunction("RegisterEvidence", false);
+        var funcManaged = this.FindFunction(ref __name_RegisterEvidence, "RegisterEvidence", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_show;
     /// <summary>
     /// Function: show
     /// </summary>
     public unsafe override void show(float _show, int ShowMode = default)
     {
-        var funcManaged = this.FindFunction("show", false);
+        var funcManaged = this.FindFunction(ref __name_show, "show", false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(_show, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ShowMode, paramsPtr + 4);
@@ -102,12 +104,13 @@ public partial class RForensicDnaSplatStaticNonScan : BmSDK.BmGame.RForensicDnaS
         return;
     }
 
+    private static BmSDK.FName __name_CanBeScanned;
     /// <summary>
     /// Function: CanBeScanned
     /// </summary>
     public unsafe override bool CanBeScanned()
     {
-        var funcManaged = this.FindFunction("CanBeScanned", false);
+        var funcManaged = this.FindFunction(ref __name_CanBeScanned, "CanBeScanned", false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);

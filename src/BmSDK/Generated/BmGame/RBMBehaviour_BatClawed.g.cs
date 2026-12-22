@@ -78,89 +78,102 @@ public partial class RBMBehaviour_BatClawed : BmSDK.BmGame.RBMBehaviour_HitReact
         where TComponent : class, Framework.IScriptComponent<RBMBehaviour_BatClawed>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_CancelBatclawed;
     /// <summary>
     /// Function: CancelBatclawed
     /// </summary>
     public unsafe virtual void CancelBatclawed()
     {
-        var funcManaged = this.FindFunction("CancelBatclawed", false);
+        if (__fn_CancelBatclawed?.IsValid != true) __fn_CancelBatclawed = this.FindFunction("CancelBatclawed", true);
+        var funcManaged = __fn_CancelBatclawed;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_CanRepel;
     /// <summary>
     /// Function: CanRepel
     /// </summary>
     public unsafe override bool CanRepel()
     {
-        var funcManaged = this.FindFunction("CanRepel", false);
+        var funcManaged = this.FindFunction(ref __name_CanRepel, "CanRepel", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
+    private static BmSDK.FName __name_OnDeactivate;
     /// <summary>
     /// Function: OnDeactivate
     /// </summary>
     public unsafe override void OnDeactivate()
     {
-        var funcManaged = this.FindFunction("OnDeactivate", false);
+        var funcManaged = this.FindFunction(ref __name_OnDeactivate, "OnDeactivate", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_Activated;
     /// <summary>
     /// Function: Activated
     /// </summary>
     public unsafe override void Activated()
     {
-        var funcManaged = this.FindFunction("Activated", false);
+        var funcManaged = this.FindFunction(ref __name_Activated, "Activated", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_YankTarget;
     /// <summary>
     /// Function: YankTarget
     /// </summary>
     public unsafe virtual void YankTarget()
     {
-        var funcManaged = this.FindFunction("YankTarget", false);
+        if (__fn_YankTarget?.IsValid != true) __fn_YankTarget = this.FindFunction("YankTarget", true);
+        var funcManaged = __fn_YankTarget;
         byte* paramsPtr = stackalloc byte[268];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_FallOffLedge;
     /// <summary>
     /// Function: FallOffLedge
     /// </summary>
     public unsafe virtual void FallOffLedge()
     {
-        var funcManaged = this.FindFunction("FallOffLedge", false);
+        if (__fn_FallOffLedge?.IsValid != true) __fn_FallOffLedge = this.FindFunction("FallOffLedge", true);
+        var funcManaged = __fn_FallOffLedge;
         byte* paramsPtr = stackalloc byte[244];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_TripTargetInvisibleCollision;
     /// <summary>
     /// Function: TripTargetInvisibleCollision
     /// </summary>
     public unsafe virtual void TripTargetInvisibleCollision()
     {
-        var funcManaged = this.FindFunction("TripTargetInvisibleCollision", false);
+        if (__fn_TripTargetInvisibleCollision?.IsValid != true) __fn_TripTargetInvisibleCollision = this.FindFunction("TripTargetInvisibleCollision", true);
+        var funcManaged = __fn_TripTargetInvisibleCollision;
         byte* paramsPtr = stackalloc byte[244];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_UpdateTripAndFall;
     /// <summary>
     /// Function: UpdateTripAndFall
     /// </summary>
     public unsafe virtual void UpdateTripAndFall(float DeltaTime)
     {
-        var funcManaged = this.FindFunction("UpdateTripAndFall", false);
+        if (__fn_UpdateTripAndFall?.IsValid != true) __fn_UpdateTripAndFall = this.FindFunction("UpdateTripAndFall", true);
+        var funcManaged = __fn_UpdateTripAndFall;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -174,23 +187,26 @@ public partial class RBMBehaviour_BatClawed : BmSDK.BmGame.RBMBehaviour_HitReact
         return;
     }
 
+    private static BmSDK.FName __name_BumpedIntoPlayer;
     /// <summary>
     /// Function: BumpedIntoPlayer
     /// </summary>
     public unsafe virtual void BumpedIntoPlayer()
     {
-        var funcManaged = this.FindFunction("BumpedIntoPlayer", false);
+        var funcManaged = this.FindFunction(ref __name_BumpedIntoPlayer, "BumpedIntoPlayer", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_PushOverWithImpulse;
     /// <summary>
     /// Function: PushOverWithImpulse
     /// </summary>
     public unsafe virtual void PushOverWithImpulse(System.Numerics.Vector3 PushImpulse, BmSDK.BmGame.RPawnCombat Attacker)
     {
-        var funcManaged = this.FindFunction("PushOverWithImpulse", false);
+        if (__fn_PushOverWithImpulse?.IsValid != true) __fn_PushOverWithImpulse = this.FindFunction("PushOverWithImpulse", true);
+        var funcManaged = __fn_PushOverWithImpulse;
         byte* paramsPtr = stackalloc byte[260];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(PushImpulse, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Attacker, paramsPtr + 12);

@@ -78,12 +78,13 @@ public partial class RXPSequence_Teeth : BmSDK.BmGame.RXPSequence, BmSDK.IGameOb
         where TComponent : class, Framework.IScriptComponent<RXPSequence_Teeth>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_GetIsTeeth;
     /// <summary>
     /// Function: GetIsTeeth
     /// </summary>
     public unsafe override bool GetIsTeeth()
     {
-        var funcManaged = this.FindFunction("GetIsTeeth", false);
+        var funcManaged = this.FindFunction(ref __name_GetIsTeeth, "GetIsTeeth", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);

@@ -78,35 +78,40 @@ public partial class UIInteraction : BmSDK.Engine.Interaction, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<UIInteraction>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_NotifyGameSessionEnded;
     /// <summary>
     /// Function: NotifyGameSessionEnded
     /// </summary>
     public unsafe override void NotifyGameSessionEnded()
     {
-        var funcManaged = this.FindFunction("NotifyGameSessionEnded", false);
+        var funcManaged = this.FindFunction(ref __name_NotifyGameSessionEnded, "NotifyGameSessionEnded", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_IsGamepadConnected;
     /// <summary>
     /// Function: IsGamepadConnected
     /// </summary>
     public unsafe static bool IsGamepadConnected(int ControllerId)
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("IsGamepadConnected", true);
+        if (__fn_IsGamepadConnected?.IsValid != true) __fn_IsGamepadConnected = StaticClass().DefaultObject.FindFunction("IsGamepadConnected", true);
+        var funcManaged = __fn_IsGamepadConnected;
         byte* paramsPtr = stackalloc byte[24];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ControllerId, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(StaticClass().DefaultObject.Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 4);
     }
 
+    private static BmSDK.Function __fn_IsLoggedIn;
     /// <summary>
     /// Function: IsLoggedIn
     /// </summary>
     public unsafe static bool IsLoggedIn(int ControllerId, bool bRequireOnlineLogin = default)
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("IsLoggedIn", true);
+        if (__fn_IsLoggedIn?.IsValid != true) __fn_IsLoggedIn = StaticClass().DefaultObject.FindFunction("IsLoggedIn", true);
+        var funcManaged = __fn_IsLoggedIn;
         byte* paramsPtr = stackalloc byte[17];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ControllerId, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bRequireOnlineLogin, paramsPtr + 4);
@@ -114,24 +119,27 @@ public partial class UIInteraction : BmSDK.Engine.Interaction, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 8);
     }
 
+    private static BmSDK.Function __fn_GetLoginStatus;
     /// <summary>
     /// Function: GetLoginStatus
     /// </summary>
     public unsafe static BmSDK.Engine.OnlineSubsystem.ELoginStatus GetLoginStatus(int ControllerId)
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("GetLoginStatus", true);
+        if (__fn_GetLoginStatus?.IsValid != true) __fn_GetLoginStatus = StaticClass().DefaultObject.FindFunction("GetLoginStatus", true);
+        var funcManaged = __fn_GetLoginStatus;
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ControllerId, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(StaticClass().DefaultObject.Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.OnlineSubsystem.ELoginStatus>(paramsPtr + 4);
     }
 
+    private static BmSDK.FName __name_NotifyPlayerRemoved;
     /// <summary>
     /// Function: NotifyPlayerRemoved
     /// </summary>
     public unsafe override void NotifyPlayerRemoved(int PlayerIndex, BmSDK.Engine.LocalPlayer RemovedPlayer)
     {
-        var funcManaged = this.FindFunction("NotifyPlayerRemoved", false);
+        var funcManaged = this.FindFunction(ref __name_NotifyPlayerRemoved, "NotifyPlayerRemoved", false);
         byte* paramsPtr = stackalloc byte[40];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(PlayerIndex, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(RemovedPlayer, paramsPtr + 4);
@@ -139,12 +147,13 @@ public partial class UIInteraction : BmSDK.Engine.Interaction, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.FName __name_NotifyPlayerAdded;
     /// <summary>
     /// Function: NotifyPlayerAdded
     /// </summary>
     public unsafe override void NotifyPlayerAdded(int PlayerIndex, BmSDK.Engine.LocalPlayer AddedPlayer)
     {
-        var funcManaged = this.FindFunction("NotifyPlayerAdded", false);
+        var funcManaged = this.FindFunction(ref __name_NotifyPlayerAdded, "NotifyPlayerAdded", false);
         byte* paramsPtr = stackalloc byte[28];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(PlayerIndex, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(AddedPlayer, paramsPtr + 4);
@@ -152,12 +161,14 @@ public partial class UIInteraction : BmSDK.Engine.Interaction, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_GetDataStoreClient;
     /// <summary>
     /// Function: GetDataStoreClient
     /// </summary>
     public unsafe static BmSDK.Engine.DataStoreClient GetDataStoreClient()
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("GetDataStoreClient", true);
+        if (__fn_GetDataStoreClient?.IsValid != true) __fn_GetDataStoreClient = StaticClass().DefaultObject.FindFunction("GetDataStoreClient", true);
+        var funcManaged = __fn_GetDataStoreClient;
         byte* paramsPtr = stackalloc byte[4];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -170,12 +181,14 @@ public partial class UIInteraction : BmSDK.Engine.Interaction, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.DataStoreClient>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_GetPlayerIndex;
     /// <summary>
     /// Function: GetPlayerIndex
     /// </summary>
     public unsafe static int GetPlayerIndex(int ControllerId)
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("GetPlayerIndex", true);
+        if (__fn_GetPlayerIndex?.IsValid != true) __fn_GetPlayerIndex = StaticClass().DefaultObject.FindFunction("GetPlayerIndex", true);
+        var funcManaged = __fn_GetPlayerIndex;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ControllerId, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -189,12 +202,14 @@ public partial class UIInteraction : BmSDK.Engine.Interaction, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<int>(paramsPtr + 4);
     }
 
+    private static BmSDK.Function __fn_GetPlayerCount;
     /// <summary>
     /// Function: GetPlayerCount
     /// </summary>
     public unsafe static int GetPlayerCount()
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("GetPlayerCount", true);
+        if (__fn_GetPlayerCount?.IsValid != true) __fn_GetPlayerCount = StaticClass().DefaultObject.FindFunction("GetPlayerCount", true);
+        var funcManaged = __fn_GetPlayerCount;
         byte* paramsPtr = stackalloc byte[4];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;

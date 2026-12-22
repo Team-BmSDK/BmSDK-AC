@@ -78,57 +78,66 @@ public partial class RMagneticMatineeObject : BmSDK.Engine.InterpActor, BmSDK.Bm
         where TComponent : class, Framework.IScriptComponent<RMagneticMatineeObject>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_GetMagTargetTangent;
     /// <summary>
     /// Function: GetMagTargetTangent
     /// </summary>
     public unsafe virtual System.Numerics.Vector3 GetMagTargetTangent()
     {
-        var funcManaged = this.FindFunction("GetMagTargetTangent", false);
+        if (__fn_GetMagTargetTangent?.IsValid != true) __fn_GetMagTargetTangent = this.FindFunction("GetMagTargetTangent", true);
+        var funcManaged = __fn_GetMagTargetTangent;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_IsMagActive;
     /// <summary>
     /// Function: IsMagActive
     /// </summary>
     public unsafe virtual bool IsMagActive()
     {
-        var funcManaged = this.FindFunction("IsMagActive", false);
+        if (__fn_IsMagActive?.IsValid != true) __fn_IsMagActive = this.FindFunction("IsMagActive", true);
+        var funcManaged = __fn_IsMagActive;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
+    private static BmSDK.FName __name_PostBeginPlay;
     /// <summary>
     /// Function: PostBeginPlay
     /// </summary>
     public unsafe override void PostBeginPlay()
     {
-        var funcManaged = this.FindFunction("PostBeginPlay", false);
+        var funcManaged = this.FindFunction(ref __name_PostBeginPlay, "PostBeginPlay", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_TriggerSequenceEvent;
     /// <summary>
     /// Function: TriggerSequenceEvent
     /// </summary>
     public unsafe virtual void TriggerSequenceEvent(int OutputLinkIndex)
     {
-        var funcManaged = this.FindFunction("TriggerSequenceEvent", false);
+        if (__fn_TriggerSequenceEvent?.IsValid != true) __fn_TriggerSequenceEvent = this.FindFunction("TriggerSequenceEvent", true);
+        var funcManaged = __fn_TriggerSequenceEvent;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(OutputLinkIndex, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_UpdateCaches;
     /// <summary>
     /// Function: UpdateCaches
     /// </summary>
     public unsafe virtual void UpdateCaches()
     {
-        var funcManaged = this.FindFunction("UpdateCaches", false);
+        if (__fn_UpdateCaches?.IsValid != true) __fn_UpdateCaches = this.FindFunction("UpdateCaches", true);
+        var funcManaged = __fn_UpdateCaches;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -141,12 +150,14 @@ public partial class RMagneticMatineeObject : BmSDK.Engine.InterpActor, BmSDK.Bm
         return;
     }
 
+    private static BmSDK.Function __fn_SetMatineeToInitialPosition;
     /// <summary>
     /// Function: SetMatineeToInitialPosition
     /// </summary>
     public unsafe virtual void SetMatineeToInitialPosition()
     {
-        var funcManaged = this.FindFunction("SetMatineeToInitialPosition", false);
+        if (__fn_SetMatineeToInitialPosition?.IsValid != true) __fn_SetMatineeToInitialPosition = this.FindFunction("SetMatineeToInitialPosition", true);
+        var funcManaged = __fn_SetMatineeToInitialPosition;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -159,57 +170,67 @@ public partial class RMagneticMatineeObject : BmSDK.Engine.InterpActor, BmSDK.Bm
         return;
     }
 
+    private static BmSDK.Function __fn_SetBrakes;
     /// <summary>
     /// Function: SetBrakes
     /// </summary>
     public unsafe virtual void SetBrakes(bool bNewBrakes)
     {
-        var funcManaged = this.FindFunction("SetBrakes", false);
+        if (__fn_SetBrakes?.IsValid != true) __fn_SetBrakes = this.FindFunction("SetBrakes", true);
+        var funcManaged = __fn_SetBrakes;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bNewBrakes, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_IsSecondaryTarget;
     /// <summary>
     /// Function: IsSecondaryTarget
     /// </summary>
     public unsafe virtual bool IsSecondaryTarget()
     {
-        var funcManaged = this.FindFunction("IsSecondaryTarget", false);
+        if (__fn_IsSecondaryTarget?.IsValid != true) __fn_IsSecondaryTarget = this.FindFunction("IsSecondaryTarget", true);
+        var funcManaged = __fn_IsSecondaryTarget;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_GetActor;
     /// <summary>
     /// Function: GetActor
     /// </summary>
     public unsafe virtual BmSDK.Engine.Actor GetActor()
     {
-        var funcManaged = this.FindFunction("GetActor", false);
+        if (__fn_GetActor?.IsValid != true) __fn_GetActor = this.FindFunction("GetActor", true);
+        var funcManaged = __fn_GetActor;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Actor>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_GetMagLocation;
     /// <summary>
     /// Function: GetMagLocation
     /// </summary>
     public unsafe virtual System.Numerics.Vector3 GetMagLocation()
     {
-        var funcManaged = this.FindFunction("GetMagLocation", false);
+        if (__fn_GetMagLocation?.IsValid != true) __fn_GetMagLocation = this.FindFunction("GetMagLocation", true);
+        var funcManaged = __fn_GetMagLocation;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_SetMagnetStrength;
     /// <summary>
     /// Function: SetMagnetStrength
     /// </summary>
     public unsafe virtual float SetMagnetStrength(BmSDK.BmGame.RMagneticBlastReceiver REC, float MagStr, System.Numerics.Vector3 SourceLocation, float DeltaTime, bool bInitialImpulse, BmSDK.BmGame.RMagneticSurfaceSMBase Surface)
     {
-        var funcManaged = this.FindFunction("SetMagnetStrength", false);
+        if (__fn_SetMagnetStrength?.IsValid != true) __fn_SetMagnetStrength = this.FindFunction("SetMagnetStrength", true);
+        var funcManaged = __fn_SetMagnetStrength;
         byte* paramsPtr = stackalloc byte[48];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(REC, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(MagStr, paramsPtr + 4);
@@ -221,35 +242,40 @@ public partial class RMagneticMatineeObject : BmSDK.Engine.InterpActor, BmSDK.Bm
         return BmSDK.Framework.MarshalUtil.ToManaged<float>(paramsPtr + 32);
     }
 
+    private static BmSDK.Function __fn_ClearMatinee;
     /// <summary>
     /// Function: ClearMatinee
     /// </summary>
     public unsafe virtual void ClearMatinee()
     {
-        var funcManaged = this.FindFunction("ClearMatinee", false);
+        if (__fn_ClearMatinee?.IsValid != true) __fn_ClearMatinee = this.FindFunction("ClearMatinee", true);
+        var funcManaged = __fn_ClearMatinee;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_SetMatinee;
     /// <summary>
     /// Function: SetMatinee
     /// </summary>
     public unsafe virtual void SetMatinee(BmSDK.Engine.SeqAct_Interp M)
     {
-        var funcManaged = this.FindFunction("SetMatinee", false);
+        if (__fn_SetMatinee?.IsValid != true) __fn_SetMatinee = this.FindFunction("SetMatinee", true);
+        var funcManaged = __fn_SetMatinee;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(M, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_GetActorThoughts;
     /// <summary>
     /// Function: GetActorThoughts
     /// </summary>
     public unsafe override void GetActorThoughts(out BmSDK.TArray<BmSDK.Engine.Actor.FThought> ThoughtList, out System.Numerics.Vector3 ThoughtLocationOverride, BmSDK.FString IndentString = default)
     {
-        var funcManaged = this.FindFunction("GetActorThoughts", false);
+        var funcManaged = this.FindFunction(ref __name_GetActorThoughts, "GetActorThoughts", false);
         byte* paramsPtr = stackalloc byte[36];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(IndentString, paramsPtr + 24);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);

@@ -78,45 +78,53 @@ public partial class RadialBlurComponent : BmSDK.Engine.ActorComponent, BmSDK.IG
         where TComponent : class, Framework.IScriptComponent<RadialBlurComponent>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_OnUpdatePropertyBlurOpacity;
     /// <summary>
     /// Function: OnUpdatePropertyBlurOpacity
     /// </summary>
     public unsafe virtual void OnUpdatePropertyBlurOpacity()
     {
-        var funcManaged = this.FindFunction("OnUpdatePropertyBlurOpacity", false);
+        if (__fn_OnUpdatePropertyBlurOpacity?.IsValid != true) __fn_OnUpdatePropertyBlurOpacity = this.FindFunction("OnUpdatePropertyBlurOpacity", true);
+        var funcManaged = __fn_OnUpdatePropertyBlurOpacity;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_OnUpdatePropertyBlurFalloffExponent;
     /// <summary>
     /// Function: OnUpdatePropertyBlurFalloffExponent
     /// </summary>
     public unsafe virtual void OnUpdatePropertyBlurFalloffExponent()
     {
-        var funcManaged = this.FindFunction("OnUpdatePropertyBlurFalloffExponent", false);
+        if (__fn_OnUpdatePropertyBlurFalloffExponent?.IsValid != true) __fn_OnUpdatePropertyBlurFalloffExponent = this.FindFunction("OnUpdatePropertyBlurFalloffExponent", true);
+        var funcManaged = __fn_OnUpdatePropertyBlurFalloffExponent;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_OnUpdatePropertyBlurScale;
     /// <summary>
     /// Function: OnUpdatePropertyBlurScale
     /// </summary>
     public unsafe virtual void OnUpdatePropertyBlurScale()
     {
-        var funcManaged = this.FindFunction("OnUpdatePropertyBlurScale", false);
+        if (__fn_OnUpdatePropertyBlurScale?.IsValid != true) __fn_OnUpdatePropertyBlurScale = this.FindFunction("OnUpdatePropertyBlurScale", true);
+        var funcManaged = __fn_OnUpdatePropertyBlurScale;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_SetBlurOpacity;
     /// <summary>
     /// Function: SetBlurOpacity
     /// </summary>
     public unsafe virtual void SetBlurOpacity(float InBlurOpacity)
     {
-        var funcManaged = this.FindFunction("SetBlurOpacity", false);
+        if (__fn_SetBlurOpacity?.IsValid != true) __fn_SetBlurOpacity = this.FindFunction("SetBlurOpacity", true);
+        var funcManaged = __fn_SetBlurOpacity;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(InBlurOpacity, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -130,12 +138,14 @@ public partial class RadialBlurComponent : BmSDK.Engine.ActorComponent, BmSDK.IG
         return;
     }
 
+    private static BmSDK.Function __fn_SetBlurFalloffExponent;
     /// <summary>
     /// Function: SetBlurFalloffExponent
     /// </summary>
     public unsafe virtual void SetBlurFalloffExponent(float InBlurFalloffExponent)
     {
-        var funcManaged = this.FindFunction("SetBlurFalloffExponent", false);
+        if (__fn_SetBlurFalloffExponent?.IsValid != true) __fn_SetBlurFalloffExponent = this.FindFunction("SetBlurFalloffExponent", true);
+        var funcManaged = __fn_SetBlurFalloffExponent;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(InBlurFalloffExponent, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -149,12 +159,14 @@ public partial class RadialBlurComponent : BmSDK.Engine.ActorComponent, BmSDK.IG
         return;
     }
 
+    private static BmSDK.Function __fn_SetBlurScale;
     /// <summary>
     /// Function: SetBlurScale
     /// </summary>
     public unsafe virtual void SetBlurScale(float InBlurScale)
     {
-        var funcManaged = this.FindFunction("SetBlurScale", false);
+        if (__fn_SetBlurScale?.IsValid != true) __fn_SetBlurScale = this.FindFunction("SetBlurScale", true);
+        var funcManaged = __fn_SetBlurScale;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(InBlurScale, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;

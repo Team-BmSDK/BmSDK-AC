@@ -78,58 +78,67 @@ public partial class RSeqAct_NewStealthAudio : BmSDK.Engine.SeqAct_Latent, BmSDK
         where TComponent : class, Framework.IScriptComponent<RSeqAct_NewStealthAudio>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_GetObjClassVersion;
     /// <summary>
     /// Function: GetObjClassVersion
     /// </summary>
     public unsafe static int GetObjClassVersion()
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("GetObjClassVersion", true);
+        if (__fn_GetObjClassVersion?.IsValid != true) __fn_GetObjClassVersion = StaticClass().DefaultObject.FindFunction("GetObjClassVersion", true);
+        var funcManaged = __fn_GetObjClassVersion;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(StaticClass().DefaultObject.Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<int>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_UpdateStealthValue;
     /// <summary>
     /// Function: UpdateStealthValue
     /// </summary>
     public unsafe virtual void UpdateStealthValue(float DeltaTime)
     {
-        var funcManaged = this.FindFunction("UpdateStealthValue", false);
+        if (__fn_UpdateStealthValue?.IsValid != true) __fn_UpdateStealthValue = this.FindFunction("UpdateStealthValue", true);
+        var funcManaged = __fn_UpdateStealthValue;
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_InitializeSetting;
     /// <summary>
     /// Function: InitializeSetting
     /// </summary>
     public unsafe virtual void InitializeSetting()
     {
-        var funcManaged = this.FindFunction("InitializeSetting", false);
+        if (__fn_InitializeSetting?.IsValid != true) __fn_InitializeSetting = this.FindFunction("InitializeSetting", true);
+        var funcManaged = __fn_InitializeSetting;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_Update;
     /// <summary>
     /// Function: Update
     /// </summary>
     public unsafe override bool Update(float DeltaTime)
     {
-        var funcManaged = this.FindFunction("Update", false);
+        var funcManaged = this.FindFunction(ref __name_Update, "Update", false);
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 4);
     }
 
+    private static BmSDK.Function __fn_LogToScreen;
     /// <summary>
     /// Function: LogToScreen
     /// </summary>
     public unsafe virtual void LogToScreen(BmSDK.FString String)
     {
-        var funcManaged = this.FindFunction("LogToScreen", false);
+        if (__fn_LogToScreen?.IsValid != true) __fn_LogToScreen = this.FindFunction("LogToScreen", true);
+        var funcManaged = __fn_LogToScreen;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(String, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -143,12 +152,14 @@ public partial class RSeqAct_NewStealthAudio : BmSDK.Engine.SeqAct_Latent, BmSDK
         return;
     }
 
+    private static BmSDK.Function __fn_StartMusic;
     /// <summary>
     /// Function: StartMusic
     /// </summary>
     public unsafe virtual void StartMusic()
     {
-        var funcManaged = this.FindFunction("StartMusic", false);
+        if (__fn_StartMusic?.IsValid != true) __fn_StartMusic = this.FindFunction("StartMusic", true);
+        var funcManaged = __fn_StartMusic;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -161,12 +172,14 @@ public partial class RSeqAct_NewStealthAudio : BmSDK.Engine.SeqAct_Latent, BmSDK
         return;
     }
 
+    private static BmSDK.Function __fn_SetMusicState;
     /// <summary>
     /// Function: SetMusicState
     /// </summary>
     public unsafe virtual void SetMusicState(BmSDK.Engine.AkStateName StateToSet)
     {
-        var funcManaged = this.FindFunction("SetMusicState", false);
+        if (__fn_SetMusicState?.IsValid != true) __fn_SetMusicState = this.FindFunction("SetMusicState", true);
+        var funcManaged = __fn_SetMusicState;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(StateToSet, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -180,12 +193,14 @@ public partial class RSeqAct_NewStealthAudio : BmSDK.Engine.SeqAct_Latent, BmSDK
         return;
     }
 
+    private static BmSDK.Function __fn_SetStealthParam;
     /// <summary>
     /// Function: SetStealthParam
     /// </summary>
     public unsafe virtual void SetStealthParam(float SetValue, float timeToInterp)
     {
-        var funcManaged = this.FindFunction("SetStealthParam", false);
+        if (__fn_SetStealthParam?.IsValid != true) __fn_SetStealthParam = this.FindFunction("SetStealthParam", true);
+        var funcManaged = __fn_SetStealthParam;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(SetValue, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(timeToInterp, paramsPtr + 4);

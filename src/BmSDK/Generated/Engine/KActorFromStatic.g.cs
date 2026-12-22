@@ -78,12 +78,13 @@ public partial class KActorFromStatic : BmSDK.Engine.KActor, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<KActorFromStatic>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_TakeRadiusDamage;
     /// <summary>
     /// Function: TakeRadiusDamage
     /// </summary>
     public unsafe override void TakeRadiusDamage(BmSDK.Engine.Controller InstigatedBy, float BaseDamage, float DamageRadius, BmSDK.Class DamageType, float Momentum, System.Numerics.Vector3 HurtOrigin, bool bFullDamage, BmSDK.Engine.Actor DamageCauser, float DamageFalloffExponent = default)
     {
-        var funcManaged = this.FindFunction("TakeRadiusDamage", false);
+        var funcManaged = this.FindFunction(ref __name_TakeRadiusDamage, "TakeRadiusDamage", false);
         byte* paramsPtr = stackalloc byte[52];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(InstigatedBy, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(BaseDamage, paramsPtr + 4);
@@ -98,12 +99,13 @@ public partial class KActorFromStatic : BmSDK.Engine.KActor, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.FName __name_Touch;
     /// <summary>
     /// Function: Touch
     /// </summary>
     public unsafe override void Touch(BmSDK.Engine.Actor Other, BmSDK.Engine.PrimitiveComponent OtherComp, System.Numerics.Vector3 HitLocation, System.Numerics.Vector3 HitNormal)
     {
-        var funcManaged = this.FindFunction("Touch", false);
+        var funcManaged = this.FindFunction(ref __name_Touch, "Touch", false);
         byte* paramsPtr = stackalloc byte[32];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Other, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(OtherComp, paramsPtr + 4);
@@ -113,12 +115,13 @@ public partial class KActorFromStatic : BmSDK.Engine.KActor, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.FName __name_Bump;
     /// <summary>
     /// Function: Bump
     /// </summary>
     public unsafe override void Bump(BmSDK.Engine.Actor Other, BmSDK.Engine.PrimitiveComponent OtherComp, System.Numerics.Vector3 HitNormal)
     {
-        var funcManaged = this.FindFunction("Bump", false);
+        var funcManaged = this.FindFunction(ref __name_Bump, "Bump", false);
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Other, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(OtherComp, paramsPtr + 4);
@@ -127,12 +130,14 @@ public partial class KActorFromStatic : BmSDK.Engine.KActor, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_ReceiveImpulse;
     /// <summary>
     /// Function: ReceiveImpulse
     /// </summary>
     public unsafe virtual void ReceiveImpulse(BmSDK.Engine.Pawn Other, System.Numerics.Vector3 HitLocation, System.Numerics.Vector3 HitNormal)
     {
-        var funcManaged = this.FindFunction("ReceiveImpulse", false);
+        if (__fn_ReceiveImpulse?.IsValid != true) __fn_ReceiveImpulse = this.FindFunction("ReceiveImpulse", true);
+        var funcManaged = __fn_ReceiveImpulse;
         byte* paramsPtr = stackalloc byte[44];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Other, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(HitLocation, paramsPtr + 4);
@@ -141,12 +146,13 @@ public partial class KActorFromStatic : BmSDK.Engine.KActor, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.FName __name_ApplyImpulse;
     /// <summary>
     /// Function: ApplyImpulse
     /// </summary>
     public unsafe override void ApplyImpulse(System.Numerics.Vector3 ImpulseDir, float ImpulseMag, System.Numerics.Vector3 HitLocation, BmSDK.Engine.Actor.FTraceHitInfo HitInfo = default, BmSDK.Class DamageType = default)
     {
-        var funcManaged = this.FindFunction("ApplyImpulse", false);
+        var funcManaged = this.FindFunction(ref __name_ApplyImpulse, "ApplyImpulse", false);
         byte* paramsPtr = stackalloc byte[72];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ImpulseDir, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ImpulseMag, paramsPtr + 12);
@@ -157,12 +163,14 @@ public partial class KActorFromStatic : BmSDK.Engine.KActor, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_MakeDynamic;
     /// <summary>
     /// Function: MakeDynamic
     /// </summary>
     public unsafe static BmSDK.Engine.KActorFromStatic MakeDynamic(BmSDK.Engine.StaticMeshComponent MovableMesh)
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("MakeDynamic", true);
+        if (__fn_MakeDynamic?.IsValid != true) __fn_MakeDynamic = StaticClass().DefaultObject.FindFunction("MakeDynamic", true);
+        var funcManaged = __fn_MakeDynamic;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(MovableMesh, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -176,12 +184,14 @@ public partial class KActorFromStatic : BmSDK.Engine.KActor, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.KActorFromStatic>(paramsPtr + 4);
     }
 
+    private static BmSDK.Function __fn_MakeStatic;
     /// <summary>
     /// Function: MakeStatic
     /// </summary>
     public unsafe static void MakeStatic()
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("MakeStatic", true);
+        if (__fn_MakeStatic?.IsValid != true) __fn_MakeStatic = StaticClass().DefaultObject.FindFunction("MakeStatic", true);
+        var funcManaged = __fn_MakeStatic;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -194,45 +204,51 @@ public partial class KActorFromStatic : BmSDK.Engine.KActor, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_BecomeStatic;
     /// <summary>
     /// Function: BecomeStatic
     /// </summary>
     public unsafe virtual void BecomeStatic()
     {
-        var funcManaged = this.FindFunction("BecomeStatic", false);
+        if (__fn_BecomeStatic?.IsValid != true) __fn_BecomeStatic = this.FindFunction("BecomeStatic", true);
+        var funcManaged = __fn_BecomeStatic;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_OnWakeRBPhysics;
     /// <summary>
     /// Function: OnWakeRBPhysics
     /// </summary>
     public unsafe override void OnWakeRBPhysics()
     {
-        var funcManaged = this.FindFunction("OnWakeRBPhysics", false);
+        var funcManaged = this.FindFunction(ref __name_OnWakeRBPhysics, "OnWakeRBPhysics", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_OnSleepRBPhysics;
     /// <summary>
     /// Function: OnSleepRBPhysics
     /// </summary>
     public unsafe override void OnSleepRBPhysics()
     {
-        var funcManaged = this.FindFunction("OnSleepRBPhysics", false);
+        var funcManaged = this.FindFunction(ref __name_OnSleepRBPhysics, "OnSleepRBPhysics", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_DisablePrecomputedLighting;
     /// <summary>
     /// Function: DisablePrecomputedLighting
     /// </summary>
     public unsafe virtual void DisablePrecomputedLighting()
     {
-        var funcManaged = this.FindFunction("DisablePrecomputedLighting", false);
+        if (__fn_DisablePrecomputedLighting?.IsValid != true) __fn_DisablePrecomputedLighting = this.FindFunction("DisablePrecomputedLighting", true);
+        var funcManaged = __fn_DisablePrecomputedLighting;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;

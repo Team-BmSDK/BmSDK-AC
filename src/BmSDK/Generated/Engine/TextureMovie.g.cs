@@ -78,12 +78,14 @@ public partial class TextureMovie : BmSDK.Engine.Texture, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<TextureMovie>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_Stop;
     /// <summary>
     /// Function: Stop
     /// </summary>
     public unsafe virtual void Stop()
     {
-        var funcManaged = this.FindFunction("Stop", false);
+        if (__fn_Stop?.IsValid != true) __fn_Stop = this.FindFunction("Stop", true);
+        var funcManaged = __fn_Stop;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -96,12 +98,14 @@ public partial class TextureMovie : BmSDK.Engine.Texture, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_Pause;
     /// <summary>
     /// Function: Pause
     /// </summary>
     public unsafe virtual void Pause()
     {
-        var funcManaged = this.FindFunction("Pause", false);
+        if (__fn_Pause?.IsValid != true) __fn_Pause = this.FindFunction("Pause", true);
+        var funcManaged = __fn_Pause;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -114,12 +118,14 @@ public partial class TextureMovie : BmSDK.Engine.Texture, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_Play;
     /// <summary>
     /// Function: Play
     /// </summary>
     public unsafe virtual void Play()
     {
-        var funcManaged = this.FindFunction("Play", false);
+        if (__fn_Play?.IsValid != true) __fn_Play = this.FindFunction("Play", true);
+        var funcManaged = __fn_Play;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;

@@ -78,24 +78,27 @@ public partial class RSeqAct_GFxMovieChallengeHUD : BmSDK.Engine.SequenceAction,
         where TComponent : class, Framework.IScriptComponent<RSeqAct_GFxMovieChallengeHUD>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_LaunchCampaignProgressScreenIfActive;
     /// <summary>
     /// Function: LaunchCampaignProgressScreenIfActive
     /// </summary>
     public unsafe virtual void LaunchCampaignProgressScreenIfActive(BmSDK.BmGame.RPlayerController RPC)
     {
-        var funcManaged = this.FindFunction("LaunchCampaignProgressScreenIfActive", false);
+        if (__fn_LaunchCampaignProgressScreenIfActive?.IsValid != true) __fn_LaunchCampaignProgressScreenIfActive = this.FindFunction("LaunchCampaignProgressScreenIfActive", true);
+        var funcManaged = __fn_LaunchCampaignProgressScreenIfActive;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(RPC, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_Activated;
     /// <summary>
     /// Function: Activated
     /// </summary>
     public unsafe override void Activated()
     {
-        var funcManaged = this.FindFunction("Activated", false);
+        var funcManaged = this.FindFunction(ref __name_Activated, "Activated", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

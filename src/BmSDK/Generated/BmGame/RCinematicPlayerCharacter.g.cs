@@ -78,12 +78,14 @@ public partial class RCinematicPlayerCharacter : BmSDK.BmGame.RCinematicActor, B
         where TComponent : class, Framework.IScriptComponent<RCinematicPlayerCharacter>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_RefreshDamageLevel;
     /// <summary>
     /// Function: RefreshDamageLevel
     /// </summary>
     public unsafe virtual void RefreshDamageLevel(BmSDK.FName PlayerCharacterName)
     {
-        var funcManaged = this.FindFunction("RefreshDamageLevel", false);
+        if (__fn_RefreshDamageLevel?.IsValid != true) __fn_RefreshDamageLevel = this.FindFunction("RefreshDamageLevel", true);
+        var funcManaged = __fn_RefreshDamageLevel;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(PlayerCharacterName, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -97,12 +99,14 @@ public partial class RCinematicPlayerCharacter : BmSDK.BmGame.RCinematicActor, B
         return;
     }
 
+    private static BmSDK.Function __fn_DetachPlayerMesh;
     /// <summary>
     /// Function: DetachPlayerMesh
     /// </summary>
     public unsafe virtual void DetachPlayerMesh()
     {
-        var funcManaged = this.FindFunction("DetachPlayerMesh", false);
+        if (__fn_DetachPlayerMesh?.IsValid != true) __fn_DetachPlayerMesh = this.FindFunction("DetachPlayerMesh", true);
+        var funcManaged = __fn_DetachPlayerMesh;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -115,12 +119,14 @@ public partial class RCinematicPlayerCharacter : BmSDK.BmGame.RCinematicActor, B
         return;
     }
 
+    private static BmSDK.Function __fn_BlockOnPlayerMeshAttached;
     /// <summary>
     /// Function: BlockOnPlayerMeshAttached
     /// </summary>
     public unsafe virtual void BlockOnPlayerMeshAttached()
     {
-        var funcManaged = this.FindFunction("BlockOnPlayerMeshAttached", false);
+        if (__fn_BlockOnPlayerMeshAttached?.IsValid != true) __fn_BlockOnPlayerMeshAttached = this.FindFunction("BlockOnPlayerMeshAttached", true);
+        var funcManaged = __fn_BlockOnPlayerMeshAttached;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -133,12 +139,14 @@ public partial class RCinematicPlayerCharacter : BmSDK.BmGame.RCinematicActor, B
         return;
     }
 
+    private static BmSDK.Function __fn_CancelAttachPlayerMesh;
     /// <summary>
     /// Function: CancelAttachPlayerMesh
     /// </summary>
     public unsafe virtual void CancelAttachPlayerMesh()
     {
-        var funcManaged = this.FindFunction("CancelAttachPlayerMesh", false);
+        if (__fn_CancelAttachPlayerMesh?.IsValid != true) __fn_CancelAttachPlayerMesh = this.FindFunction("CancelAttachPlayerMesh", true);
+        var funcManaged = __fn_CancelAttachPlayerMesh;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -151,12 +159,14 @@ public partial class RCinematicPlayerCharacter : BmSDK.BmGame.RCinematicActor, B
         return;
     }
 
+    private static BmSDK.Function __fn_AttachPlayerMesh;
     /// <summary>
     /// Function: AttachPlayerMesh
     /// </summary>
     public unsafe virtual void AttachPlayerMesh()
     {
-        var funcManaged = this.FindFunction("AttachPlayerMesh", false);
+        if (__fn_AttachPlayerMesh?.IsValid != true) __fn_AttachPlayerMesh = this.FindFunction("AttachPlayerMesh", true);
+        var funcManaged = __fn_AttachPlayerMesh;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -169,46 +179,50 @@ public partial class RCinematicPlayerCharacter : BmSDK.BmGame.RCinematicActor, B
         return;
     }
 
+    private static BmSDK.FName __name_BeginAnimControl;
     /// <summary>
     /// Function: BeginAnimControl
     /// </summary>
     public unsafe override void BeginAnimControl(BmSDK.Engine.InterpGroup InInterpGroup)
     {
-        var funcManaged = this.FindFunction("BeginAnimControl", false);
+        var funcManaged = this.FindFunction(ref __name_BeginAnimControl, "BeginAnimControl", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(InInterpGroup, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_Destroyed;
     /// <summary>
     /// Function: Destroyed
     /// </summary>
     public unsafe override void Destroyed()
     {
-        var funcManaged = this.FindFunction("Destroyed", false);
+        var funcManaged = this.FindFunction(ref __name_Destroyed, "Destroyed", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_PreStreamOut;
     /// <summary>
     /// Function: PreStreamOut
     /// </summary>
     public unsafe override void PreStreamOut()
     {
-        var funcManaged = this.FindFunction("PreStreamOut", false);
+        var funcManaged = this.FindFunction(ref __name_PreStreamOut, "PreStreamOut", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_PreBeginPlay;
     /// <summary>
     /// Function: PreBeginPlay
     /// </summary>
     public unsafe override void PreBeginPlay()
     {
-        var funcManaged = this.FindFunction("PreBeginPlay", false);
+        var funcManaged = this.FindFunction(ref __name_PreBeginPlay, "PreBeginPlay", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

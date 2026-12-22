@@ -73,12 +73,13 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
         where TComponent : class, Framework.IScriptComponent<PrimitiveComponent>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_GetPhysicalMaterial;
     /// <summary>
     /// Function: GetPhysicalMaterial
     /// </summary>
     public unsafe virtual BmSDK.Engine.PhysicalMaterial GetPhysicalMaterial(int BodyIndex = default)
     {
-        var funcManaged = this.FindFunction("GetPhysicalMaterial", false);
+        var funcManaged = this.FindFunction(ref __name_GetPhysicalMaterial, "GetPhysicalMaterial", false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(BodyIndex, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -92,12 +93,14 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.PhysicalMaterial>(paramsPtr + 4);
     }
 
+    private static BmSDK.Function __fn_GetRotation;
     /// <summary>
     /// Function: GetRotation
     /// </summary>
     public unsafe virtual BmSDK.Rotator GetRotation()
     {
-        var funcManaged = this.FindFunction("GetRotation", false);
+        if (__fn_GetRotation?.IsValid != true) __fn_GetRotation = this.FindFunction("GetRotation", true);
+        var funcManaged = __fn_GetRotation;
         byte* paramsPtr = stackalloc byte[12];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -110,23 +113,27 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Rotator>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_GetPosition;
     /// <summary>
     /// Function: GetPosition
     /// </summary>
     public unsafe virtual System.Numerics.Vector3 GetPosition()
     {
-        var funcManaged = this.FindFunction("GetPosition", false);
+        if (__fn_GetPosition?.IsValid != true) __fn_GetPosition = this.FindFunction("GetPosition", true);
+        var funcManaged = __fn_GetPosition;
         byte* paramsPtr = stackalloc byte[24];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_SetAbsolute;
     /// <summary>
     /// Function: SetAbsolute
     /// </summary>
     public unsafe virtual void SetAbsolute(bool NewAbsoluteTranslation = default, bool NewAbsoluteRotation = default, bool NewAbsoluteScale = default)
     {
-        var funcManaged = this.FindFunction("SetAbsolute", false);
+        if (__fn_SetAbsolute?.IsValid != true) __fn_SetAbsolute = this.FindFunction("SetAbsolute", true);
+        var funcManaged = __fn_SetAbsolute;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewAbsoluteTranslation, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewAbsoluteRotation, paramsPtr + 4);
@@ -142,12 +149,14 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
         return;
     }
 
+    private static BmSDK.Function __fn_SetScale3D;
     /// <summary>
     /// Function: SetScale3D
     /// </summary>
     public unsafe virtual void SetScale3D(System.Numerics.Vector3 NewScale3D)
     {
-        var funcManaged = this.FindFunction("SetScale3D", false);
+        if (__fn_SetScale3D?.IsValid != true) __fn_SetScale3D = this.FindFunction("SetScale3D", true);
+        var funcManaged = __fn_SetScale3D;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewScale3D, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -161,12 +170,14 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
         return;
     }
 
+    private static BmSDK.Function __fn_SetScale;
     /// <summary>
     /// Function: SetScale
     /// </summary>
     public unsafe virtual void SetScale(float NewScale)
     {
-        var funcManaged = this.FindFunction("SetScale", false);
+        if (__fn_SetScale?.IsValid != true) __fn_SetScale = this.FindFunction("SetScale", true);
+        var funcManaged = __fn_SetScale;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewScale, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -180,12 +191,14 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
         return;
     }
 
+    private static BmSDK.Function __fn_SetRotation;
     /// <summary>
     /// Function: SetRotation
     /// </summary>
     public unsafe virtual void SetRotation(BmSDK.Rotator NewRotation)
     {
-        var funcManaged = this.FindFunction("SetRotation", false);
+        if (__fn_SetRotation?.IsValid != true) __fn_SetRotation = this.FindFunction("SetRotation", true);
+        var funcManaged = __fn_SetRotation;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewRotation, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -199,12 +212,14 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
         return;
     }
 
+    private static BmSDK.Function __fn_SetTranslation;
     /// <summary>
     /// Function: SetTranslation
     /// </summary>
     public unsafe virtual void SetTranslation(System.Numerics.Vector3 NewTranslation)
     {
-        var funcManaged = this.FindFunction("SetTranslation", false);
+        if (__fn_SetTranslation?.IsValid != true) __fn_SetTranslation = this.FindFunction("SetTranslation", true);
+        var funcManaged = __fn_SetTranslation;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewTranslation, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -218,12 +233,14 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
         return;
     }
 
+    private static BmSDK.Function __fn_SetActorCollision;
     /// <summary>
     /// Function: SetActorCollision
     /// </summary>
     public unsafe virtual void SetActorCollision(bool NewCollideActors, bool NewBlockActors, bool NewAlwaysCheckCollision = default)
     {
-        var funcManaged = this.FindFunction("SetActorCollision", false);
+        if (__fn_SetActorCollision?.IsValid != true) __fn_SetActorCollision = this.FindFunction("SetActorCollision", true);
+        var funcManaged = __fn_SetActorCollision;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewCollideActors, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewBlockActors, paramsPtr + 4);
@@ -239,12 +256,14 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
         return;
     }
 
+    private static BmSDK.Function __fn_SetTraceBlocking;
     /// <summary>
     /// Function: SetTraceBlocking
     /// </summary>
     public unsafe virtual void SetTraceBlocking(bool NewBlockZeroExtent, bool NewBlockNonZeroExtent)
     {
-        var funcManaged = this.FindFunction("SetTraceBlocking", false);
+        if (__fn_SetTraceBlocking?.IsValid != true) __fn_SetTraceBlocking = this.FindFunction("SetTraceBlocking", true);
+        var funcManaged = __fn_SetTraceBlocking;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewBlockZeroExtent, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewBlockNonZeroExtent, paramsPtr + 4);
@@ -259,12 +278,14 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
         return;
     }
 
+    private static BmSDK.Function __fn_SetDepthPriorityGroup;
     /// <summary>
     /// Function: SetDepthPriorityGroup
     /// </summary>
     public unsafe virtual void SetDepthPriorityGroup(BmSDK.Engine.Scene.ESceneDepthPriorityGroup NewDepthPriorityGroup)
     {
-        var funcManaged = this.FindFunction("SetDepthPriorityGroup", false);
+        if (__fn_SetDepthPriorityGroup?.IsValid != true) __fn_SetDepthPriorityGroup = this.FindFunction("SetDepthPriorityGroup", true);
+        var funcManaged = __fn_SetDepthPriorityGroup;
         byte* paramsPtr = stackalloc byte[1];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewDepthPriorityGroup, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -278,12 +299,14 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
         return;
     }
 
+    private static BmSDK.Function __fn_SetLightingChannels;
     /// <summary>
     /// Function: SetLightingChannels
     /// </summary>
     public unsafe virtual void SetLightingChannels(BmSDK.Engine.LightComponent.FLightingChannelContainer NewLightingChannels)
     {
-        var funcManaged = this.FindFunction("SetLightingChannels", false);
+        if (__fn_SetLightingChannels?.IsValid != true) __fn_SetLightingChannels = this.FindFunction("SetLightingChannels", true);
+        var funcManaged = __fn_SetLightingChannels;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewLightingChannels, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -297,12 +320,14 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
         return;
     }
 
+    private static BmSDK.Function __fn_SetLightEnvironment;
     /// <summary>
     /// Function: SetLightEnvironment
     /// </summary>
     public unsafe virtual void SetLightEnvironment(BmSDK.Engine.LightEnvironmentComponent NewLightEnvironment)
     {
-        var funcManaged = this.FindFunction("SetLightEnvironment", false);
+        if (__fn_SetLightEnvironment?.IsValid != true) __fn_SetLightEnvironment = this.FindFunction("SetLightEnvironment", true);
+        var funcManaged = __fn_SetLightEnvironment;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewLightEnvironment, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -316,12 +341,14 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
         return;
     }
 
+    private static BmSDK.Function __fn_SetShadowParent;
     /// <summary>
     /// Function: SetShadowParent
     /// </summary>
     public unsafe virtual void SetShadowParent(BmSDK.Engine.PrimitiveComponent NewShadowParent)
     {
-        var funcManaged = this.FindFunction("SetShadowParent", false);
+        if (__fn_SetShadowParent?.IsValid != true) __fn_SetShadowParent = this.FindFunction("SetShadowParent", true);
+        var funcManaged = __fn_SetShadowParent;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewShadowParent, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -335,12 +362,14 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
         return;
     }
 
+    private static BmSDK.Function __fn_SetHighlightThermalDepthPriorityGroupInThermal;
     /// <summary>
     /// Function: SetHighlightThermalDepthPriorityGroupInThermal
     /// </summary>
     public unsafe virtual void SetHighlightThermalDepthPriorityGroupInThermal(bool bNewHighlightThermalDepthPriorityGroupInThermal)
     {
-        var funcManaged = this.FindFunction("SetHighlightThermalDepthPriorityGroupInThermal", false);
+        if (__fn_SetHighlightThermalDepthPriorityGroupInThermal?.IsValid != true) __fn_SetHighlightThermalDepthPriorityGroupInThermal = this.FindFunction("SetHighlightThermalDepthPriorityGroupInThermal", true);
+        var funcManaged = __fn_SetHighlightThermalDepthPriorityGroupInThermal;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bNewHighlightThermalDepthPriorityGroupInThermal, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -354,12 +383,14 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
         return;
     }
 
+    private static BmSDK.Function __fn_SetHighlightDepthPriorityGroupInThermal;
     /// <summary>
     /// Function: SetHighlightDepthPriorityGroupInThermal
     /// </summary>
     public unsafe virtual void SetHighlightDepthPriorityGroupInThermal(bool bNewHighlightDepthPriorityGroupInThermal)
     {
-        var funcManaged = this.FindFunction("SetHighlightDepthPriorityGroupInThermal", false);
+        if (__fn_SetHighlightDepthPriorityGroupInThermal?.IsValid != true) __fn_SetHighlightDepthPriorityGroupInThermal = this.FindFunction("SetHighlightDepthPriorityGroupInThermal", true);
+        var funcManaged = __fn_SetHighlightDepthPriorityGroupInThermal;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bNewHighlightDepthPriorityGroupInThermal, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -373,12 +404,14 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
         return;
     }
 
+    private static BmSDK.Function __fn_SetHighlightXrayDepthPriorityGroupInXray;
     /// <summary>
     /// Function: SetHighlightXrayDepthPriorityGroupInXray
     /// </summary>
     public unsafe virtual void SetHighlightXrayDepthPriorityGroupInXray(bool bNewHighlightXrayDepthPriorityGroupInXray)
     {
-        var funcManaged = this.FindFunction("SetHighlightXrayDepthPriorityGroupInXray", false);
+        if (__fn_SetHighlightXrayDepthPriorityGroupInXray?.IsValid != true) __fn_SetHighlightXrayDepthPriorityGroupInXray = this.FindFunction("SetHighlightXrayDepthPriorityGroupInXray", true);
+        var funcManaged = __fn_SetHighlightXrayDepthPriorityGroupInXray;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bNewHighlightXrayDepthPriorityGroupInXray, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -392,12 +425,14 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
         return;
     }
 
+    private static BmSDK.Function __fn_SetHighlightDepthPriorityGroupInXray;
     /// <summary>
     /// Function: SetHighlightDepthPriorityGroupInXray
     /// </summary>
     public unsafe virtual void SetHighlightDepthPriorityGroupInXray(bool bNewHighlightDepthPriorityGroupInXray)
     {
-        var funcManaged = this.FindFunction("SetHighlightDepthPriorityGroupInXray", false);
+        if (__fn_SetHighlightDepthPriorityGroupInXray?.IsValid != true) __fn_SetHighlightDepthPriorityGroupInXray = this.FindFunction("SetHighlightDepthPriorityGroupInXray", true);
+        var funcManaged = __fn_SetHighlightDepthPriorityGroupInXray;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bNewHighlightDepthPriorityGroupInXray, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -411,12 +446,14 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
         return;
     }
 
+    private static BmSDK.Function __fn_SetDontDrawThisFrame;
     /// <summary>
     /// Function: SetDontDrawThisFrame
     /// </summary>
     public unsafe virtual void SetDontDrawThisFrame(bool bNewDontDrawThisFrame)
     {
-        var funcManaged = this.FindFunction("SetDontDrawThisFrame", false);
+        if (__fn_SetDontDrawThisFrame?.IsValid != true) __fn_SetDontDrawThisFrame = this.FindFunction("SetDontDrawThisFrame", true);
+        var funcManaged = __fn_SetDontDrawThisFrame;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bNewDontDrawThisFrame, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -430,12 +467,14 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
         return;
     }
 
+    private static BmSDK.Function __fn_SetReflectionNoSee;
     /// <summary>
     /// Function: SetReflectionNoSee
     /// </summary>
     public unsafe virtual void SetReflectionNoSee(bool NewReflectionNoSee)
     {
-        var funcManaged = this.FindFunction("SetReflectionNoSee", false);
+        if (__fn_SetReflectionNoSee?.IsValid != true) __fn_SetReflectionNoSee = this.FindFunction("SetReflectionNoSee", true);
+        var funcManaged = __fn_SetReflectionNoSee;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewReflectionNoSee, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -449,12 +488,14 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
         return;
     }
 
+    private static BmSDK.Function __fn_SetOnlyThermalSee;
     /// <summary>
     /// Function: SetOnlyThermalSee
     /// </summary>
     public unsafe virtual void SetOnlyThermalSee(bool bNewOnlyThermalSee)
     {
-        var funcManaged = this.FindFunction("SetOnlyThermalSee", false);
+        if (__fn_SetOnlyThermalSee?.IsValid != true) __fn_SetOnlyThermalSee = this.FindFunction("SetOnlyThermalSee", true);
+        var funcManaged = __fn_SetOnlyThermalSee;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bNewOnlyThermalSee, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -468,12 +509,14 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
         return;
     }
 
+    private static BmSDK.Function __fn_SetThermalNoSee;
     /// <summary>
     /// Function: SetThermalNoSee
     /// </summary>
     public unsafe virtual void SetThermalNoSee(bool bNewThermalNoSee)
     {
-        var funcManaged = this.FindFunction("SetThermalNoSee", false);
+        if (__fn_SetThermalNoSee?.IsValid != true) __fn_SetThermalNoSee = this.FindFunction("SetThermalNoSee", true);
+        var funcManaged = __fn_SetThermalNoSee;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bNewThermalNoSee, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -487,12 +530,14 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
         return;
     }
 
+    private static BmSDK.Function __fn_SetOnlyXraySee;
     /// <summary>
     /// Function: SetOnlyXraySee
     /// </summary>
     public unsafe virtual void SetOnlyXraySee(bool bNewOnlyXraySee)
     {
-        var funcManaged = this.FindFunction("SetOnlyXraySee", false);
+        if (__fn_SetOnlyXraySee?.IsValid != true) __fn_SetOnlyXraySee = this.FindFunction("SetOnlyXraySee", true);
+        var funcManaged = __fn_SetOnlyXraySee;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bNewOnlyXraySee, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -506,12 +551,14 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
         return;
     }
 
+    private static BmSDK.Function __fn_SetXrayNoSee;
     /// <summary>
     /// Function: SetXrayNoSee
     /// </summary>
     public unsafe virtual void SetXrayNoSee(bool bNewXrayNoSee)
     {
-        var funcManaged = this.FindFunction("SetXrayNoSee", false);
+        if (__fn_SetXrayNoSee?.IsValid != true) __fn_SetXrayNoSee = this.FindFunction("SetXrayNoSee", true);
+        var funcManaged = __fn_SetXrayNoSee;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bNewXrayNoSee, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -525,12 +572,14 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
         return;
     }
 
+    private static BmSDK.Function __fn_SetOwnerNoSee;
     /// <summary>
     /// Function: SetOwnerNoSee
     /// </summary>
     public unsafe virtual void SetOwnerNoSee(bool bNewOwnerNoSee)
     {
-        var funcManaged = this.FindFunction("SetOwnerNoSee", false);
+        if (__fn_SetOwnerNoSee?.IsValid != true) __fn_SetOwnerNoSee = this.FindFunction("SetOwnerNoSee", true);
+        var funcManaged = __fn_SetOwnerNoSee;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bNewOwnerNoSee, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -544,12 +593,14 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
         return;
     }
 
+    private static BmSDK.Function __fn_SetHidden;
     /// <summary>
     /// Function: SetHidden
     /// </summary>
     public unsafe virtual void SetHidden(bool NewHidden)
     {
-        var funcManaged = this.FindFunction("SetHidden", false);
+        if (__fn_SetHidden?.IsValid != true) __fn_SetHidden = this.FindFunction("SetHidden", true);
+        var funcManaged = __fn_SetHidden;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewHidden, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -563,12 +614,14 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
         return;
     }
 
+    private static BmSDK.Function __fn_SetRBDominanceGroup;
     /// <summary>
     /// Function: SetRBDominanceGroup
     /// </summary>
     public unsafe virtual void SetRBDominanceGroup(byte InDomGroup)
     {
-        var funcManaged = this.FindFunction("SetRBDominanceGroup", false);
+        if (__fn_SetRBDominanceGroup?.IsValid != true) __fn_SetRBDominanceGroup = this.FindFunction("SetRBDominanceGroup", true);
+        var funcManaged = __fn_SetRBDominanceGroup;
         byte* paramsPtr = stackalloc byte[1];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(InDomGroup, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -582,12 +635,14 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
         return;
     }
 
+    private static BmSDK.Function __fn_SetPhysMaterialOverride;
     /// <summary>
     /// Function: SetPhysMaterialOverride
     /// </summary>
     public unsafe virtual void SetPhysMaterialOverride(BmSDK.Engine.PhysicalMaterial NewPhysMaterial)
     {
-        var funcManaged = this.FindFunction("SetPhysMaterialOverride", false);
+        if (__fn_SetPhysMaterialOverride?.IsValid != true) __fn_SetPhysMaterialOverride = this.FindFunction("SetPhysMaterialOverride", true);
+        var funcManaged = __fn_SetPhysMaterialOverride;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewPhysMaterial, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -601,12 +656,14 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
         return;
     }
 
+    private static BmSDK.Function __fn_InitRBPhys;
     /// <summary>
     /// Function: InitRBPhys
     /// </summary>
     public unsafe virtual void InitRBPhys()
     {
-        var funcManaged = this.FindFunction("InitRBPhys", false);
+        if (__fn_InitRBPhys?.IsValid != true) __fn_InitRBPhys = this.FindFunction("InitRBPhys", true);
+        var funcManaged = __fn_InitRBPhys;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -619,12 +676,14 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
         return;
     }
 
+    private static BmSDK.Function __fn_SetNotifyRigidBodyCollision;
     /// <summary>
     /// Function: SetNotifyRigidBodyCollision
     /// </summary>
     public unsafe virtual void SetNotifyRigidBodyCollision(bool bNewNotifyRigidBodyCollision)
     {
-        var funcManaged = this.FindFunction("SetNotifyRigidBodyCollision", false);
+        if (__fn_SetNotifyRigidBodyCollision?.IsValid != true) __fn_SetNotifyRigidBodyCollision = this.FindFunction("SetNotifyRigidBodyCollision", true);
+        var funcManaged = __fn_SetNotifyRigidBodyCollision;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bNewNotifyRigidBodyCollision, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -638,12 +697,14 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
         return;
     }
 
+    private static BmSDK.Function __fn_SetRBChannel;
     /// <summary>
     /// Function: SetRBChannel
     /// </summary>
     public unsafe virtual void SetRBChannel(BmSDK.Engine.PrimitiveComponent.ERBCollisionChannel Channel)
     {
-        var funcManaged = this.FindFunction("SetRBChannel", false);
+        if (__fn_SetRBChannel?.IsValid != true) __fn_SetRBChannel = this.FindFunction("SetRBChannel", true);
+        var funcManaged = __fn_SetRBChannel;
         byte* paramsPtr = stackalloc byte[1];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Channel, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -657,12 +718,14 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
         return;
     }
 
+    private static BmSDK.Function __fn_SetRBCollidesWithChannel;
     /// <summary>
     /// Function: SetRBCollidesWithChannel
     /// </summary>
     public unsafe virtual void SetRBCollidesWithChannel(BmSDK.Engine.PrimitiveComponent.ERBCollisionChannel Channel, bool bNewCollides)
     {
-        var funcManaged = this.FindFunction("SetRBCollidesWithChannel", false);
+        if (__fn_SetRBCollidesWithChannel?.IsValid != true) __fn_SetRBCollidesWithChannel = this.FindFunction("SetRBCollidesWithChannel", true);
+        var funcManaged = __fn_SetRBCollidesWithChannel;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Channel, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bNewCollides, paramsPtr + 4);
@@ -677,12 +740,14 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
         return;
     }
 
+    private static BmSDK.Function __fn_SetBlockRigidBody;
     /// <summary>
     /// Function: SetBlockRigidBody
     /// </summary>
     public unsafe virtual void SetBlockRigidBody(bool bNewBlockRigidBody)
     {
-        var funcManaged = this.FindFunction("SetBlockRigidBody", false);
+        if (__fn_SetBlockRigidBody?.IsValid != true) __fn_SetBlockRigidBody = this.FindFunction("SetBlockRigidBody", true);
+        var funcManaged = __fn_SetBlockRigidBody;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bNewBlockRigidBody, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -696,12 +761,14 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
         return;
     }
 
+    private static BmSDK.Function __fn_RigidBodyIsAwake;
     /// <summary>
     /// Function: RigidBodyIsAwake
     /// </summary>
     public unsafe virtual bool RigidBodyIsAwake(BmSDK.FName BoneName = default)
     {
-        var funcManaged = this.FindFunction("RigidBodyIsAwake", false);
+        if (__fn_RigidBodyIsAwake?.IsValid != true) __fn_RigidBodyIsAwake = this.FindFunction("RigidBodyIsAwake", true);
+        var funcManaged = __fn_RigidBodyIsAwake;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(BoneName, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -715,12 +782,14 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 8);
     }
 
+    private static BmSDK.Function __fn_PutRigidBodyToSleep;
     /// <summary>
     /// Function: PutRigidBodyToSleep
     /// </summary>
     public unsafe virtual void PutRigidBodyToSleep(BmSDK.FName BoneName = default)
     {
-        var funcManaged = this.FindFunction("PutRigidBodyToSleep", false);
+        if (__fn_PutRigidBodyToSleep?.IsValid != true) __fn_PutRigidBodyToSleep = this.FindFunction("PutRigidBodyToSleep", true);
+        var funcManaged = __fn_PutRigidBodyToSleep;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(BoneName, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -734,12 +803,14 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
         return;
     }
 
+    private static BmSDK.Function __fn_WakeRigidBody;
     /// <summary>
     /// Function: WakeRigidBody
     /// </summary>
     public unsafe virtual void WakeRigidBody(BmSDK.FName BoneName = default)
     {
-        var funcManaged = this.FindFunction("WakeRigidBody", false);
+        if (__fn_WakeRigidBody?.IsValid != true) __fn_WakeRigidBody = this.FindFunction("WakeRigidBody", true);
+        var funcManaged = __fn_WakeRigidBody;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(BoneName, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -753,12 +824,14 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
         return;
     }
 
+    private static BmSDK.Function __fn_SetRBRotation;
     /// <summary>
     /// Function: SetRBRotation
     /// </summary>
     public unsafe virtual void SetRBRotation(BmSDK.Rotator NewRot, BmSDK.FName BoneName = default)
     {
-        var funcManaged = this.FindFunction("SetRBRotation", false);
+        if (__fn_SetRBRotation?.IsValid != true) __fn_SetRBRotation = this.FindFunction("SetRBRotation", true);
+        var funcManaged = __fn_SetRBRotation;
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewRot, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(BoneName, paramsPtr + 12);
@@ -773,12 +846,14 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
         return;
     }
 
+    private static BmSDK.Function __fn_SetRBPosition;
     /// <summary>
     /// Function: SetRBPosition
     /// </summary>
     public unsafe virtual void SetRBPosition(System.Numerics.Vector3 NewPos, BmSDK.FName BoneName = default)
     {
-        var funcManaged = this.FindFunction("SetRBPosition", false);
+        if (__fn_SetRBPosition?.IsValid != true) __fn_SetRBPosition = this.FindFunction("SetRBPosition", true);
+        var funcManaged = __fn_SetRBPosition;
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewPos, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(BoneName, paramsPtr + 12);
@@ -793,12 +868,14 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
         return;
     }
 
+    private static BmSDK.Function __fn_SetRBAngularVelocity;
     /// <summary>
     /// Function: SetRBAngularVelocity
     /// </summary>
     public unsafe virtual void SetRBAngularVelocity(System.Numerics.Vector3 NewAngVel, bool bAddToCurrent = default)
     {
-        var funcManaged = this.FindFunction("SetRBAngularVelocity", false);
+        if (__fn_SetRBAngularVelocity?.IsValid != true) __fn_SetRBAngularVelocity = this.FindFunction("SetRBAngularVelocity", true);
+        var funcManaged = __fn_SetRBAngularVelocity;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewAngVel, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bAddToCurrent, paramsPtr + 12);
@@ -813,12 +890,14 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
         return;
     }
 
+    private static BmSDK.Function __fn_GetRBAngularVelocity;
     /// <summary>
     /// Function: GetRBAngularVelocity
     /// </summary>
     public unsafe virtual System.Numerics.Vector3 GetRBAngularVelocity()
     {
-        var funcManaged = this.FindFunction("GetRBAngularVelocity", false);
+        if (__fn_GetRBAngularVelocity?.IsValid != true) __fn_GetRBAngularVelocity = this.FindFunction("GetRBAngularVelocity", true);
+        var funcManaged = __fn_GetRBAngularVelocity;
         byte* paramsPtr = stackalloc byte[12];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -831,12 +910,14 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
         return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_GetRBLinearVelocity;
     /// <summary>
     /// Function: GetRBLinearVelocity
     /// </summary>
     public unsafe virtual System.Numerics.Vector3 GetRBLinearVelocity()
     {
-        var funcManaged = this.FindFunction("GetRBLinearVelocity", false);
+        if (__fn_GetRBLinearVelocity?.IsValid != true) __fn_GetRBLinearVelocity = this.FindFunction("GetRBLinearVelocity", true);
+        var funcManaged = __fn_GetRBLinearVelocity;
         byte* paramsPtr = stackalloc byte[12];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -849,12 +930,14 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
         return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_SetRBLinearVelocity;
     /// <summary>
     /// Function: SetRBLinearVelocity
     /// </summary>
     public unsafe virtual void SetRBLinearVelocity(System.Numerics.Vector3 NewVel, bool bAddToCurrent = default)
     {
-        var funcManaged = this.FindFunction("SetRBLinearVelocity", false);
+        if (__fn_SetRBLinearVelocity?.IsValid != true) __fn_SetRBLinearVelocity = this.FindFunction("SetRBLinearVelocity", true);
+        var funcManaged = __fn_SetRBLinearVelocity;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewVel, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bAddToCurrent, paramsPtr + 12);
@@ -869,12 +952,14 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
         return;
     }
 
+    private static BmSDK.Function __fn_AddTorqueImpulse;
     /// <summary>
     /// Function: AddTorqueImpulse
     /// </summary>
     public unsafe virtual void AddTorqueImpulse(System.Numerics.Vector3 Torgue, BmSDK.FName BoneName = default)
     {
-        var funcManaged = this.FindFunction("AddTorqueImpulse", false);
+        if (__fn_AddTorqueImpulse?.IsValid != true) __fn_AddTorqueImpulse = this.FindFunction("AddTorqueImpulse", true);
+        var funcManaged = __fn_AddTorqueImpulse;
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Torgue, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(BoneName, paramsPtr + 12);
@@ -889,12 +974,14 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
         return;
     }
 
+    private static BmSDK.Function __fn_AddForce;
     /// <summary>
     /// Function: AddForce
     /// </summary>
     public unsafe virtual void AddForce(System.Numerics.Vector3 Force, System.Numerics.Vector3 Position = default, BmSDK.FName BoneName = default)
     {
-        var funcManaged = this.FindFunction("AddForce", false);
+        if (__fn_AddForce?.IsValid != true) __fn_AddForce = this.FindFunction("AddForce", true);
+        var funcManaged = __fn_AddForce;
         byte* paramsPtr = stackalloc byte[32];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Force, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Position, paramsPtr + 12);
@@ -910,12 +997,14 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
         return;
     }
 
+    private static BmSDK.Function __fn_AddRadialImpulse;
     /// <summary>
     /// Function: AddRadialImpulse
     /// </summary>
     public unsafe virtual void AddRadialImpulse(System.Numerics.Vector3 Origin, float Radius, float Strength, BmSDK.Engine.PrimitiveComponent.ERadialImpulseFalloff Falloff, bool bVelChange = default, float velLimit = default)
     {
-        var funcManaged = this.FindFunction("AddRadialImpulse", false);
+        if (__fn_AddRadialImpulse?.IsValid != true) __fn_AddRadialImpulse = this.FindFunction("AddRadialImpulse", true);
+        var funcManaged = __fn_AddRadialImpulse;
         byte* paramsPtr = stackalloc byte[32];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Origin, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Radius, paramsPtr + 12);
@@ -934,12 +1023,14 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
         return;
     }
 
+    private static BmSDK.Function __fn_AddImpulse;
     /// <summary>
     /// Function: AddImpulse
     /// </summary>
     public unsafe virtual void AddImpulse(System.Numerics.Vector3 Impulse, System.Numerics.Vector3 Position = default, BmSDK.FName BoneName = default, bool bVelChange = default)
     {
-        var funcManaged = this.FindFunction("AddImpulse", false);
+        if (__fn_AddImpulse?.IsValid != true) __fn_AddImpulse = this.FindFunction("AddImpulse", true);
+        var funcManaged = __fn_AddImpulse;
         byte* paramsPtr = stackalloc byte[36];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Impulse, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Position, paramsPtr + 12);
@@ -956,12 +1047,14 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
         return;
     }
 
+    private static BmSDK.Function __fn_SetDisableAllRigidBody;
     /// <summary>
     /// Function: SetDisableAllRigidBody
     /// </summary>
     public unsafe virtual void SetDisableAllRigidBody(bool bNewDisableAllRigidBody)
     {
-        var funcManaged = this.FindFunction("SetDisableAllRigidBody", false);
+        if (__fn_SetDisableAllRigidBody?.IsValid != true) __fn_SetDisableAllRigidBody = this.FindFunction("SetDisableAllRigidBody", true);
+        var funcManaged = __fn_SetDisableAllRigidBody;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bNewDisableAllRigidBody, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;

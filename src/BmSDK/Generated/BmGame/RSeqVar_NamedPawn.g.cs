@@ -78,23 +78,26 @@ public partial class RSeqVar_NamedPawn : BmSDK.Engine.SeqVar_Object, BmSDK.IGame
         where TComponent : class, Framework.IScriptComponent<RSeqVar_NamedPawn>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_GetObjectValue;
     /// <summary>
     /// Function: GetObjectValue
     /// </summary>
     public unsafe override BmSDK.GameObject GetObjectValue()
     {
-        var funcManaged = this.FindFunction("GetObjectValue", false);
+        var funcManaged = this.FindFunction(ref __name_GetObjectValue, "GetObjectValue", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.GameObject>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_SetObjValue;
     /// <summary>
     /// Function: SetObjValue
     /// </summary>
     public unsafe virtual void SetObjValue()
     {
-        var funcManaged = this.FindFunction("SetObjValue", false);
+        if (__fn_SetObjValue?.IsValid != true) __fn_SetObjValue = this.FindFunction("SetObjValue", true);
+        var funcManaged = __fn_SetObjValue;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;

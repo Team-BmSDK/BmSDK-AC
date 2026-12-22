@@ -78,23 +78,27 @@ public partial class RRopeComponentBase : BmSDK.Engine.PrimitiveComponent, BmSDK
         where TComponent : class, Framework.IScriptComponent<RRopeComponentBase>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_CallQueueReattach;
     /// <summary>
     /// Function: CallQueueReattach
     /// </summary>
     public unsafe virtual void CallQueueReattach()
     {
-        var funcManaged = this.FindFunction("CallQueueReattach", false);
+        if (__fn_CallQueueReattach?.IsValid != true) __fn_CallQueueReattach = this.FindFunction("CallQueueReattach", true);
+        var funcManaged = __fn_CallQueueReattach;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_CalculateDistanceBetweenRopeEnds;
     /// <summary>
     /// Function: CalculateDistanceBetweenRopeEnds
     /// </summary>
     public unsafe virtual float CalculateDistanceBetweenRopeEnds()
     {
-        var funcManaged = this.FindFunction("CalculateDistanceBetweenRopeEnds", false);
+        if (__fn_CalculateDistanceBetweenRopeEnds?.IsValid != true) __fn_CalculateDistanceBetweenRopeEnds = this.FindFunction("CalculateDistanceBetweenRopeEnds", true);
+        var funcManaged = __fn_CalculateDistanceBetweenRopeEnds;
         byte* paramsPtr = stackalloc byte[4];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -107,12 +111,14 @@ public partial class RRopeComponentBase : BmSDK.Engine.PrimitiveComponent, BmSDK
         return BmSDK.Framework.MarshalUtil.ToManaged<float>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_SetCollidesWithChannel;
     /// <summary>
     /// Function: SetCollidesWithChannel
     /// </summary>
     public unsafe virtual void SetCollidesWithChannel(BmSDK.Engine.PrimitiveComponent.ERBCollisionChannel CollisionChannel, bool Value)
     {
-        var funcManaged = this.FindFunction("SetCollidesWithChannel", false);
+        if (__fn_SetCollidesWithChannel?.IsValid != true) __fn_SetCollidesWithChannel = this.FindFunction("SetCollidesWithChannel", true);
+        var funcManaged = __fn_SetCollidesWithChannel;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(CollisionChannel, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Value, paramsPtr + 4);
@@ -127,12 +133,13 @@ public partial class RRopeComponentBase : BmSDK.Engine.PrimitiveComponent, BmSDK
         return;
     }
 
+    private static BmSDK.FName __name_FinaliseRope;
     /// <summary>
     /// Function: FinaliseRope
     /// </summary>
     public unsafe virtual void FinaliseRope()
     {
-        var funcManaged = this.FindFunction("FinaliseRope", false);
+        var funcManaged = this.FindFunction(ref __name_FinaliseRope, "FinaliseRope", false);
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -145,12 +152,13 @@ public partial class RRopeComponentBase : BmSDK.Engine.PrimitiveComponent, BmSDK
         return;
     }
 
+    private static BmSDK.FName __name_InitialiseRope;
     /// <summary>
     /// Function: InitialiseRope
     /// </summary>
     public unsafe virtual void InitialiseRope()
     {
-        var funcManaged = this.FindFunction("InitialiseRope", false);
+        var funcManaged = this.FindFunction(ref __name_InitialiseRope, "InitialiseRope", false);
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -163,12 +171,14 @@ public partial class RRopeComponentBase : BmSDK.Engine.PrimitiveComponent, BmSDK
         return;
     }
 
+    private static BmSDK.Function __fn_GetIsRopeInitialised;
     /// <summary>
     /// Function: GetIsRopeInitialised
     /// </summary>
     public unsafe virtual bool GetIsRopeInitialised()
     {
-        var funcManaged = this.FindFunction("GetIsRopeInitialised", false);
+        if (__fn_GetIsRopeInitialised?.IsValid != true) __fn_GetIsRopeInitialised = this.FindFunction("GetIsRopeInitialised", true);
+        var funcManaged = __fn_GetIsRopeInitialised;
         byte* paramsPtr = stackalloc byte[4];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -181,12 +191,13 @@ public partial class RRopeComponentBase : BmSDK.Engine.PrimitiveComponent, BmSDK
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
+    private static BmSDK.FName __name_GetMinRopeLength;
     /// <summary>
     /// Function: GetMinRopeLength
     /// </summary>
     public unsafe virtual float GetMinRopeLength()
     {
-        var funcManaged = this.FindFunction("GetMinRopeLength", false);
+        var funcManaged = this.FindFunction(ref __name_GetMinRopeLength, "GetMinRopeLength", false);
         byte* paramsPtr = stackalloc byte[4];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -199,12 +210,14 @@ public partial class RRopeComponentBase : BmSDK.Engine.PrimitiveComponent, BmSDK
         return BmSDK.Framework.MarshalUtil.ToManaged<float>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_StopCurrentRopeLengthChange;
     /// <summary>
     /// Function: StopCurrentRopeLengthChange
     /// </summary>
     public unsafe virtual void StopCurrentRopeLengthChange()
     {
-        var funcManaged = this.FindFunction("StopCurrentRopeLengthChange", false);
+        if (__fn_StopCurrentRopeLengthChange?.IsValid != true) __fn_StopCurrentRopeLengthChange = this.FindFunction("StopCurrentRopeLengthChange", true);
+        var funcManaged = __fn_StopCurrentRopeLengthChange;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -217,12 +230,14 @@ public partial class RRopeComponentBase : BmSDK.Engine.PrimitiveComponent, BmSDK
         return;
     }
 
+    private static BmSDK.Function __fn_SetGradualRopeLengthChange;
     /// <summary>
     /// Function: SetGradualRopeLengthChange
     /// </summary>
     public unsafe virtual void SetGradualRopeLengthChange(float NewRopeLength, BmSDK.BmGame.RRopeComponentBase.ERopeLengthChangeType LengthChangeType, float ChangeDuration)
     {
-        var funcManaged = this.FindFunction("SetGradualRopeLengthChange", false);
+        if (__fn_SetGradualRopeLengthChange?.IsValid != true) __fn_SetGradualRopeLengthChange = this.FindFunction("SetGradualRopeLengthChange", true);
+        var funcManaged = __fn_SetGradualRopeLengthChange;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewRopeLength, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(LengthChangeType, paramsPtr + 4);
@@ -238,12 +253,14 @@ public partial class RRopeComponentBase : BmSDK.Engine.PrimitiveComponent, BmSDK
         return;
     }
 
+    private static BmSDK.Function __fn_SetContinuousAutoLength;
     /// <summary>
     /// Function: SetContinuousAutoLength
     /// </summary>
     public unsafe virtual void SetContinuousAutoLength(BmSDK.BmGame.RRopeComponentBase.ERopeLengthChangeType LengthChangeType)
     {
-        var funcManaged = this.FindFunction("SetContinuousAutoLength", false);
+        if (__fn_SetContinuousAutoLength?.IsValid != true) __fn_SetContinuousAutoLength = this.FindFunction("SetContinuousAutoLength", true);
+        var funcManaged = __fn_SetContinuousAutoLength;
         byte* paramsPtr = stackalloc byte[1];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(LengthChangeType, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -257,12 +274,14 @@ public partial class RRopeComponentBase : BmSDK.Engine.PrimitiveComponent, BmSDK
         return;
     }
 
+    private static BmSDK.Function __fn_SetAutoLength;
     /// <summary>
     /// Function: SetAutoLength
     /// </summary>
     public unsafe virtual void SetAutoLength(BmSDK.BmGame.RRopeComponentBase.ERopeLengthChangeType LengthChangeType)
     {
-        var funcManaged = this.FindFunction("SetAutoLength", false);
+        if (__fn_SetAutoLength?.IsValid != true) __fn_SetAutoLength = this.FindFunction("SetAutoLength", true);
+        var funcManaged = __fn_SetAutoLength;
         byte* paramsPtr = stackalloc byte[1];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(LengthChangeType, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -276,12 +295,14 @@ public partial class RRopeComponentBase : BmSDK.Engine.PrimitiveComponent, BmSDK
         return;
     }
 
+    private static BmSDK.Function __fn_SetRopeLength;
     /// <summary>
     /// Function: SetRopeLength
     /// </summary>
     public unsafe virtual void SetRopeLength(float NewRopeLength, BmSDK.BmGame.RRopeComponentBase.ERopeLengthChangeType LengthChangeType)
     {
-        var funcManaged = this.FindFunction("SetRopeLength", false);
+        if (__fn_SetRopeLength?.IsValid != true) __fn_SetRopeLength = this.FindFunction("SetRopeLength", true);
+        var funcManaged = __fn_SetRopeLength;
         byte* paramsPtr = stackalloc byte[5];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewRopeLength, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(LengthChangeType, paramsPtr + 4);
@@ -296,12 +317,14 @@ public partial class RRopeComponentBase : BmSDK.Engine.PrimitiveComponent, BmSDK
         return;
     }
 
+    private static BmSDK.Function __fn_DetachRopeEnd2;
     /// <summary>
     /// Function: DetachRopeEnd2
     /// </summary>
     public unsafe virtual void DetachRopeEnd2()
     {
-        var funcManaged = this.FindFunction("DetachRopeEnd2", false);
+        if (__fn_DetachRopeEnd2?.IsValid != true) __fn_DetachRopeEnd2 = this.FindFunction("DetachRopeEnd2", true);
+        var funcManaged = __fn_DetachRopeEnd2;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -314,12 +337,14 @@ public partial class RRopeComponentBase : BmSDK.Engine.PrimitiveComponent, BmSDK
         return;
     }
 
+    private static BmSDK.Function __fn_AttachRopeEnd2ToSocket;
     /// <summary>
     /// Function: AttachRopeEnd2ToSocket
     /// </summary>
     public unsafe virtual void AttachRopeEnd2ToSocket(BmSDK.Engine.Actor AttachActor, BmSDK.FName SocketName, BmSDK.Engine.SkeletalMeshComponent AttachComponent = default, float AttachMaxDistance = default)
     {
-        var funcManaged = this.FindFunction("AttachRopeEnd2ToSocket", false);
+        if (__fn_AttachRopeEnd2ToSocket?.IsValid != true) __fn_AttachRopeEnd2ToSocket = this.FindFunction("AttachRopeEnd2ToSocket", true);
+        var funcManaged = __fn_AttachRopeEnd2ToSocket;
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(AttachActor, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(SocketName, paramsPtr + 4);
@@ -336,12 +361,14 @@ public partial class RRopeComponentBase : BmSDK.Engine.PrimitiveComponent, BmSDK
         return;
     }
 
+    private static BmSDK.Function __fn_AttachRopeEnd1ToSocket;
     /// <summary>
     /// Function: AttachRopeEnd1ToSocket
     /// </summary>
     public unsafe virtual void AttachRopeEnd1ToSocket(BmSDK.Engine.Actor AttachActor, BmSDK.FName SocketName, BmSDK.Engine.SkeletalMeshComponent AttachComponent = default, float AttachMaxDistance = default)
     {
-        var funcManaged = this.FindFunction("AttachRopeEnd1ToSocket", false);
+        if (__fn_AttachRopeEnd1ToSocket?.IsValid != true) __fn_AttachRopeEnd1ToSocket = this.FindFunction("AttachRopeEnd1ToSocket", true);
+        var funcManaged = __fn_AttachRopeEnd1ToSocket;
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(AttachActor, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(SocketName, paramsPtr + 4);
@@ -358,12 +385,14 @@ public partial class RRopeComponentBase : BmSDK.Engine.PrimitiveComponent, BmSDK
         return;
     }
 
+    private static BmSDK.Function __fn_AttachRopeEnd1WorldSpace;
     /// <summary>
     /// Function: AttachRopeEnd1WorldSpace
     /// </summary>
     public unsafe virtual void AttachRopeEnd1WorldSpace(BmSDK.Engine.Actor AttachActor, System.Numerics.Vector3 AttachPosWorld, BmSDK.FName AttachBone = default, BmSDK.Engine.PrimitiveComponent AttachComponent = default, float AttachMaxDistance = default)
     {
-        var funcManaged = this.FindFunction("AttachRopeEnd1WorldSpace", false);
+        if (__fn_AttachRopeEnd1WorldSpace?.IsValid != true) __fn_AttachRopeEnd1WorldSpace = this.FindFunction("AttachRopeEnd1WorldSpace", true);
+        var funcManaged = __fn_AttachRopeEnd1WorldSpace;
         byte* paramsPtr = stackalloc byte[32];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(AttachActor, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(AttachPosWorld, paramsPtr + 4);
@@ -381,12 +410,14 @@ public partial class RRopeComponentBase : BmSDK.Engine.PrimitiveComponent, BmSDK
         return;
     }
 
+    private static BmSDK.Function __fn_AttachRopeEnd2;
     /// <summary>
     /// Function: AttachRopeEnd2
     /// </summary>
     public unsafe virtual void AttachRopeEnd2(BmSDK.Engine.Actor AttachActor, System.Numerics.Vector3 AttachPos, BmSDK.FName AttachBone = default, BmSDK.Engine.PrimitiveComponent AttachComponent = default, float AttachMaxDistance = default)
     {
-        var funcManaged = this.FindFunction("AttachRopeEnd2", false);
+        if (__fn_AttachRopeEnd2?.IsValid != true) __fn_AttachRopeEnd2 = this.FindFunction("AttachRopeEnd2", true);
+        var funcManaged = __fn_AttachRopeEnd2;
         byte* paramsPtr = stackalloc byte[32];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(AttachActor, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(AttachPos, paramsPtr + 4);
@@ -404,12 +435,14 @@ public partial class RRopeComponentBase : BmSDK.Engine.PrimitiveComponent, BmSDK
         return;
     }
 
+    private static BmSDK.Function __fn_AttachRopeEnd1;
     /// <summary>
     /// Function: AttachRopeEnd1
     /// </summary>
     public unsafe virtual void AttachRopeEnd1(BmSDK.Engine.Actor AttachActor, System.Numerics.Vector3 AttachPos, BmSDK.FName AttachBone = default, BmSDK.Engine.PrimitiveComponent AttachComponent = default, float AttachMaxDistance = default)
     {
-        var funcManaged = this.FindFunction("AttachRopeEnd1", false);
+        if (__fn_AttachRopeEnd1?.IsValid != true) __fn_AttachRopeEnd1 = this.FindFunction("AttachRopeEnd1", true);
+        var funcManaged = __fn_AttachRopeEnd1;
         byte* paramsPtr = stackalloc byte[32];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(AttachActor, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(AttachPos, paramsPtr + 4);
@@ -427,12 +460,14 @@ public partial class RRopeComponentBase : BmSDK.Engine.PrimitiveComponent, BmSDK
         return;
     }
 
+    private static BmSDK.Function __fn_GetWorldSpaceEnd2AttachPos;
     /// <summary>
     /// Function: GetWorldSpaceEnd2AttachPos
     /// </summary>
     public unsafe virtual System.Numerics.Vector3 GetWorldSpaceEnd2AttachPos()
     {
-        var funcManaged = this.FindFunction("GetWorldSpaceEnd2AttachPos", false);
+        if (__fn_GetWorldSpaceEnd2AttachPos?.IsValid != true) __fn_GetWorldSpaceEnd2AttachPos = this.FindFunction("GetWorldSpaceEnd2AttachPos", true);
+        var funcManaged = __fn_GetWorldSpaceEnd2AttachPos;
         byte* paramsPtr = stackalloc byte[12];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -445,12 +480,14 @@ public partial class RRopeComponentBase : BmSDK.Engine.PrimitiveComponent, BmSDK
         return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_GetWorldSpaceEnd1AttachPos;
     /// <summary>
     /// Function: GetWorldSpaceEnd1AttachPos
     /// </summary>
     public unsafe virtual System.Numerics.Vector3 GetWorldSpaceEnd1AttachPos()
     {
-        var funcManaged = this.FindFunction("GetWorldSpaceEnd1AttachPos", false);
+        if (__fn_GetWorldSpaceEnd1AttachPos?.IsValid != true) __fn_GetWorldSpaceEnd1AttachPos = this.FindFunction("GetWorldSpaceEnd1AttachPos", true);
+        var funcManaged = __fn_GetWorldSpaceEnd1AttachPos;
         byte* paramsPtr = stackalloc byte[12];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -463,12 +500,14 @@ public partial class RRopeComponentBase : BmSDK.Engine.PrimitiveComponent, BmSDK
         return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_GetPositionOfRopePos;
     /// <summary>
     /// Function: GetPositionOfRopePos
     /// </summary>
     public unsafe virtual System.Numerics.Vector3 GetPositionOfRopePos(float RopePos, BmSDK.BmGame.RRopeComponentBase.ERopeEndType MeasurementRopeEnd)
     {
-        var funcManaged = this.FindFunction("GetPositionOfRopePos", false);
+        if (__fn_GetPositionOfRopePos?.IsValid != true) __fn_GetPositionOfRopePos = this.FindFunction("GetPositionOfRopePos", true);
+        var funcManaged = __fn_GetPositionOfRopePos;
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(RopePos, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(MeasurementRopeEnd, paramsPtr + 4);
@@ -483,12 +522,14 @@ public partial class RRopeComponentBase : BmSDK.Engine.PrimitiveComponent, BmSDK
         return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 8);
     }
 
+    private static BmSDK.Function __fn_GetNearestPointOnRopeToPoint;
     /// <summary>
     /// Function: GetNearestPointOnRopeToPoint
     /// </summary>
     public unsafe virtual System.Numerics.Vector3 GetNearestPointOnRopeToPoint(System.Numerics.Vector3 WorldSpacePos, BmSDK.BmGame.RRopeComponentBase.ERopeEndType MeasurementRopeEnd, out float RopePos)
     {
-        var funcManaged = this.FindFunction("GetNearestPointOnRopeToPoint", false);
+        if (__fn_GetNearestPointOnRopeToPoint?.IsValid != true) __fn_GetNearestPointOnRopeToPoint = this.FindFunction("GetNearestPointOnRopeToPoint", true);
+        var funcManaged = __fn_GetNearestPointOnRopeToPoint;
         byte* paramsPtr = stackalloc byte[32];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(WorldSpacePos, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(MeasurementRopeEnd, paramsPtr + 12);
@@ -504,12 +545,14 @@ public partial class RRopeComponentBase : BmSDK.Engine.PrimitiveComponent, BmSDK
         return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 20);
     }
 
+    private static BmSDK.Function __fn_GetNearestPointOnRopeToRay;
     /// <summary>
     /// Function: GetNearestPointOnRopeToRay
     /// </summary>
     public unsafe virtual System.Numerics.Vector3 GetNearestPointOnRopeToRay(System.Numerics.Vector3 RayStartPos, System.Numerics.Vector3 RayDirection, BmSDK.BmGame.RRopeComponentBase.ERopeEndType MeasurementRopeEnd, out float RopePos, out float RayPos, float BufferLength = default)
     {
-        var funcManaged = this.FindFunction("GetNearestPointOnRopeToRay", false);
+        if (__fn_GetNearestPointOnRopeToRay?.IsValid != true) __fn_GetNearestPointOnRopeToRay = this.FindFunction("GetNearestPointOnRopeToRay", true);
+        var funcManaged = __fn_GetNearestPointOnRopeToRay;
         byte* paramsPtr = stackalloc byte[52];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(RayStartPos, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(RayDirection, paramsPtr + 12);
@@ -528,12 +571,13 @@ public partial class RRopeComponentBase : BmSDK.Engine.PrimitiveComponent, BmSDK
         return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 40);
     }
 
+    private static BmSDK.FName __name_UpdateRope;
     /// <summary>
     /// Function: UpdateRope
     /// </summary>
     public unsafe virtual void UpdateRope()
     {
-        var funcManaged = this.FindFunction("UpdateRope", false);
+        var funcManaged = this.FindFunction(ref __name_UpdateRope, "UpdateRope", false);
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;

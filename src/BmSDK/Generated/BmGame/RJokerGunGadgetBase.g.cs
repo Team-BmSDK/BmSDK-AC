@@ -78,12 +78,14 @@ public partial class RJokerGunGadgetBase : BmSDK.BmGame.RInventoryGadget, BmSDK.
         where TComponent : class, Framework.IScriptComponent<RJokerGunGadgetBase>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_GetShouldKnockHelmetOff;
     /// <summary>
     /// Function: GetShouldKnockHelmetOff
     /// </summary>
     public unsafe virtual bool GetShouldKnockHelmetOff(BmSDK.FName BoneName)
     {
-        var funcManaged = this.FindFunction("GetShouldKnockHelmetOff", false);
+        if (__fn_GetShouldKnockHelmetOff?.IsValid != true) __fn_GetShouldKnockHelmetOff = this.FindFunction("GetShouldKnockHelmetOff", true);
+        var funcManaged = __fn_GetShouldKnockHelmetOff;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(BoneName, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -97,12 +99,14 @@ public partial class RJokerGunGadgetBase : BmSDK.BmGame.RInventoryGadget, BmSDK.
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 8);
     }
 
+    private static BmSDK.Function __fn_GetWritheAnimName;
     /// <summary>
     /// Function: GetWritheAnimName
     /// </summary>
     public unsafe virtual BmSDK.FName GetWritheAnimName(BmSDK.FName BoneName)
     {
-        var funcManaged = this.FindFunction("GetWritheAnimName", false);
+        if (__fn_GetWritheAnimName?.IsValid != true) __fn_GetWritheAnimName = this.FindFunction("GetWritheAnimName", true);
+        var funcManaged = __fn_GetWritheAnimName;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(BoneName, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -116,12 +120,14 @@ public partial class RJokerGunGadgetBase : BmSDK.BmGame.RInventoryGadget, BmSDK.
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(paramsPtr + 8);
     }
 
+    private static BmSDK.Function __fn_CalculateFireGunHitResult;
     /// <summary>
     /// Function: CalculateFireGunHitResult
     /// </summary>
     public unsafe virtual bool CalculateFireGunHitResult(BmSDK.Rotator FireRotation, System.Numerics.Vector3 FirePosition, out BmSDK.TArray<BmSDK.Engine.Actor.FImpactInfo> OutImpactInfo, float CheckBoxExtent = default)
     {
-        var funcManaged = this.FindFunction("CalculateFireGunHitResult", false);
+        if (__fn_CalculateFireGunHitResult?.IsValid != true) __fn_CalculateFireGunHitResult = this.FindFunction("CalculateFireGunHitResult", true);
+        var funcManaged = __fn_CalculateFireGunHitResult;
         byte* paramsPtr = stackalloc byte[44];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(FireRotation, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(FirePosition, paramsPtr + 12);

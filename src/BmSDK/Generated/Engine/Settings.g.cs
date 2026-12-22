@@ -73,12 +73,14 @@ public partial class Settings : BmSDK.GameObject, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<Settings>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_UpdateFromURL;
     /// <summary>
     /// Function: UpdateFromURL
     /// </summary>
     public unsafe virtual void UpdateFromURL(out BmSDK.FString URL, BmSDK.Engine.GameInfo Game)
     {
-        var funcManaged = this.FindFunction("UpdateFromURL", false);
+        if (__fn_UpdateFromURL?.IsValid != true) __fn_UpdateFromURL = this.FindFunction("UpdateFromURL", true);
+        var funcManaged = __fn_UpdateFromURL;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Game, paramsPtr + 12);
         var oldFlags = funcManaged.FunctionFlags;

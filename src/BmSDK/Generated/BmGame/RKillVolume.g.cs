@@ -78,94 +78,105 @@ public partial class RKillVolume : BmSDK.Engine.Volume, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<RKillVolume>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_BatarangCameraStarted;
     /// <summary>
     /// Function: BatarangCameraStarted
     /// </summary>
     public unsafe virtual void BatarangCameraStarted(BmSDK.BmGame.RBatarangCamera bc)
     {
-        var funcManaged = this.FindFunction("BatarangCameraStarted", false);
+        var funcManaged = this.FindFunction(ref __name_BatarangCameraStarted, "BatarangCameraStarted", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bc, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_BatarangCameraFinished;
     /// <summary>
     /// Function: BatarangCameraFinished
     /// </summary>
     public unsafe virtual void BatarangCameraFinished(BmSDK.BmGame.RBatarangCamera bc)
     {
-        var funcManaged = this.FindFunction("BatarangCameraFinished", false);
+        var funcManaged = this.FindFunction(ref __name_BatarangCameraFinished, "BatarangCameraFinished", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bc, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_FindClosestRescuePoint;
     /// <summary>
     /// Function: FindClosestRescuePoint
     /// </summary>
     public unsafe virtual BmSDK.BmGame.RRescuePoint FindClosestRescuePoint(BmSDK.Engine.Actor RescueActor)
     {
-        var funcManaged = this.FindFunction("FindClosestRescuePoint", false);
+        if (__fn_FindClosestRescuePoint?.IsValid != true) __fn_FindClosestRescuePoint = this.FindFunction("FindClosestRescuePoint", true);
+        var funcManaged = __fn_FindClosestRescuePoint;
         byte* paramsPtr = stackalloc byte[32];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(RescueActor, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RRescuePoint>(paramsPtr + 4);
     }
 
+    private static BmSDK.Function __fn_StopEntryAmbience;
     /// <summary>
     /// Function: StopEntryAmbience
     /// </summary>
     public unsafe virtual void StopEntryAmbience()
     {
-        var funcManaged = this.FindFunction("StopEntryAmbience", false);
+        if (__fn_StopEntryAmbience?.IsValid != true) __fn_StopEntryAmbience = this.FindFunction("StopEntryAmbience", true);
+        var funcManaged = __fn_StopEntryAmbience;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_PlayEntryAmbience;
     /// <summary>
     /// Function: PlayEntryAmbience
     /// </summary>
     public unsafe virtual void PlayEntryAmbience()
     {
-        var funcManaged = this.FindFunction("PlayEntryAmbience", false);
+        if (__fn_PlayEntryAmbience?.IsValid != true) __fn_PlayEntryAmbience = this.FindFunction("PlayEntryAmbience", true);
+        var funcManaged = __fn_PlayEntryAmbience;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_OnToggle;
     /// <summary>
     /// Function: OnToggle
     /// </summary>
     public unsafe override void OnToggle(BmSDK.Engine.SeqAct_Toggle Action)
     {
-        var funcManaged = this.FindFunction("OnToggle", false);
+        var funcManaged = this.FindFunction(ref __name_OnToggle, "OnToggle", false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Action, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_SetBatmanInVolume;
     /// <summary>
     /// Function: SetBatmanInVolume
     /// </summary>
     public unsafe virtual void SetBatmanInVolume(BmSDK.BmGame.RPlayerController PC)
     {
-        var funcManaged = this.FindFunction("SetBatmanInVolume", false);
+        var funcManaged = this.FindFunction(ref __name_SetBatmanInVolume, "SetBatmanInVolume", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(PC, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_Touch;
     /// <summary>
     /// Function: Touch
     /// </summary>
     public unsafe override void Touch(BmSDK.Engine.Actor Other, BmSDK.Engine.PrimitiveComponent OtherComp, System.Numerics.Vector3 HitLocation, System.Numerics.Vector3 HitNormal)
     {
-        var funcManaged = this.FindFunction("Touch", false);
+        var funcManaged = this.FindFunction(ref __name_Touch, "Touch", false);
         byte* paramsPtr = stackalloc byte[44];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Other, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(OtherComp, paramsPtr + 4);

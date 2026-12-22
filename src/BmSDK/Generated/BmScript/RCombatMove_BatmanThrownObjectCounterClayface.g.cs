@@ -78,24 +78,27 @@ public partial class RCombatMove_BatmanThrownObjectCounterClayface : BmSDK.BmGam
         where TComponent : class, Framework.IScriptComponent<RCombatMove_BatmanThrownObjectCounterClayface>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_FindFire;
     /// <summary>
     /// Function: FindFire
     /// </summary>
     public unsafe virtual void FindFire(out System.Numerics.Vector3 TestThrowDir)
     {
-        var funcManaged = this.FindFunction("FindFire", false);
+        if (__fn_FindFire?.IsValid != true) __fn_FindFire = this.FindFunction("FindFire", true);
+        var funcManaged = __fn_FindFire;
         byte* paramsPtr = stackalloc byte[56];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         TestThrowDir = BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 0);
         return;
     }
 
+    private static BmSDK.FName __name_ThrowWeaponAt;
     /// <summary>
     /// Function: ThrowWeaponAt
     /// </summary>
     public unsafe override void ThrowWeaponAt(System.Numerics.Vector3 Destination, float TimeMultiplier = default)
     {
-        var funcManaged = this.FindFunction("ThrowWeaponAt", false);
+        var funcManaged = this.FindFunction(ref __name_ThrowWeaponAt, "ThrowWeaponAt", false);
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Destination, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(TimeMultiplier, paramsPtr + 12);
@@ -103,46 +106,52 @@ public partial class RCombatMove_BatmanThrownObjectCounterClayface : BmSDK.BmGam
         return;
     }
 
+    private static BmSDK.FName __name_ThrowObject;
     /// <summary>
     /// Function: ThrowObject
     /// </summary>
     public unsafe override void ThrowObject()
     {
-        var funcManaged = this.FindFunction("ThrowObject", false);
+        var funcManaged = this.FindFunction(ref __name_ThrowObject, "ThrowObject", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_GetFlightVelocity;
     /// <summary>
     /// Function: GetFlightVelocity
     /// </summary>
     public unsafe virtual System.Numerics.Vector3 GetFlightVelocity(System.Numerics.Vector3 Destination)
     {
-        var funcManaged = this.FindFunction("GetFlightVelocity", false);
+        if (__fn_GetFlightVelocity?.IsValid != true) __fn_GetFlightVelocity = this.FindFunction("GetFlightVelocity", true);
+        var funcManaged = __fn_GetFlightVelocity;
         byte* paramsPtr = stackalloc byte[60];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Destination, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 12);
     }
 
+    private static BmSDK.FName __name_ExitMove;
     /// <summary>
     /// Function: ExitMove
     /// </summary>
     public unsafe override void ExitMove()
     {
-        var funcManaged = this.FindFunction("ExitMove", false);
+        var funcManaged = this.FindFunction(ref __name_ExitMove, "ExitMove", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_HideSword;
     /// <summary>
     /// Function: HideSword
     /// </summary>
     public unsafe virtual void HideSword(bool _HideSword)
     {
-        var funcManaged = this.FindFunction("HideSword", false);
+        if (__fn_HideSword?.IsValid != true) __fn_HideSword = this.FindFunction("HideSword", true);
+        var funcManaged = __fn_HideSword;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(_HideSword, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);

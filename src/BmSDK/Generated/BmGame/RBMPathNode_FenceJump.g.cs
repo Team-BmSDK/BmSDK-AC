@@ -78,12 +78,14 @@ public partial class RBMPathNode_FenceJump : BmSDK.BmGame.RBMPathNode_VariablePo
         where TComponent : class, Framework.IScriptComponent<RBMPathNode_FenceJump>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_GetEyePosForFence;
     /// <summary>
     /// Function: GetEyePosForFence
     /// </summary>
     public unsafe virtual System.Numerics.Vector3 GetEyePosForFence(System.Numerics.Vector3 StandPoint, System.Numerics.Vector3 FenceTopPoint)
     {
-        var funcManaged = this.FindFunction("GetEyePosForFence", false);
+        if (__fn_GetEyePosForFence?.IsValid != true) __fn_GetEyePosForFence = this.FindFunction("GetEyePosForFence", true);
+        var funcManaged = __fn_GetEyePosForFence;
         byte* paramsPtr = stackalloc byte[48];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(StandPoint, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(FenceTopPoint, paramsPtr + 12);
@@ -91,12 +93,14 @@ public partial class RBMPathNode_FenceJump : BmSDK.BmGame.RBMPathNode_VariablePo
         return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 24);
     }
 
+    private static BmSDK.Function __fn_UseFenceJump;
     /// <summary>
     /// Function: UseFenceJump
     /// </summary>
     public unsafe virtual void UseFenceJump(BmSDK.Engine.NavigationHandle Handle, BmSDK.BmGame.RBMPawnAI User, int EdgeType, System.Numerics.Vector3 JumpDirection, System.Numerics.Vector3 JumpLocation)
     {
-        var funcManaged = this.FindFunction("UseFenceJump", false);
+        if (__fn_UseFenceJump?.IsValid != true) __fn_UseFenceJump = this.FindFunction("UseFenceJump", true);
+        var funcManaged = __fn_UseFenceJump;
         byte* paramsPtr = stackalloc byte[40];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Handle, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(User, paramsPtr + 4);

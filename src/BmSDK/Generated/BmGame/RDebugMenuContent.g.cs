@@ -78,45 +78,50 @@ public partial class RDebugMenuContent : BmSDK.BmGame.RDebugMenu, BmSDK.IGameObj
         where TComponent : class, Framework.IScriptComponent<RDebugMenuContent>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_OnMenuClosed;
     /// <summary>
     /// Function: OnMenuClosed
     /// </summary>
     public unsafe override void OnMenuClosed()
     {
-        var funcManaged = this.FindFunction("OnMenuClosed", false);
+        var funcManaged = this.FindFunction(ref __name_OnMenuClosed, "OnMenuClosed", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_OnMenuOpened;
     /// <summary>
     /// Function: OnMenuOpened
     /// </summary>
     public unsafe override void OnMenuOpened()
     {
-        var funcManaged = this.FindFunction("OnMenuOpened", false);
+        var funcManaged = this.FindFunction(ref __name_OnMenuOpened, "OnMenuOpened", false);
         byte* paramsPtr = stackalloc byte[24];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_ShowVersionInfo;
     /// <summary>
     /// Function: ShowVersionInfo
     /// </summary>
     public unsafe override void ShowVersionInfo()
     {
-        var funcManaged = this.FindFunction("ShowVersionInfo", false);
+        var funcManaged = this.FindFunction(ref __name_ShowVersionInfo, "ShowVersionInfo", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_ShowEventInfo;
     /// <summary>
     /// Function: ShowEventInfo
     /// </summary>
     public unsafe virtual void ShowEventInfo(BmSDK.BmGame.RAlertEventCoordinatorBase AEC, int IndentDepth = default)
     {
-        var funcManaged = this.FindFunction("ShowEventInfo", false);
+        if (__fn_ShowEventInfo?.IsValid != true) __fn_ShowEventInfo = this.FindFunction("ShowEventInfo", true);
+        var funcManaged = __fn_ShowEventInfo;
         byte* paramsPtr = stackalloc byte[40];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(AEC, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(IndentDepth, paramsPtr + 4);
@@ -124,67 +129,78 @@ public partial class RDebugMenuContent : BmSDK.BmGame.RDebugMenu, BmSDK.IGameObj
         return;
     }
 
+    private static BmSDK.Function __fn_DoDifficultyProgressionMenu;
     /// <summary>
     /// Function: DoDifficultyProgressionMenu
     /// </summary>
     public unsafe virtual void DoDifficultyProgressionMenu()
     {
-        var funcManaged = this.FindFunction("DoDifficultyProgressionMenu", false);
+        if (__fn_DoDifficultyProgressionMenu?.IsValid != true) __fn_DoDifficultyProgressionMenu = this.FindFunction("DoDifficultyProgressionMenu", true);
+        var funcManaged = __fn_DoDifficultyProgressionMenu;
         byte* paramsPtr = stackalloc byte[40];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_DoSideStoryDebugMenu;
     /// <summary>
     /// Function: DoSideStoryDebugMenu
     /// </summary>
     public unsafe virtual void DoSideStoryDebugMenu()
     {
-        var funcManaged = this.FindFunction("DoSideStoryDebugMenu", false);
+        if (__fn_DoSideStoryDebugMenu?.IsValid != true) __fn_DoSideStoryDebugMenu = this.FindFunction("DoSideStoryDebugMenu", true);
+        var funcManaged = __fn_DoSideStoryDebugMenu;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_DoGadgetsMenu;
     /// <summary>
     /// Function: DoGadgetsMenu
     /// </summary>
     public unsafe virtual void DoGadgetsMenu()
     {
-        var funcManaged = this.FindFunction("DoGadgetsMenu", false);
+        if (__fn_DoGadgetsMenu?.IsValid != true) __fn_DoGadgetsMenu = this.FindFunction("DoGadgetsMenu", true);
+        var funcManaged = __fn_DoGadgetsMenu;
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_DoBossMenu;
     /// <summary>
     /// Function: DoBossMenu
     /// </summary>
     public unsafe virtual void DoBossMenu()
     {
-        var funcManaged = this.FindFunction("DoBossMenu", false);
+        if (__fn_DoBossMenu?.IsValid != true) __fn_DoBossMenu = this.FindFunction("DoBossMenu", true);
+        var funcManaged = __fn_DoBossMenu;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_DoMenuItems;
     /// <summary>
     /// Function: DoMenuItems
     /// </summary>
     public unsafe override void DoMenuItems()
     {
-        var funcManaged = this.FindFunction("DoMenuItems", false);
+        var funcManaged = this.FindFunction(ref __name_DoMenuItems, "DoMenuItems", false);
         byte* paramsPtr = stackalloc byte[36];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_SetLevelVisible;
     /// <summary>
     /// Function: SetLevelVisible
     /// </summary>
     public unsafe virtual void SetLevelVisible(BmSDK.FString LevelName, BmSDK.FString LevelType, bool bVisible)
     {
-        var funcManaged = this.FindFunction("SetLevelVisible", false);
+        if (__fn_SetLevelVisible?.IsValid != true) __fn_SetLevelVisible = this.FindFunction("SetLevelVisible", true);
+        var funcManaged = __fn_SetLevelVisible;
         byte* paramsPtr = stackalloc byte[36];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(LevelName, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(LevelType, paramsPtr + 12);
@@ -193,70 +209,82 @@ public partial class RDebugMenuContent : BmSDK.BmGame.RDebugMenu, BmSDK.IGameObj
         return;
     }
 
+    private static BmSDK.Function __fn_DoCapeMenuItems;
     /// <summary>
     /// Function: DoCapeMenuItems
     /// </summary>
     public unsafe virtual void DoCapeMenuItems(BmSDK.Engine.Actor BatmanActor)
     {
-        var funcManaged = this.FindFunction("DoCapeMenuItems", false);
+        if (__fn_DoCapeMenuItems?.IsValid != true) __fn_DoCapeMenuItems = this.FindFunction("DoCapeMenuItems", true);
+        var funcManaged = __fn_DoCapeMenuItems;
         byte* paramsPtr = stackalloc byte[36];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(BatmanActor, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_DoCapeDebugStateChangeMenu;
     /// <summary>
     /// Function: DoCapeDebugStateChangeMenu
     /// </summary>
     public unsafe virtual void DoCapeDebugStateChangeMenu(BmSDK.BmGame.RCapeComponent CapeComponent)
     {
-        var funcManaged = this.FindFunction("DoCapeDebugStateChangeMenu", false);
+        if (__fn_DoCapeDebugStateChangeMenu?.IsValid != true) __fn_DoCapeDebugStateChangeMenu = this.FindFunction("DoCapeDebugStateChangeMenu", true);
+        var funcManaged = __fn_DoCapeDebugStateChangeMenu;
         byte* paramsPtr = stackalloc byte[92];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(CapeComponent, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_GetCapeComponentFromActor;
     /// <summary>
     /// Function: GetCapeComponentFromActor
     /// </summary>
     public unsafe virtual BmSDK.BmGame.RCapeComponent GetCapeComponentFromActor(BmSDK.Engine.Actor BatmanActor)
     {
-        var funcManaged = this.FindFunction("GetCapeComponentFromActor", false);
+        if (__fn_GetCapeComponentFromActor?.IsValid != true) __fn_GetCapeComponentFromActor = this.FindFunction("GetCapeComponentFromActor", true);
+        var funcManaged = __fn_GetCapeComponentFromActor;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(BatmanActor, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RCapeComponent>(paramsPtr + 4);
     }
 
+    private static BmSDK.Function __fn_DoBatmanStrikeListMenu;
     /// <summary>
     /// Function: DoBatmanStrikeListMenu
     /// </summary>
     public unsafe virtual void DoBatmanStrikeListMenu()
     {
-        var funcManaged = this.FindFunction("DoBatmanStrikeListMenu", false);
+        if (__fn_DoBatmanStrikeListMenu?.IsValid != true) __fn_DoBatmanStrikeListMenu = this.FindFunction("DoBatmanStrikeListMenu", true);
+        var funcManaged = __fn_DoBatmanStrikeListMenu;
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_DoPSCMenu;
     /// <summary>
     /// Function: DoPSCMenu
     /// </summary>
     public unsafe virtual void DoPSCMenu()
     {
-        var funcManaged = this.FindFunction("DoPSCMenu", false);
+        if (__fn_DoPSCMenu?.IsValid != true) __fn_DoPSCMenu = this.FindFunction("DoPSCMenu", true);
+        var funcManaged = __fn_DoPSCMenu;
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_DoPerCharacterTypeAudioItems;
     /// <summary>
     /// Function: DoPerCharacterTypeAudioItems
     /// </summary>
     public unsafe virtual void DoPerCharacterTypeAudioItems(out BmSDK.BmGame.RPersistentDebugData.FPerCharacterTypeAnimDebug Options, BmSDK.FString CharacterName)
     {
-        var funcManaged = this.FindFunction("DoPerCharacterTypeAudioItems", false);
+        if (__fn_DoPerCharacterTypeAudioItems?.IsValid != true) __fn_DoPerCharacterTypeAudioItems = this.FindFunction("DoPerCharacterTypeAudioItems", true);
+        var funcManaged = __fn_DoPerCharacterTypeAudioItems;
         byte* paramsPtr = stackalloc byte[48];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(CharacterName, paramsPtr + 36);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -264,12 +292,14 @@ public partial class RDebugMenuContent : BmSDK.BmGame.RDebugMenu, BmSDK.IGameObj
         return;
     }
 
+    private static BmSDK.Function __fn_DoPerCharacterTypeAnimItems;
     /// <summary>
     /// Function: DoPerCharacterTypeAnimItems
     /// </summary>
     public unsafe virtual void DoPerCharacterTypeAnimItems(out BmSDK.BmGame.RPersistentDebugData.FPerCharacterTypeAnimDebug Options, BmSDK.FString CharacterName)
     {
-        var funcManaged = this.FindFunction("DoPerCharacterTypeAnimItems", false);
+        if (__fn_DoPerCharacterTypeAnimItems?.IsValid != true) __fn_DoPerCharacterTypeAnimItems = this.FindFunction("DoPerCharacterTypeAnimItems", true);
+        var funcManaged = __fn_DoPerCharacterTypeAnimItems;
         byte* paramsPtr = stackalloc byte[48];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(CharacterName, paramsPtr + 36);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -277,12 +307,13 @@ public partial class RDebugMenuContent : BmSDK.BmGame.RDebugMenu, BmSDK.IGameObj
         return;
     }
 
+    private static BmSDK.FName __name_PostBeginPlay;
     /// <summary>
     /// Function: PostBeginPlay
     /// </summary>
     public unsafe override void PostBeginPlay()
     {
-        var funcManaged = this.FindFunction("PostBeginPlay", false);
+        var funcManaged = this.FindFunction(ref __name_PostBeginPlay, "PostBeginPlay", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

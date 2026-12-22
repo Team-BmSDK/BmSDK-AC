@@ -78,45 +78,52 @@ public partial class RCombatMove_RasChopAttack : BmSDK.BmGame.RCombatMove_RasAtt
         where TComponent : class, Framework.IScriptComponent<RCombatMove_RasChopAttack>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_ExitMove;
     /// <summary>
     /// Function: ExitMove
     /// </summary>
     public unsafe override void ExitMove()
     {
-        var funcManaged = this.FindFunction("ExitMove", false);
+        var funcManaged = this.FindFunction(ref __name_ExitMove, "ExitMove", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_GetAnimTargetYaw;
     /// <summary>
     /// Function: GetAnimTargetYaw
     /// </summary>
     public unsafe virtual float GetAnimTargetYaw()
     {
-        var funcManaged = this.FindFunction("GetAnimTargetYaw", false);
+        if (__fn_GetAnimTargetYaw?.IsValid != true) __fn_GetAnimTargetYaw = this.FindFunction("GetAnimTargetYaw", true);
+        var funcManaged = __fn_GetAnimTargetYaw;
         byte* paramsPtr = stackalloc byte[28];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<float>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_DeactivateBlockingVolume;
     /// <summary>
     /// Function: DeactivateBlockingVolume
     /// </summary>
     public unsafe virtual void DeactivateBlockingVolume()
     {
-        var funcManaged = this.FindFunction("DeactivateBlockingVolume", false);
+        if (__fn_DeactivateBlockingVolume?.IsValid != true) __fn_DeactivateBlockingVolume = this.FindFunction("DeactivateBlockingVolume", true);
+        var funcManaged = __fn_DeactivateBlockingVolume;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_ActivateBlockingVolume;
     /// <summary>
     /// Function: ActivateBlockingVolume
     /// </summary>
     public unsafe virtual void ActivateBlockingVolume(System.Numerics.Vector3 SwordLoc, BmSDK.Rotator SwordRot)
     {
-        var funcManaged = this.FindFunction("ActivateBlockingVolume", false);
+        if (__fn_ActivateBlockingVolume?.IsValid != true) __fn_ActivateBlockingVolume = this.FindFunction("ActivateBlockingVolume", true);
+        var funcManaged = __fn_ActivateBlockingVolume;
         byte* paramsPtr = stackalloc byte[48];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(SwordLoc, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(SwordRot, paramsPtr + 12);
@@ -124,24 +131,28 @@ public partial class RCombatMove_RasChopAttack : BmSDK.BmGame.RCombatMove_RasAtt
         return;
     }
 
+    private static BmSDK.Function __fn_DamageBatman;
     /// <summary>
     /// Function: DamageBatman
     /// </summary>
     public unsafe virtual void DamageBatman(System.Numerics.Vector3 DamageImpulse)
     {
-        var funcManaged = this.FindFunction("DamageBatman", false);
+        if (__fn_DamageBatman?.IsValid != true) __fn_DamageBatman = this.FindFunction("DamageBatman", true);
+        var funcManaged = __fn_DamageBatman;
         byte* paramsPtr = stackalloc byte[276];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DamageImpulse, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_IsBMInDamageZone;
     /// <summary>
     /// Function: IsBMInDamageZone
     /// </summary>
     public unsafe virtual bool IsBMInDamageZone(System.Numerics.Vector3 SwordLoc, BmSDK.Rotator SwordRot, out System.Numerics.Vector3 DamageImpulseOut)
     {
-        var funcManaged = this.FindFunction("IsBMInDamageZone", false);
+        if (__fn_IsBMInDamageZone?.IsValid != true) __fn_IsBMInDamageZone = this.FindFunction("IsBMInDamageZone", true);
+        var funcManaged = __fn_IsBMInDamageZone;
         byte* paramsPtr = stackalloc byte[76];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(SwordLoc, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(SwordRot, paramsPtr + 12);
@@ -150,34 +161,39 @@ public partial class RCombatMove_RasChopAttack : BmSDK.BmGame.RCombatMove_RasAtt
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 36);
     }
 
+    private static BmSDK.Function __fn_SwordLift;
     /// <summary>
     /// Function: SwordLift
     /// </summary>
     public unsafe virtual void SwordLift()
     {
-        var funcManaged = this.FindFunction("SwordLift", false);
+        if (__fn_SwordLift?.IsValid != true) __fn_SwordLift = this.FindFunction("SwordLift", true);
+        var funcManaged = __fn_SwordLift;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_SwordContact;
     /// <summary>
     /// Function: SwordContact
     /// </summary>
     public unsafe virtual void SwordContact()
     {
-        var funcManaged = this.FindFunction("SwordContact", false);
+        if (__fn_SwordContact?.IsValid != true) __fn_SwordContact = this.FindFunction("SwordContact", true);
+        var funcManaged = __fn_SwordContact;
         byte* paramsPtr = stackalloc byte[36];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_Initialise;
     /// <summary>
     /// Function: Initialise
     /// </summary>
     public unsafe override void Initialise()
     {
-        var funcManaged = this.FindFunction("Initialise", false);
+        var funcManaged = this.FindFunction(ref __name_Initialise, "Initialise", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

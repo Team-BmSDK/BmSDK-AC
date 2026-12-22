@@ -78,12 +78,13 @@ public partial class RDroneBomberBase : BmSDK.Engine.InterpActor, BmSDK.IGameObj
         where TComponent : class, Framework.IScriptComponent<RDroneBomberBase>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_DropBomb;
     /// <summary>
     /// Function: DropBomb
     /// </summary>
     public unsafe virtual void DropBomb(bool LODBomb)
     {
-        var funcManaged = this.FindFunction("DropBomb", false);
+        var funcManaged = this.FindFunction(ref __name_DropBomb, "DropBomb", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(LODBomb, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);

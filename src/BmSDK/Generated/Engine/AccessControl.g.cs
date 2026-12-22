@@ -78,36 +78,42 @@ public partial class AccessControl : BmSDK.Engine.Info, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<AccessControl>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_IsIDBanned;
     /// <summary>
     /// Function: IsIDBanned
     /// </summary>
     public unsafe virtual bool IsIDBanned(out BmSDK.Engine.OnlineSubsystem.FUniqueNetId NetId)
     {
-        var funcManaged = this.FindFunction("IsIDBanned", false);
+        if (__fn_IsIDBanned?.IsValid != true) __fn_IsIDBanned = this.FindFunction("IsIDBanned", true);
+        var funcManaged = __fn_IsIDBanned;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         NetId = BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.OnlineSubsystem.FUniqueNetId>(paramsPtr + 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 8);
     }
 
+    private static BmSDK.Function __fn_CheckIPPolicy;
     /// <summary>
     /// Function: CheckIPPolicy
     /// </summary>
     public unsafe virtual bool CheckIPPolicy(BmSDK.FString Address)
     {
-        var funcManaged = this.FindFunction("CheckIPPolicy", false);
+        if (__fn_CheckIPPolicy?.IsValid != true) __fn_CheckIPPolicy = this.FindFunction("CheckIPPolicy", true);
+        var funcManaged = __fn_CheckIPPolicy;
         byte* paramsPtr = stackalloc byte[56];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Address, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 12);
     }
 
+    private static BmSDK.Function __fn_ValidLogin;
     /// <summary>
     /// Function: ValidLogin
     /// </summary>
     public unsafe virtual bool ValidLogin(BmSDK.FString UserName, BmSDK.FString Password)
     {
-        var funcManaged = this.FindFunction("ValidLogin", false);
+        if (__fn_ValidLogin?.IsValid != true) __fn_ValidLogin = this.FindFunction("ValidLogin", true);
+        var funcManaged = __fn_ValidLogin;
         byte* paramsPtr = stackalloc byte[28];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(UserName, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Password, paramsPtr + 12);
@@ -115,60 +121,68 @@ public partial class AccessControl : BmSDK.Engine.Info, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 24);
     }
 
+    private static BmSDK.Function __fn_ParseAdminOptions;
     /// <summary>
     /// Function: ParseAdminOptions
     /// </summary>
     public unsafe virtual bool ParseAdminOptions(BmSDK.FString Options)
     {
-        var funcManaged = this.FindFunction("ParseAdminOptions", false);
+        if (__fn_ParseAdminOptions?.IsValid != true) __fn_ParseAdminOptions = this.FindFunction("ParseAdminOptions", true);
+        var funcManaged = __fn_ParseAdminOptions;
         byte* paramsPtr = stackalloc byte[40];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Options, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 12);
     }
 
+    private static BmSDK.FName __name_AdminExited;
     /// <summary>
     /// Function: AdminExited
     /// </summary>
     public unsafe virtual void AdminExited(BmSDK.Engine.PlayerController P)
     {
-        var funcManaged = this.FindFunction("AdminExited", false);
+        var funcManaged = this.FindFunction(ref __name_AdminExited, "AdminExited", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(P, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_AdminEntered;
     /// <summary>
     /// Function: AdminEntered
     /// </summary>
     public unsafe virtual void AdminEntered(BmSDK.Engine.PlayerController P)
     {
-        var funcManaged = this.FindFunction("AdminEntered", false);
+        var funcManaged = this.FindFunction(ref __name_AdminEntered, "AdminEntered", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(P, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_AdminLogout;
     /// <summary>
     /// Function: AdminLogout
     /// </summary>
     public unsafe virtual bool AdminLogout(BmSDK.Engine.PlayerController P)
     {
-        var funcManaged = this.FindFunction("AdminLogout", false);
+        if (__fn_AdminLogout?.IsValid != true) __fn_AdminLogout = this.FindFunction("AdminLogout", true);
+        var funcManaged = __fn_AdminLogout;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(P, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 4);
     }
 
+    private static BmSDK.Function __fn_AdminLogin;
     /// <summary>
     /// Function: AdminLogin
     /// </summary>
     public unsafe virtual bool AdminLogin(BmSDK.Engine.PlayerController P, BmSDK.FString Password)
     {
-        var funcManaged = this.FindFunction("AdminLogin", false);
+        if (__fn_AdminLogin?.IsValid != true) __fn_AdminLogin = this.FindFunction("AdminLogin", true);
+        var funcManaged = __fn_AdminLogin;
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(P, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Password, paramsPtr + 4);
@@ -176,12 +190,14 @@ public partial class AccessControl : BmSDK.Engine.Info, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 16);
     }
 
+    private static BmSDK.Function __fn_KickPlayer;
     /// <summary>
     /// Function: KickPlayer
     /// </summary>
     public unsafe virtual bool KickPlayer(BmSDK.Engine.PlayerController C, BmSDK.FString KickReason)
     {
-        var funcManaged = this.FindFunction("KickPlayer", false);
+        if (__fn_KickPlayer?.IsValid != true) __fn_KickPlayer = this.FindFunction("KickPlayer", true);
+        var funcManaged = __fn_KickPlayer;
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(C, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(KickReason, paramsPtr + 4);
@@ -189,12 +205,14 @@ public partial class AccessControl : BmSDK.Engine.Info, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 16);
     }
 
+    private static BmSDK.Function __fn_ForceKickPlayer;
     /// <summary>
     /// Function: ForceKickPlayer
     /// </summary>
     public unsafe virtual bool ForceKickPlayer(BmSDK.Engine.PlayerController C, BmSDK.FString KickReason)
     {
-        var funcManaged = this.FindFunction("ForceKickPlayer", false);
+        if (__fn_ForceKickPlayer?.IsValid != true) __fn_ForceKickPlayer = this.FindFunction("ForceKickPlayer", true);
+        var funcManaged = __fn_ForceKickPlayer;
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(C, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(KickReason, paramsPtr + 4);
@@ -202,48 +220,56 @@ public partial class AccessControl : BmSDK.Engine.Info, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 16);
     }
 
+    private static BmSDK.Function __fn_KickBan;
     /// <summary>
     /// Function: KickBan
     /// </summary>
     public unsafe virtual void KickBan(BmSDK.FString Target)
     {
-        var funcManaged = this.FindFunction("KickBan", false);
+        if (__fn_KickBan?.IsValid != true) __fn_KickBan = this.FindFunction("KickBan", true);
+        var funcManaged = __fn_KickBan;
         byte* paramsPtr = stackalloc byte[28];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Target, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_Kick;
     /// <summary>
     /// Function: Kick
     /// </summary>
     public unsafe virtual void Kick(BmSDK.FString Target)
     {
-        var funcManaged = this.FindFunction("Kick", false);
+        if (__fn_Kick?.IsValid != true) __fn_Kick = this.FindFunction("Kick", true);
+        var funcManaged = __fn_Kick;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Target, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_GetControllerFromString;
     /// <summary>
     /// Function: GetControllerFromString
     /// </summary>
     public unsafe virtual BmSDK.Engine.Controller GetControllerFromString(BmSDK.FString Target)
     {
-        var funcManaged = this.FindFunction("GetControllerFromString", false);
+        if (__fn_GetControllerFromString?.IsValid != true) __fn_GetControllerFromString = this.FindFunction("GetControllerFromString", true);
+        var funcManaged = __fn_GetControllerFromString;
         byte* paramsPtr = stackalloc byte[28];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Target, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Controller>(paramsPtr + 12);
     }
 
+    private static BmSDK.Function __fn_IsAdmin;
     /// <summary>
     /// Function: IsAdmin
     /// </summary>
     public unsafe virtual bool IsAdmin(BmSDK.Engine.PlayerController P)
     {
-        var funcManaged = this.FindFunction("IsAdmin", false);
+        if (__fn_IsAdmin?.IsValid != true) __fn_IsAdmin = this.FindFunction("IsAdmin", true);
+        var funcManaged = __fn_IsAdmin;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(P, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);

@@ -78,12 +78,14 @@ public partial class RCharacterRandom : BmSDK.BmGame.RCharacter, BmSDK.IGameObje
         where TComponent : class, Framework.IScriptComponent<RCharacterRandom>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_GetRandomType;
     /// <summary>
     /// Function: GetRandomType
     /// </summary>
     public unsafe static BmSDK.Class GetRandomType(int randomVal)
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("GetRandomType", true);
+        if (__fn_GetRandomType?.IsValid != true) __fn_GetRandomType = StaticClass().DefaultObject.FindFunction("GetRandomType", true);
+        var funcManaged = __fn_GetRandomType;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(randomVal, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(StaticClass().DefaultObject.Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);

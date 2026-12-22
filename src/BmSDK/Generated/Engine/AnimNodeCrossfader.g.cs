@@ -78,12 +78,14 @@ public partial class AnimNodeCrossfader : BmSDK.Engine.AnimNodeBlend, BmSDK.IGam
         where TComponent : class, Framework.IScriptComponent<AnimNodeCrossfader>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_PlayOneShotAnim;
     /// <summary>
     /// Function: PlayOneShotAnim
     /// </summary>
     public unsafe virtual void PlayOneShotAnim(BmSDK.FName AnimSeqName, float BlendInTime = default, float BlendOutTime = default, bool bDontBlendOut = default, float Rate = default)
     {
-        var funcManaged = this.FindFunction("PlayOneShotAnim", false);
+        if (__fn_PlayOneShotAnim?.IsValid != true) __fn_PlayOneShotAnim = this.FindFunction("PlayOneShotAnim", true);
+        var funcManaged = __fn_PlayOneShotAnim;
         byte* paramsPtr = stackalloc byte[24];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(AnimSeqName, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(BlendInTime, paramsPtr + 8);

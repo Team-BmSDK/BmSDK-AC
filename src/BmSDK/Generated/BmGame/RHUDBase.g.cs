@@ -78,56 +78,62 @@ public partial class RHUDBase : BmSDK.Engine.HUD, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<RHUDBase>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_PreBeginPlay;
     /// <summary>
     /// Function: PreBeginPlay
     /// </summary>
     public unsafe override void PreBeginPlay()
     {
-        var funcManaged = this.FindFunction("PreBeginPlay", false);
+        var funcManaged = this.FindFunction(ref __name_PreBeginPlay, "PreBeginPlay", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_DrawHUD;
     /// <summary>
     /// Function: DrawHUD
     /// </summary>
     public unsafe override void DrawHUD()
     {
-        var funcManaged = this.FindFunction("DrawHUD", false);
+        var funcManaged = this.FindFunction(ref __name_DrawHUD, "DrawHUD", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_ShouldDrawHUD;
     /// <summary>
     /// Function: ShouldDrawHUD
     /// </summary>
     public unsafe virtual bool ShouldDrawHUD()
     {
-        var funcManaged = this.FindFunction("ShouldDrawHUD", false);
+        var funcManaged = this.FindFunction(ref __name_ShouldDrawHUD, "ShouldDrawHUD", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
+    private static BmSDK.FName __name_PostRender;
     /// <summary>
     /// Function: PostRender
     /// </summary>
     public unsafe override void PostRender()
     {
-        var funcManaged = this.FindFunction("PostRender", false);
+        var funcManaged = this.FindFunction(ref __name_PostRender, "PostRender", false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_SetRenderGFX;
     /// <summary>
     /// Function: SetRenderGFX
     /// </summary>
     public unsafe virtual void SetRenderGFX(bool bRender)
     {
-        var funcManaged = this.FindFunction("SetRenderGFX", false);
+        if (__fn_SetRenderGFX?.IsValid != true) __fn_SetRenderGFX = this.FindFunction("SetRenderGFX", true);
+        var funcManaged = __fn_SetRenderGFX;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bRender, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -141,12 +147,14 @@ public partial class RHUDBase : BmSDK.Engine.HUD, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_DumpAssets;
     /// <summary>
     /// Function: DumpAssets
     /// </summary>
     public unsafe virtual void DumpAssets(bool bViewIt = default)
     {
-        var funcManaged = this.FindFunction("DumpAssets", false);
+        if (__fn_DumpAssets?.IsValid != true) __fn_DumpAssets = this.FindFunction("DumpAssets", true);
+        var funcManaged = __fn_DumpAssets;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bViewIt, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -160,12 +168,14 @@ public partial class RHUDBase : BmSDK.Engine.HUD, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_DisplayWarningsAndErrors;
     /// <summary>
     /// Function: DisplayWarningsAndErrors
     /// </summary>
     public unsafe virtual void DisplayWarningsAndErrors(bool ShowDuplicates, bool Outline, int Max)
     {
-        var funcManaged = this.FindFunction("DisplayWarningsAndErrors", false);
+        if (__fn_DisplayWarningsAndErrors?.IsValid != true) __fn_DisplayWarningsAndErrors = this.FindFunction("DisplayWarningsAndErrors", true);
+        var funcManaged = __fn_DisplayWarningsAndErrors;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ShowDuplicates, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Outline, paramsPtr + 4);
@@ -181,12 +191,14 @@ public partial class RHUDBase : BmSDK.Engine.HUD, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_ClearWarningsAndErrors;
     /// <summary>
     /// Function: ClearWarningsAndErrors
     /// </summary>
     public unsafe virtual void ClearWarningsAndErrors()
     {
-        var funcManaged = this.FindFunction("ClearWarningsAndErrors", false);
+        if (__fn_ClearWarningsAndErrors?.IsValid != true) __fn_ClearWarningsAndErrors = this.FindFunction("ClearWarningsAndErrors", true);
+        var funcManaged = __fn_ClearWarningsAndErrors;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;

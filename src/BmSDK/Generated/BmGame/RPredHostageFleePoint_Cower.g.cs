@@ -78,12 +78,13 @@ public partial class RPredHostageFleePoint_Cower : BmSDK.BmGame.RPredHostageFlee
         where TComponent : class, Framework.IScriptComponent<RPredHostageFleePoint_Cower>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_PawnAtDest;
     /// <summary>
     /// Function: PawnAtDest
     /// </summary>
     public unsafe override bool PawnAtDest(BmSDK.BmGame.RBMPawnAI NewUser)
     {
-        var funcManaged = this.FindFunction("PawnAtDest", false);
+        var funcManaged = this.FindFunction(ref __name_PawnAtDest, "PawnAtDest", false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewUser, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);

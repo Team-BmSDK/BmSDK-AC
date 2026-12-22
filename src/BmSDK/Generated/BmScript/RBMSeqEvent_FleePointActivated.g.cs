@@ -78,12 +78,14 @@ public partial class RBMSeqEvent_FleePointActivated : BmSDK.BmGame.RBMSeqEvent_B
         where TComponent : class, Framework.IScriptComponent<RBMSeqEvent_FleePointActivated>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_AttachedToWanderingBehaviour;
     /// <summary>
     /// Function: AttachedToWanderingBehaviour
     /// </summary>
     public unsafe virtual bool AttachedToWanderingBehaviour()
     {
-        var funcManaged = this.FindFunction("AttachedToWanderingBehaviour", false);
+        if (__fn_AttachedToWanderingBehaviour?.IsValid != true) __fn_AttachedToWanderingBehaviour = this.FindFunction("AttachedToWanderingBehaviour", true);
+        var funcManaged = __fn_AttachedToWanderingBehaviour;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);

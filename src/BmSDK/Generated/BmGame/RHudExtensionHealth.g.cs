@@ -78,12 +78,14 @@ public partial class RHudExtensionHealth : BmSDK.BmGame.RHudExtension, BmSDK.IGa
         where TComponent : class, Framework.IScriptComponent<RHudExtensionHealth>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_SetComboTrainingParameters;
     /// <summary>
     /// Function: SetComboTrainingParameters
     /// </summary>
     public unsafe virtual void SetComboTrainingParameters(float CriticalDuration, float EarlyDuration)
     {
-        var funcManaged = this.FindFunction("SetComboTrainingParameters", false);
+        if (__fn_SetComboTrainingParameters?.IsValid != true) __fn_SetComboTrainingParameters = this.FindFunction("SetComboTrainingParameters", true);
+        var funcManaged = __fn_SetComboTrainingParameters;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(CriticalDuration, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(EarlyDuration, paramsPtr + 4);
@@ -91,12 +93,14 @@ public partial class RHudExtensionHealth : BmSDK.BmGame.RHudExtension, BmSDK.IGa
         return;
     }
 
+    private static BmSDK.Function __fn_QueueXPMessage;
     /// <summary>
     /// Function: QueueXPMessage
     /// </summary>
     public unsafe virtual void QueueXPMessage(BmSDK.FString Title, BmSDK.FString Message, float HoldDuration)
     {
-        var funcManaged = this.FindFunction("QueueXPMessage", false);
+        if (__fn_QueueXPMessage?.IsValid != true) __fn_QueueXPMessage = this.FindFunction("QueueXPMessage", true);
+        var funcManaged = __fn_QueueXPMessage;
         byte* paramsPtr = stackalloc byte[28];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Title, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Message, paramsPtr + 12);
@@ -105,23 +109,27 @@ public partial class RHudExtensionHealth : BmSDK.BmGame.RHudExtension, BmSDK.IGa
         return;
     }
 
+    private static BmSDK.Function __fn_ShowCritical;
     /// <summary>
     /// Function: ShowCritical
     /// </summary>
     public unsafe virtual void ShowCritical()
     {
-        var funcManaged = this.FindFunction("ShowCritical", false);
+        if (__fn_ShowCritical?.IsValid != true) __fn_ShowCritical = this.FindFunction("ShowCritical", true);
+        var funcManaged = __fn_ShowCritical;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_SetComboChallenge;
     /// <summary>
     /// Function: SetComboChallenge
     /// </summary>
     public unsafe virtual void SetComboChallenge(int ColourID, int ComboNumber, int ComboValue, BmSDK.FString movename)
     {
-        var funcManaged = this.FindFunction("SetComboChallenge", false);
+        if (__fn_SetComboChallenge?.IsValid != true) __fn_SetComboChallenge = this.FindFunction("SetComboChallenge", true);
+        var funcManaged = __fn_SetComboChallenge;
         byte* paramsPtr = stackalloc byte[24];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ColourID, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ComboNumber, paramsPtr + 4);
@@ -131,12 +139,14 @@ public partial class RHudExtensionHealth : BmSDK.BmGame.RHudExtension, BmSDK.IGa
         return;
     }
 
+    private static BmSDK.Function __fn_SetComboLevel;
     /// <summary>
     /// Function: SetComboLevel
     /// </summary>
     public unsafe virtual void SetComboLevel(int Value, int iPowerUpLevel)
     {
-        var funcManaged = this.FindFunction("SetComboLevel", false);
+        if (__fn_SetComboLevel?.IsValid != true) __fn_SetComboLevel = this.FindFunction("SetComboLevel", true);
+        var funcManaged = __fn_SetComboLevel;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Value, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(iPowerUpLevel, paramsPtr + 4);
@@ -144,12 +154,14 @@ public partial class RHudExtensionHealth : BmSDK.BmGame.RHudExtension, BmSDK.IGa
         return;
     }
 
+    private static BmSDK.Function __fn_SetCombo;
     /// <summary>
     /// Function: SetCombo
     /// </summary>
     public unsafe virtual void SetCombo(int Value, bool bPowerUp)
     {
-        var funcManaged = this.FindFunction("SetCombo", false);
+        if (__fn_SetCombo?.IsValid != true) __fn_SetCombo = this.FindFunction("SetCombo", true);
+        var funcManaged = __fn_SetCombo;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Value, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bPowerUp, paramsPtr + 4);
@@ -157,12 +169,14 @@ public partial class RHudExtensionHealth : BmSDK.BmGame.RHudExtension, BmSDK.IGa
         return;
     }
 
+    private static BmSDK.Function __fn_ShowWallClimbBonus;
     /// <summary>
     /// Function: ShowWallClimbBonus
     /// </summary>
     public unsafe virtual void ShowWallClimbBonus(BmSDK.FString BonusTitle, BmSDK.FString BonusDetail)
     {
-        var funcManaged = this.FindFunction("ShowWallClimbBonus", false);
+        if (__fn_ShowWallClimbBonus?.IsValid != true) __fn_ShowWallClimbBonus = this.FindFunction("ShowWallClimbBonus", true);
+        var funcManaged = __fn_ShowWallClimbBonus;
         byte* paramsPtr = stackalloc byte[24];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(BonusTitle, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(BonusDetail, paramsPtr + 12);
@@ -170,12 +184,14 @@ public partial class RHudExtensionHealth : BmSDK.BmGame.RHudExtension, BmSDK.IGa
         return;
     }
 
+    private static BmSDK.Function __fn_ShowTwoStringBonus;
     /// <summary>
     /// Function: ShowTwoStringBonus
     /// </summary>
     public unsafe virtual void ShowTwoStringBonus(BmSDK.FString BonusTitle, BmSDK.FString BonusDetail)
     {
-        var funcManaged = this.FindFunction("ShowTwoStringBonus", false);
+        if (__fn_ShowTwoStringBonus?.IsValid != true) __fn_ShowTwoStringBonus = this.FindFunction("ShowTwoStringBonus", true);
+        var funcManaged = __fn_ShowTwoStringBonus;
         byte* paramsPtr = stackalloc byte[24];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(BonusTitle, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(BonusDetail, paramsPtr + 12);
@@ -183,60 +199,70 @@ public partial class RHudExtensionHealth : BmSDK.BmGame.RHudExtension, BmSDK.IGa
         return;
     }
 
+    private static BmSDK.Function __fn_SetLevelUpDisplaySuppressed;
     /// <summary>
     /// Function: SetLevelUpDisplaySuppressed
     /// </summary>
     public unsafe virtual void SetLevelUpDisplaySuppressed(bool _bLevelUpSuppressed)
     {
-        var funcManaged = this.FindFunction("SetLevelUpDisplaySuppressed", false);
+        if (__fn_SetLevelUpDisplaySuppressed?.IsValid != true) __fn_SetLevelUpDisplaySuppressed = this.FindFunction("SetLevelUpDisplaySuppressed", true);
+        var funcManaged = __fn_SetLevelUpDisplaySuppressed;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(_bLevelUpSuppressed, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_ShowLevelUp;
     /// <summary>
     /// Function: ShowLevelUp
     /// </summary>
     public unsafe virtual void ShowLevelUp(bool bShow)
     {
-        var funcManaged = this.FindFunction("ShowLevelUp", false);
+        if (__fn_ShowLevelUp?.IsValid != true) __fn_ShowLevelUp = this.FindFunction("ShowLevelUp", true);
+        var funcManaged = __fn_ShowLevelUp;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bShow, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_ShowLevelUpTrigger;
     /// <summary>
     /// Function: ShowLevelUpTrigger
     /// </summary>
     public unsafe virtual void ShowLevelUpTrigger(bool bShow)
     {
-        var funcManaged = this.FindFunction("ShowLevelUpTrigger", false);
+        if (__fn_ShowLevelUpTrigger?.IsValid != true) __fn_ShowLevelUpTrigger = this.FindFunction("ShowLevelUpTrigger", true);
+        var funcManaged = __fn_ShowLevelUpTrigger;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bShow, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_ShowXPBar;
     /// <summary>
     /// Function: ShowXPBar
     /// </summary>
     public unsafe virtual void ShowXPBar(bool bShow)
     {
-        var funcManaged = this.FindFunction("ShowXPBar", false);
+        if (__fn_ShowXPBar?.IsValid != true) __fn_ShowXPBar = this.FindFunction("ShowXPBar", true);
+        var funcManaged = __fn_ShowXPBar;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bShow, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_SetXPBar;
     /// <summary>
     /// Function: SetXPBar
     /// </summary>
     public unsafe virtual void SetXPBar(int Current, int Maximum)
     {
-        var funcManaged = this.FindFunction("SetXPBar", false);
+        if (__fn_SetXPBar?.IsValid != true) __fn_SetXPBar = this.FindFunction("SetXPBar", true);
+        var funcManaged = __fn_SetXPBar;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Current, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Maximum, paramsPtr + 4);
@@ -244,24 +270,28 @@ public partial class RHudExtensionHealth : BmSDK.BmGame.RHudExtension, BmSDK.IGa
         return;
     }
 
+    private static BmSDK.Function __fn_ShowLootBar;
     /// <summary>
     /// Function: ShowLootBar
     /// </summary>
     public unsafe virtual void ShowLootBar(bool bShow)
     {
-        var funcManaged = this.FindFunction("ShowLootBar", false);
+        if (__fn_ShowLootBar?.IsValid != true) __fn_ShowLootBar = this.FindFunction("ShowLootBar", true);
+        var funcManaged = __fn_ShowLootBar;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bShow, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_SetLootBar;
     /// <summary>
     /// Function: SetLootBar
     /// </summary>
     public unsafe virtual void SetLootBar(int Current, int Maximum)
     {
-        var funcManaged = this.FindFunction("SetLootBar", false);
+        if (__fn_SetLootBar?.IsValid != true) __fn_SetLootBar = this.FindFunction("SetLootBar", true);
+        var funcManaged = __fn_SetLootBar;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Current, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Maximum, paramsPtr + 4);
@@ -269,47 +299,55 @@ public partial class RHudExtensionHealth : BmSDK.BmGame.RHudExtension, BmSDK.IGa
         return;
     }
 
+    private static BmSDK.Function __fn_SetVisibilityPrivate;
     /// <summary>
     /// Function: SetVisibilityPrivate
     /// </summary>
     public unsafe virtual void SetVisibilityPrivate(bool bShow)
     {
-        var funcManaged = this.FindFunction("SetVisibilityPrivate", false);
+        if (__fn_SetVisibilityPrivate?.IsValid != true) __fn_SetVisibilityPrivate = this.FindFunction("SetVisibilityPrivate", true);
+        var funcManaged = __fn_SetVisibilityPrivate;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bShow, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_CheckWhetherShouldBeVisible;
     /// <summary>
     /// Function: CheckWhetherShouldBeVisible
     /// </summary>
     public unsafe virtual void CheckWhetherShouldBeVisible()
     {
-        var funcManaged = this.FindFunction("CheckWhetherShouldBeVisible", false);
+        if (__fn_CheckWhetherShouldBeVisible?.IsValid != true) __fn_CheckWhetherShouldBeVisible = this.FindFunction("CheckWhetherShouldBeVisible", true);
+        var funcManaged = __fn_CheckWhetherShouldBeVisible;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_ShowHealthBar;
     /// <summary>
     /// Function: ShowHealthBar
     /// </summary>
     public unsafe virtual void ShowHealthBar(bool bShow)
     {
-        var funcManaged = this.FindFunction("ShowHealthBar", false);
+        if (__fn_ShowHealthBar?.IsValid != true) __fn_ShowHealthBar = this.FindFunction("ShowHealthBar", true);
+        var funcManaged = __fn_ShowHealthBar;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bShow, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_SetArmourLevel;
     /// <summary>
     /// Function: SetArmourLevel
     /// </summary>
     public unsafe virtual void SetArmourLevel(int armour_type, int current_armour, int max_armour)
     {
-        var funcManaged = this.FindFunction("SetArmourLevel", false);
+        if (__fn_SetArmourLevel?.IsValid != true) __fn_SetArmourLevel = this.FindFunction("SetArmourLevel", true);
+        var funcManaged = __fn_SetArmourLevel;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(armour_type, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(current_armour, paramsPtr + 4);
@@ -318,48 +356,56 @@ public partial class RHudExtensionHealth : BmSDK.BmGame.RHudExtension, BmSDK.IGa
         return;
     }
 
+    private static BmSDK.Function __fn_SetPoisonLevel;
     /// <summary>
     /// Function: SetPoisonLevel
     /// </summary>
     public unsafe virtual void SetPoisonLevel(int PoisonLevel)
     {
-        var funcManaged = this.FindFunction("SetPoisonLevel", false);
+        if (__fn_SetPoisonLevel?.IsValid != true) __fn_SetPoisonLevel = this.FindFunction("SetPoisonLevel", true);
+        var funcManaged = __fn_SetPoisonLevel;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(PoisonLevel, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_SetPoisonChangePeriod;
     /// <summary>
     /// Function: SetPoisonChangePeriod
     /// </summary>
     public unsafe virtual void SetPoisonChangePeriod(float new_period)
     {
-        var funcManaged = this.FindFunction("SetPoisonChangePeriod", false);
+        if (__fn_SetPoisonChangePeriod?.IsValid != true) __fn_SetPoisonChangePeriod = this.FindFunction("SetPoisonChangePeriod", true);
+        var funcManaged = __fn_SetPoisonChangePeriod;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(new_period, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_PoisonedMax;
     /// <summary>
     /// Function: PoisonedMax
     /// </summary>
     public unsafe virtual int PoisonedMax(int MaximumHealth)
     {
-        var funcManaged = this.FindFunction("PoisonedMax", false);
+        if (__fn_PoisonedMax?.IsValid != true) __fn_PoisonedMax = this.FindFunction("PoisonedMax", true);
+        var funcManaged = __fn_PoisonedMax;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(MaximumHealth, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<int>(paramsPtr + 4);
     }
 
+    private static BmSDK.Function __fn_PoisonedHealth;
     /// <summary>
     /// Function: PoisonedHealth
     /// </summary>
     public unsafe virtual int PoisonedHealth(int CurrentHealth, int MaximumHealth)
     {
-        var funcManaged = this.FindFunction("PoisonedHealth", false);
+        if (__fn_PoisonedHealth?.IsValid != true) __fn_PoisonedHealth = this.FindFunction("PoisonedHealth", true);
+        var funcManaged = __fn_PoisonedHealth;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(CurrentHealth, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(MaximumHealth, paramsPtr + 4);
@@ -367,12 +413,14 @@ public partial class RHudExtensionHealth : BmSDK.BmGame.RHudExtension, BmSDK.IGa
         return BmSDK.Framework.MarshalUtil.ToManaged<int>(paramsPtr + 8);
     }
 
+    private static BmSDK.Function __fn_SetHealthBarWithPoisonEffectPrivate;
     /// <summary>
     /// Function: SetHealthBarWithPoisonEffectPrivate
     /// </summary>
     public unsafe virtual void SetHealthBarWithPoisonEffectPrivate(int Current, int Maximum)
     {
-        var funcManaged = this.FindFunction("SetHealthBarWithPoisonEffectPrivate", false);
+        if (__fn_SetHealthBarWithPoisonEffectPrivate?.IsValid != true) __fn_SetHealthBarWithPoisonEffectPrivate = this.FindFunction("SetHealthBarWithPoisonEffectPrivate", true);
+        var funcManaged = __fn_SetHealthBarWithPoisonEffectPrivate;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Current, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Maximum, paramsPtr + 4);
@@ -380,12 +428,14 @@ public partial class RHudExtensionHealth : BmSDK.BmGame.RHudExtension, BmSDK.IGa
         return;
     }
 
+    private static BmSDK.Function __fn_SetPoisonHealthBarScaled;
     /// <summary>
     /// Function: SetPoisonHealthBarScaled
     /// </summary>
     public unsafe virtual void SetPoisonHealthBarScaled(int Current, int Maximum)
     {
-        var funcManaged = this.FindFunction("SetPoisonHealthBarScaled", false);
+        if (__fn_SetPoisonHealthBarScaled?.IsValid != true) __fn_SetPoisonHealthBarScaled = this.FindFunction("SetPoisonHealthBarScaled", true);
+        var funcManaged = __fn_SetPoisonHealthBarScaled;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Current, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Maximum, paramsPtr + 4);
@@ -393,12 +443,14 @@ public partial class RHudExtensionHealth : BmSDK.BmGame.RHudExtension, BmSDK.IGa
         return;
     }
 
+    private static BmSDK.Function __fn_SetHealthBarWithPoisonEffect;
     /// <summary>
     /// Function: SetHealthBarWithPoisonEffect
     /// </summary>
     public unsafe virtual void SetHealthBarWithPoisonEffect(int Current, int Maximum)
     {
-        var funcManaged = this.FindFunction("SetHealthBarWithPoisonEffect", false);
+        if (__fn_SetHealthBarWithPoisonEffect?.IsValid != true) __fn_SetHealthBarWithPoisonEffect = this.FindFunction("SetHealthBarWithPoisonEffect", true);
+        var funcManaged = __fn_SetHealthBarWithPoisonEffect;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Current, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Maximum, paramsPtr + 4);
@@ -406,12 +458,14 @@ public partial class RHudExtensionHealth : BmSDK.BmGame.RHudExtension, BmSDK.IGa
         return;
     }
 
+    private static BmSDK.Function __fn_SetHealthBarCurrent;
     /// <summary>
     /// Function: SetHealthBarCurrent
     /// </summary>
     public unsafe virtual void SetHealthBarCurrent(int Current, int Maximum)
     {
-        var funcManaged = this.FindFunction("SetHealthBarCurrent", false);
+        if (__fn_SetHealthBarCurrent?.IsValid != true) __fn_SetHealthBarCurrent = this.FindFunction("SetHealthBarCurrent", true);
+        var funcManaged = __fn_SetHealthBarCurrent;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Current, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Maximum, paramsPtr + 4);
@@ -419,12 +473,14 @@ public partial class RHudExtensionHealth : BmSDK.BmGame.RHudExtension, BmSDK.IGa
         return;
     }
 
+    private static BmSDK.Function __fn_SetHealthBarPrivate;
     /// <summary>
     /// Function: SetHealthBarPrivate
     /// </summary>
     public unsafe virtual void SetHealthBarPrivate(int Current, int Maximum)
     {
-        var funcManaged = this.FindFunction("SetHealthBarPrivate", false);
+        if (__fn_SetHealthBarPrivate?.IsValid != true) __fn_SetHealthBarPrivate = this.FindFunction("SetHealthBarPrivate", true);
+        var funcManaged = __fn_SetHealthBarPrivate;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Current, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Maximum, paramsPtr + 4);
@@ -432,12 +488,14 @@ public partial class RHudExtensionHealth : BmSDK.BmGame.RHudExtension, BmSDK.IGa
         return;
     }
 
+    private static BmSDK.Function __fn_SetHealthBarScaled;
     /// <summary>
     /// Function: SetHealthBarScaled
     /// </summary>
     public unsafe virtual void SetHealthBarScaled(int Current, int Maximum)
     {
-        var funcManaged = this.FindFunction("SetHealthBarScaled", false);
+        if (__fn_SetHealthBarScaled?.IsValid != true) __fn_SetHealthBarScaled = this.FindFunction("SetHealthBarScaled", true);
+        var funcManaged = __fn_SetHealthBarScaled;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Current, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Maximum, paramsPtr + 4);
@@ -445,12 +503,14 @@ public partial class RHudExtensionHealth : BmSDK.BmGame.RHudExtension, BmSDK.IGa
         return;
     }
 
+    private static BmSDK.Function __fn_SetHealthBar;
     /// <summary>
     /// Function: SetHealthBar
     /// </summary>
     public unsafe virtual void SetHealthBar(int Current, int Maximum)
     {
-        var funcManaged = this.FindFunction("SetHealthBar", false);
+        if (__fn_SetHealthBar?.IsValid != true) __fn_SetHealthBar = this.FindFunction("SetHealthBar", true);
+        var funcManaged = __fn_SetHealthBar;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Current, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Maximum, paramsPtr + 4);
@@ -458,12 +518,14 @@ public partial class RHudExtensionHealth : BmSDK.BmGame.RHudExtension, BmSDK.IGa
         return;
     }
 
+    private static BmSDK.Function __fn_GetScaledHealth;
     /// <summary>
     /// Function: GetScaledHealth
     /// </summary>
     public unsafe virtual int GetScaledHealth(int Current, int Maximum)
     {
-        var funcManaged = this.FindFunction("GetScaledHealth", false);
+        if (__fn_GetScaledHealth?.IsValid != true) __fn_GetScaledHealth = this.FindFunction("GetScaledHealth", true);
+        var funcManaged = __fn_GetScaledHealth;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Current, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Maximum, paramsPtr + 4);
@@ -471,23 +533,27 @@ public partial class RHudExtensionHealth : BmSDK.BmGame.RHudExtension, BmSDK.IGa
         return BmSDK.Framework.MarshalUtil.ToManaged<int>(paramsPtr + 8);
     }
 
+    private static BmSDK.Function __fn_ShowCharacterName;
     /// <summary>
     /// Function: ShowCharacterName
     /// </summary>
     public unsafe virtual void ShowCharacterName()
     {
-        var funcManaged = this.FindFunction("ShowCharacterName", false);
+        if (__fn_ShowCharacterName?.IsValid != true) __fn_ShowCharacterName = this.FindFunction("ShowCharacterName", true);
+        var funcManaged = __fn_ShowCharacterName;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_InitHealthBarPrivate;
     /// <summary>
     /// Function: InitHealthBarPrivate
     /// </summary>
     public unsafe virtual void InitHealthBarPrivate(int Current, int Maximum)
     {
-        var funcManaged = this.FindFunction("InitHealthBarPrivate", false);
+        if (__fn_InitHealthBarPrivate?.IsValid != true) __fn_InitHealthBarPrivate = this.FindFunction("InitHealthBarPrivate", true);
+        var funcManaged = __fn_InitHealthBarPrivate;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Current, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Maximum, paramsPtr + 4);
@@ -495,12 +561,14 @@ public partial class RHudExtensionHealth : BmSDK.BmGame.RHudExtension, BmSDK.IGa
         return;
     }
 
+    private static BmSDK.Function __fn_InitHealthBar;
     /// <summary>
     /// Function: InitHealthBar
     /// </summary>
     public unsafe virtual void InitHealthBar(int Current, int Maximum)
     {
-        var funcManaged = this.FindFunction("InitHealthBar", false);
+        if (__fn_InitHealthBar?.IsValid != true) __fn_InitHealthBar = this.FindFunction("InitHealthBar", true);
+        var funcManaged = __fn_InitHealthBar;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Current, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Maximum, paramsPtr + 4);
@@ -508,23 +576,25 @@ public partial class RHudExtensionHealth : BmSDK.BmGame.RHudExtension, BmSDK.IGa
         return;
     }
 
+    private static BmSDK.FName __name_Close;
     /// <summary>
     /// Function: Close
     /// </summary>
     public unsafe override void Close()
     {
-        var funcManaged = this.FindFunction("Close", false);
+        var funcManaged = this.FindFunction(ref __name_Close, "Close", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_Init;
     /// <summary>
     /// Function: Init
     /// </summary>
     public unsafe override bool Init(BmSDK.BmGame.RPlayerController _RPC, BmSDK.FString _ExtensionName, BmSDK.FString _ExtensionPath)
     {
-        var funcManaged = this.FindFunction("Init", false);
+        var funcManaged = this.FindFunction(ref __name_Init, "Init", false);
         byte* paramsPtr = stackalloc byte[44];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(_RPC, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(_ExtensionName, paramsPtr + 4);

@@ -78,144 +78,157 @@ public partial class RControllableChatteringTeethBase : BmSDK.Engine.Pawn, BmSDK
         where TComponent : class, Framework.IScriptComponent<RControllableChatteringTeethBase>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_AlertPeopleToExplosion;
     /// <summary>
     /// Function: AlertPeopleToExplosion
     /// </summary>
     public unsafe virtual void AlertPeopleToExplosion()
     {
-        var funcManaged = this.FindFunction("AlertPeopleToExplosion", false);
+        var funcManaged = this.FindFunction(ref __name_AlertPeopleToExplosion, "AlertPeopleToExplosion", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_DamageNearbyFractureWalls;
     /// <summary>
     /// Function: DamageNearbyFractureWalls
     /// </summary>
     public unsafe virtual void DamageNearbyFractureWalls()
     {
-        var funcManaged = this.FindFunction("DamageNearbyFractureWalls", false);
+        var funcManaged = this.FindFunction(ref __name_DamageNearbyFractureWalls, "DamageNearbyFractureWalls", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_DamageNearbyPeople;
     /// <summary>
     /// Function: DamageNearbyPeople
     /// </summary>
     public unsafe virtual void DamageNearbyPeople()
     {
-        var funcManaged = this.FindFunction("DamageNearbyPeople", false);
+        var funcManaged = this.FindFunction(ref __name_DamageNearbyPeople, "DamageNearbyPeople", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_TriggerExplodeEffects;
     /// <summary>
     /// Function: TriggerExplodeEffects
     /// </summary>
     public unsafe virtual void TriggerExplodeEffects()
     {
-        var funcManaged = this.FindFunction("TriggerExplodeEffects", false);
+        var funcManaged = this.FindFunction(ref __name_TriggerExplodeEffects, "TriggerExplodeEffects", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_TriggerDropSound;
     /// <summary>
     /// Function: TriggerDropSound
     /// </summary>
     public unsafe virtual void TriggerDropSound()
     {
-        var funcManaged = this.FindFunction("TriggerDropSound", false);
+        var funcManaged = this.FindFunction(ref __name_TriggerDropSound, "TriggerDropSound", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_TriggerExplosionRumble;
     /// <summary>
     /// Function: TriggerExplosionRumble
     /// </summary>
     public unsafe virtual void TriggerExplosionRumble()
     {
-        var funcManaged = this.FindFunction("TriggerExplosionRumble", false);
+        var funcManaged = this.FindFunction(ref __name_TriggerExplosionRumble, "TriggerExplosionRumble", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_ApplyExplosionCameraShake;
     /// <summary>
     /// Function: ApplyExplosionCameraShake
     /// </summary>
     public unsafe virtual void ApplyExplosionCameraShake()
     {
-        var funcManaged = this.FindFunction("ApplyExplosionCameraShake", false);
+        var funcManaged = this.FindFunction(ref __name_ApplyExplosionCameraShake, "ApplyExplosionCameraShake", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_RemoveTeethPhysics;
     /// <summary>
     /// Function: RemoveTeethPhysics
     /// </summary>
     public unsafe virtual void RemoveTeethPhysics()
     {
-        var funcManaged = this.FindFunction("RemoveTeethPhysics", false);
+        var funcManaged = this.FindFunction(ref __name_RemoveTeethPhysics, "RemoveTeethPhysics", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_FinishStandSpecialMove;
     /// <summary>
     /// Function: FinishStandSpecialMove
     /// </summary>
     public unsafe virtual void FinishStandSpecialMove()
     {
-        var funcManaged = this.FindFunction("FinishStandSpecialMove", false);
+        var funcManaged = this.FindFunction(ref __name_FinishStandSpecialMove, "FinishStandSpecialMove", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_DestroyTeethCamera;
     /// <summary>
     /// Function: DestroyTeethCamera
     /// </summary>
     public unsafe virtual void DestroyTeethCamera()
     {
-        var funcManaged = this.FindFunction("DestroyTeethCamera", false);
+        var funcManaged = this.FindFunction(ref __name_DestroyTeethCamera, "DestroyTeethCamera", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_DestroyTeeth;
     /// <summary>
     /// Function: DestroyTeeth
     /// </summary>
     public unsafe virtual void DestroyTeeth()
     {
-        var funcManaged = this.FindFunction("DestroyTeeth", false);
+        var funcManaged = this.FindFunction(ref __name_DestroyTeeth, "DestroyTeeth", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_PlayPreExplodeAnim;
     /// <summary>
     /// Function: PlayPreExplodeAnim
     /// </summary>
     public unsafe virtual void PlayPreExplodeAnim()
     {
-        var funcManaged = this.FindFunction("PlayPreExplodeAnim", false);
+        var funcManaged = this.FindFunction(ref __name_PlayPreExplodeAnim, "PlayPreExplodeAnim", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_GetJumpBlenderAnimNode;
     /// <summary>
     /// Function: GetJumpBlenderAnimNode
     /// </summary>
     public unsafe virtual BmSDK.Engine.AnimNodeCrossfader GetJumpBlenderAnimNode()
     {
-        var funcManaged = this.FindFunction("GetJumpBlenderAnimNode", false);
+        var funcManaged = this.FindFunction(ref __name_GetJumpBlenderAnimNode, "GetJumpBlenderAnimNode", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AnimNodeCrossfader>(paramsPtr + 0);

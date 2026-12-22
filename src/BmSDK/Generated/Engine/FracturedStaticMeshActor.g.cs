@@ -78,45 +78,53 @@ public partial class FracturedStaticMeshActor : BmSDK.Engine.Actor, BmSDK.IGameO
         where TComponent : class, Framework.IScriptComponent<FracturedStaticMeshActor>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_SetLoseChunkReplacementMaterial;
     /// <summary>
     /// Function: SetLoseChunkReplacementMaterial
     /// </summary>
     public unsafe virtual void SetLoseChunkReplacementMaterial()
     {
-        var funcManaged = this.FindFunction("SetLoseChunkReplacementMaterial", false);
+        if (__fn_SetLoseChunkReplacementMaterial?.IsValid != true) __fn_SetLoseChunkReplacementMaterial = this.FindFunction("SetLoseChunkReplacementMaterial", true);
+        var funcManaged = __fn_SetLoseChunkReplacementMaterial;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_HideFragmentsToMaximizeMemoryUsage;
     /// <summary>
     /// Function: HideFragmentsToMaximizeMemoryUsage
     /// </summary>
     public unsafe virtual void HideFragmentsToMaximizeMemoryUsage()
     {
-        var funcManaged = this.FindFunction("HideFragmentsToMaximizeMemoryUsage", false);
+        if (__fn_HideFragmentsToMaximizeMemoryUsage?.IsValid != true) __fn_HideFragmentsToMaximizeMemoryUsage = this.FindFunction("HideFragmentsToMaximizeMemoryUsage", true);
+        var funcManaged = __fn_HideFragmentsToMaximizeMemoryUsage;
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_HideOneFragment;
     /// <summary>
     /// Function: HideOneFragment
     /// </summary>
     public unsafe virtual void HideOneFragment()
     {
-        var funcManaged = this.FindFunction("HideOneFragment", false);
+        if (__fn_HideOneFragment?.IsValid != true) __fn_HideOneFragment = this.FindFunction("HideOneFragment", true);
+        var funcManaged = __fn_HideOneFragment;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_ResetVisibility;
     /// <summary>
     /// Function: ResetVisibility
     /// </summary>
     public unsafe virtual void ResetVisibility()
     {
-        var funcManaged = this.FindFunction("ResetVisibility", false);
+        if (__fn_ResetVisibility?.IsValid != true) __fn_ResetVisibility = this.FindFunction("ResetVisibility", true);
+        var funcManaged = __fn_ResetVisibility;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -129,12 +137,14 @@ public partial class FracturedStaticMeshActor : BmSDK.Engine.Actor, BmSDK.IGameO
         return;
     }
 
+    private static BmSDK.Function __fn_RepairAllParts;
     /// <summary>
     /// Function: RepairAllParts
     /// </summary>
     public unsafe virtual void RepairAllParts()
     {
-        var funcManaged = this.FindFunction("RepairAllParts", false);
+        if (__fn_RepairAllParts?.IsValid != true) __fn_RepairAllParts = this.FindFunction("RepairAllParts", true);
+        var funcManaged = __fn_RepairAllParts;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -147,12 +157,14 @@ public partial class FracturedStaticMeshActor : BmSDK.Engine.Actor, BmSDK.IGameO
         return;
     }
 
+    private static BmSDK.Function __fn_BreakOffAllParts;
     /// <summary>
     /// Function: BreakOffAllParts
     /// </summary>
     public unsafe virtual void BreakOffAllParts(System.Numerics.Vector3 ExplodeVelocity, bool bIncludeSupportChunks, bool bWantPhysChunksAndParticles, BmSDK.Engine.Actor BreakInstigator, int ChunkSize = default, bool bAllowDamagedEventFiring = default)
     {
-        var funcManaged = this.FindFunction("BreakOffAllParts", false);
+        if (__fn_BreakOffAllParts?.IsValid != true) __fn_BreakOffAllParts = this.FindFunction("BreakOffAllParts", true);
+        var funcManaged = __fn_BreakOffAllParts;
         byte* paramsPtr = stackalloc byte[32];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ExplodeVelocity, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bIncludeSupportChunks, paramsPtr + 12);
@@ -171,12 +183,14 @@ public partial class FracturedStaticMeshActor : BmSDK.Engine.Actor, BmSDK.IGameO
         return;
     }
 
+    private static BmSDK.Function __fn_BreakOffPartsInRadiusConstantVel;
     /// <summary>
     /// Function: BreakOffPartsInRadiusConstantVel
     /// </summary>
     public unsafe virtual void BreakOffPartsInRadiusConstantVel(System.Numerics.Vector3 Origin, float Radius, System.Numerics.Vector3 LinearVel, System.Numerics.Vector3 AngularVel, bool bWantPhysChunksAndParticles, BmSDK.Engine.Actor BreakInstigator, bool bAllowDamagedEventFiring = default)
     {
-        var funcManaged = this.FindFunction("BreakOffPartsInRadiusConstantVel", false);
+        if (__fn_BreakOffPartsInRadiusConstantVel?.IsValid != true) __fn_BreakOffPartsInRadiusConstantVel = this.FindFunction("BreakOffPartsInRadiusConstantVel", true);
+        var funcManaged = __fn_BreakOffPartsInRadiusConstantVel;
         byte* paramsPtr = stackalloc byte[52];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Origin, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Radius, paramsPtr + 12);
@@ -196,12 +210,14 @@ public partial class FracturedStaticMeshActor : BmSDK.Engine.Actor, BmSDK.IGameO
         return;
     }
 
+    private static BmSDK.Function __fn_BreakOffPartsInRadius;
     /// <summary>
     /// Function: BreakOffPartsInRadius
     /// </summary>
     public unsafe virtual void BreakOffPartsInRadius(System.Numerics.Vector3 Origin, float Radius, float RBStrength, bool bWantPhysChunksAndParticles, BmSDK.Engine.Actor BreakInstigator, bool bAllowDamagedEventFiring = default, System.Numerics.Vector3 BlastOriginOffset = default)
     {
-        var funcManaged = this.FindFunction("BreakOffPartsInRadius", false);
+        if (__fn_BreakOffPartsInRadius?.IsValid != true) __fn_BreakOffPartsInRadius = this.FindFunction("BreakOffPartsInRadius", true);
+        var funcManaged = __fn_BreakOffPartsInRadius;
         byte* paramsPtr = stackalloc byte[44];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Origin, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Radius, paramsPtr + 12);
@@ -221,12 +237,14 @@ public partial class FracturedStaticMeshActor : BmSDK.Engine.Actor, BmSDK.IGameO
         return;
     }
 
+    private static BmSDK.Function __fn_BreakOffParts;
     /// <summary>
     /// Function: BreakOffParts
     /// </summary>
     public unsafe virtual void BreakOffParts(BmSDK.TArray<int> PartIndices, bool bWantPhysChunksAndParticles, System.Numerics.Vector3 PartVel, System.Numerics.Vector3 PartAngVel, BmSDK.Engine.Actor BreakInstigator, int NumPartsSpawnedThisFrame = default, bool bAllowDamagedEventFiring = default, bool bSupressStateSaving = default)
     {
-        var funcManaged = this.FindFunction("BreakOffParts", false);
+        if (__fn_BreakOffParts?.IsValid != true) __fn_BreakOffParts = this.FindFunction("BreakOffParts", true);
+        var funcManaged = __fn_BreakOffParts;
         byte* paramsPtr = stackalloc byte[56];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(PartIndices, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bWantPhysChunksAndParticles, paramsPtr + 12);
@@ -247,12 +265,13 @@ public partial class FracturedStaticMeshActor : BmSDK.Engine.Actor, BmSDK.IGameO
         return;
     }
 
+    private static BmSDK.FName __name_LocalBreakOffParts;
     /// <summary>
     /// Function: LocalBreakOffParts
     /// </summary>
     public unsafe virtual void LocalBreakOffParts(BmSDK.Engine.FracturedStaticMeshActor.FBreakOffPartsData BreakData, BmSDK.Engine.Actor BreakInstigator)
     {
-        var funcManaged = this.FindFunction("LocalBreakOffParts", false);
+        var funcManaged = this.FindFunction(ref __name_LocalBreakOffParts, "LocalBreakOffParts", false);
         byte* paramsPtr = stackalloc byte[88];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(BreakData, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(BreakInstigator, paramsPtr + 84);
@@ -267,12 +286,14 @@ public partial class FracturedStaticMeshActor : BmSDK.Engine.Actor, BmSDK.IGameO
         return;
     }
 
+    private static BmSDK.Function __fn_FindPartsInDirection;
     /// <summary>
     /// Function: FindPartsInDirection
     /// </summary>
     public unsafe virtual void FindPartsInDirection(System.Numerics.Vector3 Direction, int NumParts, bool bOnlyDestroyableParts, out BmSDK.TArray<int> OutPartIndices)
     {
-        var funcManaged = this.FindFunction("FindPartsInDirection", false);
+        if (__fn_FindPartsInDirection?.IsValid != true) __fn_FindPartsInDirection = this.FindFunction("FindPartsInDirection", true);
+        var funcManaged = __fn_FindPartsInDirection;
         byte* paramsPtr = stackalloc byte[32];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Direction, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NumParts, paramsPtr + 12);
@@ -289,24 +310,26 @@ public partial class FracturedStaticMeshActor : BmSDK.Engine.Actor, BmSDK.IGameO
         return;
     }
 
+    private static BmSDK.FName __name_Explode;
     /// <summary>
     /// Function: Explode
     /// </summary>
     public unsafe virtual void Explode(BmSDK.Engine.Actor BreakInstigator)
     {
-        var funcManaged = this.FindFunction("Explode", false);
+        var funcManaged = this.FindFunction(ref __name_Explode, "Explode", false);
         byte* paramsPtr = stackalloc byte[88];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(BreakInstigator, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_TakeDamage;
     /// <summary>
     /// Function: TakeDamage
     /// </summary>
     public unsafe override void TakeDamage(int Damage, BmSDK.Engine.Controller EventInstigator, System.Numerics.Vector3 HitLocation, System.Numerics.Vector3 Momentum, BmSDK.Class DamageType, BmSDK.Engine.Actor.FTraceHitInfo HitInfo = default, BmSDK.Engine.Actor DamageCauser = default)
     {
-        var funcManaged = this.FindFunction("TakeDamage", false);
+        var funcManaged = this.FindFunction(ref __name_TakeDamage, "TakeDamage", false);
         byte* paramsPtr = stackalloc byte[248];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Damage, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(EventInstigator, paramsPtr + 4);
@@ -319,12 +342,14 @@ public partial class FracturedStaticMeshActor : BmSDK.Engine.Actor, BmSDK.IGameO
         return;
     }
 
+    private static BmSDK.Function __fn_FractureEffectIsRelevant;
     /// <summary>
     /// Function: FractureEffectIsRelevant
     /// </summary>
     public unsafe virtual bool FractureEffectIsRelevant(bool bForceDedicated, BmSDK.Engine.Pawn EffectInstigator, out byte bWantPhysChunksAndParticles)
     {
-        var funcManaged = this.FindFunction("FractureEffectIsRelevant", false);
+        if (__fn_FractureEffectIsRelevant?.IsValid != true) __fn_FractureEffectIsRelevant = this.FindFunction("FractureEffectIsRelevant", true);
+        var funcManaged = __fn_FractureEffectIsRelevant;
         byte* paramsPtr = stackalloc byte[60];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bForceDedicated, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(EffectInstigator, paramsPtr + 4);
@@ -333,35 +358,40 @@ public partial class FracturedStaticMeshActor : BmSDK.Engine.Actor, BmSDK.IGameO
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 12);
     }
 
+    private static BmSDK.FName __name_OnDamaged;
     /// <summary>
     /// Function: OnDamaged
     /// </summary>
     public unsafe virtual void OnDamaged()
     {
-        var funcManaged = this.FindFunction("OnDamaged", false);
+        var funcManaged = this.FindFunction(ref __name_OnDamaged, "OnDamaged", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_IsFracturedByDamageType;
     /// <summary>
     /// Function: IsFracturedByDamageType
     /// </summary>
     public unsafe virtual bool IsFracturedByDamageType(BmSDK.Class dmgType)
     {
-        var funcManaged = this.FindFunction("IsFracturedByDamageType", false);
+        if (__fn_IsFracturedByDamageType?.IsValid != true) __fn_IsFracturedByDamageType = this.FindFunction("IsFracturedByDamageType", true);
+        var funcManaged = __fn_IsFracturedByDamageType;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(dmgType, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 4);
     }
 
+    private static BmSDK.Function __fn_SpawnDeferredParts;
     /// <summary>
     /// Function: SpawnDeferredParts
     /// </summary>
     public unsafe virtual bool SpawnDeferredParts()
     {
-        var funcManaged = this.FindFunction("SpawnDeferredParts", false);
+        if (__fn_SpawnDeferredParts?.IsValid != true) __fn_SpawnDeferredParts = this.FindFunction("SpawnDeferredParts", true);
+        var funcManaged = __fn_SpawnDeferredParts;
         byte* paramsPtr = stackalloc byte[4];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -374,12 +404,14 @@ public partial class FracturedStaticMeshActor : BmSDK.Engine.Actor, BmSDK.IGameO
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_BreakOffIsolatedIslands;
     /// <summary>
     /// Function: BreakOffIsolatedIslands
     /// </summary>
     public unsafe virtual void BreakOffIsolatedIslands(out BmSDK.TArray<byte> FragmentVis, BmSDK.TArray<int> IgnoreFrags, System.Numerics.Vector3 ChunkDir, BmSDK.TArray<BmSDK.Engine.FracturedStaticMeshPart> DisableCollWithPart, bool bWantPhysChunks, bool bAllowDamagedEventFiring = default)
     {
-        var funcManaged = this.FindFunction("BreakOffIsolatedIslands", false);
+        if (__fn_BreakOffIsolatedIslands?.IsValid != true) __fn_BreakOffIsolatedIslands = this.FindFunction("BreakOffIsolatedIslands", true);
+        var funcManaged = __fn_BreakOffIsolatedIslands;
         byte* paramsPtr = stackalloc byte[56];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(IgnoreFrags, paramsPtr + 12);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ChunkDir, paramsPtr + 24);
@@ -398,12 +430,14 @@ public partial class FracturedStaticMeshActor : BmSDK.Engine.Actor, BmSDK.IGameO
         return;
     }
 
+    private static BmSDK.Function __fn_ResetHealth;
     /// <summary>
     /// Function: ResetHealth
     /// </summary>
     public unsafe virtual void ResetHealth()
     {
-        var funcManaged = this.FindFunction("ResetHealth", false);
+        if (__fn_ResetHealth?.IsValid != true) __fn_ResetHealth = this.FindFunction("ResetHealth", true);
+        var funcManaged = __fn_ResetHealth;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -416,12 +450,14 @@ public partial class FracturedStaticMeshActor : BmSDK.Engine.Actor, BmSDK.IGameO
         return;
     }
 
+    private static BmSDK.Function __fn_FindMeshFractureSounds;
     /// <summary>
     /// Function: FindMeshFractureSounds
     /// </summary>
     public unsafe virtual void FindMeshFractureSounds(out BmSDK.Engine.AkEvent ExpFracSound, out BmSDK.Engine.AkEvent ChkFractureSound, out int NumChunksForExp)
     {
-        var funcManaged = this.FindFunction("FindMeshFractureSounds", false);
+        if (__fn_FindMeshFractureSounds?.IsValid != true) __fn_FindMeshFractureSounds = this.FindFunction("FindMeshFractureSounds", true);
+        var funcManaged = __fn_FindMeshFractureSounds;
         byte* paramsPtr = stackalloc byte[12];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -437,23 +473,26 @@ public partial class FracturedStaticMeshActor : BmSDK.Engine.Actor, BmSDK.IGameO
         return;
     }
 
+    private static BmSDK.FName __name_PostBeginPlay;
     /// <summary>
     /// Function: PostBeginPlay
     /// </summary>
     public unsafe override void PostBeginPlay()
     {
-        var funcManaged = this.FindFunction("PostBeginPlay", false);
+        var funcManaged = this.FindFunction(ref __name_PostBeginPlay, "PostBeginPlay", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_SpawnPart;
     /// <summary>
     /// Function: SpawnPart
     /// </summary>
     public unsafe virtual BmSDK.Engine.FracturedStaticMeshPart SpawnPart(int ChunkIndex, System.Numerics.Vector3 InitialVel, System.Numerics.Vector3 InitialAngVel, float RelativeScale, bool bExplosion)
     {
-        var funcManaged = this.FindFunction("SpawnPart", false);
+        if (__fn_SpawnPart?.IsValid != true) __fn_SpawnPart = this.FindFunction("SpawnPart", true);
+        var funcManaged = __fn_SpawnPart;
         byte* paramsPtr = stackalloc byte[40];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ChunkIndex, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(InitialVel, paramsPtr + 4);

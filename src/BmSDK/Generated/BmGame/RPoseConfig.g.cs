@@ -78,12 +78,14 @@ public partial class RPoseConfig : BmSDK.BmGame.RConfig, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<RPoseConfig>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_AddTransitionRelaxed;
     /// <summary>
     /// Function: AddTransitionRelaxed
     /// </summary>
     public unsafe virtual void AddTransitionRelaxed(BmSDK.FName MovementStanceA, BmSDK.FName MovementStanceB, BmSDK.FName FullBodyAnim, BmSDK.FName TransitionName = default)
     {
-        var funcManaged = this.FindFunction("AddTransitionRelaxed", false);
+        if (__fn_AddTransitionRelaxed?.IsValid != true) __fn_AddTransitionRelaxed = this.FindFunction("AddTransitionRelaxed", true);
+        var funcManaged = __fn_AddTransitionRelaxed;
         byte* paramsPtr = stackalloc byte[168];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(MovementStanceA, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(MovementStanceB, paramsPtr + 8);
@@ -93,12 +95,14 @@ public partial class RPoseConfig : BmSDK.BmGame.RConfig, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_AddPoseRelaxed;
     /// <summary>
     /// Function: AddPoseRelaxed
     /// </summary>
     public unsafe virtual void AddPoseRelaxed(BmSDK.FName MovementStance, BmSDK.FName IdleFullBodyAnim, BmSDK.BmGame.RAimingConfig IdleAimingConfig = default)
     {
-        var funcManaged = this.FindFunction("AddPoseRelaxed", false);
+        if (__fn_AddPoseRelaxed?.IsValid != true) __fn_AddPoseRelaxed = this.FindFunction("AddPoseRelaxed", true);
+        var funcManaged = __fn_AddPoseRelaxed;
         byte* paramsPtr = stackalloc byte[360];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(MovementStance, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(IdleFullBodyAnim, paramsPtr + 8);
@@ -107,12 +111,14 @@ public partial class RPoseConfig : BmSDK.BmGame.RConfig, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_AddPose;
     /// <summary>
     /// Function: AddPose
     /// </summary>
     public unsafe virtual void AddPose(BmSDK.FName MovementStance, BmSDK.FName WeaponStance, BmSDK.FName IdleFullBodyAnim, BmSDK.BmGame.RAimingConfig IdleAimingConfig = default, bool AllowTurningToAim = default)
     {
-        var funcManaged = this.FindFunction("AddPose", false);
+        if (__fn_AddPose?.IsValid != true) __fn_AddPose = this.FindFunction("AddPose", true);
+        var funcManaged = __fn_AddPose;
         byte* paramsPtr = stackalloc byte[372];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(MovementStance, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(WeaponStance, paramsPtr + 8);

@@ -78,12 +78,14 @@ public partial class RFlagManager : BmSDK.GameObject, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<RFlagManager>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_DumpFlagList;
     /// <summary>
     /// Function: DumpFlagList
     /// </summary>
     public unsafe virtual void DumpFlagList(BmSDK.FString Description = default)
     {
-        var funcManaged = this.FindFunction("DumpFlagList", false);
+        if (__fn_DumpFlagList?.IsValid != true) __fn_DumpFlagList = this.FindFunction("DumpFlagList", true);
+        var funcManaged = __fn_DumpFlagList;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Description, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -97,12 +99,14 @@ public partial class RFlagManager : BmSDK.GameObject, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_SetFlagListForChallengeMode;
     /// <summary>
     /// Function: SetFlagListForChallengeMode
     /// </summary>
     public unsafe virtual void SetFlagListForChallengeMode(out BmSDK.TArray<BmSDK.FString> flagsList)
     {
-        var funcManaged = this.FindFunction("SetFlagListForChallengeMode", false);
+        if (__fn_SetFlagListForChallengeMode?.IsValid != true) __fn_SetFlagListForChallengeMode = this.FindFunction("SetFlagListForChallengeMode", true);
+        var funcManaged = __fn_SetFlagListForChallengeMode;
         byte* paramsPtr = stackalloc byte[12];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -116,12 +120,14 @@ public partial class RFlagManager : BmSDK.GameObject, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_SetFlagList;
     /// <summary>
     /// Function: SetFlagList
     /// </summary>
     public unsafe virtual void SetFlagList(out BmSDK.TArray<BmSDK.FString> flagsList)
     {
-        var funcManaged = this.FindFunction("SetFlagList", false);
+        if (__fn_SetFlagList?.IsValid != true) __fn_SetFlagList = this.FindFunction("SetFlagList", true);
+        var funcManaged = __fn_SetFlagList;
         byte* paramsPtr = stackalloc byte[12];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -135,12 +141,14 @@ public partial class RFlagManager : BmSDK.GameObject, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_FindSetFlagsLike;
     /// <summary>
     /// Function: FindSetFlagsLike
     /// </summary>
     public unsafe virtual void FindSetFlagsLike(BmSDK.FString MatchName, out BmSDK.TArray<BmSDK.FString> MatchingFlags)
     {
-        var funcManaged = this.FindFunction("FindSetFlagsLike", false);
+        if (__fn_FindSetFlagsLike?.IsValid != true) __fn_FindSetFlagsLike = this.FindFunction("FindSetFlagsLike", true);
+        var funcManaged = __fn_FindSetFlagsLike;
         byte* paramsPtr = stackalloc byte[24];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(MatchName, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -155,12 +163,14 @@ public partial class RFlagManager : BmSDK.GameObject, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_GetPersistentMapName;
     /// <summary>
     /// Function: GetPersistentMapName
     /// </summary>
     public unsafe virtual BmSDK.FString GetPersistentMapName()
     {
-        var funcManaged = this.FindFunction("GetPersistentMapName", false);
+        if (__fn_GetPersistentMapName?.IsValid != true) __fn_GetPersistentMapName = this.FindFunction("GetPersistentMapName", true);
+        var funcManaged = __fn_GetPersistentMapName;
         byte* paramsPtr = stackalloc byte[12];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -173,12 +183,14 @@ public partial class RFlagManager : BmSDK.GameObject, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_ClearNonSavedFlags;
     /// <summary>
     /// Function: ClearNonSavedFlags
     /// </summary>
     public unsafe virtual void ClearNonSavedFlags()
     {
-        var funcManaged = this.FindFunction("ClearNonSavedFlags", false);
+        if (__fn_ClearNonSavedFlags?.IsValid != true) __fn_ClearNonSavedFlags = this.FindFunction("ClearNonSavedFlags", true);
+        var funcManaged = __fn_ClearNonSavedFlags;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -191,12 +203,14 @@ public partial class RFlagManager : BmSDK.GameObject, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_SetGlobalFlag;
     /// <summary>
     /// Function: SetGlobalFlag
     /// </summary>
     public unsafe virtual bool SetGlobalFlag(BmSDK.FString FlagName, bool Value)
     {
-        var funcManaged = this.FindFunction("SetGlobalFlag", false);
+        if (__fn_SetGlobalFlag?.IsValid != true) __fn_SetGlobalFlag = this.FindFunction("SetGlobalFlag", true);
+        var funcManaged = __fn_SetGlobalFlag;
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(FlagName, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Value, paramsPtr + 12);
@@ -211,12 +225,14 @@ public partial class RFlagManager : BmSDK.GameObject, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 16);
     }
 
+    private static BmSDK.Function __fn_GetGlobalFlag;
     /// <summary>
     /// Function: GetGlobalFlag
     /// </summary>
     public unsafe virtual bool GetGlobalFlag(BmSDK.FString FlagName)
     {
-        var funcManaged = this.FindFunction("GetGlobalFlag", false);
+        if (__fn_GetGlobalFlag?.IsValid != true) __fn_GetGlobalFlag = this.FindFunction("GetGlobalFlag", true);
+        var funcManaged = __fn_GetGlobalFlag;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(FlagName, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -230,12 +246,14 @@ public partial class RFlagManager : BmSDK.GameObject, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 12);
     }
 
+    private static BmSDK.Function __fn_SetObjectFlag;
     /// <summary>
     /// Function: SetObjectFlag
     /// </summary>
     public unsafe virtual bool SetObjectFlag(BmSDK.GameObject Obj, BmSDK.FString FlagName, bool Value)
     {
-        var funcManaged = this.FindFunction("SetObjectFlag", false);
+        if (__fn_SetObjectFlag?.IsValid != true) __fn_SetObjectFlag = this.FindFunction("SetObjectFlag", true);
+        var funcManaged = __fn_SetObjectFlag;
         byte* paramsPtr = stackalloc byte[24];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Obj, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(FlagName, paramsPtr + 4);
@@ -251,12 +269,14 @@ public partial class RFlagManager : BmSDK.GameObject, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 20);
     }
 
+    private static BmSDK.Function __fn_GetObjectFlag;
     /// <summary>
     /// Function: GetObjectFlag
     /// </summary>
     public unsafe virtual bool GetObjectFlag(BmSDK.GameObject Obj, BmSDK.FString FlagName)
     {
-        var funcManaged = this.FindFunction("GetObjectFlag", false);
+        if (__fn_GetObjectFlag?.IsValid != true) __fn_GetObjectFlag = this.FindFunction("GetObjectFlag", true);
+        var funcManaged = __fn_GetObjectFlag;
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Obj, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(FlagName, paramsPtr + 4);
@@ -271,12 +291,14 @@ public partial class RFlagManager : BmSDK.GameObject, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 16);
     }
 
+    private static BmSDK.Function __fn_Initialise;
     /// <summary>
     /// Function: Initialise
     /// </summary>
     public unsafe virtual void Initialise()
     {
-        var funcManaged = this.FindFunction("Initialise", false);
+        if (__fn_Initialise?.IsValid != true) __fn_Initialise = this.FindFunction("Initialise", true);
+        var funcManaged = __fn_Initialise;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;

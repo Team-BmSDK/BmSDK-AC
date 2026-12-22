@@ -78,12 +78,14 @@ public partial class RB_RadialImpulseComponent : BmSDK.Engine.PrimitiveComponent
         where TComponent : class, Framework.IScriptComponent<RB_RadialImpulseComponent>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_FireImpulse;
     /// <summary>
     /// Function: FireImpulse
     /// </summary>
     public unsafe virtual void FireImpulse(System.Numerics.Vector3 Origin)
     {
-        var funcManaged = this.FindFunction("FireImpulse", false);
+        if (__fn_FireImpulse?.IsValid != true) __fn_FireImpulse = this.FindFunction("FireImpulse", true);
+        var funcManaged = __fn_FireImpulse;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Origin, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;

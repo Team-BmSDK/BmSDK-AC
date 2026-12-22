@@ -78,105 +78,119 @@ public partial class RPawnPlayerAnim : BmSDK.BmGame.RPawnCombat, BmSDK.IGameObje
         where TComponent : class, Framework.IScriptComponent<RPawnPlayerAnim>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_PostFallingPhysicsCallback;
     /// <summary>
     /// Function: PostFallingPhysicsCallback
     /// </summary>
     public unsafe virtual void PostFallingPhysicsCallback()
     {
-        var funcManaged = this.FindFunction("PostFallingPhysicsCallback", false);
+        if (__fn_PostFallingPhysicsCallback?.IsValid != true) __fn_PostFallingPhysicsCallback = this.FindFunction("PostFallingPhysicsCallback", true);
+        var funcManaged = __fn_PostFallingPhysicsCallback;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_SetPlayerMeshTranslationZ;
     /// <summary>
     /// Function: SetPlayerMeshTranslationZ
     /// </summary>
     public unsafe virtual void SetPlayerMeshTranslationZ(float Value)
     {
-        var funcManaged = this.FindFunction("SetPlayerMeshTranslationZ", false);
+        if (__fn_SetPlayerMeshTranslationZ?.IsValid != true) __fn_SetPlayerMeshTranslationZ = this.FindFunction("SetPlayerMeshTranslationZ", true);
+        var funcManaged = __fn_SetPlayerMeshTranslationZ;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Value, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_OnTeleport;
     /// <summary>
     /// Function: OnTeleport
     /// </summary>
     public unsafe override void OnTeleport(BmSDK.Engine.SeqAct_Teleport Action)
     {
-        var funcManaged = this.FindFunction("OnTeleport", false);
+        var funcManaged = this.FindFunction(ref __name_OnTeleport, "OnTeleport", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Action, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_PostBeginPlay;
     /// <summary>
     /// Function: PostBeginPlay
     /// </summary>
     public unsafe override void PostBeginPlay()
     {
-        var funcManaged = this.FindFunction("PostBeginPlay", false);
+        var funcManaged = this.FindFunction(ref __name_PostBeginPlay, "PostBeginPlay", false);
         byte* paramsPtr = stackalloc byte[60];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_CreateUnarmedWeaponConfig;
     /// <summary>
     /// Function: CreateUnarmedWeaponConfig
     /// </summary>
     public unsafe virtual BmSDK.BmGame.RWeaponConfig CreateUnarmedWeaponConfig()
     {
-        var funcManaged = this.FindFunction("CreateUnarmedWeaponConfig", false);
+        var funcManaged = this.FindFunction(ref __name_CreateUnarmedWeaponConfig, "CreateUnarmedWeaponConfig", false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RWeaponConfig>(paramsPtr + 0);
     }
 
+    private static BmSDK.FName __name_AddMovementMovesToWeaponConfig;
     /// <summary>
     /// Function: AddMovementMovesToWeaponConfig
     /// </summary>
     public unsafe virtual void AddMovementMovesToWeaponConfig(BmSDK.BmGame.RWeaponConfig WeaponConfig)
     {
-        var funcManaged = this.FindFunction("AddMovementMovesToWeaponConfig", false);
+        var funcManaged = this.FindFunction(ref __name_AddMovementMovesToWeaponConfig, "AddMovementMovesToWeaponConfig", false);
         byte* paramsPtr = stackalloc byte[7224];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(WeaponConfig, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_SetupRailingPose;
     /// <summary>
     /// Function: SetupRailingPose
     /// </summary>
     public unsafe virtual void SetupRailingPose(out BmSDK.BmGame.RPoseConfig.FPose RailingPredator)
     {
-        var funcManaged = this.FindFunction("SetupRailingPose", false);
+        if (__fn_SetupRailingPose?.IsValid != true) __fn_SetupRailingPose = this.FindFunction("SetupRailingPose", true);
+        var funcManaged = __fn_SetupRailingPose;
         byte* paramsPtr = stackalloc byte[340];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         RailingPredator = BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPoseConfig.FPose>(paramsPtr + 0);
         return;
     }
 
+    private static BmSDK.Function __fn_SetupSilentPredatorPose;
     /// <summary>
     /// Function: SetupSilentPredatorPose
     /// </summary>
     public unsafe virtual void SetupSilentPredatorPose(out BmSDK.BmGame.RPoseConfig.FPose SilentPredator)
     {
-        var funcManaged = this.FindFunction("SetupSilentPredatorPose", false);
+        if (__fn_SetupSilentPredatorPose?.IsValid != true) __fn_SetupSilentPredatorPose = this.FindFunction("SetupSilentPredatorPose", true);
+        var funcManaged = __fn_SetupSilentPredatorPose;
         byte* paramsPtr = stackalloc byte[340];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         SilentPredator = BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPoseConfig.FPose>(paramsPtr + 0);
         return;
     }
 
+    private static BmSDK.Function __fn_SetupCoverCornerRightPose;
     /// <summary>
     /// Function: SetupCoverCornerRightPose
     /// </summary>
     public unsafe virtual void SetupCoverCornerRightPose(out BmSDK.BmGame.RPoseConfig.FPose CoverCornerRight, bool bUseRandomOverlays = default)
     {
-        var funcManaged = this.FindFunction("SetupCoverCornerRightPose", false);
+        if (__fn_SetupCoverCornerRightPose?.IsValid != true) __fn_SetupCoverCornerRightPose = this.FindFunction("SetupCoverCornerRightPose", true);
+        var funcManaged = __fn_SetupCoverCornerRightPose;
         byte* paramsPtr = stackalloc byte[344];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bUseRandomOverlays, paramsPtr + 340);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -184,12 +198,14 @@ public partial class RPawnPlayerAnim : BmSDK.BmGame.RPawnCombat, BmSDK.IGameObje
         return;
     }
 
+    private static BmSDK.Function __fn_SetupCoverMovementRightPose;
     /// <summary>
     /// Function: SetupCoverMovementRightPose
     /// </summary>
     public unsafe virtual void SetupCoverMovementRightPose(out BmSDK.BmGame.RPoseConfig.FPose CoverMovementRight, bool bUseRandomOverlays = default)
     {
-        var funcManaged = this.FindFunction("SetupCoverMovementRightPose", false);
+        if (__fn_SetupCoverMovementRightPose?.IsValid != true) __fn_SetupCoverMovementRightPose = this.FindFunction("SetupCoverMovementRightPose", true);
+        var funcManaged = __fn_SetupCoverMovementRightPose;
         byte* paramsPtr = stackalloc byte[344];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bUseRandomOverlays, paramsPtr + 340);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -197,36 +213,42 @@ public partial class RPawnPlayerAnim : BmSDK.BmGame.RPawnCombat, BmSDK.IGameObje
         return;
     }
 
+    private static BmSDK.Function __fn_SetupCrouchingPose;
     /// <summary>
     /// Function: SetupCrouchingPose
     /// </summary>
     public unsafe virtual void SetupCrouchingPose(out BmSDK.BmGame.RPoseConfig.FPose CrouchingPose)
     {
-        var funcManaged = this.FindFunction("SetupCrouchingPose", false);
+        if (__fn_SetupCrouchingPose?.IsValid != true) __fn_SetupCrouchingPose = this.FindFunction("SetupCrouchingPose", true);
+        var funcManaged = __fn_SetupCrouchingPose;
         byte* paramsPtr = stackalloc byte[340];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         CrouchingPose = BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPoseConfig.FPose>(paramsPtr + 0);
         return;
     }
 
+    private static BmSDK.Function __fn_SetupRunningPose;
     /// <summary>
     /// Function: SetupRunningPose
     /// </summary>
     public unsafe virtual void SetupRunningPose(out BmSDK.BmGame.RPoseConfig.FPose RunningPose)
     {
-        var funcManaged = this.FindFunction("SetupRunningPose", false);
+        if (__fn_SetupRunningPose?.IsValid != true) __fn_SetupRunningPose = this.FindFunction("SetupRunningPose", true);
+        var funcManaged = __fn_SetupRunningPose;
         byte* paramsPtr = stackalloc byte[340];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         RunningPose = BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPoseConfig.FPose>(paramsPtr + 0);
         return;
     }
 
+    private static BmSDK.Function __fn_SetupStandingPose;
     /// <summary>
     /// Function: SetupStandingPose
     /// </summary>
     public unsafe virtual void SetupStandingPose(out BmSDK.BmGame.RPoseConfig.FPose StandingPose, BmSDK.Engine.AnimSet IdleOverlayAnimSet = default, BmSDK.Engine.AnimSet MovementAnimSet = default, BmSDK.BmGame.RPawnPlayerAnim.FAllowedMovementTypes MovementTypes = default)
     {
-        var funcManaged = this.FindFunction("SetupStandingPose", false);
+        if (__fn_SetupStandingPose?.IsValid != true) __fn_SetupStandingPose = this.FindFunction("SetupStandingPose", true);
+        var funcManaged = __fn_SetupStandingPose;
         byte* paramsPtr = stackalloc byte[472];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(IdleOverlayAnimSet, paramsPtr + 340);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(MovementAnimSet, paramsPtr + 344);
@@ -236,12 +258,14 @@ public partial class RPawnPlayerAnim : BmSDK.BmGame.RPawnCombat, BmSDK.IGameObje
         return;
     }
 
+    private static BmSDK.Function __fn_SetDontConsumeAdditiveWeightOnMovement;
     /// <summary>
     /// Function: SetDontConsumeAdditiveWeightOnMovement
     /// </summary>
     public unsafe virtual void SetDontConsumeAdditiveWeightOnMovement(out BmSDK.BmGame.RPoseConfig.FPose InOut_Pose)
     {
-        var funcManaged = this.FindFunction("SetDontConsumeAdditiveWeightOnMovement", false);
+        if (__fn_SetDontConsumeAdditiveWeightOnMovement?.IsValid != true) __fn_SetDontConsumeAdditiveWeightOnMovement = this.FindFunction("SetDontConsumeAdditiveWeightOnMovement", true);
+        var funcManaged = __fn_SetDontConsumeAdditiveWeightOnMovement;
         byte* paramsPtr = stackalloc byte[344];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         InOut_Pose = BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPoseConfig.FPose>(paramsPtr + 0);

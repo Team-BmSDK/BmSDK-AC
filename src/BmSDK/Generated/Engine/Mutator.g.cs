@@ -73,12 +73,14 @@ public partial class Mutator : BmSDK.Engine.Info, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<Mutator>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_NetDamage;
     /// <summary>
     /// Function: NetDamage
     /// </summary>
     public unsafe virtual void NetDamage(int OriginalDamage, out int Damage, BmSDK.Engine.Pawn injured, BmSDK.Engine.Controller InstigatedBy, System.Numerics.Vector3 HitLocation, out System.Numerics.Vector3 Momentum, BmSDK.Class DamageType, BmSDK.Engine.Actor DamageCauser)
     {
-        var funcManaged = this.FindFunction("NetDamage", false);
+        if (__fn_NetDamage?.IsValid != true) __fn_NetDamage = this.FindFunction("NetDamage", true);
+        var funcManaged = __fn_NetDamage;
         byte* paramsPtr = stackalloc byte[48];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(OriginalDamage, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(injured, paramsPtr + 8);
@@ -92,12 +94,14 @@ public partial class Mutator : BmSDK.Engine.Info, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_ScoreKill;
     /// <summary>
     /// Function: ScoreKill
     /// </summary>
     public unsafe virtual void ScoreKill(BmSDK.Engine.Controller Killer, BmSDK.Engine.Controller Killed)
     {
-        var funcManaged = this.FindFunction("ScoreKill", false);
+        if (__fn_ScoreKill?.IsValid != true) __fn_ScoreKill = this.FindFunction("ScoreKill", true);
+        var funcManaged = __fn_ScoreKill;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Killer, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Killed, paramsPtr + 4);
@@ -105,12 +109,14 @@ public partial class Mutator : BmSDK.Engine.Info, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_ScoreObjective;
     /// <summary>
     /// Function: ScoreObjective
     /// </summary>
     public unsafe virtual void ScoreObjective(BmSDK.Engine.PlayerReplicationInfo Scorer, int Score)
     {
-        var funcManaged = this.FindFunction("ScoreObjective", false);
+        if (__fn_ScoreObjective?.IsValid != true) __fn_ScoreObjective = this.FindFunction("ScoreObjective", true);
+        var funcManaged = __fn_ScoreObjective;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Scorer, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Score, paramsPtr + 4);
@@ -118,12 +124,14 @@ public partial class Mutator : BmSDK.Engine.Info, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_PreventDeath;
     /// <summary>
     /// Function: PreventDeath
     /// </summary>
     public unsafe virtual bool PreventDeath(BmSDK.Engine.Pawn Killed, BmSDK.Engine.Controller Killer, BmSDK.Class DamageType, System.Numerics.Vector3 HitLocation)
     {
-        var funcManaged = this.FindFunction("PreventDeath", false);
+        if (__fn_PreventDeath?.IsValid != true) __fn_PreventDeath = this.FindFunction("PreventDeath", true);
+        var funcManaged = __fn_PreventDeath;
         byte* paramsPtr = stackalloc byte[28];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Killed, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Killer, paramsPtr + 4);
@@ -133,12 +141,14 @@ public partial class Mutator : BmSDK.Engine.Info, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 24);
     }
 
+    private static BmSDK.Function __fn_OverridePickupQuery;
     /// <summary>
     /// Function: OverridePickupQuery
     /// </summary>
     public unsafe virtual bool OverridePickupQuery(BmSDK.Engine.Pawn Other, BmSDK.Class ItemClass, BmSDK.Engine.Actor Pickup, out byte bAllowPickup)
     {
-        var funcManaged = this.FindFunction("OverridePickupQuery", false);
+        if (__fn_OverridePickupQuery?.IsValid != true) __fn_OverridePickupQuery = this.FindFunction("OverridePickupQuery", true);
+        var funcManaged = __fn_OverridePickupQuery;
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Other, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ItemClass, paramsPtr + 4);
@@ -148,12 +158,14 @@ public partial class Mutator : BmSDK.Engine.Info, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 16);
     }
 
+    private static BmSDK.Function __fn_CheckEndGame;
     /// <summary>
     /// Function: CheckEndGame
     /// </summary>
     public unsafe virtual bool CheckEndGame(BmSDK.Engine.PlayerReplicationInfo Winner, BmSDK.FString Reason)
     {
-        var funcManaged = this.FindFunction("CheckEndGame", false);
+        if (__fn_CheckEndGame?.IsValid != true) __fn_CheckEndGame = this.FindFunction("CheckEndGame", true);
+        var funcManaged = __fn_CheckEndGame;
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Winner, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Reason, paramsPtr + 4);
@@ -161,23 +173,27 @@ public partial class Mutator : BmSDK.Engine.Info, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 16);
     }
 
+    private static BmSDK.Function __fn_HandleRestartGame;
     /// <summary>
     /// Function: HandleRestartGame
     /// </summary>
     public unsafe virtual bool HandleRestartGame()
     {
-        var funcManaged = this.FindFunction("HandleRestartGame", false);
+        if (__fn_HandleRestartGame?.IsValid != true) __fn_HandleRestartGame = this.FindFunction("HandleRestartGame", true);
+        var funcManaged = __fn_HandleRestartGame;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_FindPlayerStart;
     /// <summary>
     /// Function: FindPlayerStart
     /// </summary>
     public unsafe virtual BmSDK.Engine.NavigationPoint FindPlayerStart(BmSDK.Engine.Controller Player, byte InTeam = default, BmSDK.FString IncomingName = default)
     {
-        var funcManaged = this.FindFunction("FindPlayerStart", false);
+        if (__fn_FindPlayerStart?.IsValid != true) __fn_FindPlayerStart = this.FindFunction("FindPlayerStart", true);
+        var funcManaged = __fn_FindPlayerStart;
         byte* paramsPtr = stackalloc byte[24];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Player, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(InTeam, paramsPtr + 4);
@@ -186,12 +202,14 @@ public partial class Mutator : BmSDK.Engine.Info, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.NavigationPoint>(paramsPtr + 20);
     }
 
+    private static BmSDK.Function __fn_GetSeamlessTravelActorList;
     /// <summary>
     /// Function: GetSeamlessTravelActorList
     /// </summary>
     public unsafe virtual void GetSeamlessTravelActorList(bool bToEntry, out BmSDK.TArray<BmSDK.Engine.Actor> ActorList)
     {
-        var funcManaged = this.FindFunction("GetSeamlessTravelActorList", false);
+        if (__fn_GetSeamlessTravelActorList?.IsValid != true) __fn_GetSeamlessTravelActorList = this.FindFunction("GetSeamlessTravelActorList", true);
+        var funcManaged = __fn_GetSeamlessTravelActorList;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bToEntry, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -199,12 +217,14 @@ public partial class Mutator : BmSDK.Engine.Info, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_InitMutator;
     /// <summary>
     /// Function: InitMutator
     /// </summary>
     public unsafe virtual void InitMutator(BmSDK.FString Options, out BmSDK.FString ErrorMessage)
     {
-        var funcManaged = this.FindFunction("InitMutator", false);
+        if (__fn_InitMutator?.IsValid != true) __fn_InitMutator = this.FindFunction("InitMutator", true);
+        var funcManaged = __fn_InitMutator;
         byte* paramsPtr = stackalloc byte[24];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Options, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -212,12 +232,14 @@ public partial class Mutator : BmSDK.Engine.Info, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_DriverLeftVehicle;
     /// <summary>
     /// Function: DriverLeftVehicle
     /// </summary>
     public unsafe virtual void DriverLeftVehicle(BmSDK.Engine.Vehicle V, BmSDK.Engine.Pawn P)
     {
-        var funcManaged = this.FindFunction("DriverLeftVehicle", false);
+        if (__fn_DriverLeftVehicle?.IsValid != true) __fn_DriverLeftVehicle = this.FindFunction("DriverLeftVehicle", true);
+        var funcManaged = __fn_DriverLeftVehicle;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(V, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(P, paramsPtr + 4);
@@ -225,12 +247,14 @@ public partial class Mutator : BmSDK.Engine.Info, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_CanLeaveVehicle;
     /// <summary>
     /// Function: CanLeaveVehicle
     /// </summary>
     public unsafe virtual bool CanLeaveVehicle(BmSDK.Engine.Vehicle V, BmSDK.Engine.Pawn P)
     {
-        var funcManaged = this.FindFunction("CanLeaveVehicle", false);
+        if (__fn_CanLeaveVehicle?.IsValid != true) __fn_CanLeaveVehicle = this.FindFunction("CanLeaveVehicle", true);
+        var funcManaged = __fn_CanLeaveVehicle;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(V, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(P, paramsPtr + 4);
@@ -238,12 +262,14 @@ public partial class Mutator : BmSDK.Engine.Info, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 8);
     }
 
+    private static BmSDK.Function __fn_DriverEnteredVehicle;
     /// <summary>
     /// Function: DriverEnteredVehicle
     /// </summary>
     public unsafe virtual void DriverEnteredVehicle(BmSDK.Engine.Vehicle V, BmSDK.Engine.Pawn P)
     {
-        var funcManaged = this.FindFunction("DriverEnteredVehicle", false);
+        if (__fn_DriverEnteredVehicle?.IsValid != true) __fn_DriverEnteredVehicle = this.FindFunction("DriverEnteredVehicle", true);
+        var funcManaged = __fn_DriverEnteredVehicle;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(V, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(P, paramsPtr + 4);
@@ -251,108 +277,126 @@ public partial class Mutator : BmSDK.Engine.Info, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_NotifyLogin;
     /// <summary>
     /// Function: NotifyLogin
     /// </summary>
     public unsafe virtual void NotifyLogin(BmSDK.Engine.Controller NewPlayer)
     {
-        var funcManaged = this.FindFunction("NotifyLogin", false);
+        if (__fn_NotifyLogin?.IsValid != true) __fn_NotifyLogin = this.FindFunction("NotifyLogin", true);
+        var funcManaged = __fn_NotifyLogin;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewPlayer, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_NotifyLogout;
     /// <summary>
     /// Function: NotifyLogout
     /// </summary>
     public unsafe virtual void NotifyLogout(BmSDK.Engine.Controller Exiting)
     {
-        var funcManaged = this.FindFunction("NotifyLogout", false);
+        if (__fn_NotifyLogout?.IsValid != true) __fn_NotifyLogout = this.FindFunction("NotifyLogout", true);
+        var funcManaged = __fn_NotifyLogout;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Exiting, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_CheckReplacement;
     /// <summary>
     /// Function: CheckReplacement
     /// </summary>
     public unsafe virtual bool CheckReplacement(BmSDK.Engine.Actor Other)
     {
-        var funcManaged = this.FindFunction("CheckReplacement", false);
+        if (__fn_CheckReplacement?.IsValid != true) __fn_CheckReplacement = this.FindFunction("CheckReplacement", true);
+        var funcManaged = __fn_CheckReplacement;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Other, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 4);
     }
 
+    private static BmSDK.Function __fn_CheckRelevance;
     /// <summary>
     /// Function: CheckRelevance
     /// </summary>
     public unsafe virtual bool CheckRelevance(BmSDK.Engine.Actor Other)
     {
-        var funcManaged = this.FindFunction("CheckRelevance", false);
+        if (__fn_CheckRelevance?.IsValid != true) __fn_CheckRelevance = this.FindFunction("CheckRelevance", true);
+        var funcManaged = __fn_CheckRelevance;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Other, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 4);
     }
 
+    private static BmSDK.Function __fn_IsRelevant;
     /// <summary>
     /// Function: IsRelevant
     /// </summary>
     public unsafe virtual bool IsRelevant(BmSDK.Engine.Actor Other)
     {
-        var funcManaged = this.FindFunction("IsRelevant", false);
+        if (__fn_IsRelevant?.IsValid != true) __fn_IsRelevant = this.FindFunction("IsRelevant", true);
+        var funcManaged = __fn_IsRelevant;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Other, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 4);
     }
 
+    private static BmSDK.Function __fn_AlwaysKeep;
     /// <summary>
     /// Function: AlwaysKeep
     /// </summary>
     public unsafe virtual bool AlwaysKeep(BmSDK.Engine.Actor Other)
     {
-        var funcManaged = this.FindFunction("AlwaysKeep", false);
+        if (__fn_AlwaysKeep?.IsValid != true) __fn_AlwaysKeep = this.FindFunction("AlwaysKeep", true);
+        var funcManaged = __fn_AlwaysKeep;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Other, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 4);
     }
 
+    private static BmSDK.Function __fn_AddMutator;
     /// <summary>
     /// Function: AddMutator
     /// </summary>
     public unsafe virtual void AddMutator(BmSDK.Engine.Mutator M)
     {
-        var funcManaged = this.FindFunction("AddMutator", false);
+        if (__fn_AddMutator?.IsValid != true) __fn_AddMutator = this.FindFunction("AddMutator", true);
+        var funcManaged = __fn_AddMutator;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(M, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_ModifyPlayer;
     /// <summary>
     /// Function: ModifyPlayer
     /// </summary>
     public unsafe virtual void ModifyPlayer(BmSDK.Engine.Pawn Other)
     {
-        var funcManaged = this.FindFunction("ModifyPlayer", false);
+        if (__fn_ModifyPlayer?.IsValid != true) __fn_ModifyPlayer = this.FindFunction("ModifyPlayer", true);
+        var funcManaged = __fn_ModifyPlayer;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Other, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_ModifyLogin;
     /// <summary>
     /// Function: ModifyLogin
     /// </summary>
     public unsafe virtual void ModifyLogin(out BmSDK.FString Portal, out BmSDK.FString Options)
     {
-        var funcManaged = this.FindFunction("ModifyLogin", false);
+        if (__fn_ModifyLogin?.IsValid != true) __fn_ModifyLogin = this.FindFunction("ModifyLogin", true);
+        var funcManaged = __fn_ModifyLogin;
         byte* paramsPtr = stackalloc byte[24];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         Portal = BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(paramsPtr + 0);
@@ -360,12 +404,14 @@ public partial class Mutator : BmSDK.Engine.Info, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_Mutate;
     /// <summary>
     /// Function: Mutate
     /// </summary>
     public unsafe virtual void Mutate(BmSDK.FString MutateString, BmSDK.Engine.PlayerController Sender)
     {
-        var funcManaged = this.FindFunction("Mutate", false);
+        if (__fn_Mutate?.IsValid != true) __fn_Mutate = this.FindFunction("Mutate", true);
+        var funcManaged = __fn_Mutate;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(MutateString, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Sender, paramsPtr + 12);
@@ -373,34 +419,38 @@ public partial class Mutator : BmSDK.Engine.Info, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.FName __name_Destroyed;
     /// <summary>
     /// Function: Destroyed
     /// </summary>
     public unsafe override void Destroyed()
     {
-        var funcManaged = this.FindFunction("Destroyed", false);
+        var funcManaged = this.FindFunction(ref __name_Destroyed, "Destroyed", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_MutatorIsAllowed;
     /// <summary>
     /// Function: MutatorIsAllowed
     /// </summary>
     public unsafe virtual bool MutatorIsAllowed()
     {
-        var funcManaged = this.FindFunction("MutatorIsAllowed", false);
+        if (__fn_MutatorIsAllowed?.IsValid != true) __fn_MutatorIsAllowed = this.FindFunction("MutatorIsAllowed", true);
+        var funcManaged = __fn_MutatorIsAllowed;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
+    private static BmSDK.FName __name_PreBeginPlay;
     /// <summary>
     /// Function: PreBeginPlay
     /// </summary>
     public unsafe override void PreBeginPlay()
     {
-        var funcManaged = this.FindFunction("PreBeginPlay", false);
+        var funcManaged = this.FindFunction(ref __name_PreBeginPlay, "PreBeginPlay", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

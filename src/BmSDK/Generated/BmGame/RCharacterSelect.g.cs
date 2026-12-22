@@ -78,12 +78,14 @@ public partial class RCharacterSelect : BmSDK.Engine.Actor, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<RCharacterSelect>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_SetCharacters;
     /// <summary>
     /// Function: SetCharacters
     /// </summary>
     public unsafe virtual void SetCharacters(BmSDK.FString LeftCharacterName, BmSDK.FString RightCharacterName, bool Player1Ready, bool Player2Ready)
     {
-        var funcManaged = this.FindFunction("SetCharacters", false);
+        if (__fn_SetCharacters?.IsValid != true) __fn_SetCharacters = this.FindFunction("SetCharacters", true);
+        var funcManaged = __fn_SetCharacters;
         byte* paramsPtr = stackalloc byte[32];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(LeftCharacterName, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(RightCharacterName, paramsPtr + 12);
@@ -93,36 +95,41 @@ public partial class RCharacterSelect : BmSDK.Engine.Actor, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_GetCharacterConfigIndex;
     /// <summary>
     /// Function: GetCharacterConfigIndex
     /// </summary>
     public unsafe virtual int GetCharacterConfigIndex(BmSDK.FString CharacterName)
     {
-        var funcManaged = this.FindFunction("GetCharacterConfigIndex", false);
+        if (__fn_GetCharacterConfigIndex?.IsValid != true) __fn_GetCharacterConfigIndex = this.FindFunction("GetCharacterConfigIndex", true);
+        var funcManaged = __fn_GetCharacterConfigIndex;
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(CharacterName, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<int>(paramsPtr + 12);
     }
 
+    private static BmSDK.FName __name_Tick;
     /// <summary>
     /// Function: Tick
     /// </summary>
     public unsafe override void Tick(float DeltaSeconds)
     {
-        var funcManaged = this.FindFunction("Tick", false);
+        var funcManaged = this.FindFunction(ref __name_Tick, "Tick", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaSeconds, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_TickPlayer;
     /// <summary>
     /// Function: TickPlayer
     /// </summary>
     public unsafe virtual void TickPlayer(float DeltaSeconds, out BmSDK.BmGame.RCharacterSelect.FCharacterSelectPlayer Player, BmSDK.Engine.Actor PositionDummy)
     {
-        var funcManaged = this.FindFunction("TickPlayer", false);
+        if (__fn_TickPlayer?.IsValid != true) __fn_TickPlayer = this.FindFunction("TickPlayer", true);
+        var funcManaged = __fn_TickPlayer;
         byte* paramsPtr = stackalloc byte[80];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaSeconds, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(PositionDummy, paramsPtr + 68);
@@ -131,45 +138,52 @@ public partial class RCharacterSelect : BmSDK.Engine.Actor, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.FName __name_PostBeginPlay;
     /// <summary>
     /// Function: PostBeginPlay
     /// </summary>
     public unsafe override void PostBeginPlay()
     {
-        var funcManaged = this.FindFunction("PostBeginPlay", false);
+        var funcManaged = this.FindFunction(ref __name_PostBeginPlay, "PostBeginPlay", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_RightPlayerBlendToIdle;
     /// <summary>
     /// Function: RightPlayerBlendToIdle
     /// </summary>
     public unsafe virtual void RightPlayerBlendToIdle()
     {
-        var funcManaged = this.FindFunction("RightPlayerBlendToIdle", false);
+        if (__fn_RightPlayerBlendToIdle?.IsValid != true) __fn_RightPlayerBlendToIdle = this.FindFunction("RightPlayerBlendToIdle", true);
+        var funcManaged = __fn_RightPlayerBlendToIdle;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_LeftPlayerBlendToIdle;
     /// <summary>
     /// Function: LeftPlayerBlendToIdle
     /// </summary>
     public unsafe virtual void LeftPlayerBlendToIdle()
     {
-        var funcManaged = this.FindFunction("LeftPlayerBlendToIdle", false);
+        if (__fn_LeftPlayerBlendToIdle?.IsValid != true) __fn_LeftPlayerBlendToIdle = this.FindFunction("LeftPlayerBlendToIdle", true);
+        var funcManaged = __fn_LeftPlayerBlendToIdle;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_SetReady;
     /// <summary>
     /// Function: SetReady
     /// </summary>
     public unsafe virtual void SetReady(out BmSDK.BmGame.RCharacterSelect.FCharacterSelectPlayer Player, bool bNewValue, BmSDK.FName BlendToIdleFunction)
     {
-        var funcManaged = this.FindFunction("SetReady", false);
+        if (__fn_SetReady?.IsValid != true) __fn_SetReady = this.FindFunction("SetReady", true);
+        var funcManaged = __fn_SetReady;
         byte* paramsPtr = stackalloc byte[80];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bNewValue, paramsPtr + 64);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(BlendToIdleFunction, paramsPtr + 68);
@@ -178,24 +192,28 @@ public partial class RCharacterSelect : BmSDK.Engine.Actor, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_GetConfig;
     /// <summary>
     /// Function: GetConfig
     /// </summary>
     public unsafe virtual BmSDK.BmGame.RAddContentCharacterSelect GetConfig(int Index)
     {
-        var funcManaged = this.FindFunction("GetConfig", false);
+        if (__fn_GetConfig?.IsValid != true) __fn_GetConfig = this.FindFunction("GetConfig", true);
+        var funcManaged = __fn_GetConfig;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Index, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RAddContentCharacterSelect>(paramsPtr + 4);
     }
 
+    private static BmSDK.Function __fn_SyncMesh;
     /// <summary>
     /// Function: SyncMesh
     /// </summary>
     public unsafe virtual void SyncMesh(out BmSDK.BmGame.RCharacterSelect.FCharacterSelectPlayer Player, BmSDK.BmGame.RAddContentCharacterSelect Config, BmSDK.Engine.Actor PositionDummy)
     {
-        var funcManaged = this.FindFunction("SyncMesh", false);
+        if (__fn_SyncMesh?.IsValid != true) __fn_SyncMesh = this.FindFunction("SyncMesh", true);
+        var funcManaged = __fn_SyncMesh;
         byte* paramsPtr = stackalloc byte[76];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Config, paramsPtr + 64);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(PositionDummy, paramsPtr + 68);
@@ -204,24 +222,28 @@ public partial class RCharacterSelect : BmSDK.Engine.Actor, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_ClearMaterials;
     /// <summary>
     /// Function: ClearMaterials
     /// </summary>
     public unsafe virtual void ClearMaterials(BmSDK.Engine.SkeletalMeshComponent Mesh)
     {
-        var funcManaged = this.FindFunction("ClearMaterials", false);
+        if (__fn_ClearMaterials?.IsValid != true) __fn_ClearMaterials = this.FindFunction("ClearMaterials", true);
+        var funcManaged = __fn_ClearMaterials;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Mesh, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_SyncMeshPosition;
     /// <summary>
     /// Function: SyncMeshPosition
     /// </summary>
     public unsafe virtual void SyncMeshPosition(BmSDK.Engine.SkeletalMeshComponent Mesh, BmSDK.Engine.Actor PositionDummy, System.Numerics.Vector3 PositionOffset)
     {
-        var funcManaged = this.FindFunction("SyncMeshPosition", false);
+        if (__fn_SyncMeshPosition?.IsValid != true) __fn_SyncMeshPosition = this.FindFunction("SyncMeshPosition", true);
+        var funcManaged = __fn_SyncMeshPosition;
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Mesh, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(PositionDummy, paramsPtr + 4);
@@ -230,12 +252,14 @@ public partial class RCharacterSelect : BmSDK.Engine.Actor, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_ConstructCape;
     /// <summary>
     /// Function: ConstructCape
     /// </summary>
     public unsafe virtual void ConstructCape(out BmSDK.BmGame.RCharacterSelect.FCharacterSelectPlayer Player, BmSDK.Engine.Actor PositionDummy, BmSDK.Engine.SkeletalMeshComponent Parent)
     {
-        var funcManaged = this.FindFunction("ConstructCape", false);
+        if (__fn_ConstructCape?.IsValid != true) __fn_ConstructCape = this.FindFunction("ConstructCape", true);
+        var funcManaged = __fn_ConstructCape;
         byte* paramsPtr = stackalloc byte[72];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(PositionDummy, paramsPtr + 64);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Parent, paramsPtr + 68);
@@ -244,23 +268,27 @@ public partial class RCharacterSelect : BmSDK.Engine.Actor, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_ConstructAttachMesh;
     /// <summary>
     /// Function: ConstructAttachMesh
     /// </summary>
     public unsafe virtual BmSDK.Engine.SkeletalMeshComponent ConstructAttachMesh()
     {
-        var funcManaged = this.FindFunction("ConstructAttachMesh", false);
+        if (__fn_ConstructAttachMesh?.IsValid != true) __fn_ConstructAttachMesh = this.FindFunction("ConstructAttachMesh", true);
+        var funcManaged = __fn_ConstructAttachMesh;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.SkeletalMeshComponent>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_ConstructExtraMesh;
     /// <summary>
     /// Function: ConstructExtraMesh
     /// </summary>
     public unsafe virtual BmSDK.Engine.SkeletalMeshComponent ConstructExtraMesh(BmSDK.Engine.Actor PositionDummy, BmSDK.Engine.SkeletalMeshComponent Parent)
     {
-        var funcManaged = this.FindFunction("ConstructExtraMesh", false);
+        if (__fn_ConstructExtraMesh?.IsValid != true) __fn_ConstructExtraMesh = this.FindFunction("ConstructExtraMesh", true);
+        var funcManaged = __fn_ConstructExtraMesh;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(PositionDummy, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Parent, paramsPtr + 4);
@@ -268,47 +296,54 @@ public partial class RCharacterSelect : BmSDK.Engine.Actor, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.SkeletalMeshComponent>(paramsPtr + 8);
     }
 
+    private static BmSDK.Function __fn_ConstructMainMesh;
     /// <summary>
     /// Function: ConstructMainMesh
     /// </summary>
     public unsafe virtual BmSDK.Engine.SkeletalMeshComponent ConstructMainMesh(BmSDK.Engine.Actor PositionDummy)
     {
-        var funcManaged = this.FindFunction("ConstructMainMesh", false);
+        if (__fn_ConstructMainMesh?.IsValid != true) __fn_ConstructMainMesh = this.FindFunction("ConstructMainMesh", true);
+        var funcManaged = __fn_ConstructMainMesh;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(PositionDummy, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.SkeletalMeshComponent>(paramsPtr + 4);
     }
 
+    private static BmSDK.FName __name_RemoveAllConfigs;
     /// <summary>
     /// Function: RemoveAllConfigs
     /// </summary>
     public unsafe virtual void RemoveAllConfigs()
     {
-        var funcManaged = this.FindFunction("RemoveAllConfigs", false);
+        var funcManaged = this.FindFunction(ref __name_RemoveAllConfigs, "RemoveAllConfigs", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_AddConfig;
     /// <summary>
     /// Function: AddConfig
     /// </summary>
     public unsafe virtual void AddConfig(BmSDK.BmGame.RAddContentCharacterSelect CharConfig)
     {
-        var funcManaged = this.FindFunction("AddConfig", false);
+        if (__fn_AddConfig?.IsValid != true) __fn_AddConfig = this.FindFunction("AddConfig", true);
+        var funcManaged = __fn_AddConfig;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(CharConfig, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_LoadBanks;
     /// <summary>
     /// Function: LoadBanks
     /// </summary>
     public unsafe virtual void LoadBanks(BmSDK.BmGame.RAddContentCharacterSelect Config)
     {
-        var funcManaged = this.FindFunction("LoadBanks", false);
+        if (__fn_LoadBanks?.IsValid != true) __fn_LoadBanks = this.FindFunction("LoadBanks", true);
+        var funcManaged = __fn_LoadBanks;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Config, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -322,12 +357,14 @@ public partial class RCharacterSelect : BmSDK.Engine.Actor, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_UnloadBanks;
     /// <summary>
     /// Function: UnloadBanks
     /// </summary>
     public unsafe virtual void UnloadBanks()
     {
-        var funcManaged = this.FindFunction("UnloadBanks", false);
+        if (__fn_UnloadBanks?.IsValid != true) __fn_UnloadBanks = this.FindFunction("UnloadBanks", true);
+        var funcManaged = __fn_UnloadBanks;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -340,12 +377,14 @@ public partial class RCharacterSelect : BmSDK.Engine.Actor, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_TermCharacterSelectPhysics;
     /// <summary>
     /// Function: TermCharacterSelectPhysics
     /// </summary>
     public unsafe virtual void TermCharacterSelectPhysics()
     {
-        var funcManaged = this.FindFunction("TermCharacterSelectPhysics", false);
+        if (__fn_TermCharacterSelectPhysics?.IsValid != true) __fn_TermCharacterSelectPhysics = this.FindFunction("TermCharacterSelectPhysics", true);
+        var funcManaged = __fn_TermCharacterSelectPhysics;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -358,12 +397,14 @@ public partial class RCharacterSelect : BmSDK.Engine.Actor, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_InitCharacterSelectPhysics;
     /// <summary>
     /// Function: InitCharacterSelectPhysics
     /// </summary>
     public unsafe virtual void InitCharacterSelectPhysics()
     {
-        var funcManaged = this.FindFunction("InitCharacterSelectPhysics", false);
+        if (__fn_InitCharacterSelectPhysics?.IsValid != true) __fn_InitCharacterSelectPhysics = this.FindFunction("InitCharacterSelectPhysics", true);
+        var funcManaged = __fn_InitCharacterSelectPhysics;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;

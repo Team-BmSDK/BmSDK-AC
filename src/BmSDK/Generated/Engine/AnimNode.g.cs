@@ -73,12 +73,13 @@ public partial class AnimNode : BmSDK.Engine.AnimObject, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<AnimNode>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_StopAnim;
     /// <summary>
     /// Function: StopAnim
     /// </summary>
     public unsafe virtual void StopAnim()
     {
-        var funcManaged = this.FindFunction("StopAnim", false);
+        var funcManaged = this.FindFunction(ref __name_StopAnim, "StopAnim", false);
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -91,12 +92,13 @@ public partial class AnimNode : BmSDK.Engine.AnimObject, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.FName __name_PlayAnim;
     /// <summary>
     /// Function: PlayAnim
     /// </summary>
     public unsafe virtual void PlayAnim(bool bLoop = default, float Rate = default, float StartTime = default)
     {
-        var funcManaged = this.FindFunction("PlayAnim", false);
+        var funcManaged = this.FindFunction(ref __name_PlayAnim, "PlayAnim", false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bLoop, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Rate, paramsPtr + 4);
@@ -112,12 +114,14 @@ public partial class AnimNode : BmSDK.Engine.AnimObject, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_FindAnimNode;
     /// <summary>
     /// Function: FindAnimNode
     /// </summary>
     public unsafe virtual BmSDK.Engine.AnimNode FindAnimNode(BmSDK.FName InNodeName)
     {
-        var funcManaged = this.FindFunction("FindAnimNode", false);
+        if (__fn_FindAnimNode?.IsValid != true) __fn_FindAnimNode = this.FindFunction("FindAnimNode", true);
+        var funcManaged = __fn_FindAnimNode;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(InNodeName, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -131,34 +135,37 @@ public partial class AnimNode : BmSDK.Engine.AnimObject, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AnimNode>(paramsPtr + 8);
     }
 
+    private static BmSDK.FName __name_OnCeaseRelevant;
     /// <summary>
     /// Function: OnCeaseRelevant
     /// </summary>
     public unsafe virtual void OnCeaseRelevant()
     {
-        var funcManaged = this.FindFunction("OnCeaseRelevant", false);
+        var funcManaged = this.FindFunction(ref __name_OnCeaseRelevant, "OnCeaseRelevant", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_OnBecomeRelevant;
     /// <summary>
     /// Function: OnBecomeRelevant
     /// </summary>
     public unsafe virtual void OnBecomeRelevant()
     {
-        var funcManaged = this.FindFunction("OnBecomeRelevant", false);
+        var funcManaged = this.FindFunction(ref __name_OnBecomeRelevant, "OnBecomeRelevant", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_OnInit;
     /// <summary>
     /// Function: OnInit
     /// </summary>
     public unsafe virtual void OnInit()
     {
-        var funcManaged = this.FindFunction("OnInit", false);
+        var funcManaged = this.FindFunction(ref __name_OnInit, "OnInit", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

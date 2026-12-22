@@ -78,23 +78,26 @@ public partial class RAEC_SearchLite : BmSDK.BmGame.RAEC_SearchBase, BmSDK.IGame
         where TComponent : class, Framework.IScriptComponent<RAEC_SearchLite>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_GetCurrentPatrolIDs;
     /// <summary>
     /// Function: GetCurrentPatrolIDs
     /// </summary>
     public unsafe virtual BmSDK.TArray<int> GetCurrentPatrolIDs()
     {
-        var funcManaged = this.FindFunction("GetCurrentPatrolIDs", false);
+        if (__fn_GetCurrentPatrolIDs?.IsValid != true) __fn_GetCurrentPatrolIDs = this.FindFunction("GetCurrentPatrolIDs", true);
+        var funcManaged = __fn_GetCurrentPatrolIDs;
         byte* paramsPtr = stackalloc byte[32];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<int>>(paramsPtr + 0);
     }
 
+    private static BmSDK.FName __name_AssignFromFollow;
     /// <summary>
     /// Function: AssignFromFollow
     /// </summary>
     public unsafe override void AssignFromFollow(BmSDK.BmGame.RBMAIController NewMember, BmSDK.BmGame.RAEC_Search_Sub.FRestoreSearchState OldState)
     {
-        var funcManaged = this.FindFunction("AssignFromFollow", false);
+        var funcManaged = this.FindFunction(ref __name_AssignFromFollow, "AssignFromFollow", false);
         byte* paramsPtr = stackalloc byte[32];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewMember, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(OldState, paramsPtr + 4);
@@ -102,12 +105,13 @@ public partial class RAEC_SearchLite : BmSDK.BmGame.RAEC_SearchBase, BmSDK.IGame
         return;
     }
 
+    private static BmSDK.FName __name_Assign;
     /// <summary>
     /// Function: Assign
     /// </summary>
     public unsafe override void Assign(BmSDK.BmGame.RBMAIController NewMember, bool bFirstAttempt = default, bool bHasHintLoc = default, System.Numerics.Vector3 HintLoc = default)
     {
-        var funcManaged = this.FindFunction("Assign", false);
+        var funcManaged = this.FindFunction(ref __name_Assign, "Assign", false);
         byte* paramsPtr = stackalloc byte[28];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewMember, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bFirstAttempt, paramsPtr + 4);
@@ -117,12 +121,13 @@ public partial class RAEC_SearchLite : BmSDK.BmGame.RAEC_SearchBase, BmSDK.IGame
         return;
     }
 
+    private static BmSDK.FName __name_SetNewFearLevel;
     /// <summary>
     /// Function: SetNewFearLevel
     /// </summary>
     public unsafe override void SetNewFearLevel(BmSDK.BmGame.RBMRoomAIState.VillainFearLevel FearLevel)
     {
-        var funcManaged = this.FindFunction("SetNewFearLevel", false);
+        var funcManaged = this.FindFunction(ref __name_SetNewFearLevel, "SetNewFearLevel", false);
         byte* paramsPtr = stackalloc byte[1];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(FearLevel, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);

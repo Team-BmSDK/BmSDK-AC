@@ -78,12 +78,14 @@ public partial class RBmBatmanCutscene : BmSDK.BmGame.RBMCutsceneBase, BmSDK.IGa
         where TComponent : class, Framework.IScriptComponent<RBmBatmanCutscene>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_InitialiseBatmanCutscene;
     /// <summary>
     /// Function: InitialiseBatmanCutscene
     /// </summary>
     public unsafe virtual void InitialiseBatmanCutscene(BmSDK.BmGame.RPlayerController NewCutsceneOwner, BmSDK.BmGame.RPawn NewCutsceneTarget, BmSDK.BmGame.RBmBatmanCutscene.BatmanCutsceneType Type)
     {
-        var funcManaged = this.FindFunction("InitialiseBatmanCutscene", false);
+        if (__fn_InitialiseBatmanCutscene?.IsValid != true) __fn_InitialiseBatmanCutscene = this.FindFunction("InitialiseBatmanCutscene", true);
+        var funcManaged = __fn_InitialiseBatmanCutscene;
         byte* paramsPtr = stackalloc byte[9];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewCutsceneOwner, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewCutsceneTarget, paramsPtr + 4);

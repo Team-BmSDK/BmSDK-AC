@@ -78,12 +78,14 @@ public partial class RWeatherAttachedToCameraBase : BmSDK.Engine.Actor, BmSDK.IG
         where TComponent : class, Framework.IScriptComponent<RWeatherAttachedToCameraBase>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_StopPlayerSnowEffect;
     /// <summary>
     /// Function: StopPlayerSnowEffect
     /// </summary>
     public unsafe virtual void StopPlayerSnowEffect()
     {
-        var funcManaged = this.FindFunction("StopPlayerSnowEffect", false);
+        if (__fn_StopPlayerSnowEffect?.IsValid != true) __fn_StopPlayerSnowEffect = this.FindFunction("StopPlayerSnowEffect", true);
+        var funcManaged = __fn_StopPlayerSnowEffect;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -96,12 +98,14 @@ public partial class RWeatherAttachedToCameraBase : BmSDK.Engine.Actor, BmSDK.IG
         return;
     }
 
+    private static BmSDK.Function __fn_UpdatePlayerSnowEffect;
     /// <summary>
     /// Function: UpdatePlayerSnowEffect
     /// </summary>
     public unsafe virtual void UpdatePlayerSnowEffect(float DeltaTime)
     {
-        var funcManaged = this.FindFunction("UpdatePlayerSnowEffect", false);
+        if (__fn_UpdatePlayerSnowEffect?.IsValid != true) __fn_UpdatePlayerSnowEffect = this.FindFunction("UpdatePlayerSnowEffect", true);
+        var funcManaged = __fn_UpdatePlayerSnowEffect;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;

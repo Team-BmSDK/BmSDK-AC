@@ -78,34 +78,38 @@ public partial class RWeakIce : BmSDK.BmGame.RWeakIceBase, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<RWeakIce>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_BreakTileSFX;
     /// <summary>
     /// Function: BreakTileSFX
     /// </summary>
     public unsafe virtual void BreakTileSFX()
     {
-        var funcManaged = this.FindFunction("BreakTileSFX", false);
+        if (__fn_BreakTileSFX?.IsValid != true) __fn_BreakTileSFX = this.FindFunction("BreakTileSFX", true);
+        var funcManaged = __fn_BreakTileSFX;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_BreakFromDive;
     /// <summary>
     /// Function: BreakFromDive
     /// </summary>
     public unsafe override void BreakFromDive()
     {
-        var funcManaged = this.FindFunction("BreakFromDive", false);
+        var funcManaged = this.FindFunction(ref __name_BreakFromDive, "BreakFromDive", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_Tick;
     /// <summary>
     /// Function: Tick
     /// </summary>
     public unsafe override void Tick(float DeltaTime)
     {
-        var funcManaged = this.FindFunction("Tick", false);
+        var funcManaged = this.FindFunction(ref __name_Tick, "Tick", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);

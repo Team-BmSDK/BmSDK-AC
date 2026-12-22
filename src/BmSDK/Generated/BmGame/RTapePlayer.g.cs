@@ -78,12 +78,14 @@ public partial class RTapePlayer : BmSDK.BmGame.RRiddlePlayer, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<RTapePlayer>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_TickFromDialogueManager;
     /// <summary>
     /// Function: TickFromDialogueManager
     /// </summary>
     public unsafe virtual void TickFromDialogueManager()
     {
-        var funcManaged = this.FindFunction("TickFromDialogueManager", false);
+        if (__fn_TickFromDialogueManager?.IsValid != true) __fn_TickFromDialogueManager = this.FindFunction("TickFromDialogueManager", true);
+        var funcManaged = __fn_TickFromDialogueManager;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -96,12 +98,13 @@ public partial class RTapePlayer : BmSDK.BmGame.RRiddlePlayer, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.FName __name_FindValidConversation;
     /// <summary>
     /// Function: FindValidConversation
     /// </summary>
     public unsafe override bool FindValidConversation(bool DoBanks, bool FromPackageLoad)
     {
-        var funcManaged = this.FindFunction("FindValidConversation", false);
+        var funcManaged = this.FindFunction(ref __name_FindValidConversation, "FindValidConversation", false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DoBanks, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(FromPackageLoad, paramsPtr + 4);

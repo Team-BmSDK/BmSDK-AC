@@ -78,45 +78,53 @@ public partial class GFxMovieHudMenu : BmSDK.GFxUI.GFxMoviePlayer, BmSDK.IGameOb
         where TComponent : class, Framework.IScriptComponent<GFxMovieHudMenu>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_Quit;
     /// <summary>
     /// Function: Quit
     /// </summary>
     public unsafe virtual void Quit()
     {
-        var funcManaged = this.FindFunction("Quit", false);
+        if (__fn_Quit?.IsValid != true) __fn_Quit = this.FindFunction("Quit", true);
+        var funcManaged = __fn_Quit;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_MenuClose;
     /// <summary>
     /// Function: MenuClose
     /// </summary>
     public unsafe virtual void MenuClose()
     {
-        var funcManaged = this.FindFunction("MenuClose", false);
+        if (__fn_MenuClose?.IsValid != true) __fn_MenuClose = this.FindFunction("MenuClose", true);
+        var funcManaged = __fn_MenuClose;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_MenuOpen;
     /// <summary>
     /// Function: MenuOpen
     /// </summary>
     public unsafe virtual void MenuOpen()
     {
-        var funcManaged = this.FindFunction("MenuOpen", false);
+        if (__fn_MenuOpen?.IsValid != true) __fn_MenuOpen = this.FindFunction("MenuOpen", true);
+        var funcManaged = __fn_MenuOpen;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_SetupResolution;
     /// <summary>
     /// Function: SetupResolution
     /// </summary>
     public unsafe virtual void SetupResolution(int X, int Y)
     {
-        var funcManaged = this.FindFunction("SetupResolution", false);
+        if (__fn_SetupResolution?.IsValid != true) __fn_SetupResolution = this.FindFunction("SetupResolution", true);
+        var funcManaged = __fn_SetupResolution;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(X, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Y, paramsPtr + 4);
@@ -124,12 +132,13 @@ public partial class GFxMovieHudMenu : BmSDK.GFxUI.GFxMoviePlayer, BmSDK.IGameOb
         return;
     }
 
+    private static BmSDK.FName __name_Start;
     /// <summary>
     /// Function: Start
     /// </summary>
     public unsafe override bool Start(bool StartPaused = default)
     {
-        var funcManaged = this.FindFunction("Start", false);
+        var funcManaged = this.FindFunction(ref __name_Start, "Start", false);
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(StartPaused, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);

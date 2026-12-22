@@ -73,12 +73,13 @@ public partial class RCrowsBase : BmSDK.Engine.Actor, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<RCrowsBase>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_Startle;
     /// <summary>
     /// Function: Startle
     /// </summary>
     public unsafe virtual void Startle(System.Numerics.Vector3 StartleLoc, bool startledByKismet = default)
     {
-        var funcManaged = this.FindFunction("Startle", false);
+        var funcManaged = this.FindFunction(ref __name_Startle, "Startle", false);
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(StartleLoc, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(startledByKismet, paramsPtr + 12);
@@ -86,12 +87,14 @@ public partial class RCrowsBase : BmSDK.Engine.Actor, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_UpdateEditorComponents;
     /// <summary>
     /// Function: UpdateEditorComponents
     /// </summary>
     public unsafe virtual void UpdateEditorComponents()
     {
-        var funcManaged = this.FindFunction("UpdateEditorComponents", false);
+        if (__fn_UpdateEditorComponents?.IsValid != true) __fn_UpdateEditorComponents = this.FindFunction("UpdateEditorComponents", true);
+        var funcManaged = __fn_UpdateEditorComponents;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -104,12 +107,14 @@ public partial class RCrowsBase : BmSDK.Engine.Actor, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_CheckForThugsScaring;
     /// <summary>
     /// Function: CheckForThugsScaring
     /// </summary>
     public unsafe virtual void CheckForThugsScaring()
     {
-        var funcManaged = this.FindFunction("CheckForThugsScaring", false);
+        if (__fn_CheckForThugsScaring?.IsValid != true) __fn_CheckForThugsScaring = this.FindFunction("CheckForThugsScaring", true);
+        var funcManaged = __fn_CheckForThugsScaring;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -122,12 +127,14 @@ public partial class RCrowsBase : BmSDK.Engine.Actor, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_FindClosestCrowWithinRange;
     /// <summary>
     /// Function: FindClosestCrowWithinRange
     /// </summary>
     public unsafe static bool FindClosestCrowWithinRange(System.Numerics.Vector3 TestLoc, float Range, out System.Numerics.Vector3 CrowLoc, out BmSDK.BmGame.RCrowsBase Crow, bool IgnoreFlying, bool IgnoreIdle)
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("FindClosestCrowWithinRange", true);
+        if (__fn_FindClosestCrowWithinRange?.IsValid != true) __fn_FindClosestCrowWithinRange = StaticClass().DefaultObject.FindFunction("FindClosestCrowWithinRange", true);
+        var funcManaged = __fn_FindClosestCrowWithinRange;
         byte* paramsPtr = stackalloc byte[44];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(TestLoc, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Range, paramsPtr + 12);

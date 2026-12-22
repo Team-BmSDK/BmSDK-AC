@@ -78,12 +78,13 @@ public partial class AnimNodeAdditiveBlending : BmSDK.Engine.AnimNodeBlend, BmSD
         where TComponent : class, Framework.IScriptComponent<AnimNodeAdditiveBlending>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_SetBlendTarget;
     /// <summary>
     /// Function: SetBlendTarget
     /// </summary>
     public unsafe override void SetBlendTarget(float BlendTarget, float BlendTime)
     {
-        var funcManaged = this.FindFunction("SetBlendTarget", false);
+        var funcManaged = this.FindFunction(ref __name_SetBlendTarget, "SetBlendTarget", false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(BlendTarget, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(BlendTime, paramsPtr + 4);

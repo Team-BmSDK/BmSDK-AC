@@ -73,23 +73,25 @@ public partial class ForceFieldShape : BmSDK.GameObject, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<ForceFieldShape>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_GetDrawComponent;
     /// <summary>
     /// Function: GetDrawComponent
     /// </summary>
     public unsafe virtual BmSDK.Engine.PrimitiveComponent GetDrawComponent()
     {
-        var funcManaged = this.FindFunction("GetDrawComponent", false);
+        var funcManaged = this.FindFunction(ref __name_GetDrawComponent, "GetDrawComponent", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.PrimitiveComponent>(paramsPtr + 0);
     }
 
+    private static BmSDK.FName __name_FillByCylinder;
     /// <summary>
     /// Function: FillByCylinder
     /// </summary>
     public unsafe virtual void FillByCylinder(float BottomRadius, float TopRadius, float Height, float HeightOffset)
     {
-        var funcManaged = this.FindFunction("FillByCylinder", false);
+        var funcManaged = this.FindFunction(ref __name_FillByCylinder, "FillByCylinder", false);
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(BottomRadius, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(TopRadius, paramsPtr + 4);
@@ -99,12 +101,13 @@ public partial class ForceFieldShape : BmSDK.GameObject, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.FName __name_FillByCapsule;
     /// <summary>
     /// Function: FillByCapsule
     /// </summary>
     public unsafe virtual void FillByCapsule(float Height, float Radius)
     {
-        var funcManaged = this.FindFunction("FillByCapsule", false);
+        var funcManaged = this.FindFunction(ref __name_FillByCapsule, "FillByCapsule", false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Height, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Radius, paramsPtr + 4);
@@ -112,24 +115,26 @@ public partial class ForceFieldShape : BmSDK.GameObject, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.FName __name_FillByBox;
     /// <summary>
     /// Function: FillByBox
     /// </summary>
     public unsafe virtual void FillByBox(System.Numerics.Vector3 Dimension)
     {
-        var funcManaged = this.FindFunction("FillByBox", false);
+        var funcManaged = this.FindFunction(ref __name_FillByBox, "FillByBox", false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Dimension, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_FillBySphere;
     /// <summary>
     /// Function: FillBySphere
     /// </summary>
     public unsafe virtual void FillBySphere(float Radius)
     {
-        var funcManaged = this.FindFunction("FillBySphere", false);
+        var funcManaged = this.FindFunction(ref __name_FillBySphere, "FillBySphere", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Radius, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);

@@ -78,56 +78,66 @@ public partial class RAEC_ExplodedWall_GroupCheck : BmSDK.BmGame.RAEC_SubGroup, 
         where TComponent : class, Framework.IScriptComponent<RAEC_ExplodedWall_GroupCheck>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_CleanupGroupCheck;
     /// <summary>
     /// Function: CleanupGroupCheck
     /// </summary>
     public unsafe virtual void CleanupGroupCheck()
     {
-        var funcManaged = this.FindFunction("CleanupGroupCheck", false);
+        if (__fn_CleanupGroupCheck?.IsValid != true) __fn_CleanupGroupCheck = this.FindFunction("CleanupGroupCheck", true);
+        var funcManaged = __fn_CleanupGroupCheck;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_GetCentreThugController;
     /// <summary>
     /// Function: GetCentreThugController
     /// </summary>
     public unsafe virtual BmSDK.BmGame.RBMAIController GetCentreThugController()
     {
-        var funcManaged = this.FindFunction("GetCentreThugController", false);
+        if (__fn_GetCentreThugController?.IsValid != true) __fn_GetCentreThugController = this.FindFunction("GetCentreThugController", true);
+        var funcManaged = __fn_GetCentreThugController;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RBMAIController>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_PerimeterAssignmentFinished;
     /// <summary>
     /// Function: PerimeterAssignmentFinished
     /// </summary>
     public unsafe virtual void PerimeterAssignmentFinished()
     {
-        var funcManaged = this.FindFunction("PerimeterAssignmentFinished", false);
+        if (__fn_PerimeterAssignmentFinished?.IsValid != true) __fn_PerimeterAssignmentFinished = this.FindFunction("PerimeterAssignmentFinished", true);
+        var funcManaged = __fn_PerimeterAssignmentFinished;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_BuildPossibleStandPointsForWall;
     /// <summary>
     /// Function: BuildPossibleStandPointsForWall
     /// </summary>
     public unsafe virtual void BuildPossibleStandPointsForWall()
     {
-        var funcManaged = this.FindFunction("BuildPossibleStandPointsForWall", false);
+        if (__fn_BuildPossibleStandPointsForWall?.IsValid != true) __fn_BuildPossibleStandPointsForWall = this.FindFunction("BuildPossibleStandPointsForWall", true);
+        var funcManaged = __fn_BuildPossibleStandPointsForWall;
         byte* paramsPtr = stackalloc byte[36];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_InitWithCentreThug;
     /// <summary>
     /// Function: InitWithCentreThug
     /// </summary>
     public unsafe virtual void InitWithCentreThug(BmSDK.BmGame.RBMAIController NewCheckThug, bool bNearMiss = default)
     {
-        var funcManaged = this.FindFunction("InitWithCentreThug", false);
+        if (__fn_InitWithCentreThug?.IsValid != true) __fn_InitWithCentreThug = this.FindFunction("InitWithCentreThug", true);
+        var funcManaged = __fn_InitWithCentreThug;
         byte* paramsPtr = stackalloc byte[28];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewCheckThug, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bNearMiss, paramsPtr + 4);
@@ -135,12 +145,14 @@ public partial class RAEC_ExplodedWall_GroupCheck : BmSDK.BmGame.RAEC_SubGroup, 
         return;
     }
 
+    private static BmSDK.Function __fn_ProcessExplosionLocation;
     /// <summary>
     /// Function: ProcessExplosionLocation
     /// </summary>
     public unsafe virtual void ProcessExplosionLocation(System.Numerics.Vector3 NewExplosionCentre, System.Numerics.Vector3 NewWallNormal)
     {
-        var funcManaged = this.FindFunction("ProcessExplosionLocation", false);
+        if (__fn_ProcessExplosionLocation?.IsValid != true) __fn_ProcessExplosionLocation = this.FindFunction("ProcessExplosionLocation", true);
+        var funcManaged = __fn_ProcessExplosionLocation;
         byte* paramsPtr = stackalloc byte[32];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewExplosionCentre, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewWallNormal, paramsPtr + 12);
@@ -148,36 +160,40 @@ public partial class RAEC_ExplodedWall_GroupCheck : BmSDK.BmGame.RAEC_SubGroup, 
         return;
     }
 
+    private static BmSDK.Function __fn_SetWall;
     /// <summary>
     /// Function: SetWall
     /// </summary>
     public unsafe virtual void SetWall(BmSDK.BmGame.RFractureWallBase NewWall)
     {
-        var funcManaged = this.FindFunction("SetWall", false);
+        if (__fn_SetWall?.IsValid != true) __fn_SetWall = this.FindFunction("SetWall", true);
+        var funcManaged = __fn_SetWall;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewWall, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_RemoveChild;
     /// <summary>
     /// Function: RemoveChild
     /// </summary>
     public unsafe override void RemoveChild(BmSDK.BmGame.RAlertEventCoordinatorBase RemAEC)
     {
-        var funcManaged = this.FindFunction("RemoveChild", false);
+        var funcManaged = this.FindFunction(ref __name_RemoveChild, "RemoveChild", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(RemAEC, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_PreStreamOut;
     /// <summary>
     /// Function: PreStreamOut
     /// </summary>
     public unsafe override void PreStreamOut()
     {
-        var funcManaged = this.FindFunction("PreStreamOut", false);
+        var funcManaged = this.FindFunction(ref __name_PreStreamOut, "PreStreamOut", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

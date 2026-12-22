@@ -78,12 +78,14 @@ public partial class FracturedStaticMeshComponent : BmSDK.Engine.FracturedBaseCo
         where TComponent : class, Framework.IScriptComponent<FracturedStaticMeshComponent>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_GetFracturedMeshPhysMaterial;
     /// <summary>
     /// Function: GetFracturedMeshPhysMaterial
     /// </summary>
     public unsafe virtual BmSDK.Engine.PhysicalMaterial GetFracturedMeshPhysMaterial()
     {
-        var funcManaged = this.FindFunction("GetFracturedMeshPhysMaterial", false);
+        if (__fn_GetFracturedMeshPhysMaterial?.IsValid != true) __fn_GetFracturedMeshPhysMaterial = this.FindFunction("GetFracturedMeshPhysMaterial", true);
+        var funcManaged = __fn_GetFracturedMeshPhysMaterial;
         byte* paramsPtr = stackalloc byte[4];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -96,12 +98,14 @@ public partial class FracturedStaticMeshComponent : BmSDK.Engine.FracturedBaseCo
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.PhysicalMaterial>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_RecreatePhysState;
     /// <summary>
     /// Function: RecreatePhysState
     /// </summary>
     public unsafe virtual void RecreatePhysState()
     {
-        var funcManaged = this.FindFunction("RecreatePhysState", false);
+        if (__fn_RecreatePhysState?.IsValid != true) __fn_RecreatePhysState = this.FindFunction("RecreatePhysState", true);
+        var funcManaged = __fn_RecreatePhysState;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -114,12 +118,14 @@ public partial class FracturedStaticMeshComponent : BmSDK.Engine.FracturedBaseCo
         return;
     }
 
+    private static BmSDK.Function __fn_GetCoreFragmentIndex;
     /// <summary>
     /// Function: GetCoreFragmentIndex
     /// </summary>
     public unsafe virtual int GetCoreFragmentIndex()
     {
-        var funcManaged = this.FindFunction("GetCoreFragmentIndex", false);
+        if (__fn_GetCoreFragmentIndex?.IsValid != true) __fn_GetCoreFragmentIndex = this.FindFunction("GetCoreFragmentIndex", true);
+        var funcManaged = __fn_GetCoreFragmentIndex;
         byte* paramsPtr = stackalloc byte[4];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -132,12 +138,14 @@ public partial class FracturedStaticMeshComponent : BmSDK.Engine.FracturedBaseCo
         return BmSDK.Framework.MarshalUtil.ToManaged<int>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_GetFragmentAverageExteriorNormal;
     /// <summary>
     /// Function: GetFragmentAverageExteriorNormal
     /// </summary>
     public unsafe virtual System.Numerics.Vector3 GetFragmentAverageExteriorNormal(int FragmentIndex)
     {
-        var funcManaged = this.FindFunction("GetFragmentAverageExteriorNormal", false);
+        if (__fn_GetFragmentAverageExteriorNormal?.IsValid != true) __fn_GetFragmentAverageExteriorNormal = this.FindFunction("GetFragmentAverageExteriorNormal", true);
+        var funcManaged = __fn_GetFragmentAverageExteriorNormal;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(FragmentIndex, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -151,12 +159,14 @@ public partial class FracturedStaticMeshComponent : BmSDK.Engine.FracturedBaseCo
         return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 4);
     }
 
+    private static BmSDK.Function __fn_GetFragmentBox;
     /// <summary>
     /// Function: GetFragmentBox
     /// </summary>
     public unsafe virtual BmSDK.GameObject.FBox GetFragmentBox(int FragmentIndex)
     {
-        var funcManaged = this.FindFunction("GetFragmentBox", false);
+        if (__fn_GetFragmentBox?.IsValid != true) __fn_GetFragmentBox = this.FindFunction("GetFragmentBox", true);
+        var funcManaged = __fn_GetFragmentBox;
         byte* paramsPtr = stackalloc byte[32];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(FragmentIndex, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -170,12 +180,14 @@ public partial class FracturedStaticMeshComponent : BmSDK.Engine.FracturedBaseCo
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.GameObject.FBox>(paramsPtr + 4);
     }
 
+    private static BmSDK.Function __fn_IsNoPhysFragment;
     /// <summary>
     /// Function: IsNoPhysFragment
     /// </summary>
     public unsafe virtual bool IsNoPhysFragment(int FragmentIndex)
     {
-        var funcManaged = this.FindFunction("IsNoPhysFragment", false);
+        if (__fn_IsNoPhysFragment?.IsValid != true) __fn_IsNoPhysFragment = this.FindFunction("IsNoPhysFragment", true);
+        var funcManaged = __fn_IsNoPhysFragment;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(FragmentIndex, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -189,12 +201,14 @@ public partial class FracturedStaticMeshComponent : BmSDK.Engine.FracturedBaseCo
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 4);
     }
 
+    private static BmSDK.Function __fn_IsFragmentDestroyable;
     /// <summary>
     /// Function: IsFragmentDestroyable
     /// </summary>
     public unsafe virtual bool IsFragmentDestroyable(int FragmentIndex)
     {
-        var funcManaged = this.FindFunction("IsFragmentDestroyable", false);
+        if (__fn_IsFragmentDestroyable?.IsValid != true) __fn_IsFragmentDestroyable = this.FindFunction("IsFragmentDestroyable", true);
+        var funcManaged = __fn_IsFragmentDestroyable;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(FragmentIndex, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -208,12 +222,14 @@ public partial class FracturedStaticMeshComponent : BmSDK.Engine.FracturedBaseCo
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 4);
     }
 
+    private static BmSDK.Function __fn_SetVisibleFragments;
     /// <summary>
     /// Function: SetVisibleFragments
     /// </summary>
     public unsafe virtual void SetVisibleFragments(BmSDK.TArray<byte> VisibilityFactors)
     {
-        var funcManaged = this.FindFunction("SetVisibleFragments", false);
+        if (__fn_SetVisibleFragments?.IsValid != true) __fn_SetVisibleFragments = this.FindFunction("SetVisibleFragments", true);
+        var funcManaged = __fn_SetVisibleFragments;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(VisibilityFactors, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;

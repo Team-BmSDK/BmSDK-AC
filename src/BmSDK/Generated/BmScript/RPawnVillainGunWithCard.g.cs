@@ -78,102 +78,112 @@ public partial class RPawnVillainGunWithCard : BmSDK.BmScript.RPawnVillainGun, B
         where TComponent : class, Framework.IScriptComponent<RPawnVillainGunWithCard>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_SetCanPickPocket;
     /// <summary>
     /// Function: SetCanPickPocket
     /// </summary>
     public unsafe override void SetCanPickPocket(bool bEnable)
     {
-        var funcManaged = this.FindFunction("SetCanPickPocket", false);
+        var funcManaged = this.FindFunction(ref __name_SetCanPickPocket, "SetCanPickPocket", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bEnable, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_HidePickPocketTarget;
     /// <summary>
     /// Function: HidePickPocketTarget
     /// </summary>
     public unsafe override void HidePickPocketTarget(bool bHide)
     {
-        var funcManaged = this.FindFunction("HidePickPocketTarget", false);
+        var funcManaged = this.FindFunction(ref __name_HidePickPocketTarget, "HidePickPocketTarget", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bHide, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_AddPawnProps;
     /// <summary>
     /// Function: AddPawnProps
     /// </summary>
     public unsafe override void AddPawnProps()
     {
-        var funcManaged = this.FindFunction("AddPawnProps", false);
+        var funcManaged = this.FindFunction(ref __name_AddPawnProps, "AddPawnProps", false);
         byte* paramsPtr = stackalloc byte[72];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_PostInitCharacter;
     /// <summary>
     /// Function: PostInitCharacter
     /// </summary>
     public unsafe override void PostInitCharacter()
     {
-        var funcManaged = this.FindFunction("PostInitCharacter", false);
+        var funcManaged = this.FindFunction(ref __name_PostInitCharacter, "PostInitCharacter", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_GetSecurityCardMesh;
     /// <summary>
     /// Function: GetSecurityCardMesh
     /// </summary>
     public unsafe override BmSDK.Engine.StaticMesh GetSecurityCardMesh()
     {
-        var funcManaged = this.FindFunction("GetSecurityCardMesh", false);
+        var funcManaged = this.FindFunction(ref __name_GetSecurityCardMesh, "GetSecurityCardMesh", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.StaticMesh>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_UpdateCardParticle;
     /// <summary>
     /// Function: UpdateCardParticle
     /// </summary>
     public unsafe virtual void UpdateCardParticle()
     {
-        var funcManaged = this.FindFunction("UpdateCardParticle", false);
+        if (__fn_UpdateCardParticle?.IsValid != true) __fn_UpdateCardParticle = this.FindFunction("UpdateCardParticle", true);
+        var funcManaged = __fn_UpdateCardParticle;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_ShowSecurityCard;
     /// <summary>
     /// Function: ShowSecurityCard
     /// </summary>
     public unsafe override void ShowSecurityCard()
     {
-        var funcManaged = this.FindFunction("ShowSecurityCard", false);
+        var funcManaged = this.FindFunction(ref __name_ShowSecurityCard, "ShowSecurityCard", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_HideSecurityCard;
     /// <summary>
     /// Function: HideSecurityCard
     /// </summary>
     public unsafe override void HideSecurityCard()
     {
-        var funcManaged = this.FindFunction("HideSecurityCard", false);
+        var funcManaged = this.FindFunction(ref __name_HideSecurityCard, "HideSecurityCard", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_SetInXrayMode;
     /// <summary>
     /// Function: SetInXrayMode
     /// </summary>
     public unsafe override void SetInXrayMode(bool On, bool bForceOff)
     {
-        var funcManaged = this.FindFunction("SetInXrayMode", false);
+        var funcManaged = this.FindFunction(ref __name_SetInXrayMode, "SetInXrayMode", false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(On, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bForceOff, paramsPtr + 4);

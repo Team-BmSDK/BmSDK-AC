@@ -78,130 +78,148 @@ public partial class RSeqAct_PYLCStats : BmSDK.BmScript.RSeqAct_StartCombatChall
         where TComponent : class, Framework.IScriptComponent<RSeqAct_PYLCStats>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_PublishStats;
     /// <summary>
     /// Function: PublishStats
     /// </summary>
     public unsafe override void PublishStats(BmSDK.BmGame.RGFxMovieChallengeHUD GFXHud)
     {
-        var funcManaged = this.FindFunction("PublishStats", false);
+        var funcManaged = this.FindFunction(ref __name_PublishStats, "PublishStats", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(GFXHud, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_EnemyDefeated;
     /// <summary>
     /// Function: EnemyDefeated
     /// </summary>
     public unsafe virtual void EnemyDefeated(BmSDK.BmGame.RPawnVillain Enemy)
     {
-        var funcManaged = this.FindFunction("EnemyDefeated", false);
+        if (__fn_EnemyDefeated?.IsValid != true) __fn_EnemyDefeated = this.FindFunction("EnemyDefeated", true);
+        var funcManaged = __fn_EnemyDefeated;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Enemy, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_UpdateCombo;
     /// <summary>
     /// Function: UpdateCombo
     /// </summary>
     public unsafe virtual void UpdateCombo(int NewCombo)
     {
-        var funcManaged = this.FindFunction("UpdateCombo", false);
+        if (__fn_UpdateCombo?.IsValid != true) __fn_UpdateCombo = this.FindFunction("UpdateCombo", true);
+        var funcManaged = __fn_UpdateCombo;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewCombo, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_MaxGaugeBanked;
     /// <summary>
     /// Function: MaxGaugeBanked
     /// </summary>
     public unsafe virtual void MaxGaugeBanked(int Points)
     {
-        var funcManaged = this.FindFunction("MaxGaugeBanked", false);
+        if (__fn_MaxGaugeBanked?.IsValid != true) __fn_MaxGaugeBanked = this.FindFunction("MaxGaugeBanked", true);
+        var funcManaged = __fn_MaxGaugeBanked;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Points, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_AddTime;
     /// <summary>
     /// Function: AddTime
     /// </summary>
     public unsafe virtual void AddTime(int Time)
     {
-        var funcManaged = this.FindFunction("AddTime", false);
+        if (__fn_AddTime?.IsValid != true) __fn_AddTime = this.FindFunction("AddTime", true);
+        var funcManaged = __fn_AddTime;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Time, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_AddPoints;
     /// <summary>
     /// Function: AddPoints
     /// </summary>
     public unsafe virtual void AddPoints(int Points)
     {
-        var funcManaged = this.FindFunction("AddPoints", false);
+        if (__fn_AddPoints?.IsValid != true) __fn_AddPoints = this.FindFunction("AddPoints", true);
+        var funcManaged = __fn_AddPoints;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Points, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_BankedLevel;
     /// <summary>
     /// Function: BankedLevel
     /// </summary>
     public unsafe virtual void BankedLevel(int NewLevel)
     {
-        var funcManaged = this.FindFunction("BankedLevel", false);
+        if (__fn_BankedLevel?.IsValid != true) __fn_BankedLevel = this.FindFunction("BankedLevel", true);
+        var funcManaged = __fn_BankedLevel;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewLevel, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_ReachedLevel;
     /// <summary>
     /// Function: ReachedLevel
     /// </summary>
     public unsafe virtual void ReachedLevel(int NewLevel)
     {
-        var funcManaged = this.FindFunction("ReachedLevel", false);
+        if (__fn_ReachedLevel?.IsValid != true) __fn_ReachedLevel = this.FindFunction("ReachedLevel", true);
+        var funcManaged = __fn_ReachedLevel;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewLevel, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_ClearChallengeStats;
     /// <summary>
     /// Function: ClearChallengeStats
     /// </summary>
     public unsafe override void ClearChallengeStats()
     {
-        var funcManaged = this.FindFunction("ClearChallengeStats", false);
+        var funcManaged = this.FindFunction(ref __name_ClearChallengeStats, "ClearChallengeStats", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_OutputMoveScores;
     /// <summary>
     /// Function: OutputMoveScores
     /// </summary>
     public unsafe override void OutputMoveScores()
     {
-        var funcManaged = this.FindFunction("OutputMoveScores", false);
+        var funcManaged = this.FindFunction(ref __name_OutputMoveScores, "OutputMoveScores", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_AddCombatMove;
     /// <summary>
     /// Function: AddCombatMove
     /// </summary>
     public unsafe override void AddCombatMove(BmSDK.BmGame.RGameInfo.EComboMoveType MoveType, int MoveScore, int MoveMultiplier)
     {
-        var funcManaged = this.FindFunction("AddCombatMove", false);
+        var funcManaged = this.FindFunction(ref __name_AddCombatMove, "AddCombatMove", false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(MoveType, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(MoveScore, paramsPtr + 4);

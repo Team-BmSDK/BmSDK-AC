@@ -78,67 +78,78 @@ public partial class RBmPawnSpawner : BmSDK.Engine.SeqAct_Latent, BmSDK.IGameObj
         where TComponent : class, Framework.IScriptComponent<RBmPawnSpawner>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_GetCurrentPlayerPawnDeadFlagName;
     /// <summary>
     /// Function: GetCurrentPlayerPawnDeadFlagName
     /// </summary>
     public unsafe virtual BmSDK.FString GetCurrentPlayerPawnDeadFlagName()
     {
-        var funcManaged = this.FindFunction("GetCurrentPlayerPawnDeadFlagName", false);
+        if (__fn_GetCurrentPlayerPawnDeadFlagName?.IsValid != true) __fn_GetCurrentPlayerPawnDeadFlagName = this.FindFunction("GetCurrentPlayerPawnDeadFlagName", true);
+        var funcManaged = __fn_GetCurrentPlayerPawnDeadFlagName;
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(paramsPtr + 0);
     }
 
+    private static BmSDK.FName __name_RegisterDeadGuyWithRoomInfo;
     /// <summary>
     /// Function: RegisterDeadGuyWithRoomInfo
     /// </summary>
     public unsafe virtual void RegisterDeadGuyWithRoomInfo()
     {
-        var funcManaged = this.FindFunction("RegisterDeadGuyWithRoomInfo", false);
+        var funcManaged = this.FindFunction(ref __name_RegisterDeadGuyWithRoomInfo, "RegisterDeadGuyWithRoomInfo", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_RemovePawnWithoutKillingIt;
     /// <summary>
     /// Function: RemovePawnWithoutKillingIt
     /// </summary>
     public unsafe virtual void RemovePawnWithoutKillingIt()
     {
-        var funcManaged = this.FindFunction("RemovePawnWithoutKillingIt", false);
+        if (__fn_RemovePawnWithoutKillingIt?.IsValid != true) __fn_RemovePawnWithoutKillingIt = this.FindFunction("RemovePawnWithoutKillingIt", true);
+        var funcManaged = __fn_RemovePawnWithoutKillingIt;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_DestroyKOPawn;
     /// <summary>
     /// Function: DestroyKOPawn
     /// </summary>
     public unsafe virtual void DestroyKOPawn()
     {
-        var funcManaged = this.FindFunction("DestroyKOPawn", false);
+        if (__fn_DestroyKOPawn?.IsValid != true) __fn_DestroyKOPawn = this.FindFunction("DestroyKOPawn", true);
+        var funcManaged = __fn_DestroyKOPawn;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_DestroyPawn;
     /// <summary>
     /// Function: DestroyPawn
     /// </summary>
     public unsafe virtual void DestroyPawn()
     {
-        var funcManaged = this.FindFunction("DestroyPawn", false);
+        if (__fn_DestroyPawn?.IsValid != true) __fn_DestroyPawn = this.FindFunction("DestroyPawn", true);
+        var funcManaged = __fn_DestroyPawn;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_GetObjClassVersion;
     /// <summary>
     /// Function: GetObjClassVersion
     /// </summary>
     public unsafe static int GetObjClassVersion()
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("GetObjClassVersion", true);
+        if (__fn_GetObjClassVersion?.IsValid != true) __fn_GetObjClassVersion = StaticClass().DefaultObject.FindFunction("GetObjClassVersion", true);
+        var funcManaged = __fn_GetObjClassVersion;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(StaticClass().DefaultObject.Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<int>(paramsPtr + 0);

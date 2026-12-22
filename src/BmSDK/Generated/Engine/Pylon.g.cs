@@ -78,58 +78,64 @@ public partial class Pylon : BmSDK.Engine.NavigationPoint, BmSDK.Engine.EditorLi
         where TComponent : class, Framework.IScriptComponent<Pylon>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_OnToggle;
     /// <summary>
     /// Function: OnToggle
     /// </summary>
     public unsafe override void OnToggle(BmSDK.Engine.SeqAct_Toggle Action)
     {
-        var funcManaged = this.FindFunction("OnToggle", false);
+        var funcManaged = this.FindFunction(ref __name_OnToggle, "OnToggle", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Action, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_IsEnabled;
     /// <summary>
     /// Function: IsEnabled
     /// </summary>
     public unsafe virtual bool IsEnabled()
     {
-        var funcManaged = this.FindFunction("IsEnabled", false);
+        var funcManaged = this.FindFunction(ref __name_IsEnabled, "IsEnabled", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
+    private static BmSDK.FName __name_SetEnabled;
     /// <summary>
     /// Function: SetEnabled
     /// </summary>
     public unsafe virtual void SetEnabled(bool bEnabled)
     {
-        var funcManaged = this.FindFunction("SetEnabled", false);
+        var funcManaged = this.FindFunction(ref __name_SetEnabled, "SetEnabled", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bEnabled, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_PostBeginPlay;
     /// <summary>
     /// Function: PostBeginPlay
     /// </summary>
     public unsafe override void PostBeginPlay()
     {
-        var funcManaged = this.FindFunction("PostBeginPlay", false);
+        var funcManaged = this.FindFunction(ref __name_PostBeginPlay, "PostBeginPlay", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_OnPylonStatusChange;
     /// <summary>
     /// Function: OnPylonStatusChange
     /// </summary>
     public unsafe virtual void OnPylonStatusChange()
     {
-        var funcManaged = this.FindFunction("OnPylonStatusChange", false);
+        if (__fn_OnPylonStatusChange?.IsValid != true) __fn_OnPylonStatusChange = this.FindFunction("OnPylonStatusChange", true);
+        var funcManaged = __fn_OnPylonStatusChange;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -142,12 +148,14 @@ public partial class Pylon : BmSDK.Engine.NavigationPoint, BmSDK.Engine.EditorLi
         return;
     }
 
+    private static BmSDK.Function __fn_HasVisibilityInfo;
     /// <summary>
     /// Function: HasVisibilityInfo
     /// </summary>
     public unsafe virtual bool HasVisibilityInfo()
     {
-        var funcManaged = this.FindFunction("HasVisibilityInfo", false);
+        if (__fn_HasVisibilityInfo?.IsValid != true) __fn_HasVisibilityInfo = this.FindFunction("HasVisibilityInfo", true);
+        var funcManaged = __fn_HasVisibilityInfo;
         byte* paramsPtr = stackalloc byte[4];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -160,12 +168,14 @@ public partial class Pylon : BmSDK.Engine.NavigationPoint, BmSDK.Engine.EditorLi
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_GetTimeSinceVertSeen;
     /// <summary>
     /// Function: GetTimeSinceVertSeen
     /// </summary>
     public unsafe virtual float GetTimeSinceVertSeen(int VertID)
     {
-        var funcManaged = this.FindFunction("GetTimeSinceVertSeen", false);
+        if (__fn_GetTimeSinceVertSeen?.IsValid != true) __fn_GetTimeSinceVertSeen = this.FindFunction("GetTimeSinceVertSeen", true);
+        var funcManaged = __fn_GetTimeSinceVertSeen;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(VertID, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -179,12 +189,14 @@ public partial class Pylon : BmSDK.Engine.NavigationPoint, BmSDK.Engine.EditorLi
         return BmSDK.Framework.MarshalUtil.ToManaged<float>(paramsPtr + 4);
     }
 
+    private static BmSDK.Function __fn_GetVertLocation;
     /// <summary>
     /// Function: GetVertLocation
     /// </summary>
     public unsafe virtual System.Numerics.Vector3 GetVertLocation(int VertID)
     {
-        var funcManaged = this.FindFunction("GetVertLocation", false);
+        if (__fn_GetVertLocation?.IsValid != true) __fn_GetVertLocation = this.FindFunction("GetVertLocation", true);
+        var funcManaged = __fn_GetVertLocation;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(VertID, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;

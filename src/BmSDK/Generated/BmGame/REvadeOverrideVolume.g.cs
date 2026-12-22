@@ -78,12 +78,14 @@ public partial class REvadeOverrideVolume : BmSDK.Engine.Volume, BmSDK.IGameObje
         where TComponent : class, Framework.IScriptComponent<REvadeOverrideVolume>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_OverrideEvade;
     /// <summary>
     /// Function: OverrideEvade
     /// </summary>
     public unsafe virtual bool OverrideEvade(BmSDK.BmGame.RPlayerController CheckingPC, System.Numerics.Vector3 Direction)
     {
-        var funcManaged = this.FindFunction("OverrideEvade", false);
+        if (__fn_OverrideEvade?.IsValid != true) __fn_OverrideEvade = this.FindFunction("OverrideEvade", true);
+        var funcManaged = __fn_OverrideEvade;
         byte* paramsPtr = stackalloc byte[136];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(CheckingPC, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Direction, paramsPtr + 4);
