@@ -548,11 +548,13 @@ void Printer::PrintFunction(const FunctionInfo& func, bool isInInterface, ostrea
         }
         else
         {
-            // Look the function up by name like a script call, so the current state's version runs (statics skip states).
+            // Look the function up by name like a script call, so the current state's version runs.
             // A state may override a native in script: the native flag juggling below is then a no-op that gets restored.
-            Printer::Indent(out) << "var funcManaged = " << (func.IsStatic ? "StaticClass().DefaultObject" : "this")
-                << ".FindFunction(ref __name_" << func.ManagedName << ", \"" << func.Name << "\", "
-                << (func.IsStatic ? "true" : "false") << ");" << endl;
+            // None (index 0) is never a function's name, so it marks a name that wasn't created yet.
+            auto slot = "__name_" + func.ManagedName;
+            Printer::Indent(out) << "if (" << slot << ".Index == 0) " << slot
+                << " = new(\"" << func.Name << "\");" << endl;
+            Printer::Indent(out) << "var funcManaged = this.FindFunction(" << slot << ", false);" << endl;
         }
 
         Printer::Indent(out) << "byte* paramsPtr = stackalloc byte[" << func.PropertiesSize << "];"
