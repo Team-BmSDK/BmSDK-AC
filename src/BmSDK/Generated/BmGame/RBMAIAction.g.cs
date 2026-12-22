@@ -84,7 +84,8 @@ public partial class RBMAIAction : BmSDK.Engine.Actor, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual void HandleDialogueAnimation(BmSDK.FString Gesture)
     {
-        var funcManaged = this.FindFunction(ref __name_HandleDialogueAnimation, "HandleDialogueAnimation", false);
+        if (__name_HandleDialogueAnimation.Index == 0) __name_HandleDialogueAnimation = new("HandleDialogueAnimation");
+        var funcManaged = this.FindFunction(__name_HandleDialogueAnimation, false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Gesture, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -97,7 +98,8 @@ public partial class RBMAIAction : BmSDK.Engine.Actor, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual void GunFired()
     {
-        var funcManaged = this.FindFunction(ref __name_GunFired, "GunFired", false);
+        if (__name_GunFired.Index == 0) __name_GunFired = new("GunFired");
+        var funcManaged = this.FindFunction(__name_GunFired, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -109,7 +111,8 @@ public partial class RBMAIAction : BmSDK.Engine.Actor, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual bool PlayRandomBark()
     {
-        var funcManaged = this.FindFunction(ref __name_PlayRandomBark, "PlayRandomBark", false);
+        if (__name_PlayRandomBark.Index == 0) __name_PlayRandomBark = new("PlayRandomBark");
+        var funcManaged = this.FindFunction(__name_PlayRandomBark, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
@@ -121,7 +124,8 @@ public partial class RBMAIAction : BmSDK.Engine.Actor, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual System.Numerics.Vector3 GetCustomEyeLocation()
     {
-        var funcManaged = this.FindFunction(ref __name_GetCustomEyeLocation, "GetCustomEyeLocation", false);
+        if (__name_GetCustomEyeLocation.Index == 0) __name_GetCustomEyeLocation = new("GetCustomEyeLocation");
+        var funcManaged = this.FindFunction(__name_GetCustomEyeLocation, false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 0);
@@ -295,7 +299,8 @@ public partial class RBMAIAction : BmSDK.Engine.Actor, BmSDK.IGameObject
     /// </summary>
     public unsafe override void ReplicatedEvent(BmSDK.FName VarName)
     {
-        var funcManaged = this.FindFunction(ref __name_ReplicatedEvent, "ReplicatedEvent", false);
+        if (__name_ReplicatedEvent.Index == 0) __name_ReplicatedEvent = new("ReplicatedEvent");
+        var funcManaged = this.FindFunction(__name_ReplicatedEvent, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(VarName, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -308,7 +313,8 @@ public partial class RBMAIAction : BmSDK.Engine.Actor, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual void OnExitRequested()
     {
-        var funcManaged = this.FindFunction(ref __name_OnExitRequested, "OnExitRequested", false);
+        if (__name_OnExitRequested.Index == 0) __name_OnExitRequested = new("OnExitRequested");
+        var funcManaged = this.FindFunction(__name_OnExitRequested, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -334,7 +340,8 @@ public partial class RBMAIAction : BmSDK.Engine.Actor, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual bool HandlesGlance()
     {
-        var funcManaged = this.FindFunction(ref __name_HandlesGlance, "HandlesGlance", false);
+        if (__name_HandlesGlance.Index == 0) __name_HandlesGlance = new("HandlesGlance");
+        var funcManaged = this.FindFunction(__name_HandlesGlance, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
@@ -346,7 +353,8 @@ public partial class RBMAIAction : BmSDK.Engine.Actor, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual BmSDK.BmGame.RBMAIAction.ActionTickResult ActionTick(float DeltaTime)
     {
-        var funcManaged = this.FindFunction(ref __name_ActionTick, "ActionTick", false);
+        if (__name_ActionTick.Index == 0) __name_ActionTick = new("ActionTick");
+        var funcManaged = this.FindFunction(__name_ActionTick, false);
         byte* paramsPtr = stackalloc byte[5];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -359,7 +367,8 @@ public partial class RBMAIAction : BmSDK.Engine.Actor, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual void Cleanup()
     {
-        var funcManaged = this.FindFunction(ref __name_Cleanup, "Cleanup", false);
+        if (__name_Cleanup.Index == 0) __name_Cleanup = new("Cleanup");
+        var funcManaged = this.FindFunction(__name_Cleanup, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -371,7 +380,8 @@ public partial class RBMAIAction : BmSDK.Engine.Actor, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual void OnDeactivate()
     {
-        var funcManaged = this.FindFunction(ref __name_OnDeactivate, "OnDeactivate", false);
+        if (__name_OnDeactivate.Index == 0) __name_OnDeactivate = new("OnDeactivate");
+        var funcManaged = this.FindFunction(__name_OnDeactivate, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -410,7 +420,8 @@ public partial class RBMAIAction : BmSDK.Engine.Actor, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual void OnActivate()
     {
-        var funcManaged = this.FindFunction(ref __name_OnActivate, "OnActivate", false);
+        if (__name_OnActivate.Index == 0) __name_OnActivate = new("OnActivate");
+        var funcManaged = this.FindFunction(__name_OnActivate, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

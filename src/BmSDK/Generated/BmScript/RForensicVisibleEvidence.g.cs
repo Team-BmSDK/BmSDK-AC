@@ -84,7 +84,8 @@ public partial class RForensicVisibleEvidence : BmSDK.BmGame.RForensicDnaSplatSt
     /// </summary>
     public unsafe override void show(float _show, int ShowMode = default)
     {
-        var funcManaged = this.FindFunction(ref __name_show, "show", false);
+        if (__name_show.Index == 0) __name_show = new("show");
+        var funcManaged = this.FindFunction(__name_show, false);
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(_show, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ShowMode, paramsPtr + 4);
@@ -98,7 +99,8 @@ public partial class RForensicVisibleEvidence : BmSDK.BmGame.RForensicDnaSplatSt
     /// </summary>
     public unsafe override void InitialiseDna()
     {
-        var funcManaged = this.FindFunction(ref __name_InitialiseDna, "InitialiseDna", false);
+        if (__name_InitialiseDna.Index == 0) __name_InitialiseDna = new("InitialiseDna");
+        var funcManaged = this.FindFunction(__name_InitialiseDna, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -110,7 +112,8 @@ public partial class RForensicVisibleEvidence : BmSDK.BmGame.RForensicDnaSplatSt
     /// </summary>
     public unsafe override void RegisterEvidence()
     {
-        var funcManaged = this.FindFunction(ref __name_RegisterEvidence, "RegisterEvidence", false);
+        if (__name_RegisterEvidence.Index == 0) __name_RegisterEvidence = new("RegisterEvidence");
+        var funcManaged = this.FindFunction(__name_RegisterEvidence, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -135,7 +138,8 @@ public partial class RForensicVisibleEvidence : BmSDK.BmGame.RForensicDnaSplatSt
     /// </summary>
     public unsafe override void SetInXrayMode(bool On, bool bForceOff)
     {
-        var funcManaged = this.FindFunction(ref __name_SetInXrayMode, "SetInXrayMode", false);
+        if (__name_SetInXrayMode.Index == 0) __name_SetInXrayMode = new("SetInXrayMode");
+        var funcManaged = this.FindFunction(__name_SetInXrayMode, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(On, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bForceOff, paramsPtr + 4);

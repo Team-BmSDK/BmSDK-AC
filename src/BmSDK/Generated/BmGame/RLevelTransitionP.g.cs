@@ -79,7 +79,8 @@ public partial class RLevelTransitionP : BmSDK.BmGame.RLevelTransition, BmSDK.IG
     /// </summary>
     public unsafe override void PostBeginPlay()
     {
-        var funcManaged = this.FindFunction(ref __name_PostBeginPlay, "PostBeginPlay", false);
+        if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
+        var funcManaged = this.FindFunction(__name_PostBeginPlay, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -91,7 +92,8 @@ public partial class RLevelTransitionP : BmSDK.BmGame.RLevelTransition, BmSDK.IG
     /// </summary>
     public unsafe override void CheckPlayerStart(BmSDK.Engine.PlayerController PC)
     {
-        var funcManaged = this.FindFunction(ref __name_CheckPlayerStart, "CheckPlayerStart", false);
+        if (__name_CheckPlayerStart.Index == 0) __name_CheckPlayerStart = new("CheckPlayerStart");
+        var funcManaged = this.FindFunction(__name_CheckPlayerStart, false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(PC, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -104,7 +106,8 @@ public partial class RLevelTransitionP : BmSDK.BmGame.RLevelTransition, BmSDK.IG
     /// </summary>
     public unsafe override void MovePlayerHere()
     {
-        var funcManaged = this.FindFunction(ref __name_MovePlayerHere, "MovePlayerHere", false);
+        if (__name_MovePlayerHere.Index == 0) __name_MovePlayerHere = new("MovePlayerHere");
+        var funcManaged = this.FindFunction(__name_MovePlayerHere, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -129,7 +132,8 @@ public partial class RLevelTransitionP : BmSDK.BmGame.RLevelTransition, BmSDK.IG
     /// </summary>
     public unsafe override bool ReadyToSwitchLevels()
     {
-        var funcManaged = this.FindFunction(ref __name_ReadyToSwitchLevels, "ReadyToSwitchLevels", false);
+        if (__name_ReadyToSwitchLevels.Index == 0) __name_ReadyToSwitchLevels = new("ReadyToSwitchLevels");
+        var funcManaged = this.FindFunction(__name_ReadyToSwitchLevels, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
@@ -154,7 +158,8 @@ public partial class RLevelTransitionP : BmSDK.BmGame.RLevelTransition, BmSDK.IG
     /// </summary>
     public unsafe override void PreloadLevelsForEntering()
     {
-        var funcManaged = this.FindFunction(ref __name_PreloadLevelsForEntering, "PreloadLevelsForEntering", false);
+        if (__name_PreloadLevelsForEntering.Index == 0) __name_PreloadLevelsForEntering = new("PreloadLevelsForEntering");
+        var funcManaged = this.FindFunction(__name_PreloadLevelsForEntering, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -166,7 +171,8 @@ public partial class RLevelTransitionP : BmSDK.BmGame.RLevelTransition, BmSDK.IG
     /// </summary>
     public unsafe override bool ShouldActivateStreamingAfterPreloading()
     {
-        var funcManaged = this.FindFunction(ref __name_ShouldActivateStreamingAfterPreloading, "ShouldActivateStreamingAfterPreloading", false);
+        if (__name_ShouldActivateStreamingAfterPreloading.Index == 0) __name_ShouldActivateStreamingAfterPreloading = new("ShouldActivateStreamingAfterPreloading");
+        var funcManaged = this.FindFunction(__name_ShouldActivateStreamingAfterPreloading, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
@@ -191,7 +197,8 @@ public partial class RLevelTransitionP : BmSDK.BmGame.RLevelTransition, BmSDK.IG
     /// </summary>
     public unsafe override bool DoesLevelStreaming()
     {
-        var funcManaged = this.FindFunction(ref __name_DoesLevelStreaming, "DoesLevelStreaming", false);
+        if (__name_DoesLevelStreaming.Index == 0) __name_DoesLevelStreaming = new("DoesLevelStreaming");
+        var funcManaged = this.FindFunction(__name_DoesLevelStreaming, false);
         byte* paramsPtr = stackalloc byte[4];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -230,7 +237,8 @@ public partial class RLevelTransitionP : BmSDK.BmGame.RLevelTransition, BmSDK.IG
     /// </summary>
     public unsafe override void ActivateStreaming()
     {
-        var funcManaged = this.FindFunction(ref __name_ActivateStreaming, "ActivateStreaming", false);
+        if (__name_ActivateStreaming.Index == 0) __name_ActivateStreaming = new("ActivateStreaming");
+        var funcManaged = this.FindFunction(__name_ActivateStreaming, false);
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;

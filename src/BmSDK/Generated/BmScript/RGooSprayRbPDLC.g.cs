@@ -97,7 +97,8 @@ public partial class RGooSprayRbPDLC : BmSDK.BmScript.RGooSprayRb, BmSDK.IGameOb
     /// </summary>
     public unsafe override BmSDK.FName GetGadgetClassNameForHUD()
     {
-        var funcManaged = this.FindFunction(ref __name_GetGadgetClassNameForHUD, "GetGadgetClassNameForHUD", false);
+        if (__name_GetGadgetClassNameForHUD.Index == 0) __name_GetGadgetClassNameForHUD = new("GetGadgetClassNameForHUD");
+        var funcManaged = this.FindFunction(__name_GetGadgetClassNameForHUD, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(paramsPtr + 0);
@@ -109,7 +110,8 @@ public partial class RGooSprayRbPDLC : BmSDK.BmScript.RGooSprayRb, BmSDK.IGameOb
     /// </summary>
     public unsafe override bool FireGadgetCombat()
     {
-        var funcManaged = this.FindFunction(ref __name_FireGadgetCombat, "FireGadgetCombat", false);
+        if (__name_FireGadgetCombat.Index == 0) __name_FireGadgetCombat = new("FireGadgetCombat");
+        var funcManaged = this.FindFunction(__name_FireGadgetCombat, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);

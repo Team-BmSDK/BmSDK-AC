@@ -79,7 +79,8 @@ public partial class RPawnBossDeadshotBase : BmSDK.BmGame.RPawnVillainThug, BmSD
     /// </summary>
     public unsafe virtual void JammerGadgetUsed()
     {
-        var funcManaged = this.FindFunction(ref __name_JammerGadgetUsed, "JammerGadgetUsed", false);
+        if (__name_JammerGadgetUsed.Index == 0) __name_JammerGadgetUsed = new("JammerGadgetUsed");
+        var funcManaged = this.FindFunction(__name_JammerGadgetUsed, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

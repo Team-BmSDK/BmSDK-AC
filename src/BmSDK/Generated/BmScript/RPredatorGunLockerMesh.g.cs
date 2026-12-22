@@ -79,7 +79,8 @@ public partial class RPredatorGunLockerMesh : BmSDK.BmGame.RPredatorGunLockerBas
     /// </summary>
     public unsafe override void SetInvestigateHighlighted(BmSDK.Engine.MaterialInstanceConstant highMat, bool On)
     {
-        var funcManaged = this.FindFunction(ref __name_SetInvestigateHighlighted, "SetInvestigateHighlighted", false);
+        if (__name_SetInvestigateHighlighted.Index == 0) __name_SetInvestigateHighlighted = new("SetInvestigateHighlighted");
+        var funcManaged = this.FindFunction(__name_SetInvestigateHighlighted, false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(highMat, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(On, paramsPtr + 4);
@@ -93,7 +94,8 @@ public partial class RPredatorGunLockerMesh : BmSDK.BmGame.RPredatorGunLockerBas
     /// </summary>
     public unsafe override void Tick(float DeltaTime)
     {
-        var funcManaged = this.FindFunction(ref __name_Tick, "Tick", false);
+        if (__name_Tick.Index == 0) __name_Tick = new("Tick");
+        var funcManaged = this.FindFunction(__name_Tick, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -106,7 +108,8 @@ public partial class RPredatorGunLockerMesh : BmSDK.BmGame.RPredatorGunLockerBas
     /// </summary>
     public unsafe override int GetAnimRefYaw()
     {
-        var funcManaged = this.FindFunction(ref __name_GetAnimRefYaw, "GetAnimRefYaw", false);
+        if (__name_GetAnimRefYaw.Index == 0) __name_GetAnimRefYaw = new("GetAnimRefYaw");
+        var funcManaged = this.FindFunction(__name_GetAnimRefYaw, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<int>(paramsPtr + 0);
@@ -118,7 +121,8 @@ public partial class RPredatorGunLockerMesh : BmSDK.BmGame.RPredatorGunLockerBas
     /// </summary>
     public unsafe override System.Numerics.Vector3 GetAnimRefPoint()
     {
-        var funcManaged = this.FindFunction(ref __name_GetAnimRefPoint, "GetAnimRefPoint", false);
+        if (__name_GetAnimRefPoint.Index == 0) __name_GetAnimRefPoint = new("GetAnimRefPoint");
+        var funcManaged = this.FindFunction(__name_GetAnimRefPoint, false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 0);
@@ -130,7 +134,8 @@ public partial class RPredatorGunLockerMesh : BmSDK.BmGame.RPredatorGunLockerBas
     /// </summary>
     public unsafe override System.Numerics.Vector3 GetMoveLoc()
     {
-        var funcManaged = this.FindFunction(ref __name_GetMoveLoc, "GetMoveLoc", false);
+        if (__name_GetMoveLoc.Index == 0) __name_GetMoveLoc = new("GetMoveLoc");
+        var funcManaged = this.FindFunction(__name_GetMoveLoc, false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 0);
@@ -142,7 +147,8 @@ public partial class RPredatorGunLockerMesh : BmSDK.BmGame.RPredatorGunLockerBas
     /// </summary>
     public unsafe override void PostBeginPlay()
     {
-        var funcManaged = this.FindFunction(ref __name_PostBeginPlay, "PostBeginPlay", false);
+        if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
+        var funcManaged = this.FindFunction(__name_PostBeginPlay, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

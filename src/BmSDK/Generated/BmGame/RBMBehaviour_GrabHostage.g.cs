@@ -84,7 +84,8 @@ public partial class RBMBehaviour_GrabHostage : BmSDK.BmGame.RBMBehaviour_Action
     /// </summary>
     public unsafe override void GetThoughts(out BmSDK.TArray<BmSDK.Engine.Actor.FThought> ThoughtList)
     {
-        var funcManaged = this.FindFunction(ref __name_GetThoughts, "GetThoughts", false);
+        if (__name_GetThoughts.Index == 0) __name_GetThoughts = new("GetThoughts");
+        var funcManaged = this.FindFunction(__name_GetThoughts, false);
         byte* paramsPtr = stackalloc byte[28];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         ThoughtList = BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.Actor.FThought>>(paramsPtr + 0);
@@ -97,7 +98,8 @@ public partial class RBMBehaviour_GrabHostage : BmSDK.BmGame.RBMBehaviour_Action
     /// </summary>
     public unsafe override void OnBeginInterrupt()
     {
-        var funcManaged = this.FindFunction(ref __name_OnBeginInterrupt, "OnBeginInterrupt", false);
+        if (__name_OnBeginInterrupt.Index == 0) __name_OnBeginInterrupt = new("OnBeginInterrupt");
+        var funcManaged = this.FindFunction(__name_OnBeginInterrupt, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -109,7 +111,8 @@ public partial class RBMBehaviour_GrabHostage : BmSDK.BmGame.RBMBehaviour_Action
     /// </summary>
     public unsafe override void OnDeactivate()
     {
-        var funcManaged = this.FindFunction(ref __name_OnDeactivate, "OnDeactivate", false);
+        if (__name_OnDeactivate.Index == 0) __name_OnDeactivate = new("OnDeactivate");
+        var funcManaged = this.FindFunction(__name_OnDeactivate, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -121,7 +124,8 @@ public partial class RBMBehaviour_GrabHostage : BmSDK.BmGame.RBMBehaviour_Action
     /// </summary>
     public unsafe override void OnActivate()
     {
-        var funcManaged = this.FindFunction(ref __name_OnActivate, "OnActivate", false);
+        if (__name_OnActivate.Index == 0) __name_OnActivate = new("OnActivate");
+        var funcManaged = this.FindFunction(__name_OnActivate, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

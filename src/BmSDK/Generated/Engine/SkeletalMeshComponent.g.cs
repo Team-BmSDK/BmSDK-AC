@@ -282,7 +282,8 @@ public partial class SkeletalMeshComponent : BmSDK.Engine.MeshComponent, BmSDK.I
     /// </summary>
     public unsafe override BmSDK.Engine.PhysicalMaterial GetPhysicalMaterial(int BodyIndex = default)
     {
-        var funcManaged = this.FindFunction(ref __name_GetPhysicalMaterial, "GetPhysicalMaterial", false);
+        if (__name_GetPhysicalMaterial.Index == 0) __name_GetPhysicalMaterial = new("GetPhysicalMaterial");
+        var funcManaged = this.FindFunction(__name_GetPhysicalMaterial, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(BodyIndex, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;

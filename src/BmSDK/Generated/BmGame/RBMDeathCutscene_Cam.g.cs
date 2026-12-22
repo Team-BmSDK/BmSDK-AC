@@ -84,7 +84,8 @@ public partial class RBMDeathCutscene_Cam : BmSDK.BmGame.RBMCutscene_Cam, BmSDK.
     /// </summary>
     public unsafe virtual void StrikeImpact(bool bFinalImpact = default)
     {
-        var funcManaged = this.FindFunction(ref __name_StrikeImpact, "StrikeImpact", false);
+        if (__name_StrikeImpact.Index == 0) __name_StrikeImpact = new("StrikeImpact");
+        var funcManaged = this.FindFunction(__name_StrikeImpact, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bFinalImpact, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);

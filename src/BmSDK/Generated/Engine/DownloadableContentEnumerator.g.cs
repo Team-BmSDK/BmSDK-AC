@@ -145,7 +145,8 @@ public partial class DownloadableContentEnumerator : BmSDK.GameObject, BmSDK.IGa
     /// </summary>
     public unsafe virtual void OnFindDLCComplete()
     {
-        var funcManaged = this.FindFunction(ref __name_OnFindDLCComplete, "OnFindDLCComplete", false);
+        if (__name_OnFindDLCComplete.Index == 0) __name_OnFindDLCComplete = new("OnFindDLCComplete");
+        var funcManaged = this.FindFunction(__name_OnFindDLCComplete, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -197,7 +198,8 @@ public partial class DownloadableContentEnumerator : BmSDK.GameObject, BmSDK.IGa
     /// </summary>
     public unsafe virtual void ClearAllContent()
     {
-        var funcManaged = this.FindFunction(ref __name_ClearAllContent, "ClearAllContent", false);
+        if (__name_ClearAllContent.Index == 0) __name_ClearAllContent = new("ClearAllContent");
+        var funcManaged = this.FindFunction(__name_ClearAllContent, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -209,7 +211,8 @@ public partial class DownloadableContentEnumerator : BmSDK.GameObject, BmSDK.IGa
     /// </summary>
     public unsafe virtual void FindDLC()
     {
-        var funcManaged = this.FindFunction(ref __name_FindDLC, "FindDLC", false);
+        if (__name_FindDLC.Index == 0) __name_FindDLC = new("FindDLC");
+        var funcManaged = this.FindFunction(__name_FindDLC, false);
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;

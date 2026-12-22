@@ -97,7 +97,8 @@ public partial class RHarpoonGunLv2 : BmSDK.BmScript.RHarpoonGunBm, BmSDK.IGameO
     /// </summary>
     public unsafe override bool GetPotentialTargetPositions(BmSDK.Engine.Actor Target, out System.Numerics.Vector3 TargetPosition, out BmSDK.TArray<System.Numerics.Vector3> PotentialTargetPositions)
     {
-        var funcManaged = this.FindFunction(ref __name_GetPotentialTargetPositions, "GetPotentialTargetPositions", false);
+        if (__name_GetPotentialTargetPositions.Index == 0) __name_GetPotentialTargetPositions = new("GetPotentialTargetPositions");
+        var funcManaged = this.FindFunction(__name_GetPotentialTargetPositions, false);
         byte* paramsPtr = stackalloc byte[56];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Target, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -112,7 +113,8 @@ public partial class RHarpoonGunLv2 : BmSDK.BmScript.RHarpoonGunBm, BmSDK.IGameO
     /// </summary>
     public unsafe override void UpdateTarget()
     {
-        var funcManaged = this.FindFunction(ref __name_UpdateTarget, "UpdateTarget", false);
+        if (__name_UpdateTarget.Index == 0) __name_UpdateTarget = new("UpdateTarget");
+        var funcManaged = this.FindFunction(__name_UpdateTarget, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

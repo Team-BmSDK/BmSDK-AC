@@ -79,7 +79,8 @@ public partial class RBMPathNode_SpecialMove : BmSDK.BmGame.RPathNode, BmSDK.IGa
     /// </summary>
     public unsafe virtual void UnlockSlot(BmSDK.BmGame.RPawn User)
     {
-        var funcManaged = this.FindFunction(ref __name_UnlockSlot, "UnlockSlot", false);
+        if (__name_UnlockSlot.Index == 0) __name_UnlockSlot = new("UnlockSlot");
+        var funcManaged = this.FindFunction(__name_UnlockSlot, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(User, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -92,7 +93,8 @@ public partial class RBMPathNode_SpecialMove : BmSDK.BmGame.RPathNode, BmSDK.IGa
     /// </summary>
     public unsafe virtual bool GetDynamicMoveSlotFor(BmSDK.BmGame.RPawn User, System.Numerics.Vector3 DestPoint, out System.Numerics.Vector3 SlotLocation)
     {
-        var funcManaged = this.FindFunction(ref __name_GetDynamicMoveSlotFor, "GetDynamicMoveSlotFor", false);
+        if (__name_GetDynamicMoveSlotFor.Index == 0) __name_GetDynamicMoveSlotFor = new("GetDynamicMoveSlotFor");
+        var funcManaged = this.FindFunction(__name_GetDynamicMoveSlotFor, false);
         byte* paramsPtr = stackalloc byte[32];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(User, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DestPoint, paramsPtr + 4);

@@ -84,7 +84,8 @@ public partial class RRobinStickyBombTarget : BmSDK.Engine.Actor, BmSDK.IGameObj
     /// </summary>
     public unsafe virtual void OnToggle(BmSDK.Engine.SeqAct_Toggle Action)
     {
-        var funcManaged = this.FindFunction(ref __name_OnToggle, "OnToggle", false);
+        if (__name_OnToggle.Index == 0) __name_OnToggle = new("OnToggle");
+        var funcManaged = this.FindFunction(__name_OnToggle, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Action, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);

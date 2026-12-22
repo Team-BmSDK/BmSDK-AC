@@ -79,7 +79,8 @@ public partial class RBMAIAction_PatrolWaitBase : BmSDK.BmGame.RBMAIAction, BmSD
     /// </summary>
     public unsafe virtual void PlayShortOverlayAnim()
     {
-        var funcManaged = this.FindFunction(ref __name_PlayShortOverlayAnim, "PlayShortOverlayAnim", false);
+        if (__name_PlayShortOverlayAnim.Index == 0) __name_PlayShortOverlayAnim = new("PlayShortOverlayAnim");
+        var funcManaged = this.FindFunction(__name_PlayShortOverlayAnim, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -91,7 +92,8 @@ public partial class RBMAIAction_PatrolWaitBase : BmSDK.BmGame.RBMAIAction, BmSD
     /// </summary>
     public unsafe virtual void PlayLongOverlayAnim()
     {
-        var funcManaged = this.FindFunction(ref __name_PlayLongOverlayAnim, "PlayLongOverlayAnim", false);
+        if (__name_PlayLongOverlayAnim.Index == 0) __name_PlayLongOverlayAnim = new("PlayLongOverlayAnim");
+        var funcManaged = this.FindFunction(__name_PlayLongOverlayAnim, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -133,7 +135,8 @@ public partial class RBMAIAction_PatrolWaitBase : BmSDK.BmGame.RBMAIAction, BmSD
     /// </summary>
     public unsafe override BmSDK.BmGame.RBMAIAction.ActionTickResult ActionTick(float DeltaTime)
     {
-        var funcManaged = this.FindFunction(ref __name_ActionTick, "ActionTick", false);
+        if (__name_ActionTick.Index == 0) __name_ActionTick = new("ActionTick");
+        var funcManaged = this.FindFunction(__name_ActionTick, false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);

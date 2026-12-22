@@ -84,7 +84,8 @@ public partial class RPawnVillainOutcast : BmSDK.BmGame.RPawnVillainThug, BmSDK.
     /// </summary>
     public unsafe override bool ImmuneToBatarang()
     {
-        var funcManaged = this.FindFunction(ref __name_ImmuneToBatarang, "ImmuneToBatarang", false);
+        if (__name_ImmuneToBatarang.Index == 0) __name_ImmuneToBatarang = new("ImmuneToBatarang");
+        var funcManaged = this.FindFunction(__name_ImmuneToBatarang, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
@@ -96,7 +97,8 @@ public partial class RPawnVillainOutcast : BmSDK.BmGame.RPawnVillainThug, BmSDK.
     /// </summary>
     public unsafe override BmSDK.BmGame.RWeaponConfig CreateWeaponConfigUnarmed(BmSDK.GameObject NewOwner)
     {
-        var funcManaged = this.FindFunction(ref __name_CreateWeaponConfigUnarmed, "CreateWeaponConfigUnarmed", false);
+        if (__name_CreateWeaponConfigUnarmed.Index == 0) __name_CreateWeaponConfigUnarmed = new("CreateWeaponConfigUnarmed");
+        var funcManaged = this.FindFunction(__name_CreateWeaponConfigUnarmed, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewOwner, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);

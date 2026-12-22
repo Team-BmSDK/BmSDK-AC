@@ -84,7 +84,8 @@ public partial class RTurretDLC : BmSDK.BmScript.RTurret, BmSDK.IGameObject
     /// </summary>
     public unsafe override void GetActorThoughts(out BmSDK.TArray<BmSDK.Engine.Actor.FThought> ThoughtList, out System.Numerics.Vector3 ThoughtLocationOverride, BmSDK.FString IndentString = default)
     {
-        var funcManaged = this.FindFunction(ref __name_GetActorThoughts, "GetActorThoughts", false);
+        if (__name_GetActorThoughts.Index == 0) __name_GetActorThoughts = new("GetActorThoughts");
+        var funcManaged = this.FindFunction(__name_GetActorThoughts, false);
         byte* paramsPtr = stackalloc byte[36];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(IndentString, paramsPtr + 24);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -99,7 +100,8 @@ public partial class RTurretDLC : BmSDK.BmScript.RTurret, BmSDK.IGameObject
     /// </summary>
     public unsafe override void PostBeginPlay()
     {
-        var funcManaged = this.FindFunction(ref __name_PostBeginPlay, "PostBeginPlay", false);
+        if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
+        var funcManaged = this.FindFunction(__name_PostBeginPlay, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -111,7 +113,8 @@ public partial class RTurretDLC : BmSDK.BmScript.RTurret, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual void DoShotFXDLC(System.Numerics.Vector3 TargetLoc, bool bBlocked = default)
     {
-        var funcManaged = this.FindFunction(ref __name_DoShotFXDLC, "DoShotFXDLC", false);
+        if (__name_DoShotFXDLC.Index == 0) __name_DoShotFXDLC = new("DoShotFXDLC");
+        var funcManaged = this.FindFunction(__name_DoShotFXDLC, false);
         byte* paramsPtr = stackalloc byte[96];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(TargetLoc, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bBlocked, paramsPtr + 12);
@@ -125,7 +128,8 @@ public partial class RTurretDLC : BmSDK.BmScript.RTurret, BmSDK.IGameObject
     /// </summary>
     public unsafe override void ShootAtTarget(BmSDK.Engine.Actor Target)
     {
-        var funcManaged = this.FindFunction(ref __name_ShootAtTarget, "ShootAtTarget", false);
+        if (__name_ShootAtTarget.Index == 0) __name_ShootAtTarget = new("ShootAtTarget");
+        var funcManaged = this.FindFunction(__name_ShootAtTarget, false);
         byte* paramsPtr = stackalloc byte[448];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Target, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -138,7 +142,8 @@ public partial class RTurretDLC : BmSDK.BmScript.RTurret, BmSDK.IGameObject
     /// </summary>
     public unsafe override void Tick(float DeltaTime)
     {
-        var funcManaged = this.FindFunction(ref __name_Tick, "Tick", false);
+        if (__name_Tick.Index == 0) __name_Tick = new("Tick");
+        var funcManaged = this.FindFunction(__name_Tick, false);
         byte* paramsPtr = stackalloc byte[36];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);

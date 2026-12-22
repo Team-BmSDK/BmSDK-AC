@@ -84,7 +84,8 @@ public partial class RPawnPlayerCatwomanBase : BmSDK.BmGame.RPawnPlayer, BmSDK.I
     /// </summary>
     public unsafe virtual bool CanJumpOffWallStick(BmSDK.BmGame.RSpecialMoveConfig Config, BmSDK.BmGame.RPawnPlayer.FEnvironmentSpecialMoveLocator Loc)
     {
-        var funcManaged = this.FindFunction(ref __name_CanJumpOffWallStick, "CanJumpOffWallStick", false);
+        if (__name_CanJumpOffWallStick.Index == 0) __name_CanJumpOffWallStick = new("CanJumpOffWallStick");
+        var funcManaged = this.FindFunction(__name_CanJumpOffWallStick, false);
         byte* paramsPtr = stackalloc byte[120];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Config, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Loc, paramsPtr + 4);
@@ -119,7 +120,8 @@ public partial class RPawnPlayerCatwomanBase : BmSDK.BmGame.RPawnPlayer, BmSDK.I
     /// </summary>
     public unsafe virtual void OnHelicopterHit(BmSDK.BmGame.RHelicopterBase Heli, System.Numerics.Vector3 HitLocation, System.Numerics.Vector3 HitNormal)
     {
-        var funcManaged = this.FindFunction(ref __name_OnHelicopterHit, "OnHelicopterHit", false);
+        if (__name_OnHelicopterHit.Index == 0) __name_OnHelicopterHit = new("OnHelicopterHit");
+        var funcManaged = this.FindFunction(__name_OnHelicopterHit, false);
         byte* paramsPtr = stackalloc byte[28];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Heli, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(HitLocation, paramsPtr + 4);
@@ -177,7 +179,8 @@ public partial class RPawnPlayerCatwomanBase : BmSDK.BmGame.RPawnPlayer, BmSDK.I
     /// </summary>
     public unsafe virtual void ButtonMashPenalty()
     {
-        var funcManaged = this.FindFunction(ref __name_ButtonMashPenalty, "ButtonMashPenalty", false);
+        if (__name_ButtonMashPenalty.Index == 0) __name_ButtonMashPenalty = new("ButtonMashPenalty");
+        var funcManaged = this.FindFunction(__name_ButtonMashPenalty, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -189,7 +192,8 @@ public partial class RPawnPlayerCatwomanBase : BmSDK.BmGame.RPawnPlayer, BmSDK.I
     /// </summary>
     public unsafe virtual void ResetAutoSwing()
     {
-        var funcManaged = this.FindFunction(ref __name_ResetAutoSwing, "ResetAutoSwing", false);
+        if (__name_ResetAutoSwing.Index == 0) __name_ResetAutoSwing = new("ResetAutoSwing");
+        var funcManaged = this.FindFunction(__name_ResetAutoSwing, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -201,7 +205,8 @@ public partial class RPawnPlayerCatwomanBase : BmSDK.BmGame.RPawnPlayer, BmSDK.I
     /// </summary>
     public unsafe virtual bool TriggerAerialWhipPounce()
     {
-        var funcManaged = this.FindFunction(ref __name_TriggerAerialWhipPounce, "TriggerAerialWhipPounce", false);
+        if (__name_TriggerAerialWhipPounce.Index == 0) __name_TriggerAerialWhipPounce = new("TriggerAerialWhipPounce");
+        var funcManaged = this.FindFunction(__name_TriggerAerialWhipPounce, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
@@ -213,7 +218,8 @@ public partial class RPawnPlayerCatwomanBase : BmSDK.BmGame.RPawnPlayer, BmSDK.I
     /// </summary>
     public unsafe virtual System.Numerics.Vector3 GetEdgeSwingGrappleLocation()
     {
-        var funcManaged = this.FindFunction(ref __name_GetEdgeSwingGrappleLocation, "GetEdgeSwingGrappleLocation", false);
+        if (__name_GetEdgeSwingGrappleLocation.Index == 0) __name_GetEdgeSwingGrappleLocation = new("GetEdgeSwingGrappleLocation");
+        var funcManaged = this.FindFunction(__name_GetEdgeSwingGrappleLocation, false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 0);
@@ -225,7 +231,8 @@ public partial class RPawnPlayerCatwomanBase : BmSDK.BmGame.RPawnPlayer, BmSDK.I
     /// </summary>
     public unsafe virtual System.Numerics.Vector3 GetEdgeSwingWallLocation(out System.Numerics.Vector3 WallNormal)
     {
-        var funcManaged = this.FindFunction(ref __name_GetEdgeSwingWallLocation, "GetEdgeSwingWallLocation", false);
+        if (__name_GetEdgeSwingWallLocation.Index == 0) __name_GetEdgeSwingWallLocation = new("GetEdgeSwingWallLocation");
+        var funcManaged = this.FindFunction(__name_GetEdgeSwingWallLocation, false);
         byte* paramsPtr = stackalloc byte[24];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         WallNormal = BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 0);
@@ -238,7 +245,8 @@ public partial class RPawnPlayerCatwomanBase : BmSDK.BmGame.RPawnPlayer, BmSDK.I
     /// </summary>
     public unsafe virtual System.Numerics.Vector3 GetEdgeSwingStartLocation()
     {
-        var funcManaged = this.FindFunction(ref __name_GetEdgeSwingStartLocation, "GetEdgeSwingStartLocation", false);
+        if (__name_GetEdgeSwingStartLocation.Index == 0) __name_GetEdgeSwingStartLocation = new("GetEdgeSwingStartLocation");
+        var funcManaged = this.FindFunction(__name_GetEdgeSwingStartLocation, false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 0);
@@ -250,7 +258,8 @@ public partial class RPawnPlayerCatwomanBase : BmSDK.BmGame.RPawnPlayer, BmSDK.I
     /// </summary>
     public unsafe virtual bool IsAutoSwingToGargoyle()
     {
-        var funcManaged = this.FindFunction(ref __name_IsAutoSwingToGargoyle, "IsAutoSwingToGargoyle", false);
+        if (__name_IsAutoSwingToGargoyle.Index == 0) __name_IsAutoSwingToGargoyle = new("IsAutoSwingToGargoyle");
+        var funcManaged = this.FindFunction(__name_IsAutoSwingToGargoyle, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
@@ -262,7 +271,8 @@ public partial class RPawnPlayerCatwomanBase : BmSDK.BmGame.RPawnPlayer, BmSDK.I
     /// </summary>
     public unsafe virtual bool IsAutoSwing()
     {
-        var funcManaged = this.FindFunction(ref __name_IsAutoSwing, "IsAutoSwing", false);
+        if (__name_IsAutoSwing.Index == 0) __name_IsAutoSwing = new("IsAutoSwing");
+        var funcManaged = this.FindFunction(__name_IsAutoSwing, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
@@ -274,7 +284,8 @@ public partial class RPawnPlayerCatwomanBase : BmSDK.BmGame.RPawnPlayer, BmSDK.I
     /// </summary>
     public unsafe virtual bool IsConcealedDuringSwing()
     {
-        var funcManaged = this.FindFunction(ref __name_IsConcealedDuringSwing, "IsConcealedDuringSwing", false);
+        if (__name_IsConcealedDuringSwing.Index == 0) __name_IsConcealedDuringSwing = new("IsConcealedDuringSwing");
+        var funcManaged = this.FindFunction(__name_IsConcealedDuringSwing, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
@@ -300,7 +311,8 @@ public partial class RPawnPlayerCatwomanBase : BmSDK.BmGame.RPawnPlayer, BmSDK.I
     /// </summary>
     public unsafe virtual void RecalculatePath()
     {
-        var funcManaged = this.FindFunction(ref __name_RecalculatePath, "RecalculatePath", false);
+        if (__name_RecalculatePath.Index == 0) __name_RecalculatePath = new("RecalculatePath");
+        var funcManaged = this.FindFunction(__name_RecalculatePath, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -312,7 +324,8 @@ public partial class RPawnPlayerCatwomanBase : BmSDK.BmGame.RPawnPlayer, BmSDK.I
     /// </summary>
     public unsafe virtual bool HasPath()
     {
-        var funcManaged = this.FindFunction(ref __name_HasPath, "HasPath", false);
+        if (__name_HasPath.Index == 0) __name_HasPath = new("HasPath");
+        var funcManaged = this.FindFunction(__name_HasPath, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
@@ -324,7 +337,8 @@ public partial class RPawnPlayerCatwomanBase : BmSDK.BmGame.RPawnPlayer, BmSDK.I
     /// </summary>
     public unsafe virtual void ClearPath()
     {
-        var funcManaged = this.FindFunction(ref __name_ClearPath, "ClearPath", false);
+        if (__name_ClearPath.Index == 0) __name_ClearPath = new("ClearPath");
+        var funcManaged = this.FindFunction(__name_ClearPath, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -350,7 +364,8 @@ public partial class RPawnPlayerCatwomanBase : BmSDK.BmGame.RPawnPlayer, BmSDK.I
     /// </summary>
     public unsafe virtual void TriggerHitAndDropFromCeilingMove()
     {
-        var funcManaged = this.FindFunction(ref __name_TriggerHitAndDropFromCeilingMove, "TriggerHitAndDropFromCeilingMove", false);
+        if (__name_TriggerHitAndDropFromCeilingMove.Index == 0) __name_TriggerHitAndDropFromCeilingMove = new("TriggerHitAndDropFromCeilingMove");
+        var funcManaged = this.FindFunction(__name_TriggerHitAndDropFromCeilingMove, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -428,7 +443,8 @@ public partial class RPawnPlayerCatwomanBase : BmSDK.BmGame.RPawnPlayer, BmSDK.I
     /// </summary>
     public unsafe override void GetThoughts(out BmSDK.TArray<BmSDK.Engine.Actor.FThought> ThoughtList)
     {
-        var funcManaged = this.FindFunction(ref __name_GetThoughts, "GetThoughts", false);
+        if (__name_GetThoughts.Index == 0) __name_GetThoughts = new("GetThoughts");
+        var funcManaged = this.FindFunction(__name_GetThoughts, false);
         byte* paramsPtr = stackalloc byte[12];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;

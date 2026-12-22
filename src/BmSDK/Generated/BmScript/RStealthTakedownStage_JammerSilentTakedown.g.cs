@@ -84,7 +84,8 @@ public partial class RStealthTakedownStage_JammerSilentTakedown : BmSDK.BmGame.R
     /// </summary>
     public unsafe override void Tick(float DeltaTime)
     {
-        var funcManaged = this.FindFunction(ref __name_Tick, "Tick", false);
+        if (__name_Tick.Index == 0) __name_Tick = new("Tick");
+        var funcManaged = this.FindFunction(__name_Tick, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -97,7 +98,8 @@ public partial class RStealthTakedownStage_JammerSilentTakedown : BmSDK.BmGame.R
     /// </summary>
     public unsafe override BmSDK.Engine.AnimSet ChooseVictimAnimSet(BmSDK.BmGame.RPawnPlayer Attacker)
     {
-        var funcManaged = this.FindFunction(ref __name_ChooseVictimAnimSet, "ChooseVictimAnimSet", false);
+        if (__name_ChooseVictimAnimSet.Index == 0) __name_ChooseVictimAnimSet = new("ChooseVictimAnimSet");
+        var funcManaged = this.FindFunction(__name_ChooseVictimAnimSet, false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Attacker, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -110,7 +112,8 @@ public partial class RStealthTakedownStage_JammerSilentTakedown : BmSDK.BmGame.R
     /// </summary>
     public unsafe override BmSDK.Engine.AnimSet GetPlayerAnimset(BmSDK.BmGame.RPawnPlayer Attacker)
     {
-        var funcManaged = this.FindFunction(ref __name_GetPlayerAnimset, "GetPlayerAnimset", false);
+        if (__name_GetPlayerAnimset.Index == 0) __name_GetPlayerAnimset = new("GetPlayerAnimset");
+        var funcManaged = this.FindFunction(__name_GetPlayerAnimset, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Attacker, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -123,7 +126,8 @@ public partial class RStealthTakedownStage_JammerSilentTakedown : BmSDK.BmGame.R
     /// </summary>
     public unsafe override void OverrideChosenAnim(out int Anim)
     {
-        var funcManaged = this.FindFunction(ref __name_OverrideChosenAnim, "OverrideChosenAnim", false);
+        if (__name_OverrideChosenAnim.Index == 0) __name_OverrideChosenAnim = new("OverrideChosenAnim");
+        var funcManaged = this.FindFunction(__name_OverrideChosenAnim, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         Anim = BmSDK.Framework.MarshalUtil.ToManaged<int>(paramsPtr + 0);

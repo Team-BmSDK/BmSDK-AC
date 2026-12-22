@@ -84,7 +84,8 @@ public partial class RBMBehaviour_RasTakeTaliaHostage : BmSDK.BmGame.RBMBehaviou
     /// </summary>
     public unsafe override void OnDeactivate()
     {
-        var funcManaged = this.FindFunction(ref __name_OnDeactivate, "OnDeactivate", false);
+        if (__name_OnDeactivate.Index == 0) __name_OnDeactivate = new("OnDeactivate");
+        var funcManaged = this.FindFunction(__name_OnDeactivate, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

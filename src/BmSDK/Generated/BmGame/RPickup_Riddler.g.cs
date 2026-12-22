@@ -84,7 +84,8 @@ public partial class RPickup_Riddler : BmSDK.BmGame.RPickupBase, BmSDK.IGameObje
     /// </summary>
     public unsafe override void GenerateScanEvent(BmSDK.BmGame.RPlayerController RPC, bool Rescanned)
     {
-        var funcManaged = this.FindFunction(ref __name_GenerateScanEvent, "GenerateScanEvent", false);
+        if (__name_GenerateScanEvent.Index == 0) __name_GenerateScanEvent = new("GenerateScanEvent");
+        var funcManaged = this.FindFunction(__name_GenerateScanEvent, false);
         byte* paramsPtr = stackalloc byte[28];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(RPC, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Rescanned, paramsPtr + 4);
@@ -98,7 +99,8 @@ public partial class RPickup_Riddler : BmSDK.BmGame.RPickupBase, BmSDK.IGameObje
     /// </summary>
     public unsafe override bool CanScanAndAddToMap()
     {
-        var funcManaged = this.FindFunction(ref __name_CanScanAndAddToMap, "CanScanAndAddToMap", false);
+        if (__name_CanScanAndAddToMap.Index == 0) __name_CanScanAndAddToMap = new("CanScanAndAddToMap");
+        var funcManaged = this.FindFunction(__name_CanScanAndAddToMap, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
@@ -110,7 +112,8 @@ public partial class RPickup_Riddler : BmSDK.BmGame.RPickupBase, BmSDK.IGameObje
     /// </summary>
     public unsafe override void PickedUp(BmSDK.BmGame.RPlayerController PC)
     {
-        var funcManaged = this.FindFunction(ref __name_PickedUp, "PickedUp", false);
+        if (__name_PickedUp.Index == 0) __name_PickedUp = new("PickedUp");
+        var funcManaged = this.FindFunction(__name_PickedUp, false);
         byte* paramsPtr = stackalloc byte[36];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(PC, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -123,7 +126,8 @@ public partial class RPickup_Riddler : BmSDK.BmGame.RPickupBase, BmSDK.IGameObje
     /// </summary>
     public unsafe override bool HasBeenPickedUp()
     {
-        var funcManaged = this.FindFunction(ref __name_HasBeenPickedUp, "HasBeenPickedUp", false);
+        if (__name_HasBeenPickedUp.Index == 0) __name_HasBeenPickedUp = new("HasBeenPickedUp");
+        var funcManaged = this.FindFunction(__name_HasBeenPickedUp, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);

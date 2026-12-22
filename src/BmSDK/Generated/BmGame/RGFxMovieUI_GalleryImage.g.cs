@@ -97,7 +97,8 @@ public partial class RGFxMovieUI_GalleryImage : BmSDK.BmGame.RGFxMovieUI, BmSDK.
     /// </summary>
     public unsafe override void OnBack()
     {
-        var funcManaged = this.FindFunction(ref __name_OnBack, "OnBack", false);
+        if (__name_OnBack.Index == 0) __name_OnBack = new("OnBack");
+        var funcManaged = this.FindFunction(__name_OnBack, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -109,7 +110,8 @@ public partial class RGFxMovieUI_GalleryImage : BmSDK.BmGame.RGFxMovieUI, BmSDK.
     /// </summary>
     public unsafe override void OnClosed()
     {
-        var funcManaged = this.FindFunction(ref __name_OnClosed, "OnClosed", false);
+        if (__name_OnClosed.Index == 0) __name_OnClosed = new("OnClosed");
+        var funcManaged = this.FindFunction(__name_OnClosed, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

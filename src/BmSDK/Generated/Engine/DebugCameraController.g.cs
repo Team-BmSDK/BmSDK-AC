@@ -84,7 +84,8 @@ public partial class DebugCameraController : BmSDK.Engine.PlayerController, BmSD
     /// </summary>
     public unsafe override BmSDK.FString ConsoleCommand(BmSDK.FString Command, bool bWriteToLog = default)
     {
-        var funcManaged = this.FindFunction(ref __name_ConsoleCommand, "ConsoleCommand", false);
+        if (__name_ConsoleCommand.Index == 0) __name_ConsoleCommand = new("ConsoleCommand");
+        var funcManaged = this.FindFunction(__name_ConsoleCommand, false);
         byte* paramsPtr = stackalloc byte[28];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Command, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bWriteToLog, paramsPtr + 12);
@@ -188,7 +189,8 @@ public partial class DebugCameraController : BmSDK.Engine.PlayerController, BmSD
     /// </summary>
     public unsafe virtual void OnDeactivate(BmSDK.Engine.PlayerController PC)
     {
-        var funcManaged = this.FindFunction(ref __name_OnDeactivate, "OnDeactivate", false);
+        if (__name_OnDeactivate.Index == 0) __name_OnDeactivate = new("OnDeactivate");
+        var funcManaged = this.FindFunction(__name_OnDeactivate, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(PC, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -201,7 +203,8 @@ public partial class DebugCameraController : BmSDK.Engine.PlayerController, BmSD
     /// </summary>
     public unsafe virtual void OnActivate(BmSDK.Engine.PlayerController PC)
     {
-        var funcManaged = this.FindFunction(ref __name_OnActivate, "OnActivate", false);
+        if (__name_OnActivate.Index == 0) __name_OnActivate = new("OnActivate");
+        var funcManaged = this.FindFunction(__name_OnActivate, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(PC, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -214,7 +217,8 @@ public partial class DebugCameraController : BmSDK.Engine.PlayerController, BmSD
     /// </summary>
     public unsafe override void PostBeginPlay()
     {
-        var funcManaged = this.FindFunction(ref __name_PostBeginPlay, "PostBeginPlay", false);
+        if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
+        var funcManaged = this.FindFunction(__name_PostBeginPlay, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

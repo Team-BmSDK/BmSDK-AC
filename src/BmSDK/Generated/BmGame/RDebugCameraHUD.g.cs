@@ -84,7 +84,8 @@ public partial class RDebugCameraHUD : BmSDK.Engine.HUD, BmSDK.IGameObject
     /// </summary>
     public unsafe override void DrawHUD()
     {
-        var funcManaged = this.FindFunction(ref __name_DrawHUD, "DrawHUD", false);
+        if (__name_DrawHUD.Index == 0) __name_DrawHUD = new("DrawHUD");
+        var funcManaged = this.FindFunction(__name_DrawHUD, false);
         byte* paramsPtr = stackalloc byte[56];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -96,7 +97,8 @@ public partial class RDebugCameraHUD : BmSDK.Engine.HUD, BmSDK.IGameObject
     /// </summary>
     public unsafe override void PostRender()
     {
-        var funcManaged = this.FindFunction(ref __name_PostRender, "PostRender", false);
+        if (__name_PostRender.Index == 0) __name_PostRender = new("PostRender");
+        var funcManaged = this.FindFunction(__name_PostRender, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

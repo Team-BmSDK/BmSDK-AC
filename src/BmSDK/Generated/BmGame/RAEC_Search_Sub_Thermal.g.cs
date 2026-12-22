@@ -84,7 +84,8 @@ public partial class RAEC_Search_Sub_Thermal : BmSDK.BmGame.RAEC_Search_Sub, BmS
     /// </summary>
     public unsafe override void AtUltimateDest()
     {
-        var funcManaged = this.FindFunction(ref __name_AtUltimateDest, "AtUltimateDest", false);
+        if (__name_AtUltimateDest.Index == 0) __name_AtUltimateDest = new("AtUltimateDest");
+        var funcManaged = this.FindFunction(__name_AtUltimateDest, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -124,7 +125,8 @@ public partial class RAEC_Search_Sub_Thermal : BmSDK.BmGame.RAEC_Search_Sub, BmS
     /// </summary>
     public unsafe override void StartFromChase(BmSDK.BmGame.RBMAIController NewCon, System.Numerics.Vector3 NewUDestFromChase)
     {
-        var funcManaged = this.FindFunction(ref __name_StartFromChase, "StartFromChase", false);
+        if (__name_StartFromChase.Index == 0) __name_StartFromChase = new("StartFromChase");
+        var funcManaged = this.FindFunction(__name_StartFromChase, false);
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewCon, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewUDestFromChase, paramsPtr + 4);
@@ -138,7 +140,8 @@ public partial class RAEC_Search_Sub_Thermal : BmSDK.BmGame.RAEC_Search_Sub, BmS
     /// </summary>
     public unsafe override void CheckHandleForSpecialMoves(BmSDK.BmGame.RNavigationHandle ActiveHandle)
     {
-        var funcManaged = this.FindFunction(ref __name_CheckHandleForSpecialMoves, "CheckHandleForSpecialMoves", false);
+        if (__name_CheckHandleForSpecialMoves.Index == 0) __name_CheckHandleForSpecialMoves = new("CheckHandleForSpecialMoves");
+        var funcManaged = this.FindFunction(__name_CheckHandleForSpecialMoves, false);
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ActiveHandle, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);

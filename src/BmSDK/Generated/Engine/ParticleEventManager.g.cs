@@ -79,7 +79,8 @@ public partial class ParticleEventManager : BmSDK.Engine.Actor, BmSDK.IGameObjec
     /// </summary>
     public unsafe virtual void HandleParticleModuleEventSendToGame(BmSDK.Engine.ParticleModuleEventSendToGame InEvent, out System.Numerics.Vector3 InCollideDirection, out System.Numerics.Vector3 InHitLocation, out System.Numerics.Vector3 InHitNormal, out BmSDK.FName InBoneName)
     {
-        var funcManaged = this.FindFunction(ref __name_HandleParticleModuleEventSendToGame, "HandleParticleModuleEventSendToGame", false);
+        if (__name_HandleParticleModuleEventSendToGame.Index == 0) __name_HandleParticleModuleEventSendToGame = new("HandleParticleModuleEventSendToGame");
+        var funcManaged = this.FindFunction(__name_HandleParticleModuleEventSendToGame, false);
         byte* paramsPtr = stackalloc byte[48];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(InEvent, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);

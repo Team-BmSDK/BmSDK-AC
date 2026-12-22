@@ -84,7 +84,8 @@ public partial class GameStatsAggregator : BmSDK.Engine.GameplayEventsHandler, B
     /// </summary>
     public unsafe override void PostProcessStream()
     {
-        var funcManaged = this.FindFunction(ref __name_PostProcessStream, "PostProcessStream", false);
+        if (__name_PostProcessStream.Index == 0) __name_PostProcessStream = new("PostProcessStream");
+        var funcManaged = this.FindFunction(__name_PostProcessStream, false);
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -103,7 +104,8 @@ public partial class GameStatsAggregator : BmSDK.Engine.GameplayEventsHandler, B
     /// </summary>
     public unsafe override void PreProcessStream()
     {
-        var funcManaged = this.FindFunction(ref __name_PreProcessStream, "PreProcessStream", false);
+        if (__name_PreProcessStream.Index == 0) __name_PreProcessStream = new("PreProcessStream");
+        var funcManaged = this.FindFunction(__name_PreProcessStream, false);
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;

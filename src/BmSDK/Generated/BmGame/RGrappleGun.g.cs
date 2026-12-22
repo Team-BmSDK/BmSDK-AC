@@ -100,7 +100,8 @@ public partial class RGrappleGun : BmSDK.BmGame.RInventoryGadget, BmSDK.IGameObj
     /// </summary>
     public unsafe virtual bool CanAimGrapple()
     {
-        var funcManaged = this.FindFunction(ref __name_CanAimGrapple, "CanAimGrapple", false);
+        if (__name_CanAimGrapple.Index == 0) __name_CanAimGrapple = new("CanAimGrapple");
+        var funcManaged = this.FindFunction(__name_CanAimGrapple, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
@@ -125,7 +126,8 @@ public partial class RGrappleGun : BmSDK.BmGame.RInventoryGadget, BmSDK.IGameObj
     /// </summary>
     public unsafe virtual void SucceedBoost()
     {
-        var funcManaged = this.FindFunction(ref __name_SucceedBoost, "SucceedBoost", false);
+        if (__name_SucceedBoost.Index == 0) __name_SucceedBoost = new("SucceedBoost");
+        var funcManaged = this.FindFunction(__name_SucceedBoost, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -137,7 +139,8 @@ public partial class RGrappleGun : BmSDK.BmGame.RInventoryGadget, BmSDK.IGameObj
     /// </summary>
     public unsafe virtual void FailedBoost()
     {
-        var funcManaged = this.FindFunction(ref __name_FailedBoost, "FailedBoost", false);
+        if (__name_FailedBoost.Index == 0) __name_FailedBoost = new("FailedBoost");
+        var funcManaged = this.FindFunction(__name_FailedBoost, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -271,7 +274,8 @@ public partial class RGrappleGun : BmSDK.BmGame.RInventoryGadget, BmSDK.IGameObj
     /// </summary>
     public unsafe virtual void NoWaypointCheck()
     {
-        var funcManaged = this.FindFunction(ref __name_NoWaypointCheck, "NoWaypointCheck", false);
+        if (__name_NoWaypointCheck.Index == 0) __name_NoWaypointCheck = new("NoWaypointCheck");
+        var funcManaged = this.FindFunction(__name_NoWaypointCheck, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -296,7 +300,8 @@ public partial class RGrappleGun : BmSDK.BmGame.RInventoryGadget, BmSDK.IGameObj
     /// </summary>
     public unsafe virtual void QueueGrappleTimer()
     {
-        var funcManaged = this.FindFunction(ref __name_QueueGrappleTimer, "QueueGrappleTimer", false);
+        if (__name_QueueGrappleTimer.Index == 0) __name_QueueGrappleTimer = new("QueueGrappleTimer");
+        var funcManaged = this.FindFunction(__name_QueueGrappleTimer, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -335,7 +340,8 @@ public partial class RGrappleGun : BmSDK.BmGame.RInventoryGadget, BmSDK.IGameObj
     /// </summary>
     public unsafe override void Destroyed()
     {
-        var funcManaged = this.FindFunction(ref __name_Destroyed, "Destroyed", false);
+        if (__name_Destroyed.Index == 0) __name_Destroyed = new("Destroyed");
+        var funcManaged = this.FindFunction(__name_Destroyed, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -347,7 +353,8 @@ public partial class RGrappleGun : BmSDK.BmGame.RInventoryGadget, BmSDK.IGameObj
     /// </summary>
     public unsafe override void AttachToHand(BmSDK.FName CustomBone = default)
     {
-        var funcManaged = this.FindFunction(ref __name_AttachToHand, "AttachToHand", false);
+        if (__name_AttachToHand.Index == 0) __name_AttachToHand = new("AttachToHand");
+        var funcManaged = this.FindFunction(__name_AttachToHand, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(CustomBone, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -360,7 +367,8 @@ public partial class RGrappleGun : BmSDK.BmGame.RInventoryGadget, BmSDK.IGameObj
     /// </summary>
     public unsafe override void AttachToBelt()
     {
-        var funcManaged = this.FindFunction(ref __name_AttachToBelt, "AttachToBelt", false);
+        if (__name_AttachToBelt.Index == 0) __name_AttachToBelt = new("AttachToBelt");
+        var funcManaged = this.FindFunction(__name_AttachToBelt, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -398,7 +406,8 @@ public partial class RGrappleGun : BmSDK.BmGame.RInventoryGadget, BmSDK.IGameObj
     /// </summary>
     public unsafe override void TurnOffProjectiles()
     {
-        var funcManaged = this.FindFunction(ref __name_TurnOffProjectiles, "TurnOffProjectiles", false);
+        if (__name_TurnOffProjectiles.Index == 0) __name_TurnOffProjectiles = new("TurnOffProjectiles");
+        var funcManaged = this.FindFunction(__name_TurnOffProjectiles, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -410,7 +419,8 @@ public partial class RGrappleGun : BmSDK.BmGame.RInventoryGadget, BmSDK.IGameObj
     /// </summary>
     public unsafe override void FireProjectile(System.Numerics.Vector3 ProjectileTarget)
     {
-        var funcManaged = this.FindFunction(ref __name_FireProjectile, "FireProjectile", false);
+        if (__name_FireProjectile.Index == 0) __name_FireProjectile = new("FireProjectile");
+        var funcManaged = this.FindFunction(__name_FireProjectile, false);
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ProjectileTarget, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -423,7 +433,8 @@ public partial class RGrappleGun : BmSDK.BmGame.RInventoryGadget, BmSDK.IGameObj
     /// </summary>
     public unsafe override void DrawHUD(BmSDK.Engine.HUD H)
     {
-        var funcManaged = this.FindFunction(ref __name_DrawHUD, "DrawHUD", false);
+        if (__name_DrawHUD.Index == 0) __name_DrawHUD = new("DrawHUD");
+        var funcManaged = this.FindFunction(__name_DrawHUD, false);
         byte* paramsPtr = stackalloc byte[132];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(H, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -540,7 +551,8 @@ public partial class RGrappleGun : BmSDK.BmGame.RInventoryGadget, BmSDK.IGameObj
     /// </summary>
     public unsafe virtual BmSDK.BmGame.RGrapplePoint FindGrapplePointMultipleCones(out BmSDK.TArray<BmSDK.BmGame.RGrappleGun.FGrappleConeDefinition> Cones, float MinAngle)
     {
-        var funcManaged = this.FindFunction(ref __name_FindGrapplePointMultipleCones, "FindGrapplePointMultipleCones", false);
+        if (__name_FindGrapplePointMultipleCones.Index == 0) __name_FindGrapplePointMultipleCones = new("FindGrapplePointMultipleCones");
+        var funcManaged = this.FindFunction(__name_FindGrapplePointMultipleCones, false);
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(MinAngle, paramsPtr + 12);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -640,7 +652,8 @@ public partial class RGrappleGun : BmSDK.BmGame.RInventoryGadget, BmSDK.IGameObj
     /// </summary>
     public unsafe virtual bool Grapple(BmSDK.BmGame.RSpecialMoveConfig OverrideGrappleMove = default, bool bForceSucceed = default)
     {
-        var funcManaged = this.FindFunction(ref __name_Grapple, "Grapple", false);
+        if (__name_Grapple.Index == 0) __name_Grapple = new("Grapple");
+        var funcManaged = this.FindFunction(__name_Grapple, false);
         byte* paramsPtr = stackalloc byte[148];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(OverrideGrappleMove, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bForceSucceed, paramsPtr + 4);
@@ -667,7 +680,8 @@ public partial class RGrappleGun : BmSDK.BmGame.RInventoryGadget, BmSDK.IGameObj
     /// </summary>
     public unsafe override void OnRoomChange()
     {
-        var funcManaged = this.FindFunction(ref __name_OnRoomChange, "OnRoomChange", false);
+        if (__name_OnRoomChange.Index == 0) __name_OnRoomChange = new("OnRoomChange");
+        var funcManaged = this.FindFunction(__name_OnRoomChange, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -679,7 +693,8 @@ public partial class RGrappleGun : BmSDK.BmGame.RInventoryGadget, BmSDK.IGameObj
     /// </summary>
     public unsafe override void GivenTo(BmSDK.Engine.Pawn thisPawn, bool bDoNotActivate = default)
     {
-        var funcManaged = this.FindFunction(ref __name_GivenTo, "GivenTo", false);
+        if (__name_GivenTo.Index == 0) __name_GivenTo = new("GivenTo");
+        var funcManaged = this.FindFunction(__name_GivenTo, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(thisPawn, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bDoNotActivate, paramsPtr + 4);
@@ -693,7 +708,8 @@ public partial class RGrappleGun : BmSDK.BmGame.RInventoryGadget, BmSDK.IGameObj
     /// </summary>
     public unsafe virtual void ScriptTick(float DeltaTime)
     {
-        var funcManaged = this.FindFunction(ref __name_ScriptTick, "ScriptTick", false);
+        if (__name_ScriptTick.Index == 0) __name_ScriptTick = new("ScriptTick");
+        var funcManaged = this.FindFunction(__name_ScriptTick, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -706,7 +722,8 @@ public partial class RGrappleGun : BmSDK.BmGame.RInventoryGadget, BmSDK.IGameObj
     /// </summary>
     public unsafe override void PostBeginPlay()
     {
-        var funcManaged = this.FindFunction(ref __name_PostBeginPlay, "PostBeginPlay", false);
+        if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
+        var funcManaged = this.FindFunction(__name_PostBeginPlay, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

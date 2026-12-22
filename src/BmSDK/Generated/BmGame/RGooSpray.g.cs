@@ -84,7 +84,8 @@ public partial class RGooSpray : BmSDK.BmGame.RInventoryGadget, BmSDK.IGameObjec
     /// </summary>
     public unsafe override bool CanQuickFire()
     {
-        var funcManaged = this.FindFunction(ref __name_CanQuickFire, "CanQuickFire", false);
+        if (__name_CanQuickFire.Index == 0) __name_CanQuickFire = new("CanQuickFire");
+        var funcManaged = this.FindFunction(__name_CanQuickFire, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
@@ -96,7 +97,8 @@ public partial class RGooSpray : BmSDK.BmGame.RInventoryGadget, BmSDK.IGameObjec
     /// </summary>
     public unsafe override bool FireGadgetCombat()
     {
-        var funcManaged = this.FindFunction(ref __name_FireGadgetCombat, "FireGadgetCombat", false);
+        if (__name_FireGadgetCombat.Index == 0) __name_FireGadgetCombat = new("FireGadgetCombat");
+        var funcManaged = this.FindFunction(__name_FireGadgetCombat, false);
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
@@ -142,7 +144,8 @@ public partial class RGooSpray : BmSDK.BmGame.RInventoryGadget, BmSDK.IGameObjec
     /// </summary>
     public unsafe override void OnRoomChange()
     {
-        var funcManaged = this.FindFunction(ref __name_OnRoomChange, "OnRoomChange", false);
+        if (__name_OnRoomChange.Index == 0) __name_OnRoomChange = new("OnRoomChange");
+        var funcManaged = this.FindFunction(__name_OnRoomChange, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -154,7 +157,8 @@ public partial class RGooSpray : BmSDK.BmGame.RInventoryGadget, BmSDK.IGameObjec
     /// </summary>
     public unsafe override bool DisplayTutorial()
     {
-        var funcManaged = this.FindFunction(ref __name_DisplayTutorial, "DisplayTutorial", false);
+        if (__name_DisplayTutorial.Index == 0) __name_DisplayTutorial = new("DisplayTutorial");
+        var funcManaged = this.FindFunction(__name_DisplayTutorial, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
@@ -179,7 +183,8 @@ public partial class RGooSpray : BmSDK.BmGame.RInventoryGadget, BmSDK.IGameObjec
     /// </summary>
     public unsafe virtual void PlayDetonateAudio()
     {
-        var funcManaged = this.FindFunction(ref __name_PlayDetonateAudio, "PlayDetonateAudio", false);
+        if (__name_PlayDetonateAudio.Index == 0) __name_PlayDetonateAudio = new("PlayDetonateAudio");
+        var funcManaged = this.FindFunction(__name_PlayDetonateAudio, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -204,7 +209,8 @@ public partial class RGooSpray : BmSDK.BmGame.RInventoryGadget, BmSDK.IGameObjec
     /// </summary>
     public unsafe override void GetHelpPrompt(BmSDK.BmGame.RHUDPrompt HelpPrompt, bool bKismetHelpOn)
     {
-        var funcManaged = this.FindFunction(ref __name_GetHelpPrompt, "GetHelpPrompt", false);
+        if (__name_GetHelpPrompt.Index == 0) __name_GetHelpPrompt = new("GetHelpPrompt");
+        var funcManaged = this.FindFunction(__name_GetHelpPrompt, false);
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(HelpPrompt, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bKismetHelpOn, paramsPtr + 4);
@@ -244,7 +250,8 @@ public partial class RGooSpray : BmSDK.BmGame.RInventoryGadget, BmSDK.IGameObjec
     /// </summary>
     public unsafe virtual void PlayHostageInDangerLine()
     {
-        var funcManaged = this.FindFunction(ref __name_PlayHostageInDangerLine, "PlayHostageInDangerLine", false);
+        if (__name_PlayHostageInDangerLine.Index == 0) __name_PlayHostageInDangerLine = new("PlayHostageInDangerLine");
+        var funcManaged = this.FindFunction(__name_PlayHostageInDangerLine, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -340,7 +347,8 @@ public partial class RGooSpray : BmSDK.BmGame.RInventoryGadget, BmSDK.IGameObjec
     /// </summary>
     public unsafe override void AttachToHand(BmSDK.FName CustomBone = default)
     {
-        var funcManaged = this.FindFunction(ref __name_AttachToHand, "AttachToHand", false);
+        if (__name_AttachToHand.Index == 0) __name_AttachToHand = new("AttachToHand");
+        var funcManaged = this.FindFunction(__name_AttachToHand, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(CustomBone, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -353,7 +361,8 @@ public partial class RGooSpray : BmSDK.BmGame.RInventoryGadget, BmSDK.IGameObjec
     /// </summary>
     public unsafe override void AttachToBelt()
     {
-        var funcManaged = this.FindFunction(ref __name_AttachToBelt, "AttachToBelt", false);
+        if (__name_AttachToBelt.Index == 0) __name_AttachToBelt = new("AttachToBelt");
+        var funcManaged = this.FindFunction(__name_AttachToBelt, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -386,7 +395,8 @@ public partial class RGooSpray : BmSDK.BmGame.RInventoryGadget, BmSDK.IGameObjec
     /// </summary>
     public unsafe override void Tick(float DeltaTime)
     {
-        var funcManaged = this.FindFunction(ref __name_Tick, "Tick", false);
+        if (__name_Tick.Index == 0) __name_Tick = new("Tick");
+        var funcManaged = this.FindFunction(__name_Tick, false);
         byte* paramsPtr = stackalloc byte[24];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -399,7 +409,8 @@ public partial class RGooSpray : BmSDK.BmGame.RInventoryGadget, BmSDK.IGameObjec
     /// </summary>
     public unsafe override bool UnequipSelf()
     {
-        var funcManaged = this.FindFunction(ref __name_UnequipSelf, "UnequipSelf", false);
+        if (__name_UnequipSelf.Index == 0) __name_UnequipSelf = new("UnequipSelf");
+        var funcManaged = this.FindFunction(__name_UnequipSelf, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
@@ -411,7 +422,8 @@ public partial class RGooSpray : BmSDK.BmGame.RInventoryGadget, BmSDK.IGameObjec
     /// </summary>
     public unsafe virtual void DetonateAll()
     {
-        var funcManaged = this.FindFunction(ref __name_DetonateAll, "DetonateAll", false);
+        if (__name_DetonateAll.Index == 0) __name_DetonateAll = new("DetonateAll");
+        var funcManaged = this.FindFunction(__name_DetonateAll, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -423,7 +435,8 @@ public partial class RGooSpray : BmSDK.BmGame.RInventoryGadget, BmSDK.IGameObjec
     /// </summary>
     public unsafe override bool CanThrowGadget()
     {
-        var funcManaged = this.FindFunction(ref __name_CanThrowGadget, "CanThrowGadget", false);
+        if (__name_CanThrowGadget.Index == 0) __name_CanThrowGadget = new("CanThrowGadget");
+        var funcManaged = this.FindFunction(__name_CanThrowGadget, false);
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
@@ -449,7 +462,8 @@ public partial class RGooSpray : BmSDK.BmGame.RInventoryGadget, BmSDK.IGameObjec
     /// </summary>
     public unsafe virtual void UnequipGelSpray2()
     {
-        var funcManaged = this.FindFunction(ref __name_UnequipGelSpray2, "UnequipGelSpray2", false);
+        if (__name_UnequipGelSpray2.Index == 0) __name_UnequipGelSpray2 = new("UnequipGelSpray2");
+        var funcManaged = this.FindFunction(__name_UnequipGelSpray2, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -526,7 +540,8 @@ public partial class RGooSpray : BmSDK.BmGame.RInventoryGadget, BmSDK.IGameObjec
     /// </summary>
     public unsafe virtual void StartGelSpray()
     {
-        var funcManaged = this.FindFunction(ref __name_StartGelSpray, "StartGelSpray", false);
+        if (__name_StartGelSpray.Index == 0) __name_StartGelSpray = new("StartGelSpray");
+        var funcManaged = this.FindFunction(__name_StartGelSpray, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -538,7 +553,8 @@ public partial class RGooSpray : BmSDK.BmGame.RInventoryGadget, BmSDK.IGameObjec
     /// </summary>
     public unsafe override void PlayerTick(float DeltaTime)
     {
-        var funcManaged = this.FindFunction(ref __name_PlayerTick, "PlayerTick", false);
+        if (__name_PlayerTick.Index == 0) __name_PlayerTick = new("PlayerTick");
+        var funcManaged = this.FindFunction(__name_PlayerTick, false);
         byte* paramsPtr = stackalloc byte[84];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -551,7 +567,8 @@ public partial class RGooSpray : BmSDK.BmGame.RInventoryGadget, BmSDK.IGameObjec
     /// </summary>
     public unsafe override BmSDK.FName GetPrimedPose(out BmSDK.BmGame.RInventoryGadget.PlayerWantsToCrouch StanceIsCrouched, out BmSDK.BmGame.RAnimUtil.EMirrorChoice MirroredNess, bool InSoftCover, BmSDK.BmGame.RInventoryGadget.CoverCornerType CornerType, out BmSDK.FName OutCapeState)
     {
-        var funcManaged = this.FindFunction(ref __name_GetPrimedPose, "GetPrimedPose", false);
+        if (__name_GetPrimedPose.Index == 0) __name_GetPrimedPose = new("GetPrimedPose");
+        var funcManaged = this.FindFunction(__name_GetPrimedPose, false);
         byte* paramsPtr = stackalloc byte[28];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(InSoftCover, paramsPtr + 4);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(CornerType, paramsPtr + 8);
@@ -582,7 +599,8 @@ public partial class RGooSpray : BmSDK.BmGame.RInventoryGadget, BmSDK.IGameObjec
     /// </summary>
     public unsafe override bool CheckAutoTarget(BmSDK.Engine.Actor Target, out System.Numerics.Vector3 TargetPosition, out float OverridePriority, out float OverrideMaxRange)
     {
-        var funcManaged = this.FindFunction(ref __name_CheckAutoTarget, "CheckAutoTarget", false);
+        if (__name_CheckAutoTarget.Index == 0) __name_CheckAutoTarget = new("CheckAutoTarget");
+        var funcManaged = this.FindFunction(__name_CheckAutoTarget, false);
         byte* paramsPtr = stackalloc byte[28];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Target, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -624,7 +642,8 @@ public partial class RGooSpray : BmSDK.BmGame.RInventoryGadget, BmSDK.IGameObjec
     /// </summary>
     public unsafe override void PostBeginPlay()
     {
-        var funcManaged = this.FindFunction(ref __name_PostBeginPlay, "PostBeginPlay", false);
+        if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
+        var funcManaged = this.FindFunction(__name_PostBeginPlay, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -636,7 +655,8 @@ public partial class RGooSpray : BmSDK.BmGame.RInventoryGadget, BmSDK.IGameObjec
     /// </summary>
     public unsafe override bool CanDisableTick()
     {
-        var funcManaged = this.FindFunction(ref __name_CanDisableTick, "CanDisableTick", false);
+        if (__name_CanDisableTick.Index == 0) __name_CanDisableTick = new("CanDisableTick");
+        var funcManaged = this.FindFunction(__name_CanDisableTick, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);

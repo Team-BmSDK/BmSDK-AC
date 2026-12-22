@@ -101,7 +101,8 @@ public partial class OnlineStatsWrite : BmSDK.Engine.OnlineStats, BmSDK.IGameObj
     /// </summary>
     public unsafe virtual void OnStatsWriteComplete()
     {
-        var funcManaged = this.FindFunction(ref __name_OnStatsWriteComplete, "OnStatsWriteComplete", false);
+        if (__name_OnStatsWriteComplete.Index == 0) __name_OnStatsWriteComplete = new("OnStatsWriteComplete");
+        var funcManaged = this.FindFunction(__name_OnStatsWriteComplete, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

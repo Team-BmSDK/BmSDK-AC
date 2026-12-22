@@ -128,7 +128,8 @@ public partial class RPawnVillainGunPredBase : BmSDK.BmGame.RPawnVillainGunBase,
     /// </summary>
     public unsafe override void WeaponSwitchCallback(BmSDK.Engine.Inventory NewWeapon, BmSDK.Engine.Inventory PreviousWeapon)
     {
-        var funcManaged = this.FindFunction(ref __name_WeaponSwitchCallback, "WeaponSwitchCallback", false);
+        if (__name_WeaponSwitchCallback.Index == 0) __name_WeaponSwitchCallback = new("WeaponSwitchCallback");
+        var funcManaged = this.FindFunction(__name_WeaponSwitchCallback, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewWeapon, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(PreviousWeapon, paramsPtr + 4);
@@ -142,7 +143,8 @@ public partial class RPawnVillainGunPredBase : BmSDK.BmGame.RPawnVillainGunBase,
     /// </summary>
     public unsafe override void SetInXrayMode(bool show, bool bForceOff)
     {
-        var funcManaged = this.FindFunction(ref __name_SetInXrayMode, "SetInXrayMode", false);
+        if (__name_SetInXrayMode.Index == 0) __name_SetInXrayMode = new("SetInXrayMode");
+        var funcManaged = this.FindFunction(__name_SetInXrayMode, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(show, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bForceOff, paramsPtr + 4);
@@ -156,7 +158,8 @@ public partial class RPawnVillainGunPredBase : BmSDK.BmGame.RPawnVillainGunBase,
     /// </summary>
     public unsafe override bool IsAwareOfPlayer(BmSDK.BmGame.RPawnPlayer PlayerPawn, BmSDK.Class dmgType = default)
     {
-        var funcManaged = this.FindFunction(ref __name_IsAwareOfPlayer, "IsAwareOfPlayer", false);
+        if (__name_IsAwareOfPlayer.Index == 0) __name_IsAwareOfPlayer = new("IsAwareOfPlayer");
+        var funcManaged = this.FindFunction(__name_IsAwareOfPlayer, false);
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(PlayerPawn, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(dmgType, paramsPtr + 4);
@@ -170,7 +173,8 @@ public partial class RPawnVillainGunPredBase : BmSDK.BmGame.RPawnVillainGunBase,
     /// </summary>
     public unsafe override void SetGrenadeHidden(BmSDK.BmGame.RPawnVillainGunBase.LeftRight GrenadeHand, bool bNewVal)
     {
-        var funcManaged = this.FindFunction(ref __name_SetGrenadeHidden, "SetGrenadeHidden", false);
+        if (__name_SetGrenadeHidden.Index == 0) __name_SetGrenadeHidden = new("SetGrenadeHidden");
+        var funcManaged = this.FindFunction(__name_SetGrenadeHidden, false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(GrenadeHand, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bNewVal, paramsPtr + 4);
@@ -184,7 +188,8 @@ public partial class RPawnVillainGunPredBase : BmSDK.BmGame.RPawnVillainGunBase,
     /// </summary>
     public unsafe override float CurrentGrenadeFuseTime()
     {
-        var funcManaged = this.FindFunction(ref __name_CurrentGrenadeFuseTime, "CurrentGrenadeFuseTime", false);
+        if (__name_CurrentGrenadeFuseTime.Index == 0) __name_CurrentGrenadeFuseTime = new("CurrentGrenadeFuseTime");
+        var funcManaged = this.FindFunction(__name_CurrentGrenadeFuseTime, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<float>(paramsPtr + 0);
@@ -196,7 +201,8 @@ public partial class RPawnVillainGunPredBase : BmSDK.BmGame.RPawnVillainGunBase,
     /// </summary>
     public unsafe override bool DoGrenadeLaunch(System.Numerics.Vector3 ThrowVel, System.Numerics.Vector3 TargetLoc)
     {
-        var funcManaged = this.FindFunction(ref __name_DoGrenadeLaunch, "DoGrenadeLaunch", false);
+        if (__name_DoGrenadeLaunch.Index == 0) __name_DoGrenadeLaunch = new("DoGrenadeLaunch");
+        var funcManaged = this.FindFunction(__name_DoGrenadeLaunch, false);
         byte* paramsPtr = stackalloc byte[44];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ThrowVel, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(TargetLoc, paramsPtr + 12);
@@ -210,7 +216,8 @@ public partial class RPawnVillainGunPredBase : BmSDK.BmGame.RPawnVillainGunBase,
     /// </summary>
     public unsafe override System.Numerics.Vector3 GetGrenadeSpawnOffset(BmSDK.Rotator PawnLaunchRot)
     {
-        var funcManaged = this.FindFunction(ref __name_GetGrenadeSpawnOffset, "GetGrenadeSpawnOffset", false);
+        if (__name_GetGrenadeSpawnOffset.Index == 0) __name_GetGrenadeSpawnOffset = new("GetGrenadeSpawnOffset");
+        var funcManaged = this.FindFunction(__name_GetGrenadeSpawnOffset, false);
         byte* paramsPtr = stackalloc byte[24];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(PawnLaunchRot, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -223,7 +230,8 @@ public partial class RPawnVillainGunPredBase : BmSDK.BmGame.RPawnVillainGunBase,
     /// </summary>
     public unsafe override void PlaySound_Splash()
     {
-        var funcManaged = this.FindFunction(ref __name_PlaySound_Splash, "PlaySound_Splash", false);
+        if (__name_PlaySound_Splash.Index == 0) __name_PlaySound_Splash = new("PlaySound_Splash");
+        var funcManaged = this.FindFunction(__name_PlaySound_Splash, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -251,7 +259,8 @@ public partial class RPawnVillainGunPredBase : BmSDK.BmGame.RPawnVillainGunBase,
     /// </summary>
     public unsafe override BmSDK.BmGame.RWeaponConfig CreateWeaponConfigUnarmed(BmSDK.GameObject NewOwner)
     {
-        var funcManaged = this.FindFunction(ref __name_CreateWeaponConfigUnarmed, "CreateWeaponConfigUnarmed", false);
+        if (__name_CreateWeaponConfigUnarmed.Index == 0) __name_CreateWeaponConfigUnarmed = new("CreateWeaponConfigUnarmed");
+        var funcManaged = this.FindFunction(__name_CreateWeaponConfigUnarmed, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewOwner, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -264,7 +273,8 @@ public partial class RPawnVillainGunPredBase : BmSDK.BmGame.RPawnVillainGunBase,
     /// </summary>
     public unsafe override void PostInitCharacter()
     {
-        var funcManaged = this.FindFunction(ref __name_PostInitCharacter, "PostInitCharacter", false);
+        if (__name_PostInitCharacter.Index == 0) __name_PostInitCharacter = new("PostInitCharacter");
+        var funcManaged = this.FindFunction(__name_PostInitCharacter, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

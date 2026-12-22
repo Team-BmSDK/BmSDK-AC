@@ -188,7 +188,8 @@ public partial class RSeqAct_MadHatterCombat : BmSDK.Engine.SeqAct_Latent, BmSDK
     /// </summary>
     public unsafe override void Activated()
     {
-        var funcManaged = this.FindFunction(ref __name_Activated, "Activated", false);
+        if (__name_Activated.Index == 0) __name_Activated = new("Activated");
+        var funcManaged = this.FindFunction(__name_Activated, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -296,7 +297,8 @@ public partial class RSeqAct_MadHatterCombat : BmSDK.Engine.SeqAct_Latent, BmSDK
     /// </summary>
     public unsafe virtual void UpdateHands()
     {
-        var funcManaged = this.FindFunction(ref __name_UpdateHands, "UpdateHands", false);
+        if (__name_UpdateHands.Index == 0) __name_UpdateHands = new("UpdateHands");
+        var funcManaged = this.FindFunction(__name_UpdateHands, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -337,7 +339,8 @@ public partial class RSeqAct_MadHatterCombat : BmSDK.Engine.SeqAct_Latent, BmSDK
     /// </summary>
     public unsafe virtual void PlayTickingSound()
     {
-        var funcManaged = this.FindFunction(ref __name_PlayTickingSound, "PlayTickingSound", false);
+        if (__name_PlayTickingSound.Index == 0) __name_PlayTickingSound = new("PlayTickingSound");
+        var funcManaged = this.FindFunction(__name_PlayTickingSound, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -405,7 +408,8 @@ public partial class RSeqAct_MadHatterCombat : BmSDK.Engine.SeqAct_Latent, BmSDK
     /// </summary>
     public unsafe override bool Update(float DeltaTime)
     {
-        var funcManaged = this.FindFunction(ref __name_Update, "Update", false);
+        if (__name_Update.Index == 0) __name_Update = new("Update");
+        var funcManaged = this.FindFunction(__name_Update, false);
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);

@@ -84,7 +84,8 @@ public partial class RSpecialMoveController : BmSDK.GameObject, BmSDK.IGameObjec
     /// </summary>
     public unsafe virtual BmSDK.BmGame.RSpecialMoveConfig FindBestSpecialMove(BmSDK.BmGame.RPawnPlayer.FEnvironmentSpecialMoveLocator Feature, BmSDK.Engine.Pawn Instigator, float DeltaTime, BmSDK.Rotator CheckDirection, System.Numerics.Vector3 StickDir = default)
     {
-        var funcManaged = this.FindFunction(ref __name_FindBestSpecialMove, "FindBestSpecialMove", false);
+        if (__name_FindBestSpecialMove.Index == 0) __name_FindBestSpecialMove = new("FindBestSpecialMove");
+        var funcManaged = this.FindFunction(__name_FindBestSpecialMove, false);
         byte* paramsPtr = stackalloc byte[148];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Feature, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Instigator, paramsPtr + 112);

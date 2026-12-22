@@ -84,7 +84,8 @@ public partial class RBatarangProjectile_MultiTarget : BmSDK.BmScript.RBatarangP
     /// </summary>
     public unsafe override void VillainHit(BmSDK.BmGame.RPawnVillain Target)
     {
-        var funcManaged = this.FindFunction(ref __name_VillainHit, "VillainHit", false);
+        if (__name_VillainHit.Index == 0) __name_VillainHit = new("VillainHit");
+        var funcManaged = this.FindFunction(__name_VillainHit, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Target, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -97,7 +98,8 @@ public partial class RBatarangProjectile_MultiTarget : BmSDK.BmScript.RBatarangP
     /// </summary>
     public unsafe override void StartSpinSound()
     {
-        var funcManaged = this.FindFunction(ref __name_StartSpinSound, "StartSpinSound", false);
+        if (__name_StartSpinSound.Index == 0) __name_StartSpinSound = new("StartSpinSound");
+        var funcManaged = this.FindFunction(__name_StartSpinSound, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

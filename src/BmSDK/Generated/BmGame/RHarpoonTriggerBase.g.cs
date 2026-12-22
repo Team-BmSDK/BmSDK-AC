@@ -84,7 +84,8 @@ public partial class RHarpoonTriggerBase : BmSDK.Engine.Actor, BmSDK.IGameObject
     /// </summary>
     public unsafe override void PostBeginPlay()
     {
-        var funcManaged = this.FindFunction(ref __name_PostBeginPlay, "PostBeginPlay", false);
+        if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
+        var funcManaged = this.FindFunction(__name_PostBeginPlay, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -96,7 +97,8 @@ public partial class RHarpoonTriggerBase : BmSDK.Engine.Actor, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual BmSDK.FName GetBoneName()
     {
-        var funcManaged = this.FindFunction(ref __name_GetBoneName, "GetBoneName", false);
+        if (__name_GetBoneName.Index == 0) __name_GetBoneName = new("GetBoneName");
+        var funcManaged = this.FindFunction(__name_GetBoneName, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(paramsPtr + 0);
@@ -108,7 +110,8 @@ public partial class RHarpoonTriggerBase : BmSDK.Engine.Actor, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual void NotifyForce()
     {
-        var funcManaged = this.FindFunction(ref __name_NotifyForce, "NotifyForce", false);
+        if (__name_NotifyForce.Index == 0) __name_NotifyForce = new("NotifyForce");
+        var funcManaged = this.FindFunction(__name_NotifyForce, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -120,7 +123,8 @@ public partial class RHarpoonTriggerBase : BmSDK.Engine.Actor, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual System.Numerics.Vector3 GetHarpoonTriggerTargetLocation(System.Numerics.Vector3 PlayerLocation)
     {
-        var funcManaged = this.FindFunction(ref __name_GetHarpoonTriggerTargetLocation, "GetHarpoonTriggerTargetLocation", false);
+        if (__name_GetHarpoonTriggerTargetLocation.Index == 0) __name_GetHarpoonTriggerTargetLocation = new("GetHarpoonTriggerTargetLocation");
+        var funcManaged = this.FindFunction(__name_GetHarpoonTriggerTargetLocation, false);
         byte* paramsPtr = stackalloc byte[24];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(PlayerLocation, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -147,7 +151,8 @@ public partial class RHarpoonTriggerBase : BmSDK.Engine.Actor, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual void GoPhysics()
     {
-        var funcManaged = this.FindFunction(ref __name_GoPhysics, "GoPhysics", false);
+        if (__name_GoPhysics.Index == 0) __name_GoPhysics = new("GoPhysics");
+        var funcManaged = this.FindFunction(__name_GoPhysics, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

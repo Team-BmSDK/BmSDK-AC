@@ -176,7 +176,8 @@ public partial class RBatarangCamera : BmSDK.BmGame.RCameraActor, BmSDK.IGameObj
     /// </summary>
     public unsafe virtual void InstantOutOfBounds(BmSDK.Engine.Actor OutOfBoundsActor)
     {
-        var funcManaged = this.FindFunction(ref __name_InstantOutOfBounds, "InstantOutOfBounds", false);
+        if (__name_InstantOutOfBounds.Index == 0) __name_InstantOutOfBounds = new("InstantOutOfBounds");
+        var funcManaged = this.FindFunction(__name_InstantOutOfBounds, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(OutOfBoundsActor, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -189,7 +190,8 @@ public partial class RBatarangCamera : BmSDK.BmGame.RCameraActor, BmSDK.IGameObj
     /// </summary>
     public unsafe virtual void OutOfBounds(BmSDK.Engine.Actor OutOfBoundsActor)
     {
-        var funcManaged = this.FindFunction(ref __name_OutOfBounds, "OutOfBounds", false);
+        if (__name_OutOfBounds.Index == 0) __name_OutOfBounds = new("OutOfBounds");
+        var funcManaged = this.FindFunction(__name_OutOfBounds, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(OutOfBoundsActor, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -289,7 +291,8 @@ public partial class RBatarangCamera : BmSDK.BmGame.RCameraActor, BmSDK.IGameObj
     /// </summary>
     public unsafe virtual void GetTrackingPositionAndRotation(out System.Numerics.Vector3 Out_Position, out BmSDK.Rotator out_Rotation)
     {
-        var funcManaged = this.FindFunction(ref __name_GetTrackingPositionAndRotation, "GetTrackingPositionAndRotation", false);
+        if (__name_GetTrackingPositionAndRotation.Index == 0) __name_GetTrackingPositionAndRotation = new("GetTrackingPositionAndRotation");
+        var funcManaged = this.FindFunction(__name_GetTrackingPositionAndRotation, false);
         byte* paramsPtr = stackalloc byte[24];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         Out_Position = BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 0);

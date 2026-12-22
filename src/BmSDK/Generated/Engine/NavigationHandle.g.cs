@@ -254,7 +254,8 @@ public partial class NavigationHandle : BmSDK.GameObject, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual bool FindPath(out BmSDK.Engine.Actor out_DestActor, out int out_DestItem, out int PathRequestsUsed)
     {
-        var funcManaged = this.FindFunction(ref __name_FindPath, "FindPath", false);
+        if (__name_FindPath.Index == 0) __name_FindPath = new("FindPath");
+        var funcManaged = this.FindFunction(__name_FindPath, false);
         byte* paramsPtr = stackalloc byte[16];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -297,7 +298,8 @@ public partial class NavigationHandle : BmSDK.GameObject, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual bool GetNextMoveLocation(out System.Numerics.Vector3 out_MoveDest, float ArrivalDistance)
     {
-        var funcManaged = this.FindFunction(ref __name_GetNextMoveLocation, "GetNextMoveLocation", false);
+        if (__name_GetNextMoveLocation.Index == 0) __name_GetNextMoveLocation = new("GetNextMoveLocation");
+        var funcManaged = this.FindFunction(__name_GetNextMoveLocation, false);
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ArrivalDistance, paramsPtr + 12);
         var oldFlags = funcManaged.FunctionFlags;
@@ -339,7 +341,8 @@ public partial class NavigationHandle : BmSDK.GameObject, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual bool PathCache_Empty()
     {
-        var funcManaged = this.FindFunction(ref __name_PathCache_Empty, "PathCache_Empty", false);
+        if (__name_PathCache_Empty.Index == 0) __name_PathCache_Empty = new("PathCache_Empty");
+        var funcManaged = this.FindFunction(__name_PathCache_Empty, false);
         byte* paramsPtr = stackalloc byte[4];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -358,7 +361,8 @@ public partial class NavigationHandle : BmSDK.GameObject, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual BmSDK.Engine.NavMeshPathGoalEvaluator CreatePathGoalEvaluator(BmSDK.Class GoalEvalClass)
     {
-        var funcManaged = this.FindFunction(ref __name_CreatePathGoalEvaluator, "CreatePathGoalEvaluator", false);
+        if (__name_CreatePathGoalEvaluator.Index == 0) __name_CreatePathGoalEvaluator = new("CreatePathGoalEvaluator");
+        var funcManaged = this.FindFunction(__name_CreatePathGoalEvaluator, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(GoalEvalClass, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -371,7 +375,8 @@ public partial class NavigationHandle : BmSDK.GameObject, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual BmSDK.Engine.NavMeshPathConstraint CreatePathConstraint(BmSDK.Class ConstraintClass)
     {
-        var funcManaged = this.FindFunction(ref __name_CreatePathConstraint, "CreatePathConstraint", false);
+        if (__name_CreatePathConstraint.Index == 0) __name_CreatePathConstraint = new("CreatePathConstraint");
+        var funcManaged = this.FindFunction(__name_CreatePathConstraint, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ConstraintClass, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -426,7 +431,8 @@ public partial class NavigationHandle : BmSDK.GameObject, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual void ClearConstraints()
     {
-        var funcManaged = this.FindFunction(ref __name_ClearConstraints, "ClearConstraints", false);
+        if (__name_ClearConstraints.Index == 0) __name_ClearConstraints = new("ClearConstraints");
+        var funcManaged = this.FindFunction(__name_ClearConstraints, false);
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;

@@ -97,7 +97,8 @@ public partial class SeqAct_Interp : BmSDK.Engine.SeqAct_Latent, BmSDK.IGameObje
     /// </summary>
     public unsafe override void Reset()
     {
-        var funcManaged = this.FindFunction(ref __name_Reset, "Reset", false);
+        if (__name_Reset.Index == 0) __name_Reset = new("Reset");
+        var funcManaged = this.FindFunction(__name_Reset, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

@@ -273,7 +273,8 @@ public partial class RSeqAct_NinjaTracking : BmSDK.Engine.SeqAct_Latent, BmSDK.B
     /// </summary>
     public unsafe override bool Update(float DeltaTime)
     {
-        var funcManaged = this.FindFunction(ref __name_Update, "Update", false);
+        if (__name_Update.Index == 0) __name_Update = new("Update");
+        var funcManaged = this.FindFunction(__name_Update, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -286,7 +287,8 @@ public partial class RSeqAct_NinjaTracking : BmSDK.Engine.SeqAct_Latent, BmSDK.B
     /// </summary>
     public unsafe virtual bool BlockLevelName()
     {
-        var funcManaged = this.FindFunction(ref __name_BlockLevelName, "BlockLevelName", false);
+        if (__name_BlockLevelName.Index == 0) __name_BlockLevelName = new("BlockLevelName");
+        var funcManaged = this.FindFunction(__name_BlockLevelName, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);

@@ -84,7 +84,8 @@ public partial class RPawnBossGrundy : BmSDK.BmGame.RPawnBossGrundyBase, BmSDK.I
     /// </summary>
     public unsafe override BmSDK.BmGame.RWeaponConfig CreateBasicWeaponConfig(BmSDK.GameObject NewOwner, BmSDK.TArray<BmSDK.Engine.AnimSet> AnimSets, BmSDK.Engine.AnimSet TurnAnimSet = default)
     {
-        var funcManaged = this.FindFunction(ref __name_CreateBasicWeaponConfig, "CreateBasicWeaponConfig", false);
+        if (__name_CreateBasicWeaponConfig.Index == 0) __name_CreateBasicWeaponConfig = new("CreateBasicWeaponConfig");
+        var funcManaged = this.FindFunction(__name_CreateBasicWeaponConfig, false);
         byte* paramsPtr = stackalloc byte[6900];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewOwner, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(AnimSets, paramsPtr + 4);
@@ -99,7 +100,8 @@ public partial class RPawnBossGrundy : BmSDK.BmGame.RPawnBossGrundyBase, BmSDK.I
     /// </summary>
     public unsafe override void dbgBlowPadsUp()
     {
-        var funcManaged = this.FindFunction(ref __name_dbgBlowPadsUp, "dbgBlowPadsUp", false);
+        if (__name_dbgBlowPadsUp.Index == 0) __name_dbgBlowPadsUp = new("dbgBlowPadsUp");
+        var funcManaged = this.FindFunction(__name_dbgBlowPadsUp, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -125,7 +127,8 @@ public partial class RPawnBossGrundy : BmSDK.BmGame.RPawnBossGrundyBase, BmSDK.I
     /// </summary>
     public unsafe virtual void SetSmashReturnPoint()
     {
-        var funcManaged = this.FindFunction(ref __name_SetSmashReturnPoint, "SetSmashReturnPoint", false);
+        if (__name_SetSmashReturnPoint.Index == 0) __name_SetSmashReturnPoint = new("SetSmashReturnPoint");
+        var funcManaged = this.FindFunction(__name_SetSmashReturnPoint, false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -137,7 +140,8 @@ public partial class RPawnBossGrundy : BmSDK.BmGame.RPawnBossGrundyBase, BmSDK.I
     /// </summary>
     public unsafe virtual void ReturnWeightToThisLocation()
     {
-        var funcManaged = this.FindFunction(ref __name_ReturnWeightToThisLocation, "ReturnWeightToThisLocation", false);
+        if (__name_ReturnWeightToThisLocation.Index == 0) __name_ReturnWeightToThisLocation = new("ReturnWeightToThisLocation");
+        var funcManaged = this.FindFunction(__name_ReturnWeightToThisLocation, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -149,7 +153,8 @@ public partial class RPawnBossGrundy : BmSDK.BmGame.RPawnBossGrundyBase, BmSDK.I
     /// </summary>
     public unsafe virtual void EndChainRetraction()
     {
-        var funcManaged = this.FindFunction(ref __name_EndChainRetraction, "EndChainRetraction", false);
+        if (__name_EndChainRetraction.Index == 0) __name_EndChainRetraction = new("EndChainRetraction");
+        var funcManaged = this.FindFunction(__name_EndChainRetraction, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -500,7 +505,8 @@ public partial class RPawnBossGrundy : BmSDK.BmGame.RPawnBossGrundyBase, BmSDK.I
     /// </summary>
     public unsafe override void ActionPerformed(BmSDK.BmGame.RGameInfo.EGameAction Action)
     {
-        var funcManaged = this.FindFunction(ref __name_ActionPerformed, "ActionPerformed", false);
+        if (__name_ActionPerformed.Index == 0) __name_ActionPerformed = new("ActionPerformed");
+        var funcManaged = this.FindFunction(__name_ActionPerformed, false);
         byte* paramsPtr = stackalloc byte[1];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Action, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -809,7 +815,8 @@ public partial class RPawnBossGrundy : BmSDK.BmGame.RPawnBossGrundyBase, BmSDK.I
     /// </summary>
     public unsafe virtual bool ArePadsVulnerable()
     {
-        var funcManaged = this.FindFunction(ref __name_ArePadsVulnerable, "ArePadsVulnerable", false);
+        if (__name_ArePadsVulnerable.Index == 0) __name_ArePadsVulnerable = new("ArePadsVulnerable");
+        var funcManaged = this.FindFunction(__name_ArePadsVulnerable, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
@@ -928,7 +935,8 @@ public partial class RPawnBossGrundy : BmSDK.BmGame.RPawnBossGrundyBase, BmSDK.I
     /// </summary>
     public unsafe virtual bool DamageGrundy(float DamageAmount, bool canTriggerStageTransition, bool canTriggerDaze = default)
     {
-        var funcManaged = this.FindFunction(ref __name_DamageGrundy, "DamageGrundy", false);
+        if (__name_DamageGrundy.Index == 0) __name_DamageGrundy = new("DamageGrundy");
+        var funcManaged = this.FindFunction(__name_DamageGrundy, false);
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DamageAmount, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(canTriggerStageTransition, paramsPtr + 4);
@@ -943,7 +951,8 @@ public partial class RPawnBossGrundy : BmSDK.BmGame.RPawnBossGrundyBase, BmSDK.I
     /// </summary>
     public unsafe override bool CanRepelAttack(BmSDK.BmGame.RPawnCombat Attacker, BmSDK.Class DamageType)
     {
-        var funcManaged = this.FindFunction(ref __name_CanRepelAttack, "CanRepelAttack", false);
+        if (__name_CanRepelAttack.Index == 0) __name_CanRepelAttack = new("CanRepelAttack");
+        var funcManaged = this.FindFunction(__name_CanRepelAttack, false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Attacker, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DamageType, paramsPtr + 4);
@@ -957,7 +966,8 @@ public partial class RPawnBossGrundy : BmSDK.BmGame.RPawnBossGrundyBase, BmSDK.I
     /// </summary>
     public unsafe override void Destroyed()
     {
-        var funcManaged = this.FindFunction(ref __name_Destroyed, "Destroyed", false);
+        if (__name_Destroyed.Index == 0) __name_Destroyed = new("Destroyed");
+        var funcManaged = this.FindFunction(__name_Destroyed, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -982,7 +992,8 @@ public partial class RPawnBossGrundy : BmSDK.BmGame.RPawnBossGrundyBase, BmSDK.I
     /// </summary>
     public unsafe override bool AllowCamera(BmSDK.BmGame.RSpecialMoveConfig SpecialMove)
     {
-        var funcManaged = this.FindFunction(ref __name_AllowCamera, "AllowCamera", false);
+        if (__name_AllowCamera.Index == 0) __name_AllowCamera = new("AllowCamera");
+        var funcManaged = this.FindFunction(__name_AllowCamera, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(SpecialMove, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -1008,7 +1019,8 @@ public partial class RPawnBossGrundy : BmSDK.BmGame.RPawnBossGrundyBase, BmSDK.I
     /// </summary>
     public unsafe override void PostBeginPlay()
     {
-        var funcManaged = this.FindFunction(ref __name_PostBeginPlay, "PostBeginPlay", false);
+        if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
+        var funcManaged = this.FindFunction(__name_PostBeginPlay, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -1100,7 +1112,8 @@ public partial class RPawnBossGrundy : BmSDK.BmGame.RPawnBossGrundyBase, BmSDK.I
     /// </summary>
     public unsafe override BmSDK.BmGame.RPawnCombat.DamageResult DamagedBy(BmSDK.BmGame.RPawnCombat.FDamageInfo DmgInfo)
     {
-        var funcManaged = this.FindFunction(ref __name_DamagedBy, "DamagedBy", false);
+        if (__name_DamagedBy.Index == 0) __name_DamagedBy = new("DamagedBy");
+        var funcManaged = this.FindFunction(__name_DamagedBy, false);
         byte* paramsPtr = stackalloc byte[245];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DmgInfo, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -1139,7 +1152,8 @@ public partial class RPawnBossGrundy : BmSDK.BmGame.RPawnBossGrundyBase, BmSDK.I
     /// </summary>
     public unsafe override bool BossCanTakeGooHit()
     {
-        var funcManaged = this.FindFunction(ref __name_BossCanTakeGooHit, "BossCanTakeGooHit", false);
+        if (__name_BossCanTakeGooHit.Index == 0) __name_BossCanTakeGooHit = new("BossCanTakeGooHit");
+        var funcManaged = this.FindFunction(__name_BossCanTakeGooHit, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
@@ -1151,7 +1165,8 @@ public partial class RPawnBossGrundy : BmSDK.BmGame.RPawnBossGrundyBase, BmSDK.I
     /// </summary>
     public unsafe override bool CanBeGlideKicked()
     {
-        var funcManaged = this.FindFunction(ref __name_CanBeGlideKicked, "CanBeGlideKicked", false);
+        if (__name_CanBeGlideKicked.Index == 0) __name_CanBeGlideKicked = new("CanBeGlideKicked");
+        var funcManaged = this.FindFunction(__name_CanBeGlideKicked, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
@@ -1163,7 +1178,8 @@ public partial class RPawnBossGrundy : BmSDK.BmGame.RPawnBossGrundyBase, BmSDK.I
     /// </summary>
     public unsafe override bool IsBoss()
     {
-        var funcManaged = this.FindFunction(ref __name_IsBoss, "IsBoss", false);
+        if (__name_IsBoss.Index == 0) __name_IsBoss = new("IsBoss");
+        var funcManaged = this.FindFunction(__name_IsBoss, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
@@ -1268,7 +1284,8 @@ public partial class RPawnBossGrundy : BmSDK.BmGame.RPawnBossGrundyBase, BmSDK.I
     /// </summary>
     public unsafe override void Ignite()
     {
-        var funcManaged = this.FindFunction(ref __name_Ignite, "Ignite", false);
+        if (__name_Ignite.Index == 0) __name_Ignite = new("Ignite");
+        var funcManaged = this.FindFunction(__name_Ignite, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -1293,7 +1310,8 @@ public partial class RPawnBossGrundy : BmSDK.BmGame.RPawnBossGrundyBase, BmSDK.I
     /// </summary>
     public unsafe override bool SpawnSpecialAttack(BmSDK.BmGame.RPawnPlayerCombat PlayerPawn, BmSDK.Class dmgType)
     {
-        var funcManaged = this.FindFunction(ref __name_SpawnSpecialAttack, "SpawnSpecialAttack", false);
+        if (__name_SpawnSpecialAttack.Index == 0) __name_SpawnSpecialAttack = new("SpawnSpecialAttack");
+        var funcManaged = this.FindFunction(__name_SpawnSpecialAttack, false);
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(PlayerPawn, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(dmgType, paramsPtr + 4);
@@ -1307,7 +1325,8 @@ public partial class RPawnBossGrundy : BmSDK.BmGame.RPawnBossGrundyBase, BmSDK.I
     /// </summary>
     public unsafe override bool CanRedirect()
     {
-        var funcManaged = this.FindFunction(ref __name_CanRedirect, "CanRedirect", false);
+        if (__name_CanRedirect.Index == 0) __name_CanRedirect = new("CanRedirect");
+        var funcManaged = this.FindFunction(__name_CanRedirect, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
@@ -1345,7 +1364,8 @@ public partial class RPawnBossGrundy : BmSDK.BmGame.RPawnBossGrundyBase, BmSDK.I
     /// </summary>
     public unsafe override void RemoveCounterIcon()
     {
-        var funcManaged = this.FindFunction(ref __name_RemoveCounterIcon, "RemoveCounterIcon", false);
+        if (__name_RemoveCounterIcon.Index == 0) __name_RemoveCounterIcon = new("RemoveCounterIcon");
+        var funcManaged = this.FindFunction(__name_RemoveCounterIcon, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -1357,7 +1377,8 @@ public partial class RPawnBossGrundy : BmSDK.BmGame.RPawnBossGrundyBase, BmSDK.I
     /// </summary>
     public unsafe override void StopAttackingFX(bool bSuccess = default)
     {
-        var funcManaged = this.FindFunction(ref __name_StopAttackingFX, "StopAttackingFX", false);
+        if (__name_StopAttackingFX.Index == 0) __name_StopAttackingFX = new("StopAttackingFX");
+        var funcManaged = this.FindFunction(__name_StopAttackingFX, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bSuccess, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -1370,7 +1391,8 @@ public partial class RPawnBossGrundy : BmSDK.BmGame.RPawnBossGrundyBase, BmSDK.I
     /// </summary>
     public unsafe override void StartAttackingFX(int CTypeInt, BmSDK.BmGame.RPlayerController PC = default)
     {
-        var funcManaged = this.FindFunction(ref __name_StartAttackingFX, "StartAttackingFX", false);
+        if (__name_StartAttackingFX.Index == 0) __name_StartAttackingFX = new("StartAttackingFX");
+        var funcManaged = this.FindFunction(__name_StartAttackingFX, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(CTypeInt, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(PC, paramsPtr + 4);
@@ -1473,7 +1495,8 @@ public partial class RPawnBossGrundy : BmSDK.BmGame.RPawnBossGrundyBase, BmSDK.I
     /// </summary>
     public unsafe override void StopMeleeCamera()
     {
-        var funcManaged = this.FindFunction(ref __name_StopMeleeCamera, "StopMeleeCamera", false);
+        if (__name_StopMeleeCamera.Index == 0) __name_StopMeleeCamera = new("StopMeleeCamera");
+        var funcManaged = this.FindFunction(__name_StopMeleeCamera, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -1498,7 +1521,8 @@ public partial class RPawnBossGrundy : BmSDK.BmGame.RPawnBossGrundyBase, BmSDK.I
     /// </summary>
     public unsafe override void SpawnSingleMaggot(System.Numerics.Vector3 SpawnLoc, BmSDK.Rotator SpawnRot)
     {
-        var funcManaged = this.FindFunction(ref __name_SpawnSingleMaggot, "SpawnSingleMaggot", false);
+        if (__name_SpawnSingleMaggot.Index == 0) __name_SpawnSingleMaggot = new("SpawnSingleMaggot");
+        var funcManaged = this.FindFunction(__name_SpawnSingleMaggot, false);
         byte* paramsPtr = stackalloc byte[28];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(SpawnLoc, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(SpawnRot, paramsPtr + 12);
@@ -1525,7 +1549,8 @@ public partial class RPawnBossGrundy : BmSDK.BmGame.RPawnBossGrundyBase, BmSDK.I
     /// </summary>
     public unsafe override bool IsVulnerableToTakedown(BmSDK.FString takedown)
     {
-        var funcManaged = this.FindFunction(ref __name_IsVulnerableToTakedown, "IsVulnerableToTakedown", false);
+        if (__name_IsVulnerableToTakedown.Index == 0) __name_IsVulnerableToTakedown = new("IsVulnerableToTakedown");
+        var funcManaged = this.FindFunction(__name_IsVulnerableToTakedown, false);
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(takedown, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -1538,7 +1563,8 @@ public partial class RPawnBossGrundy : BmSDK.BmGame.RPawnBossGrundyBase, BmSDK.I
     /// </summary>
     public unsafe override bool IsAwareOfPlayer(BmSDK.BmGame.RPawnPlayer PlayerPawn, BmSDK.Class dmgType = default)
     {
-        var funcManaged = this.FindFunction(ref __name_IsAwareOfPlayer, "IsAwareOfPlayer", false);
+        if (__name_IsAwareOfPlayer.Index == 0) __name_IsAwareOfPlayer = new("IsAwareOfPlayer");
+        var funcManaged = this.FindFunction(__name_IsAwareOfPlayer, false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(PlayerPawn, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(dmgType, paramsPtr + 4);
@@ -1552,7 +1578,8 @@ public partial class RPawnBossGrundy : BmSDK.BmGame.RPawnBossGrundyBase, BmSDK.I
     /// </summary>
     public unsafe virtual void HeartGone()
     {
-        var funcManaged = this.FindFunction(ref __name_HeartGone, "HeartGone", false);
+        if (__name_HeartGone.Index == 0) __name_HeartGone = new("HeartGone");
+        var funcManaged = this.FindFunction(__name_HeartGone, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -1723,7 +1750,8 @@ public partial class RPawnBossGrundy : BmSDK.BmGame.RPawnBossGrundyBase, BmSDK.I
     /// </summary>
     public unsafe virtual void SwingStartedCallback(BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId NextAnim)
     {
-        var funcManaged = this.FindFunction(ref __name_SwingStartedCallback, "SwingStartedCallback", false);
+        if (__name_SwingStartedCallback.Index == 0) __name_SwingStartedCallback = new("SwingStartedCallback");
+        var funcManaged = this.FindFunction(__name_SwingStartedCallback, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NextAnim, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -1876,7 +1904,8 @@ public partial class RPawnBossGrundy : BmSDK.BmGame.RPawnBossGrundyBase, BmSDK.I
     /// </summary>
     public unsafe override void SetPropsInXray(bool bActivate)
     {
-        var funcManaged = this.FindFunction(ref __name_SetPropsInXray, "SetPropsInXray", false);
+        if (__name_SetPropsInXray.Index == 0) __name_SetPropsInXray = new("SetPropsInXray");
+        var funcManaged = this.FindFunction(__name_SetPropsInXray, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bActivate, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -1889,7 +1918,8 @@ public partial class RPawnBossGrundy : BmSDK.BmGame.RPawnBossGrundyBase, BmSDK.I
     /// </summary>
     public unsafe override void SetInXrayMode(bool show, bool bForceOff)
     {
-        var funcManaged = this.FindFunction(ref __name_SetInXrayMode, "SetInXrayMode", false);
+        if (__name_SetInXrayMode.Index == 0) __name_SetInXrayMode = new("SetInXrayMode");
+        var funcManaged = this.FindFunction(__name_SetInXrayMode, false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(show, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bForceOff, paramsPtr + 4);
@@ -2079,7 +2109,8 @@ public partial class RPawnBossGrundy : BmSDK.BmGame.RPawnBossGrundyBase, BmSDK.I
     /// </summary>
     public unsafe virtual void RechargeInCallback(BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId NextAnim)
     {
-        var funcManaged = this.FindFunction(ref __name_RechargeInCallback, "RechargeInCallback", false);
+        if (__name_RechargeInCallback.Index == 0) __name_RechargeInCallback = new("RechargeInCallback");
+        var funcManaged = this.FindFunction(__name_RechargeInCallback, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NextAnim, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -2487,7 +2518,8 @@ public partial class RPawnBossGrundy : BmSDK.BmGame.RPawnBossGrundyBase, BmSDK.I
     /// </summary>
     public unsafe override void IntroCinematicFinished()
     {
-        var funcManaged = this.FindFunction(ref __name_IntroCinematicFinished, "IntroCinematicFinished", false);
+        if (__name_IntroCinematicFinished.Index == 0) __name_IntroCinematicFinished = new("IntroCinematicFinished");
+        var funcManaged = this.FindFunction(__name_IntroCinematicFinished, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -2539,7 +2571,8 @@ public partial class RPawnBossGrundy : BmSDK.BmGame.RPawnBossGrundyBase, BmSDK.I
     /// </summary>
     public unsafe override void SpawnFootstepParticles(BmSDK.BmGame.RAnimNotify_Footstep.EFoot Foot, BmSDK.BmGame.RAnimNotify_Footstep.EContactType Contact, System.Numerics.Vector3 FootLocation, BmSDK.BmGame.RPhysicalMaterialProperty Property)
     {
-        var funcManaged = this.FindFunction(ref __name_SpawnFootstepParticles, "SpawnFootstepParticles", false);
+        if (__name_SpawnFootstepParticles.Index == 0) __name_SpawnFootstepParticles = new("SpawnFootstepParticles");
+        var funcManaged = this.FindFunction(__name_SpawnFootstepParticles, false);
         byte* paramsPtr = stackalloc byte[32];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Foot, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Contact, paramsPtr + 1);
@@ -2583,7 +2616,8 @@ public partial class RPawnBossGrundy : BmSDK.BmGame.RPawnBossGrundyBase, BmSDK.I
     /// </summary>
     public unsafe override BmSDK.Engine.AnimSet GetUppercutAnimSet()
     {
-        var funcManaged = this.FindFunction(ref __name_GetUppercutAnimSet, "GetUppercutAnimSet", false);
+        if (__name_GetUppercutAnimSet.Index == 0) __name_GetUppercutAnimSet = new("GetUppercutAnimSet");
+        var funcManaged = this.FindFunction(__name_GetUppercutAnimSet, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AnimSet>(paramsPtr + 0);
@@ -2595,7 +2629,8 @@ public partial class RPawnBossGrundy : BmSDK.BmGame.RPawnBossGrundyBase, BmSDK.I
     /// </summary>
     public unsafe override BmSDK.FName GetUppercutAnimName()
     {
-        var funcManaged = this.FindFunction(ref __name_GetUppercutAnimName, "GetUppercutAnimName", false);
+        if (__name_GetUppercutAnimName.Index == 0) __name_GetUppercutAnimName = new("GetUppercutAnimName");
+        var funcManaged = this.FindFunction(__name_GetUppercutAnimName, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(paramsPtr + 0);
@@ -2661,7 +2696,8 @@ public partial class RPawnBossGrundy : BmSDK.BmGame.RPawnBossGrundyBase, BmSDK.I
     /// </summary>
     public unsafe virtual void StartGrowingBlockingCylinder()
     {
-        var funcManaged = this.FindFunction(ref __name_StartGrowingBlockingCylinder, "StartGrowingBlockingCylinder", false);
+        if (__name_StartGrowingBlockingCylinder.Index == 0) __name_StartGrowingBlockingCylinder = new("StartGrowingBlockingCylinder");
+        var funcManaged = this.FindFunction(__name_StartGrowingBlockingCylinder, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -2686,7 +2722,8 @@ public partial class RPawnBossGrundy : BmSDK.BmGame.RPawnBossGrundyBase, BmSDK.I
     /// </summary>
     public unsafe override void Tick(float UpdateTime)
     {
-        var funcManaged = this.FindFunction(ref __name_Tick, "Tick", false);
+        if (__name_Tick.Index == 0) __name_Tick = new("Tick");
+        var funcManaged = this.FindFunction(__name_Tick, false);
         byte* paramsPtr = stackalloc byte[36];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(UpdateTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -2699,7 +2736,8 @@ public partial class RPawnBossGrundy : BmSDK.BmGame.RPawnBossGrundyBase, BmSDK.I
     /// </summary>
     public unsafe override void SetHealth()
     {
-        var funcManaged = this.FindFunction(ref __name_SetHealth, "SetHealth", false);
+        if (__name_SetHealth.Index == 0) __name_SetHealth = new("SetHealth");
+        var funcManaged = this.FindFunction(__name_SetHealth, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

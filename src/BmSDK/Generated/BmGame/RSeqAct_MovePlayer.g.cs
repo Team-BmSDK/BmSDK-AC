@@ -149,7 +149,8 @@ public partial class RSeqAct_MovePlayer : BmSDK.Engine.SeqAct_Latent, BmSDK.IGam
     /// </summary>
     public unsafe virtual void SelectForensicModePressed()
     {
-        var funcManaged = this.FindFunction(ref __name_SelectForensicModePressed, "SelectForensicModePressed", false);
+        if (__name_SelectForensicModePressed.Index == 0) __name_SelectForensicModePressed = new("SelectForensicModePressed");
+        var funcManaged = this.FindFunction(__name_SelectForensicModePressed, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

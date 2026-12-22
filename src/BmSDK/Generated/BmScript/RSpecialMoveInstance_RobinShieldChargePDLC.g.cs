@@ -84,7 +84,8 @@ public partial class RSpecialMoveInstance_RobinShieldChargePDLC : BmSDK.BmScript
     /// </summary>
     public unsafe override void CancelSpecialMove(BmSDK.BmGame.RSpecialMoveConfig NextSpecialMove)
     {
-        var funcManaged = this.FindFunction(ref __name_CancelSpecialMove, "CancelSpecialMove", false);
+        if (__name_CancelSpecialMove.Index == 0) __name_CancelSpecialMove = new("CancelSpecialMove");
+        var funcManaged = this.FindFunction(__name_CancelSpecialMove, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NextSpecialMove, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -97,7 +98,8 @@ public partial class RSpecialMoveInstance_RobinShieldChargePDLC : BmSDK.BmScript
     /// </summary>
     public unsafe override void KnockDownVillain()
     {
-        var funcManaged = this.FindFunction(ref __name_KnockDownVillain, "KnockDownVillain", false);
+        if (__name_KnockDownVillain.Index == 0) __name_KnockDownVillain = new("KnockDownVillain");
+        var funcManaged = this.FindFunction(__name_KnockDownVillain, false);
         byte* paramsPtr = stackalloc byte[256];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -109,7 +111,8 @@ public partial class RSpecialMoveInstance_RobinShieldChargePDLC : BmSDK.BmScript
     /// </summary>
     public unsafe virtual void RetryKnockDownVillain()
     {
-        var funcManaged = this.FindFunction(ref __name_RetryKnockDownVillain, "RetryKnockDownVillain", false);
+        if (__name_RetryKnockDownVillain.Index == 0) __name_RetryKnockDownVillain = new("RetryKnockDownVillain");
+        var funcManaged = this.FindFunction(__name_RetryKnockDownVillain, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

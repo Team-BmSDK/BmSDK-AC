@@ -84,7 +84,8 @@ public partial class RGFxMovieUI_WarnerID_Login : BmSDK.BmGame.RGFxMovieUI, BmSD
     /// </summary>
     public unsafe override void CloseScreen()
     {
-        var funcManaged = this.FindFunction(ref __name_CloseScreen, "CloseScreen", false);
+        if (__name_CloseScreen.Index == 0) __name_CloseScreen = new("CloseScreen");
+        var funcManaged = this.FindFunction(__name_CloseScreen, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -109,7 +110,8 @@ public partial class RGFxMovieUI_WarnerID_Login : BmSDK.BmGame.RGFxMovieUI, BmSD
     /// </summary>
     public unsafe virtual void AllDone()
     {
-        var funcManaged = this.FindFunction(ref __name_AllDone, "AllDone", false);
+        if (__name_AllDone.Index == 0) __name_AllDone = new("AllDone");
+        var funcManaged = this.FindFunction(__name_AllDone, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -121,7 +123,8 @@ public partial class RGFxMovieUI_WarnerID_Login : BmSDK.BmGame.RGFxMovieUI, BmSD
     /// </summary>
     public unsafe override void Init(BmSDK.Engine.LocalPlayer LocPlay = default)
     {
-        var funcManaged = this.FindFunction(ref __name_Init, "Init", false);
+        if (__name_Init.Index == 0) __name_Init = new("Init");
+        var funcManaged = this.FindFunction(__name_Init, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(LocPlay, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -134,7 +137,8 @@ public partial class RGFxMovieUI_WarnerID_Login : BmSDK.BmGame.RGFxMovieUI, BmSD
     /// </summary>
     public unsafe virtual void ExtraEvent(BmSDK.FString Arguments)
     {
-        var funcManaged = this.FindFunction(ref __name_ExtraEvent, "ExtraEvent", false);
+        if (__name_ExtraEvent.Index == 0) __name_ExtraEvent = new("ExtraEvent");
+        var funcManaged = this.FindFunction(__name_ExtraEvent, false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Arguments, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -147,7 +151,8 @@ public partial class RGFxMovieUI_WarnerID_Login : BmSDK.BmGame.RGFxMovieUI, BmSD
     /// </summary>
     public unsafe virtual void PrivacyTextCallback(BmSDK.FString PrivacyText)
     {
-        var funcManaged = this.FindFunction(ref __name_PrivacyTextCallback, "PrivacyTextCallback", false);
+        if (__name_PrivacyTextCallback.Index == 0) __name_PrivacyTextCallback = new("PrivacyTextCallback");
+        var funcManaged = this.FindFunction(__name_PrivacyTextCallback, false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(PrivacyText, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -160,7 +165,8 @@ public partial class RGFxMovieUI_WarnerID_Login : BmSDK.BmGame.RGFxMovieUI, BmSD
     /// </summary>
     public unsafe virtual void WBIDCallback(bool bWasSuccessful)
     {
-        var funcManaged = this.FindFunction(ref __name_WBIDCallback, "WBIDCallback", false);
+        if (__name_WBIDCallback.Index == 0) __name_WBIDCallback = new("WBIDCallback");
+        var funcManaged = this.FindFunction(__name_WBIDCallback, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bWasSuccessful, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -173,7 +179,8 @@ public partial class RGFxMovieUI_WarnerID_Login : BmSDK.BmGame.RGFxMovieUI, BmSD
     /// </summary>
     public unsafe virtual bool ExtraFunction(BmSDK.FString Arguments)
     {
-        var funcManaged = this.FindFunction(ref __name_ExtraFunction, "ExtraFunction", false);
+        if (__name_ExtraFunction.Index == 0) __name_ExtraFunction = new("ExtraFunction");
+        var funcManaged = this.FindFunction(__name_ExtraFunction, false);
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Arguments, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -353,7 +360,8 @@ public partial class RGFxMovieUI_WarnerID_Login : BmSDK.BmGame.RGFxMovieUI, BmSD
     /// </summary>
     public unsafe virtual bool GetIsWBIDInitialized()
     {
-        var funcManaged = this.FindFunction(ref __name_GetIsWBIDInitialized, "GetIsWBIDInitialized", false);
+        if (__name_GetIsWBIDInitialized.Index == 0) __name_GetIsWBIDInitialized = new("GetIsWBIDInitialized");
+        var funcManaged = this.FindFunction(__name_GetIsWBIDInitialized, false);
         byte* paramsPtr = stackalloc byte[4];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -372,7 +380,8 @@ public partial class RGFxMovieUI_WarnerID_Login : BmSDK.BmGame.RGFxMovieUI, BmSD
     /// </summary>
     public unsafe virtual bool GetIsInitializingWBID()
     {
-        var funcManaged = this.FindFunction(ref __name_GetIsInitializingWBID, "GetIsInitializingWBID", false);
+        if (__name_GetIsInitializingWBID.Index == 0) __name_GetIsInitializingWBID = new("GetIsInitializingWBID");
+        var funcManaged = this.FindFunction(__name_GetIsInitializingWBID, false);
         byte* paramsPtr = stackalloc byte[4];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;

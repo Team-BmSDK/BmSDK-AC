@@ -84,7 +84,8 @@ public partial class RAEC_GroupPauseAndLook : BmSDK.BmGame.RAEC_SubGroup, BmSDK.
     /// </summary>
     public unsafe virtual void TryDisperse()
     {
-        var funcManaged = this.FindFunction(ref __name_TryDisperse, "TryDisperse", false);
+        if (__name_TryDisperse.Index == 0) __name_TryDisperse = new("TryDisperse");
+        var funcManaged = this.FindFunction(__name_TryDisperse, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -96,7 +97,8 @@ public partial class RAEC_GroupPauseAndLook : BmSDK.BmGame.RAEC_SubGroup, BmSDK.
     /// </summary>
     public unsafe override void AddToGroup(BmSDK.BmGame.RBMAIController NewCon)
     {
-        var funcManaged = this.FindFunction(ref __name_AddToGroup, "AddToGroup", false);
+        if (__name_AddToGroup.Index == 0) __name_AddToGroup = new("AddToGroup");
+        var funcManaged = this.FindFunction(__name_AddToGroup, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewCon, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);

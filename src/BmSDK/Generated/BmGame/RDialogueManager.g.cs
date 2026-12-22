@@ -84,7 +84,8 @@ public partial class RDialogueManager : BmSDK.Engine.Actor, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual void UnregisterPackageLoad(BmSDK.FString LoadingPackage, bool FromRandom = default)
     {
-        var funcManaged = this.FindFunction(ref __name_UnregisterPackageLoad, "UnregisterPackageLoad", false);
+        if (__name_UnregisterPackageLoad.Index == 0) __name_UnregisterPackageLoad = new("UnregisterPackageLoad");
+        var funcManaged = this.FindFunction(__name_UnregisterPackageLoad, false);
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(LoadingPackage, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(FromRandom, paramsPtr + 12);
@@ -105,7 +106,8 @@ public partial class RDialogueManager : BmSDK.Engine.Actor, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual void RegisterPackageLoad(BmSDK.FString LoadingPackage, bool FromRandom = default)
     {
-        var funcManaged = this.FindFunction(ref __name_RegisterPackageLoad, "RegisterPackageLoad", false);
+        if (__name_RegisterPackageLoad.Index == 0) __name_RegisterPackageLoad = new("RegisterPackageLoad");
+        var funcManaged = this.FindFunction(__name_RegisterPackageLoad, false);
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(LoadingPackage, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(FromRandom, paramsPtr + 12);
@@ -126,7 +128,8 @@ public partial class RDialogueManager : BmSDK.Engine.Actor, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual void GFXClearSubtitle()
     {
-        var funcManaged = this.FindFunction(ref __name_GFXClearSubtitle, "GFXClearSubtitle", false);
+        if (__name_GFXClearSubtitle.Index == 0) __name_GFXClearSubtitle = new("GFXClearSubtitle");
+        var funcManaged = this.FindFunction(__name_GFXClearSubtitle, false);
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -145,7 +148,8 @@ public partial class RDialogueManager : BmSDK.Engine.Actor, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual void GFXSetSubtitle(BmSDK.FString sub)
     {
-        var funcManaged = this.FindFunction(ref __name_GFXSetSubtitle, "GFXSetSubtitle", false);
+        if (__name_GFXSetSubtitle.Index == 0) __name_GFXSetSubtitle = new("GFXSetSubtitle");
+        var funcManaged = this.FindFunction(__name_GFXSetSubtitle, false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(sub, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -317,7 +321,8 @@ public partial class RDialogueManager : BmSDK.Engine.Actor, BmSDK.IGameObject
     /// </summary>
     public unsafe override void PostBeginPlay()
     {
-        var funcManaged = this.FindFunction(ref __name_PostBeginPlay, "PostBeginPlay", false);
+        if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
+        var funcManaged = this.FindFunction(__name_PostBeginPlay, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -329,7 +334,8 @@ public partial class RDialogueManager : BmSDK.Engine.Actor, BmSDK.IGameObject
     /// </summary>
     public unsafe override void Tick(float Delta)
     {
-        var funcManaged = this.FindFunction(ref __name_Tick, "Tick", false);
+        if (__name_Tick.Index == 0) __name_Tick = new("Tick");
+        var funcManaged = this.FindFunction(__name_Tick, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Delta, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -449,7 +455,8 @@ public partial class RDialogueManager : BmSDK.Engine.Actor, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual void BumpRandomDialogue()
     {
-        var funcManaged = this.FindFunction(ref __name_BumpRandomDialogue, "BumpRandomDialogue", false);
+        if (__name_BumpRandomDialogue.Index == 0) __name_BumpRandomDialogue = new("BumpRandomDialogue");
+        var funcManaged = this.FindFunction(__name_BumpRandomDialogue, false);
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -620,7 +627,8 @@ public partial class RDialogueManager : BmSDK.Engine.Actor, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual void InitTape()
     {
-        var funcManaged = this.FindFunction(ref __name_InitTape, "InitTape", false);
+        if (__name_InitTape.Index == 0) __name_InitTape = new("InitTape");
+        var funcManaged = this.FindFunction(__name_InitTape, false);
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -659,7 +667,8 @@ public partial class RDialogueManager : BmSDK.Engine.Actor, BmSDK.IGameObject
     /// </summary>
     public unsafe override void Reset()
     {
-        var funcManaged = this.FindFunction(ref __name_Reset, "Reset", false);
+        if (__name_Reset.Index == 0) __name_Reset = new("Reset");
+        var funcManaged = this.FindFunction(__name_Reset, false);
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;

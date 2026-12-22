@@ -84,7 +84,8 @@ public partial class RSharkPoolRescueVolumeBase : BmSDK.BmGame.RWaterVolumeBase,
     /// </summary>
     public unsafe override void TouchedPawn(BmSDK.BmGame.RPlayerController PC, BmSDK.BmGame.RPawnPlayer Other, bool CauseSplash = default)
     {
-        var funcManaged = this.FindFunction(ref __name_TouchedPawn, "TouchedPawn", false);
+        if (__name_TouchedPawn.Index == 0) __name_TouchedPawn = new("TouchedPawn");
+        var funcManaged = this.FindFunction(__name_TouchedPawn, false);
         byte* paramsPtr = stackalloc byte[140];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(PC, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Other, paramsPtr + 4);
@@ -99,7 +100,8 @@ public partial class RSharkPoolRescueVolumeBase : BmSDK.BmGame.RWaterVolumeBase,
     /// </summary>
     public unsafe virtual void CheckForRaftInWay()
     {
-        var funcManaged = this.FindFunction(ref __name_CheckForRaftInWay, "CheckForRaftInWay", false);
+        if (__name_CheckForRaftInWay.Index == 0) __name_CheckForRaftInWay = new("CheckForRaftInWay");
+        var funcManaged = this.FindFunction(__name_CheckForRaftInWay, false);
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -124,7 +126,8 @@ public partial class RSharkPoolRescueVolumeBase : BmSDK.BmGame.RWaterVolumeBase,
     /// </summary>
     public unsafe override void OnToggle(BmSDK.Engine.SeqAct_Toggle Action)
     {
-        var funcManaged = this.FindFunction(ref __name_OnToggle, "OnToggle", false);
+        if (__name_OnToggle.Index == 0) __name_OnToggle = new("OnToggle");
+        var funcManaged = this.FindFunction(__name_OnToggle, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Action, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);

@@ -141,7 +141,8 @@ public partial class AccessControl : BmSDK.Engine.Info, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual void AdminExited(BmSDK.Engine.PlayerController P)
     {
-        var funcManaged = this.FindFunction(ref __name_AdminExited, "AdminExited", false);
+        if (__name_AdminExited.Index == 0) __name_AdminExited = new("AdminExited");
+        var funcManaged = this.FindFunction(__name_AdminExited, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(P, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -154,7 +155,8 @@ public partial class AccessControl : BmSDK.Engine.Info, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual void AdminEntered(BmSDK.Engine.PlayerController P)
     {
-        var funcManaged = this.FindFunction(ref __name_AdminEntered, "AdminEntered", false);
+        if (__name_AdminEntered.Index == 0) __name_AdminEntered = new("AdminEntered");
+        var funcManaged = this.FindFunction(__name_AdminEntered, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(P, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);

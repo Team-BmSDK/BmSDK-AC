@@ -110,7 +110,8 @@ public partial class RTurret : BmSDK.BmScript.RTrackingSecurityCamera, BmSDK.IGa
     /// </summary>
     public unsafe override void StopDisabledSound()
     {
-        var funcManaged = this.FindFunction(ref __name_StopDisabledSound, "StopDisabledSound", false);
+        if (__name_StopDisabledSound.Index == 0) __name_StopDisabledSound = new("StopDisabledSound");
+        var funcManaged = this.FindFunction(__name_StopDisabledSound, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -122,7 +123,8 @@ public partial class RTurret : BmSDK.BmScript.RTrackingSecurityCamera, BmSDK.IGa
     /// </summary>
     public unsafe override void StartDisabledSound()
     {
-        var funcManaged = this.FindFunction(ref __name_StartDisabledSound, "StartDisabledSound", false);
+        if (__name_StartDisabledSound.Index == 0) __name_StartDisabledSound = new("StartDisabledSound");
+        var funcManaged = this.FindFunction(__name_StartDisabledSound, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -186,7 +188,8 @@ public partial class RTurret : BmSDK.BmScript.RTrackingSecurityCamera, BmSDK.IGa
     /// </summary>
     public unsafe override void HitByJammerGadgetCharge()
     {
-        var funcManaged = this.FindFunction(ref __name_HitByJammerGadgetCharge, "HitByJammerGadgetCharge", false);
+        if (__name_HitByJammerGadgetCharge.Index == 0) __name_HitByJammerGadgetCharge = new("HitByJammerGadgetCharge");
+        var funcManaged = this.FindFunction(__name_HitByJammerGadgetCharge, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -198,7 +201,8 @@ public partial class RTurret : BmSDK.BmScript.RTrackingSecurityCamera, BmSDK.IGa
     /// </summary>
     public unsafe override bool CanBeJammed()
     {
-        var funcManaged = this.FindFunction(ref __name_CanBeJammed, "CanBeJammed", false);
+        if (__name_CanBeJammed.Index == 0) __name_CanBeJammed = new("CanBeJammed");
+        var funcManaged = this.FindFunction(__name_CanBeJammed, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
@@ -316,7 +320,8 @@ public partial class RTurret : BmSDK.BmScript.RTrackingSecurityCamera, BmSDK.IGa
     /// </summary>
     public unsafe virtual void ShootAtTarget(BmSDK.Engine.Actor Target)
     {
-        var funcManaged = this.FindFunction(ref __name_ShootAtTarget, "ShootAtTarget", false);
+        if (__name_ShootAtTarget.Index == 0) __name_ShootAtTarget = new("ShootAtTarget");
+        var funcManaged = this.FindFunction(__name_ShootAtTarget, false);
         byte* paramsPtr = stackalloc byte[412];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Target, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -424,7 +429,8 @@ public partial class RTurret : BmSDK.BmScript.RTrackingSecurityCamera, BmSDK.IGa
     /// </summary>
     public unsafe override bool IsBatarangable()
     {
-        var funcManaged = this.FindFunction(ref __name_IsBatarangable, "IsBatarangable", false);
+        if (__name_IsBatarangable.Index == 0) __name_IsBatarangable = new("IsBatarangable");
+        var funcManaged = this.FindFunction(__name_IsBatarangable, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
@@ -436,7 +442,8 @@ public partial class RTurret : BmSDK.BmScript.RTrackingSecurityCamera, BmSDK.IGa
     /// </summary>
     public unsafe override void TakeDamage(int Damage, BmSDK.Engine.Controller InstigatedBy, System.Numerics.Vector3 HitLocation, System.Numerics.Vector3 Momentum, BmSDK.Class DamageType, BmSDK.Engine.Actor.FTraceHitInfo HitInfo = default, BmSDK.Engine.Actor DamageCauser = default)
     {
-        var funcManaged = this.FindFunction(ref __name_TakeDamage, "TakeDamage", false);
+        if (__name_TakeDamage.Index == 0) __name_TakeDamage = new("TakeDamage");
+        var funcManaged = this.FindFunction(__name_TakeDamage, false);
         byte* paramsPtr = stackalloc byte[76];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Damage, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(InstigatedBy, paramsPtr + 4);
@@ -494,7 +501,8 @@ public partial class RTurret : BmSDK.BmScript.RTrackingSecurityCamera, BmSDK.IGa
     /// </summary>
     public unsafe override System.Numerics.Vector3 GetTrackingOrigin()
     {
-        var funcManaged = this.FindFunction(ref __name_GetTrackingOrigin, "GetTrackingOrigin", false);
+        if (__name_GetTrackingOrigin.Index == 0) __name_GetTrackingOrigin = new("GetTrackingOrigin");
+        var funcManaged = this.FindFunction(__name_GetTrackingOrigin, false);
         byte* paramsPtr = stackalloc byte[36];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 0);
@@ -506,7 +514,8 @@ public partial class RTurret : BmSDK.BmScript.RTrackingSecurityCamera, BmSDK.IGa
     /// </summary>
     public unsafe override void Tick(float DeltaTime)
     {
-        var funcManaged = this.FindFunction(ref __name_Tick, "Tick", false);
+        if (__name_Tick.Index == 0) __name_Tick = new("Tick");
+        var funcManaged = this.FindFunction(__name_Tick, false);
         byte* paramsPtr = stackalloc byte[36];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -533,7 +542,8 @@ public partial class RTurret : BmSDK.BmScript.RTrackingSecurityCamera, BmSDK.IGa
     /// </summary>
     public unsafe override void PostBeginPlay()
     {
-        var funcManaged = this.FindFunction(ref __name_PostBeginPlay, "PostBeginPlay", false);
+        if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
+        var funcManaged = this.FindFunction(__name_PostBeginPlay, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -545,7 +555,8 @@ public partial class RTurret : BmSDK.BmScript.RTrackingSecurityCamera, BmSDK.IGa
     /// </summary>
     public unsafe override bool IsValidSecret()
     {
-        var funcManaged = this.FindFunction(ref __name_IsValidSecret, "IsValidSecret", false);
+        if (__name_IsValidSecret.Index == 0) __name_IsValidSecret = new("IsValidSecret");
+        var funcManaged = this.FindFunction(__name_IsValidSecret, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);

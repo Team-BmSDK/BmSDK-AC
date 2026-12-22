@@ -79,7 +79,8 @@ public partial class OnlineSubsystemCommonImpl : BmSDK.Engine.OnlineSubsystem, B
     /// </summary>
     public unsafe virtual BmSDK.Engine.OnlineSubsystem.FUniqueNetId GetPlayerUniqueNetIdFromIndex(int UserIndex)
     {
-        var funcManaged = this.FindFunction(ref __name_GetPlayerUniqueNetIdFromIndex, "GetPlayerUniqueNetIdFromIndex", false);
+        if (__name_GetPlayerUniqueNetIdFromIndex.Index == 0) __name_GetPlayerUniqueNetIdFromIndex = new("GetPlayerUniqueNetIdFromIndex");
+        var funcManaged = this.FindFunction(__name_GetPlayerUniqueNetIdFromIndex, false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(UserIndex, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -92,7 +93,8 @@ public partial class OnlineSubsystemCommonImpl : BmSDK.Engine.OnlineSubsystem, B
     /// </summary>
     public unsafe virtual BmSDK.FString GetPlayerNicknameFromIndex(int UserIndex)
     {
-        var funcManaged = this.FindFunction(ref __name_GetPlayerNicknameFromIndex, "GetPlayerNicknameFromIndex", false);
+        if (__name_GetPlayerNicknameFromIndex.Index == 0) __name_GetPlayerNicknameFromIndex = new("GetPlayerNicknameFromIndex");
+        var funcManaged = this.FindFunction(__name_GetPlayerNicknameFromIndex, false);
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(UserIndex, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);

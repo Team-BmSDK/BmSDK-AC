@@ -84,7 +84,8 @@ public partial class RGFxMovieUI_RiddlerModeSelect : BmSDK.BmGame.RGFxMovieUI, B
     /// </summary>
     public unsafe override void OnTick()
     {
-        var funcManaged = this.FindFunction(ref __name_OnTick, "OnTick", false);
+        if (__name_OnTick.Index == 0) __name_OnTick = new("OnTick");
+        var funcManaged = this.FindFunction(__name_OnTick, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -109,7 +110,8 @@ public partial class RGFxMovieUI_RiddlerModeSelect : BmSDK.BmGame.RGFxMovieUI, B
     /// </summary>
     public unsafe override void OnClicked(int Index)
     {
-        var funcManaged = this.FindFunction(ref __name_OnClicked, "OnClicked", false);
+        if (__name_OnClicked.Index == 0) __name_OnClicked = new("OnClicked");
+        var funcManaged = this.FindFunction(__name_OnClicked, false);
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Index, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -122,7 +124,8 @@ public partial class RGFxMovieUI_RiddlerModeSelect : BmSDK.BmGame.RGFxMovieUI, B
     /// </summary>
     public unsafe override void OnClosed()
     {
-        var funcManaged = this.FindFunction(ref __name_OnClosed, "OnClosed", false);
+        if (__name_OnClosed.Index == 0) __name_OnClosed = new("OnClosed");
+        var funcManaged = this.FindFunction(__name_OnClosed, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -161,7 +164,8 @@ public partial class RGFxMovieUI_RiddlerModeSelect : BmSDK.BmGame.RGFxMovieUI, B
     /// </summary>
     public unsafe override void PopupRequester_Callback(BmSDK.BmGame.RGFxMoviePopupRequester ThePopUpMsg, int ButtonId)
     {
-        var funcManaged = this.FindFunction(ref __name_PopupRequester_Callback, "PopupRequester_Callback", false);
+        if (__name_PopupRequester_Callback.Index == 0) __name_PopupRequester_Callback = new("PopupRequester_Callback");
+        var funcManaged = this.FindFunction(__name_PopupRequester_Callback, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ThePopUpMsg, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ButtonId, paramsPtr + 4);
@@ -175,7 +179,8 @@ public partial class RGFxMovieUI_RiddlerModeSelect : BmSDK.BmGame.RGFxMovieUI, B
     /// </summary>
     public unsafe override void Init(BmSDK.Engine.LocalPlayer LocPlay = default)
     {
-        var funcManaged = this.FindFunction(ref __name_Init, "Init", false);
+        if (__name_Init.Index == 0) __name_Init = new("Init");
+        var funcManaged = this.FindFunction(__name_Init, false);
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(LocPlay, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);

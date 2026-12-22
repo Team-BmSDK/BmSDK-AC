@@ -92,7 +92,8 @@ public partial class RBMBehaviour_MoveToBase : BmSDK.BmGame.RBMBehaviour, BmSDK.
     /// </summary>
     public unsafe virtual bool CheckForCloseProximity(float DeltaTime)
     {
-        var funcManaged = this.FindFunction(ref __name_CheckForCloseProximity, "CheckForCloseProximity", false);
+        if (__name_CheckForCloseProximity.Index == 0) __name_CheckForCloseProximity = new("CheckForCloseProximity");
+        var funcManaged = this.FindFunction(__name_CheckForCloseProximity, false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -105,7 +106,8 @@ public partial class RBMBehaviour_MoveToBase : BmSDK.BmGame.RBMBehaviour, BmSDK.
     /// </summary>
     public unsafe override void PlayerBumped(bool bFriendly)
     {
-        var funcManaged = this.FindFunction(ref __name_PlayerBumped, "PlayerBumped", false);
+        if (__name_PlayerBumped.Index == 0) __name_PlayerBumped = new("PlayerBumped");
+        var funcManaged = this.FindFunction(__name_PlayerBumped, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bFriendly, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -118,7 +120,8 @@ public partial class RBMBehaviour_MoveToBase : BmSDK.BmGame.RBMBehaviour, BmSDK.
     /// </summary>
     public unsafe override void GadgetNoise(System.Numerics.Vector3 HitLoc)
     {
-        var funcManaged = this.FindFunction(ref __name_GadgetNoise, "GadgetNoise", false);
+        if (__name_GadgetNoise.Index == 0) __name_GadgetNoise = new("GadgetNoise");
+        var funcManaged = this.FindFunction(__name_GadgetNoise, false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(HitLoc, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -131,7 +134,8 @@ public partial class RBMBehaviour_MoveToBase : BmSDK.BmGame.RBMBehaviour, BmSDK.
     /// </summary>
     public unsafe virtual void PlayStartedAnimation()
     {
-        var funcManaged = this.FindFunction(ref __name_PlayStartedAnimation, "PlayStartedAnimation", false);
+        if (__name_PlayStartedAnimation.Index == 0) __name_PlayStartedAnimation = new("PlayStartedAnimation");
+        var funcManaged = this.FindFunction(__name_PlayStartedAnimation, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -143,7 +147,8 @@ public partial class RBMBehaviour_MoveToBase : BmSDK.BmGame.RBMBehaviour, BmSDK.
     /// </summary>
     public unsafe virtual bool IsReadyToPlayStartledAnimation()
     {
-        var funcManaged = this.FindFunction(ref __name_IsReadyToPlayStartledAnimation, "IsReadyToPlayStartledAnimation", false);
+        if (__name_IsReadyToPlayStartledAnimation.Index == 0) __name_IsReadyToPlayStartledAnimation = new("IsReadyToPlayStartledAnimation");
+        var funcManaged = this.FindFunction(__name_IsReadyToPlayStartledAnimation, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
@@ -168,7 +173,8 @@ public partial class RBMBehaviour_MoveToBase : BmSDK.BmGame.RBMBehaviour, BmSDK.
     /// </summary>
     public unsafe override void OnActivate()
     {
-        var funcManaged = this.FindFunction(ref __name_OnActivate, "OnActivate", false);
+        if (__name_OnActivate.Index == 0) __name_OnActivate = new("OnActivate");
+        var funcManaged = this.FindFunction(__name_OnActivate, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

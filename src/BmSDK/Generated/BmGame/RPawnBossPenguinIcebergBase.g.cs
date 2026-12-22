@@ -92,7 +92,8 @@ public partial class RPawnBossPenguinIcebergBase : BmSDK.BmGame.RPawnFriendly, B
     /// </summary>
     public unsafe override bool CheckDodgeProjectile(BmSDK.BmGame.RPawn Thrower, BmSDK.FName TargetBone, System.Numerics.Vector3 ProjPos, int BatarangID, bool bForceDodge = default, bool bSteerableProj = default)
     {
-        var funcManaged = this.FindFunction(ref __name_CheckDodgeProjectile, "CheckDodgeProjectile", false);
+        if (__name_CheckDodgeProjectile.Index == 0) __name_CheckDodgeProjectile = new("CheckDodgeProjectile");
+        var funcManaged = this.FindFunction(__name_CheckDodgeProjectile, false);
         byte* paramsPtr = stackalloc byte[40];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Thrower, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(TargetBone, paramsPtr + 4);
@@ -110,7 +111,8 @@ public partial class RPawnBossPenguinIcebergBase : BmSDK.BmGame.RPawnFriendly, B
     /// </summary>
     public unsafe virtual void DodgeBatarang()
     {
-        var funcManaged = this.FindFunction(ref __name_DodgeBatarang, "DodgeBatarang", false);
+        if (__name_DodgeBatarang.Index == 0) __name_DodgeBatarang = new("DodgeBatarang");
+        var funcManaged = this.FindFunction(__name_DodgeBatarang, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -122,7 +124,8 @@ public partial class RPawnBossPenguinIcebergBase : BmSDK.BmGame.RPawnFriendly, B
     /// </summary>
     public unsafe virtual void RotateGun()
     {
-        var funcManaged = this.FindFunction(ref __name_RotateGun, "RotateGun", false);
+        if (__name_RotateGun.Index == 0) __name_RotateGun = new("RotateGun");
+        var funcManaged = this.FindFunction(__name_RotateGun, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -199,7 +202,8 @@ public partial class RPawnBossPenguinIcebergBase : BmSDK.BmGame.RPawnFriendly, B
     /// </summary>
     public unsafe override BmSDK.FString GetPrompt(BmSDK.Engine.PlayerController PC)
     {
-        var funcManaged = this.FindFunction(ref __name_GetPrompt, "GetPrompt", false);
+        if (__name_GetPrompt.Index == 0) __name_GetPrompt = new("GetPrompt");
+        var funcManaged = this.FindFunction(__name_GetPrompt, false);
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(PC, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -212,7 +216,8 @@ public partial class RPawnBossPenguinIcebergBase : BmSDK.BmGame.RPawnFriendly, B
     /// </summary>
     public unsafe override bool IsActive(BmSDK.BmGame.RPlayerController PC)
     {
-        var funcManaged = this.FindFunction(ref __name_IsActive, "IsActive", false);
+        if (__name_IsActive.Index == 0) __name_IsActive = new("IsActive");
+        var funcManaged = this.FindFunction(__name_IsActive, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(PC, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -225,7 +230,8 @@ public partial class RPawnBossPenguinIcebergBase : BmSDK.BmGame.RPawnFriendly, B
     /// </summary>
     public unsafe override bool IsCounterButton()
     {
-        var funcManaged = this.FindFunction(ref __name_IsCounterButton, "IsCounterButton", false);
+        if (__name_IsCounterButton.Index == 0) __name_IsCounterButton = new("IsCounterButton");
+        var funcManaged = this.FindFunction(__name_IsCounterButton, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
@@ -237,7 +243,8 @@ public partial class RPawnBossPenguinIcebergBase : BmSDK.BmGame.RPawnFriendly, B
     /// </summary>
     public unsafe override bool IsButtonPrompt()
     {
-        var funcManaged = this.FindFunction(ref __name_IsButtonPrompt, "IsButtonPrompt", false);
+        if (__name_IsButtonPrompt.Index == 0) __name_IsButtonPrompt = new("IsButtonPrompt");
+        var funcManaged = this.FindFunction(__name_IsButtonPrompt, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
@@ -249,7 +256,8 @@ public partial class RPawnBossPenguinIcebergBase : BmSDK.BmGame.RPawnFriendly, B
     /// </summary>
     public unsafe override bool EitherButtonAllowed()
     {
-        var funcManaged = this.FindFunction(ref __name_EitherButtonAllowed, "EitherButtonAllowed", false);
+        if (__name_EitherButtonAllowed.Index == 0) __name_EitherButtonAllowed = new("EitherButtonAllowed");
+        var funcManaged = this.FindFunction(__name_EitherButtonAllowed, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
@@ -261,7 +269,8 @@ public partial class RPawnBossPenguinIcebergBase : BmSDK.BmGame.RPawnFriendly, B
     /// </summary>
     public unsafe override float GetRange()
     {
-        var funcManaged = this.FindFunction(ref __name_GetRange, "GetRange", false);
+        if (__name_GetRange.Index == 0) __name_GetRange = new("GetRange");
+        var funcManaged = this.FindFunction(__name_GetRange, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<float>(paramsPtr + 0);
@@ -273,7 +282,8 @@ public partial class RPawnBossPenguinIcebergBase : BmSDK.BmGame.RPawnFriendly, B
     /// </summary>
     public unsafe override void Interact(BmSDK.BmGame.RPlayerController PC)
     {
-        var funcManaged = this.FindFunction(ref __name_Interact, "Interact", false);
+        if (__name_Interact.Index == 0) __name_Interact = new("Interact");
+        var funcManaged = this.FindFunction(__name_Interact, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(PC, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -299,7 +309,8 @@ public partial class RPawnBossPenguinIcebergBase : BmSDK.BmGame.RPawnFriendly, B
     /// </summary>
     public unsafe virtual void ResetGunXray()
     {
-        var funcManaged = this.FindFunction(ref __name_ResetGunXray, "ResetGunXray", false);
+        if (__name_ResetGunXray.Index == 0) __name_ResetGunXray = new("ResetGunXray");
+        var funcManaged = this.FindFunction(__name_ResetGunXray, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -311,7 +322,8 @@ public partial class RPawnBossPenguinIcebergBase : BmSDK.BmGame.RPawnFriendly, B
     /// </summary>
     public unsafe override void Touch(BmSDK.Engine.Actor Other, BmSDK.Engine.PrimitiveComponent OtherComp, System.Numerics.Vector3 HitLocation, System.Numerics.Vector3 HitNormal)
     {
-        var funcManaged = this.FindFunction(ref __name_Touch, "Touch", false);
+        if (__name_Touch.Index == 0) __name_Touch = new("Touch");
+        var funcManaged = this.FindFunction(__name_Touch, false);
         byte* paramsPtr = stackalloc byte[32];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Other, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(OtherComp, paramsPtr + 4);
@@ -327,7 +339,8 @@ public partial class RPawnBossPenguinIcebergBase : BmSDK.BmGame.RPawnFriendly, B
     /// </summary>
     public unsafe override float GetHeightRange()
     {
-        var funcManaged = this.FindFunction(ref __name_GetHeightRange, "GetHeightRange", false);
+        if (__name_GetHeightRange.Index == 0) __name_GetHeightRange = new("GetHeightRange");
+        var funcManaged = this.FindFunction(__name_GetHeightRange, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<float>(paramsPtr + 0);
@@ -339,7 +352,8 @@ public partial class RPawnBossPenguinIcebergBase : BmSDK.BmGame.RPawnFriendly, B
     /// </summary>
     public unsafe override bool UsesAttackButton()
     {
-        var funcManaged = this.FindFunction(ref __name_UsesAttackButton, "UsesAttackButton", false);
+        if (__name_UsesAttackButton.Index == 0) __name_UsesAttackButton = new("UsesAttackButton");
+        var funcManaged = this.FindFunction(__name_UsesAttackButton, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
@@ -351,7 +365,8 @@ public partial class RPawnBossPenguinIcebergBase : BmSDK.BmGame.RPawnFriendly, B
     /// </summary>
     public unsafe virtual void StopFreezeRay()
     {
-        var funcManaged = this.FindFunction(ref __name_StopFreezeRay, "StopFreezeRay", false);
+        if (__name_StopFreezeRay.Index == 0) __name_StopFreezeRay = new("StopFreezeRay");
+        var funcManaged = this.FindFunction(__name_StopFreezeRay, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -363,7 +378,8 @@ public partial class RPawnBossPenguinIcebergBase : BmSDK.BmGame.RPawnFriendly, B
     /// </summary>
     public unsafe override void PostBeginPlay()
     {
-        var funcManaged = this.FindFunction(ref __name_PostBeginPlay, "PostBeginPlay", false);
+        if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
+        var funcManaged = this.FindFunction(__name_PostBeginPlay, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -388,7 +404,8 @@ public partial class RPawnBossPenguinIcebergBase : BmSDK.BmGame.RPawnFriendly, B
     /// </summary>
     public unsafe virtual void StartNextState()
     {
-        var funcManaged = this.FindFunction(ref __name_StartNextState, "StartNextState", false);
+        if (__name_StartNextState.Index == 0) __name_StartNextState = new("StartNextState");
+        var funcManaged = this.FindFunction(__name_StartNextState, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -400,7 +417,8 @@ public partial class RPawnBossPenguinIcebergBase : BmSDK.BmGame.RPawnFriendly, B
     /// </summary>
     public unsafe virtual void StopFiringIce()
     {
-        var funcManaged = this.FindFunction(ref __name_StopFiringIce, "StopFiringIce", false);
+        if (__name_StopFiringIce.Index == 0) __name_StopFiringIce = new("StopFiringIce");
+        var funcManaged = this.FindFunction(__name_StopFiringIce, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -412,7 +430,8 @@ public partial class RPawnBossPenguinIcebergBase : BmSDK.BmGame.RPawnFriendly, B
     /// </summary>
     public unsafe virtual bool CanSeeBatman()
     {
-        var funcManaged = this.FindFunction(ref __name_CanSeeBatman, "CanSeeBatman", false);
+        if (__name_CanSeeBatman.Index == 0) __name_CanSeeBatman = new("CanSeeBatman");
+        var funcManaged = this.FindFunction(__name_CanSeeBatman, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
@@ -424,7 +443,8 @@ public partial class RPawnBossPenguinIcebergBase : BmSDK.BmGame.RPawnFriendly, B
     /// </summary>
     public unsafe virtual void PunchedEvent()
     {
-        var funcManaged = this.FindFunction(ref __name_PunchedEvent, "PunchedEvent", false);
+        if (__name_PunchedEvent.Index == 0) __name_PunchedEvent = new("PunchedEvent");
+        var funcManaged = this.FindFunction(__name_PunchedEvent, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -504,7 +524,8 @@ public partial class RPawnBossPenguinIcebergBase : BmSDK.BmGame.RPawnFriendly, B
     /// </summary>
     public unsafe virtual void FreezeRayShot()
     {
-        var funcManaged = this.FindFunction(ref __name_FreezeRayShot, "FreezeRayShot", false);
+        if (__name_FreezeRayShot.Index == 0) __name_FreezeRayShot = new("FreezeRayShot");
+        var funcManaged = this.FindFunction(__name_FreezeRayShot, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -516,7 +537,8 @@ public partial class RPawnBossPenguinIcebergBase : BmSDK.BmGame.RPawnFriendly, B
     /// </summary>
     public unsafe virtual System.Numerics.Vector3 GetAimPoint()
     {
-        var funcManaged = this.FindFunction(ref __name_GetAimPoint, "GetAimPoint", false);
+        if (__name_GetAimPoint.Index == 0) __name_GetAimPoint = new("GetAimPoint");
+        var funcManaged = this.FindFunction(__name_GetAimPoint, false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 0);
@@ -528,7 +550,8 @@ public partial class RPawnBossPenguinIcebergBase : BmSDK.BmGame.RPawnFriendly, B
     /// </summary>
     public unsafe virtual BmSDK.Engine.AkEvent GetRepelSound()
     {
-        var funcManaged = this.FindFunction(ref __name_GetRepelSound, "GetRepelSound", false);
+        if (__name_GetRepelSound.Index == 0) __name_GetRepelSound = new("GetRepelSound");
+        var funcManaged = this.FindFunction(__name_GetRepelSound, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AkEvent>(paramsPtr + 0);
@@ -553,7 +576,8 @@ public partial class RPawnBossPenguinIcebergBase : BmSDK.BmGame.RPawnFriendly, B
     /// </summary>
     public unsafe override void Tick(float UpdateTime)
     {
-        var funcManaged = this.FindFunction(ref __name_Tick, "Tick", false);
+        if (__name_Tick.Index == 0) __name_Tick = new("Tick");
+        var funcManaged = this.FindFunction(__name_Tick, false);
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(UpdateTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);

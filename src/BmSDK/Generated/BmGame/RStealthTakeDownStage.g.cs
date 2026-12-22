@@ -95,7 +95,8 @@ public partial class RStealthTakeDownStage : BmSDK.Engine.Actor, BmSDK.IGameObje
     /// </summary>
     public unsafe virtual void NotifyBump(BmSDK.Engine.Actor Other, System.Numerics.Vector3 HitNormal)
     {
-        var funcManaged = this.FindFunction(ref __name_NotifyBump, "NotifyBump", false);
+        if (__name_NotifyBump.Index == 0) __name_NotifyBump = new("NotifyBump");
+        var funcManaged = this.FindFunction(__name_NotifyBump, false);
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Other, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(HitNormal, paramsPtr + 4);
@@ -135,7 +136,8 @@ public partial class RStealthTakeDownStage : BmSDK.Engine.Actor, BmSDK.IGameObje
     /// </summary>
     public unsafe virtual bool IgnoreHitReaction()
     {
-        var funcManaged = this.FindFunction(ref __name_IgnoreHitReaction, "IgnoreHitReaction", false);
+        if (__name_IgnoreHitReaction.Index == 0) __name_IgnoreHitReaction = new("IgnoreHitReaction");
+        var funcManaged = this.FindFunction(__name_IgnoreHitReaction, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
@@ -147,7 +149,8 @@ public partial class RStealthTakeDownStage : BmSDK.Engine.Actor, BmSDK.IGameObje
     /// </summary>
     public unsafe virtual void CancelTakeDown()
     {
-        var funcManaged = this.FindFunction(ref __name_CancelTakeDown, "CancelTakeDown", false);
+        if (__name_CancelTakeDown.Index == 0) __name_CancelTakeDown = new("CancelTakeDown");
+        var funcManaged = this.FindFunction(__name_CancelTakeDown, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -159,7 +162,8 @@ public partial class RStealthTakeDownStage : BmSDK.Engine.Actor, BmSDK.IGameObje
     /// </summary>
     public unsafe virtual void GadgetPressed()
     {
-        var funcManaged = this.FindFunction(ref __name_GadgetPressed, "GadgetPressed", false);
+        if (__name_GadgetPressed.Index == 0) __name_GadgetPressed = new("GadgetPressed");
+        var funcManaged = this.FindFunction(__name_GadgetPressed, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -171,7 +175,8 @@ public partial class RStealthTakeDownStage : BmSDK.Engine.Actor, BmSDK.IGameObje
     /// </summary>
     public unsafe virtual void StrikePressed()
     {
-        var funcManaged = this.FindFunction(ref __name_StrikePressed, "StrikePressed", false);
+        if (__name_StrikePressed.Index == 0) __name_StrikePressed = new("StrikePressed");
+        var funcManaged = this.FindFunction(__name_StrikePressed, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -183,7 +188,8 @@ public partial class RStealthTakeDownStage : BmSDK.Engine.Actor, BmSDK.IGameObje
     /// </summary>
     public unsafe virtual void GrabPressed()
     {
-        var funcManaged = this.FindFunction(ref __name_GrabPressed, "GrabPressed", false);
+        if (__name_GrabPressed.Index == 0) __name_GrabPressed = new("GrabPressed");
+        var funcManaged = this.FindFunction(__name_GrabPressed, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -195,7 +201,8 @@ public partial class RStealthTakeDownStage : BmSDK.Engine.Actor, BmSDK.IGameObje
     /// </summary>
     public unsafe virtual void GrabReleased()
     {
-        var funcManaged = this.FindFunction(ref __name_GrabReleased, "GrabReleased", false);
+        if (__name_GrabReleased.Index == 0) __name_GrabReleased = new("GrabReleased");
+        var funcManaged = this.FindFunction(__name_GrabReleased, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -207,7 +214,8 @@ public partial class RStealthTakeDownStage : BmSDK.Engine.Actor, BmSDK.IGameObje
     /// </summary>
     public unsafe virtual void GetHelpPrompt(BmSDK.BmGame.RHUDPrompt HelpPrompt, bool bKismetHelpOn)
     {
-        var funcManaged = this.FindFunction(ref __name_GetHelpPrompt, "GetHelpPrompt", false);
+        if (__name_GetHelpPrompt.Index == 0) __name_GetHelpPrompt = new("GetHelpPrompt");
+        var funcManaged = this.FindFunction(__name_GetHelpPrompt, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(HelpPrompt, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bKismetHelpOn, paramsPtr + 4);
@@ -221,7 +229,8 @@ public partial class RStealthTakeDownStage : BmSDK.Engine.Actor, BmSDK.IGameObje
     /// </summary>
     public unsafe virtual bool CanAimGrapple()
     {
-        var funcManaged = this.FindFunction(ref __name_CanAimGrapple, "CanAimGrapple", false);
+        if (__name_CanAimGrapple.Index == 0) __name_CanAimGrapple = new("CanAimGrapple");
+        var funcManaged = this.FindFunction(__name_CanAimGrapple, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
@@ -233,7 +242,8 @@ public partial class RStealthTakeDownStage : BmSDK.Engine.Actor, BmSDK.IGameObje
     /// </summary>
     public unsafe virtual void NoInterrupt()
     {
-        var funcManaged = this.FindFunction(ref __name_NoInterrupt, "NoInterrupt", false);
+        if (__name_NoInterrupt.Index == 0) __name_NoInterrupt = new("NoInterrupt");
+        var funcManaged = this.FindFunction(__name_NoInterrupt, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -245,7 +255,8 @@ public partial class RStealthTakeDownStage : BmSDK.Engine.Actor, BmSDK.IGameObje
     /// </summary>
     public unsafe virtual void AttackerDamaged()
     {
-        var funcManaged = this.FindFunction(ref __name_AttackerDamaged, "AttackerDamaged", false);
+        if (__name_AttackerDamaged.Index == 0) __name_AttackerDamaged = new("AttackerDamaged");
+        var funcManaged = this.FindFunction(__name_AttackerDamaged, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -257,7 +268,8 @@ public partial class RStealthTakeDownStage : BmSDK.Engine.Actor, BmSDK.IGameObje
     /// </summary>
     public unsafe virtual bool PlaySpecialCameraAnim(BmSDK.FName AnimName, bool bCamMirrored, bool CameraCollision = default, float FOV = default, BmSDK.Engine.AnimSet CustomAnimSet = default, float BlendTime = default)
     {
-        var funcManaged = this.FindFunction(ref __name_PlaySpecialCameraAnim, "PlaySpecialCameraAnim", false);
+        if (__name_PlaySpecialCameraAnim.Index == 0) __name_PlaySpecialCameraAnim = new("PlaySpecialCameraAnim");
+        var funcManaged = this.FindFunction(__name_PlaySpecialCameraAnim, false);
         byte* paramsPtr = stackalloc byte[40];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(AnimName, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bCamMirrored, paramsPtr + 8);
@@ -275,7 +287,8 @@ public partial class RStealthTakeDownStage : BmSDK.Engine.Actor, BmSDK.IGameObje
     /// </summary>
     public unsafe virtual void GetReferencePosition(out System.Numerics.Vector3 ReferencePosition, out BmSDK.Rotator ReferenceRotation)
     {
-        var funcManaged = this.FindFunction(ref __name_GetReferencePosition, "GetReferencePosition", false);
+        if (__name_GetReferencePosition.Index == 0) __name_GetReferencePosition = new("GetReferencePosition");
+        var funcManaged = this.FindFunction(__name_GetReferencePosition, false);
         byte* paramsPtr = stackalloc byte[24];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         ReferencePosition = BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 0);
@@ -289,7 +302,8 @@ public partial class RStealthTakeDownStage : BmSDK.Engine.Actor, BmSDK.IGameObje
     /// </summary>
     public unsafe virtual void Cancel(bool SetState = default)
     {
-        var funcManaged = this.FindFunction(ref __name_Cancel, "Cancel", false);
+        if (__name_Cancel.Index == 0) __name_Cancel = new("Cancel");
+        var funcManaged = this.FindFunction(__name_Cancel, false);
         byte* paramsPtr = stackalloc byte[256];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(SetState, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -315,7 +329,8 @@ public partial class RStealthTakeDownStage : BmSDK.Engine.Actor, BmSDK.IGameObje
     /// </summary>
     public unsafe virtual void OverrideChosenAnim(out int Anim)
     {
-        var funcManaged = this.FindFunction(ref __name_OverrideChosenAnim, "OverrideChosenAnim", false);
+        if (__name_OverrideChosenAnim.Index == 0) __name_OverrideChosenAnim = new("OverrideChosenAnim");
+        var funcManaged = this.FindFunction(__name_OverrideChosenAnim, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         Anim = BmSDK.Framework.MarshalUtil.ToManaged<int>(paramsPtr + 0);
@@ -328,7 +343,8 @@ public partial class RStealthTakeDownStage : BmSDK.Engine.Actor, BmSDK.IGameObje
     /// </summary>
     public unsafe virtual BmSDK.FName GetFinishState()
     {
-        var funcManaged = this.FindFunction(ref __name_GetFinishState, "GetFinishState", false);
+        if (__name_GetFinishState.Index == 0) __name_GetFinishState = new("GetFinishState");
+        var funcManaged = this.FindFunction(__name_GetFinishState, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(paramsPtr + 0);
@@ -340,7 +356,8 @@ public partial class RStealthTakeDownStage : BmSDK.Engine.Actor, BmSDK.IGameObje
     /// </summary>
     public unsafe virtual void EarlyFinish()
     {
-        var funcManaged = this.FindFunction(ref __name_EarlyFinish, "EarlyFinish", false);
+        if (__name_EarlyFinish.Index == 0) __name_EarlyFinish = new("EarlyFinish");
+        var funcManaged = this.FindFunction(__name_EarlyFinish, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -352,7 +369,8 @@ public partial class RStealthTakeDownStage : BmSDK.Engine.Actor, BmSDK.IGameObje
     /// </summary>
     public unsafe virtual void FinishAttackAttacker()
     {
-        var funcManaged = this.FindFunction(ref __name_FinishAttackAttacker, "FinishAttackAttacker", false);
+        if (__name_FinishAttackAttacker.Index == 0) __name_FinishAttackAttacker = new("FinishAttackAttacker");
+        var funcManaged = this.FindFunction(__name_FinishAttackAttacker, false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -364,7 +382,8 @@ public partial class RStealthTakeDownStage : BmSDK.Engine.Actor, BmSDK.IGameObje
     /// </summary>
     public unsafe virtual void FinaleCamera()
     {
-        var funcManaged = this.FindFunction(ref __name_FinaleCamera, "FinaleCamera", false);
+        if (__name_FinaleCamera.Index == 0) __name_FinaleCamera = new("FinaleCamera");
+        var funcManaged = this.FindFunction(__name_FinaleCamera, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -376,7 +395,8 @@ public partial class RStealthTakeDownStage : BmSDK.Engine.Actor, BmSDK.IGameObje
     /// </summary>
     public unsafe virtual BmSDK.FName GetWritheAnim()
     {
-        var funcManaged = this.FindFunction(ref __name_GetWritheAnim, "GetWritheAnim", false);
+        if (__name_GetWritheAnim.Index == 0) __name_GetWritheAnim = new("GetWritheAnim");
+        var funcManaged = this.FindFunction(__name_GetWritheAnim, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(paramsPtr + 0);
@@ -388,7 +408,8 @@ public partial class RStealthTakeDownStage : BmSDK.Engine.Actor, BmSDK.IGameObje
     /// </summary>
     public unsafe virtual bool FinishAttackVictim()
     {
-        var funcManaged = this.FindFunction(ref __name_FinishAttackVictim, "FinishAttackVictim", false);
+        if (__name_FinishAttackVictim.Index == 0) __name_FinishAttackVictim = new("FinishAttackVictim");
+        var funcManaged = this.FindFunction(__name_FinishAttackVictim, false);
         byte* paramsPtr = stackalloc byte[256];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
@@ -400,7 +421,8 @@ public partial class RStealthTakeDownStage : BmSDK.Engine.Actor, BmSDK.IGameObje
     /// </summary>
     public unsafe virtual bool ResetCameraBehindBatman(out BmSDK.Rotator out_ResetRotation)
     {
-        var funcManaged = this.FindFunction(ref __name_ResetCameraBehindBatman, "ResetCameraBehindBatman", false);
+        if (__name_ResetCameraBehindBatman.Index == 0) __name_ResetCameraBehindBatman = new("ResetCameraBehindBatman");
+        var funcManaged = this.FindFunction(__name_ResetCameraBehindBatman, false);
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         out_ResetRotation = BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Rotator>(paramsPtr + 0);
@@ -413,7 +435,8 @@ public partial class RStealthTakeDownStage : BmSDK.Engine.Actor, BmSDK.IGameObje
     /// </summary>
     public unsafe virtual void End(bool bLastStage = default)
     {
-        var funcManaged = this.FindFunction(ref __name_End, "End", false);
+        if (__name_End.Index == 0) __name_End = new("End");
+        var funcManaged = this.FindFunction(__name_End, false);
         byte* paramsPtr = stackalloc byte[24];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bLastStage, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -426,7 +449,8 @@ public partial class RStealthTakeDownStage : BmSDK.Engine.Actor, BmSDK.IGameObje
     /// </summary>
     public unsafe virtual void GotoStage(BmSDK.BmGame.RPawnPlayer.EStealthTakeDownStages NextStageClass)
     {
-        var funcManaged = this.FindFunction(ref __name_GotoStage, "GotoStage", false);
+        if (__name_GotoStage.Index == 0) __name_GotoStage = new("GotoStage");
+        var funcManaged = this.FindFunction(__name_GotoStage, false);
         byte* paramsPtr = stackalloc byte[1];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NextStageClass, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -454,7 +478,8 @@ public partial class RStealthTakeDownStage : BmSDK.Engine.Actor, BmSDK.IGameObje
     /// </summary>
     public unsafe virtual BmSDK.BmGame.RPawnPlayer.EStealthTakeDownStages GetNextStage()
     {
-        var funcManaged = this.FindFunction(ref __name_GetNextStage, "GetNextStage", false);
+        if (__name_GetNextStage.Index == 0) __name_GetNextStage = new("GetNextStage");
+        var funcManaged = this.FindFunction(__name_GetNextStage, false);
         byte* paramsPtr = stackalloc byte[1];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPawnPlayer.EStealthTakeDownStages>(paramsPtr + 0);
@@ -466,7 +491,8 @@ public partial class RStealthTakeDownStage : BmSDK.Engine.Actor, BmSDK.IGameObje
     /// </summary>
     public unsafe override void Tick(float DeltaTime)
     {
-        var funcManaged = this.FindFunction(ref __name_Tick, "Tick", false);
+        if (__name_Tick.Index == 0) __name_Tick = new("Tick");
+        var funcManaged = this.FindFunction(__name_Tick, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -479,7 +505,8 @@ public partial class RStealthTakeDownStage : BmSDK.Engine.Actor, BmSDK.IGameObje
     /// </summary>
     public unsafe virtual void TriggerNextStage()
     {
-        var funcManaged = this.FindFunction(ref __name_TriggerNextStage, "TriggerNextStage", false);
+        if (__name_TriggerNextStage.Index == 0) __name_TriggerNextStage = new("TriggerNextStage");
+        var funcManaged = this.FindFunction(__name_TriggerNextStage, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -517,7 +544,8 @@ public partial class RStealthTakeDownStage : BmSDK.Engine.Actor, BmSDK.IGameObje
     /// </summary>
     public unsafe virtual void TriggerVictim()
     {
-        var funcManaged = this.FindFunction(ref __name_TriggerVictim, "TriggerVictim", false);
+        if (__name_TriggerVictim.Index == 0) __name_TriggerVictim = new("TriggerVictim");
+        var funcManaged = this.FindFunction(__name_TriggerVictim, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -543,7 +571,8 @@ public partial class RStealthTakeDownStage : BmSDK.Engine.Actor, BmSDK.IGameObje
     /// </summary>
     public unsafe virtual BmSDK.Engine.AnimSet ChooseVictimAnimSet(BmSDK.BmGame.RPawnPlayer Attacker)
     {
-        var funcManaged = this.FindFunction(ref __name_ChooseVictimAnimSet, "ChooseVictimAnimSet", false);
+        if (__name_ChooseVictimAnimSet.Index == 0) __name_ChooseVictimAnimSet = new("ChooseVictimAnimSet");
+        var funcManaged = this.FindFunction(__name_ChooseVictimAnimSet, false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Attacker, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -556,7 +585,8 @@ public partial class RStealthTakeDownStage : BmSDK.Engine.Actor, BmSDK.IGameObje
     /// </summary>
     public unsafe virtual BmSDK.Engine.AnimSet GetPlayerAnimset(BmSDK.BmGame.RPawnPlayer Attacker)
     {
-        var funcManaged = this.FindFunction(ref __name_GetPlayerAnimset, "GetPlayerAnimset", false);
+        if (__name_GetPlayerAnimset.Index == 0) __name_GetPlayerAnimset = new("GetPlayerAnimset");
+        var funcManaged = this.FindFunction(__name_GetPlayerAnimset, false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Attacker, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -582,7 +612,8 @@ public partial class RStealthTakeDownStage : BmSDK.Engine.Actor, BmSDK.IGameObje
     /// </summary>
     public unsafe virtual void Begin()
     {
-        var funcManaged = this.FindFunction(ref __name_Begin, "Begin", false);
+        if (__name_Begin.Index == 0) __name_Begin = new("Begin");
+        var funcManaged = this.FindFunction(__name_Begin, false);
         byte* paramsPtr = stackalloc byte[65];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -594,7 +625,8 @@ public partial class RStealthTakeDownStage : BmSDK.Engine.Actor, BmSDK.IGameObje
     /// </summary>
     public unsafe virtual int GetStageAnim()
     {
-        var funcManaged = this.FindFunction(ref __name_GetStageAnim, "GetStageAnim", false);
+        if (__name_GetStageAnim.Index == 0) __name_GetStageAnim = new("GetStageAnim");
+        var funcManaged = this.FindFunction(__name_GetStageAnim, false);
         byte* paramsPtr = stackalloc byte[32];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<int>(paramsPtr + 0);
@@ -633,7 +665,8 @@ public partial class RStealthTakeDownStage : BmSDK.Engine.Actor, BmSDK.IGameObje
     /// </summary>
     public unsafe virtual void ModifyReferencePositionForSlope(out System.Numerics.Vector3 ReferencePosition, out BmSDK.Rotator ReferenceRotation)
     {
-        var funcManaged = this.FindFunction(ref __name_ModifyReferencePositionForSlope, "ModifyReferencePositionForSlope", false);
+        if (__name_ModifyReferencePositionForSlope.Index == 0) __name_ModifyReferencePositionForSlope = new("ModifyReferencePositionForSlope");
+        var funcManaged = this.FindFunction(__name_ModifyReferencePositionForSlope, false);
         byte* paramsPtr = stackalloc byte[24];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;

@@ -98,7 +98,8 @@ public partial class RCombatMove_BatmanThrownObjectCounterClayface : BmSDK.BmGam
     /// </summary>
     public unsafe override void ThrowWeaponAt(System.Numerics.Vector3 Destination, float TimeMultiplier = default)
     {
-        var funcManaged = this.FindFunction(ref __name_ThrowWeaponAt, "ThrowWeaponAt", false);
+        if (__name_ThrowWeaponAt.Index == 0) __name_ThrowWeaponAt = new("ThrowWeaponAt");
+        var funcManaged = this.FindFunction(__name_ThrowWeaponAt, false);
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Destination, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(TimeMultiplier, paramsPtr + 12);
@@ -112,7 +113,8 @@ public partial class RCombatMove_BatmanThrownObjectCounterClayface : BmSDK.BmGam
     /// </summary>
     public unsafe override void ThrowObject()
     {
-        var funcManaged = this.FindFunction(ref __name_ThrowObject, "ThrowObject", false);
+        if (__name_ThrowObject.Index == 0) __name_ThrowObject = new("ThrowObject");
+        var funcManaged = this.FindFunction(__name_ThrowObject, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -138,7 +140,8 @@ public partial class RCombatMove_BatmanThrownObjectCounterClayface : BmSDK.BmGam
     /// </summary>
     public unsafe override void ExitMove()
     {
-        var funcManaged = this.FindFunction(ref __name_ExitMove, "ExitMove", false);
+        if (__name_ExitMove.Index == 0) __name_ExitMove = new("ExitMove");
+        var funcManaged = this.FindFunction(__name_ExitMove, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

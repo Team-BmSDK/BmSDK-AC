@@ -84,7 +84,8 @@ public partial class RCombatMove_BatmanCounterDrone : BmSDK.BmGame.RCombatMove_B
     /// </summary>
     public unsafe override void PlayBatmanAnimation(BmSDK.BmGame.RAnimUtil.EMirrorChoice MC, float WindingStartTime)
     {
-        var funcManaged = this.FindFunction(ref __name_PlayBatmanAnimation, "PlayBatmanAnimation", false);
+        if (__name_PlayBatmanAnimation.Index == 0) __name_PlayBatmanAnimation = new("PlayBatmanAnimation");
+        var funcManaged = this.FindFunction(__name_PlayBatmanAnimation, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(MC, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(WindingStartTime, paramsPtr + 4);

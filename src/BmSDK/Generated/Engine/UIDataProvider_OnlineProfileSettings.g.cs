@@ -84,7 +84,8 @@ public partial class UIDataProvider_OnlineProfileSettings : BmSDK.Engine.UIDataP
     /// </summary>
     public unsafe override void RefreshStorageData()
     {
-        var funcManaged = this.FindFunction(ref __name_RefreshStorageData, "RefreshStorageData", false);
+        if (__name_RefreshStorageData.Index == 0) __name_RefreshStorageData = new("RefreshStorageData");
+        var funcManaged = this.FindFunction(__name_RefreshStorageData, false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -96,7 +97,8 @@ public partial class UIDataProvider_OnlineProfileSettings : BmSDK.Engine.UIDataP
     /// </summary>
     public unsafe override void ClearReadCompleteDelegate(BmSDK.Engine.OnlinePlayerInterface PlayerInterface, byte LocalUserNum)
     {
-        var funcManaged = this.FindFunction(ref __name_ClearReadCompleteDelegate, "ClearReadCompleteDelegate", false);
+        if (__name_ClearReadCompleteDelegate.Index == 0) __name_ClearReadCompleteDelegate = new("ClearReadCompleteDelegate");
+        var funcManaged = this.FindFunction(__name_ClearReadCompleteDelegate, false);
         byte* paramsPtr = stackalloc byte[9];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(PlayerInterface, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(LocalUserNum, paramsPtr + 8);
@@ -110,7 +112,8 @@ public partial class UIDataProvider_OnlineProfileSettings : BmSDK.Engine.UIDataP
     /// </summary>
     public unsafe override void AddReadCompleteDelegate(BmSDK.Engine.OnlinePlayerInterface PlayerInterface, byte LocalUserNum)
     {
-        var funcManaged = this.FindFunction(ref __name_AddReadCompleteDelegate, "AddReadCompleteDelegate", false);
+        if (__name_AddReadCompleteDelegate.Index == 0) __name_AddReadCompleteDelegate = new("AddReadCompleteDelegate");
+        var funcManaged = this.FindFunction(__name_AddReadCompleteDelegate, false);
         byte* paramsPtr = stackalloc byte[9];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(PlayerInterface, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(LocalUserNum, paramsPtr + 8);
@@ -124,7 +127,8 @@ public partial class UIDataProvider_OnlineProfileSettings : BmSDK.Engine.UIDataP
     /// </summary>
     public unsafe override bool GetData(BmSDK.Engine.OnlinePlayerInterface PlayerInterface, byte LocalUserNum, BmSDK.Engine.OnlinePlayerStorage PlayerStorage)
     {
-        var funcManaged = this.FindFunction(ref __name_GetData, "GetData", false);
+        if (__name_GetData.Index == 0) __name_GetData = new("GetData");
+        var funcManaged = this.FindFunction(__name_GetData, false);
         byte* paramsPtr = stackalloc byte[24];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(PlayerInterface, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(LocalUserNum, paramsPtr + 8);
@@ -139,7 +143,8 @@ public partial class UIDataProvider_OnlineProfileSettings : BmSDK.Engine.UIDataP
     /// </summary>
     public unsafe override bool ReadData(BmSDK.Engine.OnlinePlayerInterface PlayerInterface, byte LocalUserNum, int DeviceID, BmSDK.Engine.OnlinePlayerStorage PlayerStorage)
     {
-        var funcManaged = this.FindFunction(ref __name_ReadData, "ReadData", false);
+        if (__name_ReadData.Index == 0) __name_ReadData = new("ReadData");
+        var funcManaged = this.FindFunction(__name_ReadData, false);
         byte* paramsPtr = stackalloc byte[24];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(PlayerInterface, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(LocalUserNum, paramsPtr + 8);

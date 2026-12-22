@@ -84,7 +84,8 @@ public partial class RCheatManager : BmSDK.Engine.CheatManager, BmSDK.IGameObjec
     /// </summary>
     public unsafe virtual void TestStatsRevenge(int Batman, int Catwoman, int Robin, int Nightwing)
     {
-        var funcManaged = this.FindFunction(ref __name_TestStatsRevenge, "TestStatsRevenge", false);
+        if (__name_TestStatsRevenge.Index == 0) __name_TestStatsRevenge = new("TestStatsRevenge");
+        var funcManaged = this.FindFunction(__name_TestStatsRevenge, false);
         byte* paramsPtr = stackalloc byte[68];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Batman, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Catwoman, paramsPtr + 4);
@@ -100,7 +101,8 @@ public partial class RCheatManager : BmSDK.Engine.CheatManager, BmSDK.IGameObjec
     /// </summary>
     public unsafe virtual void TestStatsUpgrades(int Batman, int Catwoman)
     {
-        var funcManaged = this.FindFunction(ref __name_TestStatsUpgrades, "TestStatsUpgrades", false);
+        if (__name_TestStatsUpgrades.Index == 0) __name_TestStatsUpgrades = new("TestStatsUpgrades");
+        var funcManaged = this.FindFunction(__name_TestStatsUpgrades, false);
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Batman, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Catwoman, paramsPtr + 4);
@@ -114,7 +116,8 @@ public partial class RCheatManager : BmSDK.Engine.CheatManager, BmSDK.IGameObjec
     /// </summary>
     public unsafe virtual void TestStatsRiddlerGrid100()
     {
-        var funcManaged = this.FindFunction(ref __name_TestStatsRiddlerGrid100, "TestStatsRiddlerGrid100", false);
+        if (__name_TestStatsRiddlerGrid100.Index == 0) __name_TestStatsRiddlerGrid100 = new("TestStatsRiddlerGrid100");
+        var funcManaged = this.FindFunction(__name_TestStatsRiddlerGrid100, false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -126,7 +129,8 @@ public partial class RCheatManager : BmSDK.Engine.CheatManager, BmSDK.IGameObjec
     /// </summary>
     public unsafe virtual void TestStatsRiddlerGrid(int Batman, int Catwoman)
     {
-        var funcManaged = this.FindFunction(ref __name_TestStatsRiddlerGrid, "TestStatsRiddlerGrid", false);
+        if (__name_TestStatsRiddlerGrid.Index == 0) __name_TestStatsRiddlerGrid = new("TestStatsRiddlerGrid");
+        var funcManaged = this.FindFunction(__name_TestStatsRiddlerGrid, false);
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Batman, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Catwoman, paramsPtr + 4);
@@ -140,7 +144,8 @@ public partial class RCheatManager : BmSDK.Engine.CheatManager, BmSDK.IGameObjec
     /// </summary>
     public unsafe virtual void TestStatsClearRiddlerGrid()
     {
-        var funcManaged = this.FindFunction(ref __name_TestStatsClearRiddlerGrid, "TestStatsClearRiddlerGrid", false);
+        if (__name_TestStatsClearRiddlerGrid.Index == 0) __name_TestStatsClearRiddlerGrid = new("TestStatsClearRiddlerGrid");
+        var funcManaged = this.FindFunction(__name_TestStatsClearRiddlerGrid, false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -152,7 +157,8 @@ public partial class RCheatManager : BmSDK.Engine.CheatManager, BmSDK.IGameObjec
     /// </summary>
     public unsafe virtual void TestStatsCWLoot(int Quantity)
     {
-        var funcManaged = this.FindFunction(ref __name_TestStatsCWLoot, "TestStatsCWLoot", false);
+        if (__name_TestStatsCWLoot.Index == 0) __name_TestStatsCWLoot = new("TestStatsCWLoot");
+        var funcManaged = this.FindFunction(__name_TestStatsCWLoot, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Quantity, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -165,7 +171,8 @@ public partial class RCheatManager : BmSDK.Engine.CheatManager, BmSDK.IGameObjec
     /// </summary>
     public unsafe virtual void TestStatsSide100()
     {
-        var funcManaged = this.FindFunction(ref __name_TestStatsSide100, "TestStatsSide100", false);
+        if (__name_TestStatsSide100.Index == 0) __name_TestStatsSide100 = new("TestStatsSide100");
+        var funcManaged = this.FindFunction(__name_TestStatsSide100, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -177,7 +184,8 @@ public partial class RCheatManager : BmSDK.Engine.CheatManager, BmSDK.IGameObjec
     /// </summary>
     public unsafe virtual void TestStatsSide(int Azrael, int Bane, int Deadshot, int Hush, int Hatter, int Nora, int Riddler, int Zsasz, int ARTrain, int Iceberg, int Freeze, int Bullies)
     {
-        var funcManaged = this.FindFunction(ref __name_TestStatsSide, "TestStatsSide", false);
+        if (__name_TestStatsSide.Index == 0) __name_TestStatsSide = new("TestStatsSide");
+        var funcManaged = this.FindFunction(__name_TestStatsSide, false);
         byte* paramsPtr = stackalloc byte[52];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Azrael, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Bane, paramsPtr + 4);
@@ -201,7 +209,8 @@ public partial class RCheatManager : BmSDK.Engine.CheatManager, BmSDK.IGameObjec
     /// </summary>
     public unsafe virtual void TestStatsStory(int Percentage)
     {
-        var funcManaged = this.FindFunction(ref __name_TestStatsStory, "TestStatsStory", false);
+        if (__name_TestStatsStory.Index == 0) __name_TestStatsStory = new("TestStatsStory");
+        var funcManaged = this.FindFunction(__name_TestStatsStory, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Percentage, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -214,7 +223,8 @@ public partial class RCheatManager : BmSDK.Engine.CheatManager, BmSDK.IGameObjec
     /// </summary>
     public unsafe virtual void GFxSafeFrame(bool bShow)
     {
-        var funcManaged = this.FindFunction(ref __name_GFxSafeFrame, "GFxSafeFrame", false);
+        if (__name_GFxSafeFrame.Index == 0) __name_GFxSafeFrame = new("GFxSafeFrame");
+        var funcManaged = this.FindFunction(__name_GFxSafeFrame, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bShow, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -1238,7 +1248,8 @@ public partial class RCheatManager : BmSDK.Engine.CheatManager, BmSDK.IGameObjec
     /// </summary>
     public unsafe virtual void DebugTomMiller()
     {
-        var funcManaged = this.FindFunction(ref __name_DebugTomMiller, "DebugTomMiller", false);
+        if (__name_DebugTomMiller.Index == 0) __name_DebugTomMiller = new("DebugTomMiller");
+        var funcManaged = this.FindFunction(__name_DebugTomMiller, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -1919,7 +1930,8 @@ public partial class RCheatManager : BmSDK.Engine.CheatManager, BmSDK.IGameObjec
     /// </summary>
     public unsafe override void Teleport()
     {
-        var funcManaged = this.FindFunction(ref __name_Teleport, "Teleport", false);
+        if (__name_Teleport.Index == 0) __name_Teleport = new("Teleport");
+        var funcManaged = this.FindFunction(__name_Teleport, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -1957,7 +1969,8 @@ public partial class RCheatManager : BmSDK.Engine.CheatManager, BmSDK.IGameObjec
     /// </summary>
     public unsafe override void EnableDebugCamera()
     {
-        var funcManaged = this.FindFunction(ref __name_EnableDebugCamera, "EnableDebugCamera", false);
+        if (__name_EnableDebugCamera.Index == 0) __name_EnableDebugCamera = new("EnableDebugCamera");
+        var funcManaged = this.FindFunction(__name_EnableDebugCamera, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -2008,7 +2021,8 @@ public partial class RCheatManager : BmSDK.Engine.CheatManager, BmSDK.IGameObjec
     /// </summary>
     public unsafe override void Slomo(float T)
     {
-        var funcManaged = this.FindFunction(ref __name_Slomo, "Slomo", false);
+        if (__name_Slomo.Index == 0) __name_Slomo = new("Slomo");
+        var funcManaged = this.FindFunction(__name_Slomo, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(T, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -2101,7 +2115,8 @@ public partial class RCheatManager : BmSDK.Engine.CheatManager, BmSDK.IGameObjec
     /// </summary>
     public unsafe override void ListDynamicActors()
     {
-        var funcManaged = this.FindFunction(ref __name_ListDynamicActors, "ListDynamicActors", false);
+        if (__name_ListDynamicActors.Index == 0) __name_ListDynamicActors = new("ListDynamicActors");
+        var funcManaged = this.FindFunction(__name_ListDynamicActors, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

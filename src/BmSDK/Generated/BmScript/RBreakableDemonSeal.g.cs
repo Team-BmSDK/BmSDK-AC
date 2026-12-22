@@ -84,7 +84,8 @@ public partial class RBreakableDemonSeal : BmSDK.BmGame.RBreakableDemonSealBase,
     /// </summary>
     public unsafe virtual bool SuperEasy()
     {
-        var funcManaged = this.FindFunction(ref __name_SuperEasy, "SuperEasy", false);
+        if (__name_SuperEasy.Index == 0) __name_SuperEasy = new("SuperEasy");
+        var funcManaged = this.FindFunction(__name_SuperEasy, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
@@ -96,7 +97,8 @@ public partial class RBreakableDemonSeal : BmSDK.BmGame.RBreakableDemonSealBase,
     /// </summary>
     public unsafe virtual BmSDK.Engine.AkEvent GetBatClawImpactSound()
     {
-        var funcManaged = this.FindFunction(ref __name_GetBatClawImpactSound, "GetBatClawImpactSound", false);
+        if (__name_GetBatClawImpactSound.Index == 0) __name_GetBatClawImpactSound = new("GetBatClawImpactSound");
+        var funcManaged = this.FindFunction(__name_GetBatClawImpactSound, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AkEvent>(paramsPtr + 0);
@@ -108,7 +110,8 @@ public partial class RBreakableDemonSeal : BmSDK.BmGame.RBreakableDemonSealBase,
     /// </summary>
     public unsafe virtual System.Numerics.Vector3 GetHarpoonTargetLocation()
     {
-        var funcManaged = this.FindFunction(ref __name_GetHarpoonTargetLocation, "GetHarpoonTargetLocation", false);
+        if (__name_GetHarpoonTargetLocation.Index == 0) __name_GetHarpoonTargetLocation = new("GetHarpoonTargetLocation");
+        var funcManaged = this.FindFunction(__name_GetHarpoonTargetLocation, false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 0);
@@ -120,7 +123,8 @@ public partial class RBreakableDemonSeal : BmSDK.BmGame.RBreakableDemonSealBase,
     /// </summary>
     public unsafe virtual void SetTension(BmSDK.Engine.Pawn AttemptingPawn, float Value)
     {
-        var funcManaged = this.FindFunction(ref __name_SetTension, "SetTension", false);
+        if (__name_SetTension.Index == 0) __name_SetTension = new("SetTension");
+        var funcManaged = this.FindFunction(__name_SetTension, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(AttemptingPawn, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Value, paramsPtr + 4);
@@ -134,7 +138,8 @@ public partial class RBreakableDemonSeal : BmSDK.BmGame.RBreakableDemonSealBase,
     /// </summary>
     public unsafe virtual bool IsHarpoonable(BmSDK.BmGame.RHarpoonGun HarpoonGun)
     {
-        var funcManaged = this.FindFunction(ref __name_IsHarpoonable, "IsHarpoonable", false);
+        if (__name_IsHarpoonable.Index == 0) __name_IsHarpoonable = new("IsHarpoonable");
+        var funcManaged = this.FindFunction(__name_IsHarpoonable, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(HarpoonGun, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -147,7 +152,8 @@ public partial class RBreakableDemonSeal : BmSDK.BmGame.RBreakableDemonSealBase,
     /// </summary>
     public unsafe virtual void StartRemoveAttempt(BmSDK.Engine.Pawn AttemptingPawn, System.Numerics.Vector3 HitLocation)
     {
-        var funcManaged = this.FindFunction(ref __name_StartRemoveAttempt, "StartRemoveAttempt", false);
+        if (__name_StartRemoveAttempt.Index == 0) __name_StartRemoveAttempt = new("StartRemoveAttempt");
+        var funcManaged = this.FindFunction(__name_StartRemoveAttempt, false);
         byte* paramsPtr = stackalloc byte[144];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(AttemptingPawn, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(HitLocation, paramsPtr + 4);
@@ -161,7 +167,8 @@ public partial class RBreakableDemonSeal : BmSDK.BmGame.RBreakableDemonSealBase,
     /// </summary>
     public unsafe virtual void FailedToRemove(BmSDK.Engine.Pawn AttemptingPawn)
     {
-        var funcManaged = this.FindFunction(ref __name_FailedToRemove, "FailedToRemove", false);
+        if (__name_FailedToRemove.Index == 0) __name_FailedToRemove = new("FailedToRemove");
+        var funcManaged = this.FindFunction(__name_FailedToRemove, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(AttemptingPawn, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -174,7 +181,8 @@ public partial class RBreakableDemonSeal : BmSDK.BmGame.RBreakableDemonSealBase,
     /// </summary>
     public unsafe virtual void Remove(BmSDK.Engine.Pawn AttemptingPawn)
     {
-        var funcManaged = this.FindFunction(ref __name_Remove, "Remove", false);
+        if (__name_Remove.Index == 0) __name_Remove = new("Remove");
+        var funcManaged = this.FindFunction(__name_Remove, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(AttemptingPawn, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -187,7 +195,8 @@ public partial class RBreakableDemonSeal : BmSDK.BmGame.RBreakableDemonSealBase,
     /// </summary>
     public unsafe override void OnSleepRBPhysics()
     {
-        var funcManaged = this.FindFunction(ref __name_OnSleepRBPhysics, "OnSleepRBPhysics", false);
+        if (__name_OnSleepRBPhysics.Index == 0) __name_OnSleepRBPhysics = new("OnSleepRBPhysics");
+        var funcManaged = this.FindFunction(__name_OnSleepRBPhysics, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -225,7 +234,8 @@ public partial class RBreakableDemonSeal : BmSDK.BmGame.RBreakableDemonSealBase,
     /// </summary>
     public unsafe override void GoPhysics()
     {
-        var funcManaged = this.FindFunction(ref __name_GoPhysics, "GoPhysics", false);
+        if (__name_GoPhysics.Index == 0) __name_GoPhysics = new("GoPhysics");
+        var funcManaged = this.FindFunction(__name_GoPhysics, false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -251,7 +261,8 @@ public partial class RBreakableDemonSeal : BmSDK.BmGame.RBreakableDemonSealBase,
     /// </summary>
     public unsafe virtual void CancelPullMove()
     {
-        var funcManaged = this.FindFunction(ref __name_CancelPullMove, "CancelPullMove", false);
+        if (__name_CancelPullMove.Index == 0) __name_CancelPullMove = new("CancelPullMove");
+        var funcManaged = this.FindFunction(__name_CancelPullMove, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -276,7 +287,8 @@ public partial class RBreakableDemonSeal : BmSDK.BmGame.RBreakableDemonSealBase,
     /// </summary>
     public unsafe override BmSDK.FName GetBoneName()
     {
-        var funcManaged = this.FindFunction(ref __name_GetBoneName, "GetBoneName", false);
+        if (__name_GetBoneName.Index == 0) __name_GetBoneName = new("GetBoneName");
+        var funcManaged = this.FindFunction(__name_GetBoneName, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(paramsPtr + 0);
@@ -288,7 +300,8 @@ public partial class RBreakableDemonSeal : BmSDK.BmGame.RBreakableDemonSealBase,
     /// </summary>
     public unsafe override void NotifyForce()
     {
-        var funcManaged = this.FindFunction(ref __name_NotifyForce, "NotifyForce", false);
+        if (__name_NotifyForce.Index == 0) __name_NotifyForce = new("NotifyForce");
+        var funcManaged = this.FindFunction(__name_NotifyForce, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -300,7 +313,8 @@ public partial class RBreakableDemonSeal : BmSDK.BmGame.RBreakableDemonSealBase,
     /// </summary>
     public unsafe override void PostBeginPlay()
     {
-        var funcManaged = this.FindFunction(ref __name_PostBeginPlay, "PostBeginPlay", false);
+        if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
+        var funcManaged = this.FindFunction(__name_PostBeginPlay, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

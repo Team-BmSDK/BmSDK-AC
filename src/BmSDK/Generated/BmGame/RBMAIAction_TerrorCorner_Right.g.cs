@@ -84,7 +84,8 @@ public partial class RBMAIAction_TerrorCorner_Right : BmSDK.BmGame.RBMAIAction_T
     /// </summary>
     public unsafe override BmSDK.FName GetOutTransition()
     {
-        var funcManaged = this.FindFunction(ref __name_GetOutTransition, "GetOutTransition", false);
+        if (__name_GetOutTransition.Index == 0) __name_GetOutTransition = new("GetOutTransition");
+        var funcManaged = this.FindFunction(__name_GetOutTransition, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(paramsPtr + 0);

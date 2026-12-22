@@ -107,7 +107,8 @@ public partial class RB_ConstraintActor : BmSDK.Engine.RigidBodyBase, BmSDK.IGam
     /// </summary>
     public unsafe override void OnDestroy(BmSDK.Engine.SeqAct_Destroy Action)
     {
-        var funcManaged = this.FindFunction(ref __name_OnDestroy, "OnDestroy", false);
+        if (__name_OnDestroy.Index == 0) __name_OnDestroy = new("OnDestroy");
+        var funcManaged = this.FindFunction(__name_OnDestroy, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Action, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);

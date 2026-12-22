@@ -84,7 +84,8 @@ public partial class AudioComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
     /// </summary>
     public unsafe virtual void OnAudioMarker(BmSDK.Engine.AudioComponent AC, BmSDK.FString MarkerName)
     {
-        var funcManaged = this.FindFunction(ref __name_OnAudioMarker, "OnAudioMarker", false);
+        if (__name_OnAudioMarker.Index == 0) __name_OnAudioMarker = new("OnAudioMarker");
+        var funcManaged = this.FindFunction(__name_OnAudioMarker, false);
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(AC, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(MarkerName, paramsPtr + 4);
@@ -98,7 +99,8 @@ public partial class AudioComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
     /// </summary>
     public unsafe virtual void OnAudioFinished(BmSDK.Engine.AudioComponent AC)
     {
-        var funcManaged = this.FindFunction(ref __name_OnAudioFinished, "OnAudioFinished", false);
+        if (__name_OnAudioFinished.Index == 0) __name_OnAudioFinished = new("OnAudioFinished");
+        var funcManaged = this.FindFunction(__name_OnAudioFinished, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(AC, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);

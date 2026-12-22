@@ -84,7 +84,8 @@ public partial class RSpecialMoveInstance_HarpoonDragBoat : BmSDK.BmGame.RSpecia
     /// </summary>
     public unsafe override void GetHelpPrompt(BmSDK.BmGame.RHUDPrompt HelpPrompt, bool bKismetHelpOn)
     {
-        var funcManaged = this.FindFunction(ref __name_GetHelpPrompt, "GetHelpPrompt", false);
+        if (__name_GetHelpPrompt.Index == 0) __name_GetHelpPrompt = new("GetHelpPrompt");
+        var funcManaged = this.FindFunction(__name_GetHelpPrompt, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(HelpPrompt, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bKismetHelpOn, paramsPtr + 4);
@@ -98,7 +99,8 @@ public partial class RSpecialMoveInstance_HarpoonDragBoat : BmSDK.BmGame.RSpecia
     /// </summary>
     public unsafe override void HandleAction(BmSDK.FName ActionName)
     {
-        var funcManaged = this.FindFunction(ref __name_HandleAction, "HandleAction", false);
+        if (__name_HandleAction.Index == 0) __name_HandleAction = new("HandleAction");
+        var funcManaged = this.FindFunction(__name_HandleAction, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ActionName, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -111,7 +113,8 @@ public partial class RSpecialMoveInstance_HarpoonDragBoat : BmSDK.BmGame.RSpecia
     /// </summary>
     public unsafe override void CancelSpecialMove(BmSDK.BmGame.RSpecialMoveConfig NextSpecialMove)
     {
-        var funcManaged = this.FindFunction(ref __name_CancelSpecialMove, "CancelSpecialMove", false);
+        if (__name_CancelSpecialMove.Index == 0) __name_CancelSpecialMove = new("CancelSpecialMove");
+        var funcManaged = this.FindFunction(__name_CancelSpecialMove, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NextSpecialMove, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -124,7 +127,8 @@ public partial class RSpecialMoveInstance_HarpoonDragBoat : BmSDK.BmGame.RSpecia
     /// </summary>
     public unsafe override void FinishSpecialMove()
     {
-        var funcManaged = this.FindFunction(ref __name_FinishSpecialMove, "FinishSpecialMove", false);
+        if (__name_FinishSpecialMove.Index == 0) __name_FinishSpecialMove = new("FinishSpecialMove");
+        var funcManaged = this.FindFunction(__name_FinishSpecialMove, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -136,7 +140,8 @@ public partial class RSpecialMoveInstance_HarpoonDragBoat : BmSDK.BmGame.RSpecia
     /// </summary>
     public unsafe override System.Numerics.Vector3 GetRopeEndLoc()
     {
-        var funcManaged = this.FindFunction(ref __name_GetRopeEndLoc, "GetRopeEndLoc", false);
+        if (__name_GetRopeEndLoc.Index == 0) __name_GetRopeEndLoc = new("GetRopeEndLoc");
+        var funcManaged = this.FindFunction(__name_GetRopeEndLoc, false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 0);
@@ -161,7 +166,8 @@ public partial class RSpecialMoveInstance_HarpoonDragBoat : BmSDK.BmGame.RSpecia
     /// </summary>
     public unsafe override void ReleaseClaws()
     {
-        var funcManaged = this.FindFunction(ref __name_ReleaseClaws, "ReleaseClaws", false);
+        if (__name_ReleaseClaws.Index == 0) __name_ReleaseClaws = new("ReleaseClaws");
+        var funcManaged = this.FindFunction(__name_ReleaseClaws, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -173,7 +179,8 @@ public partial class RSpecialMoveInstance_HarpoonDragBoat : BmSDK.BmGame.RSpecia
     /// </summary>
     public unsafe override void UpdateRope(float DeltaTime)
     {
-        var funcManaged = this.FindFunction(ref __name_UpdateRope, "UpdateRope", false);
+        if (__name_UpdateRope.Index == 0) __name_UpdateRope = new("UpdateRope");
+        var funcManaged = this.FindFunction(__name_UpdateRope, false);
         byte* paramsPtr = stackalloc byte[96];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -186,7 +193,8 @@ public partial class RSpecialMoveInstance_HarpoonDragBoat : BmSDK.BmGame.RSpecia
     /// </summary>
     public unsafe override void DragObjectEndingNotCancelled()
     {
-        var funcManaged = this.FindFunction(ref __name_DragObjectEndingNotCancelled, "DragObjectEndingNotCancelled", false);
+        if (__name_DragObjectEndingNotCancelled.Index == 0) __name_DragObjectEndingNotCancelled = new("DragObjectEndingNotCancelled");
+        var funcManaged = this.FindFunction(__name_DragObjectEndingNotCancelled, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -198,7 +206,8 @@ public partial class RSpecialMoveInstance_HarpoonDragBoat : BmSDK.BmGame.RSpecia
     /// </summary>
     public unsafe override bool IsRopeTooShort()
     {
-        var funcManaged = this.FindFunction(ref __name_IsRopeTooShort, "IsRopeTooShort", false);
+        if (__name_IsRopeTooShort.Index == 0) __name_IsRopeTooShort = new("IsRopeTooShort");
+        var funcManaged = this.FindFunction(__name_IsRopeTooShort, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
@@ -223,7 +232,8 @@ public partial class RSpecialMoveInstance_HarpoonDragBoat : BmSDK.BmGame.RSpecia
     /// </summary>
     public unsafe override void StartPull()
     {
-        var funcManaged = this.FindFunction(ref __name_StartPull, "StartPull", false);
+        if (__name_StartPull.Index == 0) __name_StartPull = new("StartPull");
+        var funcManaged = this.FindFunction(__name_StartPull, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -248,7 +258,8 @@ public partial class RSpecialMoveInstance_HarpoonDragBoat : BmSDK.BmGame.RSpecia
     /// </summary>
     public unsafe override void SetupRope()
     {
-        var funcManaged = this.FindFunction(ref __name_SetupRope, "SetupRope", false);
+        if (__name_SetupRope.Index == 0) __name_SetupRope = new("SetupRope");
+        var funcManaged = this.FindFunction(__name_SetupRope, false);
         byte* paramsPtr = stackalloc byte[64];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

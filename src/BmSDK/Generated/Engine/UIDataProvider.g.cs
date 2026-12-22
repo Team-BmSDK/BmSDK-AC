@@ -122,7 +122,8 @@ public partial class UIDataProvider : BmSDK.Engine.UIRoot, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual BmSDK.FString GenerateFillerData(BmSDK.FString DataTag)
     {
-        var funcManaged = this.FindFunction(ref __name_GenerateFillerData, "GenerateFillerData", false);
+        if (__name_GenerateFillerData.Index == 0) __name_GenerateFillerData = new("GenerateFillerData");
+        var funcManaged = this.FindFunction(__name_GenerateFillerData, false);
         byte* paramsPtr = stackalloc byte[24];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DataTag, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -135,7 +136,8 @@ public partial class UIDataProvider : BmSDK.Engine.UIRoot, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual BmSDK.FString GenerateScriptMarkupString(BmSDK.FName DataTag)
     {
-        var funcManaged = this.FindFunction(ref __name_GenerateScriptMarkupString, "GenerateScriptMarkupString", false);
+        if (__name_GenerateScriptMarkupString.Index == 0) __name_GenerateScriptMarkupString = new("GenerateScriptMarkupString");
+        var funcManaged = this.FindFunction(__name_GenerateScriptMarkupString, false);
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DataTag, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -148,7 +150,8 @@ public partial class UIDataProvider : BmSDK.Engine.UIRoot, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual bool SetFieldValue(BmSDK.FString FieldName, out BmSDK.Engine.UIRoot.FUIProviderScriptFieldValue FieldValue, int ArrayIndex = default)
     {
-        var funcManaged = this.FindFunction(ref __name_SetFieldValue, "SetFieldValue", false);
+        if (__name_SetFieldValue.Index == 0) __name_SetFieldValue = new("SetFieldValue");
+        var funcManaged = this.FindFunction(__name_SetFieldValue, false);
         byte* paramsPtr = stackalloc byte[104];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(FieldName, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ArrayIndex, paramsPtr + 96);
@@ -163,7 +166,8 @@ public partial class UIDataProvider : BmSDK.Engine.UIRoot, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual bool GetFieldValue(BmSDK.FString FieldName, out BmSDK.Engine.UIRoot.FUIProviderScriptFieldValue FieldValue, int ArrayIndex = default)
     {
-        var funcManaged = this.FindFunction(ref __name_GetFieldValue, "GetFieldValue", false);
+        if (__name_GetFieldValue.Index == 0) __name_GetFieldValue = new("GetFieldValue");
+        var funcManaged = this.FindFunction(__name_GetFieldValue, false);
         byte* paramsPtr = stackalloc byte[104];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(FieldName, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ArrayIndex, paramsPtr + 96);
@@ -178,7 +182,8 @@ public partial class UIDataProvider : BmSDK.Engine.UIRoot, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual bool AllowPublishingToField(BmSDK.FString FieldName, int ArrayIndex = default)
     {
-        var funcManaged = this.FindFunction(ref __name_AllowPublishingToField, "AllowPublishingToField", false);
+        if (__name_AllowPublishingToField.Index == 0) __name_AllowPublishingToField = new("AllowPublishingToField");
+        var funcManaged = this.FindFunction(__name_AllowPublishingToField, false);
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(FieldName, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ArrayIndex, paramsPtr + 12);
@@ -192,7 +197,8 @@ public partial class UIDataProvider : BmSDK.Engine.UIRoot, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual void GetSupportedScriptFields(out BmSDK.TArray<BmSDK.Engine.UIDataProvider.FUIDataProviderField> out_Fields)
     {
-        var funcManaged = this.FindFunction(ref __name_GetSupportedScriptFields, "GetSupportedScriptFields", false);
+        if (__name_GetSupportedScriptFields.Index == 0) __name_GetSupportedScriptFields = new("GetSupportedScriptFields");
+        var funcManaged = this.FindFunction(__name_GetSupportedScriptFields, false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         out_Fields = BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.UIDataProvider.FUIDataProviderField>>(paramsPtr + 0);
@@ -205,7 +211,8 @@ public partial class UIDataProvider : BmSDK.Engine.UIRoot, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual void OnDataProviderPropertyChange(BmSDK.Engine.UIDataProvider SourceProvider, BmSDK.FName PropTag = default)
     {
-        var funcManaged = this.FindFunction(ref __name_OnDataProviderPropertyChange, "OnDataProviderPropertyChange", false);
+        if (__name_OnDataProviderPropertyChange.Index == 0) __name_OnDataProviderPropertyChange = new("OnDataProviderPropertyChange");
+        var funcManaged = this.FindFunction(__name_OnDataProviderPropertyChange, false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(SourceProvider, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(PropTag, paramsPtr + 4);

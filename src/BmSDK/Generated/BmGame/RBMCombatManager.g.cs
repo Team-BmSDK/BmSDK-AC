@@ -178,7 +178,8 @@ public partial class RBMCombatManager : BmSDK.Engine.Actor, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual int GetNumJoiningCombatantsForInterrogation()
     {
-        var funcManaged = this.FindFunction(ref __name_GetNumJoiningCombatantsForInterrogation, "GetNumJoiningCombatantsForInterrogation", false);
+        if (__name_GetNumJoiningCombatantsForInterrogation.Index == 0) __name_GetNumJoiningCombatantsForInterrogation = new("GetNumJoiningCombatantsForInterrogation");
+        var funcManaged = this.FindFunction(__name_GetNumJoiningCombatantsForInterrogation, false);
         byte* paramsPtr = stackalloc byte[4];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -1195,7 +1196,8 @@ public partial class RBMCombatManager : BmSDK.Engine.Actor, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual void ResetPerFightStats()
     {
-        var funcManaged = this.FindFunction(ref __name_ResetPerFightStats, "ResetPerFightStats", false);
+        if (__name_ResetPerFightStats.Index == 0) __name_ResetPerFightStats = new("ResetPerFightStats");
+        var funcManaged = this.FindFunction(__name_ResetPerFightStats, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -1859,7 +1861,8 @@ public partial class RBMCombatManager : BmSDK.Engine.Actor, BmSDK.IGameObject
     /// </summary>
     public unsafe override void PostBeginPlay()
     {
-        var funcManaged = this.FindFunction(ref __name_PostBeginPlay, "PostBeginPlay", false);
+        if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
+        var funcManaged = this.FindFunction(__name_PostBeginPlay, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -2043,7 +2046,8 @@ public partial class RBMCombatManager : BmSDK.Engine.Actor, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual int GetNumCombatantsForInterrogation()
     {
-        var funcManaged = this.FindFunction(ref __name_GetNumCombatantsForInterrogation, "GetNumCombatantsForInterrogation", false);
+        if (__name_GetNumCombatantsForInterrogation.Index == 0) __name_GetNumCombatantsForInterrogation = new("GetNumCombatantsForInterrogation");
+        var funcManaged = this.FindFunction(__name_GetNumCombatantsForInterrogation, false);
         byte* paramsPtr = stackalloc byte[4];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;

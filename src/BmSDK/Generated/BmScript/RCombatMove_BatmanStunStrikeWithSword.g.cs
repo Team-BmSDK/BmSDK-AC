@@ -84,7 +84,8 @@ public partial class RCombatMove_BatmanStunStrikeWithSword : BmSDK.BmGame.RComba
     /// </summary>
     public unsafe override void PlayCapeAnim()
     {
-        var funcManaged = this.FindFunction(ref __name_PlayCapeAnim, "PlayCapeAnim", false);
+        if (__name_PlayCapeAnim.Index == 0) __name_PlayCapeAnim = new("PlayCapeAnim");
+        var funcManaged = this.FindFunction(__name_PlayCapeAnim, false);
         byte* paramsPtr = stackalloc byte[60];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -96,7 +97,8 @@ public partial class RCombatMove_BatmanStunStrikeWithSword : BmSDK.BmGame.RComba
     /// </summary>
     public unsafe override BmSDK.Engine.AnimSet GetStrikeAnimSet()
     {
-        var funcManaged = this.FindFunction(ref __name_GetStrikeAnimSet, "GetStrikeAnimSet", false);
+        if (__name_GetStrikeAnimSet.Index == 0) __name_GetStrikeAnimSet = new("GetStrikeAnimSet");
+        var funcManaged = this.FindFunction(__name_GetStrikeAnimSet, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AnimSet>(paramsPtr + 0);
@@ -108,7 +110,8 @@ public partial class RCombatMove_BatmanStunStrikeWithSword : BmSDK.BmGame.RComba
     /// </summary>
     public unsafe override void Initialise()
     {
-        var funcManaged = this.FindFunction(ref __name_Initialise, "Initialise", false);
+        if (__name_Initialise.Index == 0) __name_Initialise = new("Initialise");
+        var funcManaged = this.FindFunction(__name_Initialise, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

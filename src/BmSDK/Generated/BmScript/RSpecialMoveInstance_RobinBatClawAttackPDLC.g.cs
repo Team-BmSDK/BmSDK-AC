@@ -84,7 +84,8 @@ public partial class RSpecialMoveInstance_RobinBatClawAttackPDLC : BmSDK.BmScrip
     /// </summary>
     public unsafe override BmSDK.Engine.AnimSet GetVictimAnimSet()
     {
-        var funcManaged = this.FindFunction(ref __name_GetVictimAnimSet, "GetVictimAnimSet", false);
+        if (__name_GetVictimAnimSet.Index == 0) __name_GetVictimAnimSet = new("GetVictimAnimSet");
+        var funcManaged = this.FindFunction(__name_GetVictimAnimSet, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AnimSet>(paramsPtr + 0);
@@ -96,7 +97,8 @@ public partial class RSpecialMoveInstance_RobinBatClawAttackPDLC : BmSDK.BmScrip
     /// </summary>
     public unsafe override bool SpecificVillainBlocks(BmSDK.BmGame.RPawnVillain Villain, bool FromRear)
     {
-        var funcManaged = this.FindFunction(ref __name_SpecificVillainBlocks, "SpecificVillainBlocks", false);
+        if (__name_SpecificVillainBlocks.Index == 0) __name_SpecificVillainBlocks = new("SpecificVillainBlocks");
+        var funcManaged = this.FindFunction(__name_SpecificVillainBlocks, false);
         byte* paramsPtr = stackalloc byte[256];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Villain, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(FromRear, paramsPtr + 4);
@@ -110,7 +112,8 @@ public partial class RSpecialMoveInstance_RobinBatClawAttackPDLC : BmSDK.BmScrip
     /// </summary>
     public unsafe override void VillainBlocks()
     {
-        var funcManaged = this.FindFunction(ref __name_VillainBlocks, "VillainBlocks", false);
+        if (__name_VillainBlocks.Index == 0) __name_VillainBlocks = new("VillainBlocks");
+        var funcManaged = this.FindFunction(__name_VillainBlocks, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -122,7 +125,8 @@ public partial class RSpecialMoveInstance_RobinBatClawAttackPDLC : BmSDK.BmScrip
     /// </summary>
     public unsafe override void MakeVillainStumble()
     {
-        var funcManaged = this.FindFunction(ref __name_MakeVillainStumble, "MakeVillainStumble", false);
+        if (__name_MakeVillainStumble.Index == 0) __name_MakeVillainStumble = new("MakeVillainStumble");
+        var funcManaged = this.FindFunction(__name_MakeVillainStumble, false);
         byte* paramsPtr = stackalloc byte[256];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -134,7 +138,8 @@ public partial class RSpecialMoveInstance_RobinBatClawAttackPDLC : BmSDK.BmScrip
     /// </summary>
     public unsafe override void MakeVillainStumbleShortRange()
     {
-        var funcManaged = this.FindFunction(ref __name_MakeVillainStumbleShortRange, "MakeVillainStumbleShortRange", false);
+        if (__name_MakeVillainStumbleShortRange.Index == 0) __name_MakeVillainStumbleShortRange = new("MakeVillainStumbleShortRange");
+        var funcManaged = this.FindFunction(__name_MakeVillainStumbleShortRange, false);
         byte* paramsPtr = stackalloc byte[248];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -146,7 +151,8 @@ public partial class RSpecialMoveInstance_RobinBatClawAttackPDLC : BmSDK.BmScrip
     /// </summary>
     public unsafe override void NotifyBump(BmSDK.Engine.Actor Other, System.Numerics.Vector3 HitNormal)
     {
-        var funcManaged = this.FindFunction(ref __name_NotifyBump, "NotifyBump", false);
+        if (__name_NotifyBump.Index == 0) __name_NotifyBump = new("NotifyBump");
+        var funcManaged = this.FindFunction(__name_NotifyBump, false);
         byte* paramsPtr = stackalloc byte[268];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Other, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(HitNormal, paramsPtr + 4);
@@ -160,7 +166,8 @@ public partial class RSpecialMoveInstance_RobinBatClawAttackPDLC : BmSDK.BmScrip
     /// </summary>
     public unsafe virtual void LauchZipKick()
     {
-        var funcManaged = this.FindFunction(ref __name_LauchZipKick, "LauchZipKick", false);
+        if (__name_LauchZipKick.Index == 0) __name_LauchZipKick = new("LauchZipKick");
+        var funcManaged = this.FindFunction(__name_LauchZipKick, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -172,7 +179,8 @@ public partial class RSpecialMoveInstance_RobinBatClawAttackPDLC : BmSDK.BmScrip
     /// </summary>
     public unsafe override void FinishSpecialMove()
     {
-        var funcManaged = this.FindFunction(ref __name_FinishSpecialMove, "FinishSpecialMove", false);
+        if (__name_FinishSpecialMove.Index == 0) __name_FinishSpecialMove = new("FinishSpecialMove");
+        var funcManaged = this.FindFunction(__name_FinishSpecialMove, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -184,7 +192,8 @@ public partial class RSpecialMoveInstance_RobinBatClawAttackPDLC : BmSDK.BmScrip
     /// </summary>
     public unsafe override void CancelSpecialMove(BmSDK.BmGame.RSpecialMoveConfig NextSpecialMove)
     {
-        var funcManaged = this.FindFunction(ref __name_CancelSpecialMove, "CancelSpecialMove", false);
+        if (__name_CancelSpecialMove.Index == 0) __name_CancelSpecialMove = new("CancelSpecialMove");
+        var funcManaged = this.FindFunction(__name_CancelSpecialMove, false);
         byte* paramsPtr = stackalloc byte[248];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NextSpecialMove, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -197,7 +206,8 @@ public partial class RSpecialMoveInstance_RobinBatClawAttackPDLC : BmSDK.BmScrip
     /// </summary>
     public unsafe override void TriggerSpecialMove(BmSDK.BmGame.RPawnPlayer.FEnvironmentSpecialMoveLocator Loc)
     {
-        var funcManaged = this.FindFunction(ref __name_TriggerSpecialMove, "TriggerSpecialMove", false);
+        if (__name_TriggerSpecialMove.Index == 0) __name_TriggerSpecialMove = new("TriggerSpecialMove");
+        var funcManaged = this.FindFunction(__name_TriggerSpecialMove, false);
         byte* paramsPtr = stackalloc byte[112];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Loc, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);

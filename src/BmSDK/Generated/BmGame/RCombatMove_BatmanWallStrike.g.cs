@@ -84,7 +84,8 @@ public partial class RCombatMove_BatmanWallStrike : BmSDK.BmGame.RCombatMove_Bat
     /// </summary>
     public unsafe override void PlayedQueuedStrikeAnimSimulated(BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId QueuedAnimID)
     {
-        var funcManaged = this.FindFunction(ref __name_PlayedQueuedStrikeAnimSimulated, "PlayedQueuedStrikeAnimSimulated", false);
+        if (__name_PlayedQueuedStrikeAnimSimulated.Index == 0) __name_PlayedQueuedStrikeAnimSimulated = new("PlayedQueuedStrikeAnimSimulated");
+        var funcManaged = this.FindFunction(__name_PlayedQueuedStrikeAnimSimulated, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(QueuedAnimID, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -97,7 +98,8 @@ public partial class RCombatMove_BatmanWallStrike : BmSDK.BmGame.RCombatMove_Bat
     /// </summary>
     public unsafe override void PlayedQueuedStrikeAnim(BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId QueuedAnimID)
     {
-        var funcManaged = this.FindFunction(ref __name_PlayedQueuedStrikeAnim, "PlayedQueuedStrikeAnim", false);
+        if (__name_PlayedQueuedStrikeAnim.Index == 0) __name_PlayedQueuedStrikeAnim = new("PlayedQueuedStrikeAnim");
+        var funcManaged = this.FindFunction(__name_PlayedQueuedStrikeAnim, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(QueuedAnimID, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -123,7 +125,8 @@ public partial class RCombatMove_BatmanWallStrike : BmSDK.BmGame.RCombatMove_Bat
     /// </summary>
     public unsafe override void GotoFirstState()
     {
-        var funcManaged = this.FindFunction(ref __name_GotoFirstState, "GotoFirstState", false);
+        if (__name_GotoFirstState.Index == 0) __name_GotoFirstState = new("GotoFirstState");
+        var funcManaged = this.FindFunction(__name_GotoFirstState, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -135,7 +138,8 @@ public partial class RCombatMove_BatmanWallStrike : BmSDK.BmGame.RCombatMove_Bat
     /// </summary>
     public unsafe override void TryToFindTarget()
     {
-        var funcManaged = this.FindFunction(ref __name_TryToFindTarget, "TryToFindTarget", false);
+        if (__name_TryToFindTarget.Index == 0) __name_TryToFindTarget = new("TryToFindTarget");
+        var funcManaged = this.FindFunction(__name_TryToFindTarget, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -147,7 +151,8 @@ public partial class RCombatMove_BatmanWallStrike : BmSDK.BmGame.RCombatMove_Bat
     /// </summary>
     public unsafe override void SetNoTargetDir()
     {
-        var funcManaged = this.FindFunction(ref __name_SetNoTargetDir, "SetNoTargetDir", false);
+        if (__name_SetNoTargetDir.Index == 0) __name_SetNoTargetDir = new("SetNoTargetDir");
+        var funcManaged = this.FindFunction(__name_SetNoTargetDir, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -172,7 +177,8 @@ public partial class RCombatMove_BatmanWallStrike : BmSDK.BmGame.RCombatMove_Bat
     /// </summary>
     public unsafe override void ProcessDamageResult(BmSDK.BmGame.RPawnCombat.DamageResult DmgResult, BmSDK.BmGame.RPawnCombat DamageReceiver)
     {
-        var funcManaged = this.FindFunction(ref __name_ProcessDamageResult, "ProcessDamageResult", false);
+        if (__name_ProcessDamageResult.Index == 0) __name_ProcessDamageResult = new("ProcessDamageResult");
+        var funcManaged = this.FindFunction(__name_ProcessDamageResult, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DmgResult, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DamageReceiver, paramsPtr + 4);
@@ -186,7 +192,8 @@ public partial class RCombatMove_BatmanWallStrike : BmSDK.BmGame.RCombatMove_Bat
     /// </summary>
     public unsafe override float GetDamagePower()
     {
-        var funcManaged = this.FindFunction(ref __name_GetDamagePower, "GetDamagePower", false);
+        if (__name_GetDamagePower.Index == 0) __name_GetDamagePower = new("GetDamagePower");
+        var funcManaged = this.FindFunction(__name_GetDamagePower, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<float>(paramsPtr + 0);
@@ -198,7 +205,8 @@ public partial class RCombatMove_BatmanWallStrike : BmSDK.BmGame.RCombatMove_Bat
     /// </summary>
     public unsafe override void GetComboIncrease(out int ComboIncrease, out int SpecialMoveCountIncrease)
     {
-        var funcManaged = this.FindFunction(ref __name_GetComboIncrease, "GetComboIncrease", false);
+        if (__name_GetComboIncrease.Index == 0) __name_GetComboIncrease = new("GetComboIncrease");
+        var funcManaged = this.FindFunction(__name_GetComboIncrease, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         ComboIncrease = BmSDK.Framework.MarshalUtil.ToManaged<int>(paramsPtr + 0);

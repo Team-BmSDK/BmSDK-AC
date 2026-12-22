@@ -84,7 +84,8 @@ public partial class RNightwingSticksBounceCamera : BmSDK.BmGame.RBatarangCamera
     /// </summary>
     public unsafe override void GetTrackingPositionAndRotation(out System.Numerics.Vector3 Out_Position, out BmSDK.Rotator out_Rotation)
     {
-        var funcManaged = this.FindFunction(ref __name_GetTrackingPositionAndRotation, "GetTrackingPositionAndRotation", false);
+        if (__name_GetTrackingPositionAndRotation.Index == 0) __name_GetTrackingPositionAndRotation = new("GetTrackingPositionAndRotation");
+        var funcManaged = this.FindFunction(__name_GetTrackingPositionAndRotation, false);
         byte* paramsPtr = stackalloc byte[28];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         Out_Position = BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 0);

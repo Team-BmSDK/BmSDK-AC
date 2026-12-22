@@ -288,7 +288,8 @@ public partial class RGFxMovieUI_RiddlerCharacterSelect : BmSDK.BmGame.RGFxMovie
     /// </summary>
     public unsafe override void OnClicked(int Index)
     {
-        var funcManaged = this.FindFunction(ref __name_OnClicked, "OnClicked", false);
+        if (__name_OnClicked.Index == 0) __name_OnClicked = new("OnClicked");
+        var funcManaged = this.FindFunction(__name_OnClicked, false);
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Index, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -301,7 +302,8 @@ public partial class RGFxMovieUI_RiddlerCharacterSelect : BmSDK.BmGame.RGFxMovie
     /// </summary>
     public unsafe override void OnClosed()
     {
-        var funcManaged = this.FindFunction(ref __name_OnClosed, "OnClosed", false);
+        if (__name_OnClosed.Index == 0) __name_OnClosed = new("OnClosed");
+        var funcManaged = this.FindFunction(__name_OnClosed, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -313,7 +315,8 @@ public partial class RGFxMovieUI_RiddlerCharacterSelect : BmSDK.BmGame.RGFxMovie
     /// </summary>
     public unsafe override void OnBackCustom()
     {
-        var funcManaged = this.FindFunction(ref __name_OnBackCustom, "OnBackCustom", false);
+        if (__name_OnBackCustom.Index == 0) __name_OnBackCustom = new("OnBackCustom");
+        var funcManaged = this.FindFunction(__name_OnBackCustom, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -325,7 +328,8 @@ public partial class RGFxMovieUI_RiddlerCharacterSelect : BmSDK.BmGame.RGFxMovie
     /// </summary>
     public unsafe override void OnBack()
     {
-        var funcManaged = this.FindFunction(ref __name_OnBack, "OnBack", false);
+        if (__name_OnBack.Index == 0) __name_OnBack = new("OnBack");
+        var funcManaged = this.FindFunction(__name_OnBack, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -350,7 +354,8 @@ public partial class RGFxMovieUI_RiddlerCharacterSelect : BmSDK.BmGame.RGFxMovie
     /// </summary>
     public unsafe override void SaveCurrentMenu(BmSDK.FString MenuName)
     {
-        var funcManaged = this.FindFunction(ref __name_SaveCurrentMenu, "SaveCurrentMenu", false);
+        if (__name_SaveCurrentMenu.Index == 0) __name_SaveCurrentMenu = new("SaveCurrentMenu");
+        var funcManaged = this.FindFunction(__name_SaveCurrentMenu, false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(MenuName, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -363,7 +368,8 @@ public partial class RGFxMovieUI_RiddlerCharacterSelect : BmSDK.BmGame.RGFxMovie
     /// </summary>
     public unsafe override void Init(BmSDK.Engine.LocalPlayer LocPlay = default)
     {
-        var funcManaged = this.FindFunction(ref __name_Init, "Init", false);
+        if (__name_Init.Index == 0) __name_Init = new("Init");
+        var funcManaged = this.FindFunction(__name_Init, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(LocPlay, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);

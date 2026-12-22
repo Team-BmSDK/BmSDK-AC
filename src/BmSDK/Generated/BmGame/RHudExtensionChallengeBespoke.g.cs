@@ -84,7 +84,8 @@ public partial class RHudExtensionChallengeBespoke : BmSDK.BmGame.RHudExtension,
     /// </summary>
     public unsafe virtual void UpdatePushYourLuckBandDetails(int Band_Index, int Bonus_Points, int Bonus_Time)
     {
-        var funcManaged = this.FindFunction(ref __name_UpdatePushYourLuckBandDetails, "UpdatePushYourLuckBandDetails", false);
+        if (__name_UpdatePushYourLuckBandDetails.Index == 0) __name_UpdatePushYourLuckBandDetails = new("UpdatePushYourLuckBandDetails");
+        var funcManaged = this.FindFunction(__name_UpdatePushYourLuckBandDetails, false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Band_Index, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Bonus_Points, paramsPtr + 4);
@@ -175,7 +176,8 @@ public partial class RHudExtensionChallengeBespoke : BmSDK.BmGame.RHudExtension,
     /// </summary>
     public unsafe override void Close()
     {
-        var funcManaged = this.FindFunction(ref __name_Close, "Close", false);
+        if (__name_Close.Index == 0) __name_Close = new("Close");
+        var funcManaged = this.FindFunction(__name_Close, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -187,7 +189,8 @@ public partial class RHudExtensionChallengeBespoke : BmSDK.BmGame.RHudExtension,
     /// </summary>
     public unsafe override bool Init(BmSDK.BmGame.RPlayerController _RPC, BmSDK.FString _ExtensionName, BmSDK.FString _ExtensionPath)
     {
-        var funcManaged = this.FindFunction(ref __name_Init, "Init", false);
+        if (__name_Init.Index == 0) __name_Init = new("Init");
+        var funcManaged = this.FindFunction(__name_Init, false);
         byte* paramsPtr = stackalloc byte[32];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(_RPC, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(_ExtensionName, paramsPtr + 4);

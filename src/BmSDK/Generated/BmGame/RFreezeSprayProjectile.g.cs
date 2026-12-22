@@ -79,7 +79,8 @@ public partial class RFreezeSprayProjectile : BmSDK.BmGame.RGadgetProjectileBase
     /// </summary>
     public unsafe virtual BmSDK.Engine.Actor SpawnSmallIceSphere(System.Numerics.Vector3 SpawnLocation, BmSDK.Rotator SpawnRotation)
     {
-        var funcManaged = this.FindFunction(ref __name_SpawnSmallIceSphere, "SpawnSmallIceSphere", false);
+        if (__name_SpawnSmallIceSphere.Index == 0) __name_SpawnSmallIceSphere = new("SpawnSmallIceSphere");
+        var funcManaged = this.FindFunction(__name_SpawnSmallIceSphere, false);
         byte* paramsPtr = stackalloc byte[28];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(SpawnLocation, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(SpawnRotation, paramsPtr + 12);
@@ -93,7 +94,8 @@ public partial class RFreezeSprayProjectile : BmSDK.BmGame.RGadgetProjectileBase
     /// </summary>
     public unsafe virtual void SpawnIceSphere(System.Numerics.Vector3 SpawnLocation, BmSDK.Rotator SpawnRotation)
     {
-        var funcManaged = this.FindFunction(ref __name_SpawnIceSphere, "SpawnIceSphere", false);
+        if (__name_SpawnIceSphere.Index == 0) __name_SpawnIceSphere = new("SpawnIceSphere");
+        var funcManaged = this.FindFunction(__name_SpawnIceSphere, false);
         byte* paramsPtr = stackalloc byte[24];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(SpawnLocation, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(SpawnRotation, paramsPtr + 12);
@@ -121,7 +123,8 @@ public partial class RFreezeSprayProjectile : BmSDK.BmGame.RGadgetProjectileBase
     /// </summary>
     public unsafe override void HitWall(System.Numerics.Vector3 HitNormal, BmSDK.Engine.Actor Wall, BmSDK.Engine.PrimitiveComponent WallComp)
     {
-        var funcManaged = this.FindFunction(ref __name_HitWall, "HitWall", false);
+        if (__name_HitWall.Index == 0) __name_HitWall = new("HitWall");
+        var funcManaged = this.FindFunction(__name_HitWall, false);
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(HitNormal, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Wall, paramsPtr + 12);
@@ -163,7 +166,8 @@ public partial class RFreezeSprayProjectile : BmSDK.BmGame.RGadgetProjectileBase
     /// </summary>
     public unsafe virtual void SuperComboBlast(BmSDK.BmGame.RPawnVillain Victim)
     {
-        var funcManaged = this.FindFunction(ref __name_SuperComboBlast, "SuperComboBlast", false);
+        if (__name_SuperComboBlast.Index == 0) __name_SuperComboBlast = new("SuperComboBlast");
+        var funcManaged = this.FindFunction(__name_SuperComboBlast, false);
         byte* paramsPtr = stackalloc byte[48];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Victim, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -263,7 +267,8 @@ public partial class RFreezeSprayProjectile : BmSDK.BmGame.RGadgetProjectileBase
     /// </summary>
     public unsafe override void Destroyed()
     {
-        var funcManaged = this.FindFunction(ref __name_Destroyed, "Destroyed", false);
+        if (__name_Destroyed.Index == 0) __name_Destroyed = new("Destroyed");
+        var funcManaged = this.FindFunction(__name_Destroyed, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

@@ -79,7 +79,8 @@ public partial class RSeqAct_StartPredatorChallengeBase : BmSDK.Engine.SeqAct_La
     /// </summary>
     public unsafe virtual bool ActionPerformed(BmSDK.BmGame.RGameInfo.EGameAction NewGameAction)
     {
-        var funcManaged = this.FindFunction(ref __name_ActionPerformed, "ActionPerformed", false);
+        if (__name_ActionPerformed.Index == 0) __name_ActionPerformed = new("ActionPerformed");
+        var funcManaged = this.FindFunction(__name_ActionPerformed, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewGameAction, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -92,7 +93,8 @@ public partial class RSeqAct_StartPredatorChallengeBase : BmSDK.Engine.SeqAct_La
     /// </summary>
     public unsafe virtual float GetChallengeTime()
     {
-        var funcManaged = this.FindFunction(ref __name_GetChallengeTime, "GetChallengeTime", false);
+        if (__name_GetChallengeTime.Index == 0) __name_GetChallengeTime = new("GetChallengeTime");
+        var funcManaged = this.FindFunction(__name_GetChallengeTime, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<float>(paramsPtr + 0);

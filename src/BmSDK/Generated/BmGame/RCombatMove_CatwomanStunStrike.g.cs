@@ -84,7 +84,8 @@ public partial class RCombatMove_CatwomanStunStrike : BmSDK.BmGame.RCombatMove_B
     /// </summary>
     public unsafe override BmSDK.BmGame.RPawnCombat.FDamageInfo SetDamageInfo(BmSDK.BmGame.RPawnCombat DamageReceiver, float DmgAmount)
     {
-        var funcManaged = this.FindFunction(ref __name_SetDamageInfo, "SetDamageInfo", false);
+        if (__name_SetDamageInfo.Index == 0) __name_SetDamageInfo = new("SetDamageInfo");
+        var funcManaged = this.FindFunction(__name_SetDamageInfo, false);
         byte* paramsPtr = stackalloc byte[496];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DamageReceiver, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DmgAmount, paramsPtr + 4);
@@ -98,7 +99,8 @@ public partial class RCombatMove_CatwomanStunStrike : BmSDK.BmGame.RCombatMove_B
     /// </summary>
     public unsafe override void UpdateStunning(float DeltaTime)
     {
-        var funcManaged = this.FindFunction(ref __name_UpdateStunning, "UpdateStunning", false);
+        if (__name_UpdateStunning.Index == 0) __name_UpdateStunning = new("UpdateStunning");
+        var funcManaged = this.FindFunction(__name_UpdateStunning, false);
         byte* paramsPtr = stackalloc byte[52];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -124,7 +126,8 @@ public partial class RCombatMove_CatwomanStunStrike : BmSDK.BmGame.RCombatMove_B
     /// </summary>
     public unsafe override void StrikeContact(bool bPreStrike)
     {
-        var funcManaged = this.FindFunction(ref __name_StrikeContact, "StrikeContact", false);
+        if (__name_StrikeContact.Index == 0) __name_StrikeContact = new("StrikeContact");
+        var funcManaged = this.FindFunction(__name_StrikeContact, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bPreStrike, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);

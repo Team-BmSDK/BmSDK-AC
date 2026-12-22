@@ -84,7 +84,8 @@ public partial class RPawnVillainNinjaChase : BmSDK.BmScript.RPawnVillainNinja, 
     /// </summary>
     public unsafe override bool AllowGooInGodMode()
     {
-        var funcManaged = this.FindFunction(ref __name_AllowGooInGodMode, "AllowGooInGodMode", false);
+        if (__name_AllowGooInGodMode.Index == 0) __name_AllowGooInGodMode = new("AllowGooInGodMode");
+        var funcManaged = this.FindFunction(__name_AllowGooInGodMode, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
@@ -96,7 +97,8 @@ public partial class RPawnVillainNinjaChase : BmSDK.BmScript.RPawnVillainNinja, 
     /// </summary>
     public unsafe override void Tick(float DeltaTime)
     {
-        var funcManaged = this.FindFunction(ref __name_Tick, "Tick", false);
+        if (__name_Tick.Index == 0) __name_Tick = new("Tick");
+        var funcManaged = this.FindFunction(__name_Tick, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -109,7 +111,8 @@ public partial class RPawnVillainNinjaChase : BmSDK.BmScript.RPawnVillainNinja, 
     /// </summary>
     public unsafe override bool CheckBossCounter(BmSDK.BmGame.RPawnVillain targ)
     {
-        var funcManaged = this.FindFunction(ref __name_CheckBossCounter, "CheckBossCounter", false);
+        if (__name_CheckBossCounter.Index == 0) __name_CheckBossCounter = new("CheckBossCounter");
+        var funcManaged = this.FindFunction(__name_CheckBossCounter, false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(targ, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -122,7 +125,8 @@ public partial class RPawnVillainNinjaChase : BmSDK.BmScript.RPawnVillainNinja, 
     /// </summary>
     public unsafe override void ModifyDamageAmount(BmSDK.Class dmgType, out float DmgAmount)
     {
-        var funcManaged = this.FindFunction(ref __name_ModifyDamageAmount, "ModifyDamageAmount", false);
+        if (__name_ModifyDamageAmount.Index == 0) __name_ModifyDamageAmount = new("ModifyDamageAmount");
+        var funcManaged = this.FindFunction(__name_ModifyDamageAmount, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(dmgType, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -136,7 +140,8 @@ public partial class RPawnVillainNinjaChase : BmSDK.BmScript.RPawnVillainNinja, 
     /// </summary>
     public unsafe override BmSDK.BmGame.RPawnCombat.DamageResult DamagedBy(BmSDK.BmGame.RPawnCombat.FDamageInfo DmgInfo)
     {
-        var funcManaged = this.FindFunction(ref __name_DamagedBy, "DamagedBy", false);
+        if (__name_DamagedBy.Index == 0) __name_DamagedBy = new("DamagedBy");
+        var funcManaged = this.FindFunction(__name_DamagedBy, false);
         byte* paramsPtr = stackalloc byte[246];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DmgInfo, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -149,7 +154,8 @@ public partial class RPawnVillainNinjaChase : BmSDK.BmScript.RPawnVillainNinja, 
     /// </summary>
     public unsafe virtual void ExitIfHit()
     {
-        var funcManaged = this.FindFunction(ref __name_ExitIfHit, "ExitIfHit", false);
+        if (__name_ExitIfHit.Index == 0) __name_ExitIfHit = new("ExitIfHit");
+        var funcManaged = this.FindFunction(__name_ExitIfHit, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -174,7 +180,8 @@ public partial class RPawnVillainNinjaChase : BmSDK.BmScript.RPawnVillainNinja, 
     /// </summary>
     public unsafe override void CombatAnimHit()
     {
-        var funcManaged = this.FindFunction(ref __name_CombatAnimHit, "CombatAnimHit", false);
+        if (__name_CombatAnimHit.Index == 0) __name_CombatAnimHit = new("CombatAnimHit");
+        var funcManaged = this.FindFunction(__name_CombatAnimHit, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -186,7 +193,8 @@ public partial class RPawnVillainNinjaChase : BmSDK.BmScript.RPawnVillainNinja, 
     /// </summary>
     public unsafe override bool CanBeGlideKicked()
     {
-        var funcManaged = this.FindFunction(ref __name_CanBeGlideKicked, "CanBeGlideKicked", false);
+        if (__name_CanBeGlideKicked.Index == 0) __name_CanBeGlideKicked = new("CanBeGlideKicked");
+        var funcManaged = this.FindFunction(__name_CanBeGlideKicked, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
@@ -198,7 +206,8 @@ public partial class RPawnVillainNinjaChase : BmSDK.BmScript.RPawnVillainNinja, 
     /// </summary>
     public unsafe override void DamageCollisionWith(BmSDK.BmGame.RPawnCombat OtherPawn, System.Numerics.Vector3 DamageDir = default)
     {
-        var funcManaged = this.FindFunction(ref __name_DamageCollisionWith, "DamageCollisionWith", false);
+        if (__name_DamageCollisionWith.Index == 0) __name_DamageCollisionWith = new("DamageCollisionWith");
+        var funcManaged = this.FindFunction(__name_DamageCollisionWith, false);
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(OtherPawn, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DamageDir, paramsPtr + 4);
@@ -212,7 +221,8 @@ public partial class RPawnVillainNinjaChase : BmSDK.BmScript.RPawnVillainNinja, 
     /// </summary>
     public unsafe override BmSDK.BmGame.RBMWeapon CreateWeapon()
     {
-        var funcManaged = this.FindFunction(ref __name_CreateWeapon, "CreateWeapon", false);
+        if (__name_CreateWeapon.Index == 0) __name_CreateWeapon = new("CreateWeapon");
+        var funcManaged = this.FindFunction(__name_CreateWeapon, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RBMWeapon>(paramsPtr + 0);
@@ -224,7 +234,8 @@ public partial class RPawnVillainNinjaChase : BmSDK.BmScript.RPawnVillainNinja, 
     /// </summary>
     public unsafe override bool CanRecieveSuperStun()
     {
-        var funcManaged = this.FindFunction(ref __name_CanRecieveSuperStun, "CanRecieveSuperStun", false);
+        if (__name_CanRecieveSuperStun.Index == 0) __name_CanRecieveSuperStun = new("CanRecieveSuperStun");
+        var funcManaged = this.FindFunction(__name_CanRecieveSuperStun, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);

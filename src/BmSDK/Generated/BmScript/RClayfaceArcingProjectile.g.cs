@@ -84,7 +84,8 @@ public partial class RClayfaceArcingProjectile : BmSDK.BmScript.RClayfaceProject
     /// </summary>
     public unsafe override void Explode()
     {
-        var funcManaged = this.FindFunction(ref __name_Explode, "Explode", false);
+        if (__name_Explode.Index == 0) __name_Explode = new("Explode");
+        var funcManaged = this.FindFunction(__name_Explode, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -96,7 +97,8 @@ public partial class RClayfaceArcingProjectile : BmSDK.BmScript.RClayfaceProject
     /// </summary>
     public unsafe override bool HurtBatman()
     {
-        var funcManaged = this.FindFunction(ref __name_HurtBatman, "HurtBatman", false);
+        if (__name_HurtBatman.Index == 0) __name_HurtBatman = new("HurtBatman");
+        var funcManaged = this.FindFunction(__name_HurtBatman, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
@@ -108,7 +110,8 @@ public partial class RClayfaceArcingProjectile : BmSDK.BmScript.RClayfaceProject
     /// </summary>
     public unsafe override void UpdateMoveTarget(float DeltaTime)
     {
-        var funcManaged = this.FindFunction(ref __name_UpdateMoveTarget, "UpdateMoveTarget", false);
+        if (__name_UpdateMoveTarget.Index == 0) __name_UpdateMoveTarget = new("UpdateMoveTarget");
+        var funcManaged = this.FindFunction(__name_UpdateMoveTarget, false);
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -121,7 +124,8 @@ public partial class RClayfaceArcingProjectile : BmSDK.BmScript.RClayfaceProject
     /// </summary>
     public unsafe override void Tick(float DeltaTime)
     {
-        var funcManaged = this.FindFunction(ref __name_Tick, "Tick", false);
+        if (__name_Tick.Index == 0) __name_Tick = new("Tick");
+        var funcManaged = this.FindFunction(__name_Tick, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);

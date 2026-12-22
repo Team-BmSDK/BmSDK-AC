@@ -84,7 +84,8 @@ public partial class RBMCombatThrownObject_StunStickDestroyedPart1 : BmSDK.BmGam
     /// </summary>
     public unsafe override void DoEvent()
     {
-        var funcManaged = this.FindFunction(ref __name_DoEvent, "DoEvent", false);
+        if (__name_DoEvent.Index == 0) __name_DoEvent = new("DoEvent");
+        var funcManaged = this.FindFunction(__name_DoEvent, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -96,7 +97,8 @@ public partial class RBMCombatThrownObject_StunStickDestroyedPart1 : BmSDK.BmGam
     /// </summary>
     public unsafe virtual void TurnOffLight()
     {
-        var funcManaged = this.FindFunction(ref __name_TurnOffLight, "TurnOffLight", false);
+        if (__name_TurnOffLight.Index == 0) __name_TurnOffLight = new("TurnOffLight");
+        var funcManaged = this.FindFunction(__name_TurnOffLight, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -108,7 +110,8 @@ public partial class RBMCombatThrownObject_StunStickDestroyedPart1 : BmSDK.BmGam
     /// </summary>
     public unsafe virtual void TurnOnLight()
     {
-        var funcManaged = this.FindFunction(ref __name_TurnOnLight, "TurnOnLight", false);
+        if (__name_TurnOnLight.Index == 0) __name_TurnOnLight = new("TurnOnLight");
+        var funcManaged = this.FindFunction(__name_TurnOnLight, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -120,7 +123,8 @@ public partial class RBMCombatThrownObject_StunStickDestroyedPart1 : BmSDK.BmGam
     /// </summary>
     public unsafe virtual void TurnOff()
     {
-        var funcManaged = this.FindFunction(ref __name_TurnOff, "TurnOff", false);
+        if (__name_TurnOff.Index == 0) __name_TurnOff = new("TurnOff");
+        var funcManaged = this.FindFunction(__name_TurnOff, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -132,7 +136,8 @@ public partial class RBMCombatThrownObject_StunStickDestroyedPart1 : BmSDK.BmGam
     /// </summary>
     public unsafe virtual void TurnOn()
     {
-        var funcManaged = this.FindFunction(ref __name_TurnOn, "TurnOn", false);
+        if (__name_TurnOn.Index == 0) __name_TurnOn = new("TurnOn");
+        var funcManaged = this.FindFunction(__name_TurnOn, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -144,7 +149,8 @@ public partial class RBMCombatThrownObject_StunStickDestroyedPart1 : BmSDK.BmGam
     /// </summary>
     public unsafe override void PostBeginPlay()
     {
-        var funcManaged = this.FindFunction(ref __name_PostBeginPlay, "PostBeginPlay", false);
+        if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
+        var funcManaged = this.FindFunction(__name_PostBeginPlay, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

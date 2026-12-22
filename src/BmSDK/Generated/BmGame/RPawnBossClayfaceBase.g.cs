@@ -79,7 +79,8 @@ public partial class RPawnBossClayfaceBase : BmSDK.BmGame.RPawnVillain, BmSDK.IG
     /// </summary>
     public unsafe override bool ShouldStopControllableBatarang()
     {
-        var funcManaged = this.FindFunction(ref __name_ShouldStopControllableBatarang, "ShouldStopControllableBatarang", false);
+        if (__name_ShouldStopControllableBatarang.Index == 0) __name_ShouldStopControllableBatarang = new("ShouldStopControllableBatarang");
+        var funcManaged = this.FindFunction(__name_ShouldStopControllableBatarang, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
@@ -91,7 +92,8 @@ public partial class RPawnBossClayfaceBase : BmSDK.BmGame.RPawnVillain, BmSDK.IG
     /// </summary>
     public unsafe virtual bool HitByFreezeClusterGrenade()
     {
-        var funcManaged = this.FindFunction(ref __name_HitByFreezeClusterGrenade, "HitByFreezeClusterGrenade", false);
+        if (__name_HitByFreezeClusterGrenade.Index == 0) __name_HitByFreezeClusterGrenade = new("HitByFreezeClusterGrenade");
+        var funcManaged = this.FindFunction(__name_HitByFreezeClusterGrenade, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
@@ -103,7 +105,8 @@ public partial class RPawnBossClayfaceBase : BmSDK.BmGame.RPawnVillain, BmSDK.IG
     /// </summary>
     public unsafe virtual bool HitByFreezeGrenade(out int bPlayEffect)
     {
-        var funcManaged = this.FindFunction(ref __name_HitByFreezeGrenade, "HitByFreezeGrenade", false);
+        if (__name_HitByFreezeGrenade.Index == 0) __name_HitByFreezeGrenade = new("HitByFreezeGrenade");
+        var funcManaged = this.FindFunction(__name_HitByFreezeGrenade, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         bPlayEffect = BmSDK.Framework.MarshalUtil.ToManaged<int>(paramsPtr + 0);
@@ -116,7 +119,8 @@ public partial class RPawnBossClayfaceBase : BmSDK.BmGame.RPawnVillain, BmSDK.IG
     /// </summary>
     public unsafe override void StopFreezeBlastLegEffect(bool bPlayBreakEffect = default, bool bDeactivatedBehaviour = default)
     {
-        var funcManaged = this.FindFunction(ref __name_StopFreezeBlastLegEffect, "StopFreezeBlastLegEffect", false);
+        if (__name_StopFreezeBlastLegEffect.Index == 0) __name_StopFreezeBlastLegEffect = new("StopFreezeBlastLegEffect");
+        var funcManaged = this.FindFunction(__name_StopFreezeBlastLegEffect, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bPlayBreakEffect, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bDeactivatedBehaviour, paramsPtr + 4);
@@ -130,7 +134,8 @@ public partial class RPawnBossClayfaceBase : BmSDK.BmGame.RPawnVillain, BmSDK.IG
     /// </summary>
     public unsafe override void StopFreezeBlastTorsoEffect(bool bPlayBreakEffect = default, float Delay = default)
     {
-        var funcManaged = this.FindFunction(ref __name_StopFreezeBlastTorsoEffect, "StopFreezeBlastTorsoEffect", false);
+        if (__name_StopFreezeBlastTorsoEffect.Index == 0) __name_StopFreezeBlastTorsoEffect = new("StopFreezeBlastTorsoEffect");
+        var funcManaged = this.FindFunction(__name_StopFreezeBlastTorsoEffect, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bPlayBreakEffect, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Delay, paramsPtr + 4);
@@ -144,7 +149,8 @@ public partial class RPawnBossClayfaceBase : BmSDK.BmGame.RPawnVillain, BmSDK.IG
     /// </summary>
     public unsafe override void StartFreezeBlastLegEffect()
     {
-        var funcManaged = this.FindFunction(ref __name_StartFreezeBlastLegEffect, "StartFreezeBlastLegEffect", false);
+        if (__name_StartFreezeBlastLegEffect.Index == 0) __name_StartFreezeBlastLegEffect = new("StartFreezeBlastLegEffect");
+        var funcManaged = this.FindFunction(__name_StartFreezeBlastLegEffect, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -156,7 +162,8 @@ public partial class RPawnBossClayfaceBase : BmSDK.BmGame.RPawnVillain, BmSDK.IG
     /// </summary>
     public unsafe override void StartFreezeBlastTorsoEffect()
     {
-        var funcManaged = this.FindFunction(ref __name_StartFreezeBlastTorsoEffect, "StartFreezeBlastTorsoEffect", false);
+        if (__name_StartFreezeBlastTorsoEffect.Index == 0) __name_StartFreezeBlastTorsoEffect = new("StartFreezeBlastTorsoEffect");
+        var funcManaged = this.FindFunction(__name_StartFreezeBlastTorsoEffect, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -168,7 +175,8 @@ public partial class RPawnBossClayfaceBase : BmSDK.BmGame.RPawnVillain, BmSDK.IG
     /// </summary>
     public unsafe virtual bool AllowCamera(BmSDK.BmGame.RSpecialMoveConfig SpecialMove)
     {
-        var funcManaged = this.FindFunction(ref __name_AllowCamera, "AllowCamera", false);
+        if (__name_AllowCamera.Index == 0) __name_AllowCamera = new("AllowCamera");
+        var funcManaged = this.FindFunction(__name_AllowCamera, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(SpecialMove, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);

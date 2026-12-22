@@ -84,7 +84,8 @@ public partial class RLevelTransitionDoorMedical : BmSDK.BmGame.RLevelTransition
     /// </summary>
     public unsafe override void DetachVisibleComponents()
     {
-        var funcManaged = this.FindFunction(ref __name_DetachVisibleComponents, "DetachVisibleComponents", false);
+        if (__name_DetachVisibleComponents.Index == 0) __name_DetachVisibleComponents = new("DetachVisibleComponents");
+        var funcManaged = this.FindFunction(__name_DetachVisibleComponents, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -96,7 +97,8 @@ public partial class RLevelTransitionDoorMedical : BmSDK.BmGame.RLevelTransition
     /// </summary>
     public unsafe override void AttachVisibleComponents()
     {
-        var funcManaged = this.FindFunction(ref __name_AttachVisibleComponents, "AttachVisibleComponents", false);
+        if (__name_AttachVisibleComponents.Index == 0) __name_AttachVisibleComponents = new("AttachVisibleComponents");
+        var funcManaged = this.FindFunction(__name_AttachVisibleComponents, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

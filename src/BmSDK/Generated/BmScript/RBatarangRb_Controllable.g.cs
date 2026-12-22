@@ -84,7 +84,8 @@ public partial class RBatarangRb_Controllable : BmSDK.BmScript.RBatarang_Control
     /// </summary>
     public unsafe override BmSDK.FString GetReversePromptName()
     {
-        var funcManaged = this.FindFunction(ref __name_GetReversePromptName, "GetReversePromptName", false);
+        if (__name_GetReversePromptName.Index == 0) __name_GetReversePromptName = new("GetReversePromptName");
+        var funcManaged = this.FindFunction(__name_GetReversePromptName, false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(paramsPtr + 0);

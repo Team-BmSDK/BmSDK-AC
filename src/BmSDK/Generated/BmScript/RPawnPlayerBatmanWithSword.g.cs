@@ -84,7 +84,8 @@ public partial class RPawnPlayerBatmanWithSword : BmSDK.BmScript.RPawnPlayerBm, 
     /// </summary>
     public unsafe override void SpawnWeaponDestroy(BmSDK.BmGame.RPawnVillain TargetPawn)
     {
-        var funcManaged = this.FindFunction(ref __name_SpawnWeaponDestroy, "SpawnWeaponDestroy", false);
+        if (__name_SpawnWeaponDestroy.Index == 0) __name_SpawnWeaponDestroy = new("SpawnWeaponDestroy");
+        var funcManaged = this.FindFunction(__name_SpawnWeaponDestroy, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(TargetPawn, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -97,7 +98,8 @@ public partial class RPawnPlayerBatmanWithSword : BmSDK.BmScript.RPawnPlayerBm, 
     /// </summary>
     public unsafe override void SpawnFailMove(BmSDK.FName FailAnim, bool bCanBecomeThrow = default, bool bCanBecomeTakedown = default, bool bCanBecomeFloorTakedown = default, bool bCanBecomeWeaponDestroy = default, BmSDK.FName FailCapeState = default)
     {
-        var funcManaged = this.FindFunction(ref __name_SpawnFailMove, "SpawnFailMove", false);
+        if (__name_SpawnFailMove.Index == 0) __name_SpawnFailMove = new("SpawnFailMove");
+        var funcManaged = this.FindFunction(__name_SpawnFailMove, false);
         byte* paramsPtr = stackalloc byte[32];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(FailAnim, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bCanBecomeThrow, paramsPtr + 8);
@@ -115,7 +117,8 @@ public partial class RPawnPlayerBatmanWithSword : BmSDK.BmScript.RPawnPlayerBm, 
     /// </summary>
     public unsafe override BmSDK.Class GetProjectileCounterClass()
     {
-        var funcManaged = this.FindFunction(ref __name_GetProjectileCounterClass, "GetProjectileCounterClass", false);
+        if (__name_GetProjectileCounterClass.Index == 0) __name_GetProjectileCounterClass = new("GetProjectileCounterClass");
+        var funcManaged = this.FindFunction(__name_GetProjectileCounterClass, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Class>(paramsPtr + 0);
@@ -127,7 +130,8 @@ public partial class RPawnPlayerBatmanWithSword : BmSDK.BmScript.RPawnPlayerBm, 
     /// </summary>
     public unsafe override BmSDK.FName GetFailMovementStance()
     {
-        var funcManaged = this.FindFunction(ref __name_GetFailMovementStance, "GetFailMovementStance", false);
+        if (__name_GetFailMovementStance.Index == 0) __name_GetFailMovementStance = new("GetFailMovementStance");
+        var funcManaged = this.FindFunction(__name_GetFailMovementStance, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(paramsPtr + 0);
@@ -139,7 +143,8 @@ public partial class RPawnPlayerBatmanWithSword : BmSDK.BmScript.RPawnPlayerBm, 
     /// </summary>
     public unsafe override BmSDK.FName GetHitReactionMovementPose()
     {
-        var funcManaged = this.FindFunction(ref __name_GetHitReactionMovementPose, "GetHitReactionMovementPose", false);
+        if (__name_GetHitReactionMovementPose.Index == 0) __name_GetHitReactionMovementPose = new("GetHitReactionMovementPose");
+        var funcManaged = this.FindFunction(__name_GetHitReactionMovementPose, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(paramsPtr + 0);
@@ -151,7 +156,8 @@ public partial class RPawnPlayerBatmanWithSword : BmSDK.BmScript.RPawnPlayerBm, 
     /// </summary>
     public unsafe override BmSDK.FName GetRedirectMovementPose()
     {
-        var funcManaged = this.FindFunction(ref __name_GetRedirectMovementPose, "GetRedirectMovementPose", false);
+        if (__name_GetRedirectMovementPose.Index == 0) __name_GetRedirectMovementPose = new("GetRedirectMovementPose");
+        var funcManaged = this.FindFunction(__name_GetRedirectMovementPose, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(paramsPtr + 0);
@@ -163,7 +169,8 @@ public partial class RPawnPlayerBatmanWithSword : BmSDK.BmScript.RPawnPlayerBm, 
     /// </summary>
     public unsafe override BmSDK.FName GetEvadeMovementStance()
     {
-        var funcManaged = this.FindFunction(ref __name_GetEvadeMovementStance, "GetEvadeMovementStance", false);
+        if (__name_GetEvadeMovementStance.Index == 0) __name_GetEvadeMovementStance = new("GetEvadeMovementStance");
+        var funcManaged = this.FindFunction(__name_GetEvadeMovementStance, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(paramsPtr + 0);
@@ -175,7 +182,8 @@ public partial class RPawnPlayerBatmanWithSword : BmSDK.BmScript.RPawnPlayerBm, 
     /// </summary>
     public unsafe override void SpawnComboTakeDown(BmSDK.BmGame.RPawnVillain TargetPawn)
     {
-        var funcManaged = this.FindFunction(ref __name_SpawnComboTakeDown, "SpawnComboTakeDown", false);
+        if (__name_SpawnComboTakeDown.Index == 0) __name_SpawnComboTakeDown = new("SpawnComboTakeDown");
+        var funcManaged = this.FindFunction(__name_SpawnComboTakeDown, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(TargetPawn, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -188,7 +196,8 @@ public partial class RPawnPlayerBatmanWithSword : BmSDK.BmScript.RPawnPlayerBm, 
     /// </summary>
     public unsafe override void Bump(BmSDK.Engine.Actor Other, BmSDK.Engine.PrimitiveComponent OtherComp, System.Numerics.Vector3 HitNormal)
     {
-        var funcManaged = this.FindFunction(ref __name_Bump, "Bump", false);
+        if (__name_Bump.Index == 0) __name_Bump = new("Bump");
+        var funcManaged = this.FindFunction(__name_Bump, false);
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Other, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(OtherComp, paramsPtr + 4);
@@ -203,7 +212,8 @@ public partial class RPawnPlayerBatmanWithSword : BmSDK.BmScript.RPawnPlayerBm, 
     /// </summary>
     public unsafe override void AddMovementMovesToWeaponConfig(BmSDK.BmGame.RWeaponConfig WeaponConfig)
     {
-        var funcManaged = this.FindFunction(ref __name_AddMovementMovesToWeaponConfig, "AddMovementMovesToWeaponConfig", false);
+        if (__name_AddMovementMovesToWeaponConfig.Index == 0) __name_AddMovementMovesToWeaponConfig = new("AddMovementMovesToWeaponConfig");
+        var funcManaged = this.FindFunction(__name_AddMovementMovesToWeaponConfig, false);
         byte* paramsPtr = stackalloc byte[464];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(WeaponConfig, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -216,7 +226,8 @@ public partial class RPawnPlayerBatmanWithSword : BmSDK.BmScript.RPawnPlayerBm, 
     /// </summary>
     public unsafe override BmSDK.BmGame.RWeaponConfig CreateUnarmedWeaponConfig()
     {
-        var funcManaged = this.FindFunction(ref __name_CreateUnarmedWeaponConfig, "CreateUnarmedWeaponConfig", false);
+        if (__name_CreateUnarmedWeaponConfig.Index == 0) __name_CreateUnarmedWeaponConfig = new("CreateUnarmedWeaponConfig");
+        var funcManaged = this.FindFunction(__name_CreateUnarmedWeaponConfig, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RWeaponConfig>(paramsPtr + 0);
@@ -267,7 +278,8 @@ public partial class RPawnPlayerBatmanWithSword : BmSDK.BmScript.RPawnPlayerBm, 
     /// </summary>
     public unsafe override void DeInitAttackMoveWeapons()
     {
-        var funcManaged = this.FindFunction(ref __name_DeInitAttackMoveWeapons, "DeInitAttackMoveWeapons", false);
+        if (__name_DeInitAttackMoveWeapons.Index == 0) __name_DeInitAttackMoveWeapons = new("DeInitAttackMoveWeapons");
+        var funcManaged = this.FindFunction(__name_DeInitAttackMoveWeapons, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -279,7 +291,8 @@ public partial class RPawnPlayerBatmanWithSword : BmSDK.BmScript.RPawnPlayerBm, 
     /// </summary>
     public unsafe override void InitAttackMoveWeapons(bool bMirrored)
     {
-        var funcManaged = this.FindFunction(ref __name_InitAttackMoveWeapons, "InitAttackMoveWeapons", false);
+        if (__name_InitAttackMoveWeapons.Index == 0) __name_InitAttackMoveWeapons = new("InitAttackMoveWeapons");
+        var funcManaged = this.FindFunction(__name_InitAttackMoveWeapons, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bMirrored, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -292,7 +305,8 @@ public partial class RPawnPlayerBatmanWithSword : BmSDK.BmScript.RPawnPlayerBm, 
     /// </summary>
     public unsafe override void NotifyGadgetEquip(bool equip)
     {
-        var funcManaged = this.FindFunction(ref __name_NotifyGadgetEquip, "NotifyGadgetEquip", false);
+        if (__name_NotifyGadgetEquip.Index == 0) __name_NotifyGadgetEquip = new("NotifyGadgetEquip");
+        var funcManaged = this.FindFunction(__name_NotifyGadgetEquip, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(equip, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -305,7 +319,8 @@ public partial class RPawnPlayerBatmanWithSword : BmSDK.BmScript.RPawnPlayerBm, 
     /// </summary>
     public unsafe override bool OverrideChangeRunningModeStance()
     {
-        var funcManaged = this.FindFunction(ref __name_OverrideChangeRunningModeStance, "OverrideChangeRunningModeStance", false);
+        if (__name_OverrideChangeRunningModeStance.Index == 0) __name_OverrideChangeRunningModeStance = new("OverrideChangeRunningModeStance");
+        var funcManaged = this.FindFunction(__name_OverrideChangeRunningModeStance, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
@@ -317,7 +332,8 @@ public partial class RPawnPlayerBatmanWithSword : BmSDK.BmScript.RPawnPlayerBm, 
     /// </summary>
     public unsafe override bool OverrideChangeWalkingModeStance()
     {
-        var funcManaged = this.FindFunction(ref __name_OverrideChangeWalkingModeStance, "OverrideChangeWalkingModeStance", false);
+        if (__name_OverrideChangeWalkingModeStance.Index == 0) __name_OverrideChangeWalkingModeStance = new("OverrideChangeWalkingModeStance");
+        var funcManaged = this.FindFunction(__name_OverrideChangeWalkingModeStance, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
@@ -329,7 +345,8 @@ public partial class RPawnPlayerBatmanWithSword : BmSDK.BmScript.RPawnPlayerBm, 
     /// </summary>
     public unsafe override void Tick(float DeltaTime)
     {
-        var funcManaged = this.FindFunction(ref __name_Tick, "Tick", false);
+        if (__name_Tick.Index == 0) __name_Tick = new("Tick");
+        var funcManaged = this.FindFunction(__name_Tick, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -342,7 +359,8 @@ public partial class RPawnPlayerBatmanWithSword : BmSDK.BmScript.RPawnPlayerBm, 
     /// </summary>
     public unsafe override BmSDK.FName GetSlideEndMovementStance()
     {
-        var funcManaged = this.FindFunction(ref __name_GetSlideEndMovementStance, "GetSlideEndMovementStance", false);
+        if (__name_GetSlideEndMovementStance.Index == 0) __name_GetSlideEndMovementStance = new("GetSlideEndMovementStance");
+        var funcManaged = this.FindFunction(__name_GetSlideEndMovementStance, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(paramsPtr + 0);
@@ -354,7 +372,8 @@ public partial class RPawnPlayerBatmanWithSword : BmSDK.BmScript.RPawnPlayerBm, 
     /// </summary>
     public unsafe override BmSDK.FName GetStrikeMovementStance()
     {
-        var funcManaged = this.FindFunction(ref __name_GetStrikeMovementStance, "GetStrikeMovementStance", false);
+        if (__name_GetStrikeMovementStance.Index == 0) __name_GetStrikeMovementStance = new("GetStrikeMovementStance");
+        var funcManaged = this.FindFunction(__name_GetStrikeMovementStance, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(paramsPtr + 0);
@@ -366,7 +385,8 @@ public partial class RPawnPlayerBatmanWithSword : BmSDK.BmScript.RPawnPlayerBm, 
     /// </summary>
     public unsafe override BmSDK.Class GetQuickStrikeDamageType()
     {
-        var funcManaged = this.FindFunction(ref __name_GetQuickStrikeDamageType, "GetQuickStrikeDamageType", false);
+        if (__name_GetQuickStrikeDamageType.Index == 0) __name_GetQuickStrikeDamageType = new("GetQuickStrikeDamageType");
+        var funcManaged = this.FindFunction(__name_GetQuickStrikeDamageType, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Class>(paramsPtr + 0);
@@ -378,7 +398,8 @@ public partial class RPawnPlayerBatmanWithSword : BmSDK.BmScript.RPawnPlayerBm, 
     /// </summary>
     public unsafe override BmSDK.Class GetQuickStrikeType()
     {
-        var funcManaged = this.FindFunction(ref __name_GetQuickStrikeType, "GetQuickStrikeType", false);
+        if (__name_GetQuickStrikeType.Index == 0) __name_GetQuickStrikeType = new("GetQuickStrikeType");
+        var funcManaged = this.FindFunction(__name_GetQuickStrikeType, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Class>(paramsPtr + 0);
@@ -390,7 +411,8 @@ public partial class RPawnPlayerBatmanWithSword : BmSDK.BmScript.RPawnPlayerBm, 
     /// </summary>
     public unsafe override BmSDK.Class GetHeavyStrikeType()
     {
-        var funcManaged = this.FindFunction(ref __name_GetHeavyStrikeType, "GetHeavyStrikeType", false);
+        if (__name_GetHeavyStrikeType.Index == 0) __name_GetHeavyStrikeType = new("GetHeavyStrikeType");
+        var funcManaged = this.FindFunction(__name_GetHeavyStrikeType, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Class>(paramsPtr + 0);
@@ -402,7 +424,8 @@ public partial class RPawnPlayerBatmanWithSword : BmSDK.BmScript.RPawnPlayerBm, 
     /// </summary>
     public unsafe override BmSDK.Class GetHeavyStrikeDamageType()
     {
-        var funcManaged = this.FindFunction(ref __name_GetHeavyStrikeDamageType, "GetHeavyStrikeDamageType", false);
+        if (__name_GetHeavyStrikeDamageType.Index == 0) __name_GetHeavyStrikeDamageType = new("GetHeavyStrikeDamageType");
+        var funcManaged = this.FindFunction(__name_GetHeavyStrikeDamageType, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Class>(paramsPtr + 0);
@@ -453,7 +476,8 @@ public partial class RPawnPlayerBatmanWithSword : BmSDK.BmScript.RPawnPlayerBm, 
     /// </summary>
     public unsafe override BmSDK.FName GetCinematicModeMovementStance()
     {
-        var funcManaged = this.FindFunction(ref __name_GetCinematicModeMovementStance, "GetCinematicModeMovementStance", false);
+        if (__name_GetCinematicModeMovementStance.Index == 0) __name_GetCinematicModeMovementStance = new("GetCinematicModeMovementStance");
+        var funcManaged = this.FindFunction(__name_GetCinematicModeMovementStance, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(paramsPtr + 0);
@@ -465,7 +489,8 @@ public partial class RPawnPlayerBatmanWithSword : BmSDK.BmScript.RPawnPlayerBm, 
     /// </summary>
     public unsafe override BmSDK.Class GetRunningStrikeClass()
     {
-        var funcManaged = this.FindFunction(ref __name_GetRunningStrikeClass, "GetRunningStrikeClass", false);
+        if (__name_GetRunningStrikeClass.Index == 0) __name_GetRunningStrikeClass = new("GetRunningStrikeClass");
+        var funcManaged = this.FindFunction(__name_GetRunningStrikeClass, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Class>(paramsPtr + 0);
@@ -477,7 +502,8 @@ public partial class RPawnPlayerBatmanWithSword : BmSDK.BmScript.RPawnPlayerBm, 
     /// </summary>
     public unsafe override BmSDK.Class GetStunMove()
     {
-        var funcManaged = this.FindFunction(ref __name_GetStunMove, "GetStunMove", false);
+        if (__name_GetStunMove.Index == 0) __name_GetStunMove = new("GetStunMove");
+        var funcManaged = this.FindFunction(__name_GetStunMove, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Class>(paramsPtr + 0);
@@ -489,7 +515,8 @@ public partial class RPawnPlayerBatmanWithSword : BmSDK.BmScript.RPawnPlayerBm, 
     /// </summary>
     public unsafe override void SetIsValidCombatant(bool bNewValue)
     {
-        var funcManaged = this.FindFunction(ref __name_SetIsValidCombatant, "SetIsValidCombatant", false);
+        if (__name_SetIsValidCombatant.Index == 0) __name_SetIsValidCombatant = new("SetIsValidCombatant");
+        var funcManaged = this.FindFunction(__name_SetIsValidCombatant, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bNewValue, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -502,7 +529,8 @@ public partial class RPawnPlayerBatmanWithSword : BmSDK.BmScript.RPawnPlayerBm, 
     /// </summary>
     public unsafe override void Destroyed()
     {
-        var funcManaged = this.FindFunction(ref __name_Destroyed, "Destroyed", false);
+        if (__name_Destroyed.Index == 0) __name_Destroyed = new("Destroyed");
+        var funcManaged = this.FindFunction(__name_Destroyed, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -514,7 +542,8 @@ public partial class RPawnPlayerBatmanWithSword : BmSDK.BmScript.RPawnPlayerBm, 
     /// </summary>
     public unsafe override void PlayDying(BmSDK.Class DamageType, System.Numerics.Vector3 HitLoc)
     {
-        var funcManaged = this.FindFunction(ref __name_PlayDying, "PlayDying", false);
+        if (__name_PlayDying.Index == 0) __name_PlayDying = new("PlayDying");
+        var funcManaged = this.FindFunction(__name_PlayDying, false);
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DamageType, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(HitLoc, paramsPtr + 4);
@@ -581,7 +610,8 @@ public partial class RPawnPlayerBatmanWithSword : BmSDK.BmScript.RPawnPlayerBm, 
     /// </summary>
     public unsafe override void PostBeginPlay()
     {
-        var funcManaged = this.FindFunction(ref __name_PostBeginPlay, "PostBeginPlay", false);
+        if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
+        var funcManaged = this.FindFunction(__name_PostBeginPlay, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -619,7 +649,8 @@ public partial class RPawnPlayerBatmanWithSword : BmSDK.BmScript.RPawnPlayerBm, 
     /// </summary>
     public unsafe override void PossessedBy(BmSDK.Engine.Controller C, bool bVehicleTransition)
     {
-        var funcManaged = this.FindFunction(ref __name_PossessedBy, "PossessedBy", false);
+        if (__name_PossessedBy.Index == 0) __name_PossessedBy = new("PossessedBy");
+        var funcManaged = this.FindFunction(__name_PossessedBy, false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(C, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bVehicleTransition, paramsPtr + 4);
@@ -633,7 +664,8 @@ public partial class RPawnPlayerBatmanWithSword : BmSDK.BmScript.RPawnPlayerBm, 
     /// </summary>
     public unsafe override BmSDK.BmGame.RAddContentPlayerCharacter GetPlayerConfig(out BmSDK.BmGame.RAddContentPlayerCharacterMesh MeshData)
     {
-        var funcManaged = this.FindFunction(ref __name_GetPlayerConfig, "GetPlayerConfig", false);
+        if (__name_GetPlayerConfig.Index == 0) __name_GetPlayerConfig = new("GetPlayerConfig");
+        var funcManaged = this.FindFunction(__name_GetPlayerConfig, false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         MeshData = BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RAddContentPlayerCharacterMesh>(paramsPtr + 0);
@@ -646,7 +678,8 @@ public partial class RPawnPlayerBatmanWithSword : BmSDK.BmScript.RPawnPlayerBm, 
     /// </summary>
     public unsafe override BmSDK.Class CounterClass()
     {
-        var funcManaged = this.FindFunction(ref __name_CounterClass, "CounterClass", false);
+        if (__name_CounterClass.Index == 0) __name_CounterClass = new("CounterClass");
+        var funcManaged = this.FindFunction(__name_CounterClass, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Class>(paramsPtr + 0);

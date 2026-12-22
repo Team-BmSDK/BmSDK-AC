@@ -84,7 +84,8 @@ public partial class RFireExtinguisherTrapBase : BmSDK.Engine.Actor, BmSDK.IGame
     /// </summary>
     public unsafe virtual void HitByGel()
     {
-        var funcManaged = this.FindFunction(ref __name_HitByGel, "HitByGel", false);
+        if (__name_HitByGel.Index == 0) __name_HitByGel = new("HitByGel");
+        var funcManaged = this.FindFunction(__name_HitByGel, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

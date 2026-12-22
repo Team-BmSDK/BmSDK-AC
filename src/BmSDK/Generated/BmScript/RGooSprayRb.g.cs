@@ -84,7 +84,8 @@ public partial class RGooSprayRb : BmSDK.BmGame.RGooSpray, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual void PlayedHostageInDangerLine()
     {
-        var funcManaged = this.FindFunction(ref __name_PlayedHostageInDangerLine, "PlayedHostageInDangerLine", false);
+        if (__name_PlayedHostageInDangerLine.Index == 0) __name_PlayedHostageInDangerLine = new("PlayedHostageInDangerLine");
+        var funcManaged = this.FindFunction(__name_PlayedHostageInDangerLine, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -96,7 +97,8 @@ public partial class RGooSprayRb : BmSDK.BmGame.RGooSpray, BmSDK.IGameObject
     /// </summary>
     public unsafe override void StartGelSpray()
     {
-        var funcManaged = this.FindFunction(ref __name_StartGelSpray, "StartGelSpray", false);
+        if (__name_StartGelSpray.Index == 0) __name_StartGelSpray = new("StartGelSpray");
+        var funcManaged = this.FindFunction(__name_StartGelSpray, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -108,7 +110,8 @@ public partial class RGooSprayRb : BmSDK.BmGame.RGooSpray, BmSDK.IGameObject
     /// </summary>
     public unsafe override void PlayHostageInDangerLine()
     {
-        var funcManaged = this.FindFunction(ref __name_PlayHostageInDangerLine, "PlayHostageInDangerLine", false);
+        if (__name_PlayHostageInDangerLine.Index == 0) __name_PlayHostageInDangerLine = new("PlayHostageInDangerLine");
+        var funcManaged = this.FindFunction(__name_PlayHostageInDangerLine, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -120,7 +123,8 @@ public partial class RGooSprayRb : BmSDK.BmGame.RGooSpray, BmSDK.IGameObject
     /// </summary>
     public unsafe override void PlayDetonateAudio()
     {
-        var funcManaged = this.FindFunction(ref __name_PlayDetonateAudio, "PlayDetonateAudio", false);
+        if (__name_PlayDetonateAudio.Index == 0) __name_PlayDetonateAudio = new("PlayDetonateAudio");
+        var funcManaged = this.FindFunction(__name_PlayDetonateAudio, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

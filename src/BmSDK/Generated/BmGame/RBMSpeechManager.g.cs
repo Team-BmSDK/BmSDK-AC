@@ -124,7 +124,8 @@ public partial class RBMSpeechManager : BmSDK.Engine.ActorComponent, BmSDK.IGame
     /// </summary>
     public unsafe virtual bool InternalIsEmoting()
     {
-        var funcManaged = this.FindFunction(ref __name_InternalIsEmoting, "InternalIsEmoting", false);
+        if (__name_InternalIsEmoting.Index == 0) __name_InternalIsEmoting = new("InternalIsEmoting");
+        var funcManaged = this.FindFunction(__name_InternalIsEmoting, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
@@ -136,7 +137,8 @@ public partial class RBMSpeechManager : BmSDK.Engine.ActorComponent, BmSDK.IGame
     /// </summary>
     public unsafe virtual bool InternalIsSpeaking_Old()
     {
-        var funcManaged = this.FindFunction(ref __name_InternalIsSpeaking_Old, "InternalIsSpeaking_Old", false);
+        if (__name_InternalIsSpeaking_Old.Index == 0) __name_InternalIsSpeaking_Old = new("InternalIsSpeaking_Old");
+        var funcManaged = this.FindFunction(__name_InternalIsSpeaking_Old, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
@@ -274,7 +276,8 @@ public partial class RBMSpeechManager : BmSDK.Engine.ActorComponent, BmSDK.IGame
     /// </summary>
     public unsafe virtual void StopActualEvent_FaceFX()
     {
-        var funcManaged = this.FindFunction(ref __name_StopActualEvent_FaceFX, "StopActualEvent_FaceFX", false);
+        if (__name_StopActualEvent_FaceFX.Index == 0) __name_StopActualEvent_FaceFX = new("StopActualEvent_FaceFX");
+        var funcManaged = this.FindFunction(__name_StopActualEvent_FaceFX, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -391,7 +394,8 @@ public partial class RBMSpeechManager : BmSDK.Engine.ActorComponent, BmSDK.IGame
     /// </summary>
     public unsafe virtual void ClearSpeech()
     {
-        var funcManaged = this.FindFunction(ref __name_ClearSpeech, "ClearSpeech", false);
+        if (__name_ClearSpeech.Index == 0) __name_ClearSpeech = new("ClearSpeech");
+        var funcManaged = this.FindFunction(__name_ClearSpeech, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

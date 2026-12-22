@@ -106,7 +106,8 @@ public partial class RAEC_CasualtyBase : BmSDK.BmGame.RAlertEventCoordinatorBase
     /// </summary>
     public unsafe virtual void SonicBatarangTakedown()
     {
-        var funcManaged = this.FindFunction(ref __name_SonicBatarangTakedown, "SonicBatarangTakedown", false);
+        if (__name_SonicBatarangTakedown.Index == 0) __name_SonicBatarangTakedown = new("SonicBatarangTakedown");
+        var funcManaged = this.FindFunction(__name_SonicBatarangTakedown, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -118,7 +119,8 @@ public partial class RAEC_CasualtyBase : BmSDK.BmGame.RAlertEventCoordinatorBase
     /// </summary>
     public unsafe virtual void PostCutNotify(System.Numerics.Vector3 ImpactLoc)
     {
-        var funcManaged = this.FindFunction(ref __name_PostCutNotify, "PostCutNotify", false);
+        if (__name_PostCutNotify.Index == 0) __name_PostCutNotify = new("PostCutNotify");
+        var funcManaged = this.FindFunction(__name_PostCutNotify, false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ImpactLoc, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -131,7 +133,8 @@ public partial class RAEC_CasualtyBase : BmSDK.BmGame.RAlertEventCoordinatorBase
     /// </summary>
     public unsafe virtual void PawnTakenDown()
     {
-        var funcManaged = this.FindFunction(ref __name_PawnTakenDown, "PawnTakenDown", false);
+        if (__name_PawnTakenDown.Index == 0) __name_PawnTakenDown = new("PawnTakenDown");
+        var funcManaged = this.FindFunction(__name_PawnTakenDown, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -143,7 +146,8 @@ public partial class RAEC_CasualtyBase : BmSDK.BmGame.RAlertEventCoordinatorBase
     /// </summary>
     public unsafe virtual void NotifyRopeCut(BmSDK.BmGame.RBatarangProjectile Brang)
     {
-        var funcManaged = this.FindFunction(ref __name_NotifyRopeCut, "NotifyRopeCut", false);
+        if (__name_NotifyRopeCut.Index == 0) __name_NotifyRopeCut = new("NotifyRopeCut");
+        var funcManaged = this.FindFunction(__name_NotifyRopeCut, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Brang, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -156,7 +160,8 @@ public partial class RAEC_CasualtyBase : BmSDK.BmGame.RAlertEventCoordinatorBase
     /// </summary>
     public unsafe virtual void VillainScreamed(BmSDK.BmGame.RBMAIController.CasualtyScreamReason ScreamReason)
     {
-        var funcManaged = this.FindFunction(ref __name_VillainScreamed, "VillainScreamed", false);
+        if (__name_VillainScreamed.Index == 0) __name_VillainScreamed = new("VillainScreamed");
+        var funcManaged = this.FindFunction(__name_VillainScreamed, false);
         byte* paramsPtr = stackalloc byte[1];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ScreamReason, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -169,7 +174,8 @@ public partial class RAEC_CasualtyBase : BmSDK.BmGame.RAlertEventCoordinatorBase
     /// </summary>
     public unsafe virtual void CasFound(BmSDK.BmGame.RBMAIController Spotter)
     {
-        var funcManaged = this.FindFunction(ref __name_CasFound, "CasFound", false);
+        if (__name_CasFound.Index == 0) __name_CasFound = new("CasFound");
+        var funcManaged = this.FindFunction(__name_CasFound, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Spotter, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);

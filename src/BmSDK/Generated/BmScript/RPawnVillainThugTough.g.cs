@@ -84,7 +84,8 @@ public partial class RPawnVillainThugTough : BmSDK.BmGame.RPawnVillainThug, BmSD
     /// </summary>
     public unsafe override BmSDK.Engine.AnimSet GetFailedPairedAnimMoveAnimsetCw()
     {
-        var funcManaged = this.FindFunction(ref __name_GetFailedPairedAnimMoveAnimsetCw, "GetFailedPairedAnimMoveAnimsetCw", false);
+        if (__name_GetFailedPairedAnimMoveAnimsetCw.Index == 0) __name_GetFailedPairedAnimMoveAnimsetCw = new("GetFailedPairedAnimMoveAnimsetCw");
+        var funcManaged = this.FindFunction(__name_GetFailedPairedAnimMoveAnimsetCw, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AnimSet>(paramsPtr + 0);
@@ -96,7 +97,8 @@ public partial class RPawnVillainThugTough : BmSDK.BmGame.RPawnVillainThug, BmSD
     /// </summary>
     public unsafe override BmSDK.Engine.AnimSet GetFailedPairedAnimMoveAnimsetBm()
     {
-        var funcManaged = this.FindFunction(ref __name_GetFailedPairedAnimMoveAnimsetBm, "GetFailedPairedAnimMoveAnimsetBm", false);
+        if (__name_GetFailedPairedAnimMoveAnimsetBm.Index == 0) __name_GetFailedPairedAnimMoveAnimsetBm = new("GetFailedPairedAnimMoveAnimsetBm");
+        var funcManaged = this.FindFunction(__name_GetFailedPairedAnimMoveAnimsetBm, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AnimSet>(paramsPtr + 0);
@@ -108,7 +110,8 @@ public partial class RPawnVillainThugTough : BmSDK.BmGame.RPawnVillainThug, BmSD
     /// </summary>
     public unsafe override void GetFailedPairedAnimMoveAnimset(out BmSDK.Engine.AnimSet MyAnimset, BmSDK.BmGame.RPawnCombat OtherPawn)
     {
-        var funcManaged = this.FindFunction(ref __name_GetFailedPairedAnimMoveAnimset, "GetFailedPairedAnimMoveAnimset", false);
+        if (__name_GetFailedPairedAnimMoveAnimset.Index == 0) __name_GetFailedPairedAnimMoveAnimset = new("GetFailedPairedAnimMoveAnimset");
+        var funcManaged = this.FindFunction(__name_GetFailedPairedAnimMoveAnimset, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(OtherPawn, paramsPtr + 4);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -122,7 +125,8 @@ public partial class RPawnVillainThugTough : BmSDK.BmGame.RPawnVillainThug, BmSD
     /// </summary>
     public unsafe override void SetHealth()
     {
-        var funcManaged = this.FindFunction(ref __name_SetHealth, "SetHealth", false);
+        if (__name_SetHealth.Index == 0) __name_SetHealth = new("SetHealth");
+        var funcManaged = this.FindFunction(__name_SetHealth, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

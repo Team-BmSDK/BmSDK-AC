@@ -79,7 +79,8 @@ public partial class RAEC_Sub_Formation : BmSDK.BmGame.RAlertEventCoordinatorBas
     /// </summary>
     public unsafe virtual bool WantsLeaderToWait()
     {
-        var funcManaged = this.FindFunction(ref __name_WantsLeaderToWait, "WantsLeaderToWait", false);
+        if (__name_WantsLeaderToWait.Index == 0) __name_WantsLeaderToWait = new("WantsLeaderToWait");
+        var funcManaged = this.FindFunction(__name_WantsLeaderToWait, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
@@ -91,7 +92,8 @@ public partial class RAEC_Sub_Formation : BmSDK.BmGame.RAlertEventCoordinatorBas
     /// </summary>
     public unsafe virtual bool IsInFormation()
     {
-        var funcManaged = this.FindFunction(ref __name_IsInFormation, "IsInFormation", false);
+        if (__name_IsInFormation.Index == 0) __name_IsInFormation = new("IsInFormation");
+        var funcManaged = this.FindFunction(__name_IsInFormation, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
@@ -103,7 +105,8 @@ public partial class RAEC_Sub_Formation : BmSDK.BmGame.RAlertEventCoordinatorBas
     /// </summary>
     public unsafe virtual void FollowTargetChanged()
     {
-        var funcManaged = this.FindFunction(ref __name_FollowTargetChanged, "FollowTargetChanged", false);
+        if (__name_FollowTargetChanged.Index == 0) __name_FollowTargetChanged = new("FollowTargetChanged");
+        var funcManaged = this.FindFunction(__name_FollowTargetChanged, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -169,7 +172,8 @@ public partial class RAEC_Sub_Formation : BmSDK.BmGame.RAlertEventCoordinatorBas
     /// </summary>
     public unsafe override void GetThoughts(out BmSDK.TArray<BmSDK.Engine.Actor.FThought> ThoughtList)
     {
-        var funcManaged = this.FindFunction(ref __name_GetThoughts, "GetThoughts", false);
+        if (__name_GetThoughts.Index == 0) __name_GetThoughts = new("GetThoughts");
+        var funcManaged = this.FindFunction(__name_GetThoughts, false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         ThoughtList = BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.Actor.FThought>>(paramsPtr + 0);

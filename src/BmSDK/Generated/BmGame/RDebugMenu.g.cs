@@ -149,7 +149,8 @@ public partial class RDebugMenu : BmSDK.BmGame.RDynamicMenu, BmSDK.IGameObject
     /// </summary>
     public unsafe override bool DoMenu(BmSDK.Engine.Canvas C, float DeltaTime)
     {
-        var funcManaged = this.FindFunction(ref __name_DoMenu, "DoMenu", false);
+        if (__name_DoMenu.Index == 0) __name_DoMenu = new("DoMenu");
+        var funcManaged = this.FindFunction(__name_DoMenu, false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(C, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 4);
@@ -163,7 +164,8 @@ public partial class RDebugMenu : BmSDK.BmGame.RDynamicMenu, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual void ShowVersionInfo()
     {
-        var funcManaged = this.FindFunction(ref __name_ShowVersionInfo, "ShowVersionInfo", false);
+        if (__name_ShowVersionInfo.Index == 0) __name_ShowVersionInfo = new("ShowVersionInfo");
+        var funcManaged = this.FindFunction(__name_ShowVersionInfo, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

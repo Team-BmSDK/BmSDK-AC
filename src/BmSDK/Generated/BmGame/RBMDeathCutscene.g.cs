@@ -124,7 +124,8 @@ public partial class RBMDeathCutscene : BmSDK.BmGame.RBMCutsceneBase, BmSDK.IGam
     /// </summary>
     public unsafe override void PickCamera()
     {
-        var funcManaged = this.FindFunction(ref __name_PickCamera, "PickCamera", false);
+        if (__name_PickCamera.Index == 0) __name_PickCamera = new("PickCamera");
+        var funcManaged = this.FindFunction(__name_PickCamera, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -155,7 +156,8 @@ public partial class RBMDeathCutscene : BmSDK.BmGame.RBMCutsceneBase, BmSDK.IGam
     /// </summary>
     public unsafe override void InitialiseBoneFollowers(BmSDK.FName TargetBoneToFollow)
     {
-        var funcManaged = this.FindFunction(ref __name_InitialiseBoneFollowers, "InitialiseBoneFollowers", false);
+        if (__name_InitialiseBoneFollowers.Index == 0) __name_InitialiseBoneFollowers = new("InitialiseBoneFollowers");
+        var funcManaged = this.FindFunction(__name_InitialiseBoneFollowers, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(TargetBoneToFollow, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);

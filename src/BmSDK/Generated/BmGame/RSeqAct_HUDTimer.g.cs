@@ -168,7 +168,8 @@ public partial class RSeqAct_HUDTimer : BmSDK.Engine.SeqAct_Latent, BmSDK.BmGame
     /// </summary>
     public unsafe virtual bool BlockLevelName()
     {
-        var funcManaged = this.FindFunction(ref __name_BlockLevelName, "BlockLevelName", false);
+        if (__name_BlockLevelName.Index == 0) __name_BlockLevelName = new("BlockLevelName");
+        var funcManaged = this.FindFunction(__name_BlockLevelName, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);

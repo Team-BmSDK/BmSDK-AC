@@ -79,7 +79,8 @@ public partial class RBMAIAction_RestoreSpecial : BmSDK.BmGame.RBMAIAction, BmSD
     /// </summary>
     public unsafe override BmSDK.BmGame.RBMAIAction.ActionTickResult ActionTick(float DeltaTime)
     {
-        var funcManaged = this.FindFunction(ref __name_ActionTick, "ActionTick", false);
+        if (__name_ActionTick.Index == 0) __name_ActionTick = new("ActionTick");
+        var funcManaged = this.FindFunction(__name_ActionTick, false);
         byte* paramsPtr = stackalloc byte[5];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -92,7 +93,8 @@ public partial class RBMAIAction_RestoreSpecial : BmSDK.BmGame.RBMAIAction, BmSD
     /// </summary>
     public unsafe virtual void RestoreFinished()
     {
-        var funcManaged = this.FindFunction(ref __name_RestoreFinished, "RestoreFinished", false);
+        if (__name_RestoreFinished.Index == 0) __name_RestoreFinished = new("RestoreFinished");
+        var funcManaged = this.FindFunction(__name_RestoreFinished, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

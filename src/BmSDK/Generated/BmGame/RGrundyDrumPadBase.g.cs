@@ -84,7 +84,8 @@ public partial class RGrundyDrumPadBase : BmSDK.Engine.SkeletalMeshActor, BmSDK.
     /// </summary>
     public unsafe virtual void HitByExplosion()
     {
-        var funcManaged = this.FindFunction(ref __name_HitByExplosion, "HitByExplosion", false);
+        if (__name_HitByExplosion.Index == 0) __name_HitByExplosion = new("HitByExplosion");
+        var funcManaged = this.FindFunction(__name_HitByExplosion, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

@@ -143,7 +143,8 @@ public partial class RGameplayEventsHydra : BmSDK.Engine.GameplayEventsWriter, B
     /// </summary>
     public unsafe override void LogSystemPollEvents()
     {
-        var funcManaged = this.FindFunction(ref __name_LogSystemPollEvents, "LogSystemPollEvents", false);
+        if (__name_LogSystemPollEvents.Index == 0) __name_LogSystemPollEvents = new("LogSystemPollEvents");
+        var funcManaged = this.FindFunction(__name_LogSystemPollEvents, false);
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -162,7 +163,8 @@ public partial class RGameplayEventsHydra : BmSDK.Engine.GameplayEventsWriter, B
     /// </summary>
     public unsafe override void LogAllPlayerPositionsEvent(int EventID)
     {
-        var funcManaged = this.FindFunction(ref __name_LogAllPlayerPositionsEvent, "LogAllPlayerPositionsEvent", false);
+        if (__name_LogAllPlayerPositionsEvent.Index == 0) __name_LogAllPlayerPositionsEvent = new("LogAllPlayerPositionsEvent");
+        var funcManaged = this.FindFunction(__name_LogAllPlayerPositionsEvent, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(EventID, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -182,7 +184,8 @@ public partial class RGameplayEventsHydra : BmSDK.Engine.GameplayEventsWriter, B
     /// </summary>
     public unsafe override void LogPlayerIntEvent(int EventID, BmSDK.Engine.Controller Player, int Value)
     {
-        var funcManaged = this.FindFunction(ref __name_LogPlayerIntEvent, "LogPlayerIntEvent", false);
+        if (__name_LogPlayerIntEvent.Index == 0) __name_LogPlayerIntEvent = new("LogPlayerIntEvent");
+        var funcManaged = this.FindFunction(__name_LogPlayerIntEvent, false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(EventID, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Player, paramsPtr + 4);
@@ -204,7 +207,8 @@ public partial class RGameplayEventsHydra : BmSDK.Engine.GameplayEventsWriter, B
     /// </summary>
     public unsafe override void Poll()
     {
-        var funcManaged = this.FindFunction(ref __name_Poll, "Poll", false);
+        if (__name_Poll.Index == 0) __name_Poll = new("Poll");
+        var funcManaged = this.FindFunction(__name_Poll, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -236,7 +240,8 @@ public partial class RGameplayEventsHydra : BmSDK.Engine.GameplayEventsWriter, B
     /// </summary>
     public unsafe virtual void Init()
     {
-        var funcManaged = this.FindFunction(ref __name_Init, "Init", false);
+        if (__name_Init.Index == 0) __name_Init = new("Init");
+        var funcManaged = this.FindFunction(__name_Init, false);
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;

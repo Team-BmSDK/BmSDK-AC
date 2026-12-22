@@ -84,7 +84,8 @@ public partial class RDisruptableObjectBase : BmSDK.Engine.Actor, BmSDK.BmGame.R
     /// </summary>
     public unsafe virtual bool DisallowLongRangeResonator()
     {
-        var funcManaged = this.FindFunction(ref __name_DisallowLongRangeResonator, "DisallowLongRangeResonator", false);
+        if (__name_DisallowLongRangeResonator.Index == 0) __name_DisallowLongRangeResonator = new("DisallowLongRangeResonator");
+        var funcManaged = this.FindFunction(__name_DisallowLongRangeResonator, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
@@ -241,7 +242,8 @@ public partial class RDisruptableObjectBase : BmSDK.Engine.Actor, BmSDK.BmGame.R
     /// </summary>
     public unsafe virtual BmSDK.Engine.RDialogueLine GetNoCodesFailedDialogueLine()
     {
-        var funcManaged = this.FindFunction(ref __name_GetNoCodesFailedDialogueLine, "GetNoCodesFailedDialogueLine", false);
+        if (__name_GetNoCodesFailedDialogueLine.Index == 0) __name_GetNoCodesFailedDialogueLine = new("GetNoCodesFailedDialogueLine");
+        var funcManaged = this.FindFunction(__name_GetNoCodesFailedDialogueLine, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.RDialogueLine>(paramsPtr + 0);
@@ -253,7 +255,8 @@ public partial class RDisruptableObjectBase : BmSDK.Engine.Actor, BmSDK.BmGame.R
     /// </summary>
     public unsafe virtual int GetDifficultyLevel()
     {
-        var funcManaged = this.FindFunction(ref __name_GetDifficultyLevel, "GetDifficultyLevel", false);
+        if (__name_GetDifficultyLevel.Index == 0) __name_GetDifficultyLevel = new("GetDifficultyLevel");
+        var funcManaged = this.FindFunction(__name_GetDifficultyLevel, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<int>(paramsPtr + 0);
@@ -265,7 +268,8 @@ public partial class RDisruptableObjectBase : BmSDK.Engine.Actor, BmSDK.BmGame.R
     /// </summary>
     public unsafe virtual bool HasMultipleStages()
     {
-        var funcManaged = this.FindFunction(ref __name_HasMultipleStages, "HasMultipleStages", false);
+        if (__name_HasMultipleStages.Index == 0) __name_HasMultipleStages = new("HasMultipleStages");
+        var funcManaged = this.FindFunction(__name_HasMultipleStages, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
@@ -277,7 +281,8 @@ public partial class RDisruptableObjectBase : BmSDK.Engine.Actor, BmSDK.BmGame.R
     /// </summary>
     public unsafe virtual void StartResonatorMiniGame()
     {
-        var funcManaged = this.FindFunction(ref __name_StartResonatorMiniGame, "StartResonatorMiniGame", false);
+        if (__name_StartResonatorMiniGame.Index == 0) __name_StartResonatorMiniGame = new("StartResonatorMiniGame");
+        var funcManaged = this.FindFunction(__name_StartResonatorMiniGame, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -289,7 +294,8 @@ public partial class RDisruptableObjectBase : BmSDK.Engine.Actor, BmSDK.BmGame.R
     /// </summary>
     public unsafe virtual void FailedToDisrupt()
     {
-        var funcManaged = this.FindFunction(ref __name_FailedToDisrupt, "FailedToDisrupt", false);
+        if (__name_FailedToDisrupt.Index == 0) __name_FailedToDisrupt = new("FailedToDisrupt");
+        var funcManaged = this.FindFunction(__name_FailedToDisrupt, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -327,7 +333,8 @@ public partial class RDisruptableObjectBase : BmSDK.Engine.Actor, BmSDK.BmGame.R
     /// </summary>
     public unsafe virtual bool StillDisruptable()
     {
-        var funcManaged = this.FindFunction(ref __name_StillDisruptable, "StillDisruptable", false);
+        if (__name_StillDisruptable.Index == 0) __name_StillDisruptable = new("StillDisruptable");
+        var funcManaged = this.FindFunction(__name_StillDisruptable, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
@@ -352,7 +359,8 @@ public partial class RDisruptableObjectBase : BmSDK.Engine.Actor, BmSDK.BmGame.R
     /// </summary>
     public unsafe virtual void SuccessfullyDisrupted()
     {
-        var funcManaged = this.FindFunction(ref __name_SuccessfullyDisrupted, "SuccessfullyDisrupted", false);
+        if (__name_SuccessfullyDisrupted.Index == 0) __name_SuccessfullyDisrupted = new("SuccessfullyDisrupted");
+        var funcManaged = this.FindFunction(__name_SuccessfullyDisrupted, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -364,7 +372,8 @@ public partial class RDisruptableObjectBase : BmSDK.Engine.Actor, BmSDK.BmGame.R
     /// </summary>
     public unsafe virtual void GetDifficulty(out float Threshold, out float BuildUpTime, out float LeftMaxAngVelocity, out float RightMaxAngVelocity, int DifficultyMod = default)
     {
-        var funcManaged = this.FindFunction(ref __name_GetDifficulty, "GetDifficulty", false);
+        if (__name_GetDifficulty.Index == 0) __name_GetDifficulty = new("GetDifficulty");
+        var funcManaged = this.FindFunction(__name_GetDifficulty, false);
         byte* paramsPtr = stackalloc byte[28];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DifficultyMod, paramsPtr + 16);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -381,7 +390,8 @@ public partial class RDisruptableObjectBase : BmSDK.Engine.Actor, BmSDK.BmGame.R
     /// </summary>
     public unsafe override void SetInvestigateHighlighted(BmSDK.Engine.MaterialInstanceConstant highMat, bool On)
     {
-        var funcManaged = this.FindFunction(ref __name_SetInvestigateHighlighted, "SetInvestigateHighlighted", false);
+        if (__name_SetInvestigateHighlighted.Index == 0) __name_SetInvestigateHighlighted = new("SetInvestigateHighlighted");
+        var funcManaged = this.FindFunction(__name_SetInvestigateHighlighted, false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(highMat, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(On, paramsPtr + 4);
@@ -395,7 +405,8 @@ public partial class RDisruptableObjectBase : BmSDK.Engine.Actor, BmSDK.BmGame.R
     /// </summary>
     public unsafe override void PostBeginPlay()
     {
-        var funcManaged = this.FindFunction(ref __name_PostBeginPlay, "PostBeginPlay", false);
+        if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
+        var funcManaged = this.FindFunction(__name_PostBeginPlay, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -420,7 +431,8 @@ public partial class RDisruptableObjectBase : BmSDK.Engine.Actor, BmSDK.BmGame.R
     /// </summary>
     public unsafe virtual void StopAlarmSound()
     {
-        var funcManaged = this.FindFunction(ref __name_StopAlarmSound, "StopAlarmSound", false);
+        if (__name_StopAlarmSound.Index == 0) __name_StopAlarmSound = new("StopAlarmSound");
+        var funcManaged = this.FindFunction(__name_StopAlarmSound, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -432,7 +444,8 @@ public partial class RDisruptableObjectBase : BmSDK.Engine.Actor, BmSDK.BmGame.R
     /// </summary>
     public unsafe virtual void PlayAlarmSound()
     {
-        var funcManaged = this.FindFunction(ref __name_PlayAlarmSound, "PlayAlarmSound", false);
+        if (__name_PlayAlarmSound.Index == 0) __name_PlayAlarmSound = new("PlayAlarmSound");
+        var funcManaged = this.FindFunction(__name_PlayAlarmSound, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -444,7 +457,8 @@ public partial class RDisruptableObjectBase : BmSDK.Engine.Actor, BmSDK.BmGame.R
     /// </summary>
     public unsafe virtual bool IsAlarmed()
     {
-        var funcManaged = this.FindFunction(ref __name_IsAlarmed, "IsAlarmed", false);
+        if (__name_IsAlarmed.Index == 0) __name_IsAlarmed = new("IsAlarmed");
+        var funcManaged = this.FindFunction(__name_IsAlarmed, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
@@ -495,7 +509,8 @@ public partial class RDisruptableObjectBase : BmSDK.Engine.Actor, BmSDK.BmGame.R
     /// </summary>
     public unsafe virtual byte GetSecretZone()
     {
-        var funcManaged = this.FindFunction(ref __name_GetSecretZone, "GetSecretZone", false);
+        if (__name_GetSecretZone.Index == 0) __name_GetSecretZone = new("GetSecretZone");
+        var funcManaged = this.FindFunction(__name_GetSecretZone, false);
         byte* paramsPtr = stackalloc byte[1];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<byte>(paramsPtr + 0);
@@ -507,7 +522,8 @@ public partial class RDisruptableObjectBase : BmSDK.Engine.Actor, BmSDK.BmGame.R
     /// </summary>
     public unsafe virtual int GetSecretPickupIndex()
     {
-        var funcManaged = this.FindFunction(ref __name_GetSecretPickupIndex, "GetSecretPickupIndex", false);
+        if (__name_GetSecretPickupIndex.Index == 0) __name_GetSecretPickupIndex = new("GetSecretPickupIndex");
+        var funcManaged = this.FindFunction(__name_GetSecretPickupIndex, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<int>(paramsPtr + 0);
@@ -519,7 +535,8 @@ public partial class RDisruptableObjectBase : BmSDK.Engine.Actor, BmSDK.BmGame.R
     /// </summary>
     public unsafe virtual BmSDK.FString GetSecretSubType()
     {
-        var funcManaged = this.FindFunction(ref __name_GetSecretSubType, "GetSecretSubType", false);
+        if (__name_GetSecretSubType.Index == 0) __name_GetSecretSubType = new("GetSecretSubType");
+        var funcManaged = this.FindFunction(__name_GetSecretSubType, false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(paramsPtr + 0);
@@ -531,7 +548,8 @@ public partial class RDisruptableObjectBase : BmSDK.Engine.Actor, BmSDK.BmGame.R
     /// </summary>
     public unsafe virtual BmSDK.FString GetSecretName()
     {
-        var funcManaged = this.FindFunction(ref __name_GetSecretName, "GetSecretName", false);
+        if (__name_GetSecretName.Index == 0) __name_GetSecretName = new("GetSecretName");
+        var funcManaged = this.FindFunction(__name_GetSecretName, false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(paramsPtr + 0);
@@ -543,7 +561,8 @@ public partial class RDisruptableObjectBase : BmSDK.Engine.Actor, BmSDK.BmGame.R
     /// </summary>
     public unsafe virtual bool IsValidSecret()
     {
-        var funcManaged = this.FindFunction(ref __name_IsValidSecret, "IsValidSecret", false);
+        if (__name_IsValidSecret.Index == 0) __name_IsValidSecret = new("IsValidSecret");
+        var funcManaged = this.FindFunction(__name_IsValidSecret, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);

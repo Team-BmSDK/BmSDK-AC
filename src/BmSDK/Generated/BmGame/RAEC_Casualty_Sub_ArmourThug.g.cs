@@ -84,7 +84,8 @@ public partial class RAEC_Casualty_Sub_ArmourThug : BmSDK.BmGame.RAEC_Casualty_S
     /// </summary>
     public unsafe override bool IsReadyToDisperse()
     {
-        var funcManaged = this.FindFunction(ref __name_IsReadyToDisperse, "IsReadyToDisperse", false);
+        if (__name_IsReadyToDisperse.Index == 0) __name_IsReadyToDisperse = new("IsReadyToDisperse");
+        var funcManaged = this.FindFunction(__name_IsReadyToDisperse, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
@@ -96,7 +97,8 @@ public partial class RAEC_Casualty_Sub_ArmourThug : BmSDK.BmGame.RAEC_Casualty_S
     /// </summary>
     public unsafe override void StartDisperse()
     {
-        var funcManaged = this.FindFunction(ref __name_StartDisperse, "StartDisperse", false);
+        if (__name_StartDisperse.Index == 0) __name_StartDisperse = new("StartDisperse");
+        var funcManaged = this.FindFunction(__name_StartDisperse, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -108,7 +110,8 @@ public partial class RAEC_Casualty_Sub_ArmourThug : BmSDK.BmGame.RAEC_Casualty_S
     /// </summary>
     public unsafe override bool HasDoneConsole()
     {
-        var funcManaged = this.FindFunction(ref __name_HasDoneConsole, "HasDoneConsole", false);
+        if (__name_HasDoneConsole.Index == 0) __name_HasDoneConsole = new("HasDoneConsole");
+        var funcManaged = this.FindFunction(__name_HasDoneConsole, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
@@ -120,7 +123,8 @@ public partial class RAEC_Casualty_Sub_ArmourThug : BmSDK.BmGame.RAEC_Casualty_S
     /// </summary>
     public unsafe override bool IsAtCasualty()
     {
-        var funcManaged = this.FindFunction(ref __name_IsAtCasualty, "IsAtCasualty", false);
+        if (__name_IsAtCasualty.Index == 0) __name_IsAtCasualty = new("IsAtCasualty");
+        var funcManaged = this.FindFunction(__name_IsAtCasualty, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
@@ -132,7 +136,8 @@ public partial class RAEC_Casualty_Sub_ArmourThug : BmSDK.BmGame.RAEC_Casualty_S
     /// </summary>
     public unsafe override bool HasDoneDiscoverGesture()
     {
-        var funcManaged = this.FindFunction(ref __name_HasDoneDiscoverGesture, "HasDoneDiscoverGesture", false);
+        if (__name_HasDoneDiscoverGesture.Index == 0) __name_HasDoneDiscoverGesture = new("HasDoneDiscoverGesture");
+        var funcManaged = this.FindFunction(__name_HasDoneDiscoverGesture, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
@@ -144,7 +149,8 @@ public partial class RAEC_Casualty_Sub_ArmourThug : BmSDK.BmGame.RAEC_Casualty_S
     /// </summary>
     public unsafe override void AssignCasualty(BmSDK.BmGame.RPawnVillain NewCas)
     {
-        var funcManaged = this.FindFunction(ref __name_AssignCasualty, "AssignCasualty", false);
+        if (__name_AssignCasualty.Index == 0) __name_AssignCasualty = new("AssignCasualty");
+        var funcManaged = this.FindFunction(__name_AssignCasualty, false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewCas, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -157,7 +163,8 @@ public partial class RAEC_Casualty_Sub_ArmourThug : BmSDK.BmGame.RAEC_Casualty_S
     /// </summary>
     public unsafe override void NotifyEvent(BmSDK.BmGame.RBMAIController EventCon, BmSDK.BmGame.RBMAIAction EventAction, BmSDK.FString EventType)
     {
-        var funcManaged = this.FindFunction(ref __name_NotifyEvent, "NotifyEvent", false);
+        if (__name_NotifyEvent.Index == 0) __name_NotifyEvent = new("NotifyEvent");
+        var funcManaged = this.FindFunction(__name_NotifyEvent, false);
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(EventCon, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(EventAction, paramsPtr + 4);
@@ -172,7 +179,8 @@ public partial class RAEC_Casualty_Sub_ArmourThug : BmSDK.BmGame.RAEC_Casualty_S
     /// </summary>
     public unsafe override void NotifyStopped(BmSDK.BmGame.RBMAIController FinishedCon, BmSDK.BmGame.RBMAIAction FinishedAction)
     {
-        var funcManaged = this.FindFunction(ref __name_NotifyStopped, "NotifyStopped", false);
+        if (__name_NotifyStopped.Index == 0) __name_NotifyStopped = new("NotifyStopped");
+        var funcManaged = this.FindFunction(__name_NotifyStopped, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(FinishedCon, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(FinishedAction, paramsPtr + 4);
@@ -186,7 +194,8 @@ public partial class RAEC_Casualty_Sub_ArmourThug : BmSDK.BmGame.RAEC_Casualty_S
     /// </summary>
     public unsafe override void NotifyFailed(BmSDK.BmGame.RBMAIController FinishedCon, BmSDK.BmGame.RBMAIAction FinishedAction)
     {
-        var funcManaged = this.FindFunction(ref __name_NotifyFailed, "NotifyFailed", false);
+        if (__name_NotifyFailed.Index == 0) __name_NotifyFailed = new("NotifyFailed");
+        var funcManaged = this.FindFunction(__name_NotifyFailed, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(FinishedCon, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(FinishedAction, paramsPtr + 4);
@@ -200,7 +209,8 @@ public partial class RAEC_Casualty_Sub_ArmourThug : BmSDK.BmGame.RAEC_Casualty_S
     /// </summary>
     public unsafe override void NotifyFinished(BmSDK.BmGame.RBMAIController FinishedCon, BmSDK.BmGame.RBMAIAction FinishedAction)
     {
-        var funcManaged = this.FindFunction(ref __name_NotifyFinished, "NotifyFinished", false);
+        if (__name_NotifyFinished.Index == 0) __name_NotifyFinished = new("NotifyFinished");
+        var funcManaged = this.FindFunction(__name_NotifyFinished, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(FinishedCon, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(FinishedAction, paramsPtr + 4);
@@ -214,7 +224,8 @@ public partial class RAEC_Casualty_Sub_ArmourThug : BmSDK.BmGame.RAEC_Casualty_S
     /// </summary>
     public unsafe override void GetThoughts(out BmSDK.TArray<BmSDK.Engine.Actor.FThought> ThoughtList)
     {
-        var funcManaged = this.FindFunction(ref __name_GetThoughts, "GetThoughts", false);
+        if (__name_GetThoughts.Index == 0) __name_GetThoughts = new("GetThoughts");
+        var funcManaged = this.FindFunction(__name_GetThoughts, false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         ThoughtList = BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.Actor.FThought>>(paramsPtr + 0);

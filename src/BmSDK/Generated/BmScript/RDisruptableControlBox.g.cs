@@ -84,7 +84,8 @@ public partial class RDisruptableControlBox : BmSDK.BmGame.RDisruptableObjectBas
     /// </summary>
     public unsafe override BmSDK.Engine.RDialogueLine GetNoCodesFailedDialogueLine()
     {
-        var funcManaged = this.FindFunction(ref __name_GetNoCodesFailedDialogueLine, "GetNoCodesFailedDialogueLine", false);
+        if (__name_GetNoCodesFailedDialogueLine.Index == 0) __name_GetNoCodesFailedDialogueLine = new("GetNoCodesFailedDialogueLine");
+        var funcManaged = this.FindFunction(__name_GetNoCodesFailedDialogueLine, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.RDialogueLine>(paramsPtr + 0);
@@ -96,7 +97,8 @@ public partial class RDisruptableControlBox : BmSDK.BmGame.RDisruptableObjectBas
     /// </summary>
     public unsafe override void PostEditChangeScript()
     {
-        var funcManaged = this.FindFunction(ref __name_PostEditChangeScript, "PostEditChangeScript", false);
+        if (__name_PostEditChangeScript.Index == 0) __name_PostEditChangeScript = new("PostEditChangeScript");
+        var funcManaged = this.FindFunction(__name_PostEditChangeScript, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -108,7 +110,8 @@ public partial class RDisruptableControlBox : BmSDK.BmGame.RDisruptableObjectBas
     /// </summary>
     public unsafe override int GetDifficultyLevel()
     {
-        var funcManaged = this.FindFunction(ref __name_GetDifficultyLevel, "GetDifficultyLevel", false);
+        if (__name_GetDifficultyLevel.Index == 0) __name_GetDifficultyLevel = new("GetDifficultyLevel");
+        var funcManaged = this.FindFunction(__name_GetDifficultyLevel, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<int>(paramsPtr + 0);
@@ -146,7 +149,8 @@ public partial class RDisruptableControlBox : BmSDK.BmGame.RDisruptableObjectBas
     /// </summary>
     public unsafe override void PostBeginPlay()
     {
-        var funcManaged = this.FindFunction(ref __name_PostBeginPlay, "PostBeginPlay", false);
+        if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
+        var funcManaged = this.FindFunction(__name_PostBeginPlay, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -172,7 +176,8 @@ public partial class RDisruptableControlBox : BmSDK.BmGame.RDisruptableObjectBas
     /// </summary>
     public unsafe override void FailedToDisrupt()
     {
-        var funcManaged = this.FindFunction(ref __name_FailedToDisrupt, "FailedToDisrupt", false);
+        if (__name_FailedToDisrupt.Index == 0) __name_FailedToDisrupt = new("FailedToDisrupt");
+        var funcManaged = this.FindFunction(__name_FailedToDisrupt, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -210,7 +215,8 @@ public partial class RDisruptableControlBox : BmSDK.BmGame.RDisruptableObjectBas
     /// </summary>
     public unsafe override void Tick(float DeltaTime)
     {
-        var funcManaged = this.FindFunction(ref __name_Tick, "Tick", false);
+        if (__name_Tick.Index == 0) __name_Tick = new("Tick");
+        var funcManaged = this.FindFunction(__name_Tick, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -223,7 +229,8 @@ public partial class RDisruptableControlBox : BmSDK.BmGame.RDisruptableObjectBas
     /// </summary>
     public unsafe virtual void ChangeState()
     {
-        var funcManaged = this.FindFunction(ref __name_ChangeState, "ChangeState", false);
+        if (__name_ChangeState.Index == 0) __name_ChangeState = new("ChangeState");
+        var funcManaged = this.FindFunction(__name_ChangeState, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -300,7 +307,8 @@ public partial class RDisruptableControlBox : BmSDK.BmGame.RDisruptableObjectBas
     /// </summary>
     public unsafe override void SuccessfullyDisrupted()
     {
-        var funcManaged = this.FindFunction(ref __name_SuccessfullyDisrupted, "SuccessfullyDisrupted", false);
+        if (__name_SuccessfullyDisrupted.Index == 0) __name_SuccessfullyDisrupted = new("SuccessfullyDisrupted");
+        var funcManaged = this.FindFunction(__name_SuccessfullyDisrupted, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -312,7 +320,8 @@ public partial class RDisruptableControlBox : BmSDK.BmGame.RDisruptableObjectBas
     /// </summary>
     public unsafe override void StopAlarmSound()
     {
-        var funcManaged = this.FindFunction(ref __name_StopAlarmSound, "StopAlarmSound", false);
+        if (__name_StopAlarmSound.Index == 0) __name_StopAlarmSound = new("StopAlarmSound");
+        var funcManaged = this.FindFunction(__name_StopAlarmSound, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -324,7 +333,8 @@ public partial class RDisruptableControlBox : BmSDK.BmGame.RDisruptableObjectBas
     /// </summary>
     public unsafe override void PlayAlarmSound()
     {
-        var funcManaged = this.FindFunction(ref __name_PlayAlarmSound, "PlayAlarmSound", false);
+        if (__name_PlayAlarmSound.Index == 0) __name_PlayAlarmSound = new("PlayAlarmSound");
+        var funcManaged = this.FindFunction(__name_PlayAlarmSound, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -336,7 +346,8 @@ public partial class RDisruptableControlBox : BmSDK.BmGame.RDisruptableObjectBas
     /// </summary>
     public unsafe override bool IsAlarmed()
     {
-        var funcManaged = this.FindFunction(ref __name_IsAlarmed, "IsAlarmed", false);
+        if (__name_IsAlarmed.Index == 0) __name_IsAlarmed = new("IsAlarmed");
+        var funcManaged = this.FindFunction(__name_IsAlarmed, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);

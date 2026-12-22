@@ -84,7 +84,8 @@ public partial class RRopeComponent : BmSDK.BmGame.RRopeComponentBase, BmSDK.IGa
     /// </summary>
     public unsafe override void FinaliseRope()
     {
-        var funcManaged = this.FindFunction(ref __name_FinaliseRope, "FinaliseRope", false);
+        if (__name_FinaliseRope.Index == 0) __name_FinaliseRope = new("FinaliseRope");
+        var funcManaged = this.FindFunction(__name_FinaliseRope, false);
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -103,7 +104,8 @@ public partial class RRopeComponent : BmSDK.BmGame.RRopeComponentBase, BmSDK.IGa
     /// </summary>
     public unsafe override void InitialiseRope()
     {
-        var funcManaged = this.FindFunction(ref __name_InitialiseRope, "InitialiseRope", false);
+        if (__name_InitialiseRope.Index == 0) __name_InitialiseRope = new("InitialiseRope");
+        var funcManaged = this.FindFunction(__name_InitialiseRope, false);
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -122,7 +124,8 @@ public partial class RRopeComponent : BmSDK.BmGame.RRopeComponentBase, BmSDK.IGa
     /// </summary>
     public unsafe override float GetMinRopeLength()
     {
-        var funcManaged = this.FindFunction(ref __name_GetMinRopeLength, "GetMinRopeLength", false);
+        if (__name_GetMinRopeLength.Index == 0) __name_GetMinRopeLength = new("GetMinRopeLength");
+        var funcManaged = this.FindFunction(__name_GetMinRopeLength, false);
         byte* paramsPtr = stackalloc byte[4];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -141,7 +144,8 @@ public partial class RRopeComponent : BmSDK.BmGame.RRopeComponentBase, BmSDK.IGa
     /// </summary>
     public unsafe override void UpdateRope()
     {
-        var funcManaged = this.FindFunction(ref __name_UpdateRope, "UpdateRope", false);
+        if (__name_UpdateRope.Index == 0) __name_UpdateRope = new("UpdateRope");
+        var funcManaged = this.FindFunction(__name_UpdateRope, false);
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;

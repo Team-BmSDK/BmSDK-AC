@@ -97,7 +97,8 @@ public partial class RBMBehaviour_PDLCHarley : BmSDK.BmGame.RBMBehaviour_Combat,
     /// </summary>
     public unsafe virtual bool DoVisionChecks()
     {
-        var funcManaged = this.FindFunction(ref __name_DoVisionChecks, "DoVisionChecks", false);
+        if (__name_DoVisionChecks.Index == 0) __name_DoVisionChecks = new("DoVisionChecks");
+        var funcManaged = this.FindFunction(__name_DoVisionChecks, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
@@ -109,7 +110,8 @@ public partial class RBMBehaviour_PDLCHarley : BmSDK.BmGame.RBMBehaviour_Combat,
     /// </summary>
     public unsafe override bool IsCurrentCombatant()
     {
-        var funcManaged = this.FindFunction(ref __name_IsCurrentCombatant, "IsCurrentCombatant", false);
+        if (__name_IsCurrentCombatant.Index == 0) __name_IsCurrentCombatant = new("IsCurrentCombatant");
+        var funcManaged = this.FindFunction(__name_IsCurrentCombatant, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
@@ -121,7 +123,8 @@ public partial class RBMBehaviour_PDLCHarley : BmSDK.BmGame.RBMBehaviour_Combat,
     /// </summary>
     public unsafe override void Tick(float DeltaTime)
     {
-        var funcManaged = this.FindFunction(ref __name_Tick, "Tick", false);
+        if (__name_Tick.Index == 0) __name_Tick = new("Tick");
+        var funcManaged = this.FindFunction(__name_Tick, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -134,7 +137,8 @@ public partial class RBMBehaviour_PDLCHarley : BmSDK.BmGame.RBMBehaviour_Combat,
     /// </summary>
     public unsafe virtual void Attack()
     {
-        var funcManaged = this.FindFunction(ref __name_Attack, "Attack", false);
+        if (__name_Attack.Index == 0) __name_Attack = new("Attack");
+        var funcManaged = this.FindFunction(__name_Attack, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

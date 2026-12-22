@@ -84,7 +84,8 @@ public partial class RThugMineablePointFloor : BmSDK.BmGame.RThugMineablePointBa
     /// </summary>
     public unsafe override System.Numerics.Vector3 GetStandPoint()
     {
-        var funcManaged = this.FindFunction(ref __name_GetStandPoint, "GetStandPoint", false);
+        if (__name_GetStandPoint.Index == 0) __name_GetStandPoint = new("GetStandPoint");
+        var funcManaged = this.FindFunction(__name_GetStandPoint, false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 0);

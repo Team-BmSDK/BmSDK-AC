@@ -79,7 +79,8 @@ public partial class UIDataStore_GameState : BmSDK.Engine.UIDataStore, BmSDK.IGa
     /// </summary>
     public unsafe override bool NotifyGameSessionEnded()
     {
-        var funcManaged = this.FindFunction(ref __name_NotifyGameSessionEnded, "NotifyGameSessionEnded", false);
+        if (__name_NotifyGameSessionEnded.Index == 0) __name_NotifyGameSessionEnded = new("NotifyGameSessionEnded");
+        var funcManaged = this.FindFunction(__name_NotifyGameSessionEnded, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
@@ -100,7 +101,8 @@ public partial class UIDataStore_GameState : BmSDK.Engine.UIDataStore, BmSDK.IGa
     /// </summary>
     public unsafe virtual void OnRefreshDataFieldValue()
     {
-        var funcManaged = this.FindFunction(ref __name_OnRefreshDataFieldValue, "OnRefreshDataFieldValue", false);
+        if (__name_OnRefreshDataFieldValue.Index == 0) __name_OnRefreshDataFieldValue = new("OnRefreshDataFieldValue");
+        var funcManaged = this.FindFunction(__name_OnRefreshDataFieldValue, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

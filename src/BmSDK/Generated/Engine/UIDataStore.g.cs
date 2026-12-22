@@ -96,7 +96,8 @@ public partial class UIDataStore : BmSDK.Engine.UIDataProvider, BmSDK.IGameObjec
     /// </summary>
     public unsafe virtual bool NotifyGameSessionEnded()
     {
-        var funcManaged = this.FindFunction(ref __name_NotifyGameSessionEnded, "NotifyGameSessionEnded", false);
+        if (__name_NotifyGameSessionEnded.Index == 0) __name_NotifyGameSessionEnded = new("NotifyGameSessionEnded");
+        var funcManaged = this.FindFunction(__name_NotifyGameSessionEnded, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
@@ -136,7 +137,8 @@ public partial class UIDataStore : BmSDK.Engine.UIDataProvider, BmSDK.IGameObjec
     /// </summary>
     public unsafe virtual void Unregistered(BmSDK.Engine.LocalPlayer PlayerOwner)
     {
-        var funcManaged = this.FindFunction(ref __name_Unregistered, "Unregistered", false);
+        if (__name_Unregistered.Index == 0) __name_Unregistered = new("Unregistered");
+        var funcManaged = this.FindFunction(__name_Unregistered, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(PlayerOwner, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -149,7 +151,8 @@ public partial class UIDataStore : BmSDK.Engine.UIDataProvider, BmSDK.IGameObjec
     /// </summary>
     public unsafe virtual void Registered(BmSDK.Engine.LocalPlayer PlayerOwner)
     {
-        var funcManaged = this.FindFunction(ref __name_Registered, "Registered", false);
+        if (__name_Registered.Index == 0) __name_Registered = new("Registered");
+        var funcManaged = this.FindFunction(__name_Registered, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(PlayerOwner, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -162,7 +165,8 @@ public partial class UIDataStore : BmSDK.Engine.UIDataProvider, BmSDK.IGameObjec
     /// </summary>
     public unsafe virtual void OnDataStoreValueUpdated(BmSDK.Engine.UIDataStore SourceDataStore, bool bValuesInvalidated, BmSDK.FName PropertyTag, BmSDK.Engine.UIDataProvider SourceProvider, int ArrayIndex)
     {
-        var funcManaged = this.FindFunction(ref __name_OnDataStoreValueUpdated, "OnDataStoreValueUpdated", false);
+        if (__name_OnDataStoreValueUpdated.Index == 0) __name_OnDataStoreValueUpdated = new("OnDataStoreValueUpdated");
+        var funcManaged = this.FindFunction(__name_OnDataStoreValueUpdated, false);
         byte* paramsPtr = stackalloc byte[24];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(SourceDataStore, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bValuesInvalidated, paramsPtr + 4);

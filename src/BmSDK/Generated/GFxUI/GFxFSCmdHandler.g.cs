@@ -79,7 +79,8 @@ public partial class GFxFSCmdHandler : BmSDK.GameObject, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual bool FSCommand(BmSDK.GFxUI.GFxMoviePlayer Movie, BmSDK.GFxUI.GFxEvent_FSCommand Event, BmSDK.FString Cmd, BmSDK.FString Arg)
     {
-        var funcManaged = this.FindFunction(ref __name_FSCommand, "FSCommand", false);
+        if (__name_FSCommand.Index == 0) __name_FSCommand = new("FSCommand");
+        var funcManaged = this.FindFunction(__name_FSCommand, false);
         byte* paramsPtr = stackalloc byte[36];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Movie, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Event, paramsPtr + 4);

@@ -99,7 +99,8 @@ public partial class RChaseLocationSearch : BmSDK.BmGame.RSearchTreeFinder, BmSD
     /// </summary>
     public unsafe override BmSDK.FString GetThoughtString()
     {
-        var funcManaged = this.FindFunction(ref __name_GetThoughtString, "GetThoughtString", false);
+        if (__name_GetThoughtString.Index == 0) __name_GetThoughtString = new("GetThoughtString");
+        var funcManaged = this.FindFunction(__name_GetThoughtString, false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(paramsPtr + 0);
@@ -169,7 +170,8 @@ public partial class RChaseLocationSearch : BmSDK.BmGame.RSearchTreeFinder, BmSD
     /// </summary>
     public unsafe override void Cleanup()
     {
-        var funcManaged = this.FindFunction(ref __name_Cleanup, "Cleanup", false);
+        if (__name_Cleanup.Index == 0) __name_Cleanup = new("Cleanup");
+        var funcManaged = this.FindFunction(__name_Cleanup, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -267,7 +269,8 @@ public partial class RChaseLocationSearch : BmSDK.BmGame.RSearchTreeFinder, BmSD
     /// </summary>
     public unsafe virtual void ChaseSearchFailed(BmSDK.BmGame.RChaseLocationSearch ChaseSearch)
     {
-        var funcManaged = this.FindFunction(ref __name_ChaseSearchFailed, "ChaseSearchFailed", false);
+        if (__name_ChaseSearchFailed.Index == 0) __name_ChaseSearchFailed = new("ChaseSearchFailed");
+        var funcManaged = this.FindFunction(__name_ChaseSearchFailed, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ChaseSearch, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -280,7 +283,8 @@ public partial class RChaseLocationSearch : BmSDK.BmGame.RSearchTreeFinder, BmSD
     /// </summary>
     public unsafe virtual void ChaseLocationsFound(BmSDK.BmGame.RChaseLocationSearch ChaseSearch)
     {
-        var funcManaged = this.FindFunction(ref __name_ChaseLocationsFound, "ChaseLocationsFound", false);
+        if (__name_ChaseLocationsFound.Index == 0) __name_ChaseLocationsFound = new("ChaseLocationsFound");
+        var funcManaged = this.FindFunction(__name_ChaseLocationsFound, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ChaseSearch, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);

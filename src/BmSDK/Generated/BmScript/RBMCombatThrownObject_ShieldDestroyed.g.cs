@@ -84,7 +84,8 @@ public partial class RBMCombatThrownObject_ShieldDestroyed : BmSDK.BmGame.RBMCom
     /// </summary>
     public unsafe override void DoEvent()
     {
-        var funcManaged = this.FindFunction(ref __name_DoEvent, "DoEvent", false);
+        if (__name_DoEvent.Index == 0) __name_DoEvent = new("DoEvent");
+        var funcManaged = this.FindFunction(__name_DoEvent, false);
         byte* paramsPtr = stackalloc byte[24];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

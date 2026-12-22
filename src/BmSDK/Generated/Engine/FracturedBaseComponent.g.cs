@@ -160,7 +160,8 @@ public partial class FracturedBaseComponent : BmSDK.Engine.StaticMeshComponent, 
     /// </summary>
     public unsafe override bool SetStaticMesh(BmSDK.Engine.StaticMesh NewMesh, bool bForce = default)
     {
-        var funcManaged = this.FindFunction(ref __name_SetStaticMesh, "SetStaticMesh", false);
+        if (__name_SetStaticMesh.Index == 0) __name_SetStaticMesh = new("SetStaticMesh");
+        var funcManaged = this.FindFunction(__name_SetStaticMesh, false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewMesh, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bForce, paramsPtr + 4);

@@ -79,7 +79,8 @@ public partial class LightComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
     /// </summary>
     public unsafe virtual void OnUpdatePropertyLightColor()
     {
-        var funcManaged = this.FindFunction(ref __name_OnUpdatePropertyLightColor, "OnUpdatePropertyLightColor", false);
+        if (__name_OnUpdatePropertyLightColor.Index == 0) __name_OnUpdatePropertyLightColor = new("OnUpdatePropertyLightColor");
+        var funcManaged = this.FindFunction(__name_OnUpdatePropertyLightColor, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -91,7 +92,8 @@ public partial class LightComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
     /// </summary>
     public unsafe virtual void OnUpdatePropertyBrightness()
     {
-        var funcManaged = this.FindFunction(ref __name_OnUpdatePropertyBrightness, "OnUpdatePropertyBrightness", false);
+        if (__name_OnUpdatePropertyBrightness.Index == 0) __name_OnUpdatePropertyBrightness = new("OnUpdatePropertyBrightness");
+        var funcManaged = this.FindFunction(__name_OnUpdatePropertyBrightness, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

@@ -169,7 +169,8 @@ public partial class GameViewportClient : BmSDK.GameObject, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual void SetProgressMessage(BmSDK.Engine.PlayerController.EProgressMessageType MessageType, BmSDK.FString Message, BmSDK.FString Title = default, bool bIgnoreFutureNetworkMessages = default)
     {
-        var funcManaged = this.FindFunction(ref __name_SetProgressMessage, "SetProgressMessage", false);
+        if (__name_SetProgressMessage.Index == 0) __name_SetProgressMessage = new("SetProgressMessage");
+        var funcManaged = this.FindFunction(__name_SetProgressMessage, false);
         byte* paramsPtr = stackalloc byte[36];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(MessageType, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Message, paramsPtr + 4);
@@ -258,7 +259,8 @@ public partial class GameViewportClient : BmSDK.GameObject, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual void DrawTransition(BmSDK.Engine.Canvas Canvas)
     {
-        var funcManaged = this.FindFunction(ref __name_DrawTransition, "DrawTransition", false);
+        if (__name_DrawTransition.Index == 0) __name_DrawTransition = new("DrawTransition");
+        var funcManaged = this.FindFunction(__name_DrawTransition, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Canvas, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -299,7 +301,8 @@ public partial class GameViewportClient : BmSDK.GameObject, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual void Tick(float DeltaTime)
     {
-        var funcManaged = this.FindFunction(ref __name_Tick, "Tick", false);
+        if (__name_Tick.Index == 0) __name_Tick = new("Tick");
+        var funcManaged = this.FindFunction(__name_Tick, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -422,7 +425,8 @@ public partial class GameViewportClient : BmSDK.GameObject, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual bool Init(out BmSDK.FString OutError)
     {
-        var funcManaged = this.FindFunction(ref __name_Init, "Init", false);
+        if (__name_Init.Index == 0) __name_Init = new("Init");
+        var funcManaged = this.FindFunction(__name_Init, false);
         byte* paramsPtr = stackalloc byte[36];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         OutError = BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(paramsPtr + 0);
@@ -583,7 +587,8 @@ public partial class GameViewportClient : BmSDK.GameObject, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual bool HandleInputChar(int ControllerId, BmSDK.FString Unicode)
     {
-        var funcManaged = this.FindFunction(ref __name_HandleInputChar, "HandleInputChar", false);
+        if (__name_HandleInputChar.Index == 0) __name_HandleInputChar = new("HandleInputChar");
+        var funcManaged = this.FindFunction(__name_HandleInputChar, false);
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ControllerId, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Unicode, paramsPtr + 4);
@@ -597,7 +602,8 @@ public partial class GameViewportClient : BmSDK.GameObject, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual bool HandleInputAxis(int ControllerId, BmSDK.FName Key, float Delta, float DeltaTime, bool bGamepad)
     {
-        var funcManaged = this.FindFunction(ref __name_HandleInputAxis, "HandleInputAxis", false);
+        if (__name_HandleInputAxis.Index == 0) __name_HandleInputAxis = new("HandleInputAxis");
+        var funcManaged = this.FindFunction(__name_HandleInputAxis, false);
         byte* paramsPtr = stackalloc byte[28];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ControllerId, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Key, paramsPtr + 4);
@@ -614,7 +620,8 @@ public partial class GameViewportClient : BmSDK.GameObject, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual bool HandleInputKey(int ControllerId, BmSDK.FName Key, BmSDK.GameObject.EInputEvent EventType, float AmountDepressed, bool bGamepad = default)
     {
-        var funcManaged = this.FindFunction(ref __name_HandleInputKey, "HandleInputKey", false);
+        if (__name_HandleInputKey.Index == 0) __name_HandleInputKey = new("HandleInputKey");
+        var funcManaged = this.FindFunction(__name_HandleInputKey, false);
         byte* paramsPtr = stackalloc byte[28];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ControllerId, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Key, paramsPtr + 4);

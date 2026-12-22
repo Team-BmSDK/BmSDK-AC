@@ -84,7 +84,8 @@ public partial class RGargoyleBombBase : BmSDK.Engine.Actor, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual void BatmanOnGargoyle()
     {
-        var funcManaged = this.FindFunction(ref __name_BatmanOnGargoyle, "BatmanOnGargoyle", false);
+        if (__name_BatmanOnGargoyle.Index == 0) __name_BatmanOnGargoyle = new("BatmanOnGargoyle");
+        var funcManaged = this.FindFunction(__name_BatmanOnGargoyle, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -96,7 +97,8 @@ public partial class RGargoyleBombBase : BmSDK.Engine.Actor, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual void ActivateBomb()
     {
-        var funcManaged = this.FindFunction(ref __name_ActivateBomb, "ActivateBomb", false);
+        if (__name_ActivateBomb.Index == 0) __name_ActivateBomb = new("ActivateBomb");
+        var funcManaged = this.FindFunction(__name_ActivateBomb, false);
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;

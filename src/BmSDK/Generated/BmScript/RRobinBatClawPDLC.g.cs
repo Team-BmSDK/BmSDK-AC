@@ -84,7 +84,8 @@ public partial class RRobinBatClawPDLC : BmSDK.BmScript.RRobinBatClaw, BmSDK.IGa
     /// </summary>
     public unsafe override void GadgetUsed()
     {
-        var funcManaged = this.FindFunction(ref __name_GadgetUsed, "GadgetUsed", false);
+        if (__name_GadgetUsed.Index == 0) __name_GadgetUsed = new("GadgetUsed");
+        var funcManaged = this.FindFunction(__name_GadgetUsed, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -96,7 +97,8 @@ public partial class RRobinBatClawPDLC : BmSDK.BmScript.RRobinBatClaw, BmSDK.IGa
     /// </summary>
     public unsafe override bool FireGadgetCombat()
     {
-        var funcManaged = this.FindFunction(ref __name_FireGadgetCombat, "FireGadgetCombat", false);
+        if (__name_FireGadgetCombat.Index == 0) __name_FireGadgetCombat = new("FireGadgetCombat");
+        var funcManaged = this.FindFunction(__name_FireGadgetCombat, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
@@ -121,7 +123,8 @@ public partial class RRobinBatClawPDLC : BmSDK.BmScript.RRobinBatClaw, BmSDK.IGa
     /// </summary>
     public unsafe override BmSDK.FName GetGadgetClassNameForHUD()
     {
-        var funcManaged = this.FindFunction(ref __name_GetGadgetClassNameForHUD, "GetGadgetClassNameForHUD", false);
+        if (__name_GetGadgetClassNameForHUD.Index == 0) __name_GetGadgetClassNameForHUD = new("GetGadgetClassNameForHUD");
+        var funcManaged = this.FindFunction(__name_GetGadgetClassNameForHUD, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(paramsPtr + 0);
@@ -133,7 +136,8 @@ public partial class RRobinBatClawPDLC : BmSDK.BmScript.RRobinBatClaw, BmSDK.IGa
     /// </summary>
     public unsafe override void StartPullMove()
     {
-        var funcManaged = this.FindFunction(ref __name_StartPullMove, "StartPullMove", false);
+        if (__name_StartPullMove.Index == 0) __name_StartPullMove = new("StartPullMove");
+        var funcManaged = this.FindFunction(__name_StartPullMove, false);
         byte* paramsPtr = stackalloc byte[120];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -145,7 +149,8 @@ public partial class RRobinBatClawPDLC : BmSDK.BmScript.RRobinBatClaw, BmSDK.IGa
     /// </summary>
     public unsafe override bool CheckAutoTarget(BmSDK.Engine.Actor Target, out System.Numerics.Vector3 TargetPosition, out float OverridePriority, out float OverrideMaxRange)
     {
-        var funcManaged = this.FindFunction(ref __name_CheckAutoTarget, "CheckAutoTarget", false);
+        if (__name_CheckAutoTarget.Index == 0) __name_CheckAutoTarget = new("CheckAutoTarget");
+        var funcManaged = this.FindFunction(__name_CheckAutoTarget, false);
         byte* paramsPtr = stackalloc byte[52];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Target, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -161,7 +166,8 @@ public partial class RRobinBatClawPDLC : BmSDK.BmScript.RRobinBatClaw, BmSDK.IGa
     /// </summary>
     public unsafe virtual bool CheckFreeLine(BmSDK.Engine.Actor Target)
     {
-        var funcManaged = this.FindFunction(ref __name_CheckFreeLine, "CheckFreeLine", false);
+        if (__name_CheckFreeLine.Index == 0) __name_CheckFreeLine = new("CheckFreeLine");
+        var funcManaged = this.FindFunction(__name_CheckFreeLine, false);
         byte* paramsPtr = stackalloc byte[76];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Target, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -174,7 +180,8 @@ public partial class RRobinBatClawPDLC : BmSDK.BmScript.RRobinBatClaw, BmSDK.IGa
     /// </summary>
     public unsafe override bool UpdateHarpoonTarget(bool bInFlight = default)
     {
-        var funcManaged = this.FindFunction(ref __name_UpdateHarpoonTarget, "UpdateHarpoonTarget", false);
+        if (__name_UpdateHarpoonTarget.Index == 0) __name_UpdateHarpoonTarget = new("UpdateHarpoonTarget");
+        var funcManaged = this.FindFunction(__name_UpdateHarpoonTarget, false);
         byte* paramsPtr = stackalloc byte[32];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bInFlight, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -187,7 +194,8 @@ public partial class RRobinBatClawPDLC : BmSDK.BmScript.RRobinBatClaw, BmSDK.IGa
     /// </summary>
     public unsafe override void UpdateTarget()
     {
-        var funcManaged = this.FindFunction(ref __name_UpdateTarget, "UpdateTarget", false);
+        if (__name_UpdateTarget.Index == 0) __name_UpdateTarget = new("UpdateTarget");
+        var funcManaged = this.FindFunction(__name_UpdateTarget, false);
         byte* paramsPtr = stackalloc byte[32];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -199,7 +207,8 @@ public partial class RRobinBatClawPDLC : BmSDK.BmScript.RRobinBatClaw, BmSDK.IGa
     /// </summary>
     public unsafe virtual void UnTouchedZipKickTargetVolume(BmSDK.BmScript.RZipKickTargetVolume V)
     {
-        var funcManaged = this.FindFunction(ref __name_UnTouchedZipKickTargetVolume, "UnTouchedZipKickTargetVolume", false);
+        if (__name_UnTouchedZipKickTargetVolume.Index == 0) __name_UnTouchedZipKickTargetVolume = new("UnTouchedZipKickTargetVolume");
+        var funcManaged = this.FindFunction(__name_UnTouchedZipKickTargetVolume, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(V, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -212,7 +221,8 @@ public partial class RRobinBatClawPDLC : BmSDK.BmScript.RRobinBatClaw, BmSDK.IGa
     /// </summary>
     public unsafe virtual void TouchedZipKickTargetVolume(BmSDK.BmScript.RZipKickTargetVolume V)
     {
-        var funcManaged = this.FindFunction(ref __name_TouchedZipKickTargetVolume, "TouchedZipKickTargetVolume", false);
+        if (__name_TouchedZipKickTargetVolume.Index == 0) __name_TouchedZipKickTargetVolume = new("TouchedZipKickTargetVolume");
+        var funcManaged = this.FindFunction(__name_TouchedZipKickTargetVolume, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(V, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -225,7 +235,8 @@ public partial class RRobinBatClawPDLC : BmSDK.BmScript.RRobinBatClaw, BmSDK.IGa
     /// </summary>
     public unsafe override void DoFireMove()
     {
-        var funcManaged = this.FindFunction(ref __name_DoFireMove, "DoFireMove", false);
+        if (__name_DoFireMove.Index == 0) __name_DoFireMove = new("DoFireMove");
+        var funcManaged = this.FindFunction(__name_DoFireMove, false);
         byte* paramsPtr = stackalloc byte[120];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

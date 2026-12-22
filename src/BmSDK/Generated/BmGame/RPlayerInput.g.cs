@@ -209,7 +209,8 @@ public partial class RPlayerInput : BmSDK.Engine.PlayerInput, BmSDK.IGameObject
     /// </summary>
     public unsafe override void _PlayerInput(float DeltaTime)
     {
-        var funcManaged = this.FindFunction(ref __name__PlayerInput, "PlayerInput", false);
+        if (__name__PlayerInput.Index == 0) __name__PlayerInput = new("PlayerInput");
+        var funcManaged = this.FindFunction(__name__PlayerInput, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -248,7 +249,8 @@ public partial class RPlayerInput : BmSDK.Engine.PlayerInput, BmSDK.IGameObject
     /// </summary>
     public unsafe override void PreProcessInput(float DeltaTime)
     {
-        var funcManaged = this.FindFunction(ref __name_PreProcessInput, "PreProcessInput", false);
+        if (__name_PreProcessInput.Index == 0) __name_PreProcessInput = new("PreProcessInput");
+        var funcManaged = this.FindFunction(__name_PreProcessInput, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);

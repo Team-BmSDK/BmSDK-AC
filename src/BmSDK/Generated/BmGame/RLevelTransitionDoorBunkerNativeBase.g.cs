@@ -113,7 +113,8 @@ public partial class RLevelTransitionDoorBunkerNativeBase : BmSDK.BmGame.RLevelT
     /// </summary>
     public unsafe virtual void PassedThroughDoor(BmSDK.BmGame.RPlayerController PC)
     {
-        var funcManaged = this.FindFunction(ref __name_PassedThroughDoor, "PassedThroughDoor", false);
+        if (__name_PassedThroughDoor.Index == 0) __name_PassedThroughDoor = new("PassedThroughDoor");
+        var funcManaged = this.FindFunction(__name_PassedThroughDoor, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(PC, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -126,7 +127,8 @@ public partial class RLevelTransitionDoorBunkerNativeBase : BmSDK.BmGame.RLevelT
     /// </summary>
     public unsafe virtual void FinishedClosingDoor()
     {
-        var funcManaged = this.FindFunction(ref __name_FinishedClosingDoor, "FinishedClosingDoor", false);
+        if (__name_FinishedClosingDoor.Index == 0) __name_FinishedClosingDoor = new("FinishedClosingDoor");
+        var funcManaged = this.FindFunction(__name_FinishedClosingDoor, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -138,7 +140,8 @@ public partial class RLevelTransitionDoorBunkerNativeBase : BmSDK.BmGame.RLevelT
     /// </summary>
     public unsafe virtual bool AttemptToCloseDoor(bool Instantly = default)
     {
-        var funcManaged = this.FindFunction(ref __name_AttemptToCloseDoor, "AttemptToCloseDoor", false);
+        if (__name_AttemptToCloseDoor.Index == 0) __name_AttemptToCloseDoor = new("AttemptToCloseDoor");
+        var funcManaged = this.FindFunction(__name_AttemptToCloseDoor, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Instantly, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -151,7 +154,8 @@ public partial class RLevelTransitionDoorBunkerNativeBase : BmSDK.BmGame.RLevelT
     /// </summary>
     public unsafe virtual void AttemptToOpenDoor(BmSDK.BmGame.RPlayerController PC)
     {
-        var funcManaged = this.FindFunction(ref __name_AttemptToOpenDoor, "AttemptToOpenDoor", false);
+        if (__name_AttemptToOpenDoor.Index == 0) __name_AttemptToOpenDoor = new("AttemptToOpenDoor");
+        var funcManaged = this.FindFunction(__name_AttemptToOpenDoor, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(PC, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);

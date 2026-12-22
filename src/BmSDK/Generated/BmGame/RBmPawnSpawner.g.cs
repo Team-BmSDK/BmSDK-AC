@@ -97,7 +97,8 @@ public partial class RBmPawnSpawner : BmSDK.Engine.SeqAct_Latent, BmSDK.IGameObj
     /// </summary>
     public unsafe virtual void RegisterDeadGuyWithRoomInfo()
     {
-        var funcManaged = this.FindFunction(ref __name_RegisterDeadGuyWithRoomInfo, "RegisterDeadGuyWithRoomInfo", false);
+        if (__name_RegisterDeadGuyWithRoomInfo.Index == 0) __name_RegisterDeadGuyWithRoomInfo = new("RegisterDeadGuyWithRoomInfo");
+        var funcManaged = this.FindFunction(__name_RegisterDeadGuyWithRoomInfo, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

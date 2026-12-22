@@ -167,7 +167,8 @@ public partial class RPersistentShared : BmSDK.GameObject, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual int CWJewelleryTotal()
     {
-        var funcManaged = this.FindFunction(ref __name_CWJewelleryTotal, "CWJewelleryTotal", false);
+        if (__name_CWJewelleryTotal.Index == 0) __name_CWJewelleryTotal = new("CWJewelleryTotal");
+        var funcManaged = this.FindFunction(__name_CWJewelleryTotal, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<int>(paramsPtr + 0);
@@ -598,7 +599,8 @@ public partial class RPersistentShared : BmSDK.GameObject, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual void DumpStats()
     {
-        var funcManaged = this.FindFunction(ref __name_DumpStats, "DumpStats", false);
+        if (__name_DumpStats.Index == 0) __name_DumpStats = new("DumpStats");
+        var funcManaged = this.FindFunction(__name_DumpStats, false);
         byte* paramsPtr = stackalloc byte[5];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

@@ -84,7 +84,8 @@ public partial class RControllableChatteringTeethBase : BmSDK.Engine.Pawn, BmSDK
     /// </summary>
     public unsafe virtual void AlertPeopleToExplosion()
     {
-        var funcManaged = this.FindFunction(ref __name_AlertPeopleToExplosion, "AlertPeopleToExplosion", false);
+        if (__name_AlertPeopleToExplosion.Index == 0) __name_AlertPeopleToExplosion = new("AlertPeopleToExplosion");
+        var funcManaged = this.FindFunction(__name_AlertPeopleToExplosion, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -96,7 +97,8 @@ public partial class RControllableChatteringTeethBase : BmSDK.Engine.Pawn, BmSDK
     /// </summary>
     public unsafe virtual void DamageNearbyFractureWalls()
     {
-        var funcManaged = this.FindFunction(ref __name_DamageNearbyFractureWalls, "DamageNearbyFractureWalls", false);
+        if (__name_DamageNearbyFractureWalls.Index == 0) __name_DamageNearbyFractureWalls = new("DamageNearbyFractureWalls");
+        var funcManaged = this.FindFunction(__name_DamageNearbyFractureWalls, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -108,7 +110,8 @@ public partial class RControllableChatteringTeethBase : BmSDK.Engine.Pawn, BmSDK
     /// </summary>
     public unsafe virtual void DamageNearbyPeople()
     {
-        var funcManaged = this.FindFunction(ref __name_DamageNearbyPeople, "DamageNearbyPeople", false);
+        if (__name_DamageNearbyPeople.Index == 0) __name_DamageNearbyPeople = new("DamageNearbyPeople");
+        var funcManaged = this.FindFunction(__name_DamageNearbyPeople, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -120,7 +123,8 @@ public partial class RControllableChatteringTeethBase : BmSDK.Engine.Pawn, BmSDK
     /// </summary>
     public unsafe virtual void TriggerExplodeEffects()
     {
-        var funcManaged = this.FindFunction(ref __name_TriggerExplodeEffects, "TriggerExplodeEffects", false);
+        if (__name_TriggerExplodeEffects.Index == 0) __name_TriggerExplodeEffects = new("TriggerExplodeEffects");
+        var funcManaged = this.FindFunction(__name_TriggerExplodeEffects, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -132,7 +136,8 @@ public partial class RControllableChatteringTeethBase : BmSDK.Engine.Pawn, BmSDK
     /// </summary>
     public unsafe virtual void TriggerDropSound()
     {
-        var funcManaged = this.FindFunction(ref __name_TriggerDropSound, "TriggerDropSound", false);
+        if (__name_TriggerDropSound.Index == 0) __name_TriggerDropSound = new("TriggerDropSound");
+        var funcManaged = this.FindFunction(__name_TriggerDropSound, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -144,7 +149,8 @@ public partial class RControllableChatteringTeethBase : BmSDK.Engine.Pawn, BmSDK
     /// </summary>
     public unsafe virtual void TriggerExplosionRumble()
     {
-        var funcManaged = this.FindFunction(ref __name_TriggerExplosionRumble, "TriggerExplosionRumble", false);
+        if (__name_TriggerExplosionRumble.Index == 0) __name_TriggerExplosionRumble = new("TriggerExplosionRumble");
+        var funcManaged = this.FindFunction(__name_TriggerExplosionRumble, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -156,7 +162,8 @@ public partial class RControllableChatteringTeethBase : BmSDK.Engine.Pawn, BmSDK
     /// </summary>
     public unsafe virtual void ApplyExplosionCameraShake()
     {
-        var funcManaged = this.FindFunction(ref __name_ApplyExplosionCameraShake, "ApplyExplosionCameraShake", false);
+        if (__name_ApplyExplosionCameraShake.Index == 0) __name_ApplyExplosionCameraShake = new("ApplyExplosionCameraShake");
+        var funcManaged = this.FindFunction(__name_ApplyExplosionCameraShake, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -168,7 +175,8 @@ public partial class RControllableChatteringTeethBase : BmSDK.Engine.Pawn, BmSDK
     /// </summary>
     public unsafe virtual void RemoveTeethPhysics()
     {
-        var funcManaged = this.FindFunction(ref __name_RemoveTeethPhysics, "RemoveTeethPhysics", false);
+        if (__name_RemoveTeethPhysics.Index == 0) __name_RemoveTeethPhysics = new("RemoveTeethPhysics");
+        var funcManaged = this.FindFunction(__name_RemoveTeethPhysics, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -180,7 +188,8 @@ public partial class RControllableChatteringTeethBase : BmSDK.Engine.Pawn, BmSDK
     /// </summary>
     public unsafe virtual void FinishStandSpecialMove()
     {
-        var funcManaged = this.FindFunction(ref __name_FinishStandSpecialMove, "FinishStandSpecialMove", false);
+        if (__name_FinishStandSpecialMove.Index == 0) __name_FinishStandSpecialMove = new("FinishStandSpecialMove");
+        var funcManaged = this.FindFunction(__name_FinishStandSpecialMove, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -192,7 +201,8 @@ public partial class RControllableChatteringTeethBase : BmSDK.Engine.Pawn, BmSDK
     /// </summary>
     public unsafe virtual void DestroyTeethCamera()
     {
-        var funcManaged = this.FindFunction(ref __name_DestroyTeethCamera, "DestroyTeethCamera", false);
+        if (__name_DestroyTeethCamera.Index == 0) __name_DestroyTeethCamera = new("DestroyTeethCamera");
+        var funcManaged = this.FindFunction(__name_DestroyTeethCamera, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -204,7 +214,8 @@ public partial class RControllableChatteringTeethBase : BmSDK.Engine.Pawn, BmSDK
     /// </summary>
     public unsafe virtual void DestroyTeeth()
     {
-        var funcManaged = this.FindFunction(ref __name_DestroyTeeth, "DestroyTeeth", false);
+        if (__name_DestroyTeeth.Index == 0) __name_DestroyTeeth = new("DestroyTeeth");
+        var funcManaged = this.FindFunction(__name_DestroyTeeth, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -216,7 +227,8 @@ public partial class RControllableChatteringTeethBase : BmSDK.Engine.Pawn, BmSDK
     /// </summary>
     public unsafe virtual void PlayPreExplodeAnim()
     {
-        var funcManaged = this.FindFunction(ref __name_PlayPreExplodeAnim, "PlayPreExplodeAnim", false);
+        if (__name_PlayPreExplodeAnim.Index == 0) __name_PlayPreExplodeAnim = new("PlayPreExplodeAnim");
+        var funcManaged = this.FindFunction(__name_PlayPreExplodeAnim, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -228,7 +240,8 @@ public partial class RControllableChatteringTeethBase : BmSDK.Engine.Pawn, BmSDK
     /// </summary>
     public unsafe virtual BmSDK.Engine.AnimNodeCrossfader GetJumpBlenderAnimNode()
     {
-        var funcManaged = this.FindFunction(ref __name_GetJumpBlenderAnimNode, "GetJumpBlenderAnimNode", false);
+        if (__name_GetJumpBlenderAnimNode.Index == 0) __name_GetJumpBlenderAnimNode = new("GetJumpBlenderAnimNode");
+        var funcManaged = this.FindFunction(__name_GetJumpBlenderAnimNode, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AnimNodeCrossfader>(paramsPtr + 0);

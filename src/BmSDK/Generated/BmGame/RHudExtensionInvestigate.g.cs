@@ -453,7 +453,8 @@ public partial class RHudExtensionInvestigate : BmSDK.BmGame.RHudExtension, BmSD
     /// </summary>
     public unsafe virtual void SetScreenDepth(float inDepth)
     {
-        var funcManaged = this.FindFunction(ref __name_SetScreenDepth, "SetScreenDepth", false);
+        if (__name_SetScreenDepth.Index == 0) __name_SetScreenDepth = new("SetScreenDepth");
+        var funcManaged = this.FindFunction(__name_SetScreenDepth, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(inDepth, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -466,7 +467,8 @@ public partial class RHudExtensionInvestigate : BmSDK.BmGame.RHudExtension, BmSD
     /// </summary>
     public unsafe override void Close()
     {
-        var funcManaged = this.FindFunction(ref __name_Close, "Close", false);
+        if (__name_Close.Index == 0) __name_Close = new("Close");
+        var funcManaged = this.FindFunction(__name_Close, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -478,7 +480,8 @@ public partial class RHudExtensionInvestigate : BmSDK.BmGame.RHudExtension, BmSD
     /// </summary>
     public unsafe override bool Init(BmSDK.BmGame.RPlayerController _RPC, BmSDK.FString _ExtensionName, BmSDK.FString _ExtensionPath)
     {
-        var funcManaged = this.FindFunction(ref __name_Init, "Init", false);
+        if (__name_Init.Index == 0) __name_Init = new("Init");
+        var funcManaged = this.FindFunction(__name_Init, false);
         byte* paramsPtr = stackalloc byte[32];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(_RPC, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(_ExtensionName, paramsPtr + 4);

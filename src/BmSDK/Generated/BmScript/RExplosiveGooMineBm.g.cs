@@ -84,7 +84,8 @@ public partial class RExplosiveGooMineBm : BmSDK.BmGame.RExplosiveGooMine, BmSDK
     /// </summary>
     public unsafe virtual void TickAudio(float DeltaTime)
     {
-        var funcManaged = this.FindFunction(ref __name_TickAudio, "TickAudio", false);
+        if (__name_TickAudio.Index == 0) __name_TickAudio = new("TickAudio");
+        var funcManaged = this.FindFunction(__name_TickAudio, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -97,7 +98,8 @@ public partial class RExplosiveGooMineBm : BmSDK.BmGame.RExplosiveGooMine, BmSDK
     /// </summary>
     public unsafe override void Tick(float DeltaTime)
     {
-        var funcManaged = this.FindFunction(ref __name_Tick, "Tick", false);
+        if (__name_Tick.Index == 0) __name_Tick = new("Tick");
+        var funcManaged = this.FindFunction(__name_Tick, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -110,7 +112,8 @@ public partial class RExplosiveGooMineBm : BmSDK.BmGame.RExplosiveGooMine, BmSDK
     /// </summary>
     public unsafe override void EndGelSpray2()
     {
-        var funcManaged = this.FindFunction(ref __name_EndGelSpray2, "EndGelSpray2", false);
+        if (__name_EndGelSpray2.Index == 0) __name_EndGelSpray2 = new("EndGelSpray2");
+        var funcManaged = this.FindFunction(__name_EndGelSpray2, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -122,7 +125,8 @@ public partial class RExplosiveGooMineBm : BmSDK.BmGame.RExplosiveGooMine, BmSDK
     /// </summary>
     public unsafe override void StartGelSpray2()
     {
-        var funcManaged = this.FindFunction(ref __name_StartGelSpray2, "StartGelSpray2", false);
+        if (__name_StartGelSpray2.Index == 0) __name_StartGelSpray2 = new("StartGelSpray2");
+        var funcManaged = this.FindFunction(__name_StartGelSpray2, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -134,7 +138,8 @@ public partial class RExplosiveGooMineBm : BmSDK.BmGame.RExplosiveGooMine, BmSDK
     /// </summary>
     public unsafe override void EndGelSpray()
     {
-        var funcManaged = this.FindFunction(ref __name_EndGelSpray, "EndGelSpray", false);
+        if (__name_EndGelSpray.Index == 0) __name_EndGelSpray = new("EndGelSpray");
+        var funcManaged = this.FindFunction(__name_EndGelSpray, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -146,7 +151,8 @@ public partial class RExplosiveGooMineBm : BmSDK.BmGame.RExplosiveGooMine, BmSDK
     /// </summary>
     public unsafe override void StartGelSpray()
     {
-        var funcManaged = this.FindFunction(ref __name_StartGelSpray, "StartGelSpray", false);
+        if (__name_StartGelSpray.Index == 0) __name_StartGelSpray = new("StartGelSpray");
+        var funcManaged = this.FindFunction(__name_StartGelSpray, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -158,7 +164,8 @@ public partial class RExplosiveGooMineBm : BmSDK.BmGame.RExplosiveGooMine, BmSDK
     /// </summary>
     public unsafe virtual void DamageVictim(BmSDK.BmGame.RPawnVillain Victim)
     {
-        var funcManaged = this.FindFunction(ref __name_DamageVictim, "DamageVictim", false);
+        if (__name_DamageVictim.Index == 0) __name_DamageVictim = new("DamageVictim");
+        var funcManaged = this.FindFunction(__name_DamageVictim, false);
         byte* paramsPtr = stackalloc byte[300];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Victim, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -171,7 +178,8 @@ public partial class RExplosiveGooMineBm : BmSDK.BmGame.RExplosiveGooMine, BmSDK
     /// </summary>
     public unsafe virtual void PlayExplosionSound()
     {
-        var funcManaged = this.FindFunction(ref __name_PlayExplosionSound, "PlayExplosionSound", false);
+        if (__name_PlayExplosionSound.Index == 0) __name_PlayExplosionSound = new("PlayExplosionSound");
+        var funcManaged = this.FindFunction(__name_PlayExplosionSound, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -183,7 +191,8 @@ public partial class RExplosiveGooMineBm : BmSDK.BmGame.RExplosiveGooMine, BmSDK
     /// </summary>
     public unsafe override void Explode()
     {
-        var funcManaged = this.FindFunction(ref __name_Explode, "Explode", false);
+        if (__name_Explode.Index == 0) __name_Explode = new("Explode");
+        var funcManaged = this.FindFunction(__name_Explode, false);
         byte* paramsPtr = stackalloc byte[432];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

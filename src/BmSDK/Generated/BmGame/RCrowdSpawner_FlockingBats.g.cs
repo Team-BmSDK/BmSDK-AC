@@ -84,7 +84,8 @@ public partial class RCrowdSpawner_FlockingBats : BmSDK.BmGame.RCrowdSpawner, Bm
     /// </summary>
     public unsafe override BmSDK.BmGame.RCrowdAgent SpawnAgent()
     {
-        var funcManaged = this.FindFunction(ref __name_SpawnAgent, "SpawnAgent", false);
+        if (__name_SpawnAgent.Index == 0) __name_SpawnAgent = new("SpawnAgent");
+        var funcManaged = this.FindFunction(__name_SpawnAgent, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RCrowdAgent>(paramsPtr + 0);
@@ -96,7 +97,8 @@ public partial class RCrowdSpawner_FlockingBats : BmSDK.BmGame.RCrowdSpawner, Bm
     /// </summary>
     public unsafe override void SpawnCrowd(int NumToSpawn, int NewFlockID = default, BmSDK.BmGame.RCrowdSequence NewCrowdSequence = default)
     {
-        var funcManaged = this.FindFunction(ref __name_SpawnCrowd, "SpawnCrowd", false);
+        if (__name_SpawnCrowd.Index == 0) __name_SpawnCrowd = new("SpawnCrowd");
+        var funcManaged = this.FindFunction(__name_SpawnCrowd, false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NumToSpawn, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewFlockID, paramsPtr + 4);

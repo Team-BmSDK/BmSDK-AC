@@ -84,7 +84,8 @@ public partial class RCombatMove_PredAttack : BmSDK.BmGame.RCombatMove_VillainCl
     /// </summary>
     public unsafe override void PlayStrikeAnim()
     {
-        var funcManaged = this.FindFunction(ref __name_PlayStrikeAnim, "PlayStrikeAnim", false);
+        if (__name_PlayStrikeAnim.Index == 0) __name_PlayStrikeAnim = new("PlayStrikeAnim");
+        var funcManaged = this.FindFunction(__name_PlayStrikeAnim, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -96,7 +97,8 @@ public partial class RCombatMove_PredAttack : BmSDK.BmGame.RCombatMove_VillainCl
     /// </summary>
     public unsafe override void PlayAbortAnim()
     {
-        var funcManaged = this.FindFunction(ref __name_PlayAbortAnim, "PlayAbortAnim", false);
+        if (__name_PlayAbortAnim.Index == 0) __name_PlayAbortAnim = new("PlayAbortAnim");
+        var funcManaged = this.FindFunction(__name_PlayAbortAnim, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -108,7 +110,8 @@ public partial class RCombatMove_PredAttack : BmSDK.BmGame.RCombatMove_VillainCl
     /// </summary>
     public unsafe override void ChooseAttack()
     {
-        var funcManaged = this.FindFunction(ref __name_ChooseAttack, "ChooseAttack", false);
+        if (__name_ChooseAttack.Index == 0) __name_ChooseAttack = new("ChooseAttack");
+        var funcManaged = this.FindFunction(__name_ChooseAttack, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -120,7 +123,8 @@ public partial class RCombatMove_PredAttack : BmSDK.BmGame.RCombatMove_VillainCl
     /// </summary>
     public unsafe override float GetTransitionDurationScale()
     {
-        var funcManaged = this.FindFunction(ref __name_GetTransitionDurationScale, "GetTransitionDurationScale", false);
+        if (__name_GetTransitionDurationScale.Index == 0) __name_GetTransitionDurationScale = new("GetTransitionDurationScale");
+        var funcManaged = this.FindFunction(__name_GetTransitionDurationScale, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<float>(paramsPtr + 0);

@@ -84,7 +84,8 @@ public partial class RBMAIAction_NervousSearchMove_Tree : BmSDK.BmGame.RBMAIActi
     /// </summary>
     public unsafe override BmSDK.BmGame.RNavigationHandle BuildHandle()
     {
-        var funcManaged = this.FindFunction(ref __name_BuildHandle, "BuildHandle", false);
+        if (__name_BuildHandle.Index == 0) __name_BuildHandle = new("BuildHandle");
+        var funcManaged = this.FindFunction(__name_BuildHandle, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RNavigationHandle>(paramsPtr + 0);

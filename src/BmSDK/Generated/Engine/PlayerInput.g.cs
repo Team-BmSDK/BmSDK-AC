@@ -84,7 +84,8 @@ public partial class PlayerInput : BmSDK.Engine.Input, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual void PreClientTravel(BmSDK.FString PendingURL, BmSDK.Engine.Actor.ETravelType TravelType, bool bIsSeamlessTravel)
     {
-        var funcManaged = this.FindFunction(ref __name_PreClientTravel, "PreClientTravel", false);
+        if (__name_PreClientTravel.Index == 0) __name_PreClientTravel = new("PreClientTravel");
+        var funcManaged = this.FindFunction(__name_PreClientTravel, false);
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(PendingURL, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(TravelType, paramsPtr + 12);
@@ -99,7 +100,8 @@ public partial class PlayerInput : BmSDK.Engine.Input, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual void ClientInitInputSystem()
     {
-        var funcManaged = this.FindFunction(ref __name_ClientInitInputSystem, "ClientInitInputSystem", false);
+        if (__name_ClientInitInputSystem.Index == 0) __name_ClientInitInputSystem = new("ClientInitInputSystem");
+        var funcManaged = this.FindFunction(__name_ClientInitInputSystem, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -111,7 +113,8 @@ public partial class PlayerInput : BmSDK.Engine.Input, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual void InitInputSystem()
     {
-        var funcManaged = this.FindFunction(ref __name_InitInputSystem, "InitInputSystem", false);
+        if (__name_InitInputSystem.Index == 0) __name_InitInputSystem = new("InitInputSystem");
+        var funcManaged = this.FindFunction(__name_InitInputSystem, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -220,7 +223,8 @@ public partial class PlayerInput : BmSDK.Engine.Input, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual void _PlayerInput(float DeltaTime)
     {
-        var funcManaged = this.FindFunction(ref __name__PlayerInput, "PlayerInput", false);
+        if (__name__PlayerInput.Index == 0) __name__PlayerInput = new("PlayerInput");
+        var funcManaged = this.FindFunction(__name__PlayerInput, false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -247,7 +251,8 @@ public partial class PlayerInput : BmSDK.Engine.Input, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual void PostProcessInput(float DeltaTime)
     {
-        var funcManaged = this.FindFunction(ref __name_PostProcessInput, "PostProcessInput", false);
+        if (__name_PostProcessInput.Index == 0) __name_PostProcessInput = new("PostProcessInput");
+        var funcManaged = this.FindFunction(__name_PostProcessInput, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -260,7 +265,8 @@ public partial class PlayerInput : BmSDK.Engine.Input, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual void PreProcessInput(float DeltaTime)
     {
-        var funcManaged = this.FindFunction(ref __name_PreProcessInput, "PreProcessInput", false);
+        if (__name_PreProcessInput.Index == 0) __name_PreProcessInput = new("PreProcessInput");
+        var funcManaged = this.FindFunction(__name_PreProcessInput, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -273,7 +279,8 @@ public partial class PlayerInput : BmSDK.Engine.Input, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual void DrawHUD(BmSDK.Engine.HUD H)
     {
-        var funcManaged = this.FindFunction(ref __name_DrawHUD, "DrawHUD", false);
+        if (__name_DrawHUD.Index == 0) __name_DrawHUD = new("DrawHUD");
+        var funcManaged = this.FindFunction(__name_DrawHUD, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(H, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);

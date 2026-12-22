@@ -99,7 +99,8 @@ public partial class RSavedMove : BmSDK.Engine.SavedMove, BmSDK.IGameObject
     /// </summary>
     public unsafe override bool CanCombineWith(BmSDK.Engine.SavedMove NewMove, BmSDK.Engine.Pawn inPawn, float MaxDelta)
     {
-        var funcManaged = this.FindFunction(ref __name_CanCombineWith, "CanCombineWith", false);
+        if (__name_CanCombineWith.Index == 0) __name_CanCombineWith = new("CanCombineWith");
+        var funcManaged = this.FindFunction(__name_CanCombineWith, false);
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewMove, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(inPawn, paramsPtr + 4);

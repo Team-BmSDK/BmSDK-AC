@@ -234,7 +234,8 @@ public partial class CheatManager : BmSDK.GameObject, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual void InitCheatManager()
     {
-        var funcManaged = this.FindFunction(ref __name_InitCheatManager, "InitCheatManager", false);
+        if (__name_InitCheatManager.Index == 0) __name_InitCheatManager = new("InitCheatManager");
+        var funcManaged = this.FindFunction(__name_InitCheatManager, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -356,7 +357,8 @@ public partial class CheatManager : BmSDK.GameObject, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual void EnableDebugCamera()
     {
-        var funcManaged = this.FindFunction(ref __name_EnableDebugCamera, "EnableDebugCamera", false);
+        if (__name_EnableDebugCamera.Index == 0) __name_EnableDebugCamera = new("EnableDebugCamera");
+        var funcManaged = this.FindFunction(__name_EnableDebugCamera, false);
         byte* paramsPtr = stackalloc byte[32];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -440,7 +442,8 @@ public partial class CheatManager : BmSDK.GameObject, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual void AllWeapons()
     {
-        var funcManaged = this.FindFunction(ref __name_AllWeapons, "AllWeapons", false);
+        if (__name_AllWeapons.Index == 0) __name_AllWeapons = new("AllWeapons");
+        var funcManaged = this.FindFunction(__name_AllWeapons, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -671,7 +674,8 @@ public partial class CheatManager : BmSDK.GameObject, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual void Slomo(float T)
     {
-        var funcManaged = this.FindFunction(ref __name_Slomo, "Slomo", false);
+        if (__name_Slomo.Index == 0) __name_Slomo = new("Slomo");
+        var funcManaged = this.FindFunction(__name_Slomo, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(T, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -697,7 +701,8 @@ public partial class CheatManager : BmSDK.GameObject, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual void AllAmmo()
     {
-        var funcManaged = this.FindFunction(ref __name_AllAmmo, "AllAmmo", false);
+        if (__name_AllAmmo.Index == 0) __name_AllAmmo = new("AllAmmo");
+        var funcManaged = this.FindFunction(__name_AllAmmo, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -761,7 +766,8 @@ public partial class CheatManager : BmSDK.GameObject, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual void EndPath()
     {
-        var funcManaged = this.FindFunction(ref __name_EndPath, "EndPath", false);
+        if (__name_EndPath.Index == 0) __name_EndPath = new("EndPath");
+        var funcManaged = this.FindFunction(__name_EndPath, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -787,7 +793,8 @@ public partial class CheatManager : BmSDK.GameObject, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual void Teleport()
     {
-        var funcManaged = this.FindFunction(ref __name_Teleport, "Teleport", false);
+        if (__name_Teleport.Index == 0) __name_Teleport = new("Teleport");
+        var funcManaged = this.FindFunction(__name_Teleport, false);
         byte* paramsPtr = stackalloc byte[52];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -840,7 +847,8 @@ public partial class CheatManager : BmSDK.GameObject, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual void ListDynamicActors()
     {
-        var funcManaged = this.FindFunction(ref __name_ListDynamicActors, "ListDynamicActors", false);
+        if (__name_ListDynamicActors.Index == 0) __name_ListDynamicActors = new("ListDynamicActors");
+        var funcManaged = this.FindFunction(__name_ListDynamicActors, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -865,7 +873,8 @@ public partial class CheatManager : BmSDK.GameObject, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual void DebugAI(BmSDK.FName Category = default)
     {
-        var funcManaged = this.FindFunction(ref __name_DebugAI, "DebugAI", false);
+        if (__name_DebugAI.Index == 0) __name_DebugAI = new("DebugAI");
+        var funcManaged = this.FindFunction(__name_DebugAI, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Category, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);

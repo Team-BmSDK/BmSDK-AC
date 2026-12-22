@@ -112,7 +112,8 @@ public partial class RGFxMovieUI_PauseBase : BmSDK.BmGame.RGFxMovieUI, BmSDK.IGa
     /// </summary>
     public unsafe override void OnBack()
     {
-        var funcManaged = this.FindFunction(ref __name_OnBack, "OnBack", false);
+        if (__name_OnBack.Index == 0) __name_OnBack = new("OnBack");
+        var funcManaged = this.FindFunction(__name_OnBack, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -124,7 +125,8 @@ public partial class RGFxMovieUI_PauseBase : BmSDK.BmGame.RGFxMovieUI, BmSDK.IGa
     /// </summary>
     public unsafe override void CloseScreen()
     {
-        var funcManaged = this.FindFunction(ref __name_CloseScreen, "CloseScreen", false);
+        if (__name_CloseScreen.Index == 0) __name_CloseScreen = new("CloseScreen");
+        var funcManaged = this.FindFunction(__name_CloseScreen, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

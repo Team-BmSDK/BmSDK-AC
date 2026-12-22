@@ -84,7 +84,8 @@ public partial class RMultiNavHandleWrapper_DisarmedSearch : BmSDK.BmGame.RMulti
     /// </summary>
     public unsafe override void FreeAllHandles()
     {
-        var funcManaged = this.FindFunction(ref __name_FreeAllHandles, "FreeAllHandles", false);
+        if (__name_FreeAllHandles.Index == 0) __name_FreeAllHandles = new("FreeAllHandles");
+        var funcManaged = this.FindFunction(__name_FreeAllHandles, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -96,7 +97,8 @@ public partial class RMultiNavHandleWrapper_DisarmedSearch : BmSDK.BmGame.RMulti
     /// </summary>
     public unsafe override bool GetShortestPath(out float bestDist, out int BestPath)
     {
-        var funcManaged = this.FindFunction(ref __name_GetShortestPath, "GetShortestPath", false);
+        if (__name_GetShortestPath.Index == 0) __name_GetShortestPath = new("GetShortestPath");
+        var funcManaged = this.FindFunction(__name_GetShortestPath, false);
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         bestDist = BmSDK.Framework.MarshalUtil.ToManaged<float>(paramsPtr + 0);

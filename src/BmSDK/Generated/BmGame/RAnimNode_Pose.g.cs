@@ -1101,7 +1101,8 @@ public partial class RAnimNode_Pose : BmSDK.Engine.AnimNode, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual void DummyOnPlayedQueuedTransition(BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId Id)
     {
-        var funcManaged = this.FindFunction(ref __name_DummyOnPlayedQueuedTransition, "DummyOnPlayedQueuedTransition", false);
+        if (__name_DummyOnPlayedQueuedTransition.Index == 0) __name_DummyOnPlayedQueuedTransition = new("DummyOnPlayedQueuedTransition");
+        var funcManaged = this.FindFunction(__name_DummyOnPlayedQueuedTransition, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Id, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);

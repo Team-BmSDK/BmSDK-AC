@@ -84,7 +84,8 @@ public partial class RBMAIAction_ThermalCheck_Cocky : BmSDK.BmGame.RBMAIAction_T
     /// </summary>
     public unsafe override BmSDK.FName GetInTransName()
     {
-        var funcManaged = this.FindFunction(ref __name_GetInTransName, "GetInTransName", false);
+        if (__name_GetInTransName.Index == 0) __name_GetInTransName = new("GetInTransName");
+        var funcManaged = this.FindFunction(__name_GetInTransName, false);
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(paramsPtr + 0);

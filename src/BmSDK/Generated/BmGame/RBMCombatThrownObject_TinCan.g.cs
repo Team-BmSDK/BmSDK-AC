@@ -84,7 +84,8 @@ public partial class RBMCombatThrownObject_TinCan : BmSDK.BmGame.RBMCombatThrown
     /// </summary>
     public unsafe override void HitCombatPawn(BmSDK.BmGame.RPawnCombat HitPawn, float Speed)
     {
-        var funcManaged = this.FindFunction(ref __name_HitCombatPawn, "HitCombatPawn", false);
+        if (__name_HitCombatPawn.Index == 0) __name_HitCombatPawn = new("HitCombatPawn");
+        var funcManaged = this.FindFunction(__name_HitCombatPawn, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(HitPawn, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Speed, paramsPtr + 4);

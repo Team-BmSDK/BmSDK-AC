@@ -84,7 +84,8 @@ public partial class RPawnPlayerBmBase : BmSDK.BmGame.RPawnPlayer, BmSDK.IGameOb
     /// </summary>
     public unsafe virtual void NotifyForensicsUpdateRequired()
     {
-        var funcManaged = this.FindFunction(ref __name_NotifyForensicsUpdateRequired, "NotifyForensicsUpdateRequired", false);
+        if (__name_NotifyForensicsUpdateRequired.Index == 0) __name_NotifyForensicsUpdateRequired = new("NotifyForensicsUpdateRequired");
+        var funcManaged = this.FindFunction(__name_NotifyForensicsUpdateRequired, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -96,7 +97,8 @@ public partial class RPawnPlayerBmBase : BmSDK.BmGame.RPawnPlayer, BmSDK.IGameOb
     /// </summary>
     public unsafe virtual void EyeMaterialUpdated()
     {
-        var funcManaged = this.FindFunction(ref __name_EyeMaterialUpdated, "EyeMaterialUpdated", false);
+        if (__name_EyeMaterialUpdated.Index == 0) __name_EyeMaterialUpdated = new("EyeMaterialUpdated");
+        var funcManaged = this.FindFunction(__name_EyeMaterialUpdated, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -213,7 +215,8 @@ public partial class RPawnPlayerBmBase : BmSDK.BmGame.RPawnPlayer, BmSDK.IGameOb
     /// </summary>
     public unsafe virtual BmSDK.Engine.FogVolumeSphericalDensityInfo SpawnIceSphere(System.Numerics.Vector3 SpawnLocation, BmSDK.Rotator SpawnRotation)
     {
-        var funcManaged = this.FindFunction(ref __name_SpawnIceSphere, "SpawnIceSphere", false);
+        if (__name_SpawnIceSphere.Index == 0) __name_SpawnIceSphere = new("SpawnIceSphere");
+        var funcManaged = this.FindFunction(__name_SpawnIceSphere, false);
         byte* paramsPtr = stackalloc byte[28];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(SpawnLocation, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(SpawnRotation, paramsPtr + 12);
@@ -227,7 +230,8 @@ public partial class RPawnPlayerBmBase : BmSDK.BmGame.RPawnPlayer, BmSDK.IGameOb
     /// </summary>
     public unsafe override void MatineeTeleport()
     {
-        var funcManaged = this.FindFunction(ref __name_MatineeTeleport, "MatineeTeleport", false);
+        if (__name_MatineeTeleport.Index == 0) __name_MatineeTeleport = new("MatineeTeleport");
+        var funcManaged = this.FindFunction(__name_MatineeTeleport, false);
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;

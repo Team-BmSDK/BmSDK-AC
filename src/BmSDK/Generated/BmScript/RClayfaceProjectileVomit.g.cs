@@ -98,7 +98,8 @@ public partial class RClayfaceProjectileVomit : BmSDK.BmScript.RClayfaceProjecti
     /// </summary>
     public unsafe override void CheckDistanceToTargets()
     {
-        var funcManaged = this.FindFunction(ref __name_CheckDistanceToTargets, "CheckDistanceToTargets", false);
+        if (__name_CheckDistanceToTargets.Index == 0) __name_CheckDistanceToTargets = new("CheckDistanceToTargets");
+        var funcManaged = this.FindFunction(__name_CheckDistanceToTargets, false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

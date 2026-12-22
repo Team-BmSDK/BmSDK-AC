@@ -104,7 +104,8 @@ public partial class RGFxMovieKismetBase : BmSDK.BmGame.RGFxMovie, BmSDK.IGameOb
     /// </summary>
     public unsafe override bool Start(bool StartPaused = default)
     {
-        var funcManaged = this.FindFunction(ref __name_Start, "Start", false);
+        if (__name_Start.Index == 0) __name_Start = new("Start");
+        var funcManaged = this.FindFunction(__name_Start, false);
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(StartPaused, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);

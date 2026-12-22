@@ -84,7 +84,8 @@ public partial class RPawnVillainGunMinelayer : BmSDK.BmScript.RPawnVillainGun, 
     /// </summary>
     public unsafe override BmSDK.Engine.AnimSet GetMinelayerAnimset()
     {
-        var funcManaged = this.FindFunction(ref __name_GetMinelayerAnimset, "GetMinelayerAnimset", false);
+        if (__name_GetMinelayerAnimset.Index == 0) __name_GetMinelayerAnimset = new("GetMinelayerAnimset");
+        var funcManaged = this.FindFunction(__name_GetMinelayerAnimset, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AnimSet>(paramsPtr + 0);
@@ -96,7 +97,8 @@ public partial class RPawnVillainGunMinelayer : BmSDK.BmScript.RPawnVillainGun, 
     /// </summary>
     public unsafe override void SetGrabMineHidden(bool bNewVal)
     {
-        var funcManaged = this.FindFunction(ref __name_SetGrabMineHidden, "SetGrabMineHidden", false);
+        if (__name_SetGrabMineHidden.Index == 0) __name_SetGrabMineHidden = new("SetGrabMineHidden");
+        var funcManaged = this.FindFunction(__name_SetGrabMineHidden, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bNewVal, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -109,7 +111,8 @@ public partial class RPawnVillainGunMinelayer : BmSDK.BmScript.RPawnVillainGun, 
     /// </summary>
     public unsafe override void AddPawnProps()
     {
-        var funcManaged = this.FindFunction(ref __name_AddPawnProps, "AddPawnProps", false);
+        if (__name_AddPawnProps.Index == 0) __name_AddPawnProps = new("AddPawnProps");
+        var funcManaged = this.FindFunction(__name_AddPawnProps, false);
         byte* paramsPtr = stackalloc byte[216];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -121,7 +124,8 @@ public partial class RPawnVillainGunMinelayer : BmSDK.BmScript.RPawnVillainGun, 
     /// </summary>
     public unsafe override void PostInitCharacter()
     {
-        var funcManaged = this.FindFunction(ref __name_PostInitCharacter, "PostInitCharacter", false);
+        if (__name_PostInitCharacter.Index == 0) __name_PostInitCharacter = new("PostInitCharacter");
+        var funcManaged = this.FindFunction(__name_PostInitCharacter, false);
         byte* paramsPtr = stackalloc byte[24];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -133,7 +137,8 @@ public partial class RPawnVillainGunMinelayer : BmSDK.BmScript.RPawnVillainGun, 
     /// </summary>
     public unsafe override void SpawnMine(BmSDK.BmGame.RThugMineablePointBase TargetMinePoint)
     {
-        var funcManaged = this.FindFunction(ref __name_SpawnMine, "SpawnMine", false);
+        if (__name_SpawnMine.Index == 0) __name_SpawnMine = new("SpawnMine");
+        var funcManaged = this.FindFunction(__name_SpawnMine, false);
         byte* paramsPtr = stackalloc byte[32];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(TargetMinePoint, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);

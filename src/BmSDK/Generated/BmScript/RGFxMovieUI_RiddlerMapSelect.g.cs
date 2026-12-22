@@ -84,7 +84,8 @@ public partial class RGFxMovieUI_RiddlerMapSelect : BmSDK.BmGame.RGFxMovieUI_Rid
     /// </summary>
     public unsafe override bool BuildLoadList()
     {
-        var funcManaged = this.FindFunction(ref __name_BuildLoadList, "BuildLoadList", false);
+        if (__name_BuildLoadList.Index == 0) __name_BuildLoadList = new("BuildLoadList");
+        var funcManaged = this.FindFunction(__name_BuildLoadList, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);

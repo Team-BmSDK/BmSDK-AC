@@ -97,7 +97,8 @@ public partial class RAnimationCapture : BmSDK.Engine.SeqAct_Latent, BmSDK.IGame
     /// </summary>
     public unsafe virtual void SetupOurPawns()
     {
-        var funcManaged = this.FindFunction(ref __name_SetupOurPawns, "SetupOurPawns", false);
+        if (__name_SetupOurPawns.Index == 0) __name_SetupOurPawns = new("SetupOurPawns");
+        var funcManaged = this.FindFunction(__name_SetupOurPawns, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

@@ -84,7 +84,8 @@ public partial class RPlayerControllerBase : BmSDK.Engine.PlayerController, BmSD
     /// </summary>
     public unsafe virtual void CheatDown()
     {
-        var funcManaged = this.FindFunction(ref __name_CheatDown, "CheatDown", false);
+        if (__name_CheatDown.Index == 0) __name_CheatDown = new("CheatDown");
+        var funcManaged = this.FindFunction(__name_CheatDown, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -96,7 +97,8 @@ public partial class RPlayerControllerBase : BmSDK.Engine.PlayerController, BmSD
     /// </summary>
     public unsafe virtual void CheatUp()
     {
-        var funcManaged = this.FindFunction(ref __name_CheatUp, "CheatUp", false);
+        if (__name_CheatUp.Index == 0) __name_CheatUp = new("CheatUp");
+        var funcManaged = this.FindFunction(__name_CheatUp, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -108,7 +110,8 @@ public partial class RPlayerControllerBase : BmSDK.Engine.PlayerController, BmSD
     /// </summary>
     public unsafe virtual void CheatRight()
     {
-        var funcManaged = this.FindFunction(ref __name_CheatRight, "CheatRight", false);
+        if (__name_CheatRight.Index == 0) __name_CheatRight = new("CheatRight");
+        var funcManaged = this.FindFunction(__name_CheatRight, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -120,7 +123,8 @@ public partial class RPlayerControllerBase : BmSDK.Engine.PlayerController, BmSD
     /// </summary>
     public unsafe virtual void CheatLeft()
     {
-        var funcManaged = this.FindFunction(ref __name_CheatLeft, "CheatLeft", false);
+        if (__name_CheatLeft.Index == 0) __name_CheatLeft = new("CheatLeft");
+        var funcManaged = this.FindFunction(__name_CheatLeft, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -132,7 +136,8 @@ public partial class RPlayerControllerBase : BmSDK.Engine.PlayerController, BmSD
     /// </summary>
     public unsafe override void PostBeginPlay()
     {
-        var funcManaged = this.FindFunction(ref __name_PostBeginPlay, "PostBeginPlay", false);
+        if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
+        var funcManaged = this.FindFunction(__name_PostBeginPlay, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -158,7 +163,8 @@ public partial class RPlayerControllerBase : BmSDK.Engine.PlayerController, BmSD
     /// </summary>
     public unsafe override void DrawHUD(BmSDK.Engine.HUD H)
     {
-        var funcManaged = this.FindFunction(ref __name_DrawHUD, "DrawHUD", false);
+        if (__name_DrawHUD.Index == 0) __name_DrawHUD = new("DrawHUD");
+        var funcManaged = this.FindFunction(__name_DrawHUD, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(H, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -171,7 +177,8 @@ public partial class RPlayerControllerBase : BmSDK.Engine.PlayerController, BmSD
     /// </summary>
     public unsafe override void PlayerTick(float DeltaTime)
     {
-        var funcManaged = this.FindFunction(ref __name_PlayerTick, "PlayerTick", false);
+        if (__name_PlayerTick.Index == 0) __name_PlayerTick = new("PlayerTick");
+        var funcManaged = this.FindFunction(__name_PlayerTick, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -197,7 +204,8 @@ public partial class RPlayerControllerBase : BmSDK.Engine.PlayerController, BmSD
     /// </summary>
     public unsafe virtual void OnSkippedCutscene()
     {
-        var funcManaged = this.FindFunction(ref __name_OnSkippedCutscene, "OnSkippedCutscene", false);
+        if (__name_OnSkippedCutscene.Index == 0) __name_OnSkippedCutscene = new("OnSkippedCutscene");
+        var funcManaged = this.FindFunction(__name_OnSkippedCutscene, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -209,7 +217,8 @@ public partial class RPlayerControllerBase : BmSDK.Engine.PlayerController, BmSD
     /// </summary>
     public unsafe virtual void SkipCutscene()
     {
-        var funcManaged = this.FindFunction(ref __name_SkipCutscene, "SkipCutscene", false);
+        if (__name_SkipCutscene.Index == 0) __name_SkipCutscene = new("SkipCutscene");
+        var funcManaged = this.FindFunction(__name_SkipCutscene, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -235,7 +244,8 @@ public partial class RPlayerControllerBase : BmSDK.Engine.PlayerController, BmSD
     /// </summary>
     public unsafe override void ServerCauseEvent(BmSDK.FName EventName)
     {
-        var funcManaged = this.FindFunction(ref __name_ServerCauseEvent, "ServerCauseEvent", false);
+        if (__name_ServerCauseEvent.Index == 0) __name_ServerCauseEvent = new("ServerCauseEvent");
+        var funcManaged = this.FindFunction(__name_ServerCauseEvent, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(EventName, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -248,7 +258,8 @@ public partial class RPlayerControllerBase : BmSDK.Engine.PlayerController, BmSD
     /// </summary>
     public unsafe virtual void ToggleLookInvertControls()
     {
-        var funcManaged = this.FindFunction(ref __name_ToggleLookInvertControls, "ToggleLookInvertControls", false);
+        if (__name_ToggleLookInvertControls.Index == 0) __name_ToggleLookInvertControls = new("ToggleLookInvertControls");
+        var funcManaged = this.FindFunction(__name_ToggleLookInvertControls, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -260,7 +271,8 @@ public partial class RPlayerControllerBase : BmSDK.Engine.PlayerController, BmSD
     /// </summary>
     public unsafe virtual void DebugCamNormalSpeed()
     {
-        var funcManaged = this.FindFunction(ref __name_DebugCamNormalSpeed, "DebugCamNormalSpeed", false);
+        if (__name_DebugCamNormalSpeed.Index == 0) __name_DebugCamNormalSpeed = new("DebugCamNormalSpeed");
+        var funcManaged = this.FindFunction(__name_DebugCamNormalSpeed, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -272,7 +284,8 @@ public partial class RPlayerControllerBase : BmSDK.Engine.PlayerController, BmSD
     /// </summary>
     public unsafe virtual void DebugCamMoreSpeed()
     {
-        var funcManaged = this.FindFunction(ref __name_DebugCamMoreSpeed, "DebugCamMoreSpeed", false);
+        if (__name_DebugCamMoreSpeed.Index == 0) __name_DebugCamMoreSpeed = new("DebugCamMoreSpeed");
+        var funcManaged = this.FindFunction(__name_DebugCamMoreSpeed, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -284,7 +297,8 @@ public partial class RPlayerControllerBase : BmSDK.Engine.PlayerController, BmSD
     /// </summary>
     public unsafe virtual void DebugCamSingleFrameStep()
     {
-        var funcManaged = this.FindFunction(ref __name_DebugCamSingleFrameStep, "DebugCamSingleFrameStep", false);
+        if (__name_DebugCamSingleFrameStep.Index == 0) __name_DebugCamSingleFrameStep = new("DebugCamSingleFrameStep");
+        var funcManaged = this.FindFunction(__name_DebugCamSingleFrameStep, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -403,7 +417,8 @@ public partial class RPlayerControllerBase : BmSDK.Engine.PlayerController, BmSD
     /// </summary>
     public unsafe override void ResetPlayerMovementInput()
     {
-        var funcManaged = this.FindFunction(ref __name_ResetPlayerMovementInput, "ResetPlayerMovementInput", false);
+        if (__name_ResetPlayerMovementInput.Index == 0) __name_ResetPlayerMovementInput = new("ResetPlayerMovementInput");
+        var funcManaged = this.FindFunction(__name_ResetPlayerMovementInput, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

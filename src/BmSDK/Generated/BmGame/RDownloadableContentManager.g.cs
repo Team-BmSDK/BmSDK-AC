@@ -97,7 +97,8 @@ public partial class RDownloadableContentManager : BmSDK.Engine.DownloadableCont
     /// </summary>
     public unsafe override void RefreshDLCEnumComplete()
     {
-        var funcManaged = this.FindFunction(ref __name_RefreshDLCEnumComplete, "RefreshDLCEnumComplete", false);
+        if (__name_RefreshDLCEnumComplete.Index == 0) __name_RefreshDLCEnumComplete = new("RefreshDLCEnumComplete");
+        var funcManaged = this.FindFunction(__name_RefreshDLCEnumComplete, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -109,7 +110,8 @@ public partial class RDownloadableContentManager : BmSDK.Engine.DownloadableCont
     /// </summary>
     public unsafe override void RefreshDLC()
     {
-        var funcManaged = this.FindFunction(ref __name_RefreshDLC, "RefreshDLC", false);
+        if (__name_RefreshDLC.Index == 0) __name_RefreshDLC = new("RefreshDLC");
+        var funcManaged = this.FindFunction(__name_RefreshDLC, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

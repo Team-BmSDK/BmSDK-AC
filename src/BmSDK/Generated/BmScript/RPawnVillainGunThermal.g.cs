@@ -84,7 +84,8 @@ public partial class RPawnVillainGunThermal : BmSDK.BmScript.RPawnVillainGun, Bm
     /// </summary>
     public unsafe override BmSDK.Engine.ParticleSystem GetGargoyleScanFX()
     {
-        var funcManaged = this.FindFunction(ref __name_GetGargoyleScanFX, "GetGargoyleScanFX", false);
+        if (__name_GetGargoyleScanFX.Index == 0) __name_GetGargoyleScanFX = new("GetGargoyleScanFX");
+        var funcManaged = this.FindFunction(__name_GetGargoyleScanFX, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.ParticleSystem>(paramsPtr + 0);
@@ -96,7 +97,8 @@ public partial class RPawnVillainGunThermal : BmSDK.BmScript.RPawnVillainGun, Bm
     /// </summary>
     public unsafe override BmSDK.Engine.AnimSet GetThermalAnimset()
     {
-        var funcManaged = this.FindFunction(ref __name_GetThermalAnimset, "GetThermalAnimset", false);
+        if (__name_GetThermalAnimset.Index == 0) __name_GetThermalAnimset = new("GetThermalAnimset");
+        var funcManaged = this.FindFunction(__name_GetThermalAnimset, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AnimSet>(paramsPtr + 0);
@@ -108,7 +110,8 @@ public partial class RPawnVillainGunThermal : BmSDK.BmScript.RPawnVillainGun, Bm
     /// </summary>
     public unsafe override void PlayGoggleOffSFX()
     {
-        var funcManaged = this.FindFunction(ref __name_PlayGoggleOffSFX, "PlayGoggleOffSFX", false);
+        if (__name_PlayGoggleOffSFX.Index == 0) __name_PlayGoggleOffSFX = new("PlayGoggleOffSFX");
+        var funcManaged = this.FindFunction(__name_PlayGoggleOffSFX, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -146,7 +149,8 @@ public partial class RPawnVillainGunThermal : BmSDK.BmScript.RPawnVillainGun, Bm
     /// </summary>
     public unsafe override void PlayGoggleOnSFX()
     {
-        var funcManaged = this.FindFunction(ref __name_PlayGoggleOnSFX, "PlayGoggleOnSFX", false);
+        if (__name_PlayGoggleOnSFX.Index == 0) __name_PlayGoggleOnSFX = new("PlayGoggleOnSFX");
+        var funcManaged = this.FindFunction(__name_PlayGoggleOnSFX, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -158,7 +162,8 @@ public partial class RPawnVillainGunThermal : BmSDK.BmScript.RPawnVillainGun, Bm
     /// </summary>
     public unsafe override void AddPawnProps()
     {
-        var funcManaged = this.FindFunction(ref __name_AddPawnProps, "AddPawnProps", false);
+        if (__name_AddPawnProps.Index == 0) __name_AddPawnProps = new("AddPawnProps");
+        var funcManaged = this.FindFunction(__name_AddPawnProps, false);
         byte* paramsPtr = stackalloc byte[72];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -170,7 +175,8 @@ public partial class RPawnVillainGunThermal : BmSDK.BmScript.RPawnVillainGun, Bm
     /// </summary>
     public unsafe override void PostInitCharacter()
     {
-        var funcManaged = this.FindFunction(ref __name_PostInitCharacter, "PostInitCharacter", false);
+        if (__name_PostInitCharacter.Index == 0) __name_PostInitCharacter = new("PostInitCharacter");
+        var funcManaged = this.FindFunction(__name_PostInitCharacter, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

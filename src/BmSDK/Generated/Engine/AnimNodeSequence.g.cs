@@ -146,7 +146,8 @@ public partial class AnimNodeSequence : BmSDK.Engine.AnimNode, BmSDK.IGameObject
     /// </summary>
     public unsafe override void StopAnim()
     {
-        var funcManaged = this.FindFunction(ref __name_StopAnim, "StopAnim", false);
+        if (__name_StopAnim.Index == 0) __name_StopAnim = new("StopAnim");
+        var funcManaged = this.FindFunction(__name_StopAnim, false);
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -165,7 +166,8 @@ public partial class AnimNodeSequence : BmSDK.Engine.AnimNode, BmSDK.IGameObject
     /// </summary>
     public unsafe override void PlayAnim(bool bLoop = default, float InRate = default, float StartTime = default)
     {
-        var funcManaged = this.FindFunction(ref __name_PlayAnim, "PlayAnim", false);
+        if (__name_PlayAnim.Index == 0) __name_PlayAnim = new("PlayAnim");
+        var funcManaged = this.FindFunction(__name_PlayAnim, false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bLoop, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(InRate, paramsPtr + 4);

@@ -84,7 +84,8 @@ public partial class RFleePoint_Cower : BmSDK.BmGame.RFleePoint, BmSDK.IGameObje
     /// </summary>
     public unsafe override void StopScaredIdle(BmSDK.BmGame.RBMPawnAI CurrentUser)
     {
-        var funcManaged = this.FindFunction(ref __name_StopScaredIdle, "StopScaredIdle", false);
+        if (__name_StopScaredIdle.Index == 0) __name_StopScaredIdle = new("StopScaredIdle");
+        var funcManaged = this.FindFunction(__name_StopScaredIdle, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(CurrentUser, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -97,7 +98,8 @@ public partial class RFleePoint_Cower : BmSDK.BmGame.RFleePoint, BmSDK.IGameObje
     /// </summary>
     public unsafe override void StartScaredIdle(BmSDK.BmGame.RBMPawnAI CurrentUser)
     {
-        var funcManaged = this.FindFunction(ref __name_StartScaredIdle, "StartScaredIdle", false);
+        if (__name_StartScaredIdle.Index == 0) __name_StartScaredIdle = new("StartScaredIdle");
+        var funcManaged = this.FindFunction(__name_StartScaredIdle, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(CurrentUser, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -110,7 +112,8 @@ public partial class RFleePoint_Cower : BmSDK.BmGame.RFleePoint, BmSDK.IGameObje
     /// </summary>
     public unsafe override bool IsPlayerScary(bool bCurrentlyScared, BmSDK.BmGame.RBMPawnAI CurrentUser, BmSDK.BmGame.RPawn Player)
     {
-        var funcManaged = this.FindFunction(ref __name_IsPlayerScary, "IsPlayerScary", false);
+        if (__name_IsPlayerScary.Index == 0) __name_IsPlayerScary = new("IsPlayerScary");
+        var funcManaged = this.FindFunction(__name_IsPlayerScary, false);
         byte* paramsPtr = stackalloc byte[32];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bCurrentlyScared, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(CurrentUser, paramsPtr + 4);
@@ -125,7 +128,8 @@ public partial class RFleePoint_Cower : BmSDK.BmGame.RFleePoint, BmSDK.IGameObje
     /// </summary>
     public unsafe override bool UsedByPawn(BmSDK.BmGame.RBMPawnAI NewUser, bool bInstantUse = default)
     {
-        var funcManaged = this.FindFunction(ref __name_UsedByPawn, "UsedByPawn", false);
+        if (__name_UsedByPawn.Index == 0) __name_UsedByPawn = new("UsedByPawn");
+        var funcManaged = this.FindFunction(__name_UsedByPawn, false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewUser, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bInstantUse, paramsPtr + 4);

@@ -79,7 +79,8 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual bool OnlineDebugCommand(int Command, int Parameter = default)
     {
-        var funcManaged = this.FindFunction(ref __name_OnlineDebugCommand, "OnlineDebugCommand", false);
+        if (__name_OnlineDebugCommand.Index == 0) __name_OnlineDebugCommand = new("OnlineDebugCommand");
+        var funcManaged = this.FindFunction(__name_OnlineDebugCommand, false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Command, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Parameter, paramsPtr + 4);
@@ -93,7 +94,8 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual void SetDebugSpewLevel(int DebugSpewLevel)
     {
-        var funcManaged = this.FindFunction(ref __name_SetDebugSpewLevel, "SetDebugSpewLevel", false);
+        if (__name_SetDebugSpewLevel.Index == 0) __name_SetDebugSpewLevel = new("SetDebugSpewLevel");
+        var funcManaged = this.FindFunction(__name_SetDebugSpewLevel, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DebugSpewLevel, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -106,7 +108,8 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual void DumpVoiceRegistration()
     {
-        var funcManaged = this.FindFunction(ref __name_DumpVoiceRegistration, "DumpVoiceRegistration", false);
+        if (__name_DumpVoiceRegistration.Index == 0) __name_DumpVoiceRegistration = new("DumpVoiceRegistration");
+        var funcManaged = this.FindFunction(__name_DumpVoiceRegistration, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -118,7 +121,8 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual void DumpSessionState()
     {
-        var funcManaged = this.FindFunction(ref __name_DumpSessionState, "DumpSessionState", false);
+        if (__name_DumpSessionState.Index == 0) __name_DumpSessionState = new("DumpSessionState");
+        var funcManaged = this.FindFunction(__name_DumpSessionState, false);
         byte* paramsPtr = stackalloc byte[24];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -305,7 +309,8 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual bool SetAccountInterface(BmSDK.GameObject NewInterface)
     {
-        var funcManaged = this.FindFunction(ref __name_SetAccountInterface, "SetAccountInterface", false);
+        if (__name_SetAccountInterface.Index == 0) __name_SetAccountInterface = new("SetAccountInterface");
+        var funcManaged = this.FindFunction(__name_SetAccountInterface, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewInterface, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -318,7 +323,8 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual void Exit()
     {
-        var funcManaged = this.FindFunction(ref __name_Exit, "Exit", false);
+        if (__name_Exit.Index == 0) __name_Exit = new("Exit");
+        var funcManaged = this.FindFunction(__name_Exit, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -343,7 +349,8 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual bool Init()
     {
-        var funcManaged = this.FindFunction(ref __name_Init, "Init", false);
+        if (__name_Init.Index == 0) __name_Init = new("Init");
+        var funcManaged = this.FindFunction(__name_Init, false);
         byte* paramsPtr = stackalloc byte[4];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;

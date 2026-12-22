@@ -518,7 +518,8 @@ public partial class ParticleSystemComponent : BmSDK.Engine.PrimitiveComponent, 
     /// </summary>
     public unsafe virtual void OnSystemFinished(BmSDK.Engine.ParticleSystemComponent PSystem)
     {
-        var funcManaged = this.FindFunction(ref __name_OnSystemFinished, "OnSystemFinished", false);
+        if (__name_OnSystemFinished.Index == 0) __name_OnSystemFinished = new("OnSystemFinished");
+        var funcManaged = this.FindFunction(__name_OnSystemFinished, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(PSystem, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);

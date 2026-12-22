@@ -84,7 +84,8 @@ public partial class RAEC_Parent : BmSDK.BmGame.RAlertEventCoordinatorBase, BmSD
     /// </summary>
     public unsafe override void AssignToEvent(BmSDK.BmGame.RBMAIController Con)
     {
-        var funcManaged = this.FindFunction(ref __name_AssignToEvent, "AssignToEvent", false);
+        if (__name_AssignToEvent.Index == 0) __name_AssignToEvent = new("AssignToEvent");
+        var funcManaged = this.FindFunction(__name_AssignToEvent, false);
         byte* paramsPtr = stackalloc byte[5];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Con, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);

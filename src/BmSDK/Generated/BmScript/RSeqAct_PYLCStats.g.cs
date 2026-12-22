@@ -84,7 +84,8 @@ public partial class RSeqAct_PYLCStats : BmSDK.BmScript.RSeqAct_StartCombatChall
     /// </summary>
     public unsafe override void PublishStats(BmSDK.BmGame.RGFxMovieChallengeHUD GFXHud)
     {
-        var funcManaged = this.FindFunction(ref __name_PublishStats, "PublishStats", false);
+        if (__name_PublishStats.Index == 0) __name_PublishStats = new("PublishStats");
+        var funcManaged = this.FindFunction(__name_PublishStats, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(GFXHud, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -195,7 +196,8 @@ public partial class RSeqAct_PYLCStats : BmSDK.BmScript.RSeqAct_StartCombatChall
     /// </summary>
     public unsafe override void ClearChallengeStats()
     {
-        var funcManaged = this.FindFunction(ref __name_ClearChallengeStats, "ClearChallengeStats", false);
+        if (__name_ClearChallengeStats.Index == 0) __name_ClearChallengeStats = new("ClearChallengeStats");
+        var funcManaged = this.FindFunction(__name_ClearChallengeStats, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -207,7 +209,8 @@ public partial class RSeqAct_PYLCStats : BmSDK.BmScript.RSeqAct_StartCombatChall
     /// </summary>
     public unsafe override void OutputMoveScores()
     {
-        var funcManaged = this.FindFunction(ref __name_OutputMoveScores, "OutputMoveScores", false);
+        if (__name_OutputMoveScores.Index == 0) __name_OutputMoveScores = new("OutputMoveScores");
+        var funcManaged = this.FindFunction(__name_OutputMoveScores, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -219,7 +222,8 @@ public partial class RSeqAct_PYLCStats : BmSDK.BmScript.RSeqAct_StartCombatChall
     /// </summary>
     public unsafe override void AddCombatMove(BmSDK.BmGame.RGameInfo.EComboMoveType MoveType, int MoveScore, int MoveMultiplier)
     {
-        var funcManaged = this.FindFunction(ref __name_AddCombatMove, "AddCombatMove", false);
+        if (__name_AddCombatMove.Index == 0) __name_AddCombatMove = new("AddCombatMove");
+        var funcManaged = this.FindFunction(__name_AddCombatMove, false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(MoveType, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(MoveScore, paramsPtr + 4);

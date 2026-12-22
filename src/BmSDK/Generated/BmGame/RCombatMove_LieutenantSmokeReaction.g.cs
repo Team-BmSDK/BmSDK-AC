@@ -97,7 +97,8 @@ public partial class RCombatMove_LieutenantSmokeReaction : BmSDK.BmGame.RCombatM
     /// </summary>
     public unsafe override void GetAnimInfo(out BmSDK.FName AnimName, out float DurationScale)
     {
-        var funcManaged = this.FindFunction(ref __name_GetAnimInfo, "GetAnimInfo", false);
+        if (__name_GetAnimInfo.Index == 0) __name_GetAnimInfo = new("GetAnimInfo");
+        var funcManaged = this.FindFunction(__name_GetAnimInfo, false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         AnimName = BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(paramsPtr + 0);

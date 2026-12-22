@@ -84,7 +84,8 @@ public partial class RAnimUtil_PhysicsOutput : BmSDK.GameObject, BmSDK.IGameObje
     /// </summary>
     public unsafe virtual void DisableInheritVelocityForNFrames(int N)
     {
-        var funcManaged = this.FindFunction(ref __name_DisableInheritVelocityForNFrames, "DisableInheritVelocityForNFrames", false);
+        if (__name_DisableInheritVelocityForNFrames.Index == 0) __name_DisableInheritVelocityForNFrames = new("DisableInheritVelocityForNFrames");
+        var funcManaged = this.FindFunction(__name_DisableInheritVelocityForNFrames, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(N, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;

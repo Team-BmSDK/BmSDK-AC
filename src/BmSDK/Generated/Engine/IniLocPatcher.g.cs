@@ -134,7 +134,8 @@ public partial class IniLocPatcher : BmSDK.GameObject, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual void OnReadTitleFileComplete(bool bWasSuccessful, BmSDK.FString Filename)
     {
-        var funcManaged = this.FindFunction(ref __name_OnReadTitleFileComplete, "OnReadTitleFileComplete", false);
+        if (__name_OnReadTitleFileComplete.Index == 0) __name_OnReadTitleFileComplete = new("OnReadTitleFileComplete");
+        var funcManaged = this.FindFunction(__name_OnReadTitleFileComplete, false);
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bWasSuccessful, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Filename, paramsPtr + 4);

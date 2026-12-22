@@ -84,7 +84,8 @@ public partial class RPawnBossRasSpectral : BmSDK.BmScript.RPawnBossRasScriptBas
     /// </summary>
     public unsafe override BmSDK.BmGame.RAimingConfig GetCombatAimingConfig()
     {
-        var funcManaged = this.FindFunction(ref __name_GetCombatAimingConfig, "GetCombatAimingConfig", false);
+        if (__name_GetCombatAimingConfig.Index == 0) __name_GetCombatAimingConfig = new("GetCombatAimingConfig");
+        var funcManaged = this.FindFunction(__name_GetCombatAimingConfig, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RAimingConfig>(paramsPtr + 0);
@@ -96,7 +97,8 @@ public partial class RPawnBossRasSpectral : BmSDK.BmScript.RPawnBossRasScriptBas
     /// </summary>
     public unsafe override void SpawnChopAttackBarrier(System.Numerics.Vector3 SwordLoc, BmSDK.Rotator SwordRot)
     {
-        var funcManaged = this.FindFunction(ref __name_SpawnChopAttackBarrier, "SpawnChopAttackBarrier", false);
+        if (__name_SpawnChopAttackBarrier.Index == 0) __name_SpawnChopAttackBarrier = new("SpawnChopAttackBarrier");
+        var funcManaged = this.FindFunction(__name_SpawnChopAttackBarrier, false);
         byte* paramsPtr = stackalloc byte[28];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(SwordLoc, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(SwordRot, paramsPtr + 12);
@@ -110,7 +112,8 @@ public partial class RPawnBossRasSpectral : BmSDK.BmScript.RPawnBossRasScriptBas
     /// </summary>
     public unsafe override void DeactivateWaistBlendFX()
     {
-        var funcManaged = this.FindFunction(ref __name_DeactivateWaistBlendFX, "DeactivateWaistBlendFX", false);
+        if (__name_DeactivateWaistBlendFX.Index == 0) __name_DeactivateWaistBlendFX = new("DeactivateWaistBlendFX");
+        var funcManaged = this.FindFunction(__name_DeactivateWaistBlendFX, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -122,7 +125,8 @@ public partial class RPawnBossRasSpectral : BmSDK.BmScript.RPawnBossRasScriptBas
     /// </summary>
     public unsafe override void ActivateWaistBlendFX()
     {
-        var funcManaged = this.FindFunction(ref __name_ActivateWaistBlendFX, "ActivateWaistBlendFX", false);
+        if (__name_ActivateWaistBlendFX.Index == 0) __name_ActivateWaistBlendFX = new("ActivateWaistBlendFX");
+        var funcManaged = this.FindFunction(__name_ActivateWaistBlendFX, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -147,7 +151,8 @@ public partial class RPawnBossRasSpectral : BmSDK.BmScript.RPawnBossRasScriptBas
     /// </summary>
     public unsafe override void Destroyed()
     {
-        var funcManaged = this.FindFunction(ref __name_Destroyed, "Destroyed", false);
+        if (__name_Destroyed.Index == 0) __name_Destroyed = new("Destroyed");
+        var funcManaged = this.FindFunction(__name_Destroyed, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -159,7 +164,8 @@ public partial class RPawnBossRasSpectral : BmSDK.BmScript.RPawnBossRasScriptBas
     /// </summary>
     public unsafe override BmSDK.BmGame.RWeaponConfig CreateWeaponConfigUnarmed(BmSDK.GameObject NewOwner)
     {
-        var funcManaged = this.FindFunction(ref __name_CreateWeaponConfigUnarmed, "CreateWeaponConfigUnarmed", false);
+        if (__name_CreateWeaponConfigUnarmed.Index == 0) __name_CreateWeaponConfigUnarmed = new("CreateWeaponConfigUnarmed");
+        var funcManaged = this.FindFunction(__name_CreateWeaponConfigUnarmed, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewOwner, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -280,7 +286,8 @@ public partial class RPawnBossRasSpectral : BmSDK.BmScript.RPawnBossRasScriptBas
     /// </summary>
     public unsafe override void Tick(float DeltaTime)
     {
-        var funcManaged = this.FindFunction(ref __name_Tick, "Tick", false);
+        if (__name_Tick.Index == 0) __name_Tick = new("Tick");
+        var funcManaged = this.FindFunction(__name_Tick, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -436,7 +443,8 @@ public partial class RPawnBossRasSpectral : BmSDK.BmScript.RPawnBossRasScriptBas
     /// </summary>
     public unsafe override BmSDK.Rotator GetSwordRotation()
     {
-        var funcManaged = this.FindFunction(ref __name_GetSwordRotation, "GetSwordRotation", false);
+        if (__name_GetSwordRotation.Index == 0) __name_GetSwordRotation = new("GetSwordRotation");
+        var funcManaged = this.FindFunction(__name_GetSwordRotation, false);
         byte* paramsPtr = stackalloc byte[48];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Rotator>(paramsPtr + 0);
@@ -448,7 +456,8 @@ public partial class RPawnBossRasSpectral : BmSDK.BmScript.RPawnBossRasScriptBas
     /// </summary>
     public unsafe override System.Numerics.Vector3 GetSwordLocation()
     {
-        var funcManaged = this.FindFunction(ref __name_GetSwordLocation, "GetSwordLocation", false);
+        if (__name_GetSwordLocation.Index == 0) __name_GetSwordLocation = new("GetSwordLocation");
+        var funcManaged = this.FindFunction(__name_GetSwordLocation, false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 0);
@@ -473,7 +482,8 @@ public partial class RPawnBossRasSpectral : BmSDK.BmScript.RPawnBossRasScriptBas
     /// </summary>
     public unsafe override void SetHealth()
     {
-        var funcManaged = this.FindFunction(ref __name_SetHealth, "SetHealth", false);
+        if (__name_SetHealth.Index == 0) __name_SetHealth = new("SetHealth");
+        var funcManaged = this.FindFunction(__name_SetHealth, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

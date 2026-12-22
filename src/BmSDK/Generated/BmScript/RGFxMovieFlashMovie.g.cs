@@ -84,7 +84,8 @@ public partial class RGFxMovieFlashMovie : BmSDK.BmGame.RGFxMovie, BmSDK.IGameOb
     /// </summary>
     public unsafe override void GameMovieSetPauseState(bool bPause)
     {
-        var funcManaged = this.FindFunction(ref __name_GameMovieSetPauseState, "GameMovieSetPauseState", false);
+        if (__name_GameMovieSetPauseState.Index == 0) __name_GameMovieSetPauseState = new("GameMovieSetPauseState");
+        var funcManaged = this.FindFunction(__name_GameMovieSetPauseState, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bPause, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -97,7 +98,8 @@ public partial class RGFxMovieFlashMovie : BmSDK.BmGame.RGFxMovie, BmSDK.IGameOb
     /// </summary>
     public unsafe override bool HasGameMovieContent()
     {
-        var funcManaged = this.FindFunction(ref __name_HasGameMovieContent, "HasGameMovieContent", false);
+        if (__name_HasGameMovieContent.Index == 0) __name_HasGameMovieContent = new("HasGameMovieContent");
+        var funcManaged = this.FindFunction(__name_HasGameMovieContent, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
@@ -109,7 +111,8 @@ public partial class RGFxMovieFlashMovie : BmSDK.BmGame.RGFxMovie, BmSDK.IGameOb
     /// </summary>
     public unsafe override void OnClose()
     {
-        var funcManaged = this.FindFunction(ref __name_OnClose, "OnClose", false);
+        if (__name_OnClose.Index == 0) __name_OnClose = new("OnClose");
+        var funcManaged = this.FindFunction(__name_OnClose, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -255,7 +258,8 @@ public partial class RGFxMovieFlashMovie : BmSDK.BmGame.RGFxMovie, BmSDK.IGameOb
     /// </summary>
     public unsafe override void UpdateHudVisibility(bool bVisible)
     {
-        var funcManaged = this.FindFunction(ref __name_UpdateHudVisibility, "UpdateHudVisibility", false);
+        if (__name_UpdateHudVisibility.Index == 0) __name_UpdateHudVisibility = new("UpdateHudVisibility");
+        var funcManaged = this.FindFunction(__name_UpdateHudVisibility, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bVisible, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);

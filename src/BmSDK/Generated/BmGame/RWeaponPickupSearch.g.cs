@@ -235,7 +235,8 @@ public partial class RWeaponPickupSearch : BmSDK.GameObject, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual void WeaponPickupSearchFailure()
     {
-        var funcManaged = this.FindFunction(ref __name_WeaponPickupSearchFailure, "WeaponPickupSearchFailure", false);
+        if (__name_WeaponPickupSearchFailure.Index == 0) __name_WeaponPickupSearchFailure = new("WeaponPickupSearchFailure");
+        var funcManaged = this.FindFunction(__name_WeaponPickupSearchFailure, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -247,7 +248,8 @@ public partial class RWeaponPickupSearch : BmSDK.GameObject, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual void WeaponPickupSearchSuccess(BmSDK.BmGame.RBMCombatThrownObject NewWeapon)
     {
-        var funcManaged = this.FindFunction(ref __name_WeaponPickupSearchSuccess, "WeaponPickupSearchSuccess", false);
+        if (__name_WeaponPickupSearchSuccess.Index == 0) __name_WeaponPickupSearchSuccess = new("WeaponPickupSearchSuccess");
+        var funcManaged = this.FindFunction(__name_WeaponPickupSearchSuccess, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewWeapon, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);

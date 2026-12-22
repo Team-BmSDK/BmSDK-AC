@@ -92,7 +92,8 @@ public partial class RSeqAct_RasBossLogicBase : BmSDK.BmGame.RSeqAct_CombatSpawn
     /// </summary>
     public unsafe virtual void ActivateFirstLookup()
     {
-        var funcManaged = this.FindFunction(ref __name_ActivateFirstLookup, "ActivateFirstLookup", false);
+        if (__name_ActivateFirstLookup.Index == 0) __name_ActivateFirstLookup = new("ActivateFirstLookup");
+        var funcManaged = this.FindFunction(__name_ActivateFirstLookup, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -260,7 +261,8 @@ public partial class RSeqAct_RasBossLogicBase : BmSDK.BmGame.RSeqAct_CombatSpawn
     /// </summary>
     public unsafe virtual void ActivateTakeHostage(BmSDK.GameObject NewTalia, BmSDK.GameObject NewRas)
     {
-        var funcManaged = this.FindFunction(ref __name_ActivateTakeHostage, "ActivateTakeHostage", false);
+        if (__name_ActivateTakeHostage.Index == 0) __name_ActivateTakeHostage = new("ActivateTakeHostage");
+        var funcManaged = this.FindFunction(__name_ActivateTakeHostage, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewTalia, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewRas, paramsPtr + 4);
@@ -449,7 +451,8 @@ public partial class RSeqAct_RasBossLogicBase : BmSDK.BmGame.RSeqAct_CombatSpawn
     /// </summary>
     public unsafe virtual void ClearCamera()
     {
-        var funcManaged = this.FindFunction(ref __name_ClearCamera, "ClearCamera", false);
+        if (__name_ClearCamera.Index == 0) __name_ClearCamera = new("ClearCamera");
+        var funcManaged = this.FindFunction(__name_ClearCamera, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -461,7 +464,8 @@ public partial class RSeqAct_RasBossLogicBase : BmSDK.BmGame.RSeqAct_CombatSpawn
     /// </summary>
     public unsafe virtual void SetLookSpeed(BmSDK.BmGame.RGameInfo.CameraLookAtSpeed Speed)
     {
-        var funcManaged = this.FindFunction(ref __name_SetLookSpeed, "SetLookSpeed", false);
+        if (__name_SetLookSpeed.Index == 0) __name_SetLookSpeed = new("SetLookSpeed");
+        var funcManaged = this.FindFunction(__name_SetLookSpeed, false);
         byte* paramsPtr = stackalloc byte[1];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Speed, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -474,7 +478,8 @@ public partial class RSeqAct_RasBossLogicBase : BmSDK.BmGame.RSeqAct_CombatSpawn
     /// </summary>
     public unsafe virtual void SetLockLook(bool bLock)
     {
-        var funcManaged = this.FindFunction(ref __name_SetLockLook, "SetLockLook", false);
+        if (__name_SetLockLook.Index == 0) __name_SetLockLook = new("SetLockLook");
+        var funcManaged = this.FindFunction(__name_SetLockLook, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bLock, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -487,7 +492,8 @@ public partial class RSeqAct_RasBossLogicBase : BmSDK.BmGame.RSeqAct_CombatSpawn
     /// </summary>
     public unsafe virtual void SetConstantCamLookYaw(bool bConstant)
     {
-        var funcManaged = this.FindFunction(ref __name_SetConstantCamLookYaw, "SetConstantCamLookYaw", false);
+        if (__name_SetConstantCamLookYaw.Index == 0) __name_SetConstantCamLookYaw = new("SetConstantCamLookYaw");
+        var funcManaged = this.FindFunction(__name_SetConstantCamLookYaw, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bConstant, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -500,7 +506,8 @@ public partial class RSeqAct_RasBossLogicBase : BmSDK.BmGame.RSeqAct_CombatSpawn
     /// </summary>
     public unsafe virtual void SetConstantCamLook(bool bConstant)
     {
-        var funcManaged = this.FindFunction(ref __name_SetConstantCamLook, "SetConstantCamLook", false);
+        if (__name_SetConstantCamLook.Index == 0) __name_SetConstantCamLook = new("SetConstantCamLook");
+        var funcManaged = this.FindFunction(__name_SetConstantCamLook, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bConstant, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -513,7 +520,8 @@ public partial class RSeqAct_RasBossLogicBase : BmSDK.BmGame.RSeqAct_CombatSpawn
     /// </summary>
     public unsafe virtual void SetLookAtHead(bool bLook)
     {
-        var funcManaged = this.FindFunction(ref __name_SetLookAtHead, "SetLookAtHead", false);
+        if (__name_SetLookAtHead.Index == 0) __name_SetLookAtHead = new("SetLookAtHead");
+        var funcManaged = this.FindFunction(__name_SetLookAtHead, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bLook, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -644,7 +652,8 @@ public partial class RSeqAct_RasBossLogicBase : BmSDK.BmGame.RSeqAct_CombatSpawn
     /// </summary>
     public unsafe virtual void SetOrbitView(bool bOrbit)
     {
-        var funcManaged = this.FindFunction(ref __name_SetOrbitView, "SetOrbitView", false);
+        if (__name_SetOrbitView.Index == 0) __name_SetOrbitView = new("SetOrbitView");
+        var funcManaged = this.FindFunction(__name_SetOrbitView, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bOrbit, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -657,7 +666,8 @@ public partial class RSeqAct_RasBossLogicBase : BmSDK.BmGame.RSeqAct_CombatSpawn
     /// </summary>
     public unsafe virtual void StartIntro()
     {
-        var funcManaged = this.FindFunction(ref __name_StartIntro, "StartIntro", false);
+        if (__name_StartIntro.Index == 0) __name_StartIntro = new("StartIntro");
+        var funcManaged = this.FindFunction(__name_StartIntro, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -669,7 +679,8 @@ public partial class RSeqAct_RasBossLogicBase : BmSDK.BmGame.RSeqAct_CombatSpawn
     /// </summary>
     public unsafe virtual void DestroySword()
     {
-        var funcManaged = this.FindFunction(ref __name_DestroySword, "DestroySword", false);
+        if (__name_DestroySword.Index == 0) __name_DestroySword = new("DestroySword");
+        var funcManaged = this.FindFunction(__name_DestroySword, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -681,7 +692,8 @@ public partial class RSeqAct_RasBossLogicBase : BmSDK.BmGame.RSeqAct_CombatSpawn
     /// </summary>
     public unsafe virtual void ClearLookAtPawn()
     {
-        var funcManaged = this.FindFunction(ref __name_ClearLookAtPawn, "ClearLookAtPawn", false);
+        if (__name_ClearLookAtPawn.Index == 0) __name_ClearLookAtPawn = new("ClearLookAtPawn");
+        var funcManaged = this.FindFunction(__name_ClearLookAtPawn, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -693,7 +705,8 @@ public partial class RSeqAct_RasBossLogicBase : BmSDK.BmGame.RSeqAct_CombatSpawn
     /// </summary>
     public unsafe virtual void SetLookAtPawn(BmSDK.BmGame.RPawnBossRasBase PawnToLookAt, float Duration = default)
     {
-        var funcManaged = this.FindFunction(ref __name_SetLookAtPawn, "SetLookAtPawn", false);
+        if (__name_SetLookAtPawn.Index == 0) __name_SetLookAtPawn = new("SetLookAtPawn");
+        var funcManaged = this.FindFunction(__name_SetLookAtPawn, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(PawnToLookAt, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Duration, paramsPtr + 4);
@@ -707,7 +720,8 @@ public partial class RSeqAct_RasBossLogicBase : BmSDK.BmGame.RSeqAct_CombatSpawn
     /// </summary>
     public unsafe virtual void UpdateHud(float Scalar)
     {
-        var funcManaged = this.FindFunction(ref __name_UpdateHud, "UpdateHud", false);
+        if (__name_UpdateHud.Index == 0) __name_UpdateHud = new("UpdateHud");
+        var funcManaged = this.FindFunction(__name_UpdateHud, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Scalar, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -720,7 +734,8 @@ public partial class RSeqAct_RasBossLogicBase : BmSDK.BmGame.RSeqAct_CombatSpawn
     /// </summary>
     public unsafe virtual void SetDefaultSandCloneCamSettings()
     {
-        var funcManaged = this.FindFunction(ref __name_SetDefaultSandCloneCamSettings, "SetDefaultSandCloneCamSettings", false);
+        if (__name_SetDefaultSandCloneCamSettings.Index == 0) __name_SetDefaultSandCloneCamSettings = new("SetDefaultSandCloneCamSettings");
+        var funcManaged = this.FindFunction(__name_SetDefaultSandCloneCamSettings, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -732,7 +747,8 @@ public partial class RSeqAct_RasBossLogicBase : BmSDK.BmGame.RSeqAct_CombatSpawn
     /// </summary>
     public unsafe virtual void SetDefaultManoCamSettings()
     {
-        var funcManaged = this.FindFunction(ref __name_SetDefaultManoCamSettings, "SetDefaultManoCamSettings", false);
+        if (__name_SetDefaultManoCamSettings.Index == 0) __name_SetDefaultManoCamSettings = new("SetDefaultManoCamSettings");
+        var funcManaged = this.FindFunction(__name_SetDefaultManoCamSettings, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -744,7 +760,8 @@ public partial class RSeqAct_RasBossLogicBase : BmSDK.BmGame.RSeqAct_CombatSpawn
     /// </summary>
     public unsafe virtual void SetTargetFOV(float NewFOV, float TransitionTime)
     {
-        var funcManaged = this.FindFunction(ref __name_SetTargetFOV, "SetTargetFOV", false);
+        if (__name_SetTargetFOV.Index == 0) __name_SetTargetFOV = new("SetTargetFOV");
+        var funcManaged = this.FindFunction(__name_SetTargetFOV, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewFOV, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(TransitionTime, paramsPtr + 4);
@@ -758,7 +775,8 @@ public partial class RSeqAct_RasBossLogicBase : BmSDK.BmGame.RSeqAct_CombatSpawn
     /// </summary>
     public unsafe virtual void StaggerBatman()
     {
-        var funcManaged = this.FindFunction(ref __name_StaggerBatman, "StaggerBatman", false);
+        if (__name_StaggerBatman.Index == 0) __name_StaggerBatman = new("StaggerBatman");
+        var funcManaged = this.FindFunction(__name_StaggerBatman, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -770,7 +788,8 @@ public partial class RSeqAct_RasBossLogicBase : BmSDK.BmGame.RSeqAct_CombatSpawn
     /// </summary>
     public unsafe virtual bool HasFinishedManoTransition()
     {
-        var funcManaged = this.FindFunction(ref __name_HasFinishedManoTransition, "HasFinishedManoTransition", false);
+        if (__name_HasFinishedManoTransition.Index == 0) __name_HasFinishedManoTransition = new("HasFinishedManoTransition");
+        var funcManaged = this.FindFunction(__name_HasFinishedManoTransition, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
@@ -782,7 +801,8 @@ public partial class RSeqAct_RasBossLogicBase : BmSDK.BmGame.RSeqAct_CombatSpawn
     /// </summary>
     public unsafe virtual System.Numerics.Vector3 GetSpectralLocation()
     {
-        var funcManaged = this.FindFunction(ref __name_GetSpectralLocation, "GetSpectralLocation", false);
+        if (__name_GetSpectralLocation.Index == 0) __name_GetSpectralLocation = new("GetSpectralLocation");
+        var funcManaged = this.FindFunction(__name_GetSpectralLocation, false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 0);
@@ -794,7 +814,8 @@ public partial class RSeqAct_RasBossLogicBase : BmSDK.BmGame.RSeqAct_CombatSpawn
     /// </summary>
     public unsafe virtual void SpectralHit(bool bBig)
     {
-        var funcManaged = this.FindFunction(ref __name_SpectralHit, "SpectralHit", false);
+        if (__name_SpectralHit.Index == 0) __name_SpectralHit = new("SpectralHit");
+        var funcManaged = this.FindFunction(__name_SpectralHit, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bBig, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -807,7 +828,8 @@ public partial class RSeqAct_RasBossLogicBase : BmSDK.BmGame.RSeqAct_CombatSpawn
     /// </summary>
     public unsafe virtual void RemoveSpectral()
     {
-        var funcManaged = this.FindFunction(ref __name_RemoveSpectral, "RemoveSpectral", false);
+        if (__name_RemoveSpectral.Index == 0) __name_RemoveSpectral = new("RemoveSpectral");
+        var funcManaged = this.FindFunction(__name_RemoveSpectral, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -819,7 +841,8 @@ public partial class RSeqAct_RasBossLogicBase : BmSDK.BmGame.RSeqAct_CombatSpawn
     /// </summary>
     public unsafe virtual void SpawnSpectral()
     {
-        var funcManaged = this.FindFunction(ref __name_SpawnSpectral, "SpawnSpectral", false);
+        if (__name_SpawnSpectral.Index == 0) __name_SpawnSpectral = new("SpawnSpectral");
+        var funcManaged = this.FindFunction(__name_SpawnSpectral, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -831,7 +854,8 @@ public partial class RSeqAct_RasBossLogicBase : BmSDK.BmGame.RSeqAct_CombatSpawn
     /// </summary>
     public unsafe virtual void OnRasDestroyed(BmSDK.BmGame.RPawnBossRasBase RasPawn)
     {
-        var funcManaged = this.FindFunction(ref __name_OnRasDestroyed, "OnRasDestroyed", false);
+        if (__name_OnRasDestroyed.Index == 0) __name_OnRasDestroyed = new("OnRasDestroyed");
+        var funcManaged = this.FindFunction(__name_OnRasDestroyed, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(RasPawn, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -844,7 +868,8 @@ public partial class RSeqAct_RasBossLogicBase : BmSDK.BmGame.RSeqAct_CombatSpawn
     /// </summary>
     public unsafe virtual void StartMano()
     {
-        var funcManaged = this.FindFunction(ref __name_StartMano, "StartMano", false);
+        if (__name_StartMano.Index == 0) __name_StartMano = new("StartMano");
+        var funcManaged = this.FindFunction(__name_StartMano, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -856,7 +881,8 @@ public partial class RSeqAct_RasBossLogicBase : BmSDK.BmGame.RSeqAct_CombatSpawn
     /// </summary>
     public unsafe virtual void RemoveThisPawn(BmSDK.BmGame.RPawnBossRasBase pawnToKill)
     {
-        var funcManaged = this.FindFunction(ref __name_RemoveThisPawn, "RemoveThisPawn", false);
+        if (__name_RemoveThisPawn.Index == 0) __name_RemoveThisPawn = new("RemoveThisPawn");
+        var funcManaged = this.FindFunction(__name_RemoveThisPawn, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(pawnToKill, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -869,7 +895,8 @@ public partial class RSeqAct_RasBossLogicBase : BmSDK.BmGame.RSeqAct_CombatSpawn
     /// </summary>
     public unsafe virtual void EndStage()
     {
-        var funcManaged = this.FindFunction(ref __name_EndStage, "EndStage", false);
+        if (__name_EndStage.Index == 0) __name_EndStage = new("EndStage");
+        var funcManaged = this.FindFunction(__name_EndStage, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
