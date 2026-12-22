@@ -84,7 +84,8 @@ public partial class RAEC_Casualty_Sub_Centre : BmSDK.BmGame.RAlertEventCoordina
     /// </summary>
     public unsafe virtual bool IsReadyToDisperse()
     {
-        var funcManaged = this.FindFunction(ref __name_IsReadyToDisperse, "IsReadyToDisperse", false);
+        if (__name_IsReadyToDisperse.Index == 0) __name_IsReadyToDisperse = new("IsReadyToDisperse");
+        var funcManaged = this.FindFunction(__name_IsReadyToDisperse, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
@@ -96,7 +97,8 @@ public partial class RAEC_Casualty_Sub_Centre : BmSDK.BmGame.RAlertEventCoordina
     /// </summary>
     public unsafe virtual void StartDisperse()
     {
-        var funcManaged = this.FindFunction(ref __name_StartDisperse, "StartDisperse", false);
+        if (__name_StartDisperse.Index == 0) __name_StartDisperse = new("StartDisperse");
+        var funcManaged = this.FindFunction(__name_StartDisperse, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -108,7 +110,8 @@ public partial class RAEC_Casualty_Sub_Centre : BmSDK.BmGame.RAlertEventCoordina
     /// </summary>
     public unsafe virtual bool HasDoneConsole()
     {
-        var funcManaged = this.FindFunction(ref __name_HasDoneConsole, "HasDoneConsole", false);
+        if (__name_HasDoneConsole.Index == 0) __name_HasDoneConsole = new("HasDoneConsole");
+        var funcManaged = this.FindFunction(__name_HasDoneConsole, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
@@ -120,7 +123,8 @@ public partial class RAEC_Casualty_Sub_Centre : BmSDK.BmGame.RAlertEventCoordina
     /// </summary>
     public unsafe virtual bool IsAtCasualty()
     {
-        var funcManaged = this.FindFunction(ref __name_IsAtCasualty, "IsAtCasualty", false);
+        if (__name_IsAtCasualty.Index == 0) __name_IsAtCasualty = new("IsAtCasualty");
+        var funcManaged = this.FindFunction(__name_IsAtCasualty, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
@@ -132,7 +136,8 @@ public partial class RAEC_Casualty_Sub_Centre : BmSDK.BmGame.RAlertEventCoordina
     /// </summary>
     public unsafe virtual bool HasDoneDiscoverGesture()
     {
-        var funcManaged = this.FindFunction(ref __name_HasDoneDiscoverGesture, "HasDoneDiscoverGesture", false);
+        if (__name_HasDoneDiscoverGesture.Index == 0) __name_HasDoneDiscoverGesture = new("HasDoneDiscoverGesture");
+        var funcManaged = this.FindFunction(__name_HasDoneDiscoverGesture, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
@@ -144,7 +149,8 @@ public partial class RAEC_Casualty_Sub_Centre : BmSDK.BmGame.RAlertEventCoordina
     /// </summary>
     public unsafe virtual void AssignCasualty(BmSDK.BmGame.RPawnVillain NewCas)
     {
-        var funcManaged = this.FindFunction(ref __name_AssignCasualty, "AssignCasualty", false);
+        if (__name_AssignCasualty.Index == 0) __name_AssignCasualty = new("AssignCasualty");
+        var funcManaged = this.FindFunction(__name_AssignCasualty, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewCas, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -173,7 +179,8 @@ public partial class RAEC_Casualty_Sub_Centre : BmSDK.BmGame.RAlertEventCoordina
     /// </summary>
     public unsafe override void Tick(float DeltaTime)
     {
-        var funcManaged = this.FindFunction(ref __name_Tick, "Tick", false);
+        if (__name_Tick.Index == 0) __name_Tick = new("Tick");
+        var funcManaged = this.FindFunction(__name_Tick, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -186,7 +193,8 @@ public partial class RAEC_Casualty_Sub_Centre : BmSDK.BmGame.RAlertEventCoordina
     /// </summary>
     public unsafe override void VillainStolen(BmSDK.BmGame.RBMAIController Stolen)
     {
-        var funcManaged = this.FindFunction(ref __name_VillainStolen, "VillainStolen", false);
+        if (__name_VillainStolen.Index == 0) __name_VillainStolen = new("VillainStolen");
+        var funcManaged = this.FindFunction(__name_VillainStolen, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Stolen, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);

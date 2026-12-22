@@ -162,7 +162,8 @@ public partial class RCombatMove_RasFuryAttackAndCounter : BmSDK.BmGame.RCombatM
     /// </summary>
     public unsafe virtual void GlobalSpeed()
     {
-        var funcManaged = this.FindFunction(ref __name_GlobalSpeed, "GlobalSpeed", false);
+        if (__name_GlobalSpeed.Index == 0) __name_GlobalSpeed = new("GlobalSpeed");
+        var funcManaged = this.FindFunction(__name_GlobalSpeed, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -226,7 +227,8 @@ public partial class RCombatMove_RasFuryAttackAndCounter : BmSDK.BmGame.RCombatM
     /// </summary>
     public unsafe override void ExitMove()
     {
-        var funcManaged = this.FindFunction(ref __name_ExitMove, "ExitMove", false);
+        if (__name_ExitMove.Index == 0) __name_ExitMove = new("ExitMove");
+        var funcManaged = this.FindFunction(__name_ExitMove, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -238,7 +240,8 @@ public partial class RCombatMove_RasFuryAttackAndCounter : BmSDK.BmGame.RCombatM
     /// </summary>
     public unsafe override bool GetHelpPrompt(BmSDK.BmGame.RHUDPrompt HelpPrompt, bool bKismetHelpOn)
     {
-        var funcManaged = this.FindFunction(ref __name_GetHelpPrompt, "GetHelpPrompt", false);
+        if (__name_GetHelpPrompt.Index == 0) __name_GetHelpPrompt = new("GetHelpPrompt");
+        var funcManaged = this.FindFunction(__name_GetHelpPrompt, false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(HelpPrompt, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bKismetHelpOn, paramsPtr + 4);
@@ -265,7 +268,8 @@ public partial class RCombatMove_RasFuryAttackAndCounter : BmSDK.BmGame.RCombatM
     /// </summary>
     public unsafe virtual void PoseSpeed()
     {
-        var funcManaged = this.FindFunction(ref __name_PoseSpeed, "PoseSpeed", false);
+        if (__name_PoseSpeed.Index == 0) __name_PoseSpeed = new("PoseSpeed");
+        var funcManaged = this.FindFunction(__name_PoseSpeed, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -303,7 +307,8 @@ public partial class RCombatMove_RasFuryAttackAndCounter : BmSDK.BmGame.RCombatM
     /// </summary>
     public unsafe override void TurnOffHighlight(bool bSuccess = default)
     {
-        var funcManaged = this.FindFunction(ref __name_TurnOffHighlight, "TurnOffHighlight", false);
+        if (__name_TurnOffHighlight.Index == 0) __name_TurnOffHighlight = new("TurnOffHighlight");
+        var funcManaged = this.FindFunction(__name_TurnOffHighlight, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bSuccess, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -316,7 +321,8 @@ public partial class RCombatMove_RasFuryAttackAndCounter : BmSDK.BmGame.RCombatM
     /// </summary>
     public unsafe override void TurnOnHighlight()
     {
-        var funcManaged = this.FindFunction(ref __name_TurnOnHighlight, "TurnOnHighlight", false);
+        if (__name_TurnOnHighlight.Index == 0) __name_TurnOnHighlight = new("TurnOnHighlight");
+        var funcManaged = this.FindFunction(__name_TurnOnHighlight, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -328,7 +334,8 @@ public partial class RCombatMove_RasFuryAttackAndCounter : BmSDK.BmGame.RCombatM
     /// </summary>
     public unsafe virtual void DoHit()
     {
-        var funcManaged = this.FindFunction(ref __name_DoHit, "DoHit", false);
+        if (__name_DoHit.Index == 0) __name_DoHit = new("DoHit");
+        var funcManaged = this.FindFunction(__name_DoHit, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -340,7 +347,8 @@ public partial class RCombatMove_RasFuryAttackAndCounter : BmSDK.BmGame.RCombatM
     /// </summary>
     public unsafe override void TriggerCounterAttempted()
     {
-        var funcManaged = this.FindFunction(ref __name_TriggerCounterAttempted, "TriggerCounterAttempted", false);
+        if (__name_TriggerCounterAttempted.Index == 0) __name_TriggerCounterAttempted = new("TriggerCounterAttempted");
+        var funcManaged = this.FindFunction(__name_TriggerCounterAttempted, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -352,7 +360,8 @@ public partial class RCombatMove_RasFuryAttackAndCounter : BmSDK.BmGame.RCombatM
     /// </summary>
     public unsafe override bool CanPerformNextComboMove(bool bSpecialMove = default, bool bStrike = default)
     {
-        var funcManaged = this.FindFunction(ref __name_CanPerformNextComboMove, "CanPerformNextComboMove", false);
+        if (__name_CanPerformNextComboMove.Index == 0) __name_CanPerformNextComboMove = new("CanPerformNextComboMove");
+        var funcManaged = this.FindFunction(__name_CanPerformNextComboMove, false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bSpecialMove, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bStrike, paramsPtr + 4);
@@ -366,7 +375,8 @@ public partial class RCombatMove_RasFuryAttackAndCounter : BmSDK.BmGame.RCombatM
     /// </summary>
     public unsafe override BmSDK.BmGame.RPawnCombat.CounterLimb GetCounterLimb(BmSDK.BmGame.RPawnCombat TestPawn)
     {
-        var funcManaged = this.FindFunction(ref __name_GetCounterLimb, "GetCounterLimb", false);
+        if (__name_GetCounterLimb.Index == 0) __name_GetCounterLimb = new("GetCounterLimb");
+        var funcManaged = this.FindFunction(__name_GetCounterLimb, false);
         byte* paramsPtr = stackalloc byte[5];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(TestPawn, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -379,7 +389,8 @@ public partial class RCombatMove_RasFuryAttackAndCounter : BmSDK.BmGame.RCombatM
     /// </summary>
     public unsafe override void MoveOverridenForPawn(BmSDK.BmGame.RPawnCombat OverridenPawn, BmSDK.BmGame.RCombatMove NewMove)
     {
-        var funcManaged = this.FindFunction(ref __name_MoveOverridenForPawn, "MoveOverridenForPawn", false);
+        if (__name_MoveOverridenForPawn.Index == 0) __name_MoveOverridenForPawn = new("MoveOverridenForPawn");
+        var funcManaged = this.FindFunction(__name_MoveOverridenForPawn, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(OverridenPawn, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewMove, paramsPtr + 4);
@@ -406,7 +417,8 @@ public partial class RCombatMove_RasFuryAttackAndCounter : BmSDK.BmGame.RCombatM
     /// </summary>
     public unsafe override bool IsAttacking()
     {
-        var funcManaged = this.FindFunction(ref __name_IsAttacking, "IsAttacking", false);
+        if (__name_IsAttacking.Index == 0) __name_IsAttacking = new("IsAttacking");
+        var funcManaged = this.FindFunction(__name_IsAttacking, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
@@ -431,7 +443,8 @@ public partial class RCombatMove_RasFuryAttackAndCounter : BmSDK.BmGame.RCombatM
     /// </summary>
     public unsafe override void Initialise()
     {
-        var funcManaged = this.FindFunction(ref __name_Initialise, "Initialise", false);
+        if (__name_Initialise.Index == 0) __name_Initialise = new("Initialise");
+        var funcManaged = this.FindFunction(__name_Initialise, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

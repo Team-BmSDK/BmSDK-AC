@@ -127,22 +127,6 @@ public partial class GameObject
         return MarshalUtil.ToManaged<Function>(&result);
     }
 
-    /// <summary>
-    /// <see cref="FindFunction(FName, bool)"/> with the name created once in <paramref name="cachedName"/>, because
-    /// creating an <see cref="FName"/> searches the name table. Names stay valid for the whole session.
-    /// </summary>
-    internal Function FindFunction(ref FName cachedName, string name, bool global)
-    {
-        // None (index 0) is never a function's name, so it marks a name that wasn't created yet.
-        // shortcut: FName doesn't split a "_N" suffix, so a function named like Foo_2 would fail fatally; none exist in AC.
-        if (cachedName.Index == 0)
-        {
-            cachedName = new FName(name);
-        }
-
-        return FindFunction(cachedName, global);
-    }
-
     /// <inheritdoc cref="ICloneable.Clone"/>
     public GameObject Clone()
     {

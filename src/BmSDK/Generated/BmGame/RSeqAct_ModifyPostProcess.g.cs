@@ -98,7 +98,8 @@ public partial class RSeqAct_ModifyPostProcess : BmSDK.Engine.SeqAct_Latent, BmS
     /// </summary>
     public unsafe virtual void UpdatePP(BmSDK.Engine.LocalPlayer Player)
     {
-        var funcManaged = this.FindFunction(ref __name_UpdatePP, "UpdatePP", false);
+        if (__name_UpdatePP.Index == 0) __name_UpdatePP = new("UpdatePP");
+        var funcManaged = this.FindFunction(__name_UpdatePP, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Player, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);

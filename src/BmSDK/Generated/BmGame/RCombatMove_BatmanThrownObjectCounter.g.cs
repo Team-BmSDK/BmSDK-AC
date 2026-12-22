@@ -84,7 +84,8 @@ public partial class RCombatMove_BatmanThrownObjectCounter : BmSDK.BmGame.RComba
     /// </summary>
     public unsafe override void ExitMove()
     {
-        var funcManaged = this.FindFunction(ref __name_ExitMove, "ExitMove", false);
+        if (__name_ExitMove.Index == 0) __name_ExitMove = new("ExitMove");
+        var funcManaged = this.FindFunction(__name_ExitMove, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -96,7 +97,8 @@ public partial class RCombatMove_BatmanThrownObjectCounter : BmSDK.BmGame.RComba
     /// </summary>
     public unsafe override void MoveOverridenForPawn(BmSDK.BmGame.RPawnCombat OverridePawn, BmSDK.BmGame.RCombatMove OverrideMove)
     {
-        var funcManaged = this.FindFunction(ref __name_MoveOverridenForPawn, "MoveOverridenForPawn", false);
+        if (__name_MoveOverridenForPawn.Index == 0) __name_MoveOverridenForPawn = new("MoveOverridenForPawn");
+        var funcManaged = this.FindFunction(__name_MoveOverridenForPawn, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(OverridePawn, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(OverrideMove, paramsPtr + 4);
@@ -110,7 +112,8 @@ public partial class RCombatMove_BatmanThrownObjectCounter : BmSDK.BmGame.RComba
     /// </summary>
     public unsafe virtual void ThrowObject()
     {
-        var funcManaged = this.FindFunction(ref __name_ThrowObject, "ThrowObject", false);
+        if (__name_ThrowObject.Index == 0) __name_ThrowObject = new("ThrowObject");
+        var funcManaged = this.FindFunction(__name_ThrowObject, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -166,7 +169,8 @@ public partial class RCombatMove_BatmanThrownObjectCounter : BmSDK.BmGame.RComba
     /// </summary>
     public unsafe virtual void ThrowAnimStarted(BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId NextAnim)
     {
-        var funcManaged = this.FindFunction(ref __name_ThrowAnimStarted, "ThrowAnimStarted", false);
+        if (__name_ThrowAnimStarted.Index == 0) __name_ThrowAnimStarted = new("ThrowAnimStarted");
+        var funcManaged = this.FindFunction(__name_ThrowAnimStarted, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NextAnim, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -192,7 +196,8 @@ public partial class RCombatMove_BatmanThrownObjectCounter : BmSDK.BmGame.RComba
     /// </summary>
     public unsafe override bool InterruptsBeatdown()
     {
-        var funcManaged = this.FindFunction(ref __name_InterruptsBeatdown, "InterruptsBeatdown", false);
+        if (__name_InterruptsBeatdown.Index == 0) __name_InterruptsBeatdown = new("InterruptsBeatdown");
+        var funcManaged = this.FindFunction(__name_InterruptsBeatdown, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
@@ -204,7 +209,8 @@ public partial class RCombatMove_BatmanThrownObjectCounter : BmSDK.BmGame.RComba
     /// </summary>
     public unsafe override void InitialiseSimulated()
     {
-        var funcManaged = this.FindFunction(ref __name_InitialiseSimulated, "InitialiseSimulated", false);
+        if (__name_InitialiseSimulated.Index == 0) __name_InitialiseSimulated = new("InitialiseSimulated");
+        var funcManaged = this.FindFunction(__name_InitialiseSimulated, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -216,7 +222,8 @@ public partial class RCombatMove_BatmanThrownObjectCounter : BmSDK.BmGame.RComba
     /// </summary>
     public unsafe override void Initialise()
     {
-        var funcManaged = this.FindFunction(ref __name_Initialise, "Initialise", false);
+        if (__name_Initialise.Index == 0) __name_Initialise = new("Initialise");
+        var funcManaged = this.FindFunction(__name_Initialise, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

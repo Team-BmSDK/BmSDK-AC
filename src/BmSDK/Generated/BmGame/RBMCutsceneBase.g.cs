@@ -98,7 +98,8 @@ public partial class RBMCutsceneBase : BmSDK.Engine.CameraActor, BmSDK.IGameObje
     /// </summary>
     public unsafe virtual void Skip()
     {
-        var funcManaged = this.FindFunction(ref __name_Skip, "Skip", false);
+        if (__name_Skip.Index == 0) __name_Skip = new("Skip");
+        var funcManaged = this.FindFunction(__name_Skip, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -123,7 +124,8 @@ public partial class RBMCutsceneBase : BmSDK.Engine.CameraActor, BmSDK.IGameObje
     /// </summary>
     public unsafe virtual void PickCamera()
     {
-        var funcManaged = this.FindFunction(ref __name_PickCamera, "PickCamera", false);
+        if (__name_PickCamera.Index == 0) __name_PickCamera = new("PickCamera");
+        var funcManaged = this.FindFunction(__name_PickCamera, false);
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -189,7 +191,8 @@ public partial class RBMCutsceneBase : BmSDK.Engine.CameraActor, BmSDK.IGameObje
     /// </summary>
     public unsafe virtual void InitialiseBoneFollowers(BmSDK.FName TargetBoneToFollow)
     {
-        var funcManaged = this.FindFunction(ref __name_InitialiseBoneFollowers, "InitialiseBoneFollowers", false);
+        if (__name_InitialiseBoneFollowers.Index == 0) __name_InitialiseBoneFollowers = new("InitialiseBoneFollowers");
+        var funcManaged = this.FindFunction(__name_InitialiseBoneFollowers, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(TargetBoneToFollow, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);

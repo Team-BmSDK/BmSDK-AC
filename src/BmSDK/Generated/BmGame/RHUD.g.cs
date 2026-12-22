@@ -84,7 +84,8 @@ public partial class RHUD : BmSDK.BmGame.RHUDBase, BmSDK.IGameObject
     /// </summary>
     public unsafe override bool ShouldDrawHUD()
     {
-        var funcManaged = this.FindFunction(ref __name_ShouldDrawHUD, "ShouldDrawHUD", false);
+        if (__name_ShouldDrawHUD.Index == 0) __name_ShouldDrawHUD = new("ShouldDrawHUD");
+        var funcManaged = this.FindFunction(__name_ShouldDrawHUD, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
@@ -110,7 +111,8 @@ public partial class RHUD : BmSDK.BmGame.RHUDBase, BmSDK.IGameObject
     /// </summary>
     public unsafe override void DrawHUD()
     {
-        var funcManaged = this.FindFunction(ref __name_DrawHUD, "DrawHUD", false);
+        if (__name_DrawHUD.Index == 0) __name_DrawHUD = new("DrawHUD");
+        var funcManaged = this.FindFunction(__name_DrawHUD, false);
         byte* paramsPtr = stackalloc byte[44];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -223,7 +225,8 @@ public partial class RHUD : BmSDK.BmGame.RHUDBase, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual bool BlockLevelName()
     {
-        var funcManaged = this.FindFunction(ref __name_BlockLevelName, "BlockLevelName", false);
+        if (__name_BlockLevelName.Index == 0) __name_BlockLevelName = new("BlockLevelName");
+        var funcManaged = this.FindFunction(__name_BlockLevelName, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
@@ -300,7 +303,8 @@ public partial class RHUD : BmSDK.BmGame.RHUDBase, BmSDK.IGameObject
     /// </summary>
     public unsafe override void PostRender()
     {
-        var funcManaged = this.FindFunction(ref __name_PostRender, "PostRender", false);
+        if (__name_PostRender.Index == 0) __name_PostRender = new("PostRender");
+        var funcManaged = this.FindFunction(__name_PostRender, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

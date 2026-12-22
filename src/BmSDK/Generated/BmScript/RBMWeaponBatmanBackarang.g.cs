@@ -98,7 +98,8 @@ public partial class RBMWeaponBatmanBackarang : BmSDK.BmGame.RBMWeapon, BmSDK.IG
     /// </summary>
     public unsafe override void GivenTo(BmSDK.Engine.Pawn thisPawn, bool bDoNotActivate = default)
     {
-        var funcManaged = this.FindFunction(ref __name_GivenTo, "GivenTo", false);
+        if (__name_GivenTo.Index == 0) __name_GivenTo = new("GivenTo");
+        var funcManaged = this.FindFunction(__name_GivenTo, false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(thisPawn, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bDoNotActivate, paramsPtr + 4);
@@ -112,7 +113,8 @@ public partial class RBMWeaponBatmanBackarang : BmSDK.BmGame.RBMWeapon, BmSDK.IG
     /// </summary>
     public unsafe override void SetWeaponConfig()
     {
-        var funcManaged = this.FindFunction(ref __name_SetWeaponConfig, "SetWeaponConfig", false);
+        if (__name_SetWeaponConfig.Index == 0) __name_SetWeaponConfig = new("SetWeaponConfig");
+        var funcManaged = this.FindFunction(__name_SetWeaponConfig, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

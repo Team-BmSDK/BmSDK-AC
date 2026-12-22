@@ -84,7 +84,8 @@ public partial class RAEC_Casualty_Sub_KickCas : BmSDK.BmGame.RAEC_Casualty_Sub_
     /// </summary>
     public unsafe override void PlayDiscoverBark()
     {
-        var funcManaged = this.FindFunction(ref __name_PlayDiscoverBark, "PlayDiscoverBark", false);
+        if (__name_PlayDiscoverBark.Index == 0) __name_PlayDiscoverBark = new("PlayDiscoverBark");
+        var funcManaged = this.FindFunction(__name_PlayDiscoverBark, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -112,7 +113,8 @@ public partial class RAEC_Casualty_Sub_KickCas : BmSDK.BmGame.RAEC_Casualty_Sub_
     /// </summary>
     public unsafe override void NotifyFailed(BmSDK.BmGame.RBMAIController FinishedCon, BmSDK.BmGame.RBMAIAction FinishedAction)
     {
-        var funcManaged = this.FindFunction(ref __name_NotifyFailed, "NotifyFailed", false);
+        if (__name_NotifyFailed.Index == 0) __name_NotifyFailed = new("NotifyFailed");
+        var funcManaged = this.FindFunction(__name_NotifyFailed, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(FinishedCon, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(FinishedAction, paramsPtr + 4);

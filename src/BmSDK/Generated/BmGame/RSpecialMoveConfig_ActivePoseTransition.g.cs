@@ -79,7 +79,8 @@ public partial class RSpecialMoveConfig_ActivePoseTransition : BmSDK.BmGame.RSpe
     /// </summary>
     public unsafe virtual void GetEndPositionAndYaw(BmSDK.Engine.Pawn Player, BmSDK.BmGame.RPawnPlayer.FEnvironmentSpecialMoveLocator MoveLocation, out System.Numerics.Vector3 EndPosition, out int EndYaw)
     {
-        var funcManaged = this.FindFunction(ref __name_GetEndPositionAndYaw, "GetEndPositionAndYaw", false);
+        if (__name_GetEndPositionAndYaw.Index == 0) __name_GetEndPositionAndYaw = new("GetEndPositionAndYaw");
+        var funcManaged = this.FindFunction(__name_GetEndPositionAndYaw, false);
         byte* paramsPtr = stackalloc byte[132];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Player, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(MoveLocation, paramsPtr + 4);

@@ -97,7 +97,8 @@ public partial class RBMBehaviour_HarleyPred : BmSDK.BmGame.RBMBehaviour, BmSDK.
     /// </summary>
     public unsafe override void GetThoughts(out BmSDK.TArray<BmSDK.Engine.Actor.FThought> ThoughtList)
     {
-        var funcManaged = this.FindFunction(ref __name_GetThoughts, "GetThoughts", false);
+        if (__name_GetThoughts.Index == 0) __name_GetThoughts = new("GetThoughts");
+        var funcManaged = this.FindFunction(__name_GetThoughts, false);
         byte* paramsPtr = stackalloc byte[44];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         ThoughtList = BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.Actor.FThought>>(paramsPtr + 0);
@@ -110,7 +111,8 @@ public partial class RBMBehaviour_HarleyPred : BmSDK.BmGame.RBMBehaviour, BmSDK.
     /// </summary>
     public unsafe virtual void ReceiveCombatEvent(BmSDK.BmGame.RPawnCombat EventInstigator, System.Numerics.Vector3 EventLocation, System.Numerics.Vector3 SightingLocation)
     {
-        var funcManaged = this.FindFunction(ref __name_ReceiveCombatEvent, "ReceiveCombatEvent", false);
+        if (__name_ReceiveCombatEvent.Index == 0) __name_ReceiveCombatEvent = new("ReceiveCombatEvent");
+        var funcManaged = this.FindFunction(__name_ReceiveCombatEvent, false);
         byte* paramsPtr = stackalloc byte[28];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(EventInstigator, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(EventLocation, paramsPtr + 4);
@@ -125,7 +127,8 @@ public partial class RBMBehaviour_HarleyPred : BmSDK.BmGame.RBMBehaviour, BmSDK.
     /// </summary>
     public unsafe override bool OverrideGetupStances(out BmSDK.FName MovementStance, out BmSDK.FName WeaponStance)
     {
-        var funcManaged = this.FindFunction(ref __name_OverrideGetupStances, "OverrideGetupStances", false);
+        if (__name_OverrideGetupStances.Index == 0) __name_OverrideGetupStances = new("OverrideGetupStances");
+        var funcManaged = this.FindFunction(__name_OverrideGetupStances, false);
         byte* paramsPtr = stackalloc byte[24];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         MovementStance = BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(paramsPtr + 0);
@@ -139,7 +142,8 @@ public partial class RBMBehaviour_HarleyPred : BmSDK.BmGame.RBMBehaviour, BmSDK.
     /// </summary>
     public unsafe override bool AwareOfPlayer(BmSDK.Class dmgType = default)
     {
-        var funcManaged = this.FindFunction(ref __name_AwareOfPlayer, "AwareOfPlayer", false);
+        if (__name_AwareOfPlayer.Index == 0) __name_AwareOfPlayer = new("AwareOfPlayer");
+        var funcManaged = this.FindFunction(__name_AwareOfPlayer, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(dmgType, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -152,7 +156,8 @@ public partial class RBMBehaviour_HarleyPred : BmSDK.BmGame.RBMBehaviour, BmSDK.
     /// </summary>
     public unsafe virtual void ScaredThug(BmSDK.BmGame.RPawnCombat Thug)
     {
-        var funcManaged = this.FindFunction(ref __name_ScaredThug, "ScaredThug", false);
+        if (__name_ScaredThug.Index == 0) __name_ScaredThug = new("ScaredThug");
+        var funcManaged = this.FindFunction(__name_ScaredThug, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Thug, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -165,7 +170,8 @@ public partial class RBMBehaviour_HarleyPred : BmSDK.BmGame.RBMBehaviour, BmSDK.
     /// </summary>
     public unsafe override void NewPredThugSpawned()
     {
-        var funcManaged = this.FindFunction(ref __name_NewPredThugSpawned, "NewPredThugSpawned", false);
+        if (__name_NewPredThugSpawned.Index == 0) __name_NewPredThugSpawned = new("NewPredThugSpawned");
+        var funcManaged = this.FindFunction(__name_NewPredThugSpawned, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -177,7 +183,8 @@ public partial class RBMBehaviour_HarleyPred : BmSDK.BmGame.RBMBehaviour, BmSDK.
     /// </summary>
     public unsafe virtual void ReleaseNavHandle()
     {
-        var funcManaged = this.FindFunction(ref __name_ReleaseNavHandle, "ReleaseNavHandle", false);
+        if (__name_ReleaseNavHandle.Index == 0) __name_ReleaseNavHandle = new("ReleaseNavHandle");
+        var funcManaged = this.FindFunction(__name_ReleaseNavHandle, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -189,7 +196,8 @@ public partial class RBMBehaviour_HarleyPred : BmSDK.BmGame.RBMBehaviour, BmSDK.
     /// </summary>
     public unsafe virtual void FindNextPoint()
     {
-        var funcManaged = this.FindFunction(ref __name_FindNextPoint, "FindNextPoint", false);
+        if (__name_FindNextPoint.Index == 0) __name_FindNextPoint = new("FindNextPoint");
+        var funcManaged = this.FindFunction(__name_FindNextPoint, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -201,7 +209,8 @@ public partial class RBMBehaviour_HarleyPred : BmSDK.BmGame.RBMBehaviour, BmSDK.
     /// </summary>
     public unsafe virtual BmSDK.Engine.Actor GetAimAtActor()
     {
-        var funcManaged = this.FindFunction(ref __name_GetAimAtActor, "GetAimAtActor", false);
+        if (__name_GetAimAtActor.Index == 0) __name_GetAimAtActor = new("GetAimAtActor");
+        var funcManaged = this.FindFunction(__name_GetAimAtActor, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Actor>(paramsPtr + 0);
@@ -213,7 +222,8 @@ public partial class RBMBehaviour_HarleyPred : BmSDK.BmGame.RBMBehaviour, BmSDK.
     /// </summary>
     public unsafe virtual BmSDK.Engine.Actor SetNextAimAtActor(bool bNewSniperPoint = default)
     {
-        var funcManaged = this.FindFunction(ref __name_SetNextAimAtActor, "SetNextAimAtActor", false);
+        if (__name_SetNextAimAtActor.Index == 0) __name_SetNextAimAtActor = new("SetNextAimAtActor");
+        var funcManaged = this.FindFunction(__name_SetNextAimAtActor, false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bNewSniperPoint, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -226,7 +236,8 @@ public partial class RBMBehaviour_HarleyPred : BmSDK.BmGame.RBMBehaviour, BmSDK.
     /// </summary>
     public unsafe virtual void FindPathToCurrPoint()
     {
-        var funcManaged = this.FindFunction(ref __name_FindPathToCurrPoint, "FindPathToCurrPoint", false);
+        if (__name_FindPathToCurrPoint.Index == 0) __name_FindPathToCurrPoint = new("FindPathToCurrPoint");
+        var funcManaged = this.FindFunction(__name_FindPathToCurrPoint, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -238,7 +249,8 @@ public partial class RBMBehaviour_HarleyPred : BmSDK.BmGame.RBMBehaviour, BmSDK.
     /// </summary>
     public unsafe virtual bool CanPlayDialogue()
     {
-        var funcManaged = this.FindFunction(ref __name_CanPlayDialogue, "CanPlayDialogue", false);
+        if (__name_CanPlayDialogue.Index == 0) __name_CanPlayDialogue = new("CanPlayDialogue");
+        var funcManaged = this.FindFunction(__name_CanPlayDialogue, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
@@ -250,7 +262,8 @@ public partial class RBMBehaviour_HarleyPred : BmSDK.BmGame.RBMBehaviour, BmSDK.
     /// </summary>
     public unsafe virtual bool GetSniperPointInfo(out System.Numerics.Vector3 StandPos, out BmSDK.Rotator StandRotator)
     {
-        var funcManaged = this.FindFunction(ref __name_GetSniperPointInfo, "GetSniperPointInfo", false);
+        if (__name_GetSniperPointInfo.Index == 0) __name_GetSniperPointInfo = new("GetSniperPointInfo");
+        var funcManaged = this.FindFunction(__name_GetSniperPointInfo, false);
         byte* paramsPtr = stackalloc byte[76];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         StandPos = BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 0);
@@ -264,7 +277,8 @@ public partial class RBMBehaviour_HarleyPred : BmSDK.BmGame.RBMBehaviour, BmSDK.
     /// </summary>
     public unsafe virtual void GetNavHandleAndPath_Override(System.Numerics.Vector3 DestPos, BmSDK.FName ClaimName)
     {
-        var funcManaged = this.FindFunction(ref __name_GetNavHandleAndPath_Override, "GetNavHandleAndPath_Override", false);
+        if (__name_GetNavHandleAndPath_Override.Index == 0) __name_GetNavHandleAndPath_Override = new("GetNavHandleAndPath_Override");
+        var funcManaged = this.FindFunction(__name_GetNavHandleAndPath_Override, false);
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DestPos, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ClaimName, paramsPtr + 12);
@@ -278,7 +292,8 @@ public partial class RBMBehaviour_HarleyPred : BmSDK.BmGame.RBMBehaviour, BmSDK.
     /// </summary>
     public unsafe virtual void LostSightOfPlayer()
     {
-        var funcManaged = this.FindFunction(ref __name_LostSightOfPlayer, "LostSightOfPlayer", false);
+        if (__name_LostSightOfPlayer.Index == 0) __name_LostSightOfPlayer = new("LostSightOfPlayer");
+        var funcManaged = this.FindFunction(__name_LostSightOfPlayer, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -290,7 +305,8 @@ public partial class RBMBehaviour_HarleyPred : BmSDK.BmGame.RBMBehaviour, BmSDK.
     /// </summary>
     public unsafe virtual void SeenPlayer()
     {
-        var funcManaged = this.FindFunction(ref __name_SeenPlayer, "SeenPlayer", false);
+        if (__name_SeenPlayer.Index == 0) __name_SeenPlayer = new("SeenPlayer");
+        var funcManaged = this.FindFunction(__name_SeenPlayer, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -302,7 +318,8 @@ public partial class RBMBehaviour_HarleyPred : BmSDK.BmGame.RBMBehaviour, BmSDK.
     /// </summary>
     public unsafe override void PlayerBumped(bool bFriendly)
     {
-        var funcManaged = this.FindFunction(ref __name_PlayerBumped, "PlayerBumped", false);
+        if (__name_PlayerBumped.Index == 0) __name_PlayerBumped = new("PlayerBumped");
+        var funcManaged = this.FindFunction(__name_PlayerBumped, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bFriendly, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -315,7 +332,8 @@ public partial class RBMBehaviour_HarleyPred : BmSDK.BmGame.RBMBehaviour, BmSDK.
     /// </summary>
     public unsafe virtual void GlobalTick(float DeltaTime)
     {
-        var funcManaged = this.FindFunction(ref __name_GlobalTick, "GlobalTick", false);
+        if (__name_GlobalTick.Index == 0) __name_GlobalTick = new("GlobalTick");
+        var funcManaged = this.FindFunction(__name_GlobalTick, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -328,7 +346,8 @@ public partial class RBMBehaviour_HarleyPred : BmSDK.BmGame.RBMBehaviour, BmSDK.
     /// </summary>
     public unsafe override void OnReceivedImpulse(int ActivatedLinkID)
     {
-        var funcManaged = this.FindFunction(ref __name_OnReceivedImpulse, "OnReceivedImpulse", false);
+        if (__name_OnReceivedImpulse.Index == 0) __name_OnReceivedImpulse = new("OnReceivedImpulse");
+        var funcManaged = this.FindFunction(__name_OnReceivedImpulse, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ActivatedLinkID, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -341,7 +360,8 @@ public partial class RBMBehaviour_HarleyPred : BmSDK.BmGame.RBMBehaviour, BmSDK.
     /// </summary>
     public unsafe virtual void Damaged()
     {
-        var funcManaged = this.FindFunction(ref __name_Damaged, "Damaged", false);
+        if (__name_Damaged.Index == 0) __name_Damaged = new("Damaged");
+        var funcManaged = this.FindFunction(__name_Damaged, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -353,7 +373,8 @@ public partial class RBMBehaviour_HarleyPred : BmSDK.BmGame.RBMBehaviour, BmSDK.
     /// </summary>
     public unsafe virtual void SetNextRandAlertedPoint()
     {
-        var funcManaged = this.FindFunction(ref __name_SetNextRandAlertedPoint, "SetNextRandAlertedPoint", false);
+        if (__name_SetNextRandAlertedPoint.Index == 0) __name_SetNextRandAlertedPoint = new("SetNextRandAlertedPoint");
+        var funcManaged = this.FindFunction(__name_SetNextRandAlertedPoint, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -365,7 +386,8 @@ public partial class RBMBehaviour_HarleyPred : BmSDK.BmGame.RBMBehaviour, BmSDK.
     /// </summary>
     public unsafe virtual void Alerted()
     {
-        var funcManaged = this.FindFunction(ref __name_Alerted, "Alerted", false);
+        if (__name_Alerted.Index == 0) __name_Alerted = new("Alerted");
+        var funcManaged = this.FindFunction(__name_Alerted, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -377,7 +399,8 @@ public partial class RBMBehaviour_HarleyPred : BmSDK.BmGame.RBMBehaviour, BmSDK.
     /// </summary>
     public unsafe virtual BmSDK.BmGame.RSniperPoint GetAlertedPoint()
     {
-        var funcManaged = this.FindFunction(ref __name_GetAlertedPoint, "GetAlertedPoint", false);
+        if (__name_GetAlertedPoint.Index == 0) __name_GetAlertedPoint = new("GetAlertedPoint");
+        var funcManaged = this.FindFunction(__name_GetAlertedPoint, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RSniperPoint>(paramsPtr + 0);
@@ -389,7 +412,8 @@ public partial class RBMBehaviour_HarleyPred : BmSDK.BmGame.RBMBehaviour, BmSDK.
     /// </summary>
     public unsafe override void OnEndInterrupt()
     {
-        var funcManaged = this.FindFunction(ref __name_OnEndInterrupt, "OnEndInterrupt", false);
+        if (__name_OnEndInterrupt.Index == 0) __name_OnEndInterrupt = new("OnEndInterrupt");
+        var funcManaged = this.FindFunction(__name_OnEndInterrupt, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -401,7 +425,8 @@ public partial class RBMBehaviour_HarleyPred : BmSDK.BmGame.RBMBehaviour, BmSDK.
     /// </summary>
     public unsafe override void OnBeginInterrupt()
     {
-        var funcManaged = this.FindFunction(ref __name_OnBeginInterrupt, "OnBeginInterrupt", false);
+        if (__name_OnBeginInterrupt.Index == 0) __name_OnBeginInterrupt = new("OnBeginInterrupt");
+        var funcManaged = this.FindFunction(__name_OnBeginInterrupt, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -413,7 +438,8 @@ public partial class RBMBehaviour_HarleyPred : BmSDK.BmGame.RBMBehaviour, BmSDK.
     /// </summary>
     public unsafe virtual void NoPathToSniperPoint(BmSDK.BmGame.RNavigationHandle NavH)
     {
-        var funcManaged = this.FindFunction(ref __name_NoPathToSniperPoint, "NoPathToSniperPoint", false);
+        if (__name_NoPathToSniperPoint.Index == 0) __name_NoPathToSniperPoint = new("NoPathToSniperPoint");
+        var funcManaged = this.FindFunction(__name_NoPathToSniperPoint, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NavH, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -426,7 +452,8 @@ public partial class RBMBehaviour_HarleyPred : BmSDK.BmGame.RBMBehaviour, BmSDK.
     /// </summary>
     public unsafe virtual void ReachedSniperPoint(BmSDK.BmGame.RNavigationHandle NavH)
     {
-        var funcManaged = this.FindFunction(ref __name_ReachedSniperPoint, "ReachedSniperPoint", false);
+        if (__name_ReachedSniperPoint.Index == 0) __name_ReachedSniperPoint = new("ReachedSniperPoint");
+        var funcManaged = this.FindFunction(__name_ReachedSniperPoint, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NavH, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -439,7 +466,8 @@ public partial class RBMBehaviour_HarleyPred : BmSDK.BmGame.RBMBehaviour, BmSDK.
     /// </summary>
     public unsafe override void OnDeactivate()
     {
-        var funcManaged = this.FindFunction(ref __name_OnDeactivate, "OnDeactivate", false);
+        if (__name_OnDeactivate.Index == 0) __name_OnDeactivate = new("OnDeactivate");
+        var funcManaged = this.FindFunction(__name_OnDeactivate, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -451,7 +479,8 @@ public partial class RBMBehaviour_HarleyPred : BmSDK.BmGame.RBMBehaviour, BmSDK.
     /// </summary>
     public unsafe override void OnActivate()
     {
-        var funcManaged = this.FindFunction(ref __name_OnActivate, "OnActivate", false);
+        if (__name_OnActivate.Index == 0) __name_OnActivate = new("OnActivate");
+        var funcManaged = this.FindFunction(__name_OnActivate, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

@@ -97,7 +97,8 @@ public partial class RSeqAct_AimPhysicsVelocity : BmSDK.BmGame.RSeqAct_SetPhysic
     /// </summary>
     public unsafe override void SetActorVelocity(BmSDK.Engine.PrimitiveComponent PC)
     {
-        var funcManaged = this.FindFunction(ref __name_SetActorVelocity, "SetActorVelocity", false);
+        if (__name_SetActorVelocity.Index == 0) __name_SetActorVelocity = new("SetActorVelocity");
+        var funcManaged = this.FindFunction(__name_SetActorVelocity, false);
         byte* paramsPtr = stackalloc byte[36];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(PC, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);

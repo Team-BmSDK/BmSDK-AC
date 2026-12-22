@@ -224,7 +224,8 @@ public partial class RSearchRoutingWrapper : BmSDK.GameObject, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual void ShutDown()
     {
-        var funcManaged = this.FindFunction(ref __name_ShutDown, "ShutDown", false);
+        if (__name_ShutDown.Index == 0) __name_ShutDown = new("ShutDown");
+        var funcManaged = this.FindFunction(__name_ShutDown, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

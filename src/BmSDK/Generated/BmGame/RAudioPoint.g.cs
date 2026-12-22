@@ -84,7 +84,8 @@ public partial class RAudioPoint : BmSDK.Engine.StaticMeshActor, BmSDK.IGameObje
     /// </summary>
     public unsafe override void TakeDamage(int Damage, BmSDK.Engine.Controller InstigatedBy, System.Numerics.Vector3 HitLocation, System.Numerics.Vector3 Momentum, BmSDK.Class DamageType, BmSDK.Engine.Actor.FTraceHitInfo HitInfo = default, BmSDK.Engine.Actor DamageCauser = default)
     {
-        var funcManaged = this.FindFunction(ref __name_TakeDamage, "TakeDamage", false);
+        if (__name_TakeDamage.Index == 0) __name_TakeDamage = new("TakeDamage");
+        var funcManaged = this.FindFunction(__name_TakeDamage, false);
         byte* paramsPtr = stackalloc byte[76];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Damage, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(InstigatedBy, paramsPtr + 4);
@@ -116,7 +117,8 @@ public partial class RAudioPoint : BmSDK.Engine.StaticMeshActor, BmSDK.IGameObje
     /// </summary>
     public unsafe override void Tick(float dt)
     {
-        var funcManaged = this.FindFunction(ref __name_Tick, "Tick", false);
+        if (__name_Tick.Index == 0) __name_Tick = new("Tick");
+        var funcManaged = this.FindFunction(__name_Tick, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(dt, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -227,7 +229,8 @@ public partial class RAudioPoint : BmSDK.Engine.StaticMeshActor, BmSDK.IGameObje
     /// </summary>
     public unsafe virtual void StartBackgroundMusic()
     {
-        var funcManaged = this.FindFunction(ref __name_StartBackgroundMusic, "StartBackgroundMusic", false);
+        if (__name_StartBackgroundMusic.Index == 0) __name_StartBackgroundMusic = new("StartBackgroundMusic");
+        var funcManaged = this.FindFunction(__name_StartBackgroundMusic, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -239,7 +242,8 @@ public partial class RAudioPoint : BmSDK.Engine.StaticMeshActor, BmSDK.IGameObje
     /// </summary>
     public unsafe virtual void Occlude(bool bOcclude)
     {
-        var funcManaged = this.FindFunction(ref __name_Occlude, "Occlude", false);
+        if (__name_Occlude.Index == 0) __name_Occlude = new("Occlude");
+        var funcManaged = this.FindFunction(__name_Occlude, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bOcclude, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -252,7 +256,8 @@ public partial class RAudioPoint : BmSDK.Engine.StaticMeshActor, BmSDK.IGameObje
     /// </summary>
     public unsafe virtual void StopBackgroundMusic()
     {
-        var funcManaged = this.FindFunction(ref __name_StopBackgroundMusic, "StopBackgroundMusic", false);
+        if (__name_StopBackgroundMusic.Index == 0) __name_StopBackgroundMusic = new("StopBackgroundMusic");
+        var funcManaged = this.FindFunction(__name_StopBackgroundMusic, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -279,7 +284,8 @@ public partial class RAudioPoint : BmSDK.Engine.StaticMeshActor, BmSDK.IGameObje
     /// </summary>
     public unsafe override void PostBeginPlay()
     {
-        var funcManaged = this.FindFunction(ref __name_PostBeginPlay, "PostBeginPlay", false);
+        if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
+        var funcManaged = this.FindFunction(__name_PostBeginPlay, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -291,7 +297,8 @@ public partial class RAudioPoint : BmSDK.Engine.StaticMeshActor, BmSDK.IGameObje
     /// </summary>
     public unsafe override void OverrideAkComponentDefaults(BmSDK.Engine.AkComponent akComp)
     {
-        var funcManaged = this.FindFunction(ref __name_OverrideAkComponentDefaults, "OverrideAkComponentDefaults", false);
+        if (__name_OverrideAkComponentDefaults.Index == 0) __name_OverrideAkComponentDefaults = new("OverrideAkComponentDefaults");
+        var funcManaged = this.FindFunction(__name_OverrideAkComponentDefaults, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(akComp, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;

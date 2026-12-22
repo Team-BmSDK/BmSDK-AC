@@ -84,7 +84,8 @@ public partial class RChatterTeeth : BmSDK.BmGame.RChatteringTeeth, BmSDK.BmGame
     /// </summary>
     public unsafe override void DestroyTeeth()
     {
-        var funcManaged = this.FindFunction(ref __name_DestroyTeeth, "DestroyTeeth", false);
+        if (__name_DestroyTeeth.Index == 0) __name_DestroyTeeth = new("DestroyTeeth");
+        var funcManaged = this.FindFunction(__name_DestroyTeeth, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -148,7 +149,8 @@ public partial class RChatterTeeth : BmSDK.BmGame.RChatteringTeeth, BmSDK.BmGame
     /// </summary>
     public unsafe override void TakeDamage(int DamageAmount, BmSDK.Engine.Controller EventInstigator, System.Numerics.Vector3 HitLocation, System.Numerics.Vector3 Momentum, BmSDK.Class DamageType, BmSDK.Engine.Actor.FTraceHitInfo HitInfo = default, BmSDK.Engine.Actor DamageCauser = default)
     {
-        var funcManaged = this.FindFunction(ref __name_TakeDamage, "TakeDamage", false);
+        if (__name_TakeDamage.Index == 0) __name_TakeDamage = new("TakeDamage");
+        var funcManaged = this.FindFunction(__name_TakeDamage, false);
         byte* paramsPtr = stackalloc byte[76];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DamageAmount, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(EventInstigator, paramsPtr + 4);
@@ -167,7 +169,8 @@ public partial class RChatterTeeth : BmSDK.BmGame.RChatteringTeeth, BmSDK.BmGame
     /// </summary>
     public unsafe override void PostBeginPlay()
     {
-        var funcManaged = this.FindFunction(ref __name_PostBeginPlay, "PostBeginPlay", false);
+        if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
+        var funcManaged = this.FindFunction(__name_PostBeginPlay, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -179,7 +182,8 @@ public partial class RChatterTeeth : BmSDK.BmGame.RChatteringTeeth, BmSDK.BmGame
     /// </summary>
     public unsafe override void OnToggleHidden(BmSDK.Engine.SeqAct_ToggleHidden Action)
     {
-        var funcManaged = this.FindFunction(ref __name_OnToggleHidden, "OnToggleHidden", false);
+        if (__name_OnToggleHidden.Index == 0) __name_OnToggleHidden = new("OnToggleHidden");
+        var funcManaged = this.FindFunction(__name_OnToggleHidden, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Action, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -208,7 +212,8 @@ public partial class RChatterTeeth : BmSDK.BmGame.RChatteringTeeth, BmSDK.BmGame
     /// </summary>
     public unsafe override void OnDestroy(BmSDK.Engine.SeqAct_Destroy Action)
     {
-        var funcManaged = this.FindFunction(ref __name_OnDestroy, "OnDestroy", false);
+        if (__name_OnDestroy.Index == 0) __name_OnDestroy = new("OnDestroy");
+        var funcManaged = this.FindFunction(__name_OnDestroy, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Action, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -286,7 +291,8 @@ public partial class RChatterTeeth : BmSDK.BmGame.RChatteringTeeth, BmSDK.BmGame
     /// </summary>
     public unsafe virtual bool IsBatarangable()
     {
-        var funcManaged = this.FindFunction(ref __name_IsBatarangable, "IsBatarangable", false);
+        if (__name_IsBatarangable.Index == 0) __name_IsBatarangable = new("IsBatarangable");
+        var funcManaged = this.FindFunction(__name_IsBatarangable, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);

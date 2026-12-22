@@ -79,7 +79,8 @@ public partial class RFreezeClusterGrenade : BmSDK.BmGame.RProjectileGadgetBase,
     /// </summary>
     public unsafe override void Destroyed()
     {
-        var funcManaged = this.FindFunction(ref __name_Destroyed, "Destroyed", false);
+        if (__name_Destroyed.Index == 0) __name_Destroyed = new("Destroyed");
+        var funcManaged = this.FindFunction(__name_Destroyed, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -91,7 +92,8 @@ public partial class RFreezeClusterGrenade : BmSDK.BmGame.RProjectileGadgetBase,
     /// </summary>
     public unsafe override void OnRoomChange()
     {
-        var funcManaged = this.FindFunction(ref __name_OnRoomChange, "OnRoomChange", false);
+        if (__name_OnRoomChange.Index == 0) __name_OnRoomChange = new("OnRoomChange");
+        var funcManaged = this.FindFunction(__name_OnRoomChange, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -103,7 +105,8 @@ public partial class RFreezeClusterGrenade : BmSDK.BmGame.RProjectileGadgetBase,
     /// </summary>
     public unsafe override bool Throw(bool bSecondary = default)
     {
-        var funcManaged = this.FindFunction(ref __name_Throw, "Throw", false);
+        if (__name_Throw.Index == 0) __name_Throw = new("Throw");
+        var funcManaged = this.FindFunction(__name_Throw, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bSecondary, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -116,7 +119,8 @@ public partial class RFreezeClusterGrenade : BmSDK.BmGame.RProjectileGadgetBase,
     /// </summary>
     public unsafe virtual void SpawnIceSphere(System.Numerics.Vector3 SpawnLocation, BmSDK.Rotator SpawnRotation)
     {
-        var funcManaged = this.FindFunction(ref __name_SpawnIceSphere, "SpawnIceSphere", false);
+        if (__name_SpawnIceSphere.Index == 0) __name_SpawnIceSphere = new("SpawnIceSphere");
+        var funcManaged = this.FindFunction(__name_SpawnIceSphere, false);
         byte* paramsPtr = stackalloc byte[24];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(SpawnLocation, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(SpawnRotation, paramsPtr + 12);
@@ -227,7 +231,8 @@ public partial class RFreezeClusterGrenade : BmSDK.BmGame.RProjectileGadgetBase,
     /// </summary>
     public unsafe override void ThrowProjectile()
     {
-        var funcManaged = this.FindFunction(ref __name_ThrowProjectile, "ThrowProjectile", false);
+        if (__name_ThrowProjectile.Index == 0) __name_ThrowProjectile = new("ThrowProjectile");
+        var funcManaged = this.FindFunction(__name_ThrowProjectile, false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -239,7 +244,8 @@ public partial class RFreezeClusterGrenade : BmSDK.BmGame.RProjectileGadgetBase,
     /// </summary>
     public unsafe override void AttachToHand(BmSDK.FName CustomBone = default)
     {
-        var funcManaged = this.FindFunction(ref __name_AttachToHand, "AttachToHand", false);
+        if (__name_AttachToHand.Index == 0) __name_AttachToHand = new("AttachToHand");
+        var funcManaged = this.FindFunction(__name_AttachToHand, false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(CustomBone, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -280,7 +286,8 @@ public partial class RFreezeClusterGrenade : BmSDK.BmGame.RProjectileGadgetBase,
     /// </summary>
     public unsafe override bool CheckAutoTarget(BmSDK.Engine.Actor Target, out System.Numerics.Vector3 TargetPosition, out float OverridePriority, out float OverrideMaxRange)
     {
-        var funcManaged = this.FindFunction(ref __name_CheckAutoTarget, "CheckAutoTarget", false);
+        if (__name_CheckAutoTarget.Index == 0) __name_CheckAutoTarget = new("CheckAutoTarget");
+        var funcManaged = this.FindFunction(__name_CheckAutoTarget, false);
         byte* paramsPtr = stackalloc byte[28];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Target, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -380,7 +387,8 @@ public partial class RFreezeClusterGrenade : BmSDK.BmGame.RProjectileGadgetBase,
     /// </summary>
     public unsafe override void PostBeginPlay()
     {
-        var funcManaged = this.FindFunction(ref __name_PostBeginPlay, "PostBeginPlay", false);
+        if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
+        var funcManaged = this.FindFunction(__name_PostBeginPlay, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -414,7 +422,8 @@ public partial class RFreezeClusterGrenade : BmSDK.BmGame.RProjectileGadgetBase,
     /// </summary>
     public unsafe virtual BmSDK.Engine.AkEvent GetStopFreezeIceBubbleAkEvent()
     {
-        var funcManaged = this.FindFunction(ref __name_GetStopFreezeIceBubbleAkEvent, "GetStopFreezeIceBubbleAkEvent", false);
+        if (__name_GetStopFreezeIceBubbleAkEvent.Index == 0) __name_GetStopFreezeIceBubbleAkEvent = new("GetStopFreezeIceBubbleAkEvent");
+        var funcManaged = this.FindFunction(__name_GetStopFreezeIceBubbleAkEvent, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AkEvent>(paramsPtr + 0);
@@ -426,7 +435,8 @@ public partial class RFreezeClusterGrenade : BmSDK.BmGame.RProjectileGadgetBase,
     /// </summary>
     public unsafe virtual BmSDK.Engine.AkEvent GetPlayFreezeIceBubbleAkEvent()
     {
-        var funcManaged = this.FindFunction(ref __name_GetPlayFreezeIceBubbleAkEvent, "GetPlayFreezeIceBubbleAkEvent", false);
+        if (__name_GetPlayFreezeIceBubbleAkEvent.Index == 0) __name_GetPlayFreezeIceBubbleAkEvent = new("GetPlayFreezeIceBubbleAkEvent");
+        var funcManaged = this.FindFunction(__name_GetPlayFreezeIceBubbleAkEvent, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AkEvent>(paramsPtr + 0);

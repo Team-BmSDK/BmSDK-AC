@@ -111,7 +111,8 @@ public partial class SeqEvent_Touch : BmSDK.Engine.SequenceEvent, BmSDK.IGameObj
     /// </summary>
     public unsafe override void Toggled()
     {
-        var funcManaged = this.FindFunction(ref __name_Toggled, "Toggled", false);
+        if (__name_Toggled.Index == 0) __name_Toggled = new("Toggled");
+        var funcManaged = this.FindFunction(__name_Toggled, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

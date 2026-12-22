@@ -92,7 +92,8 @@ public partial class PickupFactory : BmSDK.Engine.NavigationPoint, BmSDK.IGameOb
     /// </summary>
     public unsafe override void Destroyed()
     {
-        var funcManaged = this.FindFunction(ref __name_Destroyed, "Destroyed", false);
+        if (__name_Destroyed.Index == 0) __name_Destroyed = new("Destroyed");
+        var funcManaged = this.FindFunction(__name_Destroyed, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -130,7 +131,8 @@ public partial class PickupFactory : BmSDK.Engine.NavigationPoint, BmSDK.IGameOb
     /// </summary>
     public unsafe virtual void RespawnEffect()
     {
-        var funcManaged = this.FindFunction(ref __name_RespawnEffect, "RespawnEffect", false);
+        if (__name_RespawnEffect.Index == 0) __name_RespawnEffect = new("RespawnEffect");
+        var funcManaged = this.FindFunction(__name_RespawnEffect, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -155,7 +157,8 @@ public partial class PickupFactory : BmSDK.Engine.NavigationPoint, BmSDK.IGameOb
     /// </summary>
     public unsafe virtual void RecheckValidTouch()
     {
-        var funcManaged = this.FindFunction(ref __name_RecheckValidTouch, "RecheckValidTouch", false);
+        if (__name_RecheckValidTouch.Index == 0) __name_RecheckValidTouch = new("RecheckValidTouch");
+        var funcManaged = this.FindFunction(__name_RecheckValidTouch, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -209,7 +212,8 @@ public partial class PickupFactory : BmSDK.Engine.NavigationPoint, BmSDK.IGameOb
     /// </summary>
     public unsafe override float DetourWeight(BmSDK.Engine.Pawn Other, float PathWeight)
     {
-        var funcManaged = this.FindFunction(ref __name_DetourWeight, "DetourWeight", false);
+        if (__name_DetourWeight.Index == 0) __name_DetourWeight = new("DetourWeight");
+        var funcManaged = this.FindFunction(__name_DetourWeight, false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Other, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(PathWeight, paramsPtr + 4);
@@ -223,7 +227,8 @@ public partial class PickupFactory : BmSDK.Engine.NavigationPoint, BmSDK.IGameOb
     /// </summary>
     public unsafe virtual void StartSleeping()
     {
-        var funcManaged = this.FindFunction(ref __name_StartSleeping, "StartSleeping", false);
+        if (__name_StartSleeping.Index == 0) __name_StartSleeping = new("StartSleeping");
+        var funcManaged = this.FindFunction(__name_StartSleeping, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -248,7 +253,8 @@ public partial class PickupFactory : BmSDK.Engine.NavigationPoint, BmSDK.IGameOb
     /// </summary>
     public unsafe override bool CheckForErrors()
     {
-        var funcManaged = this.FindFunction(ref __name_CheckForErrors, "CheckForErrors", false);
+        if (__name_CheckForErrors.Index == 0) __name_CheckForErrors = new("CheckForErrors");
+        var funcManaged = this.FindFunction(__name_CheckForErrors, false);
         byte* paramsPtr = stackalloc byte[32];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
@@ -260,7 +266,8 @@ public partial class PickupFactory : BmSDK.Engine.NavigationPoint, BmSDK.IGameOb
     /// </summary>
     public unsafe override void Reset()
     {
-        var funcManaged = this.FindFunction(ref __name_Reset, "Reset", false);
+        if (__name_Reset.Index == 0) __name_Reset = new("Reset");
+        var funcManaged = this.FindFunction(__name_Reset, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -285,7 +292,8 @@ public partial class PickupFactory : BmSDK.Engine.NavigationPoint, BmSDK.IGameOb
     /// </summary>
     public unsafe override void ShutDown()
     {
-        var funcManaged = this.FindFunction(ref __name_ShutDown, "ShutDown", false);
+        if (__name_ShutDown.Index == 0) __name_ShutDown = new("ShutDown");
+        var funcManaged = this.FindFunction(__name_ShutDown, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -297,7 +305,8 @@ public partial class PickupFactory : BmSDK.Engine.NavigationPoint, BmSDK.IGameOb
     /// </summary>
     public unsafe override void SetInitialState()
     {
-        var funcManaged = this.FindFunction(ref __name_SetInitialState, "SetInitialState", false);
+        if (__name_SetInitialState.Index == 0) __name_SetInitialState = new("SetInitialState");
+        var funcManaged = this.FindFunction(__name_SetInitialState, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -322,7 +331,8 @@ public partial class PickupFactory : BmSDK.Engine.NavigationPoint, BmSDK.IGameOb
     /// </summary>
     public unsafe override void PreBeginPlay()
     {
-        var funcManaged = this.FindFunction(ref __name_PreBeginPlay, "PreBeginPlay", false);
+        if (__name_PreBeginPlay.Index == 0) __name_PreBeginPlay = new("PreBeginPlay");
+        var funcManaged = this.FindFunction(__name_PreBeginPlay, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -334,7 +344,8 @@ public partial class PickupFactory : BmSDK.Engine.NavigationPoint, BmSDK.IGameOb
     /// </summary>
     public unsafe override void ReplicatedEvent(BmSDK.FName VarName)
     {
-        var funcManaged = this.FindFunction(ref __name_ReplicatedEvent, "ReplicatedEvent", false);
+        if (__name_ReplicatedEvent.Index == 0) __name_ReplicatedEvent = new("ReplicatedEvent");
+        var funcManaged = this.FindFunction(__name_ReplicatedEvent, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(VarName, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);

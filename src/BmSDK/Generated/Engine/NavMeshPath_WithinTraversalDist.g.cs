@@ -84,7 +84,8 @@ public partial class NavMeshPath_WithinTraversalDist : BmSDK.Engine.NavMeshPathC
     /// </summary>
     public unsafe override void Recycle()
     {
-        var funcManaged = this.FindFunction(ref __name_Recycle, "Recycle", false);
+        if (__name_Recycle.Index == 0) __name_Recycle = new("Recycle");
+        var funcManaged = this.FindFunction(__name_Recycle, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

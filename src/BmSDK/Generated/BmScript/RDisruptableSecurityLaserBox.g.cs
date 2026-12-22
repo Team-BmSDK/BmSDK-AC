@@ -84,7 +84,8 @@ public partial class RDisruptableSecurityLaserBox : BmSDK.BmScript.RDisruptableC
     /// </summary>
     public unsafe override void ChangeState()
     {
-        var funcManaged = this.FindFunction(ref __name_ChangeState, "ChangeState", false);
+        if (__name_ChangeState.Index == 0) __name_ChangeState = new("ChangeState");
+        var funcManaged = this.FindFunction(__name_ChangeState, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -96,7 +97,8 @@ public partial class RDisruptableSecurityLaserBox : BmSDK.BmScript.RDisruptableC
     /// </summary>
     public unsafe override void SuccessfullyDisrupted()
     {
-        var funcManaged = this.FindFunction(ref __name_SuccessfullyDisrupted, "SuccessfullyDisrupted", false);
+        if (__name_SuccessfullyDisrupted.Index == 0) __name_SuccessfullyDisrupted = new("SuccessfullyDisrupted");
+        var funcManaged = this.FindFunction(__name_SuccessfullyDisrupted, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

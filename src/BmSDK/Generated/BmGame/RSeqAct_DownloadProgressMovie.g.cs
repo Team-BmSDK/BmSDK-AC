@@ -97,7 +97,8 @@ public partial class RSeqAct_DownloadProgressMovie : BmSDK.Engine.SeqAct_Latent,
     /// </summary>
     public unsafe override bool Update(float DeltaTime)
     {
-        var funcManaged = this.FindFunction(ref __name_Update, "Update", false);
+        if (__name_Update.Index == 0) __name_Update = new("Update");
+        var funcManaged = this.FindFunction(__name_Update, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -110,7 +111,8 @@ public partial class RSeqAct_DownloadProgressMovie : BmSDK.Engine.SeqAct_Latent,
     /// </summary>
     public unsafe override void Activated()
     {
-        var funcManaged = this.FindFunction(ref __name_Activated, "Activated", false);
+        if (__name_Activated.Index == 0) __name_Activated = new("Activated");
+        var funcManaged = this.FindFunction(__name_Activated, false);
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

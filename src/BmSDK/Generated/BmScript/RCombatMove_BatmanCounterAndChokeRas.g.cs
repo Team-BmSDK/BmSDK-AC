@@ -84,7 +84,8 @@ public partial class RCombatMove_BatmanCounterAndChokeRas : BmSDK.BmGame.RCombat
     /// </summary>
     public unsafe override void ExitMove()
     {
-        var funcManaged = this.FindFunction(ref __name_ExitMove, "ExitMove", false);
+        if (__name_ExitMove.Index == 0) __name_ExitMove = new("ExitMove");
+        var funcManaged = this.FindFunction(__name_ExitMove, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -96,7 +97,8 @@ public partial class RCombatMove_BatmanCounterAndChokeRas : BmSDK.BmGame.RCombat
     /// </summary>
     public unsafe override void TeleportToPoint(System.Numerics.Vector3 NewLocation, bool bBlendBack)
     {
-        var funcManaged = this.FindFunction(ref __name_TeleportToPoint, "TeleportToPoint", false);
+        if (__name_TeleportToPoint.Index == 0) __name_TeleportToPoint = new("TeleportToPoint");
+        var funcManaged = this.FindFunction(__name_TeleportToPoint, false);
         byte* paramsPtr = stackalloc byte[44];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewLocation, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bBlendBack, paramsPtr + 12);
@@ -142,7 +144,8 @@ public partial class RCombatMove_BatmanCounterAndChokeRas : BmSDK.BmGame.RCombat
     /// </summary>
     public unsafe override System.Numerics.Vector3 GetTeleportReferenceLocation()
     {
-        var funcManaged = this.FindFunction(ref __name_GetTeleportReferenceLocation, "GetTeleportReferenceLocation", false);
+        if (__name_GetTeleportReferenceLocation.Index == 0) __name_GetTeleportReferenceLocation = new("GetTeleportReferenceLocation");
+        var funcManaged = this.FindFunction(__name_GetTeleportReferenceLocation, false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 0);
@@ -154,7 +157,8 @@ public partial class RCombatMove_BatmanCounterAndChokeRas : BmSDK.BmGame.RCombat
     /// </summary>
     public unsafe override BmSDK.TArray<BmSDK.BmGame.RPawnCombat> GetTeleportPawnList()
     {
-        var funcManaged = this.FindFunction(ref __name_GetTeleportPawnList, "GetTeleportPawnList", false);
+        if (__name_GetTeleportPawnList.Index == 0) __name_GetTeleportPawnList = new("GetTeleportPawnList");
+        var funcManaged = this.FindFunction(__name_GetTeleportPawnList, false);
         byte* paramsPtr = stackalloc byte[24];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RPawnCombat>>(paramsPtr + 0);
@@ -166,7 +170,8 @@ public partial class RCombatMove_BatmanCounterAndChokeRas : BmSDK.BmGame.RCombat
     /// </summary>
     public unsafe override bool CanTeleport()
     {
-        var funcManaged = this.FindFunction(ref __name_CanTeleport, "CanTeleport", false);
+        if (__name_CanTeleport.Index == 0) __name_CanTeleport = new("CanTeleport");
+        var funcManaged = this.FindFunction(__name_CanTeleport, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
@@ -295,7 +300,8 @@ public partial class RCombatMove_BatmanCounterAndChokeRas : BmSDK.BmGame.RCombat
     /// </summary>
     public unsafe override void Initialise()
     {
-        var funcManaged = this.FindFunction(ref __name_Initialise, "Initialise", false);
+        if (__name_Initialise.Index == 0) __name_Initialise = new("Initialise");
+        var funcManaged = this.FindFunction(__name_Initialise, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

@@ -97,7 +97,8 @@ public partial class RAEC_Search_Sub_Guard : BmSDK.BmGame.RAlertEventCoordinator
     /// </summary>
     public unsafe virtual void FinishGadgetWatch()
     {
-        var funcManaged = this.FindFunction(ref __name_FinishGadgetWatch, "FinishGadgetWatch", false);
+        if (__name_FinishGadgetWatch.Index == 0) __name_FinishGadgetWatch = new("FinishGadgetWatch");
+        var funcManaged = this.FindFunction(__name_FinishGadgetWatch, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -109,7 +110,8 @@ public partial class RAEC_Search_Sub_Guard : BmSDK.BmGame.RAlertEventCoordinator
     /// </summary>
     public unsafe virtual void StartleForImpact(System.Numerics.Vector3 NewPos, bool bTerrorShootStartle)
     {
-        var funcManaged = this.FindFunction(ref __name_StartleForImpact, "StartleForImpact", false);
+        if (__name_StartleForImpact.Index == 0) __name_StartleForImpact = new("StartleForImpact");
+        var funcManaged = this.FindFunction(__name_StartleForImpact, false);
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewPos, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bTerrorShootStartle, paramsPtr + 12);
@@ -139,7 +141,8 @@ public partial class RAEC_Search_Sub_Guard : BmSDK.BmGame.RAlertEventCoordinator
     /// </summary>
     public unsafe virtual bool IsAttacking()
     {
-        var funcManaged = this.FindFunction(ref __name_IsAttacking, "IsAttacking", false);
+        if (__name_IsAttacking.Index == 0) __name_IsAttacking = new("IsAttacking");
+        var funcManaged = this.FindFunction(__name_IsAttacking, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
@@ -151,7 +154,8 @@ public partial class RAEC_Search_Sub_Guard : BmSDK.BmGame.RAlertEventCoordinator
     /// </summary>
     public unsafe override void NotifyGunEmpty()
     {
-        var funcManaged = this.FindFunction(ref __name_NotifyGunEmpty, "NotifyGunEmpty", false);
+        if (__name_NotifyGunEmpty.Index == 0) __name_NotifyGunEmpty = new("NotifyGunEmpty");
+        var funcManaged = this.FindFunction(__name_NotifyGunEmpty, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -176,7 +180,8 @@ public partial class RAEC_Search_Sub_Guard : BmSDK.BmGame.RAlertEventCoordinator
     /// </summary>
     public unsafe override bool WillGlanceAtLowPriorityTarget(BmSDK.Engine.Actor PotentialGlanceTarget)
     {
-        var funcManaged = this.FindFunction(ref __name_WillGlanceAtLowPriorityTarget, "WillGlanceAtLowPriorityTarget", false);
+        if (__name_WillGlanceAtLowPriorityTarget.Index == 0) __name_WillGlanceAtLowPriorityTarget = new("WillGlanceAtLowPriorityTarget");
+        var funcManaged = this.FindFunction(__name_WillGlanceAtLowPriorityTarget, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(PotentialGlanceTarget, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -189,7 +194,8 @@ public partial class RAEC_Search_Sub_Guard : BmSDK.BmGame.RAlertEventCoordinator
     /// </summary>
     public unsafe override void NotifyFailed(BmSDK.BmGame.RBMAIController FinishedCon, BmSDK.BmGame.RBMAIAction FinishedAction)
     {
-        var funcManaged = this.FindFunction(ref __name_NotifyFailed, "NotifyFailed", false);
+        if (__name_NotifyFailed.Index == 0) __name_NotifyFailed = new("NotifyFailed");
+        var funcManaged = this.FindFunction(__name_NotifyFailed, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(FinishedCon, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(FinishedAction, paramsPtr + 4);
@@ -203,7 +209,8 @@ public partial class RAEC_Search_Sub_Guard : BmSDK.BmGame.RAlertEventCoordinator
     /// </summary>
     public unsafe override void NotifyFinished(BmSDK.BmGame.RBMAIController FinishedCon, BmSDK.BmGame.RBMAIAction FinishedAction)
     {
-        var funcManaged = this.FindFunction(ref __name_NotifyFinished, "NotifyFinished", false);
+        if (__name_NotifyFinished.Index == 0) __name_NotifyFinished = new("NotifyFinished");
+        var funcManaged = this.FindFunction(__name_NotifyFinished, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(FinishedCon, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(FinishedAction, paramsPtr + 4);
@@ -247,7 +254,8 @@ public partial class RAEC_Search_Sub_Guard : BmSDK.BmGame.RAlertEventCoordinator
     /// </summary>
     public unsafe override void Tick(float DeltaTime)
     {
-        var funcManaged = this.FindFunction(ref __name_Tick, "Tick", false);
+        if (__name_Tick.Index == 0) __name_Tick = new("Tick");
+        var funcManaged = this.FindFunction(__name_Tick, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -260,7 +268,8 @@ public partial class RAEC_Search_Sub_Guard : BmSDK.BmGame.RAlertEventCoordinator
     /// </summary>
     public unsafe override void VillainStolen(BmSDK.BmGame.RBMAIController Stolen)
     {
-        var funcManaged = this.FindFunction(ref __name_VillainStolen, "VillainStolen", false);
+        if (__name_VillainStolen.Index == 0) __name_VillainStolen = new("VillainStolen");
+        var funcManaged = this.FindFunction(__name_VillainStolen, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Stolen, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);

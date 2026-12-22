@@ -84,7 +84,8 @@ public partial class RPawn : BmSDK.Engine.Pawn, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual bool GetInterceptHudLocation(out System.Numerics.Vector3 HudLocation)
     {
-        var funcManaged = this.FindFunction(ref __name_GetInterceptHudLocation, "GetInterceptHudLocation", false);
+        if (__name_GetInterceptHudLocation.Index == 0) __name_GetInterceptHudLocation = new("GetInterceptHudLocation");
+        var funcManaged = this.FindFunction(__name_GetInterceptHudLocation, false);
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         HudLocation = BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 0);
@@ -111,7 +112,8 @@ public partial class RPawn : BmSDK.Engine.Pawn, BmSDK.IGameObject
     /// </summary>
     public unsafe override bool SetAudioEnvironment(BmSDK.TArray<BmSDK.Engine.AkWwise.FAkEnvironmentSettings> Environments, bool EnableEnvironments, float OcclusionMultiplier = default)
     {
-        var funcManaged = this.FindFunction(ref __name_SetAudioEnvironment, "SetAudioEnvironment", false);
+        if (__name_SetAudioEnvironment.Index == 0) __name_SetAudioEnvironment = new("SetAudioEnvironment");
+        var funcManaged = this.FindFunction(__name_SetAudioEnvironment, false);
         byte* paramsPtr = stackalloc byte[24];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Environments, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(EnableEnvironments, paramsPtr + 12);
@@ -133,7 +135,8 @@ public partial class RPawn : BmSDK.Engine.Pawn, BmSDK.IGameObject
     /// </summary>
     public unsafe override void OverrideAkComponentDefaults(BmSDK.Engine.AkComponent akComp)
     {
-        var funcManaged = this.FindFunction(ref __name_OverrideAkComponentDefaults, "OverrideAkComponentDefaults", false);
+        if (__name_OverrideAkComponentDefaults.Index == 0) __name_OverrideAkComponentDefaults = new("OverrideAkComponentDefaults");
+        var funcManaged = this.FindFunction(__name_OverrideAkComponentDefaults, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(akComp, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -166,7 +169,8 @@ public partial class RPawn : BmSDK.Engine.Pawn, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual void SetDry()
     {
-        var funcManaged = this.FindFunction(ref __name_SetDry, "SetDry", false);
+        if (__name_SetDry.Index == 0) __name_SetDry = new("SetDry");
+        var funcManaged = this.FindFunction(__name_SetDry, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -178,7 +182,8 @@ public partial class RPawn : BmSDK.Engine.Pawn, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual void SetWet(BmSDK.BmGame.RWaterVolumeBase Water)
     {
-        var funcManaged = this.FindFunction(ref __name_SetWet, "SetWet", false);
+        if (__name_SetWet.Index == 0) __name_SetWet = new("SetWet");
+        var funcManaged = this.FindFunction(__name_SetWet, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Water, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -191,7 +196,8 @@ public partial class RPawn : BmSDK.Engine.Pawn, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual void SetWetShallow(float Amount)
     {
-        var funcManaged = this.FindFunction(ref __name_SetWetShallow, "SetWetShallow", false);
+        if (__name_SetWetShallow.Index == 0) __name_SetWetShallow = new("SetWetShallow");
+        var funcManaged = this.FindFunction(__name_SetWetShallow, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Amount, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -238,7 +244,8 @@ public partial class RPawn : BmSDK.Engine.Pawn, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual void DrawDebugGraphics()
     {
-        var funcManaged = this.FindFunction(ref __name_DrawDebugGraphics, "DrawDebugGraphics", false);
+        if (__name_DrawDebugGraphics.Index == 0) __name_DrawDebugGraphics = new("DrawDebugGraphics");
+        var funcManaged = this.FindFunction(__name_DrawDebugGraphics, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -330,7 +337,8 @@ public partial class RPawn : BmSDK.Engine.Pawn, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual void GetThoughts(out BmSDK.TArray<BmSDK.Engine.Actor.FThought> ThoughtList)
     {
-        var funcManaged = this.FindFunction(ref __name_GetThoughts, "GetThoughts", false);
+        if (__name_GetThoughts.Index == 0) __name_GetThoughts = new("GetThoughts");
+        var funcManaged = this.FindFunction(__name_GetThoughts, false);
         byte* paramsPtr = stackalloc byte[28];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         ThoughtList = BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.Actor.FThought>>(paramsPtr + 0);
@@ -343,7 +351,8 @@ public partial class RPawn : BmSDK.Engine.Pawn, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual void KillEmotes()
     {
-        var funcManaged = this.FindFunction(ref __name_KillEmotes, "KillEmotes", false);
+        if (__name_KillEmotes.Index == 0) __name_KillEmotes = new("KillEmotes");
+        var funcManaged = this.FindFunction(__name_KillEmotes, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -389,7 +398,8 @@ public partial class RPawn : BmSDK.Engine.Pawn, BmSDK.IGameObject
     /// </summary>
     public unsafe override void AnimationTriggerCallback(BmSDK.FName TagName, BmSDK.TArray<BmSDK.FString> Params, BmSDK.Engine.AnimSet TagAnimSet, float Time)
     {
-        var funcManaged = this.FindFunction(ref __name_AnimationTriggerCallback, "AnimationTriggerCallback", false);
+        if (__name_AnimationTriggerCallback.Index == 0) __name_AnimationTriggerCallback = new("AnimationTriggerCallback");
+        var funcManaged = this.FindFunction(__name_AnimationTriggerCallback, false);
         byte* paramsPtr = stackalloc byte[32];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(TagName, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Params, paramsPtr + 8);
@@ -418,7 +428,8 @@ public partial class RPawn : BmSDK.Engine.Pawn, BmSDK.IGameObject
     /// </summary>
     public unsafe override void CrushedBy(BmSDK.Engine.Pawn OtherPawn)
     {
-        var funcManaged = this.FindFunction(ref __name_CrushedBy, "CrushedBy", false);
+        if (__name_CrushedBy.Index == 0) __name_CrushedBy = new("CrushedBy");
+        var funcManaged = this.FindFunction(__name_CrushedBy, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(OtherPawn, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -444,7 +455,8 @@ public partial class RPawn : BmSDK.Engine.Pawn, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual void OnFootstepNotify(BmSDK.BmGame.RAnimNotify_Footstep.EFoot Foot, BmSDK.BmGame.RAnimNotify_Footstep.EContactType Contact, BmSDK.BmGame.RAnimNotify_Footstep.EFootstepSurfaceFinder SurfaceFinder, System.Numerics.Vector3 FootLocation)
     {
-        var funcManaged = this.FindFunction(ref __name_OnFootstepNotify, "OnFootstepNotify", false);
+        if (__name_OnFootstepNotify.Index == 0) __name_OnFootstepNotify = new("OnFootstepNotify");
+        var funcManaged = this.FindFunction(__name_OnFootstepNotify, false);
         byte* paramsPtr = stackalloc byte[40];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Foot, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Contact, paramsPtr + 1);
@@ -485,7 +497,8 @@ public partial class RPawn : BmSDK.Engine.Pawn, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual void SpawnFootstepParticles(BmSDK.BmGame.RAnimNotify_Footstep.EFoot Foot, BmSDK.BmGame.RAnimNotify_Footstep.EContactType Contact, System.Numerics.Vector3 FootLocation, BmSDK.BmGame.RPhysicalMaterialProperty Property)
     {
-        var funcManaged = this.FindFunction(ref __name_SpawnFootstepParticles, "SpawnFootstepParticles", false);
+        if (__name_SpawnFootstepParticles.Index == 0) __name_SpawnFootstepParticles = new("SpawnFootstepParticles");
+        var funcManaged = this.FindFunction(__name_SpawnFootstepParticles, false);
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Foot, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Contact, paramsPtr + 1);
@@ -501,7 +514,8 @@ public partial class RPawn : BmSDK.Engine.Pawn, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual BmSDK.FString GetContactCharacterName()
     {
-        var funcManaged = this.FindFunction(ref __name_GetContactCharacterName, "GetContactCharacterName", false);
+        if (__name_GetContactCharacterName.Index == 0) __name_GetContactCharacterName = new("GetContactCharacterName");
+        var funcManaged = this.FindFunction(__name_GetContactCharacterName, false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(paramsPtr + 0);
@@ -513,7 +527,8 @@ public partial class RPawn : BmSDK.Engine.Pawn, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual BmSDK.Engine.AkEvent FindContactName(BmSDK.BmGame.RAnimNotify_Footstep.EFoot Foot, BmSDK.BmGame.RAnimNotify_Footstep.EContactType Contact)
     {
-        var funcManaged = this.FindFunction(ref __name_FindContactName, "FindContactName", false);
+        if (__name_FindContactName.Index == 0) __name_FindContactName = new("FindContactName");
+        var funcManaged = this.FindFunction(__name_FindContactName, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Foot, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Contact, paramsPtr + 1);
@@ -541,7 +556,8 @@ public partial class RPawn : BmSDK.Engine.Pawn, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual bool CanPlayBark()
     {
-        var funcManaged = this.FindFunction(ref __name_CanPlayBark, "CanPlayBark", false);
+        if (__name_CanPlayBark.Index == 0) __name_CanPlayBark = new("CanPlayBark");
+        var funcManaged = this.FindFunction(__name_CanPlayBark, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
@@ -584,7 +600,8 @@ public partial class RPawn : BmSDK.Engine.Pawn, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual bool CanPlaySpeech()
     {
-        var funcManaged = this.FindFunction(ref __name_CanPlaySpeech, "CanPlaySpeech", false);
+        if (__name_CanPlaySpeech.Index == 0) __name_CanPlaySpeech = new("CanPlaySpeech");
+        var funcManaged = this.FindFunction(__name_CanPlaySpeech, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
@@ -596,7 +613,8 @@ public partial class RPawn : BmSDK.Engine.Pawn, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual void PlaySpeechInternal(BmSDK.Engine.RDialogueLine DialogueLine, BmSDK.BmGame.RGameInfo.VocalPriority Priority = default, BmSDK.Engine.SequenceAction PlaySpeechAction = default, bool bPlayEarcon = default)
     {
-        var funcManaged = this.FindFunction(ref __name_PlaySpeechInternal, "PlaySpeechInternal", false);
+        if (__name_PlaySpeechInternal.Index == 0) __name_PlaySpeechInternal = new("PlaySpeechInternal");
+        var funcManaged = this.FindFunction(__name_PlaySpeechInternal, false);
         byte* paramsPtr = stackalloc byte[24];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DialogueLine, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Priority, paramsPtr + 4);
@@ -612,7 +630,8 @@ public partial class RPawn : BmSDK.Engine.Pawn, BmSDK.IGameObject
     /// </summary>
     public unsafe override bool IsEmoting()
     {
-        var funcManaged = this.FindFunction(ref __name_IsEmoting, "IsEmoting", false);
+        if (__name_IsEmoting.Index == 0) __name_IsEmoting = new("IsEmoting");
+        var funcManaged = this.FindFunction(__name_IsEmoting, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
@@ -624,7 +643,8 @@ public partial class RPawn : BmSDK.Engine.Pawn, BmSDK.IGameObject
     /// </summary>
     public unsafe override bool IsSpeaking()
     {
-        var funcManaged = this.FindFunction(ref __name_IsSpeaking, "IsSpeaking", false);
+        if (__name_IsSpeaking.Index == 0) __name_IsSpeaking = new("IsSpeaking");
+        var funcManaged = this.FindFunction(__name_IsSpeaking, false);
         byte* paramsPtr = stackalloc byte[4];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -643,7 +663,8 @@ public partial class RPawn : BmSDK.Engine.Pawn, BmSDK.IGameObject
     /// </summary>
     public unsafe override void FaceFXAudioStoppedCallback()
     {
-        var funcManaged = this.FindFunction(ref __name_FaceFXAudioStoppedCallback, "FaceFXAudioStoppedCallback", false);
+        if (__name_FaceFXAudioStoppedCallback.Index == 0) __name_FaceFXAudioStoppedCallback = new("FaceFXAudioStoppedCallback");
+        var funcManaged = this.FindFunction(__name_FaceFXAudioStoppedCallback, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -655,7 +676,8 @@ public partial class RPawn : BmSDK.Engine.Pawn, BmSDK.IGameObject
     /// </summary>
     public unsafe override void FaceFXAudioStartedCallback(BmSDK.Engine.RDialogueEvent DialogueEvent)
     {
-        var funcManaged = this.FindFunction(ref __name_FaceFXAudioStartedCallback, "FaceFXAudioStartedCallback", false);
+        if (__name_FaceFXAudioStartedCallback.Index == 0) __name_FaceFXAudioStartedCallback = new("FaceFXAudioStartedCallback");
+        var funcManaged = this.FindFunction(__name_FaceFXAudioStartedCallback, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DialogueEvent, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -668,7 +690,8 @@ public partial class RPawn : BmSDK.Engine.Pawn, BmSDK.IGameObject
     /// </summary>
     public unsafe override void gibbedBy(BmSDK.Engine.Actor Other)
     {
-        var funcManaged = this.FindFunction(ref __name_gibbedBy, "gibbedBy", false);
+        if (__name_gibbedBy.Index == 0) __name_gibbedBy = new("gibbedBy");
+        var funcManaged = this.FindFunction(__name_gibbedBy, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Other, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -681,7 +704,8 @@ public partial class RPawn : BmSDK.Engine.Pawn, BmSDK.IGameObject
     /// </summary>
     public unsafe override void TakeDamage(int Damage, BmSDK.Engine.Controller InstigatedBy, System.Numerics.Vector3 HitLocation, System.Numerics.Vector3 Momentum, BmSDK.Class DamageType, BmSDK.Engine.Actor.FTraceHitInfo HitInfo = default, BmSDK.Engine.Actor DamageCauser = default)
     {
-        var funcManaged = this.FindFunction(ref __name_TakeDamage, "TakeDamage", false);
+        if (__name_TakeDamage.Index == 0) __name_TakeDamage = new("TakeDamage");
+        var funcManaged = this.FindFunction(__name_TakeDamage, false);
         byte* paramsPtr = stackalloc byte[76];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Damage, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(InstigatedBy, paramsPtr + 4);
@@ -714,7 +738,8 @@ public partial class RPawn : BmSDK.Engine.Pawn, BmSDK.IGameObject
     /// </summary>
     public unsafe override void Destroyed()
     {
-        var funcManaged = this.FindFunction(ref __name_Destroyed, "Destroyed", false);
+        if (__name_Destroyed.Index == 0) __name_Destroyed = new("Destroyed");
+        var funcManaged = this.FindFunction(__name_Destroyed, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -726,7 +751,8 @@ public partial class RPawn : BmSDK.Engine.Pawn, BmSDK.IGameObject
     /// </summary>
     public unsafe override void PostBeginPlay()
     {
-        var funcManaged = this.FindFunction(ref __name_PostBeginPlay, "PostBeginPlay", false);
+        if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
+        var funcManaged = this.FindFunction(__name_PostBeginPlay, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -738,7 +764,8 @@ public partial class RPawn : BmSDK.Engine.Pawn, BmSDK.IGameObject
     /// </summary>
     public unsafe override void StopFaceFXAudio()
     {
-        var funcManaged = this.FindFunction(ref __name_StopFaceFXAudio, "StopFaceFXAudio", false);
+        if (__name_StopFaceFXAudio.Index == 0) __name_StopFaceFXAudio = new("StopFaceFXAudio");
+        var funcManaged = this.FindFunction(__name_StopFaceFXAudio, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -750,7 +777,8 @@ public partial class RPawn : BmSDK.Engine.Pawn, BmSDK.IGameObject
     /// </summary>
     public unsafe override void PreStreamOut()
     {
-        var funcManaged = this.FindFunction(ref __name_PreStreamOut, "PreStreamOut", false);
+        if (__name_PreStreamOut.Index == 0) __name_PreStreamOut = new("PreStreamOut");
+        var funcManaged = this.FindFunction(__name_PreStreamOut, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -762,7 +790,8 @@ public partial class RPawn : BmSDK.Engine.Pawn, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual bool IsIncapacitated()
     {
-        var funcManaged = this.FindFunction(ref __name_IsIncapacitated, "IsIncapacitated", false);
+        if (__name_IsIncapacitated.Index == 0) __name_IsIncapacitated = new("IsIncapacitated");
+        var funcManaged = this.FindFunction(__name_IsIncapacitated, false);
         byte* paramsPtr = stackalloc byte[4];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -801,7 +830,8 @@ public partial class RPawn : BmSDK.Engine.Pawn, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual bool IsActorSafe(BmSDK.Engine.Actor A)
     {
-        var funcManaged = this.FindFunction(ref __name_IsActorSafe, "IsActorSafe", false);
+        if (__name_IsActorSafe.Index == 0) __name_IsActorSafe = new("IsActorSafe");
+        var funcManaged = this.FindFunction(__name_IsActorSafe, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(A, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -814,7 +844,8 @@ public partial class RPawn : BmSDK.Engine.Pawn, BmSDK.IGameObject
     /// </summary>
     public unsafe override bool IsInConversation()
     {
-        var funcManaged = this.FindFunction(ref __name_IsInConversation, "IsInConversation", false);
+        if (__name_IsInConversation.Index == 0) __name_IsInConversation = new("IsInConversation");
+        var funcManaged = this.FindFunction(__name_IsInConversation, false);
         byte* paramsPtr = stackalloc byte[4];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;

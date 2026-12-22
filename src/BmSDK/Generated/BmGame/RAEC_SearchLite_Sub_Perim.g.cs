@@ -123,7 +123,8 @@ public partial class RAEC_SearchLite_Sub_Perim : BmSDK.BmGame.RAEC_Search_Sub, B
     /// </summary>
     public unsafe override void AtUltimateDest()
     {
-        var funcManaged = this.FindFunction(ref __name_AtUltimateDest, "AtUltimateDest", false);
+        if (__name_AtUltimateDest.Index == 0) __name_AtUltimateDest = new("AtUltimateDest");
+        var funcManaged = this.FindFunction(__name_AtUltimateDest, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

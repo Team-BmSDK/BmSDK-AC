@@ -84,7 +84,8 @@ public partial class RPawnVillainGunWithCard : BmSDK.BmScript.RPawnVillainGun, B
     /// </summary>
     public unsafe override void SetCanPickPocket(bool bEnable)
     {
-        var funcManaged = this.FindFunction(ref __name_SetCanPickPocket, "SetCanPickPocket", false);
+        if (__name_SetCanPickPocket.Index == 0) __name_SetCanPickPocket = new("SetCanPickPocket");
+        var funcManaged = this.FindFunction(__name_SetCanPickPocket, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bEnable, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -97,7 +98,8 @@ public partial class RPawnVillainGunWithCard : BmSDK.BmScript.RPawnVillainGun, B
     /// </summary>
     public unsafe override void HidePickPocketTarget(bool bHide)
     {
-        var funcManaged = this.FindFunction(ref __name_HidePickPocketTarget, "HidePickPocketTarget", false);
+        if (__name_HidePickPocketTarget.Index == 0) __name_HidePickPocketTarget = new("HidePickPocketTarget");
+        var funcManaged = this.FindFunction(__name_HidePickPocketTarget, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bHide, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -110,7 +112,8 @@ public partial class RPawnVillainGunWithCard : BmSDK.BmScript.RPawnVillainGun, B
     /// </summary>
     public unsafe override void AddPawnProps()
     {
-        var funcManaged = this.FindFunction(ref __name_AddPawnProps, "AddPawnProps", false);
+        if (__name_AddPawnProps.Index == 0) __name_AddPawnProps = new("AddPawnProps");
+        var funcManaged = this.FindFunction(__name_AddPawnProps, false);
         byte* paramsPtr = stackalloc byte[72];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -122,7 +125,8 @@ public partial class RPawnVillainGunWithCard : BmSDK.BmScript.RPawnVillainGun, B
     /// </summary>
     public unsafe override void PostInitCharacter()
     {
-        var funcManaged = this.FindFunction(ref __name_PostInitCharacter, "PostInitCharacter", false);
+        if (__name_PostInitCharacter.Index == 0) __name_PostInitCharacter = new("PostInitCharacter");
+        var funcManaged = this.FindFunction(__name_PostInitCharacter, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -134,7 +138,8 @@ public partial class RPawnVillainGunWithCard : BmSDK.BmScript.RPawnVillainGun, B
     /// </summary>
     public unsafe override BmSDK.Engine.StaticMesh GetSecurityCardMesh()
     {
-        var funcManaged = this.FindFunction(ref __name_GetSecurityCardMesh, "GetSecurityCardMesh", false);
+        if (__name_GetSecurityCardMesh.Index == 0) __name_GetSecurityCardMesh = new("GetSecurityCardMesh");
+        var funcManaged = this.FindFunction(__name_GetSecurityCardMesh, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.StaticMesh>(paramsPtr + 0);
@@ -159,7 +164,8 @@ public partial class RPawnVillainGunWithCard : BmSDK.BmScript.RPawnVillainGun, B
     /// </summary>
     public unsafe override void ShowSecurityCard()
     {
-        var funcManaged = this.FindFunction(ref __name_ShowSecurityCard, "ShowSecurityCard", false);
+        if (__name_ShowSecurityCard.Index == 0) __name_ShowSecurityCard = new("ShowSecurityCard");
+        var funcManaged = this.FindFunction(__name_ShowSecurityCard, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -171,7 +177,8 @@ public partial class RPawnVillainGunWithCard : BmSDK.BmScript.RPawnVillainGun, B
     /// </summary>
     public unsafe override void HideSecurityCard()
     {
-        var funcManaged = this.FindFunction(ref __name_HideSecurityCard, "HideSecurityCard", false);
+        if (__name_HideSecurityCard.Index == 0) __name_HideSecurityCard = new("HideSecurityCard");
+        var funcManaged = this.FindFunction(__name_HideSecurityCard, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -183,7 +190,8 @@ public partial class RPawnVillainGunWithCard : BmSDK.BmScript.RPawnVillainGun, B
     /// </summary>
     public unsafe override void SetInXrayMode(bool On, bool bForceOff)
     {
-        var funcManaged = this.FindFunction(ref __name_SetInXrayMode, "SetInXrayMode", false);
+        if (__name_SetInXrayMode.Index == 0) __name_SetInXrayMode = new("SetInXrayMode");
+        var funcManaged = this.FindFunction(__name_SetInXrayMode, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(On, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bForceOff, paramsPtr + 4);

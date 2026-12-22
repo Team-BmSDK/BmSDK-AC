@@ -84,7 +84,8 @@ public partial class RShieldRas_StatueEasy : BmSDK.BmGame.RShieldRas_StatueBase,
     /// </summary>
     public unsafe override void Destroyed()
     {
-        var funcManaged = this.FindFunction(ref __name_Destroyed, "Destroyed", false);
+        if (__name_Destroyed.Index == 0) __name_Destroyed = new("Destroyed");
+        var funcManaged = this.FindFunction(__name_Destroyed, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -110,7 +111,8 @@ public partial class RShieldRas_StatueEasy : BmSDK.BmGame.RShieldRas_StatueBase,
     /// </summary>
     public unsafe override bool IsBlocked(System.Numerics.Vector3 HitLocation, System.Numerics.Vector3 HitNormal)
     {
-        var funcManaged = this.FindFunction(ref __name_IsBlocked, "IsBlocked", false);
+        if (__name_IsBlocked.Index == 0) __name_IsBlocked = new("IsBlocked");
+        var funcManaged = this.FindFunction(__name_IsBlocked, false);
         byte* paramsPtr = stackalloc byte[32];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(HitLocation, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(HitNormal, paramsPtr + 12);
@@ -137,7 +139,8 @@ public partial class RShieldRas_StatueEasy : BmSDK.BmGame.RShieldRas_StatueBase,
     /// </summary>
     public unsafe virtual void SetYawOffsets()
     {
-        var funcManaged = this.FindFunction(ref __name_SetYawOffsets, "SetYawOffsets", false);
+        if (__name_SetYawOffsets.Index == 0) __name_SetYawOffsets = new("SetYawOffsets");
+        var funcManaged = this.FindFunction(__name_SetYawOffsets, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -149,7 +152,8 @@ public partial class RShieldRas_StatueEasy : BmSDK.BmGame.RShieldRas_StatueBase,
     /// </summary>
     public unsafe override void PostBeginPlay()
     {
-        var funcManaged = this.FindFunction(ref __name_PostBeginPlay, "PostBeginPlay", false);
+        if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
+        var funcManaged = this.FindFunction(__name_PostBeginPlay, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

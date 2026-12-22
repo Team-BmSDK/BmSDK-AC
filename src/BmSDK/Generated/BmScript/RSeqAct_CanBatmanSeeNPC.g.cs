@@ -97,7 +97,8 @@ public partial class RSeqAct_CanBatmanSeeNPC : BmSDK.Engine.SeqAct_Latent, BmSDK
     /// </summary>
     public unsafe override bool Update(float DeltaTime)
     {
-        var funcManaged = this.FindFunction(ref __name_Update, "Update", false);
+        if (__name_Update.Index == 0) __name_Update = new("Update");
+        var funcManaged = this.FindFunction(__name_Update, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -110,7 +111,8 @@ public partial class RSeqAct_CanBatmanSeeNPC : BmSDK.Engine.SeqAct_Latent, BmSDK
     /// </summary>
     public unsafe virtual bool CanSeeNPC(float DeltaTime)
     {
-        var funcManaged = this.FindFunction(ref __name_CanSeeNPC, "CanSeeNPC", false);
+        if (__name_CanSeeNPC.Index == 0) __name_CanSeeNPC = new("CanSeeNPC");
+        var funcManaged = this.FindFunction(__name_CanSeeNPC, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);

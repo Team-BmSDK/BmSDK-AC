@@ -124,7 +124,8 @@ public partial class RForensicsDevice : BmSDK.Engine.Actor, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual void Deactivate()
     {
-        var funcManaged = this.FindFunction(ref __name_Deactivate, "Deactivate", false);
+        if (__name_Deactivate.Index == 0) __name_Deactivate = new("Deactivate");
+        var funcManaged = this.FindFunction(__name_Deactivate, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -282,7 +283,8 @@ public partial class RForensicsDevice : BmSDK.Engine.Actor, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual void RestoreMaterialsForXray(bool force_swap = default)
     {
-        var funcManaged = this.FindFunction(ref __name_RestoreMaterialsForXray, "RestoreMaterialsForXray", false);
+        if (__name_RestoreMaterialsForXray.Index == 0) __name_RestoreMaterialsForXray = new("RestoreMaterialsForXray");
+        var funcManaged = this.FindFunction(__name_RestoreMaterialsForXray, false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(force_swap, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -315,7 +317,8 @@ public partial class RForensicsDevice : BmSDK.Engine.Actor, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual void SwapMaterialsForXray(bool force_swap = default)
     {
-        var funcManaged = this.FindFunction(ref __name_SwapMaterialsForXray, "SwapMaterialsForXray", false);
+        if (__name_SwapMaterialsForXray.Index == 0) __name_SwapMaterialsForXray = new("SwapMaterialsForXray");
+        var funcManaged = this.FindFunction(__name_SwapMaterialsForXray, false);
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(force_swap, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -328,7 +331,8 @@ public partial class RForensicsDevice : BmSDK.Engine.Actor, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual void SetForensicsRenderType(bool On)
     {
-        var funcManaged = this.FindFunction(ref __name_SetForensicsRenderType, "SetForensicsRenderType", false);
+        if (__name_SetForensicsRenderType.Index == 0) __name_SetForensicsRenderType = new("SetForensicsRenderType");
+        var funcManaged = this.FindFunction(__name_SetForensicsRenderType, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(On, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -460,7 +464,8 @@ public partial class RForensicsDevice : BmSDK.Engine.Actor, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual void EvidenceItemIdentified()
     {
-        var funcManaged = this.FindFunction(ref __name_EvidenceItemIdentified, "EvidenceItemIdentified", false);
+        if (__name_EvidenceItemIdentified.Index == 0) __name_EvidenceItemIdentified = new("EvidenceItemIdentified");
+        var funcManaged = this.FindFunction(__name_EvidenceItemIdentified, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -542,7 +547,8 @@ public partial class RForensicsDevice : BmSDK.Engine.Actor, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual void DrawHUD(BmSDK.Engine.Canvas Canvas)
     {
-        var funcManaged = this.FindFunction(ref __name_DrawHUD, "DrawHUD", false);
+        if (__name_DrawHUD.Index == 0) __name_DrawHUD = new("DrawHUD");
+        var funcManaged = this.FindFunction(__name_DrawHUD, false);
         byte* paramsPtr = stackalloc byte[148];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Canvas, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -555,7 +561,8 @@ public partial class RForensicsDevice : BmSDK.Engine.Actor, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual bool CheckJamming()
     {
-        var funcManaged = this.FindFunction(ref __name_CheckJamming, "CheckJamming", false);
+        if (__name_CheckJamming.Index == 0) __name_CheckJamming = new("CheckJamming");
+        var funcManaged = this.FindFunction(__name_CheckJamming, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
@@ -972,7 +979,8 @@ public partial class RForensicsDevice : BmSDK.Engine.Actor, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual void SetEvidenceTrailInactive(BmSDK.FString EvidenceNameString)
     {
-        var funcManaged = this.FindFunction(ref __name_SetEvidenceTrailInactive, "SetEvidenceTrailInactive", false);
+        if (__name_SetEvidenceTrailInactive.Index == 0) __name_SetEvidenceTrailInactive = new("SetEvidenceTrailInactive");
+        var funcManaged = this.FindFunction(__name_SetEvidenceTrailInactive, false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(EvidenceNameString, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -1028,7 +1036,8 @@ public partial class RForensicsDevice : BmSDK.Engine.Actor, BmSDK.IGameObject
     /// </summary>
     public unsafe override void PostBeginPlay()
     {
-        var funcManaged = this.FindFunction(ref __name_PostBeginPlay, "PostBeginPlay", false);
+        if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
+        var funcManaged = this.FindFunction(__name_PostBeginPlay, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

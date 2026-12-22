@@ -135,7 +135,8 @@ public partial class RGFxMovieResonatorMinigame : BmSDK.BmGame.RGFxMovie, BmSDK.
     /// </summary>
     public unsafe virtual void FE_StartResonator()
     {
-        var funcManaged = this.FindFunction(ref __name_FE_StartResonator, "FE_StartResonator", false);
+        if (__name_FE_StartResonator.Index == 0) __name_FE_StartResonator = new("FE_StartResonator");
+        var funcManaged = this.FindFunction(__name_FE_StartResonator, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -854,7 +855,8 @@ public partial class RGFxMovieResonatorMinigame : BmSDK.BmGame.RGFxMovie, BmSDK.
     /// </summary>
     public unsafe override void UpdateHudVisibility(bool bVisible)
     {
-        var funcManaged = this.FindFunction(ref __name_UpdateHudVisibility, "UpdateHudVisibility", false);
+        if (__name_UpdateHudVisibility.Index == 0) __name_UpdateHudVisibility = new("UpdateHudVisibility");
+        var funcManaged = this.FindFunction(__name_UpdateHudVisibility, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bVisible, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -867,7 +869,8 @@ public partial class RGFxMovieResonatorMinigame : BmSDK.BmGame.RGFxMovie, BmSDK.
     /// </summary>
     public unsafe virtual void SendRandomCharacterString()
     {
-        var funcManaged = this.FindFunction(ref __name_SendRandomCharacterString, "SendRandomCharacterString", false);
+        if (__name_SendRandomCharacterString.Index == 0) __name_SendRandomCharacterString = new("SendRandomCharacterString");
+        var funcManaged = this.FindFunction(__name_SendRandomCharacterString, false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -879,7 +882,8 @@ public partial class RGFxMovieResonatorMinigame : BmSDK.BmGame.RGFxMovie, BmSDK.
     /// </summary>
     public unsafe override void Init(BmSDK.Engine.LocalPlayer LocPlay = default)
     {
-        var funcManaged = this.FindFunction(ref __name_Init, "Init", false);
+        if (__name_Init.Index == 0) __name_Init = new("Init");
+        var funcManaged = this.FindFunction(__name_Init, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(LocPlay, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);

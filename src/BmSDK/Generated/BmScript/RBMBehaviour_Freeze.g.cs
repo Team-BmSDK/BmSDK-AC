@@ -97,7 +97,8 @@ public partial class RBMBehaviour_Freeze : BmSDK.BmGame.RBMBehaviour, BmSDK.IGam
     /// </summary>
     public unsafe virtual void RandomSoakDestination()
     {
-        var funcManaged = this.FindFunction(ref __name_RandomSoakDestination, "RandomSoakDestination", false);
+        if (__name_RandomSoakDestination.Index == 0) __name_RandomSoakDestination = new("RandomSoakDestination");
+        var funcManaged = this.FindFunction(__name_RandomSoakDestination, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -712,7 +713,8 @@ public partial class RBMBehaviour_Freeze : BmSDK.BmGame.RBMBehaviour, BmSDK.IGam
     /// </summary>
     public unsafe virtual void UpdateAiming()
     {
-        var funcManaged = this.FindFunction(ref __name_UpdateAiming, "UpdateAiming", false);
+        if (__name_UpdateAiming.Index == 0) __name_UpdateAiming = new("UpdateAiming");
+        var funcManaged = this.FindFunction(__name_UpdateAiming, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -902,7 +904,8 @@ public partial class RBMBehaviour_Freeze : BmSDK.BmGame.RBMBehaviour, BmSDK.IGam
     /// </summary>
     public unsafe virtual void AlertToGadgetNoise()
     {
-        var funcManaged = this.FindFunction(ref __name_AlertToGadgetNoise, "AlertToGadgetNoise", false);
+        if (__name_AlertToGadgetNoise.Index == 0) __name_AlertToGadgetNoise = new("AlertToGadgetNoise");
+        var funcManaged = this.FindFunction(__name_AlertToGadgetNoise, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -914,7 +917,8 @@ public partial class RBMBehaviour_Freeze : BmSDK.BmGame.RBMBehaviour, BmSDK.IGam
     /// </summary>
     public unsafe override void GadgetNoise(System.Numerics.Vector3 HitLoc)
     {
-        var funcManaged = this.FindFunction(ref __name_GadgetNoise, "GadgetNoise", false);
+        if (__name_GadgetNoise.Index == 0) __name_GadgetNoise = new("GadgetNoise");
+        var funcManaged = this.FindFunction(__name_GadgetNoise, false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(HitLoc, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -1396,7 +1400,8 @@ public partial class RBMBehaviour_Freeze : BmSDK.BmGame.RBMBehaviour, BmSDK.IGam
     /// </summary>
     public unsafe virtual void StartSeekersAiming()
     {
-        var funcManaged = this.FindFunction(ref __name_StartSeekersAiming, "StartSeekersAiming", false);
+        if (__name_StartSeekersAiming.Index == 0) __name_StartSeekersAiming = new("StartSeekersAiming");
+        var funcManaged = this.FindFunction(__name_StartSeekersAiming, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -1408,7 +1413,8 @@ public partial class RBMBehaviour_Freeze : BmSDK.BmGame.RBMBehaviour, BmSDK.IGam
     /// </summary>
     public unsafe virtual void ChangeToVulnerableState()
     {
-        var funcManaged = this.FindFunction(ref __name_ChangeToVulnerableState, "ChangeToVulnerableState", false);
+        if (__name_ChangeToVulnerableState.Index == 0) __name_ChangeToVulnerableState = new("ChangeToVulnerableState");
+        var funcManaged = this.FindFunction(__name_ChangeToVulnerableState, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -1449,7 +1455,8 @@ public partial class RBMBehaviour_Freeze : BmSDK.BmGame.RBMBehaviour, BmSDK.IGam
     /// </summary>
     public unsafe virtual bool IsVulnerableToBossStrike()
     {
-        var funcManaged = this.FindFunction(ref __name_IsVulnerableToBossStrike, "IsVulnerableToBossStrike", false);
+        if (__name_IsVulnerableToBossStrike.Index == 0) __name_IsVulnerableToBossStrike = new("IsVulnerableToBossStrike");
+        var funcManaged = this.FindFunction(__name_IsVulnerableToBossStrike, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
@@ -1962,7 +1969,8 @@ public partial class RBMBehaviour_Freeze : BmSDK.BmGame.RBMBehaviour, BmSDK.IGam
     /// </summary>
     public unsafe override void Tick(float DeltaTime)
     {
-        var funcManaged = this.FindFunction(ref __name_Tick, "Tick", false);
+        if (__name_Tick.Index == 0) __name_Tick = new("Tick");
+        var funcManaged = this.FindFunction(__name_Tick, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -1975,7 +1983,8 @@ public partial class RBMBehaviour_Freeze : BmSDK.BmGame.RBMBehaviour, BmSDK.IGam
     /// </summary>
     public unsafe override void OnEndInterrupt()
     {
-        var funcManaged = this.FindFunction(ref __name_OnEndInterrupt, "OnEndInterrupt", false);
+        if (__name_OnEndInterrupt.Index == 0) __name_OnEndInterrupt = new("OnEndInterrupt");
+        var funcManaged = this.FindFunction(__name_OnEndInterrupt, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -1987,7 +1996,8 @@ public partial class RBMBehaviour_Freeze : BmSDK.BmGame.RBMBehaviour, BmSDK.IGam
     /// </summary>
     public unsafe override void OnActivate()
     {
-        var funcManaged = this.FindFunction(ref __name_OnActivate, "OnActivate", false);
+        if (__name_OnActivate.Index == 0) __name_OnActivate = new("OnActivate");
+        var funcManaged = this.FindFunction(__name_OnActivate, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

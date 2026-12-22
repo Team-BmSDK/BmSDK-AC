@@ -84,7 +84,8 @@ public partial class RPlayerRI : BmSDK.Engine.PlayerReplicationInfo, BmSDK.IGame
     /// </summary>
     public unsafe virtual void ShowChallengeStats()
     {
-        var funcManaged = this.FindFunction(ref __name_ShowChallengeStats, "ShowChallengeStats", false);
+        if (__name_ShowChallengeStats.Index == 0) __name_ShowChallengeStats = new("ShowChallengeStats");
+        var funcManaged = this.FindFunction(__name_ShowChallengeStats, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

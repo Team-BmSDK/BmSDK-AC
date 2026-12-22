@@ -79,7 +79,8 @@ public partial class RPenguinRocketBase : BmSDK.Engine.DynamicSMActor, BmSDK.IGa
     /// </summary>
     public unsafe virtual void HitLevel(System.Numerics.Vector3 HitLocation, System.Numerics.Vector3 HitNormal)
     {
-        var funcManaged = this.FindFunction(ref __name_HitLevel, "HitLevel", false);
+        if (__name_HitLevel.Index == 0) __name_HitLevel = new("HitLevel");
+        var funcManaged = this.FindFunction(__name_HitLevel, false);
         byte* paramsPtr = stackalloc byte[24];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(HitLocation, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(HitNormal, paramsPtr + 12);

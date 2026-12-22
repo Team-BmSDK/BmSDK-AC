@@ -84,7 +84,8 @@ public partial class NavigationPoint : BmSDK.Engine.Actor, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual BmSDK.FString GetDebugAbbrev()
     {
-        var funcManaged = this.FindFunction(ref __name_GetDebugAbbrev, "GetDebugAbbrev", false);
+        if (__name_GetDebugAbbrev.Index == 0) __name_GetDebugAbbrev = new("GetDebugAbbrev");
+        var funcManaged = this.FindFunction(__name_GetDebugAbbrev, false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(paramsPtr + 0);
@@ -96,7 +97,8 @@ public partial class NavigationPoint : BmSDK.Engine.Actor, BmSDK.IGameObject
     /// </summary>
     public unsafe override void ShutDown()
     {
-        var funcManaged = this.FindFunction(ref __name_ShutDown, "ShutDown", false);
+        if (__name_ShutDown.Index == 0) __name_ShutDown = new("ShutDown");
+        var funcManaged = this.FindFunction(__name_ShutDown, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -108,7 +110,8 @@ public partial class NavigationPoint : BmSDK.Engine.Actor, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual void OnToggle(BmSDK.Engine.SeqAct_Toggle inAction)
     {
-        var funcManaged = this.FindFunction(ref __name_OnToggle, "OnToggle", false);
+        if (__name_OnToggle.Index == 0) __name_OnToggle = new("OnToggle");
+        var funcManaged = this.FindFunction(__name_OnToggle, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(inAction, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -135,7 +138,8 @@ public partial class NavigationPoint : BmSDK.Engine.Actor, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual bool SuggestMovePreparation(BmSDK.Engine.Pawn Other)
     {
-        var funcManaged = this.FindFunction(ref __name_SuggestMovePreparation, "SuggestMovePreparation", false);
+        if (__name_SuggestMovePreparation.Index == 0) __name_SuggestMovePreparation = new("SuggestMovePreparation");
+        var funcManaged = this.FindFunction(__name_SuggestMovePreparation, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Other, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -148,7 +152,8 @@ public partial class NavigationPoint : BmSDK.Engine.Actor, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual float DetourWeight(BmSDK.Engine.Pawn Other, float PathWeight)
     {
-        var funcManaged = this.FindFunction(ref __name_DetourWeight, "DetourWeight", false);
+        if (__name_DetourWeight.Index == 0) __name_DetourWeight = new("DetourWeight");
+        var funcManaged = this.FindFunction(__name_DetourWeight, false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Other, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(PathWeight, paramsPtr + 4);
@@ -162,7 +167,8 @@ public partial class NavigationPoint : BmSDK.Engine.Actor, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual int SpecialCost(BmSDK.Engine.Pawn Seeker, BmSDK.Engine.ReachSpec Path)
     {
-        var funcManaged = this.FindFunction(ref __name_SpecialCost, "SpecialCost", false);
+        if (__name_SpecialCost.Index == 0) __name_SpecialCost = new("SpecialCost");
+        var funcManaged = this.FindFunction(__name_SpecialCost, false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Seeker, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Path, paramsPtr + 4);
@@ -176,7 +182,8 @@ public partial class NavigationPoint : BmSDK.Engine.Actor, BmSDK.IGameObject
     /// </summary>
     public unsafe override void GetBoundingCylinder(out float CollisionRadius, out float CollisionHeight)
     {
-        var funcManaged = this.FindFunction(ref __name_GetBoundingCylinder, "GetBoundingCylinder", false);
+        if (__name_GetBoundingCylinder.Index == 0) __name_GetBoundingCylinder = new("GetBoundingCylinder");
+        var funcManaged = this.FindFunction(__name_GetBoundingCylinder, false);
         byte* paramsPtr = stackalloc byte[8];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;

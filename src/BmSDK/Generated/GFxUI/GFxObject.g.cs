@@ -84,7 +84,8 @@ public partial class GFxObject : BmSDK.GameObject, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual bool WidgetUnloaded(BmSDK.FName WidgetName, BmSDK.FName WidgetPath, BmSDK.GFxUI.GFxObject Widget)
     {
-        var funcManaged = this.FindFunction(ref __name_WidgetUnloaded, "WidgetUnloaded", false);
+        if (__name_WidgetUnloaded.Index == 0) __name_WidgetUnloaded = new("WidgetUnloaded");
+        var funcManaged = this.FindFunction(__name_WidgetUnloaded, false);
         byte* paramsPtr = stackalloc byte[24];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(WidgetName, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(WidgetPath, paramsPtr + 8);
@@ -99,7 +100,8 @@ public partial class GFxObject : BmSDK.GameObject, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual bool WidgetInitialized(BmSDK.FName WidgetName, BmSDK.FName WidgetPath, BmSDK.GFxUI.GFxObject Widget)
     {
-        var funcManaged = this.FindFunction(ref __name_WidgetInitialized, "WidgetInitialized", false);
+        if (__name_WidgetInitialized.Index == 0) __name_WidgetInitialized = new("WidgetInitialized");
+        var funcManaged = this.FindFunction(__name_WidgetInitialized, false);
         byte* paramsPtr = stackalloc byte[24];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(WidgetName, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(WidgetPath, paramsPtr + 8);

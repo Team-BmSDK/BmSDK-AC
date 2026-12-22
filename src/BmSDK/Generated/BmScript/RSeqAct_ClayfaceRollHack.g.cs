@@ -97,7 +97,8 @@ public partial class RSeqAct_ClayfaceRollHack : BmSDK.Engine.SeqAct_Latent, BmSD
     /// </summary>
     public unsafe override bool Update(float DeltaTime)
     {
-        var funcManaged = this.FindFunction(ref __name_Update, "Update", false);
+        if (__name_Update.Index == 0) __name_Update = new("Update");
+        var funcManaged = this.FindFunction(__name_Update, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -110,7 +111,8 @@ public partial class RSeqAct_ClayfaceRollHack : BmSDK.Engine.SeqAct_Latent, BmSD
     /// </summary>
     public unsafe virtual bool IsEvading()
     {
-        var funcManaged = this.FindFunction(ref __name_IsEvading, "IsEvading", false);
+        if (__name_IsEvading.Index == 0) __name_IsEvading = new("IsEvading");
+        var funcManaged = this.FindFunction(__name_IsEvading, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
@@ -122,7 +124,8 @@ public partial class RSeqAct_ClayfaceRollHack : BmSDK.Engine.SeqAct_Latent, BmSD
     /// </summary>
     public unsafe virtual bool TooClose()
     {
-        var funcManaged = this.FindFunction(ref __name_TooClose, "TooClose", false);
+        if (__name_TooClose.Index == 0) __name_TooClose = new("TooClose");
+        var funcManaged = this.FindFunction(__name_TooClose, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
@@ -134,7 +137,8 @@ public partial class RSeqAct_ClayfaceRollHack : BmSDK.Engine.SeqAct_Latent, BmSD
     /// </summary>
     public unsafe virtual void RollAway()
     {
-        var funcManaged = this.FindFunction(ref __name_RollAway, "RollAway", false);
+        if (__name_RollAway.Index == 0) __name_RollAway = new("RollAway");
+        var funcManaged = this.FindFunction(__name_RollAway, false);
         byte* paramsPtr = stackalloc byte[112];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -146,7 +150,8 @@ public partial class RSeqAct_ClayfaceRollHack : BmSDK.Engine.SeqAct_Latent, BmSD
     /// </summary>
     public unsafe override void Activated()
     {
-        var funcManaged = this.FindFunction(ref __name_Activated, "Activated", false);
+        if (__name_Activated.Index == 0) __name_Activated = new("Activated");
+        var funcManaged = this.FindFunction(__name_Activated, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

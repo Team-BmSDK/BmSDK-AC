@@ -84,7 +84,8 @@ public partial class RSpecialMoveInstance_PlaceActor : BmSDK.BmGame.RSpecialMove
     /// </summary>
     public unsafe virtual void PlaceActor()
     {
-        var funcManaged = this.FindFunction(ref __name_PlaceActor, "PlaceActor", false);
+        if (__name_PlaceActor.Index == 0) __name_PlaceActor = new("PlaceActor");
+        var funcManaged = this.FindFunction(__name_PlaceActor, false);
         byte* paramsPtr = stackalloc byte[64];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

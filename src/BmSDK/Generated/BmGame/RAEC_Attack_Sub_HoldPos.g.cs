@@ -84,7 +84,8 @@ public partial class RAEC_Attack_Sub_HoldPos : BmSDK.BmGame.RAEC_Attack_Sub_Conv
     /// </summary>
     public unsafe override bool CanDodgeProjectile(System.Numerics.Vector3 ThrownFromPos, int CheckBatarangID)
     {
-        var funcManaged = this.FindFunction(ref __name_CanDodgeProjectile, "CanDodgeProjectile", false);
+        if (__name_CanDodgeProjectile.Index == 0) __name_CanDodgeProjectile = new("CanDodgeProjectile");
+        var funcManaged = this.FindFunction(__name_CanDodgeProjectile, false);
         byte* paramsPtr = stackalloc byte[28];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ThrownFromPos, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(CheckBatarangID, paramsPtr + 12);
@@ -157,7 +158,8 @@ public partial class RAEC_Attack_Sub_HoldPos : BmSDK.BmGame.RAEC_Attack_Sub_Conv
     /// </summary>
     public unsafe override void NotifyGunEmpty()
     {
-        var funcManaged = this.FindFunction(ref __name_NotifyGunEmpty, "NotifyGunEmpty", false);
+        if (__name_NotifyGunEmpty.Index == 0) __name_NotifyGunEmpty = new("NotifyGunEmpty");
+        var funcManaged = this.FindFunction(__name_NotifyGunEmpty, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -169,7 +171,8 @@ public partial class RAEC_Attack_Sub_HoldPos : BmSDK.BmGame.RAEC_Attack_Sub_Conv
     /// </summary>
     public unsafe override void NotifyEvent(BmSDK.BmGame.RBMAIController EventCon, BmSDK.BmGame.RBMAIAction EventAction, BmSDK.FString EventType)
     {
-        var funcManaged = this.FindFunction(ref __name_NotifyEvent, "NotifyEvent", false);
+        if (__name_NotifyEvent.Index == 0) __name_NotifyEvent = new("NotifyEvent");
+        var funcManaged = this.FindFunction(__name_NotifyEvent, false);
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(EventCon, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(EventAction, paramsPtr + 4);
@@ -184,7 +187,8 @@ public partial class RAEC_Attack_Sub_HoldPos : BmSDK.BmGame.RAEC_Attack_Sub_Conv
     /// </summary>
     public unsafe override void NotifyFailed(BmSDK.BmGame.RBMAIController FinishedCon, BmSDK.BmGame.RBMAIAction FinishedAction)
     {
-        var funcManaged = this.FindFunction(ref __name_NotifyFailed, "NotifyFailed", false);
+        if (__name_NotifyFailed.Index == 0) __name_NotifyFailed = new("NotifyFailed");
+        var funcManaged = this.FindFunction(__name_NotifyFailed, false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(FinishedCon, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(FinishedAction, paramsPtr + 4);
@@ -198,7 +202,8 @@ public partial class RAEC_Attack_Sub_HoldPos : BmSDK.BmGame.RAEC_Attack_Sub_Conv
     /// </summary>
     public unsafe override void VillainStolen(BmSDK.BmGame.RBMAIController Stolen)
     {
-        var funcManaged = this.FindFunction(ref __name_VillainStolen, "VillainStolen", false);
+        if (__name_VillainStolen.Index == 0) __name_VillainStolen = new("VillainStolen");
+        var funcManaged = this.FindFunction(__name_VillainStolen, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Stolen, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);

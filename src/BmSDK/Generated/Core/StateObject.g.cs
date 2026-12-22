@@ -100,7 +100,8 @@ public partial class StateObject : BmSDK.GameObject, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual void ContinuedState()
     {
-        var funcManaged = this.FindFunction(ref __name_ContinuedState, "ContinuedState", false);
+        if (__name_ContinuedState.Index == 0) __name_ContinuedState = new("ContinuedState");
+        var funcManaged = this.FindFunction(__name_ContinuedState, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -112,7 +113,8 @@ public partial class StateObject : BmSDK.GameObject, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual void PausedState()
     {
-        var funcManaged = this.FindFunction(ref __name_PausedState, "PausedState", false);
+        if (__name_PausedState.Index == 0) __name_PausedState = new("PausedState");
+        var funcManaged = this.FindFunction(__name_PausedState, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -124,7 +126,8 @@ public partial class StateObject : BmSDK.GameObject, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual void PoppedState()
     {
-        var funcManaged = this.FindFunction(ref __name_PoppedState, "PoppedState", false);
+        if (__name_PoppedState.Index == 0) __name_PoppedState = new("PoppedState");
+        var funcManaged = this.FindFunction(__name_PoppedState, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -136,7 +139,8 @@ public partial class StateObject : BmSDK.GameObject, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual void PushedState()
     {
-        var funcManaged = this.FindFunction(ref __name_PushedState, "PushedState", false);
+        if (__name_PushedState.Index == 0) __name_PushedState = new("PushedState");
+        var funcManaged = this.FindFunction(__name_PushedState, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -148,7 +152,8 @@ public partial class StateObject : BmSDK.GameObject, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual void EndState(BmSDK.FName NextStateName)
     {
-        var funcManaged = this.FindFunction(ref __name_EndState, "EndState", false);
+        if (__name_EndState.Index == 0) __name_EndState = new("EndState");
+        var funcManaged = this.FindFunction(__name_EndState, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NextStateName, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -161,7 +166,8 @@ public partial class StateObject : BmSDK.GameObject, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual void BeginState(BmSDK.FName PreviousStateName)
     {
-        var funcManaged = this.FindFunction(ref __name_BeginState, "BeginState", false);
+        if (__name_BeginState.Index == 0) __name_BeginState = new("BeginState");
+        var funcManaged = this.FindFunction(__name_BeginState, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(PreviousStateName, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);

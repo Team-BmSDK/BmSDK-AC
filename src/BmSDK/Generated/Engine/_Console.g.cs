@@ -146,7 +146,8 @@ public partial class _Console : BmSDK.Engine.Interaction, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual bool InputChar(int ControllerId, BmSDK.FString Unicode)
     {
-        var funcManaged = this.FindFunction(ref __name_InputChar, "InputChar", false);
+        if (__name_InputChar.Index == 0) __name_InputChar = new("InputChar");
+        var funcManaged = this.FindFunction(__name_InputChar, false);
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ControllerId, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Unicode, paramsPtr + 4);
@@ -160,7 +161,8 @@ public partial class _Console : BmSDK.Engine.Interaction, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual bool InputKey(int ControllerId, BmSDK.FName Key, BmSDK.GameObject.EInputEvent Event, float AmountDepressed = default, bool bGamepad = default)
     {
-        var funcManaged = this.FindFunction(ref __name_InputKey, "InputKey", false);
+        if (__name_InputKey.Index == 0) __name_InputKey = new("InputKey");
+        var funcManaged = this.FindFunction(__name_InputKey, false);
         byte* paramsPtr = stackalloc byte[28];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ControllerId, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Key, paramsPtr + 4);
@@ -177,7 +179,8 @@ public partial class _Console : BmSDK.Engine.Interaction, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual void PostRender_Console(BmSDK.Engine.Canvas Canvas)
     {
-        var funcManaged = this.FindFunction(ref __name_PostRender_Console, "PostRender_Console", false);
+        if (__name_PostRender_Console.Index == 0) __name_PostRender_Console = new("PostRender_Console");
+        var funcManaged = this.FindFunction(__name_PostRender_Console, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Canvas, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -287,7 +290,8 @@ public partial class _Console : BmSDK.Engine.Interaction, BmSDK.IGameObject
     /// </summary>
     public unsafe override void Initialized()
     {
-        var funcManaged = this.FindFunction(ref __name_Initialized, "Initialized", false);
+        if (__name_Initialized.Index == 0) __name_Initialized = new("Initialized");
+        var funcManaged = this.FindFunction(__name_Initialized, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

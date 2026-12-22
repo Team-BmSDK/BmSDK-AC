@@ -84,7 +84,8 @@ public partial class RLevelTransitionDoorBunkerBase : BmSDK.BmGame.RLevelTransit
     /// </summary>
     public unsafe override void Tick(float DeltaTime)
     {
-        var funcManaged = this.FindFunction(ref __name_Tick, "Tick", false);
+        if (__name_Tick.Index == 0) __name_Tick = new("Tick");
+        var funcManaged = this.FindFunction(__name_Tick, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -97,7 +98,8 @@ public partial class RLevelTransitionDoorBunkerBase : BmSDK.BmGame.RLevelTransit
     /// </summary>
     public unsafe override void PostBeginPlay()
     {
-        var funcManaged = this.FindFunction(ref __name_PostBeginPlay, "PostBeginPlay", false);
+        if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
+        var funcManaged = this.FindFunction(__name_PostBeginPlay, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -109,7 +111,8 @@ public partial class RLevelTransitionDoorBunkerBase : BmSDK.BmGame.RLevelTransit
     /// </summary>
     public unsafe override void DetachVisibleComponents()
     {
-        var funcManaged = this.FindFunction(ref __name_DetachVisibleComponents, "DetachVisibleComponents", false);
+        if (__name_DetachVisibleComponents.Index == 0) __name_DetachVisibleComponents = new("DetachVisibleComponents");
+        var funcManaged = this.FindFunction(__name_DetachVisibleComponents, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -121,7 +124,8 @@ public partial class RLevelTransitionDoorBunkerBase : BmSDK.BmGame.RLevelTransit
     /// </summary>
     public unsafe override void AttachVisibleComponents()
     {
-        var funcManaged = this.FindFunction(ref __name_AttachVisibleComponents, "AttachVisibleComponents", false);
+        if (__name_AttachVisibleComponents.Index == 0) __name_AttachVisibleComponents = new("AttachVisibleComponents");
+        var funcManaged = this.FindFunction(__name_AttachVisibleComponents, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -133,7 +137,8 @@ public partial class RLevelTransitionDoorBunkerBase : BmSDK.BmGame.RLevelTransit
     /// </summary>
     public unsafe override void ExitPlayerFromTransition()
     {
-        var funcManaged = this.FindFunction(ref __name_ExitPlayerFromTransition, "ExitPlayerFromTransition", false);
+        if (__name_ExitPlayerFromTransition.Index == 0) __name_ExitPlayerFromTransition = new("ExitPlayerFromTransition");
+        var funcManaged = this.FindFunction(__name_ExitPlayerFromTransition, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -145,7 +150,8 @@ public partial class RLevelTransitionDoorBunkerBase : BmSDK.BmGame.RLevelTransit
     /// </summary>
     public unsafe override void HandleKismetAction(int Index, BmSDK.BmGame.RSeqAct_LockDown Action)
     {
-        var funcManaged = this.FindFunction(ref __name_HandleKismetAction, "HandleKismetAction", false);
+        if (__name_HandleKismetAction.Index == 0) __name_HandleKismetAction = new("HandleKismetAction");
+        var funcManaged = this.FindFunction(__name_HandleKismetAction, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Index, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Action, paramsPtr + 4);
@@ -159,7 +165,8 @@ public partial class RLevelTransitionDoorBunkerBase : BmSDK.BmGame.RLevelTransit
     /// </summary>
     public unsafe override void ResetStreaming()
     {
-        var funcManaged = this.FindFunction(ref __name_ResetStreaming, "ResetStreaming", false);
+        if (__name_ResetStreaming.Index == 0) __name_ResetStreaming = new("ResetStreaming");
+        var funcManaged = this.FindFunction(__name_ResetStreaming, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -171,7 +178,8 @@ public partial class RLevelTransitionDoorBunkerBase : BmSDK.BmGame.RLevelTransit
     /// </summary>
     public unsafe override void PassedThroughDoor(BmSDK.BmGame.RPlayerController PC)
     {
-        var funcManaged = this.FindFunction(ref __name_PassedThroughDoor, "PassedThroughDoor", false);
+        if (__name_PassedThroughDoor.Index == 0) __name_PassedThroughDoor = new("PassedThroughDoor");
+        var funcManaged = this.FindFunction(__name_PassedThroughDoor, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(PC, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -184,7 +192,8 @@ public partial class RLevelTransitionDoorBunkerBase : BmSDK.BmGame.RLevelTransit
     /// </summary>
     public unsafe override void FinishedClosingDoor()
     {
-        var funcManaged = this.FindFunction(ref __name_FinishedClosingDoor, "FinishedClosingDoor", false);
+        if (__name_FinishedClosingDoor.Index == 0) __name_FinishedClosingDoor = new("FinishedClosingDoor");
+        var funcManaged = this.FindFunction(__name_FinishedClosingDoor, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -196,7 +205,8 @@ public partial class RLevelTransitionDoorBunkerBase : BmSDK.BmGame.RLevelTransit
     /// </summary>
     public unsafe override bool AttemptToCloseDoor(bool Instantly = default)
     {
-        var funcManaged = this.FindFunction(ref __name_AttemptToCloseDoor, "AttemptToCloseDoor", false);
+        if (__name_AttemptToCloseDoor.Index == 0) __name_AttemptToCloseDoor = new("AttemptToCloseDoor");
+        var funcManaged = this.FindFunction(__name_AttemptToCloseDoor, false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Instantly, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -209,7 +219,8 @@ public partial class RLevelTransitionDoorBunkerBase : BmSDK.BmGame.RLevelTransit
     /// </summary>
     public unsafe override void AttemptToOpenDoor(BmSDK.BmGame.RPlayerController PC)
     {
-        var funcManaged = this.FindFunction(ref __name_AttemptToOpenDoor, "AttemptToOpenDoor", false);
+        if (__name_AttemptToOpenDoor.Index == 0) __name_AttemptToOpenDoor = new("AttemptToOpenDoor");
+        var funcManaged = this.FindFunction(__name_AttemptToOpenDoor, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(PC, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -261,7 +272,8 @@ public partial class RLevelTransitionDoorBunkerBase : BmSDK.BmGame.RLevelTransit
     /// </summary>
     public unsafe virtual void UpdatePadlock()
     {
-        var funcManaged = this.FindFunction(ref __name_UpdatePadlock, "UpdatePadlock", false);
+        if (__name_UpdatePadlock.Index == 0) __name_UpdatePadlock = new("UpdatePadlock");
+        var funcManaged = this.FindFunction(__name_UpdatePadlock, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -273,7 +285,8 @@ public partial class RLevelTransitionDoorBunkerBase : BmSDK.BmGame.RLevelTransit
     /// </summary>
     public unsafe override void SetInvestigateHighlighted(BmSDK.Engine.MaterialInstanceConstant highMat, bool On)
     {
-        var funcManaged = this.FindFunction(ref __name_SetInvestigateHighlighted, "SetInvestigateHighlighted", false);
+        if (__name_SetInvestigateHighlighted.Index == 0) __name_SetInvestigateHighlighted = new("SetInvestigateHighlighted");
+        var funcManaged = this.FindFunction(__name_SetInvestigateHighlighted, false);
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(highMat, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(On, paramsPtr + 4);
@@ -287,7 +300,8 @@ public partial class RLevelTransitionDoorBunkerBase : BmSDK.BmGame.RLevelTransit
     /// </summary>
     public unsafe override void StartLevelFromHere(bool LevelStart = default)
     {
-        var funcManaged = this.FindFunction(ref __name_StartLevelFromHere, "StartLevelFromHere", false);
+        if (__name_StartLevelFromHere.Index == 0) __name_StartLevelFromHere = new("StartLevelFromHere");
+        var funcManaged = this.FindFunction(__name_StartLevelFromHere, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(LevelStart, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -300,7 +314,8 @@ public partial class RLevelTransitionDoorBunkerBase : BmSDK.BmGame.RLevelTransit
     /// </summary>
     public unsafe override void MovePlayerHere()
     {
-        var funcManaged = this.FindFunction(ref __name_MovePlayerHere, "MovePlayerHere", false);
+        if (__name_MovePlayerHere.Index == 0) __name_MovePlayerHere = new("MovePlayerHere");
+        var funcManaged = this.FindFunction(__name_MovePlayerHere, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -483,7 +498,8 @@ public partial class RLevelTransitionDoorBunkerBase : BmSDK.BmGame.RLevelTransit
     /// </summary>
     public unsafe virtual void Interact(BmSDK.BmGame.RPlayerController PC)
     {
-        var funcManaged = this.FindFunction(ref __name_Interact, "Interact", false);
+        if (__name_Interact.Index == 0) __name_Interact = new("Interact");
+        var funcManaged = this.FindFunction(__name_Interact, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(PC, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -510,7 +526,8 @@ public partial class RLevelTransitionDoorBunkerBase : BmSDK.BmGame.RLevelTransit
     /// </summary>
     public unsafe virtual bool OnDoorSideAffectedByGlobalLock(BmSDK.BmGame.RPlayerController PC)
     {
-        var funcManaged = this.FindFunction(ref __name_OnDoorSideAffectedByGlobalLock, "OnDoorSideAffectedByGlobalLock", false);
+        if (__name_OnDoorSideAffectedByGlobalLock.Index == 0) __name_OnDoorSideAffectedByGlobalLock = new("OnDoorSideAffectedByGlobalLock");
+        var funcManaged = this.FindFunction(__name_OnDoorSideAffectedByGlobalLock, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(PC, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);

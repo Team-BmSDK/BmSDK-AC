@@ -84,7 +84,8 @@ public partial class RLevelTransitionLadderAndHatch : BmSDK.BmGame.RLevelTransit
     /// </summary>
     public unsafe override void DetachVisibleComponents()
     {
-        var funcManaged = this.FindFunction(ref __name_DetachVisibleComponents, "DetachVisibleComponents", false);
+        if (__name_DetachVisibleComponents.Index == 0) __name_DetachVisibleComponents = new("DetachVisibleComponents");
+        var funcManaged = this.FindFunction(__name_DetachVisibleComponents, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -96,7 +97,8 @@ public partial class RLevelTransitionLadderAndHatch : BmSDK.BmGame.RLevelTransit
     /// </summary>
     public unsafe override void AttachVisibleComponents()
     {
-        var funcManaged = this.FindFunction(ref __name_AttachVisibleComponents, "AttachVisibleComponents", false);
+        if (__name_AttachVisibleComponents.Index == 0) __name_AttachVisibleComponents = new("AttachVisibleComponents");
+        var funcManaged = this.FindFunction(__name_AttachVisibleComponents, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -108,7 +110,8 @@ public partial class RLevelTransitionLadderAndHatch : BmSDK.BmGame.RLevelTransit
     /// </summary>
     public unsafe override void StartLevelFromHere(bool LevelStart = default)
     {
-        var funcManaged = this.FindFunction(ref __name_StartLevelFromHere, "StartLevelFromHere", false);
+        if (__name_StartLevelFromHere.Index == 0) __name_StartLevelFromHere = new("StartLevelFromHere");
+        var funcManaged = this.FindFunction(__name_StartLevelFromHere, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(LevelStart, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -121,7 +124,8 @@ public partial class RLevelTransitionLadderAndHatch : BmSDK.BmGame.RLevelTransit
     /// </summary>
     public unsafe override void MovePlayerInFront(BmSDK.BmGame.RPlayerController PC, float DistInFront, bool InFront, bool TellPlayerHesMoved = default, bool bForSaveOnly = default)
     {
-        var funcManaged = this.FindFunction(ref __name_MovePlayerInFront, "MovePlayerInFront", false);
+        if (__name_MovePlayerInFront.Index == 0) __name_MovePlayerInFront = new("MovePlayerInFront");
+        var funcManaged = this.FindFunction(__name_MovePlayerInFront, false);
         byte* paramsPtr = stackalloc byte[44];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(PC, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DistInFront, paramsPtr + 4);
@@ -138,7 +142,8 @@ public partial class RLevelTransitionLadderAndHatch : BmSDK.BmGame.RLevelTransit
     /// </summary>
     public unsafe override void HandleKismetAction(int Index, BmSDK.BmGame.RSeqAct_LockDown Action)
     {
-        var funcManaged = this.FindFunction(ref __name_HandleKismetAction, "HandleKismetAction", false);
+        if (__name_HandleKismetAction.Index == 0) __name_HandleKismetAction = new("HandleKismetAction");
+        var funcManaged = this.FindFunction(__name_HandleKismetAction, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Index, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Action, paramsPtr + 4);
@@ -391,7 +396,8 @@ public partial class RLevelTransitionLadderAndHatch : BmSDK.BmGame.RLevelTransit
     /// </summary>
     public unsafe override void SetInvestigateHighlighted(BmSDK.Engine.MaterialInstanceConstant highMat, bool On)
     {
-        var funcManaged = this.FindFunction(ref __name_SetInvestigateHighlighted, "SetInvestigateHighlighted", false);
+        if (__name_SetInvestigateHighlighted.Index == 0) __name_SetInvestigateHighlighted = new("SetInvestigateHighlighted");
+        var funcManaged = this.FindFunction(__name_SetInvestigateHighlighted, false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(highMat, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(On, paramsPtr + 4);
@@ -418,7 +424,8 @@ public partial class RLevelTransitionLadderAndHatch : BmSDK.BmGame.RLevelTransit
     /// </summary>
     public unsafe override bool IsInFront(BmSDK.Engine.PlayerController PC)
     {
-        var funcManaged = this.FindFunction(ref __name_IsInFront, "IsInFront", false);
+        if (__name_IsInFront.Index == 0) __name_IsInFront = new("IsInFront");
+        var funcManaged = this.FindFunction(__name_IsInFront, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(PC, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);

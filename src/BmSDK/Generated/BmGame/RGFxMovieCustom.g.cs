@@ -97,7 +97,8 @@ public partial class RGFxMovieCustom : BmSDK.BmGame.RGFxMovie, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual void OnTick()
     {
-        var funcManaged = this.FindFunction(ref __name_OnTick, "OnTick", false);
+        if (__name_OnTick.Index == 0) __name_OnTick = new("OnTick");
+        var funcManaged = this.FindFunction(__name_OnTick, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -109,7 +110,8 @@ public partial class RGFxMovieCustom : BmSDK.BmGame.RGFxMovie, BmSDK.IGameObject
     /// </summary>
     public unsafe override void OnOutroClose()
     {
-        var funcManaged = this.FindFunction(ref __name_OnOutroClose, "OnOutroClose", false);
+        if (__name_OnOutroClose.Index == 0) __name_OnOutroClose = new("OnOutroClose");
+        var funcManaged = this.FindFunction(__name_OnOutroClose, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

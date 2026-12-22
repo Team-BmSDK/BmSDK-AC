@@ -79,7 +79,8 @@ public partial class MaterialInstance : BmSDK.Engine.MaterialInterface, BmSDK.IG
     /// </summary>
     public unsafe virtual void SetTextureParameterValue(BmSDK.FName ParameterName, BmSDK.Engine.Texture Value)
     {
-        var funcManaged = this.FindFunction(ref __name_SetTextureParameterValue, "SetTextureParameterValue", false);
+        if (__name_SetTextureParameterValue.Index == 0) __name_SetTextureParameterValue = new("SetTextureParameterValue");
+        var funcManaged = this.FindFunction(__name_SetTextureParameterValue, false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ParameterName, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Value, paramsPtr + 8);
@@ -100,7 +101,8 @@ public partial class MaterialInstance : BmSDK.Engine.MaterialInterface, BmSDK.IG
     /// </summary>
     public unsafe virtual void SetScalarParameterValue(BmSDK.FName ParameterName, float Value)
     {
-        var funcManaged = this.FindFunction(ref __name_SetScalarParameterValue, "SetScalarParameterValue", false);
+        if (__name_SetScalarParameterValue.Index == 0) __name_SetScalarParameterValue = new("SetScalarParameterValue");
+        var funcManaged = this.FindFunction(__name_SetScalarParameterValue, false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ParameterName, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Value, paramsPtr + 8);
@@ -121,7 +123,8 @@ public partial class MaterialInstance : BmSDK.Engine.MaterialInterface, BmSDK.IG
     /// </summary>
     public unsafe virtual void SetVectorParameterValue(BmSDK.FName ParameterName, out BmSDK.GameObject.FLinearColor Value)
     {
-        var funcManaged = this.FindFunction(ref __name_SetVectorParameterValue, "SetVectorParameterValue", false);
+        if (__name_SetVectorParameterValue.Index == 0) __name_SetVectorParameterValue = new("SetVectorParameterValue");
+        var funcManaged = this.FindFunction(__name_SetVectorParameterValue, false);
         byte* paramsPtr = stackalloc byte[24];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ParameterName, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -142,7 +145,8 @@ public partial class MaterialInstance : BmSDK.Engine.MaterialInterface, BmSDK.IG
     /// </summary>
     public unsafe virtual void SetParent(BmSDK.Engine.MaterialInterface NewParent)
     {
-        var funcManaged = this.FindFunction(ref __name_SetParent, "SetParent", false);
+        if (__name_SetParent.Index == 0) __name_SetParent = new("SetParent");
+        var funcManaged = this.FindFunction(__name_SetParent, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewParent, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;

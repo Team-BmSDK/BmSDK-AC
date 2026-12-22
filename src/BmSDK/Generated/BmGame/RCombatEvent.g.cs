@@ -79,7 +79,8 @@ public partial class RCombatEvent : BmSDK.Engine.SequenceEvent, BmSDK.IGameObjec
     /// </summary>
     public unsafe override void RegisterEvent()
     {
-        var funcManaged = this.FindFunction(ref __name_RegisterEvent, "RegisterEvent", false);
+        if (__name_RegisterEvent.Index == 0) __name_RegisterEvent = new("RegisterEvent");
+        var funcManaged = this.FindFunction(__name_RegisterEvent, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

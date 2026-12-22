@@ -84,7 +84,8 @@ public partial class RGIChallenge : BmSDK.BmGame.RGameInfo, BmSDK.IGameObject
     /// </summary>
     public unsafe override bool ShowLobby(BmSDK.BmGame.RPlayerController LobbyTarget)
     {
-        var funcManaged = this.FindFunction(ref __name_ShowLobby, "ShowLobby", false);
+        if (__name_ShowLobby.Index == 0) __name_ShowLobby = new("ShowLobby");
+        var funcManaged = this.FindFunction(__name_ShowLobby, false);
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(LobbyTarget, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -97,7 +98,8 @@ public partial class RGIChallenge : BmSDK.BmGame.RGameInfo, BmSDK.IGameObject
     /// </summary>
     public unsafe override void Game_ExitToFrontend()
     {
-        var funcManaged = this.FindFunction(ref __name_Game_ExitToFrontend, "Game_ExitToFrontend", false);
+        if (__name_Game_ExitToFrontend.Index == 0) __name_Game_ExitToFrontend = new("Game_ExitToFrontend");
+        var funcManaged = this.FindFunction(__name_Game_ExitToFrontend, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -109,7 +111,8 @@ public partial class RGIChallenge : BmSDK.BmGame.RGameInfo, BmSDK.IGameObject
     /// </summary>
     public unsafe override void Game_PauseExitToFrontend()
     {
-        var funcManaged = this.FindFunction(ref __name_Game_PauseExitToFrontend, "Game_PauseExitToFrontend", false);
+        if (__name_Game_PauseExitToFrontend.Index == 0) __name_Game_PauseExitToFrontend = new("Game_PauseExitToFrontend");
+        var funcManaged = this.FindFunction(__name_Game_PauseExitToFrontend, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -121,7 +124,8 @@ public partial class RGIChallenge : BmSDK.BmGame.RGameInfo, BmSDK.IGameObject
     /// </summary>
     public unsafe override void Game_Retry()
     {
-        var funcManaged = this.FindFunction(ref __name_Game_Retry, "Game_Retry", false);
+        if (__name_Game_Retry.Index == 0) __name_Game_Retry = new("Game_Retry");
+        var funcManaged = this.FindFunction(__name_Game_Retry, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -133,7 +137,8 @@ public partial class RGIChallenge : BmSDK.BmGame.RGameInfo, BmSDK.IGameObject
     /// </summary>
     public unsafe override void Game_Restart()
     {
-        var funcManaged = this.FindFunction(ref __name_Game_Restart, "Game_Restart", false);
+        if (__name_Game_Restart.Index == 0) __name_Game_Restart = new("Game_Restart");
+        var funcManaged = this.FindFunction(__name_Game_Restart, false);
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -145,7 +150,8 @@ public partial class RGIChallenge : BmSDK.BmGame.RGameInfo, BmSDK.IGameObject
     /// </summary>
     public unsafe override void Game_ExitGame()
     {
-        var funcManaged = this.FindFunction(ref __name_Game_ExitGame, "Game_ExitGame", false);
+        if (__name_Game_ExitGame.Index == 0) __name_Game_ExitGame = new("Game_ExitGame");
+        var funcManaged = this.FindFunction(__name_Game_ExitGame, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -170,7 +176,8 @@ public partial class RGIChallenge : BmSDK.BmGame.RGameInfo, BmSDK.IGameObject
     /// </summary>
     public unsafe override void WriteOnlineStats()
     {
-        var funcManaged = this.FindFunction(ref __name_WriteOnlineStats, "WriteOnlineStats", false);
+        if (__name_WriteOnlineStats.Index == 0) __name_WriteOnlineStats = new("WriteOnlineStats");
+        var funcManaged = this.FindFunction(__name_WriteOnlineStats, false);
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -182,7 +189,8 @@ public partial class RGIChallenge : BmSDK.BmGame.RGameInfo, BmSDK.IGameObject
     /// </summary>
     public unsafe override void PreBeginPlay()
     {
-        var funcManaged = this.FindFunction(ref __name_PreBeginPlay, "PreBeginPlay", false);
+        if (__name_PreBeginPlay.Index == 0) __name_PreBeginPlay = new("PreBeginPlay");
+        var funcManaged = this.FindFunction(__name_PreBeginPlay, false);
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -194,7 +202,8 @@ public partial class RGIChallenge : BmSDK.BmGame.RGameInfo, BmSDK.IGameObject
     /// </summary>
     public unsafe override int GetChapterNumber()
     {
-        var funcManaged = this.FindFunction(ref __name_GetChapterNumber, "GetChapterNumber", false);
+        if (__name_GetChapterNumber.Index == 0) __name_GetChapterNumber = new("GetChapterNumber");
+        var funcManaged = this.FindFunction(__name_GetChapterNumber, false);
         byte* paramsPtr = stackalloc byte[4];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;

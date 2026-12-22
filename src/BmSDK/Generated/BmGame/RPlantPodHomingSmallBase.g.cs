@@ -79,7 +79,8 @@ public partial class RPlantPodHomingSmallBase : BmSDK.Engine.SkeletalMeshActor, 
     /// </summary>
     public unsafe virtual void Kill()
     {
-        var funcManaged = this.FindFunction(ref __name_Kill, "Kill", false);
+        if (__name_Kill.Index == 0) __name_Kill = new("Kill");
+        var funcManaged = this.FindFunction(__name_Kill, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

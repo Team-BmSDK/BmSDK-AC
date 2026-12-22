@@ -84,7 +84,8 @@ public partial class SeqCond_SwitchClass : BmSDK.Engine.SeqCond_SwitchBase, BmSD
     /// </summary>
     public unsafe override void RemoveValueEntry(int RemoveIndex)
     {
-        var funcManaged = this.FindFunction(ref __name_RemoveValueEntry, "RemoveValueEntry", false);
+        if (__name_RemoveValueEntry.Index == 0) __name_RemoveValueEntry = new("RemoveValueEntry");
+        var funcManaged = this.FindFunction(__name_RemoveValueEntry, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(RemoveIndex, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -97,7 +98,8 @@ public partial class SeqCond_SwitchClass : BmSDK.Engine.SeqCond_SwitchBase, BmSD
     /// </summary>
     public unsafe override void InsertValueEntry(int InsertIndex)
     {
-        var funcManaged = this.FindFunction(ref __name_InsertValueEntry, "InsertValueEntry", false);
+        if (__name_InsertValueEntry.Index == 0) __name_InsertValueEntry = new("InsertValueEntry");
+        var funcManaged = this.FindFunction(__name_InsertValueEntry, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(InsertIndex, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -110,7 +112,8 @@ public partial class SeqCond_SwitchClass : BmSDK.Engine.SeqCond_SwitchBase, BmSD
     /// </summary>
     public unsafe override bool IsFallThruEnabled(int ValueIndex)
     {
-        var funcManaged = this.FindFunction(ref __name_IsFallThruEnabled, "IsFallThruEnabled", false);
+        if (__name_IsFallThruEnabled.Index == 0) __name_IsFallThruEnabled = new("IsFallThruEnabled");
+        var funcManaged = this.FindFunction(__name_IsFallThruEnabled, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ValueIndex, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -123,7 +126,8 @@ public partial class SeqCond_SwitchClass : BmSDK.Engine.SeqCond_SwitchBase, BmSD
     /// </summary>
     public unsafe override void VerifyDefaultCaseValue()
     {
-        var funcManaged = this.FindFunction(ref __name_VerifyDefaultCaseValue, "VerifyDefaultCaseValue", false);
+        if (__name_VerifyDefaultCaseValue.Index == 0) __name_VerifyDefaultCaseValue = new("VerifyDefaultCaseValue");
+        var funcManaged = this.FindFunction(__name_VerifyDefaultCaseValue, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

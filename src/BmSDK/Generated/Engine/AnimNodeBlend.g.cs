@@ -84,7 +84,8 @@ public partial class AnimNodeBlend : BmSDK.Engine.AnimNodeBlendBase, BmSDK.IGame
     /// </summary>
     public unsafe virtual void SetBlendTarget(float BlendTarget, float BlendTime)
     {
-        var funcManaged = this.FindFunction(ref __name_SetBlendTarget, "SetBlendTarget", false);
+        if (__name_SetBlendTarget.Index == 0) __name_SetBlendTarget = new("SetBlendTarget");
+        var funcManaged = this.FindFunction(__name_SetBlendTarget, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(BlendTarget, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(BlendTime, paramsPtr + 4);

@@ -84,7 +84,8 @@ public partial class RTunnelGrateCWFlip : BmSDK.BmScript.RTunnelGrateShared, BmS
     /// </summary>
     public unsafe override float GetFOVDegrees()
     {
-        var funcManaged = this.FindFunction(ref __name_GetFOVDegrees, "GetFOVDegrees", false);
+        if (__name_GetFOVDegrees.Index == 0) __name_GetFOVDegrees = new("GetFOVDegrees");
+        var funcManaged = this.FindFunction(__name_GetFOVDegrees, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<float>(paramsPtr + 0);
@@ -96,7 +97,8 @@ public partial class RTunnelGrateCWFlip : BmSDK.BmScript.RTunnelGrateShared, BmS
     /// </summary>
     public unsafe override void SetInThermalMode(bool On, bool bForceOff)
     {
-        var funcManaged = this.FindFunction(ref __name_SetInThermalMode, "SetInThermalMode", false);
+        if (__name_SetInThermalMode.Index == 0) __name_SetInThermalMode = new("SetInThermalMode");
+        var funcManaged = this.FindFunction(__name_SetInThermalMode, false);
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(On, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bForceOff, paramsPtr + 4);
@@ -110,7 +112,8 @@ public partial class RTunnelGrateCWFlip : BmSDK.BmScript.RTunnelGrateShared, BmS
     /// </summary>
     public unsafe override void SetInvestigateHighlighted(BmSDK.Engine.MaterialInstanceConstant highMat, bool On)
     {
-        var funcManaged = this.FindFunction(ref __name_SetInvestigateHighlighted, "SetInvestigateHighlighted", false);
+        if (__name_SetInvestigateHighlighted.Index == 0) __name_SetInvestigateHighlighted = new("SetInvestigateHighlighted");
+        var funcManaged = this.FindFunction(__name_SetInvestigateHighlighted, false);
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(highMat, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(On, paramsPtr + 4);

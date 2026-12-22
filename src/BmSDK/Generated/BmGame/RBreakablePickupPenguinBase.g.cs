@@ -123,7 +123,8 @@ public partial class RBreakablePickupPenguinBase : BmSDK.BmGame.RSkeletalMeshAct
     /// </summary>
     public unsafe virtual byte GetSecretZone()
     {
-        var funcManaged = this.FindFunction(ref __name_GetSecretZone, "GetSecretZone", false);
+        if (__name_GetSecretZone.Index == 0) __name_GetSecretZone = new("GetSecretZone");
+        var funcManaged = this.FindFunction(__name_GetSecretZone, false);
         byte* paramsPtr = stackalloc byte[1];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<byte>(paramsPtr + 0);
@@ -135,7 +136,8 @@ public partial class RBreakablePickupPenguinBase : BmSDK.BmGame.RSkeletalMeshAct
     /// </summary>
     public unsafe virtual int GetSecretPickupIndex()
     {
-        var funcManaged = this.FindFunction(ref __name_GetSecretPickupIndex, "GetSecretPickupIndex", false);
+        if (__name_GetSecretPickupIndex.Index == 0) __name_GetSecretPickupIndex = new("GetSecretPickupIndex");
+        var funcManaged = this.FindFunction(__name_GetSecretPickupIndex, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<int>(paramsPtr + 0);
@@ -147,7 +149,8 @@ public partial class RBreakablePickupPenguinBase : BmSDK.BmGame.RSkeletalMeshAct
     /// </summary>
     public unsafe virtual BmSDK.FString GetSecretSubType()
     {
-        var funcManaged = this.FindFunction(ref __name_GetSecretSubType, "GetSecretSubType", false);
+        if (__name_GetSecretSubType.Index == 0) __name_GetSecretSubType = new("GetSecretSubType");
+        var funcManaged = this.FindFunction(__name_GetSecretSubType, false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(paramsPtr + 0);
@@ -159,7 +162,8 @@ public partial class RBreakablePickupPenguinBase : BmSDK.BmGame.RSkeletalMeshAct
     /// </summary>
     public unsafe virtual BmSDK.FString GetSecretName()
     {
-        var funcManaged = this.FindFunction(ref __name_GetSecretName, "GetSecretName", false);
+        if (__name_GetSecretName.Index == 0) __name_GetSecretName = new("GetSecretName");
+        var funcManaged = this.FindFunction(__name_GetSecretName, false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(paramsPtr + 0);
@@ -171,7 +175,8 @@ public partial class RBreakablePickupPenguinBase : BmSDK.BmGame.RSkeletalMeshAct
     /// </summary>
     public unsafe virtual bool IsValidSecret()
     {
-        var funcManaged = this.FindFunction(ref __name_IsValidSecret, "IsValidSecret", false);
+        if (__name_IsValidSecret.Index == 0) __name_IsValidSecret = new("IsValidSecret");
+        var funcManaged = this.FindFunction(__name_IsValidSecret, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);

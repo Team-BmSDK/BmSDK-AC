@@ -84,7 +84,8 @@ public partial class RCrowdSequence_SimplePath : BmSDK.BmGame.RCrowdSequence, Bm
     /// </summary>
     public unsafe override void EndSequence()
     {
-        var funcManaged = this.FindFunction(ref __name_EndSequence, "EndSequence", false);
+        if (__name_EndSequence.Index == 0) __name_EndSequence = new("EndSequence");
+        var funcManaged = this.FindFunction(__name_EndSequence, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -96,7 +97,8 @@ public partial class RCrowdSequence_SimplePath : BmSDK.BmGame.RCrowdSequence, Bm
     /// </summary>
     public unsafe override void UpdateAttractors(float DeltaTime)
     {
-        var funcManaged = this.FindFunction(ref __name_UpdateAttractors, "UpdateAttractors", false);
+        if (__name_UpdateAttractors.Index == 0) __name_UpdateAttractors = new("UpdateAttractors");
+        var funcManaged = this.FindFunction(__name_UpdateAttractors, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -109,7 +111,8 @@ public partial class RCrowdSequence_SimplePath : BmSDK.BmGame.RCrowdSequence, Bm
     /// </summary>
     public unsafe override void CreateAttractors()
     {
-        var funcManaged = this.FindFunction(ref __name_CreateAttractors, "CreateAttractors", false);
+        if (__name_CreateAttractors.Index == 0) __name_CreateAttractors = new("CreateAttractors");
+        var funcManaged = this.FindFunction(__name_CreateAttractors, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -121,7 +124,8 @@ public partial class RCrowdSequence_SimplePath : BmSDK.BmGame.RCrowdSequence, Bm
     /// </summary>
     public unsafe override System.Numerics.Vector3 GetSpawnLocation()
     {
-        var funcManaged = this.FindFunction(ref __name_GetSpawnLocation, "GetSpawnLocation", false);
+        if (__name_GetSpawnLocation.Index == 0) __name_GetSpawnLocation = new("GetSpawnLocation");
+        var funcManaged = this.FindFunction(__name_GetSpawnLocation, false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 0);

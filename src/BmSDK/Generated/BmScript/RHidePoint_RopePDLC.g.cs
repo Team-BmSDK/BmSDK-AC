@@ -84,7 +84,8 @@ public partial class RHidePoint_RopePDLC : BmSDK.BmScript.RHidePoint_Rope, BmSDK
     /// </summary>
     public unsafe override bool WillSmashIfShot()
     {
-        var funcManaged = this.FindFunction(ref __name_WillSmashIfShot, "WillSmashIfShot", false);
+        if (__name_WillSmashIfShot.Index == 0) __name_WillSmashIfShot = new("WillSmashIfShot");
+        var funcManaged = this.FindFunction(__name_WillSmashIfShot, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);

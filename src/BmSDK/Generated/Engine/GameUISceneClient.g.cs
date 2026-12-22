@@ -114,7 +114,8 @@ public partial class GameUISceneClient : BmSDK.Engine.UISceneClient, BmSDK.IGame
     /// </summary>
     public unsafe virtual void NotifyGameSessionEnded()
     {
-        var funcManaged = this.FindFunction(ref __name_NotifyGameSessionEnded, "NotifyGameSessionEnded", false);
+        if (__name_NotifyGameSessionEnded.Index == 0) __name_NotifyGameSessionEnded = new("NotifyGameSessionEnded");
+        var funcManaged = this.FindFunction(__name_NotifyGameSessionEnded, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -126,7 +127,8 @@ public partial class GameUISceneClient : BmSDK.Engine.UISceneClient, BmSDK.IGame
     /// </summary>
     public unsafe virtual void NotifyClientTravel(BmSDK.Engine.PlayerController TravellingPlayer, BmSDK.FString TravelURL, BmSDK.Engine.Actor.ETravelType TravelType, bool bIsSeamlessTravel)
     {
-        var funcManaged = this.FindFunction(ref __name_NotifyClientTravel, "NotifyClientTravel", false);
+        if (__name_NotifyClientTravel.Index == 0) __name_NotifyClientTravel = new("NotifyClientTravel");
+        var funcManaged = this.FindFunction(__name_NotifyClientTravel, false);
         byte* paramsPtr = stackalloc byte[24];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(TravellingPlayer, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(TravelURL, paramsPtr + 4);

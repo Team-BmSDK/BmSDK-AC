@@ -84,7 +84,8 @@ public partial class RGFxGameViewportClient : BmSDK.Engine.GameViewportClient, B
     /// </summary>
     public unsafe override void SetProgressMessage(BmSDK.Engine.PlayerController.EProgressMessageType MessageType, BmSDK.FString Message, BmSDK.FString Title = default, bool bIgnoreFutureNetworkMessages = default)
     {
-        var funcManaged = this.FindFunction(ref __name_SetProgressMessage, "SetProgressMessage", false);
+        if (__name_SetProgressMessage.Index == 0) __name_SetProgressMessage = new("SetProgressMessage");
+        var funcManaged = this.FindFunction(__name_SetProgressMessage, false);
         byte* paramsPtr = stackalloc byte[40];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(MessageType, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Message, paramsPtr + 4);
@@ -145,7 +146,8 @@ public partial class RGFxGameViewportClient : BmSDK.Engine.GameViewportClient, B
     /// </summary>
     public unsafe override void DrawTransition(BmSDK.Engine.Canvas Canvas)
     {
-        var funcManaged = this.FindFunction(ref __name_DrawTransition, "DrawTransition", false);
+        if (__name_DrawTransition.Index == 0) __name_DrawTransition = new("DrawTransition");
+        var funcManaged = this.FindFunction(__name_DrawTransition, false);
         byte* paramsPtr = stackalloc byte[40];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Canvas, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -185,7 +187,8 @@ public partial class RGFxGameViewportClient : BmSDK.Engine.GameViewportClient, B
     /// </summary>
     public unsafe override bool Init(out BmSDK.FString OutError)
     {
-        var funcManaged = this.FindFunction(ref __name_Init, "Init", false);
+        if (__name_Init.Index == 0) __name_Init = new("Init");
+        var funcManaged = this.FindFunction(__name_Init, false);
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         OutError = BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(paramsPtr + 0);

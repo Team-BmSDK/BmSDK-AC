@@ -84,7 +84,8 @@ public partial class RHarpoonTrigger : BmSDK.BmGame.RHarpoonTriggerBase, BmSDK.I
     /// </summary>
     public unsafe override bool CanBasePawn(BmSDK.Engine.Pawn P)
     {
-        var funcManaged = this.FindFunction(ref __name_CanBasePawn, "CanBasePawn", false);
+        if (__name_CanBasePawn.Index == 0) __name_CanBasePawn = new("CanBasePawn");
+        var funcManaged = this.FindFunction(__name_CanBasePawn, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(P, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -97,7 +98,8 @@ public partial class RHarpoonTrigger : BmSDK.BmGame.RHarpoonTriggerBase, BmSDK.I
     /// </summary>
     public unsafe override void OnSleepRBPhysics()
     {
-        var funcManaged = this.FindFunction(ref __name_OnSleepRBPhysics, "OnSleepRBPhysics", false);
+        if (__name_OnSleepRBPhysics.Index == 0) __name_OnSleepRBPhysics = new("OnSleepRBPhysics");
+        var funcManaged = this.FindFunction(__name_OnSleepRBPhysics, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -122,7 +124,8 @@ public partial class RHarpoonTrigger : BmSDK.BmGame.RHarpoonTriggerBase, BmSDK.I
     /// </summary>
     public unsafe override void GoPhysics()
     {
-        var funcManaged = this.FindFunction(ref __name_GoPhysics, "GoPhysics", false);
+        if (__name_GoPhysics.Index == 0) __name_GoPhysics = new("GoPhysics");
+        var funcManaged = this.FindFunction(__name_GoPhysics, false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

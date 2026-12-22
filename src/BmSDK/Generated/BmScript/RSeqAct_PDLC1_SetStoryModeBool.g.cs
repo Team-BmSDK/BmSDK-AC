@@ -84,7 +84,8 @@ public partial class RSeqAct_PDLC1_SetStoryModeBool : BmSDK.Engine.SequenceActio
     /// </summary>
     public unsafe override void Activated()
     {
-        var funcManaged = this.FindFunction(ref __name_Activated, "Activated", false);
+        if (__name_Activated.Index == 0) __name_Activated = new("Activated");
+        var funcManaged = this.FindFunction(__name_Activated, false);
         byte* paramsPtr = stackalloc byte[52];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

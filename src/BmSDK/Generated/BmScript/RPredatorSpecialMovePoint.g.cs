@@ -84,7 +84,8 @@ public partial class RPredatorSpecialMovePoint : BmSDK.BmGame.RPredatorSpecialMo
     /// </summary>
     public unsafe override void UnLockPredatorPoint(BmSDK.BmGame.RPawnVillain TestPawn)
     {
-        var funcManaged = this.FindFunction(ref __name_UnLockPredatorPoint, "UnLockPredatorPoint", false);
+        if (__name_UnLockPredatorPoint.Index == 0) __name_UnLockPredatorPoint = new("UnLockPredatorPoint");
+        var funcManaged = this.FindFunction(__name_UnLockPredatorPoint, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(TestPawn, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -97,7 +98,8 @@ public partial class RPredatorSpecialMovePoint : BmSDK.BmGame.RPredatorSpecialMo
     /// </summary>
     public unsafe override void LockPredatorPoint(BmSDK.BmGame.RPawnVillain TestPawn)
     {
-        var funcManaged = this.FindFunction(ref __name_LockPredatorPoint, "LockPredatorPoint", false);
+        if (__name_LockPredatorPoint.Index == 0) __name_LockPredatorPoint = new("LockPredatorPoint");
+        var funcManaged = this.FindFunction(__name_LockPredatorPoint, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(TestPawn, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -110,7 +112,8 @@ public partial class RPredatorSpecialMovePoint : BmSDK.BmGame.RPredatorSpecialMo
     /// </summary>
     public unsafe override bool CanBeUsedBy(BmSDK.BmGame.RPawnVillain TestPawn)
     {
-        var funcManaged = this.FindFunction(ref __name_CanBeUsedBy, "CanBeUsedBy", false);
+        if (__name_CanBeUsedBy.Index == 0) __name_CanBeUsedBy = new("CanBeUsedBy");
+        var funcManaged = this.FindFunction(__name_CanBeUsedBy, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(TestPawn, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);

@@ -84,7 +84,8 @@ public partial class RCombatMove_VillainRobotAttack : BmSDK.BmGame.RCombatMove_V
     /// </summary>
     public unsafe override void ChooseAttack()
     {
-        var funcManaged = this.FindFunction(ref __name_ChooseAttack, "ChooseAttack", false);
+        if (__name_ChooseAttack.Index == 0) __name_ChooseAttack = new("ChooseAttack");
+        var funcManaged = this.FindFunction(__name_ChooseAttack, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

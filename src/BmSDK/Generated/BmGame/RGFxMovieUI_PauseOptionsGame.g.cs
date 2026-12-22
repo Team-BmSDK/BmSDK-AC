@@ -84,7 +84,8 @@ public partial class RGFxMovieUI_PauseOptionsGame : BmSDK.BmGame.RGFxMovieUI_Pau
     /// </summary>
     public unsafe override void OnLostFocus(int Id)
     {
-        var funcManaged = this.FindFunction(ref __name_OnLostFocus, "OnLostFocus", false);
+        if (__name_OnLostFocus.Index == 0) __name_OnLostFocus = new("OnLostFocus");
+        var funcManaged = this.FindFunction(__name_OnLostFocus, false);
         byte* paramsPtr = stackalloc byte[5];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Id, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -97,7 +98,8 @@ public partial class RGFxMovieUI_PauseOptionsGame : BmSDK.BmGame.RGFxMovieUI_Pau
     /// </summary>
     public unsafe override void OnFocus(int Id)
     {
-        var funcManaged = this.FindFunction(ref __name_OnFocus, "OnFocus", false);
+        if (__name_OnFocus.Index == 0) __name_OnFocus = new("OnFocus");
+        var funcManaged = this.FindFunction(__name_OnFocus, false);
         byte* paramsPtr = stackalloc byte[6];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Id, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -110,7 +112,8 @@ public partial class RGFxMovieUI_PauseOptionsGame : BmSDK.BmGame.RGFxMovieUI_Pau
     /// </summary>
     public unsafe override void CloseScreen()
     {
-        var funcManaged = this.FindFunction(ref __name_CloseScreen, "CloseScreen", false);
+        if (__name_CloseScreen.Index == 0) __name_CloseScreen = new("CloseScreen");
+        var funcManaged = this.FindFunction(__name_CloseScreen, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -122,7 +125,8 @@ public partial class RGFxMovieUI_PauseOptionsGame : BmSDK.BmGame.RGFxMovieUI_Pau
     /// </summary>
     public unsafe override void PopupRequester_Callback(BmSDK.BmGame.RGFxMoviePopupRequester ThePopUpMsg, int ButtonId)
     {
-        var funcManaged = this.FindFunction(ref __name_PopupRequester_Callback, "PopupRequester_Callback", false);
+        if (__name_PopupRequester_Callback.Index == 0) __name_PopupRequester_Callback = new("PopupRequester_Callback");
+        var funcManaged = this.FindFunction(__name_PopupRequester_Callback, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ThePopUpMsg, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ButtonId, paramsPtr + 4);
@@ -136,7 +140,8 @@ public partial class RGFxMovieUI_PauseOptionsGame : BmSDK.BmGame.RGFxMovieUI_Pau
     /// </summary>
     public unsafe override void OnClicked(int Id)
     {
-        var funcManaged = this.FindFunction(ref __name_OnClicked, "OnClicked", false);
+        if (__name_OnClicked.Index == 0) __name_OnClicked = new("OnClicked");
+        var funcManaged = this.FindFunction(__name_OnClicked, false);
         byte* paramsPtr = stackalloc byte[5];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Id, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -162,7 +167,8 @@ public partial class RGFxMovieUI_PauseOptionsGame : BmSDK.BmGame.RGFxMovieUI_Pau
     /// </summary>
     public unsafe override void SetupScreenPrompts()
     {
-        var funcManaged = this.FindFunction(ref __name_SetupScreenPrompts, "SetupScreenPrompts", false);
+        if (__name_SetupScreenPrompts.Index == 0) __name_SetupScreenPrompts = new("SetupScreenPrompts");
+        var funcManaged = this.FindFunction(__name_SetupScreenPrompts, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -188,7 +194,8 @@ public partial class RGFxMovieUI_PauseOptionsGame : BmSDK.BmGame.RGFxMovieUI_Pau
     /// </summary>
     public unsafe override void Init(BmSDK.Engine.LocalPlayer LocPlay = default)
     {
-        var funcManaged = this.FindFunction(ref __name_Init, "Init", false);
+        if (__name_Init.Index == 0) __name_Init = new("Init");
+        var funcManaged = this.FindFunction(__name_Init, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(LocPlay, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);

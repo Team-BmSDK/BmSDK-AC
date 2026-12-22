@@ -84,7 +84,8 @@ public partial class RPawnVillainMadHatterBase : BmSDK.BmGame.RPawnVillain, BmSD
     /// </summary>
     public unsafe virtual void ApplyFakeDamage()
     {
-        var funcManaged = this.FindFunction(ref __name_ApplyFakeDamage, "ApplyFakeDamage", false);
+        if (__name_ApplyFakeDamage.Index == 0) __name_ApplyFakeDamage = new("ApplyFakeDamage");
+        var funcManaged = this.FindFunction(__name_ApplyFakeDamage, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -96,7 +97,8 @@ public partial class RPawnVillainMadHatterBase : BmSDK.BmGame.RPawnVillain, BmSD
     /// </summary>
     public unsafe virtual void NotifyBatclawed()
     {
-        var funcManaged = this.FindFunction(ref __name_NotifyBatclawed, "NotifyBatclawed", false);
+        if (__name_NotifyBatclawed.Index == 0) __name_NotifyBatclawed = new("NotifyBatclawed");
+        var funcManaged = this.FindFunction(__name_NotifyBatclawed, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

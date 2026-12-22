@@ -84,7 +84,8 @@ public partial class RTitanCrate : BmSDK.BmGame.RTitanCrateBase, BmSDK.IGameObje
     /// </summary>
     public unsafe override void SpawnExplosionParticle()
     {
-        var funcManaged = this.FindFunction(ref __name_SpawnExplosionParticle, "SpawnExplosionParticle", false);
+        if (__name_SpawnExplosionParticle.Index == 0) __name_SpawnExplosionParticle = new("SpawnExplosionParticle");
+        var funcManaged = this.FindFunction(__name_SpawnExplosionParticle, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

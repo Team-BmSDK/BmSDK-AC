@@ -97,7 +97,8 @@ public partial class SeqAct_ConsoleCommand : BmSDK.Engine.SequenceAction, BmSDK.
     /// </summary>
     public unsafe override void VersionUpdated(int OldVersion, int NewVersion)
     {
-        var funcManaged = this.FindFunction(ref __name_VersionUpdated, "VersionUpdated", false);
+        if (__name_VersionUpdated.Index == 0) __name_VersionUpdated = new("VersionUpdated");
+        var funcManaged = this.FindFunction(__name_VersionUpdated, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(OldVersion, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewVersion, paramsPtr + 4);

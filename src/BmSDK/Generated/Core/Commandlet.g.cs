@@ -79,7 +79,8 @@ public partial class Commandlet : BmSDK.GameObject, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual int Main(BmSDK.FString Params)
     {
-        var funcManaged = this.FindFunction(ref __name_Main, "Main", false);
+        if (__name_Main.Index == 0) __name_Main = new("Main");
+        var funcManaged = this.FindFunction(__name_Main, false);
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Params, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);

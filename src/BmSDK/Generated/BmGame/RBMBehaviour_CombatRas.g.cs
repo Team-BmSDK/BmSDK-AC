@@ -237,7 +237,8 @@ public partial class RBMBehaviour_CombatRas : BmSDK.BmGame.RBMBehaviour_CombatAI
     /// </summary>
     public unsafe override bool AttackTargetPawn()
     {
-        var funcManaged = this.FindFunction(ref __name_AttackTargetPawn, "AttackTargetPawn", false);
+        if (__name_AttackTargetPawn.Index == 0) __name_AttackTargetPawn = new("AttackTargetPawn");
+        var funcManaged = this.FindFunction(__name_AttackTargetPawn, false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
@@ -249,7 +250,8 @@ public partial class RBMBehaviour_CombatRas : BmSDK.BmGame.RBMBehaviour_CombatAI
     /// </summary>
     public unsafe virtual bool ShouldMagBlastLockOn()
     {
-        var funcManaged = this.FindFunction(ref __name_ShouldMagBlastLockOn, "ShouldMagBlastLockOn", false);
+        if (__name_ShouldMagBlastLockOn.Index == 0) __name_ShouldMagBlastLockOn = new("ShouldMagBlastLockOn");
+        var funcManaged = this.FindFunction(__name_ShouldMagBlastLockOn, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
@@ -261,7 +263,8 @@ public partial class RBMBehaviour_CombatRas : BmSDK.BmGame.RBMBehaviour_CombatAI
     /// </summary>
     public unsafe virtual bool IsBatarangable()
     {
-        var funcManaged = this.FindFunction(ref __name_IsBatarangable, "IsBatarangable", false);
+        if (__name_IsBatarangable.Index == 0) __name_IsBatarangable = new("IsBatarangable");
+        var funcManaged = this.FindFunction(__name_IsBatarangable, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
@@ -273,7 +276,8 @@ public partial class RBMBehaviour_CombatRas : BmSDK.BmGame.RBMBehaviour_CombatAI
     /// </summary>
     public unsafe override bool CanBeHitInCombat(BmSDK.BmGame.RDamageType DamageType)
     {
-        var funcManaged = this.FindFunction(ref __name_CanBeHitInCombat, "CanBeHitInCombat", false);
+        if (__name_CanBeHitInCombat.Index == 0) __name_CanBeHitInCombat = new("CanBeHitInCombat");
+        var funcManaged = this.FindFunction(__name_CanBeHitInCombat, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DamageType, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -286,7 +290,8 @@ public partial class RBMBehaviour_CombatRas : BmSDK.BmGame.RBMBehaviour_CombatAI
     /// </summary>
     public unsafe override void GotoCombatState()
     {
-        var funcManaged = this.FindFunction(ref __name_GotoCombatState, "GotoCombatState", false);
+        if (__name_GotoCombatState.Index == 0) __name_GotoCombatState = new("GotoCombatState");
+        var funcManaged = this.FindFunction(__name_GotoCombatState, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -298,7 +303,8 @@ public partial class RBMBehaviour_CombatRas : BmSDK.BmGame.RBMBehaviour_CombatAI
     /// </summary>
     public unsafe override bool HasClearPathToCombat(bool bForceCheck = default, bool bDefaultValue = default, bool bForceCheckOnActualPosition = default)
     {
-        var funcManaged = this.FindFunction(ref __name_HasClearPathToCombat, "HasClearPathToCombat", false);
+        if (__name_HasClearPathToCombat.Index == 0) __name_HasClearPathToCombat = new("HasClearPathToCombat");
+        var funcManaged = this.FindFunction(__name_HasClearPathToCombat, false);
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bForceCheck, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bDefaultValue, paramsPtr + 4);
@@ -313,7 +319,8 @@ public partial class RBMBehaviour_CombatRas : BmSDK.BmGame.RBMBehaviour_CombatAI
     /// </summary>
     public unsafe virtual bool CanRedirect()
     {
-        var funcManaged = this.FindFunction(ref __name_CanRedirect, "CanRedirect", false);
+        if (__name_CanRedirect.Index == 0) __name_CanRedirect = new("CanRedirect");
+        var funcManaged = this.FindFunction(__name_CanRedirect, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
@@ -325,7 +332,8 @@ public partial class RBMBehaviour_CombatRas : BmSDK.BmGame.RBMBehaviour_CombatAI
     /// </summary>
     public unsafe virtual bool DamagedBy(BmSDK.BmGame.RPawnCombat.FDamageInfo DmgInfo)
     {
-        var funcManaged = this.FindFunction(ref __name_DamagedBy, "DamagedBy", false);
+        if (__name_DamagedBy.Index == 0) __name_DamagedBy = new("DamagedBy");
+        var funcManaged = this.FindFunction(__name_DamagedBy, false);
         byte* paramsPtr = stackalloc byte[248];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DmgInfo, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -366,7 +374,8 @@ public partial class RBMBehaviour_CombatRas : BmSDK.BmGame.RBMBehaviour_CombatAI
     /// </summary>
     public unsafe override bool IsCurrentCombatant()
     {
-        var funcManaged = this.FindFunction(ref __name_IsCurrentCombatant, "IsCurrentCombatant", false);
+        if (__name_IsCurrentCombatant.Index == 0) __name_IsCurrentCombatant = new("IsCurrentCombatant");
+        var funcManaged = this.FindFunction(__name_IsCurrentCombatant, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
@@ -378,7 +387,8 @@ public partial class RBMBehaviour_CombatRas : BmSDK.BmGame.RBMBehaviour_CombatAI
     /// </summary>
     public unsafe virtual float GetTargetPriority(BmSDK.Class dmgType)
     {
-        var funcManaged = this.FindFunction(ref __name_GetTargetPriority, "GetTargetPriority", false);
+        if (__name_GetTargetPriority.Index == 0) __name_GetTargetPriority = new("GetTargetPriority");
+        var funcManaged = this.FindFunction(__name_GetTargetPriority, false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(dmgType, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -418,7 +428,8 @@ public partial class RBMBehaviour_CombatRas : BmSDK.BmGame.RBMBehaviour_CombatAI
     /// </summary>
     public unsafe override void OnActivate()
     {
-        var funcManaged = this.FindFunction(ref __name_OnActivate, "OnActivate", false);
+        if (__name_OnActivate.Index == 0) __name_OnActivate = new("OnActivate");
+        var funcManaged = this.FindFunction(__name_OnActivate, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -430,7 +441,8 @@ public partial class RBMBehaviour_CombatRas : BmSDK.BmGame.RBMBehaviour_CombatAI
     /// </summary>
     public unsafe virtual void PlayTaunt()
     {
-        var funcManaged = this.FindFunction(ref __name_PlayTaunt, "PlayTaunt", false);
+        if (__name_PlayTaunt.Index == 0) __name_PlayTaunt = new("PlayTaunt");
+        var funcManaged = this.FindFunction(__name_PlayTaunt, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -442,7 +454,8 @@ public partial class RBMBehaviour_CombatRas : BmSDK.BmGame.RBMBehaviour_CombatAI
     /// </summary>
     public unsafe virtual void OnCombatMoveExit()
     {
-        var funcManaged = this.FindFunction(ref __name_OnCombatMoveExit, "OnCombatMoveExit", false);
+        if (__name_OnCombatMoveExit.Index == 0) __name_OnCombatMoveExit = new("OnCombatMoveExit");
+        var funcManaged = this.FindFunction(__name_OnCombatMoveExit, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -454,7 +467,8 @@ public partial class RBMBehaviour_CombatRas : BmSDK.BmGame.RBMBehaviour_CombatAI
     /// </summary>
     public unsafe virtual void CheckEndPhase()
     {
-        var funcManaged = this.FindFunction(ref __name_CheckEndPhase, "CheckEndPhase", false);
+        if (__name_CheckEndPhase.Index == 0) __name_CheckEndPhase = new("CheckEndPhase");
+        var funcManaged = this.FindFunction(__name_CheckEndPhase, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -466,7 +480,8 @@ public partial class RBMBehaviour_CombatRas : BmSDK.BmGame.RBMBehaviour_CombatAI
     /// </summary>
     public unsafe virtual void TryDisarmByMagneticBlast(System.Numerics.Vector3 Impulse, BmSDK.BmGame.RPawnCombat Attacker, BmSDK.BmGame.RMagneticBlastReceiver Receiver, bool bSuccessfulDisarm)
     {
-        var funcManaged = this.FindFunction(ref __name_TryDisarmByMagneticBlast, "TryDisarmByMagneticBlast", false);
+        if (__name_TryDisarmByMagneticBlast.Index == 0) __name_TryDisarmByMagneticBlast = new("TryDisarmByMagneticBlast");
+        var funcManaged = this.FindFunction(__name_TryDisarmByMagneticBlast, false);
         byte* paramsPtr = stackalloc byte[24];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Impulse, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Attacker, paramsPtr + 12);
@@ -482,7 +497,8 @@ public partial class RBMBehaviour_CombatRas : BmSDK.BmGame.RBMBehaviour_CombatAI
     /// </summary>
     public unsafe virtual void SpawnChopAttack()
     {
-        var funcManaged = this.FindFunction(ref __name_SpawnChopAttack, "SpawnChopAttack", false);
+        if (__name_SpawnChopAttack.Index == 0) __name_SpawnChopAttack = new("SpawnChopAttack");
+        var funcManaged = this.FindFunction(__name_SpawnChopAttack, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -494,7 +510,8 @@ public partial class RBMBehaviour_CombatRas : BmSDK.BmGame.RBMBehaviour_CombatAI
     /// </summary>
     public unsafe virtual void SpawnSwordAttack()
     {
-        var funcManaged = this.FindFunction(ref __name_SpawnSwordAttack, "SpawnSwordAttack", false);
+        if (__name_SpawnSwordAttack.Index == 0) __name_SpawnSwordAttack = new("SpawnSwordAttack");
+        var funcManaged = this.FindFunction(__name_SpawnSwordAttack, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -506,7 +523,8 @@ public partial class RBMBehaviour_CombatRas : BmSDK.BmGame.RBMBehaviour_CombatAI
     /// </summary>
     public unsafe virtual void OnChargeAttackComplete()
     {
-        var funcManaged = this.FindFunction(ref __name_OnChargeAttackComplete, "OnChargeAttackComplete", false);
+        if (__name_OnChargeAttackComplete.Index == 0) __name_OnChargeAttackComplete = new("OnChargeAttackComplete");
+        var funcManaged = this.FindFunction(__name_OnChargeAttackComplete, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -518,7 +536,8 @@ public partial class RBMBehaviour_CombatRas : BmSDK.BmGame.RBMBehaviour_CombatAI
     /// </summary>
     public unsafe virtual void SpawnChargeAttack()
     {
-        var funcManaged = this.FindFunction(ref __name_SpawnChargeAttack, "SpawnChargeAttack", false);
+        if (__name_SpawnChargeAttack.Index == 0) __name_SpawnChargeAttack = new("SpawnChargeAttack");
+        var funcManaged = this.FindFunction(__name_SpawnChargeAttack, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -530,7 +549,8 @@ public partial class RBMBehaviour_CombatRas : BmSDK.BmGame.RBMBehaviour_CombatAI
     /// </summary>
     public unsafe virtual void SpawnDemonBlast()
     {
-        var funcManaged = this.FindFunction(ref __name_SpawnDemonBlast, "SpawnDemonBlast", false);
+        if (__name_SpawnDemonBlast.Index == 0) __name_SpawnDemonBlast = new("SpawnDemonBlast");
+        var funcManaged = this.FindFunction(__name_SpawnDemonBlast, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -542,7 +562,8 @@ public partial class RBMBehaviour_CombatRas : BmSDK.BmGame.RBMBehaviour_CombatAI
     /// </summary>
     public unsafe virtual void DamageCollisionWith(BmSDK.BmGame.RPawnCombat OtherPawn)
     {
-        var funcManaged = this.FindFunction(ref __name_DamageCollisionWith, "DamageCollisionWith", false);
+        if (__name_DamageCollisionWith.Index == 0) __name_DamageCollisionWith = new("DamageCollisionWith");
+        var funcManaged = this.FindFunction(__name_DamageCollisionWith, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(OtherPawn, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);

@@ -79,7 +79,8 @@ public partial class RSeqAct_IceMeterBase : BmSDK.Engine.SeqAct_Latent, BmSDK.IG
     /// </summary>
     public unsafe virtual bool IsBeingNoisyThisFrame()
     {
-        var funcManaged = this.FindFunction(ref __name_IsBeingNoisyThisFrame, "IsBeingNoisyThisFrame", false);
+        if (__name_IsBeingNoisyThisFrame.Index == 0) __name_IsBeingNoisyThisFrame = new("IsBeingNoisyThisFrame");
+        var funcManaged = this.FindFunction(__name_IsBeingNoisyThisFrame, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
@@ -91,7 +92,8 @@ public partial class RSeqAct_IceMeterBase : BmSDK.Engine.SeqAct_Latent, BmSDK.IG
     /// </summary>
     public unsafe virtual void CrackTile()
     {
-        var funcManaged = this.FindFunction(ref __name_CrackTile, "CrackTile", false);
+        if (__name_CrackTile.Index == 0) __name_CrackTile = new("CrackTile");
+        var funcManaged = this.FindFunction(__name_CrackTile, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -103,7 +105,8 @@ public partial class RSeqAct_IceMeterBase : BmSDK.Engine.SeqAct_Latent, BmSDK.IG
     /// </summary>
     public unsafe virtual void PlayBMWobbleAnimation()
     {
-        var funcManaged = this.FindFunction(ref __name_PlayBMWobbleAnimation, "PlayBMWobbleAnimation", false);
+        if (__name_PlayBMWobbleAnimation.Index == 0) __name_PlayBMWobbleAnimation = new("PlayBMWobbleAnimation");
+        var funcManaged = this.FindFunction(__name_PlayBMWobbleAnimation, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -115,7 +118,8 @@ public partial class RSeqAct_IceMeterBase : BmSDK.Engine.SeqAct_Latent, BmSDK.IG
     /// </summary>
     public unsafe virtual void BreakTile()
     {
-        var funcManaged = this.FindFunction(ref __name_BreakTile, "BreakTile", false);
+        if (__name_BreakTile.Index == 0) __name_BreakTile = new("BreakTile");
+        var funcManaged = this.FindFunction(__name_BreakTile, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -127,7 +131,8 @@ public partial class RSeqAct_IceMeterBase : BmSDK.Engine.SeqAct_Latent, BmSDK.IG
     /// </summary>
     public unsafe virtual bool IsWeakAndBatmanWalking()
     {
-        var funcManaged = this.FindFunction(ref __name_IsWeakAndBatmanWalking, "IsWeakAndBatmanWalking", false);
+        if (__name_IsWeakAndBatmanWalking.Index == 0) __name_IsWeakAndBatmanWalking = new("IsWeakAndBatmanWalking");
+        var funcManaged = this.FindFunction(__name_IsWeakAndBatmanWalking, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
@@ -139,7 +144,8 @@ public partial class RSeqAct_IceMeterBase : BmSDK.Engine.SeqAct_Latent, BmSDK.IG
     /// </summary>
     public unsafe virtual void UpdateTiles(float DeltaTime)
     {
-        var funcManaged = this.FindFunction(ref __name_UpdateTiles, "UpdateTiles", false);
+        if (__name_UpdateTiles.Index == 0) __name_UpdateTiles = new("UpdateTiles");
+        var funcManaged = this.FindFunction(__name_UpdateTiles, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -152,7 +158,8 @@ public partial class RSeqAct_IceMeterBase : BmSDK.Engine.SeqAct_Latent, BmSDK.IG
     /// </summary>
     public unsafe virtual void UpdateHud()
     {
-        var funcManaged = this.FindFunction(ref __name_UpdateHud, "UpdateHud", false);
+        if (__name_UpdateHud.Index == 0) __name_UpdateHud = new("UpdateHud");
+        var funcManaged = this.FindFunction(__name_UpdateHud, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -164,7 +171,8 @@ public partial class RSeqAct_IceMeterBase : BmSDK.Engine.SeqAct_Latent, BmSDK.IG
     /// </summary>
     public unsafe virtual void UpdateNoiseLevel(float UpdateTime)
     {
-        var funcManaged = this.FindFunction(ref __name_UpdateNoiseLevel, "UpdateNoiseLevel", false);
+        if (__name_UpdateNoiseLevel.Index == 0) __name_UpdateNoiseLevel = new("UpdateNoiseLevel");
+        var funcManaged = this.FindFunction(__name_UpdateNoiseLevel, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(UpdateTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -177,7 +185,8 @@ public partial class RSeqAct_IceMeterBase : BmSDK.Engine.SeqAct_Latent, BmSDK.IG
     /// </summary>
     public unsafe virtual void AddBatWalkIfCan()
     {
-        var funcManaged = this.FindFunction(ref __name_AddBatWalkIfCan, "AddBatWalkIfCan", false);
+        if (__name_AddBatWalkIfCan.Index == 0) __name_AddBatWalkIfCan = new("AddBatWalkIfCan");
+        var funcManaged = this.FindFunction(__name_AddBatWalkIfCan, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -189,7 +198,8 @@ public partial class RSeqAct_IceMeterBase : BmSDK.Engine.SeqAct_Latent, BmSDK.IG
     /// </summary>
     public unsafe virtual void RemoveBatWalkIfCan()
     {
-        var funcManaged = this.FindFunction(ref __name_RemoveBatWalkIfCan, "RemoveBatWalkIfCan", false);
+        if (__name_RemoveBatWalkIfCan.Index == 0) __name_RemoveBatWalkIfCan = new("RemoveBatWalkIfCan");
+        var funcManaged = this.FindFunction(__name_RemoveBatWalkIfCan, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -201,7 +211,8 @@ public partial class RSeqAct_IceMeterBase : BmSDK.Engine.SeqAct_Latent, BmSDK.IG
     /// </summary>
     public unsafe virtual void RemoveBatWalk()
     {
-        var funcManaged = this.FindFunction(ref __name_RemoveBatWalk, "RemoveBatWalk", false);
+        if (__name_RemoveBatWalk.Index == 0) __name_RemoveBatWalk = new("RemoveBatWalk");
+        var funcManaged = this.FindFunction(__name_RemoveBatWalk, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -213,7 +224,8 @@ public partial class RSeqAct_IceMeterBase : BmSDK.Engine.SeqAct_Latent, BmSDK.IG
     /// </summary>
     public unsafe virtual bool IsOnIceBaseAndSetValues()
     {
-        var funcManaged = this.FindFunction(ref __name_IsOnIceBaseAndSetValues, "IsOnIceBaseAndSetValues", false);
+        if (__name_IsOnIceBaseAndSetValues.Index == 0) __name_IsOnIceBaseAndSetValues = new("IsOnIceBaseAndSetValues");
+        var funcManaged = this.FindFunction(__name_IsOnIceBaseAndSetValues, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);

@@ -98,7 +98,8 @@ public partial class RBMAIAction_PatrolWait : BmSDK.BmGame.RBMAIAction_PatrolWai
     /// </summary>
     public unsafe override void PlayShortOverlayAnim()
     {
-        var funcManaged = this.FindFunction(ref __name_PlayShortOverlayAnim, "PlayShortOverlayAnim", false);
+        if (__name_PlayShortOverlayAnim.Index == 0) __name_PlayShortOverlayAnim = new("PlayShortOverlayAnim");
+        var funcManaged = this.FindFunction(__name_PlayShortOverlayAnim, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -124,7 +125,8 @@ public partial class RBMAIAction_PatrolWait : BmSDK.BmGame.RBMAIAction_PatrolWai
     /// </summary>
     public unsafe override void PlayLongOverlayAnim()
     {
-        var funcManaged = this.FindFunction(ref __name_PlayLongOverlayAnim, "PlayLongOverlayAnim", false);
+        if (__name_PlayLongOverlayAnim.Index == 0) __name_PlayLongOverlayAnim = new("PlayLongOverlayAnim");
+        var funcManaged = this.FindFunction(__name_PlayLongOverlayAnim, false);
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -150,7 +152,8 @@ public partial class RBMAIAction_PatrolWait : BmSDK.BmGame.RBMAIAction_PatrolWai
     /// </summary>
     public unsafe override void OnActivate()
     {
-        var funcManaged = this.FindFunction(ref __name_OnActivate, "OnActivate", false);
+        if (__name_OnActivate.Index == 0) __name_OnActivate = new("OnActivate");
+        var funcManaged = this.FindFunction(__name_OnActivate, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

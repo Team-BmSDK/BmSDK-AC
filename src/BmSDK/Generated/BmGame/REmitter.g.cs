@@ -97,7 +97,8 @@ public partial class REmitter : BmSDK.Engine.Emitter, BmSDK.IGameObject
     /// </summary>
     public unsafe override void OnParticleSystemFinished(BmSDK.Engine.ParticleSystemComponent FinishedComponent)
     {
-        var funcManaged = this.FindFunction(ref __name_OnParticleSystemFinished, "OnParticleSystemFinished", false);
+        if (__name_OnParticleSystemFinished.Index == 0) __name_OnParticleSystemFinished = new("OnParticleSystemFinished");
+        var funcManaged = this.FindFunction(__name_OnParticleSystemFinished, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(FinishedComponent, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);

@@ -84,7 +84,8 @@ public partial class ScriptedTexture : BmSDK.Engine.TextureRenderTarget2D, BmSDK
     /// </summary>
     public unsafe virtual void Render(BmSDK.Engine.Canvas C)
     {
-        var funcManaged = this.FindFunction(ref __name_Render, "Render", false);
+        if (__name_Render.Index == 0) __name_Render = new("Render");
+        var funcManaged = this.FindFunction(__name_Render, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(C, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);

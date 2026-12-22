@@ -84,7 +84,8 @@ public partial class RFreezableSteamVentDLC : BmSDK.BmScript.RFreezableSteamVent
     /// </summary>
     public unsafe override void Tick(float DeltaTime)
     {
-        var funcManaged = this.FindFunction(ref __name_Tick, "Tick", false);
+        if (__name_Tick.Index == 0) __name_Tick = new("Tick");
+        var funcManaged = this.FindFunction(__name_Tick, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -97,7 +98,8 @@ public partial class RFreezableSteamVentDLC : BmSDK.BmScript.RFreezableSteamVent
     /// </summary>
     public unsafe virtual void ResetBlockedSteam()
     {
-        var funcManaged = this.FindFunction(ref __name_ResetBlockedSteam, "ResetBlockedSteam", false);
+        if (__name_ResetBlockedSteam.Index == 0) __name_ResetBlockedSteam = new("ResetBlockedSteam");
+        var funcManaged = this.FindFunction(__name_ResetBlockedSteam, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -109,7 +111,8 @@ public partial class RFreezableSteamVentDLC : BmSDK.BmScript.RFreezableSteamVent
     /// </summary>
     public unsafe virtual void BlockSteam(BmSDK.Engine.Actor Player)
     {
-        var funcManaged = this.FindFunction(ref __name_BlockSteam, "BlockSteam", false);
+        if (__name_BlockSteam.Index == 0) __name_BlockSteam = new("BlockSteam");
+        var funcManaged = this.FindFunction(__name_BlockSteam, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Player, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -122,7 +125,8 @@ public partial class RFreezableSteamVentDLC : BmSDK.BmScript.RFreezableSteamVent
     /// </summary>
     public unsafe virtual void TriggerHitBySteamEvent()
     {
-        var funcManaged = this.FindFunction(ref __name_TriggerHitBySteamEvent, "TriggerHitBySteamEvent", false);
+        if (__name_TriggerHitBySteamEvent.Index == 0) __name_TriggerHitBySteamEvent = new("TriggerHitBySteamEvent");
+        var funcManaged = this.FindFunction(__name_TriggerHitBySteamEvent, false);
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -134,7 +138,8 @@ public partial class RFreezableSteamVentDLC : BmSDK.BmScript.RFreezableSteamVent
     /// </summary>
     public unsafe virtual void PawnTouched(BmSDK.Engine.Actor Other)
     {
-        var funcManaged = this.FindFunction(ref __name_PawnTouched, "PawnTouched", false);
+        if (__name_PawnTouched.Index == 0) __name_PawnTouched = new("PawnTouched");
+        var funcManaged = this.FindFunction(__name_PawnTouched, false);
         byte* paramsPtr = stackalloc byte[268];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Other, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -147,7 +152,8 @@ public partial class RFreezableSteamVentDLC : BmSDK.BmScript.RFreezableSteamVent
     /// </summary>
     public unsafe virtual void BlockActorsDelayed()
     {
-        var funcManaged = this.FindFunction(ref __name_BlockActorsDelayed, "BlockActorsDelayed", false);
+        if (__name_BlockActorsDelayed.Index == 0) __name_BlockActorsDelayed = new("BlockActorsDelayed");
+        var funcManaged = this.FindFunction(__name_BlockActorsDelayed, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -159,7 +165,8 @@ public partial class RFreezableSteamVentDLC : BmSDK.BmScript.RFreezableSteamVent
     /// </summary>
     public unsafe override void UnTouch(BmSDK.Engine.Actor Other)
     {
-        var funcManaged = this.FindFunction(ref __name_UnTouch, "UnTouch", false);
+        if (__name_UnTouch.Index == 0) __name_UnTouch = new("UnTouch");
+        var funcManaged = this.FindFunction(__name_UnTouch, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Other, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -172,7 +179,8 @@ public partial class RFreezableSteamVentDLC : BmSDK.BmScript.RFreezableSteamVent
     /// </summary>
     public unsafe override void Touch(BmSDK.Engine.Actor Other, BmSDK.Engine.PrimitiveComponent OtherComp, System.Numerics.Vector3 HitLocation, System.Numerics.Vector3 HitNormal)
     {
-        var funcManaged = this.FindFunction(ref __name_Touch, "Touch", false);
+        if (__name_Touch.Index == 0) __name_Touch = new("Touch");
+        var funcManaged = this.FindFunction(__name_Touch, false);
         byte* paramsPtr = stackalloc byte[32];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Other, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(OtherComp, paramsPtr + 4);
@@ -188,7 +196,8 @@ public partial class RFreezableSteamVentDLC : BmSDK.BmScript.RFreezableSteamVent
     /// </summary>
     public unsafe override void Bump(BmSDK.Engine.Actor Other, BmSDK.Engine.PrimitiveComponent OtherComp, System.Numerics.Vector3 HitNormal)
     {
-        var funcManaged = this.FindFunction(ref __name_Bump, "Bump", false);
+        if (__name_Bump.Index == 0) __name_Bump = new("Bump");
+        var funcManaged = this.FindFunction(__name_Bump, false);
         byte* paramsPtr = stackalloc byte[28];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Other, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(OtherComp, paramsPtr + 4);

@@ -100,7 +100,8 @@ public partial class RCreeperVineAttack3 : BmSDK.Engine.Actor, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual void CheckForGuardsWithinZone()
     {
-        var funcManaged = this.FindFunction(ref __name_CheckForGuardsWithinZone, "CheckForGuardsWithinZone", false);
+        if (__name_CheckForGuardsWithinZone.Index == 0) __name_CheckForGuardsWithinZone = new("CheckForGuardsWithinZone");
+        var funcManaged = this.FindFunction(__name_CheckForGuardsWithinZone, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

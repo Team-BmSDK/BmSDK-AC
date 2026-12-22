@@ -84,7 +84,8 @@ public partial class RRbStealthTakeDownStage_GlassWallAttackDLC : BmSDK.BmScript
     /// </summary>
     public unsafe virtual void HandleBreakWallPDLC(BmSDK.Engine.FracturedStaticMeshActor FractureWindow, System.Numerics.Vector3 Loc, System.Numerics.Vector3 Direction)
     {
-        var funcManaged = this.FindFunction(ref __name_HandleBreakWallPDLC, "HandleBreakWallPDLC", false);
+        if (__name_HandleBreakWallPDLC.Index == 0) __name_HandleBreakWallPDLC = new("HandleBreakWallPDLC");
+        var funcManaged = this.FindFunction(__name_HandleBreakWallPDLC, false);
         byte* paramsPtr = stackalloc byte[28];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(FractureWindow, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Loc, paramsPtr + 4);
@@ -99,7 +100,8 @@ public partial class RRbStealthTakeDownStage_GlassWallAttackDLC : BmSDK.BmScript
     /// </summary>
     public unsafe virtual void BreakWallPDLC()
     {
-        var funcManaged = this.FindFunction(ref __name_BreakWallPDLC, "BreakWallPDLC", false);
+        if (__name_BreakWallPDLC.Index == 0) __name_BreakWallPDLC = new("BreakWallPDLC");
+        var funcManaged = this.FindFunction(__name_BreakWallPDLC, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -111,7 +113,8 @@ public partial class RRbStealthTakeDownStage_GlassWallAttackDLC : BmSDK.BmScript
     /// </summary>
     public unsafe override int GetStageAnim()
     {
-        var funcManaged = this.FindFunction(ref __name_GetStageAnim, "GetStageAnim", false);
+        if (__name_GetStageAnim.Index == 0) __name_GetStageAnim = new("GetStageAnim");
+        var funcManaged = this.FindFunction(__name_GetStageAnim, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<int>(paramsPtr + 0);

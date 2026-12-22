@@ -84,7 +84,8 @@ public partial class RFractureManager : BmSDK.Engine.FractureManager, BmSDK.IGam
     /// </summary>
     public unsafe override void SpawnChunkDestroyEffect(BmSDK.Engine.ParticleSystem Effect, BmSDK.GameObject.FBox ChunkBox, System.Numerics.Vector3 ChunkDir, float Scale)
     {
-        var funcManaged = this.FindFunction(ref __name_SpawnChunkDestroyEffect, "SpawnChunkDestroyEffect", false);
+        if (__name_SpawnChunkDestroyEffect.Index == 0) __name_SpawnChunkDestroyEffect = new("SpawnChunkDestroyEffect");
+        var funcManaged = this.FindFunction(__name_SpawnChunkDestroyEffect, false);
         byte* paramsPtr = stackalloc byte[60];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Effect, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ChunkBox, paramsPtr + 4);

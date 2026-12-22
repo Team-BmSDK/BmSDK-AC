@@ -84,7 +84,8 @@ public partial class RZsaszPhone : BmSDK.BmGame.RZsaszPhoneBase, BmSDK.IGameObje
     /// </summary>
     public unsafe override bool CanReachItem(BmSDK.Engine.Pawn CheckingPawn)
     {
-        var funcManaged = this.FindFunction(ref __name_CanReachItem, "CanReachItem", false);
+        if (__name_CanReachItem.Index == 0) __name_CanReachItem = new("CanReachItem");
+        var funcManaged = this.FindFunction(__name_CanReachItem, false);
         byte* paramsPtr = stackalloc byte[48];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(CheckingPawn, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -97,7 +98,8 @@ public partial class RZsaszPhone : BmSDK.BmGame.RZsaszPhoneBase, BmSDK.IGameObje
     /// </summary>
     public unsafe override bool IsActive(BmSDK.BmGame.RPlayerController PC)
     {
-        var funcManaged = this.FindFunction(ref __name_IsActive, "IsActive", false);
+        if (__name_IsActive.Index == 0) __name_IsActive = new("IsActive");
+        var funcManaged = this.FindFunction(__name_IsActive, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(PC, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -136,7 +138,8 @@ public partial class RZsaszPhone : BmSDK.BmGame.RZsaszPhoneBase, BmSDK.IGameObje
     /// </summary>
     public unsafe override void Interact(BmSDK.BmGame.RPlayerController PC)
     {
-        var funcManaged = this.FindFunction(ref __name_Interact, "Interact", false);
+        if (__name_Interact.Index == 0) __name_Interact = new("Interact");
+        var funcManaged = this.FindFunction(__name_Interact, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(PC, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -149,7 +152,8 @@ public partial class RZsaszPhone : BmSDK.BmGame.RZsaszPhoneBase, BmSDK.IGameObje
     /// </summary>
     public unsafe override bool IsButtonPrompt()
     {
-        var funcManaged = this.FindFunction(ref __name_IsButtonPrompt, "IsButtonPrompt", false);
+        if (__name_IsButtonPrompt.Index == 0) __name_IsButtonPrompt = new("IsButtonPrompt");
+        var funcManaged = this.FindFunction(__name_IsButtonPrompt, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
@@ -161,7 +165,8 @@ public partial class RZsaszPhone : BmSDK.BmGame.RZsaszPhoneBase, BmSDK.IGameObje
     /// </summary>
     public unsafe override BmSDK.FString GetPrompt(BmSDK.Engine.PlayerController PC)
     {
-        var funcManaged = this.FindFunction(ref __name_GetPrompt, "GetPrompt", false);
+        if (__name_GetPrompt.Index == 0) __name_GetPrompt = new("GetPrompt");
+        var funcManaged = this.FindFunction(__name_GetPrompt, false);
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(PC, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -187,7 +192,8 @@ public partial class RZsaszPhone : BmSDK.BmGame.RZsaszPhoneBase, BmSDK.IGameObje
     /// </summary>
     public unsafe override void PreStreamOut()
     {
-        var funcManaged = this.FindFunction(ref __name_PreStreamOut, "PreStreamOut", false);
+        if (__name_PreStreamOut.Index == 0) __name_PreStreamOut = new("PreStreamOut");
+        var funcManaged = this.FindFunction(__name_PreStreamOut, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -199,7 +205,8 @@ public partial class RZsaszPhone : BmSDK.BmGame.RZsaszPhoneBase, BmSDK.IGameObje
     /// </summary>
     public unsafe virtual void notifyTriggerVolumeTouch()
     {
-        var funcManaged = this.FindFunction(ref __name_notifyTriggerVolumeTouch, "notifyTriggerVolumeTouch", false);
+        if (__name_notifyTriggerVolumeTouch.Index == 0) __name_notifyTriggerVolumeTouch = new("notifyTriggerVolumeTouch");
+        var funcManaged = this.FindFunction(__name_notifyTriggerVolumeTouch, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

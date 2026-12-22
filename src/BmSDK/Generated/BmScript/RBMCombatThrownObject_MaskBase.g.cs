@@ -79,7 +79,8 @@ public partial class RBMCombatThrownObject_MaskBase : BmSDK.BmGame.RBMCombatThro
     /// </summary>
     public unsafe override void HitSomething(BmSDK.BmGame.RPawnCombat HitPawn, float Speed)
     {
-        var funcManaged = this.FindFunction(ref __name_HitSomething, "HitSomething", false);
+        if (__name_HitSomething.Index == 0) __name_HitSomething = new("HitSomething");
+        var funcManaged = this.FindFunction(__name_HitSomething, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(HitPawn, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Speed, paramsPtr + 4);
@@ -93,7 +94,8 @@ public partial class RBMCombatThrownObject_MaskBase : BmSDK.BmGame.RBMCombatThro
     /// </summary>
     public unsafe override void ThrowWithVelocity(System.Numerics.Vector3 NewVel, System.Numerics.Vector3 NewAngVel = default)
     {
-        var funcManaged = this.FindFunction(ref __name_ThrowWithVelocity, "ThrowWithVelocity", false);
+        if (__name_ThrowWithVelocity.Index == 0) __name_ThrowWithVelocity = new("ThrowWithVelocity");
+        var funcManaged = this.FindFunction(__name_ThrowWithVelocity, false);
         byte* paramsPtr = stackalloc byte[24];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewVel, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewAngVel, paramsPtr + 12);

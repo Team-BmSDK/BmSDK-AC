@@ -169,7 +169,8 @@ public partial class RGFxMovie : BmSDK.GFxUI.GFxMoviePlayer, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual void PlayTapeFinishedCallback()
     {
-        var funcManaged = this.FindFunction(ref __name_PlayTapeFinishedCallback, "PlayTapeFinishedCallback", false);
+        if (__name_PlayTapeFinishedCallback.Index == 0) __name_PlayTapeFinishedCallback = new("PlayTapeFinishedCallback");
+        var funcManaged = this.FindFunction(__name_PlayTapeFinishedCallback, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -181,7 +182,8 @@ public partial class RGFxMovie : BmSDK.GFxUI.GFxMoviePlayer, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual void SetSubtitle(BmSDK.FString TheText)
     {
-        var funcManaged = this.FindFunction(ref __name_SetSubtitle, "SetSubtitle", false);
+        if (__name_SetSubtitle.Index == 0) __name_SetSubtitle = new("SetSubtitle");
+        var funcManaged = this.FindFunction(__name_SetSubtitle, false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(TheText, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -214,7 +216,8 @@ public partial class RGFxMovie : BmSDK.GFxUI.GFxMoviePlayer, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual void RemoveSubtitle()
     {
-        var funcManaged = this.FindFunction(ref __name_RemoveSubtitle, "RemoveSubtitle", false);
+        if (__name_RemoveSubtitle.Index == 0) __name_RemoveSubtitle = new("RemoveSubtitle");
+        var funcManaged = this.FindFunction(__name_RemoveSubtitle, false);
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -280,7 +283,8 @@ public partial class RGFxMovie : BmSDK.GFxUI.GFxMoviePlayer, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual bool Live_IsSignedInOnline()
     {
-        var funcManaged = this.FindFunction(ref __name_Live_IsSignedInOnline, "Live_IsSignedInOnline", false);
+        if (__name_Live_IsSignedInOnline.Index == 0) __name_Live_IsSignedInOnline = new("Live_IsSignedInOnline");
+        var funcManaged = this.FindFunction(__name_Live_IsSignedInOnline, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
@@ -292,7 +296,8 @@ public partial class RGFxMovie : BmSDK.GFxUI.GFxMoviePlayer, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual void GameMovieSetPauseState(bool bPause)
     {
-        var funcManaged = this.FindFunction(ref __name_GameMovieSetPauseState, "GameMovieSetPauseState", false);
+        if (__name_GameMovieSetPauseState.Index == 0) __name_GameMovieSetPauseState = new("GameMovieSetPauseState");
+        var funcManaged = this.FindFunction(__name_GameMovieSetPauseState, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bPause, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -305,7 +310,8 @@ public partial class RGFxMovie : BmSDK.GFxUI.GFxMoviePlayer, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual bool HasGameMovieContent()
     {
-        var funcManaged = this.FindFunction(ref __name_HasGameMovieContent, "HasGameMovieContent", false);
+        if (__name_HasGameMovieContent.Index == 0) __name_HasGameMovieContent = new("HasGameMovieContent");
+        var funcManaged = this.FindFunction(__name_HasGameMovieContent, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
@@ -359,7 +365,8 @@ public partial class RGFxMovie : BmSDK.GFxUI.GFxMoviePlayer, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual void SetToolTip(BmSDK.FString Text = default)
     {
-        var funcManaged = this.FindFunction(ref __name_SetToolTip, "SetToolTip", false);
+        if (__name_SetToolTip.Index == 0) __name_SetToolTip = new("SetToolTip");
+        var funcManaged = this.FindFunction(__name_SetToolTip, false);
         byte* paramsPtr = stackalloc byte[24];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Text, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -510,7 +517,8 @@ public partial class RGFxMovie : BmSDK.GFxUI.GFxMoviePlayer, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual BmSDK.FString GetLanguageExt()
     {
-        var funcManaged = this.FindFunction(ref __name_GetLanguageExt, "GetLanguageExt", false);
+        if (__name_GetLanguageExt.Index == 0) __name_GetLanguageExt = new("GetLanguageExt");
+        var funcManaged = this.FindFunction(__name_GetLanguageExt, false);
         byte* paramsPtr = stackalloc byte[12];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -890,7 +898,8 @@ public partial class RGFxMovie : BmSDK.GFxUI.GFxMoviePlayer, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual void UpdateHudVisibility(bool bVisible)
     {
-        var funcManaged = this.FindFunction(ref __name_UpdateHudVisibility, "UpdateHudVisibility", false);
+        if (__name_UpdateHudVisibility.Index == 0) __name_UpdateHudVisibility = new("UpdateHudVisibility");
+        var funcManaged = this.FindFunction(__name_UpdateHudVisibility, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bVisible, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -916,7 +925,8 @@ public partial class RGFxMovie : BmSDK.GFxUI.GFxMoviePlayer, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual void OnFadeCompleted_Callback()
     {
-        var funcManaged = this.FindFunction(ref __name_OnFadeCompleted_Callback, "OnFadeCompleted_Callback", false);
+        if (__name_OnFadeCompleted_Callback.Index == 0) __name_OnFadeCompleted_Callback = new("OnFadeCompleted_Callback");
+        var funcManaged = this.FindFunction(__name_OnFadeCompleted_Callback, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -928,7 +938,8 @@ public partial class RGFxMovie : BmSDK.GFxUI.GFxMoviePlayer, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual void PopupRequester_Callback(BmSDK.BmGame.RGFxMoviePopupRequester ThePopUpMsg, int ButtonId)
     {
-        var funcManaged = this.FindFunction(ref __name_PopupRequester_Callback, "PopupRequester_Callback", false);
+        if (__name_PopupRequester_Callback.Index == 0) __name_PopupRequester_Callback = new("PopupRequester_Callback");
+        var funcManaged = this.FindFunction(__name_PopupRequester_Callback, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ThePopUpMsg, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ButtonId, paramsPtr + 4);
@@ -1053,7 +1064,8 @@ public partial class RGFxMovie : BmSDK.GFxUI.GFxMoviePlayer, BmSDK.IGameObject
     /// </summary>
     public unsafe override void Init(BmSDK.Engine.LocalPlayer LocPlay = default)
     {
-        var funcManaged = this.FindFunction(ref __name_Init, "Init", false);
+        if (__name_Init.Index == 0) __name_Init = new("Init");
+        var funcManaged = this.FindFunction(__name_Init, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(LocPlay, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -1066,7 +1078,8 @@ public partial class RGFxMovie : BmSDK.GFxUI.GFxMoviePlayer, BmSDK.IGameObject
     /// </summary>
     public unsafe override BmSDK.Engine.PlayerController GetPC()
     {
-        var funcManaged = this.FindFunction(ref __name_GetPC, "GetPC", false);
+        if (__name_GetPC.Index == 0) __name_GetPC = new("GetPC");
+        var funcManaged = this.FindFunction(__name_GetPC, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.PlayerController>(paramsPtr + 0);
@@ -1078,7 +1091,8 @@ public partial class RGFxMovie : BmSDK.GFxUI.GFxMoviePlayer, BmSDK.IGameObject
     /// </summary>
     public unsafe override BmSDK.Engine.LocalPlayer GetLP()
     {
-        var funcManaged = this.FindFunction(ref __name_GetLP, "GetLP", false);
+        if (__name_GetLP.Index == 0) __name_GetLP = new("GetLP");
+        var funcManaged = this.FindFunction(__name_GetLP, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.LocalPlayer>(paramsPtr + 0);

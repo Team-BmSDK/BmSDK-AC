@@ -84,7 +84,8 @@ public partial class RShieldRas_StatueHard : BmSDK.BmScript.RShieldRas_StatueEas
     /// </summary>
     public unsafe override void SetYawOffsets()
     {
-        var funcManaged = this.FindFunction(ref __name_SetYawOffsets, "SetYawOffsets", false);
+        if (__name_SetYawOffsets.Index == 0) __name_SetYawOffsets = new("SetYawOffsets");
+        var funcManaged = this.FindFunction(__name_SetYawOffsets, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

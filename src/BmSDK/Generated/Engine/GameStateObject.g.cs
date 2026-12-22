@@ -84,7 +84,8 @@ public partial class GameStateObject : BmSDK.Engine.GameplayEventsHandler, BmSDK
     /// </summary>
     public unsafe override void PreProcessStream()
     {
-        var funcManaged = this.FindFunction(ref __name_PreProcessStream, "PreProcessStream", false);
+        if (__name_PreProcessStream.Index == 0) __name_PreProcessStream = new("PreProcessStream");
+        var funcManaged = this.FindFunction(__name_PreProcessStream, false);
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;

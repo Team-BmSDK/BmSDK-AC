@@ -84,7 +84,8 @@ public partial class NxForceFieldTornado : BmSDK.Engine.NxForceField, BmSDK.IGam
     /// </summary>
     public unsafe override void DoInitRBPhys()
     {
-        var funcManaged = this.FindFunction(ref __name_DoInitRBPhys, "DoInitRBPhys", false);
+        if (__name_DoInitRBPhys.Index == 0) __name_DoInitRBPhys = new("DoInitRBPhys");
+        var funcManaged = this.FindFunction(__name_DoInitRBPhys, false);
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;

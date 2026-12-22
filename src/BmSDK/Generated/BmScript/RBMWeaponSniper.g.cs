@@ -84,7 +84,8 @@ public partial class RBMWeaponSniper : BmSDK.BmGame.RBMWeaponSniperBase, BmSDK.I
     /// </summary>
     public unsafe override void SetupWeaponAudio()
     {
-        var funcManaged = this.FindFunction(ref __name_SetupWeaponAudio, "SetupWeaponAudio", false);
+        if (__name_SetupWeaponAudio.Index == 0) __name_SetupWeaponAudio = new("SetupWeaponAudio");
+        var funcManaged = this.FindFunction(__name_SetupWeaponAudio, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -96,7 +97,8 @@ public partial class RBMWeaponSniper : BmSDK.BmGame.RBMWeaponSniperBase, BmSDK.I
     /// </summary>
     public unsafe override void Tick(float DeltaTime)
     {
-        var funcManaged = this.FindFunction(ref __name_Tick, "Tick", false);
+        if (__name_Tick.Index == 0) __name_Tick = new("Tick");
+        var funcManaged = this.FindFunction(__name_Tick, false);
         byte* paramsPtr = stackalloc byte[72];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -109,7 +111,8 @@ public partial class RBMWeaponSniper : BmSDK.BmGame.RBMWeaponSniperBase, BmSDK.I
     /// </summary>
     public unsafe override void StartWeaponFireAudio(bool Burst)
     {
-        var funcManaged = this.FindFunction(ref __name_StartWeaponFireAudio, "StartWeaponFireAudio", false);
+        if (__name_StartWeaponFireAudio.Index == 0) __name_StartWeaponFireAudio = new("StartWeaponFireAudio");
+        var funcManaged = this.FindFunction(__name_StartWeaponFireAudio, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Burst, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -122,7 +125,8 @@ public partial class RBMWeaponSniper : BmSDK.BmGame.RBMWeaponSniperBase, BmSDK.I
     /// </summary>
     public unsafe override System.Numerics.Vector3 GetLookFromLocation()
     {
-        var funcManaged = this.FindFunction(ref __name_GetLookFromLocation, "GetLookFromLocation", false);
+        if (__name_GetLookFromLocation.Index == 0) __name_GetLookFromLocation = new("GetLookFromLocation");
+        var funcManaged = this.FindFunction(__name_GetLookFromLocation, false);
         byte* paramsPtr = stackalloc byte[36];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 0);
@@ -134,7 +138,8 @@ public partial class RBMWeaponSniper : BmSDK.BmGame.RBMWeaponSniperBase, BmSDK.I
     /// </summary>
     public unsafe virtual void TurnOffVisibleSight()
     {
-        var funcManaged = this.FindFunction(ref __name_TurnOffVisibleSight, "TurnOffVisibleSight", false);
+        if (__name_TurnOffVisibleSight.Index == 0) __name_TurnOffVisibleSight = new("TurnOffVisibleSight");
+        var funcManaged = this.FindFunction(__name_TurnOffVisibleSight, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -146,7 +151,8 @@ public partial class RBMWeaponSniper : BmSDK.BmGame.RBMWeaponSniperBase, BmSDK.I
     /// </summary>
     public unsafe virtual void TurnOnVisibleSight()
     {
-        var funcManaged = this.FindFunction(ref __name_TurnOnVisibleSight, "TurnOnVisibleSight", false);
+        if (__name_TurnOnVisibleSight.Index == 0) __name_TurnOnVisibleSight = new("TurnOnVisibleSight");
+        var funcManaged = this.FindFunction(__name_TurnOnVisibleSight, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -158,7 +164,8 @@ public partial class RBMWeaponSniper : BmSDK.BmGame.RBMWeaponSniperBase, BmSDK.I
     /// </summary>
     public unsafe override BmSDK.BmGame.RBMCombatThrownObject Drop()
     {
-        var funcManaged = this.FindFunction(ref __name_Drop, "Drop", false);
+        if (__name_Drop.Index == 0) __name_Drop = new("Drop");
+        var funcManaged = this.FindFunction(__name_Drop, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RBMCombatThrownObject>(paramsPtr + 0);
@@ -170,7 +177,8 @@ public partial class RBMWeaponSniper : BmSDK.BmGame.RBMWeaponSniperBase, BmSDK.I
     /// </summary>
     public unsafe override void AttachWeapon()
     {
-        var funcManaged = this.FindFunction(ref __name_AttachWeapon, "AttachWeapon", false);
+        if (__name_AttachWeapon.Index == 0) __name_AttachWeapon = new("AttachWeapon");
+        var funcManaged = this.FindFunction(__name_AttachWeapon, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -195,7 +203,8 @@ public partial class RBMWeaponSniper : BmSDK.BmGame.RBMWeaponSniperBase, BmSDK.I
     /// </summary>
     public unsafe override BmSDK.BmGame.RWeaponConfig CreateWeaponConfig(BmSDK.GameObject NewOwner)
     {
-        var funcManaged = this.FindFunction(ref __name_CreateWeaponConfig, "CreateWeaponConfig", false);
+        if (__name_CreateWeaponConfig.Index == 0) __name_CreateWeaponConfig = new("CreateWeaponConfig");
+        var funcManaged = this.FindFunction(__name_CreateWeaponConfig, false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewOwner, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -225,7 +234,8 @@ public partial class RBMWeaponSniper : BmSDK.BmGame.RBMWeaponSniperBase, BmSDK.I
     /// </summary>
     public unsafe override BmSDK.Engine.AnimSet GetRECHitReactionAnimset()
     {
-        var funcManaged = this.FindFunction(ref __name_GetRECHitReactionAnimset, "GetRECHitReactionAnimset", false);
+        if (__name_GetRECHitReactionAnimset.Index == 0) __name_GetRECHitReactionAnimset = new("GetRECHitReactionAnimset");
+        var funcManaged = this.FindFunction(__name_GetRECHitReactionAnimset, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AnimSet>(paramsPtr + 0);

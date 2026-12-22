@@ -111,7 +111,8 @@ public partial class UIDataProvider_PlayerAchievements : BmSDK.Engine.UIDataProv
     /// </summary>
     public unsafe override void OnUnregister()
     {
-        var funcManaged = this.FindFunction(ref __name_OnUnregister, "OnUnregister", false);
+        if (__name_OnUnregister.Index == 0) __name_OnUnregister = new("OnUnregister");
+        var funcManaged = this.FindFunction(__name_OnUnregister, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -123,7 +124,8 @@ public partial class UIDataProvider_PlayerAchievements : BmSDK.Engine.UIDataProv
     /// </summary>
     public unsafe override void OnRegister(BmSDK.Engine.LocalPlayer InPlayer)
     {
-        var funcManaged = this.FindFunction(ref __name_OnRegister, "OnRegister", false);
+        if (__name_OnRegister.Index == 0) __name_OnRegister = new("OnRegister");
+        var funcManaged = this.FindFunction(__name_OnRegister, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(InPlayer, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -164,7 +166,8 @@ public partial class UIDataProvider_PlayerAchievements : BmSDK.Engine.UIDataProv
     /// </summary>
     public unsafe virtual void PopulateAchievementIcons()
     {
-        var funcManaged = this.FindFunction(ref __name_PopulateAchievementIcons, "PopulateAchievementIcons", false);
+        if (__name_PopulateAchievementIcons.Index == 0) __name_PopulateAchievementIcons = new("PopulateAchievementIcons");
+        var funcManaged = this.FindFunction(__name_PopulateAchievementIcons, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

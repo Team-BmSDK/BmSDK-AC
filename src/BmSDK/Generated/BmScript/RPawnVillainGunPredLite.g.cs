@@ -103,7 +103,8 @@ public partial class RPawnVillainGunPredLite : BmSDK.BmGame.RPawnVillainGunPredB
     /// </summary>
     public unsafe override BmSDK.BmGame.RBMWeapon CreateWeapon()
     {
-        var funcManaged = this.FindFunction(ref __name_CreateWeapon, "CreateWeapon", false);
+        if (__name_CreateWeapon.Index == 0) __name_CreateWeapon = new("CreateWeapon");
+        var funcManaged = this.FindFunction(__name_CreateWeapon, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RBMWeapon>(paramsPtr + 0);

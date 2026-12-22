@@ -79,7 +79,8 @@ public partial class RBMWeaponStunStickBase : BmSDK.BmGame.RBMWeaponMelee, BmSDK
     /// </summary>
     public unsafe override float GetBatClawPriority()
     {
-        var funcManaged = this.FindFunction(ref __name_GetBatClawPriority, "GetBatClawPriority", false);
+        if (__name_GetBatClawPriority.Index == 0) __name_GetBatClawPriority = new("GetBatClawPriority");
+        var funcManaged = this.FindFunction(__name_GetBatClawPriority, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<float>(paramsPtr + 0);
@@ -91,7 +92,8 @@ public partial class RBMWeaponStunStickBase : BmSDK.BmGame.RBMWeaponMelee, BmSDK
     /// </summary>
     public unsafe override float GetRECPriority()
     {
-        var funcManaged = this.FindFunction(ref __name_GetRECPriority, "GetRECPriority", false);
+        if (__name_GetRECPriority.Index == 0) __name_GetRECPriority = new("GetRECPriority");
+        var funcManaged = this.FindFunction(__name_GetRECPriority, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<float>(paramsPtr + 0);
@@ -103,7 +105,8 @@ public partial class RBMWeaponStunStickBase : BmSDK.BmGame.RBMWeaponMelee, BmSDK
     /// </summary>
     public unsafe override BmSDK.Class GetRECFlailDamageType()
     {
-        var funcManaged = this.FindFunction(ref __name_GetRECFlailDamageType, "GetRECFlailDamageType", false);
+        if (__name_GetRECFlailDamageType.Index == 0) __name_GetRECFlailDamageType = new("GetRECFlailDamageType");
+        var funcManaged = this.FindFunction(__name_GetRECFlailDamageType, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Class>(paramsPtr + 0);
@@ -115,7 +118,8 @@ public partial class RBMWeaponStunStickBase : BmSDK.BmGame.RBMWeaponMelee, BmSDK
     /// </summary>
     public unsafe override void Tick(float DeltaTime)
     {
-        var funcManaged = this.FindFunction(ref __name_Tick, "Tick", false);
+        if (__name_Tick.Index == 0) __name_Tick = new("Tick");
+        var funcManaged = this.FindFunction(__name_Tick, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -128,7 +132,8 @@ public partial class RBMWeaponStunStickBase : BmSDK.BmGame.RBMWeaponMelee, BmSDK
     /// </summary>
     public unsafe virtual void HitTarget()
     {
-        var funcManaged = this.FindFunction(ref __name_HitTarget, "HitTarget", false);
+        if (__name_HitTarget.Index == 0) __name_HitTarget = new("HitTarget");
+        var funcManaged = this.FindFunction(__name_HitTarget, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -140,7 +145,8 @@ public partial class RBMWeaponStunStickBase : BmSDK.BmGame.RBMWeaponMelee, BmSDK
     /// </summary>
     public unsafe virtual void TurnOff()
     {
-        var funcManaged = this.FindFunction(ref __name_TurnOff, "TurnOff", false);
+        if (__name_TurnOff.Index == 0) __name_TurnOff = new("TurnOff");
+        var funcManaged = this.FindFunction(__name_TurnOff, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -152,7 +158,8 @@ public partial class RBMWeaponStunStickBase : BmSDK.BmGame.RBMWeaponMelee, BmSDK
     /// </summary>
     public unsafe virtual void TurnOn()
     {
-        var funcManaged = this.FindFunction(ref __name_TurnOn, "TurnOn", false);
+        if (__name_TurnOn.Index == 0) __name_TurnOn = new("TurnOn");
+        var funcManaged = this.FindFunction(__name_TurnOn, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

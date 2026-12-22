@@ -84,7 +84,8 @@ public partial class RLevelTransitionManHoleCover : BmSDK.BmGame.RLevelTransitio
     /// </summary>
     public unsafe override void PostBeginPlay()
     {
-        var funcManaged = this.FindFunction(ref __name_PostBeginPlay, "PostBeginPlay", false);
+        if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
+        var funcManaged = this.FindFunction(__name_PostBeginPlay, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -96,7 +97,8 @@ public partial class RLevelTransitionManHoleCover : BmSDK.BmGame.RLevelTransitio
     /// </summary>
     public unsafe override void StartLevelFromHere(bool LevelStart = default)
     {
-        var funcManaged = this.FindFunction(ref __name_StartLevelFromHere, "StartLevelFromHere", false);
+        if (__name_StartLevelFromHere.Index == 0) __name_StartLevelFromHere = new("StartLevelFromHere");
+        var funcManaged = this.FindFunction(__name_StartLevelFromHere, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(LevelStart, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -109,7 +111,8 @@ public partial class RLevelTransitionManHoleCover : BmSDK.BmGame.RLevelTransitio
     /// </summary>
     public unsafe override void ExitPlayerFromTransition()
     {
-        var funcManaged = this.FindFunction(ref __name_ExitPlayerFromTransition, "ExitPlayerFromTransition", false);
+        if (__name_ExitPlayerFromTransition.Index == 0) __name_ExitPlayerFromTransition = new("ExitPlayerFromTransition");
+        var funcManaged = this.FindFunction(__name_ExitPlayerFromTransition, false);
         byte* paramsPtr = stackalloc byte[124];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -134,7 +137,8 @@ public partial class RLevelTransitionManHoleCover : BmSDK.BmGame.RLevelTransitio
     /// </summary>
     public unsafe override void DetachVisibleComponents()
     {
-        var funcManaged = this.FindFunction(ref __name_DetachVisibleComponents, "DetachVisibleComponents", false);
+        if (__name_DetachVisibleComponents.Index == 0) __name_DetachVisibleComponents = new("DetachVisibleComponents");
+        var funcManaged = this.FindFunction(__name_DetachVisibleComponents, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -146,7 +150,8 @@ public partial class RLevelTransitionManHoleCover : BmSDK.BmGame.RLevelTransitio
     /// </summary>
     public unsafe override void AttachVisibleComponents()
     {
-        var funcManaged = this.FindFunction(ref __name_AttachVisibleComponents, "AttachVisibleComponents", false);
+        if (__name_AttachVisibleComponents.Index == 0) __name_AttachVisibleComponents = new("AttachVisibleComponents");
+        var funcManaged = this.FindFunction(__name_AttachVisibleComponents, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -158,7 +163,8 @@ public partial class RLevelTransitionManHoleCover : BmSDK.BmGame.RLevelTransitio
     /// </summary>
     public unsafe override void HandleKismetAction(int Index, BmSDK.BmGame.RSeqAct_LockDown Action)
     {
-        var funcManaged = this.FindFunction(ref __name_HandleKismetAction, "HandleKismetAction", false);
+        if (__name_HandleKismetAction.Index == 0) __name_HandleKismetAction = new("HandleKismetAction");
+        var funcManaged = this.FindFunction(__name_HandleKismetAction, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Index, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Action, paramsPtr + 4);

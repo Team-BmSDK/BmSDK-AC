@@ -84,7 +84,8 @@ public partial class RRECMotor : BmSDK.BmScript.RMagneticSurfaceSM, BmSDK.IGameO
     /// </summary>
     public unsafe override void MotorJammed()
     {
-        var funcManaged = this.FindFunction(ref __name_MotorJammed, "MotorJammed", false);
+        if (__name_MotorJammed.Index == 0) __name_MotorJammed = new("MotorJammed");
+        var funcManaged = this.FindFunction(__name_MotorJammed, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -96,7 +97,8 @@ public partial class RRECMotor : BmSDK.BmScript.RMagneticSurfaceSM, BmSDK.IGameO
     /// </summary>
     public unsafe override void StopMotor()
     {
-        var funcManaged = this.FindFunction(ref __name_StopMotor, "StopMotor", false);
+        if (__name_StopMotor.Index == 0) __name_StopMotor = new("StopMotor");
+        var funcManaged = this.FindFunction(__name_StopMotor, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -108,7 +110,8 @@ public partial class RRECMotor : BmSDK.BmScript.RMagneticSurfaceSM, BmSDK.IGameO
     /// </summary>
     public unsafe override void PlayMotorDown()
     {
-        var funcManaged = this.FindFunction(ref __name_PlayMotorDown, "PlayMotorDown", false);
+        if (__name_PlayMotorDown.Index == 0) __name_PlayMotorDown = new("PlayMotorDown");
+        var funcManaged = this.FindFunction(__name_PlayMotorDown, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -120,7 +123,8 @@ public partial class RRECMotor : BmSDK.BmScript.RMagneticSurfaceSM, BmSDK.IGameO
     /// </summary>
     public unsafe override void PlayMotorUp()
     {
-        var funcManaged = this.FindFunction(ref __name_PlayMotorUp, "PlayMotorUp", false);
+        if (__name_PlayMotorUp.Index == 0) __name_PlayMotorUp = new("PlayMotorUp");
+        var funcManaged = this.FindFunction(__name_PlayMotorUp, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -132,7 +136,8 @@ public partial class RRECMotor : BmSDK.BmScript.RMagneticSurfaceSM, BmSDK.IGameO
     /// </summary>
     public unsafe override void PostBeginPlay()
     {
-        var funcManaged = this.FindFunction(ref __name_PostBeginPlay, "PostBeginPlay", false);
+        if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
+        var funcManaged = this.FindFunction(__name_PostBeginPlay, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

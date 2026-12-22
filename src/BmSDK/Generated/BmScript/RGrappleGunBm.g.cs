@@ -84,7 +84,8 @@ public partial class RGrappleGunBm : BmSDK.BmGame.RGrappleGun, BmSDK.IGameObject
     /// </summary>
     public unsafe override void SucceedBoost()
     {
-        var funcManaged = this.FindFunction(ref __name_SucceedBoost, "SucceedBoost", false);
+        if (__name_SucceedBoost.Index == 0) __name_SucceedBoost = new("SucceedBoost");
+        var funcManaged = this.FindFunction(__name_SucceedBoost, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -96,7 +97,8 @@ public partial class RGrappleGunBm : BmSDK.BmGame.RGrappleGun, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual void GrappleBoostFailTimeout()
     {
-        var funcManaged = this.FindFunction(ref __name_GrappleBoostFailTimeout, "GrappleBoostFailTimeout", false);
+        if (__name_GrappleBoostFailTimeout.Index == 0) __name_GrappleBoostFailTimeout = new("GrappleBoostFailTimeout");
+        var funcManaged = this.FindFunction(__name_GrappleBoostFailTimeout, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -108,7 +110,8 @@ public partial class RGrappleGunBm : BmSDK.BmGame.RGrappleGun, BmSDK.IGameObject
     /// </summary>
     public unsafe override void FailedBoost()
     {
-        var funcManaged = this.FindFunction(ref __name_FailedBoost, "FailedBoost", false);
+        if (__name_FailedBoost.Index == 0) __name_FailedBoost = new("FailedBoost");
+        var funcManaged = this.FindFunction(__name_FailedBoost, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -120,7 +123,8 @@ public partial class RGrappleGunBm : BmSDK.BmGame.RGrappleGun, BmSDK.IGameObject
     /// </summary>
     public unsafe override void AttachToHand(BmSDK.FName CustomBone = default)
     {
-        var funcManaged = this.FindFunction(ref __name_AttachToHand, "AttachToHand", false);
+        if (__name_AttachToHand.Index == 0) __name_AttachToHand = new("AttachToHand");
+        var funcManaged = this.FindFunction(__name_AttachToHand, false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(CustomBone, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);

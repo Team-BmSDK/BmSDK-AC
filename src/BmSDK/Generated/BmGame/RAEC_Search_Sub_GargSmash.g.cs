@@ -110,7 +110,8 @@ public partial class RAEC_Search_Sub_GargSmash : BmSDK.BmGame.RAEC_Search_Sub, B
     /// </summary>
     public unsafe override void AtUltimateDest()
     {
-        var funcManaged = this.FindFunction(ref __name_AtUltimateDest, "AtUltimateDest", false);
+        if (__name_AtUltimateDest.Index == 0) __name_AtUltimateDest = new("AtUltimateDest");
+        var funcManaged = this.FindFunction(__name_AtUltimateDest, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -135,7 +136,8 @@ public partial class RAEC_Search_Sub_GargSmash : BmSDK.BmGame.RAEC_Search_Sub, B
     /// </summary>
     public unsafe override void NotifyGunEmpty()
     {
-        var funcManaged = this.FindFunction(ref __name_NotifyGunEmpty, "NotifyGunEmpty", false);
+        if (__name_NotifyGunEmpty.Index == 0) __name_NotifyGunEmpty = new("NotifyGunEmpty");
+        var funcManaged = this.FindFunction(__name_NotifyGunEmpty, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -147,7 +149,8 @@ public partial class RAEC_Search_Sub_GargSmash : BmSDK.BmGame.RAEC_Search_Sub, B
     /// </summary>
     public unsafe override void PreStreamOut()
     {
-        var funcManaged = this.FindFunction(ref __name_PreStreamOut, "PreStreamOut", false);
+        if (__name_PreStreamOut.Index == 0) __name_PreStreamOut = new("PreStreamOut");
+        var funcManaged = this.FindFunction(__name_PreStreamOut, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

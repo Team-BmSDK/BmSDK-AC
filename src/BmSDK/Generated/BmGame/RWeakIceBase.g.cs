@@ -84,7 +84,8 @@ public partial class RWeakIceBase : BmSDK.Engine.Actor, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual void BreakFromDive()
     {
-        var funcManaged = this.FindFunction(ref __name_BreakFromDive, "BreakFromDive", false);
+        if (__name_BreakFromDive.Index == 0) __name_BreakFromDive = new("BreakFromDive");
+        var funcManaged = this.FindFunction(__name_BreakFromDive, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

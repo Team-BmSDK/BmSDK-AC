@@ -84,7 +84,8 @@ public partial class RBMBehaviour_BatarangStartle : BmSDK.BmGame.RBMBehaviour_Ba
     /// </summary>
     public unsafe override void SetThreatLocation(System.Numerics.Vector3 NewLoc)
     {
-        var funcManaged = this.FindFunction(ref __name_SetThreatLocation, "SetThreatLocation", false);
+        if (__name_SetThreatLocation.Index == 0) __name_SetThreatLocation = new("SetThreatLocation");
+        var funcManaged = this.FindFunction(__name_SetThreatLocation, false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewLoc, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);

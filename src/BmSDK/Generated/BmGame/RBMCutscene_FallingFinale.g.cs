@@ -84,7 +84,8 @@ public partial class RBMCutscene_FallingFinale : BmSDK.BmGame.RBMCutscene_Silent
     /// </summary>
     public unsafe override void ResetViewTarget()
     {
-        var funcManaged = this.FindFunction(ref __name_ResetViewTarget, "ResetViewTarget", false);
+        if (__name_ResetViewTarget.Index == 0) __name_ResetViewTarget = new("ResetViewTarget");
+        var funcManaged = this.FindFunction(__name_ResetViewTarget, false);
         byte* paramsPtr = stackalloc byte[36];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

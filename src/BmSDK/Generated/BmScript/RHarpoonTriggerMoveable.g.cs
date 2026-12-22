@@ -84,7 +84,8 @@ public partial class RHarpoonTriggerMoveable : BmSDK.BmScript.RHarpoonTrigger, B
     /// </summary>
     public unsafe override void GoPhysics()
     {
-        var funcManaged = this.FindFunction(ref __name_GoPhysics, "GoPhysics", false);
+        if (__name_GoPhysics.Index == 0) __name_GoPhysics = new("GoPhysics");
+        var funcManaged = this.FindFunction(__name_GoPhysics, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -96,7 +97,8 @@ public partial class RHarpoonTriggerMoveable : BmSDK.BmScript.RHarpoonTrigger, B
     /// </summary>
     public unsafe override void OnDestroy(BmSDK.Engine.SeqAct_Destroy Action)
     {
-        var funcManaged = this.FindFunction(ref __name_OnDestroy, "OnDestroy", false);
+        if (__name_OnDestroy.Index == 0) __name_OnDestroy = new("OnDestroy");
+        var funcManaged = this.FindFunction(__name_OnDestroy, false);
         byte* paramsPtr = stackalloc byte[116];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Action, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);

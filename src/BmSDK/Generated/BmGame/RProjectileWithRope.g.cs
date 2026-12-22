@@ -84,7 +84,8 @@ public partial class RProjectileWithRope : BmSDK.Engine.Actor, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual void ReachedDest()
     {
-        var funcManaged = this.FindFunction(ref __name_ReachedDest, "ReachedDest", false);
+        if (__name_ReachedDest.Index == 0) __name_ReachedDest = new("ReachedDest");
+        var funcManaged = this.FindFunction(__name_ReachedDest, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -161,7 +162,8 @@ public partial class RProjectileWithRope : BmSDK.Engine.Actor, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual void Hide(bool NewHidden)
     {
-        var funcManaged = this.FindFunction(ref __name_Hide, "Hide", false);
+        if (__name_Hide.Index == 0) __name_Hide = new("Hide");
+        var funcManaged = this.FindFunction(__name_Hide, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewHidden, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -187,7 +189,8 @@ public partial class RProjectileWithRope : BmSDK.Engine.Actor, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual void Fire(System.Numerics.Vector3 To)
     {
-        var funcManaged = this.FindFunction(ref __name_Fire, "Fire", false);
+        if (__name_Fire.Index == 0) __name_Fire = new("Fire");
+        var funcManaged = this.FindFunction(__name_Fire, false);
         byte* paramsPtr = stackalloc byte[24];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(To, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);

@@ -123,7 +123,8 @@ public partial class RInventoryManager : BmSDK.Engine.InventoryManager, BmSDK.IG
     /// </summary>
     public unsafe virtual void TryToSelectBatarang()
     {
-        var funcManaged = this.FindFunction(ref __name_TryToSelectBatarang, "TryToSelectBatarang", false);
+        if (__name_TryToSelectBatarang.Index == 0) __name_TryToSelectBatarang = new("TryToSelectBatarang");
+        var funcManaged = this.FindFunction(__name_TryToSelectBatarang, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -248,7 +249,8 @@ public partial class RInventoryManager : BmSDK.Engine.InventoryManager, BmSDK.IG
     /// </summary>
     public unsafe override bool AddInventory(BmSDK.Engine.Inventory NewItem, bool bDoNotActivate = default)
     {
-        var funcManaged = this.FindFunction(ref __name_AddInventory, "AddInventory", false);
+        if (__name_AddInventory.Index == 0) __name_AddInventory = new("AddInventory");
+        var funcManaged = this.FindFunction(__name_AddInventory, false);
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewItem, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bDoNotActivate, paramsPtr + 4);

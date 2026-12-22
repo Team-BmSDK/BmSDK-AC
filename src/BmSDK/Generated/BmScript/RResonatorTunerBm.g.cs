@@ -84,7 +84,8 @@ public partial class RResonatorTunerBm : BmSDK.BmGame.RResonatorTuner, BmSDK.IGa
     /// </summary>
     public unsafe virtual void ConversationReTriggerTimeout()
     {
-        var funcManaged = this.FindFunction(ref __name_ConversationReTriggerTimeout, "ConversationReTriggerTimeout", false);
+        if (__name_ConversationReTriggerTimeout.Index == 0) __name_ConversationReTriggerTimeout = new("ConversationReTriggerTimeout");
+        var funcManaged = this.FindFunction(__name_ConversationReTriggerTimeout, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -96,7 +97,8 @@ public partial class RResonatorTunerBm : BmSDK.BmGame.RResonatorTuner, BmSDK.IGa
     /// </summary>
     public unsafe override void PlayCodesNeededDialogue()
     {
-        var funcManaged = this.FindFunction(ref __name_PlayCodesNeededDialogue, "PlayCodesNeededDialogue", false);
+        if (__name_PlayCodesNeededDialogue.Index == 0) __name_PlayCodesNeededDialogue = new("PlayCodesNeededDialogue");
+        var funcManaged = this.FindFunction(__name_PlayCodesNeededDialogue, false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

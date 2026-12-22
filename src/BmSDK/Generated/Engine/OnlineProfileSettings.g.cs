@@ -84,7 +84,8 @@ public partial class OnlineProfileSettings : BmSDK.Engine.OnlinePlayerStorage, B
     /// </summary>
     public unsafe override void SetToDefaults()
     {
-        var funcManaged = this.FindFunction(ref __name_SetToDefaults, "SetToDefaults", false);
+        if (__name_SetToDefaults.Index == 0) __name_SetToDefaults = new("SetToDefaults");
+        var funcManaged = this.FindFunction(__name_SetToDefaults, false);
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;

@@ -79,7 +79,8 @@ public partial class OnlineStatsRead : BmSDK.Engine.OnlineStats, BmSDK.IGameObje
     /// </summary>
     public unsafe virtual void OnReadComplete()
     {
-        var funcManaged = this.FindFunction(ref __name_OnReadComplete, "OnReadComplete", false);
+        if (__name_OnReadComplete.Index == 0) __name_OnReadComplete = new("OnReadComplete");
+        var funcManaged = this.FindFunction(__name_OnReadComplete, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

@@ -84,7 +84,8 @@ public partial class InGameAdManager : BmSDK.GameObject, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual void OnUserClosedAdvertisement()
     {
-        var funcManaged = this.FindFunction(ref __name_OnUserClosedAdvertisement, "OnUserClosedAdvertisement", false);
+        if (__name_OnUserClosedAdvertisement.Index == 0) __name_OnUserClosedAdvertisement = new("OnUserClosedAdvertisement");
+        var funcManaged = this.FindFunction(__name_OnUserClosedAdvertisement, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -96,7 +97,8 @@ public partial class InGameAdManager : BmSDK.GameObject, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual void OnUserClickedBanner()
     {
-        var funcManaged = this.FindFunction(ref __name_OnUserClickedBanner, "OnUserClickedBanner", false);
+        if (__name_OnUserClickedBanner.Index == 0) __name_OnUserClickedBanner = new("OnUserClickedBanner");
+        var funcManaged = this.FindFunction(__name_OnUserClickedBanner, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

@@ -79,7 +79,8 @@ public partial class AkSoundActor : BmSDK.Engine.Actor, BmSDK.IGameObject
     /// </summary>
     public unsafe override BmSDK.Engine.AkComponent GetAkComponent(bool AllowCreate = default)
     {
-        var funcManaged = this.FindFunction(ref __name_GetAkComponent, "GetAkComponent", false);
+        if (__name_GetAkComponent.Index == 0) __name_GetAkComponent = new("GetAkComponent");
+        var funcManaged = this.FindFunction(__name_GetAkComponent, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(AllowCreate, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;

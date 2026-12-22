@@ -434,7 +434,8 @@ public partial class AkWwise : BmSDK.GameObject, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual void AkMusicCallback(int CallbackFlags, int MarkerID)
     {
-        var funcManaged = this.FindFunction(ref __name_AkMusicCallback, "AkMusicCallback", false);
+        if (__name_AkMusicCallback.Index == 0) __name_AkMusicCallback = new("AkMusicCallback");
+        var funcManaged = this.FindFunction(__name_AkMusicCallback, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(CallbackFlags, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(MarkerID, paramsPtr + 4);
@@ -466,7 +467,8 @@ public partial class AkWwise : BmSDK.GameObject, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual void AkSoundCallback(int CallbackFlags, BmSDK.Engine.AkWwise.FAkSoundHandle SoundHandle, int MarkerID)
     {
-        var funcManaged = this.FindFunction(ref __name_AkSoundCallback, "AkSoundCallback", false);
+        if (__name_AkSoundCallback.Index == 0) __name_AkSoundCallback = new("AkSoundCallback");
+        var funcManaged = this.FindFunction(__name_AkSoundCallback, false);
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(CallbackFlags, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(SoundHandle, paramsPtr + 4);

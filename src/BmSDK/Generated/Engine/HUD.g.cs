@@ -84,7 +84,8 @@ public partial class HUD : BmSDK.Engine.Actor, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual void PlayerOwnerDied()
     {
-        var funcManaged = this.FindFunction(ref __name_PlayerOwnerDied, "PlayerOwnerDied", false);
+        if (__name_PlayerOwnerDied.Index == 0) __name_PlayerOwnerDied = new("PlayerOwnerDied");
+        var funcManaged = this.FindFunction(__name_PlayerOwnerDied, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -311,7 +312,8 @@ public partial class HUD : BmSDK.Engine.Actor, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual void DisplayBadConnectionAlert()
     {
-        var funcManaged = this.FindFunction(ref __name_DisplayBadConnectionAlert, "DisplayBadConnectionAlert", false);
+        if (__name_DisplayBadConnectionAlert.Index == 0) __name_DisplayBadConnectionAlert = new("DisplayBadConnectionAlert");
+        var funcManaged = this.FindFunction(__name_DisplayBadConnectionAlert, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -323,7 +325,8 @@ public partial class HUD : BmSDK.Engine.Actor, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual void DrawHUD()
     {
-        var funcManaged = this.FindFunction(ref __name_DrawHUD, "DrawHUD", false);
+        if (__name_DrawHUD.Index == 0) __name_DrawHUD = new("DrawHUD");
+        var funcManaged = this.FindFunction(__name_DrawHUD, false);
         byte* paramsPtr = stackalloc byte[24];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -335,7 +338,8 @@ public partial class HUD : BmSDK.Engine.Actor, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual void PostRender()
     {
-        var funcManaged = this.FindFunction(ref __name_PostRender, "PostRender", false);
+        if (__name_PostRender.Index == 0) __name_PostRender = new("PostRender");
+        var funcManaged = this.FindFunction(__name_PostRender, false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -478,7 +482,8 @@ public partial class HUD : BmSDK.Engine.Actor, BmSDK.IGameObject
     /// </summary>
     public unsafe override void PostBeginPlay()
     {
-        var funcManaged = this.FindFunction(ref __name_PostBeginPlay, "PostBeginPlay", false);
+        if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
+        var funcManaged = this.FindFunction(__name_PostBeginPlay, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

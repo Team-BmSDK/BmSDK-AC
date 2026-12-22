@@ -84,7 +84,8 @@ public partial class RCombatMove_LieutenantMFAReaction : BmSDK.BmGame.RCombatMov
     /// </summary>
     public unsafe override void ExitMoveNaturally()
     {
-        var funcManaged = this.FindFunction(ref __name_ExitMoveNaturally, "ExitMoveNaturally", false);
+        if (__name_ExitMoveNaturally.Index == 0) __name_ExitMoveNaturally = new("ExitMoveNaturally");
+        var funcManaged = this.FindFunction(__name_ExitMoveNaturally, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -96,7 +97,8 @@ public partial class RCombatMove_LieutenantMFAReaction : BmSDK.BmGame.RCombatMov
     /// </summary>
     public unsafe override void CombatAnimHitEnd()
     {
-        var funcManaged = this.FindFunction(ref __name_CombatAnimHitEnd, "CombatAnimHitEnd", false);
+        if (__name_CombatAnimHitEnd.Index == 0) __name_CombatAnimHitEnd = new("CombatAnimHitEnd");
+        var funcManaged = this.FindFunction(__name_CombatAnimHitEnd, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -108,7 +110,8 @@ public partial class RCombatMove_LieutenantMFAReaction : BmSDK.BmGame.RCombatMov
     /// </summary>
     public unsafe override void CombatAnimHit()
     {
-        var funcManaged = this.FindFunction(ref __name_CombatAnimHit, "CombatAnimHit", false);
+        if (__name_CombatAnimHit.Index == 0) __name_CombatAnimHit = new("CombatAnimHit");
+        var funcManaged = this.FindFunction(__name_CombatAnimHit, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -120,7 +123,8 @@ public partial class RCombatMove_LieutenantMFAReaction : BmSDK.BmGame.RCombatMov
     /// </summary>
     public unsafe override void GetAnimInfo(out BmSDK.FName AnimName, out float DurationScale)
     {
-        var funcManaged = this.FindFunction(ref __name_GetAnimInfo, "GetAnimInfo", false);
+        if (__name_GetAnimInfo.Index == 0) __name_GetAnimInfo = new("GetAnimInfo");
+        var funcManaged = this.FindFunction(__name_GetAnimInfo, false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         AnimName = BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(paramsPtr + 0);
@@ -134,7 +138,8 @@ public partial class RCombatMove_LieutenantMFAReaction : BmSDK.BmGame.RCombatMov
     /// </summary>
     public unsafe override bool CanRespondToDamageType(BmSDK.Class dmgType)
     {
-        var funcManaged = this.FindFunction(ref __name_CanRespondToDamageType, "CanRespondToDamageType", false);
+        if (__name_CanRespondToDamageType.Index == 0) __name_CanRespondToDamageType = new("CanRespondToDamageType");
+        var funcManaged = this.FindFunction(__name_CanRespondToDamageType, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(dmgType, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -147,7 +152,8 @@ public partial class RCombatMove_LieutenantMFAReaction : BmSDK.BmGame.RCombatMov
     /// </summary>
     public unsafe override void Initialise()
     {
-        var funcManaged = this.FindFunction(ref __name_Initialise, "Initialise", false);
+        if (__name_Initialise.Index == 0) __name_Initialise = new("Initialise");
+        var funcManaged = this.FindFunction(__name_Initialise, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

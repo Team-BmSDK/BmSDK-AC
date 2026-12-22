@@ -84,7 +84,8 @@ public partial class RCombatMove_VillainSmokeBombReaction_Stun : BmSDK.BmGame.RC
     /// </summary>
     public unsafe override void SetCounterInfo(bool bMirrored)
     {
-        var funcManaged = this.FindFunction(ref __name_SetCounterInfo, "SetCounterInfo", false);
+        if (__name_SetCounterInfo.Index == 0) __name_SetCounterInfo = new("SetCounterInfo");
+        var funcManaged = this.FindFunction(__name_SetCounterInfo, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bMirrored, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -97,7 +98,8 @@ public partial class RCombatMove_VillainSmokeBombReaction_Stun : BmSDK.BmGame.RC
     /// </summary>
     public unsafe override void CombatAnimHitStart()
     {
-        var funcManaged = this.FindFunction(ref __name_CombatAnimHitStart, "CombatAnimHitStart", false);
+        if (__name_CombatAnimHitStart.Index == 0) __name_CombatAnimHitStart = new("CombatAnimHitStart");
+        var funcManaged = this.FindFunction(__name_CombatAnimHitStart, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -109,7 +111,8 @@ public partial class RCombatMove_VillainSmokeBombReaction_Stun : BmSDK.BmGame.RC
     /// </summary>
     public unsafe override bool ShouldMirror()
     {
-        var funcManaged = this.FindFunction(ref __name_ShouldMirror, "ShouldMirror", false);
+        if (__name_ShouldMirror.Index == 0) __name_ShouldMirror = new("ShouldMirror");
+        var funcManaged = this.FindFunction(__name_ShouldMirror, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);

@@ -84,7 +84,8 @@ public partial class RCwGrappleGun : BmSDK.BmGame.RCwGrappleGunBase, BmSDK.IGame
     /// </summary>
     public unsafe override bool CanAimGrapple()
     {
-        var funcManaged = this.FindFunction(ref __name_CanAimGrapple, "CanAimGrapple", false);
+        if (__name_CanAimGrapple.Index == 0) __name_CanAimGrapple = new("CanAimGrapple");
+        var funcManaged = this.FindFunction(__name_CanAimGrapple, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
@@ -109,7 +110,8 @@ public partial class RCwGrappleGun : BmSDK.BmGame.RCwGrappleGunBase, BmSDK.IGame
     /// </summary>
     public unsafe override bool IsWallClimbMove(BmSDK.BmGame.RSpecialMoveConfig Config)
     {
-        var funcManaged = this.FindFunction(ref __name_IsWallClimbMove, "IsWallClimbMove", false);
+        if (__name_IsWallClimbMove.Index == 0) __name_IsWallClimbMove = new("IsWallClimbMove");
+        var funcManaged = this.FindFunction(__name_IsWallClimbMove, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Config, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -122,7 +124,8 @@ public partial class RCwGrappleGun : BmSDK.BmGame.RCwGrappleGunBase, BmSDK.IGame
     /// </summary>
     public unsafe override BmSDK.BmGame.RGrapplePoint FindGrapplePointMultipleCones(out BmSDK.TArray<BmSDK.BmGame.RGrappleGun.FGrappleConeDefinition> Cones, float MinAngle)
     {
-        var funcManaged = this.FindFunction(ref __name_FindGrapplePointMultipleCones, "FindGrapplePointMultipleCones", false);
+        if (__name_FindGrapplePointMultipleCones.Index == 0) __name_FindGrapplePointMultipleCones = new("FindGrapplePointMultipleCones");
+        var funcManaged = this.FindFunction(__name_FindGrapplePointMultipleCones, false);
         byte* paramsPtr = stackalloc byte[92];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(MinAngle, paramsPtr + 12);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -184,7 +187,8 @@ public partial class RCwGrappleGun : BmSDK.BmGame.RCwGrappleGunBase, BmSDK.IGame
     /// </summary>
     public unsafe override void ScriptTick(float DeltaTime)
     {
-        var funcManaged = this.FindFunction(ref __name_ScriptTick, "ScriptTick", false);
+        if (__name_ScriptTick.Index == 0) __name_ScriptTick = new("ScriptTick");
+        var funcManaged = this.FindFunction(__name_ScriptTick, false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -197,7 +201,8 @@ public partial class RCwGrappleGun : BmSDK.BmGame.RCwGrappleGunBase, BmSDK.IGame
     /// </summary>
     public unsafe override void DrawClimbRoute(bool bPersistent = default)
     {
-        var funcManaged = this.FindFunction(ref __name_DrawClimbRoute, "DrawClimbRoute", false);
+        if (__name_DrawClimbRoute.Index == 0) __name_DrawClimbRoute = new("DrawClimbRoute");
+        var funcManaged = this.FindFunction(__name_DrawClimbRoute, false);
         byte* paramsPtr = stackalloc byte[344];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bPersistent, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -262,7 +267,8 @@ public partial class RCwGrappleGun : BmSDK.BmGame.RCwGrappleGunBase, BmSDK.IGame
     /// </summary>
     public unsafe override void GetIdealSwingParameters(System.Numerics.Vector3 StartLocation, System.Numerics.Vector3 EndLocation, System.Numerics.Vector3 WallLocation, out float IdealSwingTime, out float IdealSwingLength)
     {
-        var funcManaged = this.FindFunction(ref __name_GetIdealSwingParameters, "GetIdealSwingParameters", false);
+        if (__name_GetIdealSwingParameters.Index == 0) __name_GetIdealSwingParameters = new("GetIdealSwingParameters");
+        var funcManaged = this.FindFunction(__name_GetIdealSwingParameters, false);
         byte* paramsPtr = stackalloc byte[48];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(StartLocation, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(EndLocation, paramsPtr + 12);
@@ -323,7 +329,8 @@ public partial class RCwGrappleGun : BmSDK.BmGame.RCwGrappleGunBase, BmSDK.IGame
     /// </summary>
     public unsafe override void StartWallClimbCamera(System.Numerics.Vector3 CurrentLandLocation, int FirstClimbPointIndex = default, bool bEstimatedLandPoint = default, bool bFromSwing = default)
     {
-        var funcManaged = this.FindFunction(ref __name_StartWallClimbCamera, "StartWallClimbCamera", false);
+        if (__name_StartWallClimbCamera.Index == 0) __name_StartWallClimbCamera = new("StartWallClimbCamera");
+        var funcManaged = this.FindFunction(__name_StartWallClimbCamera, false);
         byte* paramsPtr = stackalloc byte[24];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(CurrentLandLocation, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(FirstClimbPointIndex, paramsPtr + 12);
@@ -379,7 +386,8 @@ public partial class RCwGrappleGun : BmSDK.BmGame.RCwGrappleGunBase, BmSDK.IGame
     /// </summary>
     public unsafe override bool Grapple(BmSDK.BmGame.RSpecialMoveConfig OverrideGrappleMove = default, bool bForceSucced = default)
     {
-        var funcManaged = this.FindFunction(ref __name_Grapple, "Grapple", false);
+        if (__name_Grapple.Index == 0) __name_Grapple = new("Grapple");
+        var funcManaged = this.FindFunction(__name_Grapple, false);
         byte* paramsPtr = stackalloc byte[1180];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(OverrideGrappleMove, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bForceSucced, paramsPtr + 4);

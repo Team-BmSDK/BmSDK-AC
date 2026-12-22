@@ -395,7 +395,8 @@ public partial class RGFxMovieBackScreen : BmSDK.BmGame.RGFxMovie, BmSDK.IGameOb
     /// </summary>
     public unsafe virtual void ResetMousePosition(float x_prop, float y_prop)
     {
-        var funcManaged = this.FindFunction(ref __name_ResetMousePosition, "ResetMousePosition", false);
+        if (__name_ResetMousePosition.Index == 0) __name_ResetMousePosition = new("ResetMousePosition");
+        var funcManaged = this.FindFunction(__name_ResetMousePosition, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(x_prop, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(y_prop, paramsPtr + 4);
@@ -627,7 +628,8 @@ public partial class RGFxMovieBackScreen : BmSDK.BmGame.RGFxMovie, BmSDK.IGameOb
     /// </summary>
     public unsafe virtual int GetNumRacesCompleted()
     {
-        var funcManaged = this.FindFunction(ref __name_GetNumRacesCompleted, "GetNumRacesCompleted", false);
+        if (__name_GetNumRacesCompleted.Index == 0) __name_GetNumRacesCompleted = new("GetNumRacesCompleted");
+        var funcManaged = this.FindFunction(__name_GetNumRacesCompleted, false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<int>(paramsPtr + 0);
@@ -1291,7 +1293,8 @@ public partial class RGFxMovieBackScreen : BmSDK.BmGame.RGFxMovie, BmSDK.IGameOb
     /// </summary>
     public unsafe virtual BmSDK.FString RiddleNameCorrect(BmSDK.FString ItemName, BmSDK.FString InName)
     {
-        var funcManaged = this.FindFunction(ref __name_RiddleNameCorrect, "RiddleNameCorrect", false);
+        if (__name_RiddleNameCorrect.Index == 0) __name_RiddleNameCorrect = new("RiddleNameCorrect");
+        var funcManaged = this.FindFunction(__name_RiddleNameCorrect, false);
         byte* paramsPtr = stackalloc byte[48];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ItemName, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(InName, paramsPtr + 12);
@@ -1399,7 +1402,8 @@ public partial class RGFxMovieBackScreen : BmSDK.BmGame.RGFxMovie, BmSDK.IGameOb
     /// </summary>
     public unsafe virtual bool CheckForChapterSpecificRiddles(BmSDK.FString ItemName)
     {
-        var funcManaged = this.FindFunction(ref __name_CheckForChapterSpecificRiddles, "CheckForChapterSpecificRiddles", false);
+        if (__name_CheckForChapterSpecificRiddles.Index == 0) __name_CheckForChapterSpecificRiddles = new("CheckForChapterSpecificRiddles");
+        var funcManaged = this.FindFunction(__name_CheckForChapterSpecificRiddles, false);
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ItemName, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -1557,7 +1561,8 @@ public partial class RGFxMovieBackScreen : BmSDK.BmGame.RGFxMovie, BmSDK.IGameOb
     /// </summary>
     public unsafe override void PlayTapeFinishedCallback()
     {
-        var funcManaged = this.FindFunction(ref __name_PlayTapeFinishedCallback, "PlayTapeFinishedCallback", false);
+        if (__name_PlayTapeFinishedCallback.Index == 0) __name_PlayTapeFinishedCallback = new("PlayTapeFinishedCallback");
+        var funcManaged = this.FindFunction(__name_PlayTapeFinishedCallback, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -1569,7 +1574,8 @@ public partial class RGFxMovieBackScreen : BmSDK.BmGame.RGFxMovie, BmSDK.IGameOb
     /// </summary>
     public unsafe override void SetSubtitle(BmSDK.FString TheText)
     {
-        var funcManaged = this.FindFunction(ref __name_SetSubtitle, "SetSubtitle", false);
+        if (__name_SetSubtitle.Index == 0) __name_SetSubtitle = new("SetSubtitle");
+        var funcManaged = this.FindFunction(__name_SetSubtitle, false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(TheText, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -1635,7 +1641,8 @@ public partial class RGFxMovieBackScreen : BmSDK.BmGame.RGFxMovie, BmSDK.IGameOb
     /// </summary>
     public unsafe override void Init(BmSDK.Engine.LocalPlayer LocPlay = default)
     {
-        var funcManaged = this.FindFunction(ref __name_Init, "Init", false);
+        if (__name_Init.Index == 0) __name_Init = new("Init");
+        var funcManaged = this.FindFunction(__name_Init, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(LocPlay, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);

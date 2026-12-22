@@ -84,7 +84,8 @@ public partial class RPersistentData : BmSDK.GameObject, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual int GetSideStoryCharacterProgressStatus(BmSDK.BmGame.RPersistentData.EProgressCharacter Who)
     {
-        var funcManaged = this.FindFunction(ref __name_GetSideStoryCharacterProgressStatus, "GetSideStoryCharacterProgressStatus", false);
+        if (__name_GetSideStoryCharacterProgressStatus.Index == 0) __name_GetSideStoryCharacterProgressStatus = new("GetSideStoryCharacterProgressStatus");
+        var funcManaged = this.FindFunction(__name_GetSideStoryCharacterProgressStatus, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Who, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -97,7 +98,8 @@ public partial class RPersistentData : BmSDK.GameObject, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual void SetSideStoryCharacterProgressStatus(BmSDK.BmGame.RPersistentData.EProgressCharacter Who, int Value)
     {
-        var funcManaged = this.FindFunction(ref __name_SetSideStoryCharacterProgressStatus, "SetSideStoryCharacterProgressStatus", false);
+        if (__name_SetSideStoryCharacterProgressStatus.Index == 0) __name_SetSideStoryCharacterProgressStatus = new("SetSideStoryCharacterProgressStatus");
+        var funcManaged = this.FindFunction(__name_SetSideStoryCharacterProgressStatus, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Who, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Value, paramsPtr + 4);

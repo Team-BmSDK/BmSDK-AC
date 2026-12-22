@@ -84,7 +84,8 @@ public partial class SeqVar_Player : BmSDK.Engine.SeqVar_Object, BmSDK.IGameObje
     /// </summary>
     public unsafe override BmSDK.GameObject GetObjectValue()
     {
-        var funcManaged = this.FindFunction(ref __name_GetObjectValue, "GetObjectValue", false);
+        if (__name_GetObjectValue.Index == 0) __name_GetObjectValue = new("GetObjectValue");
+        var funcManaged = this.FindFunction(__name_GetObjectValue, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.GameObject>(paramsPtr + 0);

@@ -215,7 +215,8 @@ public partial class RGFxMovieChallengeHUD : BmSDK.BmGame.RGFxMovie, BmSDK.IGame
     /// </summary>
     public unsafe virtual void EnduranceDoneCallback()
     {
-        var funcManaged = this.FindFunction(ref __name_EnduranceDoneCallback, "EnduranceDoneCallback", false);
+        if (__name_EnduranceDoneCallback.Index == 0) __name_EnduranceDoneCallback = new("EnduranceDoneCallback");
+        var funcManaged = this.FindFunction(__name_EnduranceDoneCallback, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -253,7 +254,8 @@ public partial class RGFxMovieChallengeHUD : BmSDK.BmGame.RGFxMovie, BmSDK.IGame
     /// </summary>
     public unsafe virtual void StoreCampaignProgress()
     {
-        var funcManaged = this.FindFunction(ref __name_StoreCampaignProgress, "StoreCampaignProgress", false);
+        if (__name_StoreCampaignProgress.Index == 0) __name_StoreCampaignProgress = new("StoreCampaignProgress");
+        var funcManaged = this.FindFunction(__name_StoreCampaignProgress, false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -305,7 +307,8 @@ public partial class RGFxMovieChallengeHUD : BmSDK.BmGame.RGFxMovie, BmSDK.IGame
     /// </summary>
     public unsafe virtual void PredatorWinDoneCallback()
     {
-        var funcManaged = this.FindFunction(ref __name_PredatorWinDoneCallback, "PredatorWinDoneCallback", false);
+        if (__name_PredatorWinDoneCallback.Index == 0) __name_PredatorWinDoneCallback = new("PredatorWinDoneCallback");
+        var funcManaged = this.FindFunction(__name_PredatorWinDoneCallback, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -455,7 +458,8 @@ public partial class RGFxMovieChallengeHUD : BmSDK.BmGame.RGFxMovie, BmSDK.IGame
     /// </summary>
     public unsafe virtual void WaveCompleteDoneCallback()
     {
-        var funcManaged = this.FindFunction(ref __name_WaveCompleteDoneCallback, "WaveCompleteDoneCallback", false);
+        if (__name_WaveCompleteDoneCallback.Index == 0) __name_WaveCompleteDoneCallback = new("WaveCompleteDoneCallback");
+        var funcManaged = this.FindFunction(__name_WaveCompleteDoneCallback, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -592,7 +596,8 @@ public partial class RGFxMovieChallengeHUD : BmSDK.BmGame.RGFxMovie, BmSDK.IGame
     /// </summary>
     public unsafe override void PopupRequester_Callback(BmSDK.BmGame.RGFxMoviePopupRequester ThePopUpMsg, int ButtonId)
     {
-        var funcManaged = this.FindFunction(ref __name_PopupRequester_Callback, "PopupRequester_Callback", false);
+        if (__name_PopupRequester_Callback.Index == 0) __name_PopupRequester_Callback = new("PopupRequester_Callback");
+        var funcManaged = this.FindFunction(__name_PopupRequester_Callback, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ThePopUpMsg, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ButtonId, paramsPtr + 4);
@@ -935,7 +940,8 @@ public partial class RGFxMovieChallengeHUD : BmSDK.BmGame.RGFxMovie, BmSDK.IGame
     /// </summary>
     public unsafe virtual void IntroDoneCallback()
     {
-        var funcManaged = this.FindFunction(ref __name_IntroDoneCallback, "IntroDoneCallback", false);
+        if (__name_IntroDoneCallback.Index == 0) __name_IntroDoneCallback = new("IntroDoneCallback");
+        var funcManaged = this.FindFunction(__name_IntroDoneCallback, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -1016,7 +1022,8 @@ public partial class RGFxMovieChallengeHUD : BmSDK.BmGame.RGFxMovie, BmSDK.IGame
     /// </summary>
     public unsafe virtual void SetGadgetsDisabled(bool are_disabled)
     {
-        var funcManaged = this.FindFunction(ref __name_SetGadgetsDisabled, "SetGadgetsDisabled", false);
+        if (__name_SetGadgetsDisabled.Index == 0) __name_SetGadgetsDisabled = new("SetGadgetsDisabled");
+        var funcManaged = this.FindFunction(__name_SetGadgetsDisabled, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(are_disabled, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -1212,7 +1219,8 @@ public partial class RGFxMovieChallengeHUD : BmSDK.BmGame.RGFxMovie, BmSDK.IGame
     /// </summary>
     public unsafe virtual void SetTickRealTime(bool bRealTime)
     {
-        var funcManaged = this.FindFunction(ref __name_SetTickRealTime, "SetTickRealTime", false);
+        if (__name_SetTickRealTime.Index == 0) __name_SetTickRealTime = new("SetTickRealTime");
+        var funcManaged = this.FindFunction(__name_SetTickRealTime, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bRealTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -1225,7 +1233,8 @@ public partial class RGFxMovieChallengeHUD : BmSDK.BmGame.RGFxMovie, BmSDK.IGame
     /// </summary>
     public unsafe override void Init(BmSDK.Engine.LocalPlayer LocPlay = default)
     {
-        var funcManaged = this.FindFunction(ref __name_Init, "Init", false);
+        if (__name_Init.Index == 0) __name_Init = new("Init");
+        var funcManaged = this.FindFunction(__name_Init, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(LocPlay, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -1267,7 +1276,8 @@ public partial class RGFxMovieChallengeHUD : BmSDK.BmGame.RGFxMovie, BmSDK.IGame
     /// </summary>
     public unsafe virtual void SetPlayerControllerTimerVisible(bool bVis)
     {
-        var funcManaged = this.FindFunction(ref __name_SetPlayerControllerTimerVisible, "SetPlayerControllerTimerVisible", false);
+        if (__name_SetPlayerControllerTimerVisible.Index == 0) __name_SetPlayerControllerTimerVisible = new("SetPlayerControllerTimerVisible");
+        var funcManaged = this.FindFunction(__name_SetPlayerControllerTimerVisible, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bVis, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);

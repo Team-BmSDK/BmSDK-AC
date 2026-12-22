@@ -84,7 +84,8 @@ public partial class RBMBehaviour_DLCSniper : BmSDK.BmGame.RBMBehaviour_Sniper, 
     /// </summary>
     public unsafe virtual bool CheckBMInSightAndRange()
     {
-        var funcManaged = this.FindFunction(ref __name_CheckBMInSightAndRange, "CheckBMInSightAndRange", false);
+        if (__name_CheckBMInSightAndRange.Index == 0) __name_CheckBMInSightAndRange = new("CheckBMInSightAndRange");
+        var funcManaged = this.FindFunction(__name_CheckBMInSightAndRange, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
@@ -96,7 +97,8 @@ public partial class RBMBehaviour_DLCSniper : BmSDK.BmGame.RBMBehaviour_Sniper, 
     /// </summary>
     public unsafe virtual bool GetDLCSniperPointInfo(out System.Numerics.Vector3 StandPos, out BmSDK.Rotator StandRotator)
     {
-        var funcManaged = this.FindFunction(ref __name_GetDLCSniperPointInfo, "GetDLCSniperPointInfo", false);
+        if (__name_GetDLCSniperPointInfo.Index == 0) __name_GetDLCSniperPointInfo = new("GetDLCSniperPointInfo");
+        var funcManaged = this.FindFunction(__name_GetDLCSniperPointInfo, false);
         byte* paramsPtr = stackalloc byte[28];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         StandPos = BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 0);

@@ -84,7 +84,8 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual void OnFocusLost(int LocalPlayerIndex)
     {
-        var funcManaged = this.FindFunction(ref __name_OnFocusLost, "OnFocusLost", false);
+        if (__name_OnFocusLost.Index == 0) __name_OnFocusLost = new("OnFocusLost");
+        var funcManaged = this.FindFunction(__name_OnFocusLost, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(LocalPlayerIndex, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -97,7 +98,8 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual void OnFocusGained(int LocalPlayerIndex)
     {
-        var funcManaged = this.FindFunction(ref __name_OnFocusGained, "OnFocusGained", false);
+        if (__name_OnFocusGained.Index == 0) __name_OnFocusGained = new("OnFocusGained");
+        var funcManaged = this.FindFunction(__name_OnFocusGained, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(LocalPlayerIndex, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -124,7 +126,8 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual BmSDK.Engine.PlayerController GetPC()
     {
-        var funcManaged = this.FindFunction(ref __name_GetPC, "GetPC", false);
+        if (__name_GetPC.Index == 0) __name_GetPC = new("GetPC");
+        var funcManaged = this.FindFunction(__name_GetPC, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.PlayerController>(paramsPtr + 0);
@@ -136,7 +139,8 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual BmSDK.Engine.LocalPlayer GetLP()
     {
-        var funcManaged = this.FindFunction(ref __name_GetLP, "GetLP", false);
+        if (__name_GetLP.Index == 0) __name_GetLP = new("GetLP");
+        var funcManaged = this.FindFunction(__name_GetLP, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.LocalPlayer>(paramsPtr + 0);
@@ -148,7 +152,8 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual void Init(BmSDK.Engine.LocalPlayer LocPlay = default)
     {
-        var funcManaged = this.FindFunction(ref __name_Init, "Init", false);
+        if (__name_Init.Index == 0) __name_Init = new("Init");
+        var funcManaged = this.FindFunction(__name_Init, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(LocPlay, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -183,7 +188,8 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual void PostWidgetInit()
     {
-        var funcManaged = this.FindFunction(ref __name_PostWidgetInit, "PostWidgetInit", false);
+        if (__name_PostWidgetInit.Index == 0) __name_PostWidgetInit = new("PostWidgetInit");
+        var funcManaged = this.FindFunction(__name_PostWidgetInit, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -195,7 +201,8 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual bool WidgetUnloaded(BmSDK.FName WidgetName, BmSDK.FName WidgetPath, BmSDK.GFxUI.GFxObject Widget)
     {
-        var funcManaged = this.FindFunction(ref __name_WidgetUnloaded, "WidgetUnloaded", false);
+        if (__name_WidgetUnloaded.Index == 0) __name_WidgetUnloaded = new("WidgetUnloaded");
+        var funcManaged = this.FindFunction(__name_WidgetUnloaded, false);
         byte* paramsPtr = stackalloc byte[24];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(WidgetName, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(WidgetPath, paramsPtr + 8);
@@ -210,7 +217,8 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual bool WidgetInitialized(BmSDK.FName WidgetName, BmSDK.FName WidgetPath, BmSDK.GFxUI.GFxObject Widget)
     {
-        var funcManaged = this.FindFunction(ref __name_WidgetInitialized, "WidgetInitialized", false);
+        if (__name_WidgetInitialized.Index == 0) __name_WidgetInitialized = new("WidgetInitialized");
+        var funcManaged = this.FindFunction(__name_WidgetInitialized, false);
         byte* paramsPtr = stackalloc byte[24];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(WidgetName, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(WidgetPath, paramsPtr + 8);
@@ -816,7 +824,8 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual bool FilterButtonInput(int ControllerId, BmSDK.FName ButtonName, BmSDK.GameObject.EInputEvent InputEvent)
     {
-        var funcManaged = this.FindFunction(ref __name_FilterButtonInput, "FilterButtonInput", false);
+        if (__name_FilterButtonInput.Index == 0) __name_FilterButtonInput = new("FilterButtonInput");
+        var funcManaged = this.FindFunction(__name_FilterButtonInput, false);
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ControllerId, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ButtonName, paramsPtr + 4);
@@ -1419,7 +1428,8 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual void OnOutroClose()
     {
-        var funcManaged = this.FindFunction(ref __name_OnOutroClose, "OnOutroClose", false);
+        if (__name_OnOutroClose.Index == 0) __name_OnOutroClose = new("OnOutroClose");
+        var funcManaged = this.FindFunction(__name_OnOutroClose, false);
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -1438,7 +1448,8 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual void OnClose()
     {
-        var funcManaged = this.FindFunction(ref __name_OnClose, "OnClose", false);
+        if (__name_OnClose.Index == 0) __name_OnClose = new("OnClose");
+        var funcManaged = this.FindFunction(__name_OnClose, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -1492,7 +1503,8 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual void OnPostAdvance(float DeltaTime)
     {
-        var funcManaged = this.FindFunction(ref __name_OnPostAdvance, "OnPostAdvance", false);
+        if (__name_OnPostAdvance.Index == 0) __name_OnPostAdvance = new("OnPostAdvance");
+        var funcManaged = this.FindFunction(__name_OnPostAdvance, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -1547,7 +1559,8 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual bool Start(bool StartPaused = default)
     {
-        var funcManaged = this.FindFunction(ref __name_Start, "Start", false);
+        if (__name_Start.Index == 0) __name_Start = new("Start");
+        var funcManaged = this.FindFunction(__name_Start, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(StartPaused, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;

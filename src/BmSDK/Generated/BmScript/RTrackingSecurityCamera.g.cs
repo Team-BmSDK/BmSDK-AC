@@ -84,7 +84,8 @@ public partial class RTrackingSecurityCamera : BmSDK.BmGame.RTrackingSecurityCam
     /// </summary>
     public unsafe override void PostBeginPlay()
     {
-        var funcManaged = this.FindFunction(ref __name_PostBeginPlay, "PostBeginPlay", false);
+        if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
+        var funcManaged = this.FindFunction(__name_PostBeginPlay, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -96,7 +97,8 @@ public partial class RTrackingSecurityCamera : BmSDK.BmGame.RTrackingSecurityCam
     /// </summary>
     public unsafe override void InitAlreadyHitByBatarang()
     {
-        var funcManaged = this.FindFunction(ref __name_InitAlreadyHitByBatarang, "InitAlreadyHitByBatarang", false);
+        if (__name_InitAlreadyHitByBatarang.Index == 0) __name_InitAlreadyHitByBatarang = new("InitAlreadyHitByBatarang");
+        var funcManaged = this.FindFunction(__name_InitAlreadyHitByBatarang, false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -108,7 +110,8 @@ public partial class RTrackingSecurityCamera : BmSDK.BmGame.RTrackingSecurityCam
     /// </summary>
     public unsafe override void TakeDamage(int Damage, BmSDK.Engine.Controller InstigatedBy, System.Numerics.Vector3 HitLocation, System.Numerics.Vector3 Momentum, BmSDK.Class DamageType, BmSDK.Engine.Actor.FTraceHitInfo HitInfo = default, BmSDK.Engine.Actor DamageCauser = default)
     {
-        var funcManaged = this.FindFunction(ref __name_TakeDamage, "TakeDamage", false);
+        if (__name_TakeDamage.Index == 0) __name_TakeDamage = new("TakeDamage");
+        var funcManaged = this.FindFunction(__name_TakeDamage, false);
         byte* paramsPtr = stackalloc byte[80];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Damage, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(InstigatedBy, paramsPtr + 4);
@@ -141,7 +144,8 @@ public partial class RTrackingSecurityCamera : BmSDK.BmGame.RTrackingSecurityCam
     /// </summary>
     public unsafe override void SetInvestigateHighlighted(BmSDK.Engine.MaterialInstanceConstant highMat, bool On)
     {
-        var funcManaged = this.FindFunction(ref __name_SetInvestigateHighlighted, "SetInvestigateHighlighted", false);
+        if (__name_SetInvestigateHighlighted.Index == 0) __name_SetInvestigateHighlighted = new("SetInvestigateHighlighted");
+        var funcManaged = this.FindFunction(__name_SetInvestigateHighlighted, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(highMat, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(On, paramsPtr + 4);
@@ -155,7 +159,8 @@ public partial class RTrackingSecurityCamera : BmSDK.BmGame.RTrackingSecurityCam
     /// </summary>
     public unsafe virtual void StopDisabledSound()
     {
-        var funcManaged = this.FindFunction(ref __name_StopDisabledSound, "StopDisabledSound", false);
+        if (__name_StopDisabledSound.Index == 0) __name_StopDisabledSound = new("StopDisabledSound");
+        var funcManaged = this.FindFunction(__name_StopDisabledSound, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -167,7 +172,8 @@ public partial class RTrackingSecurityCamera : BmSDK.BmGame.RTrackingSecurityCam
     /// </summary>
     public unsafe virtual void StartDisabledSound()
     {
-        var funcManaged = this.FindFunction(ref __name_StartDisabledSound, "StartDisabledSound", false);
+        if (__name_StartDisabledSound.Index == 0) __name_StartDisabledSound = new("StartDisabledSound");
+        var funcManaged = this.FindFunction(__name_StartDisabledSound, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

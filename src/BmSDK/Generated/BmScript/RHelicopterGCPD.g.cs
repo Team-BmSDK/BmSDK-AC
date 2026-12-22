@@ -84,7 +84,8 @@ public partial class RHelicopterGCPD : BmSDK.BmScript.RHelicopter, BmSDK.IGameOb
     /// </summary>
     public unsafe override void SetupPlayerGrapplePoint()
     {
-        var funcManaged = this.FindFunction(ref __name_SetupPlayerGrapplePoint, "SetupPlayerGrapplePoint", false);
+        if (__name_SetupPlayerGrapplePoint.Index == 0) __name_SetupPlayerGrapplePoint = new("SetupPlayerGrapplePoint");
+        var funcManaged = this.FindFunction(__name_SetupPlayerGrapplePoint, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -96,7 +97,8 @@ public partial class RHelicopterGCPD : BmSDK.BmScript.RHelicopter, BmSDK.IGameOb
     /// </summary>
     public unsafe override void ApplyXrayMat(BmSDK.Engine.MaterialInstanceConstant NewXrayMat)
     {
-        var funcManaged = this.FindFunction(ref __name_ApplyXrayMat, "ApplyXrayMat", false);
+        if (__name_ApplyXrayMat.Index == 0) __name_ApplyXrayMat = new("ApplyXrayMat");
+        var funcManaged = this.FindFunction(__name_ApplyXrayMat, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewXrayMat, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -109,7 +111,8 @@ public partial class RHelicopterGCPD : BmSDK.BmScript.RHelicopter, BmSDK.IGameOb
     /// </summary>
     public unsafe override void SetHighlightType(BmSDK.BmScript.RHelicopter.HeliHighlightType new_type)
     {
-        var funcManaged = this.FindFunction(ref __name_SetHighlightType, "SetHighlightType", false);
+        if (__name_SetHighlightType.Index == 0) __name_SetHighlightType = new("SetHighlightType");
+        var funcManaged = this.FindFunction(__name_SetHighlightType, false);
         byte* paramsPtr = stackalloc byte[1];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(new_type, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -122,7 +125,8 @@ public partial class RHelicopterGCPD : BmSDK.BmScript.RHelicopter, BmSDK.IGameOb
     /// </summary>
     public unsafe override void PostBeginPlay()
     {
-        var funcManaged = this.FindFunction(ref __name_PostBeginPlay, "PostBeginPlay", false);
+        if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
+        var funcManaged = this.FindFunction(__name_PostBeginPlay, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

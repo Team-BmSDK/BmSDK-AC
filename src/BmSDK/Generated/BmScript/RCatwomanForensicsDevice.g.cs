@@ -84,7 +84,8 @@ public partial class RCatwomanForensicsDevice : BmSDK.BmGame.RForensicsDevice, B
     /// </summary>
     public unsafe override void RestoreMaterialsForXray(bool force_swap = default)
     {
-        var funcManaged = this.FindFunction(ref __name_RestoreMaterialsForXray, "RestoreMaterialsForXray", false);
+        if (__name_RestoreMaterialsForXray.Index == 0) __name_RestoreMaterialsForXray = new("RestoreMaterialsForXray");
+        var funcManaged = this.FindFunction(__name_RestoreMaterialsForXray, false);
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(force_swap, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -97,7 +98,8 @@ public partial class RCatwomanForensicsDevice : BmSDK.BmGame.RForensicsDevice, B
     /// </summary>
     public unsafe override void DrawHUD(BmSDK.Engine.Canvas Canvas)
     {
-        var funcManaged = this.FindFunction(ref __name_DrawHUD, "DrawHUD", false);
+        if (__name_DrawHUD.Index == 0) __name_DrawHUD = new("DrawHUD");
+        var funcManaged = this.FindFunction(__name_DrawHUD, false);
         byte* paramsPtr = stackalloc byte[24];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Canvas, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -110,7 +112,8 @@ public partial class RCatwomanForensicsDevice : BmSDK.BmGame.RForensicsDevice, B
     /// </summary>
     public unsafe override void SwapMaterialsForXray(bool force_swap = default)
     {
-        var funcManaged = this.FindFunction(ref __name_SwapMaterialsForXray, "SwapMaterialsForXray", false);
+        if (__name_SwapMaterialsForXray.Index == 0) __name_SwapMaterialsForXray = new("SwapMaterialsForXray");
+        var funcManaged = this.FindFunction(__name_SwapMaterialsForXray, false);
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(force_swap, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -123,7 +126,8 @@ public partial class RCatwomanForensicsDevice : BmSDK.BmGame.RForensicsDevice, B
     /// </summary>
     public unsafe override void SetForensicsRenderType(bool On)
     {
-        var funcManaged = this.FindFunction(ref __name_SetForensicsRenderType, "SetForensicsRenderType", false);
+        if (__name_SetForensicsRenderType.Index == 0) __name_SetForensicsRenderType = new("SetForensicsRenderType");
+        var funcManaged = this.FindFunction(__name_SetForensicsRenderType, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(On, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);

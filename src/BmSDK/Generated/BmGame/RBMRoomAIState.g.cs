@@ -84,7 +84,8 @@ public partial class RBMRoomAIState : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
     /// </summary>
     public unsafe virtual void ClearPredatorVariation()
     {
-        var funcManaged = this.FindFunction(ref __name_ClearPredatorVariation, "ClearPredatorVariation", false);
+        if (__name_ClearPredatorVariation.Index == 0) __name_ClearPredatorVariation = new("ClearPredatorVariation");
+        var funcManaged = this.FindFunction(__name_ClearPredatorVariation, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -96,7 +97,8 @@ public partial class RBMRoomAIState : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
     /// </summary>
     public unsafe virtual int GetPredatorVariationBonus()
     {
-        var funcManaged = this.FindFunction(ref __name_GetPredatorVariationBonus, "GetPredatorVariationBonus", false);
+        if (__name_GetPredatorVariationBonus.Index == 0) __name_GetPredatorVariationBonus = new("GetPredatorVariationBonus");
+        var funcManaged = this.FindFunction(__name_GetPredatorVariationBonus, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<int>(paramsPtr + 0);
@@ -108,7 +110,8 @@ public partial class RBMRoomAIState : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
     /// </summary>
     public unsafe virtual void AddPredatorTakedown(BmSDK.BmGame.RGameInfo.EGameAction Action)
     {
-        var funcManaged = this.FindFunction(ref __name_AddPredatorTakedown, "AddPredatorTakedown", false);
+        if (__name_AddPredatorTakedown.Index == 0) __name_AddPredatorTakedown = new("AddPredatorTakedown");
+        var funcManaged = this.FindFunction(__name_AddPredatorTakedown, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Action, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);

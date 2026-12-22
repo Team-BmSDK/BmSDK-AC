@@ -112,7 +112,8 @@ public partial class UIDataProvider_OnlineFriends : BmSDK.Engine.UIDataProvider_
     /// </summary>
     public unsafe override void OnUnregister()
     {
-        var funcManaged = this.FindFunction(ref __name_OnUnregister, "OnUnregister", false);
+        if (__name_OnUnregister.Index == 0) __name_OnUnregister = new("OnUnregister");
+        var funcManaged = this.FindFunction(__name_OnUnregister, false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -124,7 +125,8 @@ public partial class UIDataProvider_OnlineFriends : BmSDK.Engine.UIDataProvider_
     /// </summary>
     public unsafe override void OnRegister(BmSDK.Engine.LocalPlayer InPlayer)
     {
-        var funcManaged = this.FindFunction(ref __name_OnRegister, "OnRegister", false);
+        if (__name_OnRegister.Index == 0) __name_OnRegister = new("OnRegister");
+        var funcManaged = this.FindFunction(__name_OnRegister, false);
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(InPlayer, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);

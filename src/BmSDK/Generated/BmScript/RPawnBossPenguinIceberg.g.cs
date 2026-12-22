@@ -84,7 +84,8 @@ public partial class RPawnBossPenguinIceberg : BmSDK.BmGame.RPawnBossPenguinIceb
     /// </summary>
     public unsafe override BmSDK.Engine.AkEvent GetRepelSound()
     {
-        var funcManaged = this.FindFunction(ref __name_GetRepelSound, "GetRepelSound", false);
+        if (__name_GetRepelSound.Index == 0) __name_GetRepelSound = new("GetRepelSound");
+        var funcManaged = this.FindFunction(__name_GetRepelSound, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AkEvent>(paramsPtr + 0);
@@ -96,7 +97,8 @@ public partial class RPawnBossPenguinIceberg : BmSDK.BmGame.RPawnBossPenguinIceb
     /// </summary>
     public unsafe override BmSDK.BmGame.RWeaponConfig CreateBasicWeaponConfig(BmSDK.GameObject NewOwner, BmSDK.TArray<BmSDK.Engine.AnimSet> AnimSets, BmSDK.Engine.AnimSet TurnAnimSet = default)
     {
-        var funcManaged = this.FindFunction(ref __name_CreateBasicWeaponConfig, "CreateBasicWeaponConfig", false);
+        if (__name_CreateBasicWeaponConfig.Index == 0) __name_CreateBasicWeaponConfig = new("CreateBasicWeaponConfig");
+        var funcManaged = this.FindFunction(__name_CreateBasicWeaponConfig, false);
         byte* paramsPtr = stackalloc byte[2752];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewOwner, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(AnimSets, paramsPtr + 4);
@@ -111,7 +113,8 @@ public partial class RPawnBossPenguinIceberg : BmSDK.BmGame.RPawnBossPenguinIceb
     /// </summary>
     public unsafe override void StopFreezeRay()
     {
-        var funcManaged = this.FindFunction(ref __name_StopFreezeRay, "StopFreezeRay", false);
+        if (__name_StopFreezeRay.Index == 0) __name_StopFreezeRay = new("StopFreezeRay");
+        var funcManaged = this.FindFunction(__name_StopFreezeRay, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -136,7 +139,8 @@ public partial class RPawnBossPenguinIceberg : BmSDK.BmGame.RPawnBossPenguinIceb
     /// </summary>
     public unsafe override void FreezeRayShot()
     {
-        var funcManaged = this.FindFunction(ref __name_FreezeRayShot, "FreezeRayShot", false);
+        if (__name_FreezeRayShot.Index == 0) __name_FreezeRayShot = new("FreezeRayShot");
+        var funcManaged = this.FindFunction(__name_FreezeRayShot, false);
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -148,7 +152,8 @@ public partial class RPawnBossPenguinIceberg : BmSDK.BmGame.RPawnBossPenguinIceb
     /// </summary>
     public unsafe override bool CanSeeBatman()
     {
-        var funcManaged = this.FindFunction(ref __name_CanSeeBatman, "CanSeeBatman", false);
+        if (__name_CanSeeBatman.Index == 0) __name_CanSeeBatman = new("CanSeeBatman");
+        var funcManaged = this.FindFunction(__name_CanSeeBatman, false);
         byte* paramsPtr = stackalloc byte[96];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
@@ -160,7 +165,8 @@ public partial class RPawnBossPenguinIceberg : BmSDK.BmGame.RPawnBossPenguinIceb
     /// </summary>
     public unsafe override void PunchedEvent()
     {
-        var funcManaged = this.FindFunction(ref __name_PunchedEvent, "PunchedEvent", false);
+        if (__name_PunchedEvent.Index == 0) __name_PunchedEvent = new("PunchedEvent");
+        var funcManaged = this.FindFunction(__name_PunchedEvent, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -172,7 +178,8 @@ public partial class RPawnBossPenguinIceberg : BmSDK.BmGame.RPawnBossPenguinIceb
     /// </summary>
     public unsafe override void RotateGun()
     {
-        var funcManaged = this.FindFunction(ref __name_RotateGun, "RotateGun", false);
+        if (__name_RotateGun.Index == 0) __name_RotateGun = new("RotateGun");
+        var funcManaged = this.FindFunction(__name_RotateGun, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -184,7 +191,8 @@ public partial class RPawnBossPenguinIceberg : BmSDK.BmGame.RPawnBossPenguinIceb
     /// </summary>
     public unsafe override void AttachProps()
     {
-        var funcManaged = this.FindFunction(ref __name_AttachProps, "AttachProps", false);
+        if (__name_AttachProps.Index == 0) __name_AttachProps = new("AttachProps");
+        var funcManaged = this.FindFunction(__name_AttachProps, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -196,7 +204,8 @@ public partial class RPawnBossPenguinIceberg : BmSDK.BmGame.RPawnBossPenguinIceb
     /// </summary>
     public unsafe override void AddPawnProps()
     {
-        var funcManaged = this.FindFunction(ref __name_AddPawnProps, "AddPawnProps", false);
+        if (__name_AddPawnProps.Index == 0) __name_AddPawnProps = new("AddPawnProps");
+        var funcManaged = this.FindFunction(__name_AddPawnProps, false);
         byte* paramsPtr = stackalloc byte[124];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

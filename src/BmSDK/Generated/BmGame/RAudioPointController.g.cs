@@ -84,7 +84,8 @@ public partial class RAudioPointController : BmSDK.BmGame.RPawnCharacter, BmSDK.
     /// </summary>
     public unsafe override bool GetInterceptHudLocation(out System.Numerics.Vector3 HudLocation)
     {
-        var funcManaged = this.FindFunction(ref __name_GetInterceptHudLocation, "GetInterceptHudLocation", false);
+        if (__name_GetInterceptHudLocation.Index == 0) __name_GetInterceptHudLocation = new("GetInterceptHudLocation");
+        var funcManaged = this.FindFunction(__name_GetInterceptHudLocation, false);
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         HudLocation = BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 0);
@@ -97,7 +98,8 @@ public partial class RAudioPointController : BmSDK.BmGame.RPawnCharacter, BmSDK.
     /// </summary>
     public unsafe override bool IsSpeaking()
     {
-        var funcManaged = this.FindFunction(ref __name_IsSpeaking, "IsSpeaking", false);
+        if (__name_IsSpeaking.Index == 0) __name_IsSpeaking = new("IsSpeaking");
+        var funcManaged = this.FindFunction(__name_IsSpeaking, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
@@ -109,7 +111,8 @@ public partial class RAudioPointController : BmSDK.BmGame.RPawnCharacter, BmSDK.
     /// </summary>
     public unsafe override void Tick(float Delta)
     {
-        var funcManaged = this.FindFunction(ref __name_Tick, "Tick", false);
+        if (__name_Tick.Index == 0) __name_Tick = new("Tick");
+        var funcManaged = this.FindFunction(__name_Tick, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Delta, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -182,7 +185,8 @@ public partial class RAudioPointController : BmSDK.BmGame.RPawnCharacter, BmSDK.
     /// </summary>
     public unsafe override void PlaySpeechInternal(BmSDK.Engine.RDialogueLine DialogueLine, BmSDK.BmGame.RGameInfo.VocalPriority Priority = default, BmSDK.Engine.SequenceAction PlaySpeechAction = default, bool bPlayEarcon = default)
     {
-        var funcManaged = this.FindFunction(ref __name_PlaySpeechInternal, "PlaySpeechInternal", false);
+        if (__name_PlaySpeechInternal.Index == 0) __name_PlaySpeechInternal = new("PlaySpeechInternal");
+        var funcManaged = this.FindFunction(__name_PlaySpeechInternal, false);
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DialogueLine, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Priority, paramsPtr + 4);
@@ -240,7 +244,8 @@ public partial class RAudioPointController : BmSDK.BmGame.RPawnCharacter, BmSDK.
     /// </summary>
     public unsafe override void FaceFXAudioStoppedCallback()
     {
-        var funcManaged = this.FindFunction(ref __name_FaceFXAudioStoppedCallback, "FaceFXAudioStoppedCallback", false);
+        if (__name_FaceFXAudioStoppedCallback.Index == 0) __name_FaceFXAudioStoppedCallback = new("FaceFXAudioStoppedCallback");
+        var funcManaged = this.FindFunction(__name_FaceFXAudioStoppedCallback, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -252,7 +257,8 @@ public partial class RAudioPointController : BmSDK.BmGame.RPawnCharacter, BmSDK.
     /// </summary>
     public unsafe override void FaceFXAudioStartedCallback(BmSDK.Engine.RDialogueEvent DialogueEvent)
     {
-        var funcManaged = this.FindFunction(ref __name_FaceFXAudioStartedCallback, "FaceFXAudioStartedCallback", false);
+        if (__name_FaceFXAudioStartedCallback.Index == 0) __name_FaceFXAudioStartedCallback = new("FaceFXAudioStartedCallback");
+        var funcManaged = this.FindFunction(__name_FaceFXAudioStartedCallback, false);
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DialogueEvent, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -265,7 +271,8 @@ public partial class RAudioPointController : BmSDK.BmGame.RPawnCharacter, BmSDK.
     /// </summary>
     public unsafe virtual void SetLoc(bool setPl)
     {
-        var funcManaged = this.FindFunction(ref __name_SetLoc, "SetLoc", false);
+        if (__name_SetLoc.Index == 0) __name_SetLoc = new("SetLoc");
+        var funcManaged = this.FindFunction(__name_SetLoc, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(setPl, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -384,7 +391,8 @@ public partial class RAudioPointController : BmSDK.BmGame.RPawnCharacter, BmSDK.
     /// </summary>
     public unsafe virtual void IntSetStasis(bool V)
     {
-        var funcManaged = this.FindFunction(ref __name_IntSetStasis, "IntSetStasis", false);
+        if (__name_IntSetStasis.Index == 0) __name_IntSetStasis = new("IntSetStasis");
+        var funcManaged = this.FindFunction(__name_IntSetStasis, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(V, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -397,7 +405,8 @@ public partial class RAudioPointController : BmSDK.BmGame.RPawnCharacter, BmSDK.
     /// </summary>
     public unsafe override void PostBeginPlay()
     {
-        var funcManaged = this.FindFunction(ref __name_PostBeginPlay, "PostBeginPlay", false);
+        if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
+        var funcManaged = this.FindFunction(__name_PostBeginPlay, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -423,7 +432,8 @@ public partial class RAudioPointController : BmSDK.BmGame.RPawnCharacter, BmSDK.
     /// </summary>
     public unsafe override void StopFaceAt()
     {
-        var funcManaged = this.FindFunction(ref __name_StopFaceAt, "StopFaceAt", false);
+        if (__name_StopFaceAt.Index == 0) __name_StopFaceAt = new("StopFaceAt");
+        var funcManaged = this.FindFunction(__name_StopFaceAt, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -435,7 +445,8 @@ public partial class RAudioPointController : BmSDK.BmGame.RPawnCharacter, BmSDK.
     /// </summary>
     public unsafe override void StopLookAt()
     {
-        var funcManaged = this.FindFunction(ref __name_StopLookAt, "StopLookAt", false);
+        if (__name_StopLookAt.Index == 0) __name_StopLookAt = new("StopLookAt");
+        var funcManaged = this.FindFunction(__name_StopLookAt, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -447,7 +458,8 @@ public partial class RAudioPointController : BmSDK.BmGame.RPawnCharacter, BmSDK.
     /// </summary>
     public unsafe override void StopAimAt()
     {
-        var funcManaged = this.FindFunction(ref __name_StopAimAt, "StopAimAt", false);
+        if (__name_StopAimAt.Index == 0) __name_StopAimAt = new("StopAimAt");
+        var funcManaged = this.FindFunction(__name_StopAimAt, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -459,7 +471,8 @@ public partial class RAudioPointController : BmSDK.BmGame.RPawnCharacter, BmSDK.
     /// </summary>
     public unsafe override void AimInDirection(System.Numerics.Vector3 Direction, BmSDK.FName Description = default, BmSDK.BmGame.RAnimConfig.EYesNoDefault AllowTurningToAim = default, float LimitScale = default)
     {
-        var funcManaged = this.FindFunction(ref __name_AimInDirection, "AimInDirection", false);
+        if (__name_AimInDirection.Index == 0) __name_AimInDirection = new("AimInDirection");
+        var funcManaged = this.FindFunction(__name_AimInDirection, false);
         byte* paramsPtr = stackalloc byte[28];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Direction, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Description, paramsPtr + 12);
@@ -475,7 +488,8 @@ public partial class RAudioPointController : BmSDK.BmGame.RPawnCharacter, BmSDK.
     /// </summary>
     public unsafe override void AimAtActor(BmSDK.Engine.Actor Actor, BmSDK.FName Description = default, BmSDK.FName ActorBoneName = default, BmSDK.BmGame.RAnimConfig.EYesNoDefault AllowTurningToAim = default, float LimitScale = default)
     {
-        var funcManaged = this.FindFunction(ref __name_AimAtActor, "AimAtActor", false);
+        if (__name_AimAtActor.Index == 0) __name_AimAtActor = new("AimAtActor");
+        var funcManaged = this.FindFunction(__name_AimAtActor, false);
         byte* paramsPtr = stackalloc byte[28];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Actor, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Description, paramsPtr + 4);
@@ -505,7 +519,8 @@ public partial class RAudioPointController : BmSDK.BmGame.RPawnCharacter, BmSDK.
     /// </summary>
     public unsafe override BmSDK.Engine.AkComponent GetAkComponent(bool AllowCreate = default)
     {
-        var funcManaged = this.FindFunction(ref __name_GetAkComponent, "GetAkComponent", false);
+        if (__name_GetAkComponent.Index == 0) __name_GetAkComponent = new("GetAkComponent");
+        var funcManaged = this.FindFunction(__name_GetAkComponent, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(AllowCreate, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -525,7 +540,8 @@ public partial class RAudioPointController : BmSDK.BmGame.RPawnCharacter, BmSDK.
     /// </summary>
     public unsafe override BmSDK.Engine.Actor GetOverrideActualEventActor()
     {
-        var funcManaged = this.FindFunction(ref __name_GetOverrideActualEventActor, "GetOverrideActualEventActor", false);
+        if (__name_GetOverrideActualEventActor.Index == 0) __name_GetOverrideActualEventActor = new("GetOverrideActualEventActor");
+        var funcManaged = this.FindFunction(__name_GetOverrideActualEventActor, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Actor>(paramsPtr + 0);

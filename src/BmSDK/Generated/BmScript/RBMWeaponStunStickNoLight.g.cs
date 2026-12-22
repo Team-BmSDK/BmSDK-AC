@@ -84,7 +84,8 @@ public partial class RBMWeaponStunStickNoLight : BmSDK.BmScript.RBMWeaponStunSti
     /// </summary>
     public unsafe override void TurnOff()
     {
-        var funcManaged = this.FindFunction(ref __name_TurnOff, "TurnOff", false);
+        if (__name_TurnOff.Index == 0) __name_TurnOff = new("TurnOff");
+        var funcManaged = this.FindFunction(__name_TurnOff, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -96,7 +97,8 @@ public partial class RBMWeaponStunStickNoLight : BmSDK.BmScript.RBMWeaponStunSti
     /// </summary>
     public unsafe override void TurnOn()
     {
-        var funcManaged = this.FindFunction(ref __name_TurnOn, "TurnOn", false);
+        if (__name_TurnOn.Index == 0) __name_TurnOn = new("TurnOn");
+        var funcManaged = this.FindFunction(__name_TurnOn, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

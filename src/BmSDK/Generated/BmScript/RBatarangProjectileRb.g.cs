@@ -84,7 +84,8 @@ public partial class RBatarangProjectileRb : BmSDK.BmScript.RBatarangProjectileB
     /// </summary>
     public unsafe override void StartSpinSound()
     {
-        var funcManaged = this.FindFunction(ref __name_StartSpinSound, "StartSpinSound", false);
+        if (__name_StartSpinSound.Index == 0) __name_StartSpinSound = new("StartSpinSound");
+        var funcManaged = this.FindFunction(__name_StartSpinSound, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

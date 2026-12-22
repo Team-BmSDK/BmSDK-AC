@@ -104,7 +104,8 @@ public partial class RTapePlayer : BmSDK.BmGame.RRiddlePlayer, BmSDK.IGameObject
     /// </summary>
     public unsafe override bool FindValidConversation(bool DoBanks, bool FromPackageLoad)
     {
-        var funcManaged = this.FindFunction(ref __name_FindValidConversation, "FindValidConversation", false);
+        if (__name_FindValidConversation.Index == 0) __name_FindValidConversation = new("FindValidConversation");
+        var funcManaged = this.FindFunction(__name_FindValidConversation, false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DoBanks, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(FromPackageLoad, paramsPtr + 4);

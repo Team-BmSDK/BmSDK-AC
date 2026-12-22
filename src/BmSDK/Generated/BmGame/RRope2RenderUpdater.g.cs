@@ -79,7 +79,8 @@ public partial class RRope2RenderUpdater : BmSDK.GameObject, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual void SetMaterialOverride(BmSDK.Engine.MaterialInstanceConstant OverrideMat)
     {
-        var funcManaged = this.FindFunction(ref __name_SetMaterialOverride, "SetMaterialOverride", false);
+        if (__name_SetMaterialOverride.Index == 0) __name_SetMaterialOverride = new("SetMaterialOverride");
+        var funcManaged = this.FindFunction(__name_SetMaterialOverride, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(OverrideMat, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;

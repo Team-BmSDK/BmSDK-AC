@@ -79,7 +79,8 @@ public partial class RBMCombatThrownObject_HeavyObject : BmSDK.BmGame.RBMCombatT
     /// </summary>
     public unsafe override void CaughtByPlayer()
     {
-        var funcManaged = this.FindFunction(ref __name_CaughtByPlayer, "CaughtByPlayer", false);
+        if (__name_CaughtByPlayer.Index == 0) __name_CaughtByPlayer = new("CaughtByPlayer");
+        var funcManaged = this.FindFunction(__name_CaughtByPlayer, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -91,7 +92,8 @@ public partial class RBMCombatThrownObject_HeavyObject : BmSDK.BmGame.RBMCombatT
     /// </summary>
     public unsafe override void HitSomething(BmSDK.BmGame.RPawnCombat HitPawn, float Speed)
     {
-        var funcManaged = this.FindFunction(ref __name_HitSomething, "HitSomething", false);
+        if (__name_HitSomething.Index == 0) __name_HitSomething = new("HitSomething");
+        var funcManaged = this.FindFunction(__name_HitSomething, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(HitPawn, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Speed, paramsPtr + 4);
@@ -105,7 +107,8 @@ public partial class RBMCombatThrownObject_HeavyObject : BmSDK.BmGame.RBMCombatT
     /// </summary>
     public unsafe override void HitPawnValueChanged()
     {
-        var funcManaged = this.FindFunction(ref __name_HitPawnValueChanged, "HitPawnValueChanged", false);
+        if (__name_HitPawnValueChanged.Index == 0) __name_HitPawnValueChanged = new("HitPawnValueChanged");
+        var funcManaged = this.FindFunction(__name_HitPawnValueChanged, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

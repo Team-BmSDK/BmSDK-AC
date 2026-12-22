@@ -84,7 +84,8 @@ public partial class RSeqEvent_TalkedTo : BmSDK.Engine.SequenceEvent, BmSDK.IGam
     /// </summary>
     public unsafe override void Toggled()
     {
-        var funcManaged = this.FindFunction(ref __name_Toggled, "Toggled", false);
+        if (__name_Toggled.Index == 0) __name_Toggled = new("Toggled");
+        var funcManaged = this.FindFunction(__name_Toggled, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

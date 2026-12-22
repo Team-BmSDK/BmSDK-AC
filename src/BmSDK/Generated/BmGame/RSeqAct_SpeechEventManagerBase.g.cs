@@ -125,7 +125,8 @@ public partial class RSeqAct_SpeechEventManagerBase : BmSDK.BmGame.RSeqAct_PlayS
     /// </summary>
     public unsafe virtual void InputActivated(int InputID)
     {
-        var funcManaged = this.FindFunction(ref __name_InputActivated, "InputActivated", false);
+        if (__name_InputActivated.Index == 0) __name_InputActivated = new("InputActivated");
+        var funcManaged = this.FindFunction(__name_InputActivated, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(InputID, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -138,7 +139,8 @@ public partial class RSeqAct_SpeechEventManagerBase : BmSDK.BmGame.RSeqAct_PlayS
     /// </summary>
     public unsafe override bool Update(float DeltaTime)
     {
-        var funcManaged = this.FindFunction(ref __name_Update, "Update", false);
+        if (__name_Update.Index == 0) __name_Update = new("Update");
+        var funcManaged = this.FindFunction(__name_Update, false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -151,7 +153,8 @@ public partial class RSeqAct_SpeechEventManagerBase : BmSDK.BmGame.RSeqAct_PlayS
     /// </summary>
     public unsafe override void CueAborted()
     {
-        var funcManaged = this.FindFunction(ref __name_CueAborted, "CueAborted", false);
+        if (__name_CueAborted.Index == 0) __name_CueAborted = new("CueAborted");
+        var funcManaged = this.FindFunction(__name_CueAborted, false);
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -170,7 +173,8 @@ public partial class RSeqAct_SpeechEventManagerBase : BmSDK.BmGame.RSeqAct_PlayS
     /// </summary>
     public unsafe override void CueFinished()
     {
-        var funcManaged = this.FindFunction(ref __name_CueFinished, "CueFinished", false);
+        if (__name_CueFinished.Index == 0) __name_CueFinished = new("CueFinished");
+        var funcManaged = this.FindFunction(__name_CueFinished, false);
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;

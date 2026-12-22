@@ -84,7 +84,8 @@ public partial class RPawnBossVenomHenchmen : BmSDK.BmScript.RPawnBossVenom, BmS
     /// </summary>
     public unsafe override BmSDK.Engine.AnimSet GetSuperStunHitReactionAnimset()
     {
-        var funcManaged = this.FindFunction(ref __name_GetSuperStunHitReactionAnimset, "GetSuperStunHitReactionAnimset", false);
+        if (__name_GetSuperStunHitReactionAnimset.Index == 0) __name_GetSuperStunHitReactionAnimset = new("GetSuperStunHitReactionAnimset");
+        var funcManaged = this.FindFunction(__name_GetSuperStunHitReactionAnimset, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AnimSet>(paramsPtr + 0);
@@ -96,7 +97,8 @@ public partial class RPawnBossVenomHenchmen : BmSDK.BmScript.RPawnBossVenom, BmS
     /// </summary>
     public unsafe override bool IsVulnerableToExplosion()
     {
-        var funcManaged = this.FindFunction(ref __name_IsVulnerableToExplosion, "IsVulnerableToExplosion", false);
+        if (__name_IsVulnerableToExplosion.Index == 0) __name_IsVulnerableToExplosion = new("IsVulnerableToExplosion");
+        var funcManaged = this.FindFunction(__name_IsVulnerableToExplosion, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
@@ -108,7 +110,8 @@ public partial class RPawnBossVenomHenchmen : BmSDK.BmScript.RPawnBossVenom, BmS
     /// </summary>
     public unsafe override BmSDK.Engine.AkEvent GetThugThrowHitSoundCue()
     {
-        var funcManaged = this.FindFunction(ref __name_GetThugThrowHitSoundCue, "GetThugThrowHitSoundCue", false);
+        if (__name_GetThugThrowHitSoundCue.Index == 0) __name_GetThugThrowHitSoundCue = new("GetThugThrowHitSoundCue");
+        var funcManaged = this.FindFunction(__name_GetThugThrowHitSoundCue, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AkEvent>(paramsPtr + 0);
@@ -120,7 +123,8 @@ public partial class RPawnBossVenomHenchmen : BmSDK.BmScript.RPawnBossVenom, BmS
     /// </summary>
     public unsafe override BmSDK.Engine.AkEvent GetPlayerThrowHitSoundCue()
     {
-        var funcManaged = this.FindFunction(ref __name_GetPlayerThrowHitSoundCue, "GetPlayerThrowHitSoundCue", false);
+        if (__name_GetPlayerThrowHitSoundCue.Index == 0) __name_GetPlayerThrowHitSoundCue = new("GetPlayerThrowHitSoundCue");
+        var funcManaged = this.FindFunction(__name_GetPlayerThrowHitSoundCue, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AkEvent>(paramsPtr + 0);
@@ -132,7 +136,8 @@ public partial class RPawnBossVenomHenchmen : BmSDK.BmScript.RPawnBossVenom, BmS
     /// </summary>
     public unsafe override BmSDK.Engine.AkEvent GetThugChargedSoundCue()
     {
-        var funcManaged = this.FindFunction(ref __name_GetThugChargedSoundCue, "GetThugChargedSoundCue", false);
+        if (__name_GetThugChargedSoundCue.Index == 0) __name_GetThugChargedSoundCue = new("GetThugChargedSoundCue");
+        var funcManaged = this.FindFunction(__name_GetThugChargedSoundCue, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AkEvent>(paramsPtr + 0);
@@ -144,7 +149,8 @@ public partial class RPawnBossVenomHenchmen : BmSDK.BmScript.RPawnBossVenom, BmS
     /// </summary>
     public unsafe override BmSDK.Engine.AkEvent GetPlayerChargedSoundCue()
     {
-        var funcManaged = this.FindFunction(ref __name_GetPlayerChargedSoundCue, "GetPlayerChargedSoundCue", false);
+        if (__name_GetPlayerChargedSoundCue.Index == 0) __name_GetPlayerChargedSoundCue = new("GetPlayerChargedSoundCue");
+        var funcManaged = this.FindFunction(__name_GetPlayerChargedSoundCue, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AkEvent>(paramsPtr + 0);
@@ -156,7 +162,8 @@ public partial class RPawnBossVenomHenchmen : BmSDK.BmScript.RPawnBossVenom, BmS
     /// </summary>
     public unsafe override BmSDK.Engine.AkEvent GetThugPunchedSoundCue()
     {
-        var funcManaged = this.FindFunction(ref __name_GetThugPunchedSoundCue, "GetThugPunchedSoundCue", false);
+        if (__name_GetThugPunchedSoundCue.Index == 0) __name_GetThugPunchedSoundCue = new("GetThugPunchedSoundCue");
+        var funcManaged = this.FindFunction(__name_GetThugPunchedSoundCue, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AkEvent>(paramsPtr + 0);
@@ -168,7 +175,8 @@ public partial class RPawnBossVenomHenchmen : BmSDK.BmScript.RPawnBossVenom, BmS
     /// </summary>
     public unsafe override BmSDK.Engine.AkEvent GetPlayerPunchedSoundCue()
     {
-        var funcManaged = this.FindFunction(ref __name_GetPlayerPunchedSoundCue, "GetPlayerPunchedSoundCue", false);
+        if (__name_GetPlayerPunchedSoundCue.Index == 0) __name_GetPlayerPunchedSoundCue = new("GetPlayerPunchedSoundCue");
+        var funcManaged = this.FindFunction(__name_GetPlayerPunchedSoundCue, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AkEvent>(paramsPtr + 0);
@@ -180,7 +188,8 @@ public partial class RPawnBossVenomHenchmen : BmSDK.BmScript.RPawnBossVenom, BmS
     /// </summary>
     public unsafe override void ChargedIntoWall(bool bQuickBatarang)
     {
-        var funcManaged = this.FindFunction(ref __name_ChargedIntoWall, "ChargedIntoWall", false);
+        if (__name_ChargedIntoWall.Index == 0) __name_ChargedIntoWall = new("ChargedIntoWall");
+        var funcManaged = this.FindFunction(__name_ChargedIntoWall, false);
         byte* paramsPtr = stackalloc byte[32];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bQuickBatarang, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -193,7 +202,8 @@ public partial class RPawnBossVenomHenchmen : BmSDK.BmScript.RPawnBossVenom, BmS
     /// </summary>
     public unsafe override bool IsHenchman()
     {
-        var funcManaged = this.FindFunction(ref __name_IsHenchman, "IsHenchman", false);
+        if (__name_IsHenchman.Index == 0) __name_IsHenchman = new("IsHenchman");
+        var funcManaged = this.FindFunction(__name_IsHenchman, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
@@ -205,7 +215,8 @@ public partial class RPawnBossVenomHenchmen : BmSDK.BmScript.RPawnBossVenom, BmS
     /// </summary>
     public unsafe override void CreateBatmansVenomWeaponConfig(BmSDK.BmGame.RPawnPlayerCombat PlayerPawn)
     {
-        var funcManaged = this.FindFunction(ref __name_CreateBatmansVenomWeaponConfig, "CreateBatmansVenomWeaponConfig", false);
+        if (__name_CreateBatmansVenomWeaponConfig.Index == 0) __name_CreateBatmansVenomWeaponConfig = new("CreateBatmansVenomWeaponConfig");
+        var funcManaged = this.FindFunction(__name_CreateBatmansVenomWeaponConfig, false);
         byte* paramsPtr = stackalloc byte[4364];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(PlayerPawn, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -218,7 +229,8 @@ public partial class RPawnBossVenomHenchmen : BmSDK.BmScript.RPawnBossVenom, BmS
     /// </summary>
     public unsafe override int GetHeartBeatType()
     {
-        var funcManaged = this.FindFunction(ref __name_GetHeartBeatType, "GetHeartBeatType", false);
+        if (__name_GetHeartBeatType.Index == 0) __name_GetHeartBeatType = new("GetHeartBeatType");
+        var funcManaged = this.FindFunction(__name_GetHeartBeatType, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<int>(paramsPtr + 0);
@@ -230,7 +242,8 @@ public partial class RPawnBossVenomHenchmen : BmSDK.BmScript.RPawnBossVenom, BmS
     /// </summary>
     public unsafe override void PostBeginPlay()
     {
-        var funcManaged = this.FindFunction(ref __name_PostBeginPlay, "PostBeginPlay", false);
+        if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
+        var funcManaged = this.FindFunction(__name_PostBeginPlay, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

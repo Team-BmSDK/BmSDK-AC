@@ -79,7 +79,8 @@ public partial class ActorFactory : BmSDK.GameObject, BmSDK.IGameObject
     /// </summary>
     public unsafe virtual void PostCreateActor(BmSDK.Engine.Actor NewActor)
     {
-        var funcManaged = this.FindFunction(ref __name_PostCreateActor, "PostCreateActor", false);
+        if (__name_PostCreateActor.Index == 0) __name_PostCreateActor = new("PostCreateActor");
+        var funcManaged = this.FindFunction(__name_PostCreateActor, false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewActor, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);

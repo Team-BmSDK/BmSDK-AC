@@ -123,7 +123,8 @@ public partial class RSeqAct_TutorialLookAt : BmSDK.Engine.SeqAct_Latent, BmSDK.
     /// </summary>
     public unsafe virtual void TriggerLookAt()
     {
-        var funcManaged = this.FindFunction(ref __name_TriggerLookAt, "TriggerLookAt", false);
+        if (__name_TriggerLookAt.Index == 0) __name_TriggerLookAt = new("TriggerLookAt");
+        var funcManaged = this.FindFunction(__name_TriggerLookAt, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

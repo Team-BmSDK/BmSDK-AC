@@ -84,7 +84,8 @@ public partial class RDebugMenuContent : BmSDK.BmGame.RDebugMenu, BmSDK.IGameObj
     /// </summary>
     public unsafe override void OnMenuClosed()
     {
-        var funcManaged = this.FindFunction(ref __name_OnMenuClosed, "OnMenuClosed", false);
+        if (__name_OnMenuClosed.Index == 0) __name_OnMenuClosed = new("OnMenuClosed");
+        var funcManaged = this.FindFunction(__name_OnMenuClosed, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -96,7 +97,8 @@ public partial class RDebugMenuContent : BmSDK.BmGame.RDebugMenu, BmSDK.IGameObj
     /// </summary>
     public unsafe override void OnMenuOpened()
     {
-        var funcManaged = this.FindFunction(ref __name_OnMenuOpened, "OnMenuOpened", false);
+        if (__name_OnMenuOpened.Index == 0) __name_OnMenuOpened = new("OnMenuOpened");
+        var funcManaged = this.FindFunction(__name_OnMenuOpened, false);
         byte* paramsPtr = stackalloc byte[24];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -108,7 +110,8 @@ public partial class RDebugMenuContent : BmSDK.BmGame.RDebugMenu, BmSDK.IGameObj
     /// </summary>
     public unsafe override void ShowVersionInfo()
     {
-        var funcManaged = this.FindFunction(ref __name_ShowVersionInfo, "ShowVersionInfo", false);
+        if (__name_ShowVersionInfo.Index == 0) __name_ShowVersionInfo = new("ShowVersionInfo");
+        var funcManaged = this.FindFunction(__name_ShowVersionInfo, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -187,7 +190,8 @@ public partial class RDebugMenuContent : BmSDK.BmGame.RDebugMenu, BmSDK.IGameObj
     /// </summary>
     public unsafe override void DoMenuItems()
     {
-        var funcManaged = this.FindFunction(ref __name_DoMenuItems, "DoMenuItems", false);
+        if (__name_DoMenuItems.Index == 0) __name_DoMenuItems = new("DoMenuItems");
+        var funcManaged = this.FindFunction(__name_DoMenuItems, false);
         byte* paramsPtr = stackalloc byte[36];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -313,7 +317,8 @@ public partial class RDebugMenuContent : BmSDK.BmGame.RDebugMenu, BmSDK.IGameObj
     /// </summary>
     public unsafe override void PostBeginPlay()
     {
-        var funcManaged = this.FindFunction(ref __name_PostBeginPlay, "PostBeginPlay", false);
+        if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
+        var funcManaged = this.FindFunction(__name_PostBeginPlay, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

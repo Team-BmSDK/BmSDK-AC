@@ -84,7 +84,8 @@ public partial class VolumeTimer : BmSDK.Engine.Info, BmSDK.IGameObject
     /// </summary>
     public unsafe override void Timer()
     {
-        var funcManaged = this.FindFunction(ref __name_Timer, "Timer", false);
+        if (__name_Timer.Index == 0) __name_Timer = new("Timer");
+        var funcManaged = this.FindFunction(__name_Timer, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
@@ -96,7 +97,8 @@ public partial class VolumeTimer : BmSDK.Engine.Info, BmSDK.IGameObject
     /// </summary>
     public unsafe override void PostBeginPlay()
     {
-        var funcManaged = this.FindFunction(ref __name_PostBeginPlay, "PostBeginPlay", false);
+        if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
+        var funcManaged = this.FindFunction(__name_PostBeginPlay, false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

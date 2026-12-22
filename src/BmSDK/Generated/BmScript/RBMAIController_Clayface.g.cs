@@ -84,7 +84,8 @@ public partial class RBMAIController_Clayface : BmSDK.BmGame.RBMAIController, Bm
     /// </summary>
     public unsafe override bool HandleFreezeClusterGrenadeHit(BmSDK.BmGame.RPawnPlayer Player, System.Numerics.Vector3 HitNormal)
     {
-        var funcManaged = this.FindFunction(ref __name_HandleFreezeClusterGrenadeHit, "HandleFreezeClusterGrenadeHit", false);
+        if (__name_HandleFreezeClusterGrenadeHit.Index == 0) __name_HandleFreezeClusterGrenadeHit = new("HandleFreezeClusterGrenadeHit");
+        var funcManaged = this.FindFunction(__name_HandleFreezeClusterGrenadeHit, false);
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Player, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(HitNormal, paramsPtr + 4);
@@ -98,7 +99,8 @@ public partial class RBMAIController_Clayface : BmSDK.BmGame.RBMAIController, Bm
     /// </summary>
     public unsafe override bool HandleFreezeBlastHit(BmSDK.BmGame.RPawnPlayer Player, System.Numerics.Vector3 HitNormal, BmSDK.BmGame.RFreezeSprayProjectile Proj = default, bool bInstantFreeze = default)
     {
-        var funcManaged = this.FindFunction(ref __name_HandleFreezeBlastHit, "HandleFreezeBlastHit", false);
+        if (__name_HandleFreezeBlastHit.Index == 0) __name_HandleFreezeBlastHit = new("HandleFreezeBlastHit");
+        var funcManaged = this.FindFunction(__name_HandleFreezeBlastHit, false);
         byte* paramsPtr = stackalloc byte[32];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Player, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(HitNormal, paramsPtr + 4);
