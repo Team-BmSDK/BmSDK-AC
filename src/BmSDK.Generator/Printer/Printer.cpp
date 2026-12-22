@@ -444,10 +444,11 @@ void Printer::PrintProperty(const PropertyInfo& prop, ostream& out)
     }
 }
 
+/// Whether the wrapper can keep the UFunction from its first call, because every object and state uses the same one.
 static bool UsesCachedFunction(const FunctionInfo& func)
 {
-    // These final functions still need FindFunction(): the state RPlayerController.InKillZone has its own version of the
-    // first one, and native FindFunction() overrides react to the names of the other two.
+    // Final, but looked up on every call: the state RPlayerController.InKillZone has its own version of the first one,
+    // and native FindFunction() overrides react to the names of the other two.
     if (func.PathName == "BmGame.RPlayerControllerCombat.GrappleOrStrikeGadgetPressed"
         || func.PathName == "BmGame.RPlayerControllerCombat.AddCombatXPBonus"
         || func.PathName == "BmGame.RPawnVillain.DelayedAwardXP")
@@ -540,6 +541,7 @@ void Printer::PrintFunction(const FunctionInfo& func, bool isInInterface, ostrea
         if (UsesCachedFunction(func))
         {
             // A subclass may reuse a private function's name, so search from the declaring class like for statics.
+            // Public finals can't be redeclared, so "this" finds the same one without the path lookup in StaticClass().
             auto slot = "__fn_" + func.ManagedName;
             Printer::Indent(out) << "if (" << slot << "?.IsValid != true) " << slot << " = "
                 << (func.IsStatic || func.IsPrivate ? "StaticClass().DefaultObject" : "this")
@@ -549,7 +551,6 @@ void Printer::PrintFunction(const FunctionInfo& func, bool isInInterface, ostrea
         else
         {
             // Look the function up by name like a script call, so the current state's version runs.
-            // A state may override a native in script: the native flag juggling below is then a no-op that gets restored.
             // None (index 0) is never a function's name, so it marks a name that wasn't created yet.
             auto slot = "__name_" + func.ManagedName;
             Printer::Indent(out) << "if (" << slot << ".Index == 0) " << slot
@@ -577,6 +578,7 @@ void Printer::PrintFunction(const FunctionInfo& func, bool isInInterface, ostrea
 
         if (func.IsNative)
         {
+            // If a state overrides this native in script, these changes have no effect and are restored below.
             Printer::Indent(out) << "var oldFlags = funcManaged.FunctionFlags;" << endl;
             Printer::Indent(out) << "var oldNative = funcManaged.iNative;" << endl;
             Printer::Indent(out)
