@@ -120,12 +120,27 @@ public partial class GameObject
     /// (or its super states) if it has one, else the class's. <paramref name="global"/> skips the state, like
     /// <c>global.Func()</c>. Used by the generated bindings.
     /// </summary>
-    internal unsafe Function FindFunction(string name, bool global)
+    internal unsafe Function FindFunction(FName name, bool global)
     {
         // Native UObject::FindFunctionChecked(), which calls the virtual (state-aware) FindFunction()
-        // shortcut: FName doesn't split a "_N" suffix, so a function named like Foo_2 would fail fatally; none exist in AC.
-        var result = GameFunctions.FindFunction(Ptr, new FName(name), global ? 1 : 0);
+        var result = GameFunctions.FindFunction(Ptr, name, global ? 1 : 0);
         return MarshalUtil.ToManaged<Function>(&result);
+    }
+
+    /// <summary>
+    /// <see cref="FindFunction(FName, bool)"/> with the name created once in <paramref name="cachedName"/>, because
+    /// creating an <see cref="FName"/> searches the name table. Names stay valid for the whole session.
+    /// </summary>
+    internal Function FindFunction(ref FName cachedName, string name, bool global)
+    {
+        // None (index 0) is never a function's name, so it marks a name that wasn't created yet.
+        // shortcut: FName doesn't split a "_N" suffix, so a function named like Foo_2 would fail fatally; none exist in AC.
+        if (cachedName.Index == 0)
+        {
+            cachedName = new FName(name);
+        }
+
+        return FindFunction(cachedName, global);
     }
 
     /// <inheritdoc cref="ICloneable.Clone"/>
