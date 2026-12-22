@@ -78,23 +78,27 @@ public partial class RChallengeGoalDefinitions : BmSDK.Engine.Actor, BmSDK.IGame
         where TComponent : class, Framework.IScriptComponent<RChallengeGoalDefinitions>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_EraseAllLeaderBoards;
     /// <summary>
     /// Function: EraseAllLeaderBoards
     /// </summary>
     public unsafe virtual void EraseAllLeaderBoards()
     {
-        var funcManaged = this.FindFunction("EraseAllLeaderBoards", false);
+        if (__fn_EraseAllLeaderBoards?.IsValid != true) __fn_EraseAllLeaderBoards = this.FindFunction("EraseAllLeaderBoards", true);
+        var funcManaged = __fn_EraseAllLeaderBoards;
         byte* paramsPtr = stackalloc byte[28];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_FetchPredatorGoalInfo;
     /// <summary>
     /// Function: FetchPredatorGoalInfo
     /// </summary>
     public unsafe virtual int FetchPredatorGoalInfo(int ChallengeID, BmSDK.BmGame.RChallengeManager.EPlayableCharacters Character, out BmSDK.TArray<BmSDK.BmGame.RGameInfo.EGameAction> Goals)
     {
-        var funcManaged = this.FindFunction("FetchPredatorGoalInfo", false);
+        if (__fn_FetchPredatorGoalInfo?.IsValid != true) __fn_FetchPredatorGoalInfo = this.FindFunction("FetchPredatorGoalInfo", true);
+        var funcManaged = __fn_FetchPredatorGoalInfo;
         byte* paramsPtr = stackalloc byte[32];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ChallengeID, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Character, paramsPtr + 4);
@@ -103,12 +107,14 @@ public partial class RChallengeGoalDefinitions : BmSDK.Engine.Actor, BmSDK.IGame
         return BmSDK.Framework.MarshalUtil.ToManaged<int>(paramsPtr + 20);
     }
 
+    private static BmSDK.Function __fn_FetchCombatGoalInfo;
     /// <summary>
     /// Function: FetchCombatGoalInfo
     /// </summary>
     public unsafe virtual int FetchCombatGoalInfo(int ChallengeID, BmSDK.BmGame.RChallengeManager.EPlayableCharacters Character, out BmSDK.TArray<int> Goals)
     {
-        var funcManaged = this.FindFunction("FetchCombatGoalInfo", false);
+        if (__fn_FetchCombatGoalInfo?.IsValid != true) __fn_FetchCombatGoalInfo = this.FindFunction("FetchCombatGoalInfo", true);
+        var funcManaged = __fn_FetchCombatGoalInfo;
         byte* paramsPtr = stackalloc byte[32];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ChallengeID, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Character, paramsPtr + 4);

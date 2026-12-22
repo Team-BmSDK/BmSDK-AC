@@ -78,80 +78,93 @@ public partial class RSeqAct_ShowLevelIntroText : BmSDK.Engine.SeqAct_Latent, Bm
         where TComponent : class, Framework.IScriptComponent<RSeqAct_ShowLevelIntroText>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_GetObjClassVersion;
     /// <summary>
     /// Function: GetObjClassVersion
     /// </summary>
     public unsafe static int GetObjClassVersion()
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("GetObjClassVersion", true);
+        if (__fn_GetObjClassVersion?.IsValid != true) __fn_GetObjClassVersion = StaticClass().DefaultObject.FindFunction("GetObjClassVersion", true);
+        var funcManaged = __fn_GetObjClassVersion;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(StaticClass().DefaultObject.Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<int>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_ShutdownHUD;
     /// <summary>
     /// Function: ShutdownHUD
     /// </summary>
     public unsafe virtual void ShutdownHUD()
     {
-        var funcManaged = this.FindFunction("ShutdownHUD", false);
+        if (__fn_ShutdownHUD?.IsValid != true) __fn_ShutdownHUD = this.FindFunction("ShutdownHUD", true);
+        var funcManaged = __fn_ShutdownHUD;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_TickHUD;
     /// <summary>
     /// Function: TickHUD
     /// </summary>
     public unsafe virtual bool TickHUD(float DeltaTime)
     {
-        var funcManaged = this.FindFunction("TickHUD", false);
+        if (__fn_TickHUD?.IsValid != true) __fn_TickHUD = this.FindFunction("TickHUD", true);
+        var funcManaged = __fn_TickHUD;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 4);
     }
 
+    private static BmSDK.Function __fn_InitHUD;
     /// <summary>
     /// Function: InitHUD
     /// </summary>
     public unsafe virtual void InitHUD()
     {
-        var funcManaged = this.FindFunction("InitHUD", false);
+        if (__fn_InitHUD?.IsValid != true) __fn_InitHUD = this.FindFunction("InitHUD", true);
+        var funcManaged = __fn_InitHUD;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_GetCurrentCharacter;
     /// <summary>
     /// Function: GetCurrentCharacter
     /// </summary>
     public unsafe virtual BmSDK.FString GetCurrentCharacter()
     {
-        var funcManaged = this.FindFunction("GetCurrentCharacter", false);
+        if (__fn_GetCurrentCharacter?.IsValid != true) __fn_GetCurrentCharacter = this.FindFunction("GetCurrentCharacter", true);
+        var funcManaged = __fn_GetCurrentCharacter;
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_DrawHUD;
     /// <summary>
     /// Function: DrawHUD
     /// </summary>
     public unsafe virtual void DrawHUD(BmSDK.Engine.Canvas Canvas)
     {
-        var funcManaged = this.FindFunction("DrawHUD", false);
+        if (__fn_DrawHUD?.IsValid != true) __fn_DrawHUD = this.FindFunction("DrawHUD", true);
+        var funcManaged = __fn_DrawHUD;
         byte* paramsPtr = stackalloc byte[28];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Canvas, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_BlockLevelName;
     /// <summary>
     /// Function: BlockLevelName
     /// </summary>
     public unsafe virtual bool BlockLevelName()
     {
-        var funcManaged = this.FindFunction("BlockLevelName", false);
+        var funcManaged = this.FindFunction(ref __name_BlockLevelName, "BlockLevelName", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);

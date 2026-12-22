@@ -78,47 +78,53 @@ public partial class RAEC_GroupPauseAndLook : BmSDK.BmGame.RAEC_SubGroup, BmSDK.
         where TComponent : class, Framework.IScriptComponent<RAEC_GroupPauseAndLook>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_TryDisperse;
     /// <summary>
     /// Function: TryDisperse
     /// </summary>
     public unsafe virtual void TryDisperse()
     {
-        var funcManaged = this.FindFunction("TryDisperse", false);
+        var funcManaged = this.FindFunction(ref __name_TryDisperse, "TryDisperse", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_AddToGroup;
     /// <summary>
     /// Function: AddToGroup
     /// </summary>
     public unsafe override void AddToGroup(BmSDK.BmGame.RBMAIController NewCon)
     {
-        var funcManaged = this.FindFunction("AddToGroup", false);
+        var funcManaged = this.FindFunction(ref __name_AddToGroup, "AddToGroup", false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewCon, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_SetLookPoint;
     /// <summary>
     /// Function: SetLookPoint
     /// </summary>
     public unsafe virtual void SetLookPoint(System.Numerics.Vector3 NewLookPoint)
     {
-        var funcManaged = this.FindFunction("SetLookPoint", false);
+        if (__fn_SetLookPoint?.IsValid != true) __fn_SetLookPoint = this.FindFunction("SetLookPoint", true);
+        var funcManaged = __fn_SetLookPoint;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewLookPoint, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_SetLookPriority;
     /// <summary>
     /// Function: SetLookPriority
     /// </summary>
     public unsafe virtual void SetLookPriority(int NewPriority, bool bNewForce)
     {
-        var funcManaged = this.FindFunction("SetLookPriority", false);
+        if (__fn_SetLookPriority?.IsValid != true) __fn_SetLookPriority = this.FindFunction("SetLookPriority", true);
+        var funcManaged = __fn_SetLookPriority;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewPriority, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bNewForce, paramsPtr + 4);

@@ -78,57 +78,66 @@ public partial class RBMBehaviour_BlackMaskPred : BmSDK.BmGame.RBMBehaviour, BmS
         where TComponent : class, Framework.IScriptComponent<RBMBehaviour_BlackMaskPred>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_GetObjClassVersion;
     /// <summary>
     /// Function: GetObjClassVersion
     /// </summary>
     public unsafe static int GetObjClassVersion()
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("GetObjClassVersion", true);
+        if (__fn_GetObjClassVersion?.IsValid != true) __fn_GetObjClassVersion = StaticClass().DefaultObject.FindFunction("GetObjClassVersion", true);
+        var funcManaged = __fn_GetObjClassVersion;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(StaticClass().DefaultObject.Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<int>(paramsPtr + 0);
     }
 
+    private static BmSDK.FName __name_LostSightOfBM;
     /// <summary>
     /// Function: LostSightOfBM
     /// </summary>
     public unsafe virtual void LostSightOfBM()
     {
-        var funcManaged = this.FindFunction("LostSightOfBM", false);
+        var funcManaged = this.FindFunction(ref __name_LostSightOfBM, "LostSightOfBM", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_SpottedBM;
     /// <summary>
     /// Function: SpottedBM
     /// </summary>
     public unsafe virtual void SpottedBM()
     {
-        var funcManaged = this.FindFunction("SpottedBM", false);
+        if (__fn_SpottedBM?.IsValid != true) __fn_SpottedBM = this.FindFunction("SpottedBM", true);
+        var funcManaged = __fn_SpottedBM;
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_CanBlackMaskCurrentlySeeBatman;
     /// <summary>
     /// Function: CanBlackMaskCurrentlySeeBatman
     /// </summary>
     public unsafe virtual bool CanBlackMaskCurrentlySeeBatman(float SeeDist)
     {
-        var funcManaged = this.FindFunction("CanBlackMaskCurrentlySeeBatman", false);
+        if (__fn_CanBlackMaskCurrentlySeeBatman?.IsValid != true) __fn_CanBlackMaskCurrentlySeeBatman = this.FindFunction("CanBlackMaskCurrentlySeeBatman", true);
+        var funcManaged = __fn_CanBlackMaskCurrentlySeeBatman;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(SeeDist, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 4);
     }
 
+    private static BmSDK.Function __fn_PickFromRange;
     /// <summary>
     /// Function: PickFromRange
     /// </summary>
     public unsafe virtual float PickFromRange(float rangeMin, float rangeMax)
     {
-        var funcManaged = this.FindFunction("PickFromRange", false);
+        if (__fn_PickFromRange?.IsValid != true) __fn_PickFromRange = this.FindFunction("PickFromRange", true);
+        var funcManaged = __fn_PickFromRange;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(rangeMin, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(rangeMax, paramsPtr + 4);
@@ -136,12 +145,14 @@ public partial class RBMBehaviour_BlackMaskPred : BmSDK.BmGame.RBMBehaviour, BmS
         return BmSDK.Framework.MarshalUtil.ToManaged<float>(paramsPtr + 8);
     }
 
+    private static BmSDK.Function __fn_BlackMaskPlayAnim;
     /// <summary>
     /// Function: BlackMaskPlayAnim
     /// </summary>
     public unsafe virtual void BlackMaskPlayAnim(BmSDK.FName transitionAnimName, BmSDK.FName IdleAnimName, float startProportion = default)
     {
-        var funcManaged = this.FindFunction("BlackMaskPlayAnim", false);
+        if (__fn_BlackMaskPlayAnim?.IsValid != true) __fn_BlackMaskPlayAnim = this.FindFunction("BlackMaskPlayAnim", true);
+        var funcManaged = __fn_BlackMaskPlayAnim;
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(transitionAnimName, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(IdleAnimName, paramsPtr + 8);
@@ -150,35 +161,38 @@ public partial class RBMBehaviour_BlackMaskPred : BmSDK.BmGame.RBMBehaviour, BmS
         return;
     }
 
+    private static BmSDK.FName __name_Tick;
     /// <summary>
     /// Function: Tick
     /// </summary>
     public unsafe override void Tick(float DeltaTime)
     {
-        var funcManaged = this.FindFunction("Tick", false);
+        var funcManaged = this.FindFunction(ref __name_Tick, "Tick", false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_OnDeactivate;
     /// <summary>
     /// Function: OnDeactivate
     /// </summary>
     public unsafe override void OnDeactivate()
     {
-        var funcManaged = this.FindFunction("OnDeactivate", false);
+        var funcManaged = this.FindFunction(ref __name_OnDeactivate, "OnDeactivate", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_OnActivate;
     /// <summary>
     /// Function: OnActivate
     /// </summary>
     public unsafe override void OnActivate()
     {
-        var funcManaged = this.FindFunction("OnActivate", false);
+        var funcManaged = this.FindFunction(ref __name_OnActivate, "OnActivate", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

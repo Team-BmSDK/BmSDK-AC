@@ -78,57 +78,65 @@ public partial class RPlayerStartInLevel : BmSDK.Engine.PlayerStart, BmSDK.IGame
         where TComponent : class, Framework.IScriptComponent<RPlayerStartInLevel>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_PostBeginPlay;
     /// <summary>
     /// Function: PostBeginPlay
     /// </summary>
     public unsafe override void PostBeginPlay()
     {
-        var funcManaged = this.FindFunction("PostBeginPlay", false);
+        var funcManaged = this.FindFunction(ref __name_PostBeginPlay, "PostBeginPlay", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_EnableCheckpoints;
     /// <summary>
     /// Function: EnableCheckpoints
     /// </summary>
     public unsafe virtual void EnableCheckpoints()
     {
-        var funcManaged = this.FindFunction("EnableCheckpoints", false);
+        var funcManaged = this.FindFunction(ref __name_EnableCheckpoints, "EnableCheckpoints", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_ActivateCheckpoint;
     /// <summary>
     /// Function: ActivateCheckpoint
     /// </summary>
     public unsafe virtual void ActivateCheckpoint()
     {
-        var funcManaged = this.FindFunction("ActivateCheckpoint", false);
+        if (__fn_ActivateCheckpoint?.IsValid != true) __fn_ActivateCheckpoint = this.FindFunction("ActivateCheckpoint", true);
+        var funcManaged = __fn_ActivateCheckpoint;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_OnLockDown;
     /// <summary>
     /// Function: OnLockDown
     /// </summary>
     public unsafe virtual void OnLockDown(BmSDK.BmGame.RSeqAct_LockDown Action)
     {
-        var funcManaged = this.FindFunction("OnLockDown", false);
+        if (__fn_OnLockDown?.IsValid != true) __fn_OnLockDown = this.FindFunction("OnLockDown", true);
+        var funcManaged = __fn_OnLockDown;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Action, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_HandleKismetAction;
     /// <summary>
     /// Function: HandleKismetAction
     /// </summary>
     public unsafe virtual void HandleKismetAction(int Index, BmSDK.BmGame.RSeqAct_LockDown Action)
     {
-        var funcManaged = this.FindFunction("HandleKismetAction", false);
+        if (__fn_HandleKismetAction?.IsValid != true) __fn_HandleKismetAction = this.FindFunction("HandleKismetAction", true);
+        var funcManaged = __fn_HandleKismetAction;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Index, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Action, paramsPtr + 4);
@@ -136,127 +144,149 @@ public partial class RPlayerStartInLevel : BmSDK.Engine.PlayerStart, BmSDK.IGame
         return;
     }
 
+    private static BmSDK.Function __fn_StartLevelFromHere;
     /// <summary>
     /// Function: StartLevelFromHere
     /// </summary>
     public unsafe virtual void StartLevelFromHere(bool LevelStart = default)
     {
-        var funcManaged = this.FindFunction("StartLevelFromHere", false);
+        if (__fn_StartLevelFromHere?.IsValid != true) __fn_StartLevelFromHere = this.FindFunction("StartLevelFromHere", true);
+        var funcManaged = __fn_StartLevelFromHere;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(LevelStart, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_SaveGameHere;
     /// <summary>
     /// Function: SaveGameHere
     /// </summary>
     public unsafe virtual void SaveGameHere(BmSDK.FString Filename = default)
     {
-        var funcManaged = this.FindFunction("SaveGameHere", false);
+        if (__fn_SaveGameHere?.IsValid != true) __fn_SaveGameHere = this.FindFunction("SaveGameHere", true);
+        var funcManaged = __fn_SaveGameHere;
         byte* paramsPtr = stackalloc byte[24];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Filename, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_ExitTransition;
     /// <summary>
     /// Function: ExitTransition
     /// </summary>
     public unsafe virtual void ExitTransition(bool LevelStart = default)
     {
-        var funcManaged = this.FindFunction("ExitTransition", false);
+        if (__fn_ExitTransition?.IsValid != true) __fn_ExitTransition = this.FindFunction("ExitTransition", true);
+        var funcManaged = __fn_ExitTransition;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(LevelStart, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_CheckPlayerStartFromHere;
     /// <summary>
     /// Function: CheckPlayerStartFromHere
     /// </summary>
     public unsafe virtual void CheckPlayerStartFromHere()
     {
-        var funcManaged = this.FindFunction("CheckPlayerStartFromHere", false);
+        if (__fn_CheckPlayerStartFromHere?.IsValid != true) __fn_CheckPlayerStartFromHere = this.FindFunction("CheckPlayerStartFromHere", true);
+        var funcManaged = __fn_CheckPlayerStartFromHere;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_CheckPlayerStart;
     /// <summary>
     /// Function: CheckPlayerStart
     /// </summary>
     public unsafe virtual void CheckPlayerStart(BmSDK.Engine.PlayerController PC)
     {
-        var funcManaged = this.FindFunction("CheckPlayerStart", false);
+        if (__fn_CheckPlayerStart?.IsValid != true) __fn_CheckPlayerStart = this.FindFunction("CheckPlayerStart", true);
+        var funcManaged = __fn_CheckPlayerStart;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(PC, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_MovePlayerHere;
     /// <summary>
     /// Function: MovePlayerHere
     /// </summary>
     public unsafe virtual void MovePlayerHere()
     {
-        var funcManaged = this.FindFunction("MovePlayerHere", false);
+        if (__fn_MovePlayerHere?.IsValid != true) __fn_MovePlayerHere = this.FindFunction("MovePlayerHere", true);
+        var funcManaged = __fn_MovePlayerHere;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_TeleportPlayerToHere;
     /// <summary>
     /// Function: TeleportPlayerToHere
     /// </summary>
     public unsafe virtual void TeleportPlayerToHere()
     {
-        var funcManaged = this.FindFunction("TeleportPlayerToHere", false);
+        if (__fn_TeleportPlayerToHere?.IsValid != true) __fn_TeleportPlayerToHere = this.FindFunction("TeleportPlayerToHere", true);
+        var funcManaged = __fn_TeleportPlayerToHere;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_FinishPreloadingLevelsForEntering;
     /// <summary>
     /// Function: FinishPreloadingLevelsForEntering
     /// </summary>
     public unsafe virtual void FinishPreloadingLevelsForEntering()
     {
-        var funcManaged = this.FindFunction("FinishPreloadingLevelsForEntering", false);
+        if (__fn_FinishPreloadingLevelsForEntering?.IsValid != true) __fn_FinishPreloadingLevelsForEntering = this.FindFunction("FinishPreloadingLevelsForEntering", true);
+        var funcManaged = __fn_FinishPreloadingLevelsForEntering;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_PreloadLevelsForEntering;
     /// <summary>
     /// Function: PreloadLevelsForEntering
     /// </summary>
     public unsafe virtual void PreloadLevelsForEntering()
     {
-        var funcManaged = this.FindFunction("PreloadLevelsForEntering", false);
+        if (__fn_PreloadLevelsForEntering?.IsValid != true) __fn_PreloadLevelsForEntering = this.FindFunction("PreloadLevelsForEntering", true);
+        var funcManaged = __fn_PreloadLevelsForEntering;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_FacingSameDirection;
     /// <summary>
     /// Function: FacingSameDirection
     /// </summary>
     public unsafe virtual bool FacingSameDirection(BmSDK.Rotator PlayerRot)
     {
-        var funcManaged = this.FindFunction("FacingSameDirection", false);
+        if (__fn_FacingSameDirection?.IsValid != true) __fn_FacingSameDirection = this.FindFunction("FacingSameDirection", true);
+        var funcManaged = __fn_FacingSameDirection;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(PlayerRot, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 12);
     }
 
+    private static BmSDK.Function __fn_StopLoadingSymbol;
     /// <summary>
     /// Function: StopLoadingSymbol
     /// </summary>
     public unsafe virtual void StopLoadingSymbol()
     {
-        var funcManaged = this.FindFunction("StopLoadingSymbol", false);
+        if (__fn_StopLoadingSymbol?.IsValid != true) __fn_StopLoadingSymbol = this.FindFunction("StopLoadingSymbol", true);
+        var funcManaged = __fn_StopLoadingSymbol;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -269,12 +299,14 @@ public partial class RPlayerStartInLevel : BmSDK.Engine.PlayerStart, BmSDK.IGame
         return;
     }
 
+    private static BmSDK.Function __fn_FlushTexturesStreaming;
     /// <summary>
     /// Function: FlushTexturesStreaming
     /// </summary>
     public unsafe virtual void FlushTexturesStreaming()
     {
-        var funcManaged = this.FindFunction("FlushTexturesStreaming", false);
+        if (__fn_FlushTexturesStreaming?.IsValid != true) __fn_FlushTexturesStreaming = this.FindFunction("FlushTexturesStreaming", true);
+        var funcManaged = __fn_FlushTexturesStreaming;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -287,12 +319,14 @@ public partial class RPlayerStartInLevel : BmSDK.Engine.PlayerStart, BmSDK.IGame
         return;
     }
 
+    private static BmSDK.Function __fn_GetMyLevelVolume;
     /// <summary>
     /// Function: GetMyLevelVolume
     /// </summary>
     public unsafe virtual BmSDK.BmGame.RLevelVolume GetMyLevelVolume()
     {
-        var funcManaged = this.FindFunction("GetMyLevelVolume", false);
+        if (__fn_GetMyLevelVolume?.IsValid != true) __fn_GetMyLevelVolume = this.FindFunction("GetMyLevelVolume", true);
+        var funcManaged = __fn_GetMyLevelVolume;
         byte* paramsPtr = stackalloc byte[4];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -305,12 +339,14 @@ public partial class RPlayerStartInLevel : BmSDK.Engine.PlayerStart, BmSDK.IGame
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RLevelVolume>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_GetGRI;
     /// <summary>
     /// Function: GetGRI
     /// </summary>
     public unsafe virtual BmSDK.BmGame.RGameRI GetGRI()
     {
-        var funcManaged = this.FindFunction("GetGRI", false);
+        if (__fn_GetGRI?.IsValid != true) __fn_GetGRI = this.FindFunction("GetGRI", true);
+        var funcManaged = __fn_GetGRI;
         byte* paramsPtr = stackalloc byte[4];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;

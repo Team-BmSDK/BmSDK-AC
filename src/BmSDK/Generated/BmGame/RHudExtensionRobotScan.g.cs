@@ -78,60 +78,70 @@ public partial class RHudExtensionRobotScan : BmSDK.BmGame.RHudExtension, BmSDK.
         where TComponent : class, Framework.IScriptComponent<RHudExtensionRobotScan>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_TellFlashScanAborted;
     /// <summary>
     /// Function: TellFlashScanAborted
     /// </summary>
     public unsafe virtual void TellFlashScanAborted(bool AbortedByDamage)
     {
-        var funcManaged = this.FindFunction("TellFlashScanAborted", false);
+        if (__fn_TellFlashScanAborted?.IsValid != true) __fn_TellFlashScanAborted = this.FindFunction("TellFlashScanAborted", true);
+        var funcManaged = __fn_TellFlashScanAborted;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(AbortedByDamage, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_TellFlashScanIsFinished;
     /// <summary>
     /// Function: TellFlashScanIsFinished
     /// </summary>
     public unsafe virtual void TellFlashScanIsFinished(bool ScanIsComplete)
     {
-        var funcManaged = this.FindFunction("TellFlashScanIsFinished", false);
+        if (__fn_TellFlashScanIsFinished?.IsValid != true) __fn_TellFlashScanIsFinished = this.FindFunction("TellFlashScanIsFinished", true);
+        var funcManaged = __fn_TellFlashScanIsFinished;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ScanIsComplete, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_SetRobotStateByString;
     /// <summary>
     /// Function: SetRobotStateByString
     /// </summary>
     public unsafe virtual void SetRobotStateByString(BmSDK.FString robot_state)
     {
-        var funcManaged = this.FindFunction("SetRobotStateByString", false);
+        if (__fn_SetRobotStateByString?.IsValid != true) __fn_SetRobotStateByString = this.FindFunction("SetRobotStateByString", true);
+        var funcManaged = __fn_SetRobotStateByString;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(robot_state, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_SetCompletionPercentage;
     /// <summary>
     /// Function: SetCompletionPercentage
     /// </summary>
     public unsafe virtual void SetCompletionPercentage(int completion)
     {
-        var funcManaged = this.FindFunction("SetCompletionPercentage", false);
+        if (__fn_SetCompletionPercentage?.IsValid != true) __fn_SetCompletionPercentage = this.FindFunction("SetCompletionPercentage", true);
+        var funcManaged = __fn_SetCompletionPercentage;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(completion, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_SetRobotReticle;
     /// <summary>
     /// Function: SetRobotReticle
     /// </summary>
     public unsafe virtual void SetRobotReticle(float screen_x, float screen_y)
     {
-        var funcManaged = this.FindFunction("SetRobotReticle", false);
+        if (__fn_SetRobotReticle?.IsValid != true) __fn_SetRobotReticle = this.FindFunction("SetRobotReticle", true);
+        var funcManaged = __fn_SetRobotReticle;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(screen_x, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(screen_y, paramsPtr + 4);
@@ -139,23 +149,25 @@ public partial class RHudExtensionRobotScan : BmSDK.BmGame.RHudExtension, BmSDK.
         return;
     }
 
+    private static BmSDK.FName __name_Close;
     /// <summary>
     /// Function: Close
     /// </summary>
     public unsafe override void Close()
     {
-        var funcManaged = this.FindFunction("Close", false);
+        var funcManaged = this.FindFunction(ref __name_Close, "Close", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_Init;
     /// <summary>
     /// Function: Init
     /// </summary>
     public unsafe override bool Init(BmSDK.BmGame.RPlayerController _RPC, BmSDK.FString _ExtensionName, BmSDK.FString _ExtensionPath)
     {
-        var funcManaged = this.FindFunction("Init", false);
+        var funcManaged = this.FindFunction(ref __name_Init, "Init", false);
         byte* paramsPtr = stackalloc byte[32];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(_RPC, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(_ExtensionName, paramsPtr + 4);

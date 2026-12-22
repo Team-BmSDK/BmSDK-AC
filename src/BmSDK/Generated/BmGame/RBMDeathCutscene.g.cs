@@ -78,57 +78,66 @@ public partial class RBMDeathCutscene : BmSDK.BmGame.RBMCutsceneBase, BmSDK.IGam
         where TComponent : class, Framework.IScriptComponent<RBMDeathCutscene>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_StrikeImpact;
     /// <summary>
     /// Function: StrikeImpact
     /// </summary>
     public unsafe virtual void StrikeImpact(bool bFinalImpact = default)
     {
-        var funcManaged = this.FindFunction("StrikeImpact", false);
+        if (__fn_StrikeImpact?.IsValid != true) __fn_StrikeImpact = this.FindFunction("StrikeImpact", true);
+        var funcManaged = __fn_StrikeImpact;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bFinalImpact, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_GetKillerPawnLocation;
     /// <summary>
     /// Function: GetKillerPawnLocation
     /// </summary>
     public unsafe virtual System.Numerics.Vector3 GetKillerPawnLocation()
     {
-        var funcManaged = this.FindFunction("GetKillerPawnLocation", false);
+        if (__fn_GetKillerPawnLocation?.IsValid != true) __fn_GetKillerPawnLocation = this.FindFunction("GetKillerPawnLocation", true);
+        var funcManaged = __fn_GetKillerPawnLocation;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_GetKillerPawn;
     /// <summary>
     /// Function: GetKillerPawn
     /// </summary>
     public unsafe virtual BmSDK.Engine.Pawn GetKillerPawn()
     {
-        var funcManaged = this.FindFunction("GetKillerPawn", false);
+        if (__fn_GetKillerPawn?.IsValid != true) __fn_GetKillerPawn = this.FindFunction("GetKillerPawn", true);
+        var funcManaged = __fn_GetKillerPawn;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Pawn>(paramsPtr + 0);
     }
 
+    private static BmSDK.FName __name_PickCamera;
     /// <summary>
     /// Function: PickCamera
     /// </summary>
     public unsafe override void PickCamera()
     {
-        var funcManaged = this.FindFunction("PickCamera", false);
+        var funcManaged = this.FindFunction(ref __name_PickCamera, "PickCamera", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_InitialiseDeathCutscene;
     /// <summary>
     /// Function: InitialiseDeathCutscene
     /// </summary>
     public unsafe virtual void InitialiseDeathCutscene(BmSDK.BmGame.RPlayerController NewCutsceneOwner, BmSDK.BmGame.RPawn NewCutsceneTarget, BmSDK.BmGame.RPawn NewCutsceneKiller, BmSDK.BmGame.RPawnPlayerCombat.FStrikeInfo NewStrikeInfo, BmSDK.Class DeathCamClass, float NewTimeUntilImpact)
     {
-        var funcManaged = this.FindFunction("InitialiseDeathCutscene", false);
+        if (__fn_InitialiseDeathCutscene?.IsValid != true) __fn_InitialiseDeathCutscene = this.FindFunction("InitialiseDeathCutscene", true);
+        var funcManaged = __fn_InitialiseDeathCutscene;
         byte* paramsPtr = stackalloc byte[144];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewCutsceneOwner, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewCutsceneTarget, paramsPtr + 4);
@@ -140,12 +149,13 @@ public partial class RBMDeathCutscene : BmSDK.BmGame.RBMCutsceneBase, BmSDK.IGam
         return;
     }
 
+    private static BmSDK.FName __name_InitialiseBoneFollowers;
     /// <summary>
     /// Function: InitialiseBoneFollowers
     /// </summary>
     public unsafe override void InitialiseBoneFollowers(BmSDK.FName TargetBoneToFollow)
     {
-        var funcManaged = this.FindFunction("InitialiseBoneFollowers", false);
+        var funcManaged = this.FindFunction(ref __name_InitialiseBoneFollowers, "InitialiseBoneFollowers", false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(TargetBoneToFollow, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);

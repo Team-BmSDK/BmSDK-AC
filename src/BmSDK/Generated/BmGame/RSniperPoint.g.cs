@@ -78,81 +78,93 @@ public partial class RSniperPoint : BmSDK.Engine.Actor, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<RSniperPoint>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_GetRandomLinkedSniperPoint;
     /// <summary>
     /// Function: GetRandomLinkedSniperPoint
     /// </summary>
     public unsafe virtual BmSDK.BmGame.RSniperPoint GetRandomLinkedSniperPoint()
     {
-        var funcManaged = this.FindFunction("GetRandomLinkedSniperPoint", false);
+        if (__fn_GetRandomLinkedSniperPoint?.IsValid != true) __fn_GetRandomLinkedSniperPoint = this.FindFunction("GetRandomLinkedSniperPoint", true);
+        var funcManaged = __fn_GetRandomLinkedSniperPoint;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RSniperPoint>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_GetRandNumAimAts;
     /// <summary>
     /// Function: GetRandNumAimAts
     /// </summary>
     public unsafe virtual int GetRandNumAimAts()
     {
-        var funcManaged = this.FindFunction("GetRandNumAimAts", false);
+        if (__fn_GetRandNumAimAts?.IsValid != true) __fn_GetRandNumAimAts = this.FindFunction("GetRandNumAimAts", true);
+        var funcManaged = __fn_GetRandNumAimAts;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<int>(paramsPtr + 0);
     }
 
+    private static BmSDK.FName __name_UnlinkToActor;
     /// <summary>
     /// Function: UnlinkToActor
     /// </summary>
     public unsafe override bool UnlinkToActor(BmSDK.Engine.Actor UnLinkTarget)
     {
-        var funcManaged = this.FindFunction("UnlinkToActor", false);
+        var funcManaged = this.FindFunction(ref __name_UnlinkToActor, "UnlinkToActor", false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(UnLinkTarget, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 4);
     }
 
+    private static BmSDK.FName __name_LinkToActor;
     /// <summary>
     /// Function: LinkToActor
     /// </summary>
     public unsafe override bool LinkToActor(BmSDK.Engine.Actor LinkTarget)
     {
-        var funcManaged = this.FindFunction("LinkToActor", false);
+        var funcManaged = this.FindFunction(ref __name_LinkToActor, "LinkToActor", false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(LinkTarget, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 4);
     }
 
+    private static BmSDK.Function __fn_MarkAsDirty;
     /// <summary>
     /// Function: MarkAsDirty
     /// </summary>
     public unsafe virtual void MarkAsDirty()
     {
-        var funcManaged = this.FindFunction("MarkAsDirty", false);
+        if (__fn_MarkAsDirty?.IsValid != true) __fn_MarkAsDirty = this.FindFunction("MarkAsDirty", true);
+        var funcManaged = __fn_MarkAsDirty;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_AddLinkedSniperPoint;
     /// <summary>
     /// Function: AddLinkedSniperPoint
     /// </summary>
     public unsafe virtual void AddLinkedSniperPoint(BmSDK.BmGame.RSniperPoint LinkTarget)
     {
-        var funcManaged = this.FindFunction("AddLinkedSniperPoint", false);
+        if (__fn_AddLinkedSniperPoint?.IsValid != true) __fn_AddLinkedSniperPoint = this.FindFunction("AddLinkedSniperPoint", true);
+        var funcManaged = __fn_AddLinkedSniperPoint;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(LinkTarget, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_Unlock;
     /// <summary>
     /// Function: Unlock
     /// </summary>
     public unsafe virtual void Unlock(BmSDK.BmGame.RPawnCombat TestPawn, bool bRecursive = default)
     {
-        var funcManaged = this.FindFunction("Unlock", false);
+        if (__fn_Unlock?.IsValid != true) __fn_Unlock = this.FindFunction("Unlock", true);
+        var funcManaged = __fn_Unlock;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(TestPawn, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bRecursive, paramsPtr + 4);
@@ -160,12 +172,14 @@ public partial class RSniperPoint : BmSDK.Engine.Actor, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_Lock;
     /// <summary>
     /// Function: Lock
     /// </summary>
     public unsafe virtual void Lock(BmSDK.BmGame.RPawnCombat TestPawn, bool bRecursive = default)
     {
-        var funcManaged = this.FindFunction("Lock", false);
+        if (__fn_Lock?.IsValid != true) __fn_Lock = this.FindFunction("Lock", true);
+        var funcManaged = __fn_Lock;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(TestPawn, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bRecursive, paramsPtr + 4);
@@ -173,46 +187,50 @@ public partial class RSniperPoint : BmSDK.Engine.Actor, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.FName __name_CanBeUsedBy;
     /// <summary>
     /// Function: CanBeUsedBy
     /// </summary>
     public unsafe virtual bool CanBeUsedBy(BmSDK.BmGame.RPawnCombat TestPawn)
     {
-        var funcManaged = this.FindFunction("CanBeUsedBy", false);
+        var funcManaged = this.FindFunction(ref __name_CanBeUsedBy, "CanBeUsedBy", false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(TestPawn, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 4);
     }
 
+    private static BmSDK.FName __name_PreStreamOut;
     /// <summary>
     /// Function: PreStreamOut
     /// </summary>
     public unsafe override void PreStreamOut()
     {
-        var funcManaged = this.FindFunction("PreStreamOut", false);
+        var funcManaged = this.FindFunction(ref __name_PreStreamOut, "PreStreamOut", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_Destroyed;
     /// <summary>
     /// Function: Destroyed
     /// </summary>
     public unsafe override void Destroyed()
     {
-        var funcManaged = this.FindFunction("Destroyed", false);
+        var funcManaged = this.FindFunction(ref __name_Destroyed, "Destroyed", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_PostBeginPlay;
     /// <summary>
     /// Function: PostBeginPlay
     /// </summary>
     public unsafe override void PostBeginPlay()
     {
-        var funcManaged = this.FindFunction("PostBeginPlay", false);
+        var funcManaged = this.FindFunction(ref __name_PostBeginPlay, "PostBeginPlay", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

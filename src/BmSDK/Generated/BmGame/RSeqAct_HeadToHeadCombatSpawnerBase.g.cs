@@ -73,12 +73,13 @@ public partial class RSeqAct_HeadToHeadCombatSpawnerBase : BmSDK.BmGame.RSeqAct_
         where TComponent : class, Framework.IScriptComponent<RSeqAct_HeadToHeadCombatSpawnerBase>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_PlayerTakesDamage;
     /// <summary>
     /// Function: PlayerTakesDamage
     /// </summary>
     public unsafe virtual void PlayerTakesDamage()
     {
-        var funcManaged = this.FindFunction("PlayerTakesDamage", false);
+        var funcManaged = this.FindFunction(ref __name_PlayerTakesDamage, "PlayerTakesDamage", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

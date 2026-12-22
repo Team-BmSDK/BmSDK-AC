@@ -73,57 +73,62 @@ public partial class RPawnVillainNinjaBase : BmSDK.BmGame.RPawnVillain, BmSDK.IG
         where TComponent : class, Framework.IScriptComponent<RPawnVillainNinjaBase>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_GroupAttackHit;
     /// <summary>
     /// Function: GroupAttackHit
     /// </summary>
     public unsafe override BmSDK.BmGame.RPawnCombat.DamageResult GroupAttackHit()
     {
-        var funcManaged = this.FindFunction("GroupAttackHit", false);
+        var funcManaged = this.FindFunction(ref __name_GroupAttackHit, "GroupAttackHit", false);
         byte* paramsPtr = stackalloc byte[252];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPawnCombat.DamageResult>(paramsPtr + 0);
     }
 
+    private static BmSDK.FName __name_GetDodgeMovementStance;
     /// <summary>
     /// Function: GetDodgeMovementStance
     /// </summary>
     public unsafe override BmSDK.FName GetDodgeMovementStance()
     {
-        var funcManaged = this.FindFunction("GetDodgeMovementStance", false);
+        var funcManaged = this.FindFunction(ref __name_GetDodgeMovementStance, "GetDodgeMovementStance", false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(paramsPtr + 0);
     }
 
+    private static BmSDK.FName __name_OverrideHarpoonHit;
     /// <summary>
     /// Function: OverrideHarpoonHit
     /// </summary>
     public unsafe override bool OverrideHarpoonHit(BmSDK.BmGame.RPawnPlayer PlayerPawn)
     {
-        var funcManaged = this.FindFunction("OverrideHarpoonHit", false);
+        var funcManaged = this.FindFunction(ref __name_OverrideHarpoonHit, "OverrideHarpoonHit", false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(PlayerPawn, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 4);
     }
 
+    private static BmSDK.FName __name_ShouldGetUpWhenHitFloor;
     /// <summary>
     /// Function: ShouldGetUpWhenHitFloor
     /// </summary>
     public unsafe override bool ShouldGetUpWhenHitFloor()
     {
-        var funcManaged = this.FindFunction("ShouldGetUpWhenHitFloor", false);
+        var funcManaged = this.FindFunction(ref __name_ShouldGetUpWhenHitFloor, "ShouldGetUpWhenHitFloor", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
+    private static BmSDK.FName __name_Died;
     /// <summary>
     /// Function: Died
     /// </summary>
     public unsafe override bool Died(BmSDK.Engine.Controller Killer, BmSDK.Class DamageType, System.Numerics.Vector3 HitLocation)
     {
-        var funcManaged = this.FindFunction("Died", false);
+        var funcManaged = this.FindFunction(ref __name_Died, "Died", false);
         byte* paramsPtr = stackalloc byte[24];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Killer, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DamageType, paramsPtr + 4);
@@ -132,23 +137,27 @@ public partial class RPawnVillainNinjaBase : BmSDK.BmGame.RPawnVillain, BmSDK.IG
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 20);
     }
 
+    private static BmSDK.Function __fn_RemoveDodgeTrails;
     /// <summary>
     /// Function: RemoveDodgeTrails
     /// </summary>
     public unsafe virtual void RemoveDodgeTrails()
     {
-        var funcManaged = this.FindFunction("RemoveDodgeTrails", false);
+        if (__fn_RemoveDodgeTrails?.IsValid != true) __fn_RemoveDodgeTrails = this.FindFunction("RemoveDodgeTrails", true);
+        var funcManaged = __fn_RemoveDodgeTrails;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_ClearDodgeTrails;
     /// <summary>
     /// Function: ClearDodgeTrails
     /// </summary>
     public unsafe virtual void ClearDodgeTrails()
     {
-        var funcManaged = this.FindFunction("ClearDodgeTrails", false);
+        if (__fn_ClearDodgeTrails?.IsValid != true) __fn_ClearDodgeTrails = this.FindFunction("ClearDodgeTrails", true);
+        var funcManaged = __fn_ClearDodgeTrails;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

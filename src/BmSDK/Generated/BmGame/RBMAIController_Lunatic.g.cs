@@ -78,12 +78,13 @@ public partial class RBMAIController_Lunatic : BmSDK.BmGame.RBMAIController, BmS
         where TComponent : class, Framework.IScriptComponent<RBMAIController_Lunatic>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_CalcVisibilityFor;
     /// <summary>
     /// Function: CalcVisibilityFor
     /// </summary>
     public unsafe override BmSDK.BmGame.AlertInstance.VisibilityCategory CalcVisibilityFor(BmSDK.Engine.Actor A, System.Numerics.Vector3 CheckLocation = default, float CanSeePercent = default, System.Numerics.Vector3 LookDir = default)
     {
-        var funcManaged = this.FindFunction("CalcVisibilityFor", false);
+        var funcManaged = this.FindFunction(ref __name_CalcVisibilityFor, "CalcVisibilityFor", false);
         byte* paramsPtr = stackalloc byte[40];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(A, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(CheckLocation, paramsPtr + 4);

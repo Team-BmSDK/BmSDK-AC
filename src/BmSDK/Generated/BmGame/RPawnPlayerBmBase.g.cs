@@ -78,46 +78,52 @@ public partial class RPawnPlayerBmBase : BmSDK.BmGame.RPawnPlayer, BmSDK.IGameOb
         where TComponent : class, Framework.IScriptComponent<RPawnPlayerBmBase>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_NotifyForensicsUpdateRequired;
     /// <summary>
     /// Function: NotifyForensicsUpdateRequired
     /// </summary>
     public unsafe virtual void NotifyForensicsUpdateRequired()
     {
-        var funcManaged = this.FindFunction("NotifyForensicsUpdateRequired", false);
+        var funcManaged = this.FindFunction(ref __name_NotifyForensicsUpdateRequired, "NotifyForensicsUpdateRequired", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_EyeMaterialUpdated;
     /// <summary>
     /// Function: EyeMaterialUpdated
     /// </summary>
     public unsafe virtual void EyeMaterialUpdated()
     {
-        var funcManaged = this.FindFunction("EyeMaterialUpdated", false);
+        var funcManaged = this.FindFunction(ref __name_EyeMaterialUpdated, "EyeMaterialUpdated", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_CapeChangeStateGeneral;
     /// <summary>
     /// Function: CapeChangeStateGeneral
     /// </summary>
     public unsafe virtual int CapeChangeStateGeneral(BmSDK.BmGame.RPhysUtil.FCapeStateChangeData StateChangeData)
     {
-        var funcManaged = this.FindFunction("CapeChangeStateGeneral", false);
+        if (__fn_CapeChangeStateGeneral?.IsValid != true) __fn_CapeChangeStateGeneral = this.FindFunction("CapeChangeStateGeneral", true);
+        var funcManaged = __fn_CapeChangeStateGeneral;
         byte* paramsPtr = stackalloc byte[64];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(StateChangeData, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<int>(paramsPtr + 60);
     }
 
+    private static BmSDK.Function __fn_CapeStartInState;
     /// <summary>
     /// Function: CapeStartInState
     /// </summary>
     public unsafe virtual int CapeStartInState(BmSDK.FName NewCapeStateName, float AnimStartTime = default, float AnimPlayRate = default, BmSDK.BmGame.RPhysUtil.ECapeMirroredType MirroredType = default)
     {
-        var funcManaged = this.FindFunction("CapeStartInState", false);
+        if (__fn_CapeStartInState?.IsValid != true) __fn_CapeStartInState = this.FindFunction("CapeStartInState", true);
+        var funcManaged = __fn_CapeStartInState;
         byte* paramsPtr = stackalloc byte[84];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewCapeStateName, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(AnimStartTime, paramsPtr + 8);
@@ -127,12 +133,14 @@ public partial class RPawnPlayerBmBase : BmSDK.BmGame.RPawnPlayer, BmSDK.IGameOb
         return BmSDK.Framework.MarshalUtil.ToManaged<int>(paramsPtr + 20);
     }
 
+    private static BmSDK.Function __fn_CapeChangeStateAnim;
     /// <summary>
     /// Function: CapeChangeStateAnim
     /// </summary>
     public unsafe virtual int CapeChangeStateAnim(BmSDK.FName NewCapeStateName, BmSDK.FName NewCapeAnimName, float AnimStartTime = default, float AnimPlayRate = default, BmSDK.BmGame.RPhysUtil.ECapeMirroredType MirroredType = default)
     {
-        var funcManaged = this.FindFunction("CapeChangeStateAnim", false);
+        if (__fn_CapeChangeStateAnim?.IsValid != true) __fn_CapeChangeStateAnim = this.FindFunction("CapeChangeStateAnim", true);
+        var funcManaged = __fn_CapeChangeStateAnim;
         byte* paramsPtr = stackalloc byte[96];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewCapeStateName, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewCapeAnimName, paramsPtr + 8);
@@ -143,12 +151,14 @@ public partial class RPawnPlayerBmBase : BmSDK.BmGame.RPawnPlayer, BmSDK.IGameOb
         return BmSDK.Framework.MarshalUtil.ToManaged<int>(paramsPtr + 28);
     }
 
+    private static BmSDK.Function __fn_CapeChangeState;
     /// <summary>
     /// Function: CapeChangeState
     /// </summary>
     public unsafe virtual int CapeChangeState(BmSDK.FName NewCapeStateName, float AnimStartTime = default, float AnimPlayRate = default, BmSDK.BmGame.RPhysUtil.ECapeMirroredType MirroredType = default)
     {
-        var funcManaged = this.FindFunction("CapeChangeState", false);
+        if (__fn_CapeChangeState?.IsValid != true) __fn_CapeChangeState = this.FindFunction("CapeChangeState", true);
+        var funcManaged = __fn_CapeChangeState;
         byte* paramsPtr = stackalloc byte[88];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewCapeStateName, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(AnimStartTime, paramsPtr + 8);
@@ -158,45 +168,52 @@ public partial class RPawnPlayerBmBase : BmSDK.BmGame.RPawnPlayer, BmSDK.IGameOb
         return BmSDK.Framework.MarshalUtil.ToManaged<int>(paramsPtr + 20);
     }
 
+    private static BmSDK.Function __fn_GetCapeCurrentStateChangeIndex;
     /// <summary>
     /// Function: GetCapeCurrentStateChangeIndex
     /// </summary>
     public unsafe virtual int GetCapeCurrentStateChangeIndex()
     {
-        var funcManaged = this.FindFunction("GetCapeCurrentStateChangeIndex", false);
+        if (__fn_GetCapeCurrentStateChangeIndex?.IsValid != true) __fn_GetCapeCurrentStateChangeIndex = this.FindFunction("GetCapeCurrentStateChangeIndex", true);
+        var funcManaged = __fn_GetCapeCurrentStateChangeIndex;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<int>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_GetCinematicCapeStateName;
     /// <summary>
     /// Function: GetCinematicCapeStateName
     /// </summary>
     public unsafe virtual BmSDK.FName GetCinematicCapeStateName()
     {
-        var funcManaged = this.FindFunction("GetCinematicCapeStateName", false);
+        if (__fn_GetCinematicCapeStateName?.IsValid != true) __fn_GetCinematicCapeStateName = this.FindFunction("GetCinematicCapeStateName", true);
+        var funcManaged = __fn_GetCinematicCapeStateName;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_GetCurrentCapeStateName;
     /// <summary>
     /// Function: GetCurrentCapeStateName
     /// </summary>
     public unsafe virtual BmSDK.FName GetCurrentCapeStateName()
     {
-        var funcManaged = this.FindFunction("GetCurrentCapeStateName", false);
+        if (__fn_GetCurrentCapeStateName?.IsValid != true) __fn_GetCurrentCapeStateName = this.FindFunction("GetCurrentCapeStateName", true);
+        var funcManaged = __fn_GetCurrentCapeStateName;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(paramsPtr + 0);
     }
 
+    private static BmSDK.FName __name_SpawnIceSphere;
     /// <summary>
     /// Function: SpawnIceSphere
     /// </summary>
     public unsafe virtual BmSDK.Engine.FogVolumeSphericalDensityInfo SpawnIceSphere(System.Numerics.Vector3 SpawnLocation, BmSDK.Rotator SpawnRotation)
     {
-        var funcManaged = this.FindFunction("SpawnIceSphere", false);
+        var funcManaged = this.FindFunction(ref __name_SpawnIceSphere, "SpawnIceSphere", false);
         byte* paramsPtr = stackalloc byte[28];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(SpawnLocation, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(SpawnRotation, paramsPtr + 12);
@@ -204,12 +221,13 @@ public partial class RPawnPlayerBmBase : BmSDK.BmGame.RPawnPlayer, BmSDK.IGameOb
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.FogVolumeSphericalDensityInfo>(paramsPtr + 24);
     }
 
+    private static BmSDK.FName __name_MatineeTeleport;
     /// <summary>
     /// Function: MatineeTeleport
     /// </summary>
     public unsafe override void MatineeTeleport()
     {
-        var funcManaged = this.FindFunction("MatineeTeleport", false);
+        var funcManaged = this.FindFunction(ref __name_MatineeTeleport, "MatineeTeleport", false);
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -222,12 +240,14 @@ public partial class RPawnPlayerBmBase : BmSDK.BmGame.RPawnPlayer, BmSDK.IGameOb
         return;
     }
 
+    private static BmSDK.Function __fn_EyesNormal;
     /// <summary>
     /// Function: EyesNormal
     /// </summary>
     public unsafe virtual bool EyesNormal()
     {
-        var funcManaged = this.FindFunction("EyesNormal", false);
+        if (__fn_EyesNormal?.IsValid != true) __fn_EyesNormal = this.FindFunction("EyesNormal", true);
+        var funcManaged = __fn_EyesNormal;
         byte* paramsPtr = stackalloc byte[4];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;

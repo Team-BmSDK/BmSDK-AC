@@ -73,12 +73,14 @@ public partial class StateObject : BmSDK.GameObject, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<StateObject>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_Disable;
     /// <summary>
     /// Function: Disable
     /// </summary>
     public unsafe virtual void Disable(BmSDK.FName ProbeFunc)
     {
-        var funcManaged = this.FindFunction("Disable", false);
+        if (__fn_Disable?.IsValid != true) __fn_Disable = this.FindFunction("Disable", true);
+        var funcManaged = __fn_Disable;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ProbeFunc, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -92,80 +94,88 @@ public partial class StateObject : BmSDK.GameObject, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.FName __name_ContinuedState;
     /// <summary>
     /// Function: ContinuedState
     /// </summary>
     public unsafe virtual void ContinuedState()
     {
-        var funcManaged = this.FindFunction("ContinuedState", false);
+        var funcManaged = this.FindFunction(ref __name_ContinuedState, "ContinuedState", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_PausedState;
     /// <summary>
     /// Function: PausedState
     /// </summary>
     public unsafe virtual void PausedState()
     {
-        var funcManaged = this.FindFunction("PausedState", false);
+        var funcManaged = this.FindFunction(ref __name_PausedState, "PausedState", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_PoppedState;
     /// <summary>
     /// Function: PoppedState
     /// </summary>
     public unsafe virtual void PoppedState()
     {
-        var funcManaged = this.FindFunction("PoppedState", false);
+        var funcManaged = this.FindFunction(ref __name_PoppedState, "PoppedState", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_PushedState;
     /// <summary>
     /// Function: PushedState
     /// </summary>
     public unsafe virtual void PushedState()
     {
-        var funcManaged = this.FindFunction("PushedState", false);
+        var funcManaged = this.FindFunction(ref __name_PushedState, "PushedState", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_EndState;
     /// <summary>
     /// Function: EndState
     /// </summary>
     public unsafe virtual void EndState(BmSDK.FName NextStateName)
     {
-        var funcManaged = this.FindFunction("EndState", false);
+        var funcManaged = this.FindFunction(ref __name_EndState, "EndState", false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NextStateName, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_BeginState;
     /// <summary>
     /// Function: BeginState
     /// </summary>
     public unsafe virtual void BeginState(BmSDK.FName PreviousStateName)
     {
-        var funcManaged = this.FindFunction("BeginState", false);
+        var funcManaged = this.FindFunction(ref __name_BeginState, "BeginState", false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(PreviousStateName, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_DumpStateStack;
     /// <summary>
     /// Function: DumpStateStack
     /// </summary>
     public unsafe virtual void DumpStateStack()
     {
-        var funcManaged = this.FindFunction("DumpStateStack", false);
+        if (__fn_DumpStateStack?.IsValid != true) __fn_DumpStateStack = this.FindFunction("DumpStateStack", true);
+        var funcManaged = __fn_DumpStateStack;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -178,12 +188,14 @@ public partial class StateObject : BmSDK.GameObject, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_PopState;
     /// <summary>
     /// Function: PopState
     /// </summary>
     public unsafe virtual void PopState(bool bPopAll = default)
     {
-        var funcManaged = this.FindFunction("PopState", false);
+        if (__fn_PopState?.IsValid != true) __fn_PopState = this.FindFunction("PopState", true);
+        var funcManaged = __fn_PopState;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bPopAll, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -197,12 +209,14 @@ public partial class StateObject : BmSDK.GameObject, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_PushState;
     /// <summary>
     /// Function: PushState
     /// </summary>
     public unsafe virtual void PushState(BmSDK.FName NewState, BmSDK.FName NewLabel = default)
     {
-        var funcManaged = this.FindFunction("PushState", false);
+        if (__fn_PushState?.IsValid != true) __fn_PushState = this.FindFunction("PushState", true);
+        var funcManaged = __fn_PushState;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewState, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewLabel, paramsPtr + 8);
@@ -217,12 +231,14 @@ public partial class StateObject : BmSDK.GameObject, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_GetStateName;
     /// <summary>
     /// Function: GetStateName
     /// </summary>
     public unsafe virtual BmSDK.FName GetStateName()
     {
-        var funcManaged = this.FindFunction("GetStateName", false);
+        if (__fn_GetStateName?.IsValid != true) __fn_GetStateName = this.FindFunction("GetStateName", true);
+        var funcManaged = __fn_GetStateName;
         byte* paramsPtr = stackalloc byte[8];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -235,12 +251,14 @@ public partial class StateObject : BmSDK.GameObject, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_IsChildState;
     /// <summary>
     /// Function: IsChildState
     /// </summary>
     public unsafe virtual bool IsChildState(BmSDK.FName TestState, BmSDK.FName TestParentState)
     {
-        var funcManaged = this.FindFunction("IsChildState", false);
+        if (__fn_IsChildState?.IsValid != true) __fn_IsChildState = this.FindFunction("IsChildState", true);
+        var funcManaged = __fn_IsChildState;
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(TestState, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(TestParentState, paramsPtr + 8);
@@ -255,12 +273,14 @@ public partial class StateObject : BmSDK.GameObject, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 16);
     }
 
+    private static BmSDK.Function __fn_IsInState;
     /// <summary>
     /// Function: IsInState
     /// </summary>
     public unsafe virtual bool IsInState(BmSDK.FName TestState, bool bTestStateStack = default)
     {
-        var funcManaged = this.FindFunction("IsInState", false);
+        if (__fn_IsInState?.IsValid != true) __fn_IsInState = this.FindFunction("IsInState", true);
+        var funcManaged = __fn_IsInState;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(TestState, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bTestStateStack, paramsPtr + 8);
@@ -275,12 +295,14 @@ public partial class StateObject : BmSDK.GameObject, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 12);
     }
 
+    private static BmSDK.Function __fn_GotoState;
     /// <summary>
     /// Function: GotoState
     /// </summary>
     public unsafe virtual void GotoState(BmSDK.FName NewState = default, BmSDK.FName Label = default, bool bForceEvents = default, bool bKeepStack = default)
     {
-        var funcManaged = this.FindFunction("GotoState", false);
+        if (__fn_GotoState?.IsValid != true) __fn_GotoState = this.FindFunction("GotoState", true);
+        var funcManaged = __fn_GotoState;
         byte* paramsPtr = stackalloc byte[24];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewState, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Label, paramsPtr + 8);

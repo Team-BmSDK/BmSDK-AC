@@ -78,23 +78,25 @@ public partial class RDivePressurePadTen : BmSDK.BmScript.RDivePressurePad, BmSD
         where TComponent : class, Framework.IScriptComponent<RDivePressurePadTen>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_PostBeginPlay;
     /// <summary>
     /// Function: PostBeginPlay
     /// </summary>
     public unsafe override void PostBeginPlay()
     {
-        var funcManaged = this.FindFunction("PostBeginPlay", false);
+        var funcManaged = this.FindFunction(ref __name_PostBeginPlay, "PostBeginPlay", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_GetBatarangPos;
     /// <summary>
     /// Function: GetBatarangPos
     /// </summary>
     public unsafe override System.Numerics.Vector3 GetBatarangPos()
     {
-        var funcManaged = this.FindFunction("GetBatarangPos", false);
+        var funcManaged = this.FindFunction(ref __name_GetBatarangPos, "GetBatarangPos", false);
         byte* paramsPtr = stackalloc byte[24];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 0);

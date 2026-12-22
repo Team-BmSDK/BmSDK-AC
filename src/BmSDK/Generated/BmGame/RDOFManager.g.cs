@@ -78,12 +78,14 @@ public partial class RDOFManager : BmSDK.GameObject, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<RDOFManager>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_Update;
     /// <summary>
     /// Function: Update
     /// </summary>
     public unsafe virtual bool Update(float DeltaTime, out BmSDK.Engine.PostProcessVolume.FPostProcessSettings PP)
     {
-        var funcManaged = this.FindFunction("Update", false);
+        if (__fn_Update?.IsValid != true) __fn_Update = this.FindFunction("Update", true);
+        var funcManaged = __fn_Update;
         byte* paramsPtr = stackalloc byte[436];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -91,12 +93,14 @@ public partial class RDOFManager : BmSDK.GameObject, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 404);
     }
 
+    private static BmSDK.Function __fn_UpdateBlur;
     /// <summary>
     /// Function: UpdateBlur
     /// </summary>
     public unsafe virtual bool UpdateBlur(float DeltaTime, out BmSDK.BmGame.RDOFManager.FBlurStruct Blur)
     {
-        var funcManaged = this.FindFunction("UpdateBlur", false);
+        if (__fn_UpdateBlur?.IsValid != true) __fn_UpdateBlur = this.FindFunction("UpdateBlur", true);
+        var funcManaged = __fn_UpdateBlur;
         byte* paramsPtr = stackalloc byte[28];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -104,35 +108,41 @@ public partial class RDOFManager : BmSDK.GameObject, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 20);
     }
 
+    private static BmSDK.Function __fn_RevertToOldDof;
     /// <summary>
     /// Function: RevertToOldDof
     /// </summary>
     public unsafe virtual void RevertToOldDof()
     {
-        var funcManaged = this.FindFunction("RevertToOldDof", false);
+        if (__fn_RevertToOldDof?.IsValid != true) __fn_RevertToOldDof = this.FindFunction("RevertToOldDof", true);
+        var funcManaged = __fn_RevertToOldDof;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_ChangeDof;
     /// <summary>
     /// Function: ChangeDof
     /// </summary>
     public unsafe virtual void ChangeDof(BmSDK.BmGame.RDOFManager.FDofStruct newDof)
     {
-        var funcManaged = this.FindFunction("ChangeDof", false);
+        if (__fn_ChangeDof?.IsValid != true) __fn_ChangeDof = this.FindFunction("ChangeDof", true);
+        var funcManaged = __fn_ChangeDof;
         byte* paramsPtr = stackalloc byte[64];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(newDof, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_ResetBlurs;
     /// <summary>
     /// Function: ResetBlurs
     /// </summary>
     public unsafe virtual void ResetBlurs()
     {
-        var funcManaged = this.FindFunction("ResetBlurs", false);
+        if (__fn_ResetBlurs?.IsValid != true) __fn_ResetBlurs = this.FindFunction("ResetBlurs", true);
+        var funcManaged = __fn_ResetBlurs;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

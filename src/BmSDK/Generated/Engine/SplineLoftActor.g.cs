@@ -78,12 +78,14 @@ public partial class SplineLoftActor : BmSDK.Engine.SplineActor, BmSDK.IGameObje
         where TComponent : class, Framework.IScriptComponent<SplineLoftActor>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_UpdateSplineParams;
     /// <summary>
     /// Function: UpdateSplineParams
     /// </summary>
     public unsafe virtual void UpdateSplineParams()
     {
-        var funcManaged = this.FindFunction("UpdateSplineParams", false);
+        if (__fn_UpdateSplineParams?.IsValid != true) __fn_UpdateSplineParams = this.FindFunction("UpdateSplineParams", true);
+        var funcManaged = __fn_UpdateSplineParams;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -96,12 +98,14 @@ public partial class SplineLoftActor : BmSDK.Engine.SplineActor, BmSDK.IGameObje
         return;
     }
 
+    private static BmSDK.Function __fn_ClearLoftMesh;
     /// <summary>
     /// Function: ClearLoftMesh
     /// </summary>
     public unsafe virtual void ClearLoftMesh()
     {
-        var funcManaged = this.FindFunction("ClearLoftMesh", false);
+        if (__fn_ClearLoftMesh?.IsValid != true) __fn_ClearLoftMesh = this.FindFunction("ClearLoftMesh", true);
+        var funcManaged = __fn_ClearLoftMesh;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;

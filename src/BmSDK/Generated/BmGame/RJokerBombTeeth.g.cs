@@ -78,23 +78,26 @@ public partial class RJokerBombTeeth : BmSDK.Engine.Actor, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<RJokerBombTeeth>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_EarlyDeath;
     /// <summary>
     /// Function: EarlyDeath
     /// </summary>
     public unsafe virtual void EarlyDeath()
     {
-        var funcManaged = this.FindFunction("EarlyDeath", false);
+        var funcManaged = this.FindFunction(ref __name_EarlyDeath, "EarlyDeath", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_WillCollideWithMovement;
     /// <summary>
     /// Function: WillCollideWithMovement
     /// </summary>
     public unsafe virtual bool WillCollideWithMovement(System.Numerics.Vector3 Mov)
     {
-        var funcManaged = this.FindFunction("WillCollideWithMovement", false);
+        if (__fn_WillCollideWithMovement?.IsValid != true) __fn_WillCollideWithMovement = this.FindFunction("WillCollideWithMovement", true);
+        var funcManaged = __fn_WillCollideWithMovement;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Mov, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -108,12 +111,14 @@ public partial class RJokerBombTeeth : BmSDK.Engine.Actor, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 12);
     }
 
+    private static BmSDK.Function __fn_GetFloorZ;
     /// <summary>
     /// Function: GetFloorZ
     /// </summary>
     public unsafe virtual float GetFloorZ(System.Numerics.Vector3 MovPos)
     {
-        var funcManaged = this.FindFunction("GetFloorZ", false);
+        if (__fn_GetFloorZ?.IsValid != true) __fn_GetFloorZ = this.FindFunction("GetFloorZ", true);
+        var funcManaged = __fn_GetFloorZ;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(MovPos, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;

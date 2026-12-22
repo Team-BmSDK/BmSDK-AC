@@ -73,34 +73,38 @@ public partial class RBMWeaponSniperBase : BmSDK.BmGame.RBMWeaponRanged, BmSDK.I
         where TComponent : class, Framework.IScriptComponent<RBMWeaponSniperBase>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_GetRECHitReactionAnimName;
     /// <summary>
     /// Function: GetRECHitReactionAnimName
     /// </summary>
     public unsafe override BmSDK.FName GetRECHitReactionAnimName()
     {
-        var funcManaged = this.FindFunction("GetRECHitReactionAnimName", false);
+        var funcManaged = this.FindFunction(ref __name_GetRECHitReactionAnimName, "GetRECHitReactionAnimName", false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_GetSniperAimingConfig;
     /// <summary>
     /// Function: GetSniperAimingConfig
     /// </summary>
     public unsafe static BmSDK.BmGame.RAimingConfig GetSniperAimingConfig()
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("GetSniperAimingConfig", true);
+        if (__fn_GetSniperAimingConfig?.IsValid != true) __fn_GetSniperAimingConfig = StaticClass().DefaultObject.FindFunction("GetSniperAimingConfig", true);
+        var funcManaged = __fn_GetSniperAimingConfig;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.GameFunctions.ProcessEvent(StaticClass().DefaultObject.Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RAimingConfig>(paramsPtr + 0);
     }
 
+    private static BmSDK.FName __name_GetLookFromLocation;
     /// <summary>
     /// Function: GetLookFromLocation
     /// </summary>
     public unsafe virtual System.Numerics.Vector3 GetLookFromLocation()
     {
-        var funcManaged = this.FindFunction("GetLookFromLocation", false);
+        var funcManaged = this.FindFunction(ref __name_GetLookFromLocation, "GetLookFromLocation", false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 0);

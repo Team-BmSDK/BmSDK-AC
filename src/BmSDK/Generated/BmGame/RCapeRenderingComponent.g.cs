@@ -78,12 +78,14 @@ public partial class RCapeRenderingComponent : BmSDK.Engine.ActorComponent, BmSD
         where TComponent : class, Framework.IScriptComponent<RCapeRenderingComponent>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_HandleDebugLineDrawing;
     /// <summary>
     /// Function: HandleDebugLineDrawing
     /// </summary>
     public unsafe virtual void HandleDebugLineDrawing()
     {
-        var funcManaged = this.FindFunction("HandleDebugLineDrawing", false);
+        if (__fn_HandleDebugLineDrawing?.IsValid != true) __fn_HandleDebugLineDrawing = this.FindFunction("HandleDebugLineDrawing", true);
+        var funcManaged = __fn_HandleDebugLineDrawing;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;

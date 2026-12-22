@@ -78,34 +78,40 @@ public partial class LocalPlayer : BmSDK.Engine.Player, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<LocalPlayer>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_GetNickname;
     /// <summary>
     /// Function: GetNickname
     /// </summary>
     public unsafe virtual BmSDK.FString GetNickname()
     {
-        var funcManaged = this.FindFunction("GetNickname", false);
+        if (__fn_GetNickname?.IsValid != true) __fn_GetNickname = this.FindFunction("GetNickname", true);
+        var funcManaged = __fn_GetNickname;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_GetUniqueNetId;
     /// <summary>
     /// Function: GetUniqueNetId
     /// </summary>
     public unsafe virtual BmSDK.Engine.OnlineSubsystem.FUniqueNetId GetUniqueNetId()
     {
-        var funcManaged = this.FindFunction("GetUniqueNetId", false);
+        if (__fn_GetUniqueNetId?.IsValid != true) __fn_GetUniqueNetId = this.FindFunction("GetUniqueNetId", true);
+        var funcManaged = __fn_GetUniqueNetId;
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.OnlineSubsystem.FUniqueNetId>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_ProjectStaticMeshBounds;
     /// <summary>
     /// Function: ProjectStaticMeshBounds
     /// </summary>
     public unsafe virtual bool ProjectStaticMeshBounds(BmSDK.Engine.StaticMeshComponent MeshComponent, out System.Numerics.Vector2 Min, out System.Numerics.Vector2 Max)
     {
-        var funcManaged = this.FindFunction("ProjectStaticMeshBounds", false);
+        if (__fn_ProjectStaticMeshBounds?.IsValid != true) __fn_ProjectStaticMeshBounds = this.FindFunction("ProjectStaticMeshBounds", true);
+        var funcManaged = __fn_ProjectStaticMeshBounds;
         byte* paramsPtr = stackalloc byte[24];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(MeshComponent, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -121,24 +127,28 @@ public partial class LocalPlayer : BmSDK.Engine.Player, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 20);
     }
 
+    private static BmSDK.Function __fn_SetControllerId;
     /// <summary>
     /// Function: SetControllerId
     /// </summary>
     public unsafe virtual void SetControllerId(int NewControllerId)
     {
-        var funcManaged = this.FindFunction("SetControllerId", false);
+        if (__fn_SetControllerId?.IsValid != true) __fn_SetControllerId = this.FindFunction("SetControllerId", true);
+        var funcManaged = __fn_SetControllerId;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewControllerId, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_ClearPostProcessSettingsOverride;
     /// <summary>
     /// Function: ClearPostProcessSettingsOverride
     /// </summary>
     public unsafe virtual void ClearPostProcessSettingsOverride(float BlendOutTime = default)
     {
-        var funcManaged = this.FindFunction("ClearPostProcessSettingsOverride", false);
+        if (__fn_ClearPostProcessSettingsOverride?.IsValid != true) __fn_ClearPostProcessSettingsOverride = this.FindFunction("ClearPostProcessSettingsOverride", true);
+        var funcManaged = __fn_ClearPostProcessSettingsOverride;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(BlendOutTime, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -152,12 +162,14 @@ public partial class LocalPlayer : BmSDK.Engine.Player, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_OverridePostProcessSettings;
     /// <summary>
     /// Function: OverridePostProcessSettings
     /// </summary>
     public unsafe virtual void OverridePostProcessSettings(BmSDK.Engine.PostProcessVolume.FPostProcessSettings OverrideSettings, float BlendInTime = default)
     {
-        var funcManaged = this.FindFunction("OverridePostProcessSettings", false);
+        if (__fn_OverridePostProcessSettings?.IsValid != true) __fn_OverridePostProcessSettings = this.FindFunction("OverridePostProcessSettings", true);
+        var funcManaged = __fn_OverridePostProcessSettings;
         byte* paramsPtr = stackalloc byte[404];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(OverrideSettings, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(BlendInTime, paramsPtr + 400);
@@ -172,12 +184,14 @@ public partial class LocalPlayer : BmSDK.Engine.Player, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_SendSplitJoin;
     /// <summary>
     /// Function: SendSplitJoin
     /// </summary>
     public unsafe virtual void SendSplitJoin()
     {
-        var funcManaged = this.FindFunction("SendSplitJoin", false);
+        if (__fn_SendSplitJoin?.IsValid != true) __fn_SendSplitJoin = this.FindFunction("SendSplitJoin", true);
+        var funcManaged = __fn_SendSplitJoin;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -190,12 +204,14 @@ public partial class LocalPlayer : BmSDK.Engine.Player, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_SpawnPlayActor;
     /// <summary>
     /// Function: SpawnPlayActor
     /// </summary>
     public unsafe virtual bool SpawnPlayActor(BmSDK.FString URL, out BmSDK.FString OutError)
     {
-        var funcManaged = this.FindFunction("SpawnPlayActor", false);
+        if (__fn_SpawnPlayActor?.IsValid != true) __fn_SpawnPlayActor = this.FindFunction("SpawnPlayActor", true);
+        var funcManaged = __fn_SpawnPlayActor;
         byte* paramsPtr = stackalloc byte[28];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(URL, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;

@@ -78,34 +78,39 @@ public partial class Trigger_LOS : BmSDK.Engine.Trigger, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<Trigger_LOS>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_PostBeginPlay;
     /// <summary>
     /// Function: PostBeginPlay
     /// </summary>
     public unsafe override void PostBeginPlay()
     {
-        var funcManaged = this.FindFunction("PostBeginPlay", false);
+        var funcManaged = this.FindFunction(ref __name_PostBeginPlay, "PostBeginPlay", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_SetTickTimer;
     /// <summary>
     /// Function: SetTickTimer
     /// </summary>
     public unsafe virtual void SetTickTimer()
     {
-        var funcManaged = this.FindFunction("SetTickTimer", false);
+        if (__fn_SetTickTimer?.IsValid != true) __fn_SetTickTimer = this.FindFunction("SetTickTimer", true);
+        var funcManaged = __fn_SetTickTimer;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_TickLOS;
     /// <summary>
     /// Function: TickLOS
     /// </summary>
     public unsafe virtual void TickLOS()
     {
-        var funcManaged = this.FindFunction("TickLOS", false);
+        if (__fn_TickLOS?.IsValid != true) __fn_TickLOS = this.FindFunction("TickLOS", true);
+        var funcManaged = __fn_TickLOS;
         byte* paramsPtr = stackalloc byte[64];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

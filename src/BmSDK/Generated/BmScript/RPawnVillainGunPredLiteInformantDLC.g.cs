@@ -78,47 +78,51 @@ public partial class RPawnVillainGunPredLiteInformantDLC : BmSDK.BmScript.RPawnV
         where TComponent : class, Framework.IScriptComponent<RPawnVillainGunPredLiteInformantDLC>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_ChangeXrayColour;
     /// <summary>
     /// Function: ChangeXrayColour
     /// </summary>
     public unsafe override void ChangeXrayColour(bool bBlue)
     {
-        var funcManaged = this.FindFunction("ChangeXrayColour", false);
+        var funcManaged = this.FindFunction(ref __name_ChangeXrayColour, "ChangeXrayColour", false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bBlue, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_SetInterrogatableHack;
     /// <summary>
     /// Function: SetInterrogatableHack
     /// </summary>
     public unsafe virtual void SetInterrogatableHack(bool bNewValue)
     {
-        var funcManaged = this.FindFunction("SetInterrogatableHack", false);
+        var funcManaged = this.FindFunction(ref __name_SetInterrogatableHack, "SetInterrogatableHack", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bNewValue, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_RemoveMultiplayerAura;
     /// <summary>
     /// Function: RemoveMultiplayerAura
     /// </summary>
     public unsafe override void RemoveMultiplayerAura()
     {
-        var funcManaged = this.FindFunction("RemoveMultiplayerAura", false);
+        var funcManaged = this.FindFunction(ref __name_RemoveMultiplayerAura, "RemoveMultiplayerAura", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_ActivateMultiplayerAura;
     /// <summary>
     /// Function: ActivateMultiplayerAura
     /// </summary>
     public unsafe override void ActivateMultiplayerAura(BmSDK.Engine.MaterialInterface AuraMat)
     {
-        var funcManaged = this.FindFunction("ActivateMultiplayerAura", false);
+        var funcManaged = this.FindFunction(ref __name_ActivateMultiplayerAura, "ActivateMultiplayerAura", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(AuraMat, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);

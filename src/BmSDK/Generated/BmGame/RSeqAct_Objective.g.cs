@@ -78,80 +78,93 @@ public partial class RSeqAct_Objective : BmSDK.Engine.SequenceAction, BmSDK.IGam
         where TComponent : class, Framework.IScriptComponent<RSeqAct_Objective>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_GetObjClassVersion;
     /// <summary>
     /// Function: GetObjClassVersion
     /// </summary>
     public unsafe static int GetObjClassVersion()
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("GetObjClassVersion", true);
+        if (__fn_GetObjClassVersion?.IsValid != true) __fn_GetObjClassVersion = StaticClass().DefaultObject.FindFunction("GetObjClassVersion", true);
+        var funcManaged = __fn_GetObjClassVersion;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(StaticClass().DefaultObject.Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<int>(paramsPtr + 0);
     }
 
+    private static BmSDK.FName __name_Activated;
     /// <summary>
     /// Function: Activated
     /// </summary>
     public unsafe override void Activated()
     {
-        var funcManaged = this.FindFunction("Activated", false);
+        var funcManaged = this.FindFunction(ref __name_Activated, "Activated", false);
         byte* paramsPtr = stackalloc byte[44];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_AddSubObjective;
     /// <summary>
     /// Function: AddSubObjective
     /// </summary>
     public unsafe virtual void AddSubObjective(bool bRealAdd)
     {
-        var funcManaged = this.FindFunction("AddSubObjective", false);
+        if (__fn_AddSubObjective?.IsValid != true) __fn_AddSubObjective = this.FindFunction("AddSubObjective", true);
+        var funcManaged = __fn_AddSubObjective;
         byte* paramsPtr = stackalloc byte[32];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bRealAdd, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_AddMainObjective;
     /// <summary>
     /// Function: AddMainObjective
     /// </summary>
     public unsafe virtual void AddMainObjective(bool bRealAdd)
     {
-        var funcManaged = this.FindFunction("AddMainObjective", false);
+        if (__fn_AddMainObjective?.IsValid != true) __fn_AddMainObjective = this.FindFunction("AddMainObjective", true);
+        var funcManaged = __fn_AddMainObjective;
         byte* paramsPtr = stackalloc byte[32];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bRealAdd, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_GetSubObjectiveName;
     /// <summary>
     /// Function: GetSubObjectiveName
     /// </summary>
     public unsafe virtual BmSDK.FString GetSubObjectiveName()
     {
-        var funcManaged = this.FindFunction("GetSubObjectiveName", false);
+        if (__fn_GetSubObjectiveName?.IsValid != true) __fn_GetSubObjectiveName = this.FindFunction("GetSubObjectiveName", true);
+        var funcManaged = __fn_GetSubObjectiveName;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_GetObjectiveName;
     /// <summary>
     /// Function: GetObjectiveName
     /// </summary>
     public unsafe virtual BmSDK.FString GetObjectiveName()
     {
-        var funcManaged = this.FindFunction("GetObjectiveName", false);
+        if (__fn_GetObjectiveName?.IsValid != true) __fn_GetObjectiveName = this.FindFunction("GetObjectiveName", true);
+        var funcManaged = __fn_GetObjectiveName;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_AddMessage;
     /// <summary>
     /// Function: AddMessage
     /// </summary>
     public unsafe virtual void AddMessage(BmSDK.FString Title, BmSDK.FString Desc, bool bIsAdd, bool bIsComplete)
     {
-        var funcManaged = this.FindFunction("AddMessage", false);
+        if (__fn_AddMessage?.IsValid != true) __fn_AddMessage = this.FindFunction("AddMessage", true);
+        var funcManaged = __fn_AddMessage;
         byte* paramsPtr = stackalloc byte[64];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Title, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Desc, paramsPtr + 12);

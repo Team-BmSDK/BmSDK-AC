@@ -78,34 +78,38 @@ public partial class RGFxMovieCustom : BmSDK.BmGame.RGFxMovie, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<RGFxMovieCustom>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_OnClosed;
     /// <summary>
     /// Function: OnClosed
     /// </summary>
     public unsafe virtual void OnClosed()
     {
-        var funcManaged = this.FindFunction("OnClosed", false);
+        if (__fn_OnClosed?.IsValid != true) __fn_OnClosed = this.FindFunction("OnClosed", true);
+        var funcManaged = __fn_OnClosed;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_OnTick;
     /// <summary>
     /// Function: OnTick
     /// </summary>
     public unsafe virtual void OnTick()
     {
-        var funcManaged = this.FindFunction("OnTick", false);
+        var funcManaged = this.FindFunction(ref __name_OnTick, "OnTick", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_OnOutroClose;
     /// <summary>
     /// Function: OnOutroClose
     /// </summary>
     public unsafe override void OnOutroClose()
     {
-        var funcManaged = this.FindFunction("OnOutroClose", false);
+        var funcManaged = this.FindFunction(ref __name_OnOutroClose, "OnOutroClose", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

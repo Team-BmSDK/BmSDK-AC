@@ -78,12 +78,13 @@ public partial class OnlineGameInterfaceImpl : BmSDK.GameObject, BmSDK.Engine.On
         where TComponent : class, Framework.IScriptComponent<OnlineGameInterfaceImpl>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_OnQosStatusChanged;
     /// <summary>
     /// Function: OnQosStatusChanged
     /// </summary>
     public unsafe virtual void OnQosStatusChanged(int NumComplete, int NumTotal)
     {
-        var funcManaged = this.FindFunction("OnQosStatusChanged", false);
+        var funcManaged = this.FindFunction(ref __name_OnQosStatusChanged, "OnQosStatusChanged", false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NumComplete, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NumTotal, paramsPtr + 4);
@@ -91,12 +92,13 @@ public partial class OnlineGameInterfaceImpl : BmSDK.GameObject, BmSDK.Engine.On
         return;
     }
 
+    private static BmSDK.FName __name_OnJoinMigratedOnlineGameComplete;
     /// <summary>
     /// Function: OnJoinMigratedOnlineGameComplete
     /// </summary>
     public unsafe virtual void OnJoinMigratedOnlineGameComplete(BmSDK.FName SessionName, bool bWasSuccessful)
     {
-        var funcManaged = this.FindFunction("OnJoinMigratedOnlineGameComplete", false);
+        var funcManaged = this.FindFunction(ref __name_OnJoinMigratedOnlineGameComplete, "OnJoinMigratedOnlineGameComplete", false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(SessionName, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bWasSuccessful, paramsPtr + 8);
@@ -104,12 +106,13 @@ public partial class OnlineGameInterfaceImpl : BmSDK.GameObject, BmSDK.Engine.On
         return;
     }
 
+    private static BmSDK.FName __name_OnMigrateOnlineGameComplete;
     /// <summary>
     /// Function: OnMigrateOnlineGameComplete
     /// </summary>
     public unsafe virtual void OnMigrateOnlineGameComplete(BmSDK.FName SessionName, bool bWasSuccessful)
     {
-        var funcManaged = this.FindFunction("OnMigrateOnlineGameComplete", false);
+        var funcManaged = this.FindFunction(ref __name_OnMigrateOnlineGameComplete, "OnMigrateOnlineGameComplete", false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(SessionName, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bWasSuccessful, paramsPtr + 8);
@@ -117,12 +120,13 @@ public partial class OnlineGameInterfaceImpl : BmSDK.GameObject, BmSDK.Engine.On
         return;
     }
 
+    private static BmSDK.FName __name_OnRecalculateSkillRatingComplete;
     /// <summary>
     /// Function: OnRecalculateSkillRatingComplete
     /// </summary>
     public unsafe virtual void OnRecalculateSkillRatingComplete(BmSDK.FName SessionName, bool bWasSuccessful)
     {
-        var funcManaged = this.FindFunction("OnRecalculateSkillRatingComplete", false);
+        var funcManaged = this.FindFunction(ref __name_OnRecalculateSkillRatingComplete, "OnRecalculateSkillRatingComplete", false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(SessionName, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bWasSuccessful, paramsPtr + 8);
@@ -130,12 +134,13 @@ public partial class OnlineGameInterfaceImpl : BmSDK.GameObject, BmSDK.Engine.On
         return;
     }
 
+    private static BmSDK.FName __name_AcceptGameInvite;
     /// <summary>
     /// Function: AcceptGameInvite
     /// </summary>
     public unsafe virtual bool AcceptGameInvite(byte LocalUserNum, BmSDK.FName SessionName)
     {
-        var funcManaged = this.FindFunction("AcceptGameInvite", false);
+        var funcManaged = this.FindFunction(ref __name_AcceptGameInvite, "AcceptGameInvite", false);
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(LocalUserNum, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(SessionName, paramsPtr + 4);
@@ -143,12 +148,13 @@ public partial class OnlineGameInterfaceImpl : BmSDK.GameObject, BmSDK.Engine.On
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 12);
     }
 
+    private static BmSDK.FName __name_ClearGameInviteAcceptedDelegate;
     /// <summary>
     /// Function: ClearGameInviteAcceptedDelegate
     /// </summary>
     public unsafe virtual void ClearGameInviteAcceptedDelegate(byte LocalUserNum, System.IntPtr GameInviteAcceptedDelegate)
     {
-        var funcManaged = this.FindFunction("ClearGameInviteAcceptedDelegate", false);
+        var funcManaged = this.FindFunction(ref __name_ClearGameInviteAcceptedDelegate, "ClearGameInviteAcceptedDelegate", false);
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(LocalUserNum, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(GameInviteAcceptedDelegate, paramsPtr + 4);
@@ -156,12 +162,13 @@ public partial class OnlineGameInterfaceImpl : BmSDK.GameObject, BmSDK.Engine.On
         return;
     }
 
+    private static BmSDK.FName __name_AddGameInviteAcceptedDelegate;
     /// <summary>
     /// Function: AddGameInviteAcceptedDelegate
     /// </summary>
     public unsafe virtual void AddGameInviteAcceptedDelegate(byte LocalUserNum, System.IntPtr GameInviteAcceptedDelegate)
     {
-        var funcManaged = this.FindFunction("AddGameInviteAcceptedDelegate", false);
+        var funcManaged = this.FindFunction(ref __name_AddGameInviteAcceptedDelegate, "AddGameInviteAcceptedDelegate", false);
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(LocalUserNum, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(GameInviteAcceptedDelegate, paramsPtr + 4);
@@ -169,48 +176,52 @@ public partial class OnlineGameInterfaceImpl : BmSDK.GameObject, BmSDK.Engine.On
         return;
     }
 
+    private static BmSDK.FName __name_OnGameInviteAccepted;
     /// <summary>
     /// Function: OnGameInviteAccepted
     /// </summary>
     public unsafe virtual void OnGameInviteAccepted(out BmSDK.Engine.OnlineGameSearch.FOnlineGameSearchResult InviteResult)
     {
-        var funcManaged = this.FindFunction("OnGameInviteAccepted", false);
+        var funcManaged = this.FindFunction(ref __name_OnGameInviteAccepted, "OnGameInviteAccepted", false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         InviteResult = BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.OnlineGameSearch.FOnlineGameSearchResult>(paramsPtr + 0);
         return;
     }
 
+    private static BmSDK.FName __name_ClearArbitrationRegistrationCompleteDelegate;
     /// <summary>
     /// Function: ClearArbitrationRegistrationCompleteDelegate
     /// </summary>
     public unsafe virtual void ClearArbitrationRegistrationCompleteDelegate(System.IntPtr ArbitrationRegistrationCompleteDelegate)
     {
-        var funcManaged = this.FindFunction("ClearArbitrationRegistrationCompleteDelegate", false);
+        var funcManaged = this.FindFunction(ref __name_ClearArbitrationRegistrationCompleteDelegate, "ClearArbitrationRegistrationCompleteDelegate", false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ArbitrationRegistrationCompleteDelegate, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_AddArbitrationRegistrationCompleteDelegate;
     /// <summary>
     /// Function: AddArbitrationRegistrationCompleteDelegate
     /// </summary>
     public unsafe virtual void AddArbitrationRegistrationCompleteDelegate(System.IntPtr ArbitrationRegistrationCompleteDelegate)
     {
-        var funcManaged = this.FindFunction("AddArbitrationRegistrationCompleteDelegate", false);
+        var funcManaged = this.FindFunction(ref __name_AddArbitrationRegistrationCompleteDelegate, "AddArbitrationRegistrationCompleteDelegate", false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ArbitrationRegistrationCompleteDelegate, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_OnArbitrationRegistrationComplete;
     /// <summary>
     /// Function: OnArbitrationRegistrationComplete
     /// </summary>
     public unsafe virtual void OnArbitrationRegistrationComplete(BmSDK.FName SessionName, bool bWasSuccessful)
     {
-        var funcManaged = this.FindFunction("OnArbitrationRegistrationComplete", false);
+        var funcManaged = this.FindFunction(ref __name_OnArbitrationRegistrationComplete, "OnArbitrationRegistrationComplete", false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(SessionName, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bWasSuccessful, paramsPtr + 8);
@@ -218,48 +229,54 @@ public partial class OnlineGameInterfaceImpl : BmSDK.GameObject, BmSDK.Engine.On
         return;
     }
 
+    private static BmSDK.FName __name_RegisterForArbitration;
     /// <summary>
     /// Function: RegisterForArbitration
     /// </summary>
     public unsafe virtual bool RegisterForArbitration(BmSDK.FName SessionName)
     {
-        var funcManaged = this.FindFunction("RegisterForArbitration", false);
+        var funcManaged = this.FindFunction(ref __name_RegisterForArbitration, "RegisterForArbitration", false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(SessionName, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 8);
     }
 
+    private static BmSDK.Function __fn_ClearEndOnlineGameCompleteDelegate;
     /// <summary>
     /// Function: ClearEndOnlineGameCompleteDelegate
     /// </summary>
     public unsafe virtual void ClearEndOnlineGameCompleteDelegate(System.IntPtr EndOnlineGameCompleteDelegate)
     {
-        var funcManaged = this.FindFunction("ClearEndOnlineGameCompleteDelegate", false);
+        if (__fn_ClearEndOnlineGameCompleteDelegate?.IsValid != true) __fn_ClearEndOnlineGameCompleteDelegate = this.FindFunction("ClearEndOnlineGameCompleteDelegate", true);
+        var funcManaged = __fn_ClearEndOnlineGameCompleteDelegate;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(EndOnlineGameCompleteDelegate, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_AddEndOnlineGameCompleteDelegate;
     /// <summary>
     /// Function: AddEndOnlineGameCompleteDelegate
     /// </summary>
     public unsafe virtual void AddEndOnlineGameCompleteDelegate(System.IntPtr EndOnlineGameCompleteDelegate)
     {
-        var funcManaged = this.FindFunction("AddEndOnlineGameCompleteDelegate", false);
+        if (__fn_AddEndOnlineGameCompleteDelegate?.IsValid != true) __fn_AddEndOnlineGameCompleteDelegate = this.FindFunction("AddEndOnlineGameCompleteDelegate", true);
+        var funcManaged = __fn_AddEndOnlineGameCompleteDelegate;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(EndOnlineGameCompleteDelegate, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_OnEndOnlineGameComplete;
     /// <summary>
     /// Function: OnEndOnlineGameComplete
     /// </summary>
     public unsafe virtual void OnEndOnlineGameComplete(BmSDK.FName SessionName, bool bWasSuccessful)
     {
-        var funcManaged = this.FindFunction("OnEndOnlineGameComplete", false);
+        var funcManaged = this.FindFunction(ref __name_OnEndOnlineGameComplete, "OnEndOnlineGameComplete", false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(SessionName, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bWasSuccessful, paramsPtr + 8);
@@ -267,12 +284,14 @@ public partial class OnlineGameInterfaceImpl : BmSDK.GameObject, BmSDK.Engine.On
         return;
     }
 
+    private static BmSDK.Function __fn_EndOnlineGame;
     /// <summary>
     /// Function: EndOnlineGame
     /// </summary>
     public unsafe virtual bool EndOnlineGame(BmSDK.FName SessionName)
     {
-        var funcManaged = this.FindFunction("EndOnlineGame", false);
+        if (__fn_EndOnlineGame?.IsValid != true) __fn_EndOnlineGame = this.FindFunction("EndOnlineGame", true);
+        var funcManaged = __fn_EndOnlineGame;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(SessionName, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -286,36 +305,41 @@ public partial class OnlineGameInterfaceImpl : BmSDK.GameObject, BmSDK.Engine.On
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 8);
     }
 
+    private static BmSDK.Function __fn_ClearStartOnlineGameCompleteDelegate;
     /// <summary>
     /// Function: ClearStartOnlineGameCompleteDelegate
     /// </summary>
     public unsafe virtual void ClearStartOnlineGameCompleteDelegate(System.IntPtr StartOnlineGameCompleteDelegate)
     {
-        var funcManaged = this.FindFunction("ClearStartOnlineGameCompleteDelegate", false);
+        if (__fn_ClearStartOnlineGameCompleteDelegate?.IsValid != true) __fn_ClearStartOnlineGameCompleteDelegate = this.FindFunction("ClearStartOnlineGameCompleteDelegate", true);
+        var funcManaged = __fn_ClearStartOnlineGameCompleteDelegate;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(StartOnlineGameCompleteDelegate, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_AddStartOnlineGameCompleteDelegate;
     /// <summary>
     /// Function: AddStartOnlineGameCompleteDelegate
     /// </summary>
     public unsafe virtual void AddStartOnlineGameCompleteDelegate(System.IntPtr StartOnlineGameCompleteDelegate)
     {
-        var funcManaged = this.FindFunction("AddStartOnlineGameCompleteDelegate", false);
+        if (__fn_AddStartOnlineGameCompleteDelegate?.IsValid != true) __fn_AddStartOnlineGameCompleteDelegate = this.FindFunction("AddStartOnlineGameCompleteDelegate", true);
+        var funcManaged = __fn_AddStartOnlineGameCompleteDelegate;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(StartOnlineGameCompleteDelegate, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_OnStartOnlineGameComplete;
     /// <summary>
     /// Function: OnStartOnlineGameComplete
     /// </summary>
     public unsafe virtual void OnStartOnlineGameComplete(BmSDK.FName SessionName, bool bWasSuccessful)
     {
-        var funcManaged = this.FindFunction("OnStartOnlineGameComplete", false);
+        var funcManaged = this.FindFunction(ref __name_OnStartOnlineGameComplete, "OnStartOnlineGameComplete", false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(SessionName, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bWasSuccessful, paramsPtr + 8);
@@ -323,12 +347,14 @@ public partial class OnlineGameInterfaceImpl : BmSDK.GameObject, BmSDK.Engine.On
         return;
     }
 
+    private static BmSDK.Function __fn_StartOnlineGame;
     /// <summary>
     /// Function: StartOnlineGame
     /// </summary>
     public unsafe virtual bool StartOnlineGame(BmSDK.FName SessionName)
     {
-        var funcManaged = this.FindFunction("StartOnlineGame", false);
+        if (__fn_StartOnlineGame?.IsValid != true) __fn_StartOnlineGame = this.FindFunction("StartOnlineGame", true);
+        var funcManaged = __fn_StartOnlineGame;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(SessionName, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -342,12 +368,13 @@ public partial class OnlineGameInterfaceImpl : BmSDK.GameObject, BmSDK.Engine.On
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 8);
     }
 
+    private static BmSDK.FName __name_OnUnregisterPlayerComplete;
     /// <summary>
     /// Function: OnUnregisterPlayerComplete
     /// </summary>
     public unsafe virtual void OnUnregisterPlayerComplete(BmSDK.FName SessionName, BmSDK.Engine.OnlineSubsystem.FUniqueNetId PlayerID, bool bWasSuccessful)
     {
-        var funcManaged = this.FindFunction("OnUnregisterPlayerComplete", false);
+        var funcManaged = this.FindFunction(ref __name_OnUnregisterPlayerComplete, "OnUnregisterPlayerComplete", false);
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(SessionName, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(PlayerID, paramsPtr + 8);
@@ -356,12 +383,13 @@ public partial class OnlineGameInterfaceImpl : BmSDK.GameObject, BmSDK.Engine.On
         return;
     }
 
+    private static BmSDK.FName __name_UnregisterPlayer;
     /// <summary>
     /// Function: UnregisterPlayer
     /// </summary>
     public unsafe virtual bool UnregisterPlayer(BmSDK.FName SessionName, BmSDK.Engine.OnlineSubsystem.FUniqueNetId PlayerID)
     {
-        var funcManaged = this.FindFunction("UnregisterPlayer", false);
+        var funcManaged = this.FindFunction(ref __name_UnregisterPlayer, "UnregisterPlayer", false);
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(SessionName, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(PlayerID, paramsPtr + 8);
@@ -369,12 +397,13 @@ public partial class OnlineGameInterfaceImpl : BmSDK.GameObject, BmSDK.Engine.On
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 16);
     }
 
+    private static BmSDK.FName __name_OnRegisterPlayerComplete;
     /// <summary>
     /// Function: OnRegisterPlayerComplete
     /// </summary>
     public unsafe virtual void OnRegisterPlayerComplete(BmSDK.FName SessionName, BmSDK.Engine.OnlineSubsystem.FUniqueNetId PlayerID, bool bWasSuccessful)
     {
-        var funcManaged = this.FindFunction("OnRegisterPlayerComplete", false);
+        var funcManaged = this.FindFunction(ref __name_OnRegisterPlayerComplete, "OnRegisterPlayerComplete", false);
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(SessionName, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(PlayerID, paramsPtr + 8);
@@ -383,12 +412,13 @@ public partial class OnlineGameInterfaceImpl : BmSDK.GameObject, BmSDK.Engine.On
         return;
     }
 
+    private static BmSDK.FName __name_RegisterPlayer;
     /// <summary>
     /// Function: RegisterPlayer
     /// </summary>
     public unsafe virtual bool RegisterPlayer(BmSDK.FName SessionName, BmSDK.Engine.OnlineSubsystem.FUniqueNetId PlayerID, bool bWasInvited)
     {
-        var funcManaged = this.FindFunction("RegisterPlayer", false);
+        var funcManaged = this.FindFunction(ref __name_RegisterPlayer, "RegisterPlayer", false);
         byte* paramsPtr = stackalloc byte[24];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(SessionName, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(PlayerID, paramsPtr + 8);
@@ -397,12 +427,14 @@ public partial class OnlineGameInterfaceImpl : BmSDK.GameObject, BmSDK.Engine.On
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 20);
     }
 
+    private static BmSDK.Function __fn_GetResolvedConnectString;
     /// <summary>
     /// Function: GetResolvedConnectString
     /// </summary>
     public unsafe virtual bool GetResolvedConnectString(BmSDK.FName SessionName, out BmSDK.FString ConnectInfo)
     {
-        var funcManaged = this.FindFunction("GetResolvedConnectString", false);
+        if (__fn_GetResolvedConnectString?.IsValid != true) __fn_GetResolvedConnectString = this.FindFunction("GetResolvedConnectString", true);
+        var funcManaged = __fn_GetResolvedConnectString;
         byte* paramsPtr = stackalloc byte[24];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(SessionName, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -417,36 +449,41 @@ public partial class OnlineGameInterfaceImpl : BmSDK.GameObject, BmSDK.Engine.On
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 20);
     }
 
+    private static BmSDK.Function __fn_ClearJoinOnlineGameCompleteDelegate;
     /// <summary>
     /// Function: ClearJoinOnlineGameCompleteDelegate
     /// </summary>
     public unsafe virtual void ClearJoinOnlineGameCompleteDelegate(System.IntPtr JoinOnlineGameCompleteDelegate)
     {
-        var funcManaged = this.FindFunction("ClearJoinOnlineGameCompleteDelegate", false);
+        if (__fn_ClearJoinOnlineGameCompleteDelegate?.IsValid != true) __fn_ClearJoinOnlineGameCompleteDelegate = this.FindFunction("ClearJoinOnlineGameCompleteDelegate", true);
+        var funcManaged = __fn_ClearJoinOnlineGameCompleteDelegate;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(JoinOnlineGameCompleteDelegate, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_AddJoinOnlineGameCompleteDelegate;
     /// <summary>
     /// Function: AddJoinOnlineGameCompleteDelegate
     /// </summary>
     public unsafe virtual void AddJoinOnlineGameCompleteDelegate(System.IntPtr JoinOnlineGameCompleteDelegate)
     {
-        var funcManaged = this.FindFunction("AddJoinOnlineGameCompleteDelegate", false);
+        if (__fn_AddJoinOnlineGameCompleteDelegate?.IsValid != true) __fn_AddJoinOnlineGameCompleteDelegate = this.FindFunction("AddJoinOnlineGameCompleteDelegate", true);
+        var funcManaged = __fn_AddJoinOnlineGameCompleteDelegate;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(JoinOnlineGameCompleteDelegate, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_OnJoinOnlineGameComplete;
     /// <summary>
     /// Function: OnJoinOnlineGameComplete
     /// </summary>
     public unsafe virtual void OnJoinOnlineGameComplete(BmSDK.FName SessionName, bool bWasSuccessful)
     {
-        var funcManaged = this.FindFunction("OnJoinOnlineGameComplete", false);
+        var funcManaged = this.FindFunction(ref __name_OnJoinOnlineGameComplete, "OnJoinOnlineGameComplete", false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(SessionName, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bWasSuccessful, paramsPtr + 8);
@@ -454,12 +491,14 @@ public partial class OnlineGameInterfaceImpl : BmSDK.GameObject, BmSDK.Engine.On
         return;
     }
 
+    private static BmSDK.Function __fn_JoinOnlineGame;
     /// <summary>
     /// Function: JoinOnlineGame
     /// </summary>
     public unsafe virtual bool JoinOnlineGame(byte PlayerNum, BmSDK.FName SessionName, out BmSDK.Engine.OnlineGameSearch.FOnlineGameSearchResult DesiredGame)
     {
-        var funcManaged = this.FindFunction("JoinOnlineGame", false);
+        if (__fn_JoinOnlineGame?.IsValid != true) __fn_JoinOnlineGame = this.FindFunction("JoinOnlineGame", true);
+        var funcManaged = __fn_JoinOnlineGame;
         byte* paramsPtr = stackalloc byte[24];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(PlayerNum, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(SessionName, paramsPtr + 4);
@@ -475,12 +514,14 @@ public partial class OnlineGameInterfaceImpl : BmSDK.GameObject, BmSDK.Engine.On
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 20);
     }
 
+    private static BmSDK.Function __fn_FreeSearchResults;
     /// <summary>
     /// Function: FreeSearchResults
     /// </summary>
     public unsafe virtual bool FreeSearchResults(BmSDK.Engine.OnlineGameSearch Search)
     {
-        var funcManaged = this.FindFunction("FreeSearchResults", false);
+        if (__fn_FreeSearchResults?.IsValid != true) __fn_FreeSearchResults = this.FindFunction("FreeSearchResults", true);
+        var funcManaged = __fn_FreeSearchResults;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Search, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -494,36 +535,41 @@ public partial class OnlineGameInterfaceImpl : BmSDK.GameObject, BmSDK.Engine.On
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 4);
     }
 
+    private static BmSDK.FName __name_OnCancelFindOnlineGamesComplete;
     /// <summary>
     /// Function: OnCancelFindOnlineGamesComplete
     /// </summary>
     public unsafe virtual void OnCancelFindOnlineGamesComplete(bool bWasSuccessful)
     {
-        var funcManaged = this.FindFunction("OnCancelFindOnlineGamesComplete", false);
+        var funcManaged = this.FindFunction(ref __name_OnCancelFindOnlineGamesComplete, "OnCancelFindOnlineGamesComplete", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bWasSuccessful, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_AddFindOnlineGamesCompleteDelegate;
     /// <summary>
     /// Function: AddFindOnlineGamesCompleteDelegate
     /// </summary>
     public unsafe virtual void AddFindOnlineGamesCompleteDelegate(System.IntPtr FindOnlineGamesCompleteDelegate)
     {
-        var funcManaged = this.FindFunction("AddFindOnlineGamesCompleteDelegate", false);
+        if (__fn_AddFindOnlineGamesCompleteDelegate?.IsValid != true) __fn_AddFindOnlineGamesCompleteDelegate = this.FindFunction("AddFindOnlineGamesCompleteDelegate", true);
+        var funcManaged = __fn_AddFindOnlineGamesCompleteDelegate;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(FindOnlineGamesCompleteDelegate, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_FindOnlineGames;
     /// <summary>
     /// Function: FindOnlineGames
     /// </summary>
     public unsafe virtual bool FindOnlineGames(byte SearchingPlayerNum, BmSDK.Engine.OnlineGameSearch SearchSettings)
     {
-        var funcManaged = this.FindFunction("FindOnlineGames", false);
+        if (__fn_FindOnlineGames?.IsValid != true) __fn_FindOnlineGames = this.FindFunction("FindOnlineGames", true);
+        var funcManaged = __fn_FindOnlineGames;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(SearchingPlayerNum, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(SearchSettings, paramsPtr + 4);
@@ -538,36 +584,41 @@ public partial class OnlineGameInterfaceImpl : BmSDK.GameObject, BmSDK.Engine.On
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 8);
     }
 
+    private static BmSDK.Function __fn_ClearDestroyOnlineGameCompleteDelegate;
     /// <summary>
     /// Function: ClearDestroyOnlineGameCompleteDelegate
     /// </summary>
     public unsafe virtual void ClearDestroyOnlineGameCompleteDelegate(System.IntPtr DestroyOnlineGameCompleteDelegate)
     {
-        var funcManaged = this.FindFunction("ClearDestroyOnlineGameCompleteDelegate", false);
+        if (__fn_ClearDestroyOnlineGameCompleteDelegate?.IsValid != true) __fn_ClearDestroyOnlineGameCompleteDelegate = this.FindFunction("ClearDestroyOnlineGameCompleteDelegate", true);
+        var funcManaged = __fn_ClearDestroyOnlineGameCompleteDelegate;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DestroyOnlineGameCompleteDelegate, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_AddDestroyOnlineGameCompleteDelegate;
     /// <summary>
     /// Function: AddDestroyOnlineGameCompleteDelegate
     /// </summary>
     public unsafe virtual void AddDestroyOnlineGameCompleteDelegate(System.IntPtr DestroyOnlineGameCompleteDelegate)
     {
-        var funcManaged = this.FindFunction("AddDestroyOnlineGameCompleteDelegate", false);
+        if (__fn_AddDestroyOnlineGameCompleteDelegate?.IsValid != true) __fn_AddDestroyOnlineGameCompleteDelegate = this.FindFunction("AddDestroyOnlineGameCompleteDelegate", true);
+        var funcManaged = __fn_AddDestroyOnlineGameCompleteDelegate;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DestroyOnlineGameCompleteDelegate, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_OnDestroyOnlineGameComplete;
     /// <summary>
     /// Function: OnDestroyOnlineGameComplete
     /// </summary>
     public unsafe virtual void OnDestroyOnlineGameComplete(BmSDK.FName SessionName, bool bWasSuccessful)
     {
-        var funcManaged = this.FindFunction("OnDestroyOnlineGameComplete", false);
+        var funcManaged = this.FindFunction(ref __name_OnDestroyOnlineGameComplete, "OnDestroyOnlineGameComplete", false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(SessionName, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bWasSuccessful, paramsPtr + 8);
@@ -575,12 +626,14 @@ public partial class OnlineGameInterfaceImpl : BmSDK.GameObject, BmSDK.Engine.On
         return;
     }
 
+    private static BmSDK.Function __fn_DestroyOnlineGame;
     /// <summary>
     /// Function: DestroyOnlineGame
     /// </summary>
     public unsafe virtual bool DestroyOnlineGame(BmSDK.FName SessionName)
     {
-        var funcManaged = this.FindFunction("DestroyOnlineGame", false);
+        if (__fn_DestroyOnlineGame?.IsValid != true) __fn_DestroyOnlineGame = this.FindFunction("DestroyOnlineGame", true);
+        var funcManaged = __fn_DestroyOnlineGame;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(SessionName, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -594,12 +647,13 @@ public partial class OnlineGameInterfaceImpl : BmSDK.GameObject, BmSDK.Engine.On
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 8);
     }
 
+    private static BmSDK.FName __name_OnUpdateOnlineGameComplete;
     /// <summary>
     /// Function: OnUpdateOnlineGameComplete
     /// </summary>
     public unsafe virtual void OnUpdateOnlineGameComplete(BmSDK.FName SessionName, bool bWasSuccessful)
     {
-        var funcManaged = this.FindFunction("OnUpdateOnlineGameComplete", false);
+        var funcManaged = this.FindFunction(ref __name_OnUpdateOnlineGameComplete, "OnUpdateOnlineGameComplete", false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(SessionName, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bWasSuccessful, paramsPtr + 8);
@@ -607,36 +661,41 @@ public partial class OnlineGameInterfaceImpl : BmSDK.GameObject, BmSDK.Engine.On
         return;
     }
 
+    private static BmSDK.Function __fn_ClearCreateOnlineGameCompleteDelegate;
     /// <summary>
     /// Function: ClearCreateOnlineGameCompleteDelegate
     /// </summary>
     public unsafe virtual void ClearCreateOnlineGameCompleteDelegate(System.IntPtr CreateOnlineGameCompleteDelegate)
     {
-        var funcManaged = this.FindFunction("ClearCreateOnlineGameCompleteDelegate", false);
+        if (__fn_ClearCreateOnlineGameCompleteDelegate?.IsValid != true) __fn_ClearCreateOnlineGameCompleteDelegate = this.FindFunction("ClearCreateOnlineGameCompleteDelegate", true);
+        var funcManaged = __fn_ClearCreateOnlineGameCompleteDelegate;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(CreateOnlineGameCompleteDelegate, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_AddCreateOnlineGameCompleteDelegate;
     /// <summary>
     /// Function: AddCreateOnlineGameCompleteDelegate
     /// </summary>
     public unsafe virtual void AddCreateOnlineGameCompleteDelegate(System.IntPtr CreateOnlineGameCompleteDelegate)
     {
-        var funcManaged = this.FindFunction("AddCreateOnlineGameCompleteDelegate", false);
+        if (__fn_AddCreateOnlineGameCompleteDelegate?.IsValid != true) __fn_AddCreateOnlineGameCompleteDelegate = this.FindFunction("AddCreateOnlineGameCompleteDelegate", true);
+        var funcManaged = __fn_AddCreateOnlineGameCompleteDelegate;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(CreateOnlineGameCompleteDelegate, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_OnCreateOnlineGameComplete;
     /// <summary>
     /// Function: OnCreateOnlineGameComplete
     /// </summary>
     public unsafe virtual void OnCreateOnlineGameComplete(BmSDK.FName SessionName, bool bWasSuccessful)
     {
-        var funcManaged = this.FindFunction("OnCreateOnlineGameComplete", false);
+        var funcManaged = this.FindFunction(ref __name_OnCreateOnlineGameComplete, "OnCreateOnlineGameComplete", false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(SessionName, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bWasSuccessful, paramsPtr + 8);
@@ -644,12 +703,14 @@ public partial class OnlineGameInterfaceImpl : BmSDK.GameObject, BmSDK.Engine.On
         return;
     }
 
+    private static BmSDK.Function __fn_CreateOnlineGame;
     /// <summary>
     /// Function: CreateOnlineGame
     /// </summary>
     public unsafe virtual bool CreateOnlineGame(byte HostingPlayerNum, BmSDK.FName SessionName, BmSDK.Engine.OnlineGameSettings NewGameSettings)
     {
-        var funcManaged = this.FindFunction("CreateOnlineGame", false);
+        if (__fn_CreateOnlineGame?.IsValid != true) __fn_CreateOnlineGame = this.FindFunction("CreateOnlineGame", true);
+        var funcManaged = __fn_CreateOnlineGame;
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(HostingPlayerNum, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(SessionName, paramsPtr + 4);
@@ -665,35 +726,40 @@ public partial class OnlineGameInterfaceImpl : BmSDK.GameObject, BmSDK.Engine.On
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 16);
     }
 
+    private static BmSDK.Function __fn_GetGameSearch;
     /// <summary>
     /// Function: GetGameSearch
     /// </summary>
     public unsafe virtual BmSDK.Engine.OnlineGameSearch GetGameSearch()
     {
-        var funcManaged = this.FindFunction("GetGameSearch", false);
+        if (__fn_GetGameSearch?.IsValid != true) __fn_GetGameSearch = this.FindFunction("GetGameSearch", true);
+        var funcManaged = __fn_GetGameSearch;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.OnlineGameSearch>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_GetGameSettings;
     /// <summary>
     /// Function: GetGameSettings
     /// </summary>
     public unsafe virtual BmSDK.Engine.OnlineGameSettings GetGameSettings(BmSDK.FName SessionName)
     {
-        var funcManaged = this.FindFunction("GetGameSettings", false);
+        if (__fn_GetGameSettings?.IsValid != true) __fn_GetGameSettings = this.FindFunction("GetGameSettings", true);
+        var funcManaged = __fn_GetGameSettings;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(SessionName, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.OnlineGameSettings>(paramsPtr + 8);
     }
 
+    private static BmSDK.FName __name_OnFindOnlineGamesComplete;
     /// <summary>
     /// Function: OnFindOnlineGamesComplete
     /// </summary>
     public unsafe virtual void OnFindOnlineGamesComplete(bool bWasSuccessful)
     {
-        var funcManaged = this.FindFunction("OnFindOnlineGamesComplete", false);
+        var funcManaged = this.FindFunction(ref __name_OnFindOnlineGamesComplete, "OnFindOnlineGamesComplete", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bWasSuccessful, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);

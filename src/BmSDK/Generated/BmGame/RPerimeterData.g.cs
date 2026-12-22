@@ -78,84 +78,98 @@ public partial class RPerimeterData : BmSDK.GameObject, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<RPerimeterData>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_ThugAtStandPoint;
     /// <summary>
     /// Function: ThugAtStandPoint
     /// </summary>
     public unsafe virtual void ThugAtStandPoint(BmSDK.BmGame.RAEC_Casualty_Sub_Perim Arrivee)
     {
-        var funcManaged = this.FindFunction("ThugAtStandPoint", false);
+        if (__fn_ThugAtStandPoint?.IsValid != true) __fn_ThugAtStandPoint = this.FindFunction("ThugAtStandPoint", true);
+        var funcManaged = __fn_ThugAtStandPoint;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Arrivee, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_GetFirstOccupiedAntiClockwise;
     /// <summary>
     /// Function: GetFirstOccupiedAntiClockwise
     /// </summary>
     public unsafe virtual int GetFirstOccupiedAntiClockwise(int StartIndex)
     {
-        var funcManaged = this.FindFunction("GetFirstOccupiedAntiClockwise", false);
+        if (__fn_GetFirstOccupiedAntiClockwise?.IsValid != true) __fn_GetFirstOccupiedAntiClockwise = this.FindFunction("GetFirstOccupiedAntiClockwise", true);
+        var funcManaged = __fn_GetFirstOccupiedAntiClockwise;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(StartIndex, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<int>(paramsPtr + 4);
     }
 
+    private static BmSDK.Function __fn_GetWatchList;
     /// <summary>
     /// Function: GetWatchList
     /// </summary>
     public unsafe virtual BmSDK.TArray<System.Numerics.Vector3> GetWatchList(int StandPointIndex)
     {
-        var funcManaged = this.FindFunction("GetWatchList", false);
+        if (__fn_GetWatchList?.IsValid != true) __fn_GetWatchList = this.FindFunction("GetWatchList", true);
+        var funcManaged = __fn_GetWatchList;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(StandPointIndex, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<System.Numerics.Vector3>>(paramsPtr + 4);
     }
 
+    private static BmSDK.Function __fn_GetWatcherAtIndex;
     /// <summary>
     /// Function: GetWatcherAtIndex
     /// </summary>
     public unsafe virtual BmSDK.BmGame.RAEC_Casualty_Sub_Perim GetWatcherAtIndex(int StandPointIndex)
     {
-        var funcManaged = this.FindFunction("GetWatcherAtIndex", false);
+        if (__fn_GetWatcherAtIndex?.IsValid != true) __fn_GetWatcherAtIndex = this.FindFunction("GetWatcherAtIndex", true);
+        var funcManaged = __fn_GetWatcherAtIndex;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(StandPointIndex, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RAEC_Casualty_Sub_Perim>(paramsPtr + 4);
     }
 
+    private static BmSDK.Function __fn_HasWatcher;
     /// <summary>
     /// Function: HasWatcher
     /// </summary>
     public unsafe virtual bool HasWatcher(int StandPointIndex)
     {
-        var funcManaged = this.FindFunction("HasWatcher", false);
+        if (__fn_HasWatcher?.IsValid != true) __fn_HasWatcher = this.FindFunction("HasWatcher", true);
+        var funcManaged = __fn_HasWatcher;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(StandPointIndex, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 4);
     }
 
+    private static BmSDK.Function __fn_FreeWatcher;
     /// <summary>
     /// Function: FreeWatcher
     /// </summary>
     public unsafe virtual void FreeWatcher(BmSDK.BmGame.RAEC_Casualty_Sub_Perim Watcher)
     {
-        var funcManaged = this.FindFunction("FreeWatcher", false);
+        if (__fn_FreeWatcher?.IsValid != true) __fn_FreeWatcher = this.FindFunction("FreeWatcher", true);
+        var funcManaged = __fn_FreeWatcher;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Watcher, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_SetWatcher;
     /// <summary>
     /// Function: SetWatcher
     /// </summary>
     public unsafe virtual void SetWatcher(int StandPointIndex, BmSDK.BmGame.RAEC_Casualty_Sub_Perim Watcher)
     {
-        var funcManaged = this.FindFunction("SetWatcher", false);
+        if (__fn_SetWatcher?.IsValid != true) __fn_SetWatcher = this.FindFunction("SetWatcher", true);
+        var funcManaged = __fn_SetWatcher;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(StandPointIndex, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Watcher, paramsPtr + 4);
@@ -163,12 +177,14 @@ public partial class RPerimeterData : BmSDK.GameObject, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_InitFromPathResults;
     /// <summary>
     /// Function: InitFromPathResults
     /// </summary>
     public unsafe virtual void InitFromPathResults(BmSDK.BmGame.RExitPoints ExitPoints)
     {
-        var funcManaged = this.FindFunction("InitFromPathResults", false);
+        if (__fn_InitFromPathResults?.IsValid != true) __fn_InitFromPathResults = this.FindFunction("InitFromPathResults", true);
+        var funcManaged = __fn_InitFromPathResults;
         byte* paramsPtr = stackalloc byte[56];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ExitPoints, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);

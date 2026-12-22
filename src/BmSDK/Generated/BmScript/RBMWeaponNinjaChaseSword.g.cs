@@ -78,12 +78,13 @@ public partial class RBMWeaponNinjaChaseSword : BmSDK.BmScript.RBMWeaponNinjaSwo
         where TComponent : class, Framework.IScriptComponent<RBMWeaponNinjaChaseSword>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_GetMultiAttackAnimNames;
     /// <summary>
     /// Function: GetMultiAttackAnimNames
     /// </summary>
     public unsafe override void GetMultiAttackAnimNames(out BmSDK.FName IntroName, out BmSDK.FName AttackName, out BmSDK.FName FailName, out BmSDK.FName CounterName, BmSDK.BmGame.RPawnPlayerCombat Player)
     {
-        var funcManaged = this.FindFunction("GetMultiAttackAnimNames", false);
+        var funcManaged = this.FindFunction(ref __name_GetMultiAttackAnimNames, "GetMultiAttackAnimNames", false);
         byte* paramsPtr = stackalloc byte[36];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Player, paramsPtr + 32);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -94,24 +95,27 @@ public partial class RBMWeaponNinjaChaseSword : BmSDK.BmScript.RBMWeaponNinjaSwo
         return;
     }
 
+    private static BmSDK.FName __name_CreateWeaponConfig;
     /// <summary>
     /// Function: CreateWeaponConfig
     /// </summary>
     public unsafe override BmSDK.BmGame.RWeaponConfig CreateWeaponConfig(BmSDK.GameObject NewOwner)
     {
-        var funcManaged = this.FindFunction("CreateWeaponConfig", false);
+        var funcManaged = this.FindFunction(ref __name_CreateWeaponConfig, "CreateWeaponConfig", false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewOwner, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RWeaponConfig>(paramsPtr + 4);
     }
 
+    private static BmSDK.Function __fn_CreateTiredConfig;
     /// <summary>
     /// Function: CreateTiredConfig
     /// </summary>
     public unsafe virtual BmSDK.BmGame.RWeaponConfig CreateTiredConfig()
     {
-        var funcManaged = this.FindFunction("CreateTiredConfig", false);
+        if (__fn_CreateTiredConfig?.IsValid != true) __fn_CreateTiredConfig = this.FindFunction("CreateTiredConfig", true);
+        var funcManaged = __fn_CreateTiredConfig;
         byte* paramsPtr = stackalloc byte[964];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RWeaponConfig>(paramsPtr + 0);

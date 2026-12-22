@@ -78,12 +78,14 @@ public partial class RGFxMovieKismetBase : BmSDK.BmGame.RGFxMovie, BmSDK.IGameOb
         where TComponent : class, Framework.IScriptComponent<RGFxMovieKismetBase>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_CloseWindow;
     /// <summary>
     /// Function: CloseWindow
     /// </summary>
     public unsafe virtual void CloseWindow()
     {
-        var funcManaged = this.FindFunction("CloseWindow", false);
+        if (__fn_CloseWindow?.IsValid != true) __fn_CloseWindow = this.FindFunction("CloseWindow", true);
+        var funcManaged = __fn_CloseWindow;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -96,12 +98,13 @@ public partial class RGFxMovieKismetBase : BmSDK.BmGame.RGFxMovie, BmSDK.IGameOb
         return;
     }
 
+    private static BmSDK.FName __name_Start;
     /// <summary>
     /// Function: Start
     /// </summary>
     public unsafe override bool Start(bool StartPaused = default)
     {
-        var funcManaged = this.FindFunction("Start", false);
+        var funcManaged = this.FindFunction(ref __name_Start, "Start", false);
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(StartPaused, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);

@@ -78,12 +78,13 @@ public partial class RHudExtensionChallengeBespoke : BmSDK.BmGame.RHudExtension,
         where TComponent : class, Framework.IScriptComponent<RHudExtensionChallengeBespoke>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_UpdatePushYourLuckBandDetails;
     /// <summary>
     /// Function: UpdatePushYourLuckBandDetails
     /// </summary>
     public unsafe virtual void UpdatePushYourLuckBandDetails(int Band_Index, int Bonus_Points, int Bonus_Time)
     {
-        var funcManaged = this.FindFunction("UpdatePushYourLuckBandDetails", false);
+        var funcManaged = this.FindFunction(ref __name_UpdatePushYourLuckBandDetails, "UpdatePushYourLuckBandDetails", false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Band_Index, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Bonus_Points, paramsPtr + 4);
@@ -92,23 +93,27 @@ public partial class RHudExtensionChallengeBespoke : BmSDK.BmGame.RHudExtension,
         return;
     }
 
+    private static BmSDK.Function __fn_PushYourLuckShakeGauge;
     /// <summary>
     /// Function: PushYourLuckShakeGauge
     /// </summary>
     public unsafe virtual void PushYourLuckShakeGauge()
     {
-        var funcManaged = this.FindFunction("PushYourLuckShakeGauge", false);
+        if (__fn_PushYourLuckShakeGauge?.IsValid != true) __fn_PushYourLuckShakeGauge = this.FindFunction("PushYourLuckShakeGauge", true);
+        var funcManaged = __fn_PushYourLuckShakeGauge;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_PushYourLuckBankValue;
     /// <summary>
     /// Function: PushYourLuckBankValue
     /// </summary>
     public unsafe virtual void PushYourLuckBankValue(int bank_level, int Score, int Bonus_Time, bool max_gauge)
     {
-        var funcManaged = this.FindFunction("PushYourLuckBankValue", false);
+        if (__fn_PushYourLuckBankValue?.IsValid != true) __fn_PushYourLuckBankValue = this.FindFunction("PushYourLuckBankValue", true);
+        var funcManaged = __fn_PushYourLuckBankValue;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bank_level, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Score, paramsPtr + 4);
@@ -118,24 +123,28 @@ public partial class RHudExtensionChallengeBespoke : BmSDK.BmGame.RHudExtension,
         return;
     }
 
+    private static BmSDK.Function __fn_SetPushYourLuckGaugeValue;
     /// <summary>
     /// Function: SetPushYourLuckGaugeValue
     /// </summary>
     public unsafe virtual void SetPushYourLuckGaugeValue(int raw_value)
     {
-        var funcManaged = this.FindFunction("SetPushYourLuckGaugeValue", false);
+        if (__fn_SetPushYourLuckGaugeValue?.IsValid != true) __fn_SetPushYourLuckGaugeValue = this.FindFunction("SetPushYourLuckGaugeValue", true);
+        var funcManaged = __fn_SetPushYourLuckGaugeValue;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(raw_value, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_SetPushYourLuckBandDetails;
     /// <summary>
     /// Function: SetPushYourLuckBandDetails
     /// </summary>
     public unsafe virtual void SetPushYourLuckBandDetails(int Band_Index, BmSDK.FString Band_Title, int Bonus_Points, int Bonus_Time, int GaugeValueForNext)
     {
-        var funcManaged = this.FindFunction("SetPushYourLuckBandDetails", false);
+        if (__fn_SetPushYourLuckBandDetails?.IsValid != true) __fn_SetPushYourLuckBandDetails = this.FindFunction("SetPushYourLuckBandDetails", true);
+        var funcManaged = __fn_SetPushYourLuckBandDetails;
         byte* paramsPtr = stackalloc byte[28];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Band_Index, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Band_Title, paramsPtr + 4);
@@ -146,35 +155,39 @@ public partial class RHudExtensionChallengeBespoke : BmSDK.BmGame.RHudExtension,
         return;
     }
 
+    private static BmSDK.Function __fn_SetHeadToHeadBankLocal;
     /// <summary>
     /// Function: SetHeadToHeadBankLocal
     /// </summary>
     public unsafe virtual void SetHeadToHeadBankLocal(int bank_level)
     {
-        var funcManaged = this.FindFunction("SetHeadToHeadBankLocal", false);
+        if (__fn_SetHeadToHeadBankLocal?.IsValid != true) __fn_SetHeadToHeadBankLocal = this.FindFunction("SetHeadToHeadBankLocal", true);
+        var funcManaged = __fn_SetHeadToHeadBankLocal;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bank_level, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_Close;
     /// <summary>
     /// Function: Close
     /// </summary>
     public unsafe override void Close()
     {
-        var funcManaged = this.FindFunction("Close", false);
+        var funcManaged = this.FindFunction(ref __name_Close, "Close", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_Init;
     /// <summary>
     /// Function: Init
     /// </summary>
     public unsafe override bool Init(BmSDK.BmGame.RPlayerController _RPC, BmSDK.FString _ExtensionName, BmSDK.FString _ExtensionPath)
     {
-        var funcManaged = this.FindFunction("Init", false);
+        var funcManaged = this.FindFunction(ref __name_Init, "Init", false);
         byte* paramsPtr = stackalloc byte[32];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(_RPC, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(_ExtensionName, paramsPtr + 4);

@@ -78,34 +78,40 @@ public partial class DynamicPylon : BmSDK.Engine.Pylon, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<DynamicPylon>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_StoppedMoving;
     /// <summary>
     /// Function: StoppedMoving
     /// </summary>
     public unsafe virtual void StoppedMoving()
     {
-        var funcManaged = this.FindFunction("StoppedMoving", false);
+        if (__fn_StoppedMoving?.IsValid != true) __fn_StoppedMoving = this.FindFunction("StoppedMoving", true);
+        var funcManaged = __fn_StoppedMoving;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_StartedMoving;
     /// <summary>
     /// Function: StartedMoving
     /// </summary>
     public unsafe virtual void StartedMoving()
     {
-        var funcManaged = this.FindFunction("StartedMoving", false);
+        if (__fn_StartedMoving?.IsValid != true) __fn_StartedMoving = this.FindFunction("StartedMoving", true);
+        var funcManaged = __fn_StartedMoving;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_FlushDynamicEdges;
     /// <summary>
     /// Function: FlushDynamicEdges
     /// </summary>
     public unsafe virtual void FlushDynamicEdges()
     {
-        var funcManaged = this.FindFunction("FlushDynamicEdges", false);
+        if (__fn_FlushDynamicEdges?.IsValid != true) __fn_FlushDynamicEdges = this.FindFunction("FlushDynamicEdges", true);
+        var funcManaged = __fn_FlushDynamicEdges;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -118,12 +124,14 @@ public partial class DynamicPylon : BmSDK.Engine.Pylon, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_RebuildDynamicEdges;
     /// <summary>
     /// Function: RebuildDynamicEdges
     /// </summary>
     public unsafe virtual void RebuildDynamicEdges()
     {
-        var funcManaged = this.FindFunction("RebuildDynamicEdges", false);
+        if (__fn_RebuildDynamicEdges?.IsValid != true) __fn_RebuildDynamicEdges = this.FindFunction("RebuildDynamicEdges", true);
+        var funcManaged = __fn_RebuildDynamicEdges;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -136,12 +144,13 @@ public partial class DynamicPylon : BmSDK.Engine.Pylon, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.FName __name_PostBeginPlay;
     /// <summary>
     /// Function: PostBeginPlay
     /// </summary>
     public unsafe override void PostBeginPlay()
     {
-        var funcManaged = this.FindFunction("PostBeginPlay", false);
+        var funcManaged = this.FindFunction(ref __name_PostBeginPlay, "PostBeginPlay", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

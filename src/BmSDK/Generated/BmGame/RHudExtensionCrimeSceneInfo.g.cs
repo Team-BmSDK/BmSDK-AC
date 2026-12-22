@@ -78,24 +78,28 @@ public partial class RHudExtensionCrimeSceneInfo : BmSDK.BmGame.RHudExtension, B
         where TComponent : class, Framework.IScriptComponent<RHudExtensionCrimeSceneInfo>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_UpdateCompletionText;
     /// <summary>
     /// Function: UpdateCompletionText
     /// </summary>
     public unsafe virtual void UpdateCompletionText(BmSDK.FString CompletionText)
     {
-        var funcManaged = this.FindFunction("UpdateCompletionText", false);
+        if (__fn_UpdateCompletionText?.IsValid != true) __fn_UpdateCompletionText = this.FindFunction("UpdateCompletionText", true);
+        var funcManaged = __fn_UpdateCompletionText;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(CompletionText, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_InitCrimeSceneInfoCaseFile;
     /// <summary>
     /// Function: InitCrimeSceneInfoCaseFile
     /// </summary>
     public unsafe virtual void InitCrimeSceneInfoCaseFile(BmSDK.FString CaseFileName, BmSDK.FString CrimeSceneName, BmSDK.FString CompletionText)
     {
-        var funcManaged = this.FindFunction("InitCrimeSceneInfoCaseFile", false);
+        if (__fn_InitCrimeSceneInfoCaseFile?.IsValid != true) __fn_InitCrimeSceneInfoCaseFile = this.FindFunction("InitCrimeSceneInfoCaseFile", true);
+        var funcManaged = __fn_InitCrimeSceneInfoCaseFile;
         byte* paramsPtr = stackalloc byte[36];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(CaseFileName, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(CrimeSceneName, paramsPtr + 12);
@@ -104,12 +108,14 @@ public partial class RHudExtensionCrimeSceneInfo : BmSDK.BmGame.RHudExtension, B
         return;
     }
 
+    private static BmSDK.Function __fn_InitCrimeSceneInfo;
     /// <summary>
     /// Function: InitCrimeSceneInfo
     /// </summary>
     public unsafe virtual void InitCrimeSceneInfo(BmSDK.FString CrimeSceneName, BmSDK.FString CompletionText)
     {
-        var funcManaged = this.FindFunction("InitCrimeSceneInfo", false);
+        if (__fn_InitCrimeSceneInfo?.IsValid != true) __fn_InitCrimeSceneInfo = this.FindFunction("InitCrimeSceneInfo", true);
+        var funcManaged = __fn_InitCrimeSceneInfo;
         byte* paramsPtr = stackalloc byte[24];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(CrimeSceneName, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(CompletionText, paramsPtr + 12);
@@ -117,34 +123,37 @@ public partial class RHudExtensionCrimeSceneInfo : BmSDK.BmGame.RHudExtension, B
         return;
     }
 
+    private static BmSDK.FName __name_Hide;
     /// <summary>
     /// Function: Hide
     /// </summary>
     public unsafe override void Hide()
     {
-        var funcManaged = this.FindFunction("Hide", false);
+        var funcManaged = this.FindFunction(ref __name_Hide, "Hide", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_Close;
     /// <summary>
     /// Function: Close
     /// </summary>
     public unsafe override void Close()
     {
-        var funcManaged = this.FindFunction("Close", false);
+        var funcManaged = this.FindFunction(ref __name_Close, "Close", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_Init;
     /// <summary>
     /// Function: Init
     /// </summary>
     public unsafe override bool Init(BmSDK.BmGame.RPlayerController _RPC, BmSDK.FString _ExtensionName, BmSDK.FString _ExtensionPath)
     {
-        var funcManaged = this.FindFunction("Init", false);
+        var funcManaged = this.FindFunction(ref __name_Init, "Init", false);
         byte* paramsPtr = stackalloc byte[32];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(_RPC, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(_ExtensionName, paramsPtr + 4);

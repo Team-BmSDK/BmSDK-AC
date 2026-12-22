@@ -73,93 +73,102 @@ public partial class RBMPawnAIAnim : BmSDK.BmGame.RPawnCombat, BmSDK.BmGame.RXra
         where TComponent : class, Framework.IScriptComponent<RBMPawnAIAnim>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_BorrowLightingFrom;
     /// <summary>
     /// Function: BorrowLightingFrom
     /// </summary>
     public unsafe override void BorrowLightingFrom(BmSDK.BmGame.RPawnCharacter Other)
     {
-        var funcManaged = this.FindFunction("BorrowLightingFrom", false);
+        var funcManaged = this.FindFunction(ref __name_BorrowLightingFrom, "BorrowLightingFrom", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Other, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_FinishAnimControl;
     /// <summary>
     /// Function: FinishAnimControl
     /// </summary>
     public unsafe override void FinishAnimControl(BmSDK.Engine.InterpGroup InInterpGroup)
     {
-        var funcManaged = this.FindFunction("FinishAnimControl", false);
+        var funcManaged = this.FindFunction(ref __name_FinishAnimControl, "FinishAnimControl", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(InInterpGroup, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_BeginAnimControl;
     /// <summary>
     /// Function: BeginAnimControl
     /// </summary>
     public unsafe override void BeginAnimControl(BmSDK.Engine.InterpGroup InInterpGroup)
     {
-        var funcManaged = this.FindFunction("BeginAnimControl", false);
+        var funcManaged = this.FindFunction(ref __name_BeginAnimControl, "BeginAnimControl", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(InInterpGroup, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_PreStreamOut;
     /// <summary>
     /// Function: PreStreamOut
     /// </summary>
     public unsafe override void PreStreamOut()
     {
-        var funcManaged = this.FindFunction("PreStreamOut", false);
+        var funcManaged = this.FindFunction(ref __name_PreStreamOut, "PreStreamOut", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_PutXrayIntoForground;
     /// <summary>
     /// Function: PutXrayIntoForground
     /// </summary>
     public unsafe virtual bool PutXrayIntoForground()
     {
-        var funcManaged = this.FindFunction("PutXrayIntoForground", false);
+        var funcManaged = this.FindFunction(ref __name_PutXrayIntoForground, "PutXrayIntoForground", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
+    private static BmSDK.FName __name_RemoveMultiplayerAura;
     /// <summary>
     /// Function: RemoveMultiplayerAura
     /// </summary>
     public unsafe override void RemoveMultiplayerAura()
     {
-        var funcManaged = this.FindFunction("RemoveMultiplayerAura", false);
+        var funcManaged = this.FindFunction(ref __name_RemoveMultiplayerAura, "RemoveMultiplayerAura", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_ActivateMultiplayerAura;
     /// <summary>
     /// Function: ActivateMultiplayerAura
     /// </summary>
     public unsafe override void ActivateMultiplayerAura(BmSDK.Engine.MaterialInterface AuraMat)
     {
-        var funcManaged = this.FindFunction("ActivateMultiplayerAura", false);
+        var funcManaged = this.FindFunction(ref __name_ActivateMultiplayerAura, "ActivateMultiplayerAura", false);
         byte* paramsPtr = stackalloc byte[60];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(AuraMat, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_UpdateXrayVisibility;
     /// <summary>
     /// Function: UpdateXrayVisibility
     /// </summary>
     public unsafe virtual void UpdateXrayVisibility(float DeltaTime)
     {
-        var funcManaged = this.FindFunction("UpdateXrayVisibility", false);
+        if (__fn_UpdateXrayVisibility?.IsValid != true) __fn_UpdateXrayVisibility = this.FindFunction("UpdateXrayVisibility", true);
+        var funcManaged = __fn_UpdateXrayVisibility;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -173,24 +182,28 @@ public partial class RBMPawnAIAnim : BmSDK.BmGame.RPawnCombat, BmSDK.BmGame.RXra
         return;
     }
 
+    private static BmSDK.Function __fn_SetMultiplayerAuraForXray;
     /// <summary>
     /// Function: SetMultiplayerAuraForXray
     /// </summary>
     public unsafe virtual void SetMultiplayerAuraForXray(bool xray_active)
     {
-        var funcManaged = this.FindFunction("SetMultiplayerAuraForXray", false);
+        if (__fn_SetMultiplayerAuraForXray?.IsValid != true) __fn_SetMultiplayerAuraForXray = this.FindFunction("SetMultiplayerAuraForXray", true);
+        var funcManaged = __fn_SetMultiplayerAuraForXray;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(xray_active, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_RefreshClothingMaterials;
     /// <summary>
     /// Function: RefreshClothingMaterials
     /// </summary>
     public unsafe virtual void RefreshClothingMaterials()
     {
-        var funcManaged = this.FindFunction("RefreshClothingMaterials", false);
+        if (__fn_RefreshClothingMaterials?.IsValid != true) __fn_RefreshClothingMaterials = this.FindFunction("RefreshClothingMaterials", true);
+        var funcManaged = __fn_RefreshClothingMaterials;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -203,12 +216,13 @@ public partial class RBMPawnAIAnim : BmSDK.BmGame.RPawnCombat, BmSDK.BmGame.RXra
         return;
     }
 
+    private static BmSDK.FName __name_SetInXrayMode;
     /// <summary>
     /// Function: SetInXrayMode
     /// </summary>
     public unsafe virtual void SetInXrayMode(bool show, bool bForceOff)
     {
-        var funcManaged = this.FindFunction("SetInXrayMode", false);
+        var funcManaged = this.FindFunction(ref __name_SetInXrayMode, "SetInXrayMode", false);
         byte* paramsPtr = stackalloc byte[28];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(show, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bForceOff, paramsPtr + 4);
@@ -216,48 +230,53 @@ public partial class RBMPawnAIAnim : BmSDK.BmGame.RPawnCombat, BmSDK.BmGame.RXra
         return;
     }
 
+    private static BmSDK.FName __name_ChangeXrayColour;
     /// <summary>
     /// Function: ChangeXrayColour
     /// </summary>
     public unsafe virtual void ChangeXrayColour(bool bBlue)
     {
-        var funcManaged = this.FindFunction("ChangeXrayColour", false);
+        var funcManaged = this.FindFunction(ref __name_ChangeXrayColour, "ChangeXrayColour", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bBlue, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_SetPropsInXray;
     /// <summary>
     /// Function: SetPropsInXray
     /// </summary>
     public unsafe virtual void SetPropsInXray(bool bActivate)
     {
-        var funcManaged = this.FindFunction("SetPropsInXray", false);
+        var funcManaged = this.FindFunction(ref __name_SetPropsInXray, "SetPropsInXray", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bActivate, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_SetPropsInThermal;
     /// <summary>
     /// Function: SetPropsInThermal
     /// </summary>
     public unsafe virtual void SetPropsInThermal(bool bActivate)
     {
-        var funcManaged = this.FindFunction("SetPropsInThermal", false);
+        var funcManaged = this.FindFunction(ref __name_SetPropsInThermal, "SetPropsInThermal", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bActivate, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_ResetXrayEnvironments;
     /// <summary>
     /// Function: ResetXrayEnvironments
     /// </summary>
     public unsafe virtual void ResetXrayEnvironments()
     {
-        var funcManaged = this.FindFunction("ResetXrayEnvironments", false);
+        if (__fn_ResetXrayEnvironments?.IsValid != true) __fn_ResetXrayEnvironments = this.FindFunction("ResetXrayEnvironments", true);
+        var funcManaged = __fn_ResetXrayEnvironments;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -270,12 +289,14 @@ public partial class RBMPawnAIAnim : BmSDK.BmGame.RPawnCombat, BmSDK.BmGame.RXra
         return;
     }
 
+    private static BmSDK.Function __fn_AttachXrayTransparentSkeletalMesh;
     /// <summary>
     /// Function: AttachXrayTransparentSkeletalMesh
     /// </summary>
     public unsafe virtual BmSDK.Engine.SkeletalMeshComponent AttachXrayTransparentSkeletalMesh(BmSDK.Engine.SkeletalMesh SkeletalMesh, BmSDK.Engine.SkeletalMeshComponent ParentAnimComponent, BmSDK.Engine.MaterialInterface OverrideMaterial = default, bool AllowOcclusion = default, System.Numerics.Vector3 NewScale = default, float translucencyPri = default)
     {
-        var funcManaged = this.FindFunction("AttachXrayTransparentSkeletalMesh", false);
+        if (__fn_AttachXrayTransparentSkeletalMesh?.IsValid != true) __fn_AttachXrayTransparentSkeletalMesh = this.FindFunction("AttachXrayTransparentSkeletalMesh", true);
+        var funcManaged = __fn_AttachXrayTransparentSkeletalMesh;
         byte* paramsPtr = stackalloc byte[40];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(SkeletalMesh, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ParentAnimComponent, paramsPtr + 4);
@@ -287,12 +308,14 @@ public partial class RBMPawnAIAnim : BmSDK.BmGame.RPawnCombat, BmSDK.BmGame.RXra
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.SkeletalMeshComponent>(paramsPtr + 32);
     }
 
+    private static BmSDK.Function __fn_CreateTransparentSkeletalMesh;
     /// <summary>
     /// Function: CreateTransparentSkeletalMesh
     /// </summary>
     public unsafe virtual BmSDK.Engine.SkeletalMeshComponent CreateTransparentSkeletalMesh(BmSDK.Engine.SkeletalMesh SkeletalMesh, BmSDK.Engine.SkeletalMeshComponent ParentAnimComponent, BmSDK.Engine.MaterialInterface OverrideMaterial = default)
     {
-        var funcManaged = this.FindFunction("CreateTransparentSkeletalMesh", false);
+        if (__fn_CreateTransparentSkeletalMesh?.IsValid != true) __fn_CreateTransparentSkeletalMesh = this.FindFunction("CreateTransparentSkeletalMesh", true);
+        var funcManaged = __fn_CreateTransparentSkeletalMesh;
         byte* paramsPtr = stackalloc byte[24];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(SkeletalMesh, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ParentAnimComponent, paramsPtr + 4);
@@ -301,24 +324,27 @@ public partial class RBMPawnAIAnim : BmSDK.BmGame.RPawnCombat, BmSDK.BmGame.RXra
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.SkeletalMeshComponent>(paramsPtr + 12);
     }
 
+    private static BmSDK.FName __name_GetThoughts;
     /// <summary>
     /// Function: GetThoughts
     /// </summary>
     public unsafe override void GetThoughts(out BmSDK.TArray<BmSDK.Engine.Actor.FThought> ThoughtList)
     {
-        var funcManaged = this.FindFunction("GetThoughts", false);
+        var funcManaged = this.FindFunction(ref __name_GetThoughts, "GetThoughts", false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         ThoughtList = BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.Actor.FThought>>(paramsPtr + 0);
         return;
     }
 
+    private static BmSDK.Function __fn_AddThought;
     /// <summary>
     /// Function: AddThought
     /// </summary>
     public unsafe virtual void AddThought(out BmSDK.TArray<BmSDK.Engine.Actor.FThought> ThoughtList, BmSDK.FString ThoughtText, int R = default, int G = default, int B = default)
     {
-        var funcManaged = this.FindFunction("AddThought", false);
+        if (__fn_AddThought?.IsValid != true) __fn_AddThought = this.FindFunction("AddThought", true);
+        var funcManaged = __fn_AddThought;
         byte* paramsPtr = stackalloc byte[36];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ThoughtText, paramsPtr + 12);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(R, paramsPtr + 24);
@@ -329,12 +355,13 @@ public partial class RBMPawnAIAnim : BmSDK.BmGame.RPawnCombat, BmSDK.BmGame.RXra
         return;
     }
 
+    private static BmSDK.FName __name_Died;
     /// <summary>
     /// Function: Died
     /// </summary>
     public unsafe override bool Died(BmSDK.Engine.Controller Killer, BmSDK.Class DamageType, System.Numerics.Vector3 HitLocation)
     {
-        var funcManaged = this.FindFunction("Died", false);
+        var funcManaged = this.FindFunction(ref __name_Died, "Died", false);
         byte* paramsPtr = stackalloc byte[24];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Killer, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DamageType, paramsPtr + 4);
@@ -343,46 +370,53 @@ public partial class RBMPawnAIAnim : BmSDK.BmGame.RPawnCombat, BmSDK.BmGame.RXra
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 20);
     }
 
+    private static BmSDK.Function __fn_CreateFundamentalWeaponConfig;
     /// <summary>
     /// Function: CreateFundamentalWeaponConfig
     /// </summary>
     public unsafe static BmSDK.BmGame.RWeaponConfig CreateFundamentalWeaponConfig(BmSDK.GameObject NewOwner)
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("CreateFundamentalWeaponConfig", true);
+        if (__fn_CreateFundamentalWeaponConfig?.IsValid != true) __fn_CreateFundamentalWeaponConfig = StaticClass().DefaultObject.FindFunction("CreateFundamentalWeaponConfig", true);
+        var funcManaged = __fn_CreateFundamentalWeaponConfig;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewOwner, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(StaticClass().DefaultObject.Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RWeaponConfig>(paramsPtr + 4);
     }
 
+    private static BmSDK.Function __fn_GetDefaultAimingConfig;
     /// <summary>
     /// Function: GetDefaultAimingConfig
     /// </summary>
     public unsafe static BmSDK.BmGame.RAimingConfig GetDefaultAimingConfig()
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("GetDefaultAimingConfig", true);
+        if (__fn_GetDefaultAimingConfig?.IsValid != true) __fn_GetDefaultAimingConfig = StaticClass().DefaultObject.FindFunction("GetDefaultAimingConfig", true);
+        var funcManaged = __fn_GetDefaultAimingConfig;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(StaticClass().DefaultObject.Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RAimingConfig>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_ChangeToRagdollPose;
     /// <summary>
     /// Function: ChangeToRagdollPose
     /// </summary>
     public unsafe virtual void ChangeToRagdollPose()
     {
-        var funcManaged = this.FindFunction("ChangeToRagdollPose", false);
+        if (__fn_ChangeToRagdollPose?.IsValid != true) __fn_ChangeToRagdollPose = this.FindFunction("ChangeToRagdollPose", true);
+        var funcManaged = __fn_ChangeToRagdollPose;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_PlayDying;
     /// <summary>
     /// Function: PlayDying
     /// </summary>
     public unsafe override void PlayDying(BmSDK.Class DamageType, System.Numerics.Vector3 HitLoc)
     {
-        var funcManaged = this.FindFunction("PlayDying", false);
+        var funcManaged = this.FindFunction(ref __name_PlayDying, "PlayDying", false);
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DamageType, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(HitLoc, paramsPtr + 4);
@@ -390,23 +424,26 @@ public partial class RBMPawnAIAnim : BmSDK.BmGame.RPawnCombat, BmSDK.BmGame.RXra
         return;
     }
 
+    private static BmSDK.FName __name_PostBeginPlay;
     /// <summary>
     /// Function: PostBeginPlay
     /// </summary>
     public unsafe override void PostBeginPlay()
     {
-        var funcManaged = this.FindFunction("PostBeginPlay", false);
+        var funcManaged = this.FindFunction(ref __name_PostBeginPlay, "PostBeginPlay", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_ResetIdleStance;
     /// <summary>
     /// Function: ResetIdleStance
     /// </summary>
     public unsafe virtual void ResetIdleStance()
     {
-        var funcManaged = this.FindFunction("ResetIdleStance", false);
+        if (__fn_ResetIdleStance?.IsValid != true) __fn_ResetIdleStance = this.FindFunction("ResetIdleStance", true);
+        var funcManaged = __fn_ResetIdleStance;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

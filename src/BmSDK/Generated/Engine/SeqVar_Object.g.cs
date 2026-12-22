@@ -78,24 +78,26 @@ public partial class SeqVar_Object : BmSDK.Engine.SequenceVariable, BmSDK.IGameO
         where TComponent : class, Framework.IScriptComponent<SeqVar_Object>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_SetObjectValue;
     /// <summary>
     /// Function: SetObjectValue
     /// </summary>
     public unsafe virtual void SetObjectValue(BmSDK.GameObject NewValue)
     {
-        var funcManaged = this.FindFunction("SetObjectValue", false);
+        var funcManaged = this.FindFunction(ref __name_SetObjectValue, "SetObjectValue", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewValue, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_GetObjectValue;
     /// <summary>
     /// Function: GetObjectValue
     /// </summary>
     public unsafe virtual BmSDK.GameObject GetObjectValue()
     {
-        var funcManaged = this.FindFunction("GetObjectValue", false);
+        var funcManaged = this.FindFunction(ref __name_GetObjectValue, "GetObjectValue", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.GameObject>(paramsPtr + 0);

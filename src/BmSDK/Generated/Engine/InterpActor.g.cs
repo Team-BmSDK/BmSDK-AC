@@ -78,12 +78,13 @@ public partial class InterpActor : BmSDK.Engine.DynamicSMActor, BmSDK.IGameObjec
         where TComponent : class, Framework.IScriptComponent<InterpActor>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_OverrideAkComponentDefaults;
     /// <summary>
     /// Function: OverrideAkComponentDefaults
     /// </summary>
     public unsafe override void OverrideAkComponentDefaults(BmSDK.Engine.AkComponent akComp)
     {
-        var funcManaged = this.FindFunction("OverrideAkComponentDefaults", false);
+        var funcManaged = this.FindFunction(ref __name_OverrideAkComponentDefaults, "OverrideAkComponentDefaults", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(akComp, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -97,47 +98,51 @@ public partial class InterpActor : BmSDK.Engine.DynamicSMActor, BmSDK.IGameObjec
         return;
     }
 
+    private static BmSDK.FName __name_ShutDown;
     /// <summary>
     /// Function: ShutDown
     /// </summary>
     public unsafe override void ShutDown()
     {
-        var funcManaged = this.FindFunction("ShutDown", false);
+        var funcManaged = this.FindFunction(ref __name_ShutDown, "ShutDown", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_InterpolationChanged;
     /// <summary>
     /// Function: InterpolationChanged
     /// </summary>
     public unsafe override void InterpolationChanged(BmSDK.Engine.SeqAct_Interp InterpAction)
     {
-        var funcManaged = this.FindFunction("InterpolationChanged", false);
+        var funcManaged = this.FindFunction(ref __name_InterpolationChanged, "InterpolationChanged", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(InterpAction, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_InterpolationFinished;
     /// <summary>
     /// Function: InterpolationFinished
     /// </summary>
     public unsafe override void InterpolationFinished(BmSDK.Engine.SeqAct_Interp InterpAction)
     {
-        var funcManaged = this.FindFunction("InterpolationFinished", false);
+        var funcManaged = this.FindFunction(ref __name_InterpolationFinished, "InterpolationFinished", false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(InterpAction, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_InterpolationStarted;
     /// <summary>
     /// Function: InterpolationStarted
     /// </summary>
     public unsafe override void InterpolationStarted(BmSDK.Engine.SeqAct_Interp InterpAction, BmSDK.Engine.InterpGroupInst GroupInst)
     {
-        var funcManaged = this.FindFunction("InterpolationStarted", false);
+        var funcManaged = this.FindFunction(ref __name_InterpolationStarted, "InterpolationStarted", false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(InterpAction, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(GroupInst, paramsPtr + 4);
@@ -145,94 +150,106 @@ public partial class InterpActor : BmSDK.Engine.DynamicSMActor, BmSDK.IGameObjec
         return;
     }
 
+    private static BmSDK.Function __fn_PlayMovingSound;
     /// <summary>
     /// Function: PlayMovingSound
     /// </summary>
     public unsafe virtual void PlayMovingSound(bool bClosing)
     {
-        var funcManaged = this.FindFunction("PlayMovingSound", false);
+        if (__fn_PlayMovingSound?.IsValid != true) __fn_PlayMovingSound = this.FindFunction("PlayMovingSound", true);
+        var funcManaged = __fn_PlayMovingSound;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bClosing, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_FinishedOpen;
     /// <summary>
     /// Function: FinishedOpen
     /// </summary>
     public unsafe virtual void FinishedOpen()
     {
-        var funcManaged = this.FindFunction("FinishedOpen", false);
+        if (__fn_FinishedOpen?.IsValid != true) __fn_FinishedOpen = this.FindFunction("FinishedOpen", true);
+        var funcManaged = __fn_FinishedOpen;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_Restart;
     /// <summary>
     /// Function: Restart
     /// </summary>
     public unsafe virtual void Restart()
     {
-        var funcManaged = this.FindFunction("Restart", false);
+        if (__fn_Restart?.IsValid != true) __fn_Restart = this.FindFunction("Restart", true);
+        var funcManaged = __fn_Restart;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_Detach;
     /// <summary>
     /// Function: Detach
     /// </summary>
     public unsafe override void Detach(BmSDK.Engine.Actor Other)
     {
-        var funcManaged = this.FindFunction("Detach", false);
+        var funcManaged = this.FindFunction(ref __name_Detach, "Detach", false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Other, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_Attach;
     /// <summary>
     /// Function: Attach
     /// </summary>
     public unsafe override void Attach(BmSDK.Engine.Actor Other)
     {
-        var funcManaged = this.FindFunction("Attach", false);
+        var funcManaged = this.FindFunction(ref __name_Attach, "Attach", false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Other, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_RanInto;
     /// <summary>
     /// Function: RanInto
     /// </summary>
     public unsafe override void RanInto(BmSDK.Engine.Actor Other)
     {
-        var funcManaged = this.FindFunction("RanInto", false);
+        var funcManaged = this.FindFunction(ref __name_RanInto, "RanInto", false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Other, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_EncroachingOn;
     /// <summary>
     /// Function: EncroachingOn
     /// </summary>
     public unsafe override bool EncroachingOn(BmSDK.Engine.Actor Other)
     {
-        var funcManaged = this.FindFunction("EncroachingOn", false);
+        var funcManaged = this.FindFunction(ref __name_EncroachingOn, "EncroachingOn", false);
         byte* paramsPtr = stackalloc byte[60];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Other, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 4);
     }
 
+    private static BmSDK.Function __fn_SetShadowParentOnAllAttachedComponents;
     /// <summary>
     /// Function: SetShadowParentOnAllAttachedComponents
     /// </summary>
     public unsafe virtual void SetShadowParentOnAllAttachedComponents()
     {
-        var funcManaged = this.FindFunction("SetShadowParentOnAllAttachedComponents", false);
+        if (__fn_SetShadowParentOnAllAttachedComponents?.IsValid != true) __fn_SetShadowParentOnAllAttachedComponents = this.FindFunction("SetShadowParentOnAllAttachedComponents", true);
+        var funcManaged = __fn_SetShadowParentOnAllAttachedComponents;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -245,12 +262,13 @@ public partial class InterpActor : BmSDK.Engine.DynamicSMActor, BmSDK.IGameObjec
         return;
     }
 
+    private static BmSDK.FName __name_PostBeginPlay;
     /// <summary>
     /// Function: PostBeginPlay
     /// </summary>
     public unsafe override void PostBeginPlay()
     {
-        var funcManaged = this.FindFunction("PostBeginPlay", false);
+        var funcManaged = this.FindFunction(ref __name_PostBeginPlay, "PostBeginPlay", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

@@ -78,45 +78,52 @@ public partial class RSeqAct_TutorialLookAt : BmSDK.Engine.SeqAct_Latent, BmSDK.
         where TComponent : class, Framework.IScriptComponent<RSeqAct_TutorialLookAt>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_GetObjClassVersion;
     /// <summary>
     /// Function: GetObjClassVersion
     /// </summary>
     public unsafe static int GetObjClassVersion()
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("GetObjClassVersion", true);
+        if (__fn_GetObjClassVersion?.IsValid != true) __fn_GetObjClassVersion = StaticClass().DefaultObject.FindFunction("GetObjClassVersion", true);
+        var funcManaged = __fn_GetObjClassVersion;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(StaticClass().DefaultObject.Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<int>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_CancelZoom;
     /// <summary>
     /// Function: CancelZoom
     /// </summary>
     public unsafe virtual void CancelZoom()
     {
-        var funcManaged = this.FindFunction("CancelZoom", false);
+        if (__fn_CancelZoom?.IsValid != true) __fn_CancelZoom = this.FindFunction("CancelZoom", true);
+        var funcManaged = __fn_CancelZoom;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_TriggerZoom;
     /// <summary>
     /// Function: TriggerZoom
     /// </summary>
     public unsafe virtual void TriggerZoom()
     {
-        var funcManaged = this.FindFunction("TriggerZoom", false);
+        if (__fn_TriggerZoom?.IsValid != true) __fn_TriggerZoom = this.FindFunction("TriggerZoom", true);
+        var funcManaged = __fn_TriggerZoom;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_TriggerLookAt;
     /// <summary>
     /// Function: TriggerLookAt
     /// </summary>
     public unsafe virtual void TriggerLookAt()
     {
-        var funcManaged = this.FindFunction("TriggerLookAt", false);
+        var funcManaged = this.FindFunction(ref __name_TriggerLookAt, "TriggerLookAt", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

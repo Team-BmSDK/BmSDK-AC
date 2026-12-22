@@ -78,59 +78,68 @@ public partial class SeqEvent_Mover : BmSDK.Engine.SequenceEvent, BmSDK.IGameObj
         where TComponent : class, Framework.IScriptComponent<SeqEvent_Mover>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_NotifyFinishedOpen;
     /// <summary>
     /// Function: NotifyFinishedOpen
     /// </summary>
     public unsafe virtual void NotifyFinishedOpen()
     {
-        var funcManaged = this.FindFunction("NotifyFinishedOpen", false);
+        if (__fn_NotifyFinishedOpen?.IsValid != true) __fn_NotifyFinishedOpen = this.FindFunction("NotifyFinishedOpen", true);
+        var funcManaged = __fn_NotifyFinishedOpen;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_NotifyDetached;
     /// <summary>
     /// Function: NotifyDetached
     /// </summary>
     public unsafe virtual void NotifyDetached(BmSDK.Engine.Actor Other)
     {
-        var funcManaged = this.FindFunction("NotifyDetached", false);
+        if (__fn_NotifyDetached?.IsValid != true) __fn_NotifyDetached = this.FindFunction("NotifyDetached", true);
+        var funcManaged = __fn_NotifyDetached;
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Other, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_NotifyAttached;
     /// <summary>
     /// Function: NotifyAttached
     /// </summary>
     public unsafe virtual void NotifyAttached(BmSDK.Engine.Actor Other)
     {
-        var funcManaged = this.FindFunction("NotifyAttached", false);
+        if (__fn_NotifyAttached?.IsValid != true) __fn_NotifyAttached = this.FindFunction("NotifyAttached", true);
+        var funcManaged = __fn_NotifyAttached;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Other, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_NotifyEncroachingOn;
     /// <summary>
     /// Function: NotifyEncroachingOn
     /// </summary>
     public unsafe virtual void NotifyEncroachingOn(BmSDK.Engine.Actor Hit)
     {
-        var funcManaged = this.FindFunction("NotifyEncroachingOn", false);
+        if (__fn_NotifyEncroachingOn?.IsValid != true) __fn_NotifyEncroachingOn = this.FindFunction("NotifyEncroachingOn", true);
+        var funcManaged = __fn_NotifyEncroachingOn;
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Hit, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_RegisterEvent;
     /// <summary>
     /// Function: RegisterEvent
     /// </summary>
     public unsafe override void RegisterEvent()
     {
-        var funcManaged = this.FindFunction("RegisterEvent", false);
+        var funcManaged = this.FindFunction(ref __name_RegisterEvent, "RegisterEvent", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

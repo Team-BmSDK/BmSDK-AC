@@ -78,12 +78,14 @@ public partial class RWeaponConfig : BmSDK.BmGame.RConfig, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<RWeaponConfig>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_Shrink;
     /// <summary>
     /// Function: Shrink
     /// </summary>
     public unsafe virtual void Shrink()
     {
-        var funcManaged = this.FindFunction("Shrink", false);
+        if (__fn_Shrink?.IsValid != true) __fn_Shrink = this.FindFunction("Shrink", true);
+        var funcManaged = __fn_Shrink;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;

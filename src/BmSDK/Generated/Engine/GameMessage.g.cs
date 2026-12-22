@@ -78,12 +78,14 @@ public partial class GameMessage : BmSDK.Engine.LocalMessage, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<GameMessage>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_GetString;
     /// <summary>
     /// Function: GetString
     /// </summary>
     public unsafe static BmSDK.FString GetString(int Switch = default, bool bPRI1HUD = default, BmSDK.Engine.PlayerReplicationInfo RelatedPRI_1 = default, BmSDK.Engine.PlayerReplicationInfo RelatedPRI_2 = default, BmSDK.GameObject OptionalObject = default)
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("GetString", true);
+        if (__fn_GetString?.IsValid != true) __fn_GetString = StaticClass().DefaultObject.FindFunction("GetString", true);
+        var funcManaged = __fn_GetString;
         byte* paramsPtr = stackalloc byte[32];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Switch, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bPRI1HUD, paramsPtr + 4);

@@ -73,67 +73,77 @@ public partial class LightComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
         where TComponent : class, Framework.IScriptComponent<LightComponent>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_OnUpdatePropertyLightColor;
     /// <summary>
     /// Function: OnUpdatePropertyLightColor
     /// </summary>
     public unsafe virtual void OnUpdatePropertyLightColor()
     {
-        var funcManaged = this.FindFunction("OnUpdatePropertyLightColor", false);
+        var funcManaged = this.FindFunction(ref __name_OnUpdatePropertyLightColor, "OnUpdatePropertyLightColor", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_OnUpdatePropertyBrightness;
     /// <summary>
     /// Function: OnUpdatePropertyBrightness
     /// </summary>
     public unsafe virtual void OnUpdatePropertyBrightness()
     {
-        var funcManaged = this.FindFunction("OnUpdatePropertyBrightness", false);
+        var funcManaged = this.FindFunction(ref __name_OnUpdatePropertyBrightness, "OnUpdatePropertyBrightness", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_OnUpdatePropertyOcclusionMaskDarkness;
     /// <summary>
     /// Function: OnUpdatePropertyOcclusionMaskDarkness
     /// </summary>
     public unsafe virtual void OnUpdatePropertyOcclusionMaskDarkness()
     {
-        var funcManaged = this.FindFunction("OnUpdatePropertyOcclusionMaskDarkness", false);
+        if (__fn_OnUpdatePropertyOcclusionMaskDarkness?.IsValid != true) __fn_OnUpdatePropertyOcclusionMaskDarkness = this.FindFunction("OnUpdatePropertyOcclusionMaskDarkness", true);
+        var funcManaged = __fn_OnUpdatePropertyOcclusionMaskDarkness;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_OnUpdatePropertyBloomTint;
     /// <summary>
     /// Function: OnUpdatePropertyBloomTint
     /// </summary>
     public unsafe virtual void OnUpdatePropertyBloomTint()
     {
-        var funcManaged = this.FindFunction("OnUpdatePropertyBloomTint", false);
+        if (__fn_OnUpdatePropertyBloomTint?.IsValid != true) __fn_OnUpdatePropertyBloomTint = this.FindFunction("OnUpdatePropertyBloomTint", true);
+        var funcManaged = __fn_OnUpdatePropertyBloomTint;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_OnUpdatePropertyBloomScale;
     /// <summary>
     /// Function: OnUpdatePropertyBloomScale
     /// </summary>
     public unsafe virtual void OnUpdatePropertyBloomScale()
     {
-        var funcManaged = this.FindFunction("OnUpdatePropertyBloomScale", false);
+        if (__fn_OnUpdatePropertyBloomScale?.IsValid != true) __fn_OnUpdatePropertyBloomScale = this.FindFunction("OnUpdatePropertyBloomScale", true);
+        var funcManaged = __fn_OnUpdatePropertyBloomScale;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_UpdateLightShaftParameters;
     /// <summary>
     /// Function: UpdateLightShaftParameters
     /// </summary>
     public unsafe virtual void UpdateLightShaftParameters()
     {
-        var funcManaged = this.FindFunction("UpdateLightShaftParameters", false);
+        if (__fn_UpdateLightShaftParameters?.IsValid != true) __fn_UpdateLightShaftParameters = this.FindFunction("UpdateLightShaftParameters", true);
+        var funcManaged = __fn_UpdateLightShaftParameters;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -146,12 +156,14 @@ public partial class LightComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
         return;
     }
 
+    private static BmSDK.Function __fn_UpdateColorAndBrightness;
     /// <summary>
     /// Function: UpdateColorAndBrightness
     /// </summary>
     public unsafe virtual void UpdateColorAndBrightness()
     {
-        var funcManaged = this.FindFunction("UpdateColorAndBrightness", false);
+        if (__fn_UpdateColorAndBrightness?.IsValid != true) __fn_UpdateColorAndBrightness = this.FindFunction("UpdateColorAndBrightness", true);
+        var funcManaged = __fn_UpdateColorAndBrightness;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -164,12 +176,14 @@ public partial class LightComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
         return;
     }
 
+    private static BmSDK.Function __fn_SetLightProperties;
     /// <summary>
     /// Function: SetLightProperties
     /// </summary>
     public unsafe virtual void SetLightProperties(float NewBrightness = default, BmSDK.GameObject.FColor NewLightColor = default, BmSDK.Engine.LightFunction NewLightFunction = default)
     {
-        var funcManaged = this.FindFunction("SetLightProperties", false);
+        if (__fn_SetLightProperties?.IsValid != true) __fn_SetLightProperties = this.FindFunction("SetLightProperties", true);
+        var funcManaged = __fn_SetLightProperties;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewBrightness, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewLightColor, paramsPtr + 4);
@@ -185,12 +199,14 @@ public partial class LightComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
         return;
     }
 
+    private static BmSDK.Function __fn_SetEnabled;
     /// <summary>
     /// Function: SetEnabled
     /// </summary>
     public unsafe virtual void SetEnabled(bool bSetEnabled)
     {
-        var funcManaged = this.FindFunction("SetEnabled", false);
+        if (__fn_SetEnabled?.IsValid != true) __fn_SetEnabled = this.FindFunction("SetEnabled", true);
+        var funcManaged = __fn_SetEnabled;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bSetEnabled, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;

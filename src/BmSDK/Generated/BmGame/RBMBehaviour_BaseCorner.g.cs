@@ -73,12 +73,14 @@ public partial class RBMBehaviour_BaseCorner : BmSDK.BmGame.RBMBehaviour, BmSDK.
         where TComponent : class, Framework.IScriptComponent<RBMBehaviour_BaseCorner>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_Abort_SpottedFriendlyAhead;
     /// <summary>
     /// Function: Abort_SpottedFriendlyAhead
     /// </summary>
     public unsafe virtual void Abort_SpottedFriendlyAhead()
     {
-        var funcManaged = this.FindFunction("Abort_SpottedFriendlyAhead", false);
+        if (__fn_Abort_SpottedFriendlyAhead?.IsValid != true) __fn_Abort_SpottedFriendlyAhead = this.FindFunction("Abort_SpottedFriendlyAhead", true);
+        var funcManaged = __fn_Abort_SpottedFriendlyAhead;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

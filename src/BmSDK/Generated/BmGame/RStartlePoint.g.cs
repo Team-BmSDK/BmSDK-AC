@@ -78,23 +78,27 @@ public partial class RStartlePoint : BmSDK.BmGame.RDummyTarget, BmSDK.IGameObjec
         where TComponent : class, Framework.IScriptComponent<RStartlePoint>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_GetTargetLocString;
     /// <summary>
     /// Function: GetTargetLocString
     /// </summary>
     public unsafe virtual BmSDK.FString GetTargetLocString()
     {
-        var funcManaged = this.FindFunction("GetTargetLocString", false);
+        if (__fn_GetTargetLocString?.IsValid != true) __fn_GetTargetLocString = this.FindFunction("GetTargetLocString", true);
+        var funcManaged = __fn_GetTargetLocString;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_Trigger;
     /// <summary>
     /// Function: Trigger
     /// </summary>
     public unsafe virtual void Trigger()
     {
-        var funcManaged = this.FindFunction("Trigger", false);
+        if (__fn_Trigger?.IsValid != true) __fn_Trigger = this.FindFunction("Trigger", true);
+        var funcManaged = __fn_Trigger;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

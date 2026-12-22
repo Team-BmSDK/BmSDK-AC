@@ -78,12 +78,14 @@ public partial class RGFxMovieUI_StorySynopsis : BmSDK.BmGame.RGFxMovieUI, BmSDK
         where TComponent : class, Framework.IScriptComponent<RGFxMovieUI_StorySynopsis>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_LoadedSynopsisPackageCB;
     /// <summary>
     /// Function: LoadedSynopsisPackageCB
     /// </summary>
     public unsafe virtual void LoadedSynopsisPackageCB(int ItemId, BmSDK.Engine.Texture2D LoadedTexture)
     {
-        var funcManaged = this.FindFunction("LoadedSynopsisPackageCB", false);
+        if (__fn_LoadedSynopsisPackageCB?.IsValid != true) __fn_LoadedSynopsisPackageCB = this.FindFunction("LoadedSynopsisPackageCB", true);
+        var funcManaged = __fn_LoadedSynopsisPackageCB;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ItemId, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(LoadedTexture, paramsPtr + 4);
@@ -91,23 +93,27 @@ public partial class RGFxMovieUI_StorySynopsis : BmSDK.BmGame.RGFxMovieUI, BmSDK
         return;
     }
 
+    private static BmSDK.Function __fn_LoadNext;
     /// <summary>
     /// Function: LoadNext
     /// </summary>
     public unsafe virtual void LoadNext()
     {
-        var funcManaged = this.FindFunction("LoadNext", false);
+        if (__fn_LoadNext?.IsValid != true) __fn_LoadNext = this.FindFunction("LoadNext", true);
+        var funcManaged = __fn_LoadNext;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_LoadSynopsisPackageSF;
     /// <summary>
     /// Function: LoadSynopsisPackageSF
     /// </summary>
     public unsafe virtual void LoadSynopsisPackageSF(BmSDK.FString PackageName)
     {
-        var funcManaged = this.FindFunction("LoadSynopsisPackageSF", false);
+        if (__fn_LoadSynopsisPackageSF?.IsValid != true) __fn_LoadSynopsisPackageSF = this.FindFunction("LoadSynopsisPackageSF", true);
+        var funcManaged = __fn_LoadSynopsisPackageSF;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(PackageName, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -121,12 +127,14 @@ public partial class RGFxMovieUI_StorySynopsis : BmSDK.BmGame.RGFxMovieUI, BmSDK
         return;
     }
 
+    private static BmSDK.Function __fn_CancelSynopsisPackagesSF;
     /// <summary>
     /// Function: CancelSynopsisPackagesSF
     /// </summary>
     public unsafe virtual void CancelSynopsisPackagesSF()
     {
-        var funcManaged = this.FindFunction("CancelSynopsisPackagesSF", false);
+        if (__fn_CancelSynopsisPackagesSF?.IsValid != true) __fn_CancelSynopsisPackagesSF = this.FindFunction("CancelSynopsisPackagesSF", true);
+        var funcManaged = __fn_CancelSynopsisPackagesSF;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -139,93 +147,104 @@ public partial class RGFxMovieUI_StorySynopsis : BmSDK.BmGame.RGFxMovieUI, BmSDK
         return;
     }
 
+    private static BmSDK.Function __fn_UpdateTextures;
     /// <summary>
     /// Function: UpdateTextures
     /// </summary>
     public unsafe virtual void UpdateTextures(int MyIndex)
     {
-        var funcManaged = this.FindFunction("UpdateTextures", false);
+        if (__fn_UpdateTextures?.IsValid != true) __fn_UpdateTextures = this.FindFunction("UpdateTextures", true);
+        var funcManaged = __fn_UpdateTextures;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(MyIndex, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_UpdateBaseOnIndex;
     /// <summary>
     /// Function: UpdateBaseOnIndex
     /// </summary>
     public unsafe virtual void UpdateBaseOnIndex(int MyIndex)
     {
-        var funcManaged = this.FindFunction("UpdateBaseOnIndex", false);
+        if (__fn_UpdateBaseOnIndex?.IsValid != true) __fn_UpdateBaseOnIndex = this.FindFunction("UpdateBaseOnIndex", true);
+        var funcManaged = __fn_UpdateBaseOnIndex;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(MyIndex, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_LoadInitialTexturePkgs;
     /// <summary>
     /// Function: LoadInitialTexturePkgs
     /// </summary>
     public unsafe virtual void LoadInitialTexturePkgs(int InIndex)
     {
-        var funcManaged = this.FindFunction("LoadInitialTexturePkgs", false);
+        if (__fn_LoadInitialTexturePkgs?.IsValid != true) __fn_LoadInitialTexturePkgs = this.FindFunction("LoadInitialTexturePkgs", true);
+        var funcManaged = __fn_LoadInitialTexturePkgs;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(InIndex, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_OnFocusLost;
     /// <summary>
     /// Function: OnFocusLost
     /// </summary>
     public unsafe override void OnFocusLost(int LocalPlayerIndex)
     {
-        var funcManaged = this.FindFunction("OnFocusLost", false);
+        var funcManaged = this.FindFunction(ref __name_OnFocusLost, "OnFocusLost", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(LocalPlayerIndex, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_OnClosed;
     /// <summary>
     /// Function: OnClosed
     /// </summary>
     public unsafe override void OnClosed()
     {
-        var funcManaged = this.FindFunction("OnClosed", false);
+        var funcManaged = this.FindFunction(ref __name_OnClosed, "OnClosed", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_OnBackCustom;
     /// <summary>
     /// Function: OnBackCustom
     /// </summary>
     public unsafe override void OnBackCustom()
     {
-        var funcManaged = this.FindFunction("OnBackCustom", false);
+        var funcManaged = this.FindFunction(ref __name_OnBackCustom, "OnBackCustom", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_OnBack;
     /// <summary>
     /// Function: OnBack
     /// </summary>
     public unsafe override void OnBack()
     {
-        var funcManaged = this.FindFunction("OnBack", false);
+        var funcManaged = this.FindFunction(ref __name_OnBack, "OnBack", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_Init;
     /// <summary>
     /// Function: Init
     /// </summary>
     public unsafe override void Init(BmSDK.Engine.LocalPlayer LocPlay = default)
     {
-        var funcManaged = this.FindFunction("Init", false);
+        var funcManaged = this.FindFunction(ref __name_Init, "Init", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(LocPlay, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);

@@ -73,12 +73,13 @@ public partial class RPlantPodHomingSmallBase : BmSDK.Engine.SkeletalMeshActor, 
         where TComponent : class, Framework.IScriptComponent<RPlantPodHomingSmallBase>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_Kill;
     /// <summary>
     /// Function: Kill
     /// </summary>
     public unsafe virtual void Kill()
     {
-        var funcManaged = this.FindFunction("Kill", false);
+        var funcManaged = this.FindFunction(ref __name_Kill, "Kill", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

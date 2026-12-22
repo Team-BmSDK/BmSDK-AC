@@ -78,12 +78,13 @@ public partial class RNightwingSticksBounceCamera : BmSDK.BmGame.RBatarangCamera
         where TComponent : class, Framework.IScriptComponent<RNightwingSticksBounceCamera>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_GetTrackingPositionAndRotation;
     /// <summary>
     /// Function: GetTrackingPositionAndRotation
     /// </summary>
     public unsafe override void GetTrackingPositionAndRotation(out System.Numerics.Vector3 Out_Position, out BmSDK.Rotator out_Rotation)
     {
-        var funcManaged = this.FindFunction("GetTrackingPositionAndRotation", false);
+        var funcManaged = this.FindFunction(ref __name_GetTrackingPositionAndRotation, "GetTrackingPositionAndRotation", false);
         byte* paramsPtr = stackalloc byte[28];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         Out_Position = BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 0);

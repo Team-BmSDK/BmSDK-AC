@@ -73,12 +73,14 @@ public partial class RGrappleGun : BmSDK.BmGame.RInventoryGadget, BmSDK.IGameObj
         where TComponent : class, Framework.IScriptComponent<RGrappleGun>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_UpdateGrappleGunTarget;
     /// <summary>
     /// Function: UpdateGrappleGunTarget
     /// </summary>
     public unsafe virtual void UpdateGrappleGunTarget(float DeltaTime)
     {
-        var funcManaged = this.FindFunction("UpdateGrappleGunTarget", false);
+        if (__fn_UpdateGrappleGunTarget?.IsValid != true) __fn_UpdateGrappleGunTarget = this.FindFunction("UpdateGrappleGunTarget", true);
+        var funcManaged = __fn_UpdateGrappleGunTarget;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -92,56 +94,63 @@ public partial class RGrappleGun : BmSDK.BmGame.RInventoryGadget, BmSDK.IGameObj
         return;
     }
 
+    private static BmSDK.FName __name_CanAimGrapple;
     /// <summary>
     /// Function: CanAimGrapple
     /// </summary>
     public unsafe virtual bool CanAimGrapple()
     {
-        var funcManaged = this.FindFunction("CanAimGrapple", false);
+        var funcManaged = this.FindFunction(ref __name_CanAimGrapple, "CanAimGrapple", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_LastHidePointTimeOut;
     /// <summary>
     /// Function: LastHidePointTimeOut
     /// </summary>
     public unsafe virtual void LastHidePointTimeOut()
     {
-        var funcManaged = this.FindFunction("LastHidePointTimeOut", false);
+        if (__fn_LastHidePointTimeOut?.IsValid != true) __fn_LastHidePointTimeOut = this.FindFunction("LastHidePointTimeOut", true);
+        var funcManaged = __fn_LastHidePointTimeOut;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_SucceedBoost;
     /// <summary>
     /// Function: SucceedBoost
     /// </summary>
     public unsafe virtual void SucceedBoost()
     {
-        var funcManaged = this.FindFunction("SucceedBoost", false);
+        var funcManaged = this.FindFunction(ref __name_SucceedBoost, "SucceedBoost", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_FailedBoost;
     /// <summary>
     /// Function: FailedBoost
     /// </summary>
     public unsafe virtual void FailedBoost()
     {
-        var funcManaged = this.FindFunction("FailedBoost", false);
+        var funcManaged = this.FindFunction(ref __name_FailedBoost, "FailedBoost", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_CheckGrapplePointCollision;
     /// <summary>
     /// Function: CheckGrapplePointCollision
     /// </summary>
     public unsafe virtual bool CheckGrapplePointCollision(BmSDK.Engine.Actor GrapplePointToCheck, System.Numerics.Vector3 GrappleTargetPos)
     {
-        var funcManaged = this.FindFunction("CheckGrapplePointCollision", false);
+        if (__fn_CheckGrapplePointCollision?.IsValid != true) __fn_CheckGrapplePointCollision = this.FindFunction("CheckGrapplePointCollision", true);
+        var funcManaged = __fn_CheckGrapplePointCollision;
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(GrapplePointToCheck, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(GrappleTargetPos, paramsPtr + 4);
@@ -156,12 +165,14 @@ public partial class RGrappleGun : BmSDK.BmGame.RInventoryGadget, BmSDK.IGameObj
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 16);
     }
 
+    private static BmSDK.Function __fn_CheckCurrentGrapplePointCollision;
     /// <summary>
     /// Function: CheckCurrentGrapplePointCollision
     /// </summary>
     public unsafe virtual bool CheckCurrentGrapplePointCollision()
     {
-        var funcManaged = this.FindFunction("CheckCurrentGrapplePointCollision", false);
+        if (__fn_CheckCurrentGrapplePointCollision?.IsValid != true) __fn_CheckCurrentGrapplePointCollision = this.FindFunction("CheckCurrentGrapplePointCollision", true);
+        var funcManaged = __fn_CheckCurrentGrapplePointCollision;
         byte* paramsPtr = stackalloc byte[4];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -174,12 +185,14 @@ public partial class RGrappleGun : BmSDK.BmGame.RInventoryGadget, BmSDK.IGameObj
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_GetGrappleTargetPosition;
     /// <summary>
     /// Function: GetGrappleTargetPosition
     /// </summary>
     public unsafe virtual System.Numerics.Vector3 GetGrappleTargetPosition()
     {
-        var funcManaged = this.FindFunction("GetGrappleTargetPosition", false);
+        if (__fn_GetGrappleTargetPosition?.IsValid != true) __fn_GetGrappleTargetPosition = this.FindFunction("GetGrappleTargetPosition", true);
+        var funcManaged = __fn_GetGrappleTargetPosition;
         byte* paramsPtr = stackalloc byte[12];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -192,12 +205,14 @@ public partial class RGrappleGun : BmSDK.BmGame.RInventoryGadget, BmSDK.IGameObj
         return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_InitialiseGrappleWayPoints;
     /// <summary>
     /// Function: InitialiseGrappleWayPoints
     /// </summary>
     public unsafe virtual void InitialiseGrappleWayPoints()
     {
-        var funcManaged = this.FindFunction("InitialiseGrappleWayPoints", false);
+        if (__fn_InitialiseGrappleWayPoints?.IsValid != true) __fn_InitialiseGrappleWayPoints = this.FindFunction("InitialiseGrappleWayPoints", true);
+        var funcManaged = __fn_InitialiseGrappleWayPoints;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -210,12 +225,14 @@ public partial class RGrappleGun : BmSDK.BmGame.RInventoryGadget, BmSDK.IGameObj
         return;
     }
 
+    private static BmSDK.Function __fn_CalcGrappleLength;
     /// <summary>
     /// Function: CalcGrappleLength
     /// </summary>
     public unsafe virtual void CalcGrappleLength()
     {
-        var funcManaged = this.FindFunction("CalcGrappleLength", false);
+        if (__fn_CalcGrappleLength?.IsValid != true) __fn_CalcGrappleLength = this.FindFunction("CalcGrappleLength", true);
+        var funcManaged = __fn_CalcGrappleLength;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -228,12 +245,14 @@ public partial class RGrappleGun : BmSDK.BmGame.RInventoryGadget, BmSDK.IGameObj
         return;
     }
 
+    private static BmSDK.Function __fn_CheckForGrappleWaypoints;
     /// <summary>
     /// Function: CheckForGrappleWaypoints
     /// </summary>
     public unsafe virtual void CheckForGrappleWaypoints()
     {
-        var funcManaged = this.FindFunction("CheckForGrappleWaypoints", false);
+        if (__fn_CheckForGrappleWaypoints?.IsValid != true) __fn_CheckForGrappleWaypoints = this.FindFunction("CheckForGrappleWaypoints", true);
+        var funcManaged = __fn_CheckForGrappleWaypoints;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -246,159 +265,179 @@ public partial class RGrappleGun : BmSDK.BmGame.RInventoryGadget, BmSDK.IGameObj
         return;
     }
 
+    private static BmSDK.FName __name_NoWaypointCheck;
     /// <summary>
     /// Function: NoWaypointCheck
     /// </summary>
     public unsafe virtual void NoWaypointCheck()
     {
-        var funcManaged = this.FindFunction("NoWaypointCheck", false);
+        var funcManaged = this.FindFunction(ref __name_NoWaypointCheck, "NoWaypointCheck", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_ReachedGrappleWayPoint;
     /// <summary>
     /// Function: ReachedGrappleWayPoint
     /// </summary>
     public unsafe virtual void ReachedGrappleWayPoint()
     {
-        var funcManaged = this.FindFunction("ReachedGrappleWayPoint", false);
+        if (__fn_ReachedGrappleWayPoint?.IsValid != true) __fn_ReachedGrappleWayPoint = this.FindFunction("ReachedGrappleWayPoint", true);
+        var funcManaged = __fn_ReachedGrappleWayPoint;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_QueueGrappleTimer;
     /// <summary>
     /// Function: QueueGrappleTimer
     /// </summary>
     public unsafe virtual void QueueGrappleTimer()
     {
-        var funcManaged = this.FindFunction("QueueGrappleTimer", false);
+        var funcManaged = this.FindFunction(ref __name_QueueGrappleTimer, "QueueGrappleTimer", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_QueueGrapple;
     /// <summary>
     /// Function: QueueGrapple
     /// </summary>
     public unsafe virtual void QueueGrapple(float QueueTime = default)
     {
-        var funcManaged = this.FindFunction("QueueGrapple", false);
+        if (__fn_QueueGrapple?.IsValid != true) __fn_QueueGrapple = this.FindFunction("QueueGrapple", true);
+        var funcManaged = __fn_QueueGrapple;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(QueueTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_UpdateRange;
     /// <summary>
     /// Function: UpdateRange
     /// </summary>
     public unsafe virtual void UpdateRange()
     {
-        var funcManaged = this.FindFunction("UpdateRange", false);
+        if (__fn_UpdateRange?.IsValid != true) __fn_UpdateRange = this.FindFunction("UpdateRange", true);
+        var funcManaged = __fn_UpdateRange;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_Destroyed;
     /// <summary>
     /// Function: Destroyed
     /// </summary>
     public unsafe override void Destroyed()
     {
-        var funcManaged = this.FindFunction("Destroyed", false);
+        var funcManaged = this.FindFunction(ref __name_Destroyed, "Destroyed", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_AttachToHand;
     /// <summary>
     /// Function: AttachToHand
     /// </summary>
     public unsafe override void AttachToHand(BmSDK.FName CustomBone = default)
     {
-        var funcManaged = this.FindFunction("AttachToHand", false);
+        var funcManaged = this.FindFunction(ref __name_AttachToHand, "AttachToHand", false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(CustomBone, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_AttachToBelt;
     /// <summary>
     /// Function: AttachToBelt
     /// </summary>
     public unsafe override void AttachToBelt()
     {
-        var funcManaged = this.FindFunction("AttachToBelt", false);
+        var funcManaged = this.FindFunction(ref __name_AttachToBelt, "AttachToBelt", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_StopGrappleTrails;
     /// <summary>
     /// Function: StopGrappleTrails
     /// </summary>
     public unsafe virtual void StopGrappleTrails()
     {
-        var funcManaged = this.FindFunction("StopGrappleTrails", false);
+        if (__fn_StopGrappleTrails?.IsValid != true) __fn_StopGrappleTrails = this.FindFunction("StopGrappleTrails", true);
+        var funcManaged = __fn_StopGrappleTrails;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_StartGrappleTrails;
     /// <summary>
     /// Function: StartGrappleTrails
     /// </summary>
     public unsafe virtual void StartGrappleTrails()
     {
-        var funcManaged = this.FindFunction("StartGrappleTrails", false);
+        if (__fn_StartGrappleTrails?.IsValid != true) __fn_StartGrappleTrails = this.FindFunction("StartGrappleTrails", true);
+        var funcManaged = __fn_StartGrappleTrails;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_TurnOffProjectiles;
     /// <summary>
     /// Function: TurnOffProjectiles
     /// </summary>
     public unsafe override void TurnOffProjectiles()
     {
-        var funcManaged = this.FindFunction("TurnOffProjectiles", false);
+        var funcManaged = this.FindFunction(ref __name_TurnOffProjectiles, "TurnOffProjectiles", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_FireProjectile;
     /// <summary>
     /// Function: FireProjectile
     /// </summary>
     public unsafe override void FireProjectile(System.Numerics.Vector3 ProjectileTarget)
     {
-        var funcManaged = this.FindFunction("FireProjectile", false);
+        var funcManaged = this.FindFunction(ref __name_FireProjectile, "FireProjectile", false);
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ProjectileTarget, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_DrawHUD;
     /// <summary>
     /// Function: DrawHUD
     /// </summary>
     public unsafe override void DrawHUD(BmSDK.Engine.HUD H)
     {
-        var funcManaged = this.FindFunction("DrawHUD", false);
+        var funcManaged = this.FindFunction(ref __name_DrawHUD, "DrawHUD", false);
         byte* paramsPtr = stackalloc byte[132];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(H, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_CalculateOffScreenIconPosition;
     /// <summary>
     /// Function: CalculateOffScreenIconPosition
     /// </summary>
     public unsafe virtual System.Numerics.Vector3 CalculateOffScreenIconPosition(BmSDK.Engine.Canvas HudCanvas, System.Numerics.Vector3 TargetPosition)
     {
-        var funcManaged = this.FindFunction("CalculateOffScreenIconPosition", false);
+        if (__fn_CalculateOffScreenIconPosition?.IsValid != true) __fn_CalculateOffScreenIconPosition = this.FindFunction("CalculateOffScreenIconPosition", true);
+        var funcManaged = __fn_CalculateOffScreenIconPosition;
         byte* paramsPtr = stackalloc byte[28];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(HudCanvas, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(TargetPosition, paramsPtr + 4);
@@ -413,12 +452,14 @@ public partial class RGrappleGun : BmSDK.BmGame.RInventoryGadget, BmSDK.IGameObj
         return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 16);
     }
 
+    private static BmSDK.Function __fn_FindEscapeVantagePoint;
     /// <summary>
     /// Function: FindEscapeVantagePoint
     /// </summary>
     public unsafe virtual void FindEscapeVantagePoint()
     {
-        var funcManaged = this.FindFunction("FindEscapeVantagePoint", false);
+        if (__fn_FindEscapeVantagePoint?.IsValid != true) __fn_FindEscapeVantagePoint = this.FindFunction("FindEscapeVantagePoint", true);
+        var funcManaged = __fn_FindEscapeVantagePoint;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -431,12 +472,14 @@ public partial class RGrappleGun : BmSDK.BmGame.RInventoryGadget, BmSDK.IGameObj
         return;
     }
 
+    private static BmSDK.Function __fn_ClearGrappleInfo;
     /// <summary>
     /// Function: ClearGrappleInfo
     /// </summary>
     public unsafe virtual void ClearGrappleInfo()
     {
-        var funcManaged = this.FindFunction("ClearGrappleInfo", false);
+        if (__fn_ClearGrappleInfo?.IsValid != true) __fn_ClearGrappleInfo = this.FindFunction("ClearGrappleInfo", true);
+        var funcManaged = __fn_ClearGrappleInfo;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -449,12 +492,14 @@ public partial class RGrappleGun : BmSDK.BmGame.RInventoryGadget, BmSDK.IGameObj
         return;
     }
 
+    private static BmSDK.Function __fn_DrawGrapplePointDebug;
     /// <summary>
     /// Function: DrawGrapplePointDebug
     /// </summary>
     public unsafe virtual void DrawGrapplePointDebug()
     {
-        var funcManaged = this.FindFunction("DrawGrapplePointDebug", false);
+        if (__fn_DrawGrapplePointDebug?.IsValid != true) __fn_DrawGrapplePointDebug = this.FindFunction("DrawGrapplePointDebug", true);
+        var funcManaged = __fn_DrawGrapplePointDebug;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -467,12 +512,14 @@ public partial class RGrappleGun : BmSDK.BmGame.RInventoryGadget, BmSDK.IGameObj
         return;
     }
 
+    private static BmSDK.Function __fn_FindGrapplePointMultipleConesNative;
     /// <summary>
     /// Function: FindGrapplePointMultipleConesNative
     /// </summary>
     public unsafe virtual BmSDK.BmGame.RGrapplePoint FindGrapplePointMultipleConesNative(out BmSDK.TArray<BmSDK.BmGame.RGrappleGun.FGrappleConeDefinition> Cones, float MinAngle)
     {
-        var funcManaged = this.FindFunction("FindGrapplePointMultipleConesNative", false);
+        if (__fn_FindGrapplePointMultipleConesNative?.IsValid != true) __fn_FindGrapplePointMultipleConesNative = this.FindFunction("FindGrapplePointMultipleConesNative", true);
+        var funcManaged = __fn_FindGrapplePointMultipleConesNative;
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(MinAngle, paramsPtr + 12);
         var oldFlags = funcManaged.FunctionFlags;
@@ -487,12 +534,13 @@ public partial class RGrappleGun : BmSDK.BmGame.RInventoryGadget, BmSDK.IGameObj
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RGrapplePoint>(paramsPtr + 16);
     }
 
+    private static BmSDK.FName __name_FindGrapplePointMultipleCones;
     /// <summary>
     /// Function: FindGrapplePointMultipleCones
     /// </summary>
     public unsafe virtual BmSDK.BmGame.RGrapplePoint FindGrapplePointMultipleCones(out BmSDK.TArray<BmSDK.BmGame.RGrappleGun.FGrappleConeDefinition> Cones, float MinAngle)
     {
-        var funcManaged = this.FindFunction("FindGrapplePointMultipleCones", false);
+        var funcManaged = this.FindFunction(ref __name_FindGrapplePointMultipleCones, "FindGrapplePointMultipleCones", false);
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(MinAngle, paramsPtr + 12);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -500,12 +548,14 @@ public partial class RGrappleGun : BmSDK.BmGame.RInventoryGadget, BmSDK.IGameObj
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RGrapplePoint>(paramsPtr + 16);
     }
 
+    private static BmSDK.Function __fn_FindGrapplePoint;
     /// <summary>
     /// Function: FindGrapplePoint
     /// </summary>
     public unsafe virtual BmSDK.BmGame.RGrapplePoint FindGrapplePoint(float MinAngle, System.Numerics.Vector3 CameraLocation, BmSDK.Rotator CameraRotation, System.Numerics.Vector3 PlayerLocation, bool bZoomed)
     {
-        var funcManaged = this.FindFunction("FindGrapplePoint", false);
+        if (__fn_FindGrapplePoint?.IsValid != true) __fn_FindGrapplePoint = this.FindFunction("FindGrapplePoint", true);
+        var funcManaged = __fn_FindGrapplePoint;
         byte* paramsPtr = stackalloc byte[60];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(MinAngle, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(CameraLocation, paramsPtr + 4);
@@ -516,12 +566,14 @@ public partial class RGrappleGun : BmSDK.BmGame.RInventoryGadget, BmSDK.IGameObj
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RGrapplePoint>(paramsPtr + 44);
     }
 
+    private static BmSDK.Function __fn_UpdateCheckFrame;
     /// <summary>
     /// Function: UpdateCheckFrame
     /// </summary>
     public unsafe virtual void UpdateCheckFrame()
     {
-        var funcManaged = this.FindFunction("UpdateCheckFrame", false);
+        if (__fn_UpdateCheckFrame?.IsValid != true) __fn_UpdateCheckFrame = this.FindFunction("UpdateCheckFrame", true);
+        var funcManaged = __fn_UpdateCheckFrame;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -534,12 +586,14 @@ public partial class RGrappleGun : BmSDK.BmGame.RInventoryGadget, BmSDK.IGameObj
         return;
     }
 
+    private static BmSDK.Function __fn_FindBestCeilingClimbPoint;
     /// <summary>
     /// Function: FindBestCeilingClimbPoint
     /// </summary>
     public unsafe virtual bool FindBestCeilingClimbPoint(out BmSDK.BmGame.RPawnPlayer.FCeilingClimbPoint CeilingClimbPoint)
     {
-        var funcManaged = this.FindFunction("FindBestCeilingClimbPoint", false);
+        if (__fn_FindBestCeilingClimbPoint?.IsValid != true) __fn_FindBestCeilingClimbPoint = this.FindFunction("FindBestCeilingClimbPoint", true);
+        var funcManaged = __fn_FindBestCeilingClimbPoint;
         byte* paramsPtr = stackalloc byte[116];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -553,35 +607,40 @@ public partial class RGrappleGun : BmSDK.BmGame.RInventoryGadget, BmSDK.IGameObj
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 112);
     }
 
+    private static BmSDK.Function __fn_ToggleGrappleTarget;
     /// <summary>
     /// Function: ToggleGrappleTarget
     /// </summary>
     public unsafe virtual void ToggleGrappleTarget()
     {
-        var funcManaged = this.FindFunction("ToggleGrappleTarget", false);
+        if (__fn_ToggleGrappleTarget?.IsValid != true) __fn_ToggleGrappleTarget = this.FindFunction("ToggleGrappleTarget", true);
+        var funcManaged = __fn_ToggleGrappleTarget;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_SetFailedGrappleTimer;
     /// <summary>
     /// Function: SetFailedGrappleTimer
     /// </summary>
     public unsafe virtual void SetFailedGrappleTimer(float FailTime = default)
     {
-        var funcManaged = this.FindFunction("SetFailedGrappleTimer", false);
+        if (__fn_SetFailedGrappleTimer?.IsValid != true) __fn_SetFailedGrappleTimer = this.FindFunction("SetFailedGrappleTimer", true);
+        var funcManaged = __fn_SetFailedGrappleTimer;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(FailTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_Grapple;
     /// <summary>
     /// Function: Grapple
     /// </summary>
     public unsafe virtual bool Grapple(BmSDK.BmGame.RSpecialMoveConfig OverrideGrappleMove = default, bool bForceSucceed = default)
     {
-        var funcManaged = this.FindFunction("Grapple", false);
+        var funcManaged = this.FindFunction(ref __name_Grapple, "Grapple", false);
         byte* paramsPtr = stackalloc byte[148];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(OverrideGrappleMove, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bForceSucceed, paramsPtr + 4);
@@ -589,34 +648,38 @@ public partial class RGrappleGun : BmSDK.BmGame.RInventoryGadget, BmSDK.IGameObj
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 8);
     }
 
+    private static BmSDK.Function __fn_OnPlayerHasBeenMoved;
     /// <summary>
     /// Function: OnPlayerHasBeenMoved
     /// </summary>
     public unsafe virtual void OnPlayerHasBeenMoved()
     {
-        var funcManaged = this.FindFunction("OnPlayerHasBeenMoved", false);
+        if (__fn_OnPlayerHasBeenMoved?.IsValid != true) __fn_OnPlayerHasBeenMoved = this.FindFunction("OnPlayerHasBeenMoved", true);
+        var funcManaged = __fn_OnPlayerHasBeenMoved;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_OnRoomChange;
     /// <summary>
     /// Function: OnRoomChange
     /// </summary>
     public unsafe override void OnRoomChange()
     {
-        var funcManaged = this.FindFunction("OnRoomChange", false);
+        var funcManaged = this.FindFunction(ref __name_OnRoomChange, "OnRoomChange", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_GivenTo;
     /// <summary>
     /// Function: GivenTo
     /// </summary>
     public unsafe override void GivenTo(BmSDK.Engine.Pawn thisPawn, bool bDoNotActivate = default)
     {
-        var funcManaged = this.FindFunction("GivenTo", false);
+        var funcManaged = this.FindFunction(ref __name_GivenTo, "GivenTo", false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(thisPawn, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bDoNotActivate, paramsPtr + 4);
@@ -624,24 +687,26 @@ public partial class RGrappleGun : BmSDK.BmGame.RInventoryGadget, BmSDK.IGameObj
         return;
     }
 
+    private static BmSDK.FName __name_ScriptTick;
     /// <summary>
     /// Function: ScriptTick
     /// </summary>
     public unsafe virtual void ScriptTick(float DeltaTime)
     {
-        var funcManaged = this.FindFunction("ScriptTick", false);
+        var funcManaged = this.FindFunction(ref __name_ScriptTick, "ScriptTick", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_PostBeginPlay;
     /// <summary>
     /// Function: PostBeginPlay
     /// </summary>
     public unsafe override void PostBeginPlay()
     {
-        var funcManaged = this.FindFunction("PostBeginPlay", false);
+        var funcManaged = this.FindFunction(ref __name_PostBeginPlay, "PostBeginPlay", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

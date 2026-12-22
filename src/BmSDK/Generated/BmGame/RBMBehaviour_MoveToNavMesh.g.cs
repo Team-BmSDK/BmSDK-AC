@@ -78,193 +78,225 @@ public partial class RBMBehaviour_MoveToNavMesh : BmSDK.BmGame.RBMBehaviour, BmS
         where TComponent : class, Framework.IScriptComponent<RBMBehaviour_MoveToNavMesh>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_GetObjClassVersion;
     /// <summary>
     /// Function: GetObjClassVersion
     /// </summary>
     public unsafe static int GetObjClassVersion()
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("GetObjClassVersion", true);
+        if (__fn_GetObjClassVersion?.IsValid != true) __fn_GetObjClassVersion = StaticClass().DefaultObject.FindFunction("GetObjClassVersion", true);
+        var funcManaged = __fn_GetObjClassVersion;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(StaticClass().DefaultObject.Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<int>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_StartActorPathFind;
     /// <summary>
     /// Function: StartActorPathFind
     /// </summary>
     public unsafe virtual void StartActorPathFind()
     {
-        var funcManaged = this.FindFunction("StartActorPathFind", false);
+        if (__fn_StartActorPathFind?.IsValid != true) __fn_StartActorPathFind = this.FindFunction("StartActorPathFind", true);
+        var funcManaged = __fn_StartActorPathFind;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_StartAPS;
     /// <summary>
     /// Function: StartAPS
     /// </summary>
     public unsafe virtual void StartAPS()
     {
-        var funcManaged = this.FindFunction("StartAPS", false);
+        if (__fn_StartAPS?.IsValid != true) __fn_StartAPS = this.FindFunction("StartAPS", true);
+        var funcManaged = __fn_StartAPS;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_StartExitPoints;
     /// <summary>
     /// Function: StartExitPoints
     /// </summary>
     public unsafe virtual void StartExitPoints()
     {
-        var funcManaged = this.FindFunction("StartExitPoints", false);
+        if (__fn_StartExitPoints?.IsValid != true) __fn_StartExitPoints = this.FindFunction("StartExitPoints", true);
+        var funcManaged = __fn_StartExitPoints;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_StartChaseLocationSearch;
     /// <summary>
     /// Function: StartChaseLocationSearch
     /// </summary>
     public unsafe virtual void StartChaseLocationSearch()
     {
-        var funcManaged = this.FindFunction("StartChaseLocationSearch", false);
+        if (__fn_StartChaseLocationSearch?.IsValid != true) __fn_StartChaseLocationSearch = this.FindFunction("StartChaseLocationSearch", true);
+        var funcManaged = __fn_StartChaseLocationSearch;
         byte* paramsPtr = stackalloc byte[40];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_FindChasePointPath;
     /// <summary>
     /// Function: FindChasePointPath
     /// </summary>
     public unsafe virtual void FindChasePointPath()
     {
-        var funcManaged = this.FindFunction("FindChasePointPath", false);
+        if (__fn_FindChasePointPath?.IsValid != true) __fn_FindChasePointPath = this.FindFunction("FindChasePointPath", true);
+        var funcManaged = __fn_FindChasePointPath;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_GetChaseTip;
     /// <summary>
     /// Function: GetChaseTip
     /// </summary>
     public unsafe virtual BmSDK.BmGame.RChasePoint GetChaseTip(BmSDK.BmGame.RChasePoint Root)
     {
-        var funcManaged = this.FindFunction("GetChaseTip", false);
+        if (__fn_GetChaseTip?.IsValid != true) __fn_GetChaseTip = this.FindFunction("GetChaseTip", true);
+        var funcManaged = __fn_GetChaseTip;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Root, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RChasePoint>(paramsPtr + 4);
     }
 
+    private static BmSDK.Function __fn_FindIntersectionPath;
     /// <summary>
     /// Function: FindIntersectionPath
     /// </summary>
     public unsafe virtual void FindIntersectionPath()
     {
-        var funcManaged = this.FindFunction("FindIntersectionPath", false);
+        if (__fn_FindIntersectionPath?.IsValid != true) __fn_FindIntersectionPath = this.FindFunction("FindIntersectionPath", true);
+        var funcManaged = __fn_FindIntersectionPath;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_FoundIntersectionPath;
     /// <summary>
     /// Function: FoundIntersectionPath
     /// </summary>
     public unsafe virtual void FoundIntersectionPath(BmSDK.BmGame.RNavigationHandle NavH)
     {
-        var funcManaged = this.FindFunction("FoundIntersectionPath", false);
+        if (__fn_FoundIntersectionPath?.IsValid != true) __fn_FoundIntersectionPath = this.FindFunction("FoundIntersectionPath", true);
+        var funcManaged = __fn_FoundIntersectionPath;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NavH, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_ChaseSearchDone;
     /// <summary>
     /// Function: ChaseSearchDone
     /// </summary>
     public unsafe virtual void ChaseSearchDone(BmSDK.BmGame.RChaseLocationSearch CompletedSearch)
     {
-        var funcManaged = this.FindFunction("ChaseSearchDone", false);
+        if (__fn_ChaseSearchDone?.IsValid != true) __fn_ChaseSearchDone = this.FindFunction("ChaseSearchDone", true);
+        var funcManaged = __fn_ChaseSearchDone;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(CompletedSearch, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_PathNotFound;
     /// <summary>
     /// Function: PathNotFound
     /// </summary>
     public unsafe virtual void PathNotFound(BmSDK.BmGame.RNavigationHandle Nav)
     {
-        var funcManaged = this.FindFunction("PathNotFound", false);
+        if (__fn_PathNotFound?.IsValid != true) __fn_PathNotFound = this.FindFunction("PathNotFound", true);
+        var funcManaged = __fn_PathNotFound;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Nav, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_PathFound;
     /// <summary>
     /// Function: PathFound
     /// </summary>
     public unsafe virtual void PathFound(BmSDK.BmGame.RNavigationHandle Nav)
     {
-        var funcManaged = this.FindFunction("PathFound", false);
+        if (__fn_PathFound?.IsValid != true) __fn_PathFound = this.FindFunction("PathFound", true);
+        var funcManaged = __fn_PathFound;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Nav, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_StartPathFinding;
     /// <summary>
     /// Function: StartPathFinding
     /// </summary>
     public unsafe virtual void StartPathFinding()
     {
-        var funcManaged = this.FindFunction("StartPathFinding", false);
+        if (__fn_StartPathFinding?.IsValid != true) __fn_StartPathFinding = this.FindFunction("StartPathFinding", true);
+        var funcManaged = __fn_StartPathFinding;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_GetSearchDestination;
     /// <summary>
     /// Function: GetSearchDestination
     /// </summary>
     public unsafe virtual void GetSearchDestination()
     {
-        var funcManaged = this.FindFunction("GetSearchDestination", false);
+        if (__fn_GetSearchDestination?.IsValid != true) __fn_GetSearchDestination = this.FindFunction("GetSearchDestination", true);
+        var funcManaged = __fn_GetSearchDestination;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_SetMoveToSpeed;
     /// <summary>
     /// Function: SetMoveToSpeed
     /// </summary>
     public unsafe virtual void SetMoveToSpeed()
     {
-        var funcManaged = this.FindFunction("SetMoveToSpeed", false);
+        if (__fn_SetMoveToSpeed?.IsValid != true) __fn_SetMoveToSpeed = this.FindFunction("SetMoveToSpeed", true);
+        var funcManaged = __fn_SetMoveToSpeed;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_OnDeactivate;
     /// <summary>
     /// Function: OnDeactivate
     /// </summary>
     public unsafe override void OnDeactivate()
     {
-        var funcManaged = this.FindFunction("OnDeactivate", false);
+        var funcManaged = this.FindFunction(ref __name_OnDeactivate, "OnDeactivate", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_OnActivate;
     /// <summary>
     /// Function: OnActivate
     /// </summary>
     public unsafe override void OnActivate()
     {
-        var funcManaged = this.FindFunction("OnActivate", false);
+        var funcManaged = this.FindFunction(ref __name_OnActivate, "OnActivate", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

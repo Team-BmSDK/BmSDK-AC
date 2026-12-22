@@ -78,12 +78,13 @@ public partial class RCombatMove_CatwomanStunStrike : BmSDK.BmGame.RCombatMove_B
         where TComponent : class, Framework.IScriptComponent<RCombatMove_CatwomanStunStrike>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_SetDamageInfo;
     /// <summary>
     /// Function: SetDamageInfo
     /// </summary>
     public unsafe override BmSDK.BmGame.RPawnCombat.FDamageInfo SetDamageInfo(BmSDK.BmGame.RPawnCombat DamageReceiver, float DmgAmount)
     {
-        var funcManaged = this.FindFunction("SetDamageInfo", false);
+        var funcManaged = this.FindFunction(ref __name_SetDamageInfo, "SetDamageInfo", false);
         byte* paramsPtr = stackalloc byte[496];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DamageReceiver, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DmgAmount, paramsPtr + 4);
@@ -91,35 +92,39 @@ public partial class RCombatMove_CatwomanStunStrike : BmSDK.BmGame.RCombatMove_B
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPawnCombat.FDamageInfo>(paramsPtr + 8);
     }
 
+    private static BmSDK.FName __name_UpdateStunning;
     /// <summary>
     /// Function: UpdateStunning
     /// </summary>
     public unsafe override void UpdateStunning(float DeltaTime)
     {
-        var funcManaged = this.FindFunction("UpdateStunning", false);
+        var funcManaged = this.FindFunction(ref __name_UpdateStunning, "UpdateStunning", false);
         byte* paramsPtr = stackalloc byte[52];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_SecondStrikeContact;
     /// <summary>
     /// Function: SecondStrikeContact
     /// </summary>
     public unsafe virtual void SecondStrikeContact()
     {
-        var funcManaged = this.FindFunction("SecondStrikeContact", false);
+        if (__fn_SecondStrikeContact?.IsValid != true) __fn_SecondStrikeContact = this.FindFunction("SecondStrikeContact", true);
+        var funcManaged = __fn_SecondStrikeContact;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_StrikeContact;
     /// <summary>
     /// Function: StrikeContact
     /// </summary>
     public unsafe override void StrikeContact(bool bPreStrike)
     {
-        var funcManaged = this.FindFunction("StrikeContact", false);
+        var funcManaged = this.FindFunction(ref __name_StrikeContact, "StrikeContact", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bPreStrike, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);

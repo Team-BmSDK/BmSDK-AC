@@ -78,47 +78,52 @@ public partial class FracturedStaticMeshPart : BmSDK.Engine.FracturedStaticMeshA
         where TComponent : class, Framework.IScriptComponent<FracturedStaticMeshPart>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_Explode;
     /// <summary>
     /// Function: Explode
     /// </summary>
     public unsafe override void Explode(BmSDK.Engine.Actor BreakInstigator)
     {
-        var funcManaged = this.FindFunction("Explode", false);
+        var funcManaged = this.FindFunction(ref __name_Explode, "Explode", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(BreakInstigator, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_FellOutOfWorld;
     /// <summary>
     /// Function: FellOutOfWorld
     /// </summary>
     public unsafe override void FellOutOfWorld(BmSDK.Class dmgType)
     {
-        var funcManaged = this.FindFunction("FellOutOfWorld", false);
+        var funcManaged = this.FindFunction(ref __name_FellOutOfWorld, "FellOutOfWorld", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(dmgType, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_TryToCleanUp;
     /// <summary>
     /// Function: TryToCleanUp
     /// </summary>
     public unsafe virtual void TryToCleanUp()
     {
-        var funcManaged = this.FindFunction("TryToCleanUp", false);
+        if (__fn_TryToCleanUp?.IsValid != true) __fn_TryToCleanUp = this.FindFunction("TryToCleanUp", true);
+        var funcManaged = __fn_TryToCleanUp;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_TakeDamage;
     /// <summary>
     /// Function: TakeDamage
     /// </summary>
     public unsafe override void TakeDamage(int Damage, BmSDK.Engine.Controller EventInstigator, System.Numerics.Vector3 HitLocation, System.Numerics.Vector3 Momentum, BmSDK.Class DamageType, BmSDK.Engine.Actor.FTraceHitInfo HitInfo = default, BmSDK.Engine.Actor DamageCauser = default)
     {
-        var funcManaged = this.FindFunction("TakeDamage", false);
+        var funcManaged = this.FindFunction(ref __name_TakeDamage, "TakeDamage", false);
         byte* paramsPtr = stackalloc byte[76];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Damage, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(EventInstigator, paramsPtr + 4);
@@ -131,12 +136,13 @@ public partial class FracturedStaticMeshPart : BmSDK.Engine.FracturedStaticMeshA
         return;
     }
 
+    private static BmSDK.FName __name_LocalBreakOffParts;
     /// <summary>
     /// Function: LocalBreakOffParts
     /// </summary>
     public unsafe override void LocalBreakOffParts(BmSDK.Engine.FracturedStaticMeshActor.FBreakOffPartsData BreakData, BmSDK.Engine.Actor BreakInstigator)
     {
-        var funcManaged = this.FindFunction("LocalBreakOffParts", false);
+        var funcManaged = this.FindFunction(ref __name_LocalBreakOffParts, "LocalBreakOffParts", false);
         byte* paramsPtr = stackalloc byte[88];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(BreakData, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(BreakInstigator, paramsPtr + 84);
@@ -144,12 +150,14 @@ public partial class FracturedStaticMeshPart : BmSDK.Engine.FracturedStaticMeshA
         return;
     }
 
+    private static BmSDK.Function __fn_RecyclePart;
     /// <summary>
     /// Function: RecyclePart
     /// </summary>
     public unsafe virtual void RecyclePart(bool bAddToFreePool)
     {
-        var funcManaged = this.FindFunction("RecyclePart", false);
+        if (__fn_RecyclePart?.IsValid != true) __fn_RecyclePart = this.FindFunction("RecyclePart", true);
+        var funcManaged = __fn_RecyclePart;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bAddToFreePool, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -163,12 +171,14 @@ public partial class FracturedStaticMeshPart : BmSDK.Engine.FracturedStaticMeshA
         return;
     }
 
+    private static BmSDK.Function __fn_Initialize;
     /// <summary>
     /// Function: Initialize
     /// </summary>
     public unsafe virtual void Initialize()
     {
-        var funcManaged = this.FindFunction("Initialize", false);
+        if (__fn_Initialize?.IsValid != true) __fn_Initialize = this.FindFunction("Initialize", true);
+        var funcManaged = __fn_Initialize;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;

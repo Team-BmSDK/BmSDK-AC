@@ -78,12 +78,14 @@ public partial class RFreezeClusterTrapBase : BmSDK.BmGame.RThugTrap, BmSDK.IGam
         where TComponent : class, Framework.IScriptComponent<RFreezeClusterTrapBase>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_ForceFindTouchingActors;
     /// <summary>
     /// Function: ForceFindTouchingActors
     /// </summary>
     public unsafe virtual void ForceFindTouchingActors()
     {
-        var funcManaged = this.FindFunction("ForceFindTouchingActors", false);
+        if (__fn_ForceFindTouchingActors?.IsValid != true) __fn_ForceFindTouchingActors = this.FindFunction("ForceFindTouchingActors", true);
+        var funcManaged = __fn_ForceFindTouchingActors;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;

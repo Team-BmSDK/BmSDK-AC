@@ -78,36 +78,42 @@ public partial class RRepeatAnimManager : BmSDK.GameObject, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<RRepeatAnimManager>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_GetAnim;
     /// <summary>
     /// Function: GetAnim
     /// </summary>
     public unsafe virtual BmSDK.FName GetAnim(float CurrentTime)
     {
-        var funcManaged = this.FindFunction("GetAnim", false);
+        if (__fn_GetAnim?.IsValid != true) __fn_GetAnim = this.FindFunction("GetAnim", true);
+        var funcManaged = __fn_GetAnim;
         byte* paramsPtr = stackalloc byte[44];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(CurrentTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(paramsPtr + 4);
     }
 
+    private static BmSDK.Function __fn_AddAnim;
     /// <summary>
     /// Function: AddAnim
     /// </summary>
     public unsafe virtual void AddAnim(BmSDK.FName NewAnim)
     {
-        var funcManaged = this.FindFunction("AddAnim", false);
+        if (__fn_AddAnim?.IsValid != true) __fn_AddAnim = this.FindFunction("AddAnim", true);
+        var funcManaged = __fn_AddAnim;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewAnim, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_SetLockoutTimes;
     /// <summary>
     /// Function: SetLockoutTimes
     /// </summary>
     public unsafe virtual void SetLockoutTimes(float NewHard, float NewSoft)
     {
-        var funcManaged = this.FindFunction("SetLockoutTimes", false);
+        if (__fn_SetLockoutTimes?.IsValid != true) __fn_SetLockoutTimes = this.FindFunction("SetLockoutTimes", true);
+        var funcManaged = __fn_SetLockoutTimes;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewHard, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewSoft, paramsPtr + 4);

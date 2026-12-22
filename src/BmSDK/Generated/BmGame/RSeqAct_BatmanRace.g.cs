@@ -78,89 +78,104 @@ public partial class RSeqAct_BatmanRace : BmSDK.Engine.SeqAct_Latent, BmSDK.IGam
         where TComponent : class, Framework.IScriptComponent<RSeqAct_BatmanRace>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_Activated;
     /// <summary>
     /// Function: Activated
     /// </summary>
     public unsafe override void Activated()
     {
-        var funcManaged = this.FindFunction("Activated", false);
+        var funcManaged = this.FindFunction(ref __name_Activated, "Activated", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_StartRace;
     /// <summary>
     /// Function: StartRace
     /// </summary>
     public unsafe virtual void StartRace()
     {
-        var funcManaged = this.FindFunction("StartRace", false);
+        if (__fn_StartRace?.IsValid != true) __fn_StartRace = this.FindFunction("StartRace", true);
+        var funcManaged = __fn_StartRace;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_RaceOver;
     /// <summary>
     /// Function: RaceOver
     /// </summary>
     public unsafe virtual void RaceOver()
     {
-        var funcManaged = this.FindFunction("RaceOver", false);
+        if (__fn_RaceOver?.IsValid != true) __fn_RaceOver = this.FindFunction("RaceOver", true);
+        var funcManaged = __fn_RaceOver;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_RaceLost;
     /// <summary>
     /// Function: RaceLost
     /// </summary>
     public unsafe virtual void RaceLost()
     {
-        var funcManaged = this.FindFunction("RaceLost", false);
+        if (__fn_RaceLost?.IsValid != true) __fn_RaceLost = this.FindFunction("RaceLost", true);
+        var funcManaged = __fn_RaceLost;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_RaceWon;
     /// <summary>
     /// Function: RaceWon
     /// </summary>
     public unsafe virtual void RaceWon()
     {
-        var funcManaged = this.FindFunction("RaceWon", false);
+        if (__fn_RaceWon?.IsValid != true) __fn_RaceWon = this.FindFunction("RaceWon", true);
+        var funcManaged = __fn_RaceWon;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_SpawnWaypoints;
     /// <summary>
     /// Function: SpawnWaypoints
     /// </summary>
     public unsafe virtual void SpawnWaypoints()
     {
-        var funcManaged = this.FindFunction("SpawnWaypoints", false);
+        if (__fn_SpawnWaypoints?.IsValid != true) __fn_SpawnWaypoints = this.FindFunction("SpawnWaypoints", true);
+        var funcManaged = __fn_SpawnWaypoints;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_ActivateWaypoint;
     /// <summary>
     /// Function: ActivateWaypoint
     /// </summary>
     public unsafe virtual void ActivateWaypoint()
     {
-        var funcManaged = this.FindFunction("ActivateWaypoint", false);
+        if (__fn_ActivateWaypoint?.IsValid != true) __fn_ActivateWaypoint = this.FindFunction("ActivateWaypoint", true);
+        var funcManaged = __fn_ActivateWaypoint;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_WaypointHit;
     /// <summary>
     /// Function: WaypointHit
     /// </summary>
     public unsafe virtual void WaypointHit(BmSDK.BmGame.RBatmanRaceWaypoint HitWaypoint)
     {
-        var funcManaged = this.FindFunction("WaypointHit", false);
+        if (__fn_WaypointHit?.IsValid != true) __fn_WaypointHit = this.FindFunction("WaypointHit", true);
+        var funcManaged = __fn_WaypointHit;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(HitWaypoint, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);

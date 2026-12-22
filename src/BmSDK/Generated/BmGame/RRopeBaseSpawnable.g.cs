@@ -78,12 +78,14 @@ public partial class RRopeBaseSpawnable : BmSDK.BmGame.RRopeBase, BmSDK.IGameObj
         where TComponent : class, Framework.IScriptComponent<RRopeBaseSpawnable>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_MulticastSetupHangingFearRope;
     /// <summary>
     /// Function: MulticastSetupHangingFearRope
     /// </summary>
     public unsafe virtual void MulticastSetupHangingFearRope(BmSDK.BmGame.RRopeBaseSpawnable.FHangingFearRopeSetupParams SetupParams)
     {
-        var funcManaged = this.FindFunction("MulticastSetupHangingFearRope", false);
+        if (__fn_MulticastSetupHangingFearRope?.IsValid != true) __fn_MulticastSetupHangingFearRope = this.FindFunction("MulticastSetupHangingFearRope", true);
+        var funcManaged = __fn_MulticastSetupHangingFearRope;
         byte* paramsPtr = stackalloc byte[136];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(SetupParams, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);

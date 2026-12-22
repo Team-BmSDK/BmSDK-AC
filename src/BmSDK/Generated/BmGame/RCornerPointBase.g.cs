@@ -78,48 +78,56 @@ public partial class RCornerPointBase : BmSDK.Engine.Actor, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<RCornerPointBase>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_CanBeLockedBy;
     /// <summary>
     /// Function: CanBeLockedBy
     /// </summary>
     public unsafe virtual bool CanBeLockedBy(BmSDK.BmGame.RBMAIController TestLockedBy)
     {
-        var funcManaged = this.FindFunction("CanBeLockedBy", false);
+        if (__fn_CanBeLockedBy?.IsValid != true) __fn_CanBeLockedBy = this.FindFunction("CanBeLockedBy", true);
+        var funcManaged = __fn_CanBeLockedBy;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(TestLockedBy, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 4);
     }
 
+    private static BmSDK.Function __fn_Unlock;
     /// <summary>
     /// Function: Unlock
     /// </summary>
     public unsafe virtual void Unlock(BmSDK.BmGame.RBMAIController Unlocker)
     {
-        var funcManaged = this.FindFunction("Unlock", false);
+        if (__fn_Unlock?.IsValid != true) __fn_Unlock = this.FindFunction("Unlock", true);
+        var funcManaged = __fn_Unlock;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Unlocker, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_Lock;
     /// <summary>
     /// Function: Lock
     /// </summary>
     public unsafe virtual void Lock(BmSDK.BmGame.RBMAIController NewLockedBy)
     {
-        var funcManaged = this.FindFunction("Lock", false);
+        if (__fn_Lock?.IsValid != true) __fn_Lock = this.FindFunction("Lock", true);
+        var funcManaged = __fn_Lock;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewLockedBy, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_GetAmbushDir;
     /// <summary>
     /// Function: GetAmbushDir
     /// </summary>
     public unsafe virtual BmSDK.BmGame.RCornerPointBase.AmbushDir GetAmbushDir(System.Numerics.Vector3 TargetPos, BmSDK.BmGame.RBMPawnAI HostPawn, BmSDK.BmGame.RCornerWallMarker AmbushStart, out BmSDK.BmGame.RCornerWallMarker AmbushEnd)
     {
-        var funcManaged = this.FindFunction("GetAmbushDir", false);
+        if (__fn_GetAmbushDir?.IsValid != true) __fn_GetAmbushDir = this.FindFunction("GetAmbushDir", true);
+        var funcManaged = __fn_GetAmbushDir;
         byte* paramsPtr = stackalloc byte[64];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(TargetPos, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(HostPawn, paramsPtr + 12);
@@ -129,12 +137,14 @@ public partial class RCornerPointBase : BmSDK.Engine.Actor, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RCornerPointBase.AmbushDir>(paramsPtr + 24);
     }
 
+    private static BmSDK.Function __fn_GetAmbushOffset;
     /// <summary>
     /// Function: GetAmbushOffset
     /// </summary>
     public unsafe virtual System.Numerics.Vector3 GetAmbushOffset(BmSDK.BmGame.RBMPawnAI HostPawn, System.Numerics.Vector3 StartPos, BmSDK.Rotator StartRot, BmSDK.BmGame.RCornerPointBase.AmbushDir Dir)
     {
-        var funcManaged = this.FindFunction("GetAmbushOffset", false);
+        if (__fn_GetAmbushOffset?.IsValid != true) __fn_GetAmbushOffset = this.FindFunction("GetAmbushOffset", true);
+        var funcManaged = __fn_GetAmbushOffset;
         byte* paramsPtr = stackalloc byte[68];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(HostPawn, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(StartPos, paramsPtr + 4);
@@ -144,45 +154,50 @@ public partial class RCornerPointBase : BmSDK.Engine.Actor, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 32);
     }
 
+    private static BmSDK.FName __name_Destroyed;
     /// <summary>
     /// Function: Destroyed
     /// </summary>
     public unsafe override void Destroyed()
     {
-        var funcManaged = this.FindFunction("Destroyed", false);
+        var funcManaged = this.FindFunction(ref __name_Destroyed, "Destroyed", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_PreStreamOut;
     /// <summary>
     /// Function: PreStreamOut
     /// </summary>
     public unsafe override void PreStreamOut()
     {
-        var funcManaged = this.FindFunction("PreStreamOut", false);
+        var funcManaged = this.FindFunction(ref __name_PreStreamOut, "PreStreamOut", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_PostBeginPlay;
     /// <summary>
     /// Function: PostBeginPlay
     /// </summary>
     public unsafe override void PostBeginPlay()
     {
-        var funcManaged = this.FindFunction("PostBeginPlay", false);
+        var funcManaged = this.FindFunction(ref __name_PostBeginPlay, "PostBeginPlay", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_GetCornerFor;
     /// <summary>
     /// Function: GetCornerFor
     /// </summary>
     public unsafe virtual System.Numerics.Vector3 GetCornerFor(BmSDK.BmGame.RCornerWallMarker StartWall, BmSDK.BmGame.RCornerWallMarker DestWall)
     {
-        var funcManaged = this.FindFunction("GetCornerFor", false);
+        if (__fn_GetCornerFor?.IsValid != true) __fn_GetCornerFor = this.FindFunction("GetCornerFor", true);
+        var funcManaged = __fn_GetCornerFor;
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(StartWall, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DestWall, paramsPtr + 4);
@@ -197,12 +212,14 @@ public partial class RCornerPointBase : BmSDK.Engine.Actor, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 8);
     }
 
+    private static BmSDK.Function __fn_DeregisterCornerPointsWithNavMesh;
     /// <summary>
     /// Function: DeregisterCornerPointsWithNavMesh
     /// </summary>
     public unsafe virtual void DeregisterCornerPointsWithNavMesh()
     {
-        var funcManaged = this.FindFunction("DeregisterCornerPointsWithNavMesh", false);
+        if (__fn_DeregisterCornerPointsWithNavMesh?.IsValid != true) __fn_DeregisterCornerPointsWithNavMesh = this.FindFunction("DeregisterCornerPointsWithNavMesh", true);
+        var funcManaged = __fn_DeregisterCornerPointsWithNavMesh;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -215,12 +232,14 @@ public partial class RCornerPointBase : BmSDK.Engine.Actor, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_RegisterCornerPointsWithNavMesh;
     /// <summary>
     /// Function: RegisterCornerPointsWithNavMesh
     /// </summary>
     public unsafe virtual void RegisterCornerPointsWithNavMesh()
     {
-        var funcManaged = this.FindFunction("RegisterCornerPointsWithNavMesh", false);
+        if (__fn_RegisterCornerPointsWithNavMesh?.IsValid != true) __fn_RegisterCornerPointsWithNavMesh = this.FindFunction("RegisterCornerPointsWithNavMesh", true);
+        var funcManaged = __fn_RegisterCornerPointsWithNavMesh;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;

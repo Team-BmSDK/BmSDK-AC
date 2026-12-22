@@ -73,35 +73,38 @@ public partial class RRainVolumeBase : BmSDK.BmGame.REffectVolume, BmSDK.IGameOb
         where TComponent : class, Framework.IScriptComponent<RRainVolumeBase>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_Tick;
     /// <summary>
     /// Function: Tick
     /// </summary>
     public unsafe override void Tick(float DeltaTime)
     {
-        var funcManaged = this.FindFunction("Tick", false);
+        var funcManaged = this.FindFunction(ref __name_Tick, "Tick", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_PostBeginPlay;
     /// <summary>
     /// Function: PostBeginPlay
     /// </summary>
     public unsafe override void PostBeginPlay()
     {
-        var funcManaged = this.FindFunction("PostBeginPlay", false);
+        var funcManaged = this.FindFunction(ref __name_PostBeginPlay, "PostBeginPlay", false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_InitSection;
     /// <summary>
     /// Function: InitSection
     /// </summary>
     public unsafe override void InitSection(BmSDK.Engine.ParticleSystemComponent P, BmSDK.Engine.ParticleSystemComponent Q, System.Numerics.Vector3 pos)
     {
-        var funcManaged = this.FindFunction("InitSection", false);
+        var funcManaged = this.FindFunction(ref __name_InitSection, "InitSection", false);
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(P, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Q, paramsPtr + 4);
@@ -110,12 +113,14 @@ public partial class RRainVolumeBase : BmSDK.BmGame.REffectVolume, BmSDK.IGameOb
         return;
     }
 
+    private static BmSDK.Function __fn_SetSplashPoints;
     /// <summary>
     /// Function: SetSplashPoints
     /// </summary>
     public unsafe virtual void SetSplashPoints(int Index)
     {
-        var funcManaged = this.FindFunction("SetSplashPoints", false);
+        if (__fn_SetSplashPoints?.IsValid != true) __fn_SetSplashPoints = this.FindFunction("SetSplashPoints", true);
+        var funcManaged = __fn_SetSplashPoints;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Index, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -129,23 +134,27 @@ public partial class RRainVolumeBase : BmSDK.BmGame.REffectVolume, BmSDK.IGameOb
         return;
     }
 
+    private static BmSDK.Function __fn_CalculateSplashPoints;
     /// <summary>
     /// Function: CalculateSplashPoints
     /// </summary>
     public unsafe virtual void CalculateSplashPoints()
     {
-        var funcManaged = this.FindFunction("CalculateSplashPoints", false);
+        if (__fn_CalculateSplashPoints?.IsValid != true) __fn_CalculateSplashPoints = this.FindFunction("CalculateSplashPoints", true);
+        var funcManaged = __fn_CalculateSplashPoints;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_ShrinkSplashPoints;
     /// <summary>
     /// Function: ShrinkSplashPoints
     /// </summary>
     public unsafe virtual void ShrinkSplashPoints()
     {
-        var funcManaged = this.FindFunction("ShrinkSplashPoints", false);
+        if (__fn_ShrinkSplashPoints?.IsValid != true) __fn_ShrinkSplashPoints = this.FindFunction("ShrinkSplashPoints", true);
+        var funcManaged = __fn_ShrinkSplashPoints;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -158,12 +167,14 @@ public partial class RRainVolumeBase : BmSDK.BmGame.REffectVolume, BmSDK.IGameOb
         return;
     }
 
+    private static BmSDK.Function __fn_GetNewRandom;
     /// <summary>
     /// Function: GetNewRandom
     /// </summary>
     public unsafe virtual void GetNewRandom()
     {
-        var funcManaged = this.FindFunction("GetNewRandom", false);
+        if (__fn_GetNewRandom?.IsValid != true) __fn_GetNewRandom = this.FindFunction("GetNewRandom", true);
+        var funcManaged = __fn_GetNewRandom;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

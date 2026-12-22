@@ -78,23 +78,25 @@ public partial class RCombatMove_BatmanCounterAndChokeRas : BmSDK.BmGame.RCombat
         where TComponent : class, Framework.IScriptComponent<RCombatMove_BatmanCounterAndChokeRas>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_ExitMove;
     /// <summary>
     /// Function: ExitMove
     /// </summary>
     public unsafe override void ExitMove()
     {
-        var funcManaged = this.FindFunction("ExitMove", false);
+        var funcManaged = this.FindFunction(ref __name_ExitMove, "ExitMove", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_TeleportToPoint;
     /// <summary>
     /// Function: TeleportToPoint
     /// </summary>
     public unsafe override void TeleportToPoint(System.Numerics.Vector3 NewLocation, bool bBlendBack)
     {
-        var funcManaged = this.FindFunction("TeleportToPoint", false);
+        var funcManaged = this.FindFunction(ref __name_TeleportToPoint, "TeleportToPoint", false);
         byte* paramsPtr = stackalloc byte[44];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewLocation, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bBlendBack, paramsPtr + 12);
@@ -102,12 +104,14 @@ public partial class RCombatMove_BatmanCounterAndChokeRas : BmSDK.BmGame.RCombat
         return;
     }
 
+    private static BmSDK.Function __fn_PlayOutCameraAnim;
     /// <summary>
     /// Function: PlayOutCameraAnim
     /// </summary>
     public unsafe virtual void PlayOutCameraAnim(System.Numerics.Vector3 CamLocation, float StartTime = default, float BlendTime = default)
     {
-        var funcManaged = this.FindFunction("PlayOutCameraAnim", false);
+        if (__fn_PlayOutCameraAnim?.IsValid != true) __fn_PlayOutCameraAnim = this.FindFunction("PlayOutCameraAnim", true);
+        var funcManaged = __fn_PlayOutCameraAnim;
         byte* paramsPtr = stackalloc byte[40];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(CamLocation, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(StartTime, paramsPtr + 12);
@@ -116,12 +120,14 @@ public partial class RCombatMove_BatmanCounterAndChokeRas : BmSDK.BmGame.RCombat
         return;
     }
 
+    private static BmSDK.Function __fn_PlayCameraAnim;
     /// <summary>
     /// Function: PlayCameraAnim
     /// </summary>
     public unsafe virtual void PlayCameraAnim(System.Numerics.Vector3 CamPos, BmSDK.Rotator CamRot, float StartTime = default)
     {
-        var funcManaged = this.FindFunction("PlayCameraAnim", false);
+        if (__fn_PlayCameraAnim?.IsValid != true) __fn_PlayCameraAnim = this.FindFunction("PlayCameraAnim", true);
+        var funcManaged = __fn_PlayCameraAnim;
         byte* paramsPtr = stackalloc byte[36];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(CamPos, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(CamRot, paramsPtr + 12);
@@ -130,144 +136,166 @@ public partial class RCombatMove_BatmanCounterAndChokeRas : BmSDK.BmGame.RCombat
         return;
     }
 
+    private static BmSDK.FName __name_GetTeleportReferenceLocation;
     /// <summary>
     /// Function: GetTeleportReferenceLocation
     /// </summary>
     public unsafe override System.Numerics.Vector3 GetTeleportReferenceLocation()
     {
-        var funcManaged = this.FindFunction("GetTeleportReferenceLocation", false);
+        var funcManaged = this.FindFunction(ref __name_GetTeleportReferenceLocation, "GetTeleportReferenceLocation", false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 0);
     }
 
+    private static BmSDK.FName __name_GetTeleportPawnList;
     /// <summary>
     /// Function: GetTeleportPawnList
     /// </summary>
     public unsafe override BmSDK.TArray<BmSDK.BmGame.RPawnCombat> GetTeleportPawnList()
     {
-        var funcManaged = this.FindFunction("GetTeleportPawnList", false);
+        var funcManaged = this.FindFunction(ref __name_GetTeleportPawnList, "GetTeleportPawnList", false);
         byte* paramsPtr = stackalloc byte[24];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RPawnCombat>>(paramsPtr + 0);
     }
 
+    private static BmSDK.FName __name_CanTeleport;
     /// <summary>
     /// Function: CanTeleport
     /// </summary>
     public unsafe override bool CanTeleport()
     {
-        var funcManaged = this.FindFunction("CanTeleport", false);
+        var funcManaged = this.FindFunction(ref __name_CanTeleport, "CanTeleport", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_Disappear;
     /// <summary>
     /// Function: Disappear
     /// </summary>
     public unsafe virtual void Disappear()
     {
-        var funcManaged = this.FindFunction("Disappear", false);
+        if (__fn_Disappear?.IsValid != true) __fn_Disappear = this.FindFunction("Disappear", true);
+        var funcManaged = __fn_Disappear;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_StartDecay;
     /// <summary>
     /// Function: StartDecay
     /// </summary>
     public unsafe virtual void StartDecay()
     {
-        var funcManaged = this.FindFunction("StartDecay", false);
+        if (__fn_StartDecay?.IsValid != true) __fn_StartDecay = this.FindFunction("StartDecay", true);
+        var funcManaged = __fn_StartDecay;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_SwordToThroat;
     /// <summary>
     /// Function: SwordToThroat
     /// </summary>
     public unsafe virtual void SwordToThroat()
     {
-        var funcManaged = this.FindFunction("SwordToThroat", false);
+        if (__fn_SwordToThroat?.IsValid != true) __fn_SwordToThroat = this.FindFunction("SwordToThroat", true);
+        var funcManaged = __fn_SwordToThroat;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_Never;
     /// <summary>
     /// Function: Never
     /// </summary>
     public unsafe virtual void Never()
     {
-        var funcManaged = this.FindFunction("Never", false);
+        if (__fn_Never?.IsValid != true) __fn_Never = this.FindFunction("Never", true);
+        var funcManaged = __fn_Never;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_ReleaseSandClone;
     /// <summary>
     /// Function: ReleaseSandClone
     /// </summary>
     public unsafe virtual void ReleaseSandClone()
     {
-        var funcManaged = this.FindFunction("ReleaseSandClone", false);
+        if (__fn_ReleaseSandClone?.IsValid != true) __fn_ReleaseSandClone = this.FindFunction("ReleaseSandClone", true);
+        var funcManaged = __fn_ReleaseSandClone;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_Punch;
     /// <summary>
     /// Function: Punch
     /// </summary>
     public unsafe virtual void Punch()
     {
-        var funcManaged = this.FindFunction("Punch", false);
+        if (__fn_Punch?.IsValid != true) __fn_Punch = this.FindFunction("Punch", true);
+        var funcManaged = __fn_Punch;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_Catch;
     /// <summary>
     /// Function: Catch
     /// </summary>
     public unsafe virtual void Catch()
     {
-        var funcManaged = this.FindFunction("Catch", false);
+        if (__fn_Catch?.IsValid != true) __fn_Catch = this.FindFunction("Catch", true);
+        var funcManaged = __fn_Catch;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_ActivateTalia;
     /// <summary>
     /// Function: ActivateTalia
     /// </summary>
     public unsafe virtual void ActivateTalia()
     {
-        var funcManaged = this.FindFunction("ActivateTalia", false);
+        if (__fn_ActivateTalia?.IsValid != true) __fn_ActivateTalia = this.FindFunction("ActivateTalia", true);
+        var funcManaged = __fn_ActivateTalia;
         byte* paramsPtr = stackalloc byte[40];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_SkyMild;
     /// <summary>
     /// Function: SkyMild
     /// </summary>
     public unsafe virtual void SkyMild()
     {
-        var funcManaged = this.FindFunction("SkyMild", false);
+        if (__fn_SkyMild?.IsValid != true) __fn_SkyMild = this.FindFunction("SkyMild", true);
+        var funcManaged = __fn_SkyMild;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_Initialise;
     /// <summary>
     /// Function: Initialise
     /// </summary>
     public unsafe override void Initialise()
     {
-        var funcManaged = this.FindFunction("Initialise", false);
+        var funcManaged = this.FindFunction(ref __name_Initialise, "Initialise", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

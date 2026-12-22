@@ -78,12 +78,14 @@ public partial class GFxDataStoreSubscriber : BmSDK.GameObject, BmSDK.Engine.UID
         where TComponent : class, Framework.IScriptComponent<GFxDataStoreSubscriber>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_NotifyDataStoreValueUpdated;
     /// <summary>
     /// Function: NotifyDataStoreValueUpdated
     /// </summary>
     public unsafe virtual void NotifyDataStoreValueUpdated(BmSDK.Engine.UIDataStore SourceDataStore, bool bValuesInvalidated, BmSDK.FName PropertyTag, BmSDK.Engine.UIDataProvider SourceProvider, int ArrayIndex)
     {
-        var funcManaged = this.FindFunction("NotifyDataStoreValueUpdated", false);
+        if (__fn_NotifyDataStoreValueUpdated?.IsValid != true) __fn_NotifyDataStoreValueUpdated = this.FindFunction("NotifyDataStoreValueUpdated", true);
+        var funcManaged = __fn_NotifyDataStoreValueUpdated;
         byte* paramsPtr = stackalloc byte[24];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(SourceDataStore, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bValuesInvalidated, paramsPtr + 4);

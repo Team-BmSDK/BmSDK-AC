@@ -78,12 +78,14 @@ public partial class RNavMeshPath_AvoidPathObjects : BmSDK.Engine.NavMeshPathCon
         where TComponent : class, Framework.IScriptComponent<RNavMeshPath_AvoidPathObjects>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_AvoidPathObjectArray;
     /// <summary>
     /// Function: AvoidPathObjectArray
     /// </summary>
     public unsafe static bool AvoidPathObjectArray(BmSDK.BmGame.RNavigationHandle NewNavHandle, BmSDK.TArray<BmSDK.Engine.Actor> AvoidObjectList)
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("AvoidPathObjectArray", true);
+        if (__fn_AvoidPathObjectArray?.IsValid != true) __fn_AvoidPathObjectArray = StaticClass().DefaultObject.FindFunction("AvoidPathObjectArray", true);
+        var funcManaged = __fn_AvoidPathObjectArray;
         byte* paramsPtr = stackalloc byte[24];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewNavHandle, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(AvoidObjectList, paramsPtr + 4);

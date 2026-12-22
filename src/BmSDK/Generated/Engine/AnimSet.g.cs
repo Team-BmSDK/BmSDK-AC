@@ -78,12 +78,14 @@ public partial class AnimSet : BmSDK.GameObject, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<AnimSet>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_FindAnimSequence;
     /// <summary>
     /// Function: FindAnimSequence
     /// </summary>
     public unsafe virtual BmSDK.Engine.AnimSequence FindAnimSequence(BmSDK.FName SequenceName)
     {
-        var funcManaged = this.FindFunction("FindAnimSequence", false);
+        if (__fn_FindAnimSequence?.IsValid != true) __fn_FindAnimSequence = this.FindFunction("FindAnimSequence", true);
+        var funcManaged = __fn_FindAnimSequence;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(SequenceName, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;

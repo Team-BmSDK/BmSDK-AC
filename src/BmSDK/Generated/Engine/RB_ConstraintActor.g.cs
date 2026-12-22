@@ -73,48 +73,55 @@ public partial class RB_ConstraintActor : BmSDK.Engine.RigidBodyBase, BmSDK.IGam
         where TComponent : class, Framework.IScriptComponent<RB_ConstraintActor>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_OnToggleConstraintDrive;
     /// <summary>
     /// Function: OnToggleConstraintDrive
     /// </summary>
     public unsafe virtual void OnToggleConstraintDrive(BmSDK.Engine.SeqAct_ToggleConstraintDrive Action)
     {
-        var funcManaged = this.FindFunction("OnToggleConstraintDrive", false);
+        if (__fn_OnToggleConstraintDrive?.IsValid != true) __fn_OnToggleConstraintDrive = this.FindFunction("OnToggleConstraintDrive", true);
+        var funcManaged = __fn_OnToggleConstraintDrive;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Action, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_OnToggle;
     /// <summary>
     /// Function: OnToggle
     /// </summary>
     public unsafe virtual void OnToggle(BmSDK.Engine.SeqAct_Toggle Action)
     {
-        var funcManaged = this.FindFunction("OnToggle", false);
+        if (__fn_OnToggle?.IsValid != true) __fn_OnToggle = this.FindFunction("OnToggle", true);
+        var funcManaged = __fn_OnToggle;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Action, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_OnDestroy;
     /// <summary>
     /// Function: OnDestroy
     /// </summary>
     public unsafe override void OnDestroy(BmSDK.Engine.SeqAct_Destroy Action)
     {
-        var funcManaged = this.FindFunction("OnDestroy", false);
+        var funcManaged = this.FindFunction(ref __name_OnDestroy, "OnDestroy", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Action, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_TermConstraint;
     /// <summary>
     /// Function: TermConstraint
     /// </summary>
     public unsafe virtual void TermConstraint()
     {
-        var funcManaged = this.FindFunction("TermConstraint", false);
+        if (__fn_TermConstraint?.IsValid != true) __fn_TermConstraint = this.FindFunction("TermConstraint", true);
+        var funcManaged = __fn_TermConstraint;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -127,12 +134,14 @@ public partial class RB_ConstraintActor : BmSDK.Engine.RigidBodyBase, BmSDK.IGam
         return;
     }
 
+    private static BmSDK.Function __fn_InitConstraint;
     /// <summary>
     /// Function: InitConstraint
     /// </summary>
     public unsafe virtual void InitConstraint(BmSDK.Engine.Actor Actor1, BmSDK.Engine.Actor Actor2, BmSDK.FName Actor1Bone = default, BmSDK.FName Actor2Bone = default, float BreakThreshold = default)
     {
-        var funcManaged = this.FindFunction("InitConstraint", false);
+        if (__fn_InitConstraint?.IsValid != true) __fn_InitConstraint = this.FindFunction("InitConstraint", true);
+        var funcManaged = __fn_InitConstraint;
         byte* paramsPtr = stackalloc byte[28];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Actor1, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Actor2, paramsPtr + 4);

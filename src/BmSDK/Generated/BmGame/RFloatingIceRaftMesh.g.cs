@@ -78,12 +78,14 @@ public partial class RFloatingIceRaftMesh : BmSDK.Engine.FracturedStaticMeshActo
         where TComponent : class, Framework.IScriptComponent<RFloatingIceRaftMesh>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_SetChunkScale;
     /// <summary>
     /// Function: SetChunkScale
     /// </summary>
     public unsafe virtual void SetChunkScale(int SpawnedPartIndex, float NewScale)
     {
-        var funcManaged = this.FindFunction("SetChunkScale", false);
+        if (__fn_SetChunkScale?.IsValid != true) __fn_SetChunkScale = this.FindFunction("SetChunkScale", true);
+        var funcManaged = __fn_SetChunkScale;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(SpawnedPartIndex, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewScale, paramsPtr + 4);

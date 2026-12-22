@@ -73,12 +73,14 @@ public partial class GameObject : BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<GameObject>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_IsCapturingMovie;
     /// <summary>
     /// Function: IsCapturingMovie
     /// </summary>
     public unsafe virtual bool IsCapturingMovie()
     {
-        var funcManaged = this.FindFunction("IsCapturingMovie", false);
+        if (__fn_IsCapturingMovie?.IsValid != true) __fn_IsCapturingMovie = this.FindFunction("IsCapturingMovie", true);
+        var funcManaged = __fn_IsCapturingMovie;
         byte* paramsPtr = stackalloc byte[4];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -91,23 +93,27 @@ public partial class GameObject : BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_GetPackageName;
     /// <summary>
     /// Function: GetPackageName
     /// </summary>
     public unsafe virtual BmSDK.FName GetPackageName()
     {
-        var funcManaged = this.FindFunction("GetPackageName", false);
+        if (__fn_GetPackageName?.IsValid != true) __fn_GetPackageName = this.FindFunction("GetPackageName", true);
+        var funcManaged = __fn_GetPackageName;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_IsPendingKill;
     /// <summary>
     /// Function: IsPendingKill
     /// </summary>
     public unsafe virtual bool IsPendingKill()
     {
-        var funcManaged = this.FindFunction("IsPendingKill", false);
+        if (__fn_IsPendingKill?.IsValid != true) __fn_IsPendingKill = this.FindFunction("IsPendingKill", true);
+        var funcManaged = __fn_IsPendingKill;
         byte* paramsPtr = stackalloc byte[4];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -120,12 +126,14 @@ public partial class GameObject : BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_FindDeltaAngle;
     /// <summary>
     /// Function: FindDeltaAngle
     /// </summary>
     public unsafe static float FindDeltaAngle(float A1, float A2)
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("FindDeltaAngle", true);
+        if (__fn_FindDeltaAngle?.IsValid != true) __fn_FindDeltaAngle = StaticClass().DefaultObject.FindFunction("FindDeltaAngle", true);
+        var funcManaged = __fn_FindDeltaAngle;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(A1, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(A2, paramsPtr + 4);
@@ -133,12 +141,14 @@ public partial class GameObject : BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<float>(paramsPtr + 8);
     }
 
+    private static BmSDK.Function __fn_PointDistSquaredToLineSegment;
     /// <summary>
     /// Function: PointDistSquaredToLineSegment
     /// </summary>
     public unsafe virtual float PointDistSquaredToLineSegment(System.Numerics.Vector3 Point, System.Numerics.Vector3 Line, System.Numerics.Vector3 Origin)
     {
-        var funcManaged = this.FindFunction("PointDistSquaredToLineSegment", false);
+        if (__fn_PointDistSquaredToLineSegment?.IsValid != true) __fn_PointDistSquaredToLineSegment = this.FindFunction("PointDistSquaredToLineSegment", true);
+        var funcManaged = __fn_PointDistSquaredToLineSegment;
         byte* paramsPtr = stackalloc byte[40];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Point, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Line, paramsPtr + 12);
@@ -154,12 +164,14 @@ public partial class GameObject : BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<float>(paramsPtr + 36);
     }
 
+    private static BmSDK.Function __fn_PointDistAlongLineSegment;
     /// <summary>
     /// Function: PointDistAlongLineSegment
     /// </summary>
     public unsafe virtual float PointDistAlongLineSegment(System.Numerics.Vector3 Point, System.Numerics.Vector3 Line, System.Numerics.Vector3 Origin)
     {
-        var funcManaged = this.FindFunction("PointDistAlongLineSegment", false);
+        if (__fn_PointDistAlongLineSegment?.IsValid != true) __fn_PointDistAlongLineSegment = this.FindFunction("PointDistAlongLineSegment", true);
+        var funcManaged = __fn_PointDistAlongLineSegment;
         byte* paramsPtr = stackalloc byte[40];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Point, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Line, paramsPtr + 12);
@@ -175,12 +187,14 @@ public partial class GameObject : BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<float>(paramsPtr + 36);
     }
 
+    private static BmSDK.Function __fn_PointDistAlongLine;
     /// <summary>
     /// Function: PointDistAlongLine
     /// </summary>
     public unsafe virtual float PointDistAlongLine(System.Numerics.Vector3 Point, System.Numerics.Vector3 Line, System.Numerics.Vector3 Origin)
     {
-        var funcManaged = this.FindFunction("PointDistAlongLine", false);
+        if (__fn_PointDistAlongLine?.IsValid != true) __fn_PointDistAlongLine = this.FindFunction("PointDistAlongLine", true);
+        var funcManaged = __fn_PointDistAlongLine;
         byte* paramsPtr = stackalloc byte[40];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Point, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Line, paramsPtr + 12);
@@ -196,12 +210,14 @@ public partial class GameObject : BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<float>(paramsPtr + 36);
     }
 
+    private static BmSDK.Function __fn_PointDistToLine;
     /// <summary>
     /// Function: PointDistToLine
     /// </summary>
     public unsafe virtual float PointDistToLine(System.Numerics.Vector3 Point, System.Numerics.Vector3 Line, System.Numerics.Vector3 Origin, out System.Numerics.Vector3 OutClosestPoint)
     {
-        var funcManaged = this.FindFunction("PointDistToLine", false);
+        if (__fn_PointDistToLine?.IsValid != true) __fn_PointDistToLine = this.FindFunction("PointDistToLine", true);
+        var funcManaged = __fn_PointDistToLine;
         byte* paramsPtr = stackalloc byte[52];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Point, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Line, paramsPtr + 12);
@@ -218,12 +234,14 @@ public partial class GameObject : BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<float>(paramsPtr + 48);
     }
 
+    private static BmSDK.Function __fn_StaticSaveConfig;
     /// <summary>
     /// Function: StaticSaveConfig
     /// </summary>
     public unsafe static void StaticSaveConfig()
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("StaticSaveConfig", true);
+        if (__fn_StaticSaveConfig?.IsValid != true) __fn_StaticSaveConfig = StaticClass().DefaultObject.FindFunction("StaticSaveConfig", true);
+        var funcManaged = __fn_StaticSaveConfig;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -236,12 +254,14 @@ public partial class GameObject : BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_SaveConfig;
     /// <summary>
     /// Function: SaveConfig
     /// </summary>
     public unsafe virtual void SaveConfig()
     {
-        var funcManaged = this.FindFunction("SaveConfig", false);
+        if (__fn_SaveConfig?.IsValid != true) __fn_SaveConfig = this.FindFunction("SaveConfig", true);
+        var funcManaged = __fn_SaveConfig;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -254,12 +274,14 @@ public partial class GameObject : BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_FindObject;
     /// <summary>
     /// Function: FindObject
     /// </summary>
     public unsafe static BmSDK.GameObject FindObject(BmSDK.FString ObjectName, BmSDK.Class ObjectClass)
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("FindObject", true);
+        if (__fn_FindObject?.IsValid != true) __fn_FindObject = StaticClass().DefaultObject.FindFunction("FindObject", true);
+        var funcManaged = __fn_FindObject;
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ObjectName, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ObjectClass, paramsPtr + 12);
@@ -274,12 +296,14 @@ public partial class GameObject : BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.GameObject>(paramsPtr + 16);
     }
 
+    private static BmSDK.Function __fn_DynamicLoadObject;
     /// <summary>
     /// Function: DynamicLoadObject
     /// </summary>
     public unsafe static BmSDK.GameObject DynamicLoadObject(BmSDK.FString ObjectName, BmSDK.Class ObjectClass, bool MayFail = default)
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("DynamicLoadObject", true);
+        if (__fn_DynamicLoadObject?.IsValid != true) __fn_DynamicLoadObject = StaticClass().DefaultObject.FindFunction("DynamicLoadObject", true);
+        var funcManaged = __fn_DynamicLoadObject;
         byte* paramsPtr = stackalloc byte[24];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ObjectName, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ObjectClass, paramsPtr + 12);
@@ -295,12 +319,14 @@ public partial class GameObject : BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.GameObject>(paramsPtr + 20);
     }
 
+    private static BmSDK.Function __fn_GetEnum;
     /// <summary>
     /// Function: GetEnum
     /// </summary>
     public unsafe static BmSDK.FName GetEnum(BmSDK.GameObject E, int I)
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("GetEnum", true);
+        if (__fn_GetEnum?.IsValid != true) __fn_GetEnum = StaticClass().DefaultObject.FindFunction("GetEnum", true);
+        var funcManaged = __fn_GetEnum;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(E, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(I, paramsPtr + 4);
@@ -315,12 +341,14 @@ public partial class GameObject : BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(paramsPtr + 8);
     }
 
+    private static BmSDK.Function __fn_IsUTracing;
     /// <summary>
     /// Function: IsUTracing
     /// </summary>
     public unsafe static bool IsUTracing()
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("IsUTracing", true);
+        if (__fn_IsUTracing?.IsValid != true) __fn_IsUTracing = StaticClass().DefaultObject.FindFunction("IsUTracing", true);
+        var funcManaged = __fn_IsUTracing;
         byte* paramsPtr = stackalloc byte[4];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -333,12 +361,14 @@ public partial class GameObject : BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_SetUTracing;
     /// <summary>
     /// Function: SetUTracing
     /// </summary>
     public unsafe static void SetUTracing(bool bShouldUTrace)
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("SetUTracing", true);
+        if (__fn_SetUTracing?.IsValid != true) __fn_SetUTracing = StaticClass().DefaultObject.FindFunction("SetUTracing", true);
+        var funcManaged = __fn_SetUTracing;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bShouldUTrace, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -352,12 +382,14 @@ public partial class GameObject : BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_GetFuncName;
     /// <summary>
     /// Function: GetFuncName
     /// </summary>
     public unsafe static BmSDK.FName GetFuncName()
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("GetFuncName", true);
+        if (__fn_GetFuncName?.IsValid != true) __fn_GetFuncName = StaticClass().DefaultObject.FindFunction("GetFuncName", true);
+        var funcManaged = __fn_GetFuncName;
         byte* paramsPtr = stackalloc byte[8];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -370,12 +402,14 @@ public partial class GameObject : BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_ScriptTrace;
     /// <summary>
     /// Function: ScriptTrace
     /// </summary>
     public unsafe static void ScriptTrace()
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("ScriptTrace", true);
+        if (__fn_ScriptTrace?.IsValid != true) __fn_ScriptTrace = StaticClass().DefaultObject.FindFunction("ScriptTrace", true);
+        var funcManaged = __fn_ScriptTrace;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -388,12 +422,14 @@ public partial class GameObject : BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_LogInternalBoss;
     /// <summary>
     /// Function: LogInternalBoss
     /// </summary>
     public unsafe static void LogInternalBoss(BmSDK.FString S, BmSDK.FName Tag = default)
     {
-        var funcManaged = BmSDK.GameObject.StaticFindObjectChecked<BmSDK.Function>(BmSDK.Function.StaticClass(), null, "Core.Object.LogInternalBoss", true);
+        if (__fn_LogInternalBoss?.IsValid != true) __fn_LogInternalBoss = StaticClass().DefaultObject.FindFunction("LogInternalBoss", true);
+        var funcManaged = __fn_LogInternalBoss;
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(S, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Tag, paramsPtr + 12);
@@ -408,12 +444,14 @@ public partial class GameObject : BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_LogInternalPlayer;
     /// <summary>
     /// Function: LogInternalPlayer
     /// </summary>
     public unsafe static void LogInternalPlayer(BmSDK.FString S, BmSDK.FName Tag = default)
     {
-        var funcManaged = BmSDK.GameObject.StaticFindObjectChecked<BmSDK.Function>(BmSDK.Function.StaticClass(), null, "Core.Object.LogInternalPlayer", true);
+        if (__fn_LogInternalPlayer?.IsValid != true) __fn_LogInternalPlayer = StaticClass().DefaultObject.FindFunction("LogInternalPlayer", true);
+        var funcManaged = __fn_LogInternalPlayer;
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(S, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Tag, paramsPtr + 12);
@@ -428,12 +466,14 @@ public partial class GameObject : BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_LogInternalAI;
     /// <summary>
     /// Function: LogInternalAI
     /// </summary>
     public unsafe static void LogInternalAI(BmSDK.FString S, BmSDK.FName Tag = default)
     {
-        var funcManaged = BmSDK.GameObject.StaticFindObjectChecked<BmSDK.Function>(BmSDK.Function.StaticClass(), null, "Core.Object.LogInternalAI", true);
+        if (__fn_LogInternalAI?.IsValid != true) __fn_LogInternalAI = StaticClass().DefaultObject.FindFunction("LogInternalAI", true);
+        var funcManaged = __fn_LogInternalAI;
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(S, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Tag, paramsPtr + 12);
@@ -448,12 +488,14 @@ public partial class GameObject : BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_LogInternalAudio;
     /// <summary>
     /// Function: LogInternalAudio
     /// </summary>
     public unsafe static void LogInternalAudio(BmSDK.FString S, BmSDK.FName Tag = default)
     {
-        var funcManaged = BmSDK.GameObject.StaticFindObjectChecked<BmSDK.Function>(BmSDK.Function.StaticClass(), null, "Core.Object.LogInternalAudio", true);
+        if (__fn_LogInternalAudio?.IsValid != true) __fn_LogInternalAudio = StaticClass().DefaultObject.FindFunction("LogInternalAudio", true);
+        var funcManaged = __fn_LogInternalAudio;
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(S, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Tag, paramsPtr + 12);
@@ -468,12 +510,14 @@ public partial class GameObject : BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_DoesLocalisedStringExist;
     /// <summary>
     /// Function: DoesLocalisedStringExist
     /// </summary>
     public unsafe static bool DoesLocalisedStringExist(BmSDK.FString PackageName, BmSDK.FString SectionName, BmSDK.FString KeyName)
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("DoesLocalisedStringExist", true);
+        if (__fn_DoesLocalisedStringExist?.IsValid != true) __fn_DoesLocalisedStringExist = StaticClass().DefaultObject.FindFunction("DoesLocalisedStringExist", true);
+        var funcManaged = __fn_DoesLocalisedStringExist;
         byte* paramsPtr = stackalloc byte[40];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(PackageName, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(SectionName, paramsPtr + 12);
@@ -489,12 +533,14 @@ public partial class GameObject : BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 36);
     }
 
+    private static BmSDK.Function __fn_DoesLocalisedExist;
     /// <summary>
     /// Function: DoesLocalisedExist
     /// </summary>
     public unsafe static bool DoesLocalisedExist(BmSDK.FString PackageSectionKeyName)
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("DoesLocalisedExist", true);
+        if (__fn_DoesLocalisedExist?.IsValid != true) __fn_DoesLocalisedExist = StaticClass().DefaultObject.FindFunction("DoesLocalisedExist", true);
+        var funcManaged = __fn_DoesLocalisedExist;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(PackageSectionKeyName, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -508,12 +554,14 @@ public partial class GameObject : BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 12);
     }
 
+    private static BmSDK.Function __fn_GetLocalised;
     /// <summary>
     /// Function: GetLocalised
     /// </summary>
     public unsafe static BmSDK.FString GetLocalised(BmSDK.FString PackageSectionKeyName)
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("GetLocalised", true);
+        if (__fn_GetLocalised?.IsValid != true) __fn_GetLocalised = StaticClass().DefaultObject.FindFunction("GetLocalised", true);
+        var funcManaged = __fn_GetLocalised;
         byte* paramsPtr = stackalloc byte[24];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(PackageSectionKeyName, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -527,12 +575,14 @@ public partial class GameObject : BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(paramsPtr + 12);
     }
 
+    private static BmSDK.Function __fn_GetLocalisedString;
     /// <summary>
     /// Function: GetLocalisedString
     /// </summary>
     public unsafe static BmSDK.FString GetLocalisedString(BmSDK.FString PackageName, BmSDK.FString SectionName, BmSDK.FString KeyName)
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("GetLocalisedString", true);
+        if (__fn_GetLocalisedString?.IsValid != true) __fn_GetLocalisedString = StaticClass().DefaultObject.FindFunction("GetLocalisedString", true);
+        var funcManaged = __fn_GetLocalisedString;
         byte* paramsPtr = stackalloc byte[48];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(PackageName, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(SectionName, paramsPtr + 12);
@@ -548,12 +598,14 @@ public partial class GameObject : BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(paramsPtr + 36);
     }
 
+    private static BmSDK.Function __fn_Localize;
     /// <summary>
     /// Function: Localize
     /// </summary>
     public unsafe static BmSDK.FString Localize(BmSDK.FString SectionName, BmSDK.FString KeyName, BmSDK.FString PackageName)
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("Localize", true);
+        if (__fn_Localize?.IsValid != true) __fn_Localize = StaticClass().DefaultObject.FindFunction("Localize", true);
+        var funcManaged = __fn_Localize;
         byte* paramsPtr = stackalloc byte[48];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(SectionName, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(KeyName, paramsPtr + 12);
@@ -569,12 +621,14 @@ public partial class GameObject : BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(paramsPtr + 36);
     }
 
+    private static BmSDK.Function __fn_WarnInternal;
     /// <summary>
     /// Function: WarnInternal
     /// </summary>
     public unsafe static void WarnInternal(BmSDK.FString S)
     {
-        var funcManaged = BmSDK.GameObject.StaticFindObjectChecked<BmSDK.Function>(BmSDK.Function.StaticClass(), null, "Core.Object.WarnInternal", true);
+        if (__fn_WarnInternal?.IsValid != true) __fn_WarnInternal = StaticClass().DefaultObject.FindFunction("WarnInternal", true);
+        var funcManaged = __fn_WarnInternal;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(S, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -588,12 +642,14 @@ public partial class GameObject : BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_LogInternal;
     /// <summary>
     /// Function: LogInternal
     /// </summary>
     public unsafe static void LogInternal(BmSDK.FString S, BmSDK.FName Tag = default)
     {
-        var funcManaged = BmSDK.GameObject.StaticFindObjectChecked<BmSDK.Function>(BmSDK.Function.StaticClass(), null, "Core.Object.LogInternal", true);
+        if (__fn_LogInternal?.IsValid != true) __fn_LogInternal = StaticClass().DefaultObject.FindFunction("LogInternal", true);
+        var funcManaged = __fn_LogInternal;
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(S, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Tag, paramsPtr + 12);
@@ -608,12 +664,14 @@ public partial class GameObject : BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_MakeLinearColor;
     /// <summary>
     /// Function: MakeLinearColor
     /// </summary>
     public unsafe static BmSDK.GameObject.FLinearColor MakeLinearColor(float R, float G, float B, float A)
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("MakeLinearColor", true);
+        if (__fn_MakeLinearColor?.IsValid != true) __fn_MakeLinearColor = StaticClass().DefaultObject.FindFunction("MakeLinearColor", true);
+        var funcManaged = __fn_MakeLinearColor;
         byte* paramsPtr = stackalloc byte[48];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(R, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(G, paramsPtr + 4);
@@ -623,12 +681,14 @@ public partial class GameObject : BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.GameObject.FLinearColor>(paramsPtr + 16);
     }
 
+    private static BmSDK.Function __fn_MakeColor;
     /// <summary>
     /// Function: MakeColor
     /// </summary>
     public unsafe static BmSDK.GameObject.FColor MakeColor(byte R, byte G, byte B, byte A = default)
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("MakeColor", true);
+        if (__fn_MakeColor?.IsValid != true) __fn_MakeColor = StaticClass().DefaultObject.FindFunction("MakeColor", true);
+        var funcManaged = __fn_MakeColor;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(R, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(G, paramsPtr + 1);
@@ -638,12 +698,14 @@ public partial class GameObject : BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.GameObject.FColor>(paramsPtr + 4);
     }
 
+    private static BmSDK.Function __fn_QuatToRotator;
     /// <summary>
     /// Function: QuatToRotator
     /// </summary>
     public unsafe static BmSDK.Rotator QuatToRotator(BmSDK.GameObject.FQuat A)
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("QuatToRotator", true);
+        if (__fn_QuatToRotator?.IsValid != true) __fn_QuatToRotator = StaticClass().DefaultObject.FindFunction("QuatToRotator", true);
+        var funcManaged = __fn_QuatToRotator;
         byte* paramsPtr = stackalloc byte[28];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(A, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -657,12 +719,14 @@ public partial class GameObject : BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Rotator>(paramsPtr + 16);
     }
 
+    private static BmSDK.Function __fn_QuatFromRotator;
     /// <summary>
     /// Function: QuatFromRotator
     /// </summary>
     public unsafe static BmSDK.GameObject.FQuat QuatFromRotator(BmSDK.Rotator A)
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("QuatFromRotator", true);
+        if (__fn_QuatFromRotator?.IsValid != true) __fn_QuatFromRotator = StaticClass().DefaultObject.FindFunction("QuatFromRotator", true);
+        var funcManaged = __fn_QuatFromRotator;
         byte* paramsPtr = stackalloc byte[32];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(A, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -676,12 +740,14 @@ public partial class GameObject : BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.GameObject.FQuat>(paramsPtr + 16);
     }
 
+    private static BmSDK.Function __fn_QuatFromAxisAndAngle;
     /// <summary>
     /// Function: QuatFromAxisAndAngle
     /// </summary>
     public unsafe static BmSDK.GameObject.FQuat QuatFromAxisAndAngle(System.Numerics.Vector3 Axis, float Angle)
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("QuatFromAxisAndAngle", true);
+        if (__fn_QuatFromAxisAndAngle?.IsValid != true) __fn_QuatFromAxisAndAngle = StaticClass().DefaultObject.FindFunction("QuatFromAxisAndAngle", true);
+        var funcManaged = __fn_QuatFromAxisAndAngle;
         byte* paramsPtr = stackalloc byte[32];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Axis, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Angle, paramsPtr + 12);
@@ -696,12 +762,14 @@ public partial class GameObject : BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.GameObject.FQuat>(paramsPtr + 16);
     }
 
+    private static BmSDK.Function __fn_QuatRotateVector;
     /// <summary>
     /// Function: QuatRotateVector
     /// </summary>
     public unsafe static System.Numerics.Vector3 QuatRotateVector(BmSDK.GameObject.FQuat A, System.Numerics.Vector3 B)
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("QuatRotateVector", true);
+        if (__fn_QuatRotateVector?.IsValid != true) __fn_QuatRotateVector = StaticClass().DefaultObject.FindFunction("QuatRotateVector", true);
+        var funcManaged = __fn_QuatRotateVector;
         byte* paramsPtr = stackalloc byte[40];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(A, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(B, paramsPtr + 16);
@@ -716,12 +784,14 @@ public partial class GameObject : BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 28);
     }
 
+    private static BmSDK.Function __fn_QuatInvert;
     /// <summary>
     /// Function: QuatInvert
     /// </summary>
     public unsafe static BmSDK.GameObject.FQuat QuatInvert(BmSDK.GameObject.FQuat A)
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("QuatInvert", true);
+        if (__fn_QuatInvert?.IsValid != true) __fn_QuatInvert = StaticClass().DefaultObject.FindFunction("QuatInvert", true);
+        var funcManaged = __fn_QuatInvert;
         byte* paramsPtr = stackalloc byte[32];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(A, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -735,12 +805,14 @@ public partial class GameObject : BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.GameObject.FQuat>(paramsPtr + 16);
     }
 
+    private static BmSDK.Function __fn_QuatProduct;
     /// <summary>
     /// Function: QuatProduct
     /// </summary>
     public unsafe static BmSDK.GameObject.FQuat QuatProduct(BmSDK.GameObject.FQuat A, BmSDK.GameObject.FQuat B)
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("QuatProduct", true);
+        if (__fn_QuatProduct?.IsValid != true) __fn_QuatProduct = StaticClass().DefaultObject.FindFunction("QuatProduct", true);
+        var funcManaged = __fn_QuatProduct;
         byte* paramsPtr = stackalloc byte[48];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(A, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(B, paramsPtr + 16);
@@ -755,12 +827,14 @@ public partial class GameObject : BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.GameObject.FQuat>(paramsPtr + 32);
     }
 
+    private static BmSDK.Function __fn_MatrixGetOrigin;
     /// <summary>
     /// Function: MatrixGetOrigin
     /// </summary>
     public unsafe static System.Numerics.Vector3 MatrixGetOrigin(BmSDK.GameObject.FMatrix TM)
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("MatrixGetOrigin", true);
+        if (__fn_MatrixGetOrigin?.IsValid != true) __fn_MatrixGetOrigin = StaticClass().DefaultObject.FindFunction("MatrixGetOrigin", true);
+        var funcManaged = __fn_MatrixGetOrigin;
         byte* paramsPtr = stackalloc byte[76];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(TM, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -774,12 +848,14 @@ public partial class GameObject : BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 64);
     }
 
+    private static BmSDK.Function __fn_MatrixGetRotator;
     /// <summary>
     /// Function: MatrixGetRotator
     /// </summary>
     public unsafe static BmSDK.Rotator MatrixGetRotator(BmSDK.GameObject.FMatrix TM)
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("MatrixGetRotator", true);
+        if (__fn_MatrixGetRotator?.IsValid != true) __fn_MatrixGetRotator = StaticClass().DefaultObject.FindFunction("MatrixGetRotator", true);
+        var funcManaged = __fn_MatrixGetRotator;
         byte* paramsPtr = stackalloc byte[76];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(TM, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -793,12 +869,14 @@ public partial class GameObject : BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Rotator>(paramsPtr + 64);
     }
 
+    private static BmSDK.Function __fn_MakeRotationMatrix;
     /// <summary>
     /// Function: MakeRotationMatrix
     /// </summary>
     public unsafe static BmSDK.GameObject.FMatrix MakeRotationMatrix(BmSDK.Rotator Rotation)
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("MakeRotationMatrix", true);
+        if (__fn_MakeRotationMatrix?.IsValid != true) __fn_MakeRotationMatrix = StaticClass().DefaultObject.FindFunction("MakeRotationMatrix", true);
+        var funcManaged = __fn_MakeRotationMatrix;
         byte* paramsPtr = stackalloc byte[80];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Rotation, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -812,12 +890,14 @@ public partial class GameObject : BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.GameObject.FMatrix>(paramsPtr + 16);
     }
 
+    private static BmSDK.Function __fn_TransformNormal;
     /// <summary>
     /// Function: TransformNormal
     /// </summary>
     public unsafe static System.Numerics.Vector3 TransformNormal(BmSDK.GameObject.FMatrix TM, System.Numerics.Vector3 A)
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("TransformNormal", true);
+        if (__fn_TransformNormal?.IsValid != true) __fn_TransformNormal = StaticClass().DefaultObject.FindFunction("TransformNormal", true);
+        var funcManaged = __fn_TransformNormal;
         byte* paramsPtr = stackalloc byte[88];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(TM, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(A, paramsPtr + 64);
@@ -832,12 +912,14 @@ public partial class GameObject : BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 76);
     }
 
+    private static BmSDK.Function __fn_InverseTransformVector;
     /// <summary>
     /// Function: InverseTransformVector
     /// </summary>
     public unsafe static System.Numerics.Vector3 InverseTransformVector(BmSDK.GameObject.FMatrix TM, System.Numerics.Vector3 A)
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("InverseTransformVector", true);
+        if (__fn_InverseTransformVector?.IsValid != true) __fn_InverseTransformVector = StaticClass().DefaultObject.FindFunction("InverseTransformVector", true);
+        var funcManaged = __fn_InverseTransformVector;
         byte* paramsPtr = stackalloc byte[88];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(TM, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(A, paramsPtr + 64);
@@ -852,12 +934,14 @@ public partial class GameObject : BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 76);
     }
 
+    private static BmSDK.Function __fn_TransformVector;
     /// <summary>
     /// Function: TransformVector
     /// </summary>
     public unsafe static System.Numerics.Vector3 TransformVector(BmSDK.GameObject.FMatrix TM, System.Numerics.Vector3 A)
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("TransformVector", true);
+        if (__fn_TransformVector?.IsValid != true) __fn_TransformVector = StaticClass().DefaultObject.FindFunction("TransformVector", true);
+        var funcManaged = __fn_TransformVector;
         byte* paramsPtr = stackalloc byte[88];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(TM, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(A, paramsPtr + 64);
@@ -872,12 +956,14 @@ public partial class GameObject : BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 76);
     }
 
+    private static BmSDK.Function __fn_IsA;
     /// <summary>
     /// Function: IsA
     /// </summary>
     public unsafe virtual bool IsA(BmSDK.FName ClassName)
     {
-        var funcManaged = this.FindFunction("IsA", false);
+        if (__fn_IsA?.IsValid != true) __fn_IsA = this.FindFunction("IsA", true);
+        var funcManaged = __fn_IsA;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ClassName, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -891,12 +977,14 @@ public partial class GameObject : BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 8);
     }
 
+    private static BmSDK.Function __fn_ClassIsChildOf;
     /// <summary>
     /// Function: ClassIsChildOf
     /// </summary>
     public unsafe static bool ClassIsChildOf(BmSDK.Class TestClass, BmSDK.Class ParentClass)
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("ClassIsChildOf", true);
+        if (__fn_ClassIsChildOf?.IsValid != true) __fn_ClassIsChildOf = StaticClass().DefaultObject.FindFunction("ClassIsChildOf", true);
+        var funcManaged = __fn_ClassIsChildOf;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(TestClass, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ParentClass, paramsPtr + 4);
@@ -911,12 +999,14 @@ public partial class GameObject : BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 8);
     }
 
+    private static BmSDK.Function __fn_PathName;
     /// <summary>
     /// Function: PathName
     /// </summary>
     public unsafe static BmSDK.FString PathName(BmSDK.GameObject CheckObject)
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("PathName", true);
+        if (__fn_PathName?.IsValid != true) __fn_PathName = StaticClass().DefaultObject.FindFunction("PathName", true);
+        var funcManaged = __fn_PathName;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(CheckObject, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -930,12 +1020,14 @@ public partial class GameObject : BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(paramsPtr + 4);
     }
 
+    private static BmSDK.Function __fn_SplitString;
     /// <summary>
     /// Function: SplitString
     /// </summary>
     public unsafe static BmSDK.TArray<BmSDK.FString> SplitString(BmSDK.FString Source, BmSDK.FString Delimiter = default, bool bCullEmpty = default)
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("SplitString", true);
+        if (__fn_SplitString?.IsValid != true) __fn_SplitString = StaticClass().DefaultObject.FindFunction("SplitString", true);
+        var funcManaged = __fn_SplitString;
         byte* paramsPtr = stackalloc byte[52];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Source, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Delimiter, paramsPtr + 12);
@@ -944,12 +1036,14 @@ public partial class GameObject : BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.FString>>(paramsPtr + 28);
     }
 
+    private static BmSDK.Function __fn_ParseStringIntoArray;
     /// <summary>
     /// Function: ParseStringIntoArray
     /// </summary>
     public unsafe static void ParseStringIntoArray(BmSDK.FString BaseString, out BmSDK.TArray<BmSDK.FString> Pieces, BmSDK.FString delim, bool bCullEmpty)
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("ParseStringIntoArray", true);
+        if (__fn_ParseStringIntoArray?.IsValid != true) __fn_ParseStringIntoArray = StaticClass().DefaultObject.FindFunction("ParseStringIntoArray", true);
+        var funcManaged = __fn_ParseStringIntoArray;
         byte* paramsPtr = stackalloc byte[40];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(BaseString, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(delim, paramsPtr + 24);
@@ -966,12 +1060,14 @@ public partial class GameObject : BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_Repl;
     /// <summary>
     /// Function: Repl
     /// </summary>
     public unsafe static BmSDK.FString Repl(BmSDK.FString Src, BmSDK.FString Match, BmSDK.FString With, bool bCaseSensitive = default)
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("Repl", true);
+        if (__fn_Repl?.IsValid != true) __fn_Repl = StaticClass().DefaultObject.FindFunction("Repl", true);
+        var funcManaged = __fn_Repl;
         byte* paramsPtr = stackalloc byte[52];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Src, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Match, paramsPtr + 12);
@@ -988,12 +1084,14 @@ public partial class GameObject : BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(paramsPtr + 40);
     }
 
+    private static BmSDK.Function __fn_Asc;
     /// <summary>
     /// Function: Asc
     /// </summary>
     public unsafe static int Asc(BmSDK.FString S)
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("Asc", true);
+        if (__fn_Asc?.IsValid != true) __fn_Asc = StaticClass().DefaultObject.FindFunction("Asc", true);
+        var funcManaged = __fn_Asc;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(S, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -1007,12 +1105,14 @@ public partial class GameObject : BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<int>(paramsPtr + 12);
     }
 
+    private static BmSDK.Function __fn_Chr;
     /// <summary>
     /// Function: Chr
     /// </summary>
     public unsafe static BmSDK.FString Chr(int I)
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("Chr", true);
+        if (__fn_Chr?.IsValid != true) __fn_Chr = StaticClass().DefaultObject.FindFunction("Chr", true);
+        var funcManaged = __fn_Chr;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(I, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -1026,12 +1126,14 @@ public partial class GameObject : BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(paramsPtr + 4);
     }
 
+    private static BmSDK.Function __fn_Locs;
     /// <summary>
     /// Function: Locs
     /// </summary>
     public unsafe static BmSDK.FString Locs(BmSDK.FString S)
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("Locs", true);
+        if (__fn_Locs?.IsValid != true) __fn_Locs = StaticClass().DefaultObject.FindFunction("Locs", true);
+        var funcManaged = __fn_Locs;
         byte* paramsPtr = stackalloc byte[24];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(S, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -1045,12 +1147,14 @@ public partial class GameObject : BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(paramsPtr + 12);
     }
 
+    private static BmSDK.Function __fn_Caps;
     /// <summary>
     /// Function: Caps
     /// </summary>
     public unsafe static BmSDK.FString Caps(BmSDK.FString S)
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("Caps", true);
+        if (__fn_Caps?.IsValid != true) __fn_Caps = StaticClass().DefaultObject.FindFunction("Caps", true);
+        var funcManaged = __fn_Caps;
         byte* paramsPtr = stackalloc byte[24];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(S, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -1064,12 +1168,14 @@ public partial class GameObject : BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(paramsPtr + 12);
     }
 
+    private static BmSDK.Function __fn_Right;
     /// <summary>
     /// Function: Right
     /// </summary>
     public unsafe static BmSDK.FString Right(BmSDK.FString S, int I)
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("Right", true);
+        if (__fn_Right?.IsValid != true) __fn_Right = StaticClass().DefaultObject.FindFunction("Right", true);
+        var funcManaged = __fn_Right;
         byte* paramsPtr = stackalloc byte[28];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(S, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(I, paramsPtr + 12);
@@ -1084,12 +1190,14 @@ public partial class GameObject : BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(paramsPtr + 16);
     }
 
+    private static BmSDK.Function __fn_Left;
     /// <summary>
     /// Function: Left
     /// </summary>
     public unsafe static BmSDK.FString Left(BmSDK.FString S, int I)
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("Left", true);
+        if (__fn_Left?.IsValid != true) __fn_Left = StaticClass().DefaultObject.FindFunction("Left", true);
+        var funcManaged = __fn_Left;
         byte* paramsPtr = stackalloc byte[28];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(S, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(I, paramsPtr + 12);
@@ -1104,12 +1212,14 @@ public partial class GameObject : BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(paramsPtr + 16);
     }
 
+    private static BmSDK.Function __fn_Mid;
     /// <summary>
     /// Function: Mid
     /// </summary>
     public unsafe static BmSDK.FString Mid(BmSDK.FString S, int I, int J = default)
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("Mid", true);
+        if (__fn_Mid?.IsValid != true) __fn_Mid = StaticClass().DefaultObject.FindFunction("Mid", true);
+        var funcManaged = __fn_Mid;
         byte* paramsPtr = stackalloc byte[32];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(S, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(I, paramsPtr + 12);
@@ -1125,12 +1235,14 @@ public partial class GameObject : BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(paramsPtr + 20);
     }
 
+    private static BmSDK.Function __fn_InStr;
     /// <summary>
     /// Function: InStr
     /// </summary>
     public unsafe static int InStr(BmSDK.FString S, BmSDK.FString T, bool bSearchFromRight = default, bool bIgnoreCase = default, int StartPos = default)
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("InStr", true);
+        if (__fn_InStr?.IsValid != true) __fn_InStr = StaticClass().DefaultObject.FindFunction("InStr", true);
+        var funcManaged = __fn_InStr;
         byte* paramsPtr = stackalloc byte[40];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(S, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(T, paramsPtr + 12);
@@ -1148,12 +1260,14 @@ public partial class GameObject : BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<int>(paramsPtr + 36);
     }
 
+    private static BmSDK.Function __fn_Len;
     /// <summary>
     /// Function: Len
     /// </summary>
     public unsafe static int Len(BmSDK.FString S)
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("Len", true);
+        if (__fn_Len?.IsValid != true) __fn_Len = StaticClass().DefaultObject.FindFunction("Len", true);
+        var funcManaged = __fn_Len;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(S, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -1167,12 +1281,14 @@ public partial class GameObject : BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<int>(paramsPtr + 12);
     }
 
+    private static BmSDK.Function __fn_RDiff;
     /// <summary>
     /// Function: RDiff
     /// </summary>
     public unsafe static float RDiff(BmSDK.Rotator A, BmSDK.Rotator B)
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("RDiff", true);
+        if (__fn_RDiff?.IsValid != true) __fn_RDiff = StaticClass().DefaultObject.FindFunction("RDiff", true);
+        var funcManaged = __fn_RDiff;
         byte* paramsPtr = stackalloc byte[28];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(A, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(B, paramsPtr + 12);
@@ -1187,12 +1303,14 @@ public partial class GameObject : BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<float>(paramsPtr + 24);
     }
 
+    private static BmSDK.Function __fn_RInterpTo;
     /// <summary>
     /// Function: RInterpTo
     /// </summary>
     public unsafe static BmSDK.Rotator RInterpTo(BmSDK.Rotator Current, BmSDK.Rotator Target, float DeltaTime, float InterpSpeed, bool bConstantInterpSpeed = default)
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("RInterpTo", true);
+        if (__fn_RInterpTo?.IsValid != true) __fn_RInterpTo = StaticClass().DefaultObject.FindFunction("RInterpTo", true);
+        var funcManaged = __fn_RInterpTo;
         byte* paramsPtr = stackalloc byte[48];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Current, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Target, paramsPtr + 12);
@@ -1210,12 +1328,14 @@ public partial class GameObject : BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Rotator>(paramsPtr + 36);
     }
 
+    private static BmSDK.Function __fn_RTransform;
     /// <summary>
     /// Function: RTransform
     /// </summary>
     public unsafe static BmSDK.Rotator RTransform(BmSDK.Rotator R, BmSDK.Rotator RBasis)
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("RTransform", true);
+        if (__fn_RTransform?.IsValid != true) __fn_RTransform = StaticClass().DefaultObject.FindFunction("RTransform", true);
+        var funcManaged = __fn_RTransform;
         byte* paramsPtr = stackalloc byte[36];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(R, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(RBasis, paramsPtr + 12);
@@ -1230,12 +1350,14 @@ public partial class GameObject : BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Rotator>(paramsPtr + 24);
     }
 
+    private static BmSDK.Function __fn_RLerp;
     /// <summary>
     /// Function: RLerp
     /// </summary>
     public unsafe static BmSDK.Rotator RLerp(BmSDK.Rotator A, BmSDK.Rotator B, float Alpha, bool bShortestPath = default)
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("RLerp", true);
+        if (__fn_RLerp?.IsValid != true) __fn_RLerp = StaticClass().DefaultObject.FindFunction("RLerp", true);
+        var funcManaged = __fn_RLerp;
         byte* paramsPtr = stackalloc byte[44];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(A, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(B, paramsPtr + 12);
@@ -1252,12 +1374,14 @@ public partial class GameObject : BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Rotator>(paramsPtr + 32);
     }
 
+    private static BmSDK.Function __fn_Normalize;
     /// <summary>
     /// Function: Normalize
     /// </summary>
     public unsafe static BmSDK.Rotator Normalize(BmSDK.Rotator Rot)
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("Normalize", true);
+        if (__fn_Normalize?.IsValid != true) __fn_Normalize = StaticClass().DefaultObject.FindFunction("Normalize", true);
+        var funcManaged = __fn_Normalize;
         byte* paramsPtr = stackalloc byte[24];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Rot, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -1271,12 +1395,14 @@ public partial class GameObject : BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Rotator>(paramsPtr + 12);
     }
 
+    private static BmSDK.Function __fn_RotRand;
     /// <summary>
     /// Function: RotRand
     /// </summary>
     public unsafe static BmSDK.Rotator RotRand(bool bRoll = default)
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("RotRand", true);
+        if (__fn_RotRand?.IsValid != true) __fn_RotRand = StaticClass().DefaultObject.FindFunction("RotRand", true);
+        var funcManaged = __fn_RotRand;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bRoll, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -1290,12 +1416,14 @@ public partial class GameObject : BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Rotator>(paramsPtr + 4);
     }
 
+    private static BmSDK.Function __fn_GetAxes;
     /// <summary>
     /// Function: GetAxes
     /// </summary>
     public unsafe static void GetAxes(BmSDK.Rotator A, out System.Numerics.Vector3 X, out System.Numerics.Vector3 Y, out System.Numerics.Vector3 Z)
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("GetAxes", true);
+        if (__fn_GetAxes?.IsValid != true) __fn_GetAxes = StaticClass().DefaultObject.FindFunction("GetAxes", true);
+        var funcManaged = __fn_GetAxes;
         byte* paramsPtr = stackalloc byte[48];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(A, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -1312,12 +1440,14 @@ public partial class GameObject : BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_ClampLength;
     /// <summary>
     /// Function: ClampLength
     /// </summary>
     public unsafe static System.Numerics.Vector3 ClampLength(System.Numerics.Vector3 V, float MaxLength)
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("ClampLength", true);
+        if (__fn_ClampLength?.IsValid != true) __fn_ClampLength = StaticClass().DefaultObject.FindFunction("ClampLength", true);
+        var funcManaged = __fn_ClampLength;
         byte* paramsPtr = stackalloc byte[28];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(V, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(MaxLength, paramsPtr + 12);
@@ -1332,12 +1462,14 @@ public partial class GameObject : BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 16);
     }
 
+    private static BmSDK.Function __fn_VInterpTo;
     /// <summary>
     /// Function: VInterpTo
     /// </summary>
     public unsafe static System.Numerics.Vector3 VInterpTo(System.Numerics.Vector3 Current, System.Numerics.Vector3 Target, float DeltaTime, float InterpSpeed)
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("VInterpTo", true);
+        if (__fn_VInterpTo?.IsValid != true) __fn_VInterpTo = StaticClass().DefaultObject.FindFunction("VInterpTo", true);
+        var funcManaged = __fn_VInterpTo;
         byte* paramsPtr = stackalloc byte[44];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Current, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Target, paramsPtr + 12);
@@ -1354,24 +1486,28 @@ public partial class GameObject : BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 32);
     }
 
+    private static BmSDK.Function __fn_GetYawFromDirection;
     /// <summary>
     /// Function: GetYawFromDirection
     /// </summary>
     public unsafe virtual int GetYawFromDirection(System.Numerics.Vector3 Direction)
     {
-        var funcManaged = this.FindFunction("GetYawFromDirection", false);
+        if (__fn_GetYawFromDirection?.IsValid != true) __fn_GetYawFromDirection = this.FindFunction("GetYawFromDirection", true);
+        var funcManaged = __fn_GetYawFromDirection;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Direction, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<int>(paramsPtr + 12);
     }
 
+    private static BmSDK.Function __fn_VRandRange;
     /// <summary>
     /// Function: VRandRange
     /// </summary>
     public unsafe static System.Numerics.Vector3 VRandRange(System.Numerics.Vector3 MinRange, System.Numerics.Vector3 MaxRange)
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("VRandRange", true);
+        if (__fn_VRandRange?.IsValid != true) __fn_VRandRange = StaticClass().DefaultObject.FindFunction("VRandRange", true);
+        var funcManaged = __fn_VRandRange;
         byte* paramsPtr = stackalloc byte[36];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(MinRange, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(MaxRange, paramsPtr + 12);
@@ -1386,12 +1522,14 @@ public partial class GameObject : BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 24);
     }
 
+    private static BmSDK.Function __fn_IsZero;
     /// <summary>
     /// Function: IsZero
     /// </summary>
     public unsafe static bool IsZero(System.Numerics.Vector3 A)
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("IsZero", true);
+        if (__fn_IsZero?.IsValid != true) __fn_IsZero = StaticClass().DefaultObject.FindFunction("IsZero", true);
+        var funcManaged = __fn_IsZero;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(A, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -1405,12 +1543,14 @@ public partial class GameObject : BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 12);
     }
 
+    private static BmSDK.Function __fn_VRandCone;
     /// <summary>
     /// Function: VRandCone
     /// </summary>
     public unsafe static System.Numerics.Vector3 VRandCone(System.Numerics.Vector3 Dir, float ConeHalfAngleRadians)
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("VRandCone", true);
+        if (__fn_VRandCone?.IsValid != true) __fn_VRandCone = StaticClass().DefaultObject.FindFunction("VRandCone", true);
+        var funcManaged = __fn_VRandCone;
         byte* paramsPtr = stackalloc byte[28];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Dir, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ConeHalfAngleRadians, paramsPtr + 12);
@@ -1425,12 +1565,14 @@ public partial class GameObject : BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 16);
     }
 
+    private static BmSDK.Function __fn_VRand;
     /// <summary>
     /// Function: VRand
     /// </summary>
     public unsafe static System.Numerics.Vector3 VRand()
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("VRand", true);
+        if (__fn_VRand?.IsValid != true) __fn_VRand = StaticClass().DefaultObject.FindFunction("VRand", true);
+        var funcManaged = __fn_VRand;
         byte* paramsPtr = stackalloc byte[12];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -1443,12 +1585,14 @@ public partial class GameObject : BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_VLerp;
     /// <summary>
     /// Function: VLerp
     /// </summary>
     public unsafe static System.Numerics.Vector3 VLerp(System.Numerics.Vector3 A, System.Numerics.Vector3 B, float Alpha)
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("VLerp", true);
+        if (__fn_VLerp?.IsValid != true) __fn_VLerp = StaticClass().DefaultObject.FindFunction("VLerp", true);
+        var funcManaged = __fn_VLerp;
         byte* paramsPtr = stackalloc byte[40];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(A, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(B, paramsPtr + 12);
@@ -1464,12 +1608,14 @@ public partial class GameObject : BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 28);
     }
 
+    private static BmSDK.Function __fn_Normal;
     /// <summary>
     /// Function: Normal
     /// </summary>
     public unsafe static System.Numerics.Vector3 Normal(System.Numerics.Vector3 A)
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("Normal", true);
+        if (__fn_Normal?.IsValid != true) __fn_Normal = StaticClass().DefaultObject.FindFunction("Normal", true);
+        var funcManaged = __fn_Normal;
         byte* paramsPtr = stackalloc byte[24];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(A, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -1483,12 +1629,14 @@ public partial class GameObject : BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 12);
     }
 
+    private static BmSDK.Function __fn_VSizeSq2D;
     /// <summary>
     /// Function: VSizeSq2D
     /// </summary>
     public unsafe static float VSizeSq2D(System.Numerics.Vector3 A)
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("VSizeSq2D", true);
+        if (__fn_VSizeSq2D?.IsValid != true) __fn_VSizeSq2D = StaticClass().DefaultObject.FindFunction("VSizeSq2D", true);
+        var funcManaged = __fn_VSizeSq2D;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(A, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -1502,12 +1650,14 @@ public partial class GameObject : BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<float>(paramsPtr + 12);
     }
 
+    private static BmSDK.Function __fn_VSizeSq;
     /// <summary>
     /// Function: VSizeSq
     /// </summary>
     public unsafe static float VSizeSq(System.Numerics.Vector3 A)
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("VSizeSq", true);
+        if (__fn_VSizeSq?.IsValid != true) __fn_VSizeSq = StaticClass().DefaultObject.FindFunction("VSizeSq", true);
+        var funcManaged = __fn_VSizeSq;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(A, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -1521,12 +1671,14 @@ public partial class GameObject : BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<float>(paramsPtr + 12);
     }
 
+    private static BmSDK.Function __fn_VSize2D;
     /// <summary>
     /// Function: VSize2D
     /// </summary>
     public unsafe static float VSize2D(System.Numerics.Vector3 A)
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("VSize2D", true);
+        if (__fn_VSize2D?.IsValid != true) __fn_VSize2D = StaticClass().DefaultObject.FindFunction("VSize2D", true);
+        var funcManaged = __fn_VSize2D;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(A, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -1540,12 +1692,14 @@ public partial class GameObject : BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<float>(paramsPtr + 12);
     }
 
+    private static BmSDK.Function __fn_VSize;
     /// <summary>
     /// Function: VSize
     /// </summary>
     public unsafe static float VSize(System.Numerics.Vector3 A)
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("VSize", true);
+        if (__fn_VSize?.IsValid != true) __fn_VSize = StaticClass().DefaultObject.FindFunction("VSize", true);
+        var funcManaged = __fn_VSize;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(A, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -1559,12 +1713,14 @@ public partial class GameObject : BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<float>(paramsPtr + 12);
     }
 
+    private static BmSDK.Function __fn_FInterpTo;
     /// <summary>
     /// Function: FInterpTo
     /// </summary>
     public unsafe static float FInterpTo(float Current, float Target, float DeltaTime, float InterpSpeed)
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("FInterpTo", true);
+        if (__fn_FInterpTo?.IsValid != true) __fn_FInterpTo = StaticClass().DefaultObject.FindFunction("FInterpTo", true);
+        var funcManaged = __fn_FInterpTo;
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Current, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Target, paramsPtr + 4);
@@ -1581,12 +1737,14 @@ public partial class GameObject : BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<float>(paramsPtr + 16);
     }
 
+    private static BmSDK.Function __fn_FPctByRange;
     /// <summary>
     /// Function: FPctByRange
     /// </summary>
     public unsafe static float FPctByRange(float Value, float InMin, float InMax)
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("FPctByRange", true);
+        if (__fn_FPctByRange?.IsValid != true) __fn_FPctByRange = StaticClass().DefaultObject.FindFunction("FPctByRange", true);
+        var funcManaged = __fn_FPctByRange;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Value, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(InMin, paramsPtr + 4);
@@ -1595,12 +1753,14 @@ public partial class GameObject : BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<float>(paramsPtr + 12);
     }
 
+    private static BmSDK.Function __fn_RandRange;
     /// <summary>
     /// Function: RandRange
     /// </summary>
     public unsafe static float RandRange(float InMin, float InMax)
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("RandRange", true);
+        if (__fn_RandRange?.IsValid != true) __fn_RandRange = StaticClass().DefaultObject.FindFunction("RandRange", true);
+        var funcManaged = __fn_RandRange;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(InMin, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(InMax, paramsPtr + 4);
@@ -1608,12 +1768,14 @@ public partial class GameObject : BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<float>(paramsPtr + 8);
     }
 
+    private static BmSDK.Function __fn_FInterpEaseInOut;
     /// <summary>
     /// Function: FInterpEaseInOut
     /// </summary>
     public unsafe static float FInterpEaseInOut(float A, float B, float Alpha, float Exp)
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("FInterpEaseInOut", true);
+        if (__fn_FInterpEaseInOut?.IsValid != true) __fn_FInterpEaseInOut = StaticClass().DefaultObject.FindFunction("FInterpEaseInOut", true);
+        var funcManaged = __fn_FInterpEaseInOut;
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(A, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(B, paramsPtr + 4);
@@ -1630,12 +1792,14 @@ public partial class GameObject : BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<float>(paramsPtr + 16);
     }
 
+    private static BmSDK.Function __fn_FInterpEaseOut;
     /// <summary>
     /// Function: FInterpEaseOut
     /// </summary>
     public unsafe static float FInterpEaseOut(float A, float B, float Alpha, float Exp)
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("FInterpEaseOut", true);
+        if (__fn_FInterpEaseOut?.IsValid != true) __fn_FInterpEaseOut = StaticClass().DefaultObject.FindFunction("FInterpEaseOut", true);
+        var funcManaged = __fn_FInterpEaseOut;
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(A, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(B, paramsPtr + 4);
@@ -1645,12 +1809,14 @@ public partial class GameObject : BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<float>(paramsPtr + 16);
     }
 
+    private static BmSDK.Function __fn_FInterpEaseIn;
     /// <summary>
     /// Function: FInterpEaseIn
     /// </summary>
     public unsafe static float FInterpEaseIn(float A, float B, float Alpha, float Exp)
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("FInterpEaseIn", true);
+        if (__fn_FInterpEaseIn?.IsValid != true) __fn_FInterpEaseIn = StaticClass().DefaultObject.FindFunction("FInterpEaseIn", true);
+        var funcManaged = __fn_FInterpEaseIn;
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(A, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(B, paramsPtr + 4);
@@ -1660,12 +1826,14 @@ public partial class GameObject : BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<float>(paramsPtr + 16);
     }
 
+    private static BmSDK.Function __fn_FCubicInterp;
     /// <summary>
     /// Function: FCubicInterp
     /// </summary>
     public unsafe static float FCubicInterp(float P0, float T0, float P1, float T1, float A)
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("FCubicInterp", true);
+        if (__fn_FCubicInterp?.IsValid != true) __fn_FCubicInterp = StaticClass().DefaultObject.FindFunction("FCubicInterp", true);
+        var funcManaged = __fn_FCubicInterp;
         byte* paramsPtr = stackalloc byte[24];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(P0, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(T0, paramsPtr + 4);
@@ -1683,12 +1851,14 @@ public partial class GameObject : BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<float>(paramsPtr + 20);
     }
 
+    private static BmSDK.Function __fn_Lerp;
     /// <summary>
     /// Function: Lerp
     /// </summary>
     public unsafe static float Lerp(float A, float B, float Alpha)
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("Lerp", true);
+        if (__fn_Lerp?.IsValid != true) __fn_Lerp = StaticClass().DefaultObject.FindFunction("Lerp", true);
+        var funcManaged = __fn_Lerp;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(A, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(B, paramsPtr + 4);
@@ -1704,12 +1874,14 @@ public partial class GameObject : BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<float>(paramsPtr + 12);
     }
 
+    private static BmSDK.Function __fn_FClamp;
     /// <summary>
     /// Function: FClamp
     /// </summary>
     public unsafe static float FClamp(float V, float A, float B)
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("FClamp", true);
+        if (__fn_FClamp?.IsValid != true) __fn_FClamp = StaticClass().DefaultObject.FindFunction("FClamp", true);
+        var funcManaged = __fn_FClamp;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(V, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(A, paramsPtr + 4);
@@ -1725,12 +1897,14 @@ public partial class GameObject : BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<float>(paramsPtr + 12);
     }
 
+    private static BmSDK.Function __fn_FMax;
     /// <summary>
     /// Function: FMax
     /// </summary>
     public unsafe static float FMax(float A, float B)
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("FMax", true);
+        if (__fn_FMax?.IsValid != true) __fn_FMax = StaticClass().DefaultObject.FindFunction("FMax", true);
+        var funcManaged = __fn_FMax;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(A, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(B, paramsPtr + 4);
@@ -1745,12 +1919,14 @@ public partial class GameObject : BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<float>(paramsPtr + 8);
     }
 
+    private static BmSDK.Function __fn_FMin;
     /// <summary>
     /// Function: FMin
     /// </summary>
     public unsafe static float FMin(float A, float B)
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("FMin", true);
+        if (__fn_FMin?.IsValid != true) __fn_FMin = StaticClass().DefaultObject.FindFunction("FMin", true);
+        var funcManaged = __fn_FMin;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(A, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(B, paramsPtr + 4);
@@ -1765,12 +1941,14 @@ public partial class GameObject : BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<float>(paramsPtr + 8);
     }
 
+    private static BmSDK.Function __fn_FRand;
     /// <summary>
     /// Function: FRand
     /// </summary>
     public unsafe static float FRand()
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("FRand", true);
+        if (__fn_FRand?.IsValid != true) __fn_FRand = StaticClass().DefaultObject.FindFunction("FRand", true);
+        var funcManaged = __fn_FRand;
         byte* paramsPtr = stackalloc byte[4];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -1783,12 +1961,14 @@ public partial class GameObject : BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<float>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_Square;
     /// <summary>
     /// Function: Square
     /// </summary>
     public unsafe static float Square(float A)
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("Square", true);
+        if (__fn_Square?.IsValid != true) __fn_Square = StaticClass().DefaultObject.FindFunction("Square", true);
+        var funcManaged = __fn_Square;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(A, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -1802,12 +1982,14 @@ public partial class GameObject : BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<float>(paramsPtr + 4);
     }
 
+    private static BmSDK.Function __fn_Sqrt;
     /// <summary>
     /// Function: Sqrt
     /// </summary>
     public unsafe static float Sqrt(float A)
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("Sqrt", true);
+        if (__fn_Sqrt?.IsValid != true) __fn_Sqrt = StaticClass().DefaultObject.FindFunction("Sqrt", true);
+        var funcManaged = __fn_Sqrt;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(A, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -1821,12 +2003,14 @@ public partial class GameObject : BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<float>(paramsPtr + 4);
     }
 
+    private static BmSDK.Function __fn_Pow;
     /// <summary>
     /// Function: Pow
     /// </summary>
     public unsafe static float Pow(float Base, float Exp)
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("Pow", true);
+        if (__fn_Pow?.IsValid != true) __fn_Pow = StaticClass().DefaultObject.FindFunction("Pow", true);
+        var funcManaged = __fn_Pow;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Base, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Exp, paramsPtr + 4);
@@ -1841,12 +2025,14 @@ public partial class GameObject : BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<float>(paramsPtr + 8);
     }
 
+    private static BmSDK.Function __fn_Exp;
     /// <summary>
     /// Function: Exp
     /// </summary>
     public unsafe static float Exp(float A)
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("Exp", true);
+        if (__fn_Exp?.IsValid != true) __fn_Exp = StaticClass().DefaultObject.FindFunction("Exp", true);
+        var funcManaged = __fn_Exp;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(A, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -1860,12 +2046,14 @@ public partial class GameObject : BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<float>(paramsPtr + 4);
     }
 
+    private static BmSDK.Function __fn_Atan2;
     /// <summary>
     /// Function: Atan2
     /// </summary>
     public unsafe static float Atan2(float A, float B)
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("Atan2", true);
+        if (__fn_Atan2?.IsValid != true) __fn_Atan2 = StaticClass().DefaultObject.FindFunction("Atan2", true);
+        var funcManaged = __fn_Atan2;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(A, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(B, paramsPtr + 4);
@@ -1880,12 +2068,14 @@ public partial class GameObject : BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<float>(paramsPtr + 8);
     }
 
+    private static BmSDK.Function __fn_Atan;
     /// <summary>
     /// Function: Atan
     /// </summary>
     public unsafe static float Atan(float A)
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("Atan", true);
+        if (__fn_Atan?.IsValid != true) __fn_Atan = StaticClass().DefaultObject.FindFunction("Atan", true);
+        var funcManaged = __fn_Atan;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(A, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -1899,12 +2089,14 @@ public partial class GameObject : BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<float>(paramsPtr + 4);
     }
 
+    private static BmSDK.Function __fn_Acos;
     /// <summary>
     /// Function: Acos
     /// </summary>
     public unsafe static float Acos(float A)
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("Acos", true);
+        if (__fn_Acos?.IsValid != true) __fn_Acos = StaticClass().DefaultObject.FindFunction("Acos", true);
+        var funcManaged = __fn_Acos;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(A, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -1918,12 +2110,14 @@ public partial class GameObject : BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<float>(paramsPtr + 4);
     }
 
+    private static BmSDK.Function __fn_Cos;
     /// <summary>
     /// Function: Cos
     /// </summary>
     public unsafe static float Cos(float A)
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("Cos", true);
+        if (__fn_Cos?.IsValid != true) __fn_Cos = StaticClass().DefaultObject.FindFunction("Cos", true);
+        var funcManaged = __fn_Cos;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(A, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -1937,12 +2131,14 @@ public partial class GameObject : BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<float>(paramsPtr + 4);
     }
 
+    private static BmSDK.Function __fn_Sin;
     /// <summary>
     /// Function: Sin
     /// </summary>
     public unsafe static float Sin(float A)
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("Sin", true);
+        if (__fn_Sin?.IsValid != true) __fn_Sin = StaticClass().DefaultObject.FindFunction("Sin", true);
+        var funcManaged = __fn_Sin;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(A, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -1956,12 +2152,14 @@ public partial class GameObject : BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<float>(paramsPtr + 4);
     }
 
+    private static BmSDK.Function __fn_Abs;
     /// <summary>
     /// Function: Abs
     /// </summary>
     public unsafe static float Abs(float A)
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("Abs", true);
+        if (__fn_Abs?.IsValid != true) __fn_Abs = StaticClass().DefaultObject.FindFunction("Abs", true);
+        var funcManaged = __fn_Abs;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(A, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -1975,12 +2173,14 @@ public partial class GameObject : BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<float>(paramsPtr + 4);
     }
 
+    private static BmSDK.Function __fn_Clamp;
     /// <summary>
     /// Function: Clamp
     /// </summary>
     public unsafe static int Clamp(int V, int A, int B)
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("Clamp", true);
+        if (__fn_Clamp?.IsValid != true) __fn_Clamp = StaticClass().DefaultObject.FindFunction("Clamp", true);
+        var funcManaged = __fn_Clamp;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(V, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(A, paramsPtr + 4);
@@ -1996,12 +2196,14 @@ public partial class GameObject : BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<int>(paramsPtr + 12);
     }
 
+    private static BmSDK.Function __fn_Max;
     /// <summary>
     /// Function: Max
     /// </summary>
     public unsafe static int Max(int A, int B)
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("Max", true);
+        if (__fn_Max?.IsValid != true) __fn_Max = StaticClass().DefaultObject.FindFunction("Max", true);
+        var funcManaged = __fn_Max;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(A, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(B, paramsPtr + 4);
@@ -2016,12 +2218,14 @@ public partial class GameObject : BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<int>(paramsPtr + 8);
     }
 
+    private static BmSDK.Function __fn_Min;
     /// <summary>
     /// Function: Min
     /// </summary>
     public unsafe static int Min(int A, int B)
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("Min", true);
+        if (__fn_Min?.IsValid != true) __fn_Min = StaticClass().DefaultObject.FindFunction("Min", true);
+        var funcManaged = __fn_Min;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(A, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(B, paramsPtr + 4);
@@ -2036,12 +2240,14 @@ public partial class GameObject : BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<int>(paramsPtr + 8);
     }
 
+    private static BmSDK.Function __fn_Rand;
     /// <summary>
     /// Function: Rand
     /// </summary>
     public unsafe static int Rand(int Max)
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("Rand", true);
+        if (__fn_Rand?.IsValid != true) __fn_Rand = StaticClass().DefaultObject.FindFunction("Rand", true);
+        var funcManaged = __fn_Rand;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Max, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;

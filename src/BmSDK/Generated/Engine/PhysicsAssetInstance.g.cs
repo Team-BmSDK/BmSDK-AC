@@ -78,12 +78,14 @@ public partial class PhysicsAssetInstance : BmSDK.GameObject, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<PhysicsAssetInstance>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_SetFullAnimWeightBonesFixed;
     /// <summary>
     /// Function: SetFullAnimWeightBonesFixed
     /// </summary>
     public unsafe virtual void SetFullAnimWeightBonesFixed(bool bNewFixed, BmSDK.Engine.SkeletalMeshComponent SkelMesh)
     {
-        var funcManaged = this.FindFunction("SetFullAnimWeightBonesFixed", false);
+        if (__fn_SetFullAnimWeightBonesFixed?.IsValid != true) __fn_SetFullAnimWeightBonesFixed = this.FindFunction("SetFullAnimWeightBonesFixed", true);
+        var funcManaged = __fn_SetFullAnimWeightBonesFixed;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bNewFixed, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(SkelMesh, paramsPtr + 4);
@@ -98,12 +100,14 @@ public partial class PhysicsAssetInstance : BmSDK.GameObject, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_SetGroupBodiesFixed;
     /// <summary>
     /// Function: SetGroupBodiesFixed
     /// </summary>
     public unsafe virtual void SetGroupBodiesFixed(bool bNewFixed, BmSDK.FName GroupName, BmSDK.Engine.SkeletalMeshComponent SkelMesh, bool bSetOtherBodiesToComplement = default)
     {
-        var funcManaged = this.FindFunction("SetGroupBodiesFixed", false);
+        if (__fn_SetGroupBodiesFixed?.IsValid != true) __fn_SetGroupBodiesFixed = this.FindFunction("SetGroupBodiesFixed", true);
+        var funcManaged = __fn_SetGroupBodiesFixed;
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bNewFixed, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(GroupName, paramsPtr + 4);
@@ -120,12 +124,14 @@ public partial class PhysicsAssetInstance : BmSDK.GameObject, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_SetNamedBodiesFixed;
     /// <summary>
     /// Function: SetNamedBodiesFixed
     /// </summary>
     public unsafe virtual void SetNamedBodiesFixed(bool bNewFixed, BmSDK.TArray<BmSDK.FName> BoneNames, BmSDK.Engine.SkeletalMeshComponent SkelMesh, bool bSetOtherBodiesToComplement = default, bool bSkipFullAnimWeightBodies = default)
     {
-        var funcManaged = this.FindFunction("SetNamedBodiesFixed", false);
+        if (__fn_SetNamedBodiesFixed?.IsValid != true) __fn_SetNamedBodiesFixed = this.FindFunction("SetNamedBodiesFixed", true);
+        var funcManaged = __fn_SetNamedBodiesFixed;
         byte* paramsPtr = stackalloc byte[28];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bNewFixed, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(BoneNames, paramsPtr + 4);
@@ -143,12 +149,14 @@ public partial class PhysicsAssetInstance : BmSDK.GameObject, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_SetAllBodiesFixed;
     /// <summary>
     /// Function: SetAllBodiesFixed
     /// </summary>
     public unsafe virtual void SetAllBodiesFixed(bool bNewFixed)
     {
-        var funcManaged = this.FindFunction("SetAllBodiesFixed", false);
+        if (__fn_SetAllBodiesFixed?.IsValid != true) __fn_SetAllBodiesFixed = this.FindFunction("SetAllBodiesFixed", true);
+        var funcManaged = __fn_SetAllBodiesFixed;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bNewFixed, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;

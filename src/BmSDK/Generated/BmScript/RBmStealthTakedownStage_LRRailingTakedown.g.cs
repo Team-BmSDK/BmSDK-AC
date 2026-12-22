@@ -78,57 +78,66 @@ public partial class RBmStealthTakedownStage_LRRailingTakedown : BmSDK.BmGame.RS
         where TComponent : class, Framework.IScriptComponent<RBmStealthTakedownStage_LRRailingTakedown>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_Cancel;
     /// <summary>
     /// Function: Cancel
     /// </summary>
     public unsafe override void Cancel(bool SetState = default)
     {
-        var funcManaged = this.FindFunction("Cancel", false);
+        var funcManaged = this.FindFunction(ref __name_Cancel, "Cancel", false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(SetState, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_UnEquipBatclawForTakedown;
     /// <summary>
     /// Function: UnEquipBatclawForTakedown
     /// </summary>
     public unsafe virtual void UnEquipBatclawForTakedown()
     {
-        var funcManaged = this.FindFunction("UnEquipBatclawForTakedown", false);
+        if (__fn_UnEquipBatclawForTakedown?.IsValid != true) __fn_UnEquipBatclawForTakedown = this.FindFunction("UnEquipBatclawForTakedown", true);
+        var funcManaged = __fn_UnEquipBatclawForTakedown;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_EquipBatclawForTakedown;
     /// <summary>
     /// Function: EquipBatclawForTakedown
     /// </summary>
     public unsafe virtual void EquipBatclawForTakedown()
     {
-        var funcManaged = this.FindFunction("EquipBatclawForTakedown", false);
+        if (__fn_EquipBatclawForTakedown?.IsValid != true) __fn_EquipBatclawForTakedown = this.FindFunction("EquipBatclawForTakedown", true);
+        var funcManaged = __fn_EquipBatclawForTakedown;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_ReleaseClaws;
     /// <summary>
     /// Function: ReleaseClaws
     /// </summary>
     public unsafe virtual void ReleaseClaws()
     {
-        var funcManaged = this.FindFunction("ReleaseClaws", false);
+        if (__fn_ReleaseClaws?.IsValid != true) __fn_ReleaseClaws = this.FindFunction("ReleaseClaws", true);
+        var funcManaged = __fn_ReleaseClaws;
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_AttachBatclaw;
     /// <summary>
     /// Function: AttachBatclaw
     /// </summary>
     public unsafe virtual void AttachBatclaw()
     {
-        var funcManaged = this.FindFunction("AttachBatclaw", false);
+        if (__fn_AttachBatclaw?.IsValid != true) __fn_AttachBatclaw = this.FindFunction("AttachBatclaw", true);
+        var funcManaged = __fn_AttachBatclaw;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

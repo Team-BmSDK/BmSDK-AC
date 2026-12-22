@@ -78,58 +78,67 @@ public partial class RFreezePlaceableFootprint : BmSDK.Engine.Actor, BmSDK.IGame
         where TComponent : class, Framework.IScriptComponent<RFreezePlaceableFootprint>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_Tick;
     /// <summary>
     /// Function: Tick
     /// </summary>
     public unsafe override void Tick(float DeltaTime)
     {
-        var funcManaged = this.FindFunction("Tick", false);
+        var funcManaged = this.FindFunction(ref __name_Tick, "Tick", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_SetAlpha;
     /// <summary>
     /// Function: SetAlpha
     /// </summary>
     public unsafe virtual void SetAlpha(float new_alpha)
     {
-        var funcManaged = this.FindFunction("SetAlpha", false);
+        if (__fn_SetAlpha?.IsValid != true) __fn_SetAlpha = this.FindFunction("SetAlpha", true);
+        var funcManaged = __fn_SetAlpha;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(new_alpha, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_Fluoresce;
     /// <summary>
     /// Function: Fluoresce
     /// </summary>
     public unsafe virtual void Fluoresce()
     {
-        var funcManaged = this.FindFunction("Fluoresce", false);
+        if (__fn_Fluoresce?.IsValid != true) __fn_Fluoresce = this.FindFunction("Fluoresce", true);
+        var funcManaged = __fn_Fluoresce;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_RemoveFromWorld;
     /// <summary>
     /// Function: RemoveFromWorld
     /// </summary>
     public unsafe virtual void RemoveFromWorld()
     {
-        var funcManaged = this.FindFunction("RemoveFromWorld", false);
+        if (__fn_RemoveFromWorld?.IsValid != true) __fn_RemoveFromWorld = this.FindFunction("RemoveFromWorld", true);
+        var funcManaged = __fn_RemoveFromWorld;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_InitFootprint;
     /// <summary>
     /// Function: InitFootprint
     /// </summary>
     public unsafe virtual void InitFootprint(BmSDK.BmScript.RBMBehaviour_Freeze _BehaviourReference, int _FootprintIndex)
     {
-        var funcManaged = this.FindFunction("InitFootprint", false);
+        if (__fn_InitFootprint?.IsValid != true) __fn_InitFootprint = this.FindFunction("InitFootprint", true);
+        var funcManaged = __fn_InitFootprint;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(_BehaviourReference, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(_FootprintIndex, paramsPtr + 4);

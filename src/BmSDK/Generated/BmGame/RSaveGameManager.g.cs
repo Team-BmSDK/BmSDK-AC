@@ -78,12 +78,14 @@ public partial class RSaveGameManager : BmSDK.GameObject, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<RSaveGameManager>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_DecompressSavedGame;
     /// <summary>
     /// Function: DecompressSavedGame
     /// </summary>
     public unsafe virtual void DecompressSavedGame()
     {
-        var funcManaged = this.FindFunction("DecompressSavedGame", false);
+        if (__fn_DecompressSavedGame?.IsValid != true) __fn_DecompressSavedGame = this.FindFunction("DecompressSavedGame", true);
+        var funcManaged = __fn_DecompressSavedGame;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -96,12 +98,14 @@ public partial class RSaveGameManager : BmSDK.GameObject, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_LoadPDataBuffer;
     /// <summary>
     /// Function: LoadPDataBuffer
     /// </summary>
     public unsafe virtual void LoadPDataBuffer(int AsSlotX)
     {
-        var funcManaged = this.FindFunction("LoadPDataBuffer", false);
+        if (__fn_LoadPDataBuffer?.IsValid != true) __fn_LoadPDataBuffer = this.FindFunction("LoadPDataBuffer", true);
+        var funcManaged = __fn_LoadPDataBuffer;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(AsSlotX, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -115,12 +119,14 @@ public partial class RSaveGameManager : BmSDK.GameObject, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_SavePDataBuffer;
     /// <summary>
     /// Function: SavePDataBuffer
     /// </summary>
     public unsafe virtual void SavePDataBuffer(int AsSlotX)
     {
-        var funcManaged = this.FindFunction("SavePDataBuffer", false);
+        if (__fn_SavePDataBuffer?.IsValid != true) __fn_SavePDataBuffer = this.FindFunction("SavePDataBuffer", true);
+        var funcManaged = __fn_SavePDataBuffer;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(AsSlotX, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -134,12 +140,14 @@ public partial class RSaveGameManager : BmSDK.GameObject, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_SetActiveStorySlotID;
     /// <summary>
     /// Function: SetActiveStorySlotID
     /// </summary>
     public unsafe virtual void SetActiveStorySlotID(BmSDK.BmGame.RSaveGameManager.StorySlots SlotID)
     {
-        var funcManaged = this.FindFunction("SetActiveStorySlotID", false);
+        if (__fn_SetActiveStorySlotID?.IsValid != true) __fn_SetActiveStorySlotID = this.FindFunction("SetActiveStorySlotID", true);
+        var funcManaged = __fn_SetActiveStorySlotID;
         byte* paramsPtr = stackalloc byte[1];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(SlotID, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -153,12 +161,14 @@ public partial class RSaveGameManager : BmSDK.GameObject, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_GetActiveStorySlotID;
     /// <summary>
     /// Function: GetActiveStorySlotID
     /// </summary>
     public unsafe virtual BmSDK.BmGame.RSaveGameManager.StorySlots GetActiveStorySlotID()
     {
-        var funcManaged = this.FindFunction("GetActiveStorySlotID", false);
+        if (__fn_GetActiveStorySlotID?.IsValid != true) __fn_GetActiveStorySlotID = this.FindFunction("GetActiveStorySlotID", true);
+        var funcManaged = __fn_GetActiveStorySlotID;
         byte* paramsPtr = stackalloc byte[1];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -171,12 +181,14 @@ public partial class RSaveGameManager : BmSDK.GameObject, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RSaveGameManager.StorySlots>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_SetIfSaveDataValidForSlot;
     /// <summary>
     /// Function: SetIfSaveDataValidForSlot
     /// </summary>
     public unsafe virtual void SetIfSaveDataValidForSlot()
     {
-        var funcManaged = this.FindFunction("SetIfSaveDataValidForSlot", false);
+        if (__fn_SetIfSaveDataValidForSlot?.IsValid != true) __fn_SetIfSaveDataValidForSlot = this.FindFunction("SetIfSaveDataValidForSlot", true);
+        var funcManaged = __fn_SetIfSaveDataValidForSlot;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -189,12 +201,14 @@ public partial class RSaveGameManager : BmSDK.GameObject, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_JoinSaveBuffers;
     /// <summary>
     /// Function: JoinSaveBuffers
     /// </summary>
     public unsafe virtual void JoinSaveBuffers()
     {
-        var funcManaged = this.FindFunction("JoinSaveBuffers", false);
+        if (__fn_JoinSaveBuffers?.IsValid != true) __fn_JoinSaveBuffers = this.FindFunction("JoinSaveBuffers", true);
+        var funcManaged = __fn_JoinSaveBuffers;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -207,12 +221,14 @@ public partial class RSaveGameManager : BmSDK.GameObject, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_LoadSavedGameInfo;
     /// <summary>
     /// Function: LoadSavedGameInfo
     /// </summary>
     public unsafe virtual void LoadSavedGameInfo(BmSDK.BmGame.RPlayerController RPC, out BmSDK.TArray<BmSDK.BmGame.RSaveGameManager.FRSaveGameSummaryInfo> SaveGames, out BmSDK.TArray<BmSDK.BmGame.RSaveGameManager.FRSaveGameSummaryInfo> StartPoints)
     {
-        var funcManaged = this.FindFunction("LoadSavedGameInfo", false);
+        if (__fn_LoadSavedGameInfo?.IsValid != true) __fn_LoadSavedGameInfo = this.FindFunction("LoadSavedGameInfo", true);
+        var funcManaged = __fn_LoadSavedGameInfo;
         byte* paramsPtr = stackalloc byte[28];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(RPC, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -228,12 +244,14 @@ public partial class RSaveGameManager : BmSDK.GameObject, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_Initialise;
     /// <summary>
     /// Function: Initialise
     /// </summary>
     public unsafe virtual void Initialise()
     {
-        var funcManaged = this.FindFunction("Initialise", false);
+        if (__fn_Initialise?.IsValid != true) __fn_Initialise = this.FindFunction("Initialise", true);
+        var funcManaged = __fn_Initialise;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;

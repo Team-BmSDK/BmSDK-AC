@@ -78,12 +78,13 @@ public partial class PlayerInput : BmSDK.Engine.Input, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<PlayerInput>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_PreClientTravel;
     /// <summary>
     /// Function: PreClientTravel
     /// </summary>
     public unsafe virtual void PreClientTravel(BmSDK.FString PendingURL, BmSDK.Engine.Actor.ETravelType TravelType, bool bIsSeamlessTravel)
     {
-        var funcManaged = this.FindFunction("PreClientTravel", false);
+        var funcManaged = this.FindFunction(ref __name_PreClientTravel, "PreClientTravel", false);
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(PendingURL, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(TravelType, paramsPtr + 12);
@@ -92,34 +93,38 @@ public partial class PlayerInput : BmSDK.Engine.Input, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.FName __name_ClientInitInputSystem;
     /// <summary>
     /// Function: ClientInitInputSystem
     /// </summary>
     public unsafe virtual void ClientInitInputSystem()
     {
-        var funcManaged = this.FindFunction("ClientInitInputSystem", false);
+        var funcManaged = this.FindFunction(ref __name_ClientInitInputSystem, "ClientInitInputSystem", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_InitInputSystem;
     /// <summary>
     /// Function: InitInputSystem
     /// </summary>
     public unsafe virtual void InitInputSystem()
     {
-        var funcManaged = this.FindFunction("InitInputSystem", false);
+        var funcManaged = this.FindFunction(ref __name_InitInputSystem, "InitInputSystem", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_SmoothMouse;
     /// <summary>
     /// Function: SmoothMouse
     /// </summary>
     public unsafe virtual float SmoothMouse(float aMouse, float DeltaTime, out byte SampleCount, int Index)
     {
-        var funcManaged = this.FindFunction("SmoothMouse", false);
+        if (__fn_SmoothMouse?.IsValid != true) __fn_SmoothMouse = this.FindFunction("SmoothMouse", true);
+        var funcManaged = __fn_SmoothMouse;
         byte* paramsPtr = stackalloc byte[24];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(aMouse, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 4);
@@ -129,163 +134,187 @@ public partial class PlayerInput : BmSDK.Engine.Input, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<float>(paramsPtr + 16);
     }
 
+    private static BmSDK.Function __fn_ClearSmoothing;
     /// <summary>
     /// Function: ClearSmoothing
     /// </summary>
     public unsafe virtual void ClearSmoothing()
     {
-        var funcManaged = this.FindFunction("ClearSmoothing", false);
+        if (__fn_ClearSmoothing?.IsValid != true) __fn_ClearSmoothing = this.FindFunction("ClearSmoothing", true);
+        var funcManaged = __fn_ClearSmoothing;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_SmartJump;
     /// <summary>
     /// Function: SmartJump
     /// </summary>
     public unsafe virtual void SmartJump()
     {
-        var funcManaged = this.FindFunction("SmartJump", false);
+        if (__fn_SmartJump?.IsValid != true) __fn_SmartJump = this.FindFunction("SmartJump", true);
+        var funcManaged = __fn_SmartJump;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_Jump;
     /// <summary>
     /// Function: Jump
     /// </summary>
     public unsafe virtual void Jump()
     {
-        var funcManaged = this.FindFunction("Jump", false);
+        if (__fn_Jump?.IsValid != true) __fn_Jump = this.FindFunction("Jump", true);
+        var funcManaged = __fn_Jump;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_ProcessInputMatching;
     /// <summary>
     /// Function: ProcessInputMatching
     /// </summary>
     public unsafe virtual void ProcessInputMatching(float DeltaTime)
     {
-        var funcManaged = this.FindFunction("ProcessInputMatching", false);
+        if (__fn_ProcessInputMatching?.IsValid != true) __fn_ProcessInputMatching = this.FindFunction("ProcessInputMatching", true);
+        var funcManaged = __fn_ProcessInputMatching;
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_CheckForDoubleClickMove;
     /// <summary>
     /// Function: CheckForDoubleClickMove
     /// </summary>
     public unsafe virtual BmSDK.Engine.Actor.EDoubleClickDir CheckForDoubleClickMove(float DeltaTime)
     {
-        var funcManaged = this.FindFunction("CheckForDoubleClickMove", false);
+        if (__fn_CheckForDoubleClickMove?.IsValid != true) __fn_CheckForDoubleClickMove = this.FindFunction("CheckForDoubleClickMove", true);
+        var funcManaged = __fn_CheckForDoubleClickMove;
         byte* paramsPtr = stackalloc byte[7];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Actor.EDoubleClickDir>(paramsPtr + 4);
     }
 
+    private static BmSDK.Function __fn_CatchDoubleClickInput;
     /// <summary>
     /// Function: CatchDoubleClickInput
     /// </summary>
     public unsafe virtual void CatchDoubleClickInput()
     {
-        var funcManaged = this.FindFunction("CatchDoubleClickInput", false);
+        if (__fn_CatchDoubleClickInput?.IsValid != true) __fn_CatchDoubleClickInput = this.FindFunction("CatchDoubleClickInput", true);
+        var funcManaged = __fn_CatchDoubleClickInput;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name__PlayerInput;
     /// <summary>
     /// Function: PlayerInput
     /// </summary>
     public unsafe virtual void _PlayerInput(float DeltaTime)
     {
-        var funcManaged = this.FindFunction("PlayerInput", false);
+        var funcManaged = this.FindFunction(ref __name__PlayerInput, "PlayerInput", false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_AdjustMouseSensitivity;
     /// <summary>
     /// Function: AdjustMouseSensitivity
     /// </summary>
     public unsafe virtual void AdjustMouseSensitivity(float FOVScale)
     {
-        var funcManaged = this.FindFunction("AdjustMouseSensitivity", false);
+        if (__fn_AdjustMouseSensitivity?.IsValid != true) __fn_AdjustMouseSensitivity = this.FindFunction("AdjustMouseSensitivity", true);
+        var funcManaged = __fn_AdjustMouseSensitivity;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(FOVScale, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_PostProcessInput;
     /// <summary>
     /// Function: PostProcessInput
     /// </summary>
     public unsafe virtual void PostProcessInput(float DeltaTime)
     {
-        var funcManaged = this.FindFunction("PostProcessInput", false);
+        var funcManaged = this.FindFunction(ref __name_PostProcessInput, "PostProcessInput", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_PreProcessInput;
     /// <summary>
     /// Function: PreProcessInput
     /// </summary>
     public unsafe virtual void PreProcessInput(float DeltaTime)
     {
-        var funcManaged = this.FindFunction("PreProcessInput", false);
+        var funcManaged = this.FindFunction(ref __name_PreProcessInput, "PreProcessInput", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_DrawHUD;
     /// <summary>
     /// Function: DrawHUD
     /// </summary>
     public unsafe virtual void DrawHUD(BmSDK.Engine.HUD H)
     {
-        var funcManaged = this.FindFunction("DrawHUD", false);
+        var funcManaged = this.FindFunction(ref __name_DrawHUD, "DrawHUD", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(H, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_SetSensitivity;
     /// <summary>
     /// Function: SetSensitivity
     /// </summary>
     public unsafe virtual void SetSensitivity(float F)
     {
-        var funcManaged = this.FindFunction("SetSensitivity", false);
+        if (__fn_SetSensitivity?.IsValid != true) __fn_SetSensitivity = this.FindFunction("SetSensitivity", true);
+        var funcManaged = __fn_SetSensitivity;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(F, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_InvertTurn;
     /// <summary>
     /// Function: InvertTurn
     /// </summary>
     public unsafe virtual bool InvertTurn()
     {
-        var funcManaged = this.FindFunction("InvertTurn", false);
+        if (__fn_InvertTurn?.IsValid != true) __fn_InvertTurn = this.FindFunction("InvertTurn", true);
+        var funcManaged = __fn_InvertTurn;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_InvertMouse;
     /// <summary>
     /// Function: InvertMouse
     /// </summary>
     public unsafe virtual bool InvertMouse()
     {
-        var funcManaged = this.FindFunction("InvertMouse", false);
+        if (__fn_InvertMouse?.IsValid != true) __fn_InvertMouse = this.FindFunction("InvertMouse", true);
+        var funcManaged = __fn_InvertMouse;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);

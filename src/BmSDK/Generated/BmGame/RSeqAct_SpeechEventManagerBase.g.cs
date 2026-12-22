@@ -73,12 +73,14 @@ public partial class RSeqAct_SpeechEventManagerBase : BmSDK.BmGame.RSeqAct_PlayS
         where TComponent : class, Framework.IScriptComponent<RSeqAct_SpeechEventManagerBase>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_QueueSpeechEvent;
     /// <summary>
     /// Function: QueueSpeechEvent
     /// </summary>
     public unsafe virtual void QueueSpeechEvent(out BmSDK.BmGame.RSeqAct_SpeechEventManagerBase.FSpeechEvent CurrEvent, int OutputID, BmSDK.Engine.Actor Target)
     {
-        var funcManaged = this.FindFunction("QueueSpeechEvent", false);
+        if (__fn_QueueSpeechEvent?.IsValid != true) __fn_QueueSpeechEvent = this.FindFunction("QueueSpeechEvent", true);
+        var funcManaged = __fn_QueueSpeechEvent;
         byte* paramsPtr = stackalloc byte[48];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(OutputID, paramsPtr + 36);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Target, paramsPtr + 40);
@@ -87,12 +89,14 @@ public partial class RSeqAct_SpeechEventManagerBase : BmSDK.BmGame.RSeqAct_PlayS
         return;
     }
 
+    private static BmSDK.Function __fn_QueueSpeechLine;
     /// <summary>
     /// Function: QueueSpeechLine
     /// </summary>
     public unsafe virtual void QueueSpeechLine(BmSDK.BmGame.RSeqAct_SpeechEventManagerBase.FSpeechEvent CurrEvent, int OutputID, BmSDK.Engine.Actor Target, int LineIndex)
     {
-        var funcManaged = this.FindFunction("QueueSpeechLine", false);
+        if (__fn_QueueSpeechLine?.IsValid != true) __fn_QueueSpeechLine = this.FindFunction("QueueSpeechLine", true);
+        var funcManaged = __fn_QueueSpeechLine;
         byte* paramsPtr = stackalloc byte[52];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(CurrEvent, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(OutputID, paramsPtr + 36);
@@ -102,47 +106,52 @@ public partial class RSeqAct_SpeechEventManagerBase : BmSDK.BmGame.RSeqAct_PlayS
         return;
     }
 
+    private static BmSDK.Function __fn_PlayNextLine;
     /// <summary>
     /// Function: PlayNextLine
     /// </summary>
     public unsafe virtual void PlayNextLine()
     {
-        var funcManaged = this.FindFunction("PlayNextLine", false);
+        if (__fn_PlayNextLine?.IsValid != true) __fn_PlayNextLine = this.FindFunction("PlayNextLine", true);
+        var funcManaged = __fn_PlayNextLine;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_InputActivated;
     /// <summary>
     /// Function: InputActivated
     /// </summary>
     public unsafe virtual void InputActivated(int InputID)
     {
-        var funcManaged = this.FindFunction("InputActivated", false);
+        var funcManaged = this.FindFunction(ref __name_InputActivated, "InputActivated", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(InputID, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_Update;
     /// <summary>
     /// Function: Update
     /// </summary>
     public unsafe override bool Update(float DeltaTime)
     {
-        var funcManaged = this.FindFunction("Update", false);
+        var funcManaged = this.FindFunction(ref __name_Update, "Update", false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 4);
     }
 
+    private static BmSDK.FName __name_CueAborted;
     /// <summary>
     /// Function: CueAborted
     /// </summary>
     public unsafe override void CueAborted()
     {
-        var funcManaged = this.FindFunction("CueAborted", false);
+        var funcManaged = this.FindFunction(ref __name_CueAborted, "CueAborted", false);
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -155,12 +164,13 @@ public partial class RSeqAct_SpeechEventManagerBase : BmSDK.BmGame.RSeqAct_PlayS
         return;
     }
 
+    private static BmSDK.FName __name_CueFinished;
     /// <summary>
     /// Function: CueFinished
     /// </summary>
     public unsafe override void CueFinished()
     {
-        var funcManaged = this.FindFunction("CueFinished", false);
+        var funcManaged = this.FindFunction(ref __name_CueFinished, "CueFinished", false);
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;

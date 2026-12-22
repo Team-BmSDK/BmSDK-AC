@@ -73,24 +73,28 @@ public partial class MeshComponent : BmSDK.Engine.PrimitiveComponent, BmSDK.IGam
         where TComponent : class, Framework.IScriptComponent<MeshComponent>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_CreateAndSetMaterialInstanceConstant;
     /// <summary>
     /// Function: CreateAndSetMaterialInstanceConstant
     /// </summary>
     public unsafe virtual BmSDK.Engine.MaterialInstanceConstant CreateAndSetMaterialInstanceConstant(int ElementIndex)
     {
-        var funcManaged = this.FindFunction("CreateAndSetMaterialInstanceConstant", false);
+        if (__fn_CreateAndSetMaterialInstanceConstant?.IsValid != true) __fn_CreateAndSetMaterialInstanceConstant = this.FindFunction("CreateAndSetMaterialInstanceConstant", true);
+        var funcManaged = __fn_CreateAndSetMaterialInstanceConstant;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ElementIndex, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.MaterialInstanceConstant>(paramsPtr + 4);
     }
 
+    private static BmSDK.Function __fn_CastTemporaryMaterial;
     /// <summary>
     /// Function: CastTemporaryMaterial
     /// </summary>
     public unsafe virtual BmSDK.Engine.MaterialInstanceConstant CastTemporaryMaterial(BmSDK.Engine.MaterialInterface Material)
     {
-        var funcManaged = this.FindFunction("CastTemporaryMaterial", false);
+        if (__fn_CastTemporaryMaterial?.IsValid != true) __fn_CastTemporaryMaterial = this.FindFunction("CastTemporaryMaterial", true);
+        var funcManaged = __fn_CastTemporaryMaterial;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Material, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -104,12 +108,14 @@ public partial class MeshComponent : BmSDK.Engine.PrimitiveComponent, BmSDK.IGam
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.MaterialInstanceConstant>(paramsPtr + 4);
     }
 
+    private static BmSDK.Function __fn_GetNumElements;
     /// <summary>
     /// Function: GetNumElements
     /// </summary>
     public unsafe virtual int GetNumElements()
     {
-        var funcManaged = this.FindFunction("GetNumElements", false);
+        if (__fn_GetNumElements?.IsValid != true) __fn_GetNumElements = this.FindFunction("GetNumElements", true);
+        var funcManaged = __fn_GetNumElements;
         byte* paramsPtr = stackalloc byte[4];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -122,12 +128,14 @@ public partial class MeshComponent : BmSDK.Engine.PrimitiveComponent, BmSDK.IGam
         return BmSDK.Framework.MarshalUtil.ToManaged<int>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_SetMaterial;
     /// <summary>
     /// Function: SetMaterial
     /// </summary>
     public unsafe virtual void SetMaterial(int ElementIndex, BmSDK.Engine.MaterialInterface Material)
     {
-        var funcManaged = this.FindFunction("SetMaterial", false);
+        if (__fn_SetMaterial?.IsValid != true) __fn_SetMaterial = this.FindFunction("SetMaterial", true);
+        var funcManaged = __fn_SetMaterial;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ElementIndex, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Material, paramsPtr + 4);
@@ -142,12 +150,14 @@ public partial class MeshComponent : BmSDK.Engine.PrimitiveComponent, BmSDK.IGam
         return;
     }
 
+    private static BmSDK.Function __fn_GetMaterial;
     /// <summary>
     /// Function: GetMaterial
     /// </summary>
     public unsafe virtual BmSDK.Engine.MaterialInterface GetMaterial(int ElementIndex)
     {
-        var funcManaged = this.FindFunction("GetMaterial", false);
+        if (__fn_GetMaterial?.IsValid != true) __fn_GetMaterial = this.FindFunction("GetMaterial", true);
+        var funcManaged = __fn_GetMaterial;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ElementIndex, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;

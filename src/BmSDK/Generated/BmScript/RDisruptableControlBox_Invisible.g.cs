@@ -78,23 +78,25 @@ public partial class RDisruptableControlBox_Invisible : BmSDK.BmScript.RDisrupta
         where TComponent : class, Framework.IScriptComponent<RDisruptableControlBox_Invisible>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_ChangeState;
     /// <summary>
     /// Function: ChangeState
     /// </summary>
     public unsafe override void ChangeState()
     {
-        var funcManaged = this.FindFunction("ChangeState", false);
+        var funcManaged = this.FindFunction(ref __name_ChangeState, "ChangeState", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_PostBeginPlay;
     /// <summary>
     /// Function: PostBeginPlay
     /// </summary>
     public unsafe override void PostBeginPlay()
     {
-        var funcManaged = this.FindFunction("PostBeginPlay", false);
+        var funcManaged = this.FindFunction(ref __name_PostBeginPlay, "PostBeginPlay", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

@@ -78,12 +78,13 @@ public partial class RRbStealthTakeDownStage_GlassWallAttackDLC : BmSDK.BmScript
         where TComponent : class, Framework.IScriptComponent<RRbStealthTakeDownStage_GlassWallAttackDLC>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_HandleBreakWallPDLC;
     /// <summary>
     /// Function: HandleBreakWallPDLC
     /// </summary>
     public unsafe virtual void HandleBreakWallPDLC(BmSDK.Engine.FracturedStaticMeshActor FractureWindow, System.Numerics.Vector3 Loc, System.Numerics.Vector3 Direction)
     {
-        var funcManaged = this.FindFunction("HandleBreakWallPDLC", false);
+        var funcManaged = this.FindFunction(ref __name_HandleBreakWallPDLC, "HandleBreakWallPDLC", false);
         byte* paramsPtr = stackalloc byte[28];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(FractureWindow, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Loc, paramsPtr + 4);
@@ -92,23 +93,25 @@ public partial class RRbStealthTakeDownStage_GlassWallAttackDLC : BmSDK.BmScript
         return;
     }
 
+    private static BmSDK.FName __name_BreakWallPDLC;
     /// <summary>
     /// Function: BreakWallPDLC
     /// </summary>
     public unsafe virtual void BreakWallPDLC()
     {
-        var funcManaged = this.FindFunction("BreakWallPDLC", false);
+        var funcManaged = this.FindFunction(ref __name_BreakWallPDLC, "BreakWallPDLC", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_GetStageAnim;
     /// <summary>
     /// Function: GetStageAnim
     /// </summary>
     public unsafe override int GetStageAnim()
     {
-        var funcManaged = this.FindFunction("GetStageAnim", false);
+        var funcManaged = this.FindFunction(ref __name_GetStageAnim, "GetStageAnim", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<int>(paramsPtr + 0);

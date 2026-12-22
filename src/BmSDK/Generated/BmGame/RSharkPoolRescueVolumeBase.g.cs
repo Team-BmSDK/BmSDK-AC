@@ -78,12 +78,13 @@ public partial class RSharkPoolRescueVolumeBase : BmSDK.BmGame.RWaterVolumeBase,
         where TComponent : class, Framework.IScriptComponent<RSharkPoolRescueVolumeBase>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_TouchedPawn;
     /// <summary>
     /// Function: TouchedPawn
     /// </summary>
     public unsafe override void TouchedPawn(BmSDK.BmGame.RPlayerController PC, BmSDK.BmGame.RPawnPlayer Other, bool CauseSplash = default)
     {
-        var funcManaged = this.FindFunction("TouchedPawn", false);
+        var funcManaged = this.FindFunction(ref __name_TouchedPawn, "TouchedPawn", false);
         byte* paramsPtr = stackalloc byte[140];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(PC, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Other, paramsPtr + 4);
@@ -92,46 +93,52 @@ public partial class RSharkPoolRescueVolumeBase : BmSDK.BmGame.RWaterVolumeBase,
         return;
     }
 
+    private static BmSDK.FName __name_CheckForRaftInWay;
     /// <summary>
     /// Function: CheckForRaftInWay
     /// </summary>
     public unsafe virtual void CheckForRaftInWay()
     {
-        var funcManaged = this.FindFunction("CheckForRaftInWay", false);
+        var funcManaged = this.FindFunction(ref __name_CheckForRaftInWay, "CheckForRaftInWay", false);
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_PlayInstantDeath;
     /// <summary>
     /// Function: PlayInstantDeath
     /// </summary>
     public unsafe virtual void PlayInstantDeath()
     {
-        var funcManaged = this.FindFunction("PlayInstantDeath", false);
+        if (__fn_PlayInstantDeath?.IsValid != true) __fn_PlayInstantDeath = this.FindFunction("PlayInstantDeath", true);
+        var funcManaged = __fn_PlayInstantDeath;
         byte* paramsPtr = stackalloc byte[144];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_OnToggle;
     /// <summary>
     /// Function: OnToggle
     /// </summary>
     public unsafe override void OnToggle(BmSDK.Engine.SeqAct_Toggle Action)
     {
-        var funcManaged = this.FindFunction("OnToggle", false);
+        var funcManaged = this.FindFunction(ref __name_OnToggle, "OnToggle", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Action, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_PlayStruggle;
     /// <summary>
     /// Function: PlayStruggle
     /// </summary>
     public unsafe virtual void PlayStruggle(BmSDK.BmGame.RPawnPlayer.FEnvironmentSpecialMoveLocator Loc)
     {
-        var funcManaged = this.FindFunction("PlayStruggle", false);
+        if (__fn_PlayStruggle?.IsValid != true) __fn_PlayStruggle = this.FindFunction("PlayStruggle", true);
+        var funcManaged = __fn_PlayStruggle;
         byte* paramsPtr = stackalloc byte[112];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Loc, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);

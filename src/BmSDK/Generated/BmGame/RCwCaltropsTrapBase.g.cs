@@ -78,35 +78,40 @@ public partial class RCwCaltropsTrapBase : BmSDK.BmGame.RThugTrap, BmSDK.IGameOb
         where TComponent : class, Framework.IScriptComponent<RCwCaltropsTrapBase>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_RemoveCollisionCylinders;
     /// <summary>
     /// Function: RemoveCollisionCylinders
     /// </summary>
     public unsafe virtual void RemoveCollisionCylinders()
     {
-        var funcManaged = this.FindFunction("RemoveCollisionCylinders", false);
+        if (__fn_RemoveCollisionCylinders?.IsValid != true) __fn_RemoveCollisionCylinders = this.FindFunction("RemoveCollisionCylinders", true);
+        var funcManaged = __fn_RemoveCollisionCylinders;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_ThugStartsSwiping;
     /// <summary>
     /// Function: ThugStartsSwiping
     /// </summary>
     public unsafe virtual void ThugStartsSwiping(BmSDK.BmGame.RPawnVillain Villain)
     {
-        var funcManaged = this.FindFunction("ThugStartsSwiping", false);
+        var funcManaged = this.FindFunction(ref __name_ThugStartsSwiping, "ThugStartsSwiping", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Villain, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_AddCollisionCylinder;
     /// <summary>
     /// Function: AddCollisionCylinder
     /// </summary>
     public unsafe virtual void AddCollisionCylinder(System.Numerics.Vector3 CylinderPos, float CylinderRadius)
     {
-        var funcManaged = this.FindFunction("AddCollisionCylinder", false);
+        if (__fn_AddCollisionCylinder?.IsValid != true) __fn_AddCollisionCylinder = this.FindFunction("AddCollisionCylinder", true);
+        var funcManaged = __fn_AddCollisionCylinder;
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(CylinderPos, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(CylinderRadius, paramsPtr + 12);
@@ -114,45 +119,51 @@ public partial class RCwCaltropsTrapBase : BmSDK.BmGame.RThugTrap, BmSDK.IGameOb
         return;
     }
 
+    private static BmSDK.Function __fn_ClearCylinderUpdateTimer;
     /// <summary>
     /// Function: ClearCylinderUpdateTimer
     /// </summary>
     public unsafe virtual void ClearCylinderUpdateTimer()
     {
-        var funcManaged = this.FindFunction("ClearCylinderUpdateTimer", false);
+        if (__fn_ClearCylinderUpdateTimer?.IsValid != true) __fn_ClearCylinderUpdateTimer = this.FindFunction("ClearCylinderUpdateTimer", true);
+        var funcManaged = __fn_ClearCylinderUpdateTimer;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_FinishedCylinderUpdates;
     /// <summary>
     /// Function: FinishedCylinderUpdates
     /// </summary>
     public unsafe virtual void FinishedCylinderUpdates()
     {
-        var funcManaged = this.FindFunction("FinishedCylinderUpdates", false);
+        var funcManaged = this.FindFunction(ref __name_FinishedCylinderUpdates, "FinishedCylinderUpdates", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_PostBeginPlay;
     /// <summary>
     /// Function: PostBeginPlay
     /// </summary>
     public unsafe override void PostBeginPlay()
     {
-        var funcManaged = this.FindFunction("PostBeginPlay", false);
+        var funcManaged = this.FindFunction(ref __name_PostBeginPlay, "PostBeginPlay", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_InformEnemiesOfCaltrops;
     /// <summary>
     /// Function: InformEnemiesOfCaltrops
     /// </summary>
     public unsafe virtual void InformEnemiesOfCaltrops(bool bCheckCylinders = default, bool bDebugDraw = default)
     {
-        var funcManaged = this.FindFunction("InformEnemiesOfCaltrops", false);
+        if (__fn_InformEnemiesOfCaltrops?.IsValid != true) __fn_InformEnemiesOfCaltrops = this.FindFunction("InformEnemiesOfCaltrops", true);
+        var funcManaged = __fn_InformEnemiesOfCaltrops;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bCheckCylinders, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bDebugDraw, paramsPtr + 4);
@@ -167,12 +178,14 @@ public partial class RCwCaltropsTrapBase : BmSDK.BmGame.RThugTrap, BmSDK.IGameOb
         return;
     }
 
+    private static BmSDK.Function __fn_UpdateCollisionCylinderComponents;
     /// <summary>
     /// Function: UpdateCollisionCylinderComponents
     /// </summary>
     public unsafe virtual void UpdateCollisionCylinderComponents()
     {
-        var funcManaged = this.FindFunction("UpdateCollisionCylinderComponents", false);
+        if (__fn_UpdateCollisionCylinderComponents?.IsValid != true) __fn_UpdateCollisionCylinderComponents = this.FindFunction("UpdateCollisionCylinderComponents", true);
+        var funcManaged = __fn_UpdateCollisionCylinderComponents;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;

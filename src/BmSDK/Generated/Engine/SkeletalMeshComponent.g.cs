@@ -78,12 +78,14 @@ public partial class SkeletalMeshComponent : BmSDK.Engine.MeshComponent, BmSDK.I
         where TComponent : class, Framework.IScriptComponent<SkeletalMeshComponent>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_AttachChildMeshes;
     /// <summary>
     /// Function: AttachChildMeshes
     /// </summary>
     public unsafe virtual void AttachChildMeshes(BmSDK.TArray<BmSDK.Engine.SkeletalMeshComponent> ToReattach)
     {
-        var funcManaged = this.FindFunction("AttachChildMeshes", false);
+        if (__fn_AttachChildMeshes?.IsValid != true) __fn_AttachChildMeshes = this.FindFunction("AttachChildMeshes", true);
+        var funcManaged = __fn_AttachChildMeshes;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ToReattach, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -97,12 +99,14 @@ public partial class SkeletalMeshComponent : BmSDK.Engine.MeshComponent, BmSDK.I
         return;
     }
 
+    private static BmSDK.Function __fn_DetachChildMeshes;
     /// <summary>
     /// Function: DetachChildMeshes
     /// </summary>
     public unsafe virtual BmSDK.TArray<BmSDK.Engine.SkeletalMeshComponent> DetachChildMeshes()
     {
-        var funcManaged = this.FindFunction("DetachChildMeshes", false);
+        if (__fn_DetachChildMeshes?.IsValid != true) __fn_DetachChildMeshes = this.FindFunction("DetachChildMeshes", true);
+        var funcManaged = __fn_DetachChildMeshes;
         byte* paramsPtr = stackalloc byte[12];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -115,12 +119,14 @@ public partial class SkeletalMeshComponent : BmSDK.Engine.MeshComponent, BmSDK.I
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.SkeletalMeshComponent>>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_ResetRagdollCalmingMeasures;
     /// <summary>
     /// Function: ResetRagdollCalmingMeasures
     /// </summary>
     public unsafe virtual void ResetRagdollCalmingMeasures()
     {
-        var funcManaged = this.FindFunction("ResetRagdollCalmingMeasures", false);
+        if (__fn_ResetRagdollCalmingMeasures?.IsValid != true) __fn_ResetRagdollCalmingMeasures = this.FindFunction("ResetRagdollCalmingMeasures", true);
+        var funcManaged = __fn_ResetRagdollCalmingMeasures;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -133,12 +139,14 @@ public partial class SkeletalMeshComponent : BmSDK.Engine.MeshComponent, BmSDK.I
         return;
     }
 
+    private static BmSDK.Function __fn_SetDisableRagdollCalmingMeasures;
     /// <summary>
     /// Function: SetDisableRagdollCalmingMeasures
     /// </summary>
     public unsafe virtual void SetDisableRagdollCalmingMeasures(bool bEnabled)
     {
-        var funcManaged = this.FindFunction("SetDisableRagdollCalmingMeasures", false);
+        if (__fn_SetDisableRagdollCalmingMeasures?.IsValid != true) __fn_SetDisableRagdollCalmingMeasures = this.FindFunction("SetDisableRagdollCalmingMeasures", true);
+        var funcManaged = __fn_SetDisableRagdollCalmingMeasures;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bEnabled, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -152,12 +160,14 @@ public partial class SkeletalMeshComponent : BmSDK.Engine.MeshComponent, BmSDK.I
         return;
     }
 
+    private static BmSDK.Function __fn_SetDepthBias;
     /// <summary>
     /// Function: SetDepthBias
     /// </summary>
     public unsafe virtual void SetDepthBias(BmSDK.Engine.SkeletalMeshComponent.FDepthBiasData NewDepthBiasData)
     {
-        var funcManaged = this.FindFunction("SetDepthBias", false);
+        if (__fn_SetDepthBias?.IsValid != true) __fn_SetDepthBias = this.FindFunction("SetDepthBias", true);
+        var funcManaged = __fn_SetDepthBias;
         byte* paramsPtr = stackalloc byte[56];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewDepthBiasData, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -171,59 +181,69 @@ public partial class SkeletalMeshComponent : BmSDK.Engine.MeshComponent, BmSDK.I
         return;
     }
 
+    private static BmSDK.Function __fn_SkelMeshCompOnParticleSystemFinished;
     /// <summary>
     /// Function: SkelMeshCompOnParticleSystemFinished
     /// </summary>
     public unsafe virtual void SkelMeshCompOnParticleSystemFinished(BmSDK.Engine.ParticleSystemComponent PSC)
     {
-        var funcManaged = this.FindFunction("SkelMeshCompOnParticleSystemFinished", false);
+        if (__fn_SkelMeshCompOnParticleSystemFinished?.IsValid != true) __fn_SkelMeshCompOnParticleSystemFinished = this.FindFunction("SkelMeshCompOnParticleSystemFinished", true);
+        var funcManaged = __fn_SkelMeshCompOnParticleSystemFinished;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(PSC, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_PlayParticleEffect;
     /// <summary>
     /// Function: PlayParticleEffect
     /// </summary>
     public unsafe virtual bool PlayParticleEffect(BmSDK.Engine.AnimNotify_PlayParticleEffect AnimNotifyData)
     {
-        var funcManaged = this.FindFunction("PlayParticleEffect", false);
+        if (__fn_PlayParticleEffect?.IsValid != true) __fn_PlayParticleEffect = this.FindFunction("PlayParticleEffect", true);
+        var funcManaged = __fn_PlayParticleEffect;
         byte* paramsPtr = stackalloc byte[40];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(AnimNotifyData, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 4);
     }
 
+    private static BmSDK.Function __fn_CreateForceField;
     /// <summary>
     /// Function: CreateForceField
     /// </summary>
     public unsafe virtual bool CreateForceField(BmSDK.Engine.AnimNotify_ForceField AnimNotifyData)
     {
-        var funcManaged = this.FindFunction("CreateForceField", false);
+        if (__fn_CreateForceField?.IsValid != true) __fn_CreateForceField = this.FindFunction("CreateForceField", true);
+        var funcManaged = __fn_CreateForceField;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(AnimNotifyData, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 4);
     }
 
+    private static BmSDK.Function __fn_StopAnim;
     /// <summary>
     /// Function: StopAnim
     /// </summary>
     public unsafe virtual void StopAnim()
     {
-        var funcManaged = this.FindFunction("StopAnim", false);
+        if (__fn_StopAnim?.IsValid != true) __fn_StopAnim = this.FindFunction("StopAnim", true);
+        var funcManaged = __fn_StopAnim;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_PlayAnim;
     /// <summary>
     /// Function: PlayAnim
     /// </summary>
     public unsafe virtual void PlayAnim(BmSDK.FName AnimName, float Duration = default, bool bLoop = default, bool bRestartIfAlreadyPlaying = default, float StartTime = default, bool bPlayBackwards = default, float PlayRate = default)
     {
-        var funcManaged = this.FindFunction("PlayAnim", false);
+        if (__fn_PlayAnim?.IsValid != true) __fn_PlayAnim = this.FindFunction("PlayAnim", true);
+        var funcManaged = __fn_PlayAnim;
         byte* paramsPtr = stackalloc byte[40];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(AnimName, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Duration, paramsPtr + 8);
@@ -236,12 +256,14 @@ public partial class SkeletalMeshComponent : BmSDK.Engine.MeshComponent, BmSDK.I
         return;
     }
 
+    private static BmSDK.Function __fn_IsPermanentlyFixed;
     /// <summary>
     /// Function: IsPermanentlyFixed
     /// </summary>
     public unsafe virtual bool IsPermanentlyFixed()
     {
-        var funcManaged = this.FindFunction("IsPermanentlyFixed", false);
+        if (__fn_IsPermanentlyFixed?.IsValid != true) __fn_IsPermanentlyFixed = this.FindFunction("IsPermanentlyFixed", true);
+        var funcManaged = __fn_IsPermanentlyFixed;
         byte* paramsPtr = stackalloc byte[4];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -254,12 +276,13 @@ public partial class SkeletalMeshComponent : BmSDK.Engine.MeshComponent, BmSDK.I
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
+    private static BmSDK.FName __name_GetPhysicalMaterial;
     /// <summary>
     /// Function: GetPhysicalMaterial
     /// </summary>
     public unsafe override BmSDK.Engine.PhysicalMaterial GetPhysicalMaterial(int BodyIndex = default)
     {
-        var funcManaged = this.FindFunction("GetPhysicalMaterial", false);
+        var funcManaged = this.FindFunction(ref __name_GetPhysicalMaterial, "GetPhysicalMaterial", false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(BodyIndex, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -273,12 +296,14 @@ public partial class SkeletalMeshComponent : BmSDK.Engine.MeshComponent, BmSDK.I
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.PhysicalMaterial>(paramsPtr + 4);
     }
 
+    private static BmSDK.Function __fn_UpdatePermanentFixing;
     /// <summary>
     /// Function: UpdatePermanentFixing
     /// </summary>
     public unsafe virtual void UpdatePermanentFixing()
     {
-        var funcManaged = this.FindFunction("UpdatePermanentFixing", false);
+        if (__fn_UpdatePermanentFixing?.IsValid != true) __fn_UpdatePermanentFixing = this.FindFunction("UpdatePermanentFixing", true);
+        var funcManaged = __fn_UpdatePermanentFixing;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -291,12 +316,14 @@ public partial class SkeletalMeshComponent : BmSDK.Engine.MeshComponent, BmSDK.I
         return;
     }
 
+    private static BmSDK.Function __fn_UnHideBoneByName;
     /// <summary>
     /// Function: UnHideBoneByName
     /// </summary>
     public unsafe virtual void UnHideBoneByName(BmSDK.FName BoneName)
     {
-        var funcManaged = this.FindFunction("UnHideBoneByName", false);
+        if (__fn_UnHideBoneByName?.IsValid != true) __fn_UnHideBoneByName = this.FindFunction("UnHideBoneByName", true);
+        var funcManaged = __fn_UnHideBoneByName;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(BoneName, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -310,12 +337,14 @@ public partial class SkeletalMeshComponent : BmSDK.Engine.MeshComponent, BmSDK.I
         return;
     }
 
+    private static BmSDK.Function __fn_HideBoneByName;
     /// <summary>
     /// Function: HideBoneByName
     /// </summary>
     public unsafe virtual void HideBoneByName(BmSDK.FName BoneName, BmSDK.Engine.SkeletalMeshComponent.EPhysBodyOp PhysBodyOption)
     {
-        var funcManaged = this.FindFunction("HideBoneByName", false);
+        if (__fn_HideBoneByName?.IsValid != true) __fn_HideBoneByName = this.FindFunction("HideBoneByName", true);
+        var funcManaged = __fn_HideBoneByName;
         byte* paramsPtr = stackalloc byte[9];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(BoneName, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(PhysBodyOption, paramsPtr + 8);
@@ -330,12 +359,14 @@ public partial class SkeletalMeshComponent : BmSDK.Engine.MeshComponent, BmSDK.I
         return;
     }
 
+    private static BmSDK.Function __fn_SetFaceFXRegisterByOwner;
     /// <summary>
     /// Function: SetFaceFXRegisterByOwner
     /// </summary>
     public unsafe virtual void SetFaceFXRegisterByOwner(BmSDK.FString RegName, float RegVal, BmSDK.Engine.RSkeletalMeshComponent_Export.EFaceFXRegisterOwner RegOwner, float InterpDuration = default)
     {
-        var funcManaged = this.FindFunction("SetFaceFXRegisterByOwner", false);
+        if (__fn_SetFaceFXRegisterByOwner?.IsValid != true) __fn_SetFaceFXRegisterByOwner = this.FindFunction("SetFaceFXRegisterByOwner", true);
+        var funcManaged = __fn_SetFaceFXRegisterByOwner;
         byte* paramsPtr = stackalloc byte[24];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(RegName, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(RegVal, paramsPtr + 12);
@@ -352,12 +383,14 @@ public partial class SkeletalMeshComponent : BmSDK.Engine.MeshComponent, BmSDK.I
         return;
     }
 
+    private static BmSDK.Function __fn_SetFaceFXRegister;
     /// <summary>
     /// Function: SetFaceFXRegister
     /// </summary>
     public unsafe virtual void SetFaceFXRegister(BmSDK.FString RegName, float RegVal, BmSDK.Engine.SkeletalMeshComponent.EFaceFXRegOp RegOp, float InterpDuration = default)
     {
-        var funcManaged = this.FindFunction("SetFaceFXRegister", false);
+        if (__fn_SetFaceFXRegister?.IsValid != true) __fn_SetFaceFXRegister = this.FindFunction("SetFaceFXRegister", true);
+        var funcManaged = __fn_SetFaceFXRegister;
         byte* paramsPtr = stackalloc byte[24];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(RegName, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(RegVal, paramsPtr + 12);
@@ -374,12 +407,14 @@ public partial class SkeletalMeshComponent : BmSDK.Engine.MeshComponent, BmSDK.I
         return;
     }
 
+    private static BmSDK.Function __fn_IsPlayingFaceFXAnim;
     /// <summary>
     /// Function: IsPlayingFaceFXAnim
     /// </summary>
     public unsafe virtual bool IsPlayingFaceFXAnim()
     {
-        var funcManaged = this.FindFunction("IsPlayingFaceFXAnim", false);
+        if (__fn_IsPlayingFaceFXAnim?.IsValid != true) __fn_IsPlayingFaceFXAnim = this.FindFunction("IsPlayingFaceFXAnim", true);
+        var funcManaged = __fn_IsPlayingFaceFXAnim;
         byte* paramsPtr = stackalloc byte[4];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -392,12 +427,14 @@ public partial class SkeletalMeshComponent : BmSDK.Engine.MeshComponent, BmSDK.I
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_StopFaceFXAnim;
     /// <summary>
     /// Function: StopFaceFXAnim
     /// </summary>
     public unsafe virtual void StopFaceFXAnim()
     {
-        var funcManaged = this.FindFunction("StopFaceFXAnim", false);
+        if (__fn_StopFaceFXAnim?.IsValid != true) __fn_StopFaceFXAnim = this.FindFunction("StopFaceFXAnim", true);
+        var funcManaged = __fn_StopFaceFXAnim;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -410,12 +447,14 @@ public partial class SkeletalMeshComponent : BmSDK.Engine.MeshComponent, BmSDK.I
         return;
     }
 
+    private static BmSDK.Function __fn_PlayFaceFXAnim;
     /// <summary>
     /// Function: PlayFaceFXAnim
     /// </summary>
     public unsafe virtual bool PlayFaceFXAnim(BmSDK.Engine.FaceFXAnimSet FaceFXAnimSetRef, BmSDK.FString AnimName, BmSDK.FString GroupName, BmSDK.Engine.RDialogueEvent DialogueEvent)
     {
-        var funcManaged = this.FindFunction("PlayFaceFXAnim", false);
+        if (__fn_PlayFaceFXAnim?.IsValid != true) __fn_PlayFaceFXAnim = this.FindFunction("PlayFaceFXAnim", true);
+        var funcManaged = __fn_PlayFaceFXAnim;
         byte* paramsPtr = stackalloc byte[36];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(FaceFXAnimSetRef, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(AnimName, paramsPtr + 4);
@@ -432,12 +471,14 @@ public partial class SkeletalMeshComponent : BmSDK.Engine.MeshComponent, BmSDK.I
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 32);
     }
 
+    private static BmSDK.Function __fn_UpdateAnimations;
     /// <summary>
     /// Function: UpdateAnimations
     /// </summary>
     public unsafe virtual void UpdateAnimations()
     {
-        var funcManaged = this.FindFunction("UpdateAnimations", false);
+        if (__fn_UpdateAnimations?.IsValid != true) __fn_UpdateAnimations = this.FindFunction("UpdateAnimations", true);
+        var funcManaged = __fn_UpdateAnimations;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -450,12 +491,14 @@ public partial class SkeletalMeshComponent : BmSDK.Engine.MeshComponent, BmSDK.I
         return;
     }
 
+    private static BmSDK.Function __fn_ForceSkelUpdate;
     /// <summary>
     /// Function: ForceSkelUpdate
     /// </summary>
     public unsafe virtual void ForceSkelUpdate()
     {
-        var funcManaged = this.FindFunction("ForceSkelUpdate", false);
+        if (__fn_ForceSkelUpdate?.IsValid != true) __fn_ForceSkelUpdate = this.FindFunction("ForceSkelUpdate", true);
+        var funcManaged = __fn_ForceSkelUpdate;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -468,12 +511,14 @@ public partial class SkeletalMeshComponent : BmSDK.Engine.MeshComponent, BmSDK.I
         return;
     }
 
+    private static BmSDK.Function __fn_UpdateRBBonesFromSpaceBases;
     /// <summary>
     /// Function: UpdateRBBonesFromSpaceBases
     /// </summary>
     public unsafe virtual void UpdateRBBonesFromSpaceBases(bool bMoveUnfixedBodies, bool bTeleport)
     {
-        var funcManaged = this.FindFunction("UpdateRBBonesFromSpaceBases", false);
+        if (__fn_UpdateRBBonesFromSpaceBases?.IsValid != true) __fn_UpdateRBBonesFromSpaceBases = this.FindFunction("UpdateRBBonesFromSpaceBases", true);
+        var funcManaged = __fn_UpdateRBBonesFromSpaceBases;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bMoveUnfixedBodies, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bTeleport, paramsPtr + 4);
@@ -488,12 +533,14 @@ public partial class SkeletalMeshComponent : BmSDK.Engine.MeshComponent, BmSDK.I
         return;
     }
 
+    private static BmSDK.Function __fn_SetHasPhysicsAssetInstance;
     /// <summary>
     /// Function: SetHasPhysicsAssetInstance
     /// </summary>
     public unsafe virtual void SetHasPhysicsAssetInstance(bool bAllowInstance)
     {
-        var funcManaged = this.FindFunction("SetHasPhysicsAssetInstance", false);
+        if (__fn_SetHasPhysicsAssetInstance?.IsValid != true) __fn_SetHasPhysicsAssetInstance = this.FindFunction("SetHasPhysicsAssetInstance", true);
+        var funcManaged = __fn_SetHasPhysicsAssetInstance;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bAllowInstance, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -507,12 +554,14 @@ public partial class SkeletalMeshComponent : BmSDK.Engine.MeshComponent, BmSDK.I
         return;
     }
 
+    private static BmSDK.Function __fn_FindBodyInstanceNamed;
     /// <summary>
     /// Function: FindBodyInstanceNamed
     /// </summary>
     public unsafe virtual BmSDK.Engine.RB_BodyInstance FindBodyInstanceNamed(BmSDK.FName BoneName)
     {
-        var funcManaged = this.FindFunction("FindBodyInstanceNamed", false);
+        if (__fn_FindBodyInstanceNamed?.IsValid != true) __fn_FindBodyInstanceNamed = this.FindFunction("FindBodyInstanceNamed", true);
+        var funcManaged = __fn_FindBodyInstanceNamed;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(BoneName, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -526,12 +575,14 @@ public partial class SkeletalMeshComponent : BmSDK.Engine.MeshComponent, BmSDK.I
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.RB_BodyInstance>(paramsPtr + 8);
     }
 
+    private static BmSDK.Function __fn_SetParentAnimComponent;
     /// <summary>
     /// Function: SetParentAnimComponent
     /// </summary>
     public unsafe virtual void SetParentAnimComponent(BmSDK.Engine.SkeletalMeshComponent NewParentAnimComp)
     {
-        var funcManaged = this.FindFunction("SetParentAnimComponent", false);
+        if (__fn_SetParentAnimComponent?.IsValid != true) __fn_SetParentAnimComponent = this.FindFunction("SetParentAnimComponent", true);
+        var funcManaged = __fn_SetParentAnimComponent;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewParentAnimComp, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -545,12 +596,14 @@ public partial class SkeletalMeshComponent : BmSDK.Engine.MeshComponent, BmSDK.I
         return;
     }
 
+    private static BmSDK.Function __fn_SetAnimTreeTemplate;
     /// <summary>
     /// Function: SetAnimTreeTemplate
     /// </summary>
     public unsafe virtual void SetAnimTreeTemplate(BmSDK.Engine.AnimTree NewTemplate)
     {
-        var funcManaged = this.FindFunction("SetAnimTreeTemplate", false);
+        if (__fn_SetAnimTreeTemplate?.IsValid != true) __fn_SetAnimTreeTemplate = this.FindFunction("SetAnimTreeTemplate", true);
+        var funcManaged = __fn_SetAnimTreeTemplate;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewTemplate, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -564,12 +617,14 @@ public partial class SkeletalMeshComponent : BmSDK.Engine.MeshComponent, BmSDK.I
         return;
     }
 
+    private static BmSDK.Function __fn_GetBoneNames;
     /// <summary>
     /// Function: GetBoneNames
     /// </summary>
     public unsafe virtual void GetBoneNames(out BmSDK.TArray<BmSDK.FName> BoneNames)
     {
-        var funcManaged = this.FindFunction("GetBoneNames", false);
+        if (__fn_GetBoneNames?.IsValid != true) __fn_GetBoneNames = this.FindFunction("GetBoneNames", true);
+        var funcManaged = __fn_GetBoneNames;
         byte* paramsPtr = stackalloc byte[12];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -583,12 +638,14 @@ public partial class SkeletalMeshComponent : BmSDK.Engine.MeshComponent, BmSDK.I
         return;
     }
 
+    private static BmSDK.Function __fn_GetParentBone;
     /// <summary>
     /// Function: GetParentBone
     /// </summary>
     public unsafe virtual BmSDK.FName GetParentBone(BmSDK.FName BoneName)
     {
-        var funcManaged = this.FindFunction("GetParentBone", false);
+        if (__fn_GetParentBone?.IsValid != true) __fn_GetParentBone = this.FindFunction("GetParentBone", true);
+        var funcManaged = __fn_GetParentBone;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(BoneName, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -602,12 +659,14 @@ public partial class SkeletalMeshComponent : BmSDK.Engine.MeshComponent, BmSDK.I
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(paramsPtr + 8);
     }
 
+    private static BmSDK.Function __fn_GetBoneScale;
     /// <summary>
     /// Function: GetBoneScale
     /// </summary>
     public unsafe virtual float GetBoneScale(int BoneIndex)
     {
-        var funcManaged = this.FindFunction("GetBoneScale", false);
+        if (__fn_GetBoneScale?.IsValid != true) __fn_GetBoneScale = this.FindFunction("GetBoneScale", true);
+        var funcManaged = __fn_GetBoneScale;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(BoneIndex, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -621,12 +680,14 @@ public partial class SkeletalMeshComponent : BmSDK.Engine.MeshComponent, BmSDK.I
         return BmSDK.Framework.MarshalUtil.ToManaged<float>(paramsPtr + 4);
     }
 
+    private static BmSDK.Function __fn_GetBoneMatrix;
     /// <summary>
     /// Function: GetBoneMatrix
     /// </summary>
     public unsafe virtual BmSDK.GameObject.FMatrix GetBoneMatrix(int BoneIndex)
     {
-        var funcManaged = this.FindFunction("GetBoneMatrix", false);
+        if (__fn_GetBoneMatrix?.IsValid != true) __fn_GetBoneMatrix = this.FindFunction("GetBoneMatrix", true);
+        var funcManaged = __fn_GetBoneMatrix;
         byte* paramsPtr = stackalloc byte[80];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(BoneIndex, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -640,12 +701,14 @@ public partial class SkeletalMeshComponent : BmSDK.Engine.MeshComponent, BmSDK.I
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.GameObject.FMatrix>(paramsPtr + 16);
     }
 
+    private static BmSDK.Function __fn_MatchRefBone;
     /// <summary>
     /// Function: MatchRefBone
     /// </summary>
     public unsafe virtual int MatchRefBone(BmSDK.FName BoneName)
     {
-        var funcManaged = this.FindFunction("MatchRefBone", false);
+        if (__fn_MatchRefBone?.IsValid != true) __fn_MatchRefBone = this.FindFunction("MatchRefBone", true);
+        var funcManaged = __fn_MatchRefBone;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(BoneName, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -659,12 +722,14 @@ public partial class SkeletalMeshComponent : BmSDK.Engine.MeshComponent, BmSDK.I
         return BmSDK.Framework.MarshalUtil.ToManaged<int>(paramsPtr + 8);
     }
 
+    private static BmSDK.Function __fn_GetBoneLocation;
     /// <summary>
     /// Function: GetBoneLocation
     /// </summary>
     public unsafe virtual System.Numerics.Vector3 GetBoneLocation(BmSDK.FName BoneName, int Space = default)
     {
-        var funcManaged = this.FindFunction("GetBoneLocation", false);
+        if (__fn_GetBoneLocation?.IsValid != true) __fn_GetBoneLocation = this.FindFunction("GetBoneLocation", true);
+        var funcManaged = __fn_GetBoneLocation;
         byte* paramsPtr = stackalloc byte[24];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(BoneName, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Space, paramsPtr + 8);
@@ -679,12 +744,14 @@ public partial class SkeletalMeshComponent : BmSDK.Engine.MeshComponent, BmSDK.I
         return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 12);
     }
 
+    private static BmSDK.Function __fn_GetBoneQuaternion;
     /// <summary>
     /// Function: GetBoneQuaternion
     /// </summary>
     public unsafe virtual BmSDK.GameObject.FQuat GetBoneQuaternion(BmSDK.FName BoneName, int Space = default)
     {
-        var funcManaged = this.FindFunction("GetBoneQuaternion", false);
+        if (__fn_GetBoneQuaternion?.IsValid != true) __fn_GetBoneQuaternion = this.FindFunction("GetBoneQuaternion", true);
+        var funcManaged = __fn_GetBoneQuaternion;
         byte* paramsPtr = stackalloc byte[32];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(BoneName, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Space, paramsPtr + 8);
@@ -699,12 +766,14 @@ public partial class SkeletalMeshComponent : BmSDK.Engine.MeshComponent, BmSDK.I
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.GameObject.FQuat>(paramsPtr + 16);
     }
 
+    private static BmSDK.Function __fn_FindMorphNode;
     /// <summary>
     /// Function: FindMorphNode
     /// </summary>
     public unsafe virtual BmSDK.Engine.MorphNodeBase FindMorphNode(BmSDK.FName InNodeName)
     {
-        var funcManaged = this.FindFunction("FindMorphNode", false);
+        if (__fn_FindMorphNode?.IsValid != true) __fn_FindMorphNode = this.FindFunction("FindMorphNode", true);
+        var funcManaged = __fn_FindMorphNode;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(InNodeName, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -718,12 +787,14 @@ public partial class SkeletalMeshComponent : BmSDK.Engine.MeshComponent, BmSDK.I
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.MorphNodeBase>(paramsPtr + 8);
     }
 
+    private static BmSDK.Function __fn_FindSkelControl;
     /// <summary>
     /// Function: FindSkelControl
     /// </summary>
     public unsafe virtual BmSDK.Engine.SkelControlBase FindSkelControl(BmSDK.FName InControlName)
     {
-        var funcManaged = this.FindFunction("FindSkelControl", false);
+        if (__fn_FindSkelControl?.IsValid != true) __fn_FindSkelControl = this.FindFunction("FindSkelControl", true);
+        var funcManaged = __fn_FindSkelControl;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(InControlName, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -737,12 +808,14 @@ public partial class SkeletalMeshComponent : BmSDK.Engine.MeshComponent, BmSDK.I
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.SkelControlBase>(paramsPtr + 8);
     }
 
+    private static BmSDK.Function __fn_FindAnimNode;
     /// <summary>
     /// Function: FindAnimNode
     /// </summary>
     public unsafe virtual BmSDK.Engine.AnimNode FindAnimNode(BmSDK.FName InNodeName)
     {
-        var funcManaged = this.FindFunction("FindAnimNode", false);
+        if (__fn_FindAnimNode?.IsValid != true) __fn_FindAnimNode = this.FindFunction("FindAnimNode", true);
+        var funcManaged = __fn_FindAnimNode;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(InNodeName, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -756,24 +829,28 @@ public partial class SkeletalMeshComponent : BmSDK.Engine.MeshComponent, BmSDK.I
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AnimNode>(paramsPtr + 8);
     }
 
+    private static BmSDK.Function __fn_GetAnimLength;
     /// <summary>
     /// Function: GetAnimLength
     /// </summary>
     public unsafe virtual float GetAnimLength(BmSDK.FName AnimSeqName)
     {
-        var funcManaged = this.FindFunction("GetAnimLength", false);
+        if (__fn_GetAnimLength?.IsValid != true) __fn_GetAnimLength = this.FindFunction("GetAnimLength", true);
+        var funcManaged = __fn_GetAnimLength;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(AnimSeqName, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<float>(paramsPtr + 8);
     }
 
+    private static BmSDK.Function __fn_FindAnimSequence;
     /// <summary>
     /// Function: FindAnimSequence
     /// </summary>
     public unsafe virtual BmSDK.Engine.AnimSequence FindAnimSequence(BmSDK.FName AnimSeqName)
     {
-        var funcManaged = this.FindFunction("FindAnimSequence", false);
+        if (__fn_FindAnimSequence?.IsValid != true) __fn_FindAnimSequence = this.FindFunction("FindAnimSequence", true);
+        var funcManaged = __fn_FindAnimSequence;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(AnimSeqName, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -787,12 +864,14 @@ public partial class SkeletalMeshComponent : BmSDK.Engine.MeshComponent, BmSDK.I
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AnimSequence>(paramsPtr + 8);
     }
 
+    private static BmSDK.Function __fn_EnableApexClothing;
     /// <summary>
     /// Function: EnableApexClothing
     /// </summary>
     public unsafe virtual void EnableApexClothing()
     {
-        var funcManaged = this.FindFunction("EnableApexClothing", false);
+        if (__fn_EnableApexClothing?.IsValid != true) __fn_EnableApexClothing = this.FindFunction("EnableApexClothing", true);
+        var funcManaged = __fn_EnableApexClothing;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -805,12 +884,14 @@ public partial class SkeletalMeshComponent : BmSDK.Engine.MeshComponent, BmSDK.I
         return;
     }
 
+    private static BmSDK.Function __fn_DisableApexClothing;
     /// <summary>
     /// Function: DisableApexClothing
     /// </summary>
     public unsafe virtual void DisableApexClothing()
     {
-        var funcManaged = this.FindFunction("DisableApexClothing", false);
+        if (__fn_DisableApexClothing?.IsValid != true) __fn_DisableApexClothing = this.FindFunction("DisableApexClothing", true);
+        var funcManaged = __fn_DisableApexClothing;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -823,12 +904,14 @@ public partial class SkeletalMeshComponent : BmSDK.Engine.MeshComponent, BmSDK.I
         return;
     }
 
+    private static BmSDK.Function __fn_ForceApexClothingTeleportAndReset;
     /// <summary>
     /// Function: ForceApexClothingTeleportAndReset
     /// </summary>
     public unsafe virtual void ForceApexClothingTeleportAndReset()
     {
-        var funcManaged = this.FindFunction("ForceApexClothingTeleportAndReset", false);
+        if (__fn_ForceApexClothingTeleportAndReset?.IsValid != true) __fn_ForceApexClothingTeleportAndReset = this.FindFunction("ForceApexClothingTeleportAndReset", true);
+        var funcManaged = __fn_ForceApexClothingTeleportAndReset;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -841,12 +924,14 @@ public partial class SkeletalMeshComponent : BmSDK.Engine.MeshComponent, BmSDK.I
         return;
     }
 
+    private static BmSDK.Function __fn_SetEnableClothingSimulation;
     /// <summary>
     /// Function: SetEnableClothingSimulation
     /// </summary>
     public unsafe virtual void SetEnableClothingSimulation(bool bInEnable)
     {
-        var funcManaged = this.FindFunction("SetEnableClothingSimulation", false);
+        if (__fn_SetEnableClothingSimulation?.IsValid != true) __fn_SetEnableClothingSimulation = this.FindFunction("SetEnableClothingSimulation", true);
+        var funcManaged = __fn_SetEnableClothingSimulation;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bInEnable, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -860,12 +945,14 @@ public partial class SkeletalMeshComponent : BmSDK.Engine.MeshComponent, BmSDK.I
         return;
     }
 
+    private static BmSDK.Function __fn_SetClothFrozen;
     /// <summary>
     /// Function: SetClothFrozen
     /// </summary>
     public unsafe virtual void SetClothFrozen(bool bNewFrozen)
     {
-        var funcManaged = this.FindFunction("SetClothFrozen", false);
+        if (__fn_SetClothFrozen?.IsValid != true) __fn_SetClothFrozen = this.FindFunction("SetClothFrozen", true);
+        var funcManaged = __fn_SetClothFrozen;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bNewFrozen, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -879,12 +966,14 @@ public partial class SkeletalMeshComponent : BmSDK.Engine.MeshComponent, BmSDK.I
         return;
     }
 
+    private static BmSDK.Function __fn_SetEnableClothSimulation;
     /// <summary>
     /// Function: SetEnableClothSimulation
     /// </summary>
     public unsafe virtual void SetEnableClothSimulation(bool bInEnable)
     {
-        var funcManaged = this.FindFunction("SetEnableClothSimulation", false);
+        if (__fn_SetEnableClothSimulation?.IsValid != true) __fn_SetEnableClothSimulation = this.FindFunction("SetEnableClothSimulation", true);
+        var funcManaged = __fn_SetEnableClothSimulation;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bInEnable, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -898,12 +987,14 @@ public partial class SkeletalMeshComponent : BmSDK.Engine.MeshComponent, BmSDK.I
         return;
     }
 
+    private static BmSDK.Function __fn_SetForceRefPose;
     /// <summary>
     /// Function: SetForceRefPose
     /// </summary>
     public unsafe virtual void SetForceRefPose(bool bNewForceRefPose)
     {
-        var funcManaged = this.FindFunction("SetForceRefPose", false);
+        if (__fn_SetForceRefPose?.IsValid != true) __fn_SetForceRefPose = this.FindFunction("SetForceRefPose", true);
+        var funcManaged = __fn_SetForceRefPose;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bNewForceRefPose, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -917,12 +1008,14 @@ public partial class SkeletalMeshComponent : BmSDK.Engine.MeshComponent, BmSDK.I
         return;
     }
 
+    private static BmSDK.Function __fn_SetPhysicsAsset;
     /// <summary>
     /// Function: SetPhysicsAsset
     /// </summary>
     public unsafe virtual void SetPhysicsAsset(BmSDK.Engine.PhysicsAsset NewPhysicsAsset, bool bForceReInit = default)
     {
-        var funcManaged = this.FindFunction("SetPhysicsAsset", false);
+        if (__fn_SetPhysicsAsset?.IsValid != true) __fn_SetPhysicsAsset = this.FindFunction("SetPhysicsAsset", true);
+        var funcManaged = __fn_SetPhysicsAsset;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewPhysicsAsset, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bForceReInit, paramsPtr + 4);
@@ -937,12 +1030,14 @@ public partial class SkeletalMeshComponent : BmSDK.Engine.MeshComponent, BmSDK.I
         return;
     }
 
+    private static BmSDK.Function __fn_SetSkeletalMesh;
     /// <summary>
     /// Function: SetSkeletalMesh
     /// </summary>
     public unsafe virtual void SetSkeletalMesh(BmSDK.Engine.SkeletalMesh NewMesh, bool bKeepSpaceBases = default)
     {
-        var funcManaged = this.FindFunction("SetSkeletalMesh", false);
+        if (__fn_SetSkeletalMesh?.IsValid != true) __fn_SetSkeletalMesh = this.FindFunction("SetSkeletalMesh", true);
+        var funcManaged = __fn_SetSkeletalMesh;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewMesh, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bKeepSpaceBases, paramsPtr + 4);
@@ -957,12 +1052,14 @@ public partial class SkeletalMeshComponent : BmSDK.Engine.MeshComponent, BmSDK.I
         return;
     }
 
+    private static BmSDK.Function __fn_SetThermalMaterial;
     /// <summary>
     /// Function: SetThermalMaterial
     /// </summary>
     public unsafe virtual void SetThermalMaterial(int ElementIndex, BmSDK.Engine.MaterialInterface Material)
     {
-        var funcManaged = this.FindFunction("SetThermalMaterial", false);
+        if (__fn_SetThermalMaterial?.IsValid != true) __fn_SetThermalMaterial = this.FindFunction("SetThermalMaterial", true);
+        var funcManaged = __fn_SetThermalMaterial;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ElementIndex, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Material, paramsPtr + 4);
@@ -977,12 +1074,14 @@ public partial class SkeletalMeshComponent : BmSDK.Engine.MeshComponent, BmSDK.I
         return;
     }
 
+    private static BmSDK.Function __fn_SetXRayMaterial;
     /// <summary>
     /// Function: SetXRayMaterial
     /// </summary>
     public unsafe virtual void SetXRayMaterial(int ElementIndex, BmSDK.Engine.MaterialInterface Material)
     {
-        var funcManaged = this.FindFunction("SetXRayMaterial", false);
+        if (__fn_SetXRayMaterial?.IsValid != true) __fn_SetXRayMaterial = this.FindFunction("SetXRayMaterial", true);
+        var funcManaged = __fn_SetXRayMaterial;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ElementIndex, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Material, paramsPtr + 4);
@@ -997,12 +1096,14 @@ public partial class SkeletalMeshComponent : BmSDK.Engine.MeshComponent, BmSDK.I
         return;
     }
 
+    private static BmSDK.Function __fn_GetSocketByName;
     /// <summary>
     /// Function: GetSocketByName
     /// </summary>
     public unsafe virtual BmSDK.Engine.SkeletalMeshSocket GetSocketByName(BmSDK.FName InSocketName)
     {
-        var funcManaged = this.FindFunction("GetSocketByName", false);
+        if (__fn_GetSocketByName?.IsValid != true) __fn_GetSocketByName = this.FindFunction("GetSocketByName", true);
+        var funcManaged = __fn_GetSocketByName;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(InSocketName, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -1016,12 +1117,14 @@ public partial class SkeletalMeshComponent : BmSDK.Engine.MeshComponent, BmSDK.I
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.SkeletalMeshSocket>(paramsPtr + 8);
     }
 
+    private static BmSDK.Function __fn_GetSocketWorldLocationAndRotation;
     /// <summary>
     /// Function: GetSocketWorldLocationAndRotation
     /// </summary>
     public unsafe virtual bool GetSocketWorldLocationAndRotation(BmSDK.FName InSocketName, out System.Numerics.Vector3 OutLocation, out BmSDK.Rotator OutRotation, int Space)
     {
-        var funcManaged = this.FindFunction("GetSocketWorldLocationAndRotation", false);
+        if (__fn_GetSocketWorldLocationAndRotation?.IsValid != true) __fn_GetSocketWorldLocationAndRotation = this.FindFunction("GetSocketWorldLocationAndRotation", true);
+        var funcManaged = __fn_GetSocketWorldLocationAndRotation;
         byte* paramsPtr = stackalloc byte[40];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(InSocketName, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Space, paramsPtr + 32);
@@ -1038,12 +1141,14 @@ public partial class SkeletalMeshComponent : BmSDK.Engine.MeshComponent, BmSDK.I
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 36);
     }
 
+    private static BmSDK.Function __fn_AttachComponentToSocket;
     /// <summary>
     /// Function: AttachComponentToSocket
     /// </summary>
     public unsafe virtual void AttachComponentToSocket(BmSDK.Engine.ActorComponent Component, BmSDK.FName SocketName)
     {
-        var funcManaged = this.FindFunction("AttachComponentToSocket", false);
+        if (__fn_AttachComponentToSocket?.IsValid != true) __fn_AttachComponentToSocket = this.FindFunction("AttachComponentToSocket", true);
+        var funcManaged = __fn_AttachComponentToSocket;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Component, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(SocketName, paramsPtr + 4);
@@ -1058,12 +1163,14 @@ public partial class SkeletalMeshComponent : BmSDK.Engine.MeshComponent, BmSDK.I
         return;
     }
 
+    private static BmSDK.Function __fn_DetachComponent;
     /// <summary>
     /// Function: DetachComponent
     /// </summary>
     public unsafe virtual void DetachComponent(BmSDK.Engine.ActorComponent Component)
     {
-        var funcManaged = this.FindFunction("DetachComponent", false);
+        if (__fn_DetachComponent?.IsValid != true) __fn_DetachComponent = this.FindFunction("DetachComponent", true);
+        var funcManaged = __fn_DetachComponent;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Component, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -1077,12 +1184,14 @@ public partial class SkeletalMeshComponent : BmSDK.Engine.MeshComponent, BmSDK.I
         return;
     }
 
+    private static BmSDK.Function __fn_AttachComponent;
     /// <summary>
     /// Function: AttachComponent
     /// </summary>
     public unsafe virtual void AttachComponent(BmSDK.Engine.ActorComponent Component, BmSDK.FName BoneName, System.Numerics.Vector3 RelativeLocation = default, BmSDK.Rotator RelativeRotation = default, System.Numerics.Vector3 RelativeScale = default)
     {
-        var funcManaged = this.FindFunction("AttachComponent", false);
+        if (__fn_AttachComponent?.IsValid != true) __fn_AttachComponent = this.FindFunction("AttachComponent", true);
+        var funcManaged = __fn_AttachComponent;
         byte* paramsPtr = stackalloc byte[48];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Component, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(BoneName, paramsPtr + 4);

@@ -78,57 +78,65 @@ public partial class RSpecialMoveInstance_SharkPoolRescue : BmSDK.BmGame.RSpecia
         where TComponent : class, Framework.IScriptComponent<RSpecialMoveInstance_SharkPoolRescue>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_FailedStruggle;
     /// <summary>
     /// Function: FailedStruggle
     /// </summary>
     public unsafe virtual void FailedStruggle()
     {
-        var funcManaged = this.FindFunction("FailedStruggle", false);
+        if (__fn_FailedStruggle?.IsValid != true) __fn_FailedStruggle = this.FindFunction("FailedStruggle", true);
+        var funcManaged = __fn_FailedStruggle;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_FadeIn;
     /// <summary>
     /// Function: FadeIn
     /// </summary>
     public unsafe virtual void FadeIn()
     {
-        var funcManaged = this.FindFunction("FadeIn", false);
+        if (__fn_FadeIn?.IsValid != true) __fn_FadeIn = this.FindFunction("FadeIn", true);
+        var funcManaged = __fn_FadeIn;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_FadeOut;
     /// <summary>
     /// Function: FadeOut
     /// </summary>
     public unsafe virtual void FadeOut()
     {
-        var funcManaged = this.FindFunction("FadeOut", false);
+        if (__fn_FadeOut?.IsValid != true) __fn_FadeOut = this.FindFunction("FadeOut", true);
+        var funcManaged = __fn_FadeOut;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_UpdateSpecialMove;
     /// <summary>
     /// Function: UpdateSpecialMove
     /// </summary>
     public unsafe override bool UpdateSpecialMove(float DeltaTime)
     {
-        var funcManaged = this.FindFunction("UpdateSpecialMove", false);
+        var funcManaged = this.FindFunction(ref __name_UpdateSpecialMove, "UpdateSpecialMove", false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 4);
     }
 
+    private static BmSDK.FName __name_TriggerSpecialMove;
     /// <summary>
     /// Function: TriggerSpecialMove
     /// </summary>
     public unsafe override void TriggerSpecialMove(BmSDK.BmGame.RPawnPlayer.FEnvironmentSpecialMoveLocator MoveLocation)
     {
-        var funcManaged = this.FindFunction("TriggerSpecialMove", false);
+        var funcManaged = this.FindFunction(ref __name_TriggerSpecialMove, "TriggerSpecialMove", false);
         byte* paramsPtr = stackalloc byte[112];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(MoveLocation, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);

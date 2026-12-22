@@ -78,123 +78,145 @@ public partial class RSeqAct_FullScreenPlayer : BmSDK.Engine.SeqAct_Latent, BmSD
         where TComponent : class, Framework.IScriptComponent<RSeqAct_FullScreenPlayer>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_GetObjClassVersion;
     /// <summary>
     /// Function: GetObjClassVersion
     /// </summary>
     public unsafe static int GetObjClassVersion()
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("GetObjClassVersion", true);
+        if (__fn_GetObjClassVersion?.IsValid != true) __fn_GetObjClassVersion = StaticClass().DefaultObject.FindFunction("GetObjClassVersion", true);
+        var funcManaged = __fn_GetObjClassVersion;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(StaticClass().DefaultObject.Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<int>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_MovieEnded;
     /// <summary>
     /// Function: MovieEnded
     /// </summary>
     public unsafe virtual void MovieEnded(bool bCheckMovieFinishedForPause)
     {
-        var funcManaged = this.FindFunction("MovieEnded", false);
+        if (__fn_MovieEnded?.IsValid != true) __fn_MovieEnded = this.FindFunction("MovieEnded", true);
+        var funcManaged = __fn_MovieEnded;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bCheckMovieFinishedForPause, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_MovieAboutToFinish;
     /// <summary>
     /// Function: MovieAboutToFinish
     /// </summary>
     public unsafe virtual void MovieAboutToFinish()
     {
-        var funcManaged = this.FindFunction("MovieAboutToFinish", false);
+        if (__fn_MovieAboutToFinish?.IsValid != true) __fn_MovieAboutToFinish = this.FindFunction("MovieAboutToFinish", true);
+        var funcManaged = __fn_MovieAboutToFinish;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_EndCinematicMode;
     /// <summary>
     /// Function: EndCinematicMode
     /// </summary>
     public unsafe virtual void EndCinematicMode()
     {
-        var funcManaged = this.FindFunction("EndCinematicMode", false);
+        if (__fn_EndCinematicMode?.IsValid != true) __fn_EndCinematicMode = this.FindFunction("EndCinematicMode", true);
+        var funcManaged = __fn_EndCinematicMode;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_PreStartMovie;
     /// <summary>
     /// Function: PreStartMovie
     /// </summary>
     public unsafe virtual void PreStartMovie()
     {
-        var funcManaged = this.FindFunction("PreStartMovie", false);
+        if (__fn_PreStartMovie?.IsValid != true) __fn_PreStartMovie = this.FindFunction("PreStartMovie", true);
+        var funcManaged = __fn_PreStartMovie;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_MovieFinished;
     /// <summary>
     /// Function: MovieFinished
     /// </summary>
     public unsafe virtual void MovieFinished()
     {
-        var funcManaged = this.FindFunction("MovieFinished", false);
+        if (__fn_MovieFinished?.IsValid != true) __fn_MovieFinished = this.FindFunction("MovieFinished", true);
+        var funcManaged = __fn_MovieFinished;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_InputStop;
     /// <summary>
     /// Function: InputStop
     /// </summary>
     public unsafe virtual void InputStop()
     {
-        var funcManaged = this.FindFunction("InputStop", false);
+        if (__fn_InputStop?.IsValid != true) __fn_InputStop = this.FindFunction("InputStop", true);
+        var funcManaged = __fn_InputStop;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_InputPlay;
     /// <summary>
     /// Function: InputPlay
     /// </summary>
     public unsafe virtual void InputPlay()
     {
-        var funcManaged = this.FindFunction("InputPlay", false);
+        if (__fn_InputPlay?.IsValid != true) __fn_InputPlay = this.FindFunction("InputPlay", true);
+        var funcManaged = __fn_InputPlay;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_WipeRumble;
     /// <summary>
     /// Function: WipeRumble
     /// </summary>
     public unsafe virtual void WipeRumble()
     {
-        var funcManaged = this.FindFunction("WipeRumble", false);
+        if (__fn_WipeRumble?.IsValid != true) __fn_WipeRumble = this.FindFunction("WipeRumble", true);
+        var funcManaged = __fn_WipeRumble;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_ClearRumble;
     /// <summary>
     /// Function: ClearRumble
     /// </summary>
     public unsafe virtual void ClearRumble()
     {
-        var funcManaged = this.FindFunction("ClearRumble", false);
+        if (__fn_ClearRumble?.IsValid != true) __fn_ClearRumble = this.FindFunction("ClearRumble", true);
+        var funcManaged = __fn_ClearRumble;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_StopAudio;
     /// <summary>
     /// Function: StopAudio
     /// </summary>
     public unsafe virtual void StopAudio()
     {
-        var funcManaged = this.FindFunction("StopAudio", false);
+        if (__fn_StopAudio?.IsValid != true) __fn_StopAudio = this.FindFunction("StopAudio", true);
+        var funcManaged = __fn_StopAudio;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -207,12 +229,14 @@ public partial class RSeqAct_FullScreenPlayer : BmSDK.Engine.SeqAct_Latent, BmSD
         return;
     }
 
+    private static BmSDK.Function __fn_WasSkipped;
     /// <summary>
     /// Function: WasSkipped
     /// </summary>
     public unsafe virtual bool WasSkipped()
     {
-        var funcManaged = this.FindFunction("WasSkipped", false);
+        if (__fn_WasSkipped?.IsValid != true) __fn_WasSkipped = this.FindFunction("WasSkipped", true);
+        var funcManaged = __fn_WasSkipped;
         byte* paramsPtr = stackalloc byte[4];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -225,12 +249,14 @@ public partial class RSeqAct_FullScreenPlayer : BmSDK.Engine.SeqAct_Latent, BmSD
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_StopMovie;
     /// <summary>
     /// Function: StopMovie
     /// </summary>
     public unsafe virtual void StopMovie()
     {
-        var funcManaged = this.FindFunction("StopMovie", false);
+        if (__fn_StopMovie?.IsValid != true) __fn_StopMovie = this.FindFunction("StopMovie", true);
+        var funcManaged = __fn_StopMovie;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -243,12 +269,14 @@ public partial class RSeqAct_FullScreenPlayer : BmSDK.Engine.SeqAct_Latent, BmSD
         return;
     }
 
+    private static BmSDK.Function __fn_PlayMovie;
     /// <summary>
     /// Function: PlayMovie
     /// </summary>
     public unsafe virtual void PlayMovie()
     {
-        var funcManaged = this.FindFunction("PlayMovie", false);
+        if (__fn_PlayMovie?.IsValid != true) __fn_PlayMovie = this.FindFunction("PlayMovie", true);
+        var funcManaged = __fn_PlayMovie;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;

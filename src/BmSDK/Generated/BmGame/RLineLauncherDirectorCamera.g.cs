@@ -78,12 +78,14 @@ public partial class RLineLauncherDirectorCamera : BmSDK.BmGame.RCameraActor, Bm
         where TComponent : class, Framework.IScriptComponent<RLineLauncherDirectorCamera>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_FindBestCentrePoint;
     /// <summary>
     /// Function: FindBestCentrePoint
     /// </summary>
     public unsafe virtual void FindBestCentrePoint(out System.Numerics.Vector3 StartPoint, out System.Numerics.Vector3 EndPoint)
     {
-        var funcManaged = this.FindFunction("FindBestCentrePoint", false);
+        if (__fn_FindBestCentrePoint?.IsValid != true) __fn_FindBestCentrePoint = this.FindFunction("FindBestCentrePoint", true);
+        var funcManaged = __fn_FindBestCentrePoint;
         byte* paramsPtr = stackalloc byte[24];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -98,12 +100,14 @@ public partial class RLineLauncherDirectorCamera : BmSDK.BmGame.RCameraActor, Bm
         return;
     }
 
+    private static BmSDK.Function __fn_SetupPosition;
     /// <summary>
     /// Function: SetupPosition
     /// </summary>
     public unsafe virtual void SetupPosition(float DeltaTime)
     {
-        var funcManaged = this.FindFunction("SetupPosition", false);
+        if (__fn_SetupPosition?.IsValid != true) __fn_SetupPosition = this.FindFunction("SetupPosition", true);
+        var funcManaged = __fn_SetupPosition;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -117,46 +121,53 @@ public partial class RLineLauncherDirectorCamera : BmSDK.BmGame.RCameraActor, Bm
         return;
     }
 
+    private static BmSDK.Function __fn_CameraReturn;
     /// <summary>
     /// Function: CameraReturn
     /// </summary>
     public unsafe virtual void CameraReturn()
     {
-        var funcManaged = this.FindFunction("CameraReturn", false);
+        if (__fn_CameraReturn?.IsValid != true) __fn_CameraReturn = this.FindFunction("CameraReturn", true);
+        var funcManaged = __fn_CameraReturn;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_FinishUp;
     /// <summary>
     /// Function: FinishUp
     /// </summary>
     public unsafe virtual void FinishUp()
     {
-        var funcManaged = this.FindFunction("FinishUp", false);
+        if (__fn_FinishUp?.IsValid != true) __fn_FinishUp = this.FindFunction("FinishUp", true);
+        var funcManaged = __fn_FinishUp;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_Tick;
     /// <summary>
     /// Function: Tick
     /// </summary>
     public unsafe override void Tick(float DeltaTime)
     {
-        var funcManaged = this.FindFunction("Tick", false);
+        var funcManaged = this.FindFunction(ref __name_Tick, "Tick", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_SetupLineLauncher;
     /// <summary>
     /// Function: SetupLineLauncher
     /// </summary>
     public unsafe virtual void SetupLineLauncher(System.Numerics.Vector3 StartPoint, System.Numerics.Vector3 EndPoint, BmSDK.BmGame.RPlayerController Batman)
     {
-        var funcManaged = this.FindFunction("SetupLineLauncher", false);
+        if (__fn_SetupLineLauncher?.IsValid != true) __fn_SetupLineLauncher = this.FindFunction("SetupLineLauncher", true);
+        var funcManaged = __fn_SetupLineLauncher;
         byte* paramsPtr = stackalloc byte[28];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(StartPoint, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(EndPoint, paramsPtr + 12);

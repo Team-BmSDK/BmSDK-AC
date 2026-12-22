@@ -78,36 +78,40 @@ public partial class ROverheadWireEndBase : BmSDK.BmGame.RSnapToPositionActor, B
         where TComponent : class, Framework.IScriptComponent<ROverheadWireEndBase>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_UnlinkToActor;
     /// <summary>
     /// Function: UnlinkToActor
     /// </summary>
     public unsafe override bool UnlinkToActor(BmSDK.Engine.Actor LinkTarget)
     {
-        var funcManaged = this.FindFunction("UnlinkToActor", false);
+        var funcManaged = this.FindFunction(ref __name_UnlinkToActor, "UnlinkToActor", false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(LinkTarget, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 4);
     }
 
+    private static BmSDK.FName __name_LinkToActor;
     /// <summary>
     /// Function: LinkToActor
     /// </summary>
     public unsafe override bool LinkToActor(BmSDK.Engine.Actor LinkTarget)
     {
-        var funcManaged = this.FindFunction("LinkToActor", false);
+        var funcManaged = this.FindFunction(ref __name_LinkToActor, "LinkToActor", false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(LinkTarget, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 4);
     }
 
+    private static BmSDK.Function __fn_LinkToOtherEnd;
     /// <summary>
     /// Function: LinkToOtherEnd
     /// </summary>
     public unsafe virtual void LinkToOtherEnd(BmSDK.BmGame.ROverheadWireEndBase OtherEnd)
     {
-        var funcManaged = this.FindFunction("LinkToOtherEnd", false);
+        if (__fn_LinkToOtherEnd?.IsValid != true) __fn_LinkToOtherEnd = this.FindFunction("LinkToOtherEnd", true);
+        var funcManaged = __fn_LinkToOtherEnd;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(OtherEnd, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -121,12 +125,14 @@ public partial class ROverheadWireEndBase : BmSDK.BmGame.RSnapToPositionActor, B
         return;
     }
 
+    private static BmSDK.Function __fn_AdjustWire;
     /// <summary>
     /// Function: AdjustWire
     /// </summary>
     public unsafe virtual void AdjustWire()
     {
-        var funcManaged = this.FindFunction("AdjustWire", false);
+        if (__fn_AdjustWire?.IsValid != true) __fn_AdjustWire = this.FindFunction("AdjustWire", true);
+        var funcManaged = __fn_AdjustWire;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;

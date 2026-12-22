@@ -78,12 +78,14 @@ public partial class RFlockComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameO
         where TComponent : class, Framework.IScriptComponent<RFlockComponent>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_PostBeginPlay;
     /// <summary>
     /// Function: PostBeginPlay
     /// </summary>
     public unsafe virtual void PostBeginPlay()
     {
-        var funcManaged = this.FindFunction("PostBeginPlay", false);
+        if (__fn_PostBeginPlay?.IsValid != true) __fn_PostBeginPlay = this.FindFunction("PostBeginPlay", true);
+        var funcManaged = __fn_PostBeginPlay;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;

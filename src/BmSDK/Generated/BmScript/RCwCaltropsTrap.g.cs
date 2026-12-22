@@ -78,70 +78,81 @@ public partial class RCwCaltropsTrap : BmSDK.BmGame.RCwCaltropsTrapBase, BmSDK.I
         where TComponent : class, Framework.IScriptComponent<RCwCaltropsTrap>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_StartleNearbyThugs;
     /// <summary>
     /// Function: StartleNearbyThugs
     /// </summary>
     public unsafe virtual void StartleNearbyThugs(BmSDK.BmGame.RPawnVillain Victim)
     {
-        var funcManaged = this.FindFunction("StartleNearbyThugs", false);
+        if (__fn_StartleNearbyThugs?.IsValid != true) __fn_StartleNearbyThugs = this.FindFunction("StartleNearbyThugs", true);
+        var funcManaged = __fn_StartleNearbyThugs;
         byte* paramsPtr = stackalloc byte[28];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Victim, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_DrawCollisionCylinders;
     /// <summary>
     /// Function: DrawCollisionCylinders
     /// </summary>
     public unsafe virtual void DrawCollisionCylinders()
     {
-        var funcManaged = this.FindFunction("DrawCollisionCylinders", false);
+        if (__fn_DrawCollisionCylinders?.IsValid != true) __fn_DrawCollisionCylinders = this.FindFunction("DrawCollisionCylinders", true);
+        var funcManaged = __fn_DrawCollisionCylinders;
         byte* paramsPtr = stackalloc byte[104];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_Swipe;
     /// <summary>
     /// Function: Swipe
     /// </summary>
     public unsafe virtual void Swipe()
     {
-        var funcManaged = this.FindFunction("Swipe", false);
+        if (__fn_Swipe?.IsValid != true) __fn_Swipe = this.FindFunction("Swipe", true);
+        var funcManaged = __fn_Swipe;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_ThugStartsSwiping;
     /// <summary>
     /// Function: ThugStartsSwiping
     /// </summary>
     public unsafe override void ThugStartsSwiping(BmSDK.BmGame.RPawnVillain Villain)
     {
-        var funcManaged = this.FindFunction("ThugStartsSwiping", false);
+        var funcManaged = this.FindFunction(ref __name_ThugStartsSwiping, "ThugStartsSwiping", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Villain, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_IsThugAwareOfCaltrops;
     /// <summary>
     /// Function: IsThugAwareOfCaltrops
     /// </summary>
     public unsafe virtual bool IsThugAwareOfCaltrops(BmSDK.BmGame.RPawnVillain Villain)
     {
-        var funcManaged = this.FindFunction("IsThugAwareOfCaltrops", false);
+        if (__fn_IsThugAwareOfCaltrops?.IsValid != true) __fn_IsThugAwareOfCaltrops = this.FindFunction("IsThugAwareOfCaltrops", true);
+        var funcManaged = __fn_IsThugAwareOfCaltrops;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Villain, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 4);
     }
 
+    private static BmSDK.Function __fn_SpreadCaltrops;
     /// <summary>
     /// Function: SpreadCaltrops
     /// </summary>
     public unsafe virtual void SpreadCaltrops(BmSDK.BmGame.RPawnVillain touchVillain, bool bSwiping = default)
     {
-        var funcManaged = this.FindFunction("SpreadCaltrops", false);
+        if (__fn_SpreadCaltrops?.IsValid != true) __fn_SpreadCaltrops = this.FindFunction("SpreadCaltrops", true);
+        var funcManaged = __fn_SpreadCaltrops;
         byte* paramsPtr = stackalloc byte[44];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(touchVillain, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bSwiping, paramsPtr + 4);
@@ -149,12 +160,14 @@ public partial class RCwCaltropsTrap : BmSDK.BmGame.RCwCaltropsTrapBase, BmSDK.I
         return;
     }
 
+    private static BmSDK.Function __fn_ActivateTouchingCaltrops;
     /// <summary>
     /// Function: ActivateTouchingCaltrops
     /// </summary>
     public unsafe virtual void ActivateTouchingCaltrops(BmSDK.BmGame.RPawnVillain touchVillain, bool bSwiping = default)
     {
-        var funcManaged = this.FindFunction("ActivateTouchingCaltrops", false);
+        if (__fn_ActivateTouchingCaltrops?.IsValid != true) __fn_ActivateTouchingCaltrops = this.FindFunction("ActivateTouchingCaltrops", true);
+        var funcManaged = __fn_ActivateTouchingCaltrops;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(touchVillain, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bSwiping, paramsPtr + 4);
@@ -162,68 +175,78 @@ public partial class RCwCaltropsTrap : BmSDK.BmGame.RCwCaltropsTrapBase, BmSDK.I
         return;
     }
 
+    private static BmSDK.FName __name_Tick;
     /// <summary>
     /// Function: Tick
     /// </summary>
     public unsafe override void Tick(float DeltaTime)
     {
-        var funcManaged = this.FindFunction("Tick", false);
+        var funcManaged = this.FindFunction(ref __name_Tick, "Tick", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_Destroyed;
     /// <summary>
     /// Function: Destroyed
     /// </summary>
     public unsafe override void Destroyed()
     {
-        var funcManaged = this.FindFunction("Destroyed", false);
+        var funcManaged = this.FindFunction(ref __name_Destroyed, "Destroyed", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_DestroySelf;
     /// <summary>
     /// Function: DestroySelf
     /// </summary>
     public unsafe virtual void DestroySelf()
     {
-        var funcManaged = this.FindFunction("DestroySelf", false);
+        if (__fn_DestroySelf?.IsValid != true) __fn_DestroySelf = this.FindFunction("DestroySelf", true);
+        var funcManaged = __fn_DestroySelf;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_OnActivated;
     /// <summary>
     /// Function: OnActivated
     /// </summary>
     public unsafe virtual void OnActivated()
     {
-        var funcManaged = this.FindFunction("OnActivated", false);
+        if (__fn_OnActivated?.IsValid != true) __fn_OnActivated = this.FindFunction("OnActivated", true);
+        var funcManaged = __fn_OnActivated;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_StartleNearbyThugsTimer;
     /// <summary>
     /// Function: StartleNearbyThugsTimer
     /// </summary>
     public unsafe virtual void StartleNearbyThugsTimer()
     {
-        var funcManaged = this.FindFunction("StartleNearbyThugsTimer", false);
+        if (__fn_StartleNearbyThugsTimer?.IsValid != true) __fn_StartleNearbyThugsTimer = this.FindFunction("StartleNearbyThugsTimer", true);
+        var funcManaged = __fn_StartleNearbyThugsTimer;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_SetStartleNearbyThugsDelayed;
     /// <summary>
     /// Function: SetStartleNearbyThugsDelayed
     /// </summary>
     public unsafe virtual void SetStartleNearbyThugsDelayed(BmSDK.BmGame.RPawnVillain Villain, float Delay = default)
     {
-        var funcManaged = this.FindFunction("SetStartleNearbyThugsDelayed", false);
+        if (__fn_SetStartleNearbyThugsDelayed?.IsValid != true) __fn_SetStartleNearbyThugsDelayed = this.FindFunction("SetStartleNearbyThugsDelayed", true);
+        var funcManaged = __fn_SetStartleNearbyThugsDelayed;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Villain, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Delay, paramsPtr + 4);
@@ -231,12 +254,14 @@ public partial class RCwCaltropsTrap : BmSDK.BmGame.RCwCaltropsTrapBase, BmSDK.I
         return;
     }
 
+    private static BmSDK.Function __fn_OnTouchVillain;
     /// <summary>
     /// Function: OnTouchVillain
     /// </summary>
     public unsafe virtual void OnTouchVillain(BmSDK.BmGame.RPawnVillain touchVillain, BmSDK.BmScript.RCwCaltropsProjectile caltropsInFlight, System.Numerics.Vector3 LaunchPosition = default, bool bLaunchedFromGarg = default)
     {
-        var funcManaged = this.FindFunction("OnTouchVillain", false);
+        if (__fn_OnTouchVillain?.IsValid != true) __fn_OnTouchVillain = this.FindFunction("OnTouchVillain", true);
+        var funcManaged = __fn_OnTouchVillain;
         byte* paramsPtr = stackalloc byte[296];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(touchVillain, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(caltropsInFlight, paramsPtr + 4);
@@ -246,23 +271,26 @@ public partial class RCwCaltropsTrap : BmSDK.BmGame.RCwCaltropsTrapBase, BmSDK.I
         return;
     }
 
+    private static BmSDK.Function __fn_CheckPreviouslyIgnoredVillains;
     /// <summary>
     /// Function: CheckPreviouslyIgnoredVillains
     /// </summary>
     public unsafe virtual void CheckPreviouslyIgnoredVillains()
     {
-        var funcManaged = this.FindFunction("CheckPreviouslyIgnoredVillains", false);
+        if (__fn_CheckPreviouslyIgnoredVillains?.IsValid != true) __fn_CheckPreviouslyIgnoredVillains = this.FindFunction("CheckPreviouslyIgnoredVillains", true);
+        var funcManaged = __fn_CheckPreviouslyIgnoredVillains;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_Touch;
     /// <summary>
     /// Function: Touch
     /// </summary>
     public unsafe override void Touch(BmSDK.Engine.Actor Other, BmSDK.Engine.PrimitiveComponent OtherComp, System.Numerics.Vector3 HitLocation, System.Numerics.Vector3 HitNormal)
     {
-        var funcManaged = this.FindFunction("Touch", false);
+        var funcManaged = this.FindFunction(ref __name_Touch, "Touch", false);
         byte* paramsPtr = stackalloc byte[36];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Other, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(OtherComp, paramsPtr + 4);
@@ -272,23 +300,25 @@ public partial class RCwCaltropsTrap : BmSDK.BmGame.RCwCaltropsTrapBase, BmSDK.I
         return;
     }
 
+    private static BmSDK.FName __name_FinishedCylinderUpdates;
     /// <summary>
     /// Function: FinishedCylinderUpdates
     /// </summary>
     public unsafe override void FinishedCylinderUpdates()
     {
-        var funcManaged = this.FindFunction("FinishedCylinderUpdates", false);
+        var funcManaged = this.FindFunction(ref __name_FinishedCylinderUpdates, "FinishedCylinderUpdates", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_PostBeginPlay;
     /// <summary>
     /// Function: PostBeginPlay
     /// </summary>
     public unsafe override void PostBeginPlay()
     {
-        var funcManaged = this.FindFunction("PostBeginPlay", false);
+        var funcManaged = this.FindFunction(ref __name_PostBeginPlay, "PostBeginPlay", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

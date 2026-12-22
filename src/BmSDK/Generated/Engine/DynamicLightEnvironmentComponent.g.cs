@@ -78,12 +78,14 @@ public partial class DynamicLightEnvironmentComponent : BmSDK.Engine.LightEnviro
         where TComponent : class, Framework.IScriptComponent<DynamicLightEnvironmentComponent>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_GetOwnerBounds;
     /// <summary>
     /// Function: GetOwnerBounds
     /// </summary>
     public unsafe virtual BmSDK.GameObject.FBoxSphereBounds GetOwnerBounds()
     {
-        var funcManaged = this.FindFunction("GetOwnerBounds", false);
+        if (__fn_GetOwnerBounds?.IsValid != true) __fn_GetOwnerBounds = this.FindFunction("GetOwnerBounds", true);
+        var funcManaged = __fn_GetOwnerBounds;
         byte* paramsPtr = stackalloc byte[28];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -96,12 +98,14 @@ public partial class DynamicLightEnvironmentComponent : BmSDK.Engine.LightEnviro
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.GameObject.FBoxSphereBounds>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_ResetEnvironment;
     /// <summary>
     /// Function: ResetEnvironment
     /// </summary>
     public unsafe virtual void ResetEnvironment()
     {
-        var funcManaged = this.FindFunction("ResetEnvironment", false);
+        if (__fn_ResetEnvironment?.IsValid != true) __fn_ResetEnvironment = this.FindFunction("ResetEnvironment", true);
+        var funcManaged = __fn_ResetEnvironment;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;

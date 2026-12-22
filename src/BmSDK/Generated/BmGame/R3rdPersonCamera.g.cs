@@ -78,12 +78,14 @@ public partial class R3rdPersonCamera : BmSDK.Engine.Camera, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<R3rdPersonCamera>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_UpdateCameraPosition;
     /// <summary>
     /// Function: UpdateCameraPosition
     /// </summary>
     public unsafe virtual void UpdateCameraPosition(float DeltaTime, bool ProperReset = default)
     {
-        var funcManaged = this.FindFunction("UpdateCameraPosition", false);
+        if (__fn_UpdateCameraPosition?.IsValid != true) __fn_UpdateCameraPosition = this.FindFunction("UpdateCameraPosition", true);
+        var funcManaged = __fn_UpdateCameraPosition;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ProperReset, paramsPtr + 4);
@@ -98,23 +100,26 @@ public partial class R3rdPersonCamera : BmSDK.Engine.Camera, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.FName __name_GetYawAnchorRotation;
     /// <summary>
     /// Function: GetYawAnchorRotation
     /// </summary>
     public unsafe virtual BmSDK.Rotator GetYawAnchorRotation()
     {
-        var funcManaged = this.FindFunction("GetYawAnchorRotation", false);
+        var funcManaged = this.FindFunction(ref __name_GetYawAnchorRotation, "GetYawAnchorRotation", false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Rotator>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_SetOverrideMotionBlur;
     /// <summary>
     /// Function: SetOverrideMotionBlur
     /// </summary>
     public unsafe virtual void SetOverrideMotionBlur(float NewMBAmount, float MBTransitionTime)
     {
-        var funcManaged = this.FindFunction("SetOverrideMotionBlur", false);
+        if (__fn_SetOverrideMotionBlur?.IsValid != true) __fn_SetOverrideMotionBlur = this.FindFunction("SetOverrideMotionBlur", true);
+        var funcManaged = __fn_SetOverrideMotionBlur;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewMBAmount, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(MBTransitionTime, paramsPtr + 4);
@@ -122,24 +127,28 @@ public partial class R3rdPersonCamera : BmSDK.Engine.Camera, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_ResetOverrideFOV;
     /// <summary>
     /// Function: ResetOverrideFOV
     /// </summary>
     public unsafe virtual void ResetOverrideFOV(float FOVTransitionTime)
     {
-        var funcManaged = this.FindFunction("ResetOverrideFOV", false);
+        if (__fn_ResetOverrideFOV?.IsValid != true) __fn_ResetOverrideFOV = this.FindFunction("ResetOverrideFOV", true);
+        var funcManaged = __fn_ResetOverrideFOV;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(FOVTransitionTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_SetOverrideFOV;
     /// <summary>
     /// Function: SetOverrideFOV
     /// </summary>
     public unsafe virtual void SetOverrideFOV(float NewFOV, float FOVTransitionTime)
     {
-        var funcManaged = this.FindFunction("SetOverrideFOV", false);
+        if (__fn_SetOverrideFOV?.IsValid != true) __fn_SetOverrideFOV = this.FindFunction("SetOverrideFOV", true);
+        var funcManaged = __fn_SetOverrideFOV;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewFOV, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(FOVTransitionTime, paramsPtr + 4);
@@ -147,69 +156,80 @@ public partial class R3rdPersonCamera : BmSDK.Engine.Camera, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_GetTargetActor;
     /// <summary>
     /// Function: GetTargetActor
     /// </summary>
     public unsafe virtual BmSDK.Engine.Actor GetTargetActor()
     {
-        var funcManaged = this.FindFunction("GetTargetActor", false);
+        if (__fn_GetTargetActor?.IsValid != true) __fn_GetTargetActor = this.FindFunction("GetTargetActor", true);
+        var funcManaged = __fn_GetTargetActor;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Actor>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_UnlockCamera;
     /// <summary>
     /// Function: UnlockCamera
     /// </summary>
     public unsafe virtual void UnlockCamera()
     {
-        var funcManaged = this.FindFunction("UnlockCamera", false);
+        if (__fn_UnlockCamera?.IsValid != true) __fn_UnlockCamera = this.FindFunction("UnlockCamera", true);
+        var funcManaged = __fn_UnlockCamera;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_LockCamera;
     /// <summary>
     /// Function: LockCamera
     /// </summary>
     public unsafe virtual void LockCamera(float LockedTime = default)
     {
-        var funcManaged = this.FindFunction("LockCamera", false);
+        if (__fn_LockCamera?.IsValid != true) __fn_LockCamera = this.FindFunction("LockCamera", true);
+        var funcManaged = __fn_LockCamera;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(LockedTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_TurnOffMotionBlur;
     /// <summary>
     /// Function: TurnOffMotionBlur
     /// </summary>
     public unsafe virtual void TurnOffMotionBlur()
     {
-        var funcManaged = this.FindFunction("TurnOffMotionBlur", false);
+        if (__fn_TurnOffMotionBlur?.IsValid != true) __fn_TurnOffMotionBlur = this.FindFunction("TurnOffMotionBlur", true);
+        var funcManaged = __fn_TurnOffMotionBlur;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_FillCameraCache;
     /// <summary>
     /// Function: FillCameraCache
     /// </summary>
     public unsafe override void FillCameraCache(out BmSDK.GameObject.FTPOV NewPOV)
     {
-        var funcManaged = this.FindFunction("FillCameraCache", false);
+        var funcManaged = this.FindFunction(ref __name_FillCameraCache, "FillCameraCache", false);
         byte* paramsPtr = stackalloc byte[28];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         NewPOV = BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.GameObject.FTPOV>(paramsPtr + 0);
         return;
     }
 
+    private static BmSDK.Function __fn_HideClippingObjects;
     /// <summary>
     /// Function: HideClippingObjects
     /// </summary>
     public unsafe virtual void HideClippingObjects(out BmSDK.GameObject.FTPOV NewPOV)
     {
-        var funcManaged = this.FindFunction("HideClippingObjects", false);
+        if (__fn_HideClippingObjects?.IsValid != true) __fn_HideClippingObjects = this.FindFunction("HideClippingObjects", true);
+        var funcManaged = __fn_HideClippingObjects;
         byte* paramsPtr = stackalloc byte[28];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -223,12 +243,14 @@ public partial class R3rdPersonCamera : BmSDK.Engine.Camera, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_UpdateZoomFocus;
     /// <summary>
     /// Function: UpdateZoomFocus
     /// </summary>
     public unsafe virtual void UpdateZoomFocus(float DeltaTime)
     {
-        var funcManaged = this.FindFunction("UpdateZoomFocus", false);
+        if (__fn_UpdateZoomFocus?.IsValid != true) __fn_UpdateZoomFocus = this.FindFunction("UpdateZoomFocus", true);
+        var funcManaged = __fn_UpdateZoomFocus;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -242,12 +264,13 @@ public partial class R3rdPersonCamera : BmSDK.Engine.Camera, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.FName __name_SetViewTarget;
     /// <summary>
     /// Function: SetViewTarget
     /// </summary>
     public unsafe override void SetViewTarget(BmSDK.Engine.Actor NewViewTarget, BmSDK.Engine.Camera.FViewTargetTransitionParams TransitionParams = default)
     {
-        var funcManaged = this.FindFunction("SetViewTarget", false);
+        var funcManaged = this.FindFunction(ref __name_SetViewTarget, "SetViewTarget", false);
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewViewTarget, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(TransitionParams, paramsPtr + 4);
@@ -262,12 +285,13 @@ public partial class R3rdPersonCamera : BmSDK.Engine.Camera, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.FName __name_BlendViewTargets;
     /// <summary>
     /// Function: BlendViewTargets
     /// </summary>
     public unsafe override BmSDK.GameObject.FTPOV BlendViewTargets(out BmSDK.Engine.Camera.FTViewTarget A, out BmSDK.Engine.Camera.FTViewTarget B, float Alpha)
     {
-        var funcManaged = this.FindFunction("BlendViewTargets", false);
+        var funcManaged = this.FindFunction(ref __name_BlendViewTargets, "BlendViewTargets", false);
         byte* paramsPtr = stackalloc byte[120];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Alpha, paramsPtr + 88);
         var oldFlags = funcManaged.FunctionFlags;
@@ -283,271 +307,310 @@ public partial class R3rdPersonCamera : BmSDK.Engine.Camera, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.GameObject.FTPOV>(paramsPtr + 92);
     }
 
+    private static BmSDK.FName __name_SetRasFOV;
     /// <summary>
     /// Function: SetRasFOV
     /// </summary>
     public unsafe virtual void SetRasFOV(float NewFOV)
     {
-        var funcManaged = this.FindFunction("SetRasFOV", false);
+        var funcManaged = this.FindFunction(ref __name_SetRasFOV, "SetRasFOV", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewFOV, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_Tick;
     /// <summary>
     /// Function: Tick
     /// </summary>
     public unsafe override void Tick(float DeltaTime)
     {
-        var funcManaged = this.FindFunction("Tick", false);
+        var funcManaged = this.FindFunction(ref __name_Tick, "Tick", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_CancelBlockedZoom;
     /// <summary>
     /// Function: CancelBlockedZoom
     /// </summary>
     public unsafe virtual void CancelBlockedZoom()
     {
-        var funcManaged = this.FindFunction("CancelBlockedZoom", false);
+        if (__fn_CancelBlockedZoom?.IsValid != true) __fn_CancelBlockedZoom = this.FindFunction("CancelBlockedZoom", true);
+        var funcManaged = __fn_CancelBlockedZoom;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_CancelAndBlockZoom;
     /// <summary>
     /// Function: CancelAndBlockZoom
     /// </summary>
     public unsafe virtual void CancelAndBlockZoom(float T = default)
     {
-        var funcManaged = this.FindFunction("CancelAndBlockZoom", false);
+        if (__fn_CancelAndBlockZoom?.IsValid != true) __fn_CancelAndBlockZoom = this.FindFunction("CancelAndBlockZoom", true);
+        var funcManaged = __fn_CancelAndBlockZoom;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(T, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_CancelZoom;
     /// <summary>
     /// Function: CancelZoom
     /// </summary>
     public unsafe virtual void CancelZoom()
     {
-        var funcManaged = this.FindFunction("CancelZoom", false);
+        if (__fn_CancelZoom?.IsValid != true) __fn_CancelZoom = this.FindFunction("CancelZoom", true);
+        var funcManaged = __fn_CancelZoom;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_ForceZoomCamera;
     /// <summary>
     /// Function: ForceZoomCamera
     /// </summary>
     public unsafe virtual void ForceZoomCamera(float OverrideZoomFOV = default)
     {
-        var funcManaged = this.FindFunction("ForceZoomCamera", false);
+        if (__fn_ForceZoomCamera?.IsValid != true) __fn_ForceZoomCamera = this.FindFunction("ForceZoomCamera", true);
+        var funcManaged = __fn_ForceZoomCamera;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(OverrideZoomFOV, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_ToggleCameraZoom;
     /// <summary>
     /// Function: ToggleCameraZoom
     /// </summary>
     public unsafe virtual void ToggleCameraZoom()
     {
-        var funcManaged = this.FindFunction("ToggleCameraZoom", false);
+        if (__fn_ToggleCameraZoom?.IsValid != true) __fn_ToggleCameraZoom = this.FindFunction("ToggleCameraZoom", true);
+        var funcManaged = __fn_ToggleCameraZoom;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_ToggleAlternativeWalkCamera;
     /// <summary>
     /// Function: ToggleAlternativeWalkCamera
     /// </summary>
     public unsafe virtual void ToggleAlternativeWalkCamera()
     {
-        var funcManaged = this.FindFunction("ToggleAlternativeWalkCamera", false);
+        if (__fn_ToggleAlternativeWalkCamera?.IsValid != true) __fn_ToggleAlternativeWalkCamera = this.FindFunction("ToggleAlternativeWalkCamera", true);
+        var funcManaged = __fn_ToggleAlternativeWalkCamera;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_SettingsChanged;
     /// <summary>
     /// Function: SettingsChanged
     /// </summary>
     public unsafe virtual void SettingsChanged()
     {
-        var funcManaged = this.FindFunction("SettingsChanged", false);
+        if (__fn_SettingsChanged?.IsValid != true) __fn_SettingsChanged = this.FindFunction("SettingsChanged", true);
+        var funcManaged = __fn_SettingsChanged;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_DebugCameraZoomOut;
     /// <summary>
     /// Function: DebugCameraZoomOut
     /// </summary>
     public unsafe virtual void DebugCameraZoomOut()
     {
-        var funcManaged = this.FindFunction("DebugCameraZoomOut", false);
+        if (__fn_DebugCameraZoomOut?.IsValid != true) __fn_DebugCameraZoomOut = this.FindFunction("DebugCameraZoomOut", true);
+        var funcManaged = __fn_DebugCameraZoomOut;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_DebugCameraZoomIn;
     /// <summary>
     /// Function: DebugCameraZoomIn
     /// </summary>
     public unsafe virtual void DebugCameraZoomIn()
     {
-        var funcManaged = this.FindFunction("DebugCameraZoomIn", false);
+        if (__fn_DebugCameraZoomIn?.IsValid != true) __fn_DebugCameraZoomIn = this.FindFunction("DebugCameraZoomIn", true);
+        var funcManaged = __fn_DebugCameraZoomIn;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_DebugCameraBack;
     /// <summary>
     /// Function: DebugCameraBack
     /// </summary>
     public unsafe virtual void DebugCameraBack()
     {
-        var funcManaged = this.FindFunction("DebugCameraBack", false);
+        var funcManaged = this.FindFunction(ref __name_DebugCameraBack, "DebugCameraBack", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_DebugCameraForward;
     /// <summary>
     /// Function: DebugCameraForward
     /// </summary>
     public unsafe virtual void DebugCameraForward()
     {
-        var funcManaged = this.FindFunction("DebugCameraForward", false);
+        var funcManaged = this.FindFunction(ref __name_DebugCameraForward, "DebugCameraForward", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_DebugCameraRight;
     /// <summary>
     /// Function: DebugCameraRight
     /// </summary>
     public unsafe virtual void DebugCameraRight()
     {
-        var funcManaged = this.FindFunction("DebugCameraRight", false);
+        var funcManaged = this.FindFunction(ref __name_DebugCameraRight, "DebugCameraRight", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_DebugCameraLeft;
     /// <summary>
     /// Function: DebugCameraLeft
     /// </summary>
     public unsafe virtual void DebugCameraLeft()
     {
-        var funcManaged = this.FindFunction("DebugCameraLeft", false);
+        var funcManaged = this.FindFunction(ref __name_DebugCameraLeft, "DebugCameraLeft", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_DebugCameraUp;
     /// <summary>
     /// Function: DebugCameraUp
     /// </summary>
     public unsafe virtual void DebugCameraUp()
     {
-        var funcManaged = this.FindFunction("DebugCameraUp", false);
+        var funcManaged = this.FindFunction(ref __name_DebugCameraUp, "DebugCameraUp", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_DebugCameraDown;
     /// <summary>
     /// Function: DebugCameraDown
     /// </summary>
     public unsafe virtual void DebugCameraDown()
     {
-        var funcManaged = this.FindFunction("DebugCameraDown", false);
+        var funcManaged = this.FindFunction(ref __name_DebugCameraDown, "DebugCameraDown", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_ResetToPlayerCam;
     /// <summary>
     /// Function: ResetToPlayerCam
     /// </summary>
     public unsafe virtual void ResetToPlayerCam()
     {
-        var funcManaged = this.FindFunction("ResetToPlayerCam", false);
+        if (__fn_ResetToPlayerCam?.IsValid != true) __fn_ResetToPlayerCam = this.FindFunction("ResetToPlayerCam", true);
+        var funcManaged = __fn_ResetToPlayerCam;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_CombatEnableCameraDrag;
     /// <summary>
     /// Function: CombatEnableCameraDrag
     /// </summary>
     public unsafe virtual void CombatEnableCameraDrag()
     {
-        var funcManaged = this.FindFunction("CombatEnableCameraDrag", false);
+        var funcManaged = this.FindFunction(ref __name_CombatEnableCameraDrag, "CombatEnableCameraDrag", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_CombatDisableCameraDrag;
     /// <summary>
     /// Function: CombatDisableCameraDrag
     /// </summary>
     public unsafe virtual void CombatDisableCameraDrag(float Time = default)
     {
-        var funcManaged = this.FindFunction("CombatDisableCameraDrag", false);
+        if (__fn_CombatDisableCameraDrag?.IsValid != true) __fn_CombatDisableCameraDrag = this.FindFunction("CombatDisableCameraDrag", true);
+        var funcManaged = __fn_CombatDisableCameraDrag;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Time, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_EnableCameraDragHardReset;
     /// <summary>
     /// Function: EnableCameraDragHardReset
     /// </summary>
     public unsafe virtual void EnableCameraDragHardReset()
     {
-        var funcManaged = this.FindFunction("EnableCameraDragHardReset", false);
+        if (__fn_EnableCameraDragHardReset?.IsValid != true) __fn_EnableCameraDragHardReset = this.FindFunction("EnableCameraDragHardReset", true);
+        var funcManaged = __fn_EnableCameraDragHardReset;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_DisableCameraDragHardReset;
     /// <summary>
     /// Function: DisableCameraDragHardReset
     /// </summary>
     public unsafe virtual void DisableCameraDragHardReset(float Time = default)
     {
-        var funcManaged = this.FindFunction("DisableCameraDragHardReset", false);
+        if (__fn_DisableCameraDragHardReset?.IsValid != true) __fn_DisableCameraDragHardReset = this.FindFunction("DisableCameraDragHardReset", true);
+        var funcManaged = __fn_DisableCameraDragHardReset;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Time, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_EnableCameraDrag;
     /// <summary>
     /// Function: EnableCameraDrag
     /// </summary>
     public unsafe virtual void EnableCameraDrag()
     {
-        var funcManaged = this.FindFunction("EnableCameraDrag", false);
+        if (__fn_EnableCameraDrag?.IsValid != true) __fn_EnableCameraDrag = this.FindFunction("EnableCameraDrag", true);
+        var funcManaged = __fn_EnableCameraDrag;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_DisableCameraDrag;
     /// <summary>
     /// Function: DisableCameraDrag
     /// </summary>
     public unsafe virtual void DisableCameraDrag(float Time = default)
     {
-        var funcManaged = this.FindFunction("DisableCameraDrag", false);
+        if (__fn_DisableCameraDrag?.IsValid != true) __fn_DisableCameraDrag = this.FindFunction("DisableCameraDrag", true);
+        var funcManaged = __fn_DisableCameraDrag;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Time, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -561,69 +624,79 @@ public partial class R3rdPersonCamera : BmSDK.Engine.Camera, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_EnableCameraCollision;
     /// <summary>
     /// Function: EnableCameraCollision
     /// </summary>
     public unsafe virtual void EnableCameraCollision()
     {
-        var funcManaged = this.FindFunction("EnableCameraCollision", false);
+        if (__fn_EnableCameraCollision?.IsValid != true) __fn_EnableCameraCollision = this.FindFunction("EnableCameraCollision", true);
+        var funcManaged = __fn_EnableCameraCollision;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_DisableCameraCollision;
     /// <summary>
     /// Function: DisableCameraCollision
     /// </summary>
     public unsafe virtual void DisableCameraCollision(float DisableTime)
     {
-        var funcManaged = this.FindFunction("DisableCameraCollision", false);
+        if (__fn_DisableCameraCollision?.IsValid != true) __fn_DisableCameraCollision = this.FindFunction("DisableCameraCollision", true);
+        var funcManaged = __fn_DisableCameraCollision;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DisableTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_HideCamRefresh;
     /// <summary>
     /// Function: HideCamRefresh
     /// </summary>
     public unsafe virtual void HideCamRefresh()
     {
-        var funcManaged = this.FindFunction("HideCamRefresh", false);
+        var funcManaged = this.FindFunction(ref __name_HideCamRefresh, "HideCamRefresh", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_ChangeDof;
     /// <summary>
     /// Function: ChangeDof
     /// </summary>
     public unsafe virtual void ChangeDof(BmSDK.BmGame.RDOFManager.FDofStruct newDof)
     {
-        var funcManaged = this.FindFunction("ChangeDof", false);
+        if (__fn_ChangeDof?.IsValid != true) __fn_ChangeDof = this.FindFunction("ChangeDof", true);
+        var funcManaged = __fn_ChangeDof;
         byte* paramsPtr = stackalloc byte[64];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(newDof, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_ResetDof;
     /// <summary>
     /// Function: ResetDof
     /// </summary>
     public unsafe virtual void ResetDof()
     {
-        var funcManaged = this.FindFunction("ResetDof", false);
+        if (__fn_ResetDof?.IsValid != true) __fn_ResetDof = this.FindFunction("ResetDof", true);
+        var funcManaged = __fn_ResetDof;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_ApplyCameraModifiers;
     /// <summary>
     /// Function: ApplyCameraModifiers
     /// </summary>
     public unsafe override void ApplyCameraModifiers(float DeltaTime, out BmSDK.GameObject.FTPOV OutPOV)
     {
-        var funcManaged = this.FindFunction("ApplyCameraModifiers", false);
+        var funcManaged = this.FindFunction(ref __name_ApplyCameraModifiers, "ApplyCameraModifiers", false);
         byte* paramsPtr = stackalloc byte[32];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -638,12 +711,14 @@ public partial class R3rdPersonCamera : BmSDK.Engine.Camera, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_ApplyModifiers;
     /// <summary>
     /// Function: ApplyModifiers
     /// </summary>
     public unsafe virtual void ApplyModifiers(float DeltaTime, out BmSDK.GameObject.FTPOV OutPOV)
     {
-        var funcManaged = this.FindFunction("ApplyModifiers", false);
+        if (__fn_ApplyModifiers?.IsValid != true) __fn_ApplyModifiers = this.FindFunction("ApplyModifiers", true);
+        var funcManaged = __fn_ApplyModifiers;
         byte* paramsPtr = stackalloc byte[36];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -651,34 +726,39 @@ public partial class R3rdPersonCamera : BmSDK.Engine.Camera, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.FName __name_Reset;
     /// <summary>
     /// Function: Reset
     /// </summary>
     public unsafe override void Reset()
     {
-        var funcManaged = this.FindFunction("Reset", false);
+        var funcManaged = this.FindFunction(ref __name_Reset, "Reset", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_EndJumpCam;
     /// <summary>
     /// Function: EndJumpCam
     /// </summary>
     public unsafe virtual void EndJumpCam()
     {
-        var funcManaged = this.FindFunction("EndJumpCam", false);
+        if (__fn_EndJumpCam?.IsValid != true) __fn_EndJumpCam = this.FindFunction("EndJumpCam", true);
+        var funcManaged = __fn_EndJumpCam;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_GetGlidingCameraSmoothingStrength;
     /// <summary>
     /// Function: GetGlidingCameraSmoothingStrength
     /// </summary>
     public unsafe virtual float GetGlidingCameraSmoothingStrength(BmSDK.FName StateName)
     {
-        var funcManaged = this.FindFunction("GetGlidingCameraSmoothingStrength", false);
+        if (__fn_GetGlidingCameraSmoothingStrength?.IsValid != true) __fn_GetGlidingCameraSmoothingStrength = this.FindFunction("GetGlidingCameraSmoothingStrength", true);
+        var funcManaged = __fn_GetGlidingCameraSmoothingStrength;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(StateName, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -692,81 +772,92 @@ public partial class R3rdPersonCamera : BmSDK.Engine.Camera, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<float>(paramsPtr + 8);
     }
 
+    private static BmSDK.Function __fn_LeaveTunnel;
     /// <summary>
     /// Function: LeaveTunnel
     /// </summary>
     public unsafe virtual void LeaveTunnel()
     {
-        var funcManaged = this.FindFunction("LeaveTunnel", false);
+        if (__fn_LeaveTunnel?.IsValid != true) __fn_LeaveTunnel = this.FindFunction("LeaveTunnel", true);
+        var funcManaged = __fn_LeaveTunnel;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_EnterTunnel;
     /// <summary>
     /// Function: EnterTunnel
     /// </summary>
     public unsafe virtual void EnterTunnel()
     {
-        var funcManaged = this.FindFunction("EnterTunnel", false);
+        if (__fn_EnterTunnel?.IsValid != true) __fn_EnterTunnel = this.FindFunction("EnterTunnel", true);
+        var funcManaged = __fn_EnterTunnel;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_ProcessOverLook;
     /// <summary>
     /// Function: ProcessOverLook
     /// </summary>
     public unsafe virtual void ProcessOverLook()
     {
-        var funcManaged = this.FindFunction("ProcessOverLook", false);
+        var funcManaged = this.FindFunction(ref __name_ProcessOverLook, "ProcessOverLook", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_SetCombatDistModifier;
     /// <summary>
     /// Function: SetCombatDistModifier
     /// </summary>
     public unsafe virtual void SetCombatDistModifier(float NewDistModifier)
     {
-        var funcManaged = this.FindFunction("SetCombatDistModifier", false);
+        var funcManaged = this.FindFunction(ref __name_SetCombatDistModifier, "SetCombatDistModifier", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewDistModifier, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_SetCombatFOV;
     /// <summary>
     /// Function: SetCombatFOV
     /// </summary>
     public unsafe virtual void SetCombatFOV(float NewFOV)
     {
-        var funcManaged = this.FindFunction("SetCombatFOV", false);
+        var funcManaged = this.FindFunction(ref __name_SetCombatFOV, "SetCombatFOV", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewFOV, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_SetCombatCamera;
     /// <summary>
     /// Function: SetCombatCamera
     /// </summary>
     public unsafe virtual void SetCombatCamera(bool setFlag)
     {
-        var funcManaged = this.FindFunction("SetCombatCamera", false);
+        if (__fn_SetCombatCamera?.IsValid != true) __fn_SetCombatCamera = this.FindFunction("SetCombatCamera", true);
+        var funcManaged = __fn_SetCombatCamera;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(setFlag, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_RevertCameraTarget;
     /// <summary>
     /// Function: RevertCameraTarget
     /// </summary>
     public unsafe virtual void RevertCameraTarget(float BlendTime = default, bool bResetCam = default, bool BlendBatmanRelativePosition = default)
     {
-        var funcManaged = this.FindFunction("RevertCameraTarget", false);
+        if (__fn_RevertCameraTarget?.IsValid != true) __fn_RevertCameraTarget = this.FindFunction("RevertCameraTarget", true);
+        var funcManaged = __fn_RevertCameraTarget;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(BlendTime, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bResetCam, paramsPtr + 4);
@@ -775,24 +866,28 @@ public partial class R3rdPersonCamera : BmSDK.Engine.Camera, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_SetCameraTarget;
     /// <summary>
     /// Function: SetCameraTarget
     /// </summary>
     public unsafe virtual void SetCameraTarget(BmSDK.Engine.Actor Target)
     {
-        var funcManaged = this.FindFunction("SetCameraTarget", false);
+        if (__fn_SetCameraTarget?.IsValid != true) __fn_SetCameraTarget = this.FindFunction("SetCameraTarget", true);
+        var funcManaged = __fn_SetCameraTarget;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Target, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_BlendToCameraTarget;
     /// <summary>
     /// Function: BlendToCameraTarget
     /// </summary>
     public unsafe virtual void BlendToCameraTarget(BmSDK.Engine.Actor Target, float BlendTime, bool bResetCam = default, BmSDK.Rotator ResetRotation = default, bool BlendBatmanRelativePosition = default)
     {
-        var funcManaged = this.FindFunction("BlendToCameraTarget", false);
+        if (__fn_BlendToCameraTarget?.IsValid != true) __fn_BlendToCameraTarget = this.FindFunction("BlendToCameraTarget", true);
+        var funcManaged = __fn_BlendToCameraTarget;
         byte* paramsPtr = stackalloc byte[28];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Target, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(BlendTime, paramsPtr + 4);
@@ -810,12 +905,14 @@ public partial class R3rdPersonCamera : BmSDK.Engine.Camera, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_UpdateFreeCam;
     /// <summary>
     /// Function: UpdateFreeCam
     /// </summary>
     public unsafe virtual void UpdateFreeCam(System.Numerics.Vector3 DesiredCameraPosition, BmSDK.Rotator DesiredCameraRotation, float DesiredCameraFOV, float DeltaTime)
     {
-        var funcManaged = this.FindFunction("UpdateFreeCam", false);
+        if (__fn_UpdateFreeCam?.IsValid != true) __fn_UpdateFreeCam = this.FindFunction("UpdateFreeCam", true);
+        var funcManaged = __fn_UpdateFreeCam;
         byte* paramsPtr = stackalloc byte[32];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DesiredCameraPosition, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DesiredCameraRotation, paramsPtr + 12);
@@ -832,12 +929,14 @@ public partial class R3rdPersonCamera : BmSDK.Engine.Camera, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_TransitionInterpolate;
     /// <summary>
     /// Function: TransitionInterpolate
     /// </summary>
     public unsafe virtual void TransitionInterpolate(float DeltaTime)
     {
-        var funcManaged = this.FindFunction("TransitionInterpolate", false);
+        if (__fn_TransitionInterpolate?.IsValid != true) __fn_TransitionInterpolate = this.FindFunction("TransitionInterpolate", true);
+        var funcManaged = __fn_TransitionInterpolate;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -851,12 +950,13 @@ public partial class R3rdPersonCamera : BmSDK.Engine.Camera, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.FName __name_ResetCamera;
     /// <summary>
     /// Function: ResetCamera
     /// </summary>
     public unsafe virtual void ResetCamera(BmSDK.Rotator ResetRotation = default, bool bResetForBlend = default, bool bResetSmoother = default)
     {
-        var funcManaged = this.FindFunction("ResetCamera", false);
+        var funcManaged = this.FindFunction(ref __name_ResetCamera, "ResetCamera", false);
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ResetRotation, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bResetForBlend, paramsPtr + 12);
@@ -865,12 +965,13 @@ public partial class R3rdPersonCamera : BmSDK.Engine.Camera, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.FName __name_UpdateViewTarget;
     /// <summary>
     /// Function: UpdateViewTarget
     /// </summary>
     public unsafe override void UpdateViewTarget(out BmSDK.Engine.Camera.FTViewTarget OutVT, float DeltaTime)
     {
-        var funcManaged = this.FindFunction("UpdateViewTarget", false);
+        var funcManaged = this.FindFunction(ref __name_UpdateViewTarget, "UpdateViewTarget", false);
         byte* paramsPtr = stackalloc byte[48];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 44);
         var oldFlags = funcManaged.FunctionFlags;
@@ -885,12 +986,14 @@ public partial class R3rdPersonCamera : BmSDK.Engine.Camera, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_UpdateViewTargetCameraActor;
     /// <summary>
     /// Function: UpdateViewTargetCameraActor
     /// </summary>
     public unsafe virtual void UpdateViewTargetCameraActor(out BmSDK.Engine.Camera.FTViewTarget OutVT, float DeltaTime)
     {
-        var funcManaged = this.FindFunction("UpdateViewTargetCameraActor", false);
+        if (__fn_UpdateViewTargetCameraActor?.IsValid != true) __fn_UpdateViewTargetCameraActor = this.FindFunction("UpdateViewTargetCameraActor", true);
+        var funcManaged = __fn_UpdateViewTargetCameraActor;
         byte* paramsPtr = stackalloc byte[52];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 44);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -898,12 +1001,13 @@ public partial class R3rdPersonCamera : BmSDK.Engine.Camera, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.FName __name_UpdateCurrentCamera;
     /// <summary>
     /// Function: UpdateCurrentCamera
     /// </summary>
     public unsafe virtual void UpdateCurrentCamera(System.Numerics.Vector3 DesiredCameraPosition, BmSDK.Rotator DesiredCameraRotation, float DesiredCameraFOV, float DeltaTime)
     {
-        var funcManaged = this.FindFunction("UpdateCurrentCamera", false);
+        var funcManaged = this.FindFunction(ref __name_UpdateCurrentCamera, "UpdateCurrentCamera", false);
         byte* paramsPtr = stackalloc byte[32];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DesiredCameraPosition, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DesiredCameraRotation, paramsPtr + 12);
@@ -913,12 +1017,13 @@ public partial class R3rdPersonCamera : BmSDK.Engine.Camera, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.FName __name_ProcessViewRotation;
     /// <summary>
     /// Function: ProcessViewRotation
     /// </summary>
     public unsafe override void ProcessViewRotation(float DeltaTime, out BmSDK.Rotator out_ViewRotation, out BmSDK.Rotator out_DeltaRot)
     {
-        var funcManaged = this.FindFunction("ProcessViewRotation", false);
+        var funcManaged = this.FindFunction(ref __name_ProcessViewRotation, "ProcessViewRotation", false);
         byte* paramsPtr = stackalloc byte[28];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -934,24 +1039,26 @@ public partial class R3rdPersonCamera : BmSDK.Engine.Camera, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.FName __name_UpdateCamera;
     /// <summary>
     /// Function: UpdateCamera
     /// </summary>
     public unsafe override void UpdateCamera(float DeltaTime)
     {
-        var funcManaged = this.FindFunction("UpdateCamera", false);
+        var funcManaged = this.FindFunction(ref __name_UpdateCamera, "UpdateCamera", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_LookAround;
     /// <summary>
     /// Function: LookAround
     /// </summary>
     public unsafe virtual void LookAround(float DeltaTime, BmSDK.Rotator LookInput)
     {
-        var funcManaged = this.FindFunction("LookAround", false);
+        var funcManaged = this.FindFunction(ref __name_LookAround, "LookAround", false);
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(LookInput, paramsPtr + 4);
@@ -959,35 +1066,39 @@ public partial class R3rdPersonCamera : BmSDK.Engine.Camera, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.FName __name_InitializeFor;
     /// <summary>
     /// Function: InitializeFor
     /// </summary>
     public unsafe override void InitializeFor(BmSDK.Engine.PlayerController PC)
     {
-        var funcManaged = this.FindFunction("InitializeFor", false);
+        var funcManaged = this.FindFunction(ref __name_InitializeFor, "InitializeFor", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(PC, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_PostBeginPlay;
     /// <summary>
     /// Function: PostBeginPlay
     /// </summary>
     public unsafe override void PostBeginPlay()
     {
-        var funcManaged = this.FindFunction("PostBeginPlay", false);
+        var funcManaged = this.FindFunction(ref __name_PostBeginPlay, "PostBeginPlay", false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_SaveFreeCameraConfig;
     /// <summary>
     /// Function: SaveFreeCameraConfig
     /// </summary>
     public unsafe virtual void SaveFreeCameraConfig(out BmSDK.BmGame.R3rdPersonCamera.FFreeCameraConfig ConfigToSave)
     {
-        var funcManaged = this.FindFunction("SaveFreeCameraConfig", false);
+        if (__fn_SaveFreeCameraConfig?.IsValid != true) __fn_SaveFreeCameraConfig = this.FindFunction("SaveFreeCameraConfig", true);
+        var funcManaged = __fn_SaveFreeCameraConfig;
         byte* paramsPtr = stackalloc byte[124];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -1001,12 +1112,14 @@ public partial class R3rdPersonCamera : BmSDK.Engine.Camera, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_SetFreeCameraConfig;
     /// <summary>
     /// Function: SetFreeCameraConfig
     /// </summary>
     public unsafe virtual void SetFreeCameraConfig(BmSDK.BmGame.R3rdPersonCamera.FFreeCameraConfig NewConfig)
     {
-        var funcManaged = this.FindFunction("SetFreeCameraConfig", false);
+        if (__fn_SetFreeCameraConfig?.IsValid != true) __fn_SetFreeCameraConfig = this.FindFunction("SetFreeCameraConfig", true);
+        var funcManaged = __fn_SetFreeCameraConfig;
         byte* paramsPtr = stackalloc byte[124];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewConfig, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -1020,81 +1133,94 @@ public partial class R3rdPersonCamera : BmSDK.Engine.Camera, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_StopCameraWander;
     /// <summary>
     /// Function: StopCameraWander
     /// </summary>
     public unsafe virtual void StopCameraWander()
     {
-        var funcManaged = this.FindFunction("StopCameraWander", false);
+        if (__fn_StopCameraWander?.IsValid != true) __fn_StopCameraWander = this.FindFunction("StopCameraWander", true);
+        var funcManaged = __fn_StopCameraWander;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_StartCameraWander;
     /// <summary>
     /// Function: StartCameraWander
     /// </summary>
     public unsafe virtual void StartCameraWander(BmSDK.BmGame.R3rdPersonCamera.FCameraWanderSettings NewSettings)
     {
-        var funcManaged = this.FindFunction("StartCameraWander", false);
+        if (__fn_StartCameraWander?.IsValid != true) __fn_StartCameraWander = this.FindFunction("StartCameraWander", true);
+        var funcManaged = __fn_StartCameraWander;
         byte* paramsPtr = stackalloc byte[68];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewSettings, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_RemoveAllCameraEmitters;
     /// <summary>
     /// Function: RemoveAllCameraEmitters
     /// </summary>
     public unsafe virtual void RemoveAllCameraEmitters()
     {
-        var funcManaged = this.FindFunction("RemoveAllCameraEmitters", false);
+        if (__fn_RemoveAllCameraEmitters?.IsValid != true) __fn_RemoveAllCameraEmitters = this.FindFunction("RemoveAllCameraEmitters", true);
+        var funcManaged = __fn_RemoveAllCameraEmitters;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_RemoveCameraEmitter;
     /// <summary>
     /// Function: RemoveCameraEmitter
     /// </summary>
     public unsafe virtual void RemoveCameraEmitter(BmSDK.BmGame.RBMCameraEmitter Emitter)
     {
-        var funcManaged = this.FindFunction("RemoveCameraEmitter", false);
+        if (__fn_RemoveCameraEmitter?.IsValid != true) __fn_RemoveCameraEmitter = this.FindFunction("RemoveCameraEmitter", true);
+        var funcManaged = __fn_RemoveCameraEmitter;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Emitter, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_AddCameraEmitter;
     /// <summary>
     /// Function: AddCameraEmitter
     /// </summary>
     public unsafe virtual void AddCameraEmitter(BmSDK.BmGame.RBMCameraEmitter Emitter)
     {
-        var funcManaged = this.FindFunction("AddCameraEmitter", false);
+        if (__fn_AddCameraEmitter?.IsValid != true) __fn_AddCameraEmitter = this.FindFunction("AddCameraEmitter", true);
+        var funcManaged = __fn_AddCameraEmitter;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Emitter, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_StopLookAt;
     /// <summary>
     /// Function: StopLookAt
     /// </summary>
     public unsafe virtual void StopLookAt()
     {
-        var funcManaged = this.FindFunction("StopLookAt", false);
+        if (__fn_StopLookAt?.IsValid != true) __fn_StopLookAt = this.FindFunction("StopLookAt", true);
+        var funcManaged = __fn_StopLookAt;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_LookAtCommon;
     /// <summary>
     /// Function: LookAtCommon
     /// </summary>
     public unsafe virtual bool LookAtCommon(BmSDK.BmGame.RGameInfo.CameraLookAtStrength Strength, bool FollowPitch, bool FollowYaw, float Duration, BmSDK.BmGame.RGameInfo.CameraLookAtSpeed Speed, bool bUseOffset, bool bAllowZoom = default)
     {
-        var funcManaged = this.FindFunction("LookAtCommon", false);
+        var funcManaged = this.FindFunction(ref __name_LookAtCommon, "LookAtCommon", false);
         byte* paramsPtr = stackalloc byte[32];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Strength, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(FollowPitch, paramsPtr + 4);
@@ -1107,12 +1233,14 @@ public partial class R3rdPersonCamera : BmSDK.Engine.Camera, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 28);
     }
 
+    private static BmSDK.Function __fn_LookAtPosition;
     /// <summary>
     /// Function: LookAtPosition
     /// </summary>
     public unsafe virtual void LookAtPosition(System.Numerics.Vector3 LookLocation, BmSDK.BmGame.RGameInfo.CameraLookAtStrength Strength = default, bool FollowPitch = default, bool FollowYaw = default, float Duration = default, BmSDK.BmGame.RGameInfo.CameraLookAtSpeed Speed = default, bool bUseOffset = default)
     {
-        var funcManaged = this.FindFunction("LookAtPosition", false);
+        if (__fn_LookAtPosition?.IsValid != true) __fn_LookAtPosition = this.FindFunction("LookAtPosition", true);
+        var funcManaged = __fn_LookAtPosition;
         byte* paramsPtr = stackalloc byte[36];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(LookLocation, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Strength, paramsPtr + 12);
@@ -1125,12 +1253,14 @@ public partial class R3rdPersonCamera : BmSDK.Engine.Camera, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_LookAtActor;
     /// <summary>
     /// Function: LookAtActor
     /// </summary>
     public unsafe virtual void LookAtActor(BmSDK.Engine.Actor LookActor, System.Numerics.Vector3 Offset = default, BmSDK.BmGame.RGameInfo.CameraLookAtStrength Strength = default, bool FollowPitch = default, bool FollowYaw = default, float Duration = default, BmSDK.BmGame.RGameInfo.CameraLookAtSpeed Speed = default, bool bUseOffset = default, bool bAllowZoom = default)
     {
-        var funcManaged = this.FindFunction("LookAtActor", false);
+        if (__fn_LookAtActor?.IsValid != true) __fn_LookAtActor = this.FindFunction("LookAtActor", true);
+        var funcManaged = __fn_LookAtActor;
         byte* paramsPtr = stackalloc byte[44];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(LookActor, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Offset, paramsPtr + 4);
@@ -1145,12 +1275,14 @@ public partial class R3rdPersonCamera : BmSDK.Engine.Camera, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_LookInDirection;
     /// <summary>
     /// Function: LookInDirection
     /// </summary>
     public unsafe virtual void LookInDirection(BmSDK.Rotator Direction, BmSDK.BmGame.RGameInfo.CameraLookAtStrength Strength = default, bool FollowPitch = default, bool FollowYaw = default, float Duration = default, BmSDK.BmGame.RGameInfo.CameraLookAtSpeed Speed = default, bool bUseOffset = default)
     {
-        var funcManaged = this.FindFunction("LookInDirection", false);
+        if (__fn_LookInDirection?.IsValid != true) __fn_LookInDirection = this.FindFunction("LookInDirection", true);
+        var funcManaged = __fn_LookInDirection;
         byte* paramsPtr = stackalloc byte[36];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Direction, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Strength, paramsPtr + 12);
@@ -1163,47 +1295,54 @@ public partial class R3rdPersonCamera : BmSDK.Engine.Camera, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.FName __name_AllowZoomCamera;
     /// <summary>
     /// Function: AllowZoomCamera
     /// </summary>
     public unsafe virtual bool AllowZoomCamera()
     {
-        var funcManaged = this.FindFunction("AllowZoomCamera", false);
+        var funcManaged = this.FindFunction(ref __name_AllowZoomCamera, "AllowZoomCamera", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_UpdateBatarangOutOfRangeFX;
     /// <summary>
     /// Function: UpdateBatarangOutOfRangeFX
     /// </summary>
     public unsafe virtual void UpdateBatarangOutOfRangeFX(float DeltaTime)
     {
-        var funcManaged = this.FindFunction("UpdateBatarangOutOfRangeFX", false);
+        if (__fn_UpdateBatarangOutOfRangeFX?.IsValid != true) __fn_UpdateBatarangOutOfRangeFX = this.FindFunction("UpdateBatarangOutOfRangeFX", true);
+        var funcManaged = __fn_UpdateBatarangOutOfRangeFX;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_SetBatarangOutOfRangeFX;
     /// <summary>
     /// Function: SetBatarangOutOfRangeFX
     /// </summary>
     public unsafe virtual void SetBatarangOutOfRangeFX(float Strength)
     {
-        var funcManaged = this.FindFunction("SetBatarangOutOfRangeFX", false);
+        if (__fn_SetBatarangOutOfRangeFX?.IsValid != true) __fn_SetBatarangOutOfRangeFX = this.FindFunction("SetBatarangOutOfRangeFX", true);
+        var funcManaged = __fn_SetBatarangOutOfRangeFX;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Strength, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_CheckLocation;
     /// <summary>
     /// Function: CheckLocation
     /// </summary>
     public unsafe virtual void CheckLocation()
     {
-        var funcManaged = this.FindFunction("CheckLocation", false);
+        if (__fn_CheckLocation?.IsValid != true) __fn_CheckLocation = this.FindFunction("CheckLocation", true);
+        var funcManaged = __fn_CheckLocation;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -1216,12 +1355,14 @@ public partial class R3rdPersonCamera : BmSDK.Engine.Camera, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_ResetSmoother;
     /// <summary>
     /// Function: ResetSmoother
     /// </summary>
     public unsafe virtual void ResetSmoother()
     {
-        var funcManaged = this.FindFunction("ResetSmoother", false);
+        if (__fn_ResetSmoother?.IsValid != true) __fn_ResetSmoother = this.FindFunction("ResetSmoother", true);
+        var funcManaged = __fn_ResetSmoother;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;

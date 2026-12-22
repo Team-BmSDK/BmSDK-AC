@@ -78,46 +78,53 @@ public partial class RPred_MuseumBoothReactionPointBase : BmSDK.Engine.Actor, Bm
         where TComponent : class, Framework.IScriptComponent<RPred_MuseumBoothReactionPointBase>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_GetAnimRot;
     /// <summary>
     /// Function: GetAnimRot
     /// </summary>
     public unsafe virtual BmSDK.Rotator GetAnimRot()
     {
-        var funcManaged = this.FindFunction("GetAnimRot", false);
+        if (__fn_GetAnimRot?.IsValid != true) __fn_GetAnimRot = this.FindFunction("GetAnimRot", true);
+        var funcManaged = __fn_GetAnimRot;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Rotator>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_GetMovePoint;
     /// <summary>
     /// Function: GetMovePoint
     /// </summary>
     public unsafe virtual System.Numerics.Vector3 GetMovePoint(BmSDK.BmGame.RBMPawnAI TestPawn)
     {
-        var funcManaged = this.FindFunction("GetMovePoint", false);
+        if (__fn_GetMovePoint?.IsValid != true) __fn_GetMovePoint = this.FindFunction("GetMovePoint", true);
+        var funcManaged = __fn_GetMovePoint;
         byte* paramsPtr = stackalloc byte[68];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(TestPawn, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 4);
     }
 
+    private static BmSDK.Function __fn_TriggerReaction;
     /// <summary>
     /// Function: TriggerReaction
     /// </summary>
     public unsafe virtual void TriggerReaction()
     {
-        var funcManaged = this.FindFunction("TriggerReaction", false);
+        if (__fn_TriggerReaction?.IsValid != true) __fn_TriggerReaction = this.FindFunction("TriggerReaction", true);
+        var funcManaged = __fn_TriggerReaction;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_PostBeginPlay;
     /// <summary>
     /// Function: PostBeginPlay
     /// </summary>
     public unsafe override void PostBeginPlay()
     {
-        var funcManaged = this.FindFunction("PostBeginPlay", false);
+        var funcManaged = this.FindFunction(ref __name_PostBeginPlay, "PostBeginPlay", false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

@@ -78,12 +78,14 @@ public partial class EmitterPool : BmSDK.Engine.Actor, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<EmitterPool>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_SpawnEmitter;
     /// <summary>
     /// Function: SpawnEmitter
     /// </summary>
     public unsafe virtual BmSDK.Engine.ParticleSystemComponent SpawnEmitter(BmSDK.Engine.ParticleSystem EmitterTemplate, System.Numerics.Vector3 SpawnLocation, BmSDK.Rotator SpawnRotation = default, BmSDK.Engine.Actor AttachToActor = default, bool bInheritScaleFromBase = default)
     {
-        var funcManaged = this.FindFunction("SpawnEmitter", false);
+        if (__fn_SpawnEmitter?.IsValid != true) __fn_SpawnEmitter = this.FindFunction("SpawnEmitter", true);
+        var funcManaged = __fn_SpawnEmitter;
         byte* paramsPtr = stackalloc byte[48];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(EmitterTemplate, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(SpawnLocation, paramsPtr + 4);
@@ -94,12 +96,14 @@ public partial class EmitterPool : BmSDK.Engine.Actor, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.ParticleSystemComponent>(paramsPtr + 36);
     }
 
+    private static BmSDK.Function __fn_GetPooledComponent;
     /// <summary>
     /// Function: GetPooledComponent
     /// </summary>
     public unsafe virtual BmSDK.Engine.ParticleSystemComponent GetPooledComponent(BmSDK.Engine.ParticleSystem EmitterTemplate, bool bAutoActivate)
     {
-        var funcManaged = this.FindFunction("GetPooledComponent", false);
+        if (__fn_GetPooledComponent?.IsValid != true) __fn_GetPooledComponent = this.FindFunction("GetPooledComponent", true);
+        var funcManaged = __fn_GetPooledComponent;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(EmitterTemplate, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bAutoActivate, paramsPtr + 4);
@@ -114,12 +118,14 @@ public partial class EmitterPool : BmSDK.Engine.Actor, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.ParticleSystemComponent>(paramsPtr + 8);
     }
 
+    private static BmSDK.Function __fn_ReturnToPool;
     /// <summary>
     /// Function: ReturnToPool
     /// </summary>
     public unsafe virtual void ReturnToPool(BmSDK.Engine.ParticleSystemComponent PSC)
     {
-        var funcManaged = this.FindFunction("ReturnToPool", false);
+        if (__fn_ReturnToPool?.IsValid != true) __fn_ReturnToPool = this.FindFunction("ReturnToPool", true);
+        var funcManaged = __fn_ReturnToPool;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(PSC, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -133,12 +139,14 @@ public partial class EmitterPool : BmSDK.Engine.Actor, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_OnParticleSystemFinished;
     /// <summary>
     /// Function: OnParticleSystemFinished
     /// </summary>
     public unsafe virtual void OnParticleSystemFinished(BmSDK.Engine.ParticleSystemComponent PSC)
     {
-        var funcManaged = this.FindFunction("OnParticleSystemFinished", false);
+        if (__fn_OnParticleSystemFinished?.IsValid != true) __fn_OnParticleSystemFinished = this.FindFunction("OnParticleSystemFinished", true);
+        var funcManaged = __fn_OnParticleSystemFinished;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(PSC, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);

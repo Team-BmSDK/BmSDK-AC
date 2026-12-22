@@ -73,24 +73,27 @@ public partial class RB_ForceComponent : BmSDK.Engine.PrimitiveComponent, BmSDK.
         where TComponent : class, Framework.IScriptComponent<RB_ForceComponent>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_SetBaseCloneParameters;
     /// <summary>
     /// Function: SetBaseCloneParameters
     /// </summary>
     public unsafe virtual void SetBaseCloneParameters(BmSDK.Engine.RB_ForceComponent ForceComp)
     {
-        var funcManaged = this.FindFunction("SetBaseCloneParameters", false);
+        if (__fn_SetBaseCloneParameters?.IsValid != true) __fn_SetBaseCloneParameters = this.FindFunction("SetBaseCloneParameters", true);
+        var funcManaged = __fn_SetBaseCloneParameters;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ForceComp, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_Clone;
     /// <summary>
     /// Function: Clone
     /// </summary>
     public unsafe virtual BmSDK.Engine.RB_ForceComponent Clone()
     {
-        var funcManaged = this.FindFunction("Clone", false);
+        var funcManaged = this.FindFunction(ref __name_Clone, "Clone", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.RB_ForceComponent>(paramsPtr + 0);

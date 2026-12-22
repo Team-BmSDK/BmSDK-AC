@@ -78,12 +78,14 @@ public partial class RNinjaWaypointLocation : BmSDK.BmGame.RDummyTarget, BmSDK.I
         where TComponent : class, Framework.IScriptComponent<RNinjaWaypointLocation>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_WaypointReached;
     /// <summary>
     /// Function: WaypointReached
     /// </summary>
     public unsafe virtual void WaypointReached()
     {
-        var funcManaged = this.FindFunction("WaypointReached", false);
+        if (__fn_WaypointReached?.IsValid != true) __fn_WaypointReached = this.FindFunction("WaypointReached", true);
+        var funcManaged = __fn_WaypointReached;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

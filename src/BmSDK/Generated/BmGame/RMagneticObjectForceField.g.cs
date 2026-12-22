@@ -78,12 +78,14 @@ public partial class RMagneticObjectForceField : BmSDK.Engine.NxRadialForceField
         where TComponent : class, Framework.IScriptComponent<RMagneticObjectForceField>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_SetFieldProperties;
     /// <summary>
     /// Function: SetFieldProperties
     /// </summary>
     public unsafe virtual void SetFieldProperties(float Radius, float Strength)
     {
-        var funcManaged = this.FindFunction("SetFieldProperties", false);
+        if (__fn_SetFieldProperties?.IsValid != true) __fn_SetFieldProperties = this.FindFunction("SetFieldProperties", true);
+        var funcManaged = __fn_SetFieldProperties;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Radius, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Strength, paramsPtr + 4);

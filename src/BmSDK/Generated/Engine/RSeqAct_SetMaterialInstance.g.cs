@@ -78,12 +78,14 @@ public partial class RSeqAct_SetMaterialInstance : BmSDK.Engine.SequenceAction, 
         where TComponent : class, Framework.IScriptComponent<RSeqAct_SetMaterialInstance>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_CreateInstance;
     /// <summary>
     /// Function: CreateInstance
     /// </summary>
     public unsafe virtual void CreateInstance()
     {
-        var funcManaged = this.FindFunction("CreateInstance", false);
+        if (__fn_CreateInstance?.IsValid != true) __fn_CreateInstance = this.FindFunction("CreateInstance", true);
+        var funcManaged = __fn_CreateInstance;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

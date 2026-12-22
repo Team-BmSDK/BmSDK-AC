@@ -78,46 +78,53 @@ public partial class RSeqAct_ApproachingFreeze : BmSDK.Engine.SeqAct_Latent, BmS
         where TComponent : class, Framework.IScriptComponent<RSeqAct_ApproachingFreeze>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_FindFogVolumes;
     /// <summary>
     /// Function: FindFogVolumes
     /// </summary>
     public unsafe virtual void FindFogVolumes()
     {
-        var funcManaged = this.FindFunction("FindFogVolumes", false);
+        if (__fn_FindFogVolumes?.IsValid != true) __fn_FindFogVolumes = this.FindFunction("FindFogVolumes", true);
+        var funcManaged = __fn_FindFogVolumes;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_SetProportion;
     /// <summary>
     /// Function: SetProportion
     /// </summary>
     public unsafe virtual void SetProportion(float proportion_to_set)
     {
-        var funcManaged = this.FindFunction("SetProportion", false);
+        if (__fn_SetProportion?.IsValid != true) __fn_SetProportion = this.FindFunction("SetProportion", true);
+        var funcManaged = __fn_SetProportion;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(proportion_to_set, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_SetProportionByCurrentLocation;
     /// <summary>
     /// Function: SetProportionByCurrentLocation
     /// </summary>
     public unsafe virtual void SetProportionByCurrentLocation()
     {
-        var funcManaged = this.FindFunction("SetProportionByCurrentLocation", false);
+        if (__fn_SetProportionByCurrentLocation?.IsValid != true) __fn_SetProportionByCurrentLocation = this.FindFunction("SetProportionByCurrentLocation", true);
+        var funcManaged = __fn_SetProportionByCurrentLocation;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_Update;
     /// <summary>
     /// Function: Update
     /// </summary>
     public unsafe override bool Update(float DeltaTime)
     {
-        var funcManaged = this.FindFunction("Update", false);
+        var funcManaged = this.FindFunction(ref __name_Update, "Update", false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);

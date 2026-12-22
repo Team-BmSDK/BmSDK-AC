@@ -78,12 +78,14 @@ public partial class RPawnVillainGunJammer : BmSDK.BmScript.RPawnVillainGunJamme
         where TComponent : class, Framework.IScriptComponent<RPawnVillainGunJammer>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_UpdateAerialSnapAnim;
     /// <summary>
     /// Function: UpdateAerialSnapAnim
     /// </summary>
     public unsafe static void UpdateAerialSnapAnim(BmSDK.BmScript.RPawnVillainGunJammer Pawn, BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId Transition, BmSDK.Engine.AnimSet OverrideAnimSet = default)
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("UpdateAerialSnapAnim", true);
+        if (__fn_UpdateAerialSnapAnim?.IsValid != true) __fn_UpdateAerialSnapAnim = StaticClass().DefaultObject.FindFunction("UpdateAerialSnapAnim", true);
+        var funcManaged = __fn_UpdateAerialSnapAnim;
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Pawn, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Transition, paramsPtr + 4);
@@ -92,12 +94,14 @@ public partial class RPawnVillainGunJammer : BmSDK.BmScript.RPawnVillainGunJamme
         return;
     }
 
+    private static BmSDK.Function __fn_SetAerialSnapAnimSet;
     /// <summary>
     /// Function: SetAerialSnapAnimSet
     /// </summary>
     public unsafe static void SetAerialSnapAnimSet(BmSDK.BmScript.RPawnVillainGunJammer Pawn, BmSDK.Engine.AnimSet VictimAnimSet)
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("SetAerialSnapAnimSet", true);
+        if (__fn_SetAerialSnapAnimSet?.IsValid != true) __fn_SetAerialSnapAnimSet = StaticClass().DefaultObject.FindFunction("SetAerialSnapAnimSet", true);
+        var funcManaged = __fn_SetAerialSnapAnimSet;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Pawn, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(VictimAnimSet, paramsPtr + 4);
@@ -105,12 +109,13 @@ public partial class RPawnVillainGunJammer : BmSDK.BmScript.RPawnVillainGunJamme
         return;
     }
 
+    private static BmSDK.FName __name_AddPawnProps;
     /// <summary>
     /// Function: AddPawnProps
     /// </summary>
     public unsafe override void AddPawnProps()
     {
-        var funcManaged = this.FindFunction("AddPawnProps", false);
+        var funcManaged = this.FindFunction(ref __name_AddPawnProps, "AddPawnProps", false);
         byte* paramsPtr = stackalloc byte[124];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

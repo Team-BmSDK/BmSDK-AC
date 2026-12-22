@@ -78,46 +78,53 @@ public partial class RCombatMove_LunaticGrab_Cam : BmSDK.Engine.CameraActor, BmS
         where TComponent : class, Framework.IScriptComponent<RCombatMove_LunaticGrab_Cam>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_EndCamera;
     /// <summary>
     /// Function: EndCamera
     /// </summary>
     public unsafe virtual void EndCamera()
     {
-        var funcManaged = this.FindFunction("EndCamera", false);
+        if (__fn_EndCamera?.IsValid != true) __fn_EndCamera = this.FindFunction("EndCamera", true);
+        var funcManaged = __fn_EndCamera;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_Tick;
     /// <summary>
     /// Function: Tick
     /// </summary>
     public unsafe override void Tick(float DeltaTime)
     {
-        var funcManaged = this.FindFunction("Tick", false);
+        var funcManaged = this.FindFunction(ref __name_Tick, "Tick", false);
         byte* paramsPtr = stackalloc byte[52];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_SetDestLookAtPoint;
     /// <summary>
     /// Function: SetDestLookAtPoint
     /// </summary>
     public unsafe virtual void SetDestLookAtPoint()
     {
-        var funcManaged = this.FindFunction("SetDestLookAtPoint", false);
+        if (__fn_SetDestLookAtPoint?.IsValid != true) __fn_SetDestLookAtPoint = this.FindFunction("SetDestLookAtPoint", true);
+        var funcManaged = __fn_SetDestLookAtPoint;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_SetCamStage;
     /// <summary>
     /// Function: SetCamStage
     /// </summary>
     public unsafe virtual void SetCamStage(int NewStage, System.Numerics.Vector3 ForDir, bool bSnap = default)
     {
-        var funcManaged = this.FindFunction("SetCamStage", false);
+        if (__fn_SetCamStage?.IsValid != true) __fn_SetCamStage = this.FindFunction("SetCamStage", true);
+        var funcManaged = __fn_SetCamStage;
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewStage, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ForDir, paramsPtr + 4);
@@ -126,36 +133,42 @@ public partial class RCombatMove_LunaticGrab_Cam : BmSDK.Engine.CameraActor, BmS
         return;
     }
 
+    private static BmSDK.Function __fn_UpdateProgressLevel;
     /// <summary>
     /// Function: UpdateProgressLevel
     /// </summary>
     public unsafe virtual void UpdateProgressLevel(float DeltaTime)
     {
-        var funcManaged = this.FindFunction("UpdateProgressLevel", false);
+        if (__fn_UpdateProgressLevel?.IsValid != true) __fn_UpdateProgressLevel = this.FindFunction("UpdateProgressLevel", true);
+        var funcManaged = __fn_UpdateProgressLevel;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_SetProgressLevel;
     /// <summary>
     /// Function: SetProgressLevel
     /// </summary>
     public unsafe virtual void SetProgressLevel(float NormalisedProgress)
     {
-        var funcManaged = this.FindFunction("SetProgressLevel", false);
+        if (__fn_SetProgressLevel?.IsValid != true) __fn_SetProgressLevel = this.FindFunction("SetProgressLevel", true);
+        var funcManaged = __fn_SetProgressLevel;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NormalisedProgress, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_StartCamera;
     /// <summary>
     /// Function: StartCamera
     /// </summary>
     public unsafe virtual void StartCamera(BmSDK.BmGame.RPawnCombat BatmanPawn, System.Numerics.Vector3 ForDir, float NewStage2HeightOffset = default, float NewCamDistMulti = default, float NewCamDropOffset = default)
     {
-        var funcManaged = this.FindFunction("StartCamera", false);
+        if (__fn_StartCamera?.IsValid != true) __fn_StartCamera = this.FindFunction("StartCamera", true);
+        var funcManaged = __fn_StartCamera;
         byte* paramsPtr = stackalloc byte[28];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(BatmanPawn, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ForDir, paramsPtr + 4);

@@ -78,34 +78,37 @@ public partial class RGooSprayBm : BmSDK.BmGame.RGooSpray, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<RGooSprayBm>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_PlayedHostageInDangerLine;
     /// <summary>
     /// Function: PlayedHostageInDangerLine
     /// </summary>
     public unsafe virtual void PlayedHostageInDangerLine()
     {
-        var funcManaged = this.FindFunction("PlayedHostageInDangerLine", false);
+        var funcManaged = this.FindFunction(ref __name_PlayedHostageInDangerLine, "PlayedHostageInDangerLine", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_PlayHostageInDangerLine;
     /// <summary>
     /// Function: PlayHostageInDangerLine
     /// </summary>
     public unsafe override void PlayHostageInDangerLine()
     {
-        var funcManaged = this.FindFunction("PlayHostageInDangerLine", false);
+        var funcManaged = this.FindFunction(ref __name_PlayHostageInDangerLine, "PlayHostageInDangerLine", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_PlayDetonateAudio;
     /// <summary>
     /// Function: PlayDetonateAudio
     /// </summary>
     public unsafe override void PlayDetonateAudio()
     {
-        var funcManaged = this.FindFunction("PlayDetonateAudio", false);
+        var funcManaged = this.FindFunction(ref __name_PlayDetonateAudio, "PlayDetonateAudio", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

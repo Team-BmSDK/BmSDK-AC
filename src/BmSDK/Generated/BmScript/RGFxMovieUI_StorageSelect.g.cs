@@ -78,12 +78,13 @@ public partial class RGFxMovieUI_StorageSelect : BmSDK.BmGame.RGFxMovieUI, BmSDK
         where TComponent : class, Framework.IScriptComponent<RGFxMovieUI_StorageSelect>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_PopupRequester_Callback;
     /// <summary>
     /// Function: PopupRequester_Callback
     /// </summary>
     public unsafe override void PopupRequester_Callback(BmSDK.BmGame.RGFxMoviePopupRequester ThePopUpMsg, int ButtonId)
     {
-        var funcManaged = this.FindFunction("PopupRequester_Callback", false);
+        var funcManaged = this.FindFunction(ref __name_PopupRequester_Callback, "PopupRequester_Callback", false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ThePopUpMsg, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ButtonId, paramsPtr + 4);
@@ -91,56 +92,63 @@ public partial class RGFxMovieUI_StorageSelect : BmSDK.BmGame.RGFxMovieUI, BmSDK
         return;
     }
 
+    private static BmSDK.FName __name_OnTick;
     /// <summary>
     /// Function: OnTick
     /// </summary>
     public unsafe override void OnTick()
     {
-        var funcManaged = this.FindFunction("OnTick", false);
+        var funcManaged = this.FindFunction(ref __name_OnTick, "OnTick", false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_StorageSelectionDoneNoSave;
     /// <summary>
     /// Function: StorageSelectionDoneNoSave
     /// </summary>
     public unsafe virtual void StorageSelectionDoneNoSave()
     {
-        var funcManaged = this.FindFunction("StorageSelectionDoneNoSave", false);
+        if (__fn_StorageSelectionDoneNoSave?.IsValid != true) __fn_StorageSelectionDoneNoSave = this.FindFunction("StorageSelectionDoneNoSave", true);
+        var funcManaged = __fn_StorageSelectionDoneNoSave;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_StorageSelectionDone;
     /// <summary>
     /// Function: StorageSelectionDone
     /// </summary>
     public unsafe virtual void StorageSelectionDone()
     {
-        var funcManaged = this.FindFunction("StorageSelectionDone", false);
+        if (__fn_StorageSelectionDone?.IsValid != true) __fn_StorageSelectionDone = this.FindFunction("StorageSelectionDone", true);
+        var funcManaged = __fn_StorageSelectionDone;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_SetupScreenPrompts;
     /// <summary>
     /// Function: SetupScreenPrompts
     /// </summary>
     public unsafe override void SetupScreenPrompts()
     {
-        var funcManaged = this.FindFunction("SetupScreenPrompts", false);
+        var funcManaged = this.FindFunction(ref __name_SetupScreenPrompts, "SetupScreenPrompts", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_Init;
     /// <summary>
     /// Function: Init
     /// </summary>
     public unsafe override void Init(BmSDK.Engine.LocalPlayer LocPlay = default)
     {
-        var funcManaged = this.FindFunction("Init", false);
+        var funcManaged = this.FindFunction(ref __name_Init, "Init", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(LocPlay, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);

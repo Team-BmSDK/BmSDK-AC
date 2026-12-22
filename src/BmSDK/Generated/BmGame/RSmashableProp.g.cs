@@ -78,35 +78,39 @@ public partial class RSmashableProp : BmSDK.BmGame.RKActorSpawnable, BmSDK.BmGam
         where TComponent : class, Framework.IScriptComponent<RSmashableProp>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_SetupDecalMaterialInstances;
     /// <summary>
     /// Function: SetupDecalMaterialInstances
     /// </summary>
     public unsafe virtual void SetupDecalMaterialInstances()
     {
-        var funcManaged = this.FindFunction("SetupDecalMaterialInstances", false);
+        if (__fn_SetupDecalMaterialInstances?.IsValid != true) __fn_SetupDecalMaterialInstances = this.FindFunction("SetupDecalMaterialInstances", true);
+        var funcManaged = __fn_SetupDecalMaterialInstances;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_StopsProjectile;
     /// <summary>
     /// Function: StopsProjectile
     /// </summary>
     public unsafe override bool StopsProjectile(BmSDK.Engine.Projectile P)
     {
-        var funcManaged = this.FindFunction("StopsProjectile", false);
+        var funcManaged = this.FindFunction(ref __name_StopsProjectile, "StopsProjectile", false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(P, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 4);
     }
 
+    private static BmSDK.FName __name_TakeDamage;
     /// <summary>
     /// Function: TakeDamage
     /// </summary>
     public unsafe override void TakeDamage(int DamageAmount, BmSDK.Engine.Controller EventInstigator, System.Numerics.Vector3 HitLocation, System.Numerics.Vector3 Momentum, BmSDK.Class DamageType, BmSDK.Engine.Actor.FTraceHitInfo HitInfo = default, BmSDK.Engine.Actor DamageCauser = default)
     {
-        var funcManaged = this.FindFunction("TakeDamage", false);
+        var funcManaged = this.FindFunction(ref __name_TakeDamage, "TakeDamage", false);
         byte* paramsPtr = stackalloc byte[76];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DamageAmount, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(EventInstigator, paramsPtr + 4);
@@ -119,46 +123,53 @@ public partial class RSmashableProp : BmSDK.BmGame.RKActorSpawnable, BmSDK.BmGam
         return;
     }
 
+    private static BmSDK.FName __name_DoRBSmashAlert;
     /// <summary>
     /// Function: DoRBSmashAlert
     /// </summary>
     public unsafe virtual void DoRBSmashAlert()
     {
-        var funcManaged = this.FindFunction("DoRBSmashAlert", false);
+        var funcManaged = this.FindFunction(ref __name_DoRBSmashAlert, "DoRBSmashAlert", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_GetSaveSmashedState;
     /// <summary>
     /// Function: GetSaveSmashedState
     /// </summary>
     public unsafe virtual bool GetSaveSmashedState()
     {
-        var funcManaged = this.FindFunction("GetSaveSmashedState", false);
+        if (__fn_GetSaveSmashedState?.IsValid != true) __fn_GetSaveSmashedState = this.FindFunction("GetSaveSmashedState", true);
+        var funcManaged = __fn_GetSaveSmashedState;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_SetSaveSmashedState;
     /// <summary>
     /// Function: SetSaveSmashedState
     /// </summary>
     public unsafe virtual void SetSaveSmashedState(bool removed)
     {
-        var funcManaged = this.FindFunction("SetSaveSmashedState", false);
+        if (__fn_SetSaveSmashedState?.IsValid != true) __fn_SetSaveSmashedState = this.FindFunction("SetSaveSmashedState", true);
+        var funcManaged = __fn_SetSaveSmashedState;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(removed, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_SetInXrayMode;
     /// <summary>
     /// Function: SetInXrayMode
     /// </summary>
     public unsafe virtual void SetInXrayMode(bool On, bool bForceOff)
     {
-        var funcManaged = this.FindFunction("SetInXrayMode", false);
+        if (__fn_SetInXrayMode?.IsValid != true) __fn_SetInXrayMode = this.FindFunction("SetInXrayMode", true);
+        var funcManaged = __fn_SetInXrayMode;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(On, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bForceOff, paramsPtr + 4);
@@ -166,23 +177,27 @@ public partial class RSmashableProp : BmSDK.BmGame.RKActorSpawnable, BmSDK.BmGam
         return;
     }
 
+    private static BmSDK.Function __fn_InitXRayMode;
     /// <summary>
     /// Function: InitXRayMode
     /// </summary>
     public unsafe virtual void InitXRayMode()
     {
-        var funcManaged = this.FindFunction("InitXRayMode", false);
+        if (__fn_InitXRayMode?.IsValid != true) __fn_InitXRayMode = this.FindFunction("InitXRayMode", true);
+        var funcManaged = __fn_InitXRayMode;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_BreakProp;
     /// <summary>
     /// Function: BreakProp
     /// </summary>
     public unsafe virtual void BreakProp()
     {
-        var funcManaged = this.FindFunction("BreakProp", false);
+        if (__fn_BreakProp?.IsValid != true) __fn_BreakProp = this.FindFunction("BreakProp", true);
+        var funcManaged = __fn_BreakProp;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -195,12 +210,14 @@ public partial class RSmashableProp : BmSDK.BmGame.RKActorSpawnable, BmSDK.BmGam
         return;
     }
 
+    private static BmSDK.Function __fn_SetupProp;
     /// <summary>
     /// Function: SetupProp
     /// </summary>
     public unsafe void SetupProp(BmSDK.BmGame.RSmashablePropConfig propSetupData)
     {
-        var funcManaged = BmSDK.GameObject.StaticFindObjectChecked<BmSDK.Function>(BmSDK.Function.StaticClass(), null, "BmGame.RSmashableProp.SetupProp", true);
+        if (__fn_SetupProp?.IsValid != true) __fn_SetupProp = StaticClass().DefaultObject.FindFunction("SetupProp", true);
+        var funcManaged = __fn_SetupProp;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(propSetupData, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -214,59 +231,68 @@ public partial class RSmashableProp : BmSDK.BmGame.RKActorSpawnable, BmSDK.BmGam
         return;
     }
 
+    private static BmSDK.Function __fn_SpawnEmitter;
     /// <summary>
     /// Function: SpawnEmitter
     /// </summary>
     public unsafe virtual BmSDK.Engine.Emitter SpawnEmitter(BmSDK.Engine.ParticleSystem ParticleSystem)
     {
-        var funcManaged = this.FindFunction("SpawnEmitter", false);
+        if (__fn_SpawnEmitter?.IsValid != true) __fn_SpawnEmitter = this.FindFunction("SpawnEmitter", true);
+        var funcManaged = __fn_SpawnEmitter;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ParticleSystem, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Emitter>(paramsPtr + 4);
     }
 
+    private static BmSDK.Function __fn_TriggerSmashablePropDestroyEvent;
     /// <summary>
     /// Function: TriggerSmashablePropDestroyEvent
     /// </summary>
     public unsafe virtual void TriggerSmashablePropDestroyEvent()
     {
-        var funcManaged = this.FindFunction("TriggerSmashablePropDestroyEvent", false);
+        if (__fn_TriggerSmashablePropDestroyEvent?.IsValid != true) __fn_TriggerSmashablePropDestroyEvent = this.FindFunction("TriggerSmashablePropDestroyEvent", true);
+        var funcManaged = __fn_TriggerSmashablePropDestroyEvent;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_Detach;
     /// <summary>
     /// Function: Detach
     /// </summary>
     public unsafe override void Detach(BmSDK.Engine.Actor Other)
     {
-        var funcManaged = this.FindFunction("Detach", false);
+        var funcManaged = this.FindFunction(ref __name_Detach, "Detach", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Other, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_DestroyProp;
     /// <summary>
     /// Function: DestroyProp
     /// </summary>
     public unsafe virtual void DestroyProp(BmSDK.BmGame.RSmashableProp _DestroyProp)
     {
-        var funcManaged = this.FindFunction("DestroyProp", false);
+        if (__fn_DestroyProp?.IsValid != true) __fn_DestroyProp = this.FindFunction("DestroyProp", true);
+        var funcManaged = __fn_DestroyProp;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(_DestroyProp, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_SpawnProp;
     /// <summary>
     /// Function: SpawnProp
     /// </summary>
     public unsafe virtual BmSDK.BmGame.RSmashableProp SpawnProp(BmSDK.Engine.Actor spawnedObjectOwner, System.Numerics.Vector3 brickPos, BmSDK.Rotator brickRot, BmSDK.BmGame.RSmashablePropConfig brickPropConfig)
     {
-        var funcManaged = this.FindFunction("SpawnProp", false);
+        if (__fn_SpawnProp?.IsValid != true) __fn_SpawnProp = this.FindFunction("SpawnProp", true);
+        var funcManaged = __fn_SpawnProp;
         byte* paramsPtr = stackalloc byte[40];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(spawnedObjectOwner, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(brickPos, paramsPtr + 4);
@@ -276,12 +302,14 @@ public partial class RSmashableProp : BmSDK.BmGame.RKActorSpawnable, BmSDK.BmGam
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RSmashableProp>(paramsPtr + 32);
     }
 
+    private static BmSDK.Function __fn_GetHasSubParts;
     /// <summary>
     /// Function: GetHasSubParts
     /// </summary>
     public unsafe virtual bool GetHasSubParts()
     {
-        var funcManaged = this.FindFunction("GetHasSubParts", false);
+        if (__fn_GetHasSubParts?.IsValid != true) __fn_GetHasSubParts = this.FindFunction("GetHasSubParts", true);
+        var funcManaged = __fn_GetHasSubParts;
         byte* paramsPtr = stackalloc byte[4];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -294,12 +322,14 @@ public partial class RSmashableProp : BmSDK.BmGame.RKActorSpawnable, BmSDK.BmGam
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_TriggerBreakProp;
     /// <summary>
     /// Function: TriggerBreakProp
     /// </summary>
     public unsafe virtual void TriggerBreakProp(System.Numerics.Vector3 BreakNormalForce, float breakTimerVal = default, BmSDK.Engine.Actor CollideActor0 = default, BmSDK.Engine.Actor CollideActor1 = default)
     {
-        var funcManaged = this.FindFunction("TriggerBreakProp", false);
+        if (__fn_TriggerBreakProp?.IsValid != true) __fn_TriggerBreakProp = this.FindFunction("TriggerBreakProp", true);
+        var funcManaged = __fn_TriggerBreakProp;
         byte* paramsPtr = stackalloc byte[24];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(BreakNormalForce, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(breakTimerVal, paramsPtr + 12);
@@ -316,12 +346,14 @@ public partial class RSmashableProp : BmSDK.BmGame.RKActorSpawnable, BmSDK.BmGam
         return;
     }
 
+    private static BmSDK.Function __fn_SetBreakableType;
     /// <summary>
     /// Function: SetBreakableType
     /// </summary>
     public unsafe virtual void SetBreakableType(BmSDK.BmGame.RSmashablePropConfig.EBreakableType breakableType)
     {
-        var funcManaged = this.FindFunction("SetBreakableType", false);
+        if (__fn_SetBreakableType?.IsValid != true) __fn_SetBreakableType = this.FindFunction("SetBreakableType", true);
+        var funcManaged = __fn_SetBreakableType;
         byte* paramsPtr = stackalloc byte[1];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(breakableType, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -335,12 +367,14 @@ public partial class RSmashableProp : BmSDK.BmGame.RKActorSpawnable, BmSDK.BmGam
         return;
     }
 
+    private static BmSDK.Function __fn_GetHasSubMeshes;
     /// <summary>
     /// Function: GetHasSubMeshes
     /// </summary>
     public unsafe virtual bool GetHasSubMeshes()
     {
-        var funcManaged = this.FindFunction("GetHasSubMeshes", false);
+        if (__fn_GetHasSubMeshes?.IsValid != true) __fn_GetHasSubMeshes = this.FindFunction("GetHasSubMeshes", true);
+        var funcManaged = __fn_GetHasSubMeshes;
         byte* paramsPtr = stackalloc byte[4];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;

@@ -78,23 +78,27 @@ public partial class CylinderComponent : BmSDK.Engine.PrimitiveComponent, BmSDK.
         where TComponent : class, Framework.IScriptComponent<CylinderComponent>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_GetExtent;
     /// <summary>
     /// Function: GetExtent
     /// </summary>
     public unsafe virtual System.Numerics.Vector3 GetExtent()
     {
-        var funcManaged = this.FindFunction("GetExtent", false);
+        if (__fn_GetExtent?.IsValid != true) __fn_GetExtent = this.FindFunction("GetExtent", true);
+        var funcManaged = __fn_GetExtent;
         byte* paramsPtr = stackalloc byte[24];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_SetCylinderSize;
     /// <summary>
     /// Function: SetCylinderSize
     /// </summary>
     public unsafe virtual void SetCylinderSize(float NewRadius, float NewHeight)
     {
-        var funcManaged = this.FindFunction("SetCylinderSize", false);
+        if (__fn_SetCylinderSize?.IsValid != true) __fn_SetCylinderSize = this.FindFunction("SetCylinderSize", true);
+        var funcManaged = __fn_SetCylinderSize;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewRadius, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewHeight, paramsPtr + 4);

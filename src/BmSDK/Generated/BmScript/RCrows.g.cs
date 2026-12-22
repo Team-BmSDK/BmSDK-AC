@@ -78,47 +78,55 @@ public partial class RCrows : BmSDK.BmGame.RCrowsBase, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<RCrows>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_CheckForOtherCrows;
     /// <summary>
     /// Function: CheckForOtherCrows
     /// </summary>
     public unsafe virtual void CheckForOtherCrows()
     {
-        var funcManaged = this.FindFunction("CheckForOtherCrows", false);
+        if (__fn_CheckForOtherCrows?.IsValid != true) __fn_CheckForOtherCrows = this.FindFunction("CheckForOtherCrows", true);
+        var funcManaged = __fn_CheckForOtherCrows;
         byte* paramsPtr = stackalloc byte[28];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_SwapMesh;
     /// <summary>
     /// Function: SwapMesh
     /// </summary>
     public unsafe virtual void SwapMesh(int crowIndex)
     {
-        var funcManaged = this.FindFunction("SwapMesh", false);
+        if (__fn_SwapMesh?.IsValid != true) __fn_SwapMesh = this.FindFunction("SwapMesh", true);
+        var funcManaged = __fn_SwapMesh;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(crowIndex, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_SetTranslationToRootBoneLocation;
     /// <summary>
     /// Function: SetTranslationToRootBoneLocation
     /// </summary>
     public unsafe virtual void SetTranslationToRootBoneLocation(int crowIndex)
     {
-        var funcManaged = this.FindFunction("SetTranslationToRootBoneLocation", false);
+        if (__fn_SetTranslationToRootBoneLocation?.IsValid != true) __fn_SetTranslationToRootBoneLocation = this.FindFunction("SetTranslationToRootBoneLocation", true);
+        var funcManaged = __fn_SetTranslationToRootBoneLocation;
         byte* paramsPtr = stackalloc byte[28];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(crowIndex, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_MoveRootBone;
     /// <summary>
     /// Function: MoveRootBone
     /// </summary>
     public unsafe virtual void MoveRootBone(int crowIndex, System.Numerics.Vector3 Delta)
     {
-        var funcManaged = this.FindFunction("MoveRootBone", false);
+        if (__fn_MoveRootBone?.IsValid != true) __fn_MoveRootBone = this.FindFunction("MoveRootBone", true);
+        var funcManaged = __fn_MoveRootBone;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(crowIndex, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Delta, paramsPtr + 4);
@@ -126,60 +134,68 @@ public partial class RCrows : BmSDK.BmGame.RCrowsBase, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_GetRootBoneLocation;
     /// <summary>
     /// Function: GetRootBoneLocation
     /// </summary>
     public unsafe virtual System.Numerics.Vector3 GetRootBoneLocation(int crowIndex)
     {
-        var funcManaged = this.FindFunction("GetRootBoneLocation", false);
+        if (__fn_GetRootBoneLocation?.IsValid != true) __fn_GetRootBoneLocation = this.FindFunction("GetRootBoneLocation", true);
+        var funcManaged = __fn_GetRootBoneLocation;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(crowIndex, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 4);
     }
 
+    private static BmSDK.Function __fn_PlayRandomFlyLoop;
     /// <summary>
     /// Function: PlayRandomFlyLoop
     /// </summary>
     public unsafe virtual void PlayRandomFlyLoop(int crowIndex)
     {
-        var funcManaged = this.FindFunction("PlayRandomFlyLoop", false);
+        if (__fn_PlayRandomFlyLoop?.IsValid != true) __fn_PlayRandomFlyLoop = this.FindFunction("PlayRandomFlyLoop", true);
+        var funcManaged = __fn_PlayRandomFlyLoop;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(crowIndex, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_PlayRandomIdle;
     /// <summary>
     /// Function: PlayRandomIdle
     /// </summary>
     public unsafe virtual void PlayRandomIdle(int crowIndex)
     {
-        var funcManaged = this.FindFunction("PlayRandomIdle", false);
+        var funcManaged = this.FindFunction(ref __name_PlayRandomIdle, "PlayRandomIdle", false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(crowIndex, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_IsPlayingAnim;
     /// <summary>
     /// Function: IsPlayingAnim
     /// </summary>
     public unsafe virtual bool IsPlayingAnim(int crowIndex)
     {
-        var funcManaged = this.FindFunction("IsPlayingAnim", false);
+        if (__fn_IsPlayingAnim?.IsValid != true) __fn_IsPlayingAnim = this.FindFunction("IsPlayingAnim", true);
+        var funcManaged = __fn_IsPlayingAnim;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(crowIndex, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 4);
     }
 
+    private static BmSDK.FName __name_Startle;
     /// <summary>
     /// Function: Startle
     /// </summary>
     public unsafe override void Startle(System.Numerics.Vector3 StartleLoc, bool startledByKismet = default)
     {
-        var funcManaged = this.FindFunction("Startle", false);
+        var funcManaged = this.FindFunction(ref __name_Startle, "Startle", false);
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(StartleLoc, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(startledByKismet, paramsPtr + 12);
@@ -187,46 +203,50 @@ public partial class RCrows : BmSDK.BmGame.RCrowsBase, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.FName __name_Destroyed;
     /// <summary>
     /// Function: Destroyed
     /// </summary>
     public unsafe override void Destroyed()
     {
-        var funcManaged = this.FindFunction("Destroyed", false);
+        var funcManaged = this.FindFunction(ref __name_Destroyed, "Destroyed", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_PreStreamOut;
     /// <summary>
     /// Function: PreStreamOut
     /// </summary>
     public unsafe override void PreStreamOut()
     {
-        var funcManaged = this.FindFunction("PreStreamOut", false);
+        var funcManaged = this.FindFunction(ref __name_PreStreamOut, "PreStreamOut", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_OnDestroy;
     /// <summary>
     /// Function: OnDestroy
     /// </summary>
     public unsafe override void OnDestroy(BmSDK.Engine.SeqAct_Destroy Action)
     {
-        var funcManaged = this.FindFunction("OnDestroy", false);
+        var funcManaged = this.FindFunction(ref __name_OnDestroy, "OnDestroy", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Action, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_Touch;
     /// <summary>
     /// Function: Touch
     /// </summary>
     public unsafe override void Touch(BmSDK.Engine.Actor Other, BmSDK.Engine.PrimitiveComponent OtherComp, System.Numerics.Vector3 HitLocation, System.Numerics.Vector3 HitNormal)
     {
-        var funcManaged = this.FindFunction("Touch", false);
+        var funcManaged = this.FindFunction(ref __name_Touch, "Touch", false);
         byte* paramsPtr = stackalloc byte[36];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Other, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(OtherComp, paramsPtr + 4);
@@ -236,12 +256,13 @@ public partial class RCrows : BmSDK.BmGame.RCrowsBase, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.FName __name_PostBeginPlay;
     /// <summary>
     /// Function: PostBeginPlay
     /// </summary>
     public unsafe override void PostBeginPlay()
     {
-        var funcManaged = this.FindFunction("PostBeginPlay", false);
+        var funcManaged = this.FindFunction(ref __name_PostBeginPlay, "PostBeginPlay", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

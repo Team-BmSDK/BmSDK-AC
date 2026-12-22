@@ -78,12 +78,13 @@ public partial class GameplayEventsWriter : BmSDK.Engine.GameplayEvents, BmSDK.I
         where TComponent : class, Framework.IScriptComponent<GameplayEventsWriter>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_LogSystemPollEvents;
     /// <summary>
     /// Function: LogSystemPollEvents
     /// </summary>
     public unsafe virtual void LogSystemPollEvents()
     {
-        var funcManaged = this.FindFunction("LogSystemPollEvents", false);
+        var funcManaged = this.FindFunction(ref __name_LogSystemPollEvents, "LogSystemPollEvents", false);
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -96,12 +97,13 @@ public partial class GameplayEventsWriter : BmSDK.Engine.GameplayEvents, BmSDK.I
         return;
     }
 
+    private static BmSDK.FName __name_LogAllPlayerPositionsEvent;
     /// <summary>
     /// Function: LogAllPlayerPositionsEvent
     /// </summary>
     public unsafe virtual void LogAllPlayerPositionsEvent(int EventID)
     {
-        var funcManaged = this.FindFunction("LogAllPlayerPositionsEvent", false);
+        var funcManaged = this.FindFunction(ref __name_LogAllPlayerPositionsEvent, "LogAllPlayerPositionsEvent", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(EventID, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -115,12 +117,13 @@ public partial class GameplayEventsWriter : BmSDK.Engine.GameplayEvents, BmSDK.I
         return;
     }
 
+    private static BmSDK.FName __name_LogPlayerIntEvent;
     /// <summary>
     /// Function: LogPlayerIntEvent
     /// </summary>
     public unsafe virtual void LogPlayerIntEvent(int EventID, BmSDK.Engine.Controller Player, int Value)
     {
-        var funcManaged = this.FindFunction("LogPlayerIntEvent", false);
+        var funcManaged = this.FindFunction(ref __name_LogPlayerIntEvent, "LogPlayerIntEvent", false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(EventID, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Player, paramsPtr + 4);
@@ -136,45 +139,52 @@ public partial class GameplayEventsWriter : BmSDK.Engine.GameplayEvents, BmSDK.I
         return;
     }
 
+    private static BmSDK.Function __fn_GetGameTypeId;
     /// <summary>
     /// Function: GetGameTypeId
     /// </summary>
     public unsafe virtual int GetGameTypeId()
     {
-        var funcManaged = this.FindFunction("GetGameTypeId", false);
+        if (__fn_GetGameTypeId?.IsValid != true) __fn_GetGameTypeId = this.FindFunction("GetGameTypeId", true);
+        var funcManaged = __fn_GetGameTypeId;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<int>(paramsPtr + 0);
     }
 
+    private static BmSDK.FName __name_Poll;
     /// <summary>
     /// Function: Poll
     /// </summary>
     public unsafe virtual void Poll()
     {
-        var funcManaged = this.FindFunction("Poll", false);
+        var funcManaged = this.FindFunction(ref __name_Poll, "Poll", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_IsSessionInProgress;
     /// <summary>
     /// Function: IsSessionInProgress
     /// </summary>
     public unsafe virtual bool IsSessionInProgress()
     {
-        var funcManaged = this.FindFunction("IsSessionInProgress", false);
+        if (__fn_IsSessionInProgress?.IsValid != true) __fn_IsSessionInProgress = this.FindFunction("IsSessionInProgress", true);
+        var funcManaged = __fn_IsSessionInProgress;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_EndLogging;
     /// <summary>
     /// Function: EndLogging
     /// </summary>
     public unsafe virtual void EndLogging()
     {
-        var funcManaged = this.FindFunction("EndLogging", false);
+        if (__fn_EndLogging?.IsValid != true) __fn_EndLogging = this.FindFunction("EndLogging", true);
+        var funcManaged = __fn_EndLogging;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -187,12 +197,14 @@ public partial class GameplayEventsWriter : BmSDK.Engine.GameplayEvents, BmSDK.I
         return;
     }
 
+    private static BmSDK.Function __fn_StartLogging;
     /// <summary>
     /// Function: StartLogging
     /// </summary>
     public unsafe virtual void StartLogging(float HeartbeatDelta = default)
     {
-        var funcManaged = this.FindFunction("StartLogging", false);
+        if (__fn_StartLogging?.IsValid != true) __fn_StartLogging = this.FindFunction("StartLogging", true);
+        var funcManaged = __fn_StartLogging;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(HeartbeatDelta, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;

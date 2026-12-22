@@ -78,12 +78,14 @@ public partial class ROnlineStatsWrite : BmSDK.Engine.OnlineStatsWrite, BmSDK.IG
         where TComponent : class, Framework.IScriptComponent<ROnlineStatsWrite>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_CopyAndWriteAllStats;
     /// <summary>
     /// Function: CopyAndWriteAllStats
     /// </summary>
     public unsafe virtual void CopyAndWriteAllStats(BmSDK.BmGame.RPlayerController PC, BmSDK.Engine.OnlineSubsystem.FUniqueNetId UniqId, BmSDK.Engine.PlayerReplicationInfo PRI, BmSDK.Engine.OnlineStatsInterface StatsInterface)
     {
-        var funcManaged = this.FindFunction("CopyAndWriteAllStats", false);
+        if (__fn_CopyAndWriteAllStats?.IsValid != true) __fn_CopyAndWriteAllStats = this.FindFunction("CopyAndWriteAllStats", true);
+        var funcManaged = __fn_CopyAndWriteAllStats;
         byte* paramsPtr = stackalloc byte[24];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(PC, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(UniqId, paramsPtr + 4);
@@ -93,12 +95,14 @@ public partial class ROnlineStatsWrite : BmSDK.Engine.OnlineStatsWrite, BmSDK.IG
         return;
     }
 
+    private static BmSDK.Function __fn_CopyAllStats;
     /// <summary>
     /// Function: CopyAllStats
     /// </summary>
     public unsafe virtual bool CopyAllStats(BmSDK.BmGame.RPlayerController PC, BmSDK.Engine.PlayerReplicationInfo PRI)
     {
-        var funcManaged = this.FindFunction("CopyAllStats", false);
+        if (__fn_CopyAllStats?.IsValid != true) __fn_CopyAllStats = this.FindFunction("CopyAllStats", true);
+        var funcManaged = __fn_CopyAllStats;
         byte* paramsPtr = stackalloc byte[32];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(PC, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(PRI, paramsPtr + 4);

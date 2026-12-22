@@ -78,34 +78,38 @@ public partial class InGameAdManager : BmSDK.GameObject, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<InGameAdManager>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_OnUserClosedAdvertisement;
     /// <summary>
     /// Function: OnUserClosedAdvertisement
     /// </summary>
     public unsafe virtual void OnUserClosedAdvertisement()
     {
-        var funcManaged = this.FindFunction("OnUserClosedAdvertisement", false);
+        var funcManaged = this.FindFunction(ref __name_OnUserClosedAdvertisement, "OnUserClosedAdvertisement", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_OnUserClickedBanner;
     /// <summary>
     /// Function: OnUserClickedBanner
     /// </summary>
     public unsafe virtual void OnUserClickedBanner()
     {
-        var funcManaged = this.FindFunction("OnUserClickedBanner", false);
+        var funcManaged = this.FindFunction(ref __name_OnUserClickedBanner, "OnUserClickedBanner", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_Init;
     /// <summary>
     /// Function: Init
     /// </summary>
     public unsafe virtual void Init()
     {
-        var funcManaged = this.FindFunction("Init", false);
+        if (__fn_Init?.IsValid != true) __fn_Init = this.FindFunction("Init", true);
+        var funcManaged = __fn_Init;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;

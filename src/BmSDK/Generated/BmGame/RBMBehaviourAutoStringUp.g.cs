@@ -78,90 +78,103 @@ public partial class RBMBehaviourAutoStringUp : BmSDK.BmGame.RBMBehaviour, BmSDK
         where TComponent : class, Framework.IScriptComponent<RBMBehaviourAutoStringUp>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_GetObjClassVersion;
     /// <summary>
     /// Function: GetObjClassVersion
     /// </summary>
     public unsafe static int GetObjClassVersion()
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("GetObjClassVersion", true);
+        if (__fn_GetObjClassVersion?.IsValid != true) __fn_GetObjClassVersion = StaticClass().DefaultObject.FindFunction("GetObjClassVersion", true);
+        var funcManaged = __fn_GetObjClassVersion;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(StaticClass().DefaultObject.Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<int>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_AttachConstraint;
     /// <summary>
     /// Function: AttachConstraint
     /// </summary>
     public unsafe virtual void AttachConstraint()
     {
-        var funcManaged = this.FindFunction("AttachConstraint", false);
+        if (__fn_AttachConstraint?.IsValid != true) __fn_AttachConstraint = this.FindFunction("AttachConstraint", true);
+        var funcManaged = __fn_AttachConstraint;
         byte* paramsPtr = stackalloc byte[72];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_SetupRagdoll;
     /// <summary>
     /// Function: SetupRagdoll
     /// </summary>
     public unsafe virtual void SetupRagdoll()
     {
-        var funcManaged = this.FindFunction("SetupRagdoll", false);
+        if (__fn_SetupRagdoll?.IsValid != true) __fn_SetupRagdoll = this.FindFunction("SetupRagdoll", true);
+        var funcManaged = __fn_SetupRagdoll;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_Tick;
     /// <summary>
     /// Function: Tick
     /// </summary>
     public unsafe override void Tick(float DeltaTime)
     {
-        var funcManaged = this.FindFunction("Tick", false);
+        var funcManaged = this.FindFunction(ref __name_Tick, "Tick", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_Activated;
     /// <summary>
     /// Function: Activated
     /// </summary>
     public unsafe override void Activated()
     {
-        var funcManaged = this.FindFunction("Activated", false);
+        var funcManaged = this.FindFunction(ref __name_Activated, "Activated", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_OnExitConditionTriggered;
     /// <summary>
     /// Function: OnExitConditionTriggered
     /// </summary>
     public unsafe override void OnExitConditionTriggered()
     {
-        var funcManaged = this.FindFunction("OnExitConditionTriggered", false);
+        var funcManaged = this.FindFunction(ref __name_OnExitConditionTriggered, "OnExitConditionTriggered", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_UpdateLinks;
     /// <summary>
     /// Function: UpdateLinks
     /// </summary>
     public unsafe virtual void UpdateLinks()
     {
-        var funcManaged = this.FindFunction("UpdateLinks", false);
+        if (__fn_UpdateLinks?.IsValid != true) __fn_UpdateLinks = this.FindFunction("UpdateLinks", true);
+        var funcManaged = __fn_UpdateLinks;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_SetRope;
     /// <summary>
     /// Function: SetRope
     /// </summary>
     public unsafe virtual void SetRope(BmSDK.BmGame.RRopeBase NewSpawn, BmSDK.FString RopeName)
     {
-        var funcManaged = this.FindFunction("SetRope", false);
+        if (__fn_SetRope?.IsValid != true) __fn_SetRope = this.FindFunction("SetRope", true);
+        var funcManaged = __fn_SetRope;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewSpawn, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(RopeName, paramsPtr + 4);

@@ -78,12 +78,13 @@ public partial class RSeqAct_PDLC1_KickToPressStartIfNoStory : BmSDK.Engine.Sequ
         where TComponent : class, Framework.IScriptComponent<RSeqAct_PDLC1_KickToPressStartIfNoStory>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_Activated;
     /// <summary>
     /// Function: Activated
     /// </summary>
     public unsafe override void Activated()
     {
-        var funcManaged = this.FindFunction("Activated", false);
+        var funcManaged = this.FindFunction(ref __name_Activated, "Activated", false);
         byte* paramsPtr = stackalloc byte[5];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

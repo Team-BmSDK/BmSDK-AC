@@ -78,12 +78,14 @@ public partial class RCrossLevelVantageProxy : BmSDK.Engine.Actor, BmSDK.IGameOb
         where TComponent : class, Framework.IScriptComponent<RCrossLevelVantageProxy>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_GetNearestHidePoint;
     /// <summary>
     /// Function: GetNearestHidePoint
     /// </summary>
     public unsafe virtual BmSDK.BmGame.RHidePoint GetNearestHidePoint()
     {
-        var funcManaged = this.FindFunction("GetNearestHidePoint", false);
+        if (__fn_GetNearestHidePoint?.IsValid != true) __fn_GetNearestHidePoint = this.FindFunction("GetNearestHidePoint", true);
+        var funcManaged = __fn_GetNearestHidePoint;
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RHidePoint>(paramsPtr + 0);

@@ -78,24 +78,28 @@ public partial class GameplayEventsReader : BmSDK.Engine.GameplayEvents, BmSDK.I
         where TComponent : class, Framework.IScriptComponent<GameplayEventsReader>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_UnregisterHandler;
     /// <summary>
     /// Function: UnregisterHandler
     /// </summary>
     public unsafe virtual void UnregisterHandler(BmSDK.Engine.GameplayEventsHandler ExistingHandler)
     {
-        var funcManaged = this.FindFunction("UnregisterHandler", false);
+        if (__fn_UnregisterHandler?.IsValid != true) __fn_UnregisterHandler = this.FindFunction("UnregisterHandler", true);
+        var funcManaged = __fn_UnregisterHandler;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ExistingHandler, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_RegisterHandler;
     /// <summary>
     /// Function: RegisterHandler
     /// </summary>
     public unsafe virtual void RegisterHandler(BmSDK.Engine.GameplayEventsHandler NewHandler)
     {
-        var funcManaged = this.FindFunction("RegisterHandler", false);
+        if (__fn_RegisterHandler?.IsValid != true) __fn_RegisterHandler = this.FindFunction("RegisterHandler", true);
+        var funcManaged = __fn_RegisterHandler;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewHandler, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);

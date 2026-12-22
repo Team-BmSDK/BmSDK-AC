@@ -78,12 +78,13 @@ public partial class RBMAIAction_TerrorCorner_Left : BmSDK.BmGame.RBMAIAction_Te
         where TComponent : class, Framework.IScriptComponent<RBMAIAction_TerrorCorner_Left>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_GetOutTransition;
     /// <summary>
     /// Function: GetOutTransition
     /// </summary>
     public unsafe override BmSDK.FName GetOutTransition()
     {
-        var funcManaged = this.FindFunction("GetOutTransition", false);
+        var funcManaged = this.FindFunction(ref __name_GetOutTransition, "GetOutTransition", false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(paramsPtr + 0);

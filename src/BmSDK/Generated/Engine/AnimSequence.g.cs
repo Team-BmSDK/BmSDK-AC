@@ -78,12 +78,14 @@ public partial class AnimSequence : BmSDK.GameObject, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<AnimSequence>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_ToString;
     /// <summary>
     /// Function: ToString
     /// </summary>
     public unsafe virtual BmSDK.FString ToString(bool Verbose = default)
     {
-        var funcManaged = this.FindFunction("ToString", false);
+        if (__fn_ToString?.IsValid != true) __fn_ToString = this.FindFunction("ToString", true);
+        var funcManaged = __fn_ToString;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Verbose, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;

@@ -73,35 +73,40 @@ public partial class SequenceOp : BmSDK.Engine.SequenceObject, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<SequenceOp>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_GetController;
     /// <summary>
     /// Function: GetController
     /// </summary>
     public unsafe virtual BmSDK.Engine.Controller GetController(BmSDK.Engine.Actor TheActor)
     {
-        var funcManaged = this.FindFunction("GetController", false);
+        if (__fn_GetController?.IsValid != true) __fn_GetController = this.FindFunction("GetController", true);
+        var funcManaged = __fn_GetController;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(TheActor, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Controller>(paramsPtr + 4);
     }
 
+    private static BmSDK.FName __name_Reset;
     /// <summary>
     /// Function: Reset
     /// </summary>
     public unsafe virtual void Reset()
     {
-        var funcManaged = this.FindFunction("Reset", false);
+        var funcManaged = this.FindFunction(ref __name_Reset, "Reset", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_PublishLinkedVariableValues;
     /// <summary>
     /// Function: PublishLinkedVariableValues
     /// </summary>
     public unsafe virtual void PublishLinkedVariableValues()
     {
-        var funcManaged = this.FindFunction("PublishLinkedVariableValues", false);
+        if (__fn_PublishLinkedVariableValues?.IsValid != true) __fn_PublishLinkedVariableValues = this.FindFunction("PublishLinkedVariableValues", true);
+        var funcManaged = __fn_PublishLinkedVariableValues;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -114,12 +119,14 @@ public partial class SequenceOp : BmSDK.Engine.SequenceObject, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_PopulateLinkedVariableValues;
     /// <summary>
     /// Function: PopulateLinkedVariableValues
     /// </summary>
     public unsafe virtual void PopulateLinkedVariableValues()
     {
-        var funcManaged = this.FindFunction("PopulateLinkedVariableValues", false);
+        if (__fn_PopulateLinkedVariableValues?.IsValid != true) __fn_PopulateLinkedVariableValues = this.FindFunction("PopulateLinkedVariableValues", true);
+        var funcManaged = __fn_PopulateLinkedVariableValues;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -132,12 +139,13 @@ public partial class SequenceOp : BmSDK.Engine.SequenceObject, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.FName __name_VersionUpdated;
     /// <summary>
     /// Function: VersionUpdated
     /// </summary>
     public unsafe virtual void VersionUpdated(int OldVersion, int NewVersion)
     {
-        var funcManaged = this.FindFunction("VersionUpdated", false);
+        var funcManaged = this.FindFunction(ref __name_VersionUpdated, "VersionUpdated", false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(OldVersion, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewVersion, paramsPtr + 4);
@@ -145,34 +153,38 @@ public partial class SequenceOp : BmSDK.Engine.SequenceObject, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.FName __name_Deactivated;
     /// <summary>
     /// Function: Deactivated
     /// </summary>
     public unsafe virtual void Deactivated()
     {
-        var funcManaged = this.FindFunction("Deactivated", false);
+        var funcManaged = this.FindFunction(ref __name_Deactivated, "Deactivated", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_Activated;
     /// <summary>
     /// Function: Activated
     /// </summary>
     public unsafe virtual void Activated()
     {
-        var funcManaged = this.FindFunction("Activated", false);
+        var funcManaged = this.FindFunction(ref __name_Activated, "Activated", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_ActivateOutputLink;
     /// <summary>
     /// Function: ActivateOutputLink
     /// </summary>
     public unsafe virtual bool ActivateOutputLink(int OutputIdx)
     {
-        var funcManaged = this.FindFunction("ActivateOutputLink", false);
+        if (__fn_ActivateOutputLink?.IsValid != true) __fn_ActivateOutputLink = this.FindFunction("ActivateOutputLink", true);
+        var funcManaged = __fn_ActivateOutputLink;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(OutputIdx, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -186,12 +198,14 @@ public partial class SequenceOp : BmSDK.Engine.SequenceObject, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 4);
     }
 
+    private static BmSDK.Function __fn_GetBoolVars;
     /// <summary>
     /// Function: GetBoolVars
     /// </summary>
     public unsafe virtual void GetBoolVars(out BmSDK.TArray<byte> boolVars, BmSDK.FString inDesc = default)
     {
-        var funcManaged = this.FindFunction("GetBoolVars", false);
+        if (__fn_GetBoolVars?.IsValid != true) __fn_GetBoolVars = this.FindFunction("GetBoolVars", true);
+        var funcManaged = __fn_GetBoolVars;
         byte* paramsPtr = stackalloc byte[24];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(inDesc, paramsPtr + 12);
         var oldFlags = funcManaged.FunctionFlags;
@@ -206,12 +220,14 @@ public partial class SequenceOp : BmSDK.Engine.SequenceObject, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_GetObjectVars;
     /// <summary>
     /// Function: GetObjectVars
     /// </summary>
     public unsafe virtual void GetObjectVars(out BmSDK.TArray<BmSDK.GameObject> ObjVars, BmSDK.FString inDesc = default)
     {
-        var funcManaged = this.FindFunction("GetObjectVars", false);
+        if (__fn_GetObjectVars?.IsValid != true) __fn_GetObjectVars = this.FindFunction("GetObjectVars", true);
+        var funcManaged = __fn_GetObjectVars;
         byte* paramsPtr = stackalloc byte[24];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(inDesc, paramsPtr + 12);
         var oldFlags = funcManaged.FunctionFlags;
@@ -226,12 +242,14 @@ public partial class SequenceOp : BmSDK.Engine.SequenceObject, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_GetVectorVars;
     /// <summary>
     /// Function: GetVectorVars
     /// </summary>
     public unsafe virtual void GetVectorVars(out BmSDK.TArray<System.Numerics.Vector3> vecVars, BmSDK.FString inDesc = default)
     {
-        var funcManaged = this.FindFunction("GetVectorVars", false);
+        if (__fn_GetVectorVars?.IsValid != true) __fn_GetVectorVars = this.FindFunction("GetVectorVars", true);
+        var funcManaged = __fn_GetVectorVars;
         byte* paramsPtr = stackalloc byte[24];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(inDesc, paramsPtr + 12);
         var oldFlags = funcManaged.FunctionFlags;

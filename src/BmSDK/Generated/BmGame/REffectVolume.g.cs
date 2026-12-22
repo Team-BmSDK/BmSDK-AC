@@ -73,34 +73,38 @@ public partial class REffectVolume : BmSDK.Engine.PhysicsVolume, BmSDK.IGameObje
         where TComponent : class, Framework.IScriptComponent<REffectVolume>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_PostBeginPlay;
     /// <summary>
     /// Function: PostBeginPlay
     /// </summary>
     public unsafe override void PostBeginPlay()
     {
-        var funcManaged = this.FindFunction("PostBeginPlay", false);
+        var funcManaged = this.FindFunction(ref __name_PostBeginPlay, "PostBeginPlay", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_InitSections;
     /// <summary>
     /// Function: InitSections
     /// </summary>
     public unsafe virtual void InitSections()
     {
-        var funcManaged = this.FindFunction("InitSections", false);
+        if (__fn_InitSections?.IsValid != true) __fn_InitSections = this.FindFunction("InitSections", true);
+        var funcManaged = __fn_InitSections;
         byte* paramsPtr = stackalloc byte[108];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_InitSection;
     /// <summary>
     /// Function: InitSection
     /// </summary>
     public unsafe virtual void InitSection(BmSDK.Engine.ParticleSystemComponent P, BmSDK.Engine.ParticleSystemComponent Q, System.Numerics.Vector3 pos)
     {
-        var funcManaged = this.FindFunction("InitSection", false);
+        var funcManaged = this.FindFunction(ref __name_InitSection, "InitSection", false);
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(P, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Q, paramsPtr + 4);
@@ -109,12 +113,14 @@ public partial class REffectVolume : BmSDK.Engine.PhysicsVolume, BmSDK.IGameObje
         return;
     }
 
+    private static BmSDK.Function __fn_GetSectionDivision;
     /// <summary>
     /// Function: GetSectionDivision
     /// </summary>
     public unsafe virtual void GetSectionDivision(float Size, out int SectionCount, out float SectionSize)
     {
-        var funcManaged = this.FindFunction("GetSectionDivision", false);
+        if (__fn_GetSectionDivision?.IsValid != true) __fn_GetSectionDivision = this.FindFunction("GetSectionDivision", true);
+        var funcManaged = __fn_GetSectionDivision;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Size, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -123,12 +129,13 @@ public partial class REffectVolume : BmSDK.Engine.PhysicsVolume, BmSDK.IGameObje
         return;
     }
 
+    private static BmSDK.FName __name_Tick;
     /// <summary>
     /// Function: Tick
     /// </summary>
     public unsafe override void Tick(float Delta)
     {
-        var funcManaged = this.FindFunction("Tick", false);
+        var funcManaged = this.FindFunction(ref __name_Tick, "Tick", false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Delta, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);

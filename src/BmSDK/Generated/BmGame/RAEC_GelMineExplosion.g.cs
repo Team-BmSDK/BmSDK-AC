@@ -78,46 +78,53 @@ public partial class RAEC_GelMineExplosion : BmSDK.BmGame.RAlertEventCoordinator
         where TComponent : class, Framework.IScriptComponent<RAEC_GelMineExplosion>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_GetNumCurrentlyStartled;
     /// <summary>
     /// Function: GetNumCurrentlyStartled
     /// </summary>
     public unsafe virtual int GetNumCurrentlyStartled()
     {
-        var funcManaged = this.FindFunction("GetNumCurrentlyStartled", false);
+        if (__fn_GetNumCurrentlyStartled?.IsValid != true) __fn_GetNumCurrentlyStartled = this.FindFunction("GetNumCurrentlyStartled", true);
+        var funcManaged = __fn_GetNumCurrentlyStartled;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<int>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_GlanceEnd;
     /// <summary>
     /// Function: GlanceEnd
     /// </summary>
     public unsafe virtual void GlanceEnd()
     {
-        var funcManaged = this.FindFunction("GlanceEnd", false);
+        if (__fn_GlanceEnd?.IsValid != true) __fn_GlanceEnd = this.FindFunction("GlanceEnd", true);
+        var funcManaged = __fn_GlanceEnd;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_TriggerReaction;
     /// <summary>
     /// Function: TriggerReaction
     /// </summary>
     public unsafe virtual void TriggerReaction(System.Numerics.Vector3 ReactionCentre)
     {
-        var funcManaged = this.FindFunction("TriggerReaction", false);
+        if (__fn_TriggerReaction?.IsValid != true) __fn_TriggerReaction = this.FindFunction("TriggerReaction", true);
+        var funcManaged = __fn_TriggerReaction;
         byte* paramsPtr = stackalloc byte[32];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ReactionCentre, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_RemoveChild;
     /// <summary>
     /// Function: RemoveChild
     /// </summary>
     public unsafe override void RemoveChild(BmSDK.BmGame.RAlertEventCoordinatorBase RemAEC)
     {
-        var funcManaged = this.FindFunction("RemoveChild", false);
+        var funcManaged = this.FindFunction(ref __name_RemoveChild, "RemoveChild", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(RemAEC, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);

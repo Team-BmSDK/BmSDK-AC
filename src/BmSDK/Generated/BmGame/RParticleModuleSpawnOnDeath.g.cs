@@ -78,12 +78,14 @@ public partial class RParticleModuleSpawnOnDeath : BmSDK.BmGame.RParticleModuleO
         where TComponent : class, Framework.IScriptComponent<RParticleModuleSpawnOnDeath>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_SpawnParticles;
     /// <summary>
     /// Function: SpawnParticles
     /// </summary>
     public unsafe virtual void SpawnParticles(BmSDK.Engine.Actor OwningActor, System.Numerics.Vector3 Position)
     {
-        var funcManaged = this.FindFunction("SpawnParticles", false);
+        if (__fn_SpawnParticles?.IsValid != true) __fn_SpawnParticles = this.FindFunction("SpawnParticles", true);
+        var funcManaged = __fn_SpawnParticles;
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(OwningActor, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Position, paramsPtr + 4);

@@ -78,91 +78,103 @@ public partial class RHidePoint_Mesh : BmSDK.BmGame.RHidePoint, BmSDK.IGameObjec
         where TComponent : class, Framework.IScriptComponent<RHidePoint_Mesh>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_WillSmashIfShot;
     /// <summary>
     /// Function: WillSmashIfShot
     /// </summary>
     public unsafe override bool WillSmashIfShot()
     {
-        var funcManaged = this.FindFunction("WillSmashIfShot", false);
+        var funcManaged = this.FindFunction(ref __name_WillSmashIfShot, "WillSmashIfShot", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_ScanDone;
     /// <summary>
     /// Function: ScanDone
     /// </summary>
     public unsafe virtual void ScanDone()
     {
-        var funcManaged = this.FindFunction("ScanDone", false);
+        if (__fn_ScanDone?.IsValid != true) __fn_ScanDone = this.FindFunction("ScanDone", true);
+        var funcManaged = __fn_ScanDone;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_TriggerScanFX;
     /// <summary>
     /// Function: TriggerScanFX
     /// </summary>
     public unsafe override void TriggerScanFX(BmSDK.Engine.ParticleSystem ScanFX)
     {
-        var funcManaged = this.FindFunction("TriggerScanFX", false);
+        var funcManaged = this.FindFunction(ref __name_TriggerScanFX, "TriggerScanFX", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ScanFX, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_PlayerWalkedOn;
     /// <summary>
     /// Function: PlayerWalkedOn
     /// </summary>
     public unsafe virtual void PlayerWalkedOn(BmSDK.BmGame.RPawnPlayer Player)
     {
-        var funcManaged = this.FindFunction("PlayerWalkedOn", false);
+        if (__fn_PlayerWalkedOn?.IsValid != true) __fn_PlayerWalkedOn = this.FindFunction("PlayerWalkedOn", true);
+        var funcManaged = __fn_PlayerWalkedOn;
         byte* paramsPtr = stackalloc byte[120];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Player, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_PostBeginPlay;
     /// <summary>
     /// Function: PostBeginPlay
     /// </summary>
     public unsafe override void PostBeginPlay()
     {
-        var funcManaged = this.FindFunction("PostBeginPlay", false);
+        var funcManaged = this.FindFunction(ref __name_PostBeginPlay, "PostBeginPlay", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_SmashDueToGunDamage;
     /// <summary>
     /// Function: SmashDueToGunDamage
     /// </summary>
     public unsafe virtual void SmashDueToGunDamage()
     {
-        var funcManaged = this.FindFunction("SmashDueToGunDamage", false);
+        if (__fn_SmashDueToGunDamage?.IsValid != true) __fn_SmashDueToGunDamage = this.FindFunction("SmashDueToGunDamage", true);
+        var funcManaged = __fn_SmashDueToGunDamage;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_PartSmashDueToGunDamage;
     /// <summary>
     /// Function: PartSmashDueToGunDamage
     /// </summary>
     public unsafe virtual void PartSmashDueToGunDamage()
     {
-        var funcManaged = this.FindFunction("PartSmashDueToGunDamage", false);
+        if (__fn_PartSmashDueToGunDamage?.IsValid != true) __fn_PartSmashDueToGunDamage = this.FindFunction("PartSmashDueToGunDamage", true);
+        var funcManaged = __fn_PartSmashDueToGunDamage;
         byte* paramsPtr = stackalloc byte[24];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_TakeGunDamage;
     /// <summary>
     /// Function: TakeGunDamage
     /// </summary>
     public unsafe override void TakeGunDamage(float DamageAmount, BmSDK.BmGame.RBMPawnAI AttackingPawn)
     {
-        var funcManaged = this.FindFunction("TakeGunDamage", false);
+        var funcManaged = this.FindFunction(ref __name_TakeGunDamage, "TakeGunDamage", false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DamageAmount, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(AttackingPawn, paramsPtr + 4);

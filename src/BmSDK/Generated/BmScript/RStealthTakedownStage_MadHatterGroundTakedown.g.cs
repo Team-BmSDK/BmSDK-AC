@@ -78,24 +78,27 @@ public partial class RStealthTakedownStage_MadHatterGroundTakedown : BmSDK.BmGam
         where TComponent : class, Framework.IScriptComponent<RStealthTakedownStage_MadHatterGroundTakedown>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_End;
     /// <summary>
     /// Function: End
     /// </summary>
     public unsafe override void End(bool bLastStage = default)
     {
-        var funcManaged = this.FindFunction("End", false);
+        var funcManaged = this.FindFunction(ref __name_End, "End", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bLastStage, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_TriggerSecondCamAnim;
     /// <summary>
     /// Function: TriggerSecondCamAnim
     /// </summary>
     public unsafe virtual void TriggerSecondCamAnim(System.Numerics.Vector3 newRootLoc, BmSDK.Rotator newRootRot)
     {
-        var funcManaged = this.FindFunction("TriggerSecondCamAnim", false);
+        if (__fn_TriggerSecondCamAnim?.IsValid != true) __fn_TriggerSecondCamAnim = this.FindFunction("TriggerSecondCamAnim", true);
+        var funcManaged = __fn_TriggerSecondCamAnim;
         byte* paramsPtr = stackalloc byte[36];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(newRootLoc, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(newRootRot, paramsPtr + 12);
@@ -103,12 +106,13 @@ public partial class RStealthTakedownStage_MadHatterGroundTakedown : BmSDK.BmGam
         return;
     }
 
+    private static BmSDK.FName __name_Begin;
     /// <summary>
     /// Function: Begin
     /// </summary>
     public unsafe override void Begin()
     {
-        var funcManaged = this.FindFunction("Begin", false);
+        var funcManaged = this.FindFunction(ref __name_Begin, "Begin", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

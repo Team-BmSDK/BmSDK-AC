@@ -78,46 +78,52 @@ public partial class Trigger : BmSDK.Engine.Actor, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<Trigger>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_StopsProjectile;
     /// <summary>
     /// Function: StopsProjectile
     /// </summary>
     public unsafe override bool StopsProjectile(BmSDK.Engine.Projectile P)
     {
-        var funcManaged = this.FindFunction("StopsProjectile", false);
+        var funcManaged = this.FindFunction(ref __name_StopsProjectile, "StopsProjectile", false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(P, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 4);
     }
 
+    private static BmSDK.Function __fn_UnTrigger;
     /// <summary>
     /// Function: UnTrigger
     /// </summary>
     public unsafe virtual void UnTrigger()
     {
-        var funcManaged = this.FindFunction("UnTrigger", false);
+        if (__fn_UnTrigger?.IsValid != true) __fn_UnTrigger = this.FindFunction("UnTrigger", true);
+        var funcManaged = __fn_UnTrigger;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_NotifyTriggered;
     /// <summary>
     /// Function: NotifyTriggered
     /// </summary>
     public unsafe virtual void NotifyTriggered()
     {
-        var funcManaged = this.FindFunction("NotifyTriggered", false);
+        if (__fn_NotifyTriggered?.IsValid != true) __fn_NotifyTriggered = this.FindFunction("NotifyTriggered", true);
+        var funcManaged = __fn_NotifyTriggered;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_Touch;
     /// <summary>
     /// Function: Touch
     /// </summary>
     public unsafe override void Touch(BmSDK.Engine.Actor Other, BmSDK.Engine.PrimitiveComponent OtherComp, System.Numerics.Vector3 HitLocation, System.Numerics.Vector3 HitNormal)
     {
-        var funcManaged = this.FindFunction("Touch", false);
+        var funcManaged = this.FindFunction(ref __name_Touch, "Touch", false);
         byte* paramsPtr = stackalloc byte[32];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Other, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(OtherComp, paramsPtr + 4);

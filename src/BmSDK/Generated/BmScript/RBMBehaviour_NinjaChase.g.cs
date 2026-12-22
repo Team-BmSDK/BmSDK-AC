@@ -78,111 +78,126 @@ public partial class RBMBehaviour_NinjaChase : BmSDK.BmGame.RBMBehaviour_MoveTo,
         where TComponent : class, Framework.IScriptComponent<RBMBehaviour_NinjaChase>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_GetObjClassVersion;
     /// <summary>
     /// Function: GetObjClassVersion
     /// </summary>
     public unsafe static int GetObjClassVersion()
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("GetObjClassVersion", true);
+        if (__fn_GetObjClassVersion?.IsValid != true) __fn_GetObjClassVersion = StaticClass().DefaultObject.FindFunction("GetObjClassVersion", true);
+        var funcManaged = __fn_GetObjClassVersion;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(StaticClass().DefaultObject.Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<int>(paramsPtr + 0);
     }
 
+    private static BmSDK.FName __name_CanLookAtPlayer;
     /// <summary>
     /// Function: CanLookAtPlayer
     /// </summary>
     public unsafe override bool CanLookAtPlayer()
     {
-        var funcManaged = this.FindFunction("CanLookAtPlayer", false);
+        var funcManaged = this.FindFunction(ref __name_CanLookAtPlayer, "CanLookAtPlayer", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_UpdateMoveSpeed;
     /// <summary>
     /// Function: UpdateMoveSpeed
     /// </summary>
     public unsafe virtual void UpdateMoveSpeed()
     {
-        var funcManaged = this.FindFunction("UpdateMoveSpeed", false);
+        if (__fn_UpdateMoveSpeed?.IsValid != true) __fn_UpdateMoveSpeed = this.FindFunction("UpdateMoveSpeed", true);
+        var funcManaged = __fn_UpdateMoveSpeed;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_BatmanFailedCheck;
     /// <summary>
     /// Function: BatmanFailedCheck
     /// </summary>
     public unsafe virtual void BatmanFailedCheck()
     {
-        var funcManaged = this.FindFunction("BatmanFailedCheck", false);
+        if (__fn_BatmanFailedCheck?.IsValid != true) __fn_BatmanFailedCheck = this.FindFunction("BatmanFailedCheck", true);
+        var funcManaged = __fn_BatmanFailedCheck;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_BatmanTooFarAway;
     /// <summary>
     /// Function: BatmanTooFarAway
     /// </summary>
     public unsafe virtual bool BatmanTooFarAway()
     {
-        var funcManaged = this.FindFunction("BatmanTooFarAway", false);
+        if (__fn_BatmanTooFarAway?.IsValid != true) __fn_BatmanTooFarAway = this.FindFunction("BatmanTooFarAway", true);
+        var funcManaged = __fn_BatmanTooFarAway;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
+    private static BmSDK.FName __name_OnActivate;
     /// <summary>
     /// Function: OnActivate
     /// </summary>
     public unsafe override void OnActivate()
     {
-        var funcManaged = this.FindFunction("OnActivate", false);
+        var funcManaged = this.FindFunction(ref __name_OnActivate, "OnActivate", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_FindNextRelativePoint;
     /// <summary>
     /// Function: FindNextRelativePoint
     /// </summary>
     public unsafe virtual void FindNextRelativePoint()
     {
-        var funcManaged = this.FindFunction("FindNextRelativePoint", false);
+        if (__fn_FindNextRelativePoint?.IsValid != true) __fn_FindNextRelativePoint = this.FindFunction("FindNextRelativePoint", true);
+        var funcManaged = __fn_FindNextRelativePoint;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_StartNavMeshSearch;
     /// <summary>
     /// Function: StartNavMeshSearch
     /// </summary>
     public unsafe override void StartNavMeshSearch()
     {
-        var funcManaged = this.FindFunction("StartNavMeshSearch", false);
+        var funcManaged = this.FindFunction(ref __name_StartNavMeshSearch, "StartNavMeshSearch", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_GetMoveLocation;
     /// <summary>
     /// Function: GetMoveLocation
     /// </summary>
     public unsafe override System.Numerics.Vector3 GetMoveLocation()
     {
-        var funcManaged = this.FindFunction("GetMoveLocation", false);
+        var funcManaged = this.FindFunction(ref __name_GetMoveLocation, "GetMoveLocation", false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 0);
     }
 
+    private static BmSDK.FName __name_Update;
     /// <summary>
     /// Function: Update
     /// </summary>
     public unsafe override bool Update(float DeltaTime)
     {
-        var funcManaged = this.FindFunction("Update", false);
+        var funcManaged = this.FindFunction(ref __name_Update, "Update", false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);

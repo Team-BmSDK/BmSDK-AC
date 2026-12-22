@@ -78,24 +78,27 @@ public partial class RClayfaceProjectileVomit : BmSDK.BmScript.RClayfaceProjecti
         where TComponent : class, Framework.IScriptComponent<RClayfaceProjectileVomit>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_HurtThug;
     /// <summary>
     /// Function: HurtThug
     /// </summary>
     public unsafe virtual void HurtThug(BmSDK.BmGame.RPawnVillain Drone)
     {
-        var funcManaged = this.FindFunction("HurtThug", false);
+        if (__fn_HurtThug?.IsValid != true) __fn_HurtThug = this.FindFunction("HurtThug", true);
+        var funcManaged = __fn_HurtThug;
         byte* paramsPtr = stackalloc byte[248];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Drone, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_CheckDistanceToTargets;
     /// <summary>
     /// Function: CheckDistanceToTargets
     /// </summary>
     public unsafe override void CheckDistanceToTargets()
     {
-        var funcManaged = this.FindFunction("CheckDistanceToTargets", false);
+        var funcManaged = this.FindFunction(ref __name_CheckDistanceToTargets, "CheckDistanceToTargets", false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

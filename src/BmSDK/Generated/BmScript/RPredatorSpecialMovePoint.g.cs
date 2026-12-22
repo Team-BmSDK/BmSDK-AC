@@ -78,36 +78,39 @@ public partial class RPredatorSpecialMovePoint : BmSDK.BmGame.RPredatorSpecialMo
         where TComponent : class, Framework.IScriptComponent<RPredatorSpecialMovePoint>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_UnLockPredatorPoint;
     /// <summary>
     /// Function: UnLockPredatorPoint
     /// </summary>
     public unsafe override void UnLockPredatorPoint(BmSDK.BmGame.RPawnVillain TestPawn)
     {
-        var funcManaged = this.FindFunction("UnLockPredatorPoint", false);
+        var funcManaged = this.FindFunction(ref __name_UnLockPredatorPoint, "UnLockPredatorPoint", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(TestPawn, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_LockPredatorPoint;
     /// <summary>
     /// Function: LockPredatorPoint
     /// </summary>
     public unsafe override void LockPredatorPoint(BmSDK.BmGame.RPawnVillain TestPawn)
     {
-        var funcManaged = this.FindFunction("LockPredatorPoint", false);
+        var funcManaged = this.FindFunction(ref __name_LockPredatorPoint, "LockPredatorPoint", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(TestPawn, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_CanBeUsedBy;
     /// <summary>
     /// Function: CanBeUsedBy
     /// </summary>
     public unsafe override bool CanBeUsedBy(BmSDK.BmGame.RPawnVillain TestPawn)
     {
-        var funcManaged = this.FindFunction("CanBeUsedBy", false);
+        var funcManaged = this.FindFunction(ref __name_CanBeUsedBy, "CanBeUsedBy", false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(TestPawn, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);

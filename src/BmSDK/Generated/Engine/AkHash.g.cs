@@ -78,12 +78,14 @@ public partial class AkHash : BmSDK.GameObject, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<AkHash>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_GetOriginalNameString;
     /// <summary>
     /// Function: GetOriginalNameString
     /// </summary>
     public unsafe virtual BmSDK.FString GetOriginalNameString()
     {
-        var funcManaged = this.FindFunction("GetOriginalNameString", false);
+        if (__fn_GetOriginalNameString?.IsValid != true) __fn_GetOriginalNameString = this.FindFunction("GetOriginalNameString", true);
+        var funcManaged = __fn_GetOriginalNameString;
         byte* paramsPtr = stackalloc byte[12];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;

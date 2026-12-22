@@ -78,23 +78,25 @@ public partial class RPawnVillainMadHatterBase : BmSDK.BmGame.RPawnVillain, BmSD
         where TComponent : class, Framework.IScriptComponent<RPawnVillainMadHatterBase>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_ApplyFakeDamage;
     /// <summary>
     /// Function: ApplyFakeDamage
     /// </summary>
     public unsafe virtual void ApplyFakeDamage()
     {
-        var funcManaged = this.FindFunction("ApplyFakeDamage", false);
+        var funcManaged = this.FindFunction(ref __name_ApplyFakeDamage, "ApplyFakeDamage", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_NotifyBatclawed;
     /// <summary>
     /// Function: NotifyBatclawed
     /// </summary>
     public unsafe virtual void NotifyBatclawed()
     {
-        var funcManaged = this.FindFunction("NotifyBatclawed", false);
+        var funcManaged = this.FindFunction(ref __name_NotifyBatclawed, "NotifyBatclawed", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

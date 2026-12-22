@@ -78,47 +78,52 @@ public partial class Volume : BmSDK.Engine.Brush, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<Volume>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_ProcessActorSetVolume;
     /// <summary>
     /// Function: ProcessActorSetVolume
     /// </summary>
     public unsafe virtual void ProcessActorSetVolume(BmSDK.Engine.Actor Other)
     {
-        var funcManaged = this.FindFunction("ProcessActorSetVolume", false);
+        var funcManaged = this.FindFunction(ref __name_ProcessActorSetVolume, "ProcessActorSetVolume", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Other, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_CollisionChanged;
     /// <summary>
     /// Function: CollisionChanged
     /// </summary>
     public unsafe override void CollisionChanged()
     {
-        var funcManaged = this.FindFunction("CollisionChanged", false);
+        var funcManaged = this.FindFunction(ref __name_CollisionChanged, "CollisionChanged", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_OnToggle;
     /// <summary>
     /// Function: OnToggle
     /// </summary>
     public unsafe virtual void OnToggle(BmSDK.Engine.SeqAct_Toggle Action)
     {
-        var funcManaged = this.FindFunction("OnToggle", false);
+        var funcManaged = this.FindFunction(ref __name_OnToggle, "OnToggle", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Action, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_EncompassesAABB;
     /// <summary>
     /// Function: EncompassesAABB
     /// </summary>
     public unsafe virtual bool EncompassesAABB(System.Numerics.Vector3 Loc, System.Numerics.Vector3 Extent)
     {
-        var funcManaged = this.FindFunction("EncompassesAABB", false);
+        if (__fn_EncompassesAABB?.IsValid != true) __fn_EncompassesAABB = this.FindFunction("EncompassesAABB", true);
+        var funcManaged = __fn_EncompassesAABB;
         byte* paramsPtr = stackalloc byte[28];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Loc, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Extent, paramsPtr + 12);
@@ -133,12 +138,14 @@ public partial class Volume : BmSDK.Engine.Brush, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 24);
     }
 
+    private static BmSDK.Function __fn_EncompassesPoint;
     /// <summary>
     /// Function: EncompassesPoint
     /// </summary>
     public unsafe virtual bool EncompassesPoint(System.Numerics.Vector3 Loc)
     {
-        var funcManaged = this.FindFunction("EncompassesPoint", false);
+        if (__fn_EncompassesPoint?.IsValid != true) __fn_EncompassesPoint = this.FindFunction("EncompassesPoint", true);
+        var funcManaged = __fn_EncompassesPoint;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Loc, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -152,12 +159,14 @@ public partial class Volume : BmSDK.Engine.Brush, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 12);
     }
 
+    private static BmSDK.Function __fn_Encompasses;
     /// <summary>
     /// Function: Encompasses
     /// </summary>
     public unsafe virtual bool Encompasses(BmSDK.Engine.Actor Other)
     {
-        var funcManaged = this.FindFunction("Encompasses", false);
+        if (__fn_Encompasses?.IsValid != true) __fn_Encompasses = this.FindFunction("Encompasses", true);
+        var funcManaged = __fn_Encompasses;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Other, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;

@@ -66,6 +66,7 @@ struct FunctionInfo : MemberInfo
     bool IsStatic = false;
     bool IsNative = false;
     bool IsPrivate = false;
+    bool IsFinal = false;
     bool IsOverride = false;
     bool ShouldSuppressOptional = false;
     bool HasReturnParam = false;

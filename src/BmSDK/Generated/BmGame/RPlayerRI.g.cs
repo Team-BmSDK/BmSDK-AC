@@ -78,34 +78,39 @@ public partial class RPlayerRI : BmSDK.Engine.PlayerReplicationInfo, BmSDK.IGame
         where TComponent : class, Framework.IScriptComponent<RPlayerRI>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_ShowChallengeStats;
     /// <summary>
     /// Function: ShowChallengeStats
     /// </summary>
     public unsafe virtual void ShowChallengeStats()
     {
-        var funcManaged = this.FindFunction("ShowChallengeStats", false);
+        var funcManaged = this.FindFunction(ref __name_ShowChallengeStats, "ShowChallengeStats", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_PublishCombatChallengeStats;
     /// <summary>
     /// Function: PublishCombatChallengeStats
     /// </summary>
     public unsafe virtual void PublishCombatChallengeStats()
     {
-        var funcManaged = this.FindFunction("PublishCombatChallengeStats", false);
+        if (__fn_PublishCombatChallengeStats?.IsValid != true) __fn_PublishCombatChallengeStats = this.FindFunction("PublishCombatChallengeStats", true);
+        var funcManaged = __fn_PublishCombatChallengeStats;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_ClearChallengeStats;
     /// <summary>
     /// Function: ClearChallengeStats
     /// </summary>
     public unsafe virtual void ClearChallengeStats()
     {
-        var funcManaged = this.FindFunction("ClearChallengeStats", false);
+        if (__fn_ClearChallengeStats?.IsValid != true) __fn_ClearChallengeStats = this.FindFunction("ClearChallengeStats", true);
+        var funcManaged = __fn_ClearChallengeStats;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

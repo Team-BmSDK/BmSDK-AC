@@ -78,36 +78,41 @@ public partial class RSeqAct_ModifyPostProcess : BmSDK.Engine.SeqAct_Latent, BmS
         where TComponent : class, Framework.IScriptComponent<RSeqAct_ModifyPostProcess>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_DeactivatePP;
     /// <summary>
     /// Function: DeactivatePP
     /// </summary>
     public unsafe virtual void DeactivatePP(BmSDK.Engine.LocalPlayer Player)
     {
-        var funcManaged = this.FindFunction("DeactivatePP", false);
+        if (__fn_DeactivatePP?.IsValid != true) __fn_DeactivatePP = this.FindFunction("DeactivatePP", true);
+        var funcManaged = __fn_DeactivatePP;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Player, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_UpdatePP;
     /// <summary>
     /// Function: UpdatePP
     /// </summary>
     public unsafe virtual void UpdatePP(BmSDK.Engine.LocalPlayer Player)
     {
-        var funcManaged = this.FindFunction("UpdatePP", false);
+        var funcManaged = this.FindFunction(ref __name_UpdatePP, "UpdatePP", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Player, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_ActivatePP;
     /// <summary>
     /// Function: ActivatePP
     /// </summary>
     public unsafe virtual void ActivatePP(BmSDK.Engine.LocalPlayer Player)
     {
-        var funcManaged = this.FindFunction("ActivatePP", false);
+        if (__fn_ActivatePP?.IsValid != true) __fn_ActivatePP = this.FindFunction("ActivatePP", true);
+        var funcManaged = __fn_ActivatePP;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Player, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);

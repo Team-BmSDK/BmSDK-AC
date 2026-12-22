@@ -78,48 +78,52 @@ public partial class SeqCond_SwitchClass : BmSDK.Engine.SeqCond_SwitchBase, BmSD
         where TComponent : class, Framework.IScriptComponent<SeqCond_SwitchClass>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_RemoveValueEntry;
     /// <summary>
     /// Function: RemoveValueEntry
     /// </summary>
     public unsafe override void RemoveValueEntry(int RemoveIndex)
     {
-        var funcManaged = this.FindFunction("RemoveValueEntry", false);
+        var funcManaged = this.FindFunction(ref __name_RemoveValueEntry, "RemoveValueEntry", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(RemoveIndex, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_InsertValueEntry;
     /// <summary>
     /// Function: InsertValueEntry
     /// </summary>
     public unsafe override void InsertValueEntry(int InsertIndex)
     {
-        var funcManaged = this.FindFunction("InsertValueEntry", false);
+        var funcManaged = this.FindFunction(ref __name_InsertValueEntry, "InsertValueEntry", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(InsertIndex, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_IsFallThruEnabled;
     /// <summary>
     /// Function: IsFallThruEnabled
     /// </summary>
     public unsafe override bool IsFallThruEnabled(int ValueIndex)
     {
-        var funcManaged = this.FindFunction("IsFallThruEnabled", false);
+        var funcManaged = this.FindFunction(ref __name_IsFallThruEnabled, "IsFallThruEnabled", false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ValueIndex, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 4);
     }
 
+    private static BmSDK.FName __name_VerifyDefaultCaseValue;
     /// <summary>
     /// Function: VerifyDefaultCaseValue
     /// </summary>
     public unsafe override void VerifyDefaultCaseValue()
     {
-        var funcManaged = this.FindFunction("VerifyDefaultCaseValue", false);
+        var funcManaged = this.FindFunction(ref __name_VerifyDefaultCaseValue, "VerifyDefaultCaseValue", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

@@ -78,57 +78,67 @@ public partial class RPlayerInput : BmSDK.Engine.PlayerInput, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<RPlayerInput>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_SetControlType;
     /// <summary>
     /// Function: SetControlType
     /// </summary>
     public unsafe virtual void SetControlType(int Value)
     {
-        var funcManaged = this.FindFunction("SetControlType", false);
+        if (__fn_SetControlType?.IsValid != true) __fn_SetControlType = this.FindFunction("SetControlType", true);
+        var funcManaged = __fn_SetControlType;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Value, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_SpinControllerx10;
     /// <summary>
     /// Function: SpinControllerx10
     /// </summary>
     public unsafe virtual void SpinControllerx10()
     {
-        var funcManaged = this.FindFunction("SpinControllerx10", false);
+        if (__fn_SpinControllerx10?.IsValid != true) __fn_SpinControllerx10 = this.FindFunction("SpinControllerx10", true);
+        var funcManaged = __fn_SpinControllerx10;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_SpinController;
     /// <summary>
     /// Function: SpinController
     /// </summary>
     public unsafe virtual void SpinController()
     {
-        var funcManaged = this.FindFunction("SpinController", false);
+        if (__fn_SpinController?.IsValid != true) __fn_SpinController = this.FindFunction("SpinController", true);
+        var funcManaged = __fn_SpinController;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_InvertCapeGlide;
     /// <summary>
     /// Function: InvertCapeGlide
     /// </summary>
     public unsafe virtual bool InvertCapeGlide()
     {
-        var funcManaged = this.FindFunction("InvertCapeGlide", false);
+        if (__fn_InvertCapeGlide?.IsValid != true) __fn_InvertCapeGlide = this.FindFunction("InvertCapeGlide", true);
+        var funcManaged = __fn_InvertCapeGlide;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_IsMouseButtonPressed;
     /// <summary>
     /// Function: IsMouseButtonPressed
     /// </summary>
     public unsafe virtual bool IsMouseButtonPressed(bool CheckRightButton = default)
     {
-        var funcManaged = this.FindFunction("IsMouseButtonPressed", false);
+        if (__fn_IsMouseButtonPressed?.IsValid != true) __fn_IsMouseButtonPressed = this.FindFunction("IsMouseButtonPressed", true);
+        var funcManaged = __fn_IsMouseButtonPressed;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(CheckRightButton, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -142,12 +152,14 @@ public partial class RPlayerInput : BmSDK.Engine.PlayerInput, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 4);
     }
 
+    private static BmSDK.Function __fn_FastPlayerInput;
     /// <summary>
     /// Function: FastPlayerInput
     /// </summary>
     public unsafe virtual void FastPlayerInput(float DeltaTime, bool bMoveInputIgnored, bool bLookInputIgnored)
     {
-        var funcManaged = this.FindFunction("FastPlayerInput", false);
+        if (__fn_FastPlayerInput?.IsValid != true) __fn_FastPlayerInput = this.FindFunction("FastPlayerInput", true);
+        var funcManaged = __fn_FastPlayerInput;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bMoveInputIgnored, paramsPtr + 4);
@@ -163,23 +175,27 @@ public partial class RPlayerInput : BmSDK.Engine.PlayerInput, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_InvertJoystick;
     /// <summary>
     /// Function: InvertJoystick
     /// </summary>
     public unsafe virtual bool InvertJoystick()
     {
-        var funcManaged = this.FindFunction("InvertJoystick", false);
+        if (__fn_InvertJoystick?.IsValid != true) __fn_InvertJoystick = this.FindFunction("InvertJoystick", true);
+        var funcManaged = __fn_InvertJoystick;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_MouseInput;
     /// <summary>
     /// Function: MouseInput
     /// </summary>
     public unsafe virtual void MouseInput(float DeltaTime, float FOVScale)
     {
-        var funcManaged = this.FindFunction("MouseInput", false);
+        if (__fn_MouseInput?.IsValid != true) __fn_MouseInput = this.FindFunction("MouseInput", true);
+        var funcManaged = __fn_MouseInput;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(FOVScale, paramsPtr + 4);
@@ -187,58 +203,66 @@ public partial class RPlayerInput : BmSDK.Engine.PlayerInput, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.FName __name__PlayerInput;
     /// <summary>
     /// Function: PlayerInput
     /// </summary>
     public unsafe override void _PlayerInput(float DeltaTime)
     {
-        var funcManaged = this.FindFunction("PlayerInput", false);
+        var funcManaged = this.FindFunction(ref __name__PlayerInput, "PlayerInput", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_SwapThumbSticks;
     /// <summary>
     /// Function: SwapThumbSticks
     /// </summary>
     public unsafe virtual void SwapThumbSticks()
     {
-        var funcManaged = this.FindFunction("SwapThumbSticks", false);
+        if (__fn_SwapThumbSticks?.IsValid != true) __fn_SwapThumbSticks = this.FindFunction("SwapThumbSticks", true);
+        var funcManaged = __fn_SwapThumbSticks;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_ScaleSpeed;
     /// <summary>
     /// Function: ScaleSpeed
     /// </summary>
     public unsafe virtual void ScaleSpeed()
     {
-        var funcManaged = this.FindFunction("ScaleSpeed", false);
+        if (__fn_ScaleSpeed?.IsValid != true) __fn_ScaleSpeed = this.FindFunction("ScaleSpeed", true);
+        var funcManaged = __fn_ScaleSpeed;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_PreProcessInput;
     /// <summary>
     /// Function: PreProcessInput
     /// </summary>
     public unsafe override void PreProcessInput(float DeltaTime)
     {
-        var funcManaged = this.FindFunction("PreProcessInput", false);
+        var funcManaged = this.FindFunction(ref __name_PreProcessInput, "PreProcessInput", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_MaxMagnitude;
     /// <summary>
     /// Function: MaxMagnitude
     /// </summary>
     public unsafe virtual float MaxMagnitude(float A, float B)
     {
-        var funcManaged = this.FindFunction("MaxMagnitude", false);
+        if (__fn_MaxMagnitude?.IsValid != true) __fn_MaxMagnitude = this.FindFunction("MaxMagnitude", true);
+        var funcManaged = __fn_MaxMagnitude;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(A, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(B, paramsPtr + 4);

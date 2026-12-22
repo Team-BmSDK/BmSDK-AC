@@ -78,12 +78,13 @@ public partial class RForensicVisibleEvidence : BmSDK.BmGame.RForensicDnaSplatSt
         where TComponent : class, Framework.IScriptComponent<RForensicVisibleEvidence>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_show;
     /// <summary>
     /// Function: show
     /// </summary>
     public unsafe override void show(float _show, int ShowMode = default)
     {
-        var funcManaged = this.FindFunction("show", false);
+        var funcManaged = this.FindFunction(ref __name_show, "show", false);
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(_show, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ShowMode, paramsPtr + 4);
@@ -91,45 +92,50 @@ public partial class RForensicVisibleEvidence : BmSDK.BmGame.RForensicDnaSplatSt
         return;
     }
 
+    private static BmSDK.FName __name_InitialiseDna;
     /// <summary>
     /// Function: InitialiseDna
     /// </summary>
     public unsafe override void InitialiseDna()
     {
-        var funcManaged = this.FindFunction("InitialiseDna", false);
+        var funcManaged = this.FindFunction(ref __name_InitialiseDna, "InitialiseDna", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_RegisterEvidence;
     /// <summary>
     /// Function: RegisterEvidence
     /// </summary>
     public unsafe override void RegisterEvidence()
     {
-        var funcManaged = this.FindFunction("RegisterEvidence", false);
+        var funcManaged = this.FindFunction(ref __name_RegisterEvidence, "RegisterEvidence", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_IsEvidenceInView;
     /// <summary>
     /// Function: IsEvidenceInView
     /// </summary>
     public unsafe virtual bool IsEvidenceInView()
     {
-        var funcManaged = this.FindFunction("IsEvidenceInView", false);
+        if (__fn_IsEvidenceInView?.IsValid != true) __fn_IsEvidenceInView = this.FindFunction("IsEvidenceInView", true);
+        var funcManaged = __fn_IsEvidenceInView;
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
+    private static BmSDK.FName __name_SetInXrayMode;
     /// <summary>
     /// Function: SetInXrayMode
     /// </summary>
     public unsafe override void SetInXrayMode(bool On, bool bForceOff)
     {
-        var funcManaged = this.FindFunction("SetInXrayMode", false);
+        var funcManaged = this.FindFunction(ref __name_SetInXrayMode, "SetInXrayMode", false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(On, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bForceOff, paramsPtr + 4);

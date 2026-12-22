@@ -78,47 +78,55 @@ public partial class PhysicalMaterial : BmSDK.GameObject, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<PhysicalMaterial>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_GetFootstepPhysicalMaterial;
     /// <summary>
     /// Function: GetFootstepPhysicalMaterial
     /// </summary>
     public unsafe virtual BmSDK.Engine.PhysicalMaterial GetFootstepPhysicalMaterial()
     {
-        var funcManaged = this.FindFunction("GetFootstepPhysicalMaterial", false);
+        if (__fn_GetFootstepPhysicalMaterial?.IsValid != true) __fn_GetFootstepPhysicalMaterial = this.FindFunction("GetFootstepPhysicalMaterial", true);
+        var funcManaged = __fn_GetFootstepPhysicalMaterial;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.PhysicalMaterial>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_GetPhysicalMaterialProperty;
     /// <summary>
     /// Function: GetPhysicalMaterialProperty
     /// </summary>
     public unsafe virtual BmSDK.Engine.PhysicalMaterialPropertyBase GetPhysicalMaterialProperty(BmSDK.Class DesiredClass)
     {
-        var funcManaged = this.FindFunction("GetPhysicalMaterialProperty", false);
+        if (__fn_GetPhysicalMaterialProperty?.IsValid != true) __fn_GetPhysicalMaterialProperty = this.FindFunction("GetPhysicalMaterialProperty", true);
+        var funcManaged = __fn_GetPhysicalMaterialProperty;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DesiredClass, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.PhysicalMaterialPropertyBase>(paramsPtr + 4);
     }
 
+    private static BmSDK.Function __fn_FindFractureEffect;
     /// <summary>
     /// Function: FindFractureEffect
     /// </summary>
     public unsafe virtual void FindFractureEffect(out BmSDK.Engine.ParticleSystem OutEffectExplosion)
     {
-        var funcManaged = this.FindFunction("FindFractureEffect", false);
+        if (__fn_FindFractureEffect?.IsValid != true) __fn_FindFractureEffect = this.FindFunction("FindFractureEffect", true);
+        var funcManaged = __fn_FindFractureEffect;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         OutEffectExplosion = BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.ParticleSystem>(paramsPtr + 0);
         return;
     }
 
+    private static BmSDK.Function __fn_FindFractureSounds;
     /// <summary>
     /// Function: FindFractureSounds
     /// </summary>
     public unsafe virtual void FindFractureSounds(out BmSDK.Engine.AkEvent OutSoundExplosion, out BmSDK.Engine.AkEvent OutSoundSingle)
     {
-        var funcManaged = this.FindFunction("FindFractureSounds", false);
+        if (__fn_FindFractureSounds?.IsValid != true) __fn_FindFractureSounds = this.FindFunction("FindFractureSounds", true);
+        var funcManaged = __fn_FindFractureSounds;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         OutSoundExplosion = BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AkEvent>(paramsPtr + 0);
@@ -126,12 +134,14 @@ public partial class PhysicalMaterial : BmSDK.GameObject, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_FindPhysEffectInfo;
     /// <summary>
     /// Function: FindPhysEffectInfo
     /// </summary>
     public unsafe virtual BmSDK.Engine.Actor.FPhysEffectInfo FindPhysEffectInfo(BmSDK.Engine.PhysicalMaterial.EPhysEffectType Type)
     {
-        var funcManaged = this.FindFunction("FindPhysEffectInfo", false);
+        if (__fn_FindPhysEffectInfo?.IsValid != true) __fn_FindPhysEffectInfo = this.FindFunction("FindPhysEffectInfo", true);
+        var funcManaged = __fn_FindPhysEffectInfo;
         byte* paramsPtr = stackalloc byte[28];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Type, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;

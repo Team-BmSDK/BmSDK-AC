@@ -78,12 +78,13 @@ public partial class RStationary1stPersonCamera : BmSDK.BmGame.RCameraActor, BmS
         where TComponent : class, Framework.IScriptComponent<RStationary1stPersonCamera>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_GetCameraView;
     /// <summary>
     /// Function: GetCameraView
     /// </summary>
     public unsafe override void GetCameraView(float DeltaTime, out BmSDK.GameObject.FTPOV OutPOV)
     {
-        var funcManaged = this.FindFunction("GetCameraView", false);
+        var funcManaged = this.FindFunction(ref __name_GetCameraView, "GetCameraView", false);
         byte* paramsPtr = stackalloc byte[40];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -91,45 +92,51 @@ public partial class RStationary1stPersonCamera : BmSDK.BmGame.RCameraActor, BmS
         return;
     }
 
+    private static BmSDK.FName __name_UnHidePlayer;
     /// <summary>
     /// Function: UnHidePlayer
     /// </summary>
     public unsafe virtual void UnHidePlayer()
     {
-        var funcManaged = this.FindFunction("UnHidePlayer", false);
+        var funcManaged = this.FindFunction(ref __name_UnHidePlayer, "UnHidePlayer", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_HidePlayer;
     /// <summary>
     /// Function: HidePlayer
     /// </summary>
     public unsafe virtual void HidePlayer()
     {
-        var funcManaged = this.FindFunction("HidePlayer", false);
+        var funcManaged = this.FindFunction(ref __name_HidePlayer, "HidePlayer", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_DeactivateCamera;
     /// <summary>
     /// Function: DeactivateCamera
     /// </summary>
     public unsafe virtual void DeactivateCamera()
     {
-        var funcManaged = this.FindFunction("DeactivateCamera", false);
+        if (__fn_DeactivateCamera?.IsValid != true) __fn_DeactivateCamera = this.FindFunction("DeactivateCamera", true);
+        var funcManaged = __fn_DeactivateCamera;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_ActivateCamera;
     /// <summary>
     /// Function: ActivateCamera
     /// </summary>
     public unsafe virtual void ActivateCamera(BmSDK.BmGame.RPlayerController Player, BmSDK.FName SState = default, BmSDK.FName EState = default)
     {
-        var funcManaged = this.FindFunction("ActivateCamera", false);
+        if (__fn_ActivateCamera?.IsValid != true) __fn_ActivateCamera = this.FindFunction("ActivateCamera", true);
+        var funcManaged = __fn_ActivateCamera;
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Player, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(SState, paramsPtr + 4);

@@ -78,36 +78,41 @@ public partial class SplineActor : BmSDK.Engine.Actor, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<SplineActor>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_OnToggleHidden;
     /// <summary>
     /// Function: OnToggleHidden
     /// </summary>
     public unsafe override void OnToggleHidden(BmSDK.Engine.SeqAct_ToggleHidden Action)
     {
-        var funcManaged = this.FindFunction("OnToggleHidden", false);
+        var funcManaged = this.FindFunction(ref __name_OnToggleHidden, "OnToggleHidden", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Action, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_OnToggle;
     /// <summary>
     /// Function: OnToggle
     /// </summary>
     public unsafe virtual void OnToggle(BmSDK.Engine.SeqAct_Toggle inAction)
     {
-        var funcManaged = this.FindFunction("OnToggle", false);
+        if (__fn_OnToggle?.IsValid != true) __fn_OnToggle = this.FindFunction("OnToggle", true);
+        var funcManaged = __fn_OnToggle;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(inAction, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_BreakAllConnectionsFrom;
     /// <summary>
     /// Function: BreakAllConnectionsFrom
     /// </summary>
     public unsafe virtual void BreakAllConnectionsFrom()
     {
-        var funcManaged = this.FindFunction("BreakAllConnectionsFrom", false);
+        if (__fn_BreakAllConnectionsFrom?.IsValid != true) __fn_BreakAllConnectionsFrom = this.FindFunction("BreakAllConnectionsFrom", true);
+        var funcManaged = __fn_BreakAllConnectionsFrom;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -120,12 +125,14 @@ public partial class SplineActor : BmSDK.Engine.Actor, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_BreakAllConnections;
     /// <summary>
     /// Function: BreakAllConnections
     /// </summary>
     public unsafe virtual void BreakAllConnections()
     {
-        var funcManaged = this.FindFunction("BreakAllConnections", false);
+        if (__fn_BreakAllConnections?.IsValid != true) __fn_BreakAllConnections = this.FindFunction("BreakAllConnections", true);
+        var funcManaged = __fn_BreakAllConnections;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -138,12 +145,14 @@ public partial class SplineActor : BmSDK.Engine.Actor, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_UpdateConnectedSplineComponents;
     /// <summary>
     /// Function: UpdateConnectedSplineComponents
     /// </summary>
     public unsafe virtual void UpdateConnectedSplineComponents(bool bFinish)
     {
-        var funcManaged = this.FindFunction("UpdateConnectedSplineComponents", false);
+        if (__fn_UpdateConnectedSplineComponents?.IsValid != true) __fn_UpdateConnectedSplineComponents = this.FindFunction("UpdateConnectedSplineComponents", true);
+        var funcManaged = __fn_UpdateConnectedSplineComponents;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bFinish, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -157,12 +166,14 @@ public partial class SplineActor : BmSDK.Engine.Actor, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_UpdateSplineComponents;
     /// <summary>
     /// Function: UpdateSplineComponents
     /// </summary>
     public unsafe virtual void UpdateSplineComponents()
     {
-        var funcManaged = this.FindFunction("UpdateSplineComponents", false);
+        if (__fn_UpdateSplineComponents?.IsValid != true) __fn_UpdateSplineComponents = this.FindFunction("UpdateSplineComponents", true);
+        var funcManaged = __fn_UpdateSplineComponents;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;

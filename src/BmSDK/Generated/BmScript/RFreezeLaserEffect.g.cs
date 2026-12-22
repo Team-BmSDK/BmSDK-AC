@@ -78,12 +78,14 @@ public partial class RFreezeLaserEffect : BmSDK.GameObject, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<RFreezeLaserEffect>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_TickLaser;
     /// <summary>
     /// Function: TickLaser
     /// </summary>
     public unsafe virtual void TickLaser(float deltaT, System.Numerics.Vector3 SocketLocation, BmSDK.Rotator SocketRotation)
     {
-        var funcManaged = this.FindFunction("TickLaser", false);
+        if (__fn_TickLaser?.IsValid != true) __fn_TickLaser = this.FindFunction("TickLaser", true);
+        var funcManaged = __fn_TickLaser;
         byte* paramsPtr = stackalloc byte[44];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(deltaT, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(SocketLocation, paramsPtr + 4);
@@ -92,47 +94,55 @@ public partial class RFreezeLaserEffect : BmSDK.GameObject, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_CheckCollisions;
     /// <summary>
     /// Function: CheckCollisions
     /// </summary>
     public unsafe virtual void CheckCollisions()
     {
-        var funcManaged = this.FindFunction("CheckCollisions", false);
+        if (__fn_CheckCollisions?.IsValid != true) __fn_CheckCollisions = this.FindFunction("CheckCollisions", true);
+        var funcManaged = __fn_CheckCollisions;
         byte* paramsPtr = stackalloc byte[36];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_SetLaserLength;
     /// <summary>
     /// Function: SetLaserLength
     /// </summary>
     public unsafe virtual void SetLaserLength(float new_length)
     {
-        var funcManaged = this.FindFunction("SetLaserLength", false);
+        if (__fn_SetLaserLength?.IsValid != true) __fn_SetLaserLength = this.FindFunction("SetLaserLength", true);
+        var funcManaged = __fn_SetLaserLength;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(new_length, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_SetActive;
     /// <summary>
     /// Function: SetActive
     /// </summary>
     public unsafe virtual void SetActive(bool is_active)
     {
-        var funcManaged = this.FindFunction("SetActive", false);
+        if (__fn_SetActive?.IsValid != true) __fn_SetActive = this.FindFunction("SetActive", true);
+        var funcManaged = __fn_SetActive;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(is_active, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_Initialise;
     /// <summary>
     /// Function: Initialise
     /// </summary>
     public unsafe virtual void Initialise(BmSDK.BmScript.RPawnVillainFreeze mr_freeze, BmSDK.Engine.SkeletalMeshComponent parent_mesh, BmSDK.FName parent_socket, float Proportion, BmSDK.BmGame.RObjectPool object_pool)
     {
-        var funcManaged = this.FindFunction("Initialise", false);
+        if (__fn_Initialise?.IsValid != true) __fn_Initialise = this.FindFunction("Initialise", true);
+        var funcManaged = __fn_Initialise;
         byte* paramsPtr = stackalloc byte[24];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(mr_freeze, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(parent_mesh, paramsPtr + 4);

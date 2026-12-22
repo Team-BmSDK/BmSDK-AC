@@ -73,12 +73,14 @@ public partial class UIDataStore : BmSDK.Engine.UIDataProvider, BmSDK.IGameObjec
         where TComponent : class, Framework.IScriptComponent<UIDataStore>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_RefreshSubscribers;
     /// <summary>
     /// Function: RefreshSubscribers
     /// </summary>
     public unsafe virtual void RefreshSubscribers(BmSDK.FName PropertyTag = default, bool bInvalidateValues = default, BmSDK.Engine.UIDataProvider SourceProvider = default, int ArrayIndex = default)
     {
-        var funcManaged = this.FindFunction("RefreshSubscribers", false);
+        if (__fn_RefreshSubscribers?.IsValid != true) __fn_RefreshSubscribers = this.FindFunction("RefreshSubscribers", true);
+        var funcManaged = __fn_RefreshSubscribers;
         byte* paramsPtr = stackalloc byte[48];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(PropertyTag, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bInvalidateValues, paramsPtr + 8);
@@ -88,71 +90,79 @@ public partial class UIDataStore : BmSDK.Engine.UIDataProvider, BmSDK.IGameObjec
         return;
     }
 
+    private static BmSDK.FName __name_NotifyGameSessionEnded;
     /// <summary>
     /// Function: NotifyGameSessionEnded
     /// </summary>
     public unsafe virtual bool NotifyGameSessionEnded()
     {
-        var funcManaged = this.FindFunction("NotifyGameSessionEnded", false);
+        var funcManaged = this.FindFunction(ref __name_NotifyGameSessionEnded, "NotifyGameSessionEnded", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_SubscriberDetached;
     /// <summary>
     /// Function: SubscriberDetached
     /// </summary>
     public unsafe virtual void SubscriberDetached(BmSDK.Engine.UIDataStoreSubscriber Subscriber)
     {
-        var funcManaged = this.FindFunction("SubscriberDetached", false);
+        if (__fn_SubscriberDetached?.IsValid != true) __fn_SubscriberDetached = this.FindFunction("SubscriberDetached", true);
+        var funcManaged = __fn_SubscriberDetached;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Subscriber, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_SubscriberAttached;
     /// <summary>
     /// Function: SubscriberAttached
     /// </summary>
     public unsafe virtual void SubscriberAttached(BmSDK.Engine.UIDataStoreSubscriber Subscriber)
     {
-        var funcManaged = this.FindFunction("SubscriberAttached", false);
+        if (__fn_SubscriberAttached?.IsValid != true) __fn_SubscriberAttached = this.FindFunction("SubscriberAttached", true);
+        var funcManaged = __fn_SubscriberAttached;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Subscriber, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_Unregistered;
     /// <summary>
     /// Function: Unregistered
     /// </summary>
     public unsafe virtual void Unregistered(BmSDK.Engine.LocalPlayer PlayerOwner)
     {
-        var funcManaged = this.FindFunction("Unregistered", false);
+        var funcManaged = this.FindFunction(ref __name_Unregistered, "Unregistered", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(PlayerOwner, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_Registered;
     /// <summary>
     /// Function: Registered
     /// </summary>
     public unsafe virtual void Registered(BmSDK.Engine.LocalPlayer PlayerOwner)
     {
-        var funcManaged = this.FindFunction("Registered", false);
+        var funcManaged = this.FindFunction(ref __name_Registered, "Registered", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(PlayerOwner, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_OnDataStoreValueUpdated;
     /// <summary>
     /// Function: OnDataStoreValueUpdated
     /// </summary>
     public unsafe virtual void OnDataStoreValueUpdated(BmSDK.Engine.UIDataStore SourceDataStore, bool bValuesInvalidated, BmSDK.FName PropertyTag, BmSDK.Engine.UIDataProvider SourceProvider, int ArrayIndex)
     {
-        var funcManaged = this.FindFunction("OnDataStoreValueUpdated", false);
+        var funcManaged = this.FindFunction(ref __name_OnDataStoreValueUpdated, "OnDataStoreValueUpdated", false);
         byte* paramsPtr = stackalloc byte[24];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(SourceDataStore, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bValuesInvalidated, paramsPtr + 4);

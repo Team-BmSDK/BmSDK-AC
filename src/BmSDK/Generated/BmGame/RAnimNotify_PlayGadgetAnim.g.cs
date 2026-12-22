@@ -78,12 +78,14 @@ public partial class RAnimNotify_PlayGadgetAnim : BmSDK.Engine.AnimNotify, BmSDK
         where TComponent : class, Framework.IScriptComponent<RAnimNotify_PlayGadgetAnim>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_TriggerGadgetAnim;
     /// <summary>
     /// Function: TriggerGadgetAnim
     /// </summary>
     public unsafe virtual void TriggerGadgetAnim(BmSDK.BmGame.RPawnPlayer Player)
     {
-        var funcManaged = this.FindFunction("TriggerGadgetAnim", false);
+        if (__fn_TriggerGadgetAnim?.IsValid != true) __fn_TriggerGadgetAnim = this.FindFunction("TriggerGadgetAnim", true);
+        var funcManaged = __fn_TriggerGadgetAnim;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Player, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);

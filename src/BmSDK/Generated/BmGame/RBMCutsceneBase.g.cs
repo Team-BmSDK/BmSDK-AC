@@ -78,57 +78,65 @@ public partial class RBMCutsceneBase : BmSDK.Engine.CameraActor, BmSDK.IGameObje
         where TComponent : class, Framework.IScriptComponent<RBMCutsceneBase>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_SetFOV;
     /// <summary>
     /// Function: SetFOV
     /// </summary>
     public unsafe virtual void SetFOV(float NewFOV)
     {
-        var funcManaged = this.FindFunction("SetFOV", false);
+        if (__fn_SetFOV?.IsValid != true) __fn_SetFOV = this.FindFunction("SetFOV", true);
+        var funcManaged = __fn_SetFOV;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewFOV, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_Skip;
     /// <summary>
     /// Function: Skip
     /// </summary>
     public unsafe virtual void Skip()
     {
-        var funcManaged = this.FindFunction("Skip", false);
+        var funcManaged = this.FindFunction(ref __name_Skip, "Skip", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_CanSkip;
     /// <summary>
     /// Function: CanSkip
     /// </summary>
     public unsafe virtual bool CanSkip()
     {
-        var funcManaged = this.FindFunction("CanSkip", false);
+        if (__fn_CanSkip?.IsValid != true) __fn_CanSkip = this.FindFunction("CanSkip", true);
+        var funcManaged = __fn_CanSkip;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
+    private static BmSDK.FName __name_PickCamera;
     /// <summary>
     /// Function: PickCamera
     /// </summary>
     public unsafe virtual void PickCamera()
     {
-        var funcManaged = this.FindFunction("PickCamera", false);
+        var funcManaged = this.FindFunction(ref __name_PickCamera, "PickCamera", false);
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_InitialiseCutscene;
     /// <summary>
     /// Function: InitialiseCutscene
     /// </summary>
     public unsafe virtual void InitialiseCutscene(BmSDK.BmGame.RPlayerController NewCutsceneOwner, BmSDK.BmGame.RPawn NewCutsceneTarget)
     {
-        var funcManaged = this.FindFunction("InitialiseCutscene", false);
+        if (__fn_InitialiseCutscene?.IsValid != true) __fn_InitialiseCutscene = this.FindFunction("InitialiseCutscene", true);
+        var funcManaged = __fn_InitialiseCutscene;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewCutsceneOwner, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewCutsceneTarget, paramsPtr + 4);
@@ -136,45 +144,52 @@ public partial class RBMCutsceneBase : BmSDK.Engine.CameraActor, BmSDK.IGameObje
         return;
     }
 
+    private static BmSDK.Function __fn_GetCamFocusLocation;
     /// <summary>
     /// Function: GetCamFocusLocation
     /// </summary>
     public unsafe virtual System.Numerics.Vector3 GetCamFocusLocation()
     {
-        var funcManaged = this.FindFunction("GetCamFocusLocation", false);
+        if (__fn_GetCamFocusLocation?.IsValid != true) __fn_GetCamFocusLocation = this.FindFunction("GetCamFocusLocation", true);
+        var funcManaged = __fn_GetCamFocusLocation;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_EndCam;
     /// <summary>
     /// Function: EndCam
     /// </summary>
     public unsafe virtual void EndCam()
     {
-        var funcManaged = this.FindFunction("EndCam", false);
+        if (__fn_EndCam?.IsValid != true) __fn_EndCam = this.FindFunction("EndCam", true);
+        var funcManaged = __fn_EndCam;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_GetTargetPawnLocation;
     /// <summary>
     /// Function: GetTargetPawnLocation
     /// </summary>
     public unsafe virtual System.Numerics.Vector3 GetTargetPawnLocation()
     {
-        var funcManaged = this.FindFunction("GetTargetPawnLocation", false);
+        if (__fn_GetTargetPawnLocation?.IsValid != true) __fn_GetTargetPawnLocation = this.FindFunction("GetTargetPawnLocation", true);
+        var funcManaged = __fn_GetTargetPawnLocation;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 0);
     }
 
+    private static BmSDK.FName __name_InitialiseBoneFollowers;
     /// <summary>
     /// Function: InitialiseBoneFollowers
     /// </summary>
     public unsafe virtual void InitialiseBoneFollowers(BmSDK.FName TargetBoneToFollow)
     {
-        var funcManaged = this.FindFunction("InitialiseBoneFollowers", false);
+        var funcManaged = this.FindFunction(ref __name_InitialiseBoneFollowers, "InitialiseBoneFollowers", false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(TargetBoneToFollow, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);

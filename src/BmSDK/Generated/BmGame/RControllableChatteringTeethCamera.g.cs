@@ -78,12 +78,14 @@ public partial class RControllableChatteringTeethCamera : BmSDK.BmGame.RCameraAc
         where TComponent : class, Framework.IScriptComponent<RControllableChatteringTeethCamera>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_UpdateCurrentExplodePose;
     /// <summary>
     /// Function: UpdateCurrentExplodePose
     /// </summary>
     public unsafe virtual void UpdateCurrentExplodePose(float DeltaTime)
     {
-        var funcManaged = this.FindFunction("UpdateCurrentExplodePose", false);
+        if (__fn_UpdateCurrentExplodePose?.IsValid != true) __fn_UpdateCurrentExplodePose = this.FindFunction("UpdateCurrentExplodePose", true);
+        var funcManaged = __fn_UpdateCurrentExplodePose;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -97,12 +99,14 @@ public partial class RControllableChatteringTeethCamera : BmSDK.BmGame.RCameraAc
         return;
     }
 
+    private static BmSDK.Function __fn_UpdateCurrentFollowPose;
     /// <summary>
     /// Function: UpdateCurrentFollowPose
     /// </summary>
     public unsafe virtual void UpdateCurrentFollowPose(float DeltaTime)
     {
-        var funcManaged = this.FindFunction("UpdateCurrentFollowPose", false);
+        if (__fn_UpdateCurrentFollowPose?.IsValid != true) __fn_UpdateCurrentFollowPose = this.FindFunction("UpdateCurrentFollowPose", true);
+        var funcManaged = __fn_UpdateCurrentFollowPose;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -116,23 +120,27 @@ public partial class RControllableChatteringTeethCamera : BmSDK.BmGame.RCameraAc
         return;
     }
 
+    private static BmSDK.Function __fn_HandleExplode;
     /// <summary>
     /// Function: HandleExplode
     /// </summary>
     public unsafe virtual void HandleExplode()
     {
-        var funcManaged = this.FindFunction("HandleExplode", false);
+        if (__fn_HandleExplode?.IsValid != true) __fn_HandleExplode = this.FindFunction("HandleExplode", true);
+        var funcManaged = __fn_HandleExplode;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_Initialise;
     /// <summary>
     /// Function: Initialise
     /// </summary>
     public unsafe virtual void Initialise(BmSDK.BmGame.RControllableChatteringTeethBase NewTargetTeeth)
     {
-        var funcManaged = this.FindFunction("Initialise", false);
+        if (__fn_Initialise?.IsValid != true) __fn_Initialise = this.FindFunction("Initialise", true);
+        var funcManaged = __fn_Initialise;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewTargetTeeth, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);

@@ -78,23 +78,26 @@ public partial class REmitter : BmSDK.Engine.Emitter, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<REmitter>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_GoIntoStasis;
     /// <summary>
     /// Function: GoIntoStasis
     /// </summary>
     public unsafe virtual void GoIntoStasis()
     {
-        var funcManaged = this.FindFunction("GoIntoStasis", false);
+        if (__fn_GoIntoStasis?.IsValid != true) __fn_GoIntoStasis = this.FindFunction("GoIntoStasis", true);
+        var funcManaged = __fn_GoIntoStasis;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_OnParticleSystemFinished;
     /// <summary>
     /// Function: OnParticleSystemFinished
     /// </summary>
     public unsafe override void OnParticleSystemFinished(BmSDK.Engine.ParticleSystemComponent FinishedComponent)
     {
-        var funcManaged = this.FindFunction("OnParticleSystemFinished", false);
+        var funcManaged = this.FindFunction(ref __name_OnParticleSystemFinished, "OnParticleSystemFinished", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(FinishedComponent, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);

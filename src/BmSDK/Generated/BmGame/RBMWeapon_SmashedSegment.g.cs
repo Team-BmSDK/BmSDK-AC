@@ -78,12 +78,14 @@ public partial class RBMWeapon_SmashedSegment : BmSDK.Engine.KActorSpawnable, Bm
         where TComponent : class, Framework.IScriptComponent<RBMWeapon_SmashedSegment>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_SetSegmentMesh;
     /// <summary>
     /// Function: SetSegmentMesh
     /// </summary>
     public unsafe virtual void SetSegmentMesh(BmSDK.Engine.StaticMesh NewMesh, System.Numerics.Vector3 Vel, System.Numerics.Vector3 AngVel, System.Numerics.Vector3 NewLocation, BmSDK.Rotator NewRotation)
     {
-        var funcManaged = this.FindFunction("SetSegmentMesh", false);
+        if (__fn_SetSegmentMesh?.IsValid != true) __fn_SetSegmentMesh = this.FindFunction("SetSegmentMesh", true);
+        var funcManaged = __fn_SetSegmentMesh;
         byte* paramsPtr = stackalloc byte[52];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewMesh, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Vel, paramsPtr + 4);
@@ -94,12 +96,14 @@ public partial class RBMWeapon_SmashedSegment : BmSDK.Engine.KActorSpawnable, Bm
         return;
     }
 
+    private static BmSDK.Function __fn_DestroyCheck;
     /// <summary>
     /// Function: DestroyCheck
     /// </summary>
     public unsafe virtual void DestroyCheck()
     {
-        var funcManaged = this.FindFunction("DestroyCheck", false);
+        if (__fn_DestroyCheck?.IsValid != true) __fn_DestroyCheck = this.FindFunction("DestroyCheck", true);
+        var funcManaged = __fn_DestroyCheck;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

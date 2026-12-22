@@ -78,69 +78,79 @@ public partial class RBMAIAction_HoldPerim : BmSDK.BmGame.RBMAIAction, BmSDK.IGa
         where TComponent : class, Framework.IScriptComponent<RBMAIAction_HoldPerim>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_ActionTick;
     /// <summary>
     /// Function: ActionTick
     /// </summary>
     public unsafe override BmSDK.BmGame.RBMAIAction.ActionTickResult ActionTick(float DeltaTime)
     {
-        var funcManaged = this.FindFunction("ActionTick", false);
+        var funcManaged = this.FindFunction(ref __name_ActionTick, "ActionTick", false);
         byte* paramsPtr = stackalloc byte[5];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RBMAIAction.ActionTickResult>(paramsPtr + 4);
     }
 
+    private static BmSDK.Function __fn_PlayLookAnim;
     /// <summary>
     /// Function: PlayLookAnim
     /// </summary>
     public unsafe virtual void PlayLookAnim(BmSDK.FName AnimName)
     {
-        var funcManaged = this.FindFunction("PlayLookAnim", false);
+        if (__fn_PlayLookAnim?.IsValid != true) __fn_PlayLookAnim = this.FindFunction("PlayLookAnim", true);
+        var funcManaged = __fn_PlayLookAnim;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(AnimName, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_GetLookOutAnim;
     /// <summary>
     /// Function: GetLookOutAnim
     /// </summary>
     public unsafe virtual BmSDK.FName GetLookOutAnim()
     {
-        var funcManaged = this.FindFunction("GetLookOutAnim", false);
+        if (__fn_GetLookOutAnim?.IsValid != true) __fn_GetLookOutAnim = this.FindFunction("GetLookOutAnim", true);
+        var funcManaged = __fn_GetLookOutAnim;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_CentrePointIsOnRight;
     /// <summary>
     /// Function: CentrePointIsOnRight
     /// </summary>
     public unsafe virtual bool CentrePointIsOnRight()
     {
-        var funcManaged = this.FindFunction("CentrePointIsOnRight", false);
+        if (__fn_CentrePointIsOnRight?.IsValid != true) __fn_CentrePointIsOnRight = this.FindFunction("CentrePointIsOnRight", true);
+        var funcManaged = __fn_CentrePointIsOnRight;
         byte* paramsPtr = stackalloc byte[28];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
+    private static BmSDK.FName __name_OnActivate;
     /// <summary>
     /// Function: OnActivate
     /// </summary>
     public unsafe override void OnActivate()
     {
-        var funcManaged = this.FindFunction("OnActivate", false);
+        var funcManaged = this.FindFunction(ref __name_OnActivate, "OnActivate", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_SetPoints;
     /// <summary>
     /// Function: SetPoints
     /// </summary>
     public unsafe virtual void SetPoints(System.Numerics.Vector3 NewCentre, BmSDK.TArray<System.Numerics.Vector3> NewWatch)
     {
-        var funcManaged = this.FindFunction("SetPoints", false);
+        if (__fn_SetPoints?.IsValid != true) __fn_SetPoints = this.FindFunction("SetPoints", true);
+        var funcManaged = __fn_SetPoints;
         byte* paramsPtr = stackalloc byte[24];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewCentre, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewWatch, paramsPtr + 12);

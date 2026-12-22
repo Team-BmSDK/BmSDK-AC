@@ -78,12 +78,13 @@ public partial class NxForceFieldRadial : BmSDK.Engine.NxForceField, BmSDK.IGame
         where TComponent : class, Framework.IScriptComponent<NxForceFieldRadial>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_DoInitRBPhys;
     /// <summary>
     /// Function: DoInitRBPhys
     /// </summary>
     public unsafe override void DoInitRBPhys()
     {
-        var funcManaged = this.FindFunction("DoInitRBPhys", false);
+        var funcManaged = this.FindFunction(ref __name_DoInitRBPhys, "DoInitRBPhys", false);
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;

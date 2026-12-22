@@ -78,46 +78,54 @@ public partial class RUninformedTreeEndPathWrapper : BmSDK.GameObject, BmSDK.IGa
         where TComponent : class, Framework.IScriptComponent<RUninformedTreeEndPathWrapper>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_IsSearching;
     /// <summary>
     /// Function: IsSearching
     /// </summary>
     public unsafe virtual bool IsSearching()
     {
-        var funcManaged = this.FindFunction("IsSearching", false);
+        if (__fn_IsSearching?.IsValid != true) __fn_IsSearching = this.FindFunction("IsSearching", true);
+        var funcManaged = __fn_IsSearching;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_FreeAllHandles;
     /// <summary>
     /// Function: FreeAllHandles
     /// </summary>
     public unsafe virtual void FreeAllHandles()
     {
-        var funcManaged = this.FindFunction("FreeAllHandles", false);
+        if (__fn_FreeAllHandles?.IsValid != true) __fn_FreeAllHandles = this.FindFunction("FreeAllHandles", true);
+        var funcManaged = __fn_FreeAllHandles;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_GetAllOpenEnds;
     /// <summary>
     /// Function: GetAllOpenEnds
     /// </summary>
     public unsafe virtual void GetAllOpenEnds(out BmSDK.TArray<BmSDK.BmGame.RChasePoint> UsableEnds)
     {
-        var funcManaged = this.FindFunction("GetAllOpenEnds", false);
+        if (__fn_GetAllOpenEnds?.IsValid != true) __fn_GetAllOpenEnds = this.FindFunction("GetAllOpenEnds", true);
+        var funcManaged = __fn_GetAllOpenEnds;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         UsableEnds = BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RChasePoint>>(paramsPtr + 0);
         return;
     }
 
+    private static BmSDK.Function __fn_GetShortestPath;
     /// <summary>
     /// Function: GetShortestPath
     /// </summary>
     public unsafe virtual bool GetShortestPath(out float bestDist, out BmSDK.BmGame.RChasePoint BestTreeEnd)
     {
-        var funcManaged = this.FindFunction("GetShortestPath", false);
+        if (__fn_GetShortestPath?.IsValid != true) __fn_GetShortestPath = this.FindFunction("GetShortestPath", true);
+        var funcManaged = __fn_GetShortestPath;
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         bestDist = BmSDK.Framework.MarshalUtil.ToManaged<float>(paramsPtr + 0);
@@ -125,24 +133,28 @@ public partial class RUninformedTreeEndPathWrapper : BmSDK.GameObject, BmSDK.IGa
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 8);
     }
 
+    private static BmSDK.Function __fn_AddRequest;
     /// <summary>
     /// Function: AddRequest
     /// </summary>
     public unsafe virtual void AddRequest(BmSDK.BmGame.RChasePoint NewTreeEnd)
     {
-        var funcManaged = this.FindFunction("AddRequest", false);
+        if (__fn_AddRequest?.IsValid != true) __fn_AddRequest = this.FindFunction("AddRequest", true);
+        var funcManaged = __fn_AddRequest;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewTreeEnd, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_SetDestPoint;
     /// <summary>
     /// Function: SetDestPoint
     /// </summary>
     public unsafe virtual void SetDestPoint(System.Numerics.Vector3 NewDestPoint, BmSDK.BmGame.RNavigationManager NewNavMan, BmSDK.FName NewClaimName = default)
     {
-        var funcManaged = this.FindFunction("SetDestPoint", false);
+        if (__fn_SetDestPoint?.IsValid != true) __fn_SetDestPoint = this.FindFunction("SetDestPoint", true);
+        var funcManaged = __fn_SetDestPoint;
         byte* paramsPtr = stackalloc byte[24];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewDestPoint, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewNavMan, paramsPtr + 12);

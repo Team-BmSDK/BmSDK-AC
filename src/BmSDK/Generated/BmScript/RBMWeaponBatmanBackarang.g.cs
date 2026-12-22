@@ -78,24 +78,27 @@ public partial class RBMWeaponBatmanBackarang : BmSDK.BmGame.RBMWeapon, BmSDK.IG
         where TComponent : class, Framework.IScriptComponent<RBMWeaponBatmanBackarang>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_CreateCustomWeaponConfig;
     /// <summary>
     /// Function: CreateCustomWeaponConfig
     /// </summary>
     public unsafe virtual BmSDK.BmGame.RWeaponConfig CreateCustomWeaponConfig(BmSDK.BmGame.RPawnPlayer PlayerOwner)
     {
-        var funcManaged = this.FindFunction("CreateCustomWeaponConfig", false);
+        if (__fn_CreateCustomWeaponConfig?.IsValid != true) __fn_CreateCustomWeaponConfig = this.FindFunction("CreateCustomWeaponConfig", true);
+        var funcManaged = __fn_CreateCustomWeaponConfig;
         byte* paramsPtr = stackalloc byte[492];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(PlayerOwner, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RWeaponConfig>(paramsPtr + 4);
     }
 
+    private static BmSDK.FName __name_GivenTo;
     /// <summary>
     /// Function: GivenTo
     /// </summary>
     public unsafe override void GivenTo(BmSDK.Engine.Pawn thisPawn, bool bDoNotActivate = default)
     {
-        var funcManaged = this.FindFunction("GivenTo", false);
+        var funcManaged = this.FindFunction(ref __name_GivenTo, "GivenTo", false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(thisPawn, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bDoNotActivate, paramsPtr + 4);
@@ -103,12 +106,13 @@ public partial class RBMWeaponBatmanBackarang : BmSDK.BmGame.RBMWeapon, BmSDK.IG
         return;
     }
 
+    private static BmSDK.FName __name_SetWeaponConfig;
     /// <summary>
     /// Function: SetWeaponConfig
     /// </summary>
     public unsafe override void SetWeaponConfig()
     {
-        var funcManaged = this.FindFunction("SetWeaponConfig", false);
+        var funcManaged = this.FindFunction(ref __name_SetWeaponConfig, "SetWeaponConfig", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

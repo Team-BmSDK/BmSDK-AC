@@ -78,23 +78,27 @@ public partial class RDialogueCamera : BmSDK.BmGame.RCameraActor, BmSDK.IGameObj
         where TComponent : class, Framework.IScriptComponent<RDialogueCamera>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_SetNewCloseCamValues;
     /// <summary>
     /// Function: SetNewCloseCamValues
     /// </summary>
     public unsafe virtual void SetNewCloseCamValues()
     {
-        var funcManaged = this.FindFunction("SetNewCloseCamValues", false);
+        if (__fn_SetNewCloseCamValues?.IsValid != true) __fn_SetNewCloseCamValues = this.FindFunction("SetNewCloseCamValues", true);
+        var funcManaged = __fn_SetNewCloseCamValues;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_GetNewCloseBMCamValues;
     /// <summary>
     /// Function: GetNewCloseBMCamValues
     /// </summary>
     public unsafe virtual void GetNewCloseBMCamValues(out System.Numerics.Vector3 Loc, out System.Numerics.Vector3 Rot)
     {
-        var funcManaged = this.FindFunction("GetNewCloseBMCamValues", false);
+        if (__fn_GetNewCloseBMCamValues?.IsValid != true) __fn_GetNewCloseBMCamValues = this.FindFunction("GetNewCloseBMCamValues", true);
+        var funcManaged = __fn_GetNewCloseBMCamValues;
         byte* paramsPtr = stackalloc byte[76];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         Loc = BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 0);
@@ -102,12 +106,14 @@ public partial class RDialogueCamera : BmSDK.BmGame.RCameraActor, BmSDK.IGameObj
         return;
     }
 
+    private static BmSDK.Function __fn_GetNewCloseCamValues;
     /// <summary>
     /// Function: GetNewCloseCamValues
     /// </summary>
     public unsafe virtual void GetNewCloseCamValues(out System.Numerics.Vector3 Loc, out System.Numerics.Vector3 Rot)
     {
-        var funcManaged = this.FindFunction("GetNewCloseCamValues", false);
+        if (__fn_GetNewCloseCamValues?.IsValid != true) __fn_GetNewCloseCamValues = this.FindFunction("GetNewCloseCamValues", true);
+        var funcManaged = __fn_GetNewCloseCamValues;
         byte* paramsPtr = stackalloc byte[76];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         Loc = BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 0);
@@ -115,34 +121,40 @@ public partial class RDialogueCamera : BmSDK.BmGame.RCameraActor, BmSDK.IGameObj
         return;
     }
 
+    private static BmSDK.Function __fn_CanUseNewCloseCam;
     /// <summary>
     /// Function: CanUseNewCloseCam
     /// </summary>
     public unsafe virtual bool CanUseNewCloseCam()
     {
-        var funcManaged = this.FindFunction("CanUseNewCloseCam", false);
+        if (__fn_CanUseNewCloseCam?.IsValid != true) __fn_CanUseNewCloseCam = this.FindFunction("CanUseNewCloseCam", true);
+        var funcManaged = __fn_CanUseNewCloseCam;
         byte* paramsPtr = stackalloc byte[64];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_SetMaxGuardCamValues;
     /// <summary>
     /// Function: SetMaxGuardCamValues
     /// </summary>
     public unsafe virtual void SetMaxGuardCamValues()
     {
-        var funcManaged = this.FindFunction("SetMaxGuardCamValues", false);
+        if (__fn_SetMaxGuardCamValues?.IsValid != true) __fn_SetMaxGuardCamValues = this.FindFunction("SetMaxGuardCamValues", true);
+        var funcManaged = __fn_SetMaxGuardCamValues;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_GetMaxGuardCamValues;
     /// <summary>
     /// Function: GetMaxGuardCamValues
     /// </summary>
     public unsafe virtual void GetMaxGuardCamValues(out System.Numerics.Vector3 Loc, out System.Numerics.Vector3 Rot)
     {
-        var funcManaged = this.FindFunction("GetMaxGuardCamValues", false);
+        if (__fn_GetMaxGuardCamValues?.IsValid != true) __fn_GetMaxGuardCamValues = this.FindFunction("GetMaxGuardCamValues", true);
+        var funcManaged = __fn_GetMaxGuardCamValues;
         byte* paramsPtr = stackalloc byte[48];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         Loc = BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 0);
@@ -150,12 +162,14 @@ public partial class RDialogueCamera : BmSDK.BmGame.RCameraActor, BmSDK.IGameObj
         return;
     }
 
+    private static BmSDK.Function __fn_GetMaxGuardBMCamValues;
     /// <summary>
     /// Function: GetMaxGuardBMCamValues
     /// </summary>
     public unsafe virtual void GetMaxGuardBMCamValues(out System.Numerics.Vector3 Loc, out System.Numerics.Vector3 Rot)
     {
-        var funcManaged = this.FindFunction("GetMaxGuardBMCamValues", false);
+        if (__fn_GetMaxGuardBMCamValues?.IsValid != true) __fn_GetMaxGuardBMCamValues = this.FindFunction("GetMaxGuardBMCamValues", true);
+        var funcManaged = __fn_GetMaxGuardBMCamValues;
         byte* paramsPtr = stackalloc byte[48];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         Loc = BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 0);
@@ -163,23 +177,27 @@ public partial class RDialogueCamera : BmSDK.BmGame.RCameraActor, BmSDK.IGameObj
         return;
     }
 
+    private static BmSDK.Function __fn_SetChairViewNoFovLeftDualCamValues;
     /// <summary>
     /// Function: SetChairViewNoFovLeftDualCamValues
     /// </summary>
     public unsafe virtual void SetChairViewNoFovLeftDualCamValues()
     {
-        var funcManaged = this.FindFunction("SetChairViewNoFovLeftDualCamValues", false);
+        if (__fn_SetChairViewNoFovLeftDualCamValues?.IsValid != true) __fn_SetChairViewNoFovLeftDualCamValues = this.FindFunction("SetChairViewNoFovLeftDualCamValues", true);
+        var funcManaged = __fn_SetChairViewNoFovLeftDualCamValues;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_GetChairViewNoFovLeftDualCamValues;
     /// <summary>
     /// Function: GetChairViewNoFovLeftDualCamValues
     /// </summary>
     public unsafe virtual void GetChairViewNoFovLeftDualCamValues(out System.Numerics.Vector3 Loc, out System.Numerics.Vector3 Rot)
     {
-        var funcManaged = this.FindFunction("GetChairViewNoFovLeftDualCamValues", false);
+        if (__fn_GetChairViewNoFovLeftDualCamValues?.IsValid != true) __fn_GetChairViewNoFovLeftDualCamValues = this.FindFunction("GetChairViewNoFovLeftDualCamValues", true);
+        var funcManaged = __fn_GetChairViewNoFovLeftDualCamValues;
         byte* paramsPtr = stackalloc byte[48];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         Loc = BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 0);
@@ -187,12 +205,14 @@ public partial class RDialogueCamera : BmSDK.BmGame.RCameraActor, BmSDK.IGameObj
         return;
     }
 
+    private static BmSDK.Function __fn_GetChairViewNoFovLeftDualBMCamValues;
     /// <summary>
     /// Function: GetChairViewNoFovLeftDualBMCamValues
     /// </summary>
     public unsafe virtual void GetChairViewNoFovLeftDualBMCamValues(out System.Numerics.Vector3 Loc, out System.Numerics.Vector3 Rot)
     {
-        var funcManaged = this.FindFunction("GetChairViewNoFovLeftDualBMCamValues", false);
+        if (__fn_GetChairViewNoFovLeftDualBMCamValues?.IsValid != true) __fn_GetChairViewNoFovLeftDualBMCamValues = this.FindFunction("GetChairViewNoFovLeftDualBMCamValues", true);
+        var funcManaged = __fn_GetChairViewNoFovLeftDualBMCamValues;
         byte* paramsPtr = stackalloc byte[48];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         Loc = BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 0);
@@ -200,34 +220,40 @@ public partial class RDialogueCamera : BmSDK.BmGame.RCameraActor, BmSDK.IGameObj
         return;
     }
 
+    private static BmSDK.Function __fn_CanUseChairViewNoFovLeftDualCam;
     /// <summary>
     /// Function: CanUseChairViewNoFovLeftDualCam
     /// </summary>
     public unsafe virtual bool CanUseChairViewNoFovLeftDualCam()
     {
-        var funcManaged = this.FindFunction("CanUseChairViewNoFovLeftDualCam", false);
+        if (__fn_CanUseChairViewNoFovLeftDualCam?.IsValid != true) __fn_CanUseChairViewNoFovLeftDualCam = this.FindFunction("CanUseChairViewNoFovLeftDualCam", true);
+        var funcManaged = __fn_CanUseChairViewNoFovLeftDualCam;
         byte* paramsPtr = stackalloc byte[28];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_SetChairViewNoFovRightDualCamValues;
     /// <summary>
     /// Function: SetChairViewNoFovRightDualCamValues
     /// </summary>
     public unsafe virtual void SetChairViewNoFovRightDualCamValues()
     {
-        var funcManaged = this.FindFunction("SetChairViewNoFovRightDualCamValues", false);
+        if (__fn_SetChairViewNoFovRightDualCamValues?.IsValid != true) __fn_SetChairViewNoFovRightDualCamValues = this.FindFunction("SetChairViewNoFovRightDualCamValues", true);
+        var funcManaged = __fn_SetChairViewNoFovRightDualCamValues;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_GetChairViewNoFovRightDualCamValues;
     /// <summary>
     /// Function: GetChairViewNoFovRightDualCamValues
     /// </summary>
     public unsafe virtual void GetChairViewNoFovRightDualCamValues(out System.Numerics.Vector3 Loc, out System.Numerics.Vector3 Rot)
     {
-        var funcManaged = this.FindFunction("GetChairViewNoFovRightDualCamValues", false);
+        if (__fn_GetChairViewNoFovRightDualCamValues?.IsValid != true) __fn_GetChairViewNoFovRightDualCamValues = this.FindFunction("GetChairViewNoFovRightDualCamValues", true);
+        var funcManaged = __fn_GetChairViewNoFovRightDualCamValues;
         byte* paramsPtr = stackalloc byte[48];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         Loc = BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 0);
@@ -235,12 +261,14 @@ public partial class RDialogueCamera : BmSDK.BmGame.RCameraActor, BmSDK.IGameObj
         return;
     }
 
+    private static BmSDK.Function __fn_GetChairViewNoFovRightDualBMCamValues;
     /// <summary>
     /// Function: GetChairViewNoFovRightDualBMCamValues
     /// </summary>
     public unsafe virtual void GetChairViewNoFovRightDualBMCamValues(out System.Numerics.Vector3 Loc, out System.Numerics.Vector3 Rot)
     {
-        var funcManaged = this.FindFunction("GetChairViewNoFovRightDualBMCamValues", false);
+        if (__fn_GetChairViewNoFovRightDualBMCamValues?.IsValid != true) __fn_GetChairViewNoFovRightDualBMCamValues = this.FindFunction("GetChairViewNoFovRightDualBMCamValues", true);
+        var funcManaged = __fn_GetChairViewNoFovRightDualBMCamValues;
         byte* paramsPtr = stackalloc byte[48];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         Loc = BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 0);
@@ -248,34 +276,40 @@ public partial class RDialogueCamera : BmSDK.BmGame.RCameraActor, BmSDK.IGameObj
         return;
     }
 
+    private static BmSDK.Function __fn_CanUseChairViewNoFovRightDualCam;
     /// <summary>
     /// Function: CanUseChairViewNoFovRightDualCam
     /// </summary>
     public unsafe virtual bool CanUseChairViewNoFovRightDualCam()
     {
-        var funcManaged = this.FindFunction("CanUseChairViewNoFovRightDualCam", false);
+        if (__fn_CanUseChairViewNoFovRightDualCam?.IsValid != true) __fn_CanUseChairViewNoFovRightDualCam = this.FindFunction("CanUseChairViewNoFovRightDualCam", true);
+        var funcManaged = __fn_CanUseChairViewNoFovRightDualCam;
         byte* paramsPtr = stackalloc byte[28];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_SetChairViewLeftDualCamValues;
     /// <summary>
     /// Function: SetChairViewLeftDualCamValues
     /// </summary>
     public unsafe virtual void SetChairViewLeftDualCamValues()
     {
-        var funcManaged = this.FindFunction("SetChairViewLeftDualCamValues", false);
+        if (__fn_SetChairViewLeftDualCamValues?.IsValid != true) __fn_SetChairViewLeftDualCamValues = this.FindFunction("SetChairViewLeftDualCamValues", true);
+        var funcManaged = __fn_SetChairViewLeftDualCamValues;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_GetChairViewLeftDualCamValues;
     /// <summary>
     /// Function: GetChairViewLeftDualCamValues
     /// </summary>
     public unsafe virtual void GetChairViewLeftDualCamValues(out System.Numerics.Vector3 Loc, out System.Numerics.Vector3 Rot)
     {
-        var funcManaged = this.FindFunction("GetChairViewLeftDualCamValues", false);
+        if (__fn_GetChairViewLeftDualCamValues?.IsValid != true) __fn_GetChairViewLeftDualCamValues = this.FindFunction("GetChairViewLeftDualCamValues", true);
+        var funcManaged = __fn_GetChairViewLeftDualCamValues;
         byte* paramsPtr = stackalloc byte[48];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         Loc = BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 0);
@@ -283,12 +317,14 @@ public partial class RDialogueCamera : BmSDK.BmGame.RCameraActor, BmSDK.IGameObj
         return;
     }
 
+    private static BmSDK.Function __fn_GetChairViewLeftDualBMCamValues;
     /// <summary>
     /// Function: GetChairViewLeftDualBMCamValues
     /// </summary>
     public unsafe virtual void GetChairViewLeftDualBMCamValues(out System.Numerics.Vector3 Loc, out System.Numerics.Vector3 Rot)
     {
-        var funcManaged = this.FindFunction("GetChairViewLeftDualBMCamValues", false);
+        if (__fn_GetChairViewLeftDualBMCamValues?.IsValid != true) __fn_GetChairViewLeftDualBMCamValues = this.FindFunction("GetChairViewLeftDualBMCamValues", true);
+        var funcManaged = __fn_GetChairViewLeftDualBMCamValues;
         byte* paramsPtr = stackalloc byte[48];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         Loc = BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 0);
@@ -296,34 +332,40 @@ public partial class RDialogueCamera : BmSDK.BmGame.RCameraActor, BmSDK.IGameObj
         return;
     }
 
+    private static BmSDK.Function __fn_CanUseChairViewLeftDualCam;
     /// <summary>
     /// Function: CanUseChairViewLeftDualCam
     /// </summary>
     public unsafe virtual bool CanUseChairViewLeftDualCam()
     {
-        var funcManaged = this.FindFunction("CanUseChairViewLeftDualCam", false);
+        if (__fn_CanUseChairViewLeftDualCam?.IsValid != true) __fn_CanUseChairViewLeftDualCam = this.FindFunction("CanUseChairViewLeftDualCam", true);
+        var funcManaged = __fn_CanUseChairViewLeftDualCam;
         byte* paramsPtr = stackalloc byte[28];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_SetChairViewRightDualCamValues;
     /// <summary>
     /// Function: SetChairViewRightDualCamValues
     /// </summary>
     public unsafe virtual void SetChairViewRightDualCamValues()
     {
-        var funcManaged = this.FindFunction("SetChairViewRightDualCamValues", false);
+        if (__fn_SetChairViewRightDualCamValues?.IsValid != true) __fn_SetChairViewRightDualCamValues = this.FindFunction("SetChairViewRightDualCamValues", true);
+        var funcManaged = __fn_SetChairViewRightDualCamValues;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_GetChairViewRightDualCamValues;
     /// <summary>
     /// Function: GetChairViewRightDualCamValues
     /// </summary>
     public unsafe virtual void GetChairViewRightDualCamValues(out System.Numerics.Vector3 Loc, out System.Numerics.Vector3 Rot)
     {
-        var funcManaged = this.FindFunction("GetChairViewRightDualCamValues", false);
+        if (__fn_GetChairViewRightDualCamValues?.IsValid != true) __fn_GetChairViewRightDualCamValues = this.FindFunction("GetChairViewRightDualCamValues", true);
+        var funcManaged = __fn_GetChairViewRightDualCamValues;
         byte* paramsPtr = stackalloc byte[48];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         Loc = BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 0);
@@ -331,12 +373,14 @@ public partial class RDialogueCamera : BmSDK.BmGame.RCameraActor, BmSDK.IGameObj
         return;
     }
 
+    private static BmSDK.Function __fn_GetChairViewRightDualBMCamValues;
     /// <summary>
     /// Function: GetChairViewRightDualBMCamValues
     /// </summary>
     public unsafe virtual void GetChairViewRightDualBMCamValues(out System.Numerics.Vector3 Loc, out System.Numerics.Vector3 Rot)
     {
-        var funcManaged = this.FindFunction("GetChairViewRightDualBMCamValues", false);
+        if (__fn_GetChairViewRightDualBMCamValues?.IsValid != true) __fn_GetChairViewRightDualBMCamValues = this.FindFunction("GetChairViewRightDualBMCamValues", true);
+        var funcManaged = __fn_GetChairViewRightDualBMCamValues;
         byte* paramsPtr = stackalloc byte[48];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         Loc = BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 0);
@@ -344,34 +388,40 @@ public partial class RDialogueCamera : BmSDK.BmGame.RCameraActor, BmSDK.IGameObj
         return;
     }
 
+    private static BmSDK.Function __fn_CanUseChairViewRightDualCam;
     /// <summary>
     /// Function: CanUseChairViewRightDualCam
     /// </summary>
     public unsafe virtual bool CanUseChairViewRightDualCam()
     {
-        var funcManaged = this.FindFunction("CanUseChairViewRightDualCam", false);
+        if (__fn_CanUseChairViewRightDualCam?.IsValid != true) __fn_CanUseChairViewRightDualCam = this.FindFunction("CanUseChairViewRightDualCam", true);
+        var funcManaged = __fn_CanUseChairViewRightDualCam;
         byte* paramsPtr = stackalloc byte[28];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_SetCloseLeftDualCamValues;
     /// <summary>
     /// Function: SetCloseLeftDualCamValues
     /// </summary>
     public unsafe virtual void SetCloseLeftDualCamValues()
     {
-        var funcManaged = this.FindFunction("SetCloseLeftDualCamValues", false);
+        if (__fn_SetCloseLeftDualCamValues?.IsValid != true) __fn_SetCloseLeftDualCamValues = this.FindFunction("SetCloseLeftDualCamValues", true);
+        var funcManaged = __fn_SetCloseLeftDualCamValues;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_GetCloseLeftDualCamValues;
     /// <summary>
     /// Function: GetCloseLeftDualCamValues
     /// </summary>
     public unsafe virtual void GetCloseLeftDualCamValues(out System.Numerics.Vector3 Loc, out System.Numerics.Vector3 Rot)
     {
-        var funcManaged = this.FindFunction("GetCloseLeftDualCamValues", false);
+        if (__fn_GetCloseLeftDualCamValues?.IsValid != true) __fn_GetCloseLeftDualCamValues = this.FindFunction("GetCloseLeftDualCamValues", true);
+        var funcManaged = __fn_GetCloseLeftDualCamValues;
         byte* paramsPtr = stackalloc byte[48];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         Loc = BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 0);
@@ -379,12 +429,14 @@ public partial class RDialogueCamera : BmSDK.BmGame.RCameraActor, BmSDK.IGameObj
         return;
     }
 
+    private static BmSDK.Function __fn_GetCloseLeftDualBMCamValues;
     /// <summary>
     /// Function: GetCloseLeftDualBMCamValues
     /// </summary>
     public unsafe virtual void GetCloseLeftDualBMCamValues(out System.Numerics.Vector3 Loc, out System.Numerics.Vector3 Rot)
     {
-        var funcManaged = this.FindFunction("GetCloseLeftDualBMCamValues", false);
+        if (__fn_GetCloseLeftDualBMCamValues?.IsValid != true) __fn_GetCloseLeftDualBMCamValues = this.FindFunction("GetCloseLeftDualBMCamValues", true);
+        var funcManaged = __fn_GetCloseLeftDualBMCamValues;
         byte* paramsPtr = stackalloc byte[48];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         Loc = BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 0);
@@ -392,34 +444,40 @@ public partial class RDialogueCamera : BmSDK.BmGame.RCameraActor, BmSDK.IGameObj
         return;
     }
 
+    private static BmSDK.Function __fn_CanUseCloseLeftDualCam;
     /// <summary>
     /// Function: CanUseCloseLeftDualCam
     /// </summary>
     public unsafe virtual bool CanUseCloseLeftDualCam()
     {
-        var funcManaged = this.FindFunction("CanUseCloseLeftDualCam", false);
+        if (__fn_CanUseCloseLeftDualCam?.IsValid != true) __fn_CanUseCloseLeftDualCam = this.FindFunction("CanUseCloseLeftDualCam", true);
+        var funcManaged = __fn_CanUseCloseLeftDualCam;
         byte* paramsPtr = stackalloc byte[28];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_SetCloseRightDualCamValues;
     /// <summary>
     /// Function: SetCloseRightDualCamValues
     /// </summary>
     public unsafe virtual void SetCloseRightDualCamValues()
     {
-        var funcManaged = this.FindFunction("SetCloseRightDualCamValues", false);
+        if (__fn_SetCloseRightDualCamValues?.IsValid != true) __fn_SetCloseRightDualCamValues = this.FindFunction("SetCloseRightDualCamValues", true);
+        var funcManaged = __fn_SetCloseRightDualCamValues;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_GetCloseRightDualBMCamValues;
     /// <summary>
     /// Function: GetCloseRightDualBMCamValues
     /// </summary>
     public unsafe virtual void GetCloseRightDualBMCamValues(out System.Numerics.Vector3 Loc, out System.Numerics.Vector3 Rot)
     {
-        var funcManaged = this.FindFunction("GetCloseRightDualBMCamValues", false);
+        if (__fn_GetCloseRightDualBMCamValues?.IsValid != true) __fn_GetCloseRightDualBMCamValues = this.FindFunction("GetCloseRightDualBMCamValues", true);
+        var funcManaged = __fn_GetCloseRightDualBMCamValues;
         byte* paramsPtr = stackalloc byte[48];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         Loc = BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 0);
@@ -427,12 +485,14 @@ public partial class RDialogueCamera : BmSDK.BmGame.RCameraActor, BmSDK.IGameObj
         return;
     }
 
+    private static BmSDK.Function __fn_GetCloseRightDualCamValues;
     /// <summary>
     /// Function: GetCloseRightDualCamValues
     /// </summary>
     public unsafe virtual void GetCloseRightDualCamValues(out System.Numerics.Vector3 Loc, out System.Numerics.Vector3 Rot)
     {
-        var funcManaged = this.FindFunction("GetCloseRightDualCamValues", false);
+        if (__fn_GetCloseRightDualCamValues?.IsValid != true) __fn_GetCloseRightDualCamValues = this.FindFunction("GetCloseRightDualCamValues", true);
+        var funcManaged = __fn_GetCloseRightDualCamValues;
         byte* paramsPtr = stackalloc byte[48];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         Loc = BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 0);
@@ -440,34 +500,40 @@ public partial class RDialogueCamera : BmSDK.BmGame.RCameraActor, BmSDK.IGameObj
         return;
     }
 
+    private static BmSDK.Function __fn_CanUseCloseRightDualCam;
     /// <summary>
     /// Function: CanUseCloseRightDualCam
     /// </summary>
     public unsafe virtual bool CanUseCloseRightDualCam()
     {
-        var funcManaged = this.FindFunction("CanUseCloseRightDualCam", false);
+        if (__fn_CanUseCloseRightDualCam?.IsValid != true) __fn_CanUseCloseRightDualCam = this.FindFunction("CanUseCloseRightDualCam", true);
+        var funcManaged = __fn_CanUseCloseRightDualCam;
         byte* paramsPtr = stackalloc byte[28];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_SetRightSideDualCamValues;
     /// <summary>
     /// Function: SetRightSideDualCamValues
     /// </summary>
     public unsafe virtual void SetRightSideDualCamValues()
     {
-        var funcManaged = this.FindFunction("SetRightSideDualCamValues", false);
+        if (__fn_SetRightSideDualCamValues?.IsValid != true) __fn_SetRightSideDualCamValues = this.FindFunction("SetRightSideDualCamValues", true);
+        var funcManaged = __fn_SetRightSideDualCamValues;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_GetRightSideDualCamValues;
     /// <summary>
     /// Function: GetRightSideDualCamValues
     /// </summary>
     public unsafe virtual void GetRightSideDualCamValues(out System.Numerics.Vector3 Loc, out System.Numerics.Vector3 Rot)
     {
-        var funcManaged = this.FindFunction("GetRightSideDualCamValues", false);
+        if (__fn_GetRightSideDualCamValues?.IsValid != true) __fn_GetRightSideDualCamValues = this.FindFunction("GetRightSideDualCamValues", true);
+        var funcManaged = __fn_GetRightSideDualCamValues;
         byte* paramsPtr = stackalloc byte[48];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         Loc = BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 0);
@@ -475,12 +541,14 @@ public partial class RDialogueCamera : BmSDK.BmGame.RCameraActor, BmSDK.IGameObj
         return;
     }
 
+    private static BmSDK.Function __fn_GetRightSideDualBMCamValues;
     /// <summary>
     /// Function: GetRightSideDualBMCamValues
     /// </summary>
     public unsafe virtual void GetRightSideDualBMCamValues(out System.Numerics.Vector3 Loc, out System.Numerics.Vector3 Rot)
     {
-        var funcManaged = this.FindFunction("GetRightSideDualBMCamValues", false);
+        if (__fn_GetRightSideDualBMCamValues?.IsValid != true) __fn_GetRightSideDualBMCamValues = this.FindFunction("GetRightSideDualBMCamValues", true);
+        var funcManaged = __fn_GetRightSideDualBMCamValues;
         byte* paramsPtr = stackalloc byte[48];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         Loc = BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 0);
@@ -488,34 +556,40 @@ public partial class RDialogueCamera : BmSDK.BmGame.RCameraActor, BmSDK.IGameObj
         return;
     }
 
+    private static BmSDK.Function __fn_CanUseRightSideDualCam;
     /// <summary>
     /// Function: CanUseRightSideDualCam
     /// </summary>
     public unsafe virtual bool CanUseRightSideDualCam()
     {
-        var funcManaged = this.FindFunction("CanUseRightSideDualCam", false);
+        if (__fn_CanUseRightSideDualCam?.IsValid != true) __fn_CanUseRightSideDualCam = this.FindFunction("CanUseRightSideDualCam", true);
+        var funcManaged = __fn_CanUseRightSideDualCam;
         byte* paramsPtr = stackalloc byte[28];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_SetLeftSideDualCamValues;
     /// <summary>
     /// Function: SetLeftSideDualCamValues
     /// </summary>
     public unsafe virtual void SetLeftSideDualCamValues()
     {
-        var funcManaged = this.FindFunction("SetLeftSideDualCamValues", false);
+        if (__fn_SetLeftSideDualCamValues?.IsValid != true) __fn_SetLeftSideDualCamValues = this.FindFunction("SetLeftSideDualCamValues", true);
+        var funcManaged = __fn_SetLeftSideDualCamValues;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_GetLeftSideDualBMCamValues;
     /// <summary>
     /// Function: GetLeftSideDualBMCamValues
     /// </summary>
     public unsafe virtual void GetLeftSideDualBMCamValues(out System.Numerics.Vector3 Loc, out System.Numerics.Vector3 Rot)
     {
-        var funcManaged = this.FindFunction("GetLeftSideDualBMCamValues", false);
+        if (__fn_GetLeftSideDualBMCamValues?.IsValid != true) __fn_GetLeftSideDualBMCamValues = this.FindFunction("GetLeftSideDualBMCamValues", true);
+        var funcManaged = __fn_GetLeftSideDualBMCamValues;
         byte* paramsPtr = stackalloc byte[48];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         Loc = BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 0);
@@ -523,12 +597,14 @@ public partial class RDialogueCamera : BmSDK.BmGame.RCameraActor, BmSDK.IGameObj
         return;
     }
 
+    private static BmSDK.Function __fn_GetLeftSideDualCamValues;
     /// <summary>
     /// Function: GetLeftSideDualCamValues
     /// </summary>
     public unsafe virtual void GetLeftSideDualCamValues(out System.Numerics.Vector3 Loc, out System.Numerics.Vector3 Rot)
     {
-        var funcManaged = this.FindFunction("GetLeftSideDualCamValues", false);
+        if (__fn_GetLeftSideDualCamValues?.IsValid != true) __fn_GetLeftSideDualCamValues = this.FindFunction("GetLeftSideDualCamValues", true);
+        var funcManaged = __fn_GetLeftSideDualCamValues;
         byte* paramsPtr = stackalloc byte[48];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         Loc = BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 0);
@@ -536,34 +612,40 @@ public partial class RDialogueCamera : BmSDK.BmGame.RCameraActor, BmSDK.IGameObj
         return;
     }
 
+    private static BmSDK.Function __fn_CanUseLeftSideDualCam;
     /// <summary>
     /// Function: CanUseLeftSideDualCam
     /// </summary>
     public unsafe virtual bool CanUseLeftSideDualCam()
     {
-        var funcManaged = this.FindFunction("CanUseLeftSideDualCam", false);
+        if (__fn_CanUseLeftSideDualCam?.IsValid != true) __fn_CanUseLeftSideDualCam = this.FindFunction("CanUseLeftSideDualCam", true);
+        var funcManaged = __fn_CanUseLeftSideDualCam;
         byte* paramsPtr = stackalloc byte[28];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_SetSideRightCamValues;
     /// <summary>
     /// Function: SetSideRightCamValues
     /// </summary>
     public unsafe virtual void SetSideRightCamValues()
     {
-        var funcManaged = this.FindFunction("SetSideRightCamValues", false);
+        if (__fn_SetSideRightCamValues?.IsValid != true) __fn_SetSideRightCamValues = this.FindFunction("SetSideRightCamValues", true);
+        var funcManaged = __fn_SetSideRightCamValues;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_GetSideRightCamValues;
     /// <summary>
     /// Function: GetSideRightCamValues
     /// </summary>
     public unsafe virtual void GetSideRightCamValues(out System.Numerics.Vector3 Loc, out System.Numerics.Vector3 Rot)
     {
-        var funcManaged = this.FindFunction("GetSideRightCamValues", false);
+        if (__fn_GetSideRightCamValues?.IsValid != true) __fn_GetSideRightCamValues = this.FindFunction("GetSideRightCamValues", true);
+        var funcManaged = __fn_GetSideRightCamValues;
         byte* paramsPtr = stackalloc byte[60];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         Loc = BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 0);
@@ -571,12 +653,14 @@ public partial class RDialogueCamera : BmSDK.BmGame.RCameraActor, BmSDK.IGameObj
         return;
     }
 
+    private static BmSDK.Function __fn_GetSideRightBMCamValues;
     /// <summary>
     /// Function: GetSideRightBMCamValues
     /// </summary>
     public unsafe virtual void GetSideRightBMCamValues(out System.Numerics.Vector3 Loc, out System.Numerics.Vector3 Rot)
     {
-        var funcManaged = this.FindFunction("GetSideRightBMCamValues", false);
+        if (__fn_GetSideRightBMCamValues?.IsValid != true) __fn_GetSideRightBMCamValues = this.FindFunction("GetSideRightBMCamValues", true);
+        var funcManaged = __fn_GetSideRightBMCamValues;
         byte* paramsPtr = stackalloc byte[60];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         Loc = BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 0);
@@ -584,23 +668,27 @@ public partial class RDialogueCamera : BmSDK.BmGame.RCameraActor, BmSDK.IGameObj
         return;
     }
 
+    private static BmSDK.Function __fn_SetSideLeftCamValues;
     /// <summary>
     /// Function: SetSideLeftCamValues
     /// </summary>
     public unsafe virtual void SetSideLeftCamValues()
     {
-        var funcManaged = this.FindFunction("SetSideLeftCamValues", false);
+        if (__fn_SetSideLeftCamValues?.IsValid != true) __fn_SetSideLeftCamValues = this.FindFunction("SetSideLeftCamValues", true);
+        var funcManaged = __fn_SetSideLeftCamValues;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_GetSideLeftBMCamValues;
     /// <summary>
     /// Function: GetSideLeftBMCamValues
     /// </summary>
     public unsafe virtual void GetSideLeftBMCamValues(out System.Numerics.Vector3 Loc, out System.Numerics.Vector3 Rot)
     {
-        var funcManaged = this.FindFunction("GetSideLeftBMCamValues", false);
+        if (__fn_GetSideLeftBMCamValues?.IsValid != true) __fn_GetSideLeftBMCamValues = this.FindFunction("GetSideLeftBMCamValues", true);
+        var funcManaged = __fn_GetSideLeftBMCamValues;
         byte* paramsPtr = stackalloc byte[60];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         Loc = BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 0);
@@ -608,12 +696,14 @@ public partial class RDialogueCamera : BmSDK.BmGame.RCameraActor, BmSDK.IGameObj
         return;
     }
 
+    private static BmSDK.Function __fn_GetSideLeftCamValues;
     /// <summary>
     /// Function: GetSideLeftCamValues
     /// </summary>
     public unsafe virtual void GetSideLeftCamValues(out System.Numerics.Vector3 Loc, out System.Numerics.Vector3 Rot)
     {
-        var funcManaged = this.FindFunction("GetSideLeftCamValues", false);
+        if (__fn_GetSideLeftCamValues?.IsValid != true) __fn_GetSideLeftCamValues = this.FindFunction("GetSideLeftCamValues", true);
+        var funcManaged = __fn_GetSideLeftCamValues;
         byte* paramsPtr = stackalloc byte[60];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         Loc = BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 0);
@@ -621,23 +711,27 @@ public partial class RDialogueCamera : BmSDK.BmGame.RCameraActor, BmSDK.IGameObj
         return;
     }
 
+    private static BmSDK.Function __fn_SetCloseLeftCamValues;
     /// <summary>
     /// Function: SetCloseLeftCamValues
     /// </summary>
     public unsafe virtual void SetCloseLeftCamValues()
     {
-        var funcManaged = this.FindFunction("SetCloseLeftCamValues", false);
+        if (__fn_SetCloseLeftCamValues?.IsValid != true) __fn_SetCloseLeftCamValues = this.FindFunction("SetCloseLeftCamValues", true);
+        var funcManaged = __fn_SetCloseLeftCamValues;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_GetCloseLeftCamValues;
     /// <summary>
     /// Function: GetCloseLeftCamValues
     /// </summary>
     public unsafe virtual void GetCloseLeftCamValues(out System.Numerics.Vector3 Loc, out System.Numerics.Vector3 Rot)
     {
-        var funcManaged = this.FindFunction("GetCloseLeftCamValues", false);
+        if (__fn_GetCloseLeftCamValues?.IsValid != true) __fn_GetCloseLeftCamValues = this.FindFunction("GetCloseLeftCamValues", true);
+        var funcManaged = __fn_GetCloseLeftCamValues;
         byte* paramsPtr = stackalloc byte[52];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         Loc = BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 0);
@@ -645,12 +739,14 @@ public partial class RDialogueCamera : BmSDK.BmGame.RCameraActor, BmSDK.IGameObj
         return;
     }
 
+    private static BmSDK.Function __fn_GetCloseLeftBMCamValues;
     /// <summary>
     /// Function: GetCloseLeftBMCamValues
     /// </summary>
     public unsafe virtual void GetCloseLeftBMCamValues(out System.Numerics.Vector3 Loc, out System.Numerics.Vector3 Rot)
     {
-        var funcManaged = this.FindFunction("GetCloseLeftBMCamValues", false);
+        if (__fn_GetCloseLeftBMCamValues?.IsValid != true) __fn_GetCloseLeftBMCamValues = this.FindFunction("GetCloseLeftBMCamValues", true);
+        var funcManaged = __fn_GetCloseLeftBMCamValues;
         byte* paramsPtr = stackalloc byte[52];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         Loc = BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 0);
@@ -658,23 +754,27 @@ public partial class RDialogueCamera : BmSDK.BmGame.RCameraActor, BmSDK.IGameObj
         return;
     }
 
+    private static BmSDK.Function __fn_SetCloseRightCamValues;
     /// <summary>
     /// Function: SetCloseRightCamValues
     /// </summary>
     public unsafe virtual void SetCloseRightCamValues()
     {
-        var funcManaged = this.FindFunction("SetCloseRightCamValues", false);
+        if (__fn_SetCloseRightCamValues?.IsValid != true) __fn_SetCloseRightCamValues = this.FindFunction("SetCloseRightCamValues", true);
+        var funcManaged = __fn_SetCloseRightCamValues;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_GetCloseRightBMCamValues;
     /// <summary>
     /// Function: GetCloseRightBMCamValues
     /// </summary>
     public unsafe virtual void GetCloseRightBMCamValues(out System.Numerics.Vector3 Loc, out System.Numerics.Vector3 Rot)
     {
-        var funcManaged = this.FindFunction("GetCloseRightBMCamValues", false);
+        if (__fn_GetCloseRightBMCamValues?.IsValid != true) __fn_GetCloseRightBMCamValues = this.FindFunction("GetCloseRightBMCamValues", true);
+        var funcManaged = __fn_GetCloseRightBMCamValues;
         byte* paramsPtr = stackalloc byte[52];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         Loc = BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 0);
@@ -682,12 +782,14 @@ public partial class RDialogueCamera : BmSDK.BmGame.RCameraActor, BmSDK.IGameObj
         return;
     }
 
+    private static BmSDK.Function __fn_GetCloseRightCamValues;
     /// <summary>
     /// Function: GetCloseRightCamValues
     /// </summary>
     public unsafe virtual void GetCloseRightCamValues(out System.Numerics.Vector3 Loc, out System.Numerics.Vector3 Rot)
     {
-        var funcManaged = this.FindFunction("GetCloseRightCamValues", false);
+        if (__fn_GetCloseRightCamValues?.IsValid != true) __fn_GetCloseRightCamValues = this.FindFunction("GetCloseRightCamValues", true);
+        var funcManaged = __fn_GetCloseRightCamValues;
         byte* paramsPtr = stackalloc byte[52];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         Loc = BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 0);
@@ -695,23 +797,27 @@ public partial class RDialogueCamera : BmSDK.BmGame.RCameraActor, BmSDK.IGameObj
         return;
     }
 
+    private static BmSDK.Function __fn_SetRightSideCamValues;
     /// <summary>
     /// Function: SetRightSideCamValues
     /// </summary>
     public unsafe virtual void SetRightSideCamValues()
     {
-        var funcManaged = this.FindFunction("SetRightSideCamValues", false);
+        if (__fn_SetRightSideCamValues?.IsValid != true) __fn_SetRightSideCamValues = this.FindFunction("SetRightSideCamValues", true);
+        var funcManaged = __fn_SetRightSideCamValues;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_GetRightSideCamValues;
     /// <summary>
     /// Function: GetRightSideCamValues
     /// </summary>
     public unsafe virtual void GetRightSideCamValues(out System.Numerics.Vector3 Loc, out System.Numerics.Vector3 Rot)
     {
-        var funcManaged = this.FindFunction("GetRightSideCamValues", false);
+        if (__fn_GetRightSideCamValues?.IsValid != true) __fn_GetRightSideCamValues = this.FindFunction("GetRightSideCamValues", true);
+        var funcManaged = __fn_GetRightSideCamValues;
         byte* paramsPtr = stackalloc byte[52];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         Loc = BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 0);
@@ -719,12 +825,14 @@ public partial class RDialogueCamera : BmSDK.BmGame.RCameraActor, BmSDK.IGameObj
         return;
     }
 
+    private static BmSDK.Function __fn_GetRightSideBMCamValues;
     /// <summary>
     /// Function: GetRightSideBMCamValues
     /// </summary>
     public unsafe virtual void GetRightSideBMCamValues(out System.Numerics.Vector3 Loc, out System.Numerics.Vector3 Rot)
     {
-        var funcManaged = this.FindFunction("GetRightSideBMCamValues", false);
+        if (__fn_GetRightSideBMCamValues?.IsValid != true) __fn_GetRightSideBMCamValues = this.FindFunction("GetRightSideBMCamValues", true);
+        var funcManaged = __fn_GetRightSideBMCamValues;
         byte* paramsPtr = stackalloc byte[52];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         Loc = BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 0);
@@ -732,23 +840,27 @@ public partial class RDialogueCamera : BmSDK.BmGame.RCameraActor, BmSDK.IGameObj
         return;
     }
 
+    private static BmSDK.Function __fn_SetLeftSideCamValues;
     /// <summary>
     /// Function: SetLeftSideCamValues
     /// </summary>
     public unsafe virtual void SetLeftSideCamValues()
     {
-        var funcManaged = this.FindFunction("SetLeftSideCamValues", false);
+        if (__fn_SetLeftSideCamValues?.IsValid != true) __fn_SetLeftSideCamValues = this.FindFunction("SetLeftSideCamValues", true);
+        var funcManaged = __fn_SetLeftSideCamValues;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_GetLeftSideBMCamValues;
     /// <summary>
     /// Function: GetLeftSideBMCamValues
     /// </summary>
     public unsafe virtual void GetLeftSideBMCamValues(out System.Numerics.Vector3 Loc, out System.Numerics.Vector3 Rot)
     {
-        var funcManaged = this.FindFunction("GetLeftSideBMCamValues", false);
+        if (__fn_GetLeftSideBMCamValues?.IsValid != true) __fn_GetLeftSideBMCamValues = this.FindFunction("GetLeftSideBMCamValues", true);
+        var funcManaged = __fn_GetLeftSideBMCamValues;
         byte* paramsPtr = stackalloc byte[52];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         Loc = BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 0);
@@ -756,12 +868,14 @@ public partial class RDialogueCamera : BmSDK.BmGame.RCameraActor, BmSDK.IGameObj
         return;
     }
 
+    private static BmSDK.Function __fn_GetLeftSideCamValues;
     /// <summary>
     /// Function: GetLeftSideCamValues
     /// </summary>
     public unsafe virtual void GetLeftSideCamValues(out System.Numerics.Vector3 Loc, out System.Numerics.Vector3 Rot)
     {
-        var funcManaged = this.FindFunction("GetLeftSideCamValues", false);
+        if (__fn_GetLeftSideCamValues?.IsValid != true) __fn_GetLeftSideCamValues = this.FindFunction("GetLeftSideCamValues", true);
+        var funcManaged = __fn_GetLeftSideCamValues;
         byte* paramsPtr = stackalloc byte[52];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         Loc = BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 0);
@@ -769,12 +883,14 @@ public partial class RDialogueCamera : BmSDK.BmGame.RCameraActor, BmSDK.IGameObj
         return;
     }
 
+    private static BmSDK.Function __fn_LookAround;
     /// <summary>
     /// Function: LookAround
     /// </summary>
     public unsafe virtual void LookAround(float DeltaTime, BmSDK.Rotator LookInput)
     {
-        var funcManaged = this.FindFunction("LookAround", false);
+        if (__fn_LookAround?.IsValid != true) __fn_LookAround = this.FindFunction("LookAround", true);
+        var funcManaged = __fn_LookAround;
         byte* paramsPtr = stackalloc byte[28];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(LookInput, paramsPtr + 4);
@@ -782,35 +898,40 @@ public partial class RDialogueCamera : BmSDK.BmGame.RCameraActor, BmSDK.IGameObj
         return;
     }
 
+    private static BmSDK.FName __name_Tick;
     /// <summary>
     /// Function: Tick
     /// </summary>
     public unsafe override void Tick(float DeltaTime)
     {
-        var funcManaged = this.FindFunction("Tick", false);
+        var funcManaged = this.FindFunction(ref __name_Tick, "Tick", false);
         byte* paramsPtr = stackalloc byte[28];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_SetCamera;
     /// <summary>
     /// Function: SetCamera
     /// </summary>
     public unsafe virtual void SetCamera()
     {
-        var funcManaged = this.FindFunction("SetCamera", false);
+        if (__fn_SetCamera?.IsValid != true) __fn_SetCamera = this.FindFunction("SetCamera", true);
+        var funcManaged = __fn_SetCamera;
         byte* paramsPtr = stackalloc byte[72];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_SetCameraValues;
     /// <summary>
     /// Function: SetCameraValues
     /// </summary>
     public unsafe virtual void SetCameraValues(int AllowedCams, bool bNotAllowedToTouchUp)
     {
-        var funcManaged = this.FindFunction("SetCameraValues", false);
+        if (__fn_SetCameraValues?.IsValid != true) __fn_SetCameraValues = this.FindFunction("SetCameraValues", true);
+        var funcManaged = __fn_SetCameraValues;
         byte* paramsPtr = stackalloc byte[24];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(AllowedCams, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bNotAllowedToTouchUp, paramsPtr + 4);
@@ -818,12 +939,14 @@ public partial class RDialogueCamera : BmSDK.BmGame.RCameraActor, BmSDK.IGameObj
         return;
     }
 
+    private static BmSDK.Function __fn_PickDialogueCamera;
     /// <summary>
     /// Function: PickDialogueCamera
     /// </summary>
     public unsafe virtual void PickDialogueCamera(bool IsBatmanTalking, bool OnlyShowtalker, bool bNotAllowedToTouchUp)
     {
-        var funcManaged = this.FindFunction("PickDialogueCamera", false);
+        if (__fn_PickDialogueCamera?.IsValid != true) __fn_PickDialogueCamera = this.FindFunction("PickDialogueCamera", true);
+        var funcManaged = __fn_PickDialogueCamera;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(IsBatmanTalking, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(OnlyShowtalker, paramsPtr + 4);
@@ -832,23 +955,27 @@ public partial class RDialogueCamera : BmSDK.BmGame.RCameraActor, BmSDK.IGameObj
         return;
     }
 
+    private static BmSDK.Function __fn_IsNotShowcase;
     /// <summary>
     /// Function: IsNotShowcase
     /// </summary>
     public unsafe virtual bool IsNotShowcase()
     {
-        var funcManaged = this.FindFunction("IsNotShowcase", false);
+        if (__fn_IsNotShowcase?.IsValid != true) __fn_IsNotShowcase = this.FindFunction("IsNotShowcase", true);
+        var funcManaged = __fn_IsNotShowcase;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_TestMovement;
     /// <summary>
     /// Function: TestMovement
     /// </summary>
     public unsafe virtual bool TestMovement(System.Numerics.Vector3 NewLoc, System.Numerics.Vector3 lookDest)
     {
-        var funcManaged = this.FindFunction("TestMovement", false);
+        if (__fn_TestMovement?.IsValid != true) __fn_TestMovement = this.FindFunction("TestMovement", true);
+        var funcManaged = __fn_TestMovement;
         byte* paramsPtr = stackalloc byte[76];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewLoc, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(lookDest, paramsPtr + 12);
@@ -856,12 +983,14 @@ public partial class RDialogueCamera : BmSDK.BmGame.RCameraActor, BmSDK.IGameObj
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 24);
     }
 
+    private static BmSDK.Function __fn_CameraAnimationTriggerCallback;
     /// <summary>
     /// Function: CameraAnimationTriggerCallback
     /// </summary>
     public unsafe virtual void CameraAnimationTriggerCallback(BmSDK.FName TagName, BmSDK.TArray<BmSDK.FString> Params, float Time)
     {
-        var funcManaged = this.FindFunction("CameraAnimationTriggerCallback", false);
+        if (__fn_CameraAnimationTriggerCallback?.IsValid != true) __fn_CameraAnimationTriggerCallback = this.FindFunction("CameraAnimationTriggerCallback", true);
+        var funcManaged = __fn_CameraAnimationTriggerCallback;
         byte* paramsPtr = stackalloc byte[24];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(TagName, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Params, paramsPtr + 8);
@@ -870,36 +999,41 @@ public partial class RDialogueCamera : BmSDK.BmGame.RCameraActor, BmSDK.IGameObj
         return;
     }
 
+    private static BmSDK.Function __fn_Stop;
     /// <summary>
     /// Function: Stop
     /// </summary>
     public unsafe virtual void Stop(float timeToBlend)
     {
-        var funcManaged = this.FindFunction("Stop", false);
+        if (__fn_Stop?.IsValid != true) __fn_Stop = this.FindFunction("Stop", true);
+        var funcManaged = __fn_Stop;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(timeToBlend, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_Initialise;
     /// <summary>
     /// Function: Initialise
     /// </summary>
     public unsafe virtual void Initialise(BmSDK.BmGame.RPawn Target)
     {
-        var funcManaged = this.FindFunction("Initialise", false);
+        if (__fn_Initialise?.IsValid != true) __fn_Initialise = this.FindFunction("Initialise", true);
+        var funcManaged = __fn_Initialise;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Target, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_DisplayDebug;
     /// <summary>
     /// Function: DisplayDebug
     /// </summary>
     public unsafe override void DisplayDebug(BmSDK.Engine.HUD HUD, out float out_YL, out float out_YPos)
     {
-        var funcManaged = this.FindFunction("DisplayDebug", false);
+        var funcManaged = this.FindFunction(ref __name_DisplayDebug, "DisplayDebug", false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(HUD, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
@@ -908,12 +1042,14 @@ public partial class RDialogueCamera : BmSDK.BmGame.RCameraActor, BmSDK.IGameObj
         return;
     }
 
+    private static BmSDK.Function __fn_ForensicsDof;
     /// <summary>
     /// Function: ForensicsDof
     /// </summary>
     public unsafe virtual void ForensicsDof(bool On)
     {
-        var funcManaged = this.FindFunction("ForensicsDof", false);
+        if (__fn_ForensicsDof?.IsValid != true) __fn_ForensicsDof = this.FindFunction("ForensicsDof", true);
+        var funcManaged = __fn_ForensicsDof;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(On, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);

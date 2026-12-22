@@ -78,46 +78,52 @@ public partial class ROceanAttachedToCamera : BmSDK.BmGame.ROceanAttachedToCamer
         where TComponent : class, Framework.IScriptComponent<ROceanAttachedToCamera>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_Tick;
     /// <summary>
     /// Function: Tick
     /// </summary>
     public unsafe override void Tick(float DeltaTime)
     {
-        var funcManaged = this.FindFunction("Tick", false);
+        var funcManaged = this.FindFunction(ref __name_Tick, "Tick", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_Destroyed;
     /// <summary>
     /// Function: Destroyed
     /// </summary>
     public unsafe override void Destroyed()
     {
-        var funcManaged = this.FindFunction("Destroyed", false);
+        var funcManaged = this.FindFunction(ref __name_Destroyed, "Destroyed", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_StopOceanFX;
     /// <summary>
     /// Function: StopOceanFX
     /// </summary>
     public unsafe virtual void StopOceanFX()
     {
-        var funcManaged = this.FindFunction("StopOceanFX", false);
+        if (__fn_StopOceanFX?.IsValid != true) __fn_StopOceanFX = this.FindFunction("StopOceanFX", true);
+        var funcManaged = __fn_StopOceanFX;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_StartOceanFX;
     /// <summary>
     /// Function: StartOceanFX
     /// </summary>
     public unsafe virtual void StartOceanFX(BmSDK.Engine.ROceanComponent.FRockOceanSettings OceanSettings, BmSDK.Engine.StaticMesh OceanM)
     {
-        var funcManaged = this.FindFunction("StartOceanFX", false);
+        if (__fn_StartOceanFX?.IsValid != true) __fn_StartOceanFX = this.FindFunction("StartOceanFX", true);
+        var funcManaged = __fn_StartOceanFX;
         byte* paramsPtr = stackalloc byte[140];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(OceanSettings, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(OceanM, paramsPtr + 136);

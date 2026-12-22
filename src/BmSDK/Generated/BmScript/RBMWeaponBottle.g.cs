@@ -78,34 +78,40 @@ public partial class RBMWeaponBottle : BmSDK.BmScript.RBMWeaponKnifeBase, BmSDK.
         where TComponent : class, Framework.IScriptComponent<RBMWeaponBottle>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_PlaySmashFX;
     /// <summary>
     /// Function: PlaySmashFX
     /// </summary>
     public unsafe virtual void PlaySmashFX()
     {
-        var funcManaged = this.FindFunction("PlaySmashFX", false);
+        if (__fn_PlaySmashFX?.IsValid != true) __fn_PlaySmashFX = this.FindFunction("PlaySmashFX", true);
+        var funcManaged = __fn_PlaySmashFX;
         byte* paramsPtr = stackalloc byte[56];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_Smash;
     /// <summary>
     /// Function: Smash
     /// </summary>
     public unsafe virtual void Smash()
     {
-        var funcManaged = this.FindFunction("Smash", false);
+        if (__fn_Smash?.IsValid != true) __fn_Smash = this.FindFunction("Smash", true);
+        var funcManaged = __fn_Smash;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_Unsmash;
     /// <summary>
     /// Function: Unsmash
     /// </summary>
     public unsafe virtual void Unsmash()
     {
-        var funcManaged = this.FindFunction("Unsmash", false);
+        if (__fn_Unsmash?.IsValid != true) __fn_Unsmash = this.FindFunction("Unsmash", true);
+        var funcManaged = __fn_Unsmash;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

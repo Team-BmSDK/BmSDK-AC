@@ -78,12 +78,14 @@ public partial class RHangingAnimatedRope : BmSDK.BmGame.RSkeletalMeshActor, BmS
         where TComponent : class, Framework.IScriptComponent<RHangingAnimatedRope>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_PlayAnimation;
     /// <summary>
     /// Function: PlayAnimation
     /// </summary>
     public unsafe virtual void PlayAnimation(int AnimationNo)
     {
-        var funcManaged = this.FindFunction("PlayAnimation", false);
+        if (__fn_PlayAnimation?.IsValid != true) __fn_PlayAnimation = this.FindFunction("PlayAnimation", true);
+        var funcManaged = __fn_PlayAnimation;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(AnimationNo, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);

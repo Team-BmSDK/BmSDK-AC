@@ -78,23 +78,27 @@ public partial class RHudExtensionInformants : BmSDK.BmGame.RHudExtension, BmSDK
         where TComponent : class, Framework.IScriptComponent<RHudExtensionInformants>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_PickupScanAborted;
     /// <summary>
     /// Function: PickupScanAborted
     /// </summary>
     public unsafe virtual void PickupScanAborted()
     {
-        var funcManaged = this.FindFunction("PickupScanAborted", false);
+        if (__fn_PickupScanAborted?.IsValid != true) __fn_PickupScanAborted = this.FindFunction("PickupScanAborted", true);
+        var funcManaged = __fn_PickupScanAborted;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_SetPickupLocation;
     /// <summary>
     /// Function: SetPickupLocation
     /// </summary>
     public unsafe virtual void SetPickupLocation(bool is_visible, float reticle_x, float reticle_y)
     {
-        var funcManaged = this.FindFunction("SetPickupLocation", false);
+        if (__fn_SetPickupLocation?.IsValid != true) __fn_SetPickupLocation = this.FindFunction("SetPickupLocation", true);
+        var funcManaged = __fn_SetPickupLocation;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(is_visible, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(reticle_x, paramsPtr + 4);
@@ -103,46 +107,54 @@ public partial class RHudExtensionInformants : BmSDK.BmGame.RHudExtension, BmSDK
         return;
     }
 
+    private static BmSDK.Function __fn_InitialisePickupScan;
     /// <summary>
     /// Function: InitialisePickupScan
     /// </summary>
     public unsafe virtual void InitialisePickupScan(bool new_pickup)
     {
-        var funcManaged = this.FindFunction("InitialisePickupScan", false);
+        if (__fn_InitialisePickupScan?.IsValid != true) __fn_InitialisePickupScan = this.FindFunction("InitialisePickupScan", true);
+        var funcManaged = __fn_InitialisePickupScan;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(new_pickup, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_InformantScanAborted;
     /// <summary>
     /// Function: InformantScanAborted
     /// </summary>
     public unsafe virtual void InformantScanAborted()
     {
-        var funcManaged = this.FindFunction("InformantScanAborted", false);
+        if (__fn_InformantScanAborted?.IsValid != true) __fn_InformantScanAborted = this.FindFunction("InformantScanAborted", true);
+        var funcManaged = __fn_InformantScanAborted;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_SendInformationToFlash;
     /// <summary>
     /// Function: SendInformationToFlash
     /// </summary>
     public unsafe virtual void SendInformationToFlash()
     {
-        var funcManaged = this.FindFunction("SendInformationToFlash", false);
+        if (__fn_SendInformationToFlash?.IsValid != true) __fn_SendInformationToFlash = this.FindFunction("SendInformationToFlash", true);
+        var funcManaged = __fn_SendInformationToFlash;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_SetInformantDetails;
     /// <summary>
     /// Function: SetInformantDetails
     /// </summary>
     public unsafe virtual void SetInformantDetails(int Index, bool is_visible, float reticle_x, float reticle_y)
     {
-        var funcManaged = this.FindFunction("SetInformantDetails", false);
+        if (__fn_SetInformantDetails?.IsValid != true) __fn_SetInformantDetails = this.FindFunction("SetInformantDetails", true);
+        var funcManaged = __fn_SetInformantDetails;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Index, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(is_visible, paramsPtr + 4);
@@ -152,12 +164,14 @@ public partial class RHudExtensionInformants : BmSDK.BmGame.RHudExtension, BmSDK
         return;
     }
 
+    private static BmSDK.Function __fn_InitialiseInformants;
     /// <summary>
     /// Function: InitialiseInformants
     /// </summary>
     public unsafe virtual void InitialiseInformants(int num_subjects, int informant_index)
     {
-        var funcManaged = this.FindFunction("InitialiseInformants", false);
+        if (__fn_InitialiseInformants?.IsValid != true) __fn_InitialiseInformants = this.FindFunction("InitialiseInformants", true);
+        var funcManaged = __fn_InitialiseInformants;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(num_subjects, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(informant_index, paramsPtr + 4);
@@ -165,23 +179,25 @@ public partial class RHudExtensionInformants : BmSDK.BmGame.RHudExtension, BmSDK
         return;
     }
 
+    private static BmSDK.FName __name_Close;
     /// <summary>
     /// Function: Close
     /// </summary>
     public unsafe override void Close()
     {
-        var funcManaged = this.FindFunction("Close", false);
+        var funcManaged = this.FindFunction(ref __name_Close, "Close", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_Init;
     /// <summary>
     /// Function: Init
     /// </summary>
     public unsafe override bool Init(BmSDK.BmGame.RPlayerController _RPC, BmSDK.FString _ExtensionName, BmSDK.FString _ExtensionPath)
     {
-        var funcManaged = this.FindFunction("Init", false);
+        var funcManaged = this.FindFunction(ref __name_Init, "Init", false);
         byte* paramsPtr = stackalloc byte[32];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(_RPC, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(_ExtensionName, paramsPtr + 4);

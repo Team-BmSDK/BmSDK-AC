@@ -73,12 +73,14 @@ public partial class FracturedBaseComponent : BmSDK.Engine.StaticMeshComponent, 
         where TComponent : class, Framework.IScriptComponent<FracturedBaseComponent>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_GetNumVisibleFragments;
     /// <summary>
     /// Function: GetNumVisibleFragments
     /// </summary>
     public unsafe virtual int GetNumVisibleFragments()
     {
-        var funcManaged = this.FindFunction("GetNumVisibleFragments", false);
+        if (__fn_GetNumVisibleFragments?.IsValid != true) __fn_GetNumVisibleFragments = this.FindFunction("GetNumVisibleFragments", true);
+        var funcManaged = __fn_GetNumVisibleFragments;
         byte* paramsPtr = stackalloc byte[4];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -91,12 +93,14 @@ public partial class FracturedBaseComponent : BmSDK.Engine.StaticMeshComponent, 
         return BmSDK.Framework.MarshalUtil.ToManaged<int>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_GetNumFragments;
     /// <summary>
     /// Function: GetNumFragments
     /// </summary>
     public unsafe virtual int GetNumFragments()
     {
-        var funcManaged = this.FindFunction("GetNumFragments", false);
+        if (__fn_GetNumFragments?.IsValid != true) __fn_GetNumFragments = this.FindFunction("GetNumFragments", true);
+        var funcManaged = __fn_GetNumFragments;
         byte* paramsPtr = stackalloc byte[4];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -109,12 +113,14 @@ public partial class FracturedBaseComponent : BmSDK.Engine.StaticMeshComponent, 
         return BmSDK.Framework.MarshalUtil.ToManaged<int>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_IsFragmentVisible;
     /// <summary>
     /// Function: IsFragmentVisible
     /// </summary>
     public unsafe virtual bool IsFragmentVisible(int FragmentIndex)
     {
-        var funcManaged = this.FindFunction("IsFragmentVisible", false);
+        if (__fn_IsFragmentVisible?.IsValid != true) __fn_IsFragmentVisible = this.FindFunction("IsFragmentVisible", true);
+        var funcManaged = __fn_IsFragmentVisible;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(FragmentIndex, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -128,12 +134,14 @@ public partial class FracturedBaseComponent : BmSDK.Engine.StaticMeshComponent, 
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 4);
     }
 
+    private static BmSDK.Function __fn_GetVisibleFragments;
     /// <summary>
     /// Function: GetVisibleFragments
     /// </summary>
     public unsafe virtual BmSDK.TArray<byte> GetVisibleFragments()
     {
-        var funcManaged = this.FindFunction("GetVisibleFragments", false);
+        if (__fn_GetVisibleFragments?.IsValid != true) __fn_GetVisibleFragments = this.FindFunction("GetVisibleFragments", true);
+        var funcManaged = __fn_GetVisibleFragments;
         byte* paramsPtr = stackalloc byte[12];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -146,12 +154,13 @@ public partial class FracturedBaseComponent : BmSDK.Engine.StaticMeshComponent, 
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<byte>>(paramsPtr + 0);
     }
 
+    private static BmSDK.FName __name_SetStaticMesh;
     /// <summary>
     /// Function: SetStaticMesh
     /// </summary>
     public unsafe override bool SetStaticMesh(BmSDK.Engine.StaticMesh NewMesh, bool bForce = default)
     {
-        var funcManaged = this.FindFunction("SetStaticMesh", false);
+        var funcManaged = this.FindFunction(ref __name_SetStaticMesh, "SetStaticMesh", false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewMesh, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bForce, paramsPtr + 4);

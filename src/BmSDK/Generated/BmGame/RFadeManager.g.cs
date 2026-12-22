@@ -78,57 +78,66 @@ public partial class RFadeManager : BmSDK.Engine.Actor, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<RFadeManager>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_HasFinishedAudio;
     /// <summary>
     /// Function: HasFinishedAudio
     /// </summary>
     public unsafe virtual bool HasFinishedAudio()
     {
-        var funcManaged = this.FindFunction("HasFinishedAudio", false);
+        if (__fn_HasFinishedAudio?.IsValid != true) __fn_HasFinishedAudio = this.FindFunction("HasFinishedAudio", true);
+        var funcManaged = __fn_HasFinishedAudio;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_HasFinished;
     /// <summary>
     /// Function: HasFinished
     /// </summary>
     public unsafe virtual bool HasFinished()
     {
-        var funcManaged = this.FindFunction("HasFinished", false);
+        if (__fn_HasFinished?.IsValid != true) __fn_HasFinished = this.FindFunction("HasFinished", true);
+        var funcManaged = __fn_HasFinished;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_IsFadedOut;
     /// <summary>
     /// Function: IsFadedOut
     /// </summary>
     public unsafe virtual bool IsFadedOut()
     {
-        var funcManaged = this.FindFunction("IsFadedOut", false);
+        if (__fn_IsFadedOut?.IsValid != true) __fn_IsFadedOut = this.FindFunction("IsFadedOut", true);
+        var funcManaged = __fn_IsFadedOut;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
+    private static BmSDK.FName __name_Tick;
     /// <summary>
     /// Function: Tick
     /// </summary>
     public unsafe override void Tick(float DeltaTime)
     {
-        var funcManaged = this.FindFunction("Tick", false);
+        var funcManaged = this.FindFunction(ref __name_Tick, "Tick", false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_SetFadeInstantly;
     /// <summary>
     /// Function: SetFadeInstantly
     /// </summary>
     public unsafe virtual void SetFadeInstantly(float FadePerc, bool bFadeAudio, bool InFadeDuringMovieCapture = default)
     {
-        var funcManaged = this.FindFunction("SetFadeInstantly", false);
+        if (__fn_SetFadeInstantly?.IsValid != true) __fn_SetFadeInstantly = this.FindFunction("SetFadeInstantly", true);
+        var funcManaged = __fn_SetFadeInstantly;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(FadePerc, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bFadeAudio, paramsPtr + 4);
@@ -137,12 +146,14 @@ public partial class RFadeManager : BmSDK.Engine.Actor, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_SetFadeType;
     /// <summary>
     /// Function: SetFadeType
     /// </summary>
     public unsafe virtual void SetFadeType(bool FadeIn, float FadeT, bool fadesAudio, bool InFadeDuringMovieCapture = default, float FadeColR = default, float FadeColG = default, float FadeColB = default, float DelayBeforeStartFade = default)
     {
-        var funcManaged = this.FindFunction("SetFadeType", false);
+        if (__fn_SetFadeType?.IsValid != true) __fn_SetFadeType = this.FindFunction("SetFadeType", true);
+        var funcManaged = __fn_SetFadeType;
         byte* paramsPtr = stackalloc byte[32];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(FadeIn, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(FadeT, paramsPtr + 4);
@@ -156,36 +167,42 @@ public partial class RFadeManager : BmSDK.Engine.Actor, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_StartAudioFadeIn;
     /// <summary>
     /// Function: StartAudioFadeIn
     /// </summary>
     public unsafe virtual void StartAudioFadeIn(float FadeT)
     {
-        var funcManaged = this.FindFunction("StartAudioFadeIn", false);
+        if (__fn_StartAudioFadeIn?.IsValid != true) __fn_StartAudioFadeIn = this.FindFunction("StartAudioFadeIn", true);
+        var funcManaged = __fn_StartAudioFadeIn;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(FadeT, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_StartAudioFadeOut;
     /// <summary>
     /// Function: StartAudioFadeOut
     /// </summary>
     public unsafe virtual void StartAudioFadeOut(float FadeT)
     {
-        var funcManaged = this.FindFunction("StartAudioFadeOut", false);
+        if (__fn_StartAudioFadeOut?.IsValid != true) __fn_StartAudioFadeOut = this.FindFunction("StartAudioFadeOut", true);
+        var funcManaged = __fn_StartAudioFadeOut;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(FadeT, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_GetVolume;
     /// <summary>
     /// Function: GetVolume
     /// </summary>
     public unsafe virtual float GetVolume()
     {
-        var funcManaged = this.FindFunction("GetVolume", false);
+        if (__fn_GetVolume?.IsValid != true) __fn_GetVolume = this.FindFunction("GetVolume", true);
+        var funcManaged = __fn_GetVolume;
         byte* paramsPtr = stackalloc byte[4];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -198,12 +215,14 @@ public partial class RFadeManager : BmSDK.Engine.Actor, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<float>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_SetVolume;
     /// <summary>
     /// Function: SetVolume
     /// </summary>
     public unsafe virtual void SetVolume(float Vol)
     {
-        var funcManaged = this.FindFunction("SetVolume", false);
+        if (__fn_SetVolume?.IsValid != true) __fn_SetVolume = this.FindFunction("SetVolume", true);
+        var funcManaged = __fn_SetVolume;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Vol, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;

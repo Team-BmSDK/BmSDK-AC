@@ -78,12 +78,14 @@ public partial class RAnimNode_Pose : BmSDK.Engine.AnimNode, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<RAnimNode_Pose>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_DisableGlobalAdditiveAnim;
     /// <summary>
     /// Function: DisableGlobalAdditiveAnim
     /// </summary>
     public unsafe virtual void DisableGlobalAdditiveAnim()
     {
-        var funcManaged = this.FindFunction("DisableGlobalAdditiveAnim", false);
+        if (__fn_DisableGlobalAdditiveAnim?.IsValid != true) __fn_DisableGlobalAdditiveAnim = this.FindFunction("DisableGlobalAdditiveAnim", true);
+        var funcManaged = __fn_DisableGlobalAdditiveAnim;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -96,12 +98,14 @@ public partial class RAnimNode_Pose : BmSDK.Engine.AnimNode, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_SetGlobalAdditiveAnim;
     /// <summary>
     /// Function: SetGlobalAdditiveAnim
     /// </summary>
     public unsafe virtual void SetGlobalAdditiveAnim(BmSDK.Engine.AnimSequence AddAnim, BmSDK.Engine.AnimSequence SubtractAnim, float Time, float Weight)
     {
-        var funcManaged = this.FindFunction("SetGlobalAdditiveAnim", false);
+        if (__fn_SetGlobalAdditiveAnim?.IsValid != true) __fn_SetGlobalAdditiveAnim = this.FindFunction("SetGlobalAdditiveAnim", true);
+        var funcManaged = __fn_SetGlobalAdditiveAnim;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(AddAnim, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(SubtractAnim, paramsPtr + 4);
@@ -118,12 +122,14 @@ public partial class RAnimNode_Pose : BmSDK.Engine.AnimNode, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_SetCustomFloorCorrection;
     /// <summary>
     /// Function: SetCustomFloorCorrection
     /// </summary>
     public unsafe virtual void SetCustomFloorCorrection(float CustomFloorCorrection)
     {
-        var funcManaged = this.FindFunction("SetCustomFloorCorrection", false);
+        if (__fn_SetCustomFloorCorrection?.IsValid != true) __fn_SetCustomFloorCorrection = this.FindFunction("SetCustomFloorCorrection", true);
+        var funcManaged = __fn_SetCustomFloorCorrection;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(CustomFloorCorrection, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -137,12 +143,14 @@ public partial class RAnimNode_Pose : BmSDK.Engine.AnimNode, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_GetRightFootPhysicsBody;
     /// <summary>
     /// Function: GetRightFootPhysicsBody
     /// </summary>
     public unsafe virtual BmSDK.Engine.RB_BodyInstance GetRightFootPhysicsBody()
     {
-        var funcManaged = this.FindFunction("GetRightFootPhysicsBody", false);
+        if (__fn_GetRightFootPhysicsBody?.IsValid != true) __fn_GetRightFootPhysicsBody = this.FindFunction("GetRightFootPhysicsBody", true);
+        var funcManaged = __fn_GetRightFootPhysicsBody;
         byte* paramsPtr = stackalloc byte[4];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -155,12 +163,14 @@ public partial class RAnimNode_Pose : BmSDK.Engine.AnimNode, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.RB_BodyInstance>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_GetLeftFootPhysicsBody;
     /// <summary>
     /// Function: GetLeftFootPhysicsBody
     /// </summary>
     public unsafe virtual BmSDK.Engine.RB_BodyInstance GetLeftFootPhysicsBody()
     {
-        var funcManaged = this.FindFunction("GetLeftFootPhysicsBody", false);
+        if (__fn_GetLeftFootPhysicsBody?.IsValid != true) __fn_GetLeftFootPhysicsBody = this.FindFunction("GetLeftFootPhysicsBody", true);
+        var funcManaged = __fn_GetLeftFootPhysicsBody;
         byte* paramsPtr = stackalloc byte[4];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -173,12 +183,14 @@ public partial class RAnimNode_Pose : BmSDK.Engine.AnimNode, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.RB_BodyInstance>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_GetSpinePhysicsBody;
     /// <summary>
     /// Function: GetSpinePhysicsBody
     /// </summary>
     public unsafe virtual BmSDK.Engine.RB_BodyInstance GetSpinePhysicsBody()
     {
-        var funcManaged = this.FindFunction("GetSpinePhysicsBody", false);
+        if (__fn_GetSpinePhysicsBody?.IsValid != true) __fn_GetSpinePhysicsBody = this.FindFunction("GetSpinePhysicsBody", true);
+        var funcManaged = __fn_GetSpinePhysicsBody;
         byte* paramsPtr = stackalloc byte[4];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -191,12 +203,14 @@ public partial class RAnimNode_Pose : BmSDK.Engine.AnimNode, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.RB_BodyInstance>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_GetPelvisPhysicsBody;
     /// <summary>
     /// Function: GetPelvisPhysicsBody
     /// </summary>
     public unsafe virtual BmSDK.Engine.RB_BodyInstance GetPelvisPhysicsBody()
     {
-        var funcManaged = this.FindFunction("GetPelvisPhysicsBody", false);
+        if (__fn_GetPelvisPhysicsBody?.IsValid != true) __fn_GetPelvisPhysicsBody = this.FindFunction("GetPelvisPhysicsBody", true);
+        var funcManaged = __fn_GetPelvisPhysicsBody;
         byte* paramsPtr = stackalloc byte[4];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -209,12 +223,14 @@ public partial class RAnimNode_Pose : BmSDK.Engine.AnimNode, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.RB_BodyInstance>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_IsValidAnim;
     /// <summary>
     /// Function: IsValidAnim
     /// </summary>
     public unsafe virtual bool IsValidAnim(BmSDK.FName AnimName, BmSDK.Engine.AnimSet Set, BmSDK.TArray<BmSDK.Engine.AnimSet> ExtraSets = default)
     {
-        var funcManaged = this.FindFunction("IsValidAnim", false);
+        if (__fn_IsValidAnim?.IsValid != true) __fn_IsValidAnim = this.FindFunction("IsValidAnim", true);
+        var funcManaged = __fn_IsValidAnim;
         byte* paramsPtr = stackalloc byte[28];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(AnimName, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Set, paramsPtr + 8);
@@ -230,12 +246,14 @@ public partial class RAnimNode_Pose : BmSDK.Engine.AnimNode, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 24);
     }
 
+    private static BmSDK.Function __fn_IsAimAtOnTarget;
     /// <summary>
     /// Function: IsAimAtOnTarget
     /// </summary>
     public unsafe virtual bool IsAimAtOnTarget()
     {
-        var funcManaged = this.FindFunction("IsAimAtOnTarget", false);
+        if (__fn_IsAimAtOnTarget?.IsValid != true) __fn_IsAimAtOnTarget = this.FindFunction("IsAimAtOnTarget", true);
+        var funcManaged = __fn_IsAimAtOnTarget;
         byte* paramsPtr = stackalloc byte[4];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -248,12 +266,14 @@ public partial class RAnimNode_Pose : BmSDK.Engine.AnimNode, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_SetIdleTimeScale;
     /// <summary>
     /// Function: SetIdleTimeScale
     /// </summary>
     public unsafe virtual void SetIdleTimeScale(float NewValue)
     {
-        var funcManaged = this.FindFunction("SetIdleTimeScale", false);
+        if (__fn_SetIdleTimeScale?.IsValid != true) __fn_SetIdleTimeScale = this.FindFunction("SetIdleTimeScale", true);
+        var funcManaged = __fn_SetIdleTimeScale;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewValue, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -267,12 +287,14 @@ public partial class RAnimNode_Pose : BmSDK.Engine.AnimNode, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_GetRagdollFacing;
     /// <summary>
     /// Function: GetRagdollFacing
     /// </summary>
     public unsafe virtual float GetRagdollFacing()
     {
-        var funcManaged = this.FindFunction("GetRagdollFacing", false);
+        if (__fn_GetRagdollFacing?.IsValid != true) __fn_GetRagdollFacing = this.FindFunction("GetRagdollFacing", true);
+        var funcManaged = __fn_GetRagdollFacing;
         byte* paramsPtr = stackalloc byte[4];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -285,12 +307,14 @@ public partial class RAnimNode_Pose : BmSDK.Engine.AnimNode, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<float>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_AddRagdollForce;
     /// <summary>
     /// Function: AddRagdollForce
     /// </summary>
     public unsafe virtual void AddRagdollForce(BmSDK.BmGame.RAnimUtil_PhysicsOutput.ERagdollForceType Type, System.Numerics.Vector3 Translation, System.Numerics.Vector3 Rotation, BmSDK.FName BodyName = default)
     {
-        var funcManaged = this.FindFunction("AddRagdollForce", false);
+        if (__fn_AddRagdollForce?.IsValid != true) __fn_AddRagdollForce = this.FindFunction("AddRagdollForce", true);
+        var funcManaged = __fn_AddRagdollForce;
         byte* paramsPtr = stackalloc byte[36];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Type, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Translation, paramsPtr + 4);
@@ -307,12 +331,14 @@ public partial class RAnimNode_Pose : BmSDK.Engine.AnimNode, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_IsConsideringStuckAsARagdoll;
     /// <summary>
     /// Function: IsConsideringStuckAsARagdoll
     /// </summary>
     public unsafe virtual bool IsConsideringStuckAsARagdoll()
     {
-        var funcManaged = this.FindFunction("IsConsideringStuckAsARagdoll", false);
+        if (__fn_IsConsideringStuckAsARagdoll?.IsValid != true) __fn_IsConsideringStuckAsARagdoll = this.FindFunction("IsConsideringStuckAsARagdoll", true);
+        var funcManaged = __fn_IsConsideringStuckAsARagdoll;
         byte* paramsPtr = stackalloc byte[4];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -325,12 +351,14 @@ public partial class RAnimNode_Pose : BmSDK.Engine.AnimNode, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_IsRagdoll;
     /// <summary>
     /// Function: IsRagdoll
     /// </summary>
     public unsafe virtual bool IsRagdoll()
     {
-        var funcManaged = this.FindFunction("IsRagdoll", false);
+        if (__fn_IsRagdoll?.IsValid != true) __fn_IsRagdoll = this.FindFunction("IsRagdoll", true);
+        var funcManaged = __fn_IsRagdoll;
         byte* paramsPtr = stackalloc byte[4];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -343,12 +371,14 @@ public partial class RAnimNode_Pose : BmSDK.Engine.AnimNode, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_PopRagdoll;
     /// <summary>
     /// Function: PopRagdoll
     /// </summary>
     public unsafe virtual void PopRagdoll(BmSDK.FName Description)
     {
-        var funcManaged = this.FindFunction("PopRagdoll", false);
+        if (__fn_PopRagdoll?.IsValid != true) __fn_PopRagdoll = this.FindFunction("PopRagdoll", true);
+        var funcManaged = __fn_PopRagdoll;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Description, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -362,12 +392,14 @@ public partial class RAnimNode_Pose : BmSDK.Engine.AnimNode, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_SetAdditiveAnimStateOnAll;
     /// <summary>
     /// Function: SetAdditiveAnimStateOnAll
     /// </summary>
     public unsafe virtual void SetAdditiveAnimStateOnAll(int Index, float Time, float Weight)
     {
-        var funcManaged = this.FindFunction("SetAdditiveAnimStateOnAll", false);
+        if (__fn_SetAdditiveAnimStateOnAll?.IsValid != true) __fn_SetAdditiveAnimStateOnAll = this.FindFunction("SetAdditiveAnimStateOnAll", true);
+        var funcManaged = __fn_SetAdditiveAnimStateOnAll;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Index, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Time, paramsPtr + 4);
@@ -383,12 +415,14 @@ public partial class RAnimNode_Pose : BmSDK.Engine.AnimNode, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_SetAdditiveAnimState;
     /// <summary>
     /// Function: SetAdditiveAnimState
     /// </summary>
     public unsafe virtual void SetAdditiveAnimState(int Index, float Time, float Weight)
     {
-        var funcManaged = this.FindFunction("SetAdditiveAnimState", false);
+        if (__fn_SetAdditiveAnimState?.IsValid != true) __fn_SetAdditiveAnimState = this.FindFunction("SetAdditiveAnimState", true);
+        var funcManaged = __fn_SetAdditiveAnimState;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Index, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Time, paramsPtr + 4);
@@ -404,12 +438,14 @@ public partial class RAnimNode_Pose : BmSDK.Engine.AnimNode, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_GetTransitionAnimFromCurrent;
     /// <summary>
     /// Function: GetTransitionAnimFromCurrent
     /// </summary>
     public unsafe virtual BmSDK.Engine.AnimSequence GetTransitionAnimFromCurrent(BmSDK.FName ToMovementStance, BmSDK.FName ToWeaponStance, BmSDK.FName ToIdleStance, bool ToMirrored = default, BmSDK.FName TransitionName = default)
     {
-        var funcManaged = this.FindFunction("GetTransitionAnimFromCurrent", false);
+        if (__fn_GetTransitionAnimFromCurrent?.IsValid != true) __fn_GetTransitionAnimFromCurrent = this.FindFunction("GetTransitionAnimFromCurrent", true);
+        var funcManaged = __fn_GetTransitionAnimFromCurrent;
         byte* paramsPtr = stackalloc byte[40];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ToMovementStance, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ToWeaponStance, paramsPtr + 8);
@@ -427,12 +463,14 @@ public partial class RAnimNode_Pose : BmSDK.Engine.AnimNode, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AnimSequence>(paramsPtr + 36);
     }
 
+    private static BmSDK.Function __fn_GetTransitionActorPosition;
     /// <summary>
     /// Function: GetTransitionActorPosition
     /// </summary>
     public unsafe virtual bool GetTransitionActorPosition(BmSDK.BmGame.RAnimConfig.FCustomAnimConfig Anim, float Time, System.Numerics.Vector3 WorldReferencePosition, int WorldReferenceYaw, bool Mirrored, out System.Numerics.Vector3 Out_Position, out BmSDK.Rotator out_Rotation)
     {
-        var funcManaged = this.FindFunction("GetTransitionActorPosition", false);
+        if (__fn_GetTransitionActorPosition?.IsValid != true) __fn_GetTransitionActorPosition = this.FindFunction("GetTransitionActorPosition", true);
+        var funcManaged = __fn_GetTransitionActorPosition;
         byte* paramsPtr = stackalloc byte[92];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Anim, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Time, paramsPtr + 40);
@@ -452,12 +490,14 @@ public partial class RAnimNode_Pose : BmSDK.Engine.AnimNode, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 88);
     }
 
+    private static BmSDK.Function __fn_IsPastTransitionMeetingPointEnd;
     /// <summary>
     /// Function: IsPastTransitionMeetingPointEnd
     /// </summary>
     public unsafe virtual bool IsPastTransitionMeetingPointEnd(BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId Id)
     {
-        var funcManaged = this.FindFunction("IsPastTransitionMeetingPointEnd", false);
+        if (__fn_IsPastTransitionMeetingPointEnd?.IsValid != true) __fn_IsPastTransitionMeetingPointEnd = this.FindFunction("IsPastTransitionMeetingPointEnd", true);
+        var funcManaged = __fn_IsPastTransitionMeetingPointEnd;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Id, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -471,12 +511,14 @@ public partial class RAnimNode_Pose : BmSDK.Engine.AnimNode, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 4);
     }
 
+    private static BmSDK.Function __fn_IsPastTransitionMeetingPointBegin;
     /// <summary>
     /// Function: IsPastTransitionMeetingPointBegin
     /// </summary>
     public unsafe virtual bool IsPastTransitionMeetingPointBegin(BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId Id)
     {
-        var funcManaged = this.FindFunction("IsPastTransitionMeetingPointBegin", false);
+        if (__fn_IsPastTransitionMeetingPointBegin?.IsValid != true) __fn_IsPastTransitionMeetingPointBegin = this.FindFunction("IsPastTransitionMeetingPointBegin", true);
+        var funcManaged = __fn_IsPastTransitionMeetingPointBegin;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Id, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -490,12 +532,14 @@ public partial class RAnimNode_Pose : BmSDK.Engine.AnimNode, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 4);
     }
 
+    private static BmSDK.Function __fn_GetTransitionDominantAnim;
     /// <summary>
     /// Function: GetTransitionDominantAnim
     /// </summary>
     public unsafe virtual BmSDK.Engine.AnimSequence GetTransitionDominantAnim(BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId Id)
     {
-        var funcManaged = this.FindFunction("GetTransitionDominantAnim", false);
+        if (__fn_GetTransitionDominantAnim?.IsValid != true) __fn_GetTransitionDominantAnim = this.FindFunction("GetTransitionDominantAnim", true);
+        var funcManaged = __fn_GetTransitionDominantAnim;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Id, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -509,12 +553,14 @@ public partial class RAnimNode_Pose : BmSDK.Engine.AnimNode, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AnimSequence>(paramsPtr + 4);
     }
 
+    private static BmSDK.Function __fn_SetTransitionDuration;
     /// <summary>
     /// Function: SetTransitionDuration
     /// </summary>
     public unsafe virtual void SetTransitionDuration(BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId Id, float NewDuration)
     {
-        var funcManaged = this.FindFunction("SetTransitionDuration", false);
+        if (__fn_SetTransitionDuration?.IsValid != true) __fn_SetTransitionDuration = this.FindFunction("SetTransitionDuration", true);
+        var funcManaged = __fn_SetTransitionDuration;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Id, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewDuration, paramsPtr + 4);
@@ -529,12 +575,14 @@ public partial class RAnimNode_Pose : BmSDK.Engine.AnimNode, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_GetTransitionDuration;
     /// <summary>
     /// Function: GetTransitionDuration
     /// </summary>
     public unsafe virtual float GetTransitionDuration(BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId Id)
     {
-        var funcManaged = this.FindFunction("GetTransitionDuration", false);
+        if (__fn_GetTransitionDuration?.IsValid != true) __fn_GetTransitionDuration = this.FindFunction("GetTransitionDuration", true);
+        var funcManaged = __fn_GetTransitionDuration;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Id, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -548,12 +596,14 @@ public partial class RAnimNode_Pose : BmSDK.Engine.AnimNode, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<float>(paramsPtr + 4);
     }
 
+    private static BmSDK.Function __fn_GetTransitionTimeInSeconds;
     /// <summary>
     /// Function: GetTransitionTimeInSeconds
     /// </summary>
     public unsafe virtual float GetTransitionTimeInSeconds(BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId Id)
     {
-        var funcManaged = this.FindFunction("GetTransitionTimeInSeconds", false);
+        if (__fn_GetTransitionTimeInSeconds?.IsValid != true) __fn_GetTransitionTimeInSeconds = this.FindFunction("GetTransitionTimeInSeconds", true);
+        var funcManaged = __fn_GetTransitionTimeInSeconds;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Id, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -567,12 +617,14 @@ public partial class RAnimNode_Pose : BmSDK.Engine.AnimNode, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<float>(paramsPtr + 4);
     }
 
+    private static BmSDK.Function __fn_IsInTransition;
     /// <summary>
     /// Function: IsInTransition
     /// </summary>
     public unsafe virtual bool IsInTransition(BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId Id, BmSDK.BmGame.RAnimUtil.EFuzziness Fuzziness = default)
     {
-        var funcManaged = this.FindFunction("IsInTransition", false);
+        if (__fn_IsInTransition?.IsValid != true) __fn_IsInTransition = this.FindFunction("IsInTransition", true);
+        var funcManaged = __fn_IsInTransition;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Id, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Fuzziness, paramsPtr + 4);
@@ -587,12 +639,14 @@ public partial class RAnimNode_Pose : BmSDK.Engine.AnimNode, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 8);
     }
 
+    private static BmSDK.Function __fn_PlayAdditiveOverlay;
     /// <summary>
     /// Function: PlayAdditiveOverlay
     /// </summary>
     public unsafe virtual BmSDK.BmGame.RAnimUtil_OverlayPlayer.FOverlayId PlayAdditiveOverlay(BmSDK.BmGame.RAnimConfig.FCustomAdditiveAnimConfig Anim, float StartTime = default)
     {
-        var funcManaged = this.FindFunction("PlayAdditiveOverlay", false);
+        if (__fn_PlayAdditiveOverlay?.IsValid != true) __fn_PlayAdditiveOverlay = this.FindFunction("PlayAdditiveOverlay", true);
+        var funcManaged = __fn_PlayAdditiveOverlay;
         byte* paramsPtr = stackalloc byte[48];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Anim, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(StartTime, paramsPtr + 36);
@@ -607,12 +661,14 @@ public partial class RAnimNode_Pose : BmSDK.Engine.AnimNode, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RAnimUtil_OverlayPlayer.FOverlayId>(paramsPtr + 40);
     }
 
+    private static BmSDK.Function __fn_AddTranslationVelocity;
     /// <summary>
     /// Function: AddTranslationVelocity
     /// </summary>
     public unsafe virtual void AddTranslationVelocity(System.Numerics.Vector3 TranslationVelocity)
     {
-        var funcManaged = this.FindFunction("AddTranslationVelocity", false);
+        if (__fn_AddTranslationVelocity?.IsValid != true) __fn_AddTranslationVelocity = this.FindFunction("AddTranslationVelocity", true);
+        var funcManaged = __fn_AddTranslationVelocity;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(TranslationVelocity, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -626,12 +682,14 @@ public partial class RAnimNode_Pose : BmSDK.Engine.AnimNode, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_IsMoveToFinished;
     /// <summary>
     /// Function: IsMoveToFinished
     /// </summary>
     public unsafe virtual bool IsMoveToFinished()
     {
-        var funcManaged = this.FindFunction("IsMoveToFinished", false);
+        if (__fn_IsMoveToFinished?.IsValid != true) __fn_IsMoveToFinished = this.FindFunction("IsMoveToFinished", true);
+        var funcManaged = __fn_IsMoveToFinished;
         byte* paramsPtr = stackalloc byte[4];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -644,12 +702,14 @@ public partial class RAnimNode_Pose : BmSDK.Engine.AnimNode, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_IsMoveToActive;
     /// <summary>
     /// Function: IsMoveToActive
     /// </summary>
     public unsafe virtual bool IsMoveToActive()
     {
-        var funcManaged = this.FindFunction("IsMoveToActive", false);
+        if (__fn_IsMoveToActive?.IsValid != true) __fn_IsMoveToActive = this.FindFunction("IsMoveToActive", true);
+        var funcManaged = __fn_IsMoveToActive;
         byte* paramsPtr = stackalloc byte[4];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -662,12 +722,14 @@ public partial class RAnimNode_Pose : BmSDK.Engine.AnimNode, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_InstantStopMoveTo;
     /// <summary>
     /// Function: InstantStopMoveTo
     /// </summary>
     public unsafe virtual void InstantStopMoveTo()
     {
-        var funcManaged = this.FindFunction("InstantStopMoveTo", false);
+        if (__fn_InstantStopMoveTo?.IsValid != true) __fn_InstantStopMoveTo = this.FindFunction("InstantStopMoveTo", true);
+        var funcManaged = __fn_InstantStopMoveTo;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -680,12 +742,14 @@ public partial class RAnimNode_Pose : BmSDK.Engine.AnimNode, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_PlayOneShotMovementCycle;
     /// <summary>
     /// Function: PlayOneShotMovementCycle
     /// </summary>
     public unsafe virtual void PlayOneShotMovementCycle(BmSDK.BmGame.RAnimConfig.FCustomAnimConfig AnimConfig)
     {
-        var funcManaged = this.FindFunction("PlayOneShotMovementCycle", false);
+        if (__fn_PlayOneShotMovementCycle?.IsValid != true) __fn_PlayOneShotMovementCycle = this.FindFunction("PlayOneShotMovementCycle", true);
+        var funcManaged = __fn_PlayOneShotMovementCycle;
         byte* paramsPtr = stackalloc byte[40];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(AnimConfig, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -699,12 +763,14 @@ public partial class RAnimNode_Pose : BmSDK.Engine.AnimNode, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_GetMovementSpeed;
     /// <summary>
     /// Function: GetMovementSpeed
     /// </summary>
     public unsafe virtual BmSDK.BmGame.RPoseConfig.EMovementSpeed GetMovementSpeed()
     {
-        var funcManaged = this.FindFunction("GetMovementSpeed", false);
+        if (__fn_GetMovementSpeed?.IsValid != true) __fn_GetMovementSpeed = this.FindFunction("GetMovementSpeed", true);
+        var funcManaged = __fn_GetMovementSpeed;
         byte* paramsPtr = stackalloc byte[1];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -717,12 +783,14 @@ public partial class RAnimNode_Pose : BmSDK.Engine.AnimNode, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPoseConfig.EMovementSpeed>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_IsPoseMirrored;
     /// <summary>
     /// Function: IsPoseMirrored
     /// </summary>
     public unsafe virtual bool IsPoseMirrored()
     {
-        var funcManaged = this.FindFunction("IsPoseMirrored", false);
+        if (__fn_IsPoseMirrored?.IsValid != true) __fn_IsPoseMirrored = this.FindFunction("IsPoseMirrored", true);
+        var funcManaged = __fn_IsPoseMirrored;
         byte* paramsPtr = stackalloc byte[4];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -735,12 +803,14 @@ public partial class RAnimNode_Pose : BmSDK.Engine.AnimNode, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_GetIdleStance;
     /// <summary>
     /// Function: GetIdleStance
     /// </summary>
     public unsafe virtual BmSDK.FName GetIdleStance()
     {
-        var funcManaged = this.FindFunction("GetIdleStance", false);
+        if (__fn_GetIdleStance?.IsValid != true) __fn_GetIdleStance = this.FindFunction("GetIdleStance", true);
+        var funcManaged = __fn_GetIdleStance;
         byte* paramsPtr = stackalloc byte[8];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -753,12 +823,14 @@ public partial class RAnimNode_Pose : BmSDK.Engine.AnimNode, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_GetWeaponStance;
     /// <summary>
     /// Function: GetWeaponStance
     /// </summary>
     public unsafe virtual BmSDK.FName GetWeaponStance()
     {
-        var funcManaged = this.FindFunction("GetWeaponStance", false);
+        if (__fn_GetWeaponStance?.IsValid != true) __fn_GetWeaponStance = this.FindFunction("GetWeaponStance", true);
+        var funcManaged = __fn_GetWeaponStance;
         byte* paramsPtr = stackalloc byte[8];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -771,12 +843,14 @@ public partial class RAnimNode_Pose : BmSDK.Engine.AnimNode, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_GetMovementStance;
     /// <summary>
     /// Function: GetMovementStance
     /// </summary>
     public unsafe virtual BmSDK.FName GetMovementStance()
     {
-        var funcManaged = this.FindFunction("GetMovementStance", false);
+        if (__fn_GetMovementStance?.IsValid != true) __fn_GetMovementStance = this.FindFunction("GetMovementStance", true);
+        var funcManaged = __fn_GetMovementStance;
         byte* paramsPtr = stackalloc byte[8];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -789,12 +863,14 @@ public partial class RAnimNode_Pose : BmSDK.Engine.AnimNode, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_GetTransitionTargetYaw;
     /// <summary>
     /// Function: GetTransitionTargetYaw
     /// </summary>
     public unsafe virtual int GetTransitionTargetYaw()
     {
-        var funcManaged = this.FindFunction("GetTransitionTargetYaw", false);
+        if (__fn_GetTransitionTargetYaw?.IsValid != true) __fn_GetTransitionTargetYaw = this.FindFunction("GetTransitionTargetYaw", true);
+        var funcManaged = __fn_GetTransitionTargetYaw;
         byte* paramsPtr = stackalloc byte[4];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -807,12 +883,14 @@ public partial class RAnimNode_Pose : BmSDK.Engine.AnimNode, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<int>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_GetTransitionTargetPosition;
     /// <summary>
     /// Function: GetTransitionTargetPosition
     /// </summary>
     public unsafe virtual System.Numerics.Vector3 GetTransitionTargetPosition()
     {
-        var funcManaged = this.FindFunction("GetTransitionTargetPosition", false);
+        if (__fn_GetTransitionTargetPosition?.IsValid != true) __fn_GetTransitionTargetPosition = this.FindFunction("GetTransitionTargetPosition", true);
+        var funcManaged = __fn_GetTransitionTargetPosition;
         byte* paramsPtr = stackalloc byte[12];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -825,12 +903,14 @@ public partial class RAnimNode_Pose : BmSDK.Engine.AnimNode, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_GetTransitionType;
     /// <summary>
     /// Function: GetTransitionType
     /// </summary>
     public unsafe virtual BmSDK.BmGame.RAnimUtil_PosePlayer.EAnimTransitionType GetTransitionType()
     {
-        var funcManaged = this.FindFunction("GetTransitionType", false);
+        if (__fn_GetTransitionType?.IsValid != true) __fn_GetTransitionType = this.FindFunction("GetTransitionType", true);
+        var funcManaged = __fn_GetTransitionType;
         byte* paramsPtr = stackalloc byte[1];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -843,12 +923,14 @@ public partial class RAnimNode_Pose : BmSDK.Engine.AnimNode, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RAnimUtil_PosePlayer.EAnimTransitionType>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_SetIdleTargetRotation;
     /// <summary>
     /// Function: SetIdleTargetRotation
     /// </summary>
     public unsafe virtual void SetIdleTargetRotation(BmSDK.Rotator NewRotation)
     {
-        var funcManaged = this.FindFunction("SetIdleTargetRotation", false);
+        if (__fn_SetIdleTargetRotation?.IsValid != true) __fn_SetIdleTargetRotation = this.FindFunction("SetIdleTargetRotation", true);
+        var funcManaged = __fn_SetIdleTargetRotation;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewRotation, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -862,12 +944,14 @@ public partial class RAnimNode_Pose : BmSDK.Engine.AnimNode, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_SetIdleTargetPosition;
     /// <summary>
     /// Function: SetIdleTargetPosition
     /// </summary>
     public unsafe virtual void SetIdleTargetPosition(System.Numerics.Vector3 NewPosition)
     {
-        var funcManaged = this.FindFunction("SetIdleTargetPosition", false);
+        if (__fn_SetIdleTargetPosition?.IsValid != true) __fn_SetIdleTargetPosition = this.FindFunction("SetIdleTargetPosition", true);
+        var funcManaged = __fn_SetIdleTargetPosition;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewPosition, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -881,12 +965,14 @@ public partial class RAnimNode_Pose : BmSDK.Engine.AnimNode, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_SetTransitionTargetRotation;
     /// <summary>
     /// Function: SetTransitionTargetRotation
     /// </summary>
     public unsafe virtual void SetTransitionTargetRotation(BmSDK.Rotator NewRotation)
     {
-        var funcManaged = this.FindFunction("SetTransitionTargetRotation", false);
+        if (__fn_SetTransitionTargetRotation?.IsValid != true) __fn_SetTransitionTargetRotation = this.FindFunction("SetTransitionTargetRotation", true);
+        var funcManaged = __fn_SetTransitionTargetRotation;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewRotation, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -900,12 +986,14 @@ public partial class RAnimNode_Pose : BmSDK.Engine.AnimNode, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_SetTransitionTargetYaw;
     /// <summary>
     /// Function: SetTransitionTargetYaw
     /// </summary>
     public unsafe virtual void SetTransitionTargetYaw(int NewYaw)
     {
-        var funcManaged = this.FindFunction("SetTransitionTargetYaw", false);
+        if (__fn_SetTransitionTargetYaw?.IsValid != true) __fn_SetTransitionTargetYaw = this.FindFunction("SetTransitionTargetYaw", true);
+        var funcManaged = __fn_SetTransitionTargetYaw;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewYaw, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -919,12 +1007,14 @@ public partial class RAnimNode_Pose : BmSDK.Engine.AnimNode, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_SetTransitionTargetPosition;
     /// <summary>
     /// Function: SetTransitionTargetPosition
     /// </summary>
     public unsafe virtual void SetTransitionTargetPosition(System.Numerics.Vector3 NewPosition)
     {
-        var funcManaged = this.FindFunction("SetTransitionTargetPosition", false);
+        if (__fn_SetTransitionTargetPosition?.IsValid != true) __fn_SetTransitionTargetPosition = this.FindFunction("SetTransitionTargetPosition", true);
+        var funcManaged = __fn_SetTransitionTargetPosition;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewPosition, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -938,12 +1028,14 @@ public partial class RAnimNode_Pose : BmSDK.Engine.AnimNode, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_SetTransitionType;
     /// <summary>
     /// Function: SetTransitionType
     /// </summary>
     public unsafe virtual void SetTransitionType(BmSDK.BmGame.RAnimUtil_PosePlayer.EAnimTransitionType NewType)
     {
-        var funcManaged = this.FindFunction("SetTransitionType", false);
+        if (__fn_SetTransitionType?.IsValid != true) __fn_SetTransitionType = this.FindFunction("SetTransitionType", true);
+        var funcManaged = __fn_SetTransitionType;
         byte* paramsPtr = stackalloc byte[1];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewType, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -957,12 +1049,14 @@ public partial class RAnimNode_Pose : BmSDK.Engine.AnimNode, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_OverrideTransitionTime;
     /// <summary>
     /// Function: OverrideTransitionTime
     /// </summary>
     public unsafe virtual void OverrideTransitionTime(float NormalizedTime, int DisableTimeAdvanceForNumFrames = default)
     {
-        var funcManaged = this.FindFunction("OverrideTransitionTime", false);
+        if (__fn_OverrideTransitionTime?.IsValid != true) __fn_OverrideTransitionTime = this.FindFunction("OverrideTransitionTime", true);
+        var funcManaged = __fn_OverrideTransitionTime;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NormalizedTime, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DisableTimeAdvanceForNumFrames, paramsPtr + 4);
@@ -977,12 +1071,14 @@ public partial class RAnimNode_Pose : BmSDK.Engine.AnimNode, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_UpdateMatineeAnim;
     /// <summary>
     /// Function: UpdateMatineeAnim
     /// </summary>
     public unsafe virtual void UpdateMatineeAnim(BmSDK.FName AnimName, float Time, bool FireNotifies, bool Looping)
     {
-        var funcManaged = this.FindFunction("UpdateMatineeAnim", false);
+        if (__fn_UpdateMatineeAnim?.IsValid != true) __fn_UpdateMatineeAnim = this.FindFunction("UpdateMatineeAnim", true);
+        var funcManaged = __fn_UpdateMatineeAnim;
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(AnimName, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Time, paramsPtr + 8);
@@ -999,12 +1095,13 @@ public partial class RAnimNode_Pose : BmSDK.Engine.AnimNode, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.FName __name_DummyOnPlayedQueuedTransition;
     /// <summary>
     /// Function: DummyOnPlayedQueuedTransition
     /// </summary>
     public unsafe virtual void DummyOnPlayedQueuedTransition(BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId Id)
     {
-        var funcManaged = this.FindFunction("DummyOnPlayedQueuedTransition", false);
+        var funcManaged = this.FindFunction(ref __name_DummyOnPlayedQueuedTransition, "DummyOnPlayedQueuedTransition", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Id, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);

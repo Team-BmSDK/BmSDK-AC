@@ -78,12 +78,14 @@ public partial class PostProcessChain : BmSDK.GameObject, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<PostProcessChain>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_FindPostProcessEffect;
     /// <summary>
     /// Function: FindPostProcessEffect
     /// </summary>
     public unsafe virtual BmSDK.Engine.PostProcessEffect FindPostProcessEffect(BmSDK.FName EffectName)
     {
-        var funcManaged = this.FindFunction("FindPostProcessEffect", false);
+        if (__fn_FindPostProcessEffect?.IsValid != true) __fn_FindPostProcessEffect = this.FindFunction("FindPostProcessEffect", true);
+        var funcManaged = __fn_FindPostProcessEffect;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(EffectName, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;

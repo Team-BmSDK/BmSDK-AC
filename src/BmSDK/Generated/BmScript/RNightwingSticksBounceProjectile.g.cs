@@ -78,48 +78,55 @@ public partial class RNightwingSticksBounceProjectile : BmSDK.BmGame.RBatarangPr
         where TComponent : class, Framework.IScriptComponent<RNightwingSticksBounceProjectile>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_VillainHit;
     /// <summary>
     /// Function: VillainHit
     /// </summary>
     public unsafe override void VillainHit(BmSDK.BmGame.RPawnVillain Target)
     {
-        var funcManaged = this.FindFunction("VillainHit", false);
+        var funcManaged = this.FindFunction(ref __name_VillainHit, "VillainHit", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Target, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_CollideRicochetStick;
     /// <summary>
     /// Function: CollideRicochetStick
     /// </summary>
     public unsafe virtual void CollideRicochetStick(float DeltaTime)
     {
-        var funcManaged = this.FindFunction("CollideRicochetStick", false);
+        if (__fn_CollideRicochetStick?.IsValid != true) __fn_CollideRicochetStick = this.FindFunction("CollideRicochetStick", true);
+        var funcManaged = __fn_CollideRicochetStick;
         byte* paramsPtr = stackalloc byte[44];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_OrientAlongVelocity;
     /// <summary>
     /// Function: OrientAlongVelocity
     /// </summary>
     public unsafe virtual void OrientAlongVelocity(float DeltaTime)
     {
-        var funcManaged = this.FindFunction("OrientAlongVelocity", false);
+        if (__fn_OrientAlongVelocity?.IsValid != true) __fn_OrientAlongVelocity = this.FindFunction("OrientAlongVelocity", true);
+        var funcManaged = __fn_OrientAlongVelocity;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_DoSticksRicochet;
     /// <summary>
     /// Function: DoSticksRicochet
     /// </summary>
     public unsafe virtual void DoSticksRicochet(System.Numerics.Vector3 HitNormal, BmSDK.Engine.Actor HitActor)
     {
-        var funcManaged = this.FindFunction("DoSticksRicochet", false);
+        if (__fn_DoSticksRicochet?.IsValid != true) __fn_DoSticksRicochet = this.FindFunction("DoSticksRicochet", true);
+        var funcManaged = __fn_DoSticksRicochet;
         byte* paramsPtr = stackalloc byte[28];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(HitNormal, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(HitActor, paramsPtr + 12);
@@ -127,34 +134,39 @@ public partial class RNightwingSticksBounceProjectile : BmSDK.BmGame.RBatarangPr
         return;
     }
 
+    private static BmSDK.Function __fn_DeactivateTrail;
     /// <summary>
     /// Function: DeactivateTrail
     /// </summary>
     public unsafe virtual void DeactivateTrail()
     {
-        var funcManaged = this.FindFunction("DeactivateTrail", false);
+        if (__fn_DeactivateTrail?.IsValid != true) __fn_DeactivateTrail = this.FindFunction("DeactivateTrail", true);
+        var funcManaged = __fn_DeactivateTrail;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_EnablePhysics;
     /// <summary>
     /// Function: EnablePhysics
     /// </summary>
     public unsafe virtual void EnablePhysics()
     {
-        var funcManaged = this.FindFunction("EnablePhysics", false);
+        if (__fn_EnablePhysics?.IsValid != true) __fn_EnablePhysics = this.FindFunction("EnablePhysics", true);
+        var funcManaged = __fn_EnablePhysics;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_PostBeginPlay;
     /// <summary>
     /// Function: PostBeginPlay
     /// </summary>
     public unsafe override void PostBeginPlay()
     {
-        var funcManaged = this.FindFunction("PostBeginPlay", false);
+        var funcManaged = this.FindFunction(ref __name_PostBeginPlay, "PostBeginPlay", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

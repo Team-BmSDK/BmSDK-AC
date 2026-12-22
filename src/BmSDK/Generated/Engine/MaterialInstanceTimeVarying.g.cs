@@ -78,12 +78,13 @@ public partial class MaterialInstanceTimeVarying : BmSDK.Engine.MaterialInstance
         where TComponent : class, Framework.IScriptComponent<MaterialInstanceTimeVarying>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_SetVectorParameterValue;
     /// <summary>
     /// Function: SetVectorParameterValue
     /// </summary>
     public unsafe override void SetVectorParameterValue(BmSDK.FName ParameterName, out BmSDK.GameObject.FLinearColor Value)
     {
-        var funcManaged = this.FindFunction("SetVectorParameterValue", false);
+        var funcManaged = this.FindFunction(ref __name_SetVectorParameterValue, "SetVectorParameterValue", false);
         byte* paramsPtr = stackalloc byte[24];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ParameterName, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -98,12 +99,13 @@ public partial class MaterialInstanceTimeVarying : BmSDK.Engine.MaterialInstance
         return;
     }
 
+    private static BmSDK.FName __name_SetTextureParameterValue;
     /// <summary>
     /// Function: SetTextureParameterValue
     /// </summary>
     public unsafe override void SetTextureParameterValue(BmSDK.FName ParameterName, BmSDK.Engine.Texture Value)
     {
-        var funcManaged = this.FindFunction("SetTextureParameterValue", false);
+        var funcManaged = this.FindFunction(ref __name_SetTextureParameterValue, "SetTextureParameterValue", false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ParameterName, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Value, paramsPtr + 8);
@@ -118,12 +120,14 @@ public partial class MaterialInstanceTimeVarying : BmSDK.Engine.MaterialInstance
         return;
     }
 
+    private static BmSDK.Function __fn_SetDuration;
     /// <summary>
     /// Function: SetDuration
     /// </summary>
     public unsafe virtual void SetDuration(float Value)
     {
-        var funcManaged = this.FindFunction("SetDuration", false);
+        if (__fn_SetDuration?.IsValid != true) __fn_SetDuration = this.FindFunction("SetDuration", true);
+        var funcManaged = __fn_SetDuration;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Value, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -137,12 +141,13 @@ public partial class MaterialInstanceTimeVarying : BmSDK.Engine.MaterialInstance
         return;
     }
 
+    private static BmSDK.FName __name_SetScalarParameterValue;
     /// <summary>
     /// Function: SetScalarParameterValue
     /// </summary>
     public unsafe override void SetScalarParameterValue(BmSDK.FName ParameterName, float Value)
     {
-        var funcManaged = this.FindFunction("SetScalarParameterValue", false);
+        var funcManaged = this.FindFunction(ref __name_SetScalarParameterValue, "SetScalarParameterValue", false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ParameterName, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Value, paramsPtr + 8);
@@ -157,12 +162,13 @@ public partial class MaterialInstanceTimeVarying : BmSDK.Engine.MaterialInstance
         return;
     }
 
+    private static BmSDK.FName __name_SetParent;
     /// <summary>
     /// Function: SetParent
     /// </summary>
     public unsafe override void SetParent(BmSDK.Engine.MaterialInterface NewParent)
     {
-        var funcManaged = this.FindFunction("SetParent", false);
+        var funcManaged = this.FindFunction(ref __name_SetParent, "SetParent", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewParent, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;

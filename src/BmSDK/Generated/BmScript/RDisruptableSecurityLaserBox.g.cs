@@ -78,23 +78,25 @@ public partial class RDisruptableSecurityLaserBox : BmSDK.BmScript.RDisruptableC
         where TComponent : class, Framework.IScriptComponent<RDisruptableSecurityLaserBox>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_ChangeState;
     /// <summary>
     /// Function: ChangeState
     /// </summary>
     public unsafe override void ChangeState()
     {
-        var funcManaged = this.FindFunction("ChangeState", false);
+        var funcManaged = this.FindFunction(ref __name_ChangeState, "ChangeState", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_SuccessfullyDisrupted;
     /// <summary>
     /// Function: SuccessfullyDisrupted
     /// </summary>
     public unsafe override void SuccessfullyDisrupted()
     {
-        var funcManaged = this.FindFunction("SuccessfullyDisrupted", false);
+        var funcManaged = this.FindFunction(ref __name_SuccessfullyDisrupted, "SuccessfullyDisrupted", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

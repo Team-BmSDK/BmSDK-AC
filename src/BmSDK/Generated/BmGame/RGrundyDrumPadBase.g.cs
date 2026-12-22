@@ -78,23 +78,26 @@ public partial class RGrundyDrumPadBase : BmSDK.Engine.SkeletalMeshActor, BmSDK.
         where TComponent : class, Framework.IScriptComponent<RGrundyDrumPadBase>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_HitByExplosion;
     /// <summary>
     /// Function: HitByExplosion
     /// </summary>
     public unsafe virtual void HitByExplosion()
     {
-        var funcManaged = this.FindFunction("HitByExplosion", false);
+        var funcManaged = this.FindFunction(ref __name_HitByExplosion, "HitByExplosion", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_GetVulnerabilityRadius;
     /// <summary>
     /// Function: GetVulnerabilityRadius
     /// </summary>
     public unsafe virtual float GetVulnerabilityRadius()
     {
-        var funcManaged = this.FindFunction("GetVulnerabilityRadius", false);
+        if (__fn_GetVulnerabilityRadius?.IsValid != true) __fn_GetVulnerabilityRadius = this.FindFunction("GetVulnerabilityRadius", true);
+        var funcManaged = __fn_GetVulnerabilityRadius;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<float>(paramsPtr + 0);

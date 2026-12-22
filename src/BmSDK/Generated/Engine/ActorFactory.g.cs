@@ -73,12 +73,13 @@ public partial class ActorFactory : BmSDK.GameObject, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<ActorFactory>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_PostCreateActor;
     /// <summary>
     /// Function: PostCreateActor
     /// </summary>
     public unsafe virtual void PostCreateActor(BmSDK.Engine.Actor NewActor)
     {
-        var funcManaged = this.FindFunction("PostCreateActor", false);
+        var funcManaged = this.FindFunction(ref __name_PostCreateActor, "PostCreateActor", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewActor, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);

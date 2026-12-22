@@ -78,12 +78,14 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<WorldInfo>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_ClearPhysicsPools;
     /// <summary>
     /// Function: ClearPhysicsPools
     /// </summary>
     public unsafe virtual void ClearPhysicsPools()
     {
-        var funcManaged = this.FindFunction("ClearPhysicsPools", false);
+        if (__fn_ClearPhysicsPools?.IsValid != true) __fn_ClearPhysicsPools = this.FindFunction("ClearPhysicsPools", true);
+        var funcManaged = __fn_ClearPhysicsPools;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -96,12 +98,14 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_BeginHostMigration;
     /// <summary>
     /// Function: BeginHostMigration
     /// </summary>
     public unsafe virtual bool BeginHostMigration()
     {
-        var funcManaged = this.FindFunction("BeginHostMigration", false);
+        if (__fn_BeginHostMigration?.IsValid != true) __fn_BeginHostMigration = this.FindFunction("BeginHostMigration", true);
+        var funcManaged = __fn_BeginHostMigration;
         byte* paramsPtr = stackalloc byte[4];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -114,12 +118,14 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_GetWorldInfo;
     /// <summary>
     /// Function: GetWorldInfo
     /// </summary>
     public unsafe static BmSDK.Engine.WorldInfo GetWorldInfo()
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("GetWorldInfo", true);
+        if (__fn_GetWorldInfo?.IsValid != true) __fn_GetWorldInfo = StaticClass().DefaultObject.FindFunction("GetWorldInfo", true);
+        var funcManaged = __fn_GetWorldInfo;
         byte* paramsPtr = stackalloc byte[4];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -132,12 +138,14 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.WorldInfo>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_GetWorldFractureSettings;
     /// <summary>
     /// Function: GetWorldFractureSettings
     /// </summary>
     public unsafe virtual BmSDK.Engine.WorldInfo.FWorldFractureSettings GetWorldFractureSettings()
     {
-        var funcManaged = this.FindFunction("GetWorldFractureSettings", false);
+        if (__fn_GetWorldFractureSettings?.IsValid != true) __fn_GetWorldFractureSettings = this.FindFunction("GetWorldFractureSettings", true);
+        var funcManaged = __fn_GetWorldFractureSettings;
         byte* paramsPtr = stackalloc byte[28];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -150,12 +158,14 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.WorldInfo.FWorldFractureSettings>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_DoMemoryTracking;
     /// <summary>
     /// Function: DoMemoryTracking
     /// </summary>
     public unsafe virtual void DoMemoryTracking()
     {
-        var funcManaged = this.FindFunction("DoMemoryTracking", false);
+        if (__fn_DoMemoryTracking?.IsValid != true) __fn_DoMemoryTracking = this.FindFunction("DoMemoryTracking", true);
+        var funcManaged = __fn_DoMemoryTracking;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -168,12 +178,14 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_GetMapName;
     /// <summary>
     /// Function: GetMapName
     /// </summary>
     public unsafe virtual BmSDK.FString GetMapName(bool bIncludePrefix = default)
     {
-        var funcManaged = this.FindFunction("GetMapName", false);
+        if (__fn_GetMapName?.IsValid != true) __fn_GetMapName = this.FindFunction("GetMapName", true);
+        var funcManaged = __fn_GetMapName;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bIncludePrefix, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -187,12 +199,14 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(paramsPtr + 4);
     }
 
+    private static BmSDK.Function __fn_IsInSeamlessTravel;
     /// <summary>
     /// Function: IsInSeamlessTravel
     /// </summary>
     public unsafe virtual bool IsInSeamlessTravel()
     {
-        var funcManaged = this.FindFunction("IsInSeamlessTravel", false);
+        if (__fn_IsInSeamlessTravel?.IsValid != true) __fn_IsInSeamlessTravel = this.FindFunction("IsInSeamlessTravel", true);
+        var funcManaged = __fn_IsInSeamlessTravel;
         byte* paramsPtr = stackalloc byte[4];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -205,12 +219,14 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_SeamlessTravel;
     /// <summary>
     /// Function: SeamlessTravel
     /// </summary>
     public unsafe virtual void SeamlessTravel(BmSDK.FString URL, bool bAbsolute = default, BmSDK.GameObject.FGuid MapPackageGuid = default)
     {
-        var funcManaged = this.FindFunction("SeamlessTravel", false);
+        if (__fn_SeamlessTravel?.IsValid != true) __fn_SeamlessTravel = this.FindFunction("SeamlessTravel", true);
+        var funcManaged = __fn_SeamlessTravel;
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(URL, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bAbsolute, paramsPtr + 12);
@@ -226,12 +242,14 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_CommitMapChange;
     /// <summary>
     /// Function: CommitMapChange
     /// </summary>
     public unsafe virtual void CommitMapChange()
     {
-        var funcManaged = this.FindFunction("CommitMapChange", false);
+        if (__fn_CommitMapChange?.IsValid != true) __fn_CommitMapChange = this.FindFunction("CommitMapChange", true);
+        var funcManaged = __fn_CommitMapChange;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -244,12 +262,14 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_CancelPendingMapChange;
     /// <summary>
     /// Function: CancelPendingMapChange
     /// </summary>
     public unsafe virtual void CancelPendingMapChange()
     {
-        var funcManaged = this.FindFunction("CancelPendingMapChange", false);
+        if (__fn_CancelPendingMapChange?.IsValid != true) __fn_CancelPendingMapChange = this.FindFunction("CancelPendingMapChange", true);
+        var funcManaged = __fn_CancelPendingMapChange;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -262,12 +282,14 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_IsMapChangeReady;
     /// <summary>
     /// Function: IsMapChangeReady
     /// </summary>
     public unsafe virtual bool IsMapChangeReady()
     {
-        var funcManaged = this.FindFunction("IsMapChangeReady", false);
+        if (__fn_IsMapChangeReady?.IsValid != true) __fn_IsMapChangeReady = this.FindFunction("IsMapChangeReady", true);
+        var funcManaged = __fn_IsMapChangeReady;
         byte* paramsPtr = stackalloc byte[4];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -280,12 +302,14 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_IsPreparingMapChange;
     /// <summary>
     /// Function: IsPreparingMapChange
     /// </summary>
     public unsafe virtual bool IsPreparingMapChange()
     {
-        var funcManaged = this.FindFunction("IsPreparingMapChange", false);
+        if (__fn_IsPreparingMapChange?.IsValid != true) __fn_IsPreparingMapChange = this.FindFunction("IsPreparingMapChange", true);
+        var funcManaged = __fn_IsPreparingMapChange;
         byte* paramsPtr = stackalloc byte[4];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -298,12 +322,14 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_PrepareMapChange;
     /// <summary>
     /// Function: PrepareMapChange
     /// </summary>
     public unsafe virtual void PrepareMapChange(out BmSDK.TArray<BmSDK.FName> LevelNames, out BmSDK.TArray<BmSDK.FName> LevelsToNotMakeVisible)
     {
-        var funcManaged = this.FindFunction("PrepareMapChange", false);
+        if (__fn_PrepareMapChange?.IsValid != true) __fn_PrepareMapChange = this.FindFunction("PrepareMapChange", true);
+        var funcManaged = __fn_PrepareMapChange;
         byte* paramsPtr = stackalloc byte[24];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -318,12 +344,14 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_NotifyMatchStarted;
     /// <summary>
     /// Function: NotifyMatchStarted
     /// </summary>
     public unsafe virtual void NotifyMatchStarted(bool bShouldActivateLevelStartupEvents = default, bool bShouldActivateLevelBeginningEvents = default, bool bShouldActivateLevelLoadedEvents = default)
     {
-        var funcManaged = this.FindFunction("NotifyMatchStarted", false);
+        if (__fn_NotifyMatchStarted?.IsValid != true) __fn_NotifyMatchStarted = this.FindFunction("NotifyMatchStarted", true);
+        var funcManaged = __fn_NotifyMatchStarted;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bShouldActivateLevelStartupEvents, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bShouldActivateLevelBeginningEvents, paramsPtr + 4);
@@ -339,12 +367,14 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_NavigationPointCheck;
     /// <summary>
     /// Function: NavigationPointCheck
     /// </summary>
     public unsafe virtual void NavigationPointCheck(System.Numerics.Vector3 Point, System.Numerics.Vector3 Extent, out BmSDK.TArray<BmSDK.Engine.NavigationPoint> Navs, out BmSDK.TArray<BmSDK.Engine.ReachSpec> Specs)
     {
-        var funcManaged = this.FindFunction("NavigationPointCheck", false);
+        if (__fn_NavigationPointCheck?.IsValid != true) __fn_NavigationPointCheck = this.FindFunction("NavigationPointCheck", true);
+        var funcManaged = __fn_NavigationPointCheck;
         byte* paramsPtr = stackalloc byte[48];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Point, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Extent, paramsPtr + 12);
@@ -361,45 +391,50 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.FName __name_Reset;
     /// <summary>
     /// Function: Reset
     /// </summary>
     public unsafe override void Reset()
     {
-        var funcManaged = this.FindFunction("Reset", false);
+        var funcManaged = this.FindFunction(ref __name_Reset, "Reset", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_PostBeginPlay;
     /// <summary>
     /// Function: PostBeginPlay
     /// </summary>
     public unsafe override void PostBeginPlay()
     {
-        var funcManaged = this.FindFunction("PostBeginPlay", false);
+        var funcManaged = this.FindFunction(ref __name_PostBeginPlay, "PostBeginPlay", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_PreBeginPlay;
     /// <summary>
     /// Function: PreBeginPlay
     /// </summary>
     public unsafe override void PreBeginPlay()
     {
-        var funcManaged = this.FindFunction("PreBeginPlay", false);
+        var funcManaged = this.FindFunction(ref __name_PreBeginPlay, "PreBeginPlay", false);
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_ServerTravel;
     /// <summary>
     /// Function: ServerTravel
     /// </summary>
     public unsafe virtual void ServerTravel(BmSDK.FString URL, bool bAbsolute = default, bool bShouldSkipGameNotify = default)
     {
-        var funcManaged = this.FindFunction("ServerTravel", false);
+        if (__fn_ServerTravel?.IsValid != true) __fn_ServerTravel = this.FindFunction("ServerTravel", true);
+        var funcManaged = __fn_ServerTravel;
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(URL, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bAbsolute, paramsPtr + 12);
@@ -408,12 +443,14 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_VerifyNavList;
     /// <summary>
     /// Function: VerifyNavList
     /// </summary>
     public unsafe virtual void VerifyNavList()
     {
-        var funcManaged = this.FindFunction("VerifyNavList", false);
+        if (__fn_VerifyNavList?.IsValid != true) __fn_VerifyNavList = this.FindFunction("VerifyNavList", true);
+        var funcManaged = __fn_VerifyNavList;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -426,12 +463,14 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_ForceGarbageCollection;
     /// <summary>
     /// Function: ForceGarbageCollection
     /// </summary>
     public unsafe virtual void ForceGarbageCollection(bool bFullPurge = default)
     {
-        var funcManaged = this.FindFunction("ForceGarbageCollection", false);
+        if (__fn_ForceGarbageCollection?.IsValid != true) __fn_ForceGarbageCollection = this.FindFunction("ForceGarbageCollection", true);
+        var funcManaged = __fn_ForceGarbageCollection;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bFullPurge, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -445,12 +484,14 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_IsPlayInEditor;
     /// <summary>
     /// Function: IsPlayInEditor
     /// </summary>
     public unsafe static bool IsPlayInEditor()
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("IsPlayInEditor", true);
+        if (__fn_IsPlayInEditor?.IsValid != true) __fn_IsPlayInEditor = StaticClass().DefaultObject.FindFunction("IsPlayInEditor", true);
+        var funcManaged = __fn_IsPlayInEditor;
         byte* paramsPtr = stackalloc byte[4];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -463,12 +504,14 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_IsShippingBuild;
     /// <summary>
     /// Function: IsShippingBuild
     /// </summary>
     public unsafe static bool IsShippingBuild()
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("IsShippingBuild", true);
+        if (__fn_IsShippingBuild?.IsValid != true) __fn_IsShippingBuild = StaticClass().DefaultObject.FindFunction("IsShippingBuild", true);
+        var funcManaged = __fn_IsShippingBuild;
         byte* paramsPtr = stackalloc byte[4];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -481,12 +524,14 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_IsConsoleBuild;
     /// <summary>
     /// Function: IsConsoleBuild
     /// </summary>
     public unsafe static bool IsConsoleBuild(BmSDK.Engine.WorldInfo.EConsoleType ConsoleType = default)
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("IsConsoleBuild", true);
+        if (__fn_IsConsoleBuild?.IsValid != true) __fn_IsConsoleBuild = StaticClass().DefaultObject.FindFunction("IsConsoleBuild", true);
+        var funcManaged = __fn_IsConsoleBuild;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ConsoleType, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -500,12 +545,14 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 4);
     }
 
+    private static BmSDK.Function __fn_IsDemoBuild;
     /// <summary>
     /// Function: IsDemoBuild
     /// </summary>
     public unsafe static bool IsDemoBuild()
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("IsDemoBuild", true);
+        if (__fn_IsDemoBuild?.IsValid != true) __fn_IsDemoBuild = StaticClass().DefaultObject.FindFunction("IsDemoBuild", true);
+        var funcManaged = __fn_IsDemoBuild;
         byte* paramsPtr = stackalloc byte[4];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -518,12 +565,14 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_GetLocalURL;
     /// <summary>
     /// Function: GetLocalURL
     /// </summary>
     public unsafe virtual BmSDK.FString GetLocalURL()
     {
-        var funcManaged = this.FindFunction("GetLocalURL", false);
+        if (__fn_GetLocalURL?.IsValid != true) __fn_GetLocalURL = this.FindFunction("GetLocalURL", true);
+        var funcManaged = __fn_GetLocalURL;
         byte* paramsPtr = stackalloc byte[12];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -536,12 +585,14 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_GetGameSequence;
     /// <summary>
     /// Function: GetGameSequence
     /// </summary>
     public unsafe virtual BmSDK.Engine.Sequence GetGameSequence()
     {
-        var funcManaged = this.FindFunction("GetGameSequence", false);
+        if (__fn_GetGameSequence?.IsValid != true) __fn_GetGameSequence = this.FindFunction("GetGameSequence", true);
+        var funcManaged = __fn_GetGameSequence;
         byte* paramsPtr = stackalloc byte[4];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -554,12 +605,13 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Sequence>(paramsPtr + 0);
     }
 
+    private static BmSDK.FName __name_GetGravityZ;
     /// <summary>
     /// Function: GetGravityZ
     /// </summary>
     public unsafe override float GetGravityZ()
     {
-        var funcManaged = this.FindFunction("GetGravityZ", false);
+        var funcManaged = this.FindFunction(ref __name_GetGravityZ, "GetGravityZ", false);
         byte* paramsPtr = stackalloc byte[4];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -572,24 +624,27 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<float>(paramsPtr + 0);
     }
 
+    private static BmSDK.FName __name_ReplicatedEvent;
     /// <summary>
     /// Function: ReplicatedEvent
     /// </summary>
     public unsafe override void ReplicatedEvent(BmSDK.FName VarName)
     {
-        var funcManaged = this.FindFunction("ReplicatedEvent", false);
+        var funcManaged = this.FindFunction(ref __name_ReplicatedEvent, "ReplicatedEvent", false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(VarName, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_GetNavMeshPathGoalEvaluatorFromCache;
     /// <summary>
     /// Function: GetNavMeshPathGoalEvaluatorFromCache
     /// </summary>
     public unsafe virtual BmSDK.Engine.NavMeshPathGoalEvaluator GetNavMeshPathGoalEvaluatorFromCache(BmSDK.Class GoalEvalClass, BmSDK.Engine.NavigationHandle Requestor)
     {
-        var funcManaged = this.FindFunction("GetNavMeshPathGoalEvaluatorFromCache", false);
+        if (__fn_GetNavMeshPathGoalEvaluatorFromCache?.IsValid != true) __fn_GetNavMeshPathGoalEvaluatorFromCache = this.FindFunction("GetNavMeshPathGoalEvaluatorFromCache", true);
+        var funcManaged = __fn_GetNavMeshPathGoalEvaluatorFromCache;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(GoalEvalClass, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Requestor, paramsPtr + 4);
@@ -604,12 +659,14 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.NavMeshPathGoalEvaluator>(paramsPtr + 8);
     }
 
+    private static BmSDK.Function __fn_GetNavMeshPathConstraintFromCache;
     /// <summary>
     /// Function: GetNavMeshPathConstraintFromCache
     /// </summary>
     public unsafe virtual BmSDK.Engine.NavMeshPathConstraint GetNavMeshPathConstraintFromCache(BmSDK.Class ConstraintClass, BmSDK.Engine.NavigationHandle Requestor)
     {
-        var funcManaged = this.FindFunction("GetNavMeshPathConstraintFromCache", false);
+        if (__fn_GetNavMeshPathConstraintFromCache?.IsValid != true) __fn_GetNavMeshPathConstraintFromCache = this.FindFunction("GetNavMeshPathConstraintFromCache", true);
+        var funcManaged = __fn_GetNavMeshPathConstraintFromCache;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ConstraintClass, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Requestor, paramsPtr + 4);
@@ -624,12 +681,14 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.NavMeshPathConstraint>(paramsPtr + 8);
     }
 
+    private static BmSDK.Function __fn_ReleaseCachedConstraintsAndEvaluators;
     /// <summary>
     /// Function: ReleaseCachedConstraintsAndEvaluators
     /// </summary>
     public unsafe virtual void ReleaseCachedConstraintsAndEvaluators()
     {
-        var funcManaged = this.FindFunction("ReleaseCachedConstraintsAndEvaluators", false);
+        if (__fn_ReleaseCachedConstraintsAndEvaluators?.IsValid != true) __fn_ReleaseCachedConstraintsAndEvaluators = this.FindFunction("ReleaseCachedConstraintsAndEvaluators", true);
+        var funcManaged = __fn_ReleaseCachedConstraintsAndEvaluators;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;

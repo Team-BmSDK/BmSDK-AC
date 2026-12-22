@@ -78,45 +78,53 @@ public partial class RSeqAct_NewCombatMusic : BmSDK.Engine.SeqAct_Latent, BmSDK.
         where TComponent : class, Framework.IScriptComponent<RSeqAct_NewCombatMusic>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_GetObjClassVersion;
     /// <summary>
     /// Function: GetObjClassVersion
     /// </summary>
     public unsafe static int GetObjClassVersion()
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("GetObjClassVersion", true);
+        if (__fn_GetObjClassVersion?.IsValid != true) __fn_GetObjClassVersion = StaticClass().DefaultObject.FindFunction("GetObjClassVersion", true);
+        var funcManaged = __fn_GetObjClassVersion;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(StaticClass().DefaultObject.Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<int>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_StopAll;
     /// <summary>
     /// Function: StopAll
     /// </summary>
     public unsafe virtual void StopAll()
     {
-        var funcManaged = this.FindFunction("StopAll", false);
+        if (__fn_StopAll?.IsValid != true) __fn_StopAll = this.FindFunction("StopAll", true);
+        var funcManaged = __fn_StopAll;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_StartIntro;
     /// <summary>
     /// Function: StartIntro
     /// </summary>
     public unsafe virtual void StartIntro()
     {
-        var funcManaged = this.FindFunction("StartIntro", false);
+        if (__fn_StartIntro?.IsValid != true) __fn_StartIntro = this.FindFunction("StartIntro", true);
+        var funcManaged = __fn_StartIntro;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_OnAudioMarker;
     /// <summary>
     /// Function: OnAudioMarker
     /// </summary>
     public unsafe virtual void OnAudioMarker(BmSDK.Engine.AudioComponent AC, BmSDK.FString MarkerName)
     {
-        var funcManaged = this.FindFunction("OnAudioMarker", false);
+        if (__fn_OnAudioMarker?.IsValid != true) __fn_OnAudioMarker = this.FindFunction("OnAudioMarker", true);
+        var funcManaged = __fn_OnAudioMarker;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(AC, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(MarkerName, paramsPtr + 4);
@@ -124,12 +132,14 @@ public partial class RSeqAct_NewCombatMusic : BmSDK.Engine.SeqAct_Latent, BmSDK.
         return;
     }
 
+    private static BmSDK.Function __fn_OnAudioMarkerIntro;
     /// <summary>
     /// Function: OnAudioMarkerIntro
     /// </summary>
     public unsafe virtual void OnAudioMarkerIntro(BmSDK.Engine.AudioComponent AC, BmSDK.FString MarkerName)
     {
-        var funcManaged = this.FindFunction("OnAudioMarkerIntro", false);
+        if (__fn_OnAudioMarkerIntro?.IsValid != true) __fn_OnAudioMarkerIntro = this.FindFunction("OnAudioMarkerIntro", true);
+        var funcManaged = __fn_OnAudioMarkerIntro;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(AC, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(MarkerName, paramsPtr + 4);
@@ -137,35 +147,40 @@ public partial class RSeqAct_NewCombatMusic : BmSDK.Engine.SeqAct_Latent, BmSDK.
         return;
     }
 
+    private static BmSDK.Function __fn_UpdateKOCounter;
     /// <summary>
     /// Function: UpdateKOCounter
     /// </summary>
     public unsafe virtual void UpdateKOCounter()
     {
-        var funcManaged = this.FindFunction("UpdateKOCounter", false);
+        if (__fn_UpdateKOCounter?.IsValid != true) __fn_UpdateKOCounter = this.FindFunction("UpdateKOCounter", true);
+        var funcManaged = __fn_UpdateKOCounter;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_CheckForBMDead;
     /// <summary>
     /// Function: CheckForBMDead
     /// </summary>
     public unsafe virtual bool CheckForBMDead(float DeltaTime)
     {
-        var funcManaged = this.FindFunction("CheckForBMDead", false);
+        if (__fn_CheckForBMDead?.IsValid != true) __fn_CheckForBMDead = this.FindFunction("CheckForBMDead", true);
+        var funcManaged = __fn_CheckForBMDead;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 4);
     }
 
+    private static BmSDK.FName __name_Update;
     /// <summary>
     /// Function: Update
     /// </summary>
     public unsafe override bool Update(float DeltaTime)
     {
-        var funcManaged = this.FindFunction("Update", false);
+        var funcManaged = this.FindFunction(ref __name_Update, "Update", false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);

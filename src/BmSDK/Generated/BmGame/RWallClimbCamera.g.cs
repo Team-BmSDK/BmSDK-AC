@@ -78,12 +78,14 @@ public partial class RWallClimbCamera : BmSDK.BmGame.RCameraActor, BmSDK.IGameOb
         where TComponent : class, Framework.IScriptComponent<RWallClimbCamera>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_DoSmoothCameraCollision;
     /// <summary>
     /// Function: DoSmoothCameraCollision
     /// </summary>
     public unsafe virtual System.Numerics.Vector3 DoSmoothCameraCollision(System.Numerics.Vector3 NewPos, System.Numerics.Vector3 FallBackPosition, bool bDoSmoothing = default)
     {
-        var funcManaged = this.FindFunction("DoSmoothCameraCollision", false);
+        if (__fn_DoSmoothCameraCollision?.IsValid != true) __fn_DoSmoothCameraCollision = this.FindFunction("DoSmoothCameraCollision", true);
+        var funcManaged = __fn_DoSmoothCameraCollision;
         byte* paramsPtr = stackalloc byte[40];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewPos, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(FallBackPosition, paramsPtr + 12);
@@ -99,24 +101,28 @@ public partial class RWallClimbCamera : BmSDK.BmGame.RCameraActor, BmSDK.IGameOb
         return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 28);
     }
 
+    private static BmSDK.Function __fn_LookAround;
     /// <summary>
     /// Function: LookAround
     /// </summary>
     public unsafe virtual void LookAround(float DeltaTime)
     {
-        var funcManaged = this.FindFunction("LookAround", false);
+        if (__fn_LookAround?.IsValid != true) __fn_LookAround = this.FindFunction("LookAround", true);
+        var funcManaged = __fn_LookAround;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_convergei;
     /// <summary>
     /// Function: convergei
     /// </summary>
     public unsafe virtual void convergei(out int Value, int targetv, int Speed, int tolerance = default)
     {
-        var funcManaged = this.FindFunction("convergei", false);
+        if (__fn_convergei?.IsValid != true) __fn_convergei = this.FindFunction("convergei", true);
+        var funcManaged = __fn_convergei;
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(targetv, paramsPtr + 4);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Speed, paramsPtr + 8);
@@ -126,35 +132,40 @@ public partial class RWallClimbCamera : BmSDK.BmGame.RCameraActor, BmSDK.IGameOb
         return;
     }
 
+    private static BmSDK.Function __fn_ExitCamera;
     /// <summary>
     /// Function: ExitCamera
     /// </summary>
     public unsafe virtual void ExitCamera()
     {
-        var funcManaged = this.FindFunction("ExitCamera", false);
+        if (__fn_ExitCamera?.IsValid != true) __fn_ExitCamera = this.FindFunction("ExitCamera", true);
+        var funcManaged = __fn_ExitCamera;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_Tick;
     /// <summary>
     /// Function: Tick
     /// </summary>
     public unsafe override void Tick(float DeltaTime)
     {
-        var funcManaged = this.FindFunction("Tick", false);
+        var funcManaged = this.FindFunction(ref __name_Tick, "Tick", false);
         byte* paramsPtr = stackalloc byte[172];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_converger;
     /// <summary>
     /// Function: converger
     /// </summary>
     public unsafe virtual void converger(float Delta, out BmSDK.Rotator Value, BmSDK.Rotator targetv, float Speed, float tolerance = default)
     {
-        var funcManaged = this.FindFunction("converger", false);
+        if (__fn_converger?.IsValid != true) __fn_converger = this.FindFunction("converger", true);
+        var funcManaged = __fn_converger;
         byte* paramsPtr = stackalloc byte[48];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Delta, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(targetv, paramsPtr + 16);
@@ -165,24 +176,28 @@ public partial class RWallClimbCamera : BmSDK.BmGame.RCameraActor, BmSDK.IGameOb
         return;
     }
 
+    private static BmSDK.Function __fn_sizer;
     /// <summary>
     /// Function: sizer
     /// </summary>
     public unsafe virtual float sizer(BmSDK.Rotator R)
     {
-        var funcManaged = this.FindFunction("sizer", false);
+        if (__fn_sizer?.IsValid != true) __fn_sizer = this.FindFunction("sizer", true);
+        var funcManaged = __fn_sizer;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(R, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<float>(paramsPtr + 12);
     }
 
+    private static BmSDK.Function __fn_converge;
     /// <summary>
     /// Function: converge
     /// </summary>
     public unsafe virtual void converge(float Delta, out System.Numerics.Vector3 Value, System.Numerics.Vector3 targetv, out System.Numerics.Vector3 LastSpeed, float Speed, float tolerance = default, bool bOvershoot = default)
     {
-        var funcManaged = this.FindFunction("converge", false);
+        if (__fn_converge?.IsValid != true) __fn_converge = this.FindFunction("converge", true);
+        var funcManaged = __fn_converge;
         byte* paramsPtr = stackalloc byte[124];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Delta, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(targetv, paramsPtr + 16);
@@ -195,46 +210,54 @@ public partial class RWallClimbCamera : BmSDK.BmGame.RCameraActor, BmSDK.IGameOb
         return;
     }
 
+    private static BmSDK.Function __fn_GetRootLocation;
     /// <summary>
     /// Function: GetRootLocation
     /// </summary>
     public unsafe virtual System.Numerics.Vector3 GetRootLocation()
     {
-        var funcManaged = this.FindFunction("GetRootLocation", false);
+        if (__fn_GetRootLocation?.IsValid != true) __fn_GetRootLocation = this.FindFunction("GetRootLocation", true);
+        var funcManaged = __fn_GetRootLocation;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_GetWallTargetLocation;
     /// <summary>
     /// Function: GetWallTargetLocation
     /// </summary>
     public unsafe virtual System.Numerics.Vector3 GetWallTargetLocation(out System.Numerics.Vector3 NextLoc)
     {
-        var funcManaged = this.FindFunction("GetWallTargetLocation", false);
+        if (__fn_GetWallTargetLocation?.IsValid != true) __fn_GetWallTargetLocation = this.FindFunction("GetWallTargetLocation", true);
+        var funcManaged = __fn_GetWallTargetLocation;
         byte* paramsPtr = stackalloc byte[36];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         NextLoc = BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 12);
     }
 
+    private static BmSDK.Function __fn_StartExitCamera;
     /// <summary>
     /// Function: StartExitCamera
     /// </summary>
     public unsafe virtual void StartExitCamera()
     {
-        var funcManaged = this.FindFunction("StartExitCamera", false);
+        if (__fn_StartExitCamera?.IsValid != true) __fn_StartExitCamera = this.FindFunction("StartExitCamera", true);
+        var funcManaged = __fn_StartExitCamera;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_GoToFinalPosition;
     /// <summary>
     /// Function: GoToFinalPosition
     /// </summary>
     public unsafe virtual void GoToFinalPosition(bool bEndsHanging, bool bEndsOnRailing = default)
     {
-        var funcManaged = this.FindFunction("GoToFinalPosition", false);
+        if (__fn_GoToFinalPosition?.IsValid != true) __fn_GoToFinalPosition = this.FindFunction("GoToFinalPosition", true);
+        var funcManaged = __fn_GoToFinalPosition;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bEndsHanging, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bEndsOnRailing, paramsPtr + 4);
@@ -242,12 +265,14 @@ public partial class RWallClimbCamera : BmSDK.BmGame.RCameraActor, BmSDK.IGameOb
         return;
     }
 
+    private static BmSDK.Function __fn_UpdatePoints;
     /// <summary>
     /// Function: UpdatePoints
     /// </summary>
     public unsafe virtual void UpdatePoints(System.Numerics.Vector3 CurrentLocation, int NewNextClimbIndex = default, int FirstClimbPointIndex = default, bool bInitialUpdate = default)
     {
-        var funcManaged = this.FindFunction("UpdatePoints", false);
+        if (__fn_UpdatePoints?.IsValid != true) __fn_UpdatePoints = this.FindFunction("UpdatePoints", true);
+        var funcManaged = __fn_UpdatePoints;
         byte* paramsPtr = stackalloc byte[28];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(CurrentLocation, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewNextClimbIndex, paramsPtr + 12);
@@ -257,12 +282,14 @@ public partial class RWallClimbCamera : BmSDK.BmGame.RCameraActor, BmSDK.IGameOb
         return;
     }
 
+    private static BmSDK.Function __fn_SetUpCamera;
     /// <summary>
     /// Function: SetUpCamera
     /// </summary>
     public unsafe virtual void SetUpCamera(BmSDK.BmGame.RPlayerController NewPC, System.Numerics.Vector3 CurrentLocation, int FirstClimbPointIndex = default, bool bFromSwing = default)
     {
-        var funcManaged = this.FindFunction("SetUpCamera", false);
+        if (__fn_SetUpCamera?.IsValid != true) __fn_SetUpCamera = this.FindFunction("SetUpCamera", true);
+        var funcManaged = __fn_SetUpCamera;
         byte* paramsPtr = stackalloc byte[36];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewPC, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(CurrentLocation, paramsPtr + 4);

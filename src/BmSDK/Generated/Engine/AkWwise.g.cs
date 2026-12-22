@@ -73,12 +73,14 @@ public partial class AkWwise : BmSDK.GameObject, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<AkWwise>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_FullReset;
     /// <summary>
     /// Function: FullReset
     /// </summary>
     public unsafe static void FullReset()
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("FullReset", true);
+        if (__fn_FullReset?.IsValid != true) __fn_FullReset = StaticClass().DefaultObject.FindFunction("FullReset", true);
+        var funcManaged = __fn_FullReset;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -91,12 +93,14 @@ public partial class AkWwise : BmSDK.GameObject, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_ResetSurveillanceDialogue;
     /// <summary>
     /// Function: ResetSurveillanceDialogue
     /// </summary>
     public unsafe static void ResetSurveillanceDialogue()
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("ResetSurveillanceDialogue", true);
+        if (__fn_ResetSurveillanceDialogue?.IsValid != true) __fn_ResetSurveillanceDialogue = StaticClass().DefaultObject.FindFunction("ResetSurveillanceDialogue", true);
+        var funcManaged = __fn_ResetSurveillanceDialogue;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -109,12 +113,14 @@ public partial class AkWwise : BmSDK.GameObject, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_NotifySurveillanceDialogue;
     /// <summary>
     /// Function: NotifySurveillanceDialogue
     /// </summary>
     public unsafe static void NotifySurveillanceDialogue(BmSDK.Engine.Actor Speaker, float SurvRange, int SurvConversation = default)
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("NotifySurveillanceDialogue", true);
+        if (__fn_NotifySurveillanceDialogue?.IsValid != true) __fn_NotifySurveillanceDialogue = StaticClass().DefaultObject.FindFunction("NotifySurveillanceDialogue", true);
+        var funcManaged = __fn_NotifySurveillanceDialogue;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Speaker, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(SurvRange, paramsPtr + 4);
@@ -130,12 +136,14 @@ public partial class AkWwise : BmSDK.GameObject, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_StartCustomAudioEvent;
     /// <summary>
     /// Function: StartCustomAudioEvent
     /// </summary>
     public unsafe static BmSDK.Engine.AkWwise.FAkSoundHandle StartCustomAudioEvent(BmSDK.Engine.Actor Parent, BmSDK.FString EventName)
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("StartCustomAudioEvent", true);
+        if (__fn_StartCustomAudioEvent?.IsValid != true) __fn_StartCustomAudioEvent = StaticClass().DefaultObject.FindFunction("StartCustomAudioEvent", true);
+        var funcManaged = __fn_StartCustomAudioEvent;
         byte* paramsPtr = stackalloc byte[28];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Parent, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(EventName, paramsPtr + 4);
@@ -150,12 +158,14 @@ public partial class AkWwise : BmSDK.GameObject, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AkWwise.FAkSoundHandle>(paramsPtr + 16);
     }
 
+    private static BmSDK.Function __fn_UnregisterMusicCallback;
     /// <summary>
     /// Function: UnregisterMusicCallback
     /// </summary>
     public unsafe static void UnregisterMusicCallback(BmSDK.GameObject CallbackOwner)
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("UnregisterMusicCallback", true);
+        if (__fn_UnregisterMusicCallback?.IsValid != true) __fn_UnregisterMusicCallback = StaticClass().DefaultObject.FindFunction("UnregisterMusicCallback", true);
+        var funcManaged = __fn_UnregisterMusicCallback;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(CallbackOwner, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -169,12 +179,14 @@ public partial class AkWwise : BmSDK.GameObject, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_RegisterMusicCallback;
     /// <summary>
     /// Function: RegisterMusicCallback
     /// </summary>
     public unsafe static bool RegisterMusicCallback(int CallbackFlags, System.IntPtr MusicCallbackDelegate, bool UnregisterOnStop = default)
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("RegisterMusicCallback", true);
+        if (__fn_RegisterMusicCallback?.IsValid != true) __fn_RegisterMusicCallback = StaticClass().DefaultObject.FindFunction("RegisterMusicCallback", true);
+        var funcManaged = __fn_RegisterMusicCallback;
         byte* paramsPtr = stackalloc byte[24];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(CallbackFlags, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(MusicCallbackDelegate, paramsPtr + 4);
@@ -190,12 +202,14 @@ public partial class AkWwise : BmSDK.GameObject, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 20);
     }
 
+    private static BmSDK.Function __fn_SetMusicGameplayState;
     /// <summary>
     /// Function: SetMusicGameplayState
     /// </summary>
     public unsafe static void SetMusicGameplayState(BmSDK.FString GameplayName)
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("SetMusicGameplayState", true);
+        if (__fn_SetMusicGameplayState?.IsValid != true) __fn_SetMusicGameplayState = StaticClass().DefaultObject.FindFunction("SetMusicGameplayState", true);
+        var funcManaged = __fn_SetMusicGameplayState;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(GameplayName, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -209,12 +223,14 @@ public partial class AkWwise : BmSDK.GameObject, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_CancelAudioCallbacks;
     /// <summary>
     /// Function: CancelAudioCallbacks
     /// </summary>
     public unsafe static void CancelAudioCallbacks(BmSDK.GameObject OwnerObject)
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("CancelAudioCallbacks", true);
+        if (__fn_CancelAudioCallbacks?.IsValid != true) __fn_CancelAudioCallbacks = StaticClass().DefaultObject.FindFunction("CancelAudioCallbacks", true);
+        var funcManaged = __fn_CancelAudioCallbacks;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(OwnerObject, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -228,12 +244,14 @@ public partial class AkWwise : BmSDK.GameObject, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_IsSoundHandleValid;
     /// <summary>
     /// Function: IsSoundHandleValid
     /// </summary>
     public unsafe static bool IsSoundHandleValid(out BmSDK.Engine.AkWwise.FAkSoundHandle SoundHandleToTest)
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("IsSoundHandleValid", true);
+        if (__fn_IsSoundHandleValid?.IsValid != true) __fn_IsSoundHandleValid = StaticClass().DefaultObject.FindFunction("IsSoundHandleValid", true);
+        var funcManaged = __fn_IsSoundHandleValid;
         byte* paramsPtr = stackalloc byte[16];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -247,12 +265,14 @@ public partial class AkWwise : BmSDK.GameObject, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 12);
     }
 
+    private static BmSDK.Function __fn_StartCollisionAudioEvent;
     /// <summary>
     /// Function: StartCollisionAudioEvent
     /// </summary>
     public unsafe static void StartCollisionAudioEvent(BmSDK.Engine.AkEvent CollisionEvent, BmSDK.Engine.Actor CollidingActor, System.Numerics.Vector3 CollisionPosition, float CollisionVelocity, float CollisionStrength)
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("StartCollisionAudioEvent", true);
+        if (__fn_StartCollisionAudioEvent?.IsValid != true) __fn_StartCollisionAudioEvent = StaticClass().DefaultObject.FindFunction("StartCollisionAudioEvent", true);
+        var funcManaged = __fn_StartCollisionAudioEvent;
         byte* paramsPtr = stackalloc byte[28];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(CollisionEvent, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(CollidingActor, paramsPtr + 4);
@@ -270,12 +290,14 @@ public partial class AkWwise : BmSDK.GameObject, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_SetGlobalAudioState;
     /// <summary>
     /// Function: SetGlobalAudioState
     /// </summary>
     public unsafe static void SetGlobalAudioState(BmSDK.Engine.AkStateName StateName)
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("SetGlobalAudioState", true);
+        if (__fn_SetGlobalAudioState?.IsValid != true) __fn_SetGlobalAudioState = StaticClass().DefaultObject.FindFunction("SetGlobalAudioState", true);
+        var funcManaged = __fn_SetGlobalAudioState;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(StateName, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -289,12 +311,14 @@ public partial class AkWwise : BmSDK.GameObject, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_SetGlobalStickyParameterEx;
     /// <summary>
     /// Function: SetGlobalStickyParameterEx
     /// </summary>
     public unsafe static void SetGlobalStickyParameterEx(BmSDK.Engine.AkParameterName ParamName, float ParamValue, float NewReleaseValue, float NewReleaseTime, float NewSustainTime, float NewAttackTime, bool AllowPause)
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("SetGlobalStickyParameterEx", true);
+        if (__fn_SetGlobalStickyParameterEx?.IsValid != true) __fn_SetGlobalStickyParameterEx = StaticClass().DefaultObject.FindFunction("SetGlobalStickyParameterEx", true);
+        var funcManaged = __fn_SetGlobalStickyParameterEx;
         byte* paramsPtr = stackalloc byte[28];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ParamName, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ParamValue, paramsPtr + 4);
@@ -314,12 +338,14 @@ public partial class AkWwise : BmSDK.GameObject, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_SetGlobalStickyParameter;
     /// <summary>
     /// Function: SetGlobalStickyParameter
     /// </summary>
     public unsafe static void SetGlobalStickyParameter(BmSDK.Engine.AkParameterName ParamName, float ParamValue)
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("SetGlobalStickyParameter", true);
+        if (__fn_SetGlobalStickyParameter?.IsValid != true) __fn_SetGlobalStickyParameter = StaticClass().DefaultObject.FindFunction("SetGlobalStickyParameter", true);
+        var funcManaged = __fn_SetGlobalStickyParameter;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ParamName, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ParamValue, paramsPtr + 4);
@@ -334,12 +360,14 @@ public partial class AkWwise : BmSDK.GameObject, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_SetGlobalAudioParameter;
     /// <summary>
     /// Function: SetGlobalAudioParameter
     /// </summary>
     public unsafe static void SetGlobalAudioParameter(BmSDK.Engine.AkParameterName ParamName, float ParamValue)
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("SetGlobalAudioParameter", true);
+        if (__fn_SetGlobalAudioParameter?.IsValid != true) __fn_SetGlobalAudioParameter = StaticClass().DefaultObject.FindFunction("SetGlobalAudioParameter", true);
+        var funcManaged = __fn_SetGlobalAudioParameter;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ParamName, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ParamValue, paramsPtr + 4);
@@ -354,12 +382,14 @@ public partial class AkWwise : BmSDK.GameObject, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_StopGlobalAudioEvent;
     /// <summary>
     /// Function: StopGlobalAudioEvent
     /// </summary>
     public unsafe static void StopGlobalAudioEvent(out BmSDK.Engine.AkWwise.FAkSoundHandle SoundHandle, bool QuickStop = default)
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("StopGlobalAudioEvent", true);
+        if (__fn_StopGlobalAudioEvent?.IsValid != true) __fn_StopGlobalAudioEvent = StaticClass().DefaultObject.FindFunction("StopGlobalAudioEvent", true);
+        var funcManaged = __fn_StopGlobalAudioEvent;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(QuickStop, paramsPtr + 12);
         var oldFlags = funcManaged.FunctionFlags;
@@ -374,12 +404,14 @@ public partial class AkWwise : BmSDK.GameObject, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_StartGlobalAudioEvent;
     /// <summary>
     /// Function: StartGlobalAudioEvent
     /// </summary>
     public unsafe static BmSDK.Engine.AkWwise.FAkSoundHandle StartGlobalAudioEvent(BmSDK.Engine.AkEvent AudioEvent, BmSDK.Engine.AkWwise.EGlobalAudioSourceID GlobalSource, System.IntPtr SoundCallbackDelegate = default, int SoundCallbackFlags = default)
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("StartGlobalAudioEvent", true);
+        if (__fn_StartGlobalAudioEvent?.IsValid != true) __fn_StartGlobalAudioEvent = StaticClass().DefaultObject.FindFunction("StartGlobalAudioEvent", true);
+        var funcManaged = __fn_StartGlobalAudioEvent;
         byte* paramsPtr = stackalloc byte[36];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(AudioEvent, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(GlobalSource, paramsPtr + 4);
@@ -396,12 +428,13 @@ public partial class AkWwise : BmSDK.GameObject, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AkWwise.FAkSoundHandle>(paramsPtr + 24);
     }
 
+    private static BmSDK.FName __name_AkMusicCallback;
     /// <summary>
     /// Function: AkMusicCallback
     /// </summary>
     public unsafe virtual void AkMusicCallback(int CallbackFlags, int MarkerID)
     {
-        var funcManaged = this.FindFunction("AkMusicCallback", false);
+        var funcManaged = this.FindFunction(ref __name_AkMusicCallback, "AkMusicCallback", false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(CallbackFlags, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(MarkerID, paramsPtr + 4);
@@ -427,12 +460,13 @@ public partial class AkWwise : BmSDK.GameObject, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 56); }
     }
 
+    private static BmSDK.FName __name_AkSoundCallback;
     /// <summary>
     /// Function: AkSoundCallback
     /// </summary>
     public unsafe virtual void AkSoundCallback(int CallbackFlags, BmSDK.Engine.AkWwise.FAkSoundHandle SoundHandle, int MarkerID)
     {
-        var funcManaged = this.FindFunction("AkSoundCallback", false);
+        var funcManaged = this.FindFunction(ref __name_AkSoundCallback, "AkSoundCallback", false);
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(CallbackFlags, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(SoundHandle, paramsPtr + 4);

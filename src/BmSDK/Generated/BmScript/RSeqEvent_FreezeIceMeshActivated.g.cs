@@ -78,34 +78,40 @@ public partial class RSeqEvent_FreezeIceMeshActivated : BmSDK.Engine.SequenceEve
         where TComponent : class, Framework.IScriptComponent<RSeqEvent_FreezeIceMeshActivated>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_GetObjClassVersion;
     /// <summary>
     /// Function: GetObjClassVersion
     /// </summary>
     public unsafe static int GetObjClassVersion()
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("GetObjClassVersion", true);
+        if (__fn_GetObjClassVersion?.IsValid != true) __fn_GetObjClassVersion = StaticClass().DefaultObject.FindFunction("GetObjClassVersion", true);
+        var funcManaged = __fn_GetObjClassVersion;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(StaticClass().DefaultObject.Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<int>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_GetRailsTarget;
     /// <summary>
     /// Function: GetRailsTarget
     /// </summary>
     public unsafe virtual BmSDK.BmScript.RFreezeEnvironmentTarget GetRailsTarget()
     {
-        var funcManaged = this.FindFunction("GetRailsTarget", false);
+        if (__fn_GetRailsTarget?.IsValid != true) __fn_GetRailsTarget = this.FindFunction("GetRailsTarget", true);
+        var funcManaged = __fn_GetRailsTarget;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmScript.RFreezeEnvironmentTarget>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_GetIceMesh;
     /// <summary>
     /// Function: GetIceMesh
     /// </summary>
     public unsafe virtual BmSDK.BmScript.RFreezeDynamicSMIceFormation GetIceMesh()
     {
-        var funcManaged = this.FindFunction("GetIceMesh", false);
+        if (__fn_GetIceMesh?.IsValid != true) __fn_GetIceMesh = this.FindFunction("GetIceMesh", true);
+        var funcManaged = __fn_GetIceMesh;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmScript.RFreezeDynamicSMIceFormation>(paramsPtr + 0);

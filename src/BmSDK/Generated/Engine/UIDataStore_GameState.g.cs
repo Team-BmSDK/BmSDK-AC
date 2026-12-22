@@ -73,12 +73,13 @@ public partial class UIDataStore_GameState : BmSDK.Engine.UIDataStore, BmSDK.IGa
         where TComponent : class, Framework.IScriptComponent<UIDataStore_GameState>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_NotifyGameSessionEnded;
     /// <summary>
     /// Function: NotifyGameSessionEnded
     /// </summary>
     public unsafe override bool NotifyGameSessionEnded()
     {
-        var funcManaged = this.FindFunction("NotifyGameSessionEnded", false);
+        var funcManaged = this.FindFunction(ref __name_NotifyGameSessionEnded, "NotifyGameSessionEnded", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
@@ -93,12 +94,13 @@ public partial class UIDataStore_GameState : BmSDK.Engine.UIDataStore, BmSDK.IGa
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 108); }
     }
 
+    private static BmSDK.FName __name_OnRefreshDataFieldValue;
     /// <summary>
     /// Function: OnRefreshDataFieldValue
     /// </summary>
     public unsafe virtual void OnRefreshDataFieldValue()
     {
-        var funcManaged = this.FindFunction("OnRefreshDataFieldValue", false);
+        var funcManaged = this.FindFunction(ref __name_OnRefreshDataFieldValue, "OnRefreshDataFieldValue", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

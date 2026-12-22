@@ -78,12 +78,13 @@ public partial class AudioComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
         where TComponent : class, Framework.IScriptComponent<AudioComponent>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_OnAudioMarker;
     /// <summary>
     /// Function: OnAudioMarker
     /// </summary>
     public unsafe virtual void OnAudioMarker(BmSDK.Engine.AudioComponent AC, BmSDK.FString MarkerName)
     {
-        var funcManaged = this.FindFunction("OnAudioMarker", false);
+        var funcManaged = this.FindFunction(ref __name_OnAudioMarker, "OnAudioMarker", false);
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(AC, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(MarkerName, paramsPtr + 4);
@@ -91,24 +92,27 @@ public partial class AudioComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
         return;
     }
 
+    private static BmSDK.FName __name_OnAudioFinished;
     /// <summary>
     /// Function: OnAudioFinished
     /// </summary>
     public unsafe virtual void OnAudioFinished(BmSDK.Engine.AudioComponent AC)
     {
-        var funcManaged = this.FindFunction("OnAudioFinished", false);
+        var funcManaged = this.FindFunction(ref __name_OnAudioFinished, "OnAudioFinished", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(AC, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_SetFloatParameter;
     /// <summary>
     /// Function: SetFloatParameter
     /// </summary>
     public unsafe virtual void SetFloatParameter(BmSDK.FName InName, float InFloat)
     {
-        var funcManaged = this.FindFunction("SetFloatParameter", false);
+        if (__fn_SetFloatParameter?.IsValid != true) __fn_SetFloatParameter = this.FindFunction("SetFloatParameter", true);
+        var funcManaged = __fn_SetFloatParameter;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(InName, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(InFloat, paramsPtr + 8);
@@ -123,12 +127,14 @@ public partial class AudioComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
         return;
     }
 
+    private static BmSDK.Function __fn_IsPlaying;
     /// <summary>
     /// Function: IsPlaying
     /// </summary>
     public unsafe virtual bool IsPlaying()
     {
-        var funcManaged = this.FindFunction("IsPlaying", false);
+        if (__fn_IsPlaying?.IsValid != true) __fn_IsPlaying = this.FindFunction("IsPlaying", true);
+        var funcManaged = __fn_IsPlaying;
         byte* paramsPtr = stackalloc byte[4];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -141,12 +147,14 @@ public partial class AudioComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_KeyOff;
     /// <summary>
     /// Function: KeyOff
     /// </summary>
     public unsafe virtual void KeyOff()
     {
-        var funcManaged = this.FindFunction("KeyOff", false);
+        if (__fn_KeyOff?.IsValid != true) __fn_KeyOff = this.FindFunction("KeyOff", true);
+        var funcManaged = __fn_KeyOff;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -159,12 +167,14 @@ public partial class AudioComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
         return;
     }
 
+    private static BmSDK.Function __fn_Stop;
     /// <summary>
     /// Function: Stop
     /// </summary>
     public unsafe virtual void Stop()
     {
-        var funcManaged = this.FindFunction("Stop", false);
+        if (__fn_Stop?.IsValid != true) __fn_Stop = this.FindFunction("Stop", true);
+        var funcManaged = __fn_Stop;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -177,12 +187,14 @@ public partial class AudioComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
         return;
     }
 
+    private static BmSDK.Function __fn_Play;
     /// <summary>
     /// Function: Play
     /// </summary>
     public unsafe virtual void Play()
     {
-        var funcManaged = this.FindFunction("Play", false);
+        if (__fn_Play?.IsValid != true) __fn_Play = this.FindFunction("Play", true);
+        var funcManaged = __fn_Play;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;

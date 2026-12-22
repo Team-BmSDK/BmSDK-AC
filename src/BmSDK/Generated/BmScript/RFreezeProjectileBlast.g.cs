@@ -78,34 +78,38 @@ public partial class RFreezeProjectileBlast : BmSDK.BmGame.RProjectile, BmSDK.IG
         where TComponent : class, Framework.IScriptComponent<RFreezeProjectileBlast>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_PostBeginPlay;
     /// <summary>
     /// Function: PostBeginPlay
     /// </summary>
     public unsafe override void PostBeginPlay()
     {
-        var funcManaged = this.FindFunction("PostBeginPlay", false);
+        var funcManaged = this.FindFunction(ref __name_PostBeginPlay, "PostBeginPlay", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_DoNeutralise;
     /// <summary>
     /// Function: DoNeutralise
     /// </summary>
     public unsafe virtual void DoNeutralise()
     {
-        var funcManaged = this.FindFunction("DoNeutralise", false);
+        if (__fn_DoNeutralise?.IsValid != true) __fn_DoNeutralise = this.FindFunction("DoNeutralise", true);
+        var funcManaged = __fn_DoNeutralise;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_HitWall;
     /// <summary>
     /// Function: HitWall
     /// </summary>
     public unsafe override void HitWall(System.Numerics.Vector3 HitNormal, BmSDK.Engine.Actor Other, BmSDK.Engine.PrimitiveComponent WallComp)
     {
-        var funcManaged = this.FindFunction("HitWall", false);
+        var funcManaged = this.FindFunction(ref __name_HitWall, "HitWall", false);
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(HitNormal, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Other, paramsPtr + 12);
@@ -114,12 +118,13 @@ public partial class RFreezeProjectileBlast : BmSDK.BmGame.RProjectile, BmSDK.IG
         return;
     }
 
+    private static BmSDK.FName __name_Touch;
     /// <summary>
     /// Function: Touch
     /// </summary>
     public unsafe override void Touch(BmSDK.Engine.Actor Other, BmSDK.Engine.PrimitiveComponent OtherComp, System.Numerics.Vector3 HitLocation, System.Numerics.Vector3 HitNormal)
     {
-        var funcManaged = this.FindFunction("Touch", false);
+        var funcManaged = this.FindFunction(ref __name_Touch, "Touch", false);
         byte* paramsPtr = stackalloc byte[396];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Other, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(OtherComp, paramsPtr + 4);
@@ -129,24 +134,28 @@ public partial class RFreezeProjectileBlast : BmSDK.BmGame.RProjectile, BmSDK.IG
         return;
     }
 
+    private static BmSDK.Function __fn_IsSkylight;
     /// <summary>
     /// Function: IsSkylight
     /// </summary>
     public unsafe virtual bool IsSkylight(BmSDK.BmGame.RFractureWallBase FractureWindow)
     {
-        var funcManaged = this.FindFunction("IsSkylight", false);
+        if (__fn_IsSkylight?.IsValid != true) __fn_IsSkylight = this.FindFunction("IsSkylight", true);
+        var funcManaged = __fn_IsSkylight;
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(FractureWindow, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 4);
     }
 
+    private static BmSDK.Function __fn_CheckBreakWindow;
     /// <summary>
     /// Function: CheckBreakWindow
     /// </summary>
     public unsafe virtual bool CheckBreakWindow(BmSDK.Engine.Actor Other, System.Numerics.Vector3 HitLocation, System.Numerics.Vector3 HitNormal)
     {
-        var funcManaged = this.FindFunction("CheckBreakWindow", false);
+        if (__fn_CheckBreakWindow?.IsValid != true) __fn_CheckBreakWindow = this.FindFunction("CheckBreakWindow", true);
+        var funcManaged = __fn_CheckBreakWindow;
         byte* paramsPtr = stackalloc byte[36];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Other, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(HitLocation, paramsPtr + 4);
@@ -155,24 +164,27 @@ public partial class RFreezeProjectileBlast : BmSDK.BmGame.RProjectile, BmSDK.IG
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 28);
     }
 
+    private static BmSDK.Function __fn_PlayImpactSound;
     /// <summary>
     /// Function: PlayImpactSound
     /// </summary>
     public unsafe virtual void PlayImpactSound(bool HitBatman)
     {
-        var funcManaged = this.FindFunction("PlayImpactSound", false);
+        if (__fn_PlayImpactSound?.IsValid != true) __fn_PlayImpactSound = this.FindFunction("PlayImpactSound", true);
+        var funcManaged = __fn_PlayImpactSound;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(HitBatman, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_Explode;
     /// <summary>
     /// Function: Explode
     /// </summary>
     public unsafe override void Explode(System.Numerics.Vector3 HitLocation, System.Numerics.Vector3 HitNormal)
     {
-        var funcManaged = this.FindFunction("Explode", false);
+        var funcManaged = this.FindFunction(ref __name_Explode, "Explode", false);
         byte* paramsPtr = stackalloc byte[32];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(HitLocation, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(HitNormal, paramsPtr + 12);
@@ -180,12 +192,14 @@ public partial class RFreezeProjectileBlast : BmSDK.BmGame.RProjectile, BmSDK.IG
         return;
     }
 
+    private static BmSDK.Function __fn_SetTargetWithVariation;
     /// <summary>
     /// Function: SetTargetWithVariation
     /// </summary>
     public unsafe virtual void SetTargetWithVariation(System.Numerics.Vector3 TargetPosition, float variation_proportion)
     {
-        var funcManaged = this.FindFunction("SetTargetWithVariation", false);
+        if (__fn_SetTargetWithVariation?.IsValid != true) __fn_SetTargetWithVariation = this.FindFunction("SetTargetWithVariation", true);
+        var funcManaged = __fn_SetTargetWithVariation;
         byte* paramsPtr = stackalloc byte[40];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(TargetPosition, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(variation_proportion, paramsPtr + 12);
@@ -193,24 +207,28 @@ public partial class RFreezeProjectileBlast : BmSDK.BmGame.RProjectile, BmSDK.IG
         return;
     }
 
+    private static BmSDK.Function __fn_SetTarget;
     /// <summary>
     /// Function: SetTarget
     /// </summary>
     public unsafe virtual void SetTarget(System.Numerics.Vector3 TargetPosition)
     {
-        var funcManaged = this.FindFunction("SetTarget", false);
+        if (__fn_SetTarget?.IsValid != true) __fn_SetTarget = this.FindFunction("SetTarget", true);
+        var funcManaged = __fn_SetTarget;
         byte* paramsPtr = stackalloc byte[24];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(TargetPosition, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_SetIceLoungeParams;
     /// <summary>
     /// Function: SetIceLoungeParams
     /// </summary>
     public unsafe virtual void SetIceLoungeParams(BmSDK.BmGame.RSpecialMoveConfig CustomReact, System.Numerics.Vector3 ForcedNormal)
     {
-        var funcManaged = this.FindFunction("SetIceLoungeParams", false);
+        if (__fn_SetIceLoungeParams?.IsValid != true) __fn_SetIceLoungeParams = this.FindFunction("SetIceLoungeParams", true);
+        var funcManaged = __fn_SetIceLoungeParams;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(CustomReact, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ForcedNormal, paramsPtr + 4);
@@ -218,12 +236,13 @@ public partial class RFreezeProjectileBlast : BmSDK.BmGame.RProjectile, BmSDK.IG
         return;
     }
 
+    private static BmSDK.FName __name_Tick;
     /// <summary>
     /// Function: Tick
     /// </summary>
     public unsafe override void Tick(float DeltaTime)
     {
-        var funcManaged = this.FindFunction("Tick", false);
+        var funcManaged = this.FindFunction(ref __name_Tick, "Tick", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);

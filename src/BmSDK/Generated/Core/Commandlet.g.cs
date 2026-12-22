@@ -73,12 +73,13 @@ public partial class Commandlet : BmSDK.GameObject, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<Commandlet>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_Main;
     /// <summary>
     /// Function: Main
     /// </summary>
     public unsafe virtual int Main(BmSDK.FString Params)
     {
-        var funcManaged = this.FindFunction("Main", false);
+        var funcManaged = this.FindFunction(ref __name_Main, "Main", false);
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Params, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);

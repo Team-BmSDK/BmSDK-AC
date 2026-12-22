@@ -78,47 +78,55 @@ public partial class AlertInstance : BmSDK.GameObject, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<AlertInstance>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_UpdateTypeIfBetter;
     /// <summary>
     /// Function: UpdateTypeIfBetter
     /// </summary>
     public unsafe virtual bool UpdateTypeIfBetter(BmSDK.BmGame.AlertInstance.InterruptType NewType)
     {
-        var funcManaged = this.FindFunction("UpdateTypeIfBetter", false);
+        if (__fn_UpdateTypeIfBetter?.IsValid != true) __fn_UpdateTypeIfBetter = this.FindFunction("UpdateTypeIfBetter", true);
+        var funcManaged = __fn_UpdateTypeIfBetter;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewType, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 4);
     }
 
+    private static BmSDK.Function __fn_GetPriority;
     /// <summary>
     /// Function: GetPriority
     /// </summary>
     public unsafe virtual int GetPriority()
     {
-        var funcManaged = this.FindFunction("GetPriority", false);
+        if (__fn_GetPriority?.IsValid != true) __fn_GetPriority = this.FindFunction("GetPriority", true);
+        var funcManaged = __fn_GetPriority;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<int>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_GetInterruptPriority;
     /// <summary>
     /// Function: GetInterruptPriority
     /// </summary>
     public unsafe static int GetInterruptPriority(BmSDK.BmGame.AlertInstance.InterruptType TestType)
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("GetInterruptPriority", true);
+        if (__fn_GetInterruptPriority?.IsValid != true) __fn_GetInterruptPriority = StaticClass().DefaultObject.FindFunction("GetInterruptPriority", true);
+        var funcManaged = __fn_GetInterruptPriority;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(TestType, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(StaticClass().DefaultObject.Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<int>(paramsPtr + 4);
     }
 
+    private static BmSDK.Function __fn_UpdateAlert;
     /// <summary>
     /// Function: UpdateAlert
     /// </summary>
     public unsafe virtual void UpdateAlert(System.Numerics.Vector3 NewLocation, BmSDK.BmGame.AlertInstance.InterruptType NewType, float BackDateTime = default)
     {
-        var funcManaged = this.FindFunction("UpdateAlert", false);
+        if (__fn_UpdateAlert?.IsValid != true) __fn_UpdateAlert = this.FindFunction("UpdateAlert", true);
+        var funcManaged = __fn_UpdateAlert;
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewLocation, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewType, paramsPtr + 12);
@@ -127,12 +135,14 @@ public partial class AlertInstance : BmSDK.GameObject, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_GetAlertLocation;
     /// <summary>
     /// Function: GetAlertLocation
     /// </summary>
     public unsafe virtual System.Numerics.Vector3 GetAlertLocation()
     {
-        var funcManaged = this.FindFunction("GetAlertLocation", false);
+        if (__fn_GetAlertLocation?.IsValid != true) __fn_GetAlertLocation = this.FindFunction("GetAlertLocation", true);
+        var funcManaged = __fn_GetAlertLocation;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 0);

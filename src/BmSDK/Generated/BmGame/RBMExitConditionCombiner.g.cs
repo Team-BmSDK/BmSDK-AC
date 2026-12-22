@@ -78,12 +78,14 @@ public partial class RBMExitConditionCombiner : BmSDK.BmGame.RBMExitCondition, B
         where TComponent : class, Framework.IScriptComponent<RBMExitConditionCombiner>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_TriggerExitConditionCombiner;
     /// <summary>
     /// Function: TriggerExitConditionCombiner
     /// </summary>
     public unsafe virtual void TriggerExitConditionCombiner()
     {
-        var funcManaged = this.FindFunction("TriggerExitConditionCombiner", false);
+        if (__fn_TriggerExitConditionCombiner?.IsValid != true) __fn_TriggerExitConditionCombiner = this.FindFunction("TriggerExitConditionCombiner", true);
+        var funcManaged = __fn_TriggerExitConditionCombiner;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

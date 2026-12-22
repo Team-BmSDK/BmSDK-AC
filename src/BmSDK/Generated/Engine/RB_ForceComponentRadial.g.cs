@@ -78,12 +78,13 @@ public partial class RB_ForceComponentRadial : BmSDK.Engine.RB_ForceComponent, B
         where TComponent : class, Framework.IScriptComponent<RB_ForceComponentRadial>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_Clone;
     /// <summary>
     /// Function: Clone
     /// </summary>
     public unsafe override BmSDK.Engine.RB_ForceComponent Clone()
     {
-        var funcManaged = this.FindFunction("Clone", false);
+        var funcManaged = this.FindFunction(ref __name_Clone, "Clone", false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.RB_ForceComponent>(paramsPtr + 0);

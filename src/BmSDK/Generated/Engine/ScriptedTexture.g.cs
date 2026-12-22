@@ -78,12 +78,13 @@ public partial class ScriptedTexture : BmSDK.Engine.TextureRenderTarget2D, BmSDK
         where TComponent : class, Framework.IScriptComponent<ScriptedTexture>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_Render;
     /// <summary>
     /// Function: Render
     /// </summary>
     public unsafe virtual void Render(BmSDK.Engine.Canvas C)
     {
-        var funcManaged = this.FindFunction("Render", false);
+        var funcManaged = this.FindFunction(ref __name_Render, "Render", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(C, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);

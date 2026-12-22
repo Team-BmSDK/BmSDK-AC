@@ -73,179 +73,201 @@ public partial class RSpecialMoveInstance_HarpoonBase : BmSDK.BmGame.RSpecialMov
         where TComponent : class, Framework.IScriptComponent<RSpecialMoveInstance_HarpoonBase>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_GetRopeRetractTime;
     /// <summary>
     /// Function: GetRopeRetractTime
     /// </summary>
     public unsafe virtual float GetRopeRetractTime()
     {
-        var funcManaged = this.FindFunction("GetRopeRetractTime", false);
+        var funcManaged = this.FindFunction(ref __name_GetRopeRetractTime, "GetRopeRetractTime", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<float>(paramsPtr + 0);
     }
 
+    private static BmSDK.FName __name_ProjectileHit;
     /// <summary>
     /// Function: ProjectileHit
     /// </summary>
     public unsafe virtual void ProjectileHit()
     {
-        var funcManaged = this.FindFunction("ProjectileHit", false);
+        var funcManaged = this.FindFunction(ref __name_ProjectileHit, "ProjectileHit", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_YankMe;
     /// <summary>
     /// Function: YankMe
     /// </summary>
     public unsafe virtual void YankMe()
     {
-        var funcManaged = this.FindFunction("YankMe", false);
+        var funcManaged = this.FindFunction(ref __name_YankMe, "YankMe", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_FinishSpecialMove;
     /// <summary>
     /// Function: FinishSpecialMove
     /// </summary>
     public unsafe override void FinishSpecialMove()
     {
-        var funcManaged = this.FindFunction("FinishSpecialMove", false);
+        var funcManaged = this.FindFunction(ref __name_FinishSpecialMove, "FinishSpecialMove", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_CancelSpecialMove;
     /// <summary>
     /// Function: CancelSpecialMove
     /// </summary>
     public unsafe override void CancelSpecialMove(BmSDK.BmGame.RSpecialMoveConfig NextSpecialMove)
     {
-        var funcManaged = this.FindFunction("CancelSpecialMove", false);
+        var funcManaged = this.FindFunction(ref __name_CancelSpecialMove, "CancelSpecialMove", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NextSpecialMove, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_StopAimAt;
     /// <summary>
     /// Function: StopAimAt
     /// </summary>
     public unsafe virtual void StopAimAt()
     {
-        var funcManaged = this.FindFunction("StopAimAt", false);
+        if (__fn_StopAimAt?.IsValid != true) __fn_StopAimAt = this.FindFunction("StopAimAt", true);
+        var funcManaged = __fn_StopAimAt;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_FullRetract;
     /// <summary>
     /// Function: FullRetract
     /// </summary>
     public unsafe virtual void FullRetract()
     {
-        var funcManaged = this.FindFunction("FullRetract", false);
+        if (__fn_FullRetract?.IsValid != true) __fn_FullRetract = this.FindFunction("FullRetract", true);
+        var funcManaged = __fn_FullRetract;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_PlayReleaseSound;
     /// <summary>
     /// Function: PlayReleaseSound
     /// </summary>
     public unsafe virtual void PlayReleaseSound()
     {
-        var funcManaged = this.FindFunction("PlayReleaseSound", false);
+        var funcManaged = this.FindFunction(ref __name_PlayReleaseSound, "PlayReleaseSound", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_ReleaseClaws;
     /// <summary>
     /// Function: ReleaseClaws
     /// </summary>
     public unsafe virtual void ReleaseClaws()
     {
-        var funcManaged = this.FindFunction("ReleaseClaws", false);
+        var funcManaged = this.FindFunction(ref __name_ReleaseClaws, "ReleaseClaws", false);
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_SetupRopeFor2Hands;
     /// <summary>
     /// Function: SetupRopeFor2Hands
     /// </summary>
     public unsafe virtual void SetupRopeFor2Hands(bool bNoBeltRope = default)
     {
-        var funcManaged = this.FindFunction("SetupRopeFor2Hands", false);
+        if (__fn_SetupRopeFor2Hands?.IsValid != true) __fn_SetupRopeFor2Hands = this.FindFunction("SetupRopeFor2Hands", true);
+        var funcManaged = __fn_SetupRopeFor2Hands;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bNoBeltRope, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_LeftHandOff;
     /// <summary>
     /// Function: LeftHandOff
     /// </summary>
     public unsafe virtual void LeftHandOff()
     {
-        var funcManaged = this.FindFunction("LeftHandOff", false);
+        if (__fn_LeftHandOff?.IsValid != true) __fn_LeftHandOff = this.FindFunction("LeftHandOff", true);
+        var funcManaged = __fn_LeftHandOff;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_LeftHandOn;
     /// <summary>
     /// Function: LeftHandOn
     /// </summary>
     public unsafe virtual void LeftHandOn()
     {
-        var funcManaged = this.FindFunction("LeftHandOn", false);
+        var funcManaged = this.FindFunction(ref __name_LeftHandOn, "LeftHandOn", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_RightHandOff;
     /// <summary>
     /// Function: RightHandOff
     /// </summary>
     public unsafe virtual void RightHandOff()
     {
-        var funcManaged = this.FindFunction("RightHandOff", false);
+        if (__fn_RightHandOff?.IsValid != true) __fn_RightHandOff = this.FindFunction("RightHandOff", true);
+        var funcManaged = __fn_RightHandOff;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_RightHandOn;
     /// <summary>
     /// Function: RightHandOn
     /// </summary>
     public unsafe virtual void RightHandOn()
     {
-        var funcManaged = this.FindFunction("RightHandOn", false);
+        var funcManaged = this.FindFunction(ref __name_RightHandOn, "RightHandOn", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_AttachRopeToBelt;
     /// <summary>
     /// Function: AttachRopeToBelt
     /// </summary>
     public unsafe virtual void AttachRopeToBelt()
     {
-        var funcManaged = this.FindFunction("AttachRopeToBelt", false);
+        if (__fn_AttachRopeToBelt?.IsValid != true) __fn_AttachRopeToBelt = this.FindFunction("AttachRopeToBelt", true);
+        var funcManaged = __fn_AttachRopeToBelt;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_TriggerSpecialMove;
     /// <summary>
     /// Function: TriggerSpecialMove
     /// </summary>
     public unsafe override void TriggerSpecialMove(BmSDK.BmGame.RPawnPlayer.FEnvironmentSpecialMoveLocator MoveLocation)
     {
-        var funcManaged = this.FindFunction("TriggerSpecialMove", false);
+        var funcManaged = this.FindFunction(ref __name_TriggerSpecialMove, "TriggerSpecialMove", false);
         byte* paramsPtr = stackalloc byte[112];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(MoveLocation, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);

@@ -78,12 +78,14 @@ public partial class RSpecialMoveInstance_AerialWhipPounceBase : BmSDK.BmGame.RS
         where TComponent : class, Framework.IScriptComponent<RSpecialMoveInstance_AerialWhipPounceBase>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_CalculateReferencePointAndNormal;
     /// <summary>
     /// Function: CalculateReferencePointAndNormal
     /// </summary>
     public unsafe virtual void CalculateReferencePointAndNormal(out BmSDK.BmGame.RPawnPlayer.FEnvironmentSpecialMoveLocator Loc, out System.Numerics.Vector3 ReferencePoint, out System.Numerics.Vector3 ReferenceNormal, out System.Numerics.Vector3 WhipTargetPoint)
     {
-        var funcManaged = this.FindFunction("CalculateReferencePointAndNormal", false);
+        if (__fn_CalculateReferencePointAndNormal?.IsValid != true) __fn_CalculateReferencePointAndNormal = this.FindFunction("CalculateReferencePointAndNormal", true);
+        var funcManaged = __fn_CalculateReferencePointAndNormal;
         byte* paramsPtr = stackalloc byte[148];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;

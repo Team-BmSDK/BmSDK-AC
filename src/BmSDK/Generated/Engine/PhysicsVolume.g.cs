@@ -78,24 +78,27 @@ public partial class PhysicsVolume : BmSDK.Engine.Volume, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<PhysicsVolume>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_OnSetDamageInstigator;
     /// <summary>
     /// Function: OnSetDamageInstigator
     /// </summary>
     public unsafe virtual void OnSetDamageInstigator(BmSDK.Engine.SeqAct_SetDamageInstigator Action)
     {
-        var funcManaged = this.FindFunction("OnSetDamageInstigator", false);
+        if (__fn_OnSetDamageInstigator?.IsValid != true) __fn_OnSetDamageInstigator = this.FindFunction("OnSetDamageInstigator", true);
+        var funcManaged = __fn_OnSetDamageInstigator;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Action, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_NotifyPawnBecameViewTarget;
     /// <summary>
     /// Function: NotifyPawnBecameViewTarget
     /// </summary>
     public unsafe virtual void NotifyPawnBecameViewTarget(BmSDK.Engine.Pawn P, BmSDK.Engine.PlayerController PC)
     {
-        var funcManaged = this.FindFunction("NotifyPawnBecameViewTarget", false);
+        var funcManaged = this.FindFunction(ref __name_NotifyPawnBecameViewTarget, "NotifyPawnBecameViewTarget", false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(P, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(PC, paramsPtr + 4);
@@ -103,36 +106,40 @@ public partial class PhysicsVolume : BmSDK.Engine.Volume, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.FName __name_ModifyPlayer;
     /// <summary>
     /// Function: ModifyPlayer
     /// </summary>
     public unsafe virtual void ModifyPlayer(BmSDK.Engine.Pawn PlayerPawn)
     {
-        var funcManaged = this.FindFunction("ModifyPlayer", false);
+        var funcManaged = this.FindFunction(ref __name_ModifyPlayer, "ModifyPlayer", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(PlayerPawn, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_CausePainTo;
     /// <summary>
     /// Function: CausePainTo
     /// </summary>
     public unsafe virtual void CausePainTo(BmSDK.Engine.Actor Other)
     {
-        var funcManaged = this.FindFunction("CausePainTo", false);
+        if (__fn_CausePainTo?.IsValid != true) __fn_CausePainTo = this.FindFunction("CausePainTo", true);
+        var funcManaged = __fn_CausePainTo;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Other, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_Touch;
     /// <summary>
     /// Function: Touch
     /// </summary>
     public unsafe override void Touch(BmSDK.Engine.Actor Other, BmSDK.Engine.PrimitiveComponent OtherComp, System.Numerics.Vector3 HitLocation, System.Numerics.Vector3 HitNormal)
     {
-        var funcManaged = this.FindFunction("Touch", false);
+        var funcManaged = this.FindFunction(ref __name_Touch, "Touch", false);
         byte* paramsPtr = stackalloc byte[32];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Other, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(OtherComp, paramsPtr + 4);
@@ -142,129 +149,141 @@ public partial class PhysicsVolume : BmSDK.Engine.Volume, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_TimerPop;
     /// <summary>
     /// Function: TimerPop
     /// </summary>
     public unsafe virtual void TimerPop(BmSDK.Engine.VolumeTimer T)
     {
-        var funcManaged = this.FindFunction("TimerPop", false);
+        if (__fn_TimerPop?.IsValid != true) __fn_TimerPop = this.FindFunction("TimerPop", true);
+        var funcManaged = __fn_TimerPop;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(T, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_CollisionChanged;
     /// <summary>
     /// Function: CollisionChanged
     /// </summary>
     public unsafe override void CollisionChanged()
     {
-        var funcManaged = this.FindFunction("CollisionChanged", false);
+        var funcManaged = this.FindFunction(ref __name_CollisionChanged, "CollisionChanged", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_OnToggle;
     /// <summary>
     /// Function: OnToggle
     /// </summary>
     public unsafe override void OnToggle(BmSDK.Engine.SeqAct_Toggle inAction)
     {
-        var funcManaged = this.FindFunction("OnToggle", false);
+        var funcManaged = this.FindFunction(ref __name_OnToggle, "OnToggle", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(inAction, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_PawnLeavingVolume;
     /// <summary>
     /// Function: PawnLeavingVolume
     /// </summary>
     public unsafe virtual void PawnLeavingVolume(BmSDK.Engine.Pawn Other)
     {
-        var funcManaged = this.FindFunction("PawnLeavingVolume", false);
+        var funcManaged = this.FindFunction(ref __name_PawnLeavingVolume, "PawnLeavingVolume", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Other, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_PawnEnteredVolume;
     /// <summary>
     /// Function: PawnEnteredVolume
     /// </summary>
     public unsafe virtual void PawnEnteredVolume(BmSDK.Engine.Pawn Other)
     {
-        var funcManaged = this.FindFunction("PawnEnteredVolume", false);
+        var funcManaged = this.FindFunction(ref __name_PawnEnteredVolume, "PawnEnteredVolume", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Other, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_ActorLeavingVolume;
     /// <summary>
     /// Function: ActorLeavingVolume
     /// </summary>
     public unsafe virtual void ActorLeavingVolume(BmSDK.Engine.Actor Other)
     {
-        var funcManaged = this.FindFunction("ActorLeavingVolume", false);
+        var funcManaged = this.FindFunction(ref __name_ActorLeavingVolume, "ActorLeavingVolume", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Other, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_ActorEnteredVolume;
     /// <summary>
     /// Function: ActorEnteredVolume
     /// </summary>
     public unsafe virtual void ActorEnteredVolume(BmSDK.Engine.Actor Other)
     {
-        var funcManaged = this.FindFunction("ActorEnteredVolume", false);
+        var funcManaged = this.FindFunction(ref __name_ActorEnteredVolume, "ActorEnteredVolume", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Other, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_PhysicsChangedFor;
     /// <summary>
     /// Function: PhysicsChangedFor
     /// </summary>
     public unsafe virtual void PhysicsChangedFor(BmSDK.Engine.Actor Other)
     {
-        var funcManaged = this.FindFunction("PhysicsChangedFor", false);
+        var funcManaged = this.FindFunction(ref __name_PhysicsChangedFor, "PhysicsChangedFor", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Other, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_Reset;
     /// <summary>
     /// Function: Reset
     /// </summary>
     public unsafe override void Reset()
     {
-        var funcManaged = this.FindFunction("Reset", false);
+        var funcManaged = this.FindFunction(ref __name_Reset, "Reset", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_PostBeginPlay;
     /// <summary>
     /// Function: PostBeginPlay
     /// </summary>
     public unsafe override void PostBeginPlay()
     {
-        var funcManaged = this.FindFunction("PostBeginPlay", false);
+        var funcManaged = this.FindFunction(ref __name_PostBeginPlay, "PostBeginPlay", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_GetGravityZ;
     /// <summary>
     /// Function: GetGravityZ
     /// </summary>
     public unsafe override float GetGravityZ()
     {
-        var funcManaged = this.FindFunction("GetGravityZ", false);
+        var funcManaged = this.FindFunction(ref __name_GetGravityZ, "GetGravityZ", false);
         byte* paramsPtr = stackalloc byte[4];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;

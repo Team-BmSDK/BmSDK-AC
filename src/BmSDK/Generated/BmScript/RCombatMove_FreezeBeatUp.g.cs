@@ -78,12 +78,13 @@ public partial class RCombatMove_FreezeBeatUp : BmSDK.BmGame.RCombatMove_FreezeB
         where TComponent : class, Framework.IScriptComponent<RCombatMove_FreezeBeatUp>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_CanPerformNextComboMove;
     /// <summary>
     /// Function: CanPerformNextComboMove
     /// </summary>
     public unsafe override bool CanPerformNextComboMove(bool bSpecialMove = default, bool bStrike = default)
     {
-        var funcManaged = this.FindFunction("CanPerformNextComboMove", false);
+        var funcManaged = this.FindFunction(ref __name_CanPerformNextComboMove, "CanPerformNextComboMove", false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bSpecialMove, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bStrike, paramsPtr + 4);
@@ -91,81 +92,92 @@ public partial class RCombatMove_FreezeBeatUp : BmSDK.BmGame.RCombatMove_FreezeB
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 8);
     }
 
+    private static BmSDK.Function __fn_PlayFreezeReaction;
     /// <summary>
     /// Function: PlayFreezeReaction
     /// </summary>
     public unsafe virtual BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId PlayFreezeReaction()
     {
-        var funcManaged = this.FindFunction("PlayFreezeReaction", false);
+        if (__fn_PlayFreezeReaction?.IsValid != true) __fn_PlayFreezeReaction = this.FindFunction("PlayFreezeReaction", true);
+        var funcManaged = __fn_PlayFreezeReaction;
         byte* paramsPtr = stackalloc byte[36];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_ReturnToNormalCamera;
     /// <summary>
     /// Function: ReturnToNormalCamera
     /// </summary>
     public unsafe virtual void ReturnToNormalCamera()
     {
-        var funcManaged = this.FindFunction("ReturnToNormalCamera", false);
+        if (__fn_ReturnToNormalCamera?.IsValid != true) __fn_ReturnToNormalCamera = this.FindFunction("ReturnToNormalCamera", true);
+        var funcManaged = __fn_ReturnToNormalCamera;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_StrikeContact;
     /// <summary>
     /// Function: StrikeContact
     /// </summary>
     public unsafe override void StrikeContact(bool bPreStrike)
     {
-        var funcManaged = this.FindFunction("StrikeContact", false);
+        var funcManaged = this.FindFunction(ref __name_StrikeContact, "StrikeContact", false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bPreStrike, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_SafeToInitiateNextAttack;
     /// <summary>
     /// Function: SafeToInitiateNextAttack
     /// </summary>
     public unsafe virtual void SafeToInitiateNextAttack()
     {
-        var funcManaged = this.FindFunction("SafeToInitiateNextAttack", false);
+        if (__fn_SafeToInitiateNextAttack?.IsValid != true) __fn_SafeToInitiateNextAttack = this.FindFunction("SafeToInitiateNextAttack", true);
+        var funcManaged = __fn_SafeToInitiateNextAttack;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_UpdateSlowMo;
     /// <summary>
     /// Function: UpdateSlowMo
     /// </summary>
     public unsafe override void UpdateSlowMo(float DeltaTime)
     {
-        var funcManaged = this.FindFunction("UpdateSlowMo", false);
+        var funcManaged = this.FindFunction(ref __name_UpdateSlowMo, "UpdateSlowMo", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_DoesCameraMaintainLos;
     /// <summary>
     /// Function: DoesCameraMaintainLos
     /// </summary>
     public unsafe override bool DoesCameraMaintainLos(BmSDK.BmGame.RInGameCinematicCam CinematicCamera)
     {
-        var funcManaged = this.FindFunction("DoesCameraMaintainLos", false);
+        var funcManaged = this.FindFunction(ref __name_DoesCameraMaintainLos, "DoesCameraMaintainLos", false);
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(CinematicCamera, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 4);
     }
 
+    private static BmSDK.Function __fn_TryToPlayCamera;
     /// <summary>
     /// Function: TryToPlayCamera
     /// </summary>
     public unsafe virtual bool TryToPlayCamera(BmSDK.BmGame.RInGameCinematicCam CinematicCamera, BmSDK.FName AnimName, BmSDK.Engine.AnimSet TheAnimSet, bool bCamMirrored, float FOV = default, bool bHardCut = default)
     {
-        var funcManaged = this.FindFunction("TryToPlayCamera", false);
+        if (__fn_TryToPlayCamera?.IsValid != true) __fn_TryToPlayCamera = this.FindFunction("TryToPlayCamera", true);
+        var funcManaged = __fn_TryToPlayCamera;
         byte* paramsPtr = stackalloc byte[32];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(CinematicCamera, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(AnimName, paramsPtr + 4);
@@ -177,12 +189,14 @@ public partial class RCombatMove_FreezeBeatUp : BmSDK.BmGame.RCombatMove_FreezeB
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 28);
     }
 
+    private static BmSDK.Function __fn_PlayFinisherCameraAnim;
     /// <summary>
     /// Function: PlayFinisherCameraAnim
     /// </summary>
     public unsafe virtual void PlayFinisherCameraAnim(System.Numerics.Vector3 ref_position, System.Numerics.Vector3 ref_direction, BmSDK.FName primary_camera, BmSDK.FName backup_camera)
     {
-        var funcManaged = this.FindFunction("PlayFinisherCameraAnim", false);
+        if (__fn_PlayFinisherCameraAnim?.IsValid != true) __fn_PlayFinisherCameraAnim = this.FindFunction("PlayFinisherCameraAnim", true);
+        var funcManaged = __fn_PlayFinisherCameraAnim;
         byte* paramsPtr = stackalloc byte[48];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ref_position, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ref_direction, paramsPtr + 12);
@@ -192,89 +206,101 @@ public partial class RCombatMove_FreezeBeatUp : BmSDK.BmGame.RCombatMove_FreezeB
         return;
     }
 
+    private static BmSDK.FName __name_StartFinalBlowCamera;
     /// <summary>
     /// Function: StartFinalBlowCamera
     /// </summary>
     public unsafe virtual void StartFinalBlowCamera()
     {
-        var funcManaged = this.FindFunction("StartFinalBlowCamera", false);
+        var funcManaged = this.FindFunction(ref __name_StartFinalBlowCamera, "StartFinalBlowCamera", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_GetFlipOverHeadAnim;
     /// <summary>
     /// Function: GetFlipOverHeadAnim
     /// </summary>
     public unsafe virtual BmSDK.FName GetFlipOverHeadAnim()
     {
-        var funcManaged = this.FindFunction("GetFlipOverHeadAnim", false);
+        if (__fn_GetFlipOverHeadAnim?.IsValid != true) __fn_GetFlipOverHeadAnim = this.FindFunction("GetFlipOverHeadAnim", true);
+        var funcManaged = __fn_GetFlipOverHeadAnim;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_GetBeatdownStrikeAnim;
     /// <summary>
     /// Function: GetBeatdownStrikeAnim
     /// </summary>
     public unsafe virtual BmSDK.FName GetBeatdownStrikeAnim()
     {
-        var funcManaged = this.FindFunction("GetBeatdownStrikeAnim", false);
+        if (__fn_GetBeatdownStrikeAnim?.IsValid != true) __fn_GetBeatdownStrikeAnim = this.FindFunction("GetBeatdownStrikeAnim", true);
+        var funcManaged = __fn_GetBeatdownStrikeAnim;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_GetCustomStrikeAnim;
     /// <summary>
     /// Function: GetCustomStrikeAnim
     /// </summary>
     public unsafe virtual BmSDK.FName GetCustomStrikeAnim()
     {
-        var funcManaged = this.FindFunction("GetCustomStrikeAnim", false);
+        if (__fn_GetCustomStrikeAnim?.IsValid != true) __fn_GetCustomStrikeAnim = this.FindFunction("GetCustomStrikeAnim", true);
+        var funcManaged = __fn_GetCustomStrikeAnim;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_IsFinalBlow;
     /// <summary>
     /// Function: IsFinalBlow
     /// </summary>
     public unsafe virtual bool IsFinalBlow()
     {
-        var funcManaged = this.FindFunction("IsFinalBlow", false);
+        if (__fn_IsFinalBlow?.IsValid != true) __fn_IsFinalBlow = this.FindFunction("IsFinalBlow", true);
+        var funcManaged = __fn_IsFinalBlow;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
+    private static BmSDK.FName __name_ShouldSlowMo;
     /// <summary>
     /// Function: ShouldSlowMo
     /// </summary>
     public unsafe override bool ShouldSlowMo()
     {
-        var funcManaged = this.FindFunction("ShouldSlowMo", false);
+        var funcManaged = this.FindFunction(ref __name_ShouldSlowMo, "ShouldSlowMo", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
+    private static BmSDK.FName __name_ShouldStartFinalBlowCam;
     /// <summary>
     /// Function: ShouldStartFinalBlowCam
     /// </summary>
     public unsafe override bool ShouldStartFinalBlowCam()
     {
-        var funcManaged = this.FindFunction("ShouldStartFinalBlowCam", false);
+        var funcManaged = this.FindFunction(ref __name_ShouldStartFinalBlowCam, "ShouldStartFinalBlowCam", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
+    private static BmSDK.FName __name_GetImpactPS;
     /// <summary>
     /// Function: GetImpactPS
     /// </summary>
     public unsafe override BmSDK.Engine.ParticleSystem GetImpactPS(BmSDK.BmGame.RPawnCombat.DamageResult DmgResult, BmSDK.BmGame.RPawnCombat HitPawn)
     {
-        var funcManaged = this.FindFunction("GetImpactPS", false);
+        var funcManaged = this.FindFunction(ref __name_GetImpactPS, "GetImpactPS", false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DmgResult, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(HitPawn, paramsPtr + 4);
@@ -282,23 +308,25 @@ public partial class RCombatMove_FreezeBeatUp : BmSDK.BmGame.RCombatMove_FreezeB
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.ParticleSystem>(paramsPtr + 8);
     }
 
+    private static BmSDK.FName __name_GetStrikeTargetLocation;
     /// <summary>
     /// Function: GetStrikeTargetLocation
     /// </summary>
     public unsafe override System.Numerics.Vector3 GetStrikeTargetLocation()
     {
-        var funcManaged = this.FindFunction("GetStrikeTargetLocation", false);
+        var funcManaged = this.FindFunction(ref __name_GetStrikeTargetLocation, "GetStrikeTargetLocation", false);
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 0);
     }
 
+    private static BmSDK.FName __name_Initialise;
     /// <summary>
     /// Function: Initialise
     /// </summary>
     public unsafe override void Initialise()
     {
-        var funcManaged = this.FindFunction("Initialise", false);
+        var funcManaged = this.FindFunction(ref __name_Initialise, "Initialise", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

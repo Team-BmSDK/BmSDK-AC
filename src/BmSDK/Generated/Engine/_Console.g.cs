@@ -78,12 +78,14 @@ public partial class _Console : BmSDK.Engine.Interaction, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<_Console>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_UpdateCompleteIndices;
     /// <summary>
     /// Function: UpdateCompleteIndices
     /// </summary>
     public unsafe virtual void UpdateCompleteIndices()
     {
-        var funcManaged = this.FindFunction("UpdateCompleteIndices", false);
+        if (__fn_UpdateCompleteIndices?.IsValid != true) __fn_UpdateCompleteIndices = this.FindFunction("UpdateCompleteIndices", true);
+        var funcManaged = __fn_UpdateCompleteIndices;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -96,24 +98,28 @@ public partial class _Console : BmSDK.Engine.Interaction, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_AppendInputText;
     /// <summary>
     /// Function: AppendInputText
     /// </summary>
     public unsafe virtual void AppendInputText(BmSDK.FString Text)
     {
-        var funcManaged = this.FindFunction("AppendInputText", false);
+        if (__fn_AppendInputText?.IsValid != true) __fn_AppendInputText = this.FindFunction("AppendInputText", true);
+        var funcManaged = __fn_AppendInputText;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Text, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_ProcessControlKey;
     /// <summary>
     /// Function: ProcessControlKey
     /// </summary>
     public unsafe virtual bool ProcessControlKey(BmSDK.FName Key, BmSDK.GameObject.EInputEvent Event)
     {
-        var funcManaged = this.FindFunction("ProcessControlKey", false);
+        if (__fn_ProcessControlKey?.IsValid != true) __fn_ProcessControlKey = this.FindFunction("ProcessControlKey", true);
+        var funcManaged = __fn_ProcessControlKey;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Key, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Event, paramsPtr + 8);
@@ -121,23 +127,26 @@ public partial class _Console : BmSDK.Engine.Interaction, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 12);
     }
 
+    private static BmSDK.Function __fn_FlushPlayerInput;
     /// <summary>
     /// Function: FlushPlayerInput
     /// </summary>
     public unsafe virtual void FlushPlayerInput()
     {
-        var funcManaged = this.FindFunction("FlushPlayerInput", false);
+        if (__fn_FlushPlayerInput?.IsValid != true) __fn_FlushPlayerInput = this.FindFunction("FlushPlayerInput", true);
+        var funcManaged = __fn_FlushPlayerInput;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_InputChar;
     /// <summary>
     /// Function: InputChar
     /// </summary>
     public unsafe virtual bool InputChar(int ControllerId, BmSDK.FString Unicode)
     {
-        var funcManaged = this.FindFunction("InputChar", false);
+        var funcManaged = this.FindFunction(ref __name_InputChar, "InputChar", false);
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ControllerId, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Unicode, paramsPtr + 4);
@@ -145,12 +154,13 @@ public partial class _Console : BmSDK.Engine.Interaction, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 16);
     }
 
+    private static BmSDK.FName __name_InputKey;
     /// <summary>
     /// Function: InputKey
     /// </summary>
     public unsafe virtual bool InputKey(int ControllerId, BmSDK.FName Key, BmSDK.GameObject.EInputEvent Event, float AmountDepressed = default, bool bGamepad = default)
     {
-        var funcManaged = this.FindFunction("InputKey", false);
+        var funcManaged = this.FindFunction(ref __name_InputKey, "InputKey", false);
         byte* paramsPtr = stackalloc byte[28];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ControllerId, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Key, paramsPtr + 4);
@@ -161,107 +171,123 @@ public partial class _Console : BmSDK.Engine.Interaction, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 24);
     }
 
+    private static BmSDK.FName __name_PostRender_Console;
     /// <summary>
     /// Function: PostRender_Console
     /// </summary>
     public unsafe virtual void PostRender_Console(BmSDK.Engine.Canvas Canvas)
     {
-        var funcManaged = this.FindFunction("PostRender_Console", false);
+        var funcManaged = this.FindFunction(ref __name_PostRender_Console, "PostRender_Console", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Canvas, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_OutputText;
     /// <summary>
     /// Function: OutputText
     /// </summary>
     public unsafe virtual void OutputText(BmSDK.FString Text)
     {
-        var funcManaged = this.FindFunction("OutputText", false);
+        if (__fn_OutputText?.IsValid != true) __fn_OutputText = this.FindFunction("OutputText", true);
+        var funcManaged = __fn_OutputText;
         byte* paramsPtr = stackalloc byte[32];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Text, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_OutputTextLine;
     /// <summary>
     /// Function: OutputTextLine
     /// </summary>
     public unsafe virtual void OutputTextLine(BmSDK.FString Text)
     {
-        var funcManaged = this.FindFunction("OutputTextLine", false);
+        if (__fn_OutputTextLine?.IsValid != true) __fn_OutputTextLine = this.FindFunction("OutputTextLine", true);
+        var funcManaged = __fn_OutputTextLine;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Text, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_ClearOutput;
     /// <summary>
     /// Function: ClearOutput
     /// </summary>
     public unsafe virtual void ClearOutput()
     {
-        var funcManaged = this.FindFunction("ClearOutput", false);
+        if (__fn_ClearOutput?.IsValid != true) __fn_ClearOutput = this.FindFunction("ClearOutput", true);
+        var funcManaged = __fn_ClearOutput;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_ConsoleCommand;
     /// <summary>
     /// Function: ConsoleCommand
     /// </summary>
     public unsafe virtual void ConsoleCommand(BmSDK.FString Command)
     {
-        var funcManaged = this.FindFunction("ConsoleCommand", false);
+        if (__fn_ConsoleCommand?.IsValid != true) __fn_ConsoleCommand = this.FindFunction("ConsoleCommand", true);
+        var funcManaged = __fn_ConsoleCommand;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Command, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_PurgeCommandFromHistory;
     /// <summary>
     /// Function: PurgeCommandFromHistory
     /// </summary>
     public unsafe virtual void PurgeCommandFromHistory(BmSDK.FString Command)
     {
-        var funcManaged = this.FindFunction("PurgeCommandFromHistory", false);
+        if (__fn_PurgeCommandFromHistory?.IsValid != true) __fn_PurgeCommandFromHistory = this.FindFunction("PurgeCommandFromHistory", true);
+        var funcManaged = __fn_PurgeCommandFromHistory;
         byte* paramsPtr = stackalloc byte[24];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Command, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_SetCursorPos;
     /// <summary>
     /// Function: SetCursorPos
     /// </summary>
     public unsafe virtual void SetCursorPos(int Position)
     {
-        var funcManaged = this.FindFunction("SetCursorPos", false);
+        if (__fn_SetCursorPos?.IsValid != true) __fn_SetCursorPos = this.FindFunction("SetCursorPos", true);
+        var funcManaged = __fn_SetCursorPos;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Position, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_SetInputText;
     /// <summary>
     /// Function: SetInputText
     /// </summary>
     public unsafe virtual void SetInputText(BmSDK.FString Text)
     {
-        var funcManaged = this.FindFunction("SetInputText", false);
+        if (__fn_SetInputText?.IsValid != true) __fn_SetInputText = this.FindFunction("SetInputText", true);
+        var funcManaged = __fn_SetInputText;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Text, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_Initialized;
     /// <summary>
     /// Function: Initialized
     /// </summary>
     public unsafe override void Initialized()
     {
-        var funcManaged = this.FindFunction("Initialized", false);
+        var funcManaged = this.FindFunction(ref __name_Initialized, "Initialized", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

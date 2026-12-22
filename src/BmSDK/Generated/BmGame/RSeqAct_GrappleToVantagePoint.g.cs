@@ -78,12 +78,14 @@ public partial class RSeqAct_GrappleToVantagePoint : BmSDK.Engine.SequenceAction
         where TComponent : class, Framework.IScriptComponent<RSeqAct_GrappleToVantagePoint>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_Grapple;
     /// <summary>
     /// Function: Grapple
     /// </summary>
     public unsafe virtual void Grapple()
     {
-        var funcManaged = this.FindFunction("Grapple", false);
+        if (__fn_Grapple?.IsValid != true) __fn_Grapple = this.FindFunction("Grapple", true);
+        var funcManaged = __fn_Grapple;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

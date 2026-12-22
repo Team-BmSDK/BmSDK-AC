@@ -78,12 +78,14 @@ public partial class NavigationHandle : BmSDK.GameObject, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<NavigationHandle>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_PopulatePathfindingParamCache;
     /// <summary>
     /// Function: PopulatePathfindingParamCache
     /// </summary>
     public unsafe virtual bool PopulatePathfindingParamCache()
     {
-        var funcManaged = this.FindFunction("PopulatePathfindingParamCache", false);
+        if (__fn_PopulatePathfindingParamCache?.IsValid != true) __fn_PopulatePathfindingParamCache = this.FindFunction("PopulatePathfindingParamCache", true);
+        var funcManaged = __fn_PopulatePathfindingParamCache;
         byte* paramsPtr = stackalloc byte[4];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -96,12 +98,14 @@ public partial class NavigationHandle : BmSDK.GameObject, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_GetValidPositionsForBox;
     /// <summary>
     /// Function: GetValidPositionsForBox
     /// </summary>
     public unsafe static void GetValidPositionsForBox(System.Numerics.Vector3 pos, float Radius, System.Numerics.Vector3 Extent, bool bMustBeReachableFromStartPos, out BmSDK.TArray<System.Numerics.Vector3> out_ValidPositions, int MaxPositions = default, float MinRadius = default, System.Numerics.Vector3 ValidBoxAroundStartPos = default)
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("GetValidPositionsForBox", true);
+        if (__fn_GetValidPositionsForBox?.IsValid != true) __fn_GetValidPositionsForBox = StaticClass().DefaultObject.FindFunction("GetValidPositionsForBox", true);
+        var funcManaged = __fn_GetValidPositionsForBox;
         byte* paramsPtr = stackalloc byte[64];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(pos, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Radius, paramsPtr + 12);
@@ -122,12 +126,14 @@ public partial class NavigationHandle : BmSDK.GameObject, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_DrawPathCache;
     /// <summary>
     /// Function: DrawPathCache
     /// </summary>
     public unsafe virtual void DrawPathCache(System.Numerics.Vector3 DrawOffset = default, bool bPersistent = default, BmSDK.GameObject.FColor DrawColor = default)
     {
-        var funcManaged = this.FindFunction("DrawPathCache", false);
+        if (__fn_DrawPathCache?.IsValid != true) __fn_DrawPathCache = this.FindFunction("DrawPathCache", true);
+        var funcManaged = __fn_DrawPathCache;
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DrawOffset, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bPersistent, paramsPtr + 12);
@@ -143,12 +149,14 @@ public partial class NavigationHandle : BmSDK.GameObject, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_PointReachable;
     /// <summary>
     /// Function: PointReachable
     /// </summary>
     public unsafe virtual bool PointReachable(System.Numerics.Vector3 Point, System.Numerics.Vector3 OverrideStartPoint = default, bool bAllowHitsInEndCollisionBox = default)
     {
-        var funcManaged = this.FindFunction("PointReachable", false);
+        if (__fn_PointReachable?.IsValid != true) __fn_PointReachable = this.FindFunction("PointReachable", true);
+        var funcManaged = __fn_PointReachable;
         byte* paramsPtr = stackalloc byte[32];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Point, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(OverrideStartPoint, paramsPtr + 12);
@@ -164,12 +172,14 @@ public partial class NavigationHandle : BmSDK.GameObject, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 28);
     }
 
+    private static BmSDK.Function __fn_LineCheck;
     /// <summary>
     /// Function: LineCheck
     /// </summary>
     public unsafe static bool LineCheck(System.Numerics.Vector3 Start, System.Numerics.Vector3 End, System.Numerics.Vector3 Extent, out System.Numerics.Vector3 out_HitLocation, out System.Numerics.Vector3 out_HitNormal, bool bGetFirstHit)
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("LineCheck", true);
+        if (__fn_LineCheck?.IsValid != true) __fn_LineCheck = StaticClass().DefaultObject.FindFunction("LineCheck", true);
+        var funcManaged = __fn_LineCheck;
         byte* paramsPtr = stackalloc byte[68];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Start, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(End, paramsPtr + 12);
@@ -188,12 +198,14 @@ public partial class NavigationHandle : BmSDK.GameObject, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 64);
     }
 
+    private static BmSDK.Function __fn_ObstacleLineCheckIgnoreWalkable;
     /// <summary>
     /// Function: ObstacleLineCheckIgnoreWalkable
     /// </summary>
     public unsafe static bool ObstacleLineCheckIgnoreWalkable(System.Numerics.Vector3 Start, System.Numerics.Vector3 End, System.Numerics.Vector3 Extent, out System.Numerics.Vector3 out_HitLoc, out System.Numerics.Vector3 out_HitNorm)
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("ObstacleLineCheckIgnoreWalkable", true);
+        if (__fn_ObstacleLineCheckIgnoreWalkable?.IsValid != true) __fn_ObstacleLineCheckIgnoreWalkable = StaticClass().DefaultObject.FindFunction("ObstacleLineCheckIgnoreWalkable", true);
+        var funcManaged = __fn_ObstacleLineCheckIgnoreWalkable;
         byte* paramsPtr = stackalloc byte[64];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Start, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(End, paramsPtr + 12);
@@ -211,12 +223,14 @@ public partial class NavigationHandle : BmSDK.GameObject, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 60);
     }
 
+    private static BmSDK.Function __fn_ObstacleLineCheck;
     /// <summary>
     /// Function: ObstacleLineCheck
     /// </summary>
     public unsafe static bool ObstacleLineCheck(System.Numerics.Vector3 Start, System.Numerics.Vector3 End, System.Numerics.Vector3 Extent, out System.Numerics.Vector3 out_HitLoc, out System.Numerics.Vector3 out_HitNorm)
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("ObstacleLineCheck", true);
+        if (__fn_ObstacleLineCheck?.IsValid != true) __fn_ObstacleLineCheck = StaticClass().DefaultObject.FindFunction("ObstacleLineCheck", true);
+        var funcManaged = __fn_ObstacleLineCheck;
         byte* paramsPtr = stackalloc byte[64];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Start, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(End, paramsPtr + 12);
@@ -234,12 +248,13 @@ public partial class NavigationHandle : BmSDK.GameObject, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 60);
     }
 
+    private static BmSDK.FName __name_FindPath;
     /// <summary>
     /// Function: FindPath
     /// </summary>
     public unsafe virtual bool FindPath(out BmSDK.Engine.Actor out_DestActor, out int out_DestItem, out int PathRequestsUsed)
     {
-        var funcManaged = this.FindFunction("FindPath", false);
+        var funcManaged = this.FindFunction(ref __name_FindPath, "FindPath", false);
         byte* paramsPtr = stackalloc byte[16];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -255,12 +270,14 @@ public partial class NavigationHandle : BmSDK.GameObject, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 12);
     }
 
+    private static BmSDK.Function __fn_SetFinalDestination;
     /// <summary>
     /// Function: SetFinalDestination
     /// </summary>
     public unsafe virtual bool SetFinalDestination(System.Numerics.Vector3 FinalDest)
     {
-        var funcManaged = this.FindFunction("SetFinalDestination", false);
+        if (__fn_SetFinalDestination?.IsValid != true) __fn_SetFinalDestination = this.FindFunction("SetFinalDestination", true);
+        var funcManaged = __fn_SetFinalDestination;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(FinalDest, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -274,12 +291,13 @@ public partial class NavigationHandle : BmSDK.GameObject, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 12);
     }
 
+    private static BmSDK.FName __name_GetNextMoveLocation;
     /// <summary>
     /// Function: GetNextMoveLocation
     /// </summary>
     public unsafe virtual bool GetNextMoveLocation(out System.Numerics.Vector3 out_MoveDest, float ArrivalDistance)
     {
-        var funcManaged = this.FindFunction("GetNextMoveLocation", false);
+        var funcManaged = this.FindFunction(ref __name_GetNextMoveLocation, "GetNextMoveLocation", false);
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ArrivalDistance, paramsPtr + 12);
         var oldFlags = funcManaged.FunctionFlags;
@@ -294,12 +312,14 @@ public partial class NavigationHandle : BmSDK.GameObject, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 16);
     }
 
+    private static BmSDK.Function __fn_GetPylonFromPos;
     /// <summary>
     /// Function: GetPylonFromPos
     /// </summary>
     public unsafe static BmSDK.Engine.Pylon GetPylonFromPos(System.Numerics.Vector3 Position)
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("GetPylonFromPos", true);
+        if (__fn_GetPylonFromPos?.IsValid != true) __fn_GetPylonFromPos = StaticClass().DefaultObject.FindFunction("GetPylonFromPos", true);
+        var funcManaged = __fn_GetPylonFromPos;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Position, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -313,12 +333,13 @@ public partial class NavigationHandle : BmSDK.GameObject, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Pylon>(paramsPtr + 12);
     }
 
+    private static BmSDK.FName __name_PathCache_Empty;
     /// <summary>
     /// Function: PathCache_Empty
     /// </summary>
     public unsafe virtual bool PathCache_Empty()
     {
-        var funcManaged = this.FindFunction("PathCache_Empty", false);
+        var funcManaged = this.FindFunction(ref __name_PathCache_Empty, "PathCache_Empty", false);
         byte* paramsPtr = stackalloc byte[4];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -331,36 +352,40 @@ public partial class NavigationHandle : BmSDK.GameObject, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
+    private static BmSDK.FName __name_CreatePathGoalEvaluator;
     /// <summary>
     /// Function: CreatePathGoalEvaluator
     /// </summary>
     public unsafe virtual BmSDK.Engine.NavMeshPathGoalEvaluator CreatePathGoalEvaluator(BmSDK.Class GoalEvalClass)
     {
-        var funcManaged = this.FindFunction("CreatePathGoalEvaluator", false);
+        var funcManaged = this.FindFunction(ref __name_CreatePathGoalEvaluator, "CreatePathGoalEvaluator", false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(GoalEvalClass, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.NavMeshPathGoalEvaluator>(paramsPtr + 4);
     }
 
+    private static BmSDK.FName __name_CreatePathConstraint;
     /// <summary>
     /// Function: CreatePathConstraint
     /// </summary>
     public unsafe virtual BmSDK.Engine.NavMeshPathConstraint CreatePathConstraint(BmSDK.Class ConstraintClass)
     {
-        var funcManaged = this.FindFunction("CreatePathConstraint", false);
+        var funcManaged = this.FindFunction(ref __name_CreatePathConstraint, "CreatePathConstraint", false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ConstraintClass, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.NavMeshPathConstraint>(paramsPtr + 4);
     }
 
+    private static BmSDK.Function __fn_AddGoalEvaluator;
     /// <summary>
     /// Function: AddGoalEvaluator
     /// </summary>
     public unsafe virtual void AddGoalEvaluator(BmSDK.Engine.NavMeshPathGoalEvaluator Evaluator)
     {
-        var funcManaged = this.FindFunction("AddGoalEvaluator", false);
+        if (__fn_AddGoalEvaluator?.IsValid != true) __fn_AddGoalEvaluator = this.FindFunction("AddGoalEvaluator", true);
+        var funcManaged = __fn_AddGoalEvaluator;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Evaluator, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -374,12 +399,14 @@ public partial class NavigationHandle : BmSDK.GameObject, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_AddPathConstraint;
     /// <summary>
     /// Function: AddPathConstraint
     /// </summary>
     public unsafe virtual void AddPathConstraint(BmSDK.Engine.NavMeshPathConstraint Constraint)
     {
-        var funcManaged = this.FindFunction("AddPathConstraint", false);
+        if (__fn_AddPathConstraint?.IsValid != true) __fn_AddPathConstraint = this.FindFunction("AddPathConstraint", true);
+        var funcManaged = __fn_AddPathConstraint;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Constraint, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -393,12 +420,13 @@ public partial class NavigationHandle : BmSDK.GameObject, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.FName __name_ClearConstraints;
     /// <summary>
     /// Function: ClearConstraints
     /// </summary>
     public unsafe virtual void ClearConstraints()
     {
-        var funcManaged = this.FindFunction("ClearConstraints", false);
+        var funcManaged = this.FindFunction(ref __name_ClearConstraints, "ClearConstraints", false);
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;

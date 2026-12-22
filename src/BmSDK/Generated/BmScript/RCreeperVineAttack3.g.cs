@@ -78,12 +78,14 @@ public partial class RCreeperVineAttack3 : BmSDK.Engine.Actor, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<RCreeperVineAttack3>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_CreateVineSpawn;
     /// <summary>
     /// Function: CreateVineSpawn
     /// </summary>
     public unsafe virtual BmSDK.BmScript.RCreeperVine CreateVineSpawn(System.Numerics.Vector3 SpawnPoint, BmSDK.Engine.Actor VineOwner, BmSDK.BmScript.RCreeperVine AlreadyCreated)
     {
-        var funcManaged = this.FindFunction("CreateVineSpawn", false);
+        if (__fn_CreateVineSpawn?.IsValid != true) __fn_CreateVineSpawn = this.FindFunction("CreateVineSpawn", true);
+        var funcManaged = __fn_CreateVineSpawn;
         byte* paramsPtr = stackalloc byte[40];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(SpawnPoint, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(VineOwner, paramsPtr + 12);
@@ -92,92 +94,107 @@ public partial class RCreeperVineAttack3 : BmSDK.Engine.Actor, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmScript.RCreeperVine>(paramsPtr + 20);
     }
 
+    private static BmSDK.FName __name_CheckForGuardsWithinZone;
     /// <summary>
     /// Function: CheckForGuardsWithinZone
     /// </summary>
     public unsafe virtual void CheckForGuardsWithinZone()
     {
-        var funcManaged = this.FindFunction("CheckForGuardsWithinZone", false);
+        var funcManaged = this.FindFunction(ref __name_CheckForGuardsWithinZone, "CheckForGuardsWithinZone", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_BatmanHitByVine;
     /// <summary>
     /// Function: BatmanHitByVine
     /// </summary>
     public unsafe virtual void BatmanHitByVine(bool bBringBack)
     {
-        var funcManaged = this.FindFunction("BatmanHitByVine", false);
+        if (__fn_BatmanHitByVine?.IsValid != true) __fn_BatmanHitByVine = this.FindFunction("BatmanHitByVine", true);
+        var funcManaged = __fn_BatmanHitByVine;
         byte* paramsPtr = stackalloc byte[120];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bBringBack, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_CheckForBatmanWithinZone;
     /// <summary>
     /// Function: CheckForBatmanWithinZone
     /// </summary>
     public unsafe virtual void CheckForBatmanWithinZone()
     {
-        var funcManaged = this.FindFunction("CheckForBatmanWithinZone", false);
+        if (__fn_CheckForBatmanWithinZone?.IsValid != true) __fn_CheckForBatmanWithinZone = this.FindFunction("CheckForBatmanWithinZone", true);
+        var funcManaged = __fn_CheckForBatmanWithinZone;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_UpdateVines;
     /// <summary>
     /// Function: UpdateVines
     /// </summary>
     public unsafe virtual void UpdateVines(float DeltaTime)
     {
-        var funcManaged = this.FindFunction("UpdateVines", false);
+        if (__fn_UpdateVines?.IsValid != true) __fn_UpdateVines = this.FindFunction("UpdateVines", true);
+        var funcManaged = __fn_UpdateVines;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_InitialiseVines;
     /// <summary>
     /// Function: InitialiseVines
     /// </summary>
     public unsafe virtual void InitialiseVines()
     {
-        var funcManaged = this.FindFunction("InitialiseVines", false);
+        if (__fn_InitialiseVines?.IsValid != true) __fn_InitialiseVines = this.FindFunction("InitialiseVines", true);
+        var funcManaged = __fn_InitialiseVines;
         byte* paramsPtr = stackalloc byte[44];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_UpdateAttack;
     /// <summary>
     /// Function: UpdateAttack
     /// </summary>
     public unsafe virtual void UpdateAttack(float UpdateTime)
     {
-        var funcManaged = this.FindFunction("UpdateAttack", false);
+        if (__fn_UpdateAttack?.IsValid != true) __fn_UpdateAttack = this.FindFunction("UpdateAttack", true);
+        var funcManaged = __fn_UpdateAttack;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(UpdateTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_StartRetractEffect;
     /// <summary>
     /// Function: StartRetractEffect
     /// </summary>
     public unsafe virtual void StartRetractEffect()
     {
-        var funcManaged = this.FindFunction("StartRetractEffect", false);
+        if (__fn_StartRetractEffect?.IsValid != true) __fn_StartRetractEffect = this.FindFunction("StartRetractEffect", true);
+        var funcManaged = __fn_StartRetractEffect;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_StartAttack;
     /// <summary>
     /// Function: StartAttack
     /// </summary>
     public unsafe virtual void StartAttack(System.Numerics.Vector3 StartPoint, float Delay)
     {
-        var funcManaged = this.FindFunction("StartAttack", false);
+        if (__fn_StartAttack?.IsValid != true) __fn_StartAttack = this.FindFunction("StartAttack", true);
+        var funcManaged = __fn_StartAttack;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(StartPoint, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Delay, paramsPtr + 12);

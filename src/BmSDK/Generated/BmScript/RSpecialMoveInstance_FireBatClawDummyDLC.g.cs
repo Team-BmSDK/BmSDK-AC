@@ -78,12 +78,13 @@ public partial class RSpecialMoveInstance_FireBatClawDummyDLC : BmSDK.BmGame.RSp
         where TComponent : class, Framework.IScriptComponent<RSpecialMoveInstance_FireBatClawDummyDLC>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_FireBatClawFastProjectile;
     /// <summary>
     /// Function: FireBatClawFastProjectile
     /// </summary>
     public unsafe virtual void FireBatClawFastProjectile()
     {
-        var funcManaged = this.FindFunction("FireBatClawFastProjectile", false);
+        var funcManaged = this.FindFunction(ref __name_FireBatClawFastProjectile, "FireBatClawFastProjectile", false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

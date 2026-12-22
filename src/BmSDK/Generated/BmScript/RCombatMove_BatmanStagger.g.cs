@@ -78,56 +78,64 @@ public partial class RCombatMove_BatmanStagger : BmSDK.BmGame.RCombatMove, BmSDK
         where TComponent : class, Framework.IScriptComponent<RCombatMove_BatmanStagger>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_ExitMove;
     /// <summary>
     /// Function: ExitMove
     /// </summary>
     public unsafe override void ExitMove()
     {
-        var funcManaged = this.FindFunction("ExitMove", false);
+        var funcManaged = this.FindFunction(ref __name_ExitMove, "ExitMove", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_GetSandFlowFxRotation;
     /// <summary>
     /// Function: GetSandFlowFxRotation
     /// </summary>
     public unsafe virtual BmSDK.Rotator GetSandFlowFxRotation()
     {
-        var funcManaged = this.FindFunction("GetSandFlowFxRotation", false);
+        if (__fn_GetSandFlowFxRotation?.IsValid != true) __fn_GetSandFlowFxRotation = this.FindFunction("GetSandFlowFxRotation", true);
+        var funcManaged = __fn_GetSandFlowFxRotation;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Rotator>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_GetSandFlowFxLocation;
     /// <summary>
     /// Function: GetSandFlowFxLocation
     /// </summary>
     public unsafe virtual System.Numerics.Vector3 GetSandFlowFxLocation()
     {
-        var funcManaged = this.FindFunction("GetSandFlowFxLocation", false);
+        if (__fn_GetSandFlowFxLocation?.IsValid != true) __fn_GetSandFlowFxLocation = this.FindFunction("GetSandFlowFxLocation", true);
+        var funcManaged = __fn_GetSandFlowFxLocation;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_SpawnRepelFx;
     /// <summary>
     /// Function: SpawnRepelFx
     /// </summary>
     public unsafe virtual void SpawnRepelFx()
     {
-        var funcManaged = this.FindFunction("SpawnRepelFx", false);
+        if (__fn_SpawnRepelFx?.IsValid != true) __fn_SpawnRepelFx = this.FindFunction("SpawnRepelFx", true);
+        var funcManaged = __fn_SpawnRepelFx;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_Initialise;
     /// <summary>
     /// Function: Initialise
     /// </summary>
     public unsafe override void Initialise()
     {
-        var funcManaged = this.FindFunction("Initialise", false);
+        var funcManaged = this.FindFunction(ref __name_Initialise, "Initialise", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

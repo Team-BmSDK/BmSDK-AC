@@ -78,58 +78,64 @@ public partial class RClayfaceArcingProjectile : BmSDK.BmScript.RClayfaceProject
         where TComponent : class, Framework.IScriptComponent<RClayfaceArcingProjectile>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_Explode;
     /// <summary>
     /// Function: Explode
     /// </summary>
     public unsafe override void Explode()
     {
-        var funcManaged = this.FindFunction("Explode", false);
+        var funcManaged = this.FindFunction(ref __name_Explode, "Explode", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_HurtBatman;
     /// <summary>
     /// Function: HurtBatman
     /// </summary>
     public unsafe override bool HurtBatman()
     {
-        var funcManaged = this.FindFunction("HurtBatman", false);
+        var funcManaged = this.FindFunction(ref __name_HurtBatman, "HurtBatman", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
+    private static BmSDK.FName __name_UpdateMoveTarget;
     /// <summary>
     /// Function: UpdateMoveTarget
     /// </summary>
     public unsafe override void UpdateMoveTarget(float DeltaTime)
     {
-        var funcManaged = this.FindFunction("UpdateMoveTarget", false);
+        var funcManaged = this.FindFunction(ref __name_UpdateMoveTarget, "UpdateMoveTarget", false);
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_Tick;
     /// <summary>
     /// Function: Tick
     /// </summary>
     public unsafe override void Tick(float DeltaTime)
     {
-        var funcManaged = this.FindFunction("Tick", false);
+        var funcManaged = this.FindFunction(ref __name_Tick, "Tick", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_InitialiseArcProj;
     /// <summary>
     /// Function: InitialiseArcProj
     /// </summary>
     public unsafe virtual void InitialiseArcProj(BmSDK.BmGame.RPawnBossClayfaceBase CF, float FlightSpd, float Damage, bool bLarge, bool bDelaySpawn, float TimeBeforeActivate = default)
     {
-        var funcManaged = this.FindFunction("InitialiseArcProj", false);
+        if (__fn_InitialiseArcProj?.IsValid != true) __fn_InitialiseArcProj = this.FindFunction("InitialiseArcProj", true);
+        var funcManaged = __fn_InitialiseArcProj;
         byte* paramsPtr = stackalloc byte[24];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(CF, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(FlightSpd, paramsPtr + 4);

@@ -78,34 +78,40 @@ public partial class RConstrainingComponent : BmSDK.Engine.ActorComponent, BmSDK
         where TComponent : class, Framework.IScriptComponent<RConstrainingComponent>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_Finalise;
     /// <summary>
     /// Function: Finalise
     /// </summary>
     public unsafe virtual void Finalise()
     {
-        var funcManaged = this.FindFunction("Finalise", false);
+        if (__fn_Finalise?.IsValid != true) __fn_Finalise = this.FindFunction("Finalise", true);
+        var funcManaged = __fn_Finalise;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_Initialise;
     /// <summary>
     /// Function: Initialise
     /// </summary>
     public unsafe virtual void Initialise()
     {
-        var funcManaged = this.FindFunction("Initialise", false);
+        if (__fn_Initialise?.IsValid != true) __fn_Initialise = this.FindFunction("Initialise", true);
+        var funcManaged = __fn_Initialise;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_UpdateRBConstraints;
     /// <summary>
     /// Function: UpdateRBConstraints
     /// </summary>
     public unsafe virtual bool UpdateRBConstraints(bool bNoPhys = default)
     {
-        var funcManaged = this.FindFunction("UpdateRBConstraints", false);
+        if (__fn_UpdateRBConstraints?.IsValid != true) __fn_UpdateRBConstraints = this.FindFunction("UpdateRBConstraints", true);
+        var funcManaged = __fn_UpdateRBConstraints;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bNoPhys, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -119,12 +125,14 @@ public partial class RConstrainingComponent : BmSDK.Engine.ActorComponent, BmSDK
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 4);
     }
 
+    private static BmSDK.Function __fn_ClearRBConstraints;
     /// <summary>
     /// Function: ClearRBConstraints
     /// </summary>
     public unsafe virtual void ClearRBConstraints()
     {
-        var funcManaged = this.FindFunction("ClearRBConstraints", false);
+        if (__fn_ClearRBConstraints?.IsValid != true) __fn_ClearRBConstraints = this.FindFunction("ClearRBConstraints", true);
+        var funcManaged = __fn_ClearRBConstraints;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -137,12 +145,14 @@ public partial class RConstrainingComponent : BmSDK.Engine.ActorComponent, BmSDK
         return;
     }
 
+    private static BmSDK.Function __fn_AddRBConstraint;
     /// <summary>
     /// Function: AddRBConstraint
     /// </summary>
     public unsafe virtual void AddRBConstraint(BmSDK.Engine.RB_ConstraintSetup ConstraintSetup)
     {
-        var funcManaged = this.FindFunction("AddRBConstraint", false);
+        if (__fn_AddRBConstraint?.IsValid != true) __fn_AddRBConstraint = this.FindFunction("AddRBConstraint", true);
+        var funcManaged = __fn_AddRBConstraint;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ConstraintSetup, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;

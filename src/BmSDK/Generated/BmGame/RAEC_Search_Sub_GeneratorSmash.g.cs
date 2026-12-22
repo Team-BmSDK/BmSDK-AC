@@ -78,67 +78,76 @@ public partial class RAEC_Search_Sub_GeneratorSmash : BmSDK.BmGame.RAEC_Search_S
         where TComponent : class, Framework.IScriptComponent<RAEC_Search_Sub_GeneratorSmash>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_PawnCanShootFromCurrentPos;
     /// <summary>
     /// Function: PawnCanShootFromCurrentPos
     /// </summary>
     public unsafe virtual bool PawnCanShootFromCurrentPos()
     {
-        var funcManaged = this.FindFunction("PawnCanShootFromCurrentPos", false);
+        if (__fn_PawnCanShootFromCurrentPos?.IsValid != true) __fn_PawnCanShootFromCurrentPos = this.FindFunction("PawnCanShootFromCurrentPos", true);
+        var funcManaged = __fn_PawnCanShootFromCurrentPos;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_BuildGenSearch;
     /// <summary>
     /// Function: BuildGenSearch
     /// </summary>
     public unsafe virtual void BuildGenSearch()
     {
-        var funcManaged = this.FindFunction("BuildGenSearch", false);
+        if (__fn_BuildGenSearch?.IsValid != true) __fn_BuildGenSearch = this.FindFunction("BuildGenSearch", true);
+        var funcManaged = __fn_BuildGenSearch;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_ClearGenSearch;
     /// <summary>
     /// Function: ClearGenSearch
     /// </summary>
     public unsafe virtual void ClearGenSearch()
     {
-        var funcManaged = this.FindFunction("ClearGenSearch", false);
+        if (__fn_ClearGenSearch?.IsValid != true) __fn_ClearGenSearch = this.FindFunction("ClearGenSearch", true);
+        var funcManaged = __fn_ClearGenSearch;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_AtUltimateDest;
     /// <summary>
     /// Function: AtUltimateDest
     /// </summary>
     public unsafe override void AtUltimateDest()
     {
-        var funcManaged = this.FindFunction("AtUltimateDest", false);
+        var funcManaged = this.FindFunction(ref __name_AtUltimateDest, "AtUltimateDest", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_NotifyGunEmpty;
     /// <summary>
     /// Function: NotifyGunEmpty
     /// </summary>
     public unsafe override void NotifyGunEmpty()
     {
-        var funcManaged = this.FindFunction("NotifyGunEmpty", false);
+        var funcManaged = this.FindFunction(ref __name_NotifyGunEmpty, "NotifyGunEmpty", false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_PreStreamOut;
     /// <summary>
     /// Function: PreStreamOut
     /// </summary>
     public unsafe override void PreStreamOut()
     {
-        var funcManaged = this.FindFunction("PreStreamOut", false);
+        var funcManaged = this.FindFunction(ref __name_PreStreamOut, "PreStreamOut", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

@@ -78,12 +78,14 @@ public partial class UISoundTheme : BmSDK.GameObject, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<UISoundTheme>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_ProcessSoundEvent;
     /// <summary>
     /// Function: ProcessSoundEvent
     /// </summary>
     public unsafe virtual void ProcessSoundEvent(BmSDK.FName SoundEventName, BmSDK.Engine.PlayerController SoundOwner = default)
     {
-        var funcManaged = this.FindFunction("ProcessSoundEvent", false);
+        if (__fn_ProcessSoundEvent?.IsValid != true) __fn_ProcessSoundEvent = this.FindFunction("ProcessSoundEvent", true);
+        var funcManaged = __fn_ProcessSoundEvent;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(SoundEventName, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(SoundOwner, paramsPtr + 8);

@@ -78,56 +78,61 @@ public partial class RRECMotor : BmSDK.BmScript.RMagneticSurfaceSM, BmSDK.IGameO
         where TComponent : class, Framework.IScriptComponent<RRECMotor>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_MotorJammed;
     /// <summary>
     /// Function: MotorJammed
     /// </summary>
     public unsafe override void MotorJammed()
     {
-        var funcManaged = this.FindFunction("MotorJammed", false);
+        var funcManaged = this.FindFunction(ref __name_MotorJammed, "MotorJammed", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_StopMotor;
     /// <summary>
     /// Function: StopMotor
     /// </summary>
     public unsafe override void StopMotor()
     {
-        var funcManaged = this.FindFunction("StopMotor", false);
+        var funcManaged = this.FindFunction(ref __name_StopMotor, "StopMotor", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_PlayMotorDown;
     /// <summary>
     /// Function: PlayMotorDown
     /// </summary>
     public unsafe override void PlayMotorDown()
     {
-        var funcManaged = this.FindFunction("PlayMotorDown", false);
+        var funcManaged = this.FindFunction(ref __name_PlayMotorDown, "PlayMotorDown", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_PlayMotorUp;
     /// <summary>
     /// Function: PlayMotorUp
     /// </summary>
     public unsafe override void PlayMotorUp()
     {
-        var funcManaged = this.FindFunction("PlayMotorUp", false);
+        var funcManaged = this.FindFunction(ref __name_PlayMotorUp, "PlayMotorUp", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_PostBeginPlay;
     /// <summary>
     /// Function: PostBeginPlay
     /// </summary>
     public unsafe override void PostBeginPlay()
     {
-        var funcManaged = this.FindFunction("PostBeginPlay", false);
+        var funcManaged = this.FindFunction(ref __name_PostBeginPlay, "PostBeginPlay", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

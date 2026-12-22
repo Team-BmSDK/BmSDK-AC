@@ -78,68 +78,80 @@ public partial class RRagdollProcessor : BmSDK.GameObject, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<RRagdollProcessor>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_HitPawn;
     /// <summary>
     /// Function: HitPawn
     /// </summary>
     public unsafe virtual void HitPawn(BmSDK.BmGame.RPawnCombat OtherPawn)
     {
-        var funcManaged = this.FindFunction("HitPawn", false);
+        if (__fn_HitPawn?.IsValid != true) __fn_HitPawn = this.FindFunction("HitPawn", true);
+        var funcManaged = __fn_HitPawn;
         byte* paramsPtr = stackalloc byte[340];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(OtherPawn, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_CheckHitPawns;
     /// <summary>
     /// Function: CheckHitPawns
     /// </summary>
     public unsafe virtual void CheckHitPawns()
     {
-        var funcManaged = this.FindFunction("CheckHitPawns", false);
+        if (__fn_CheckHitPawns?.IsValid != true) __fn_CheckHitPawns = this.FindFunction("CheckHitPawns", true);
+        var funcManaged = __fn_CheckHitPawns;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_GetHostPawnPelvisPosition;
     /// <summary>
     /// Function: GetHostPawnPelvisPosition
     /// </summary>
     public unsafe virtual System.Numerics.Vector3 GetHostPawnPelvisPosition()
     {
-        var funcManaged = this.FindFunction("GetHostPawnPelvisPosition", false);
+        if (__fn_GetHostPawnPelvisPosition?.IsValid != true) __fn_GetHostPawnPelvisPosition = this.FindFunction("GetHostPawnPelvisPosition", true);
+        var funcManaged = __fn_GetHostPawnPelvisPosition;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_SwitchToHitWallWrithe;
     /// <summary>
     /// Function: SwitchToHitWallWrithe
     /// </summary>
     public unsafe virtual void SwitchToHitWallWrithe()
     {
-        var funcManaged = this.FindFunction("SwitchToHitWallWrithe", false);
+        if (__fn_SwitchToHitWallWrithe?.IsValid != true) __fn_SwitchToHitWallWrithe = this.FindFunction("SwitchToHitWallWrithe", true);
+        var funcManaged = __fn_SwitchToHitWallWrithe;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_ProcessHitWall;
     /// <summary>
     /// Function: ProcessHitWall
     /// </summary>
     public unsafe virtual void ProcessHitWall()
     {
-        var funcManaged = this.FindFunction("ProcessHitWall", false);
+        if (__fn_ProcessHitWall?.IsValid != true) __fn_ProcessHitWall = this.FindFunction("ProcessHitWall", true);
+        var funcManaged = __fn_ProcessHitWall;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_RigidBodyCollision;
     /// <summary>
     /// Function: RigidBodyCollision
     /// </summary>
     public unsafe virtual void RigidBodyCollision(BmSDK.Engine.PrimitiveComponent HitComponent, BmSDK.Engine.PrimitiveComponent OtherComponent, out BmSDK.Engine.Actor.FCollisionImpactData RigidCollisionData, int ContactIndex, float Speed, int Index0, int Index1)
     {
-        var funcManaged = this.FindFunction("RigidBodyCollision", false);
+        if (__fn_RigidBodyCollision?.IsValid != true) __fn_RigidBodyCollision = this.FindFunction("RigidBodyCollision", true);
+        var funcManaged = __fn_RigidBodyCollision;
         byte* paramsPtr = stackalloc byte[72];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(HitComponent, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(OtherComponent, paramsPtr + 4);
@@ -152,126 +164,148 @@ public partial class RRagdollProcessor : BmSDK.GameObject, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_ConstrainedToNavMesh;
     /// <summary>
     /// Function: ConstrainedToNavMesh
     /// </summary>
     public unsafe virtual void ConstrainedToNavMesh()
     {
-        var funcManaged = this.FindFunction("ConstrainedToNavMesh", false);
+        if (__fn_ConstrainedToNavMesh?.IsValid != true) __fn_ConstrainedToNavMesh = this.FindFunction("ConstrainedToNavMesh", true);
+        var funcManaged = __fn_ConstrainedToNavMesh;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_TimeUntilGetup;
     /// <summary>
     /// Function: TimeUntilGetup
     /// </summary>
     public unsafe virtual float TimeUntilGetup()
     {
-        var funcManaged = this.FindFunction("TimeUntilGetup", false);
+        if (__fn_TimeUntilGetup?.IsValid != true) __fn_TimeUntilGetup = this.FindFunction("TimeUntilGetup", true);
+        var funcManaged = __fn_TimeUntilGetup;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<float>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_Tick;
     /// <summary>
     /// Function: Tick
     /// </summary>
     public unsafe virtual void Tick(float DeltaTime)
     {
-        var funcManaged = this.FindFunction("Tick", false);
+        if (__fn_Tick?.IsValid != true) __fn_Tick = this.FindFunction("Tick", true);
+        var funcManaged = __fn_Tick;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_TrackRagdollFacing;
     /// <summary>
     /// Function: TrackRagdollFacing
     /// </summary>
     public unsafe virtual void TrackRagdollFacing(float DeltaTime)
     {
-        var funcManaged = this.FindFunction("TrackRagdollFacing", false);
+        if (__fn_TrackRagdollFacing?.IsValid != true) __fn_TrackRagdollFacing = this.FindFunction("TrackRagdollFacing", true);
+        var funcManaged = __fn_TrackRagdollFacing;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_TurnOffPawnCollision;
     /// <summary>
     /// Function: TurnOffPawnCollision
     /// </summary>
     public unsafe virtual void TurnOffPawnCollision()
     {
-        var funcManaged = this.FindFunction("TurnOffPawnCollision", false);
+        if (__fn_TurnOffPawnCollision?.IsValid != true) __fn_TurnOffPawnCollision = this.FindFunction("TurnOffPawnCollision", true);
+        var funcManaged = __fn_TurnOffPawnCollision;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_ApplyARF;
     /// <summary>
     /// Function: ApplyARF
     /// </summary>
     public unsafe virtual void ApplyARF(float DeltaTime)
     {
-        var funcManaged = this.FindFunction("ApplyARF", false);
+        if (__fn_ApplyARF?.IsValid != true) __fn_ApplyARF = this.FindFunction("ApplyARF", true);
+        var funcManaged = __fn_ApplyARF;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_Deactivate;
     /// <summary>
     /// Function: Deactivate
     /// </summary>
     public unsafe virtual void Deactivate()
     {
-        var funcManaged = this.FindFunction("Deactivate", false);
+        if (__fn_Deactivate?.IsValid != true) __fn_Deactivate = this.FindFunction("Deactivate", true);
+        var funcManaged = __fn_Deactivate;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_IsActive;
     /// <summary>
     /// Function: IsActive
     /// </summary>
     public unsafe virtual bool IsActive()
     {
-        var funcManaged = this.FindFunction("IsActive", false);
+        if (__fn_IsActive?.IsValid != true) __fn_IsActive = this.FindFunction("IsActive", true);
+        var funcManaged = __fn_IsActive;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_IsRagdollOn;
     /// <summary>
     /// Function: IsRagdollOn
     /// </summary>
     public unsafe virtual bool IsRagdollOn()
     {
-        var funcManaged = this.FindFunction("IsRagdollOn", false);
+        if (__fn_IsRagdollOn?.IsValid != true) __fn_IsRagdollOn = this.FindFunction("IsRagdollOn", true);
+        var funcManaged = __fn_IsRagdollOn;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_EnterState;
     /// <summary>
     /// Function: EnterState
     /// </summary>
     public unsafe virtual void EnterState(BmSDK.BmGame.RRagdollProcessor.RagdollState NewState)
     {
-        var funcManaged = this.FindFunction("EnterState", false);
+        if (__fn_EnterState?.IsValid != true) __fn_EnterState = this.FindFunction("EnterState", true);
+        var funcManaged = __fn_EnterState;
         byte* paramsPtr = stackalloc byte[1];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewState, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_BeginWrithe;
     /// <summary>
     /// Function: BeginWrithe
     /// </summary>
     public unsafe virtual void BeginWrithe(BmSDK.FName NewRagdollName, BmSDK.BmGame.RPawnCombat.FDamageInfo NewDmgInfo, bool bKill, bool bNewFrozen)
     {
-        var funcManaged = this.FindFunction("BeginWrithe", false);
+        if (__fn_BeginWrithe?.IsValid != true) __fn_BeginWrithe = this.FindFunction("BeginWrithe", true);
+        var funcManaged = __fn_BeginWrithe;
         byte* paramsPtr = stackalloc byte[284];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewRagdollName, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewDmgInfo, paramsPtr + 8);
@@ -281,45 +315,53 @@ public partial class RRagdollProcessor : BmSDK.GameObject, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_InitialiseWritheAnim;
     /// <summary>
     /// Function: InitialiseWritheAnim
     /// </summary>
     public unsafe virtual void InitialiseWritheAnim()
     {
-        var funcManaged = this.FindFunction("InitialiseWritheAnim", false);
+        if (__fn_InitialiseWritheAnim?.IsValid != true) __fn_InitialiseWritheAnim = this.FindFunction("InitialiseWritheAnim", true);
+        var funcManaged = __fn_InitialiseWritheAnim;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_InitialiseRagdollFacing;
     /// <summary>
     /// Function: InitialiseRagdollFacing
     /// </summary>
     public unsafe virtual void InitialiseRagdollFacing()
     {
-        var funcManaged = this.FindFunction("InitialiseRagdollFacing", false);
+        if (__fn_InitialiseRagdollFacing?.IsValid != true) __fn_InitialiseRagdollFacing = this.FindFunction("InitialiseRagdollFacing", true);
+        var funcManaged = __fn_InitialiseRagdollFacing;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_InitialiseWrithePhaseFromAnimName;
     /// <summary>
     /// Function: InitialiseWrithePhaseFromAnimName
     /// </summary>
     public unsafe virtual void InitialiseWrithePhaseFromAnimName()
     {
-        var funcManaged = this.FindFunction("InitialiseWrithePhaseFromAnimName", false);
+        if (__fn_InitialiseWrithePhaseFromAnimName?.IsValid != true) __fn_InitialiseWrithePhaseFromAnimName = this.FindFunction("InitialiseWrithePhaseFromAnimName", true);
+        var funcManaged = __fn_InitialiseWrithePhaseFromAnimName;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_InitialiseWrithePhase;
     /// <summary>
     /// Function: InitialiseWrithePhase
     /// </summary>
     public unsafe virtual void InitialiseWrithePhase(BmSDK.BmGame.RPawnCombat.FWritheDescription WritheDesc, float ImpulseDotPawnDir)
     {
-        var funcManaged = this.FindFunction("InitialiseWrithePhase", false);
+        if (__fn_InitialiseWrithePhase?.IsValid != true) __fn_InitialiseWrithePhase = this.FindFunction("InitialiseWrithePhase", true);
+        var funcManaged = __fn_InitialiseWrithePhase;
         byte* paramsPtr = stackalloc byte[76];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(WritheDesc, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ImpulseDotPawnDir, paramsPtr + 60);
@@ -327,23 +369,27 @@ public partial class RRagdollProcessor : BmSDK.GameObject, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_Reset;
     /// <summary>
     /// Function: Reset
     /// </summary>
     public unsafe virtual void Reset()
     {
-        var funcManaged = this.FindFunction("Reset", false);
+        if (__fn_Reset?.IsValid != true) __fn_Reset = this.FindFunction("Reset", true);
+        var funcManaged = __fn_Reset;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_Initialise;
     /// <summary>
     /// Function: Initialise
     /// </summary>
     public unsafe virtual void Initialise(BmSDK.BmGame.RPawnCombat NewPawn)
     {
-        var funcManaged = this.FindFunction("Initialise", false);
+        if (__fn_Initialise?.IsValid != true) __fn_Initialise = this.FindFunction("Initialise", true);
+        var funcManaged = __fn_Initialise;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewPawn, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);

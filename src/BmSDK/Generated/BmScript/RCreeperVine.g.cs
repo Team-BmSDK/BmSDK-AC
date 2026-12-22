@@ -78,23 +78,26 @@ public partial class RCreeperVine : BmSDK.BmGame.RCreeperVineBase, BmSDK.IGameOb
         where TComponent : class, Framework.IScriptComponent<RCreeperVine>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_PostBeginPlay;
     /// <summary>
     /// Function: PostBeginPlay
     /// </summary>
     public unsafe override void PostBeginPlay()
     {
-        var funcManaged = this.FindFunction("PostBeginPlay", false);
+        var funcManaged = this.FindFunction(ref __name_PostBeginPlay, "PostBeginPlay", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_SetHumpRotation;
     /// <summary>
     /// Function: SetHumpRotation
     /// </summary>
     public unsafe virtual void SetHumpRotation(BmSDK.Rotator Rot)
     {
-        var funcManaged = this.FindFunction("SetHumpRotation", false);
+        if (__fn_SetHumpRotation?.IsValid != true) __fn_SetHumpRotation = this.FindFunction("SetHumpRotation", true);
+        var funcManaged = __fn_SetHumpRotation;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Rot, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);

@@ -78,12 +78,14 @@ public partial class AkComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameObjec
         where TComponent : class, Framework.IScriptComponent<AkComponent>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_ResetPeakAudibilityRadius;
     /// <summary>
     /// Function: ResetPeakAudibilityRadius
     /// </summary>
     public unsafe virtual void ResetPeakAudibilityRadius(float ResetValue = default)
     {
-        var funcManaged = this.FindFunction("ResetPeakAudibilityRadius", false);
+        if (__fn_ResetPeakAudibilityRadius?.IsValid != true) __fn_ResetPeakAudibilityRadius = this.FindFunction("ResetPeakAudibilityRadius", true);
+        var funcManaged = __fn_ResetPeakAudibilityRadius;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ResetValue, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -97,12 +99,14 @@ public partial class AkComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameObjec
         return;
     }
 
+    private static BmSDK.Function __fn_GetPeakAudibilityRadius;
     /// <summary>
     /// Function: GetPeakAudibilityRadius
     /// </summary>
     public unsafe virtual float GetPeakAudibilityRadius()
     {
-        var funcManaged = this.FindFunction("GetPeakAudibilityRadius", false);
+        if (__fn_GetPeakAudibilityRadius?.IsValid != true) __fn_GetPeakAudibilityRadius = this.FindFunction("GetPeakAudibilityRadius", true);
+        var funcManaged = __fn_GetPeakAudibilityRadius;
         byte* paramsPtr = stackalloc byte[4];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -115,12 +119,14 @@ public partial class AkComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameObjec
         return BmSDK.Framework.MarshalUtil.ToManaged<float>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_IsPlayingLifetimeEvent;
     /// <summary>
     /// Function: IsPlayingLifetimeEvent
     /// </summary>
     public unsafe virtual bool IsPlayingLifetimeEvent()
     {
-        var funcManaged = this.FindFunction("IsPlayingLifetimeEvent", false);
+        if (__fn_IsPlayingLifetimeEvent?.IsValid != true) __fn_IsPlayingLifetimeEvent = this.FindFunction("IsPlayingLifetimeEvent", true);
+        var funcManaged = __fn_IsPlayingLifetimeEvent;
         byte* paramsPtr = stackalloc byte[4];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -133,12 +139,14 @@ public partial class AkComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameObjec
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_StopLifetimeEvent;
     /// <summary>
     /// Function: StopLifetimeEvent
     /// </summary>
     public unsafe virtual void StopLifetimeEvent(bool SetAutoplayLifetimeTo = default)
     {
-        var funcManaged = this.FindFunction("StopLifetimeEvent", false);
+        if (__fn_StopLifetimeEvent?.IsValid != true) __fn_StopLifetimeEvent = this.FindFunction("StopLifetimeEvent", true);
+        var funcManaged = __fn_StopLifetimeEvent;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(SetAutoplayLifetimeTo, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -152,12 +160,14 @@ public partial class AkComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameObjec
         return;
     }
 
+    private static BmSDK.Function __fn_StartLifetimeEvent;
     /// <summary>
     /// Function: StartLifetimeEvent
     /// </summary>
     public unsafe virtual void StartLifetimeEvent(bool SetAutoplayLifetimeTo = default)
     {
-        var funcManaged = this.FindFunction("StartLifetimeEvent", false);
+        if (__fn_StartLifetimeEvent?.IsValid != true) __fn_StartLifetimeEvent = this.FindFunction("StartLifetimeEvent", true);
+        var funcManaged = __fn_StartLifetimeEvent;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(SetAutoplayLifetimeTo, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -171,12 +181,14 @@ public partial class AkComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameObjec
         return;
     }
 
+    private static BmSDK.Function __fn_SetLifetimeEvent;
     /// <summary>
     /// Function: SetLifetimeEvent
     /// </summary>
     public unsafe virtual void SetLifetimeEvent(BmSDK.Engine.AkEvent NewLifetimeEvent, bool SetAutoplayLifetimeTo)
     {
-        var funcManaged = this.FindFunction("SetLifetimeEvent", false);
+        if (__fn_SetLifetimeEvent?.IsValid != true) __fn_SetLifetimeEvent = this.FindFunction("SetLifetimeEvent", true);
+        var funcManaged = __fn_SetLifetimeEvent;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewLifetimeEvent, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(SetAutoplayLifetimeTo, paramsPtr + 4);
@@ -191,12 +203,14 @@ public partial class AkComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameObjec
         return;
     }
 
+    private static BmSDK.Function __fn_SetSourceSpatialBeam;
     /// <summary>
     /// Function: SetSourceSpatialBeam
     /// </summary>
     public unsafe virtual void SetSourceSpatialBeam(System.Numerics.Vector3 BeamStartPoint, System.Numerics.Vector3 BeamEndPoint, BmSDK.Rotator Orientation = default, BmSDK.Engine.AkComponent.EAkComponentUpdate NewUpdateType = default)
     {
-        var funcManaged = this.FindFunction("SetSourceSpatialBeam", false);
+        if (__fn_SetSourceSpatialBeam?.IsValid != true) __fn_SetSourceSpatialBeam = this.FindFunction("SetSourceSpatialBeam", true);
+        var funcManaged = __fn_SetSourceSpatialBeam;
         byte* paramsPtr = stackalloc byte[37];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(BeamStartPoint, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(BeamEndPoint, paramsPtr + 12);
@@ -213,12 +227,14 @@ public partial class AkComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameObjec
         return;
     }
 
+    private static BmSDK.Function __fn_SetSourceSpatialRay;
     /// <summary>
     /// Function: SetSourceSpatialRay
     /// </summary>
     public unsafe virtual void SetSourceSpatialRay(System.Numerics.Vector3 RayOrigin, BmSDK.Rotator RayOrientation, BmSDK.Rotator Orientation = default, BmSDK.Engine.AkComponent.EAkComponentUpdate NewUpdateType = default)
     {
-        var funcManaged = this.FindFunction("SetSourceSpatialRay", false);
+        if (__fn_SetSourceSpatialRay?.IsValid != true) __fn_SetSourceSpatialRay = this.FindFunction("SetSourceSpatialRay", true);
+        var funcManaged = __fn_SetSourceSpatialRay;
         byte* paramsPtr = stackalloc byte[37];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(RayOrigin, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(RayOrientation, paramsPtr + 12);
@@ -235,12 +251,14 @@ public partial class AkComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameObjec
         return;
     }
 
+    private static BmSDK.Function __fn_SetSourceSpatialMulti;
     /// <summary>
     /// Function: SetSourceSpatialMulti
     /// </summary>
     public unsafe virtual void SetSourceSpatialMulti(BmSDK.TArray<BmSDK.Engine.AkWwise.FAkSourceSpatial> MultiPositions, bool Additive, System.Numerics.Vector3 PrimaryPosition, BmSDK.Rotator PrimaryOrientation = default, BmSDK.Engine.AkComponent.EAkComponentUpdate NewUpdateType = default)
     {
-        var funcManaged = this.FindFunction("SetSourceSpatialMulti", false);
+        if (__fn_SetSourceSpatialMulti?.IsValid != true) __fn_SetSourceSpatialMulti = this.FindFunction("SetSourceSpatialMulti", true);
+        var funcManaged = __fn_SetSourceSpatialMulti;
         byte* paramsPtr = stackalloc byte[41];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(MultiPositions, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Additive, paramsPtr + 12);
@@ -258,12 +276,14 @@ public partial class AkComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameObjec
         return;
     }
 
+    private static BmSDK.Function __fn_SetSourceSpatial;
     /// <summary>
     /// Function: SetSourceSpatial
     /// </summary>
     public unsafe virtual void SetSourceSpatial(System.Numerics.Vector3 Position, BmSDK.Rotator Orientation = default, BmSDK.Engine.AkComponent.EAkComponentUpdate NewUpdateType = default)
     {
-        var funcManaged = this.FindFunction("SetSourceSpatial", false);
+        if (__fn_SetSourceSpatial?.IsValid != true) __fn_SetSourceSpatial = this.FindFunction("SetSourceSpatial", true);
+        var funcManaged = __fn_SetSourceSpatial;
         byte* paramsPtr = stackalloc byte[25];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Position, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Orientation, paramsPtr + 12);
@@ -279,12 +299,14 @@ public partial class AkComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameObjec
         return;
     }
 
+    private static BmSDK.Function __fn_SetSurfaceSwitch;
     /// <summary>
     /// Function: SetSurfaceSwitch
     /// </summary>
     public unsafe virtual void SetSurfaceSwitch(BmSDK.Engine.AkSwitchName SwitchName, BmSDK.Engine.AkSwitchName FallbackSwitchName, BmSDK.FString CharacterName)
     {
-        var funcManaged = this.FindFunction("SetSurfaceSwitch", false);
+        if (__fn_SetSurfaceSwitch?.IsValid != true) __fn_SetSurfaceSwitch = this.FindFunction("SetSurfaceSwitch", true);
+        var funcManaged = __fn_SetSurfaceSwitch;
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(SwitchName, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(FallbackSwitchName, paramsPtr + 4);
@@ -300,12 +322,14 @@ public partial class AkComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameObjec
         return;
     }
 
+    private static BmSDK.Function __fn_SetSourceSwitch;
     /// <summary>
     /// Function: SetSourceSwitch
     /// </summary>
     public unsafe virtual void SetSourceSwitch(BmSDK.Engine.AkSwitchName SwitchName)
     {
-        var funcManaged = this.FindFunction("SetSourceSwitch", false);
+        if (__fn_SetSourceSwitch?.IsValid != true) __fn_SetSourceSwitch = this.FindFunction("SetSourceSwitch", true);
+        var funcManaged = __fn_SetSourceSwitch;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(SwitchName, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -319,12 +343,14 @@ public partial class AkComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameObjec
         return;
     }
 
+    private static BmSDK.Function __fn_SetSourceStickyAudioEventEx;
     /// <summary>
     /// Function: SetSourceStickyAudioEventEx
     /// </summary>
     public unsafe virtual void SetSourceStickyAudioEventEx(BmSDK.Engine.AkEvent AudioEvent, float NewAttackTime, float NewSustainTime, float NewReleaseTime, BmSDK.Engine.AkParameterName ParamName, float newSustainValue = default, float NewReleaseValue = default)
     {
-        var funcManaged = this.FindFunction("SetSourceStickyAudioEventEx", false);
+        if (__fn_SetSourceStickyAudioEventEx?.IsValid != true) __fn_SetSourceStickyAudioEventEx = this.FindFunction("SetSourceStickyAudioEventEx", true);
+        var funcManaged = __fn_SetSourceStickyAudioEventEx;
         byte* paramsPtr = stackalloc byte[28];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(AudioEvent, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewAttackTime, paramsPtr + 4);
@@ -344,12 +370,14 @@ public partial class AkComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameObjec
         return;
     }
 
+    private static BmSDK.Function __fn_SetSourceParameter;
     /// <summary>
     /// Function: SetSourceParameter
     /// </summary>
     public unsafe virtual void SetSourceParameter(BmSDK.Engine.AkParameterName ParamName, float ParamValue)
     {
-        var funcManaged = this.FindFunction("SetSourceParameter", false);
+        if (__fn_SetSourceParameter?.IsValid != true) __fn_SetSourceParameter = this.FindFunction("SetSourceParameter", true);
+        var funcManaged = __fn_SetSourceParameter;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ParamName, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ParamValue, paramsPtr + 4);
@@ -364,12 +392,14 @@ public partial class AkComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameObjec
         return;
     }
 
+    private static BmSDK.Function __fn_KillSounds;
     /// <summary>
     /// Function: KillSounds
     /// </summary>
     public unsafe virtual void KillSounds(bool DestroySources = default)
     {
-        var funcManaged = this.FindFunction("KillSounds", false);
+        if (__fn_KillSounds?.IsValid != true) __fn_KillSounds = this.FindFunction("KillSounds", true);
+        var funcManaged = __fn_KillSounds;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DestroySources, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -383,12 +413,14 @@ public partial class AkComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameObjec
         return;
     }
 
+    private static BmSDK.Function __fn_StartAuxAudioEvent;
     /// <summary>
     /// Function: StartAuxAudioEvent
     /// </summary>
     public unsafe virtual BmSDK.Engine.AkWwise.FAkSoundHandle StartAuxAudioEvent(BmSDK.Engine.AkEvent AudioEvent, System.Numerics.Vector3 Position, System.IntPtr SoundCallbackDelegate = default, int SoundCallbackFlags = default)
     {
-        var funcManaged = this.FindFunction("StartAuxAudioEvent", false);
+        if (__fn_StartAuxAudioEvent?.IsValid != true) __fn_StartAuxAudioEvent = this.FindFunction("StartAuxAudioEvent", true);
+        var funcManaged = __fn_StartAuxAudioEvent;
         byte* paramsPtr = stackalloc byte[44];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(AudioEvent, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Position, paramsPtr + 4);
@@ -405,12 +437,14 @@ public partial class AkComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameObjec
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AkWwise.FAkSoundHandle>(paramsPtr + 32);
     }
 
+    private static BmSDK.Function __fn_StartAudioEvent;
     /// <summary>
     /// Function: StartAudioEvent
     /// </summary>
     public unsafe virtual BmSDK.Engine.AkWwise.FAkSoundHandle StartAudioEvent(BmSDK.Engine.AkEvent AudioEvent, System.IntPtr SoundCallbackDelegate = default, int SoundCallbackFlags = default)
     {
-        var funcManaged = this.FindFunction("StartAudioEvent", false);
+        if (__fn_StartAudioEvent?.IsValid != true) __fn_StartAudioEvent = this.FindFunction("StartAudioEvent", true);
+        var funcManaged = __fn_StartAudioEvent;
         byte* paramsPtr = stackalloc byte[32];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(AudioEvent, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(SoundCallbackDelegate, paramsPtr + 4);
@@ -426,12 +460,14 @@ public partial class AkComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameObjec
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AkWwise.FAkSoundHandle>(paramsPtr + 20);
     }
 
+    private static BmSDK.Function __fn_GetDistanceToListener;
     /// <summary>
     /// Function: GetDistanceToListener
     /// </summary>
     public unsafe virtual float GetDistanceToListener(BmSDK.Engine.AkWwise.EListenerID listenerID)
     {
-        var funcManaged = this.FindFunction("GetDistanceToListener", false);
+        if (__fn_GetDistanceToListener?.IsValid != true) __fn_GetDistanceToListener = this.FindFunction("GetDistanceToListener", true);
+        var funcManaged = __fn_GetDistanceToListener;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(listenerID, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;

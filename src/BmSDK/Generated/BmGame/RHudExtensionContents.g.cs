@@ -78,58 +78,66 @@ public partial class RHudExtensionContents : BmSDK.BmGame.RHudExtension, BmSDK.I
         where TComponent : class, Framework.IScriptComponent<RHudExtensionContents>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_MarkGrundyDrumBeat;
     /// <summary>
     /// Function: MarkGrundyDrumBeat
     /// </summary>
     public unsafe virtual void MarkGrundyDrumBeat()
     {
-        var funcManaged = this.FindFunction("MarkGrundyDrumBeat", false);
+        if (__fn_MarkGrundyDrumBeat?.IsValid != true) __fn_MarkGrundyDrumBeat = this.FindFunction("MarkGrundyDrumBeat", true);
+        var funcManaged = __fn_MarkGrundyDrumBeat;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_SetContentsDepth;
     /// <summary>
     /// Function: SetContentsDepth
     /// </summary>
     public unsafe virtual void SetContentsDepth(float inDepth)
     {
-        var funcManaged = this.FindFunction("SetContentsDepth", false);
+        if (__fn_SetContentsDepth?.IsValid != true) __fn_SetContentsDepth = this.FindFunction("SetContentsDepth", true);
+        var funcManaged = __fn_SetContentsDepth;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(inDepth, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_SetContentsVisible;
     /// <summary>
     /// Function: SetContentsVisible
     /// </summary>
     public unsafe virtual void SetContentsVisible(bool make_visible)
     {
-        var funcManaged = this.FindFunction("SetContentsVisible", false);
+        if (__fn_SetContentsVisible?.IsValid != true) __fn_SetContentsVisible = this.FindFunction("SetContentsVisible", true);
+        var funcManaged = __fn_SetContentsVisible;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(make_visible, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_Close;
     /// <summary>
     /// Function: Close
     /// </summary>
     public unsafe override void Close()
     {
-        var funcManaged = this.FindFunction("Close", false);
+        var funcManaged = this.FindFunction(ref __name_Close, "Close", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_Init;
     /// <summary>
     /// Function: Init
     /// </summary>
     public unsafe override bool Init(BmSDK.BmGame.RPlayerController _RPC, BmSDK.FString _ExtensionName, BmSDK.FString _ExtensionPath)
     {
-        var funcManaged = this.FindFunction("Init", false);
+        var funcManaged = this.FindFunction(ref __name_Init, "Init", false);
         byte* paramsPtr = stackalloc byte[32];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(_RPC, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(_ExtensionName, paramsPtr + 4);

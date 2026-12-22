@@ -78,45 +78,52 @@ public partial class RAEC_SearchLite_Sub_Perim : BmSDK.BmGame.RAEC_Search_Sub, B
         where TComponent : class, Framework.IScriptComponent<RAEC_SearchLite_Sub_Perim>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_ForceWaitForPingPong;
     /// <summary>
     /// Function: ForceWaitForPingPong
     /// </summary>
     public unsafe virtual bool ForceWaitForPingPong()
     {
-        var funcManaged = this.FindFunction("ForceWaitForPingPong", false);
+        if (__fn_ForceWaitForPingPong?.IsValid != true) __fn_ForceWaitForPingPong = this.FindFunction("ForceWaitForPingPong", true);
+        var funcManaged = __fn_ForceWaitForPingPong;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_GetNextPoint;
     /// <summary>
     /// Function: GetNextPoint
     /// </summary>
     public unsafe virtual void GetNextPoint()
     {
-        var funcManaged = this.FindFunction("GetNextPoint", false);
+        if (__fn_GetNextPoint?.IsValid != true) __fn_GetNextPoint = this.FindFunction("GetNextPoint", true);
+        var funcManaged = __fn_GetNextPoint;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_StartPatrol;
     /// <summary>
     /// Function: StartPatrol
     /// </summary>
     public unsafe virtual void StartPatrol()
     {
-        var funcManaged = this.FindFunction("StartPatrol", false);
+        if (__fn_StartPatrol?.IsValid != true) __fn_StartPatrol = this.FindFunction("StartPatrol", true);
+        var funcManaged = __fn_StartPatrol;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_AtUltimateDest;
     /// <summary>
     /// Function: AtUltimateDest
     /// </summary>
     public unsafe override void AtUltimateDest()
     {
-        var funcManaged = this.FindFunction("AtUltimateDest", false);
+        var funcManaged = this.FindFunction(ref __name_AtUltimateDest, "AtUltimateDest", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

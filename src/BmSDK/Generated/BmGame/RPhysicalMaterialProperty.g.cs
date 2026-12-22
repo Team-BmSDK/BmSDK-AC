@@ -78,12 +78,14 @@ public partial class RPhysicalMaterialProperty : BmSDK.Engine.PhysicalMaterialPr
         where TComponent : class, Framework.IScriptComponent<RPhysicalMaterialProperty>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_SpawnActualHitEffect;
     /// <summary>
     /// Function: SpawnActualHitEffect
     /// </summary>
     public unsafe static void SpawnActualHitEffect(BmSDK.Engine.Actor.FImpactInfo Impact, BmSDK.BmGame.RPhysicalMaterialProperty.FImpactEffectInfo PhysImpactInfo, bool bPlaySound = default)
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("SpawnActualHitEffect", true);
+        if (__fn_SpawnActualHitEffect?.IsValid != true) __fn_SpawnActualHitEffect = StaticClass().DefaultObject.FindFunction("SpawnActualHitEffect", true);
+        var funcManaged = __fn_SpawnActualHitEffect;
         byte* paramsPtr = stackalloc byte[112];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Impact, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(PhysImpactInfo, paramsPtr + 88);
@@ -92,12 +94,14 @@ public partial class RPhysicalMaterialProperty : BmSDK.Engine.PhysicalMaterialPr
         return;
     }
 
+    private static BmSDK.Function __fn_SpawnHitEffect;
     /// <summary>
     /// Function: SpawnHitEffect
     /// </summary>
     public unsafe virtual void SpawnHitEffect(BmSDK.Engine.Actor.FImpactInfo Impact, BmSDK.FName ImpactType, bool bPlaySound = default)
     {
-        var funcManaged = this.FindFunction("SpawnHitEffect", false);
+        if (__fn_SpawnHitEffect?.IsValid != true) __fn_SpawnHitEffect = this.FindFunction("SpawnHitEffect", true);
+        var funcManaged = __fn_SpawnHitEffect;
         byte* paramsPtr = stackalloc byte[100];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Impact, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ImpactType, paramsPtr + 88);
@@ -106,12 +110,14 @@ public partial class RPhysicalMaterialProperty : BmSDK.Engine.PhysicalMaterialPr
         return;
     }
 
+    private static BmSDK.Function __fn_SpawnHitDefaultEffect;
     /// <summary>
     /// Function: SpawnHitDefaultEffect
     /// </summary>
     public unsafe static void SpawnHitDefaultEffect(BmSDK.Engine.Actor.FImpactInfo Impact, BmSDK.FName ImpactType, bool bPlaySound = default)
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("SpawnHitDefaultEffect", true);
+        if (__fn_SpawnHitDefaultEffect?.IsValid != true) __fn_SpawnHitDefaultEffect = StaticClass().DefaultObject.FindFunction("SpawnHitDefaultEffect", true);
+        var funcManaged = __fn_SpawnHitDefaultEffect;
         byte* paramsPtr = stackalloc byte[100];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Impact, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ImpactType, paramsPtr + 88);

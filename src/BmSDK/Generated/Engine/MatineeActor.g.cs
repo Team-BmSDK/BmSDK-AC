@@ -78,34 +78,40 @@ public partial class MatineeActor : BmSDK.Engine.Actor, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<MatineeActor>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_CheckPriorityRefresh;
     /// <summary>
     /// Function: CheckPriorityRefresh
     /// </summary>
     public unsafe virtual void CheckPriorityRefresh()
     {
-        var funcManaged = this.FindFunction("CheckPriorityRefresh", false);
+        if (__fn_CheckPriorityRefresh?.IsValid != true) __fn_CheckPriorityRefresh = this.FindFunction("CheckPriorityRefresh", true);
+        var funcManaged = __fn_CheckPriorityRefresh;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_Update;
     /// <summary>
     /// Function: Update
     /// </summary>
     public unsafe virtual void Update()
     {
-        var funcManaged = this.FindFunction("Update", false);
+        if (__fn_Update?.IsValid != true) __fn_Update = this.FindFunction("Update", true);
+        var funcManaged = __fn_Update;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_AddAIGroupActor;
     /// <summary>
     /// Function: AddAIGroupActor
     /// </summary>
     public unsafe virtual void AddAIGroupActor(BmSDK.Engine.InterpGroupInstAI AIGroupInst)
     {
-        var funcManaged = this.FindFunction("AddAIGroupActor", false);
+        if (__fn_AddAIGroupActor?.IsValid != true) __fn_AddAIGroupActor = this.FindFunction("AddAIGroupActor", true);
+        var funcManaged = __fn_AddAIGroupActor;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(AIGroupInst, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;

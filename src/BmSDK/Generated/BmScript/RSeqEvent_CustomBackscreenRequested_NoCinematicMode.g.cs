@@ -78,12 +78,13 @@ public partial class RSeqEvent_CustomBackscreenRequested_NoCinematicMode : BmSDK
         where TComponent : class, Framework.IScriptComponent<RSeqEvent_CustomBackscreenRequested_NoCinematicMode>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_GetAvailability;
     /// <summary>
     /// Function: GetAvailability
     /// </summary>
     public unsafe override BmSDK.BmGame.RSeqEvent_CustomBackscreenRequested.BackscreenAvailability GetAvailability()
     {
-        var funcManaged = this.FindFunction("GetAvailability", false);
+        var funcManaged = this.FindFunction(ref __name_GetAvailability, "GetAvailability", false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RSeqEvent_CustomBackscreenRequested.BackscreenAvailability>(paramsPtr + 0);

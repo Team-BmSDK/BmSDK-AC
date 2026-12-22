@@ -78,34 +78,37 @@ public partial class RTrackingSecurityCamera : BmSDK.BmGame.RTrackingSecurityCam
         where TComponent : class, Framework.IScriptComponent<RTrackingSecurityCamera>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_PostBeginPlay;
     /// <summary>
     /// Function: PostBeginPlay
     /// </summary>
     public unsafe override void PostBeginPlay()
     {
-        var funcManaged = this.FindFunction("PostBeginPlay", false);
+        var funcManaged = this.FindFunction(ref __name_PostBeginPlay, "PostBeginPlay", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_InitAlreadyHitByBatarang;
     /// <summary>
     /// Function: InitAlreadyHitByBatarang
     /// </summary>
     public unsafe override void InitAlreadyHitByBatarang()
     {
-        var funcManaged = this.FindFunction("InitAlreadyHitByBatarang", false);
+        var funcManaged = this.FindFunction(ref __name_InitAlreadyHitByBatarang, "InitAlreadyHitByBatarang", false);
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_TakeDamage;
     /// <summary>
     /// Function: TakeDamage
     /// </summary>
     public unsafe override void TakeDamage(int Damage, BmSDK.Engine.Controller InstigatedBy, System.Numerics.Vector3 HitLocation, System.Numerics.Vector3 Momentum, BmSDK.Class DamageType, BmSDK.Engine.Actor.FTraceHitInfo HitInfo = default, BmSDK.Engine.Actor DamageCauser = default)
     {
-        var funcManaged = this.FindFunction("TakeDamage", false);
+        var funcManaged = this.FindFunction(ref __name_TakeDamage, "TakeDamage", false);
         byte* paramsPtr = stackalloc byte[80];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Damage, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(InstigatedBy, paramsPtr + 4);
@@ -118,24 +121,27 @@ public partial class RTrackingSecurityCamera : BmSDK.BmGame.RTrackingSecurityCam
         return;
     }
 
+    private static BmSDK.Function __fn_TriggerCameraUpdate;
     /// <summary>
     /// Function: TriggerCameraUpdate
     /// </summary>
     public unsafe virtual void TriggerCameraUpdate(bool bAllDestroyed)
     {
-        var funcManaged = this.FindFunction("TriggerCameraUpdate", false);
+        if (__fn_TriggerCameraUpdate?.IsValid != true) __fn_TriggerCameraUpdate = this.FindFunction("TriggerCameraUpdate", true);
+        var funcManaged = __fn_TriggerCameraUpdate;
         byte* paramsPtr = stackalloc byte[36];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bAllDestroyed, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_SetInvestigateHighlighted;
     /// <summary>
     /// Function: SetInvestigateHighlighted
     /// </summary>
     public unsafe override void SetInvestigateHighlighted(BmSDK.Engine.MaterialInstanceConstant highMat, bool On)
     {
-        var funcManaged = this.FindFunction("SetInvestigateHighlighted", false);
+        var funcManaged = this.FindFunction(ref __name_SetInvestigateHighlighted, "SetInvestigateHighlighted", false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(highMat, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(On, paramsPtr + 4);
@@ -143,23 +149,25 @@ public partial class RTrackingSecurityCamera : BmSDK.BmGame.RTrackingSecurityCam
         return;
     }
 
+    private static BmSDK.FName __name_StopDisabledSound;
     /// <summary>
     /// Function: StopDisabledSound
     /// </summary>
     public unsafe virtual void StopDisabledSound()
     {
-        var funcManaged = this.FindFunction("StopDisabledSound", false);
+        var funcManaged = this.FindFunction(ref __name_StopDisabledSound, "StopDisabledSound", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_StartDisabledSound;
     /// <summary>
     /// Function: StartDisabledSound
     /// </summary>
     public unsafe virtual void StartDisabledSound()
     {
-        var funcManaged = this.FindFunction("StartDisabledSound", false);
+        var funcManaged = this.FindFunction(ref __name_StartDisabledSound, "StartDisabledSound", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

@@ -73,12 +73,14 @@ public partial class UIRoot : BmSDK.StateObject, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<UIRoot>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_GetDataStoreStringValue;
     /// <summary>
     /// Function: GetDataStoreStringValue
     /// </summary>
     public unsafe static bool GetDataStoreStringValue(BmSDK.FString InDataStoreMarkup, out BmSDK.FString OutStringValue, BmSDK.Engine.LocalPlayer OwnerPlayer = default)
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("GetDataStoreStringValue", true);
+        if (__fn_GetDataStoreStringValue?.IsValid != true) __fn_GetDataStoreStringValue = StaticClass().DefaultObject.FindFunction("GetDataStoreStringValue", true);
+        var funcManaged = __fn_GetDataStoreStringValue;
         byte* paramsPtr = stackalloc byte[124];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(InDataStoreMarkup, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(OwnerPlayer, paramsPtr + 24);
@@ -87,12 +89,14 @@ public partial class UIRoot : BmSDK.StateObject, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 28);
     }
 
+    private static BmSDK.Function __fn_GetDataStoreFieldValue;
     /// <summary>
     /// Function: GetDataStoreFieldValue
     /// </summary>
     public unsafe static bool GetDataStoreFieldValue(BmSDK.FString InDataStoreMarkup, out BmSDK.Engine.UIRoot.FUIProviderFieldValue OutFieldValue, BmSDK.Engine.LocalPlayer OwnerPlayer = default)
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("GetDataStoreFieldValue", true);
+        if (__fn_GetDataStoreFieldValue?.IsValid != true) __fn_GetDataStoreFieldValue = StaticClass().DefaultObject.FindFunction("GetDataStoreFieldValue", true);
+        var funcManaged = __fn_GetDataStoreFieldValue;
         byte* paramsPtr = stackalloc byte[108];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(InDataStoreMarkup, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(OwnerPlayer, paramsPtr + 100);
@@ -108,12 +112,14 @@ public partial class UIRoot : BmSDK.StateObject, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 104);
     }
 
+    private static BmSDK.Function __fn_SetDataStoreStringValue;
     /// <summary>
     /// Function: SetDataStoreStringValue
     /// </summary>
     public unsafe static bool SetDataStoreStringValue(BmSDK.FString InDataStoreMarkup, BmSDK.FString InStringValue, BmSDK.Engine.LocalPlayer OwnerPlayer = default)
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("SetDataStoreStringValue", true);
+        if (__fn_SetDataStoreStringValue?.IsValid != true) __fn_SetDataStoreStringValue = StaticClass().DefaultObject.FindFunction("SetDataStoreStringValue", true);
+        var funcManaged = __fn_SetDataStoreStringValue;
         byte* paramsPtr = stackalloc byte[120];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(InDataStoreMarkup, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(InStringValue, paramsPtr + 12);
@@ -122,12 +128,14 @@ public partial class UIRoot : BmSDK.StateObject, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 28);
     }
 
+    private static BmSDK.Function __fn_SetDataStoreFieldValue;
     /// <summary>
     /// Function: SetDataStoreFieldValue
     /// </summary>
     public unsafe static bool SetDataStoreFieldValue(BmSDK.FString InDataStoreMarkup, out BmSDK.Engine.UIRoot.FUIProviderFieldValue InFieldValue, BmSDK.Engine.LocalPlayer OwnerPlayer = default)
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("SetDataStoreFieldValue", true);
+        if (__fn_SetDataStoreFieldValue?.IsValid != true) __fn_SetDataStoreFieldValue = StaticClass().DefaultObject.FindFunction("SetDataStoreFieldValue", true);
+        var funcManaged = __fn_SetDataStoreFieldValue;
         byte* paramsPtr = stackalloc byte[108];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(InDataStoreMarkup, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(OwnerPlayer, paramsPtr + 100);

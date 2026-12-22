@@ -73,45 +73,51 @@ public partial class RTitanCrateBase : BmSDK.Engine.InterpActor, BmSDK.IGameObje
         where TComponent : class, Framework.IScriptComponent<RTitanCrateBase>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_DestroyProximityCrates;
     /// <summary>
     /// Function: DestroyProximityCrates
     /// </summary>
     public unsafe virtual void DestroyProximityCrates()
     {
-        var funcManaged = this.FindFunction("DestroyProximityCrates", false);
+        if (__fn_DestroyProximityCrates?.IsValid != true) __fn_DestroyProximityCrates = this.FindFunction("DestroyProximityCrates", true);
+        var funcManaged = __fn_DestroyProximityCrates;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_HitByExplosion;
     /// <summary>
     /// Function: HitByExplosion
     /// </summary>
     public unsafe virtual void HitByExplosion()
     {
-        var funcManaged = this.FindFunction("HitByExplosion", false);
+        if (__fn_HitByExplosion?.IsValid != true) __fn_HitByExplosion = this.FindFunction("HitByExplosion", true);
+        var funcManaged = __fn_HitByExplosion;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_SpawnExplosionParticle;
     /// <summary>
     /// Function: SpawnExplosionParticle
     /// </summary>
     public unsafe virtual void SpawnExplosionParticle()
     {
-        var funcManaged = this.FindFunction("SpawnExplosionParticle", false);
+        var funcManaged = this.FindFunction(ref __name_SpawnExplosionParticle, "SpawnExplosionParticle", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_SetInvestigateHighlighted;
     /// <summary>
     /// Function: SetInvestigateHighlighted
     /// </summary>
     public unsafe override void SetInvestigateHighlighted(BmSDK.Engine.MaterialInstanceConstant highMat, bool On)
     {
-        var funcManaged = this.FindFunction("SetInvestigateHighlighted", false);
+        var funcManaged = this.FindFunction(ref __name_SetInvestigateHighlighted, "SetInvestigateHighlighted", false);
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(highMat, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(On, paramsPtr + 4);
@@ -119,12 +125,13 @@ public partial class RTitanCrateBase : BmSDK.Engine.InterpActor, BmSDK.IGameObje
         return;
     }
 
+    private static BmSDK.FName __name_PostBeginPlay;
     /// <summary>
     /// Function: PostBeginPlay
     /// </summary>
     public unsafe override void PostBeginPlay()
     {
-        var funcManaged = this.FindFunction("PostBeginPlay", false);
+        var funcManaged = this.FindFunction(ref __name_PostBeginPlay, "PostBeginPlay", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

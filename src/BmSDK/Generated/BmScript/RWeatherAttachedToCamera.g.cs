@@ -78,46 +78,52 @@ public partial class RWeatherAttachedToCamera : BmSDK.BmGame.RWeatherAttachedToC
         where TComponent : class, Framework.IScriptComponent<RWeatherAttachedToCamera>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_Tick;
     /// <summary>
     /// Function: Tick
     /// </summary>
     public unsafe override void Tick(float DeltaTime)
     {
-        var funcManaged = this.FindFunction("Tick", false);
+        var funcManaged = this.FindFunction(ref __name_Tick, "Tick", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_Destroyed;
     /// <summary>
     /// Function: Destroyed
     /// </summary>
     public unsafe override void Destroyed()
     {
-        var funcManaged = this.FindFunction("Destroyed", false);
+        var funcManaged = this.FindFunction(ref __name_Destroyed, "Destroyed", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_StopWeatherFX;
     /// <summary>
     /// Function: StopWeatherFX
     /// </summary>
     public unsafe virtual void StopWeatherFX()
     {
-        var funcManaged = this.FindFunction("StopWeatherFX", false);
+        if (__fn_StopWeatherFX?.IsValid != true) __fn_StopWeatherFX = this.FindFunction("StopWeatherFX", true);
+        var funcManaged = __fn_StopWeatherFX;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_StartWeatherFX;
     /// <summary>
     /// Function: StartWeatherFX
     /// </summary>
     public unsafe virtual void StartWeatherFX(BmSDK.Engine.RRainComponent.FRockRainSettings WeatherSettings, BmSDK.Engine.StaticMesh WeatherM)
     {
-        var funcManaged = this.FindFunction("StartWeatherFX", false);
+        if (__fn_StartWeatherFX?.IsValid != true) __fn_StartWeatherFX = this.FindFunction("StartWeatherFX", true);
+        var funcManaged = __fn_StartWeatherFX;
         byte* paramsPtr = stackalloc byte[72];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(WeatherSettings, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(WeatherM, paramsPtr + 68);

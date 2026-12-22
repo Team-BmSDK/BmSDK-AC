@@ -78,23 +78,25 @@ public partial class RMultiNavHandleWrapper_DisarmedSearch : BmSDK.BmGame.RMulti
         where TComponent : class, Framework.IScriptComponent<RMultiNavHandleWrapper_DisarmedSearch>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_FreeAllHandles;
     /// <summary>
     /// Function: FreeAllHandles
     /// </summary>
     public unsafe override void FreeAllHandles()
     {
-        var funcManaged = this.FindFunction("FreeAllHandles", false);
+        var funcManaged = this.FindFunction(ref __name_FreeAllHandles, "FreeAllHandles", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_GetShortestPath;
     /// <summary>
     /// Function: GetShortestPath
     /// </summary>
     public unsafe override bool GetShortestPath(out float bestDist, out int BestPath)
     {
-        var funcManaged = this.FindFunction("GetShortestPath", false);
+        var funcManaged = this.FindFunction(ref __name_GetShortestPath, "GetShortestPath", false);
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         bestDist = BmSDK.Framework.MarshalUtil.ToManaged<float>(paramsPtr + 0);
@@ -102,12 +104,14 @@ public partial class RMultiNavHandleWrapper_DisarmedSearch : BmSDK.BmGame.RMulti
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 8);
     }
 
+    private static BmSDK.Function __fn_AddDestActor;
     /// <summary>
     /// Function: AddDestActor
     /// </summary>
     public unsafe virtual void AddDestActor(System.Numerics.Vector3 NewLoc, BmSDK.Engine.Actor NewActor, int NewIndex)
     {
-        var funcManaged = this.FindFunction("AddDestActor", false);
+        if (__fn_AddDestActor?.IsValid != true) __fn_AddDestActor = this.FindFunction("AddDestActor", true);
+        var funcManaged = __fn_AddDestActor;
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewLoc, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewActor, paramsPtr + 12);

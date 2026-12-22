@@ -78,12 +78,14 @@ public partial class RHudExtensionRoomName : BmSDK.BmGame.RHudExtension, BmSDK.I
         where TComponent : class, Framework.IScriptComponent<RHudExtensionRoomName>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_ShowRoomName;
     /// <summary>
     /// Function: ShowRoomName
     /// </summary>
     public unsafe virtual void ShowRoomName(BmSDK.FString roomName, BmSDK.TArray<BmSDK.FString> RiddleList)
     {
-        var funcManaged = this.FindFunction("ShowRoomName", false);
+        if (__fn_ShowRoomName?.IsValid != true) __fn_ShowRoomName = this.FindFunction("ShowRoomName", true);
+        var funcManaged = __fn_ShowRoomName;
         byte* paramsPtr = stackalloc byte[24];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(roomName, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(RiddleList, paramsPtr + 12);
@@ -91,35 +93,39 @@ public partial class RHudExtensionRoomName : BmSDK.BmGame.RHudExtension, BmSDK.I
         return;
     }
 
+    private static BmSDK.Function __fn_TriggerRoomName;
     /// <summary>
     /// Function: TriggerRoomName
     /// </summary>
     public unsafe virtual void TriggerRoomName(BmSDK.FString roomName)
     {
-        var funcManaged = this.FindFunction("TriggerRoomName", false);
+        if (__fn_TriggerRoomName?.IsValid != true) __fn_TriggerRoomName = this.FindFunction("TriggerRoomName", true);
+        var funcManaged = __fn_TriggerRoomName;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(roomName, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_Close;
     /// <summary>
     /// Function: Close
     /// </summary>
     public unsafe override void Close()
     {
-        var funcManaged = this.FindFunction("Close", false);
+        var funcManaged = this.FindFunction(ref __name_Close, "Close", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_Init;
     /// <summary>
     /// Function: Init
     /// </summary>
     public unsafe override bool Init(BmSDK.BmGame.RPlayerController _RPC, BmSDK.FString _ExtensionName, BmSDK.FString _ExtensionPath)
     {
-        var funcManaged = this.FindFunction("Init", false);
+        var funcManaged = this.FindFunction(ref __name_Init, "Init", false);
         byte* paramsPtr = stackalloc byte[32];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(_RPC, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(_ExtensionName, paramsPtr + 4);

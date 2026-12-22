@@ -78,12 +78,14 @@ public partial class ProcBuilding : BmSDK.Engine.Volume, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<ProcBuilding>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_ClearBuildingMeshes;
     /// <summary>
     /// Function: ClearBuildingMeshes
     /// </summary>
     public unsafe virtual void ClearBuildingMeshes()
     {
-        var funcManaged = this.FindFunction("ClearBuildingMeshes", false);
+        if (__fn_ClearBuildingMeshes?.IsValid != true) __fn_ClearBuildingMeshes = this.FindFunction("ClearBuildingMeshes", true);
+        var funcManaged = __fn_ClearBuildingMeshes;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;

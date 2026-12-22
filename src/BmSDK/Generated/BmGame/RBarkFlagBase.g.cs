@@ -78,35 +78,41 @@ public partial class RBarkFlagBase : BmSDK.GameObject, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<RBarkFlagBase>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_DumpToLog;
     /// <summary>
     /// Function: DumpToLog
     /// </summary>
     public unsafe virtual void DumpToLog()
     {
-        var funcManaged = this.FindFunction("DumpToLog", false);
+        if (__fn_DumpToLog?.IsValid != true) __fn_DumpToLog = this.FindFunction("DumpToLog", true);
+        var funcManaged = __fn_DumpToLog;
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_ClearAllOfType;
     /// <summary>
     /// Function: ClearAllOfType
     /// </summary>
     public unsafe virtual void ClearAllOfType(BmSDK.FString PurgeType)
     {
-        var funcManaged = this.FindFunction("ClearAllOfType", false);
+        if (__fn_ClearAllOfType?.IsValid != true) __fn_ClearAllOfType = this.FindFunction("ClearAllOfType", true);
+        var funcManaged = __fn_ClearAllOfType;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(PurgeType, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_HasTheseFlags;
     /// <summary>
     /// Function: HasTheseFlags
     /// </summary>
     public unsafe virtual bool HasTheseFlags(BmSDK.BmGame.RBarkFlagBase OtherBase)
     {
-        var funcManaged = this.FindFunction("HasTheseFlags", false);
+        if (__fn_HasTheseFlags?.IsValid != true) __fn_HasTheseFlags = this.FindFunction("HasTheseFlags", true);
+        var funcManaged = __fn_HasTheseFlags;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(OtherBase, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -120,12 +126,14 @@ public partial class RBarkFlagBase : BmSDK.GameObject, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 4);
     }
 
+    private static BmSDK.Function __fn_GetValueForType;
     /// <summary>
     /// Function: GetValueForType
     /// </summary>
     public unsafe virtual BmSDK.FString GetValueForType(BmSDK.FString TestType, int TestIndex = default)
     {
-        var funcManaged = this.FindFunction("GetValueForType", false);
+        if (__fn_GetValueForType?.IsValid != true) __fn_GetValueForType = this.FindFunction("GetValueForType", true);
+        var funcManaged = __fn_GetValueForType;
         byte* paramsPtr = stackalloc byte[28];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(TestType, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(TestIndex, paramsPtr + 12);
@@ -140,24 +148,28 @@ public partial class RBarkFlagBase : BmSDK.GameObject, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(paramsPtr + 16);
     }
 
+    private static BmSDK.Function __fn_AddFlagStruct;
     /// <summary>
     /// Function: AddFlagStruct
     /// </summary>
     public unsafe virtual void AddFlagStruct(BmSDK.BmGame.RBarkFlagBase.FBarkFlag NewFlag)
     {
-        var funcManaged = this.FindFunction("AddFlagStruct", false);
+        if (__fn_AddFlagStruct?.IsValid != true) __fn_AddFlagStruct = this.FindFunction("AddFlagStruct", true);
+        var funcManaged = __fn_AddFlagStruct;
         byte* paramsPtr = stackalloc byte[32];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewFlag, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_AddFlag;
     /// <summary>
     /// Function: AddFlag
     /// </summary>
     public unsafe virtual void AddFlag(BmSDK.FString Type, BmSDK.FString Value)
     {
-        var funcManaged = this.FindFunction("AddFlag", false);
+        if (__fn_AddFlag?.IsValid != true) __fn_AddFlag = this.FindFunction("AddFlag", true);
+        var funcManaged = __fn_AddFlag;
         byte* paramsPtr = stackalloc byte[28];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Type, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Value, paramsPtr + 12);

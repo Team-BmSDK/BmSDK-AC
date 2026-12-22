@@ -73,12 +73,14 @@ public partial class ActorComponent : BmSDK.Component, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<ActorComponent>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_DetachFromAny;
     /// <summary>
     /// Function: DetachFromAny
     /// </summary>
     public unsafe virtual void DetachFromAny()
     {
-        var funcManaged = this.FindFunction("DetachFromAny", false);
+        if (__fn_DetachFromAny?.IsValid != true) __fn_DetachFromAny = this.FindFunction("DetachFromAny", true);
+        var funcManaged = __fn_DetachFromAny;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -91,12 +93,14 @@ public partial class ActorComponent : BmSDK.Component, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_QueueReattach;
     /// <summary>
     /// Function: QueueReattach
     /// </summary>
     public unsafe virtual void QueueReattach(bool bTransformOnly)
     {
-        var funcManaged = this.FindFunction("QueueReattach", false);
+        if (__fn_QueueReattach?.IsValid != true) __fn_QueueReattach = this.FindFunction("QueueReattach", true);
+        var funcManaged = __fn_QueueReattach;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bTransformOnly, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -110,12 +114,14 @@ public partial class ActorComponent : BmSDK.Component, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_ForceUpdate;
     /// <summary>
     /// Function: ForceUpdate
     /// </summary>
     public unsafe virtual void ForceUpdate(bool bTransformOnly)
     {
-        var funcManaged = this.FindFunction("ForceUpdate", false);
+        if (__fn_ForceUpdate?.IsValid != true) __fn_ForceUpdate = this.FindFunction("ForceUpdate", true);
+        var funcManaged = __fn_ForceUpdate;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bTransformOnly, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -129,12 +135,14 @@ public partial class ActorComponent : BmSDK.Component, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_SetComponentRBFixed;
     /// <summary>
     /// Function: SetComponentRBFixed
     /// </summary>
     public unsafe virtual void SetComponentRBFixed(bool bFixed)
     {
-        var funcManaged = this.FindFunction("SetComponentRBFixed", false);
+        if (__fn_SetComponentRBFixed?.IsValid != true) __fn_SetComponentRBFixed = this.FindFunction("SetComponentRBFixed", true);
+        var funcManaged = __fn_SetComponentRBFixed;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bFixed, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;
@@ -148,12 +156,14 @@ public partial class ActorComponent : BmSDK.Component, BmSDK.IGameObject
         return;
     }
 
+    private static BmSDK.Function __fn_SetTickGroup;
     /// <summary>
     /// Function: SetTickGroup
     /// </summary>
     public unsafe virtual void SetTickGroup(BmSDK.GameObject.ETickingGroup NewTickGroup)
     {
-        var funcManaged = this.FindFunction("SetTickGroup", false);
+        if (__fn_SetTickGroup?.IsValid != true) __fn_SetTickGroup = this.FindFunction("SetTickGroup", true);
+        var funcManaged = __fn_SetTickGroup;
         byte* paramsPtr = stackalloc byte[1];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewTickGroup, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;

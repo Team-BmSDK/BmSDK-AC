@@ -78,35 +78,39 @@ public partial class RShieldRas_StatueEasy : BmSDK.BmGame.RShieldRas_StatueBase,
         where TComponent : class, Framework.IScriptComponent<RShieldRas_StatueEasy>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_Destroyed;
     /// <summary>
     /// Function: Destroyed
     /// </summary>
     public unsafe override void Destroyed()
     {
-        var funcManaged = this.FindFunction("Destroyed", false);
+        var funcManaged = this.FindFunction(ref __name_Destroyed, "Destroyed", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_HasLOS;
     /// <summary>
     /// Function: HasLOS
     /// </summary>
     public unsafe virtual bool HasLOS(System.Numerics.Vector3 TestLocation)
     {
-        var funcManaged = this.FindFunction("HasLOS", false);
+        if (__fn_HasLOS?.IsValid != true) __fn_HasLOS = this.FindFunction("HasLOS", true);
+        var funcManaged = __fn_HasLOS;
         byte* paramsPtr = stackalloc byte[48];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(TestLocation, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 12);
     }
 
+    private static BmSDK.FName __name_IsBlocked;
     /// <summary>
     /// Function: IsBlocked
     /// </summary>
     public unsafe override bool IsBlocked(System.Numerics.Vector3 HitLocation, System.Numerics.Vector3 HitNormal)
     {
-        var funcManaged = this.FindFunction("IsBlocked", false);
+        var funcManaged = this.FindFunction(ref __name_IsBlocked, "IsBlocked", false);
         byte* paramsPtr = stackalloc byte[32];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(HitLocation, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(HitNormal, paramsPtr + 12);
@@ -114,34 +118,38 @@ public partial class RShieldRas_StatueEasy : BmSDK.BmGame.RShieldRas_StatueBase,
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 24);
     }
 
+    private static BmSDK.Function __fn_CreateFeetFluff;
     /// <summary>
     /// Function: CreateFeetFluff
     /// </summary>
     public unsafe virtual void CreateFeetFluff()
     {
-        var funcManaged = this.FindFunction("CreateFeetFluff", false);
+        if (__fn_CreateFeetFluff?.IsValid != true) __fn_CreateFeetFluff = this.FindFunction("CreateFeetFluff", true);
+        var funcManaged = __fn_CreateFeetFluff;
         byte* paramsPtr = stackalloc byte[32];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_SetYawOffsets;
     /// <summary>
     /// Function: SetYawOffsets
     /// </summary>
     public unsafe virtual void SetYawOffsets()
     {
-        var funcManaged = this.FindFunction("SetYawOffsets", false);
+        var funcManaged = this.FindFunction(ref __name_SetYawOffsets, "SetYawOffsets", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_PostBeginPlay;
     /// <summary>
     /// Function: PostBeginPlay
     /// </summary>
     public unsafe override void PostBeginPlay()
     {
-        var funcManaged = this.FindFunction("PostBeginPlay", false);
+        var funcManaged = this.FindFunction(ref __name_PostBeginPlay, "PostBeginPlay", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

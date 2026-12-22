@@ -78,80 +78,90 @@ public partial class RClayfaceBomb : BmSDK.BmGame.RExplosionDetector, BmSDK.IGam
         where TComponent : class, Framework.IScriptComponent<RClayfaceBomb>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_Tick;
     /// <summary>
     /// Function: Tick
     /// </summary>
     public unsafe override void Tick(float DeltaTime)
     {
-        var funcManaged = this.FindFunction("Tick", false);
+        var funcManaged = this.FindFunction(ref __name_Tick, "Tick", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DeltaTime, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_AnimatedExplode;
     /// <summary>
     /// Function: AnimatedExplode
     /// </summary>
     public unsafe virtual void AnimatedExplode()
     {
-        var funcManaged = this.FindFunction("AnimatedExplode", false);
+        if (__fn_AnimatedExplode?.IsValid != true) __fn_AnimatedExplode = this.FindFunction("AnimatedExplode", true);
+        var funcManaged = __fn_AnimatedExplode;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_SetBroken;
     /// <summary>
     /// Function: SetBroken
     /// </summary>
     public unsafe virtual void SetBroken()
     {
-        var funcManaged = this.FindFunction("SetBroken", false);
+        if (__fn_SetBroken?.IsValid != true) __fn_SetBroken = this.FindFunction("SetBroken", true);
+        var funcManaged = __fn_SetBroken;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_HitByExplosion;
     /// <summary>
     /// Function: HitByExplosion
     /// </summary>
     public unsafe override void HitByExplosion()
     {
-        var funcManaged = this.FindFunction("HitByExplosion", false);
+        var funcManaged = this.FindFunction(ref __name_HitByExplosion, "HitByExplosion", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_CheckForBMHitByBomb;
     /// <summary>
     /// Function: CheckForBMHitByBomb
     /// </summary>
     public unsafe virtual void CheckForBMHitByBomb(bool bIgnoreDamage)
     {
-        var funcManaged = this.FindFunction("CheckForBMHitByBomb", false);
+        if (__fn_CheckForBMHitByBomb?.IsValid != true) __fn_CheckForBMHitByBomb = this.FindFunction("CheckForBMHitByBomb", true);
+        var funcManaged = __fn_CheckForBMHitByBomb;
         byte* paramsPtr = stackalloc byte[128];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bIgnoreDamage, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_Destroyed;
     /// <summary>
     /// Function: Destroyed
     /// </summary>
     public unsafe override void Destroyed()
     {
-        var funcManaged = this.FindFunction("Destroyed", false);
+        var funcManaged = this.FindFunction(ref __name_Destroyed, "Destroyed", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_PostBeginPlay;
     /// <summary>
     /// Function: PostBeginPlay
     /// </summary>
     public unsafe override void PostBeginPlay()
     {
-        var funcManaged = this.FindFunction("PostBeginPlay", false);
+        var funcManaged = this.FindFunction(ref __name_PostBeginPlay, "PostBeginPlay", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

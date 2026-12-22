@@ -78,78 +78,88 @@ public partial class RCombatMove_RasChargeAttack : BmSDK.BmGame.RCombatMove_RasA
         where TComponent : class, Framework.IScriptComponent<RCombatMove_RasChargeAttack>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_DeactivateTrail;
     /// <summary>
     /// Function: DeactivateTrail
     /// </summary>
     public unsafe virtual void DeactivateTrail()
     {
-        var funcManaged = this.FindFunction("DeactivateTrail", false);
+        if (__fn_DeactivateTrail?.IsValid != true) __fn_DeactivateTrail = this.FindFunction("DeactivateTrail", true);
+        var funcManaged = __fn_DeactivateTrail;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_UnleashAttack;
     /// <summary>
     /// Function: UnleashAttack
     /// </summary>
     public unsafe override bool UnleashAttack()
     {
-        var funcManaged = this.FindFunction("UnleashAttack", false);
+        var funcManaged = this.FindFunction(ref __name_UnleashAttack, "UnleashAttack", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_GotoChargeOut;
     /// <summary>
     /// Function: GotoChargeOut
     /// </summary>
     public unsafe virtual void GotoChargeOut()
     {
-        var funcManaged = this.FindFunction("GotoChargeOut", false);
+        if (__fn_GotoChargeOut?.IsValid != true) __fn_GotoChargeOut = this.FindFunction("GotoChargeOut", true);
+        var funcManaged = __fn_GotoChargeOut;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_GotoCharge;
     /// <summary>
     /// Function: GotoCharge
     /// </summary>
     public unsafe virtual void GotoCharge()
     {
-        var funcManaged = this.FindFunction("GotoCharge", false);
+        if (__fn_GotoCharge?.IsValid != true) __fn_GotoCharge = this.FindFunction("GotoCharge", true);
+        var funcManaged = __fn_GotoCharge;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_ExitMove;
     /// <summary>
     /// Function: ExitMove
     /// </summary>
     public unsafe override void ExitMove()
     {
-        var funcManaged = this.FindFunction("ExitMove", false);
+        var funcManaged = this.FindFunction(ref __name_ExitMove, "ExitMove", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_IsAttacking;
     /// <summary>
     /// Function: IsAttacking
     /// </summary>
     public unsafe override bool IsAttacking()
     {
-        var funcManaged = this.FindFunction("IsAttacking", false);
+        var funcManaged = this.FindFunction(ref __name_IsAttacking, "IsAttacking", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
+    private static BmSDK.FName __name_Initialise;
     /// <summary>
     /// Function: Initialise
     /// </summary>
     public unsafe override void Initialise()
     {
-        var funcManaged = this.FindFunction("Initialise", false);
+        var funcManaged = this.FindFunction(ref __name_Initialise, "Initialise", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

@@ -78,46 +78,54 @@ public partial class RSeqEvent_StartInterrogation : BmSDK.Engine.SequenceEvent, 
         where TComponent : class, Framework.IScriptComponent<RSeqEvent_StartInterrogation>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_EventAttachedToPawn;
     /// <summary>
     /// Function: EventAttachedToPawn
     /// </summary>
     public unsafe virtual void EventAttachedToPawn(BmSDK.BmGame.RPawnVillain Villain)
     {
-        var funcManaged = this.FindFunction("EventAttachedToPawn", false);
+        if (__fn_EventAttachedToPawn?.IsValid != true) __fn_EventAttachedToPawn = this.FindFunction("EventAttachedToPawn", true);
+        var funcManaged = __fn_EventAttachedToPawn;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Villain, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_RevealSecrets;
     /// <summary>
     /// Function: RevealSecrets
     /// </summary>
     public unsafe virtual void RevealSecrets()
     {
-        var funcManaged = this.FindFunction("RevealSecrets", false);
+        if (__fn_RevealSecrets?.IsValid != true) __fn_RevealSecrets = this.FindFunction("RevealSecrets", true);
+        var funcManaged = __fn_RevealSecrets;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_HasSecretsToReveal;
     /// <summary>
     /// Function: HasSecretsToReveal
     /// </summary>
     public unsafe virtual bool HasSecretsToReveal()
     {
-        var funcManaged = this.FindFunction("HasSecretsToReveal", false);
+        if (__fn_HasSecretsToReveal?.IsValid != true) __fn_HasSecretsToReveal = this.FindFunction("HasSecretsToReveal", true);
+        var funcManaged = __fn_HasSecretsToReveal;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_LoadInterrogationMoves;
     /// <summary>
     /// Function: LoadInterrogationMoves
     /// </summary>
     public unsafe virtual bool LoadInterrogationMoves()
     {
-        var funcManaged = this.FindFunction("LoadInterrogationMoves", false);
+        if (__fn_LoadInterrogationMoves?.IsValid != true) __fn_LoadInterrogationMoves = this.FindFunction("LoadInterrogationMoves", true);
+        var funcManaged = __fn_LoadInterrogationMoves;
         byte* paramsPtr = stackalloc byte[4];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;

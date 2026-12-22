@@ -78,104 +78,122 @@ public partial class UIDataStore_OnlinePlayerData : BmSDK.Engine.UIDataStore_Rem
         where TComponent : class, Framework.IScriptComponent<UIDataStore_OnlinePlayerData>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_GetCachedPlayerStorage;
     /// <summary>
     /// Function: GetCachedPlayerStorage
     /// </summary>
     public unsafe virtual BmSDK.Engine.OnlinePlayerStorage GetCachedPlayerStorage(int ControllerId)
     {
-        var funcManaged = this.FindFunction("GetCachedPlayerStorage", false);
+        if (__fn_GetCachedPlayerStorage?.IsValid != true) __fn_GetCachedPlayerStorage = this.FindFunction("GetCachedPlayerStorage", true);
+        var funcManaged = __fn_GetCachedPlayerStorage;
         byte* paramsPtr = stackalloc byte[24];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ControllerId, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.OnlinePlayerStorage>(paramsPtr + 4);
     }
 
+    private static BmSDK.Function __fn_GetCachedPlayerProfile;
     /// <summary>
     /// Function: GetCachedPlayerProfile
     /// </summary>
     public unsafe virtual BmSDK.Engine.OnlineProfileSettings GetCachedPlayerProfile(int ControllerId)
     {
-        var funcManaged = this.FindFunction("GetCachedPlayerProfile", false);
+        if (__fn_GetCachedPlayerProfile?.IsValid != true) __fn_GetCachedPlayerProfile = this.FindFunction("GetCachedPlayerProfile", true);
+        var funcManaged = __fn_GetCachedPlayerProfile;
         byte* paramsPtr = stackalloc byte[24];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ControllerId, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.OnlineProfileSettings>(paramsPtr + 4);
     }
 
+    private static BmSDK.Function __fn_ClearDelegates;
     /// <summary>
     /// Function: ClearDelegates
     /// </summary>
     public unsafe virtual void ClearDelegates()
     {
-        var funcManaged = this.FindFunction("ClearDelegates", false);
+        if (__fn_ClearDelegates?.IsValid != true) __fn_ClearDelegates = this.FindFunction("ClearDelegates", true);
+        var funcManaged = __fn_ClearDelegates;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_RegisterDelegates;
     /// <summary>
     /// Function: RegisterDelegates
     /// </summary>
     public unsafe virtual void RegisterDelegates()
     {
-        var funcManaged = this.FindFunction("RegisterDelegates", false);
+        if (__fn_RegisterDelegates?.IsValid != true) __fn_RegisterDelegates = this.FindFunction("RegisterDelegates", true);
+        var funcManaged = __fn_RegisterDelegates;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_OnPlayerDataChange;
     /// <summary>
     /// Function: OnPlayerDataChange
     /// </summary>
     public unsafe virtual void OnPlayerDataChange()
     {
-        var funcManaged = this.FindFunction("OnPlayerDataChange", false);
+        if (__fn_OnPlayerDataChange?.IsValid != true) __fn_OnPlayerDataChange = this.FindFunction("OnPlayerDataChange", true);
+        var funcManaged = __fn_OnPlayerDataChange;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_OnLoginChange;
     /// <summary>
     /// Function: OnLoginChange
     /// </summary>
     public unsafe virtual void OnLoginChange(byte LocalUserNum)
     {
-        var funcManaged = this.FindFunction("OnLoginChange", false);
+        if (__fn_OnLoginChange?.IsValid != true) __fn_OnLoginChange = this.FindFunction("OnLoginChange", true);
+        var funcManaged = __fn_OnLoginChange;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(LocalUserNum, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_OnUnregister;
     /// <summary>
     /// Function: OnUnregister
     /// </summary>
     public unsafe virtual void OnUnregister()
     {
-        var funcManaged = this.FindFunction("OnUnregister", false);
+        if (__fn_OnUnregister?.IsValid != true) __fn_OnUnregister = this.FindFunction("OnUnregister", true);
+        var funcManaged = __fn_OnUnregister;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_OnRegister;
     /// <summary>
     /// Function: OnRegister
     /// </summary>
     public unsafe virtual void OnRegister(BmSDK.Engine.LocalPlayer InPlayer)
     {
-        var funcManaged = this.FindFunction("OnRegister", false);
+        if (__fn_OnRegister?.IsValid != true) __fn_OnRegister = this.FindFunction("OnRegister", true);
+        var funcManaged = __fn_OnRegister;
         byte* paramsPtr = stackalloc byte[16];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(InPlayer, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_OnSettingProviderChanged;
     /// <summary>
     /// Function: OnSettingProviderChanged
     /// </summary>
     public unsafe virtual void OnSettingProviderChanged(BmSDK.Engine.UIDataProvider SourceProvider, BmSDK.FName SettingsName = default)
     {
-        var funcManaged = this.FindFunction("OnSettingProviderChanged", false);
+        if (__fn_OnSettingProviderChanged?.IsValid != true) __fn_OnSettingProviderChanged = this.FindFunction("OnSettingProviderChanged", true);
+        var funcManaged = __fn_OnSettingProviderChanged;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(SourceProvider, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(SettingsName, paramsPtr + 4);

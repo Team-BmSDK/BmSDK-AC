@@ -78,47 +78,53 @@ public partial class RGFxMovieUI_PauseBase : BmSDK.BmGame.RGFxMovieUI, BmSDK.IGa
         where TComponent : class, Framework.IScriptComponent<RGFxMovieUI_PauseBase>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_SetRPCPauseMenuMovieRef;
     /// <summary>
     /// Function: SetRPCPauseMenuMovieRef
     /// </summary>
     public unsafe virtual void SetRPCPauseMenuMovieRef(BmSDK.BmGame.RGFxMovieUI MovieUI)
     {
-        var funcManaged = this.FindFunction("SetRPCPauseMenuMovieRef", false);
+        if (__fn_SetRPCPauseMenuMovieRef?.IsValid != true) __fn_SetRPCPauseMenuMovieRef = this.FindFunction("SetRPCPauseMenuMovieRef", true);
+        var funcManaged = __fn_SetRPCPauseMenuMovieRef;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(MovieUI, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_GotoPauseScreen;
     /// <summary>
     /// Function: GotoPauseScreen
     /// </summary>
     public unsafe virtual void GotoPauseScreen(int ScreenId)
     {
-        var funcManaged = this.FindFunction("GotoPauseScreen", false);
+        if (__fn_GotoPauseScreen?.IsValid != true) __fn_GotoPauseScreen = this.FindFunction("GotoPauseScreen", true);
+        var funcManaged = __fn_GotoPauseScreen;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(ScreenId, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_OnBack;
     /// <summary>
     /// Function: OnBack
     /// </summary>
     public unsafe override void OnBack()
     {
-        var funcManaged = this.FindFunction("OnBack", false);
+        var funcManaged = this.FindFunction(ref __name_OnBack, "OnBack", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_CloseScreen;
     /// <summary>
     /// Function: CloseScreen
     /// </summary>
     public unsafe override void CloseScreen()
     {
-        var funcManaged = this.FindFunction("CloseScreen", false);
+        var funcManaged = this.FindFunction(ref __name_CloseScreen, "CloseScreen", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

@@ -78,12 +78,13 @@ public partial class RBMBehaviour_ZipKicked : BmSDK.BmGame.RBMBehaviour_BatClawe
         where TComponent : class, Framework.IScriptComponent<RBMBehaviour_ZipKicked>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_BumpedIntoPlayer;
     /// <summary>
     /// Function: BumpedIntoPlayer
     /// </summary>
     public unsafe override void BumpedIntoPlayer()
     {
-        var funcManaged = this.FindFunction("BumpedIntoPlayer", false);
+        var funcManaged = this.FindFunction(ref __name_BumpedIntoPlayer, "BumpedIntoPlayer", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

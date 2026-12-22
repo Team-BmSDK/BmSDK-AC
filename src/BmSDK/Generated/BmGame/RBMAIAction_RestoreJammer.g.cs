@@ -78,12 +78,13 @@ public partial class RBMAIAction_RestoreJammer : BmSDK.BmGame.RBMAIAction_Restor
         where TComponent : class, Framework.IScriptComponent<RBMAIAction_RestoreJammer>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_RestoreFinished;
     /// <summary>
     /// Function: RestoreFinished
     /// </summary>
     public unsafe override void RestoreFinished()
     {
-        var funcManaged = this.FindFunction("RestoreFinished", false);
+        var funcManaged = this.FindFunction(ref __name_RestoreFinished, "RestoreFinished", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

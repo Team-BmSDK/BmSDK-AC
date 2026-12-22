@@ -73,69 +73,79 @@ public partial class RElectrifiedFloorPanel : BmSDK.Engine.StaticMeshActor, BmSD
         where TComponent : class, Framework.IScriptComponent<RElectrifiedFloorPanel>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_TurnOff;
     /// <summary>
     /// Function: TurnOff
     /// </summary>
     public unsafe virtual void TurnOff()
     {
-        var funcManaged = this.FindFunction("TurnOff", false);
+        if (__fn_TurnOff?.IsValid != true) __fn_TurnOff = this.FindFunction("TurnOff", true);
+        var funcManaged = __fn_TurnOff;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_TurnOn;
     /// <summary>
     /// Function: TurnOn
     /// </summary>
     public unsafe virtual void TurnOn()
     {
-        var funcManaged = this.FindFunction("TurnOn", false);
+        if (__fn_TurnOn?.IsValid != true) __fn_TurnOn = this.FindFunction("TurnOn", true);
+        var funcManaged = __fn_TurnOn;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_IsActive;
     /// <summary>
     /// Function: IsActive
     /// </summary>
     public unsafe virtual bool IsActive()
     {
-        var funcManaged = this.FindFunction("IsActive", false);
+        if (__fn_IsActive?.IsValid != true) __fn_IsActive = this.FindFunction("IsActive", true);
+        var funcManaged = __fn_IsActive;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_OnToggle;
     /// <summary>
     /// Function: OnToggle
     /// </summary>
     public unsafe virtual void OnToggle(BmSDK.Engine.SeqAct_Toggle Action)
     {
-        var funcManaged = this.FindFunction("OnToggle", false);
+        if (__fn_OnToggle?.IsValid != true) __fn_OnToggle = this.FindFunction("OnToggle", true);
+        var funcManaged = __fn_OnToggle;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Action, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_Attach;
     /// <summary>
     /// Function: Attach
     /// </summary>
     public unsafe override void Attach(BmSDK.Engine.Actor Other)
     {
-        var funcManaged = this.FindFunction("Attach", false);
+        var funcManaged = this.FindFunction(ref __name_Attach, "Attach", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Other, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_Touch;
     /// <summary>
     /// Function: Touch
     /// </summary>
     public unsafe override void Touch(BmSDK.Engine.Actor Other, BmSDK.Engine.PrimitiveComponent OtherComp, System.Numerics.Vector3 HitLocation, System.Numerics.Vector3 HitNormal)
     {
-        var funcManaged = this.FindFunction("Touch", false);
+        var funcManaged = this.FindFunction(ref __name_Touch, "Touch", false);
         byte* paramsPtr = stackalloc byte[32];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Other, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(OtherComp, paramsPtr + 4);
@@ -145,12 +155,13 @@ public partial class RElectrifiedFloorPanel : BmSDK.Engine.StaticMeshActor, BmSD
         return;
     }
 
+    private static BmSDK.FName __name_Bump;
     /// <summary>
     /// Function: Bump
     /// </summary>
     public unsafe override void Bump(BmSDK.Engine.Actor Other, BmSDK.Engine.PrimitiveComponent OtherComp, System.Numerics.Vector3 HitNormal)
     {
-        var funcManaged = this.FindFunction("Bump", false);
+        var funcManaged = this.FindFunction(ref __name_Bump, "Bump", false);
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Other, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(OtherComp, paramsPtr + 4);
@@ -159,60 +170,70 @@ public partial class RElectrifiedFloorPanel : BmSDK.Engine.StaticMeshActor, BmSD
         return;
     }
 
+    private static BmSDK.Function __fn_CauseElectricDamageToPawn;
     /// <summary>
     /// Function: CauseElectricDamageToPawn
     /// </summary>
     public unsafe virtual void CauseElectricDamageToPawn(BmSDK.BmGame.RPawnCharacter CPawn)
     {
-        var funcManaged = this.FindFunction("CauseElectricDamageToPawn", false);
+        if (__fn_CauseElectricDamageToPawn?.IsValid != true) __fn_CauseElectricDamageToPawn = this.FindFunction("CauseElectricDamageToPawn", true);
+        var funcManaged = __fn_CauseElectricDamageToPawn;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(CPawn, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_IsHitReactionBehav;
     /// <summary>
     /// Function: IsHitReactionBehav
     /// </summary>
     public unsafe virtual bool IsHitReactionBehav(BmSDK.BmGame.RBMBehaviour behav)
     {
-        var funcManaged = this.FindFunction("IsHitReactionBehav", false);
+        if (__fn_IsHitReactionBehav?.IsValid != true) __fn_IsHitReactionBehav = this.FindFunction("IsHitReactionBehav", true);
+        var funcManaged = __fn_IsHitReactionBehav;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(behav, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 4);
     }
 
+    private static BmSDK.Function __fn_CauseDamageToPawn;
     /// <summary>
     /// Function: CauseDamageToPawn
     /// </summary>
     public unsafe virtual void CauseDamageToPawn(BmSDK.BmGame.RPawnCharacter CPawn)
     {
-        var funcManaged = this.FindFunction("CauseDamageToPawn", false);
+        if (__fn_CauseDamageToPawn?.IsValid != true) __fn_CauseDamageToPawn = this.FindFunction("CauseDamageToPawn", true);
+        var funcManaged = __fn_CauseDamageToPawn;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(CPawn, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_TriggerBatmanOnEvent;
     /// <summary>
     /// Function: TriggerBatmanOnEvent
     /// </summary>
     public unsafe virtual void TriggerBatmanOnEvent(bool IsOff)
     {
-        var funcManaged = this.FindFunction("TriggerBatmanOnEvent", false);
+        if (__fn_TriggerBatmanOnEvent?.IsValid != true) __fn_TriggerBatmanOnEvent = this.FindFunction("TriggerBatmanOnEvent", true);
+        var funcManaged = __fn_TriggerBatmanOnEvent;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(IsOff, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_UpdatePawnsOnTile;
     /// <summary>
     /// Function: UpdatePawnsOnTile
     /// </summary>
     public unsafe virtual void UpdatePawnsOnTile()
     {
-        var funcManaged = this.FindFunction("UpdatePawnsOnTile", false);
+        if (__fn_UpdatePawnsOnTile?.IsValid != true) __fn_UpdatePawnsOnTile = this.FindFunction("UpdatePawnsOnTile", true);
+        var funcManaged = __fn_UpdatePawnsOnTile;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -225,12 +246,14 @@ public partial class RElectrifiedFloorPanel : BmSDK.Engine.StaticMeshActor, BmSD
         return;
     }
 
+    private static BmSDK.Function __fn_CheckForPawnsOnTile;
     /// <summary>
     /// Function: CheckForPawnsOnTile
     /// </summary>
     public unsafe virtual void CheckForPawnsOnTile()
     {
-        var funcManaged = this.FindFunction("CheckForPawnsOnTile", false);
+        if (__fn_CheckForPawnsOnTile?.IsValid != true) __fn_CheckForPawnsOnTile = this.FindFunction("CheckForPawnsOnTile", true);
+        var funcManaged = __fn_CheckForPawnsOnTile;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -243,12 +266,14 @@ public partial class RElectrifiedFloorPanel : BmSDK.Engine.StaticMeshActor, BmSD
         return;
     }
 
+    private static BmSDK.Function __fn_UpdateShockedCharactersEffect;
     /// <summary>
     /// Function: UpdateShockedCharactersEffect
     /// </summary>
     public unsafe virtual void UpdateShockedCharactersEffect()
     {
-        var funcManaged = this.FindFunction("UpdateShockedCharactersEffect", false);
+        if (__fn_UpdateShockedCharactersEffect?.IsValid != true) __fn_UpdateShockedCharactersEffect = this.FindFunction("UpdateShockedCharactersEffect", true);
+        var funcManaged = __fn_UpdateShockedCharactersEffect;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -261,34 +286,40 @@ public partial class RElectrifiedFloorPanel : BmSDK.Engine.StaticMeshActor, BmSD
         return;
     }
 
+    private static BmSDK.Function __fn_TriggerEvent;
     /// <summary>
     /// Function: TriggerEvent
     /// </summary>
     public unsafe virtual void TriggerEvent()
     {
-        var funcManaged = this.FindFunction("TriggerEvent", false);
+        if (__fn_TriggerEvent?.IsValid != true) __fn_TriggerEvent = this.FindFunction("TriggerEvent", true);
+        var funcManaged = __fn_TriggerEvent;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_CreateMaterial;
     /// <summary>
     /// Function: CreateMaterial
     /// </summary>
     public unsafe virtual void CreateMaterial()
     {
-        var funcManaged = this.FindFunction("CreateMaterial", false);
+        if (__fn_CreateMaterial?.IsValid != true) __fn_CreateMaterial = this.FindFunction("CreateMaterial", true);
+        var funcManaged = __fn_CreateMaterial;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_Intialise;
     /// <summary>
     /// Function: Intialise
     /// </summary>
     public unsafe virtual void Intialise()
     {
-        var funcManaged = this.FindFunction("Intialise", false);
+        if (__fn_Intialise?.IsValid != true) __fn_Intialise = this.FindFunction("Intialise", true);
+        var funcManaged = __fn_Intialise;
         byte* paramsPtr = stackalloc byte[0];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;
@@ -301,12 +332,14 @@ public partial class RElectrifiedFloorPanel : BmSDK.Engine.StaticMeshActor, BmSD
         return;
     }
 
+    private static BmSDK.Function __fn_SetState;
     /// <summary>
     /// Function: SetState
     /// </summary>
     public unsafe virtual void SetState(BmSDK.BmGame.RElectrifiedFloorPanel.FloorPanelStates NewState)
     {
-        var funcManaged = this.FindFunction("SetState", false);
+        if (__fn_SetState?.IsValid != true) __fn_SetState = this.FindFunction("SetState", true);
+        var funcManaged = __fn_SetState;
         byte* paramsPtr = stackalloc byte[1];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewState, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;

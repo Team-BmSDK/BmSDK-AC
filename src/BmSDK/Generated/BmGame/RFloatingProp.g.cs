@@ -78,12 +78,14 @@ public partial class RFloatingProp : BmSDK.BmGame.RKActorSpawnable, BmSDK.IGameO
         where TComponent : class, Framework.IScriptComponent<RFloatingProp>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_GetPropMass;
     /// <summary>
     /// Function: GetPropMass
     /// </summary>
     public unsafe virtual float GetPropMass()
     {
-        var funcManaged = this.FindFunction("GetPropMass", false);
+        if (__fn_GetPropMass?.IsValid != true) __fn_GetPropMass = this.FindFunction("GetPropMass", true);
+        var funcManaged = __fn_GetPropMass;
         byte* paramsPtr = stackalloc byte[4];
         var oldFlags = funcManaged.FunctionFlags;
         var oldNative = funcManaged.iNative;

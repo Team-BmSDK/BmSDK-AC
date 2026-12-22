@@ -78,12 +78,14 @@ public partial class RNavMeshPath_AvoidPlayers : BmSDK.Engine.NavMeshPathConstra
         where TComponent : class, Framework.IScriptComponent<RNavMeshPath_AvoidPlayers>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_AvoidPlayers;
     /// <summary>
     /// Function: AvoidPlayers
     /// </summary>
     public unsafe static bool AvoidPlayers(BmSDK.BmGame.RNavigationHandle NavHandle, float NewAvoidStrength = default, float NewAvoidRadius = default, float NewFailThreshold = default)
     {
-        var funcManaged = StaticClass().DefaultObject.FindFunction("AvoidPlayers", true);
+        if (__fn_AvoidPlayers?.IsValid != true) __fn_AvoidPlayers = StaticClass().DefaultObject.FindFunction("AvoidPlayers", true);
+        var funcManaged = __fn_AvoidPlayers;
         byte* paramsPtr = stackalloc byte[24];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NavHandle, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NewAvoidStrength, paramsPtr + 4);
@@ -93,12 +95,14 @@ public partial class RNavMeshPath_AvoidPlayers : BmSDK.Engine.NavMeshPathConstra
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 16);
     }
 
+    private static BmSDK.Function __fn_SetPlayerLocations;
     /// <summary>
     /// Function: SetPlayerLocations
     /// </summary>
     public unsafe virtual void SetPlayerLocations(BmSDK.BmGame.RNavigationHandle NavHandle)
     {
-        var funcManaged = this.FindFunction("SetPlayerLocations", false);
+        if (__fn_SetPlayerLocations?.IsValid != true) __fn_SetPlayerLocations = this.FindFunction("SetPlayerLocations", true);
+        var funcManaged = __fn_SetPlayerLocations;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(NavHandle, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);

@@ -78,12 +78,13 @@ public partial class RAudioPoint : BmSDK.Engine.StaticMeshActor, BmSDK.IGameObje
         where TComponent : class, Framework.IScriptComponent<RAudioPoint>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_TakeDamage;
     /// <summary>
     /// Function: TakeDamage
     /// </summary>
     public unsafe override void TakeDamage(int Damage, BmSDK.Engine.Controller InstigatedBy, System.Numerics.Vector3 HitLocation, System.Numerics.Vector3 Momentum, BmSDK.Class DamageType, BmSDK.Engine.Actor.FTraceHitInfo HitInfo = default, BmSDK.Engine.Actor DamageCauser = default)
     {
-        var funcManaged = this.FindFunction("TakeDamage", false);
+        var funcManaged = this.FindFunction(ref __name_TakeDamage, "TakeDamage", false);
         byte* paramsPtr = stackalloc byte[76];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Damage, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(InstigatedBy, paramsPtr + 4);
@@ -96,46 +97,53 @@ public partial class RAudioPoint : BmSDK.Engine.StaticMeshActor, BmSDK.IGameObje
         return;
     }
 
+    private static BmSDK.Function __fn_ResetPosition;
     /// <summary>
     /// Function: ResetPosition
     /// </summary>
     public unsafe virtual void ResetPosition()
     {
-        var funcManaged = this.FindFunction("ResetPosition", false);
+        if (__fn_ResetPosition?.IsValid != true) __fn_ResetPosition = this.FindFunction("ResetPosition", true);
+        var funcManaged = __fn_ResetPosition;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_Tick;
     /// <summary>
     /// Function: Tick
     /// </summary>
     public unsafe override void Tick(float dt)
     {
-        var funcManaged = this.FindFunction("Tick", false);
+        var funcManaged = this.FindFunction(ref __name_Tick, "Tick", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(dt, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_DoSpeech;
     /// <summary>
     /// Function: DoSpeech
     /// </summary>
     public unsafe virtual void DoSpeech()
     {
-        var funcManaged = this.FindFunction("DoSpeech", false);
+        if (__fn_DoSpeech?.IsValid != true) __fn_DoSpeech = this.FindFunction("DoSpeech", true);
+        var funcManaged = __fn_DoSpeech;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_AkOnVocalFinished;
     /// <summary>
     /// Function: AkOnVocalFinished
     /// </summary>
     public unsafe virtual void AkOnVocalFinished(int CallbackFlags, BmSDK.Engine.AkWwise.FAkSoundHandle SoundHandle, int MarkerID)
     {
-        var funcManaged = this.FindFunction("AkOnVocalFinished", false);
+        if (__fn_AkOnVocalFinished?.IsValid != true) __fn_AkOnVocalFinished = this.FindFunction("AkOnVocalFinished", true);
+        var funcManaged = __fn_AkOnVocalFinished;
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(CallbackFlags, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(SoundHandle, paramsPtr + 4);
@@ -144,34 +152,40 @@ public partial class RAudioPoint : BmSDK.Engine.StaticMeshActor, BmSDK.IGameObje
         return;
     }
 
+    private static BmSDK.Function __fn_StartSpeech;
     /// <summary>
     /// Function: StartSpeech
     /// </summary>
     public unsafe virtual void StartSpeech()
     {
-        var funcManaged = this.FindFunction("StartSpeech", false);
+        if (__fn_StartSpeech?.IsValid != true) __fn_StartSpeech = this.FindFunction("StartSpeech", true);
+        var funcManaged = __fn_StartSpeech;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_StartBong;
     /// <summary>
     /// Function: StartBong
     /// </summary>
     public unsafe virtual void StartBong()
     {
-        var funcManaged = this.FindFunction("StartBong", false);
+        if (__fn_StartBong?.IsValid != true) __fn_StartBong = this.FindFunction("StartBong", true);
+        var funcManaged = __fn_StartBong;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_PlayBingBong;
     /// <summary>
     /// Function: PlayBingBong
     /// </summary>
     public unsafe virtual void PlayBingBong(float delayTime, BmSDK.Engine.AkEvent BingEvent)
     {
-        var funcManaged = this.FindFunction("PlayBingBong", false);
+        if (__fn_PlayBingBong?.IsValid != true) __fn_PlayBingBong = this.FindFunction("PlayBingBong", true);
+        var funcManaged = __fn_PlayBingBong;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(delayTime, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(BingEvent, paramsPtr + 4);
@@ -179,23 +193,27 @@ public partial class RAudioPoint : BmSDK.Engine.StaticMeshActor, BmSDK.IGameObje
         return;
     }
 
+    private static BmSDK.Function __fn_StopSpeech;
     /// <summary>
     /// Function: StopSpeech
     /// </summary>
     public unsafe virtual void StopSpeech()
     {
-        var funcManaged = this.FindFunction("StopSpeech", false);
+        if (__fn_StopSpeech?.IsValid != true) __fn_StopSpeech = this.FindFunction("StopSpeech", true);
+        var funcManaged = __fn_StopSpeech;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_PlaySpeakerSpeech;
     /// <summary>
     /// Function: PlaySpeakerSpeech
     /// </summary>
     public unsafe virtual void PlaySpeakerSpeech(BmSDK.Engine.RDialogueEvent DialogueEvent, float delayTime)
     {
-        var funcManaged = this.FindFunction("PlaySpeakerSpeech", false);
+        if (__fn_PlaySpeakerSpeech?.IsValid != true) __fn_PlaySpeakerSpeech = this.FindFunction("PlaySpeakerSpeech", true);
+        var funcManaged = __fn_PlaySpeakerSpeech;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(DialogueEvent, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(delayTime, paramsPtr + 4);
@@ -203,46 +221,51 @@ public partial class RAudioPoint : BmSDK.Engine.StaticMeshActor, BmSDK.IGameObje
         return;
     }
 
+    private static BmSDK.FName __name_StartBackgroundMusic;
     /// <summary>
     /// Function: StartBackgroundMusic
     /// </summary>
     public unsafe virtual void StartBackgroundMusic()
     {
-        var funcManaged = this.FindFunction("StartBackgroundMusic", false);
+        var funcManaged = this.FindFunction(ref __name_StartBackgroundMusic, "StartBackgroundMusic", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_Occlude;
     /// <summary>
     /// Function: Occlude
     /// </summary>
     public unsafe virtual void Occlude(bool bOcclude)
     {
-        var funcManaged = this.FindFunction("Occlude", false);
+        var funcManaged = this.FindFunction(ref __name_Occlude, "Occlude", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(bOcclude, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_StopBackgroundMusic;
     /// <summary>
     /// Function: StopBackgroundMusic
     /// </summary>
     public unsafe virtual void StopBackgroundMusic()
     {
-        var funcManaged = this.FindFunction("StopBackgroundMusic", false);
+        var funcManaged = this.FindFunction(ref __name_StopBackgroundMusic, "StopBackgroundMusic", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_SetBackgroundMusic;
     /// <summary>
     /// Function: SetBackgroundMusic
     /// </summary>
     public unsafe virtual void SetBackgroundMusic(BmSDK.Engine.AkEvent BackgroundMusicEvent, bool StartMusic)
     {
-        var funcManaged = this.FindFunction("SetBackgroundMusic", false);
+        if (__fn_SetBackgroundMusic?.IsValid != true) __fn_SetBackgroundMusic = this.FindFunction("SetBackgroundMusic", true);
+        var funcManaged = __fn_SetBackgroundMusic;
         byte* paramsPtr = stackalloc byte[12];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(BackgroundMusicEvent, paramsPtr + 0);
         BmSDK.Framework.MarshalUtil.ToUnmanaged(StartMusic, paramsPtr + 4);
@@ -250,23 +273,25 @@ public partial class RAudioPoint : BmSDK.Engine.StaticMeshActor, BmSDK.IGameObje
         return;
     }
 
+    private static BmSDK.FName __name_PostBeginPlay;
     /// <summary>
     /// Function: PostBeginPlay
     /// </summary>
     public unsafe override void PostBeginPlay()
     {
-        var funcManaged = this.FindFunction("PostBeginPlay", false);
+        var funcManaged = this.FindFunction(ref __name_PostBeginPlay, "PostBeginPlay", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_OverrideAkComponentDefaults;
     /// <summary>
     /// Function: OverrideAkComponentDefaults
     /// </summary>
     public unsafe override void OverrideAkComponentDefaults(BmSDK.Engine.AkComponent akComp)
     {
-        var funcManaged = this.FindFunction("OverrideAkComponentDefaults", false);
+        var funcManaged = this.FindFunction(ref __name_OverrideAkComponentDefaults, "OverrideAkComponentDefaults", false);
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(akComp, paramsPtr + 0);
         var oldFlags = funcManaged.FunctionFlags;

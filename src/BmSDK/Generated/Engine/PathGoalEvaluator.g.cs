@@ -78,12 +78,14 @@ public partial class PathGoalEvaluator : BmSDK.GameObject, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<PathGoalEvaluator>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_Recycle;
     /// <summary>
     /// Function: Recycle
     /// </summary>
     public unsafe virtual void Recycle()
     {
-        var funcManaged = this.FindFunction("Recycle", false);
+        if (__fn_Recycle?.IsValid != true) __fn_Recycle = this.FindFunction("Recycle", true);
+        var funcManaged = __fn_Recycle;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

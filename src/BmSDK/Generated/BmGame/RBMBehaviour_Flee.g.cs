@@ -78,101 +78,117 @@ public partial class RBMBehaviour_Flee : BmSDK.BmGame.RBMBehaviour, BmSDK.IGameO
         where TComponent : class, Framework.IScriptComponent<RBMBehaviour_Flee>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.FName __name_OnDeactivate;
     /// <summary>
     /// Function: OnDeactivate
     /// </summary>
     public unsafe override void OnDeactivate()
     {
-        var funcManaged = this.FindFunction("OnDeactivate", false);
+        var funcManaged = this.FindFunction(ref __name_OnDeactivate, "OnDeactivate", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_RagdollDrop;
     /// <summary>
     /// Function: RagdollDrop
     /// </summary>
     public unsafe virtual void RagdollDrop()
     {
-        var funcManaged = this.FindFunction("RagdollDrop", false);
+        if (__fn_RagdollDrop?.IsValid != true) __fn_RagdollDrop = this.FindFunction("RagdollDrop", true);
+        var funcManaged = __fn_RagdollDrop;
         byte* paramsPtr = stackalloc byte[244];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_FailedToFlee;
     /// <summary>
     /// Function: FailedToFlee
     /// </summary>
     public unsafe virtual void FailedToFlee()
     {
-        var funcManaged = this.FindFunction("FailedToFlee", false);
+        if (__fn_FailedToFlee?.IsValid != true) __fn_FailedToFlee = this.FindFunction("FailedToFlee", true);
+        var funcManaged = __fn_FailedToFlee;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_ReachedFleePoint;
     /// <summary>
     /// Function: ReachedFleePoint
     /// </summary>
     public unsafe virtual void ReachedFleePoint(BmSDK.BmGame.RNavigationHandle Nav)
     {
-        var funcManaged = this.FindFunction("ReachedFleePoint", false);
+        if (__fn_ReachedFleePoint?.IsValid != true) __fn_ReachedFleePoint = this.FindFunction("ReachedFleePoint", true);
+        var funcManaged = __fn_ReachedFleePoint;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(Nav, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_StartPathingToFleePoint;
     /// <summary>
     /// Function: StartPathingToFleePoint
     /// </summary>
     public unsafe virtual void StartPathingToFleePoint()
     {
-        var funcManaged = this.FindFunction("StartPathingToFleePoint", false);
+        if (__fn_StartPathingToFleePoint?.IsValid != true) __fn_StartPathingToFleePoint = this.FindFunction("StartPathingToFleePoint", true);
+        var funcManaged = __fn_StartPathingToFleePoint;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_SetFleePoint;
     /// <summary>
     /// Function: SetFleePoint
     /// </summary>
     public unsafe virtual bool SetFleePoint()
     {
-        var funcManaged = this.FindFunction("SetFleePoint", false);
+        if (__fn_SetFleePoint?.IsValid != true) __fn_SetFleePoint = this.FindFunction("SetFleePoint", true);
+        var funcManaged = __fn_SetFleePoint;
         byte* paramsPtr = stackalloc byte[36];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_SetFleePointFromKismet;
     /// <summary>
     /// Function: SetFleePointFromKismet
     /// </summary>
     public unsafe virtual bool SetFleePointFromKismet()
     {
-        var funcManaged = this.FindFunction("SetFleePointFromKismet", false);
+        if (__fn_SetFleePointFromKismet?.IsValid != true) __fn_SetFleePointFromKismet = this.FindFunction("SetFleePointFromKismet", true);
+        var funcManaged = __fn_SetFleePointFromKismet;
         byte* paramsPtr = stackalloc byte[8];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
+    private static BmSDK.Function __fn_SetupMultiNavHandleWrapper;
     /// <summary>
     /// Function: SetupMultiNavHandleWrapper
     /// </summary>
     public unsafe virtual void SetupMultiNavHandleWrapper()
     {
-        var funcManaged = this.FindFunction("SetupMultiNavHandleWrapper", false);
+        if (__fn_SetupMultiNavHandleWrapper?.IsValid != true) __fn_SetupMultiNavHandleWrapper = this.FindFunction("SetupMultiNavHandleWrapper", true);
+        var funcManaged = __fn_SetupMultiNavHandleWrapper;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_OnActivate;
     /// <summary>
     /// Function: OnActivate
     /// </summary>
     public unsafe override void OnActivate()
     {
-        var funcManaged = this.FindFunction("OnActivate", false);
+        var funcManaged = this.FindFunction(ref __name_OnActivate, "OnActivate", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;

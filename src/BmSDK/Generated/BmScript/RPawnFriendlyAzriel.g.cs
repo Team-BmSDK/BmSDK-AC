@@ -78,46 +78,53 @@ public partial class RPawnFriendlyAzriel : BmSDK.BmGame.RPawnFriendly, BmSDK.IGa
         where TComponent : class, Framework.IScriptComponent<RPawnFriendlyAzriel>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
+    private static BmSDK.Function __fn_CatchBatarangNPC;
     /// <summary>
     /// Function: CatchBatarangNPC
     /// </summary>
     public unsafe virtual void CatchBatarangNPC(BmSDK.BmGame.RBatarangProjectile CatchProjectile)
     {
-        var funcManaged = this.FindFunction("CatchBatarangNPC", false);
+        if (__fn_CatchBatarangNPC?.IsValid != true) __fn_CatchBatarangNPC = this.FindFunction("CatchBatarangNPC", true);
+        var funcManaged = __fn_CatchBatarangNPC;
         byte* paramsPtr = stackalloc byte[4];
         BmSDK.Framework.MarshalUtil.ToUnmanaged(CatchProjectile, paramsPtr + 0);
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_DropBatarang;
     /// <summary>
     /// Function: DropBatarang
     /// </summary>
     public unsafe virtual void DropBatarang()
     {
-        var funcManaged = this.FindFunction("DropBatarang", false);
+        if (__fn_DropBatarang?.IsValid != true) __fn_DropBatarang = this.FindFunction("DropBatarang", true);
+        var funcManaged = __fn_DropBatarang;
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.Function __fn_CheckCatchBatarang;
     /// <summary>
     /// Function: CheckCatchBatarang
     /// </summary>
     public unsafe virtual void CheckCatchBatarang()
     {
-        var funcManaged = this.FindFunction("CheckCatchBatarang", false);
+        if (__fn_CheckCatchBatarang?.IsValid != true) __fn_CheckCatchBatarang = this.FindFunction("CheckCatchBatarang", true);
+        var funcManaged = __fn_CheckCatchBatarang;
         byte* paramsPtr = stackalloc byte[20];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
     }
 
+    private static BmSDK.FName __name_PostBeginPlay;
     /// <summary>
     /// Function: PostBeginPlay
     /// </summary>
     public unsafe override void PostBeginPlay()
     {
-        var funcManaged = this.FindFunction("PostBeginPlay", false);
+        var funcManaged = this.FindFunction(ref __name_PostBeginPlay, "PostBeginPlay", false);
         byte* paramsPtr = stackalloc byte[0];
         BmSDK.Framework.GameFunctions.ProcessEvent(Ptr, funcManaged.Ptr, (nint)paramsPtr, 0);
         return;
