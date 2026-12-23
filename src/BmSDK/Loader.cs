@@ -103,6 +103,14 @@ internal static class Loader
             FFrame* stackPtr = (FFrame*)Stack.ToPointer();
             var selfObj = MarshalUtil.ToManaged<GameObject>(&selfPtr);
             var funcObj = MarshalUtil.ToManaged<Function>(&stackPtr->Node);
+
+            // Objects that are being destroyed have no wrapper, so they can't be redirected
+            if (selfObj is null || funcObj is null)
+            {
+                _ProcessInternalDetourBase!.Invoke(self, Stack, Result);
+                return;
+            }
+
             var funcName = funcObj.GetPathName();
 
             // Notify scripts of game init
