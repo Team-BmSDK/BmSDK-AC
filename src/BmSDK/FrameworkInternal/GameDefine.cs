@@ -30,6 +30,10 @@ public abstract class GameDefine
     public abstract IntPtr CallFunction { get; }
     public abstract IntPtr AddObject { get; }
     public abstract IntPtr ConditionalBeginDestroy { get; }
+
+    // Not used by the SDK itself, but mods may detour it
+    public abstract IntPtr ConditionalDestroy { get; }
+
     public abstract IntPtr FindFunction { get; }
     public abstract IntPtr ConditionalPostLoad { get; }
 
