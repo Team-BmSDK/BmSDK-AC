@@ -27,6 +27,7 @@ public sealed class GameDefineEpic : GameDefine
     public override IntPtr ProcessInternal => 0x468A0;
     public override IntPtr CallFunction => 0x4F8A0;
     public override IntPtr AddObject => 0x8E0A0;
+    public override IntPtr ConditionalBeginDestroy => 0x89770;
     public override IntPtr ConditionalDestroy => 0x8C6C0;
     public override IntPtr FindFunction => 0x8A980;
     public override IntPtr ConditionalPostLoad => 0x9A110;

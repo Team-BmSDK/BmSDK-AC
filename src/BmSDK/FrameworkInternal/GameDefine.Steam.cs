@@ -27,6 +27,7 @@ public sealed class GameDefineSteam : GameDefine
     public override IntPtr ProcessInternal => 0x47640;
     public override IntPtr CallFunction => 0x505B0;
     public override IntPtr AddObject => 0x8E720;
+    public override IntPtr ConditionalBeginDestroy => 0x89EB0;
     public override IntPtr ConditionalDestroy => 0x8CD40;
     public override IntPtr FindFunction => 0x8B0C0;
     public override IntPtr ConditionalPostLoad => 0x9AB50;
