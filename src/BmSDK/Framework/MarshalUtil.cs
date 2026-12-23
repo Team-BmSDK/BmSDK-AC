@@ -171,15 +171,7 @@ public static unsafe class MarshalUtil
 
         // Calculate memory address of the object's class
         var classPtr = *(IntPtr*)(objPtr + GameDefine.MemberOffsets.Object__Class).ToPointer();
-        var classIndexPtr = classPtr + GameDefine.MemberOffsets.Object__ObjectInternalInteger;
         var classFlagsPtr = classPtr + GameDefine.MemberOffsets.Class__ClassFlags;
-
-        // Not clear yet why this happens, but maybe we don't need to worry about it.
-        var classIndex = *(int*)classIndexPtr.ToPointer();
-        if (classIndex < 1)
-        {
-            return CreateManagedWrapper(objPtr, typeof(Class));
-        }
 
         // Get managed representation of the object's class
         var classFlags = *(Class.EClassFlags*)classFlagsPtr.ToPointer();
@@ -246,7 +238,10 @@ public static unsafe class MarshalUtil
         {
             s_newWrapper = outer;
         }
-        Guard.Require(wrapper.Ptr == objPtr, $"{wrapper.GetType().Name} wasn't registered for its new object");
+        Guard.Require(
+            wrapper.Ptr == objPtr,
+            $"{wrapper.GetType().Name} wasn't registered for its new object"
+        );
     }
 
     // The wrapper InitNewWrapper is creating an object for, until the AddObject detour wraps that object.
@@ -264,10 +259,12 @@ public static unsafe class MarshalUtil
         }
 
         // Create a new managed object
-        newObj = s_managedObjects[objPtr] = newObj ?? Guard.NotNull(
-            (GameObject?)Activator.CreateInstance(managedType, true),
-            $"Couldn't create an instance of managed type {managedType.Name}"
-        );
+        newObj = s_managedObjects[objPtr] =
+            newObj
+            ?? Guard.NotNull(
+                (GameObject?)Activator.CreateInstance(managedType, true),
+                $"Couldn't create an instance of managed type {managedType.Name}"
+            );
         newObj.Ptr = objPtr;
         FindObjectsCache.Register(newObj);
         return newObj;
@@ -275,11 +272,25 @@ public static unsafe class MarshalUtil
 
     private static string GetClassPath(IntPtr classPtr)
     {
+        // At startup, objects can be created before their class is registered (e.g. the Core package).
+        // Until then, its index is -1 and its name and outer are the wchar_t* names of the class and package.
+        if (
+            *(int*)(classPtr + GameDefine.MemberOffsets.Object__ObjectInternalInteger).ToPointer()
+            == -1
+        )
+        {
+            var rawName = *(IntPtr*)(classPtr + GameDefine.MemberOffsets.Object__Name).ToPointer();
+            var rawOuter = *(IntPtr*)
+                (classPtr + GameDefine.MemberOffsets.Object__Outer).ToPointer();
+            return $"{Marshal.PtrToStringUni(rawOuter)}.{Marshal.PtrToStringUni(rawName)}";
+        }
+
         // Fetch class name.
         var className = *(FName*)(classPtr + GameDefine.MemberOffsets.Object__Name).ToPointer();
 
         // Fetch outer name.
-        var classOuterPtr = *(IntPtr*)(classPtr + GameDefine.MemberOffsets.Object__Outer).ToPointer();
+        var classOuterPtr = *(IntPtr*)
+            (classPtr + GameDefine.MemberOffsets.Object__Outer).ToPointer();
         var classOuterName = *(FName*)
             (classOuterPtr + GameDefine.MemberOffsets.Object__Name).ToPointer();
 

@@ -29,6 +29,8 @@ public class RedirectRuntimeTest : Script
         Run("out parameter", TestOutParameter);
         Run("out parameter order", TestOutParameterOrder);
         Run("signature check", TestSignatureCheck);
+        Run("Core wrappers", TestCoreWrappers);
+        Run("inherited Core event", TestInheritedCoreEvent);
     }
 
     static void Run(string name, Func<string?> test)
@@ -247,6 +249,48 @@ public class RedirectRuntimeTest : Script
             ? null
             : $"expected (True, True, False, False), got {actual}";
     }
+
+    // The Core package and the first classes are created before the classes Package and Class are registered
+    static string? TestCoreWrappers()
+    {
+        var classClass = Class.StaticClass();
+        var packageClass = Package.StaticClass();
+        var wrong = Game.FindObjects<GameObject>()
+            .ToArray()
+            .Where(o =>
+                o is Class != (o.Class == classClass) || o is Package != (o.Class == packageClass)
+            )
+            .Select(o => $"{o.GetFullName()} is wrapped as {o.GetType().Name}")
+            .ToArray();
+        if (wrong.Length > 0)
+        {
+            return $"{wrong.Length} wrong wrappers, such as {string.Join(", ", wrong.Take(5))}";
+        }
+
+        var path = packageClass.GetPathName();
+        return path == "Core.Package" ? null : $"expected the path Core.Package, got {path}";
+    }
+
+    // No sequence class overrides PausedState, so this runs the empty version declared in Core.StateObject
+    static string? TestInheritedCoreEvent()
+    {
+        var target = GameObject.ConstructObject<SeqAct_SetDamageInstigator>();
+
+        RuntimeTestRedirects.PausedStateCalls = 0;
+        RuntimeTestRedirects.PausedStateTarget = target;
+        try
+        {
+            target.PausedState();
+        }
+        finally
+        {
+            RuntimeTestRedirects.PausedStateTarget = null;
+        }
+
+        return RuntimeTestRedirects.PausedStateCalls == 1
+            ? null
+            : $"expected the redirect to run once, got {RuntimeTestRedirects.PausedStateCalls}";
+    }
 }
 
 public static class RuntimeTestRedirects
@@ -267,6 +311,8 @@ public static class RuntimeTestRedirects
     public static int BaseRedirectCalls;
     public static int? ReceivedAmount;
     public static (int Total, int Batman, int Catwoman)? WayneTechTotals;
+    public static SequenceOp? PausedStateTarget;
+    public static int PausedStateCalls;
 
     [Redirect(typeof(SequenceOp), nameof(SequenceOp.GetController))]
     static Controller? GetControllerRedirect(SequenceOp self, Actor actor) =>
@@ -308,6 +354,17 @@ public static class RuntimeTestRedirects
         }
 
         self.Reset();
+    }
+
+    [Redirect(typeof(SequenceOp), nameof(SequenceOp.PausedState))]
+    static void PausedStateRedirect(SequenceOp self)
+    {
+        if (self == PausedStateTarget)
+        {
+            PausedStateCalls++;
+        }
+
+        self.PausedState();
     }
 
     [Redirect(typeof(RGameInfo), nameof(RGameInfo.IsCombatKOAction))]
