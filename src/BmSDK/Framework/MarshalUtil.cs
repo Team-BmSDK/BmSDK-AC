@@ -59,8 +59,8 @@ public static unsafe class MarshalUtil
                 return (TManaged)(object)null!;
             }
 
-            // Get or create a managed wrapper for the UObject
-            return (TManaged)(object)Guard.NotNull(GetOrCreateWrapper(objPtr));
+            // Get or create a managed wrapper for the UObject (null if it is being destroyed)
+            return (TManaged)(object)GetOrCreateWrapper(objPtr)!;
         }
 
         throw new NotImplementedException(
@@ -160,13 +160,21 @@ public static unsafe class MarshalUtil
     /// easily convert this-pointers to the actual instances in BmSDK.
     /// </remarks>
     /// <param name="objPtr">Pointer to unmanaged object</param>
-    /// <returns>Managed wrapper of unmanaged pointer</returns>
-    internal static GameObject GetOrCreateWrapper(IntPtr objPtr)
+    /// <returns>Managed wrapper of unmanaged pointer, or null if the object is being destroyed</returns>
+    internal static GameObject? GetOrCreateWrapper(IntPtr objPtr)
     {
         // Get cached object wrapepr
         if (s_managedObjects.TryGetValue(objPtr, out var existingObj))
         {
             return existingObj;
+        }
+
+        // A wrapper created now would never be removed, and could be reused for a new object at this address
+        var objFlags = *(GameObject.EObjectFlags*)
+            (objPtr + GameDefine.MemberOffsets.Object__ObjectFlags).ToPointer();
+        if (objFlags.HasFlag(GameObject.EObjectFlags.RF_BeginDestroyed))
+        {
+            return null;
         }
 
         // Calculate memory address of the object's class

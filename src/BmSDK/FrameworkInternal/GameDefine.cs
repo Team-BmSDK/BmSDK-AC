@@ -29,7 +29,7 @@ public abstract class GameDefine
     public abstract IntPtr ProcessInternal { get; }
     public abstract IntPtr CallFunction { get; }
     public abstract IntPtr AddObject { get; }
-    public abstract IntPtr ConditionalDestroy { get; }
+    public abstract IntPtr ConditionalBeginDestroy { get; }
     public abstract IntPtr FindFunction { get; }
     public abstract IntPtr ConditionalPostLoad { get; }
 
@@ -52,6 +52,7 @@ public abstract class GameDefine
     public static class MemberOffsets
     {
         public const IntPtr Object__ObjectInternalInteger = 4;
+        public const IntPtr Object__ObjectFlags = 8;
         public const IntPtr Object__Outer = 24;
         public const IntPtr Object__Name = 28;
         public const IntPtr Object__Class = 36;

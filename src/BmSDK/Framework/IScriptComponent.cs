@@ -42,6 +42,10 @@ public interface IScriptComponent
     /// <summary>
     /// Called when this component is detached from an object.
     /// </summary>
+    /// <remarks>
+    /// Also called right before the engine destroys the owner. The owner's fields can still be read then, but objects
+    /// it refers to may already be null, and its functions shouldn't be called.
+    /// </remarks>
     void OnDetach();
 
     /// <summary>
