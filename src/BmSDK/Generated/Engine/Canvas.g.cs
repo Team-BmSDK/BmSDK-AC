@@ -140,9 +140,6 @@ public partial class Canvas : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_Reset;
-    /// <summary>
-    /// UnrealScript functions.
-    /// </summary>
     public unsafe virtual void Reset(bool bKeepOrigin = default)
     {
         if (__fn_Reset?.IsValid != true) __fn_Reset = this.FindFunction("Reset", true);

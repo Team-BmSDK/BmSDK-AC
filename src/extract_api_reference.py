@@ -18,22 +18,11 @@ from pathlib import Path
 PACKAGES = ["Core", "Engine", "GFxUI", "IpDrv", "OnlineSubsystemPC", "WinDrv"]
 OUTPUT = Path(__file__).with_name("api-reference.json")
 
+# Members whose UE3 comment doesn't describe them
 IGNORED = {
-    # Their documented behaviour doesn't match what the function does in Arkham City
-    "Actor.DebugFreezeGame",
-    "Actor.ForceNetRelevant",
-    "Actor.OnToggleHidden",
-    "Camera.UpdateCamera",
-    "DownloadableContentManager.Init",
-    "GameInfo.RecalculateSkillRating",
-    "Pawn.MessagePlayer",
-    "Pawn.SetDyingPhysics",
-    "PlayerController.AddDebugText",
-    "PlayerController.DrawDebugTextList",
-    "PlayerController.ReloadProfileSettings",
-    # Their comment doesn't describe them
     "AnimNotify_Scripted.Notify",
     "CameraAnim.BaseFOV",
+    "Canvas.Reset",
     "GameInfo.GameClassShortName",
     "LandscapeComponent.ComponentSizeQuads",
     "LandscapeComponent.SubsectionSizeQuads",

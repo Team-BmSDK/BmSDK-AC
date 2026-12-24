@@ -718,6 +718,9 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     private static BmSDK.Function __fn_AddDebugText;
+    /// <summary>
+    /// Add debug text for a specific actor to be displayed via DrawDebugTextList(). If the debug text is invalid then it will attempt to remove any previous entries via RemoveDebugText().
+    /// </summary>
     public unsafe virtual void AddDebugText(BmSDK.FString DebugText, BmSDK.Engine.Actor SrcActor = default, float Duration = default, System.Numerics.Vector3 Offset = default, System.Numerics.Vector3 DesiredOffset = default, BmSDK.GameObject.FColor TextColor = default, bool bSkipOverwriteCheck = default, bool bAbsoluteLocation = default, bool bKeepAttachedToActor = default, BmSDK.Engine.Font InFont = default)
     {
         if (__fn_AddDebugText?.IsValid != true) __fn_AddDebugText = this.FindFunction("AddDebugText", true);
@@ -738,6 +741,9 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     private static BmSDK.Function __fn_DrawDebugTextList;
+    /// <summary>
+    /// Iterate through list of debug text and draw it over the associated actors in world space. Also handles culling null entries, and reducing the duration for timed debug text.
+    /// </summary>
     public unsafe virtual void DrawDebugTextList(BmSDK.Engine.Canvas Canvas, float RenderDelta)
     {
         if (__fn_DrawDebugTextList?.IsValid != true) __fn_DrawDebugTextList = this.FindFunction("DrawDebugTextList", true);
@@ -3663,6 +3669,9 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     private static BmSDK.FName __name_ReloadProfileSettings;
+    /// <summary>
+    /// Refetches this player's profile settings.
+    /// </summary>
     public unsafe virtual void ReloadProfileSettings()
     {
         if (__name_ReloadProfileSettings.Index == 0) __name_ReloadProfileSettings = new("ReloadProfileSettings");

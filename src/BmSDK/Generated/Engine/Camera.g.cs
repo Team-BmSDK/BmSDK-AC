@@ -426,6 +426,10 @@ public partial class Camera : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_UpdateCamera;
+    /// <summary>
+    /// Performs camera update.
+    /// <br/>Called once per frame after all actors have been ticked. Non-local players replicate the POV if bUseClientSideCameraUpdates is true
+    /// </summary>
     public unsafe virtual void UpdateCamera(float DeltaTime)
     {
         if (__name_UpdateCamera.Index == 0) __name_UpdateCamera = new("UpdateCamera");

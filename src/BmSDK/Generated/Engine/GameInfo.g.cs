@@ -195,6 +195,9 @@ public partial class GameInfo : BmSDK.Engine.Info, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_RecalculateSkillRating;
+    /// <summary>
+    /// Used by the game type to update the advertised skill for this game
+    /// </summary>
     public unsafe virtual void RecalculateSkillRating()
     {
         if (__name_RecalculateSkillRating.Index == 0) __name_RecalculateSkillRating = new("RecalculateSkillRating");

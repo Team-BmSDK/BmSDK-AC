@@ -223,6 +223,9 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     private static BmSDK.Function __fn_MessagePlayer;
+    /// <summary>
+    /// For debugging. Causes a string to be displayed on the HUD.
+    /// </summary>
     public unsafe virtual void MessagePlayer(BmSDK.FString msg)
     {
         if (__fn_MessagePlayer?.IsValid != true) __fn_MessagePlayer = this.FindFunction("MessagePlayer", true);
@@ -578,6 +581,10 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     private static BmSDK.Function __fn_SetDyingPhysics;
+    /// <summary>
+    /// Set physics for dying pawn
+    /// <br/>Always set to falling, unless already a ragdoll
+    /// </summary>
     public unsafe virtual void SetDyingPhysics()
     {
         if (__fn_SetDyingPhysics?.IsValid != true) __fn_SetDyingPhysics = this.FindFunction("SetDyingPhysics", true);

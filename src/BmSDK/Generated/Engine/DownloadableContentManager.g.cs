@@ -141,6 +141,9 @@ public partial class DownloadableContentManager : BmSDK.GameObject, BmSDK.IGameO
     }
 
     private static BmSDK.Function __fn_Init;
+    /// <summary>
+    /// Registers the callback events with the online subsystem that it cares about
+    /// </summary>
     public unsafe virtual void Init()
     {
         if (__fn_Init?.IsValid != true) __fn_Init = this.FindFunction("Init", true);

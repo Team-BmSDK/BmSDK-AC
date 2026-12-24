@@ -1220,6 +1220,9 @@ public partial class Actor : BmSDK.StateObject, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_OnToggleHidden;
+    /// <summary>
+    /// Handler for SeqAct_ToggleHidden, just sets bHidden.
+    /// </summary>
     public unsafe virtual void OnToggleHidden(BmSDK.Engine.SeqAct_ToggleHidden Action)
     {
         if (__name_OnToggleHidden.Index == 0) __name_OnToggleHidden = new("OnToggleHidden");
@@ -1360,6 +1363,9 @@ public partial class Actor : BmSDK.StateObject, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_ForceNetRelevant;
+    /// <summary>
+    /// forces this actor to be net relevant if it is not already by default, only works on level placed actors (bNoDelete)
+    /// </summary>
     public unsafe virtual void ForceNetRelevant()
     {
         if (__name_ForceNetRelevant.Index == 0) __name_ForceNetRelevant = new("ForceNetRelevant");
@@ -1740,6 +1746,10 @@ public partial class Actor : BmSDK.StateObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_DebugFreezeGame;
+    /// <summary>
+    /// Debug Freeze Game
+    /// <br/>dumps the current script function stack and pauses the game with PlayersOnly (still allowing the player to move around).
+    /// </summary>
     public unsafe virtual void DebugFreezeGame(BmSDK.Engine.Actor ActorToLookAt = default)
     {
         if (__fn_DebugFreezeGame?.IsValid != true) __fn_DebugFreezeGame = this.FindFunction("DebugFreezeGame", true);

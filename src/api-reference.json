@@ -2938,6 +2938,9 @@
         "GetGravityZ": {
           "comment": "Get gravity currently affecting this actor"
         },
+        "DebugFreezeGame": {
+          "comment": "Debug Freeze Game\ndumps the current script function stack and pauses the game with PlayersOnly (still allowing the player to move around)."
+        },
         "BecomeViewTarget": {
           "comment": "Called by Camera when this actor becomes its ViewTarget"
         },
@@ -3041,6 +3044,9 @@
         "OnDestroy": {
           "comment": "If this actor is not already scheduled for destruction, destroy it now."
         },
+        "ForceNetRelevant": {
+          "comment": "forces this actor to be net relevant if it is not already by default, only works on level placed actors (bNoDelete)"
+        },
         "SetNetUpdateTime": {
           "comment": "Updates NetUpdateTime to the new value for future net relevancy checks"
         },
@@ -3072,6 +3078,9 @@
         },
         "OnChangeCollision": {
           "comment": "Handler for collision action, allow designer to toggle collide/block actors"
+        },
+        "OnToggleHidden": {
+          "comment": "Handler for SeqAct_ToggleHidden, just sets bHidden."
         },
         "OnAttachToActor": {
           "comment": "Attach an actor to another one. Kismet action."
@@ -7188,6 +7197,9 @@
         "SetDesiredColorScale": {
           "comment": "Sets the new desired color scale and enables interpolation."
         },
+        "UpdateCamera": {
+          "comment": "Performs camera update.\nCalled once per frame after all actors have been ticked. Non-local players replicate the POV if bUseClientSideCameraUpdates is true"
+        },
         "ApplyAudioFade": {
           "comment": "Apply audio fading"
         },
@@ -7866,9 +7878,6 @@
         },
         "PopTransform": {
           "comment": "Pops the topmost matrix from the canvas transform stack."
-        },
-        "Reset": {
-          "comment": "UnrealScript functions."
         },
         "GetDefaultCanvasFont": {
           "comment": "Override this function to change the default font used by the canvas",
@@ -10677,6 +10686,9 @@
           "params": {
             "DLCBundle": "the bundle that is being installed"
           }
+        },
+        "Init": {
+          "comment": "Registers the callback events with the online subsystem that it cares about"
         },
         "OnLoginChange": {
           "comment": "Delegate called when a player logs in/out, so we can clear/refresh DLC",
@@ -14472,6 +14484,9 @@
           "params": {
             "PC": "the playercontroller that is ready for updates"
           }
+        },
+        "RecalculateSkillRating": {
+          "comment": "Used by the game type to update the advertised skill for this game"
         },
         "MatineeCancelled": {
           "comment": "Called when this PC is in cinematic mode, and its matinee is cancelled by the user."
@@ -33811,6 +33826,9 @@
         "TurnOff": {
           "comment": "Freeze pawn - stop sounds, animations, physics, weapon firing"
         },
+        "SetDyingPhysics": {
+          "comment": "Set physics for dying pawn\nAlways set to falling, unless already a ragdoll"
+        },
         "PlayDying": {
           "comment": "PlayDying() is called on server/standalone game when killed and also on net client when pawn gets bTearOff set to true (and bPlayedDeath is false)"
         },
@@ -33879,6 +33897,9 @@
         },
         "OnTeleport": {
           "comment": "Kismet teleport handler, overridden so that updating rotation properly updates our Controller as well"
+        },
+        "MessagePlayer": {
+          "comment": "For debugging. Causes a string to be displayed on the HUD."
         },
         "SoakPause": {
           "comment": "For AI debugging"
@@ -35462,6 +35483,9 @@
         "UnregisterStandardPlayerDataStores": {
           "comment": "Unregisters all player data stores that remain after unregistering all player data stores that require custom unregister logic."
         },
+        "ReloadProfileSettings": {
+          "comment": "Refetches this player's profile settings."
+        },
         "SetRumbleScale": {
           "comment": "Scales the amount the rumble will play on the gamepad",
           "params": {
@@ -36165,6 +36189,12 @@
         },
         "ConsoleKey": {
           "comment": "console control commands, useful when remote debugging so you can't touch the console the normal way"
+        },
+        "DrawDebugTextList": {
+          "comment": "Iterate through list of debug text and draw it over the associated actors in world space. Also handles culling null entries, and reducing the duration for timed debug text."
+        },
+        "AddDebugText": {
+          "comment": "Add debug text for a specific actor to be displayed via DrawDebugTextList(). If the debug text is invalid then it will attempt to remove any previous entries via RemoveDebugText()."
         },
         "RemoveDebugText": {
           "comment": "Remove debug text for the specific actor."
