@@ -35,7 +35,11 @@ IGNORED = {
     "AnimNotify_Scripted.Notify",
     "CameraAnim.BaseFOV",
     "GameInfo.GameClassShortName",
+    "LandscapeComponent.ComponentSizeQuads",
+    "LandscapeComponent.SubsectionSizeQuads",
     "LensFlareComponent.SetSourceColor",
+    "NxGenericForceFieldCapsule.CapsuleHeight",
+    "SkelControlSingleBone.bApplyRotation",
 }
 
 # Classes that got their members from another class: Arkham City -> UE3

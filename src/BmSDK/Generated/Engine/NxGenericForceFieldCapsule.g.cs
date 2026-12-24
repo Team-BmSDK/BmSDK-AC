@@ -79,9 +79,6 @@ public partial class NxGenericForceFieldCapsule : BmSDK.Engine.NxGenericForceFie
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 648); }
     }
 
-    /// <summary>
-    /// Radius of influence of the force.
-    /// </summary>
     public unsafe float CapsuleHeight
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 652); }

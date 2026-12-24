@@ -18885,12 +18885,6 @@
     },
     "LandscapeComponent": {
       "properties": {
-        "ComponentSizeQuads": {
-          "comment": "Number of subsections in X or Y axis"
-        },
-        "SubsectionSizeQuads": {
-          "comment": "Number of subsections in X or Y axis"
-        },
         "NumSubsections": {
           "comment": "Number of subsections in X or Y axis"
         },
@@ -23713,9 +23707,6 @@
       "properties": {
         "RenderComponent": {
           "comment": "Used to preview the radius of the force."
-        },
-        "CapsuleHeight": {
-          "comment": "Radius of influence of the force."
         }
       }
     },
@@ -43378,9 +43369,6 @@
       "comment": "Simple controller that replaces or adds to the translation/rotation of a single bone.",
       "properties": {
         "bApplyTranslation": {
-          "comment": "Whether to modify the translation of this bone."
-        },
-        "bApplyRotation": {
           "comment": "Whether to modify the translation of this bone."
         },
         "bAddTranslation": {

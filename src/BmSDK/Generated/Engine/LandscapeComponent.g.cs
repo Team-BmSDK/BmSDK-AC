@@ -136,18 +136,12 @@ public partial class LandscapeComponent : BmSDK.Engine.PrimitiveComponent, BmSDK
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 408); }
     }
 
-    /// <summary>
-    /// Number of subsections in X or Y axis
-    /// </summary>
     public unsafe int ComponentSizeQuads
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 412); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 412); }
     }
 
-    /// <summary>
-    /// Number of subsections in X or Y axis
-    /// </summary>
     public unsafe int SubsectionSizeQuads
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 416); }

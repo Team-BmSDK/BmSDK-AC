@@ -82,9 +82,6 @@ public partial class SkelControlSingleBone : BmSDK.Engine.SkelControlBase, BmSDK
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 172); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 172); }
     }
 
-    /// <summary>
-    /// Whether to modify the translation of this bone.
-    /// </summary>
     public unsafe bool bApplyRotation
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 172) & 2) != 0; }
