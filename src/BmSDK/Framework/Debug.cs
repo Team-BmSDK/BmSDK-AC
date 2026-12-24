@@ -110,7 +110,8 @@ public static class Debug
             {
                 Writer ??= new StreamWriter(
                     Path.Combine(FileUtils.GetBinariesPath(), "BmSDK.log"),
-                    append: true
+                    // After a failed open, the file still holds the last session, as the host couldn't clear it.
+                    append: !_reported
                 )
                 {
                     AutoFlush = true,
