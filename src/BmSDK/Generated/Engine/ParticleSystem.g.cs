@@ -137,9 +137,11 @@ public partial class ParticleSystem : BmSDK.GameObject, BmSDK.IGameObject
 
     /// <summary>
     /// The method of LOD level determination to utilize for this particle system
-    /// PARTICLESYSTEMLODMETHOD_Automatic - Automatically set the LOD level, checking every LODDistanceCheckTime seconds.
-    /// PARTICLESYSTEMLODMETHOD_DirectSet - LOD level is directly set by the game code.
-    /// PARTICLESYSTEMLODMETHOD_ActivateAutomatic - LOD level is determined at Activation time, then left alone unless directly set by game code.
+    /// <list type="bullet">
+    /// <item>PARTICLESYSTEMLODMETHOD_Automatic - Automatically set the LOD level, checking every LODDistanceCheckTime seconds.</item>
+    /// <item>PARTICLESYSTEMLODMETHOD_DirectSet - LOD level is directly set by the game code.</item>
+    /// <item>PARTICLESYSTEMLODMETHOD_ActivateAutomatic - LOD level is determined at Activation time, then left alone unless directly set by game code.</item>
+    /// </list>
     /// </summary>
     public unsafe BmSDK.Engine.ParticleSystem.ParticleSystemLODMethod LODMethod
     {
@@ -149,8 +151,10 @@ public partial class ParticleSystem : BmSDK.GameObject, BmSDK.IGameObject
 
     /// <summary>
     /// Which occlusion bounds method to use for this particle system.
-    /// EPSOBM_None - Don't determine occlusion for this system.
-    /// EPSOBM_ParticleBounds - Use the bounds of the component when determining occlusion.
+    /// <list type="bullet">
+    /// <item>EPSOBM_None - Don't determine occlusion for this system.</item>
+    /// <item>EPSOBM_ParticleBounds - Use the bounds of the component when determining occlusion.</item>
+    /// </list>
     /// </summary>
     public unsafe BmSDK.Engine.ParticleSystem.EParticleSystemOcclusionBoundsMethod OcclusionBoundsMethod
     {

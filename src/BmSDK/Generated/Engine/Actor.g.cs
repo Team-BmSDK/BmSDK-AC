@@ -5,14 +5,16 @@ namespace BmSDK.Engine;
 /// Actor is the base class of all gameplay objects.
 /// A large number of properties, behaviors and interfaces are implemented in Actor, including:
 /// <para/>
-/// - Display
-/// <br/>- Animation
-/// <br/>- Physics and world interaction
-/// <br/>- Making sounds
-/// <br/>- Networking properties
-/// <br/>- Actor creation and destruction
-/// <br/>- Actor iterator functions
-/// <br/>- Message broadcasting
+/// <list type="bullet">
+/// <item>Display</item>
+/// <item>Animation</item>
+/// <item>Physics and world interaction</item>
+/// <item>Making sounds</item>
+/// <item>Networking properties</item>
+/// <item>Actor creation and destruction</item>
+/// <item>Actor iterator functions</item>
+/// <item>Message broadcasting</item>
+/// </list>
 /// </summary>
 public partial class Actor : BmSDK.StateObject, BmSDK.IGameObject
 {
@@ -691,9 +693,11 @@ public partial class Actor : BmSDK.StateObject, BmSDK.IGameObject
     private static BmSDK.FName __name_RigidBodyCollision;
     /// <summary>
     /// Called when a PrimitiveComponent this Actor owns has:
-    /// <br/>-bNotifyRigidBodyCollision set to true
-    /// <br/>-ScriptRigidBodyCollisionThreshold &gt; 0
-    /// <br/>-it is involved in a physics collision where the relative velocity exceeds ScriptRigidBodyCollisionThreshold
+    /// <list type="bullet">
+    /// <item>bNotifyRigidBodyCollision set to true</item>
+    /// <item>ScriptRigidBodyCollisionThreshold &gt; 0</item>
+    /// <item>it is involved in a physics collision where the relative velocity exceeds ScriptRigidBodyCollisionThreshold</item>
+    /// </list>
     /// </summary>
     /// <param name="HitComponent">
     /// the component of this Actor that collided
@@ -816,7 +820,7 @@ public partial class Actor : BmSDK.StateObject, BmSDK.IGameObject
     /// the Actor requesting the target location
     /// </param>
     /// <param name="bRequestAlternateLoc">
-    /// optional) - return a secondary target location if there are multiple
+    /// (optional) - return a secondary target location if there are multiple
     /// </param>
     /// <returns>
     /// the optimal location to fire weapons at this actor
@@ -1604,8 +1608,10 @@ public partial class Actor : BmSDK.StateObject, BmSDK.IGameObject
     /// list important Actor variables on canvas. HUD will call DisplayDebug() on the current ViewTarget when
     /// the ShowDebug exec is used
     /// <para/>
-    /// Input: out_YL - Height of the current font
-    /// Input: out_YPos - Y position on Canvas. out_YPos += out_YL, gives position to draw text for next debug line.
+    /// <list type="bullet">
+    /// <item>Input: out_YL - Height of the current font</item>
+    /// <item>Input: out_YPos - Y position on Canvas. out_YPos += out_YL, gives position to draw text for next debug line.</item>
+    /// </list>
     /// </summary>
     /// <param name="HUD">
     /// HUD with canvas to draw on
@@ -1832,13 +1838,13 @@ public partial class Actor : BmSDK.StateObject, BmSDK.IGameObject
     /// instigator of the damage
     /// </param>
     /// <param name="DamageRadius">
-    /// from Origin)
+    /// (from Origin)
     /// </param>
     /// <param name="DamageType">
     /// class
     /// </param>
     /// <param name="Momentum">
-    /// float)
+    /// (float)
     /// </param>
     /// <param name="HurtOrigin">
     /// origin of the damage radius.
@@ -1969,6 +1975,9 @@ public partial class Actor : BmSDK.StateObject, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_StopsProjectile;
+    /// <summary>
+    /// returns true if Projectiles should call ProcessTouch() when they touch this actor
+    /// </summary>
     public unsafe virtual bool StopsProjectile(BmSDK.Engine.Projectile P)
     {
         if (__name_StopsProjectile.Index == 0) __name_StopsProjectile = new("StopsProjectile");
@@ -2123,7 +2132,7 @@ public partial class Actor : BmSDK.StateObject, BmSDK.IGameObject
     /// or client) has a line of sight to actor's location.
     /// </summary>
     /// <param name="bForceLOSCheck">
-    /// opt) - If set, force a line of sight check instead of relying on the occlusion checks
+    /// (opt) - If set, force a line of sight check instead of relying on the occlusion checks
     /// </param>
     public unsafe virtual bool PlayerCanSeeMe(bool bForceLOSCheck = default)
     {
@@ -2174,19 +2183,19 @@ public partial class Actor : BmSDK.StateObject, BmSDK.IGameObject
     /// the sound to play
     /// </param>
     /// <param name="bNotReplicated">
-    /// opt) - sound is considered only for players on this machine (supercedes other flags)
+    /// (opt) - sound is considered only for players on this machine (supercedes other flags)
     /// </param>
     /// <param name="bNoRepToOwner">
-    /// opt) - sound is not replicated to the Owner of this Actor (typically for Inventory sounds)
+    /// (opt) - sound is not replicated to the Owner of this Actor (typically for Inventory sounds)
     /// </param>
     /// <param name="bStopWhenOwnerDestroyed">
-    /// opt) - whether the sound should cut out early if the playing Actor is destroyed
+    /// (opt) - whether the sound should cut out early if the playing Actor is destroyed
     /// </param>
     /// <param name="SoundLocation">
-    /// opt) - alternate location to play the sound instead of this Actor's Location
+    /// (opt) - alternate location to play the sound instead of this Actor's Location
     /// </param>
     /// <param name="bNoRepToRelevant">
-    /// opt) - sound is not replicated to clients for which this Actor is relevant (for important sounds that are locally simulated when possible)
+    /// (opt) - sound is not replicated to clients for which this Actor is relevant (for important sounds that are locally simulated when possible)
     /// </param>
     public unsafe virtual void PlaySound(BmSDK.Engine.SoundCue InSoundCue, bool bNotReplicated = default, bool bNoRepToOwner = default, bool bStopWhenOwnerDestroyed = default, System.Numerics.Vector3 SoundLocation = default, bool bNoRepToRelevant = default)
     {
@@ -2342,7 +2351,7 @@ public partial class Actor : BmSDK.StateObject, BmSDK.IGameObject
     /// Sets a timer to call the given function at a set
     /// interval. Defaults to calling the 'Timer' event if
     /// no function is specified. If InRate is set to
-    /// <br/>0.f it will effectively disable the previous timer.
+    /// 0.f it will effectively disable the previous timer.
     /// <para/>
     /// NOTE: Functions with parameters are not supported!
     /// </summary>
@@ -3203,6 +3212,8 @@ public partial class Actor : BmSDK.StateObject, BmSDK.IGameObject
     private static BmSDK.Function __fn_DrawDebugCylinder;
     /// <summary>
     /// Draw a debug cylinder
+    /// <para/>
+    /// SLOW! Use for debugging only!
     /// </summary>
     public unsafe static void DrawDebugCylinder(System.Numerics.Vector3 Start, System.Numerics.Vector3 End, float Radius, int Segments, byte R, byte G, byte B, bool bPersistentLines = default)
     {
@@ -3231,6 +3242,8 @@ public partial class Actor : BmSDK.StateObject, BmSDK.IGameObject
     private static BmSDK.Function __fn_DrawDebugSphere;
     /// <summary>
     /// Draw a debug sphere
+    /// <para/>
+    /// SLOW! Use for debugging only!
     /// </summary>
     public unsafe static void DrawDebugSphere(System.Numerics.Vector3 Center, float Radius, int Segments, byte R, byte G, byte B, bool bPersistentLines = default)
     {
@@ -3258,6 +3271,8 @@ public partial class Actor : BmSDK.StateObject, BmSDK.IGameObject
     private static BmSDK.Function __fn_DrawDebugCoordinateSystem;
     /// <summary>
     /// Draw Debug coordinate system
+    /// <para/>
+    /// SLOW! Use for debugging only!
     /// </summary>
     public unsafe static void DrawDebugCoordinateSystem(System.Numerics.Vector3 AxisLoc, BmSDK.Rotator AxisRot, float Scale, bool bPersistentLines = default)
     {
@@ -3282,6 +3297,8 @@ public partial class Actor : BmSDK.StateObject, BmSDK.IGameObject
     private static BmSDK.Function __fn_DrawDebugBox;
     /// <summary>
     /// Draw a debug box
+    /// <para/>
+    /// SLOW! Use for debugging only!
     /// </summary>
     public unsafe static void DrawDebugBox(System.Numerics.Vector3 Center, System.Numerics.Vector3 Extent, byte R, byte G, byte B, bool bPersistentLines = default)
     {
@@ -3308,6 +3325,8 @@ public partial class Actor : BmSDK.StateObject, BmSDK.IGameObject
     private static BmSDK.Function __fn_DrawDebugPoint;
     /// <summary>
     /// Draw a debug point
+    /// <para/>
+    /// SLOW! Use for debugging only!
     /// </summary>
     public unsafe static void DrawDebugPoint(System.Numerics.Vector3 Position, float Size, BmSDK.GameObject.FLinearColor PointColor, bool bPersistentLines = default)
     {
@@ -3332,6 +3351,8 @@ public partial class Actor : BmSDK.StateObject, BmSDK.IGameObject
     private static BmSDK.Function __fn_DrawDebugLine;
     /// <summary>
     /// Draw a debug line
+    /// <para/>
+    /// SLOW! Use for debugging only!
     /// </summary>
     public unsafe static void DrawDebugLine(System.Numerics.Vector3 LineStart, System.Numerics.Vector3 LineEnd, byte R, byte G, byte B, bool bPersistentLines = default)
     {

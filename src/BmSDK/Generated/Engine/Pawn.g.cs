@@ -464,6 +464,10 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     private static BmSDK.Function __fn_CreateInventory;
+    /// <summary>
+    /// Create Inventory Item, adds it to the Pawn's Inventory
+    /// And returns it for post processing.
+    /// </summary>
     public unsafe virtual BmSDK.Engine.Inventory CreateInventory(BmSDK.Class NewInvClass, bool bDoNotActivate = default)
     {
         if (__fn_CreateInventory?.IsValid != true) __fn_CreateInventory = this.FindFunction("CreateInventory", true);
@@ -1446,8 +1450,10 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     /// and view rotation (which is different from the pawn rotation which has a zeroed pitch component).
     /// A camera first person view will typically use this view point. Most traces (weapon, AI) will be done from this view point.
     /// <para/>
-    /// Output: out_Location, location of view point
-    /// Output: out_Rotation, view rotation of actor.
+    /// <list type="bullet">
+    /// <item>Output: out_Location, location of view point</item>
+    /// <item>Output: out_Rotation, view rotation of actor.</item>
+    /// </list>
     /// </summary>
     public unsafe override void GetActorEyesViewPoint(out System.Numerics.Vector3 out_Location, out BmSDK.Rotator out_Rotation)
     {
@@ -1505,7 +1511,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
 
     private static BmSDK.Function __fn_IsLocallyControlled;
     /// <returns>
-    /// - true if controlled by local (not network) player
+    /// true if controlled by local (not network) player
     /// </returns>
     public unsafe virtual bool IsLocallyControlled(BmSDK.Engine.Controller PawnController = default)
     {
@@ -1529,7 +1535,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     /// optional parameter so you can pass a controller that is associated with this pawn but is not attached to it
     /// </param>
     /// <returns>
-    /// - true if controlled by a real live human on the local machine. On client, only local player's pawn returns true
+    /// true if controlled by a real live human on the local machine. On client, only local player's pawn returns true
     /// </returns>
     public unsafe virtual bool IsHumanControlled(BmSDK.Engine.Controller PawnController = default)
     {

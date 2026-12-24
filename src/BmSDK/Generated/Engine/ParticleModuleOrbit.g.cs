@@ -132,9 +132,11 @@ public partial class ParticleModuleOrbit : BmSDK.Engine.ParticleModuleOrbitBase,
 
     /// <summary>
     /// The amount (in 'turns') to rotate the offset about the particle position.
-    /// <br/>0.0 = no rotation
-    /// <br/>0.5 = 180 degree rotation
-    /// <br/>1.0 = 360 degree rotation
+    /// <list type="bullet">
+    /// <item>0.0 = no rotation</item>
+    /// <item>0.5 = 180 degree rotation</item>
+    /// <item>1.0 = 360 degree rotation</item>
+    /// </list>
     /// </summary>
     public unsafe ref BmSDK.DistributionVector.FRawDistributionVector RotationAmount
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.DistributionVector.FRawDistributionVector>(Ptr + 96);
@@ -147,9 +149,11 @@ public partial class ParticleModuleOrbit : BmSDK.Engine.ParticleModuleOrbitBase,
 
     /// <summary>
     /// The rate (in 'turns') at which to rotate the offset about the particle positon.
-    /// <br/>0.0 = no rotation
-    /// <br/>0.5 = 180 degree rotation
-    /// <br/>1.0 = 360 degree rotation
+    /// <list type="bullet">
+    /// <item>0.0 = no rotation</item>
+    /// <item>0.5 = 180 degree rotation</item>
+    /// <item>1.0 = 360 degree rotation</item>
+    /// </list>
     /// </summary>
     public unsafe ref BmSDK.DistributionVector.FRawDistributionVector RotationRateAmount
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.DistributionVector.FRawDistributionVector>(Ptr + 128);

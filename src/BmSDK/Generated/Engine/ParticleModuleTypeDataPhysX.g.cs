@@ -103,8 +103,10 @@ public partial class ParticleModuleTypeDataPhysX : BmSDK.Engine.ParticleModuleTy
 
         /// <summary>
         /// Bias for spawn time LOD. Range: [0,1]
-        /// <br/>1.0: spawn volume reduction by culling spawned particles.
-        /// <br/>0.0: spawn volume reduction by lowering particle lifetimes.
+        /// <list type="bullet">
+        /// <item>1.0: spawn volume reduction by culling spawned particles.</item>
+        /// <item>0.0: spawn volume reduction by lowering particle lifetimes.</item>
+        /// </list>
         /// </summary>
         public unsafe float SpawnLodRateVsLifeBias
         {

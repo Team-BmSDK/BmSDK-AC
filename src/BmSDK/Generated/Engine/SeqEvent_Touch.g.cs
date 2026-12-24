@@ -4,8 +4,10 @@ namespace BmSDK.Engine;
 /// Activated when an actor touches another actor. Will be called on both actors, first on the actor that
 /// was originally touched, then on the actor that did the touching
 /// <para/>
-/// Originator: the actor that owns this event
-/// Instigator: the actor that was touched
+/// <list type="bullet">
+/// <item>Originator: the actor that owns this event</item>
+/// <item>Instigator: the actor that was touched</item>
+/// </list>
 /// </summary>
 public partial class SeqEvent_Touch : BmSDK.Engine.SequenceEvent, BmSDK.IGameObject
 {

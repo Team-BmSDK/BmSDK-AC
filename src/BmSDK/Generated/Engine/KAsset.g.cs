@@ -121,7 +121,7 @@ public partial class KAsset : BmSDK.Engine.Actor, BmSDK.IGameObject
     /// class
     /// </param>
     /// <param name="Momentum">
-    /// float)
+    /// (float)
     /// </param>
     /// <param name="HurtOrigin">
     /// origin of the damage radius.

@@ -313,9 +313,11 @@ public partial class SeqAct_Interp : BmSDK.Engine.SeqAct_Latent, BmSDK.IGameObje
 
     /// <summary>
     /// Indicates that this interpolation does not affect gameplay. This means that:
-    /// <br/>-it is not replicated via MatineeActor
-    /// <br/>-it is not ticked if no affected Actors are visible
-    /// <br/>-on dedicated servers, it is completely ignored
+    /// <list type="bullet">
+    /// <item>it is not replicated via MatineeActor</item>
+    /// <item>it is not ticked if no affected Actors are visible</item>
+    /// <item>on dedicated servers, it is completely ignored</item>
+    /// </list>
     /// </summary>
     public unsafe bool bClientSideOnly
     {

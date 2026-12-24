@@ -2,8 +2,10 @@ namespace BmSDK.Engine;
 
 /// <summary>
 /// Event which is activated by the physics system when a joint is broken.
-/// Originator: the actor that owns the join which was broken
-/// Instigator: the Actor that owns the joint which was broken.
+/// <list type="bullet">
+/// <item>Originator: the actor that owns the join which was broken</item>
+/// <item>Instigator: the Actor that owns the joint which was broken.</item>
+/// </list>
 /// </summary>
 public partial class SeqEvent_ConstraintBroken : BmSDK.Engine.SequenceEvent, BmSDK.IGameObject
 {

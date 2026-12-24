@@ -3,8 +3,10 @@ namespace BmSDK.Engine;
 /// <summary>
 /// Activated when a certain amount of damage is taken. Allows the designer to define how much and
 /// which types of damage should be be required (or ignored).
-/// Originator: the actor that was damaged
-/// Instigator: the actor that did the damaging
+/// <list type="bullet">
+/// <item>Originator: the actor that was damaged</item>
+/// <item>Instigator: the actor that did the damaging</item>
+/// </list>
 /// </summary>
 public partial class SeqEvent_TakeDamage : BmSDK.Engine.SequenceEvent, BmSDK.IGameObject
 {

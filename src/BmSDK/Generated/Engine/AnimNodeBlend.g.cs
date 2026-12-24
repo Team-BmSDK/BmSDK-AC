@@ -76,7 +76,7 @@ public partial class AnimNodeBlend : BmSDK.Engine.AnimNodeBlendBase, BmSDK.IGame
     /// </summary>
     /// <param name="BlendTarget">
     /// Target amount of weight to put on Children(1) (second child). Between 0.0 and 1.0.
-    /// <br/>1.0 means take all animation from second child.
+    /// 1.0 means take all animation from second child.
     /// </param>
     /// <param name="BlendTime">
     /// How long to take to get to BlendTarget.

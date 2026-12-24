@@ -1527,7 +1527,7 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
 
     /// <summary>
     /// Allows artists to adjust the distance where textures using UV 0 are streamed in/out.
-    /// <br/>1.0 is the default, whereas a higher value increases the streamed-in resolution.
+    /// 1.0 is the default, whereas a higher value increases the streamed-in resolution.
     /// </summary>
     public unsafe float StreamingDistanceMultiplier
     {

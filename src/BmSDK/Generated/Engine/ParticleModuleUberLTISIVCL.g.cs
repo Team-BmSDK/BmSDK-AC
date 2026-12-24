@@ -2,10 +2,12 @@ namespace BmSDK.Engine;
 
 /// <summary>
 /// Uber-module replacing the following classes:
-/// LT - Lifetime
-/// IS - Initial Size
-/// IV - Initial Velocity
-/// CL - Color over Life
+/// <list type="bullet">
+/// <item>LT - Lifetime</item>
+/// <item>IS - Initial Size</item>
+/// <item>IV - Initial Velocity</item>
+/// <item>CL - Color over Life</item>
+/// </list>
 /// </summary>
 public partial class ParticleModuleUberLTISIVCL : BmSDK.Engine.ParticleModuleUberBase, BmSDK.IGameObject
 {

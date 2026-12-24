@@ -128,8 +128,10 @@ public partial class AIController : BmSDK.Engine.Controller, BmSDK.IGameObject
     /// list important AIController variables on canvas. HUD will call DisplayDebug() on the current ViewTarget when
     /// the ShowDebug exec is used
     /// <para/>
-    /// Input: out_YL - Height of the current font
-    /// Input: out_YPos - Y position on Canvas. out_YPos += out_YL, gives position to draw text for next debug line.
+    /// <list type="bullet">
+    /// <item>Input: out_YL - Height of the current font</item>
+    /// <item>Input: out_YPos - Y position on Canvas. out_YPos += out_YL, gives position to draw text for next debug line.</item>
+    /// </list>
     /// </summary>
     /// <param name="HUD">
     /// HUD with canvas to draw on

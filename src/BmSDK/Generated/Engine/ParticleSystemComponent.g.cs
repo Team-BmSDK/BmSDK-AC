@@ -549,36 +549,54 @@ public partial class ParticleSystemComponent : BmSDK.Engine.PrimitiveComponent, 
     [StructLayout(LayoutKind.Explicit, Size = 68)]
     public partial record struct FParticleEventKismetData
     {
+        /// <summary>
+        /// The type of event that was generated.
+        /// </summary>
         public unsafe int Type
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
+        /// <summary>
+        /// The name of the event.
+        /// </summary>
         public unsafe BmSDK.FName EventName
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 4); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 4); }; }
         }
 
+        /// <summary>
+        /// The emitter time at the event.
+        /// </summary>
         public unsafe float EmitterTime
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 12); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 12); }; }
         }
 
+        /// <summary>
+        /// The location of the event.
+        /// </summary>
         public unsafe System.Numerics.Vector3 Location
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(Ptr + 16); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 16); }; }
         }
 
+        /// <summary>
+        /// The direction of the particle at the time of the event.
+        /// </summary>
         public unsafe System.Numerics.Vector3 Direction
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(Ptr + 28); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 28); }; }
         }
 
+        /// <summary>
+        /// The velocity at the time of the event.
+        /// </summary>
         public unsafe System.Numerics.Vector3 Velocity
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(Ptr + 40); }; }
@@ -610,36 +628,54 @@ public partial class ParticleSystemComponent : BmSDK.Engine.PrimitiveComponent, 
     [StructLayout(LayoutKind.Explicit, Size = 84)]
     public partial record struct FParticleEventCollideData
     {
+        /// <summary>
+        /// The type of event that was generated.
+        /// </summary>
         public unsafe int Type
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
+        /// <summary>
+        /// The name of the event.
+        /// </summary>
         public unsafe BmSDK.FName EventName
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 4); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 4); }; }
         }
 
+        /// <summary>
+        /// The emitter time at the event.
+        /// </summary>
         public unsafe float EmitterTime
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 12); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 12); }; }
         }
 
+        /// <summary>
+        /// The location of the event.
+        /// </summary>
         public unsafe System.Numerics.Vector3 Location
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(Ptr + 16); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 16); }; }
         }
 
+        /// <summary>
+        /// The direction of the particle at the time of the event.
+        /// </summary>
         public unsafe System.Numerics.Vector3 Direction
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(Ptr + 28); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 28); }; }
         }
 
+        /// <summary>
+        /// The velocity at the time of the event.
+        /// </summary>
         public unsafe System.Numerics.Vector3 Velocity
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(Ptr + 40); }; }
@@ -698,36 +734,54 @@ public partial class ParticleSystemComponent : BmSDK.Engine.PrimitiveComponent, 
     [StructLayout(LayoutKind.Explicit, Size = 56)]
     public partial record struct FParticleEventDeathData
     {
+        /// <summary>
+        /// The type of event that was generated.
+        /// </summary>
         public unsafe int Type
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
+        /// <summary>
+        /// The name of the event.
+        /// </summary>
         public unsafe BmSDK.FName EventName
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 4); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 4); }; }
         }
 
+        /// <summary>
+        /// The emitter time at the event.
+        /// </summary>
         public unsafe float EmitterTime
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 12); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 12); }; }
         }
 
+        /// <summary>
+        /// The location of the event.
+        /// </summary>
         public unsafe System.Numerics.Vector3 Location
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(Ptr + 16); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 16); }; }
         }
 
+        /// <summary>
+        /// The direction of the particle at the time of the event.
+        /// </summary>
         public unsafe System.Numerics.Vector3 Direction
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(Ptr + 28); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 28); }; }
         }
 
+        /// <summary>
+        /// The velocity at the time of the event.
+        /// </summary>
         public unsafe System.Numerics.Vector3 Velocity
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(Ptr + 40); }; }
@@ -750,36 +804,54 @@ public partial class ParticleSystemComponent : BmSDK.Engine.PrimitiveComponent, 
     [StructLayout(LayoutKind.Explicit, Size = 52)]
     public partial record struct FParticleEventSpawnData
     {
+        /// <summary>
+        /// The type of event that was generated.
+        /// </summary>
         public unsafe int Type
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
+        /// <summary>
+        /// The name of the event.
+        /// </summary>
         public unsafe BmSDK.FName EventName
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 4); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 4); }; }
         }
 
+        /// <summary>
+        /// The emitter time at the event.
+        /// </summary>
         public unsafe float EmitterTime
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 12); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 12); }; }
         }
 
+        /// <summary>
+        /// The location of the event.
+        /// </summary>
         public unsafe System.Numerics.Vector3 Location
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(Ptr + 16); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 16); }; }
         }
 
+        /// <summary>
+        /// The direction of the particle at the time of the event.
+        /// </summary>
         public unsafe System.Numerics.Vector3 Direction
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(Ptr + 28); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 28); }; }
         }
 
+        /// <summary>
+        /// The velocity at the time of the event.
+        /// </summary>
         public unsafe System.Numerics.Vector3 Velocity
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(Ptr + 40); }; }
@@ -915,14 +987,16 @@ public partial class ParticleSystemComponent : BmSDK.Engine.PrimitiveComponent, 
 
         /// <summary>
         /// The type of parameters
-        /// PSPT_None - There is no data type
-        /// PSPT_Scalar - Use the scalar value
-        /// PSPT_ScalarRand - Select a scalar value in the range [Scalar_Low..Scalar)
-        /// PSPT_Vector - Use the vector value
-        /// PSPT_VectorRand - Select a vector value in the range [Vector_Low..Vector)
-        /// PSPT_Color - Use the color value
-        /// PSPT_Actor - Use the actor value
-        /// PSPT_Material - Use the material value
+        /// <list type="bullet">
+        /// <item>PSPT_None - There is no data type</item>
+        /// <item>PSPT_Scalar - Use the scalar value</item>
+        /// <item>PSPT_ScalarRand - Select a scalar value in the range [Scalar_Low..Scalar)</item>
+        /// <item>PSPT_Vector - Use the vector value</item>
+        /// <item>PSPT_VectorRand - Select a vector value in the range [Vector_Low..Vector)</item>
+        /// <item>PSPT_Color - Use the color value</item>
+        /// <item>PSPT_Actor - Use the actor value</item>
+        /// <item>PSPT_Material - Use the material value</item>
+        /// </list>
         /// </summary>
         public unsafe BmSDK.Engine.ParticleSystemComponent.EParticleSysParamType ParamType
         {

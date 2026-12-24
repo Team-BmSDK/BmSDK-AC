@@ -134,8 +134,10 @@ public partial class AnimationCompressionAlgorithm_RemoveLinearKeys : BmSDK.Engi
     }
 
     /// <summary>
-    /// TRUE = As the animation is compressed, adjust animated nodes to compensate for compression error.
-    /// FALSE= Do not adjust animated nodes.
+    /// <list type="bullet">
+    /// <item>TRUE = As the animation is compressed, adjust animated nodes to compensate for compression error.</item>
+    /// <item>FALSE= Do not adjust animated nodes.</item>
+    /// </list>
     /// </summary>
     public unsafe bool bRetarget
     {

@@ -300,6 +300,10 @@ public partial class Controller : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Nav
     }
 
     private static BmSDK.FName __name_GetHumanReadableName;
+    /// <summary>
+    /// Returns the PRI player name if available, or of this
+    /// controller object.
+    /// </summary>
     public unsafe override BmSDK.FString GetHumanReadableName()
     {
         if (__name_GetHumanReadableName.Index == 0) __name_GetHumanReadableName = new("GetHumanReadableName");
@@ -314,8 +318,10 @@ public partial class Controller : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Nav
     /// list important Controller variables on canvas. HUD will call DisplayDebug() on the current ViewTarget when
     /// the ShowDebug exec is used
     /// <para/>
-    /// Input: out_YL - Height of the current font
-    /// Input: out_YPos - Y position on Canvas. out_YPos += out_YL, gives position to draw text for next debug line.
+    /// <list type="bullet">
+    /// <item>Input: out_YL - Height of the current font</item>
+    /// <item>Input: out_YPos - Y position on Canvas. out_YPos += out_YL, gives position to draw text for next debug line.</item>
+    /// </list>
     /// </summary>
     /// <param name="HUD">
     /// HUD with canvas to draw on
@@ -333,6 +339,9 @@ public partial class Controller : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Nav
     }
 
     private static BmSDK.Function __fn_StopLatentExecution;
+    /// <summary>
+    /// Stops any active latent action.
+    /// </summary>
     public unsafe virtual void StopLatentExecution()
     {
         if (__fn_StopLatentExecution?.IsValid != true) __fn_StopLatentExecution = this.FindFunction("StopLatentExecution", true);
@@ -363,6 +372,10 @@ public partial class Controller : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Nav
     }
 
     private static BmSDK.FName __name_NotifyMissedJump;
+    /// <summary>
+    /// Called when our pawn misses a jump while performing
+    /// latent movement (ie MoveToward()).
+    /// </summary>
     public unsafe virtual void NotifyMissedJump()
     {
         if (__name_NotifyMissedJump.Index == 0) __name_NotifyMissedJump = new("NotifyMissedJump");
@@ -373,6 +386,9 @@ public partial class Controller : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Nav
     }
 
     private static BmSDK.FName __name_NotifyJumpApex;
+    /// <summary>
+    /// Called when our pawn has reached the apex of a jump.
+    /// </summary>
     public unsafe virtual void NotifyJumpApex()
     {
         if (__name_NotifyJumpApex.Index == 0) __name_NotifyJumpApex = new("NotifyJumpApex");
@@ -383,6 +399,10 @@ public partial class Controller : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Nav
     }
 
     private static BmSDK.FName __name_NotifyBump;
+    /// <summary>
+    /// Called when our pawn has collided with a blocking player,
+    /// return true to prevent Bump() notification on the pawn.
+    /// </summary>
     public unsafe virtual bool NotifyBump(BmSDK.Engine.Actor Other, System.Numerics.Vector3 HitNormal)
     {
         if (__name_NotifyBump.Index == 0) __name_NotifyBump = new("NotifyBump");
@@ -395,6 +415,11 @@ public partial class Controller : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Nav
     }
 
     private static BmSDK.FName __name_NotifyFallingHitWall;
+    /// <summary>
+    /// Called when our pawn has collided with a blocking
+    /// piece of world geometry while falling, only called if
+    /// bNotifyFallingHitWall is true
+    /// </summary>
     public unsafe virtual void NotifyFallingHitWall(System.Numerics.Vector3 HitNormal, BmSDK.Engine.Actor Wall)
     {
         if (__name_NotifyFallingHitWall.Index == 0) __name_NotifyFallingHitWall = new("NotifyFallingHitWall");
@@ -407,6 +432,11 @@ public partial class Controller : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Nav
     }
 
     private static BmSDK.FName __name_NotifyHitWall;
+    /// <summary>
+    /// Called when our pawn has collided with a blocking
+    /// piece of world geometry, return true to prevent
+    /// HitWall() notification on the pawn.
+    /// </summary>
     public unsafe virtual bool NotifyHitWall(System.Numerics.Vector3 HitNormal, BmSDK.Engine.Actor Wall, BmSDK.Engine.PrimitiveComponent HitComponent)
     {
         if (__name_NotifyHitWall.Index == 0) __name_NotifyHitWall = new("NotifyHitWall");
@@ -420,6 +450,10 @@ public partial class Controller : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Nav
     }
 
     private static BmSDK.FName __name_NotifyLanded;
+    /// <summary>
+    /// Called when our pawn has landed from a fall, return
+    /// true to prevent Landed() notification on the pawn.
+    /// </summary>
     public unsafe virtual bool NotifyLanded(System.Numerics.Vector3 HitNormal, BmSDK.Engine.Actor FloorActor)
     {
         if (__name_NotifyLanded.Index == 0) __name_NotifyLanded = new("NotifyLanded");
@@ -432,6 +466,11 @@ public partial class Controller : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Nav
     }
 
     private static BmSDK.FName __name_NotifyHeadVolumeChange;
+    /// <summary>
+    /// Called when our pawn's head enters a new physics
+    /// volume.
+    /// return true to prevent HeadVolumeChange() notification on the pawn.
+    /// </summary>
     public unsafe virtual bool NotifyHeadVolumeChange(BmSDK.Engine.PhysicsVolume NewVolume)
     {
         if (__name_NotifyHeadVolumeChange.Index == 0) __name_NotifyHeadVolumeChange = new("NotifyHeadVolumeChange");
@@ -443,6 +482,9 @@ public partial class Controller : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Nav
     }
 
     private static BmSDK.FName __name_NotifyPhysicsVolumeChange;
+    /// <summary>
+    /// Called when our pawn enters a new physics volume.
+    /// </summary>
     public unsafe virtual void NotifyPhysicsVolumeChange(BmSDK.Engine.PhysicsVolume NewVolume)
     {
         if (__name_NotifyPhysicsVolumeChange.Index == 0) __name_NotifyPhysicsVolumeChange = new("NotifyPhysicsVolumeChange");
@@ -478,8 +520,10 @@ public partial class Controller : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Nav
     /// and view rotation (which is different from the pawn rotation which has a zeroed pitch component).
     /// A camera first person view will typically use this view point. Most traces (weapon, AI) will be done from this view point.
     /// <para/>
-    /// Output: out_Location, location of view point
-    /// Output: out_Rotation, view rotation of actor.
+    /// <list type="bullet">
+    /// <item>Output: out_Location, location of view point</item>
+    /// <item>Output: out_Rotation, view rotation of actor.</item>
+    /// </list>
     /// </summary>
     public unsafe override void GetActorEyesViewPoint(out System.Numerics.Vector3 out_Location, out BmSDK.Rotator out_Rotation)
     {
@@ -498,8 +542,10 @@ public partial class Controller : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Nav
     /// For the AI this means the Pawn's 'Eyes' ViewPoint
     /// For a Human player, this means the Camera's ViewPoint
     /// <para/>
-    /// Output: out_Location, view location of player
-    /// Output: out_rotation, view rotation of player
+    /// <list type="bullet">
+    /// <item>Output: out_Location, view location of player</item>
+    /// <item>Output: out_rotation, view rotation of player</item>
+    /// </list>
     /// </summary>
     public unsafe virtual void GetPlayerViewPoint(out System.Numerics.Vector3 out_Location, out BmSDK.Rotator out_Rotation)
     {
@@ -536,6 +582,10 @@ public partial class Controller : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Nav
     }
 
     private static BmSDK.Function __fn_MoverFinished;
+    /// <summary>
+    /// Called by InterpActor when it stops
+    /// if this controller has it set as its PendingMover
+    /// </summary>
     public unsafe virtual bool MoverFinished()
     {
         if (__fn_MoverFinished?.IsValid != true) __fn_MoverFinished = this.FindFunction("MoverFinished", true);
@@ -546,6 +596,11 @@ public partial class Controller : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Nav
     }
 
     private static BmSDK.Function __fn_AllowDetourTo;
+    /// <summary>
+    /// Return true to allow a detour to a given point, or
+    /// false to avoid it. Called during any sort of path
+    /// finding (FindPathXXX() functions).
+    /// </summary>
     public unsafe virtual bool AllowDetourTo(BmSDK.Engine.NavigationPoint N)
     {
         if (__fn_AllowDetourTo?.IsValid != true) __fn_AllowDetourTo = this.FindFunction("AllowDetourTo", true);
@@ -557,6 +612,12 @@ public partial class Controller : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Nav
     }
 
     private static BmSDK.FName __name_MayFall;
+    /// <summary>
+    /// Called when a pawn is about to fall off a ledge, and
+    /// allows the controller to prevent a fall by toggling
+    /// bCanJump.
+    /// This event is also passed if a floor is found over the edge, and the normal of the floor if so.
+    /// </summary>
     public unsafe virtual void MayFall(bool bFloor, System.Numerics.Vector3 FloorNormal)
     {
         if (__name_MayFall.Index == 0) __name_MayFall = new("MayFall");
@@ -569,6 +630,10 @@ public partial class Controller : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Nav
     }
 
     private static BmSDK.Function __fn_EndClimbLadder;
+    /// <summary>
+    /// Aborts a latent move action if the MoveTarget is
+    /// currently a ladder.
+    /// </summary>
     public unsafe virtual void EndClimbLadder()
     {
         if (__fn_EndClimbLadder?.IsValid != true) __fn_EndClimbLadder = this.FindFunction("EndClimbLadder", true);
@@ -586,6 +651,10 @@ public partial class Controller : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Nav
     }
 
     private static BmSDK.FName __name_LongFall;
+    /// <summary>
+    /// Called once the duration for WaitForLanding has been
+    /// exceeded without hitting ground.
+    /// </summary>
     public unsafe virtual void LongFall()
     {
         if (__name_LongFall.Index == 0) __name_LongFall = new("LongFall");
@@ -612,6 +681,15 @@ public partial class Controller : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Nav
     }
 
     private static BmSDK.Function __fn_ActorReachable;
+    /// <summary>
+    /// Returns true if the given actor is directly reachable
+    /// given our pawn's current movement capabilities. Takes
+    /// advantage of the navigation network anchors when
+    /// possible.
+    /// <para/>
+    /// NOTE: This function is potentially expensive and should
+    /// be used sparingly.
+    /// </summary>
     public unsafe virtual bool ActorReachable(BmSDK.Engine.Actor anActor)
     {
         if (__fn_ActorReachable?.IsValid != true) __fn_ActorReachable = this.FindFunction("ActorReachable", true);
@@ -630,6 +708,10 @@ public partial class Controller : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Nav
     }
 
     private static BmSDK.Function __fn_FinishRotation;
+    /// <summary>
+    /// Latently waits for our pawn's rotation to match the
+    /// pawn's DesiredRotation.
+    /// </summary>
     public unsafe virtual void FinishRotation()
     {
         if (__fn_FinishRotation?.IsValid != true) __fn_FinishRotation = this.FindFunction("FinishRotation", true);
@@ -647,6 +729,10 @@ public partial class Controller : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Nav
     }
 
     private static BmSDK.FName __name_SetupSpecialPathAbilities;
+    /// <summary>
+    /// Called before path finding to allow setup of transient
+    /// navigation flags.
+    /// </summary>
     public unsafe virtual void SetupSpecialPathAbilities()
     {
         if (__name_SetupSpecialPathAbilities.Index == 0) __name_SetupSpecialPathAbilities = new("SetupSpecialPathAbilities");
@@ -657,6 +743,10 @@ public partial class Controller : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Nav
     }
 
     private static BmSDK.FName __name_EnemyNotVisible;
+    /// <summary>
+    /// Called whenever Enemy is no longer within of our line
+    /// of sight.
+    /// </summary>
     public unsafe virtual void EnemyNotVisible()
     {
         if (__name_EnemyNotVisible.Index == 0) __name_EnemyNotVisible = new("EnemyNotVisible");
@@ -667,6 +757,12 @@ public partial class Controller : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Nav
     }
 
     private static BmSDK.FName __name_HearNoise;
+    /// <summary>
+    /// Counterpart to the Actor::MakeNoise() function, called
+    /// whenever this player is within range of a given noise.
+    /// Used as AI audio cues, instead of processing actual
+    /// sounds.
+    /// </summary>
     public unsafe virtual void HearNoise(float Loudness, BmSDK.Engine.Actor NoiseMaker, BmSDK.FName NoiseType = default)
     {
         if (__name_HearNoise.Index == 0) __name_HearNoise = new("HearNoise");
@@ -680,6 +776,10 @@ public partial class Controller : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Nav
     }
 
     private static BmSDK.Function __fn_PickTarget;
+    /// <summary>
+    /// Evaluates pawns in the local area and returns the
+    /// one that is closest to the specified FireDir.
+    /// </summary>
     public unsafe virtual BmSDK.Engine.Pawn PickTarget(BmSDK.Class TargetClass, out float bestAim, out float bestDist, System.Numerics.Vector3 FireDir, System.Numerics.Vector3 projStart, float MaxRange)
     {
         if (__fn_PickTarget?.IsValid != true) __fn_PickTarget = this.FindFunction("PickTarget", true);
@@ -703,6 +803,12 @@ public partial class Controller : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Nav
     }
 
     private static BmSDK.Function __fn_LineOfSightTo;
+    /// <summary>
+    /// Returns true if the specified actor has line of sight
+    /// to our pawn.
+    /// <para/>
+    /// NOTE: No FOV is accounted for, use CanSee().
+    /// </summary>
     public unsafe virtual bool LineOfSightTo(BmSDK.Engine.Actor Other, System.Numerics.Vector3 chkLocation = default, bool bTryAlternateTargetLoc = default)
     {
         if (__fn_LineOfSightTo?.IsValid != true) __fn_LineOfSightTo = this.FindFunction("LineOfSightTo", true);
@@ -723,6 +829,11 @@ public partial class Controller : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Nav
     }
 
     private static BmSDK.FName __name_NotifyChangedWeapon;
+    /// <summary>
+    /// Notification from pawn that the current weapon has
+    /// changed.
+    /// Network: LocalPlayer
+    /// </summary>
     public unsafe virtual void NotifyChangedWeapon(BmSDK.Engine.Weapon PrevWeapon, BmSDK.Engine.Weapon NewWeapon)
     {
         if (__name_NotifyChangedWeapon.Index == 0) __name_NotifyChangedWeapon = new("NotifyChangedWeapon");
@@ -735,6 +846,10 @@ public partial class Controller : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Nav
     }
 
     private static BmSDK.Function __fn_ClientSwitchToBestWeapon;
+    /// <summary>
+    /// Forces the client to switch to a new weapon, allowing
+    /// the server control.
+    /// </summary>
     public unsafe virtual void ClientSwitchToBestWeapon(bool bForceNewWeapon = default)
     {
         if (__fn_ClientSwitchToBestWeapon?.IsValid != true) __fn_ClientSwitchToBestWeapon = this.FindFunction("ClientSwitchToBestWeapon", true);
@@ -746,6 +861,10 @@ public partial class Controller : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Nav
     }
 
     private static BmSDK.FName __name_SwitchToBestWeapon;
+    /// <summary>
+    /// Rates the pawn's weapon loadout and chooses the best
+    /// weapon, bringing it up as the active weapon.
+    /// </summary>
     public unsafe virtual void SwitchToBestWeapon(bool bForceNewWeapon = default)
     {
         if (__name_SwitchToBestWeapon.Index == 0) __name_SwitchToBestWeapon = new("SwitchToBestWeapon");
@@ -757,6 +876,10 @@ public partial class Controller : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Nav
     }
 
     private static BmSDK.FName __name_ReceiveProjectileWarning;
+    /// <summary>
+    /// Notification that the pawn is about to be shot by a
+    /// projectile.
+    /// </summary>
     public unsafe virtual void ReceiveProjectileWarning(BmSDK.Engine.Projectile Proj)
     {
         if (__name_ReceiveProjectileWarning.Index == 0) __name_ReceiveProjectileWarning = new("ReceiveProjectileWarning");
@@ -791,6 +914,9 @@ public partial class Controller : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Nav
     }
 
     private static BmSDK.FName __name_HandlePickup;
+    /// <summary>
+    /// Called whenever our pawn runs over a new pickup.
+    /// </summary>
     public unsafe virtual void HandlePickup(BmSDK.Engine.Inventory Inv)
     {
         if (__name_HandlePickup.Index == 0) __name_HandlePickup = new("HandlePickup");
@@ -802,6 +928,9 @@ public partial class Controller : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Nav
     }
 
     private static BmSDK.Function __fn_StopFiring;
+    /// <summary>
+    /// Stop firing of our current weapon.
+    /// </summary>
     public unsafe virtual void StopFiring()
     {
         if (__fn_StopFiring?.IsValid != true) __fn_StopFiring = this.FindFunction("StopFiring", true);
@@ -812,6 +941,9 @@ public partial class Controller : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Nav
     }
 
     private static BmSDK.Function __fn_NotifyKilled;
+    /// <summary>
+    /// Notification from game that a pawn has been killed.
+    /// </summary>
     public unsafe virtual void NotifyKilled(BmSDK.Engine.Controller Killer, BmSDK.Engine.Controller Killed, BmSDK.Engine.Pawn KilledPawn, BmSDK.Class damageTyp)
     {
         if (__fn_NotifyKilled?.IsValid != true) __fn_NotifyKilled = this.FindFunction("NotifyKilled", true);
@@ -826,6 +958,10 @@ public partial class Controller : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Nav
     }
 
     private static BmSDK.FName __name_GameHasEnded;
+    /// <summary>
+    /// Called from game info upon end of the game, used to
+    /// transition to proper state.
+    /// </summary>
     public unsafe virtual void GameHasEnded(BmSDK.Engine.Actor EndGameFocus = default, bool bIsWinner = default)
     {
         if (__name_GameHasEnded.Index == 0) __name_GameHasEnded = new("GameHasEnded");
@@ -838,6 +974,10 @@ public partial class Controller : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Nav
     }
 
     private static BmSDK.FName __name_SetCharacter;
+    /// <summary>
+    /// Sets the character for this controller for future
+    /// pawn spawns.
+    /// </summary>
     public unsafe virtual void SetCharacter(BmSDK.FString inCharacter)
     {
         if (__name_SetCharacter.Index == 0) __name_SetCharacter = new("SetCharacter");
@@ -849,6 +989,10 @@ public partial class Controller : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Nav
     }
 
     private static BmSDK.FName __name_ServerGivePawn;
+    /// <summary>
+    /// Requests a pawn from the server for this controller,
+    /// as part of the respawn process.
+    /// </summary>
     public unsafe virtual void ServerGivePawn()
     {
         if (__name_ServerGivePawn.Index == 0) __name_ServerGivePawn = new("ServerGivePawn");
@@ -859,6 +1003,10 @@ public partial class Controller : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Nav
     }
 
     private static BmSDK.FName __name_ServerRestartPlayer;
+    /// <summary>
+    /// Attempts to restart this player, generally called from
+    /// the client upon respawn request.
+    /// </summary>
     public unsafe virtual void ServerRestartPlayer()
     {
         if (__name_ServerRestartPlayer.Index == 0) __name_ServerRestartPlayer = new("ServerRestartPlayer");
@@ -902,6 +1050,10 @@ public partial class Controller : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Nav
     }
 
     private static BmSDK.FName __name_NotifyTakeHit;
+    /// <summary>
+    /// Notification from pawn that it has received damage
+    /// via TakeDamage().
+    /// </summary>
     public unsafe virtual void NotifyTakeHit(BmSDK.Engine.Controller InstigatedBy, System.Numerics.Vector3 HitLocation, int Damage, BmSDK.Class DamageType, System.Numerics.Vector3 Momentum)
     {
         if (__name_NotifyTakeHit.Index == 0) __name_NotifyTakeHit = new("NotifyTakeHit");
@@ -917,6 +1069,9 @@ public partial class Controller : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Nav
     }
 
     private static BmSDK.Function __fn_EnemyJustTeleported;
+    /// <summary>
+    /// Notification that Enemy just went through a teleporter.
+    /// </summary>
     public unsafe virtual void EnemyJustTeleported()
     {
         if (__fn_EnemyJustTeleported?.IsValid != true) __fn_EnemyJustTeleported = this.FindFunction("EnemyJustTeleported", true);
@@ -927,6 +1082,10 @@ public partial class Controller : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Nav
     }
 
     private static BmSDK.FName __name_Restart;
+    /// <summary>
+    /// Called upon possessing a new pawn, perform any specific
+    /// cleanup/initialization here.
+    /// </summary>
     public unsafe virtual void Restart(bool bVehicleTransition)
     {
         if (__name_Restart.Index == 0) __name_Restart = new("Restart");
@@ -938,6 +1097,9 @@ public partial class Controller : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Nav
     }
 
     private static BmSDK.FName __name_CleanupPRI;
+    /// <summary>
+    /// Called from Destroyed(). Cleans up PlayerReplicationInfo.
+    /// </summary>
     public unsafe virtual void CleanupPRI()
     {
         if (__name_CleanupPRI.Index == 0) __name_CleanupPRI = new("CleanupPRI");
@@ -948,6 +1110,10 @@ public partial class Controller : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Nav
     }
 
     private static BmSDK.FName __name_Destroyed;
+    /// <summary>
+    /// Called once this controller has been deleted, overridden
+    /// to cleanup any lingering references, etc.
+    /// </summary>
     public unsafe override void Destroyed()
     {
         if (__name_Destroyed.Index == 0) __name_Destroyed = new("Destroyed");
@@ -958,6 +1124,9 @@ public partial class Controller : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Nav
     }
 
     private static BmSDK.FName __name_NotifyPostLanded;
+    /// <summary>
+    /// Called after pawn lands after falling if bNotifyPostLanded is true
+    /// </summary>
     public unsafe virtual void NotifyPostLanded()
     {
         if (__name_NotifyPostLanded.Index == 0) __name_NotifyPostLanded = new("NotifyPostLanded");
@@ -978,6 +1147,10 @@ public partial class Controller : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Nav
     }
 
     private static BmSDK.FName __name_PawnDied;
+    /// <summary>
+    /// Called to unpossess our pawn because it has died
+    /// (other unpossession handled by UnPossess())
+    /// </summary>
     public unsafe virtual void PawnDied(BmSDK.Engine.Pawn inPawn)
     {
         if (__name_PawnDied.Index == 0) __name_PawnDied = new("PawnDied");
@@ -989,6 +1162,10 @@ public partial class Controller : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Nav
     }
 
     private static BmSDK.FName __name_UnPossess;
+    /// <summary>
+    /// Called to unpossess our pawn for any reason that is not death
+    /// (death handled by PawnDied())
+    /// </summary>
     public unsafe virtual void UnPossess()
     {
         if (__name_UnPossess.Index == 0) __name_UnPossess = new("UnPossess");
@@ -999,6 +1176,10 @@ public partial class Controller : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Nav
     }
 
     private static BmSDK.FName __name_Possess;
+    /// <summary>
+    /// Handles attaching this controller to the specified
+    /// pawn.
+    /// </summary>
     public unsafe virtual void Possess(BmSDK.Engine.Pawn inPawn, bool bVehicleTransition)
     {
         if (__name_Possess.Index == 0) __name_Possess = new("Possess");
@@ -1025,6 +1206,9 @@ public partial class Controller : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Nav
     }
 
     private static BmSDK.FName __name_ReplicatedEvent;
+    /// <summary>
+    /// Called when a variable with the property flag "RepNotify" is replicated
+    /// </summary>
     public unsafe override void ReplicatedEvent(BmSDK.FName VarName)
     {
         if (__name_ReplicatedEvent.Index == 0) __name_ReplicatedEvent = new("ReplicatedEvent");
@@ -1036,6 +1220,10 @@ public partial class Controller : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Nav
     }
 
     private static BmSDK.Function __fn_ClientSetRotation;
+    /// <summary>
+    /// Replicated function to set the pawn rotation, allowing
+    /// the server to force.
+    /// </summary>
     public unsafe virtual void ClientSetRotation(BmSDK.Rotator NewRotation, bool bResetCamera = default)
     {
         if (__fn_ClientSetRotation?.IsValid != true) __fn_ClientSetRotation = this.FindFunction("ClientSetRotation", true);
@@ -1048,6 +1236,10 @@ public partial class Controller : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Nav
     }
 
     private static BmSDK.FName __name_Reset;
+    /// <summary>
+    /// Resets various properties to their default state, used
+    /// for round resetting, etc.
+    /// </summary>
     public unsafe override void Reset()
     {
         if (__name_Reset.Index == 0) __name_Reset = new("Reset");
@@ -1058,6 +1250,10 @@ public partial class Controller : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Nav
     }
 
     private static BmSDK.FName __name_PostBeginPlay;
+    /// <summary>
+    /// Overridden to create the player replication info and
+    /// perform other mundane initialization tasks.
+    /// </summary>
     public unsafe override void PostBeginPlay()
     {
         if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");

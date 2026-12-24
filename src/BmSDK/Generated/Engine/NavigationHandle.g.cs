@@ -178,10 +178,10 @@ public partial class NavigationHandle : BmSDK.GameObject, BmSDK.IGameObject
     /// point we want to test to
     /// </param>
     /// <param name="OverrideStartPoint">
-    /// optional) - optional override for starting position of AI (default uses bot location)
+    /// (optional) - optional override for starting position of AI (default uses bot location)
     /// </param>
     /// <param name="bAllowHitsInEndCollisionBox">
-    /// optional) - optional.. (defaults to ON) if this is true and a hit is detected that falls within the collision cylinder of the entity, let the hit pass
+    /// (optional) - optional.. (defaults to ON) if this is true and a hit is detected that falls within the collision cylinder of the entity, let the hit pass
     /// </param>
     /// <returns>
     /// TRUE if the point is reachable
@@ -219,7 +219,7 @@ public partial class NavigationHandle : BmSDK.GameObject, BmSDK.IGameObject
     /// extent of box to be swept along line segment
     /// </param>
     /// <returns>
-    /// - TRUE if nothing was hit
+    /// TRUE if nothing was hit
     /// </returns>
     public unsafe static bool LineCheck(System.Numerics.Vector3 Start, System.Numerics.Vector3 End, System.Numerics.Vector3 Extent, out System.Numerics.Vector3 out_HitLocation, out System.Numerics.Vector3 out_HitNormal, bool bGetFirstHit)
     {
@@ -285,7 +285,7 @@ public partial class NavigationHandle : BmSDK.GameObject, BmSDK.IGameObject
     /// hit normal of surface we hit during obstacle line check (if any)
     /// </param>
     /// <returns>
-    /// - TRUE if nothing was hit (note: only collides against the obstacle mesh, not the normal mesh)
+    /// TRUE if nothing was hit (note: only collides against the obstacle mesh, not the normal mesh)
     /// </returns>
     public unsafe static bool ObstacleLineCheck(System.Numerics.Vector3 Start, System.Numerics.Vector3 End, System.Numerics.Vector3 Extent, out System.Numerics.Vector3 out_HitLoc, out System.Numerics.Vector3 out_HitNorm)
     {
@@ -325,7 +325,7 @@ public partial class NavigationHandle : BmSDK.GameObject, BmSDK.IGameObject
     /// output variable which goal evaluators can use to supply extra data to path search clients
     /// </param>
     /// <returns>
-    /// - whether the path search was successful or not
+    /// whether the path search was successful or not
     /// </returns>
     public unsafe virtual bool FindPath(out BmSDK.Engine.Actor out_DestActor, out int out_DestItem, out int PathRequestsUsed)
     {
@@ -354,7 +354,7 @@ public partial class NavigationHandle : BmSDK.GameObject, BmSDK.IGameObject
     /// the destination desired
     /// </param>
     /// <returns>
-    /// - whether or not the final destination is reachable
+    /// whether or not the final destination is reachable
     /// </returns>
     public unsafe virtual bool SetFinalDestination(System.Numerics.Vector3 FinalDest)
     {

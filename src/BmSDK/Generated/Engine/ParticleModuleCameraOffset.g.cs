@@ -98,9 +98,11 @@ public partial class ParticleModuleCameraOffset : BmSDK.Engine.ParticleModuleCam
 
     /// <summary>
     /// How to update the offset for this module.
-    /// DirectSet - Set the value directly (overwrite any previous setting)
-    /// Additive - Add the offset of this module to the existing offset
-    /// Scalar - Scale the existing offset by the value of this module
+    /// <list type="bullet">
+    /// <item>DirectSet - Set the value directly (overwrite any previous setting)</item>
+    /// <item>Additive - Add the offset of this module to the existing offset</item>
+    /// <item>Scalar - Scale the existing offset by the value of this module</item>
+    /// </list>
     /// </summary>
     public unsafe BmSDK.Engine.ParticleModuleCameraOffset.EParticleCameraOffsetUpdateMethod UpdateMethod
     {

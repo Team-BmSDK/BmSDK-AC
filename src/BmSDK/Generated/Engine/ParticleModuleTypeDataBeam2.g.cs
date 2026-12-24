@@ -102,9 +102,11 @@ public partial class ParticleModuleTypeDataBeam2 : BmSDK.Engine.ParticleModuleTy
 
     /// <summary>
     /// The method with which to form the beam(s). Must be one of the following:
-    /// PEB2M_Distance - Use the distance property to emit a beam along the X-axis of the emitter.
-    /// PEB2M_Target - Emit a beam from the source to the supplied target.
-    /// PEB2M_Branch - Currently unimplemented.
+    /// <list type="bullet">
+    /// <item>PEB2M_Distance - Use the distance property to emit a beam along the X-axis of the emitter.</item>
+    /// <item>PEB2M_Target - Emit a beam from the source to the supplied target.</item>
+    /// <item>PEB2M_Branch - Currently unimplemented.</item>
+    /// </list>
     /// </summary>
     public unsafe BmSDK.Engine.ParticleModuleTypeDataBeam2.EBeam2Method BeamMethod
     {
@@ -114,9 +116,11 @@ public partial class ParticleModuleTypeDataBeam2 : BmSDK.Engine.ParticleModuleTy
 
     /// <summary>
     /// Tapering mode - one of the following:
-    /// PEBTM_None - No tapering is applied
-    /// PEBTM_Full - Taper the beam relative to source--&gt;target, regardless of current beam length
-    /// PEBTM_Partial - Taper the beam relative to source--&gt;location, 0=source,1=endpoint
+    /// <list type="bullet">
+    /// <item>PEBTM_None - No tapering is applied</item>
+    /// <item>PEBTM_Full - Taper the beam relative to source--&gt;target, regardless of current beam length</item>
+    /// <item>PEBTM_Partial - Taper the beam relative to source--&gt;location, 0=source,1=endpoint</item>
+    /// </list>
     /// </summary>
     public unsafe BmSDK.Engine.ParticleModuleTypeDataBeam2.EBeamTaperMethod TaperMethod
     {

@@ -642,9 +642,11 @@ public partial class LightComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
     /// <summary>
     /// The munged index of this light in the light list
     /// <para/>
-    /// &gt; 0 == static light list
-    /// 0 == not part of any light list
-    /// &lt; 0 == dynamic light list
+    /// <list type="bullet">
+    /// <item>&gt; 0 == static light list</item>
+    /// <item>0 == not part of any light list</item>
+    /// <item>&lt; 0 == dynamic light list</item>
+    /// </list>
     /// </summary>
     public unsafe int LightListIndex
     {

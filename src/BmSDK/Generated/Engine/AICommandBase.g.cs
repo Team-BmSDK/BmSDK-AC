@@ -69,8 +69,10 @@ public partial class AICommandBase : BmSDK.StateObject, BmSDK.IGameObject
     /// <summary>
     /// When determining the utility value one can think of it in these terms:
     /// <para/>
-    /// -how important is doing this action compared to other actions
-    /// <br/>-how exciting is doing this action compared to other actions
+    /// <list type="bullet">
+    /// <item>how important is doing this action compared to other actions</item>
+    /// <item>how exciting is doing this action compared to other actions</item>
+    /// </list>
     /// <para/>
     /// e.g. I have 2 idle actions; reading a newspaper and picking on a pedestrian. Picking on the pedestrian is more existing
     /// so it should be higher rated than reading the newspaper

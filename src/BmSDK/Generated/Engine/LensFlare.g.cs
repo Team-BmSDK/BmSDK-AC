@@ -240,10 +240,12 @@ public partial class LensFlare : BmSDK.GameObject, BmSDK.IGameObject
 
         /// <summary>
         /// The position along the ray from the source to the viewpoint to render the flare at.
-        /// <br/>0.0 = At the source
-        /// <br/>1.0 = The source point reflected about the view center.
-        /// &lt; 0 = The point along the ray going away from the center past the source.
-        /// &gt; 1 = The point along the ray beyond the 'end point' of the ray reflection.
+        /// <list type="bullet">
+        /// <item>0.0 = At the source</item>
+        /// <item>1.0 = The source point reflected about the view center.</item>
+        /// <item>&lt; 0 = The point along the ray going away from the center past the source.</item>
+        /// <item>&gt; 1 = The point along the ray beyond the 'end point' of the ray reflection.</item>
+        /// </list>
         /// </summary>
         public unsafe float RayDistance
         {

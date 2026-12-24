@@ -2,8 +2,10 @@ namespace BmSDK.Engine;
 
 /// <summary>
 /// Event which is activated by the gameplay code when a pawn dies.
-/// Originator: either the Pawn that died or the Controller for that Pawn
-/// Instigator: the pawn that died.
+/// <list type="bullet">
+/// <item>Originator: either the Pawn that died or the Controller for that Pawn</item>
+/// <item>Instigator: the pawn that died.</item>
+/// </list>
 /// </summary>
 public partial class SeqEvent_Death : BmSDK.Engine.SequenceEvent, BmSDK.IGameObject
 {

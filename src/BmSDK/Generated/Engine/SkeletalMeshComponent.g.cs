@@ -234,19 +234,19 @@ public partial class SkeletalMeshComponent : BmSDK.Engine.MeshComponent, BmSDK.I
     /// name of the animation to play
     /// </param>
     /// <param name="Duration">
-    /// optional) override duration for the animation
+    /// (optional) override duration for the animation
     /// </param>
     /// <param name="bLoop">
-    /// optional) whether the animation should loop
+    /// (optional) whether the animation should loop
     /// </param>
     /// <param name="bRestartIfAlreadyPlaying">
     /// whether or not to restart the animation if the specified anim is already playing
     /// </param>
     /// <param name="StartTime">
-    /// optional) What time to start the animation at
+    /// (optional) What time to start the animation at
     /// </param>
     /// <param name="bPlayBackwards">
-    /// optional) Play this animation backwards
+    /// (optional) Play this animation backwards
     /// </param>
     public unsafe virtual void PlayAnim(BmSDK.FName AnimName, float Duration = default, bool bLoop = default, bool bRestartIfAlreadyPlaying = default, float StartTime = default, bool bPlayBackwards = default, float PlayRate = default)
     {
@@ -1116,15 +1116,17 @@ public partial class SkeletalMeshComponent : BmSDK.Engine.MeshComponent, BmSDK.I
     /// <summary>
     /// Find the current world space location and rotation of a named socket on the skeletal mesh component.
     /// If the socket is not found, then it returns false and does not change the OutLocation/OutRotation variables.
+    /// <para/>
+    /// 0 == World, 1 == Local (Component)
     /// </summary>
     /// <param name="InSocketName">
     /// the name of the socket to find
     /// </param>
     /// <param name="OutLocation">
-    /// out) set to the world space location of the socket
+    /// (out) set to the world space location of the socket
     /// </param>
     /// <param name="OutRotation">
-    /// out) if specified, set to the world space rotation of the socket
+    /// (out) if specified, set to the world space rotation of the socket
     /// </param>
     /// <returns>
     /// whether or not the socket was found

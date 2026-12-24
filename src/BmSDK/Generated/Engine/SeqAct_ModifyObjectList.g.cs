@@ -11,9 +11,11 @@ namespace BmSDK.Engine;
 /// <para/>
 /// The action provides a number of actions:
 /// <para/>
-/// Add: This will add objects that are being referenced to the List(s)
-/// Remove: This will remove objects that are being referenced from the List(s)
-/// Empty: This will remove all objects in the List(s)
+/// <list type="bullet">
+/// <item>Add: This will add objects that are being referenced to the List(s)</item>
+/// <item>Remove: This will remove objects that are being referenced from the List(s)</item>
+/// <item>Empty: This will remove all objects in the List(s)</item>
+/// </list>
 /// </summary>
 public partial class SeqAct_ModifyObjectList : BmSDK.Engine.SeqAct_SetSequenceVariable, BmSDK.IGameObject
 {

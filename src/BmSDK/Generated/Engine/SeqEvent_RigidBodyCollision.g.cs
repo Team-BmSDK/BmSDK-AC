@@ -2,8 +2,10 @@ namespace BmSDK.Engine;
 
 /// <summary>
 /// Activated when an receives the OnRigidBodyCollision notification from the physics system.
-/// Originator: the actor that was just sitting there
-/// Instigator: the actor that did the colliding
+/// <list type="bullet">
+/// <item>Originator: the actor that was just sitting there</item>
+/// <item>Instigator: the actor that did the colliding</item>
+/// </list>
 /// </summary>
 public partial class SeqEvent_RigidBodyCollision : BmSDK.Engine.SequenceEvent, BmSDK.IGameObject
 {

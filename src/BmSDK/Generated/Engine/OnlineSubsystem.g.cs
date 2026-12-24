@@ -1257,6 +1257,9 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
     [StructLayout(LayoutKind.Explicit, Size = 20)]
     public partial record struct FOnlineArbitrationRegistrant
     {
+        /// <summary>
+        /// Unique id of the player involved in the arbitrated session
+        /// </summary>
         public unsafe BmSDK.Engine.OnlineSubsystem.FUniqueNetId PlayerNetId
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.OnlineSubsystem.FUniqueNetId>(Ptr + 0); }; }

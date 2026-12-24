@@ -88,13 +88,13 @@ public partial class EmitterPool : BmSDK.Engine.Actor, BmSDK.IGameObject
     /// location to place the effect in world space
     /// </param>
     /// <param name="SpawnRotation">
-    /// opt) - rotation to place the effect in world space
+    /// (opt) - rotation to place the effect in world space
     /// </param>
     /// <param name="AttachToActor">
-    /// opt) - if specified, component will move along with this Actor
+    /// (opt) - if specified, component will move along with this Actor
     /// </param>
     /// <param name="bInheritScaleFromBase">
-    /// opt) - if TRUE scale from the base actor will be applied
+    /// (opt) - if TRUE scale from the base actor will be applied
     /// </param>
     /// <returns>
     /// the ParticleSystemComponent the effect will use

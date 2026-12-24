@@ -341,8 +341,10 @@ public partial class AnimSequence : BmSDK.GameObject, BmSDK.IGameObject
 
     /// <summary>
     /// Key frame curve data for one track
-    /// CurveName: Morph Target Name
-    /// CurveWeights: List of weights for each frame
+    /// <list type="bullet">
+    /// <item>CurveName: Morph Target Name</item>
+    /// <item>CurveWeights: List of weights for each frame</item>
+    /// </list>
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 20)]
     public partial record struct FCurveTrack

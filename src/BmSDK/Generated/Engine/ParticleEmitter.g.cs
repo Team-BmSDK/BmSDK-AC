@@ -148,10 +148,12 @@ public partial class ParticleEmitter : BmSDK.GameObject, BmSDK.IGameObject
 
     /// <summary>
     /// How to render the emitter particles. Can be one of the following:
-    /// ERM_Normal - As the intended sprite/mesh
-    /// ERM_Point - As a 2x2 pixel block with no scaling and the color set in EmitterEditorColor
-    /// ERM_Cross - As a cross of lines, scaled to the size of the particle in EmitterEditorColor
-    /// ERM_None - Do not render
+    /// <list type="bullet">
+    /// <item>ERM_Normal - As the intended sprite/mesh</item>
+    /// <item>ERM_Point - As a 2x2 pixel block with no scaling and the color set in EmitterEditorColor</item>
+    /// <item>ERM_Cross - As a cross of lines, scaled to the size of the particle in EmitterEditorColor</item>
+    /// <item>ERM_None - Do not render</item>
+    /// </list>
     /// </summary>
     public unsafe BmSDK.Engine.ParticleEmitter.EEmitterRenderMode EmitterRenderMode
     {

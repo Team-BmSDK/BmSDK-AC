@@ -139,8 +139,10 @@ public partial class ParticleModuleAttractorParticle : BmSDK.Engine.ParticleModu
     /// <summary>
     /// The method to use when selecting an attractor target particle from the emitter.
     /// One of the following:
-    /// Random - Randomly select a particle from the source emitter.
-    /// Sequential - Select a particle using a sequential order.
+    /// <list type="bullet">
+    /// <item>Random - Randomly select a particle from the source emitter.</item>
+    /// <item>Sequential - Select a particle using a sequential order.</item>
+    /// </list>
     /// </summary>
     public unsafe BmSDK.Engine.ParticleModuleAttractorParticle.EAttractorParticleSelectionMethod SelectionMethod
     {

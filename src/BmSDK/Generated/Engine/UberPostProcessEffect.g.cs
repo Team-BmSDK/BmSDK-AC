@@ -125,7 +125,7 @@ public partial class UberPostProcessEffect : BmSDK.Engine.DOFBloomMotionBlurEffe
     /// This tonemapper property allows to adjust the mapping of the darker colors (tonemapper toe).
     /// As the adjustment is independent per color channel it can introduce slight shifts color and saturation changes.
     /// Only affects the "Customizable" tonemapper.
-    /// 0=linear .. 1=crushed darks (more filmic)
+    /// <br/>0=linear .. 1=crushed darks (more filmic)
     /// </summary>
     public unsafe float TonemapperToeFactor
     {
@@ -180,7 +180,7 @@ public partial class UberPostProcessEffect : BmSDK.Engine.DOFBloomMotionBlurEffe
 
     /// <summary>
     /// To adjust the bloom to get an extra inner, more sharp glow.
-    /// 0=off
+    /// <br/>0=off
     /// If this feature is used, it might costs additional performance depending on the bloom radius.
     /// However in some cases it might get faster as the bigger radius is done in lower resolution.
     /// The actual weight is computed as the ratio between all bloom weights.
@@ -205,7 +205,7 @@ public partial class UberPostProcessEffect : BmSDK.Engine.DOFBloomMotionBlurEffe
 
     /// <summary>
     /// To adjust the bloom to get an extra outer, more wide spread glow.
-    /// 0=off
+    /// <br/>0=off
     /// If this feature is used, it might costs additional performance depending on the bloom radius.
     /// However in some cases it might get faster as the bigger radius is done in lower resolution.
     /// The actual weight is computed as the ratio between all bloom weights.

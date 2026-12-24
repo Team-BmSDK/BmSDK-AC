@@ -435,7 +435,7 @@ public partial class GameInfo : BmSDK.Engine.Info, BmSDK.IGameObject
     /// true if we are going from old level -&gt; entry, false if we are going from entry -&gt; new level
     /// </param>
     /// <param name="ActorList">
-    /// out) list of actors to maintain
+    /// (out) list of actors to maintain
     /// </param>
     public unsafe virtual void GetSeamlessTravelActorList(bool bToEntry, out BmSDK.TArray<BmSDK.Engine.Actor> ActorList)
     {
@@ -1775,8 +1775,10 @@ public partial class GameInfo : BmSDK.Engine.Info, BmSDK.IGameObject
     /// if ( (Pawn != None) || (PlayerReplicationInfo.bOnlySpectator &amp;&amp; (ViewTarget != self))
     /// || (WorldInfo.Pauser != None) || WorldInfo.Game.bWaitingToStartMatch || WorldInfo.Game.bGameEnded )
     /// {
+    /// LastActiveTime = WorldInfo.TimeSeconds;
     /// }
     /// else if ( (WorldInfo.Game.MaxIdleTime &gt; 0) &amp;&amp; (WorldInfo.TimeSeconds - LastActiveTime &gt; WorldInfo.Game.MaxIdleTime) )
+    /// KickIdler(self);
     /// </summary>
     public unsafe virtual void KickIdler(BmSDK.Engine.PlayerController PC)
     {
@@ -1967,9 +1969,6 @@ public partial class GameInfo : BmSDK.Engine.Info, BmSDK.IGameObject
         }
     }
 
-    /// <summary>
-    /// End standby cheat vars
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 24)]
     public partial record struct FGameClassShortName
     {

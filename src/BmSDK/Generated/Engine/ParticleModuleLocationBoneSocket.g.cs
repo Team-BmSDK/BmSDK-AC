@@ -103,8 +103,10 @@ public partial class ParticleModuleLocationBoneSocket : BmSDK.Engine.ParticleMod
     /// <summary>
     /// Whether the module uses Bones or Sockets for locations.
     /// <para/>
-    /// BONESOCKETSOURCE_Bones - Use Bones as the source locations.
-    /// BONESOCKETSOURCE_Sockets - Use Sockets as the source locations.
+    /// <list type="bullet">
+    /// <item>BONESOCKETSOURCE_Bones - Use Bones as the source locations.</item>
+    /// <item>BONESOCKETSOURCE_Sockets - Use Sockets as the source locations.</item>
+    /// </list>
     /// </summary>
     public unsafe BmSDK.Engine.ParticleModuleLocationBoneSocket.ELocationBoneSocketSource SourceType
     {
@@ -115,9 +117,11 @@ public partial class ParticleModuleLocationBoneSocket : BmSDK.Engine.ParticleMod
     /// <summary>
     /// The method by which to select the bone/socket to spawn at.
     /// <para/>
-    /// SEL_Sequential - loop through the bone/socket array in order
-    /// SEL_Random - randomly select a bone/socket from the array
-    /// SEL_RandomExhaustive - randomly select a bone/socket, but never the same one twice until all have been used, then reset
+    /// <list type="bullet">
+    /// <item>SEL_Sequential - loop through the bone/socket array in order</item>
+    /// <item>SEL_Random - randomly select a bone/socket from the array</item>
+    /// <item>SEL_RandomExhaustive - randomly select a bone/socket, but never the same one twice until all have been used, then reset</item>
+    /// </list>
     /// </summary>
     public unsafe BmSDK.Engine.ParticleModuleLocationBoneSocket.ELocationBoneSocketSelectionMethod SelectionMethod
     {

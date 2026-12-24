@@ -74,6 +74,16 @@ public partial class PlayerStart : BmSDK.Engine.NavigationPoint, BmSDK.IGameObje
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_OnToggle;
+    /// <summary>
+    /// Scripted support for toggling a playerstart, checks which
+    /// operation to perform by looking at the action input.
+    /// <para/>
+    /// <list type="bullet">
+    /// <item>Input 1: turn on</item>
+    /// <item>Input 2: turn off</item>
+    /// <item>Input 3: toggle</item>
+    /// </list>
+    /// </summary>
     public unsafe override void OnToggle(BmSDK.Engine.SeqAct_Toggle Action)
     {
         if (__name_OnToggle.Index == 0) __name_OnToggle = new("OnToggle");

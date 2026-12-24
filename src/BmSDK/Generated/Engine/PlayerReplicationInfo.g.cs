@@ -177,6 +177,9 @@ public partial class PlayerReplicationInfo : BmSDK.Engine.ReplicationInfo, BmSDK
     }
 
     private static BmSDK.Function __fn_CopyProperties;
+    /// <summary>
+    /// Copy properties which need to be saved in inactive PRI
+    /// </summary>
     public unsafe virtual void CopyProperties(BmSDK.Engine.PlayerReplicationInfo PRI)
     {
         if (__fn_CopyProperties?.IsValid != true) __fn_CopyProperties = this.FindFunction("CopyProperties", true);
@@ -188,6 +191,9 @@ public partial class PlayerReplicationInfo : BmSDK.Engine.ReplicationInfo, BmSDK
     }
 
     private static BmSDK.Function __fn_OverrideWith;
+    /// <summary>
+    /// Get overridden properties from old PRI
+    /// </summary>
     public unsafe virtual void OverrideWith(BmSDK.Engine.PlayerReplicationInfo PRI)
     {
         if (__fn_OverrideWith?.IsValid != true) __fn_OverrideWith = this.FindFunction("OverrideWith", true);
@@ -199,6 +205,9 @@ public partial class PlayerReplicationInfo : BmSDK.Engine.ReplicationInfo, BmSDK
     }
 
     private static BmSDK.Function __fn_Duplicate;
+    /// <summary>
+    /// Create duplicate PRI (for saving Inactive PRI)
+    /// </summary>
     public unsafe virtual BmSDK.Engine.PlayerReplicationInfo Duplicate()
     {
         if (__fn_Duplicate?.IsValid != true) __fn_Duplicate = this.FindFunction("Duplicate", true);
@@ -295,6 +304,9 @@ public partial class PlayerReplicationInfo : BmSDK.Engine.ReplicationInfo, BmSDK
     }
 
     private static BmSDK.FName __name_ReplicatedEvent;
+    /// <summary>
+    /// Called when a variable with the property flag "RepNotify" is replicated
+    /// </summary>
     public unsafe override void ReplicatedEvent(BmSDK.FName VarName)
     {
         if (__name_ReplicatedEvent.Index == 0) __name_ReplicatedEvent = new("ReplicatedEvent");
@@ -317,6 +329,10 @@ public partial class PlayerReplicationInfo : BmSDK.Engine.ReplicationInfo, BmSDK
     }
 
     private static BmSDK.Function __fn_ClientInitialize;
+    /// <summary>
+    /// Called by Controller when its PlayerReplicationInfo is initially replicated.
+    /// Now that
+    /// </summary>
     public unsafe virtual void ClientInitialize(BmSDK.Engine.Controller C)
     {
         if (__fn_ClientInitialize?.IsValid != true) __fn_ClientInitialize = this.FindFunction("ClientInitialize", true);
@@ -683,6 +699,8 @@ public partial class PlayerReplicationInfo : BmSDK.Engine.ReplicationInfo, BmSDK
 
     /// <summary>
     /// The online avatar for this player. May be None if we haven't downloaded it yet, or player doesn't have one.
+    /// <para/>
+    /// not replicated.
     /// </summary>
     public unsafe BmSDK.Engine.Texture2D Avatar
     {

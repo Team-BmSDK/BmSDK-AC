@@ -602,6 +602,8 @@ public partial class GameObject : BmSDK.IGameObject
     private static BmSDK.Function __fn_WarnInternal;
     /// <summary>
     /// Same as calling LogInternal(SomeMsg, 'Warning'); This function should never be called directly - use the `warn macro instead, which has the following signature:
+    /// <para/>
+    /// warn( coerce string Msg, optional bool bCondition=true );
     /// </summary>
     public unsafe static void WarnInternal(BmSDK.FString S)
     {
@@ -623,6 +625,8 @@ public partial class GameObject : BmSDK.IGameObject
     private static BmSDK.Function __fn_LogInternal;
     /// <summary>
     /// Writes a message to the log. This function should never be called directly - use the `log macro instead, which has the following signature:
+    /// <para/>
+    /// log( coerce string Msg, optional bool bCondition=true, optional name LogTag='ScriptLog' );
     /// </summary>
     public unsafe static void LogInternal(BmSDK.FString S, BmSDK.FName Tag = default)
     {
@@ -1672,9 +1676,11 @@ public partial class GameObject : BmSDK.IGameObject
     /// <summary>
     /// Returns the relative percentage position Value is in the range [Min,Max].
     /// Examples:
-    /// <br/>- GetRangeValueByPct( 2, 4, 2 ) == 0
-    /// <br/>- GetRangeValueByPct( 2, 4, 4 ) == 1
-    /// <br/>- GetRangeValueByPct( 2, 4, 3 ) == 0.5
+    /// <list type="bullet">
+    /// <item>GetRangeValueByPct( 2, 4, 2 ) == 0</item>
+    /// <item>GetRangeValueByPct( 2, 4, 4 ) == 1</item>
+    /// <item>GetRangeValueByPct( 2, 4, 3 ) == 0.5</item>
+    /// </list>
     /// </summary>
     /// <param name="Value">
     /// Value between Range.
@@ -2176,6 +2182,9 @@ public partial class GameObject : BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_Rand;
+    /// <summary>
+    /// Rand will give you a value between 0 and Max -1
+    /// </summary>
     public unsafe static int Rand(int Max)
     {
         if (__fn_Rand?.IsValid != true) __fn_Rand = StaticClass().DefaultObject.FindFunction("Rand", true);

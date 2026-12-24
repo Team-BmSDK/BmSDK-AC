@@ -931,6 +931,9 @@ public partial class Material : BmSDK.Engine.MaterialInterface, BmSDK.IGameObjec
     [StructLayout(LayoutKind.Explicit, Size = 40)]
     public partial record struct FVector2MaterialInput
     {
+        /// <summary>
+        /// Material expression that this input is connected to, or NULL if not connected.
+        /// </summary>
         public unsafe BmSDK.Engine.MaterialExpression Expression
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.MaterialExpression>(Ptr + 0); }; }
@@ -995,6 +998,9 @@ public partial class Material : BmSDK.Engine.MaterialInterface, BmSDK.IGameObjec
     [StructLayout(LayoutKind.Explicit, Size = 44)]
     public partial record struct FVectorMaterialInput
     {
+        /// <summary>
+        /// Material expression that this input is connected to, or NULL if not connected.
+        /// </summary>
         public unsafe BmSDK.Engine.MaterialExpression Expression
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.MaterialExpression>(Ptr + 0); }; }
@@ -1053,6 +1059,9 @@ public partial class Material : BmSDK.Engine.MaterialInterface, BmSDK.IGameObjec
     [StructLayout(LayoutKind.Explicit, Size = 36)]
     public partial record struct FScalarMaterialInput
     {
+        /// <summary>
+        /// Material expression that this input is connected to, or NULL if not connected.
+        /// </summary>
         public unsafe BmSDK.Engine.MaterialExpression Expression
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.MaterialExpression>(Ptr + 0); }; }
@@ -1111,6 +1120,9 @@ public partial class Material : BmSDK.Engine.MaterialInterface, BmSDK.IGameObjec
     [StructLayout(LayoutKind.Explicit, Size = 36)]
     public partial record struct FColorMaterialInput
     {
+        /// <summary>
+        /// Material expression that this input is connected to, or NULL if not connected.
+        /// </summary>
         public unsafe BmSDK.Engine.MaterialExpression Expression
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.MaterialExpression>(Ptr + 0); }; }

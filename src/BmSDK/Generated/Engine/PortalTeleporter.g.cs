@@ -66,6 +66,9 @@ public partial class PortalTeleporter : BmSDK.Engine.SceneCapturePortalActor, Bm
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_StopsProjectile;
+    /// <summary>
+    /// returns true if Projectiles should call ProcessTouch() when they touch this actor
+    /// </summary>
     public unsafe override bool StopsProjectile(BmSDK.Engine.Projectile P)
     {
         if (__name_StopsProjectile.Index == 0) __name_StopsProjectile = new("StopsProjectile");

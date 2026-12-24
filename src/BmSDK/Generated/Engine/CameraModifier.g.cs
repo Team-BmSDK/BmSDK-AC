@@ -190,7 +190,7 @@ public partial class CameraModifier : BmSDK.GameObject, BmSDK.IGameObject
 
     /// <summary>
     /// Priority of this modifier - determines where it is added in the modifier list.
-    /// 0 = highest priority, 255 = lowest
+    /// <br/>0 = highest priority, 255 = lowest
     /// </summary>
     public unsafe byte Priority
     {

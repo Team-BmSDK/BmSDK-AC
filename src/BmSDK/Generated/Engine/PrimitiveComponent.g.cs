@@ -804,7 +804,7 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
     /// new rotation of the body
     /// </param>
     /// <param name="BoneName">
-    /// SkeletalMeshComponent only) if specified, the bone to change rotation of
+    /// (SkeletalMeshComponent only) if specified, the bone to change rotation of
     /// if not specified for a SkeletalMeshComponent, all bodies are moved by the delta
     /// between the desired rotation and that of the root body.
     /// </param>
@@ -835,7 +835,7 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
     /// new position of the body
     /// </param>
     /// <param name="BoneName">
-    /// SkeletalMeshComponent only) if specified, the bone to change position of
+    /// (SkeletalMeshComponent only) if specified, the bone to change position of
     /// if not specified for a SkeletalMeshComponent, all bodies are moved by the delta
     /// between the desired location and that of the root body.
     /// </param>

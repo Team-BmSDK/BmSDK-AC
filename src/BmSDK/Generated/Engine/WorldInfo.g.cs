@@ -231,10 +231,10 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
     /// the URL to travel to; must be on the same server as the current URL
     /// </param>
     /// <param name="bAbsolute">
-    /// opt) - if true, URL is absolute, otherwise relative
+    /// (opt) - if true, URL is absolute, otherwise relative
     /// </param>
     /// <param name="MapPackageGuid">
-    /// opt) - the GUID of the map package to travel to - this is used to find the file when it has been autodownloaded,
+    /// (opt) - the GUID of the map package to travel to - this is used to find the file when it has been autodownloaded,
     /// so it is only needed for clients
     /// </param>
     public unsafe virtual void SeamlessTravel(BmSDK.FString URL, bool bAbsolute = default, BmSDK.GameObject.FGuid MapPackageGuid = default)

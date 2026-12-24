@@ -665,23 +665,94 @@ void Printer::PrintSummary(const json& docs, ostream& out)
     }
 }
 
+static string EscapeXml(const string& text)
+{
+    auto escaped = regex_replace(text, regex("&"), "&amp;");
+    escaped = regex_replace(escaped, regex("<"), "&lt;");
+    return regex_replace(escaped, regex(">"), "&gt;");
+}
+
+/// Returns a different number for each way of writing a list item, or -1 for normal text.
+static int GetListStyle(const string& line)
+{
+    static const regex styles[] = {
+        regex(R"(-\s*[A-Za-z(])"),                  // - text
+        regex(R"((-?[\d.f]+|[<>] ?\d+) ?[=:])"),    // 0.5 = text
+        regex(R"((?!(note|see|warning|example|usage|network)\b)[a-z]\w*( \d+)? ?([:=]|--? ) ?\S)", regex::icase), // Name: text
+    };
+
+    for (auto i = 0; i < size(styles); i++)
+    {
+        if (regex_search(line, styles[i], regex_constants::match_continuous))
+        {
+            return i;
+        }
+    }
+
+    return -1;
+}
+
+/// Finds the list at the end of a paragraph. Returns `end` if there is none or if it's unclear where its items end.
+static size_t FindListStart(const vector<string>& lines, size_t begin, size_t end)
+{
+    auto style = GetListStyle(lines[end - 1]);
+    auto start = end;
+    while (start > begin && GetListStyle(lines[start - 1]) == style)
+    {
+        start--;
+    }
+
+    for (auto i = begin; i < start; i++)
+    {
+        if (GetListStyle(lines[i]) == style)
+        {
+            return end;
+        }
+    }
+
+    return style >= 0 && end - start > 1 ? start : end;
+}
+
 void Printer::PrintDocElement(string tag, string attributes, string text, ostream& out)
 {
     // XML joins lines, which is right for wrapped text but not for these
-    static const regex newLineStart(R"(-|\d+[.)]|(note|see|warning):)", regex::icase);
+    static const regex newLineStart(R"(-|\d+[.)]\s|[\d.f]+\s?[=:]|(note|see|warning):)", regex::icase);
 
-    text = regex_replace(text, regex("&"), "&amp;");
-    text = regex_replace(text, regex("<"), "&lt;");
-    text = regex_replace(text, regex(">"), "&gt;");
+    vector<string> lines;
+    istringstream stream(text);
+    for (string line; getline(stream, line);)
+    {
+        lines.push_back(line);
+    }
 
     Printer::Indent(out) << "/// <" << tag << attributes << ">" << endl;
-    istringstream lines(text);
-    auto wasBlank = true;
-    for (string line; getline(lines, line);)
+    for (size_t begin = 0; begin < lines.size();)
     {
-        auto needsBreak = !wasBlank && regex_search(line, newLineStart, regex_constants::match_continuous);
-        wasBlank = line.empty();
-        Printer::Indent(out) << "/// " << (needsBreak ? "<br/>" : "") << (wasBlank ? "<para/>" : line) << endl;
+        size_t end = find(lines.begin() + begin, lines.end(), "") - lines.begin();
+        auto listStart = end > begin ? FindListStart(lines, begin, end) : end;
+
+        for (auto i = begin; i < listStart; i++)
+        {
+            auto needsBreak = i > begin && regex_search(lines[i], newLineStart, regex_constants::match_continuous);
+            Printer::Indent(out) << "/// " << (needsBreak ? "<br/>" : "") << EscapeXml(lines[i]) << endl;
+        }
+
+        if (listStart < end)
+        {
+            Printer::Indent(out) << "/// <list type=\"bullet\">" << endl;
+            for (auto i = listStart; i < end; i++)
+            {
+                auto item = regex_replace(lines[i], regex(R"(^-\s*)"), "");
+                Printer::Indent(out) << "/// <item>" << EscapeXml(item) << "</item>" << endl;
+            }
+            Printer::Indent(out) << "/// </list>" << endl;
+        }
+
+        if (end < lines.size())
+        {
+            Printer::Indent(out) << "/// <para/>" << endl;
+        }
+        begin = end + 1;
     }
     Printer::Indent(out) << "/// </" << tag << ">" << endl;
 }

@@ -270,6 +270,9 @@
         }
       },
       "functions": {
+        "Rand": {
+          "comment": "Rand will give you a value between 0 and Max -1"
+        },
         "FCubicInterp": {
           "comment": "Cubic Spline interpolation.",
           "returns": "evaluated value."
@@ -487,10 +490,10 @@
           "returns": "the matching LinearColor"
         },
         "LogInternal": {
-          "comment": "Writes a message to the log. This function should never be called directly - use the `log macro instead, which has the following signature:"
+          "comment": "Writes a message to the log. This function should never be called directly - use the `log macro instead, which has the following signature:\n\nlog( coerce string Msg, optional bool bCondition=true, optional name LogTag='ScriptLog' );"
         },
         "WarnInternal": {
-          "comment": "Same as calling LogInternal(SomeMsg, 'Warning'); This function should never be called directly - use the `warn macro instead, which has the following signature:"
+          "comment": "Same as calling LogInternal(SomeMsg, 'Warning'); This function should never be called directly - use the `warn macro instead, which has the following signature:\n\nwarn( coerce string Msg, optional bool bCondition=true );"
         },
         "ParseLocalizedPropertyPath": {
           "comment": "given a path to a localized key of the form \"Package.Section.Name\",\nreturn the appropriate value from the localization file for the current language"
@@ -1350,7 +1353,7 @@
           "comment": "Change in rotation per second."
         },
         "PendingTouch": {
-          "comment": "PLEASE NOTE DesiredRotation is removed\nThis DesiredRotation is moved to Pawn to remove redundant variables usage. (i.e. between Pawn and Controller)\nPawn now handles all DesiredRotation and it is only one place.\nAll Actor's DesiredRotation won't work anymore - Use RotationRate to control Actor's rotation"
+          "comment": "PLEASE NOTE DesiredRotation is removed\nThis DesiredRotation is moved to Pawn to remove redundant variables usage. (i.e. between Pawn and Controller)\nPawn now handles all DesiredRotation and it is only one place.\nAll Actor's DesiredRotation won't work anymore - Use RotationRate to control Actor's rotation\n\nActor touched during move which wants to add an effect after the movement completes"
         },
         "bEnableMobileTouch": {
           "comment": "Enable this actor to receive the OnMobileTouch event when a player touches this actor when using a touch screen device"
@@ -1714,25 +1717,25 @@
           "comment": "Flush persistent lines"
         },
         "DrawDebugLine": {
-          "comment": "Draw a debug line"
+          "comment": "Draw a debug line\n\nSLOW! Use for debugging only!"
         },
         "DrawDebugPoint": {
-          "comment": "Draw a debug point"
+          "comment": "Draw a debug point\n\nSLOW! Use for debugging only!"
         },
         "DrawDebugBox": {
-          "comment": "Draw a debug box"
+          "comment": "Draw a debug box\n\nSLOW! Use for debugging only!"
         },
         "DrawDebugStar": {
-          "comment": "Draw a debug star"
+          "comment": "Draw a debug star\n\nSLOW! Use for debugging only!"
         },
         "DrawDebugCoordinateSystem": {
-          "comment": "Draw Debug coordinate system"
+          "comment": "Draw Debug coordinate system\n\nSLOW! Use for debugging only!"
         },
         "DrawDebugSphere": {
-          "comment": "Draw a debug sphere"
+          "comment": "Draw a debug sphere\n\nSLOW! Use for debugging only!"
         },
         "DrawDebugCylinder": {
-          "comment": "Draw a debug cylinder"
+          "comment": "Draw a debug cylinder\n\nSLOW! Use for debugging only!"
         },
         "DrawDebugCone": {
           "comment": "Draw a debug cone"
@@ -1742,8 +1745,8 @@
           "params": {
             "TextLocation": "location the string should be drawn (NOTE: if base actor is non-null this will be treated as an offset from that actor)",
             "Text": "text to draw",
-            "TestBaseActor": "optional) - actor the string should be attached to (none if it should be static)",
-            "Duration": "optional) - the duration the text should stick around; defauls to forever"
+            "TestBaseActor": "(optional) - actor the string should be attached to (none if it should be static)",
+            "Duration": "(optional) - the duration the text should stick around; defauls to forever"
           }
         },
         "FlushDebugStrings": {
@@ -1921,11 +1924,11 @@
           "comment": "Play a sound. Creates an AudioComponent only if the sound is determined to be audible, and replicates the sound to clients based on optional flags",
           "params": {
             "InSoundCue": "the sound to play",
-            "bNotReplicated": "opt) - sound is considered only for players on this machine (supercedes other flags)",
-            "bNoRepToOwner": "opt) - sound is not replicated to the Owner of this Actor (typically for Inventory sounds)",
-            "bStopWhenOwnerDestroyed": "opt) - whether the sound should cut out early if the playing Actor is destroyed",
-            "SoundLocation": "opt) - alternate location to play the sound instead of this Actor's Location",
-            "bNoRepToRelevant": "opt) - sound is not replicated to clients for which this Actor is relevant (for important sounds that are locally simulated when possible)"
+            "bNotReplicated": "(opt) - sound is considered only for players on this machine (supercedes other flags)",
+            "bNoRepToOwner": "(opt) - sound is not replicated to the Owner of this Actor (typically for Inventory sounds)",
+            "bStopWhenOwnerDestroyed": "(opt) - whether the sound should cut out early if the playing Actor is destroyed",
+            "SoundLocation": "(opt) - alternate location to play the sound instead of this Actor's Location",
+            "bNoRepToRelevant": "(opt) - sound is not replicated to clients for which this Actor is relevant (for important sounds that are locally simulated when possible)"
           }
         },
         "MakeNoise": {
@@ -1934,8 +1937,23 @@
         "PlayerCanSeeMe": {
           "comment": "PlayerCanSeeMe returns true if any player (server) or the local player (standalone\nor client) has a line of sight to actor's location.",
           "params": {
-            "bForceLOSCheck": "opt) - If set, force a line of sight check instead of relying on the occlusion checks"
+            "bForceLOSCheck": "(opt) - If set, force a line of sight check instead of relying on the occlusion checks"
           }
+        },
+        "SuggestTossVelocity": {
+          "comment": "returns a recommended Toss velocity vector, given a destination and a Toss speed magnitude",
+          "params": {
+            "TossVelocity": "out param stuffed with the computed velocity to use",
+            "Start": "desired start point of arc",
+            "TossSpeed": "in the magnitude of the toss - assumed to only change due to gravity for the entire lifetime of the projectile",
+            "BaseTossZ": "is an additional Z direction force added to the toss (which will not be included in the returned TossVelocity) - (defaults to 0)",
+            "DesiredZPct": "(optional) - is the requested pct of the toss in the z direction (0=toss horizontally, 0.5 = toss at 45 degrees). This is the starting point for finding a toss. (Defaults to 0.05).\nthe purpose of this is to bias the test in cases where there is more than one solution",
+            "CollisionSize": "(optional) - is the size of bunding box of the tossed actor (defaults to (0,0,0)",
+            "TerminalVelocity": "(optional) - terminal velocity of the projectile",
+            "OverrideGravityZ": "(optional) - gravity inflicted upon the projectile in the z direction",
+            "bOnlyTraceUp": "(optional) - when TRUE collision checks verifying the arc will only be done along the upward portion of the arc"
+          },
+          "returns": "TRUE/FALSE depending on whether a valid arc was computed"
         },
         "CalculateMinSpeedTrajectory": {
           "comment": "returns a velocity that will result in a trajectory that minimizes the speed of the projectile within the given range",
@@ -1945,12 +1963,12 @@
             "Start": "desired start point of arc",
             "MaxTossSpeed": "Max acceptable speed of projectile",
             "MinTossSpeed": "Min Acceptable speed of projectile",
-            "CollisionSize": "optional) - is the size of bunding box of the tossed actor (defaults to (0,0,0)",
-            "TerminalVelocity": "optional) - terminal velocity of the projectile",
-            "GravityZ": "optional) - gravity inflicted upon the projectile in the z direction",
-            "bOnlyTraceUp": "optional) - when TRUE collision checks verifying the arc will only be done along the upward portion of the arc"
+            "CollisionSize": "(optional) - is the size of bunding box of the tossed actor (defaults to (0,0,0)",
+            "TerminalVelocity": "(optional) - terminal velocity of the projectile",
+            "GravityZ": "(optional) - gravity inflicted upon the projectile in the z direction",
+            "bOnlyTraceUp": "(optional) - when TRUE collision checks verifying the arc will only be done along the upward portion of the arc"
           },
-          "returns": "- TRUE/FALSE depending on whether a valid arc was computed"
+          "returns": "TRUE/FALSE depending on whether a valid arc was computed"
         },
         "GetDestination": {
           "comment": "returns the position the AI should move toward to reach this actor\naccounts for AI using path lanes, cutting corners, and other special adjustments"
@@ -2032,6 +2050,9 @@
         "ConstraintBrokenNotify": {
           "comment": "When a constraint is broken we will get this event from c++ land."
         },
+        "StopsProjectile": {
+          "comment": "returns true if Projectiles should call ProcessTouch() when they touch this actor"
+        },
         "HurtRadius": {
           "comment": "Hurt locally authoritative actors within the radius."
         },
@@ -2062,9 +2083,9 @@
           "comment": "Take Radius Damage\nby default scales damage based on distance from HurtOrigin to Actor's location.\nThis can be overridden by the actor receiving the damage for special conditions (see KAsset.uc).\nThis then calls TakeDamage() to go through the same damage pipeline.",
           "params": {
             "InstigatedBy": "instigator of the damage",
-            "DamageRadius": "from Origin)",
+            "DamageRadius": "(from Origin)",
             "DamageType": "class",
-            "Momentum": "float)",
+            "Momentum": "(float)",
             "HurtOrigin": "origin of the damage radius.",
             "bFullDamage": "if true, damage not scaled based on distance HurtOrigin",
             "DamageCauser": "the Actor that directly caused the damage (i.e. the Projectile that exploded, the Weapon that fired, etc)"
@@ -2296,7 +2317,7 @@
         "GetTargetLocation": {
           "params": {
             "RequestedBy": "the Actor requesting the target location",
-            "bRequestAlternateLoc": "optional) - return a secondary target location if there are multiple"
+            "bRequestAlternateLoc": "(optional) - return a secondary target location if there are multiple"
           },
           "returns": "the optimal location to fire weapons at this actor"
         },
@@ -2411,7 +2432,7 @@
           "comment": "whether this Actor can be modified by Kismet actions\nprimarily used by error checking to warn LDs when their Kismet may not apply changes correctly (especially on clients)",
           "params": {
             "AskingOp": "Kismet operation to which this Actor is linked",
-            "Reason": "out) - If this function returns false, contains the reason why the Kismet action is not allowed to execute on this Actor"
+            "Reason": "(out) - If this function returns false, contains the reason why the Kismet action is not allowed to execute on this Actor"
           },
           "returns": "whether the AskingOp can correctly modify this Actor"
         },
@@ -3142,7 +3163,7 @@
       },
       "structs": {
         "CurveKey": {
-          "comment": "Curve Key\nCurvename: : Morph Target name to blend\nWeight: : Weight of the Morph Target"
+          "comment": "Curve Key\nCurvename: Morph Target name to blend\nWeight: Weight of the Morph Target"
         }
       },
       "properties": {
@@ -6978,8 +6999,8 @@
           "comment": "transforms 2D screen coordinates into a 3D world-space origin and direction",
           "params": {
             "ScreenPos": "screen coordinates in pixels",
-            "WorldOrigin": "out) - world-space origin vector",
-            "WorldDirection": "out) - world-space direction vector"
+            "WorldOrigin": "(out) - world-space origin vector",
+            "WorldDirection": "(out) - world-space direction vector"
           }
         },
         "PushTranslationMatrix": {
@@ -7876,8 +7897,53 @@
         "SetSkelControlScale": {
           "comment": "Called each frame by Matinee to update the scaling on a SkelControl."
         },
+        "PostBeginPlay": {
+          "comment": "Overridden to create the player replication info and\nperform other mundane initialization tasks."
+        },
+        "Reset": {
+          "comment": "Resets various properties to their default state, used\nfor round resetting, etc."
+        },
+        "ClientSetLocation": {
+          "comment": "Replicated function to set the pawn location and\nrotation, allowing server to force (ex. teleports)."
+        },
+        "ClientSetRotation": {
+          "comment": "Replicated function to set the pawn rotation, allowing\nthe server to force."
+        },
+        "ReplicatedEvent": {
+          "comment": "Called when a variable with the property flag \"RepNotify\" is replicated"
+        },
         "OnPossess": {
           "comment": "Kismet Action to possess a Pawn or a vehicle"
+        },
+        "Possess": {
+          "comment": "Handles attaching this controller to the specified\npawn."
+        },
+        "UnPossess": {
+          "comment": "Called to unpossess our pawn for any reason that is not death\n(death handled by PawnDied())"
+        },
+        "PawnDied": {
+          "comment": "Called to unpossess our pawn because it has died\n(other unpossession handled by UnPossess())"
+        },
+        "NotifyPostLanded": {
+          "comment": "Called after pawn lands after falling if bNotifyPostLanded is true"
+        },
+        "Destroyed": {
+          "comment": "Called once this controller has been deleted, overridden\nto cleanup any lingering references, etc."
+        },
+        "CleanupPRI": {
+          "comment": "Called from Destroyed(). Cleans up PlayerReplicationInfo."
+        },
+        "Restart": {
+          "comment": "Called upon possessing a new pawn, perform any specific\ncleanup/initialization here."
+        },
+        "BeyondFogDistance": {
+          "comment": "Returns true if OtherPoint is occluded by fog when viewed from ViewPoint."
+        },
+        "EnemyJustTeleported": {
+          "comment": "Notification that Enemy just went through a teleporter."
+        },
+        "NotifyTakeHit": {
+          "comment": "Notification from pawn that it has received damage\nvia TakeDamage()."
         },
         "InitPlayerReplicationInfo": {
           "comment": "spawns and initializes the PlayerReplicationInfo for this Controller"
@@ -7885,8 +7951,35 @@
         "GetTeamNum": {
           "comment": "Queries the PRI and returns our current team index."
         },
+        "ServerRestartPlayer": {
+          "comment": "Attempts to restart this player, generally called from\nthe client upon respawn request."
+        },
+        "ServerGivePawn": {
+          "comment": "Requests a pawn from the server for this controller,\nas part of the respawn process."
+        },
+        "SetCharacter": {
+          "comment": "Sets the character for this controller for future\npawn spawns."
+        },
+        "GameHasEnded": {
+          "comment": "Called from game info upon end of the game, used to\ntransition to proper state."
+        },
+        "NotifyKilled": {
+          "comment": "Notification from game that a pawn has been killed."
+        },
         "WarnProjExplode": {
           "comment": "Notification from given projectil that it is about to explode"
+        },
+        "RatePickup": {
+          "comment": "Callback from PickupFactory that allows players to\nadditionally weight certain pickups."
+        },
+        "FireWeaponAt": {
+          "comment": "Should cause this player to fire a weapon at the given\nactor."
+        },
+        "StopFiring": {
+          "comment": "Stop firing of our current weapon."
+        },
+        "HandlePickup": {
+          "comment": "Called whenever our pawn runs over a new pickup."
         },
         "GetAdjustedAimFor": {
           "comment": "Adjusts weapon aiming direction.\nGives controller a chance to modify the aiming of the pawn. For example aim error, auto aiming, adhesion, AI help...\nRequested by weapon prior to firing.",
@@ -7895,8 +7988,113 @@
             "StartFireLoc": "world location of weapon fire start trace, or projectile spawn loc."
           }
         },
+        "InstantWarnTarget": {
+          "comment": "Warn a target it is about to be shot at with an instant hit\nweapon."
+        },
+        "ReceiveWarning": {
+          "comment": "Notification that the pawn is about to be shot by a\ntrace hit weapon."
+        },
+        "ReceiveProjectileWarning": {
+          "comment": "Notification that the pawn is about to be shot by a\nprojectile."
+        },
+        "SwitchToBestWeapon": {
+          "comment": "Rates the pawn's weapon loadout and chooses the best\nweapon, bringing it up as the active weapon."
+        },
+        "ClientSwitchToBestWeapon": {
+          "comment": "Forces the client to switch to a new weapon, allowing\nthe server control."
+        },
+        "NotifyChangedWeapon": {
+          "comment": "Notification from pawn that the current weapon has\nchanged.\nNetwork: LocalPlayer"
+        },
+        "LineOfSightTo": {
+          "comment": "Returns true if the specified actor has line of sight\nto our pawn.\n\nNOTE: No FOV is accounted for, use CanSee()."
+        },
+        "CanSee": {
+          "comment": "Returns true if the specified pawn is visible within\nour peripheral vision. If the pawn is not our current\nenemy then LineOfSightTo() will be called instead."
+        },
+        "CanSeeByPoints": {
+          "comment": "Returns true if the test location is visible within\nour peripheral vision (from view location)."
+        },
+        "PickTarget": {
+          "comment": "Evaluates pawns in the local area and returns the\none that is closest to the specified FireDir."
+        },
+        "HearNoise": {
+          "comment": "Counterpart to the Actor::MakeNoise() function, called\nwhenever this player is within range of a given noise.\nUsed as AI audio cues, instead of processing actual\nsounds."
+        },
+        "SeePlayer": {
+          "comment": "Called whenever Seen is within of our line of sight\nif Seen.bIsPlayer==true."
+        },
+        "SeeMonster": {
+          "comment": "Called whenever Seen is within of our line of sight\nif Seen.bIsPlayer==false."
+        },
+        "EnemyNotVisible": {
+          "comment": "Called whenever Enemy is no longer within of our line\nof sight."
+        },
+        "MoveTo": {
+          "comment": "Latently moves our pawn to the desired location, which\nis cached in Destination."
+        },
+        "MoveToDirectNonPathPos": {
+          "comment": "Latently moves our pawn to the desired location, which\nis cached in Destination.\nNOTE: this function should be used only when moving directly to a final goal (e.g. not following a path)\nit will properly set the final destination on the navhandle (and ensure things are cleared out which would normally be set by GetNextMoveLocation)",
+          "params": {
+            "NewDestination": "destination to move to",
+            "ViewFocus": "actor to look at while moving",
+            "DestinationOffset": "distance from goal we would like to get within",
+            "bShouldWalk": "should the AI walk for this move?"
+          }
+        },
+        "MoveToward": {
+          "comment": "Latently moves our pawn to the desired actor, which\nis cached in MoveTarget. Takes advantage of the\nnavigation network anchors when moving to other Pawn\nand Inventory actors."
+        },
+        "SetupSpecialPathAbilities": {
+          "comment": "Called before path finding to allow setup of transient\nnavigation flags."
+        },
+        "FinishRotation": {
+          "comment": "Latently waits for our pawn's rotation to match the\npawn's DesiredRotation."
+        },
+        "FindPathTo": {
+          "comment": "Searches the navigation network for a path to the\nnode closest to the given point."
+        },
+        "FindPathToward": {
+          "comment": "Searches the navigation network for a path to the\nnode closest to the given actor."
+        },
+        "FindPathTowardNearest": {
+          "comment": "Searches the navigation network for a path to the\nclosest node of the specified type."
+        },
+        "FindRandomDest": {
+          "comment": "Returns a random node on the network."
+        },
+        "PointReachable": {
+          "comment": "Returns true if the given point is directly reachable\ngiven our pawn's current movement capabilities.\n\nNOTE: This function is potentially expensive and should\nbe used sparingly. If at all possible, use ActorReachable()\ninstead, since that has more possible optimizations\nover PointReachable()."
+        },
+        "ActorReachable": {
+          "comment": "Returns true if the given actor is directly reachable\ngiven our pawn's current movement capabilities. Takes\nadvantage of the navigation network anchors when\npossible.\n\nNOTE: This function is potentially expensive and should\nbe used sparingly."
+        },
         "MoveUnreachable": {
           "comment": "Called by APawn::moveToward when the point is unreachable\ndue to obstruction or height differences."
+        },
+        "PickWallAdjust": {
+          "comment": "Checks if we could jump over obstruction (if within\nknee height), or attempts to move to either side of\nthe obstruction."
+        },
+        "WaitForLanding": {
+          "comment": "Latently waits until the pawn has landed. Only valid\nwith PHYS_Falling. Optionally specify the max amount\nof time to wait, which defaults to 4 seconds.\n\nNOTE: If the pawn hasn't landed before the duration\nis exceeded, it will abort and call LongFall()."
+        },
+        "LongFall": {
+          "comment": "Called once the duration for WaitForLanding has been\nexceeded without hitting ground."
+        },
+        "EndClimbLadder": {
+          "comment": "Aborts a latent move action if the MoveTarget is\ncurrently a ladder."
+        },
+        "MayFall": {
+          "comment": "Called when a pawn is about to fall off a ledge, and\nallows the controller to prevent a fall by toggling\nbCanJump.\nThis event is also passed if a floor is found over the edge, and the normal of the floor if so."
+        },
+        "AllowDetourTo": {
+          "comment": "Return true to allow a detour to a given point, or\nfalse to avoid it. Called during any sort of path\nfinding (FindPathXXX() functions)."
+        },
+        "WaitForMover": {
+          "comment": "Used to notify AI controller that it needs to wait\nat its current position for an interpActor to\nbecome properly positioned."
+        },
+        "MoverFinished": {
+          "comment": "Called by InterpActor when it stops\nif this controller has it set as its PendingMover"
         },
         "UnderLift": {
           "comment": "Called when the this Controller's Pawn gets hit by an InterpActor interpolating downward while this Controller has Lift\nset as its PendingMover",
@@ -7923,14 +8121,47 @@
         "LandingShake": {
           "comment": "returns true if controller wants landing view shake"
         },
+        "NotifyPhysicsVolumeChange": {
+          "comment": "Called when our pawn enters a new physics volume."
+        },
+        "NotifyHeadVolumeChange": {
+          "comment": "Called when our pawn's head enters a new physics\nvolume.\nreturn true to prevent HeadVolumeChange() notification on the pawn."
+        },
+        "NotifyLanded": {
+          "comment": "Called when our pawn has landed from a fall, return\ntrue to prevent Landed() notification on the pawn."
+        },
+        "NotifyHitWall": {
+          "comment": "Called when our pawn has collided with a blocking\npiece of world geometry, return true to prevent\nHitWall() notification on the pawn."
+        },
+        "NotifyFallingHitWall": {
+          "comment": "Called when our pawn has collided with a blocking\npiece of world geometry while falling, only called if\nbNotifyFallingHitWall is true"
+        },
+        "NotifyBump": {
+          "comment": "Called when our pawn has collided with a blocking player,\nreturn true to prevent Bump() notification on the pawn."
+        },
+        "NotifyJumpApex": {
+          "comment": "Called when our pawn has reached the apex of a jump."
+        },
+        "NotifyMissedJump": {
+          "comment": "Called when our pawn misses a jump while performing\nlatent movement (ie MoveToward())."
+        },
         "ReachedPreciseDestination": {
           "comment": "Called when our pawn reaches Controller.Destination after setting bPreciseDestination = TRUE"
+        },
+        "InLatentExecution": {
+          "comment": "Returns true if currently in the specified latent\naction."
+        },
+        "StopLatentExecution": {
+          "comment": "Stops any active latent action."
         },
         "DisplayDebug": {
           "comment": "list important Controller variables on canvas. HUD will call DisplayDebug() on the current ViewTarget when\nthe ShowDebug exec is used\n\nInput: out_YL - Height of the current font\nInput: out_YPos - Y position on Canvas. out_YPos += out_YL, gives position to draw text for next debug line.",
           "params": {
             "HUD": "HUD with canvas to draw on"
           }
+        },
+        "GetHumanReadableName": {
+          "comment": "Returns the PRI player name if available, or of this\ncontroller object."
         },
         "OnTeleport": {
           "comment": "Overridden to redirect to pawn, since teleporting the controller\nwould be useless.\nIf Action == None, this was called from the Pawn already"
@@ -9104,12 +9335,12 @@
             "Height": "decal height",
             "Thickness": "decal thickness (used to calculate the nearplane/farplane values)",
             "bNoClip": "if true, use the bNoClip code path for decal generation (requires DecalMaterial to have clamped texture coordinates)",
-            "DecalRotation": "opt) rotation of the decal in degrees",
-            "HitComponent": "opt) if specified, will only project on this component (optimization)",
-            "bProjectOnTerrain": "opt) whether decal can project on terrain (default true)\nopt) whether decal can project on skeletal meshes (default false)",
-            "HitBone": "opt) if HitComponent is a skeletal mesh, the bone that was hit",
-            "HitNodeIndex": "opt) if HitComponent is BSP, the node that was hit",
-            "HitLevelIndex": "opt) if HitComponent is BSP, the index of the level whose BSP was hit",
+            "DecalRotation": "(opt) rotation of the decal in degrees",
+            "HitComponent": "(opt) if specified, will only project on this component (optimization)",
+            "bProjectOnTerrain": "(opt) whether decal can project on terrain (default true)\n(opt) whether decal can project on skeletal meshes (default false)",
+            "HitBone": "(opt) if HitComponent is a skeletal mesh, the bone that was hit",
+            "HitNodeIndex": "(opt) if HitComponent is BSP, the node that was hit",
+            "HitLevelIndex": "(opt) if HitComponent is BSP, the index of the level whose BSP was hit",
             "InDecalLifeSpan": "lifetime for the decal",
             "InFracturedStaticMeshComponentIndex": "The index of the FracturedMesh component. -1/INDEX_NONE if the decal should project onto both the shell and core of the FracturedMeshActor"
           },
@@ -10087,11 +10318,11 @@
           "params": {
             "EmitterTemplate": "particle system to create",
             "SpawnLocation": "location to place the effect in world space",
-            "SpawnRotation": "opt) - rotation to place the effect in world space",
-            "AttachToActor": "opt) - if specified, component will move along with this Actor",
-            "InInstigator": "opt) - if specified and the particle system is lit, the new component will only share particle light environments with other components with matching instigators",
-            "MaxDLEPooledReuses": "opt) - if specified, limits how many components can use the same particle light environment. This is effectively a tradeoff between performance and particle lighting update rate.",
-            "bInheritScaleFromBase": "opt) - if TRUE scale from the base actor will be applied"
+            "SpawnRotation": "(opt) - rotation to place the effect in world space",
+            "AttachToActor": "(opt) - if specified, component will move along with this Actor",
+            "InInstigator": "(opt) - if specified and the particle system is lit, the new component will only share particle light environments with other components with matching instigators",
+            "MaxDLEPooledReuses": "(opt) - if specified, limits how many components can use the same particle light environment. This is effectively a tradeoff between performance and particle lighting update rate.",
+            "bInheritScaleFromBase": "(opt) - if TRUE scale from the base actor will be applied"
           },
           "returns": "the ParticleSystemComponent the effect will use"
         },
@@ -10101,9 +10332,9 @@
             "EmitterTemplate": "particle system to create",
             "Mesh": "mesh component to attach to",
             "AttachPointName": "bone or socket to attach to",
-            "bAttachToSocket": "opt) - whether AttachPointName is a socket or bone name",
-            "RelativeLoc": "opt) - offset from bone location to place the effect (not used when attaching to socket)",
-            "RelativeRot": "opt) - offset from bone rotation to place the effect (not used when attaching to socket)"
+            "bAttachToSocket": "(opt) - whether AttachPointName is a socket or bone name",
+            "RelativeLoc": "(opt) - offset from bone location to place the effect (not used when attaching to socket)",
+            "RelativeRot": "(opt) - offset from bone rotation to place the effect (not used when attaching to socket)"
           },
           "returns": "the ParticleSystemComponent the effect will use"
         },
@@ -11009,6 +11240,15 @@
         "LightmassPointLightSettings": {
           "comment": "Point/spot settings for Lightmass",
           "properties": {
+            "IndirectLightingScale": {
+              "comment": "Scale factor for the indirect lighting"
+            },
+            "IndirectLightingSaturation": {
+              "comment": "0 will be completely desaturated, 1 will be unchanged"
+            },
+            "ShadowExponent": {
+              "comment": "Controls the falloff of shadow penumbras"
+            },
             "LightSourceRadius": {
               "comment": "The radius of the light's emissive surface, not the light's influence."
             }
@@ -11017,6 +11257,15 @@
         "LightmassDirectionalLightSettings": {
           "comment": "Direcitonal light settings for Lightmass",
           "properties": {
+            "IndirectLightingScale": {
+              "comment": "Scale factor for the indirect lighting"
+            },
+            "IndirectLightingSaturation": {
+              "comment": "0 will be completely desaturated, 1 will be unchanged"
+            },
+            "ShadowExponent": {
+              "comment": "Controls the falloff of shadow penumbras"
+            },
             "LightSourceAngle": {
               "comment": "Angle that the directional light's emissive surface extends relative to a receiver, affects penumbra sizes."
             }
@@ -11163,6 +11412,11 @@
       "properties": {
         "bEnabled": {
           "comment": "replicated copy of ExponentialHeightFogComponent's bEnabled property"
+        }
+      },
+      "functions": {
+        "OnToggle": {
+          "comment": "Scripted support for toggling height fog, checks which\noperation to perform by looking at the action input.\n\nInput 1: turn on\nInput 2: turn off\nInput 3: toggle"
         }
       }
     },
@@ -11740,6 +11994,11 @@
         },
         "bEnabled": {
           "comment": "replicated copy of HeightFogComponent's bEnabled property"
+        }
+      },
+      "functions": {
+        "OnToggle": {
+          "comment": "Scripted support for toggling height fog, checks which\noperation to perform by looking at the action input.\n\nInput 1: turn on\nInput 2: turn off\nInput 3: toggle"
         }
       }
     },
@@ -12893,9 +13152,6 @@
         }
       },
       "structs": {
-        "GameClassShortName": {
-          "comment": "End standby cheat vars"
-        },
         "GameTypePrefix": {
           "comment": "GameTypePrefix helper structure.\nUsed to find valid gametypes for a map via its prefix.",
           "properties": {
@@ -12968,7 +13224,7 @@
           "comment": "Called when game shutsdown."
         },
         "KickIdler": {
-          "comment": "KickIdler() called if\nif ( (Pawn != None) || (PlayerReplicationInfo.bOnlySpectator && (ViewTarget != self))\n|| (WorldInfo.Pauser != None) || WorldInfo.Game.bWaitingToStartMatch || WorldInfo.Game.bGameEnded )\n{\n}\nelse if ( (WorldInfo.Game.MaxIdleTime > 0) && (WorldInfo.TimeSeconds - LastActiveTime > WorldInfo.Game.MaxIdleTime) )"
+          "comment": "KickIdler() called if\nif ( (Pawn != None) || (PlayerReplicationInfo.bOnlySpectator && (ViewTarget != self))\n|| (WorldInfo.Pauser != None) || WorldInfo.Game.bWaitingToStartMatch || WorldInfo.Game.bGameEnded )\n{\nLastActiveTime = WorldInfo.TimeSeconds;\n}\nelse if ( (WorldInfo.Game.MaxIdleTime > 0) && (WorldInfo.TimeSeconds - LastActiveTime > WorldInfo.Game.MaxIdleTime) )\nKickIdler(self);"
         },
         "ForceKickPlayer": {
           "comment": "This will kick any player, even if they are an admin."
@@ -13281,7 +13537,7 @@
           "comment": "called on server during seamless level transitions to get the list of Actors that should be moved into the new level\nPlayerControllers, Role < ROLE_Authority Actors, and any non-Actors that are inside an Actor that is in the list\n(i.e. Object.Outer == Actor in the list)\nare all autmoatically moved regardless of whether they're included here\nonly dynamic (!bStatic and !bNoDelete) actors in the PersistentLevel may be moved (this includes all actors spawned during gameplay)\nthis is called for both parts of the transition because actors might change while in the middle (e.g. players might join or leave the game)\nSee: also PlayerController::GetSeamlessTravelActorList() (the function that's called on clients)",
           "params": {
             "bToEntry": "true if we are going from old level -> entry, false if we are going from entry -> new level",
-            "ActorList": "out) list of actors to maintain"
+            "ActorList": "(out) list of actors to maintain"
           }
         },
         "SwapPlayerControllers": {
@@ -14597,9 +14853,6 @@
         "ShowFlags": {
           "comment": "The show flags used by the viewport's players."
         },
-        "LoadingMessage": {
-          "comment": "Name: Localized transition messages."
-        },
         "bShowTitleSafeZone": {
           "comment": "if TRUE then the title safe border is drawn"
         },
@@ -15073,6 +15326,11 @@
         "bEnabled": {
           "comment": "replicated copy of HeightFogComponent's bEnabled property"
         }
+      },
+      "functions": {
+        "OnToggle": {
+          "comment": "Scripted support for toggling height fog, checks which\noperation to perform by looking at the action input.\n\nInput 1: turn on\nInput 2: turn off\nInput 3: toggle"
+        }
       }
     },
     "HeightFogComponent": {
@@ -15434,6 +15692,11 @@
         "ImageReflectionComponent": {
           "comment": "Image reflection component"
         }
+      },
+      "functions": {
+        "OnToggle": {
+          "comment": "Scripted support for toggling image reflections, checks which\noperation to perform by looking at the action input.\n\nInput 1: turn on\nInput 2: turn off\nInput 3: toggle"
+        }
       }
     },
     "ImageReflectionSceneCapture": {
@@ -15455,6 +15718,11 @@
         },
         "ReflectionShadowComponent": {
           "comment": "Image reflection component"
+        }
+      },
+      "functions": {
+        "OnToggle": {
+          "comment": "Scripted support for toggling image reflections, checks which\noperation to perform by looking at the action input.\n\nInput 1: turn on\nInput 2: turn off\nInput 3: toggle"
         }
       }
     },
@@ -16185,7 +16453,7 @@
           "comment": "Array if InterpTrack instances. TrackInst.Num() == InterpGroup.InterpTrack.Num() must be true."
         },
         "CachedCamOverridePostProcess": {
-          "comment": "A cached copy of the group actor's pps (if it's a CameraActor) to prevent overwriting defaults"
+          "comment": "A cached copy of the group actor's pps (if it's a CameraActor) to prevent overwriting defaults\n\nJust need to cache the bOverride_* flags"
         }
       }
     },
@@ -17475,7 +17743,7 @@
           "params": {
             "InstigatedBy": "instigator of the damage",
             "DamageType": "class",
-            "Momentum": "float)",
+            "Momentum": "(float)",
             "HurtOrigin": "origin of the damage radius.",
             "DamageCauser": "the Actor that directly caused the damage (i.e. the Projectile that exploded, the Weapon that fired, etc)"
           }
@@ -17833,7 +18101,7 @@
           "comment": "The first landscape LOD level to use on mobile platforms"
         },
         "ComponentSizeQuads": {
-          "comment": "Data set at creation time"
+          "comment": "Data set at creation time\n\nTotal number of quads in each component"
         },
         "SubsectionSizeQuads": {
           "comment": "Number of quads for a subsection of a component. SubsectionSizeQuads+1 must be a power of two."
@@ -18380,6 +18648,11 @@
       "properties": {
         "bEnabled": {
           "comment": "replicated copy of LightComponent's bEnabled property"
+        }
+      },
+      "functions": {
+        "OnToggle": {
+          "comment": "Scripted support for toggling a light, checks which\noperation to perform by looking at the action input.\n\nInput 1: turn on\nInput 2: turn off\nInput 3: toggle"
         }
       }
     },
@@ -18939,8 +19212,8 @@
         "DeProject": {
           "comment": "transforms 2D screen coordinates into a 3D world-space origin and direction\nNote: use the Canvas version where possible as it already has the necessary information,\nwhereas this function must gather it and is therefore slower",
           "params": {
-            "WorldOrigin": "out) - world-space origin vector",
-            "WorldDirection": "out) - world-space direction vector"
+            "WorldOrigin": "(out) - world-space origin vector",
+            "WorldDirection": "(out) - world-space direction vector"
           }
         },
         "Project": {
@@ -18953,8 +19226,8 @@
         "FastDeProject": {
           "comment": "transforms 2D screen coordinates into a 3D world-space origin and direction\nNote: use the Canvas version where possible as it already has the necessary information,\nwhereas this function must gather it and is therefore slower\nNote: this version does not update visibility lists, physics world camera, or anything else\nthat the normal DeProject does. it doesn't call CalcSceneView.",
           "params": {
-            "WorldOrigin": "out) - world-space origin vector",
-            "WorldDirection": "out) - world-space direction vector"
+            "WorldOrigin": "(out) - world-space origin vector",
+            "WorldDirection": "(out) - world-space direction vector"
           }
         },
         "FastProject": {
@@ -19059,6 +19332,58 @@
     "Material": {
       "structs": {
         "MaterialInput": {
+          "properties": {
+            "Expression": {
+              "comment": "Material expression that this input is connected to, or NULL if not connected."
+            },
+            "OutputIndex": {
+              "comment": "Index into Expression's outputs array that this input is connected to."
+            },
+            "InputName": {
+              "comment": "Optional name of the input.\nNote that this is the only member which is not derived from the output currently connected."
+            }
+          }
+        },
+        "ColorMaterialInput": {
+          "properties": {
+            "Expression": {
+              "comment": "Material expression that this input is connected to, or NULL if not connected."
+            },
+            "OutputIndex": {
+              "comment": "Index into Expression's outputs array that this input is connected to."
+            },
+            "InputName": {
+              "comment": "Optional name of the input.\nNote that this is the only member which is not derived from the output currently connected."
+            }
+          }
+        },
+        "ScalarMaterialInput": {
+          "properties": {
+            "Expression": {
+              "comment": "Material expression that this input is connected to, or NULL if not connected."
+            },
+            "OutputIndex": {
+              "comment": "Index into Expression's outputs array that this input is connected to."
+            },
+            "InputName": {
+              "comment": "Optional name of the input.\nNote that this is the only member which is not derived from the output currently connected."
+            }
+          }
+        },
+        "VectorMaterialInput": {
+          "properties": {
+            "Expression": {
+              "comment": "Material expression that this input is connected to, or NULL if not connected."
+            },
+            "OutputIndex": {
+              "comment": "Index into Expression's outputs array that this input is connected to."
+            },
+            "InputName": {
+              "comment": "Optional name of the input.\nNote that this is the only member which is not derived from the output currently connected."
+            }
+          }
+        },
+        "Vector2MaterialInput": {
           "properties": {
             "Expression": {
               "comment": "Material expression that this input is connected to, or NULL if not connected."
@@ -19992,8 +20317,54 @@
             }
           }
         },
+        "FontParameterValueOverTime": {
+          "properties": {
+            "StartTime": {
+              "comment": "when this is parameter is to start \"ticking\" then this value will be set to the current game time"
+            },
+            "bLoop": {
+              "comment": "if true, then the CycleTime is the loop time and time loops"
+            },
+            "bAutoActivate": {
+              "comment": "This will auto activate this param"
+            },
+            "CycleTime": {
+              "comment": "this controls time normalization and the loop time"
+            },
+            "bNormalizeTime": {
+              "comment": "if true, then the CycleTime is used to scale time so all keys are between zero and one"
+            },
+            "OffsetTime": {
+              "comment": "How much time this will wait before actually firing off. This is useful for keeping the curves being just the data for controlling the param and not a bunch of slack in the beginning (e.g. to wait N seconds then start fading)"
+            },
+            "bOffsetFromEnd": {
+              "comment": "When using OffsetTime it is nice to be able to offset from the end of the decal's lifetime (e.g. you want to fade out the decal, you want to change the color of the decal before it fades away etc.)"
+            }
+          }
+        },
         "ScalarParameterValueOverTime": {
           "properties": {
+            "StartTime": {
+              "comment": "when this is parameter is to start \"ticking\" then this value will be set to the current game time"
+            },
+            "bLoop": {
+              "comment": "if true, then the CycleTime is the loop time and time loops"
+            },
+            "bAutoActivate": {
+              "comment": "This will auto activate this param"
+            },
+            "CycleTime": {
+              "comment": "this controls time normalization and the loop time"
+            },
+            "bNormalizeTime": {
+              "comment": "if true, then the CycleTime is used to scale time so all keys are between zero and one"
+            },
+            "OffsetTime": {
+              "comment": "How much time this will wait before actually firing off. This is useful for keeping the curves being just the data for controlling the param and not a bunch of slack in the beginning (e.g. to wait N seconds then start fading)"
+            },
+            "bOffsetFromEnd": {
+              "comment": "When using OffsetTime it is nice to be able to offset from the end of the decal's lifetime (e.g. you want to fade out the decal, you want to change the color of the decal before it fades away etc.)"
+            },
             "ParameterValue": {
               "comment": "This allows MITVs to have both single scalar and curve values"
             },
@@ -20002,8 +20373,54 @@
             }
           }
         },
+        "TextureParameterValueOverTime": {
+          "properties": {
+            "StartTime": {
+              "comment": "when this is parameter is to start \"ticking\" then this value will be set to the current game time"
+            },
+            "bLoop": {
+              "comment": "if true, then the CycleTime is the loop time and time loops"
+            },
+            "bAutoActivate": {
+              "comment": "This will auto activate this param"
+            },
+            "CycleTime": {
+              "comment": "this controls time normalization and the loop time"
+            },
+            "bNormalizeTime": {
+              "comment": "if true, then the CycleTime is used to scale time so all keys are between zero and one"
+            },
+            "OffsetTime": {
+              "comment": "How much time this will wait before actually firing off. This is useful for keeping the curves being just the data for controlling the param and not a bunch of slack in the beginning (e.g. to wait N seconds then start fading)"
+            },
+            "bOffsetFromEnd": {
+              "comment": "When using OffsetTime it is nice to be able to offset from the end of the decal's lifetime (e.g. you want to fade out the decal, you want to change the color of the decal before it fades away etc.)"
+            }
+          }
+        },
         "VectorParameterValueOverTime": {
           "properties": {
+            "StartTime": {
+              "comment": "when this is parameter is to start \"ticking\" then this value will be set to the current game time"
+            },
+            "bLoop": {
+              "comment": "if true, then the CycleTime is the loop time and time loops"
+            },
+            "bAutoActivate": {
+              "comment": "This will auto activate this param"
+            },
+            "CycleTime": {
+              "comment": "this controls time normalization and the loop time"
+            },
+            "bNormalizeTime": {
+              "comment": "if true, then the CycleTime is used to scale time so all keys are between zero and one"
+            },
+            "OffsetTime": {
+              "comment": "How much time this will wait before actually firing off. This is useful for keeping the curves being just the data for controlling the param and not a bunch of slack in the beginning (e.g. to wait N seconds then start fading)"
+            },
+            "bOffsetFromEnd": {
+              "comment": "When using OffsetTime it is nice to be able to offset from the end of the decal's lifetime (e.g. you want to fade out the decal, you want to change the color of the decal before it fades away etc.)"
+            },
             "ParameterValueCurve": {
               "comment": "This will automatically be used if there are any values in this Curve"
             }
@@ -20011,6 +20428,27 @@
         },
         "LinearColorParameterValueOverTime": {
           "properties": {
+            "StartTime": {
+              "comment": "when this is parameter is to start \"ticking\" then this value will be set to the current game time"
+            },
+            "bLoop": {
+              "comment": "if true, then the CycleTime is the loop time and time loops"
+            },
+            "bAutoActivate": {
+              "comment": "This will auto activate this param"
+            },
+            "CycleTime": {
+              "comment": "this controls time normalization and the loop time"
+            },
+            "bNormalizeTime": {
+              "comment": "if true, then the CycleTime is used to scale time so all keys are between zero and one"
+            },
+            "OffsetTime": {
+              "comment": "How much time this will wait before actually firing off. This is useful for keeping the curves being just the data for controlling the param and not a bunch of slack in the beginning (e.g. to wait N seconds then start fading)"
+            },
+            "bOffsetFromEnd": {
+              "comment": "When using OffsetTime it is nice to be able to offset from the end of the decal's lifetime (e.g. you want to fade out the decal, you want to change the color of the decal before it fades away etc.)"
+            },
             "ParameterValueCurve": {
               "comment": "This will automatically be used if there are any values in this Curve"
             }
@@ -20964,7 +21402,7 @@
           "comment": "called on the server during seamless level transitions to get the list of Actors that should be moved into the new level\nPlayerControllers, Role < ROLE_Authority Actors, and any non-Actors that are inside an Actor that is in the list\n(i.e. Object.Outer == Actor in the list)\nare all automatically moved regardless of whether they're included here\nonly dynamic (!bStatic and !bNoDelete) actors in the PersistentLevel may be moved (this includes all actors spawned during gameplay)\nthis is called for both parts of the transition because actors might change while in the middle (e.g. players might join or leave the game)",
           "params": {
             "bToEntry": "true if we are going from old level -> entry, false if we are going from entry -> new level",
-            "ActorList": "out) list of actors to maintain"
+            "ActorList": "(out) list of actors to maintain"
           }
         },
         "FindPlayerStart": {
@@ -20982,7 +21420,7 @@
             "Other": "the Pawn that wants the item",
             "ItemClass": "the Inventory class the Pawn can pick up",
             "Pickup": "the Actor containing that item (this may be a PickupFactory or it may be a DroppedPickup)",
-            "bAllowPickup": "out) whether or not the Pickup actor should give its item to Other (0 == false, anything else == true)"
+            "bAllowPickup": "(out) whether or not the Pickup actor should give its item to Other (0 == false, anything else == true)"
           },
           "returns": "whether or not to override the default behavior with the value of"
         }
@@ -21132,7 +21570,7 @@
           "params": {
             "FinalDest": "the destination desired"
           },
-          "returns": "- whether or not the final destination is reachable"
+          "returns": "whether or not the final destination is reachable"
         },
         "ComputeValidFinalDestination": {
           "comment": "will find a valid, pathable point near the passed desired destination"
@@ -21143,7 +21581,7 @@
             "out_DestActor": "output variable which goal evaluators can use to supply the 'found' actor at path finish",
             "out_DestItem": "output variable which goal evaluators can use to supply extra data to path search clients"
           },
-          "returns": "- whether the path search was successful or not"
+          "returns": "whether the path search was successful or not"
         },
         "SuggestMovePreparation": {
           "comment": "this will notify our curretn edge we're about to traverse it, and allow that edge to perform custom actions for traversal",
@@ -21162,7 +21600,7 @@
             "out_HitLoc": "hit location of obstacle line check (if any)",
             "out_HitNorm": "hit normal of surface we hit during obstacle line check (if any)"
           },
-          "returns": "- TRUE if nothing was hit (note: only collides against the obstacle mesh, not the normal mesh)"
+          "returns": "TRUE if nothing was hit (note: only collides against the obstacle mesh, not the normal mesh)"
         },
         "ObstaclePointCheck": {
           "comment": "Does a point check against the obstacle mesh",
@@ -21170,7 +21608,7 @@
             "Pt": "centroid of box to check aginast obstacle mesh",
             "Extent": "Extent of box to check against obstacl mesh"
           },
-          "returns": "- TRUE if didn't hit anything"
+          "returns": "TRUE if didn't hit anything"
         },
         "LineCheck": {
           "comment": "does a line check against the Walkable mesh",
@@ -21179,7 +21617,7 @@
             "End": "end position of the line segment to check",
             "Extent": "extent of box to be swept along line segment"
           },
-          "returns": "- TRUE if nothing was hit"
+          "returns": "TRUE if nothing was hit"
         },
         "PointCheck": {
           "comment": "Does a point check against the Walkable mesh",
@@ -21187,14 +21625,14 @@
             "Pt": "centroid of box to check against obstacle mesh",
             "Extent": "Extent of box to check against obstacle mesh"
           },
-          "returns": "- TRUE if didn't hit anything"
+          "returns": "TRUE if didn't hit anything"
         },
         "PointReachable": {
           "comment": "returns TRUE if Point/Actor is directly reachable",
           "params": {
             "Point": "point we want to test to",
-            "OverrideStartPoint": "optional) - optional override for starting position of AI (default uses bot location)",
-            "bAllowHitsInEndCollisionBox": "optional) - optional.. (defaults to ON) if this is true and a hit is detected that falls within the collision cylinder of the entity, let the hit pass"
+            "OverrideStartPoint": "(optional) - optional override for starting position of AI (default uses bot location)",
+            "bAllowHitsInEndCollisionBox": "(optional) - optional.. (defaults to ON) if this is true and a hit is detected that falls within the collision cylinder of the entity, let the hit pass"
           },
           "returns": "TRUE if the point is reachable"
         },
@@ -21251,7 +21689,7 @@
           "params": {
             "FinalDest": "optional finaldest override (if not passed will use NavigationHandle.FinalDestination)"
           },
-          "returns": "- the path distance calculated"
+          "returns": "the path distance calculated"
         },
         "CopyMovePointsFromPathCache": {
           "comment": "Copies over move points into the passed vector array",
@@ -21286,7 +21724,7 @@
             "out_NewAnchorLoc": "out param stuffed with the position we found",
             "OverrideStartLoc": "optional param to override the starting location for this query (if none is given this AI's searchstart will be used)"
           },
-          "returns": "- TRUE if we found a spot"
+          "returns": "TRUE if we found a spot"
         },
         "StaticGetValidatedAnchorPosition": {
           "comment": "will get a point nearby which is in a poly that has edges outbound that support this AI",
@@ -21295,7 +21733,7 @@
             "StartCheckBaseLocation": "location to start looking (to find poitns near)",
             "Extent": "extent of the AI we're trying to find a spot for"
           },
-          "returns": "- TRUE if we found a spot"
+          "returns": "TRUE if we found a spot"
         }
       }
     },
@@ -22554,6 +22992,15 @@
         "LocalAuthSession": {
           "comment": "Contains information for an auth session created locally, where we (the local client or server) are being authenticated",
           "properties": {
+            "EndPointIP": {
+              "comment": "The IP of the client/server on the other end of the auth session"
+            },
+            "EndPointPort": {
+              "comment": "The Port of the client/server is on"
+            },
+            "EndPointUID": {
+              "comment": "The UID of the client/server on the other end of the auth session\n(NOTE: Not verified for AuthSession until AuthStatus is AUS_Authenticated)"
+            },
             "SessionUID": {
               "comment": "Platform-specific UID for the session; used for ending the local half of the session"
             }
@@ -22562,6 +23009,15 @@
         "AuthSession": {
           "comment": "Contains information for an auth session created remotely, where we are authenticating the remote client/server",
           "properties": {
+            "EndPointIP": {
+              "comment": "The IP of the client/server on the other end of the auth session"
+            },
+            "EndPointPort": {
+              "comment": "The Port of the client/server is on"
+            },
+            "EndPointUID": {
+              "comment": "The UID of the client/server on the other end of the auth session\n(NOTE: Not verified for AuthSession until AuthStatus is AUS_Authenticated)"
+            },
             "AuthStatus": {
               "comment": "The current status of the auth session"
             },
@@ -26672,6 +27128,36 @@
         "OnlineCrossTitleContent": {
           "comment": "Holds information about a single piece of cross title downloaded content",
           "properties": {
+            "ContentType": {
+              "comment": "The type of content this represents"
+            },
+            "UserIndex": {
+              "comment": "Optional user index that content is downloaded for (-1 means it's not associated with any user)"
+            },
+            "bIsCorrupt": {
+              "comment": "Whether the package is corrupt or not"
+            },
+            "DeviceId": {
+              "comment": "The device ID the DLC is on"
+            },
+            "LicenseMask": {
+              "comment": "The game specific license mask for this item"
+            },
+            "FriendlyName": {
+              "comment": "Displayable name of the content"
+            },
+            "Filename": {
+              "comment": "Non-displayable file name of the content"
+            },
+            "ContentPath": {
+              "comment": "File system usable reference to the content"
+            },
+            "ContentPackages": {
+              "comment": "List of packages in the content"
+            },
+            "ContentFiles": {
+              "comment": "List of all non-package files in the content"
+            },
             "TitleId": {
               "comment": "The title ID the content is from"
             }
@@ -26688,6 +27174,9 @@
         "OnlineArbitrationRegistrant": {
           "comment": "Struct holding the information about a single arbitration registrant",
           "properties": {
+            "PlayerNetId": {
+              "comment": "Unique id of the player involved in the arbitrated session"
+            },
             "MachineId": {
               "comment": "Unique id of the machine involved in the arbitrated session"
             },
@@ -27054,6 +27543,18 @@
         "SocialPostLinkInfo": {
           "comment": "Info needed to post an image link",
           "properties": {
+            "MessageText": {
+              "comment": "On Facebook, this is the text that the user provides to describe the image, which appears directly below the user's name"
+            },
+            "TitleText": {
+              "comment": "On Facebook, clicking this text displays the image at full size"
+            },
+            "PictureCaption": {
+              "comment": "The caption of the preview image that accompanies this post"
+            },
+            "PictureDescription": {
+              "comment": "On Facebook, this text is displayed below the caption"
+            },
             "TitleURL": {
               "comment": "Clicking on the message title text on the social networking site navigates to this URL"
             },
@@ -30910,11 +31411,49 @@
           }
         },
         "ParticleEventSpawnData": {
-          "comment": "Spawn particle event data."
+          "comment": "Spawn particle event data.",
+          "properties": {
+            "Type": {
+              "comment": "The type of event that was generated."
+            },
+            "EventName": {
+              "comment": "The name of the event."
+            },
+            "EmitterTime": {
+              "comment": "The emitter time at the event."
+            },
+            "Location": {
+              "comment": "The location of the event."
+            },
+            "Direction": {
+              "comment": "The direction of the particle at the time of the event."
+            },
+            "Velocity": {
+              "comment": "The velocity at the time of the event."
+            }
+          }
         },
         "ParticleEventDeathData": {
           "comment": "Killed particle event data.",
           "properties": {
+            "Type": {
+              "comment": "The type of event that was generated."
+            },
+            "EventName": {
+              "comment": "The name of the event."
+            },
+            "EmitterTime": {
+              "comment": "The emitter time at the event."
+            },
+            "Location": {
+              "comment": "The location of the event."
+            },
+            "Direction": {
+              "comment": "The direction of the particle at the time of the event."
+            },
+            "Velocity": {
+              "comment": "The velocity at the time of the event."
+            },
             "ParticleTime": {
               "comment": "The particle time at its death."
             }
@@ -30923,6 +31462,24 @@
         "ParticleEventCollideData": {
           "comment": "Collision particle event data.",
           "properties": {
+            "Type": {
+              "comment": "The type of event that was generated."
+            },
+            "EventName": {
+              "comment": "The name of the event."
+            },
+            "EmitterTime": {
+              "comment": "The emitter time at the event."
+            },
+            "Location": {
+              "comment": "The location of the event."
+            },
+            "Direction": {
+              "comment": "The direction of the particle at the time of the event."
+            },
+            "Velocity": {
+              "comment": "The velocity at the time of the event."
+            },
             "ParticleTime": {
               "comment": "The particle time at collision."
             },
@@ -30941,11 +31498,64 @@
           }
         },
         "ParticleEventAttractorCollideData": {
-          "comment": "Attractor collision particle event data."
+          "comment": "Attractor collision particle event data.",
+          "properties": {
+            "Type": {
+              "comment": "The type of event that was generated."
+            },
+            "EventName": {
+              "comment": "The name of the event."
+            },
+            "EmitterTime": {
+              "comment": "The emitter time at the event."
+            },
+            "Location": {
+              "comment": "The location of the event."
+            },
+            "Direction": {
+              "comment": "The direction of the particle at the time of the event."
+            },
+            "Velocity": {
+              "comment": "The velocity at the time of the event."
+            },
+            "ParticleTime": {
+              "comment": "The particle time at collision."
+            },
+            "Normal": {
+              "comment": "Normal vector in coordinate system of the returner. Zero=none."
+            },
+            "Time": {
+              "comment": "Time until hit, if line check."
+            },
+            "Item": {
+              "comment": "Primitive data item which was hit, INDEX_NONE=none."
+            },
+            "BoneName": {
+              "comment": "Name of bone we hit (for skeletal meshes)."
+            }
+          }
         },
         "ParticleEventKismetData": {
           "comment": "Kismet particle event data.",
           "properties": {
+            "Type": {
+              "comment": "The type of event that was generated."
+            },
+            "EventName": {
+              "comment": "The name of the event."
+            },
+            "EmitterTime": {
+              "comment": "The emitter time at the event."
+            },
+            "Location": {
+              "comment": "The location of the event."
+            },
+            "Direction": {
+              "comment": "The direction of the particle at the time of the event."
+            },
+            "Velocity": {
+              "comment": "The velocity at the time of the event."
+            },
             "UsePSysCompLocation": {
               "comment": "If TRUE, use the particle system component location as spawn location."
             },
@@ -32037,10 +32647,10 @@
           "params": {
             "PawnController": "optional parameter so you can pass a controller that is associated with this pawn but is not attached to it"
           },
-          "returns": "- true if controlled by a real live human on the local machine. On client, only local player's pawn returns true"
+          "returns": "true if controlled by a real live human on the local machine. On client, only local player's pawn returns true"
         },
         "IsLocallyControlled": {
-          "returns": "- true if controlled by local (not network) player"
+          "returns": "true if controlled by local (not network) player"
         },
         "IsPlayerPawn": {
           "comment": "return true if controlled by a Player (AI or human) on local machine (any controller on server, localclient's pawn on client)"
@@ -32202,6 +32812,9 @@
         },
         "AddDefaultInventory": {
           "comment": "Add Pawn default Inventory.\nCalled from GameInfo.AddDefaultInventory()"
+        },
+        "CreateInventory": {
+          "comment": "Create Inventory Item, adds it to the Pawn's Inventory\nAnd returns it for post processing."
         },
         "FindInventoryType": {
           "comment": "returns the inventory item of the requested class if it exists in this Pawn's inventory"
@@ -32666,7 +33279,7 @@
       }
     },
     "PhysicalMaterialPropertyBase": {
-      "comment": "This is the PhysicalMaterialPropertyBase which the PhysicalMaterial has.\nIndividual games should derive their own MyGamPhysicalMaterialProperty.\n\nThen inside that object you can either have a bunch of properties or have it\npoint to your game specific objects.\n\n(e.g. You have have impact sounds and impact effects for all of the weapons\nin your game. So you have an .uc object which contains the data needed per\nmaterial type and then you have your MyGamePhysicalMaterialProperty point to\nthat. )\n\nclass MyGamePhysicalMaterialProperty extends PhysicalMaterialPropertyBase\neditinlinenew;"
+      "comment": "This is the PhysicalMaterialPropertyBase which the PhysicalMaterial has.\nIndividual games should derive their own MyGamPhysicalMaterialProperty.\n\nThen inside that object you can either have a bunch of properties or have it\npoint to your game specific objects.\n\n(e.g. You have have impact sounds and impact effects for all of the weapons\nin your game. So you have an .uc object which contains the data needed per\nmaterial type and then you have your MyGamePhysicalMaterialProperty point to\nthat. )\n\nclass MyGamePhysicalMaterialProperty extends PhysicalMaterialPropertyBase\neditinlinenew;\n\nvar() editinline MyGameSpecificImpactEffects ImpactEffects;\nvar() editinline MyGameSpecificImpactSounds ImpactSounds;"
     },
     "PhysicsAsset": {
       "properties": {
@@ -33848,6 +34461,9 @@
         "PawnDied": {
           "comment": "unpossessed a pawn (because pawn was killed)"
         },
+        "CleanupPRI": {
+          "comment": "Called from Destroyed(). Cleans up PlayerReplicationInfo.\nPlayerControllers add their PRI to the gameinfo's InactivePRI list, so disconnected players can rejoin without losing their score."
+        },
         "ClientPlaySound": {
           "comment": "Play a sound client side (so only client will hear it)"
         },
@@ -33860,8 +34476,8 @@
             "ASound": "the sound to play",
             "SourceActor": "the Actor to attach the sound to (if None, attached to self)",
             "bStopWhenOwnerDestroyed": "whether the sound stops if SourceActor is destroyed",
-            "bUseLocation": "optional) - whether to use the SourceLocation parameter for the sound's location (otherwise, SourceActor's location)",
-            "SourceLocation": "optional) - if bUseLocation, the location for the sound"
+            "bUseLocation": "(optional) - whether to use the SourceLocation parameter for the sound's location (otherwise, SourceActor's location)",
+            "SourceLocation": "(optional) - if bUseLocation, the location for the sound"
           },
           "returns": "the AudioComponent that was found/created"
         },
@@ -33964,6 +34580,9 @@
         },
         "ClientAdjustPosition": {
           "comment": "- pass newloc and newvel in components so they don't get rounded"
+        },
+        "UpdatePing": {
+          "comment": "update average ping based on newly received round trip timestamp.\nOccasionally send ping updates to the server, and also adjust netspeed if connection appears to be saturated"
         },
         "SkipPositionUpdateForRM": {
           "returns": "whether we should skip the position updating in LongClientAdjustPosition() due to current or upcoming root motion\n(does not affect move acknowledgement or state transitions)"
@@ -34090,6 +34709,16 @@
         "ForceSingleNetUpdateFor": {
           "comment": "forces a full replication check of the specified Actor on only the client that owns this PlayerController\n(equivalent to setting bForceNetUpdate and bNetDirty to true, but only for that client)\nthis function has no effect if this PC is not a remote client or if the Actor is not relevant to that client"
         },
+        "GameHasEnded": {
+          "comment": "Called from game info upon end of the game, used to\ntransition to proper state."
+        },
+        "ClientGameEnded": {
+          "comment": "Replicated function called by GameHasEnded().",
+          "params": {
+            "EndGameFocus": "actor to view with camera",
+            "bIsWinner": "true if this controller is on winning team"
+          }
+        },
         "NotifyChangedWeapon": {
           "comment": "Just changed to pendingWeapon"
         },
@@ -34171,6 +34800,9 @@
         "AdjustHUDRenderSize": {
           "comment": "Get a chance to adjust the viewport size before the HUD gets rendered.\ne.g. This allows you to render HUD elements outside the cinematic black bars\n\nX,Y,SizeX,SizeY - these are already set to the viewport size. Adjust as desired."
         },
+        "OnToggleInput": {
+          "comment": "Looks at the activated input from the SeqAct_ToggleInput\nop and sets bPlayerInputEnabled accordingly."
+        },
         "ClientIgnoreMoveInput": {
           "comment": "calls IgnoreMoveInput on client"
         },
@@ -34183,11 +34815,17 @@
             "HUD": "HUD with canvas to draw on"
           }
         },
+        "OnDrawText": {
+          "comment": "Displays text according to parameters set in inAction"
+        },
         "ClientDrawKismetText": {
           "comment": "Start drawing a kismet message on the HUD"
         },
         "ClientClearKismetText": {
           "comment": "Stop drawing a kismet message on the HUD"
+        },
+        "OnSetCameraTarget": {
+          "comment": "Sets the specified view target."
         },
         "ServerCauseEvent": {
           "comment": "Attempts to match the name passed in to a SeqEvent_Console\nobject and then activate it.",
@@ -34318,7 +34956,7 @@
           "comment": "called on client during seamless level transitions to get the list of Actors that should be moved into the new level\nPlayerControllers, Role < ROLE_Authority Actors, and any non-Actors that are inside an Actor that is in the list\n(i.e. Object.Outer == Actor in the list)\nare all autmoatically moved regardless of whether they're included here\nonly dynamic (!bStatic and !bNoDelete) actors in the PersistentLevel may be moved (this includes all actors spawned during gameplay)\nthis is called for both parts of the transition because actors might change while in the middle (e.g. players might join or leave the game)\nSee: also GameInfo::GetSeamlessTravelActorList() (the function that's called on servers)",
           "params": {
             "bToEntry": "true if we are going from old level -> entry, false if we are going from entry -> new level",
-            "ActorList": "out) list of actors to maintain"
+            "ActorList": "(out) list of actors to maintain"
           }
         },
         "SeamlessTravelTo": {
@@ -34484,9 +35122,6 @@
         },
         "ConsoleKey": {
           "comment": "console control commands, useful when remote debugging so you can't touch the console the normal way"
-        },
-        "DrawDebugTextList": {
-          "comment": "Iterate through list of debug text and draw it over the associated actors in world space.\nAlso handles culling null entries, and reducing the duration for timed debug text."
         },
         "RemoveDebugText": {
           "comment": "Remove debug text for the specific actor."
@@ -34914,7 +35549,7 @@
           "comment": "Used for Averages;"
         },
         "Avatar": {
-          "comment": "The online avatar for this player. May be None if we haven't downloaded it yet, or player doesn't have one."
+          "comment": "The online avatar for this player. May be None if we haven't downloaded it yet, or player doesn't have one.\n\nnot replicated."
         }
       },
       "structs": {
@@ -34930,6 +35565,12 @@
         }
       },
       "functions": {
+        "ClientInitialize": {
+          "comment": "Called by Controller when its PlayerReplicationInfo is initially replicated.\nNow that"
+        },
+        "ReplicatedEvent": {
+          "comment": "Called when a variable with the property flag \"RepNotify\" is replicated"
+        },
         "UpdatePing": {
           "comment": "update average ping based on newly received round trip timestamp."
         },
@@ -34941,6 +35582,15 @@
         },
         "DisplayDebug": {
           "comment": "list important controller attributes on canvas"
+        },
+        "Duplicate": {
+          "comment": "Create duplicate PRI (for saving Inactive PRI)"
+        },
+        "OverrideWith": {
+          "comment": "Get overridden properties from old PRI"
+        },
+        "CopyProperties": {
+          "comment": "Copy properties which need to be saved in inactive PRI"
         },
         "SeamlessTravelTo": {
           "comment": "called by seamless travel when initializing a player on the other side - copy properties to the new PRI that should persist"
@@ -34974,6 +35624,9 @@
         }
       },
       "functions": {
+        "OnToggle": {
+          "comment": "Scripted support for toggling a playerstart, checks which\noperation to perform by looking at the action input.\n\nInput 1: turn on\nInput 2: turn off\nInput 3: toggle"
+        },
         "PostRenderFor": {
           "comment": "Hook to allow agents to render HUD overlays for themselves.\nCalled only if the agent was rendered this tick. Assumes that appropriate font has already been set\nWill be displayed if PlayerStart's bPostRenderIfNotVisible=true and the PlayerStart is added to the HUD's PostRenderedActors array."
         }
@@ -35071,6 +35724,9 @@
         },
         "CreatePortalTexture": {
           "comment": "creates and initializes a TextureRenderTarget2D with size equal to our TextureResolutionX and TextureResolutionY properties"
+        },
+        "StopsProjectile": {
+          "comment": "returns true if Projectiles should call ProcessTouch() when they touch this actor"
         }
       }
     },
@@ -35930,14 +36586,14 @@
           "comment": "Called if you want to move the physics of a component which has dynamics running (ie actor is in PHYS_RigidBody).\nBe careful calling this when this is jointed to something else, or when it does not fit in the destination (no checking is done).",
           "params": {
             "NewPos": "new position of the body",
-            "BoneName": "SkeletalMeshComponent only) if specified, the bone to change position of\nif not specified for a SkeletalMeshComponent, all bodies are moved by the delta\nbetween the desired location and that of the root body."
+            "BoneName": "(SkeletalMeshComponent only) if specified, the bone to change position of\nif not specified for a SkeletalMeshComponent, all bodies are moved by the delta\nbetween the desired location and that of the root body."
           }
         },
         "SetRBRotation": {
           "comment": "Called if you want to rotate the physics of a component which has dynamics running (ie actor is in PHYS_RigidBody).",
           "params": {
             "NewRot": "new rotation of the body",
-            "BoneName": "SkeletalMeshComponent only) if specified, the bone to change rotation of\nif not specified for a SkeletalMeshComponent, all bodies are moved by the delta\nbetween the desired rotation and that of the root body."
+            "BoneName": "(SkeletalMeshComponent only) if specified, the bone to change rotation of\nif not specified for a SkeletalMeshComponent, all bodies are moved by the delta\nbetween the desired rotation and that of the root body."
           }
         },
         "WakeRigidBody": {
@@ -40279,8 +40935,8 @@
           "comment": "returns all linked variables that are of the specified class or a subclass",
           "params": {
             "VarClass": "the class of variable to return",
-            "OutVariable": "out) the returned variable for each iteration",
-            "InDesc": "optional) if specified, only variables connected to the link with the given description are returned"
+            "OutVariable": "(out) the returned variable for each iteration",
+            "InDesc": "(optional) if specified, only variables connected to the link with the given description are returned"
           }
         },
         "ActivateOutputLink": {
@@ -40306,10 +40962,10 @@
           "comment": "Called when the version is updated, in case any special handling is desired script-side."
         },
         "PopulateLinkedVariableValues": {
-          "comment": "Copies the values from member variables contained by this sequence op into any VariableLinks attached to that member variable."
+          "comment": "Copies the values from member variables contained by this sequence op into any VariableLinks attached to that member variable.\n\nApplyPropertiesToVariables"
         },
         "PublishLinkedVariableValues": {
-          "comment": "Copies the values from all VariableLinks to the member variable [of this sequence op] associated with that VariableLink."
+          "comment": "Copies the values from all VariableLinks to the member variable [of this sequence op] associated with that VariableLink.\n\nApplyVariablesToProperties"
         },
         "Reset": {
           "comment": "Reset() - reset to initial state - used when restarting level without reloading"
@@ -43080,11 +43736,11 @@
           "comment": "Attach an ActorComponent to a Socket."
         },
         "GetSocketWorldLocationAndRotation": {
-          "comment": "Find the current world space location and rotation of a named socket on the skeletal mesh component.\nIf the socket is not found, then it returns false and does not change the OutLocation/OutRotation variables.",
+          "comment": "Find the current world space location and rotation of a named socket on the skeletal mesh component.\nIf the socket is not found, then it returns false and does not change the OutLocation/OutRotation variables.\n\n0 == World, 1 == Local (Component)",
           "params": {
             "InSocketName": "the name of the socket to find",
-            "OutLocation": "out) set to the world space location of the socket",
-            "OutRotation": "out) if specified, set to the world space rotation of the socket"
+            "OutLocation": "(out) set to the world space location of the socket",
+            "OutRotation": "(out) if specified, set to the world space rotation of the socket"
           },
           "returns": "whether or not the socket was found"
         },
@@ -43210,7 +43866,7 @@
           "comment": "returns all AnimNodes in the animation tree that are the specfied class or a subclass",
           "params": {
             "BaseClass": "base class to return",
-            "Node": "out) the returned AnimNode for each iteration"
+            "Node": "(out) the returned AnimNode for each iteration"
           }
         },
         "GetBoneQuaternion": {
@@ -43258,8 +43914,8 @@
           "comment": "finds the closest bone to the given location",
           "params": {
             "TestLocation": "the location to test against",
-            "BoneLocation": "optional, out) if specified, set to the world space location of the bone that was found, or (0,0,0) if no bone was found",
-            "IgnoreScale": "optional) if specified, only bones with scaling larger than the specified factor are considered"
+            "BoneLocation": "(optional, out) if specified, set to the world space location of the bone that was found, or (0,0,0) if no bone was found",
+            "IgnoreScale": "(optional) if specified, only bones with scaling larger than the specified factor are considered"
           },
           "returns": "the name of the bone that was found, or 'None' if no bone was found"
         },
@@ -43384,11 +44040,11 @@
           "comment": "simple generic case animation player\nrequires that the one and only animation node in the AnimTree is an AnimNodeSequence",
           "params": {
             "AnimName": "name of the animation to play",
-            "Duration": "optional) override duration for the animation",
-            "bLoop": "optional) whether the animation should loop",
+            "Duration": "(optional) override duration for the animation",
+            "bLoop": "(optional) whether the animation should loop",
             "bRestartIfAlreadyPlaying": "whether or not to restart the animation if the specified anim is already playing",
-            "StartTime": "optional) What time to start the animation at",
-            "bPlayBackwards": "optional) Play this animation backwards"
+            "StartTime": "(optional) What time to start the animation at",
+            "bPlayBackwards": "(optional) Play this animation backwards"
           }
         },
         "StopAnim": {
@@ -44724,7 +45380,7 @@
           "params": {
             "InstigatedBy": "instigator of the damage",
             "DamageType": "class",
-            "Momentum": "float)",
+            "Momentum": "(float)",
             "HurtOrigin": "origin of the damage radius.",
             "bFullDamage": "if true, damage not scaled based on distance HurtOrigin",
             "DamageCauser": "the Actor that directly caused the damage (i.e. the Projectile that exploded, the Weapon that fired, etc)"
@@ -47580,6 +48236,12 @@
         "UIAxisEmulationData": {
           "comment": "Contains parameters for emulating button presses using axis input.",
           "properties": {
+            "CurrentRepeatKey": {
+              "comment": "The name of the axis input key that is currently being held. Used to determine which type of input event\nto simulate (i.e. IE_Pressed, IE_Released, IE_Repeat)"
+            },
+            "NextRepeatTime": {
+              "comment": "The time (in seconds since the process started) when the next simulated input event will be generated."
+            },
             "bEnabled": {
               "comment": "Determines whether to emulate button presses."
             }
@@ -47864,6 +48526,33 @@
         "SubscribedInputEventParameters": {
           "comment": "Contains additional data for an input event which a widget has registered for (via UUIComp_Event::RegisterInputEvents).is\nin the correct state capable of processing is registered to handle.the data for a Stores the UIInputAlias name translated from a combination of input key, input event type, and modifier keys.",
           "properties": {
+            "PlayerIndex": {
+              "comment": "Index [into the Engine.GamePlayers array] for the player that generated this input event. If PlayerIndex is not\na valid index for the GamePlayers array, it indicates that this input event was generated by a gamepad that is not\ncurrently associated with an active player"
+            },
+            "ControllerId": {
+              "comment": "The ControllerId that generated this event. Not guaranteed to be a ControllerId associated with a valid player."
+            },
+            "InputKeyName": {
+              "comment": "Name of the input key that was generated, such as KEY_Left, KEY_Enter, etc."
+            },
+            "EventType": {
+              "comment": "The type of input event generated (i.e. IE_Released, IE_Pressed, IE_Axis, etc.)"
+            },
+            "InputDelta": {
+              "comment": "For input key events generated by analog buttons, represents the amount the button was depressed.\nFor input axis events (i.e. joystick, mouse), represents the distance the axis has traveled since the last update."
+            },
+            "DeltaTime": {
+              "comment": "For input axis events, represents the amount of time that has passed since the last update."
+            },
+            "bAltPressed": {
+              "comment": "For PC input events, tracks whether the corresponding modifier keys are pressed."
+            },
+            "bCtrlPressed": {
+              "comment": "For PC input events, tracks whether the corresponding modifier keys are pressed."
+            },
+            "bShiftPressed": {
+              "comment": "For PC input events, tracks whether the corresponding modifier keys are pressed."
+            },
             "InputAliasName": {
               "comment": "Name of the UI input alias determined from the current input key, event type, and active modifiers."
             }
@@ -48198,7 +48887,7 @@
           "comment": "If this vehicle penetrates more than this, even if going less than MinCrushSpeed, crush the pawn."
         },
         "bTurnInPlace": {
-          "comment": "AI control"
+          "comment": "AI control\n\nwhether vehicle can turn in place"
         },
         "bSeparateTurretFocus": {
           "comment": "hint for AI (for tank type turreted vehicles)"
@@ -48267,7 +48956,7 @@
           "params": {
             "InstigatedBy": "instigator of the damage",
             "DamageType": "class",
-            "Momentum": "float)",
+            "Momentum": "(float)",
             "HurtOrigin": "origin of the damage radius.",
             "DamageCauser": "the Actor that directly caused the damage (i.e. the Projectile that exploded, the Weapon that fired, etc)"
           }
@@ -48711,7 +49400,7 @@
           "params": {
             "FiringMode": "index of firing mode being used",
             "Impact": "hit information",
-            "NumHits": "opt): number of hits to apply using this impact\nthis is useful for handling multiple nearby impacts of multihit weapons (e.g. shotguns)\nwithout having to execute the entire damage code path for each one\nan omitted or <= 0 value indicates a single hit"
+            "NumHits": "(opt): number of hits to apply using this impact\nthis is useful for handling multiple nearby impacts of multihit weapons (e.g. shotguns)\nwithout having to execute the entire damage code path for each one\nan omitted or <= 0 value indicates a single hit"
           }
         },
         "ProjectileFire": {
@@ -49628,8 +50317,8 @@
           "comment": "seamlessly travels to the given URL by first loading the entry level in the background,\nswitching to it, and then loading the specified level. Does not disrupt network communication or disconnet clients.\nYou may need to implement GameInfo::GetSeamlessTravelActorList(), PlayerController::GetSeamlessTravelActorList(),\nGameInfo::PostSeamlessTravel(), and/or GameInfo::HandleSeamlessTravelPlayer() to handle preserving any information\nthat should be maintained (player teams, etc)\nThis codepath is designed for worlds that use little or no level streaming and gametypes where the game state\nis reset/reloaded when transitioning. (like UT)",
           "params": {
             "URL": "the URL to travel to; must be on the same server as the current URL",
-            "bAbsolute": "opt) - if true, URL is absolute, otherwise relative",
-            "MapPackageGuid": "opt) - the GUID of the map package to travel to - this is used to find the file when it has been autodownloaded,\nso it is only needed for clients"
+            "bAbsolute": "(opt) - if true, URL is absolute, otherwise relative",
+            "MapPackageGuid": "(opt) - the GUID of the map package to travel to - this is used to find the file when it has been autodownloaded,\nso it is only needed for clients"
           }
         },
         "IsInSeamlessTravel": {
@@ -49662,8 +50351,8 @@
         "GetDemoFrameInfo": {
           "comment": "if playing back a demo, returns the frame information for that demo",
           "params": {
-            "CurrentFrame": "optional, out) - current frame the demo playback is on",
-            "TotalFrames": "optional, out) - total number of frames in the demo"
+            "CurrentFrame": "(optional, out) - current frame the demo playback is on",
+            "TotalFrames": "(optional, out) - total number of frames in the demo"
           }
         },
         "GetDemoRewindPoints": {
@@ -50023,7 +50712,7 @@
           "comment": "Sets the viewport location and size for the movie being played"
         },
         "SetView3D": {
-          "comment": "3D View functions"
+          "comment": "3D View functions\n\nconst out - force pass by reference"
         },
         "SetMovieCanReceiveFocus": {
           "comment": "Sets whether or not a movie is allowed to receive focus. Defaults to true"
@@ -50059,13 +50748,13 @@
           "comment": "Used to create a new object of a specific ActionScript class. Note that the ASClass specified must be available in the movie you are trying to create it in!"
         },
         "ActionScriptSetFunction": {
-          "comment": "Function property setters\n\nUse this function to set function properties in ActionScript to UnrealScript delegates, using the delegate from the calling UnrealScript function.\nThis is a useful method for getting callbacks from ActionScript into UnrealScript.\n\nExample:\n// Sets OtherObject's \"onClick\" function object to the delegate specified in f\nfunction SetOnEvent(GFxObject OtherObject, delegate<OnEvent> f)\n{\n}"
+          "comment": "Function property setters\n\nUse this function to set function properties in ActionScript to UnrealScript delegates, using the delegate from the calling UnrealScript function.\nThis is a useful method for getting callbacks from ActionScript into UnrealScript.\n\nExample:\n// Sets OtherObject's \"onClick\" function object to the delegate specified in f\nfunction SetOnEvent(GFxObject OtherObject, delegate<OnEvent> f)\n{\nActionScriptSetFunction(OtherObject, \"onClick\");\n}"
         },
         "Invoke": {
           "comment": "Calls an ActionScript function on the movie, with the values from the args array as its parameters. This is slower than creating a wrapper function to call the ActionScript method\nusing one of the ActionScript*() methods below, but does not require a subclass to implement. Use this for one-off functions, or functions with variable length arguments"
         },
         "ActionScriptVoid": {
-          "comment": "ActionScript function call wrappers\n\nThese functions, when called from within a UnrealScript function, invoke an ActionScript function with the specified method name, with the parameters of the wrapping UnrealScript\nfunction. This is the preferred method for calling ActionScript functions from UnrealScript, as it is faster than Invoke, with less overhead.\n\nExample: To call the following ActionScript function from UnrealScript -\n\nUse the following UnrealScript code -\n\nfunction CallMyActionScriptFunction(string Param1, float Param2, GFxObject Param3)\n{\n}"
+          "comment": "ActionScript function call wrappers\n\nThese functions, when called from within a UnrealScript function, invoke an ActionScript function with the specified method name, with the parameters of the wrapping UnrealScript\nfunction. This is the preferred method for calling ActionScript functions from UnrealScript, as it is faster than Invoke, with less overhead.\n\nExample: To call the following ActionScript function from UnrealScript -\n\nfunction MyActionScriptFunction(Param1:String, Param2:Number, Param3:Object):Void;\n\nUse the following UnrealScript code -\n\nfunction CallMyActionScriptFunction(string Param1, float Param2, GFxObject Param3)\n{\nActionScriptVoid(\"_root.MyActionScriptFunction\");\n}"
         },
         "WidgetInitialized": {
           "comment": "Callback when a CLIK widget with enableInitCallback set to TRUE is initialized. Returns TRUE if the widget was handled, FALSE if not."
@@ -50204,13 +50893,13 @@
           "comment": "Array accessors for general element types"
         },
         "ActionScriptSetFunction": {
-          "comment": "Function property setters\n\nUse these functions to set function properties in ActionScript to UnrealScript delegates, using the delegate from the calling UnrealScript function.\nThis is a useful method for getting callbacks from ActionScript into UnrealScript.\n\nExamples:\n// Sets a ActionScript function property \"onClick\" to call back to the delegate specified in f\nfunction SetOnClick(delegate<OnClick> f)\n{\n}\n\n// Sets OtherObject's \"onClick\" function object to the delegate specified in f\nfunction SetOnEvent(GFxObject OtherObject, delegate<OnEvent> f)\n{\n}"
+          "comment": "Function property setters\n\nUse these functions to set function properties in ActionScript to UnrealScript delegates, using the delegate from the calling UnrealScript function.\nThis is a useful method for getting callbacks from ActionScript into UnrealScript.\n\nExamples:\n// Sets a ActionScript function property \"onClick\" to call back to the delegate specified in f\nfunction SetOnClick(delegate<OnClick> f)\n{\nActionScriptSetFunction(\"onClick\");\n}\n\n// Sets OtherObject's \"onClick\" function object to the delegate specified in f\nfunction SetOnEvent(GFxObject OtherObject, delegate<OnEvent> f)\n{\nActionScriptSetFunctionOn(OtherObject, \"onClick\");\n}"
         },
         "Invoke": {
           "comment": "Calls an ActionScript function on this GFxObject, with the values from the args array as its parameters. This is slower than creating a wrapper function to call the ActionScript method\nusing one of the ActionScript*() methods below, but does not require a subclass of GFxObject to implement. Use this for one-off functions, or functions with variable length arguments"
         },
         "ActionScriptVoid": {
-          "comment": "ActionScript function call wrappers\n\nThese functions, when called from within a UnrealScript function, invoke an ActionScript function with the specified method name, with the parameters of the wrapping UnrealScript\nfunction. This is the preferred method for calling ActionScript functions from UnrealScript, as it is faster than Invoke, with less overhead.\n\nExample: To call the following ActionScript function from UnrealScript -\n\nUse the following UnrealScript code -\n\nfunction CallMyActionScriptFunction(string Param1, float Param2, GFxObject Param3)\n{\n}"
+          "comment": "ActionScript function call wrappers\n\nThese functions, when called from within a UnrealScript function, invoke an ActionScript function with the specified method name, with the parameters of the wrapping UnrealScript\nfunction. This is the preferred method for calling ActionScript functions from UnrealScript, as it is faster than Invoke, with less overhead.\n\nExample: To call the following ActionScript function from UnrealScript -\n\nfunction MyActionScriptFunction(Param1:String, Param2:Number, Param3:Object):Void;\n\nUse the following UnrealScript code -\n\nfunction CallMyActionScriptFunction(string Param1, float Param2, GFxObject Param3)\n{\nActionScriptVoid(\"MyActionScriptFunction\");\n}"
         },
         "GotoAndPlay": {
           "comment": "Movie flow control functions\n\nThese functions are used for controlling movie playback and skipping around on the timeline. The string functions take a (case-sensitive) frame label to jump to,\nwhile the integer functions jump to a frame number. If the label or frame isn't found, a warning will be sent to the DevGFxUI logging channel, but the movie can still\npotentially jump frames (usually to the end of the timeline for the object)"
@@ -51415,7 +52104,18 @@
           }
         },
         "ValueRequestState": {
-          "comment": "Holds the state information used by requests that act on a value id"
+          "comment": "Holds the state information used by requests that act on a value id",
+          "properties": {
+            "McpId": {
+              "comment": "The MCP id for the request"
+            },
+            "SaveSlotId": {
+              "comment": "The save slot involved"
+            },
+            "Request": {
+              "comment": "The HTTP request object for this request"
+            }
+          }
         }
       },
       "functions": {
@@ -52101,6 +52801,18 @@
         "McpUserCloudFileInfo": {
           "comment": "Info about a user file entry as enumerated from Mcp",
           "properties": {
+            "Hash": {
+              "comment": "Hash value, if applicable, of the given file contents"
+            },
+            "DLName": {
+              "comment": "Filename as downloaded"
+            },
+            "Filename": {
+              "comment": "Logical filename, maps to the downloaded filename"
+            },
+            "FileSize": {
+              "comment": "File size"
+            },
             "CreationDate": {
               "comment": "Date/time when file was created on server"
             },
@@ -52681,6 +53393,15 @@
         "InventoryItemRequestState": {
           "comment": "Holds the state information for an outstanding inventory item request",
           "properties": {
+            "McpId": {
+              "comment": "The MCP id for the request"
+            },
+            "SaveSlotId": {
+              "comment": "The save slot involved"
+            },
+            "Request": {
+              "comment": "The HTTP request object for this request"
+            },
             "ItemId": {
               "comment": "id of the item that is being operated on. Either instance or global id"
             }
@@ -53816,6 +54537,7 @@
       }
     },
     "OnlineAuthInterfaceImpl": {
+      "comment": "Class that implements a base cross-platform version of the auth interface",
       "properties": {
         "OwningSubsystem": {
           "comment": "The owning subsystem that this object is providing an implementation for"
@@ -55493,6 +56215,15 @@
         "TitleFileWeb": {
           "comment": "Holds the data used in downloading a file along with its web request",
           "properties": {
+            "Filename": {
+              "comment": "The name of the file as requested"
+            },
+            "AsyncState": {
+              "comment": "The async state the file download is in"
+            },
+            "Data": {
+              "comment": "The buffer of data for the file"
+            },
             "StringData": {
               "comment": "web response or string data if download succeeded"
             },
@@ -55628,6 +56359,15 @@
         "TitleFileMcp": {
           "comment": "Struct that matches one download object per file for parallel downloading",
           "properties": {
+            "Filename": {
+              "comment": "The name of the file as requested"
+            },
+            "AsyncState": {
+              "comment": "The async state the file download is in"
+            },
+            "Data": {
+              "comment": "The buffer of data for the file"
+            },
             "HttpDownloader": {
               "comment": "The class that will communicate with backend to download the file"
             }
@@ -56310,6 +57050,15 @@
         "TitleFileCacheEntry": {
           "comment": "Entry for a file that has been loaded/saved or is in the process of doing so",
           "properties": {
+            "Filename": {
+              "comment": "The name of the file as requested"
+            },
+            "AsyncState": {
+              "comment": "The async state the file download is in"
+            },
+            "Data": {
+              "comment": "The buffer of data for the file"
+            },
             "LogicalName": {
               "comment": "Logical name to assign to the physical filename"
             },
@@ -56580,7 +57329,7 @@
       "comment": "WebResponse is used by WebApplication to handle most aspects of sending\nhttp information to the client. It serves as a bridge between WebApplication\nand WebConnection.",
       "properties": {
         "headers": {
-          "comment": "The correct order of sending a response is:\n\n1. define content:\nAddHeader(...), Subst(...), ClearSubst(...), LoadParsedUHTM(...), headers, CharSet,\n2. HTTPResponse(...)\n(optional, implies a 200 return when not explicitly send)\n3. SendStandardHeaders(...)\n(optional, implied by SendText(...))\n4. send content:\nIncludeUHTM(...), SendText(...)"
+          "comment": "The correct order of sending a response is:\n\n1. define content:\nAddHeader(...), Subst(...), ClearSubst(...), LoadParsedUHTM(...), headers, CharSet,\n2. HTTPResponse(...)\n(optional, implies a 200 return when not explicitly send)\n3. SendStandardHeaders(...)\n(optional, implied by SendText(...))\n4. send content:\nIncludeUHTM(...), SendText(...)\n\nheaders send before the content"
         },
         "ReplacementMap": {
           "comment": "C++ placeholder."

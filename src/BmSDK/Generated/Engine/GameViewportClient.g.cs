@@ -989,9 +989,6 @@ public partial class GameViewportClient : BmSDK.GameObject, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 84); }
     }
 
-    /// <summary>
-    /// Name: Localized transition messages.
-    /// </summary>
     public unsafe BmSDK.FString LoadingMessage
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 92); }

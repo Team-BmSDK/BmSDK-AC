@@ -14,6 +14,9 @@ namespace BmSDK.Engine;
 /// <para/>
 /// class MyGamePhysicalMaterialProperty extends PhysicalMaterialPropertyBase
 /// editinlinenew;
+/// <para/>
+/// var() editinline MyGameSpecificImpactEffects ImpactEffects;
+/// var() editinline MyGameSpecificImpactSounds ImpactSounds;
 /// </summary>
 public partial class PhysicalMaterialPropertyBase : BmSDK.GameObject, BmSDK.IGameObject
 {

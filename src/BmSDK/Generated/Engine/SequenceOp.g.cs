@@ -99,6 +99,8 @@ public partial class SequenceOp : BmSDK.Engine.SequenceObject, BmSDK.IGameObject
     private static BmSDK.Function __fn_PublishLinkedVariableValues;
     /// <summary>
     /// Copies the values from all VariableLinks to the member variable [of this sequence op] associated with that VariableLink.
+    /// <para/>
+    /// ApplyVariablesToProperties
     /// </summary>
     public unsafe virtual void PublishLinkedVariableValues()
     {
@@ -119,6 +121,8 @@ public partial class SequenceOp : BmSDK.Engine.SequenceObject, BmSDK.IGameObject
     private static BmSDK.Function __fn_PopulateLinkedVariableValues;
     /// <summary>
     /// Copies the values from member variables contained by this sequence op into any VariableLinks attached to that member variable.
+    /// <para/>
+    /// ApplyPropertiesToVariables
     /// </summary>
     public unsafe virtual void PopulateLinkedVariableValues()
     {

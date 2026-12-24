@@ -74,6 +74,16 @@ public partial class Light : BmSDK.Engine.Actor, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_OnToggle;
+    /// <summary>
+    /// Scripted support for toggling a light, checks which
+    /// operation to perform by looking at the action input.
+    /// <para/>
+    /// <list type="bullet">
+    /// <item>Input 1: turn on</item>
+    /// <item>Input 2: turn off</item>
+    /// <item>Input 3: toggle</item>
+    /// </list>
+    /// </summary>
     public unsafe virtual void OnToggle(BmSDK.Engine.SeqAct_Toggle Action)
     {
         if (__fn_OnToggle?.IsValid != true) __fn_OnToggle = this.FindFunction("OnToggle", true);

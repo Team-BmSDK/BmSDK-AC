@@ -2,8 +2,10 @@ namespace BmSDK.Engine;
 
 /// <summary>
 /// Event which is activated when the user a console command.
-/// Originator: the PlayerController for the player that typed the console command
-/// Instigator: the pawn of the player that typed the console command.
+/// <list type="bullet">
+/// <item>Originator: the PlayerController for the player that typed the console command</item>
+/// <item>Instigator: the pawn of the player that typed the console command.</item>
+/// </list>
 /// </summary>
 public partial class SeqEvent_Console : BmSDK.Engine.SequenceEvent, BmSDK.IGameObject
 {

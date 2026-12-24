@@ -254,12 +254,19 @@ public partial class UIInteraction : BmSDK.Engine.Interaction, BmSDK.IGameObject
     [StructLayout(LayoutKind.Explicit, Size = 20)]
     public partial record struct FUIAxisEmulationData
     {
+        /// <summary>
+        /// The name of the axis input key that is currently being held. Used to determine which type of input event
+        /// to simulate (i.e. IE_Pressed, IE_Released, IE_Repeat)
+        /// </summary>
         public unsafe BmSDK.FName CurrentRepeatKey
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
+        /// <summary>
+        /// The time (in seconds since the process started) when the next simulated input event will be generated.
+        /// </summary>
         public unsafe double NextRepeatTime
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<double>(Ptr + 8); }; }

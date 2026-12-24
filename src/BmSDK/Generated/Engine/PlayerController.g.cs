@@ -748,10 +748,6 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     private static BmSDK.Function __fn_DrawDebugTextList;
-    /// <summary>
-    /// Iterate through list of debug text and draw it over the associated actors in world space.
-    /// Also handles culling null entries, and reducing the duration for timed debug text.
-    /// </summary>
     public unsafe virtual void DrawDebugTextList(BmSDK.Engine.Canvas Canvas, float RenderDelta)
     {
         if (__fn_DrawDebugTextList?.IsValid != true) __fn_DrawDebugTextList = this.FindFunction("DrawDebugTextList", true);
@@ -1278,7 +1274,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     /// true if we are going from old level -&gt; entry, false if we are going from entry -&gt; new level
     /// </param>
     /// <param name="ActorList">
-    /// out) list of actors to maintain
+    /// (out) list of actors to maintain
     /// </param>
     public unsafe virtual void GetSeamlessTravelActorList(bool bToEntry, out BmSDK.TArray<BmSDK.Engine.Actor> ActorList)
     {
@@ -1865,6 +1861,9 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     private static BmSDK.Function __fn_OnSetCameraTarget;
+    /// <summary>
+    /// Sets the specified view target.
+    /// </summary>
     public unsafe virtual void OnSetCameraTarget(BmSDK.Engine.SeqAct_SetCameraTarget inAction)
     {
         if (__fn_OnSetCameraTarget?.IsValid != true) __fn_OnSetCameraTarget = this.FindFunction("OnSetCameraTarget", true);
@@ -1905,6 +1904,9 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     private static BmSDK.Function __fn_OnDrawText;
+    /// <summary>
+    /// Displays text according to parameters set in inAction
+    /// </summary>
     public unsafe virtual void OnDrawText(BmSDK.Engine.SeqAct_DrawText inAction)
     {
         if (__fn_OnDrawText?.IsValid != true) __fn_OnDrawText = this.FindFunction("OnDrawText", true);
@@ -1920,8 +1922,10 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     /// list important PlayerController variables on canvas. HUD will call DisplayDebug() on the current ViewTarget when
     /// the ShowDebug exec is used
     /// <para/>
-    /// Input: out_YL - Height of the current font
-    /// Input: out_YPos - Y position on Canvas. out_YPos += out_YL, gives position to draw text for next debug line.
+    /// <list type="bullet">
+    /// <item>Input: out_YL - Height of the current font</item>
+    /// <item>Input: out_YPos - Y position on Canvas. out_YPos += out_YL, gives position to draw text for next debug line.</item>
+    /// </list>
     /// </summary>
     /// <param name="HUD">
     /// HUD with canvas to draw on
@@ -1967,6 +1971,10 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     private static BmSDK.Function __fn_OnToggleInput;
+    /// <summary>
+    /// Looks at the activated input from the SeqAct_ToggleInput
+    /// op and sets bPlayerInputEnabled accordingly.
+    /// </summary>
     public unsafe virtual void OnToggleInput(BmSDK.Engine.SeqAct_ToggleInput inAction)
     {
         if (__fn_OnToggleInput?.IsValid != true) __fn_OnToggleInput = this.FindFunction("OnToggleInput", true);
@@ -2133,8 +2141,10 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     /// For the AI this means the Pawn's 'Eyes' ViewPoint
     /// For a Human player, this means the Camera's ViewPoint
     /// <para/>
-    /// Output: out_Location, view location of player
-    /// Output: out_rotation, view rotation of player
+    /// <list type="bullet">
+    /// <item>Output: out_Location, view location of player</item>
+    /// <item>Output: out_rotation, view rotation of player</item>
+    /// </list>
     /// </summary>
     public unsafe override void GetPlayerViewPoint(out System.Numerics.Vector3 out_Location, out BmSDK.Rotator out_Rotation)
     {
@@ -2364,6 +2374,15 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     private static BmSDK.Function __fn_ClientGameEnded;
+    /// <summary>
+    /// Replicated function called by GameHasEnded().
+    /// </summary>
+    /// <param name="EndGameFocus">
+    /// actor to view with camera
+    /// </param>
+    /// <param name="bIsWinner">
+    /// true if this controller is on winning team
+    /// </param>
     public unsafe virtual void ClientGameEnded(BmSDK.Engine.Actor EndGameFocus, bool bIsWinner)
     {
         if (__fn_ClientGameEnded?.IsValid != true) __fn_ClientGameEnded = this.FindFunction("ClientGameEnded", true);
@@ -2376,6 +2395,10 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     private static BmSDK.FName __name_GameHasEnded;
+    /// <summary>
+    /// Called from game info upon end of the game, used to
+    /// transition to proper state.
+    /// </summary>
     public unsafe override void GameHasEnded(BmSDK.Engine.Actor EndGameFocus = default, bool bIsWinner = default)
     {
         if (__name_GameHasEnded.Index == 0) __name_GameHasEnded = new("GameHasEnded");
@@ -3477,6 +3500,10 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     private static BmSDK.FName __name_CleanupPRI;
+    /// <summary>
+    /// Called from Destroyed(). Cleans up PlayerReplicationInfo.
+    /// PlayerControllers add their PRI to the gameinfo's InactivePRI list, so disconnected players can rejoin without losing their score.
+    /// </summary>
     public unsafe override void CleanupPRI()
     {
         if (__name_CleanupPRI.Index == 0) __name_CleanupPRI = new("CleanupPRI");

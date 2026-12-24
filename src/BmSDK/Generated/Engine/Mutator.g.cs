@@ -144,7 +144,7 @@ public partial class Mutator : BmSDK.Engine.Info, BmSDK.IGameObject
     /// the Actor containing that item (this may be a PickupFactory or it may be a DroppedPickup)
     /// </param>
     /// <param name="bAllowPickup">
-    /// out) whether or not the Pickup actor should give its item to Other (0 == false, anything else == true)
+    /// (out) whether or not the Pickup actor should give its item to Other (0 == false, anything else == true)
     /// </param>
     /// <returns>
     /// whether or not to override the default behavior with the value of
@@ -220,7 +220,7 @@ public partial class Mutator : BmSDK.Engine.Info, BmSDK.IGameObject
     /// true if we are going from old level -&gt; entry, false if we are going from entry -&gt; new level
     /// </param>
     /// <param name="ActorList">
-    /// out) list of actors to maintain
+    /// (out) list of actors to maintain
     /// </param>
     public unsafe virtual void GetSeamlessTravelActorList(bool bToEntry, out BmSDK.TArray<BmSDK.Engine.Actor> ActorList)
     {

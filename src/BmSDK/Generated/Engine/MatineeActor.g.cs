@@ -321,17 +321,21 @@ public partial class MatineeActor : BmSDK.Engine.Actor, BmSDK.IGameObject
 
     /// <summary>
     /// This flag is used by multiple purpose. At the end of initializtion, it will be set.
-    /// 0: not initialized
-    /// 1: called InitGroup
-    /// 2: set init interpolation or physics stuff == DONE
+    /// <list type="bullet">
+    /// <item>0: not initialized</item>
+    /// <item>1: called InitGroup</item>
+    /// <item>2: set init interpolation or physics stuff == DONE</item>
+    /// </list>
     /// </summary>
     public InlineArray<int> AIGroupInitStage => new(10, Ptr + 564, 4, this);
 
     /// <summary>
     /// This flag is used by multiple purpose. At the end of initializtion, it will be set.
-    /// 0: not initialized
-    /// 1: called InitGroup
-    /// 2: set init interpolation or physics stuff == DONE
+    /// <list type="bullet">
+    /// <item>0: not initialized</item>
+    /// <item>1: called InitGroup</item>
+    /// <item>2: set init interpolation or physics stuff == DONE</item>
+    /// </list>
     /// </summary>
     public unsafe int AIGroupInitStage_0
     {
@@ -340,9 +344,11 @@ public partial class MatineeActor : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
     /// <summary>
     /// This flag is used by multiple purpose. At the end of initializtion, it will be set.
-    /// 0: not initialized
-    /// 1: called InitGroup
-    /// 2: set init interpolation or physics stuff == DONE
+    /// <list type="bullet">
+    /// <item>0: not initialized</item>
+    /// <item>1: called InitGroup</item>
+    /// <item>2: set init interpolation or physics stuff == DONE</item>
+    /// </list>
     /// </summary>
     public unsafe int AIGroupInitStage_1
     {
@@ -351,9 +357,11 @@ public partial class MatineeActor : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
     /// <summary>
     /// This flag is used by multiple purpose. At the end of initializtion, it will be set.
-    /// 0: not initialized
-    /// 1: called InitGroup
-    /// 2: set init interpolation or physics stuff == DONE
+    /// <list type="bullet">
+    /// <item>0: not initialized</item>
+    /// <item>1: called InitGroup</item>
+    /// <item>2: set init interpolation or physics stuff == DONE</item>
+    /// </list>
     /// </summary>
     public unsafe int AIGroupInitStage_2
     {
@@ -362,9 +370,11 @@ public partial class MatineeActor : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
     /// <summary>
     /// This flag is used by multiple purpose. At the end of initializtion, it will be set.
-    /// 0: not initialized
-    /// 1: called InitGroup
-    /// 2: set init interpolation or physics stuff == DONE
+    /// <list type="bullet">
+    /// <item>0: not initialized</item>
+    /// <item>1: called InitGroup</item>
+    /// <item>2: set init interpolation or physics stuff == DONE</item>
+    /// </list>
     /// </summary>
     public unsafe int AIGroupInitStage_3
     {
@@ -373,9 +383,11 @@ public partial class MatineeActor : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
     /// <summary>
     /// This flag is used by multiple purpose. At the end of initializtion, it will be set.
-    /// 0: not initialized
-    /// 1: called InitGroup
-    /// 2: set init interpolation or physics stuff == DONE
+    /// <list type="bullet">
+    /// <item>0: not initialized</item>
+    /// <item>1: called InitGroup</item>
+    /// <item>2: set init interpolation or physics stuff == DONE</item>
+    /// </list>
     /// </summary>
     public unsafe int AIGroupInitStage_4
     {
@@ -384,9 +396,11 @@ public partial class MatineeActor : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
     /// <summary>
     /// This flag is used by multiple purpose. At the end of initializtion, it will be set.
-    /// 0: not initialized
-    /// 1: called InitGroup
-    /// 2: set init interpolation or physics stuff == DONE
+    /// <list type="bullet">
+    /// <item>0: not initialized</item>
+    /// <item>1: called InitGroup</item>
+    /// <item>2: set init interpolation or physics stuff == DONE</item>
+    /// </list>
     /// </summary>
     public unsafe int AIGroupInitStage_5
     {
@@ -395,9 +409,11 @@ public partial class MatineeActor : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
     /// <summary>
     /// This flag is used by multiple purpose. At the end of initializtion, it will be set.
-    /// 0: not initialized
-    /// 1: called InitGroup
-    /// 2: set init interpolation or physics stuff == DONE
+    /// <list type="bullet">
+    /// <item>0: not initialized</item>
+    /// <item>1: called InitGroup</item>
+    /// <item>2: set init interpolation or physics stuff == DONE</item>
+    /// </list>
     /// </summary>
     public unsafe int AIGroupInitStage_6
     {
@@ -406,9 +422,11 @@ public partial class MatineeActor : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
     /// <summary>
     /// This flag is used by multiple purpose. At the end of initializtion, it will be set.
-    /// 0: not initialized
-    /// 1: called InitGroup
-    /// 2: set init interpolation or physics stuff == DONE
+    /// <list type="bullet">
+    /// <item>0: not initialized</item>
+    /// <item>1: called InitGroup</item>
+    /// <item>2: set init interpolation or physics stuff == DONE</item>
+    /// </list>
     /// </summary>
     public unsafe int AIGroupInitStage_7
     {
@@ -417,9 +435,11 @@ public partial class MatineeActor : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
     /// <summary>
     /// This flag is used by multiple purpose. At the end of initializtion, it will be set.
-    /// 0: not initialized
-    /// 1: called InitGroup
-    /// 2: set init interpolation or physics stuff == DONE
+    /// <list type="bullet">
+    /// <item>0: not initialized</item>
+    /// <item>1: called InitGroup</item>
+    /// <item>2: set init interpolation or physics stuff == DONE</item>
+    /// </list>
     /// </summary>
     public unsafe int AIGroupInitStage_8
     {
@@ -428,9 +448,11 @@ public partial class MatineeActor : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
     /// <summary>
     /// This flag is used by multiple purpose. At the end of initializtion, it will be set.
-    /// 0: not initialized
-    /// 1: called InitGroup
-    /// 2: set init interpolation or physics stuff == DONE
+    /// <list type="bullet">
+    /// <item>0: not initialized</item>
+    /// <item>1: called InitGroup</item>
+    /// <item>2: set init interpolation or physics stuff == DONE</item>
+    /// </list>
     /// </summary>
     public unsafe int AIGroupInitStage_9
     {

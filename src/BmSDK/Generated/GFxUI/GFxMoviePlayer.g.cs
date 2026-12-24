@@ -321,10 +321,13 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
     /// <para/>
     /// Example: To call the following ActionScript function from UnrealScript -
     /// <para/>
+    /// function MyActionScriptFunction(Param1:String, Param2:Number, Param3:Object):Void;
+    /// <para/>
     /// Use the following UnrealScript code -
     /// <para/>
     /// function CallMyActionScriptFunction(string Param1, float Param2, GFxObject Param3)
     /// {
+    /// ActionScriptVoid("_root.MyActionScriptFunction");
     /// }
     /// </summary>
     public unsafe virtual void ActionScriptVoid(BmSDK.FString Path)
@@ -378,6 +381,7 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
     /// // Sets OtherObject's "onClick" function object to the delegate specified in f
     /// function SetOnEvent(GFxObject OtherObject, delegate&lt;OnEvent&gt; f)
     /// {
+    /// ActionScriptSetFunction(OtherObject, "onClick");
     /// }
     /// </summary>
     public unsafe virtual void ActionScriptSetFunction(BmSDK.GFxUI.GFxObject Object, BmSDK.FString Member)
@@ -1046,6 +1050,8 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
     private static BmSDK.Function __fn_SetView3D;
     /// <summary>
     /// 3D View functions
+    /// <para/>
+    /// const out - force pass by reference
     /// </summary>
     public unsafe virtual void SetView3D(out BmSDK.GameObject.FMatrix matView)
     {
@@ -1671,9 +1677,11 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
 
     /// <summary>
     /// Rendering modes for the player
-    /// <br/>- RTM_Opaque: No blending, opaque overlay
-    /// <br/>- RTM_Alpha: Use with BLEND_Translucent, doesn't support add
-    /// <br/>- RTM_AlphaComposite: Use with BLEND_AlphaComposite
+    /// <list type="bullet">
+    /// <item>RTM_Opaque: No blending, opaque overlay</item>
+    /// <item>RTM_Alpha: Use with BLEND_Translucent, doesn't support add</item>
+    /// <item>RTM_AlphaComposite: Use with BLEND_AlphaComposite</item>
+    /// </list>
     /// </summary>
     public enum GFxRenderTextureMode : byte
     {
@@ -1685,8 +1693,10 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
 
     /// <summary>
     /// Timing modes for playback of the movie
-    /// <br/>- TM_Game: Movie will be advanced using the game's delta time (i.e. pausing the game pauses the movie)
-    /// <br/>- TM_Real: Movie will proceed at normal playback speed, disregarding slomo and pause
+    /// <list type="bullet">
+    /// <item>TM_Game: Movie will be advanced using the game's delta time (i.e. pausing the game pauses the movie)</item>
+    /// <item>TM_Real: Movie will proceed at normal playback speed, disregarding slomo and pause</item>
+    /// </list>
     /// </summary>
     public enum GFxTimingMode : byte
     {

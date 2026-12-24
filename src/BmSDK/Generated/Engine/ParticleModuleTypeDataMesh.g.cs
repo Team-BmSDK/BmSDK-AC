@@ -192,16 +192,18 @@ public partial class ParticleModuleTypeDataMesh : BmSDK.Engine.ParticleModuleTyp
 
     /// <summary>
     /// The axis to lock the mesh on. This overrides TypeSpecific mesh alignment as well as the LockAxis module.
-    /// EPAL_NONE - No locking to an axis.
-    /// EPAL_X - Lock the mesh X-axis facing towards +X.
-    /// EPAL_Y - Lock the mesh X-axis facing towards +Y.
-    /// EPAL_Z - Lock the mesh X-axis facing towards +Z.
-    /// EPAL_NEGATIVE_X - Lock the mesh X-axis facing towards -X.
-    /// EPAL_NEGATIVE_Y - Lock the mesh X-axis facing towards -Y.
-    /// EPAL_NEGATIVE_Z - Lock the mesh X-axis facing towards -Z.
-    /// EPAL_ROTATE_X - Ignored for mesh emitters. Treated as EPAL_NONE.
-    /// EPAL_ROTATE_Y - Ignored for mesh emitters. Treated as EPAL_NONE.
-    /// EPAL_ROTATE_Z - Ignored for mesh emitters. Treated as EPAL_NONE.
+    /// <list type="bullet">
+    /// <item>EPAL_NONE - No locking to an axis.</item>
+    /// <item>EPAL_X - Lock the mesh X-axis facing towards +X.</item>
+    /// <item>EPAL_Y - Lock the mesh X-axis facing towards +Y.</item>
+    /// <item>EPAL_Z - Lock the mesh X-axis facing towards +Z.</item>
+    /// <item>EPAL_NEGATIVE_X - Lock the mesh X-axis facing towards -X.</item>
+    /// <item>EPAL_NEGATIVE_Y - Lock the mesh X-axis facing towards -Y.</item>
+    /// <item>EPAL_NEGATIVE_Z - Lock the mesh X-axis facing towards -Z.</item>
+    /// <item>EPAL_ROTATE_X - Ignored for mesh emitters. Treated as EPAL_NONE.</item>
+    /// <item>EPAL_ROTATE_Y - Ignored for mesh emitters. Treated as EPAL_NONE.</item>
+    /// <item>EPAL_ROTATE_Z - Ignored for mesh emitters. Treated as EPAL_NONE.</item>
+    /// </list>
     /// </summary>
     public unsafe BmSDK.Engine.ParticleModuleOrientationAxisLock.EParticleAxisLock AxisLockOption
     {

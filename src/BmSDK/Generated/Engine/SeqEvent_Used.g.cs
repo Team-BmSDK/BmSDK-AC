@@ -2,8 +2,10 @@ namespace BmSDK.Engine;
 
 /// <summary>
 /// Activated when a "usable" actor (such as a trigger) is used.
-/// Originator: the usable actor that was used
-/// Instigator: The pawn associated with the player did the using
+/// <list type="bullet">
+/// <item>Originator: the usable actor that was used</item>
+/// <item>Instigator: The pawn associated with the player did the using</item>
+/// </list>
 /// </summary>
 public partial class SeqEvent_Used : BmSDK.Engine.SequenceEvent, BmSDK.IGameObject
 {

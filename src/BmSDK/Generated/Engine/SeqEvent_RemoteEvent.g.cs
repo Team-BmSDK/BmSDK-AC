@@ -2,8 +2,10 @@ namespace BmSDK.Engine;
 
 /// <summary>
 /// Activated by the ActivateRemoteEvent action.
-/// Originator: current WorldInfo
-/// Instigator: the actor that is assigned [in editor] as the ActivateRemoteEvent action's Instigator
+/// <list type="bullet">
+/// <item>Originator: current WorldInfo</item>
+/// <item>Instigator: the actor that is assigned [in editor] as the ActivateRemoteEvent action's Instigator</item>
+/// </list>
 /// </summary>
 public partial class SeqEvent_RemoteEvent : BmSDK.Engine.SequenceEvent, BmSDK.IGameObject
 {

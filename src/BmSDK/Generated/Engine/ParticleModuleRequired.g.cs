@@ -123,11 +123,13 @@ public partial class ParticleModuleRequired : BmSDK.Engine.ParticleModule, BmSDK
 
     /// <summary>
     /// The sorting mode to use for this emitter.
-    /// PSORTMODE_None - No sorting required.
-    /// PSORTMODE_ViewProjDepth - Sort by view projected depth of the particle.
-    /// PSORTMODE_DistanceToView - Sort by distance of particle to view in world space.
-    /// PSORTMODE_Age_OldestFirst - Sort by age, oldest drawn first.
-    /// PSORTMODE_Age_NewestFirst - Sort by age, newest drawn first.
+    /// <list type="bullet">
+    /// <item>PSORTMODE_None - No sorting required.</item>
+    /// <item>PSORTMODE_ViewProjDepth - Sort by view projected depth of the particle.</item>
+    /// <item>PSORTMODE_DistanceToView - Sort by distance of particle to view in world space.</item>
+    /// <item>PSORTMODE_Age_OldestFirst - Sort by age, oldest drawn first.</item>
+    /// <item>PSORTMODE_Age_NewestFirst - Sort by age, newest drawn first.</item>
+    /// </list>
     /// </summary>
     public unsafe BmSDK.Engine.ParticleModuleRequired.EParticleSortMode SortMode
     {
@@ -378,8 +380,10 @@ public partial class ParticleModuleRequired : BmSDK.Engine.ParticleModule, BmSDK
 
     /// <summary>
     /// The amount of time (particle-relative, 0.0 to 1.0) to 'lock' on a random sub image
-    /// <br/>0.0 = change every frame
-    /// <br/>1.0 = select a random image at spawn and hold for the life of the particle
+    /// <list type="bullet">
+    /// <item>0.0 = change every frame</item>
+    /// <item>1.0 = select a random image at spawn and hold for the life of the particle</item>
+    /// </list>
     /// </summary>
     public unsafe float RandomImageTime
     {

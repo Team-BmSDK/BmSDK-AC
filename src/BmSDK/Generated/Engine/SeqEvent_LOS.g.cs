@@ -2,8 +2,10 @@ namespace BmSDK.Engine;
 
 /// <summary>
 /// Event which is activated when some pawn has a line of sight to an LOS trigger.
-/// Originator: the trigger that owns this event
-/// Instigator: the Pawn of the Player that saw the LOS trigger which owns this event
+/// <list type="bullet">
+/// <item>Originator: the trigger that owns this event</item>
+/// <item>Instigator: the Pawn of the Player that saw the LOS trigger which owns this event</item>
+/// </list>
 /// </summary>
 public partial class SeqEvent_LOS : BmSDK.Engine.SequenceEvent, BmSDK.IGameObject
 {

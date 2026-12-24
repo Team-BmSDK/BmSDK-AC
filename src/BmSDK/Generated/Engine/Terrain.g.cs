@@ -405,8 +405,10 @@ public partial class Terrain : BmSDK.Engine.Info, BmSDK.IGameObject
     /// INT LightMapSizeY = Component-&gt;SectionSizeY * StaticLightingResolution + 1;
     /// <para/>
     /// So, the maximum size of a light/shadow map for a component will be:
-    /// MaxMapSizeX = MaxComponentSize * StaticLightingResolution + 1
-    /// MaxMapSizeY = MaxComponentSize * StaticLightingResolution + 1
+    /// <list type="bullet">
+    /// <item>MaxMapSizeX = MaxComponentSize * StaticLightingResolution + 1</item>
+    /// <item>MaxMapSizeY = MaxComponentSize * StaticLightingResolution + 1</item>
+    /// </list>
     /// <para/>
     /// Be careful with the setting of StaticLightingResolution when this mode is enabled.
     /// It will be quite easy to run up a massive texture requirement on terrain!

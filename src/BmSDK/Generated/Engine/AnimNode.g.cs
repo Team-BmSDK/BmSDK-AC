@@ -346,8 +346,10 @@ public partial class AnimNode : BmSDK.Engine.AnimObject, BmSDK.IGameObject
 
     /// <summary>
     /// Curve Key
-    /// Curvename: : Morph Target name to blend
-    /// Weight: : Weight of the Morph Target
+    /// <list type="bullet">
+    /// <item>Curvename: Morph Target name to blend</item>
+    /// <item>Weight: Weight of the Morph Target</item>
+    /// </list>
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 12)]
     public partial record struct FCurveKey

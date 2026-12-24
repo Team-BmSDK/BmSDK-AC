@@ -26,6 +26,7 @@ MISLEADING = {
     "Pawn.MessagePlayer",
     "Pawn.SetDyingPhysics",
     "PlayerController.AddDebugText",
+    "PlayerController.DrawDebugTextList",
     "PlayerController.ReloadProfileSettings",
 }
 
@@ -37,7 +38,9 @@ TOKEN = re.compile(
     |\n|[{};,]|[^\S\n]+|[^\s{};,/"']+|.""",
     re.S | re.M | re.X,
 )
-BOILERPLATE = re.compile(r"copyright|^epic =|^class declaration$", re.I)
+BOILERPLATE = re.compile(r"copyright|^epic =|^class declaration$|^end standby cheat vars$", re.I)
+# Epic's own function docs start with a banner too
+EPIC_DOC = re.compile(r"/\*+\s*epic =", re.I)
 LICENSE = re.compile(r".*Licensees may use this file.*ANY PURPOSE\.?", re.S)
 BANNER = re.compile(r"([-=*~/#])\1{7,}")
 CODE = re.compile(
@@ -47,7 +50,7 @@ CODE = re.compile(
 TAGS = {
     **dict.fromkeys(["param", "params", "paramn", "parameter", "arapm"], "param"),
     **dict.fromkeys(["return", "returns", "erturn"], "return"),
-    **dict.fromkeys(["todo", "fixme", "debug"], "drop"),
+    **dict.fromkeys(["todo", "fixme", "debug", "name"], "drop"),
 }
 
 
@@ -62,9 +65,10 @@ def comment_lines(raw):
         line
         for line in lines
         if not BOILERPLATE.search(line)
-        and not CODE.search(line)
         and not (BANNER.search(line) and not re.search(r"\w{2}", line))
     ]
+    if all(CODE.search(line) for line in lines if line):
+        return []
     # Some blocks consist of line comments; elsewhere the slashes belong to code examples
     if all(line.startswith("//") for line in lines if line):
         lines = [line.lstrip("/ ") for line in lines]
@@ -73,7 +77,7 @@ def comment_lines(raw):
 
 def make_doc(raw, name, params=()):
     """Splits a comment into its description, parameter docs and return value doc."""
-    title = rf"^(?:class\s+)?{name}\s*(?:\.uc\b\s*[:-]?|[:.-]+(?=\s|$)|\(\)$|$)\s*"
+    title = rf"^::\w+(?:\(\))?$|^(?:class\s+|::)?{name}\s*(?:\.uc\b\s*[:-]?|[:.-]+(?=\s|$)|\(\)$|$)\s*"
     lines = comment_lines(raw)
     while lines and not (first := re.sub(title, "", lines[0], count=1, flags=re.I)):
         lines.pop(0)
@@ -83,14 +87,14 @@ def make_doc(raw, name, params=()):
     description, param_docs, returns = [], {}, []
     target = description
     for line in lines:
-        if tag := re.match(r"@\s*(\w+)[:.]?\s*(.*)", line):
+        if tag := re.match(r"@\s*(\w+)[:.]?\s*(?:[-:]\s+)?(.*)", line):
             word, line = tag.groups()
             kind = TAGS.get(word.lower())
             if word.lower() in known:
                 kind, line = "param", f"{word} {line}"
             if kind == "param":
                 target = []
-                if match := re.match(r"\W*(?:(?:in|out|optional)\b\W*)*(\w+)\W*(.*)", line, re.I):
+                if match := re.match(r"\W*(?:(?:in|out|optional)\b\W*)*(\w+)[^\w(]*(.*)", line, re.I):
                     param, line = match.groups()
                     if param.lower() in known:
                         target = param_docs.setdefault(known[param.lower()], [])
@@ -127,11 +131,16 @@ class Statement:
         above = self.above
         is_line = above.startswith("//")
         # Apart from class headers, these are headings for a group of members
-        if kind != "class" and (BANNER.search(above) or is_line and self.detached):
+        is_banner = BANNER.search(above) and not EPIC_DOC.match(above)
+        if kind != "class" and (is_banner or is_line and self.detached):
             above = ""
-        comments = [self.trailing, above] if is_line else [above, self.trailing]
-        docs = (make_doc(comment, name, params) for comment in comments)
-        return next(filter(None, docs), {})
+        doc = make_doc(above, name, params)
+        trailing = make_doc(self.trailing, name, params)
+        if is_line:
+            return trailing or doc
+        if "comment" in doc and "comment" in trailing:
+            doc["comment"] += "\n\n" + trailing["comment"]
+        return {**trailing, **doc}
 
 
 def split_statements(tokens, end=";"):
@@ -209,21 +218,21 @@ def indent_of(line):
 
 def parse_declarations(header):
     """Yields the kind, name and parameters of everything that a statement declares."""
-    if match := re.match(r"(?:class|interface)\s+(\w+)", header):
+    if match := re.match(r"(?:class|interface)\s+(\w+)", header, re.I):
         yield "class", match[1], []
-    elif match := re.match(r"(?:var\b.*\b)?enum\s+(\w+)", header, re.S):
+    elif match := re.match(r"(?:var\b.*\b)?enum\s+(\w+)", header, re.S | re.I):
         yield "enums", match[1], []
-    elif match := re.match(r"(?:var\b.*\b)?struct\b([^{]*)", header, re.S):
-        specifiers = re.sub(r"\([^)]*\)|\bextends\b.*", "", match[1], flags=re.S)
+    elif match := re.match(r"(?:var\b.*\b)?struct\b([^{]*)", header, re.S | re.I):
+        specifiers = re.sub(r"\([^)]*\)|\bextends\b.*", "", match[1], flags=re.S | re.I)
         yield "structs", re.findall(r"\w+", specifiers)[-1], []
     elif match := re.search(
-        r"\b(?:function|event|delegate)\b[^(]*?(\w+)\s*\((.*)\)", header, re.S
+        r"\b(?:function|event|delegate)\b[^(]*?(\w+)\s*\((.*)\)", header, re.S | re.I
     ):
         parts = [re.sub(r"=.*|\[.*", "", part, flags=re.S) for part in match[2].split(",")]
         params = [name for part in parts for name in re.findall(r"\w+", part)[-1:]]
         yield "functions", match[1], params
 
-    if re.match(r"var\b", header):
+    if re.match(r"var\b", header, re.I):
         previous = None
         while previous != header:
             previous = header
@@ -247,6 +256,8 @@ def parse(text):
             entry = result.setdefault(kind, {}).setdefault(name, {})
             entry.update(statement.doc(kind, name, params))
             if kind == "structs":
+                if match := re.search(r"\bextends\s+(?:\w+\.)?(\w+)", statement.header, re.I):
+                    entry["extends"] = match[1]
                 for member in split_statements(statement.body):
                     for member_kind, member_name, _ in parse_declarations(member.header):
                         docs = entry.setdefault(member_kind, {})
@@ -256,6 +267,22 @@ def parse(text):
                     value_name = re.match(r"\w+", value.header)[0]
                     entry.setdefault("values", {})[value_name] = value.doc("values", value_name)
     return prune(result)
+
+
+def inherit_struct_docs(reference):
+    """Copies member docs into child structs, because the bindings repeat the inherited members."""
+    classes = [docs for package in reference.values() for docs in package.values()]
+    structs = [(name, docs) for item in classes for name, docs in item.get("structs", {}).items()]
+    by_name = {name.lower(): docs for name, docs in structs}
+
+    def member_docs(struct):
+        parent = by_name.get(struct.get("extends", "").lower(), {})
+        return {**(member_docs(parent) if parent else {}), **struct.get("properties", {})}
+
+    inherited = [member_docs(docs) for _, docs in structs]
+    for (_, docs), members in zip(structs, inherited):
+        docs.pop("extends", None)
+        docs["properties"] = members
 
 
 def prune(node):
@@ -313,6 +340,11 @@ struct native Data extends Base
     var float A, B;
     structcpptext { /** Not a doc */ int C; }
 };
+/** Parent */
+struct Base
+{
+    var int Old; // Inherited
+};
 /* `if (Commented) {
 `log("out"); */
 /**
@@ -330,6 +362,16 @@ native(12) final `{no_calls} function bool Run(optional array<int> foo[2] = 3, i
 state S { /** In a state */ function Hidden() {} }
 /** After */
 event Last() { /* body */ }
+/* epic ==========
+ * ::Banner
+ *
+ * Real docs.
+ * ==========
+ */
+Function Banner(int Speed);
+/** Draws. @see x
+ * @param Speed (opt) - how fast */
+function Both(int Speed); // SLOW!
 /*
 // Slashes
 // in a block
@@ -341,6 +383,7 @@ function Slashes();
 function Example();
 """
     )
+    inherit_struct_docs({"Package": {"Test": result}})
     assert result == {
         "comment": "The <b>class</b>.",
         "enums": {
@@ -353,8 +396,13 @@ function Example();
         "structs": {
             "Data": {
                 "comment": "Some data",
-                "properties": {"A": {"comment": "Member, both"}, "B": {"comment": "Member, both"}},
-            }
+                "properties": {
+                    "Old": {"comment": "Inherited"},
+                    "A": {"comment": "Member, both"},
+                    "B": {"comment": "Member, both"},
+                },
+            },
+            "Base": {"comment": "Parent", "properties": {"Old": {"comment": "Inherited"}}},
         },
         "functions": {
             "Reset": {"comment": "Resets it."},
@@ -365,7 +413,12 @@ function Example();
             },
             "Last": {"comment": "After"},
             "Slashes": {"comment": "in a block"},
-            "Example": {"comment": "Usage:\n// Comment"},
+            "Example": {"comment": "Usage:\n// Comment\nRun();"},
+            "Banner": {"comment": "Real docs."},
+            "Both": {
+                "comment": "Draws. @see x\n\nSLOW!",
+                "params": {"Speed": "(opt) - how fast"},
+            },
         },
     }, result
 
@@ -382,6 +435,7 @@ def main():
             sys.exit(f"No UnrealScript sources of {package} in {sys.argv[1]}")
         reference[package] = {path.stem: parse(read_source(path)) for path in sources}
 
+    inherit_struct_docs(reference)
     text = json.dumps(prune(reference), indent=2, ensure_ascii=False)
     OUTPUT.write_text(text + "\n", encoding="utf-8", newline="\n")
 

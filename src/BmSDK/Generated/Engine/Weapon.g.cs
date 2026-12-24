@@ -252,7 +252,7 @@ public partial class Weapon : BmSDK.Engine.Inventory, BmSDK.IGameObject
     /// hit information
     /// </param>
     /// <param name="NumHits">
-    /// opt): number of hits to apply using this impact
+    /// (opt): number of hits to apply using this impact
     /// this is useful for handling multiple nearby impacts of multihit weapons (e.g. shotguns)
     /// without having to execute the entire damage code path for each one
     /// an omitted or &lt;= 0 value indicates a single hit
@@ -389,9 +389,11 @@ public partial class Weapon : BmSDK.Engine.Inventory, BmSDK.IGameObject
     private static BmSDK.Function __fn_FireAmmunition;
     /// <summary>
     /// Perform all logic associated with firing a shot
-    /// <br/>- Fires ammunition (instant hit or spawn projectile)
-    /// <br/>- Consumes ammunition
-    /// <br/>- Plays any associated effects (fire sound and whatnot)
+    /// <list type="bullet">
+    /// <item>Fires ammunition (instant hit or spawn projectile)</item>
+    /// <item>Consumes ammunition</item>
+    /// <item>Plays any associated effects (fire sound and whatnot)</item>
+    /// </list>
     /// <para/>
     /// Network: LocalPlayer and Server
     /// </summary>
@@ -1042,8 +1044,10 @@ public partial class Weapon : BmSDK.Engine.Inventory, BmSDK.IGameObject
     /// list important Weapon variables on canvas. HUD will call DisplayDebug() on the current ViewTarget when
     /// the ShowDebug exec is used
     /// <para/>
-    /// Input: out_YL - Height of the current font
-    /// Input: out_YPos - Y position on Canvas. out_YPos += out_YL, gives position to draw text for next debug line.
+    /// <list type="bullet">
+    /// <item>Input: out_YL - Height of the current font</item>
+    /// <item>Input: out_YPos - Y position on Canvas. out_YPos += out_YL, gives position to draw text for next debug line.</item>
+    /// </list>
     /// </summary>
     /// <param name="HUD">
     /// HUD with canvas to draw on
@@ -1394,9 +1398,11 @@ public partial class Weapon : BmSDK.Engine.Inventory, BmSDK.IGameObject
 
     /// <summary>
     /// This enum defines the firing type for the weapon.
-    /// EWFT_InstantHit - The weapon traces a shot to determine a hit and immediately causes an effect
-    /// EWFT_Projectile - The weapon spawns a new projectile pointed at the crosshair
-    /// EWFT_Custom - Requires a custom fire sequence
+    /// <list type="bullet">
+    /// <item>EWFT_InstantHit - The weapon traces a shot to determine a hit and immediately causes an effect</item>
+    /// <item>EWFT_Projectile - The weapon spawns a new projectile pointed at the crosshair</item>
+    /// <item>EWFT_Custom - Requires a custom fire sequence</item>
+    /// </list>
     /// </summary>
     public enum EWeaponFireType : byte
     {

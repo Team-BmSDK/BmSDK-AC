@@ -2,8 +2,10 @@ namespace BmSDK.Engine;
 
 /// <summary>
 /// Event which is activated when an actor is destroyed.
-/// Originator: the Actor that was destroyed.
-/// Instigator: the Actor that was destroyed
+/// <list type="bullet">
+/// <item>Originator: the Actor that was destroyed.</item>
+/// <item>Instigator: the Actor that was destroyed</item>
+/// </list>
 /// </summary>
 public partial class SeqEvent_Destroyed : BmSDK.Engine.SequenceEvent, BmSDK.IGameObject
 {

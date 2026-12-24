@@ -95,7 +95,7 @@ public partial class SkelControlBase : BmSDK.Engine.AnimObject, BmSDK.IGameObjec
 
     /// <summary>
     /// Used to control how much affect this SkelControl has.
-    /// <br/>1.0 means fully active, 0.0 means have no affect.
+    /// 1.0 means fully active, 0.0 means have no affect.
     /// Exactly how the control ramps up depends on the specific control type.
     /// </summary>
     public unsafe float ControlStrength

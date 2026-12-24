@@ -206,9 +206,11 @@ public partial class ParticleModuleTypeDataRibbon : BmSDK.Engine.ParticleModuleT
 
     /// <summary>
     /// The 'render' axis for the trail (what axis the trail is stretched out on)
-    /// Trails_CameraUp - Traditional camera-facing trail.
-    /// Trails_SourceUp - Use the up axis of the source for each spawned particle.
-    /// Trails_WorldUp - Use the world up axis.
+    /// <list type="bullet">
+    /// <item>Trails_CameraUp - Traditional camera-facing trail.</item>
+    /// <item>Trails_SourceUp - Use the up axis of the source for each spawned particle.</item>
+    /// <item>Trails_WorldUp - Use the world up axis.</item>
+    /// </list>
     /// </summary>
     public unsafe BmSDK.Engine.ParticleModuleTypeDataRibbon.ETrailsRenderAxisOption RenderAxis
     {
