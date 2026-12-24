@@ -13,15 +13,22 @@ public static class Debug
     /// </summary>
     internal static void InitFileLog()
     {
-        var writer = new StreamWriter(
-            Path.Combine(FileUtils.GetBinariesPath(), "BmSDK.log"),
-            append: true
-        )
+        try
         {
-            AutoFlush = true,
-        };
+            var writer = new StreamWriter(
+                Path.Combine(FileUtils.GetBinariesPath(), "BmSDK.log"),
+                append: true
+            )
+            {
+                AutoFlush = true,
+            };
 
-        Trace.Listeners.Add(new TextWriterTraceListener(writer));
+            Trace.Listeners.Add(new TextWriterTraceListener(writer));
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException)
+        {
+            LogError($"Couldn't open BmSDK.log, continuing without it: {e.Message}");
+        }
     }
 
     public static void Log(
