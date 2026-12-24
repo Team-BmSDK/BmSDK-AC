@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RSeqAct_StopPlayerUsingGadgets<br/>
-/// (size = 208)
-/// (flags = 134226066)
-/// </summary>
 public partial class RSeqAct_StopPlayerUsingGadgets : BmSDK.Engine.SequenceAction, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RSeqAct_StopPlayerUsingGadgets : BmSDK.Engine.SequenceActio
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_TriedToUseGadget;
-    /// <summary>
-    /// Function: TriedToUseGadget
-    /// </summary>
     public unsafe virtual void TriedToUseGadget()
     {
         if (__fn_TriedToUseGadget?.IsValid != true) __fn_TriedToUseGadget = this.FindFunction("TriedToUseGadget", true);
@@ -92,9 +81,6 @@ public partial class RSeqAct_StopPlayerUsingGadgets : BmSDK.Engine.SequenceActio
     }
 
     private static BmSDK.FName __name_Activated;
-    /// <summary>
-    /// Function: Activated
-    /// </summary>
     public unsafe override void Activated()
     {
         if (__name_Activated.Index == 0) __name_Activated = new("Activated");
@@ -104,36 +90,24 @@ public partial class RSeqAct_StopPlayerUsingGadgets : BmSDK.Engine.SequenceActio
         return;
     }
 
-    /// <summary>
-    /// BoolProperty: bGadgets
-    /// </summary>
     public unsafe bool bGadgets
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 204) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 204); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 204); }
     }
 
-    /// <summary>
-    /// BoolProperty: bDiveThroughWindow
-    /// </summary>
     public unsafe bool bDiveThroughWindow
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 204) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 204); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 204); }
     }
 
-    /// <summary>
-    /// BoolProperty: bSmokeBombs
-    /// </summary>
     public unsafe bool bSmokeBombs
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 204) & 4) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 204); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 204); }
     }
 
-    /// <summary>
-    /// BoolProperty: bSilentTakedowns
-    /// </summary>
     public unsafe bool bSilentTakedowns
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 204) & 8) != 0; }

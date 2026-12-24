@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RRECMotor<br/>
-/// (size = 780)
-/// (flags = 8389138)
-/// </summary>
 public partial class RRECMotor : BmSDK.BmScript.RMagneticSurfaceSM, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RRECMotor : BmSDK.BmScript.RMagneticSurfaceSM, BmSDK.IGameO
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_MotorJammed;
-    /// <summary>
-    /// Function: MotorJammed
-    /// </summary>
     public unsafe override void MotorJammed()
     {
         if (__name_MotorJammed.Index == 0) __name_MotorJammed = new("MotorJammed");
@@ -92,9 +81,6 @@ public partial class RRECMotor : BmSDK.BmScript.RMagneticSurfaceSM, BmSDK.IGameO
     }
 
     private static BmSDK.FName __name_StopMotor;
-    /// <summary>
-    /// Function: StopMotor
-    /// </summary>
     public unsafe override void StopMotor()
     {
         if (__name_StopMotor.Index == 0) __name_StopMotor = new("StopMotor");
@@ -105,9 +91,6 @@ public partial class RRECMotor : BmSDK.BmScript.RMagneticSurfaceSM, BmSDK.IGameO
     }
 
     private static BmSDK.FName __name_PlayMotorDown;
-    /// <summary>
-    /// Function: PlayMotorDown
-    /// </summary>
     public unsafe override void PlayMotorDown()
     {
         if (__name_PlayMotorDown.Index == 0) __name_PlayMotorDown = new("PlayMotorDown");
@@ -118,9 +101,6 @@ public partial class RRECMotor : BmSDK.BmScript.RMagneticSurfaceSM, BmSDK.IGameO
     }
 
     private static BmSDK.FName __name_PlayMotorUp;
-    /// <summary>
-    /// Function: PlayMotorUp
-    /// </summary>
     public unsafe override void PlayMotorUp()
     {
         if (__name_PlayMotorUp.Index == 0) __name_PlayMotorUp = new("PlayMotorUp");
@@ -131,9 +111,6 @@ public partial class RRECMotor : BmSDK.BmScript.RMagneticSurfaceSM, BmSDK.IGameO
     }
 
     private static BmSDK.FName __name_PostBeginPlay;
-    /// <summary>
-    /// Function: PostBeginPlay
-    /// </summary>
     public unsafe override void PostBeginPlay()
     {
         if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
@@ -143,42 +120,27 @@ public partial class RRECMotor : BmSDK.BmScript.RMagneticSurfaceSM, BmSDK.IGameO
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: MotorMaterial
-    /// </summary>
     public unsafe BmSDK.Engine.MaterialInstanceConstant MotorMaterial
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.MaterialInstanceConstant>(Ptr + 752); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 752); }
     }
 
-    /// <summary>
-    /// FloatProperty: MotorMaterialUpSpeed
-    /// </summary>
     public unsafe float MotorMaterialUpSpeed
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 756); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 756); }
     }
 
-    /// <summary>
-    /// FloatProperty: MotorMaterialDownSpeed
-    /// </summary>
     public unsafe float MotorMaterialDownSpeed
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 760); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 760); }
     }
 
-    /// <summary>
-    /// StructProperty: MotorActivationFXOffset
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 MotorActivationFXOffset
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 764);
 
-    /// <summary>
-    /// BoolProperty: bDebugDrawFXLocation
-    /// </summary>
     public unsafe bool bDebugDrawFXLocation
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 776) & 1) != 0; }

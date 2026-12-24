@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: ZoneInfo<br/>
-/// (size = 444)
-/// (flags = 142606482)
-/// </summary>
 public partial class ZoneInfo : BmSDK.Engine.Info, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,7 +71,7 @@ public partial class ZoneInfo : BmSDK.Engine.Info, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// FloatProperty: KillZ
+    /// any actor falling below this level gets destroyed
     /// </summary>
     public unsafe float KillZ
     {
@@ -88,7 +80,7 @@ public partial class ZoneInfo : BmSDK.Engine.Info, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: SoftKill
+    /// units of grace until land
     /// </summary>
     public unsafe float SoftKill
     {
@@ -97,7 +89,7 @@ public partial class ZoneInfo : BmSDK.Engine.Info, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ClassProperty: KillZDamageType
+    /// damage type for KillZ
     /// </summary>
     public unsafe BmSDK.Class KillZDamageType
     {
@@ -106,7 +98,7 @@ public partial class ZoneInfo : BmSDK.Engine.Info, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bSoftKillZ
+    /// enable SoftKill
     /// </summary>
     public unsafe bool bSoftKillZ
     {

@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: AmbientOcclusionEffect<br/>
-/// (size = 200)
-/// (flags = 134217874)
+/// A screen space ambient occlusion implementation.
 /// </summary>
 public partial class AmbientOcclusionEffect : BmSDK.Engine.PostProcessEffect, BmSDK.IGameObject
 {
@@ -78,9 +73,6 @@ public partial class AmbientOcclusionEffect : BmSDK.Engine.PostProcessEffect, Bm
         where TComponent : class, Framework.IScriptComponent<AmbientOcclusionEffect>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// Enum: EAmbientOcclusionQuality
-    /// </summary>
     public enum EAmbientOcclusionQuality : byte
     {
         AO_High = 0,
@@ -89,54 +81,36 @@ public partial class AmbientOcclusionEffect : BmSDK.Engine.PostProcessEffect, Bm
         AO_MAX = 3,
     }
 
-    /// <summary>
-    /// FloatProperty: RSContrast
-    /// </summary>
     public unsafe float RSContrast
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 84); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 84); }
     }
 
-    /// <summary>
-    /// FloatProperty: RSRadiusMax
-    /// </summary>
     public unsafe float RSRadiusMax
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 88); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 88); }
     }
 
-    /// <summary>
-    /// FloatProperty: RSRadiusMin
-    /// </summary>
     public unsafe float RSRadiusMin
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 92); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 92); }
     }
 
-    /// <summary>
-    /// FloatProperty: RSRadiusScale
-    /// </summary>
     public unsafe float RSRadiusScale
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 96); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 96); }
     }
 
-    /// <summary>
-    /// FloatProperty: RSDepthTestRadius
-    /// </summary>
     public unsafe float RSDepthTestRadius
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 100); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 100); }
     }
 
-    /// <summary>
-    /// FloatProperty: RSEdgeThreshold
-    /// </summary>
     public unsafe float RSEdgeThreshold
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 104); }
@@ -144,13 +118,14 @@ public partial class AmbientOcclusionEffect : BmSDK.Engine.PostProcessEffect, Bm
     }
 
     /// <summary>
-    /// StructProperty: OcclusionColor
+    /// The color that will replace scene color where there is a lot of occlusion.
     /// </summary>
     public unsafe ref BmSDK.GameObject.FLinearColor OcclusionColor
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FLinearColor>(Ptr + 108);
 
     /// <summary>
-    /// FloatProperty: OcclusionPower
+    /// Power to apply to the calculated occlusion value.
+    /// <br/>Higher powers result in more contrast, but will need other factors like OcclusionScale to be tweaked as well.
     /// </summary>
     public unsafe float OcclusionPower
     {
@@ -159,7 +134,7 @@ public partial class AmbientOcclusionEffect : BmSDK.Engine.PostProcessEffect, Bm
     }
 
     /// <summary>
-    /// FloatProperty: OcclusionScale
+    /// Scale to apply to the calculated occlusion value.
     /// </summary>
     public unsafe float OcclusionScale
     {
@@ -168,7 +143,7 @@ public partial class AmbientOcclusionEffect : BmSDK.Engine.PostProcessEffect, Bm
     }
 
     /// <summary>
-    /// FloatProperty: OcclusionBias
+    /// Bias to apply to the calculated occlusion value.
     /// </summary>
     public unsafe float OcclusionBias
     {
@@ -177,7 +152,7 @@ public partial class AmbientOcclusionEffect : BmSDK.Engine.PostProcessEffect, Bm
     }
 
     /// <summary>
-    /// FloatProperty: MinOcclusion
+    /// Minimum occlusion value after all other transforms have been applied.
     /// </summary>
     public unsafe float MinOcclusion
     {
@@ -186,7 +161,7 @@ public partial class AmbientOcclusionEffect : BmSDK.Engine.PostProcessEffect, Bm
     }
 
     /// <summary>
-    /// BoolProperty: SSAO2
+    /// SSAO2 is SSAO with quality improvements, it is now the new method so the flag is no longer needed
     /// </summary>
     public unsafe bool SSAO2
     {
@@ -195,7 +170,7 @@ public partial class AmbientOcclusionEffect : BmSDK.Engine.PostProcessEffect, Bm
     }
 
     /// <summary>
-    /// BoolProperty: bAngleBasedSSAO
+    /// SSAO quality improvements, less noise, more detail, no darkening of flat surfaces, no overbright on convex, parameter retweak needed
     /// </summary>
     public unsafe bool bAngleBasedSSAO
     {
@@ -204,7 +179,7 @@ public partial class AmbientOcclusionEffect : BmSDK.Engine.PostProcessEffect, Bm
     }
 
     /// <summary>
-    /// FloatProperty: OcclusionRadius
+    /// Distance to check around each pixel for occluders, in world units.
     /// </summary>
     public unsafe float OcclusionRadius
     {
@@ -213,7 +188,7 @@ public partial class AmbientOcclusionEffect : BmSDK.Engine.PostProcessEffect, Bm
     }
 
     /// <summary>
-    /// FloatProperty: OcclusionAttenuation
+    /// Attenuation factor that determines how much to weigh in samples based on distance, larger values result in a faster falloff over distance.
     /// </summary>
     public unsafe float OcclusionAttenuation
     {
@@ -222,7 +197,7 @@ public partial class AmbientOcclusionEffect : BmSDK.Engine.PostProcessEffect, Bm
     }
 
     /// <summary>
-    /// ByteProperty: OcclusionQuality
+    /// Quality of the ambient occlusion effect. Low quality gives the best performance and is appropriate for gameplay. Medium quality smooths noise between frames at a slightly higher performance cost. High quality uses extra samples to preserve detail.
     /// </summary>
     public unsafe BmSDK.Engine.AmbientOcclusionEffect.EAmbientOcclusionQuality OcclusionQuality
     {
@@ -231,7 +206,7 @@ public partial class AmbientOcclusionEffect : BmSDK.Engine.PostProcessEffect, Bm
     }
 
     /// <summary>
-    /// FloatProperty: OcclusionFadeoutMinDistance
+    /// Distance at which to start fading out the occlusion factor, in world units. This is useful for hiding distant artifacts on skyboxes.
     /// </summary>
     public unsafe float OcclusionFadeoutMinDistance
     {
@@ -240,7 +215,7 @@ public partial class AmbientOcclusionEffect : BmSDK.Engine.PostProcessEffect, Bm
     }
 
     /// <summary>
-    /// FloatProperty: OcclusionFadeoutMaxDistance
+    /// Distance at which the occlusion factor should be fully faded, in world units.
     /// </summary>
     public unsafe float OcclusionFadeoutMaxDistance
     {
@@ -249,7 +224,7 @@ public partial class AmbientOcclusionEffect : BmSDK.Engine.PostProcessEffect, Bm
     }
 
     /// <summary>
-    /// FloatProperty: HaloDistanceThreshold
+    /// Distance in front of a pixel that an occluder must be to be considered a different object, in world units. This threshold is used to identify halo regions around nearby objects, for example a first person weapon.
     /// </summary>
     public unsafe float HaloDistanceThreshold
     {
@@ -258,7 +233,8 @@ public partial class AmbientOcclusionEffect : BmSDK.Engine.PostProcessEffect, Bm
     }
 
     /// <summary>
-    /// FloatProperty: HaloDistanceScale
+    /// Scale factor to increase HaloDistanceThreshold for distant pixels.
+    /// <br/>A value of .001 would result in HaloDistanceThreshold being 1 unit larger at a distance of 1000 world units.
     /// </summary>
     public unsafe float HaloDistanceScale
     {
@@ -267,7 +243,8 @@ public partial class AmbientOcclusionEffect : BmSDK.Engine.PostProcessEffect, Bm
     }
 
     /// <summary>
-    /// FloatProperty: HaloOcclusion
+    /// Occlusion factor to assign to samples determined to be contributing to a halo.
+    /// <br/>0 would result in full occlusion for that sample, increasing values map to quadratically decreasing occlusion values.
     /// </summary>
     public unsafe float HaloOcclusion
     {
@@ -276,7 +253,7 @@ public partial class AmbientOcclusionEffect : BmSDK.Engine.PostProcessEffect, Bm
     }
 
     /// <summary>
-    /// FloatProperty: EdgeDistanceThreshold
+    /// Difference in depth that two pixels must be to be considered an edge, and therefore not blurred across, in world units.
     /// </summary>
     public unsafe float EdgeDistanceThreshold
     {
@@ -285,7 +262,8 @@ public partial class AmbientOcclusionEffect : BmSDK.Engine.PostProcessEffect, Bm
     }
 
     /// <summary>
-    /// FloatProperty: EdgeDistanceScale
+    /// Scale factor to increase EdgeDistanceThreshold for distant pixels.
+    /// <br/>A value of .001 would result in EdgeDistanceThreshold being 1 unit larger at a distance of 1000 world units.
     /// </summary>
     public unsafe float EdgeDistanceScale
     {
@@ -294,7 +272,8 @@ public partial class AmbientOcclusionEffect : BmSDK.Engine.PostProcessEffect, Bm
     }
 
     /// <summary>
-    /// FloatProperty: FilterDistanceScale
+    /// Distance in world units which should map to the kernel size in screen space.
+    /// <br/>This is useful to reduce filter kernel size for distant pixels and keep detail, at the cost of leaving more noise in the result.
     /// </summary>
     public unsafe float FilterDistanceScale
     {
@@ -303,7 +282,7 @@ public partial class AmbientOcclusionEffect : BmSDK.Engine.PostProcessEffect, Bm
     }
 
     /// <summary>
-    /// IntProperty: FilterSize
+    /// Size of the blur filter, in pixels.
     /// </summary>
     public unsafe int FilterSize
     {
@@ -312,7 +291,8 @@ public partial class AmbientOcclusionEffect : BmSDK.Engine.PostProcessEffect, Bm
     }
 
     /// <summary>
-    /// FloatProperty: HistoryConvergenceTime
+    /// Time in which the occlusion history should approximately converge.
+    /// <br/>Longer times (.5s) allow more smoothing between frames and less noise but history streaking is more noticeable. 0 means the feature is off (less GPU performance and memory overhead)
     /// </summary>
     public unsafe float HistoryConvergenceTime
     {
@@ -321,7 +301,7 @@ public partial class AmbientOcclusionEffect : BmSDK.Engine.PostProcessEffect, Bm
     }
 
     /// <summary>
-    /// FloatProperty: HistoryWeightConvergenceTime
+    /// Time in which the weight history should approximately converge.
     /// </summary>
     public unsafe float HistoryWeightConvergenceTime
     {

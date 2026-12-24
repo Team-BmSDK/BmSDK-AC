@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RGrinderVolume<br/>
-/// (size = 484)
-/// (flags = 142606994)
-/// </summary>
 public partial class RGrinderVolume : BmSDK.Engine.BlockingVolume, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,9 +70,6 @@ public partial class RGrinderVolume : BmSDK.Engine.BlockingVolume, BmSDK.IGameOb
         where TComponent : class, Framework.IScriptComponent<RGrinderVolume>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// BoolProperty: bInstantDestruction
-    /// </summary>
     public unsafe bool bInstantDestruction
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 480) & 1) != 0; }

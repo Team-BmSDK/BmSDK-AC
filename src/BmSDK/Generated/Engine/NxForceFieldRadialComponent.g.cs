@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: NxForceFieldRadialComponent<br/>
-/// (size = 508)
-/// (flags = 2292199570)
-/// </summary>
 public partial class NxForceFieldRadialComponent : BmSDK.Engine.NxForceFieldComponent, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,7 +71,7 @@ public partial class NxForceFieldRadialComponent : BmSDK.Engine.NxForceFieldComp
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// FloatProperty: ForceStrength
+    /// Strength of the force applied by this actor. Positive forces are applied outwards.
     /// </summary>
     public unsafe float ForceStrength
     {
@@ -88,7 +80,7 @@ public partial class NxForceFieldRadialComponent : BmSDK.Engine.NxForceFieldComp
     }
 
     /// <summary>
-    /// FloatProperty: ForceRadius
+    /// Radius of influence of the force.
     /// </summary>
     public unsafe float ForceRadius
     {
@@ -96,9 +88,6 @@ public partial class NxForceFieldRadialComponent : BmSDK.Engine.NxForceFieldComp
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 492); }
     }
 
-    /// <summary>
-    /// FloatProperty: SelfRotationStrength
-    /// </summary>
     public unsafe float SelfRotationStrength
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 496); }
@@ -106,7 +95,7 @@ public partial class NxForceFieldRadialComponent : BmSDK.Engine.NxForceFieldComp
     }
 
     /// <summary>
-    /// ByteProperty: ForceFalloff
+    /// Way in which the force falls off as objects are further away from the location.
     /// </summary>
     public unsafe BmSDK.Engine.PrimitiveComponent.ERadialImpulseFalloff ForceFalloff
     {
@@ -115,7 +104,7 @@ public partial class NxForceFieldRadialComponent : BmSDK.Engine.NxForceFieldComp
     }
 
     /// <summary>
-    /// StructProperty: Kernel
+    /// custom force field kernel
     /// </summary>
     public unsafe System.IntPtr Kernel
     {

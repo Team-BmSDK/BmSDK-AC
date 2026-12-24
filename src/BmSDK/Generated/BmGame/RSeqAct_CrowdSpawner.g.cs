@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RSeqAct_CrowdSpawner<br/>
-/// (size = 300)
-/// (flags = 8210)
-/// </summary>
 public partial class RSeqAct_CrowdSpawner : BmSDK.Engine.SequenceAction, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RSeqAct_CrowdSpawner : BmSDK.Engine.SequenceAction, BmSDK.I
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_GetObjClassVersion;
-    /// <summary>
-    /// Function: GetObjClassVersion
-    /// </summary>
     public unsafe static int GetObjClassVersion()
     {
         if (__fn_GetObjClassVersion?.IsValid != true) __fn_GetObjClassVersion = StaticClass().DefaultObject.FindFunction("GetObjClassVersion", true);
@@ -92,9 +81,6 @@ public partial class RSeqAct_CrowdSpawner : BmSDK.Engine.SequenceAction, BmSDK.I
     }
 
     private static BmSDK.FName __name_Activated;
-    /// <summary>
-    /// Function: Activated
-    /// </summary>
     public unsafe override void Activated()
     {
         if (__name_Activated.Index == 0) __name_Activated = new("Activated");
@@ -104,162 +90,108 @@ public partial class RSeqAct_CrowdSpawner : BmSDK.Engine.SequenceAction, BmSDK.I
         return;
     }
 
-    /// <summary>
-    /// FloatProperty: SpawnRate
-    /// </summary>
     public unsafe float SpawnRate
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 204); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 204); }
     }
 
-    /// <summary>
-    /// IntProperty: SpawnNum
-    /// </summary>
     public unsafe int SpawnNum
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 208); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 208); }
     }
 
-    /// <summary>
-    /// FloatProperty: Remainder
-    /// </summary>
     public unsafe float Remainder
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 212); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 212); }
     }
 
-    /// <summary>
-    /// ClassProperty: AgentClass
-    /// </summary>
     public unsafe BmSDK.Class AgentClass
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Class>(Ptr + 216); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 216); }
     }
 
-    /// <summary>
-    /// FloatProperty: AwareRadius
-    /// </summary>
     public unsafe float AwareRadius
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 220); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 220); }
     }
 
-    /// <summary>
-    /// FloatProperty: AvoidOtherRadius
-    /// </summary>
     public unsafe float AvoidOtherRadius
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 224); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 224); }
     }
 
-    /// <summary>
-    /// FloatProperty: SpeedBlendStart
-    /// </summary>
     public unsafe float SpeedBlendStart
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 228); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 228); }
     }
 
-    /// <summary>
-    /// FloatProperty: SpeedBlendEnd
-    /// </summary>
     public unsafe float SpeedBlendEnd
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 232); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 232); }
     }
 
-    /// <summary>
-    /// FloatProperty: MaxYawRate
-    /// </summary>
     public unsafe float MaxYawRate
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 236); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 236); }
     }
 
-    /// <summary>
-    /// ObjectProperty: FlockMesh
-    /// </summary>
     public unsafe BmSDK.Engine.SkeletalMesh FlockMesh
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.SkeletalMesh>(Ptr + 240); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 240); }
     }
 
-    /// <summary>
-    /// ArrayProperty: FlockAnimSets
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.AnimSet> FlockAnimSets
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.AnimSet>>(Ptr + 244); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 244); }
     }
 
-    /// <summary>
-    /// NameProperty: WalkAnimName
-    /// </summary>
     public unsafe BmSDK.FName WalkAnimName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 256); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 256); }
     }
 
-    /// <summary>
-    /// NameProperty: RunAnimName
-    /// </summary>
     public unsafe BmSDK.FName RunAnimName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 264); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 264); }
     }
 
-    /// <summary>
-    /// ObjectProperty: FlockAnimTree
-    /// </summary>
     public unsafe BmSDK.Engine.AnimTree FlockAnimTree
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AnimTree>(Ptr + 272); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 272); }
     }
 
-    /// <summary>
-    /// IntProperty: Health
-    /// </summary>
     public unsafe int Health
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 276); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 276); }
     }
 
-    /// <summary>
-    /// ArrayProperty: SpawnedList
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.BmGame.RCrowdAgent> SpawnedList
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RCrowdAgent>>(Ptr + 280); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 280); }
     }
 
-    /// <summary>
-    /// FloatProperty: FlockWaveTime
-    /// </summary>
     public unsafe float FlockWaveTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 292); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 292); }
     }
 
-    /// <summary>
-    /// BoolProperty: bDrawDebugInfo
-    /// </summary>
     public unsafe bool bDrawDebugInfo
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 296) & 1) != 0; }

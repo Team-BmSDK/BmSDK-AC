@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: MaterialExpressionBumpOffset<br/>
-/// (size = 156)
-/// (flags = 134226066)
-/// </summary>
 public partial class MaterialExpressionBumpOffset : BmSDK.Engine.MaterialExpression, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,20 +70,14 @@ public partial class MaterialExpressionBumpOffset : BmSDK.Engine.MaterialExpress
         where TComponent : class, Framework.IScriptComponent<MaterialExpressionBumpOffset>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// StructProperty: Coordinate
-    /// </summary>
     public unsafe ref BmSDK.Engine.MaterialExpression.FExpressionInput Coordinate
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.MaterialExpression.FExpressionInput>(Ptr + 92);
 
-    /// <summary>
-    /// StructProperty: Height
-    /// </summary>
     public unsafe ref BmSDK.Engine.MaterialExpression.FExpressionInput Height
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.MaterialExpression.FExpressionInput>(Ptr + 120);
 
     /// <summary>
-    /// FloatProperty: HeightRatio
+    /// Perceived height as a fraction of width.
     /// </summary>
     public unsafe float HeightRatio
     {
@@ -100,7 +86,7 @@ public partial class MaterialExpressionBumpOffset : BmSDK.Engine.MaterialExpress
     }
 
     /// <summary>
-    /// FloatProperty: ReferencePlane
+    /// Height at which no offset is applied.
     /// </summary>
     public unsafe float ReferencePlane
     {

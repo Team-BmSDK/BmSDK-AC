@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: HeightFog<br/>
-/// (size = 436)
-/// (flags = 8389138)
-/// </summary>
 public partial class HeightFog : BmSDK.Engine.Info, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -80,7 +72,13 @@ public partial class HeightFog : BmSDK.Engine.Info, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_OnToggle;
     /// <summary>
-    /// Function: OnToggle
+    /// Scripted support for toggling height fog, checks which operation to perform by looking at the action input.
+    /// <para/>
+    /// <list type="bullet">
+    /// <item>Input 1: turn on</item>
+    /// <item>Input 2: turn off</item>
+    /// <item>Input 3: toggle</item>
+    /// </list>
     /// </summary>
     public unsafe virtual void OnToggle(BmSDK.Engine.SeqAct_Toggle Action)
     {
@@ -93,9 +91,6 @@ public partial class HeightFog : BmSDK.Engine.Info, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_ReplicatedEvent;
-    /// <summary>
-    /// Function: ReplicatedEvent
-    /// </summary>
     public unsafe override void ReplicatedEvent(BmSDK.FName VarName)
     {
         if (__name_ReplicatedEvent.Index == 0) __name_ReplicatedEvent = new("ReplicatedEvent");
@@ -107,9 +102,6 @@ public partial class HeightFog : BmSDK.Engine.Info, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_PostBeginPlay;
-    /// <summary>
-    /// Function: PostBeginPlay
-    /// </summary>
     public unsafe override void PostBeginPlay()
     {
         if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
@@ -119,9 +111,6 @@ public partial class HeightFog : BmSDK.Engine.Info, BmSDK.IGameObject
         return;
     }
 
-    /// <summary>
-    /// ComponentProperty: Component
-    /// </summary>
     public unsafe BmSDK.Engine.HeightFogComponent Component
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.HeightFogComponent>(Ptr + 428); }
@@ -129,7 +118,7 @@ public partial class HeightFog : BmSDK.Engine.Info, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bEnabled
+    /// replicated copy of HeightFogComponent's bEnabled property
     /// </summary>
     public unsafe bool bEnabled
     {

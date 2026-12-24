@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RSeqAct_AimPawn<br/>
-/// (size = 224)
-/// (flags = 8210)
-/// </summary>
 public partial class RSeqAct_AimPawn : BmSDK.Engine.SequenceAction, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RSeqAct_AimPawn : BmSDK.Engine.SequenceAction, BmSDK.IGameO
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_GetObjClassVersion;
-    /// <summary>
-    /// Function: GetObjClassVersion
-    /// </summary>
     public unsafe static int GetObjClassVersion()
     {
         if (__fn_GetObjClassVersion?.IsValid != true) __fn_GetObjClassVersion = StaticClass().DefaultObject.FindFunction("GetObjClassVersion", true);
@@ -92,9 +81,6 @@ public partial class RSeqAct_AimPawn : BmSDK.Engine.SequenceAction, BmSDK.IGameO
     }
 
     private static BmSDK.FName __name_Activated;
-    /// <summary>
-    /// Function: Activated
-    /// </summary>
     public unsafe override void Activated()
     {
         if (__name_Activated.Index == 0) __name_Activated = new("Activated");
@@ -104,72 +90,48 @@ public partial class RSeqAct_AimPawn : BmSDK.Engine.SequenceAction, BmSDK.IGameO
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: TargetObject
-    /// </summary>
     public unsafe BmSDK.Engine.Actor TargetObject
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Actor>(Ptr + 204); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 204); }
     }
 
-    /// <summary>
-    /// ObjectProperty: HostActor
-    /// </summary>
     public unsafe BmSDK.Engine.Actor HostActor
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Actor>(Ptr + 208); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 208); }
     }
 
-    /// <summary>
-    /// BoolProperty: bAimAt
-    /// </summary>
     public unsafe bool bAimAt
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 212) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 212); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 212); }
     }
 
-    /// <summary>
-    /// BoolProperty: bFaceAt
-    /// </summary>
     public unsafe bool bFaceAt
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 212) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 212); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 212); }
     }
 
-    /// <summary>
-    /// BoolProperty: bLookAt
-    /// </summary>
     public unsafe bool bLookAt
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 212) & 4) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 212); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 212); }
     }
 
-    /// <summary>
-    /// BoolProperty: bAllowTurning
-    /// </summary>
     public unsafe bool bAllowTurning
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 212) & 8) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 212); var newMask = value ? (currentMask | 8) : (currentMask & ~8); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 212); }
     }
 
-    /// <summary>
-    /// BoolProperty: bDisableTurning
-    /// </summary>
     public unsafe bool bDisableTurning
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 212) & 16) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 212); var newMask = value ? (currentMask | 16) : (currentMask & ~16); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 212); }
     }
 
-    /// <summary>
-    /// NameProperty: LookAtBoneName
-    /// </summary>
     public unsafe BmSDK.FName LookAtBoneName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 216); }

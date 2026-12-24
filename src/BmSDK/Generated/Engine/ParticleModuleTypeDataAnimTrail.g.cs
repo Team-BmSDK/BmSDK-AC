@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: ParticleModuleTypeDataAnimTrail<br/>
-/// (size = 84)
-/// (flags = 134221970)
+/// Provides the base data for animation-based trail emitters.
 /// </summary>
 public partial class ParticleModuleTypeDataAnimTrail : BmSDK.Engine.ParticleModuleTypeDataBase, BmSDK.IGameObject
 {
@@ -79,7 +74,7 @@ public partial class ParticleModuleTypeDataAnimTrail : BmSDK.Engine.ParticleModu
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// NameProperty: ControlEdgeName
+    /// The name of the socket that supplied the control edge for this emitter.
     /// </summary>
     public unsafe BmSDK.FName ControlEdgeName
     {
@@ -88,7 +83,7 @@ public partial class ParticleModuleTypeDataAnimTrail : BmSDK.Engine.ParticleModu
     }
 
     /// <summary>
-    /// IntProperty: SheetsPerTrail
+    /// The number of sheets to render for the trail.
     /// </summary>
     public unsafe int SheetsPerTrail
     {
@@ -97,7 +92,7 @@ public partial class ParticleModuleTypeDataAnimTrail : BmSDK.Engine.ParticleModu
     }
 
     /// <summary>
-    /// BoolProperty: bDeadTrailsOnDeactivate
+    /// If true, when the system is deactivated, mark trails as dead. This means they will still render, but will not have more particles added to them, even if the system re-activates...
     /// </summary>
     public unsafe bool bDeadTrailsOnDeactivate
     {
@@ -106,7 +101,7 @@ public partial class ParticleModuleTypeDataAnimTrail : BmSDK.Engine.ParticleModu
     }
 
     /// <summary>
-    /// BoolProperty: bClipSourceSegement
+    /// If true, do not join the trail to the source position
     /// </summary>
     public unsafe bool bClipSourceSegement
     {
@@ -115,7 +110,7 @@ public partial class ParticleModuleTypeDataAnimTrail : BmSDK.Engine.ParticleModu
     }
 
     /// <summary>
-    /// BoolProperty: bEnablePreviousTangentRecalculation
+    /// If true, recalculate the previous tangent when a new particle is spawned
     /// </summary>
     public unsafe bool bEnablePreviousTangentRecalculation
     {
@@ -124,7 +119,7 @@ public partial class ParticleModuleTypeDataAnimTrail : BmSDK.Engine.ParticleModu
     }
 
     /// <summary>
-    /// BoolProperty: bTangentRecalculationEveryFrame
+    /// If true, recalculate tangents every frame to allow velocity/acceleration to be applied
     /// </summary>
     public unsafe bool bTangentRecalculationEveryFrame
     {
@@ -133,7 +128,7 @@ public partial class ParticleModuleTypeDataAnimTrail : BmSDK.Engine.ParticleModu
     }
 
     /// <summary>
-    /// BoolProperty: bRenderGeometry
+    /// If TRUE, render the trail geometry (this should typically be on)
     /// </summary>
     public unsafe bool bRenderGeometry
     {
@@ -142,7 +137,7 @@ public partial class ParticleModuleTypeDataAnimTrail : BmSDK.Engine.ParticleModu
     }
 
     /// <summary>
-    /// BoolProperty: bRenderSpawnPoints
+    /// If TRUE, render stars at each spawned particle point along the trail
     /// </summary>
     public unsafe bool bRenderSpawnPoints
     {
@@ -151,7 +146,7 @@ public partial class ParticleModuleTypeDataAnimTrail : BmSDK.Engine.ParticleModu
     }
 
     /// <summary>
-    /// BoolProperty: bRenderTangents
+    /// If TRUE, render a line showing the tangent at each spawned particle point along the trail
     /// </summary>
     public unsafe bool bRenderTangents
     {
@@ -160,7 +155,7 @@ public partial class ParticleModuleTypeDataAnimTrail : BmSDK.Engine.ParticleModu
     }
 
     /// <summary>
-    /// BoolProperty: bRenderTessellation
+    /// If TRUE, render the tessellated path between spawned particles
     /// </summary>
     public unsafe bool bRenderTessellation
     {
@@ -169,7 +164,7 @@ public partial class ParticleModuleTypeDataAnimTrail : BmSDK.Engine.ParticleModu
     }
 
     /// <summary>
-    /// FloatProperty: TilingDistance
+    /// The (estimated) covered distance to tile the 2nd UV set at. If 0.0, a second UV set will not be passed in.
     /// </summary>
     public unsafe float TilingDistance
     {
@@ -178,7 +173,8 @@ public partial class ParticleModuleTypeDataAnimTrail : BmSDK.Engine.ParticleModu
     }
 
     /// <summary>
-    /// FloatProperty: DistanceTessellationStepSize
+    /// The distance step size for tessellation.
+    /// <br/># Tessellation Points = Trunc((Distance Between Spawned Particles) / DistanceTessellationStepSize))
     /// </summary>
     public unsafe float DistanceTessellationStepSize
     {
@@ -187,7 +183,9 @@ public partial class ParticleModuleTypeDataAnimTrail : BmSDK.Engine.ParticleModu
     }
 
     /// <summary>
-    /// FloatProperty: TangentTessellationScalar
+    /// The tangent scalar for tessellation.
+    /// <br/>Angles between tangent A and B are mapped to [0.0f .. 1.0f]
+    /// <br/>This is then multiplied by TangentTessellationScalar to give the number of points to tessellate
     /// </summary>
     public unsafe float TangentTessellationScalar
     {

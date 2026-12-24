@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: TextureRenderTarget2D<br/>
-/// (size = 252)
-/// (flags = 134217874)
+/// 2D render target texture resource. This can be used as a target for rendering as well as rendered as a regular 2D texture resource.
 /// </summary>
 public partial class TextureRenderTarget2D : BmSDK.Engine.TextureRenderTarget, BmSDK.IGameObject
 {
@@ -79,7 +74,7 @@ public partial class TextureRenderTarget2D : BmSDK.Engine.TextureRenderTarget, B
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// IntProperty: SizeX
+    /// The width of the texture.
     /// </summary>
     public unsafe int SizeX
     {
@@ -88,7 +83,7 @@ public partial class TextureRenderTarget2D : BmSDK.Engine.TextureRenderTarget, B
     }
 
     /// <summary>
-    /// IntProperty: SizeY
+    /// The height of the texture.
     /// </summary>
     public unsafe int SizeY
     {
@@ -97,7 +92,7 @@ public partial class TextureRenderTarget2D : BmSDK.Engine.TextureRenderTarget, B
     }
 
     /// <summary>
-    /// ByteProperty: Format
+    /// The format of the texture data.
     /// </summary>
     public unsafe BmSDK.Engine.Texture.EPixelFormat Format
     {
@@ -106,7 +101,7 @@ public partial class TextureRenderTarget2D : BmSDK.Engine.TextureRenderTarget, B
     }
 
     /// <summary>
-    /// ByteProperty: AddressX
+    /// The addressing mode to use for the X axis.
     /// </summary>
     public unsafe BmSDK.Engine.Texture.TextureAddress AddressX
     {
@@ -115,7 +110,7 @@ public partial class TextureRenderTarget2D : BmSDK.Engine.TextureRenderTarget, B
     }
 
     /// <summary>
-    /// ByteProperty: AddressY
+    /// The addressing mode to use for the Y axis.
     /// </summary>
     public unsafe BmSDK.Engine.Texture.TextureAddress AddressY
     {
@@ -124,13 +119,13 @@ public partial class TextureRenderTarget2D : BmSDK.Engine.TextureRenderTarget, B
     }
 
     /// <summary>
-    /// StructProperty: ClearColor
+    /// the color the texture is cleared to
     /// </summary>
     public unsafe ref BmSDK.GameObject.FLinearColor ClearColor
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FLinearColor>(Ptr + 232);
 
     /// <summary>
-    /// BoolProperty: bForceLinearGamma
+    /// True to force linear gamma space for this render target
     /// </summary>
     public unsafe bool bForceLinearGamma
     {

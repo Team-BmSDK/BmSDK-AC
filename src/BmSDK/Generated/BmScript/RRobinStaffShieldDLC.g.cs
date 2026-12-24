@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RRobinStaffShieldDLC<br/>
-/// (size = 1084)
-/// (flags = 8388658)
-/// </summary>
 public partial class RRobinStaffShieldDLC : BmSDK.BmScript.RRobinStaffShield, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RRobinStaffShieldDLC : BmSDK.BmScript.RRobinStaffShield, Bm
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_CheckAutoTarget;
-    /// <summary>
-    /// Function: CheckAutoTarget
-    /// </summary>
     public unsafe override bool CheckAutoTarget(BmSDK.Engine.Actor Target, out System.Numerics.Vector3 TargetPosition, out float OverridePriority, out float OverrideMaxRange)
     {
         if (__name_CheckAutoTarget.Index == 0) __name_CheckAutoTarget = new("CheckAutoTarget");
@@ -96,9 +85,6 @@ public partial class RRobinStaffShieldDLC : BmSDK.BmScript.RRobinStaffShield, Bm
     }
 
     private static BmSDK.FName __name_IsSameShieldAttackVolume;
-    /// <summary>
-    /// Function: IsSameShieldAttackVolume
-    /// </summary>
     public unsafe virtual bool IsSameShieldAttackVolume(BmSDK.Engine.Actor A, BmSDK.Engine.Actor B)
     {
         if (__name_IsSameShieldAttackVolume.Index == 0) __name_IsSameShieldAttackVolume = new("IsSameShieldAttackVolume");
@@ -111,9 +97,6 @@ public partial class RRobinStaffShieldDLC : BmSDK.BmScript.RRobinStaffShield, Bm
     }
 
     private static BmSDK.FName __name_GetPrimedPose;
-    /// <summary>
-    /// Function: GetPrimedPose
-    /// </summary>
     public unsafe override BmSDK.FName GetPrimedPose(out BmSDK.BmGame.RInventoryGadget.PlayerWantsToCrouch StanceIsCrouched, out BmSDK.BmGame.RAnimUtil.EMirrorChoice MirroredNess, bool InSoftCover, BmSDK.BmGame.RInventoryGadget.CoverCornerType CornerType, out BmSDK.FName OutCapeState)
     {
         if (__name_GetPrimedPose.Index == 0) __name_GetPrimedPose = new("GetPrimedPose");
@@ -129,9 +112,6 @@ public partial class RRobinStaffShieldDLC : BmSDK.BmScript.RRobinStaffShield, Bm
     }
 
     private static BmSDK.FName __name_FireGadgetCombat;
-    /// <summary>
-    /// Function: FireGadgetCombat
-    /// </summary>
     public unsafe override bool FireGadgetCombat()
     {
         if (__name_FireGadgetCombat.Index == 0) __name_FireGadgetCombat = new("FireGadgetCombat");
@@ -142,9 +122,6 @@ public partial class RRobinStaffShieldDLC : BmSDK.BmScript.RRobinStaffShield, Bm
     }
 
     private static BmSDK.FName __name_BulletShieldFadeTimer;
-    /// <summary>
-    /// Function: BulletShieldFadeTimer
-    /// </summary>
     public unsafe virtual void BulletShieldFadeTimer()
     {
         if (__name_BulletShieldFadeTimer.Index == 0) __name_BulletShieldFadeTimer = new("BulletShieldFadeTimer");
@@ -155,9 +132,6 @@ public partial class RRobinStaffShieldDLC : BmSDK.BmScript.RRobinStaffShield, Bm
     }
 
     private static BmSDK.Function __fn_GetPromptName;
-    /// <summary>
-    /// Function: GetPromptName
-    /// </summary>
     public unsafe static BmSDK.FName GetPromptName()
     {
         if (__fn_GetPromptName?.IsValid != true) __fn_GetPromptName = StaticClass().DefaultObject.FindFunction("GetPromptName", true);
@@ -168,9 +142,6 @@ public partial class RRobinStaffShieldDLC : BmSDK.BmScript.RRobinStaffShield, Bm
     }
 
     private static BmSDK.FName __name_GetGadgetClassNameForHUD;
-    /// <summary>
-    /// Function: GetGadgetClassNameForHUD
-    /// </summary>
     public unsafe override BmSDK.FName GetGadgetClassNameForHUD()
     {
         if (__name_GetGadgetClassNameForHUD.Index == 0) __name_GetGadgetClassNameForHUD = new("GetGadgetClassNameForHUD");
@@ -181,9 +152,6 @@ public partial class RRobinStaffShieldDLC : BmSDK.BmScript.RRobinStaffShield, Bm
     }
 
     private static BmSDK.FName __name_ShotBy;
-    /// <summary>
-    /// Function: ShotBy
-    /// </summary>
     public unsafe override void ShotBy(BmSDK.BmGame.RPawnCombat.FDamageInfo DmgInfo, bool animationOnly = default)
     {
         if (__name_ShotBy.Index == 0) __name_ShotBy = new("ShotBy");
@@ -196,9 +164,6 @@ public partial class RRobinStaffShieldDLC : BmSDK.BmScript.RRobinStaffShield, Bm
     }
 
     private static BmSDK.FName __name_TurretHitTimer;
-    /// <summary>
-    /// Function: TurretHitTimer
-    /// </summary>
     public unsafe virtual void TurretHitTimer()
     {
         if (__name_TurretHitTimer.Index == 0) __name_TurretHitTimer = new("TurretHitTimer");
@@ -208,45 +173,30 @@ public partial class RRobinStaffShieldDLC : BmSDK.BmScript.RRobinStaffShield, Bm
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: HitByBulletRumble
-    /// </summary>
     public unsafe BmSDK.Engine.ForceFeedbackWaveform HitByBulletRumble
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.ForceFeedbackWaveform>(Ptr + 1056); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1056); }
     }
 
-    /// <summary>
-    /// BoolProperty: bShowShieldTargetIcon
-    /// </summary>
     public unsafe bool bShowShieldTargetIcon
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1060) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1060); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 1060); }
     }
 
-    /// <summary>
-    /// FloatProperty: ShieldIconYPos
-    /// </summary>
     public unsafe float ShieldIconYPos
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 1064); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1064); }
     }
 
-    /// <summary>
-    /// FloatProperty: SlamConeAngle
-    /// </summary>
     public unsafe float SlamConeAngle
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 1068); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1068); }
     }
 
-    /// <summary>
-    /// StructProperty: ShieldBashExtraRotation
-    /// </summary>
     public unsafe ref BmSDK.Rotator ShieldBashExtraRotation
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Rotator>(Ptr + 1072);
 }

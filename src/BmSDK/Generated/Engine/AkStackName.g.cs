@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: AkStackName<br/>
-/// (size = 52)
-/// (flags = 134217874)
-/// </summary>
 public partial class AkStackName : BmSDK.Engine.AkHash, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,9 +70,6 @@ public partial class AkStackName : BmSDK.Engine.AkHash, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<AkStackName>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// StructProperty: StackColor
-    /// </summary>
     public unsafe ref BmSDK.GameObject.FColor StackColor
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FColor>(Ptr + 48);
 }

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RPhysicsGrabber<br/>
-/// (size = 1048)
-/// (flags = 142606514)
-/// </summary>
 public partial class RPhysicsGrabber : BmSDK.BmGame.RInventoryGadget, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RPhysicsGrabber : BmSDK.BmGame.RInventoryGadget, BmSDK.IGam
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_PhysObjectDetectorUpdate;
-    /// <summary>
-    /// Function: PhysObjectDetectorUpdate
-    /// </summary>
     public unsafe virtual bool PhysObjectDetectorUpdate(System.Numerics.Vector3 GrabberLocation, BmSDK.Rotator GrabberRotation, out float OutUnrealHitDistance, out BmSDK.Engine.Actor OutHitActor, out BmSDK.Engine.RB_BodyInstance OutHitBodyInstance, out System.Numerics.Vector3 OutHitShapeBoundsCentre, out System.Numerics.Vector3 OutHitShapeBoundsExtents)
     {
         if (__fn_PhysObjectDetectorUpdate?.IsValid != true) __fn_PhysObjectDetectorUpdate = this.FindFunction("PhysObjectDetectorUpdate", true);
@@ -106,9 +95,6 @@ public partial class RPhysicsGrabber : BmSDK.BmGame.RInventoryGadget, BmSDK.IGam
     }
 
     private static BmSDK.FName __name_PlayerTick;
-    /// <summary>
-    /// Function: PlayerTick
-    /// </summary>
     public unsafe override void PlayerTick(float DeltaTime)
     {
         if (__name_PlayerTick.Index == 0) __name_PlayerTick = new("PlayerTick");
@@ -120,9 +106,6 @@ public partial class RPhysicsGrabber : BmSDK.BmGame.RInventoryGadget, BmSDK.IGam
     }
 
     private static BmSDK.Function __fn_StopPhysicsDrag;
-    /// <summary>
-    /// Function: StopPhysicsDrag
-    /// </summary>
     public unsafe virtual void StopPhysicsDrag()
     {
         if (__fn_StopPhysicsDrag?.IsValid != true) __fn_StopPhysicsDrag = this.FindFunction("StopPhysicsDrag", true);
@@ -133,9 +116,6 @@ public partial class RPhysicsGrabber : BmSDK.BmGame.RInventoryGadget, BmSDK.IGam
     }
 
     private static BmSDK.Function __fn_StartPhysicsDrag;
-    /// <summary>
-    /// Function: StartPhysicsDrag
-    /// </summary>
     public unsafe virtual void StartPhysicsDrag()
     {
         if (__fn_StartPhysicsDrag?.IsValid != true) __fn_StartPhysicsDrag = this.FindFunction("StartPhysicsDrag", true);
@@ -146,9 +126,6 @@ public partial class RPhysicsGrabber : BmSDK.BmGame.RInventoryGadget, BmSDK.IGam
     }
 
     private static BmSDK.FName __name_CancelGadget;
-    /// <summary>
-    /// Function: CancelGadget
-    /// </summary>
     public unsafe override void CancelGadget()
     {
         if (__name_CancelGadget.Index == 0) __name_CancelGadget = new("CancelGadget");
@@ -159,9 +136,6 @@ public partial class RPhysicsGrabber : BmSDK.BmGame.RInventoryGadget, BmSDK.IGam
     }
 
     private static BmSDK.FName __name_GetHelpPrompt;
-    /// <summary>
-    /// Function: GetHelpPrompt
-    /// </summary>
     public unsafe override void GetHelpPrompt(BmSDK.BmGame.RHUDPrompt HelpPrompt, bool bKismetHelpOn)
     {
         if (__name_GetHelpPrompt.Index == 0) __name_GetHelpPrompt = new("GetHelpPrompt");
@@ -174,9 +148,6 @@ public partial class RPhysicsGrabber : BmSDK.BmGame.RInventoryGadget, BmSDK.IGam
     }
 
     private static BmSDK.Function __fn_GetRBBodyInstancePointerString;
-    /// <summary>
-    /// Function: GetRBBodyInstancePointerString
-    /// </summary>
     public unsafe virtual BmSDK.FString GetRBBodyInstancePointerString()
     {
         if (__fn_GetRBBodyInstancePointerString?.IsValid != true) __fn_GetRBBodyInstancePointerString = this.FindFunction("GetRBBodyInstancePointerString", true);
@@ -194,9 +165,6 @@ public partial class RPhysicsGrabber : BmSDK.BmGame.RInventoryGadget, BmSDK.IGam
     }
 
     private static BmSDK.FName __name_DrawHUD;
-    /// <summary>
-    /// Function: DrawHUD
-    /// </summary>
     public unsafe override void DrawHUD(BmSDK.Engine.HUD H)
     {
         if (__name_DrawHUD.Index == 0) __name_DrawHUD = new("DrawHUD");
@@ -208,9 +176,6 @@ public partial class RPhysicsGrabber : BmSDK.BmGame.RInventoryGadget, BmSDK.IGam
     }
 
     private static BmSDK.Function __fn_DoSurfaceTypeRender;
-    /// <summary>
-    /// Function: DoSurfaceTypeRender
-    /// </summary>
     public unsafe virtual void DoSurfaceTypeRender(BmSDK.Engine.Canvas Canvas)
     {
         if (__fn_DoSurfaceTypeRender?.IsValid != true) __fn_DoSurfaceTypeRender = this.FindFunction("DoSurfaceTypeRender", true);
@@ -222,9 +187,6 @@ public partial class RPhysicsGrabber : BmSDK.BmGame.RInventoryGadget, BmSDK.IGam
     }
 
     private static BmSDK.Function __fn_GetSurfaceType;
-    /// <summary>
-    /// Function: GetSurfaceType
-    /// </summary>
     public unsafe virtual BmSDK.Engine.Actor GetSurfaceType(out BmSDK.Engine.Actor.FTraceHitInfo HitInfo, out float Dist)
     {
         if (__fn_GetSurfaceType?.IsValid != true) __fn_GetSurfaceType = this.FindFunction("GetSurfaceType", true);
@@ -237,9 +199,6 @@ public partial class RPhysicsGrabber : BmSDK.BmGame.RInventoryGadget, BmSDK.IGam
     }
 
     private static BmSDK.Function __fn_GetStartEndTracePoints;
-    /// <summary>
-    /// Function: GetStartEndTracePoints
-    /// </summary>
     public unsafe virtual void GetStartEndTracePoints(out System.Numerics.Vector3 TraceStart, out System.Numerics.Vector3 TraceEnd)
     {
         if (__fn_GetStartEndTracePoints?.IsValid != true) __fn_GetStartEndTracePoints = this.FindFunction("GetStartEndTracePoints", true);
@@ -252,9 +211,6 @@ public partial class RPhysicsGrabber : BmSDK.BmGame.RInventoryGadget, BmSDK.IGam
     }
 
     private static BmSDK.Function __fn_GetFullName;
-    /// <summary>
-    /// Function: GetFullName
-    /// </summary>
     public unsafe virtual BmSDK.FString GetFullName(BmSDK.GameObject Obj)
     {
         if (__fn_GetFullName?.IsValid != true) __fn_GetFullName = this.FindFunction("GetFullName", true);
@@ -266,9 +222,6 @@ public partial class RPhysicsGrabber : BmSDK.BmGame.RInventoryGadget, BmSDK.IGam
     }
 
     private static BmSDK.FName __name_SecondaryButtonPressed;
-    /// <summary>
-    /// Function: SecondaryButtonPressed
-    /// </summary>
     public unsafe override void SecondaryButtonPressed()
     {
         if (__name_SecondaryButtonPressed.Index == 0) __name_SecondaryButtonPressed = new("SecondaryButtonPressed");
@@ -279,9 +232,6 @@ public partial class RPhysicsGrabber : BmSDK.BmGame.RInventoryGadget, BmSDK.IGam
     }
 
     private static BmSDK.FName __name_ButtonReleased;
-    /// <summary>
-    /// Function: ButtonReleased
-    /// </summary>
     public unsafe override void ButtonReleased()
     {
         if (__name_ButtonReleased.Index == 0) __name_ButtonReleased = new("ButtonReleased");
@@ -292,9 +242,6 @@ public partial class RPhysicsGrabber : BmSDK.BmGame.RInventoryGadget, BmSDK.IGam
     }
 
     private static BmSDK.FName __name_ButtonPressed;
-    /// <summary>
-    /// Function: ButtonPressed
-    /// </summary>
     public unsafe override void ButtonPressed()
     {
         if (__name_ButtonPressed.Index == 0) __name_ButtonPressed = new("ButtonPressed");
@@ -305,9 +252,6 @@ public partial class RPhysicsGrabber : BmSDK.BmGame.RInventoryGadget, BmSDK.IGam
     }
 
     private static BmSDK.FName __name_GetName;
-    /// <summary>
-    /// Function: GetName
-    /// </summary>
     public unsafe override BmSDK.FString GetName()
     {
         if (__name_GetName.Index == 0) __name_GetName = new("GetName");
@@ -317,93 +261,60 @@ public partial class RPhysicsGrabber : BmSDK.BmGame.RInventoryGadget, BmSDK.IGam
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(paramsPtr + 0);
     }
 
-    /// <summary>
-    /// FloatProperty: WeaponImpulse
-    /// </summary>
     public unsafe float WeaponImpulse
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 968); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 968); }
     }
 
-    /// <summary>
-    /// FloatProperty: ThrowImpulse
-    /// </summary>
     public unsafe float ThrowImpulse
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 972); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 972); }
     }
 
-    /// <summary>
-    /// ComponentProperty: PhysicsGrabber
-    /// </summary>
     public unsafe BmSDK.Engine.RB_Handle PhysicsGrabber
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.RB_Handle>(Ptr + 976); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 976); }
     }
 
-    /// <summary>
-    /// FloatProperty: HoldDistance
-    /// </summary>
     public unsafe float HoldDistance
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 980); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 980); }
     }
 
-    /// <summary>
-    /// StructProperty: HoldOrientation
-    /// </summary>
     public unsafe ref BmSDK.GameObject.FQuat HoldOrientation
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FQuat>(Ptr + 992);
 
-    /// <summary>
-    /// BoolProperty: IsPhysActorHit
-    /// </summary>
     public unsafe bool IsPhysActorHit
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1008) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1008); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 1008); }
     }
 
-    /// <summary>
-    /// FloatProperty: PhysTestHitDistance
-    /// </summary>
     public unsafe float PhysTestHitDistance
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 1012); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1012); }
     }
 
-    /// <summary>
-    /// ObjectProperty: PhysTestHitRBBodyInstance
-    /// </summary>
     public unsafe BmSDK.Engine.RB_BodyInstance PhysTestHitRBBodyInstance
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.RB_BodyInstance>(Ptr + 1016); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1016); }
     }
 
-    /// <summary>
-    /// ObjectProperty: PhysTestHitActor
-    /// </summary>
     public unsafe BmSDK.Engine.Actor PhysTestHitActor
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Actor>(Ptr + 1020); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1020); }
     }
 
-    /// <summary>
-    /// StructProperty: PhysTestShapeBoundsCentre
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 PhysTestShapeBoundsCentre
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 1024);
 
-    /// <summary>
-    /// StructProperty: PhysTestShapeBoundsExtents
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 PhysTestShapeBoundsExtents
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 1036);
 }

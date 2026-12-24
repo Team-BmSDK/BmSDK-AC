@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RCombatMove_VillainThrowBrick<br/>
-/// (size = 496)
-/// (flags = 8388626)
-/// </summary>
 public partial class RCombatMove_VillainThrowBrick : BmSDK.BmGame.RCombatMove, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RCombatMove_VillainThrowBrick : BmSDK.BmGame.RCombatMove, B
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_ExitMove;
-    /// <summary>
-    /// Function: ExitMove
-    /// </summary>
     public unsafe override void ExitMove()
     {
         if (__name_ExitMove.Index == 0) __name_ExitMove = new("ExitMove");
@@ -92,9 +81,6 @@ public partial class RCombatMove_VillainThrowBrick : BmSDK.BmGame.RCombatMove, B
     }
 
     private static BmSDK.FName __name_Initialise;
-    /// <summary>
-    /// Function: Initialise
-    /// </summary>
     public unsafe override void Initialise()
     {
         if (__name_Initialise.Index == 0) __name_Initialise = new("Initialise");
@@ -104,51 +90,33 @@ public partial class RCombatMove_VillainThrowBrick : BmSDK.BmGame.RCombatMove, B
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: Villain
-    /// </summary>
     public unsafe BmSDK.BmGame.RPawnCombat Villain
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPawnCombat>(Ptr + 464); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 464); }
     }
 
-    /// <summary>
-    /// ObjectProperty: Target
-    /// </summary>
     public unsafe BmSDK.BmGame.RPawnCombat Target
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPawnCombat>(Ptr + 468); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 468); }
     }
 
-    /// <summary>
-    /// StructProperty: ThrowID
-    /// </summary>
     public unsafe ref BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId ThrowID
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId>(Ptr + 472);
 
-    /// <summary>
-    /// ObjectProperty: ThrownObject
-    /// </summary>
     public unsafe BmSDK.BmGame.RBMCombatThrownObject ThrownObject
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RBMCombatThrownObject>(Ptr + 476); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 476); }
     }
 
-    /// <summary>
-    /// BoolProperty: bThrownBrick
-    /// </summary>
     public unsafe bool bThrownBrick
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 480) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 480); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 480); }
     }
 
-    /// <summary>
-    /// StructProperty: LastSeenTargetPos
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 LastSeenTargetPos
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 484);
 }

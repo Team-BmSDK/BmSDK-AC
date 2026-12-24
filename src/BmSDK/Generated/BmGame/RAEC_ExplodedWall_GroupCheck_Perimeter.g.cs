@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RAEC_ExplodedWall_GroupCheck_Perimeter<br/>
-/// (size = 512)
-/// (flags = 8388626)
-/// </summary>
 public partial class RAEC_ExplodedWall_GroupCheck_Perimeter : BmSDK.BmGame.RAEC_SubGroup, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RAEC_ExplodedWall_GroupCheck_Perimeter : BmSDK.BmGame.RAEC_
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_Cleanup;
-    /// <summary>
-    /// Function: Cleanup
-    /// </summary>
     public unsafe virtual void Cleanup()
     {
         if (__fn_Cleanup?.IsValid != true) __fn_Cleanup = this.FindFunction("Cleanup", true);
@@ -92,9 +81,6 @@ public partial class RAEC_ExplodedWall_GroupCheck_Perimeter : BmSDK.BmGame.RAEC_
     }
 
     private static BmSDK.Function __fn_StartDisperse;
-    /// <summary>
-    /// Function: StartDisperse
-    /// </summary>
     public unsafe virtual void StartDisperse()
     {
         if (__fn_StartDisperse?.IsValid != true) __fn_StartDisperse = this.FindFunction("StartDisperse", true);
@@ -105,9 +91,6 @@ public partial class RAEC_ExplodedWall_GroupCheck_Perimeter : BmSDK.BmGame.RAEC_
     }
 
     private static BmSDK.Function __fn_GetRandomThugToSpeak;
-    /// <summary>
-    /// Function: GetRandomThugToSpeak
-    /// </summary>
     public unsafe virtual BmSDK.BmGame.RBMAIController GetRandomThugToSpeak()
     {
         if (__fn_GetRandomThugToSpeak?.IsValid != true) __fn_GetRandomThugToSpeak = this.FindFunction("GetRandomThugToSpeak", true);
@@ -118,9 +101,6 @@ public partial class RAEC_ExplodedWall_GroupCheck_Perimeter : BmSDK.BmGame.RAEC_
     }
 
     private static BmSDK.Function __fn_AreThugsAtPerimeter;
-    /// <summary>
-    /// Function: AreThugsAtPerimeter
-    /// </summary>
     public unsafe virtual bool AreThugsAtPerimeter()
     {
         if (__fn_AreThugsAtPerimeter?.IsValid != true) __fn_AreThugsAtPerimeter = this.FindFunction("AreThugsAtPerimeter", true);
@@ -131,9 +111,6 @@ public partial class RAEC_ExplodedWall_GroupCheck_Perimeter : BmSDK.BmGame.RAEC_
     }
 
     private static BmSDK.Function __fn_TryReassign;
-    /// <summary>
-    /// Function: TryReassign
-    /// </summary>
     public unsafe virtual bool TryReassign()
     {
         if (__fn_TryReassign?.IsValid != true) __fn_TryReassign = this.FindFunction("TryReassign", true);
@@ -144,9 +121,6 @@ public partial class RAEC_ExplodedWall_GroupCheck_Perimeter : BmSDK.BmGame.RAEC_
     }
 
     private static BmSDK.Function __fn_StartPerimeter;
-    /// <summary>
-    /// Function: StartPerimeter
-    /// </summary>
     public unsafe virtual void StartPerimeter(System.Numerics.Vector3 NewPerimeterCentre, System.Numerics.Vector3 NewBoomPoint)
     {
         if (__fn_StartPerimeter?.IsValid != true) __fn_StartPerimeter = this.FindFunction("StartPerimeter", true);
@@ -159,9 +133,6 @@ public partial class RAEC_ExplodedWall_GroupCheck_Perimeter : BmSDK.BmGame.RAEC_
     }
 
     private static BmSDK.FName __name_PreStreamOut;
-    /// <summary>
-    /// Function: PreStreamOut
-    /// </summary>
     public unsafe override void PreStreamOut()
     {
         if (__name_PreStreamOut.Index == 0) __name_PreStreamOut = new("PreStreamOut");
@@ -171,75 +142,48 @@ public partial class RAEC_ExplodedWall_GroupCheck_Perimeter : BmSDK.BmGame.RAEC_
         return;
     }
 
-    /// <summary>
-    /// StructProperty: PerimeterCentre
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 PerimeterCentre
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 452);
 
-    /// <summary>
-    /// StructProperty: BoomPoint
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 BoomPoint
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 464);
 
-    /// <summary>
-    /// ObjectProperty: NavHandle
-    /// </summary>
     public unsafe BmSDK.BmGame.RNavigationHandle NavHandle
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RNavigationHandle>(Ptr + 476); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 476); }
     }
 
-    /// <summary>
-    /// ObjectProperty: ExitPoints
-    /// </summary>
     public unsafe BmSDK.BmGame.RExitPoints ExitPoints
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RExitPoints>(Ptr + 480); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 480); }
     }
 
-    /// <summary>
-    /// ObjectProperty: PerimeterState
-    /// </summary>
     public unsafe BmSDK.BmGame.RPerimeterData PerimeterState
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPerimeterData>(Ptr + 484); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 484); }
     }
 
-    /// <summary>
-    /// ArrayProperty: ThugSearch
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.BmGame.RMultiNavHandleWrapper> ThugSearch
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RMultiNavHandleWrapper>>(Ptr + 488); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 488); }
     }
 
-    /// <summary>
-    /// FloatProperty: ReleaseTimer
-    /// </summary>
     public unsafe float ReleaseTimer
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 500); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 500); }
     }
 
-    /// <summary>
-    /// FloatProperty: ReassignTimer
-    /// </summary>
     public unsafe float ReassignTimer
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 504); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 504); }
     }
 
-    /// <summary>
-    /// FloatProperty: ReassignPeriod
-    /// </summary>
     public unsafe float ReassignPeriod
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 508); }

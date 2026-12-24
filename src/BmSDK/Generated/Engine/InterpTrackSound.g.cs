@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: InterpTrackSound<br/>
-/// (size = 248)
-/// (flags = 134226066)
-/// </summary>
 public partial class InterpTrackSound : BmSDK.Engine.InterpTrackVectorBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,7 +71,7 @@ public partial class InterpTrackSound : BmSDK.Engine.InterpTrackVectorBase, BmSD
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// ArrayProperty: Sounds
+    /// Array of sounds to play at specific times.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.InterpTrackSound.FSoundTrackKey> Sounds
     {
@@ -88,7 +80,7 @@ public partial class InterpTrackSound : BmSDK.Engine.InterpTrackVectorBase, BmSD
     }
 
     /// <summary>
-    /// BoolProperty: bPlayOnReverse
+    /// if set, sound plays only when playing the matinee in reverse instead of when the matinee plays forward
     /// </summary>
     public unsafe bool bPlayOnReverse
     {
@@ -97,7 +89,7 @@ public partial class InterpTrackSound : BmSDK.Engine.InterpTrackVectorBase, BmSD
     }
 
     /// <summary>
-    /// BoolProperty: bContinueSoundOnMatineeEnd
+    /// If true, sounds on this track will not be forced to finish when the matinee sequence finishes.
     /// </summary>
     public unsafe bool bContinueSoundOnMatineeEnd
     {
@@ -106,7 +98,7 @@ public partial class InterpTrackSound : BmSDK.Engine.InterpTrackVectorBase, BmSD
     }
 
     /// <summary>
-    /// BoolProperty: bTreatAsDialogue
+    /// If true and track is controlling a pawn, makes the pawn "speak" the given audio.
     /// </summary>
     public unsafe bool bTreatAsDialogue
     {
@@ -114,27 +106,18 @@ public partial class InterpTrackSound : BmSDK.Engine.InterpTrackVectorBase, BmSD
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 244); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 244); }
     }
 
-    /// <summary>
-    /// BoolProperty: bOnlyPlayInEditor
-    /// </summary>
     public unsafe bool bOnlyPlayInEditor
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 244) & 8) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 244); var newMask = value ? (currentMask | 8) : (currentMask & ~8); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 244); }
     }
 
-    /// <summary>
-    /// BoolProperty: bStopSoundOnMatineeSkip
-    /// </summary>
     public unsafe bool bStopSoundOnMatineeSkip
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 244) & 16) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 244); var newMask = value ? (currentMask | 16) : (currentMask & ~16); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 244); }
     }
 
-    /// <summary>
-    /// BoolProperty: bHighPriorityStream
-    /// </summary>
     public unsafe bool bHighPriorityStream
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 244) & 32) != 0; }
@@ -142,41 +125,29 @@ public partial class InterpTrackSound : BmSDK.Engine.InterpTrackVectorBase, BmSD
     }
 
     /// <summary>
-    /// Struct: FSoundTrackKey
+    /// Information for one sound in the track.
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 16)]
     public partial record struct FSoundTrackKey
     {
-        /// <summary>
-        /// FloatProperty: Time
-        /// </summary>
         public unsafe float Time
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// ObjectProperty: WwiseEvent
-        /// </summary>
         public unsafe BmSDK.Engine.AkEvent WwiseEvent
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AkEvent>(Ptr + 4); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 4); }; }
         }
 
-        /// <summary>
-        /// ObjectProperty: Line
-        /// </summary>
         public unsafe BmSDK.Engine.RDialogueEvent Line
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.RDialogueEvent>(Ptr + 8); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 8); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: WwiseDuration
-        /// </summary>
         public unsafe float WwiseDuration
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 12); }; }

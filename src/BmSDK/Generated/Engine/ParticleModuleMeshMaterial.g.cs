@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: ParticleModuleMeshMaterial<br/>
-/// (size = 68)
-/// (flags = 134221970)
-/// </summary>
 public partial class ParticleModuleMeshMaterial : BmSDK.Engine.ParticleModuleMaterialBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,7 +71,7 @@ public partial class ParticleModuleMeshMaterial : BmSDK.Engine.ParticleModuleMat
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// ArrayProperty: MeshMaterials
+    /// The array of materials to apply to the mesh particles.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.MaterialInterface> MeshMaterials
     {

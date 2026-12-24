@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RSpecialMoveInstance_SwingToVantagePoint<br/>
-/// (size = 717)
-/// (flags = 142606482)
-/// </summary>
 public partial class RSpecialMoveInstance_SwingToVantagePoint : BmSDK.BmGame.RSpecialMoveInstance, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RSpecialMoveInstance_SwingToVantagePoint : BmSDK.BmGame.RSp
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_TriggerSwingCamera;
-    /// <summary>
-    /// Function: TriggerSwingCamera
-    /// </summary>
     public unsafe virtual void TriggerSwingCamera()
     {
         if (__name_TriggerSwingCamera.Index == 0) __name_TriggerSwingCamera = new("TriggerSwingCamera");
@@ -92,9 +81,6 @@ public partial class RSpecialMoveInstance_SwingToVantagePoint : BmSDK.BmGame.RSp
     }
 
     private static BmSDK.Function __fn_NextSwing;
-    /// <summary>
-    /// Function: NextSwing
-    /// </summary>
     public unsafe virtual void NextSwing()
     {
         if (__fn_NextSwing?.IsValid != true) __fn_NextSwing = this.FindFunction("NextSwing", true);
@@ -105,9 +91,6 @@ public partial class RSpecialMoveInstance_SwingToVantagePoint : BmSDK.BmGame.RSp
     }
 
     private static BmSDK.FName __name_CanUpdateGrapple;
-    /// <summary>
-    /// Function: CanUpdateGrapple
-    /// </summary>
     public unsafe virtual bool CanUpdateGrapple()
     {
         if (__name_CanUpdateGrapple.Index == 0) __name_CanUpdateGrapple = new("CanUpdateGrapple");
@@ -118,9 +101,6 @@ public partial class RSpecialMoveInstance_SwingToVantagePoint : BmSDK.BmGame.RSp
     }
 
     private static BmSDK.Function __fn_ReleaseSwingRope;
-    /// <summary>
-    /// Function: ReleaseSwingRope
-    /// </summary>
     public unsafe virtual void ReleaseSwingRope()
     {
         if (__fn_ReleaseSwingRope?.IsValid != true) __fn_ReleaseSwingRope = this.FindFunction("ReleaseSwingRope", true);
@@ -131,9 +111,6 @@ public partial class RSpecialMoveInstance_SwingToVantagePoint : BmSDK.BmGame.RSp
     }
 
     private static BmSDK.Function __fn_SwingFireGrapple;
-    /// <summary>
-    /// Function: SwingFireGrapple
-    /// </summary>
     public unsafe virtual void SwingFireGrapple()
     {
         if (__fn_SwingFireGrapple?.IsValid != true) __fn_SwingFireGrapple = this.FindFunction("SwingFireGrapple", true);
@@ -144,9 +121,6 @@ public partial class RSpecialMoveInstance_SwingToVantagePoint : BmSDK.BmGame.RSp
     }
 
     private static BmSDK.FName __name_FinishSpecialMove;
-    /// <summary>
-    /// Function: FinishSpecialMove
-    /// </summary>
     public unsafe override void FinishSpecialMove()
     {
         if (__name_FinishSpecialMove.Index == 0) __name_FinishSpecialMove = new("FinishSpecialMove");
@@ -157,9 +131,6 @@ public partial class RSpecialMoveInstance_SwingToVantagePoint : BmSDK.BmGame.RSp
     }
 
     private static BmSDK.FName __name_CancelSpecialMove;
-    /// <summary>
-    /// Function: CancelSpecialMove
-    /// </summary>
     public unsafe override void CancelSpecialMove(BmSDK.BmGame.RSpecialMoveConfig NextSpecialMove)
     {
         if (__name_CancelSpecialMove.Index == 0) __name_CancelSpecialMove = new("CancelSpecialMove");
@@ -171,9 +142,6 @@ public partial class RSpecialMoveInstance_SwingToVantagePoint : BmSDK.BmGame.RSp
     }
 
     private static BmSDK.FName __name_TriggerSpecialMove;
-    /// <summary>
-    /// Function: TriggerSpecialMove
-    /// </summary>
     public unsafe override void TriggerSpecialMove(BmSDK.BmGame.RPawnPlayer.FEnvironmentSpecialMoveLocator Loc)
     {
         if (__name_TriggerSpecialMove.Index == 0) __name_TriggerSpecialMove = new("TriggerSpecialMove");
@@ -185,9 +153,6 @@ public partial class RSpecialMoveInstance_SwingToVantagePoint : BmSDK.BmGame.RSp
     }
 
     private static BmSDK.Function __fn_UpdateTrajectory;
-    /// <summary>
-    /// Function: UpdateTrajectory
-    /// </summary>
     public unsafe virtual float UpdateTrajectory(float DeltaTime, out System.Numerics.Vector3 Position, out BmSDK.Rotator PlayerRotation)
     {
         if (__fn_UpdateTrajectory?.IsValid != true) __fn_UpdateTrajectory = this.FindFunction("UpdateTrajectory", true);
@@ -208,9 +173,6 @@ public partial class RSpecialMoveInstance_SwingToVantagePoint : BmSDK.BmGame.RSp
     }
 
     private static BmSDK.Function __fn_SetupTrajectory;
-    /// <summary>
-    /// Function: SetupTrajectory
-    /// </summary>
     public unsafe virtual void SetupTrajectory(System.Numerics.Vector3 StartLocation, System.Numerics.Vector3 EndLocation, float DefaultDistance, float DefaultRadius, float AnimationDuration, float DurationPower)
     {
         if (__fn_SetupTrajectory?.IsValid != true) __fn_SetupTrajectory = this.FindFunction("SetupTrajectory", true);
@@ -234,9 +196,6 @@ public partial class RSpecialMoveInstance_SwingToVantagePoint : BmSDK.BmGame.RSp
     }
 
     private static BmSDK.Function __fn_CalculateFireToPoint;
-    /// <summary>
-    /// Function: CalculateFireToPoint
-    /// </summary>
     public unsafe virtual System.Numerics.Vector3 CalculateFireToPoint(System.Numerics.Vector3 StartLocation, System.Numerics.Vector3 EndLocation, float DefaultDistance, float DefaultRadius)
     {
         if (__fn_CalculateFireToPoint?.IsValid != true) __fn_CalculateFireToPoint = this.FindFunction("CalculateFireToPoint", true);
@@ -257,171 +216,105 @@ public partial class RSpecialMoveInstance_SwingToVantagePoint : BmSDK.BmGame.RSp
         return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 32);
     }
 
-    /// <summary>
-    /// ObjectProperty: TargetHidePoint
-    /// </summary>
     public unsafe BmSDK.BmGame.RHidePoint TargetHidePoint
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RHidePoint>(Ptr + 576); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 576); }
     }
 
-    /// <summary>
-    /// ObjectProperty: NextHidePoint
-    /// </summary>
     public unsafe BmSDK.BmGame.RHidePoint NextHidePoint
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RHidePoint>(Ptr + 580); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 580); }
     }
 
-    /// <summary>
-    /// StructProperty: NextHidePointSwingPos
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 NextHidePointSwingPos
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 584);
 
-    /// <summary>
-    /// FloatProperty: TrajectoryDuration
-    /// </summary>
     public unsafe float TrajectoryDuration
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 596); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 596); }
     }
 
-    /// <summary>
-    /// FloatProperty: TrajectoryRadius
-    /// </summary>
     public unsafe float TrajectoryRadius
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 600); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 600); }
     }
 
-    /// <summary>
-    /// StructProperty: TrajectoryOrigin
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 TrajectoryOrigin
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 604);
 
-    /// <summary>
-    /// StructProperty: TrajectoryDir
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 TrajectoryDir
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 616);
 
-    /// <summary>
-    /// StructProperty: TrajectoryUp
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 TrajectoryUp
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 628);
 
-    /// <summary>
-    /// FloatProperty: TrajectoryStart
-    /// </summary>
     public unsafe float TrajectoryStart
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 640); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 640); }
     }
 
-    /// <summary>
-    /// FloatProperty: TrajectoryEnd
-    /// </summary>
     public unsafe float TrajectoryEnd
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 644); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 644); }
     }
 
-    /// <summary>
-    /// StructProperty: SwingEndLocation
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 SwingEndLocation
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 648);
 
-    /// <summary>
-    /// FloatProperty: CurrentTrajectoryPosition
-    /// </summary>
     public unsafe float CurrentTrajectoryPosition
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 660); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 660); }
     }
 
-    /// <summary>
-    /// BoolProperty: bMirrored
-    /// </summary>
     public unsafe bool bMirrored
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 664) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 664); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 664); }
     }
 
-    /// <summary>
-    /// BoolProperty: bTriggeredCamera
-    /// </summary>
     public unsafe bool bTriggeredCamera
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 664) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 664); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 664); }
     }
 
-    /// <summary>
-    /// BoolProperty: bCanSwingAgain
-    /// </summary>
     public unsafe bool bCanSwingAgain
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 664) & 4) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 664); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 664); }
     }
 
-    /// <summary>
-    /// StructProperty: LandTransition
-    /// </summary>
     public unsafe ref BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId LandTransition
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId>(Ptr + 668);
 
-    /// <summary>
-    /// StructProperty: StoredVelocity
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 StoredVelocity
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 672);
 
-    /// <summary>
-    /// StructProperty: OutVelocity
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 OutVelocity
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 684);
 
-    /// <summary>
-    /// FloatProperty: TimeScale
-    /// </summary>
     public unsafe float TimeScale
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 696); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 696); }
     }
 
-    /// <summary>
-    /// StructProperty: GrappleFireLocation
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 GrappleFireLocation
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 700);
 
-    /// <summary>
-    /// IntProperty: JumpLandAnimYawOffset
-    /// </summary>
     public unsafe int JumpLandAnimYawOffset
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 712); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 712); }
     }
 
-    /// <summary>
-    /// ByteProperty: AimingConfig
-    /// </summary>
     public unsafe BmSDK.BmGame.RPawnPlayerAnim.AimingConfigDesc AimingConfig
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPawnPlayerAnim.AimingConfigDesc>(Ptr + 716); }

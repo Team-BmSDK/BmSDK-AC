@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RAnimNotify_AddForce<br/>
-/// (size = 76)
-/// (flags = 134230162)
-/// </summary>
 public partial class RAnimNotify_AddForce : BmSDK.Engine.AnimNotify, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,27 +70,15 @@ public partial class RAnimNotify_AddForce : BmSDK.Engine.AnimNotify, BmSDK.IGame
         where TComponent : class, Framework.IScriptComponent<RAnimNotify_AddForce>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// StructProperty: Parts
-    /// </summary>
     public unsafe ref BmSDK.BmGame.RAnimUtil.FRagdollParts Parts
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.BmGame.RAnimUtil.FRagdollParts>(Ptr + 44);
 
-    /// <summary>
-    /// StructProperty: Translation
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 Translation
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 48);
 
-    /// <summary>
-    /// StructProperty: Rotation
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 Rotation
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 60);
 
-    /// <summary>
-    /// FloatProperty: Duration
-    /// </summary>
     public unsafe float Duration
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 72); }

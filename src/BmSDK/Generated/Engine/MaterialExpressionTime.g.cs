@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: MaterialExpressionTime<br/>
-/// (size = 96)
-/// (flags = 134226066)
-/// </summary>
 public partial class MaterialExpressionTime : BmSDK.Engine.MaterialExpression, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,7 +71,7 @@ public partial class MaterialExpressionTime : BmSDK.Engine.MaterialExpression, B
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// BoolProperty: bIgnorePause
+    /// This time continues advancing regardless of whether the game is paused.
     /// </summary>
     public unsafe bool bIgnorePause
     {

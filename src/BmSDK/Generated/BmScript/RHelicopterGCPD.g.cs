@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RHelicopterGCPD<br/>
-/// (size = 1884)
-/// (flags = 8389174)
-/// </summary>
 public partial class RHelicopterGCPD : BmSDK.BmScript.RHelicopter, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RHelicopterGCPD : BmSDK.BmScript.RHelicopter, BmSDK.IGameOb
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_SetupPlayerGrapplePoint;
-    /// <summary>
-    /// Function: SetupPlayerGrapplePoint
-    /// </summary>
     public unsafe override void SetupPlayerGrapplePoint()
     {
         if (__name_SetupPlayerGrapplePoint.Index == 0) __name_SetupPlayerGrapplePoint = new("SetupPlayerGrapplePoint");
@@ -92,9 +81,6 @@ public partial class RHelicopterGCPD : BmSDK.BmScript.RHelicopter, BmSDK.IGameOb
     }
 
     private static BmSDK.FName __name_ApplyXrayMat;
-    /// <summary>
-    /// Function: ApplyXrayMat
-    /// </summary>
     public unsafe override void ApplyXrayMat(BmSDK.Engine.MaterialInstanceConstant NewXrayMat)
     {
         if (__name_ApplyXrayMat.Index == 0) __name_ApplyXrayMat = new("ApplyXrayMat");
@@ -106,9 +92,6 @@ public partial class RHelicopterGCPD : BmSDK.BmScript.RHelicopter, BmSDK.IGameOb
     }
 
     private static BmSDK.FName __name_SetHighlightType;
-    /// <summary>
-    /// Function: SetHighlightType
-    /// </summary>
     public unsafe override void SetHighlightType(BmSDK.BmScript.RHelicopter.HeliHighlightType new_type)
     {
         if (__name_SetHighlightType.Index == 0) __name_SetHighlightType = new("SetHighlightType");
@@ -120,9 +103,6 @@ public partial class RHelicopterGCPD : BmSDK.BmScript.RHelicopter, BmSDK.IGameOb
     }
 
     private static BmSDK.FName __name_PostBeginPlay;
-    /// <summary>
-    /// Function: PostBeginPlay
-    /// </summary>
     public unsafe override void PostBeginPlay()
     {
         if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");

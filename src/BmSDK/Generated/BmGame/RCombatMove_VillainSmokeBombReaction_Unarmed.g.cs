@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RCombatMove_VillainSmokeBombReaction_Unarmed<br/>
-/// (size = 792)
-/// (flags = 8388626)
-/// </summary>
 public partial class RCombatMove_VillainSmokeBombReaction_Unarmed : BmSDK.BmGame.RCombatMove_VillainSmokeBombReaction, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

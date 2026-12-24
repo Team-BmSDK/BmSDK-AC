@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RActorFactoryRigidBody<br/>
-/// (size = 156)
-/// (flags = 142619286)
-/// </summary>
 public partial class RActorFactoryRigidBody : BmSDK.Engine.ActorFactoryRigidBody, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,18 +70,12 @@ public partial class RActorFactoryRigidBody : BmSDK.Engine.ActorFactoryRigidBody
         where TComponent : class, Framework.IScriptComponent<RActorFactoryRigidBody>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// BoolProperty: bDoDamage
-    /// </summary>
     public unsafe bool bDoDamage
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 152) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 152); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 152); }
     }
 
-    /// <summary>
-    /// BoolProperty: bDontBlockActors
-    /// </summary>
     public unsafe bool bDontBlockActors
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 152) & 2) != 0; }

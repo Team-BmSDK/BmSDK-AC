@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: SceneCapture2DActor<br/>
-/// (size = 440)
-/// (flags = 142606994)
+/// Place this actor in the level to capture it to a render target texture. Uses a 2D scene capture component
 /// </summary>
 public partial class SceneCapture2DActor : BmSDK.Engine.SceneCaptureActor, BmSDK.IGameObject
 {
@@ -79,7 +74,7 @@ public partial class SceneCapture2DActor : BmSDK.Engine.SceneCaptureActor, BmSDK
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// ComponentProperty: DrawFrustum
+    /// used to draw the frustum lines and the texture surface
     /// </summary>
     public unsafe BmSDK.Engine.DrawFrustumComponent DrawFrustum
     {

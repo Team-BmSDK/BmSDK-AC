@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: SeqAct_PlaySound<br/>
-/// (size = 280)
-/// (flags = 134226066)
-/// </summary>
 public partial class SeqAct_PlaySound : BmSDK.Engine.SeqAct_Latent, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class SeqAct_PlaySound : BmSDK.Engine.SeqAct_Latent, BmSDK.IGameO
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_SetVariableLinkType;
-    /// <summary>
-    /// Function: SetVariableLinkType
-    /// </summary>
     public unsafe virtual void SetVariableLinkType(int I)
     {
         if (__fn_SetVariableLinkType?.IsValid != true) __fn_SetVariableLinkType = this.FindFunction("SetVariableLinkType", true);
@@ -94,8 +83,11 @@ public partial class SeqAct_PlaySound : BmSDK.Engine.SeqAct_Latent, BmSDK.IGameO
 
     private static BmSDK.Function __fn_GetObjClassVersion;
     /// <summary>
-    /// Function: GetObjClassVersion
+    /// Return the version number for this class. Child classes should increment this method by calling Super then adding a individual class version to the result. When a class is first created, the number should be 0; each time one of the link arrays is modified (VariableLinks, OutputLinks, InputLinks, etc.), the number that is added to the result of Super.GetObjClassVersion() should be incremented by 1.
     /// </summary>
+    /// <returns>
+    /// the version number for this specific class.
+    /// </returns>
     public unsafe static int GetObjClassVersion()
     {
         if (__fn_GetObjClassVersion?.IsValid != true) __fn_GetObjClassVersion = StaticClass().DefaultObject.FindFunction("GetObjClassVersion", true);
@@ -106,7 +98,7 @@ public partial class SeqAct_PlaySound : BmSDK.Engine.SeqAct_Latent, BmSDK.IGameO
     }
 
     /// <summary>
-    /// ObjectProperty: PlaySound
+    /// Sound cue to play on the targeted actor(s)
     /// </summary>
     public unsafe BmSDK.Engine.SoundCue PlaySound
     {
@@ -115,7 +107,7 @@ public partial class SeqAct_PlaySound : BmSDK.Engine.SeqAct_Latent, BmSDK.IGameO
     }
 
     /// <summary>
-    /// FloatProperty: ExtraDelay
+    /// Additional dead space to append to SoundDuration
     /// </summary>
     public unsafe float ExtraDelay
     {
@@ -124,7 +116,7 @@ public partial class SeqAct_PlaySound : BmSDK.Engine.SeqAct_Latent, BmSDK.IGameO
     }
 
     /// <summary>
-    /// FloatProperty: SoundDuration
+    /// Remaining duration of sound, for timing activation of 'Finished' output
     /// </summary>
     public unsafe float SoundDuration
     {
@@ -133,7 +125,7 @@ public partial class SeqAct_PlaySound : BmSDK.Engine.SeqAct_Latent, BmSDK.IGameO
     }
 
     /// <summary>
-    /// FloatProperty: FadeInTime
+    /// Time taken for sound to fade in when action is activated.
     /// </summary>
     public unsafe float FadeInTime
     {
@@ -142,7 +134,7 @@ public partial class SeqAct_PlaySound : BmSDK.Engine.SeqAct_Latent, BmSDK.IGameO
     }
 
     /// <summary>
-    /// FloatProperty: FadeOutTime
+    /// Time take for sound to fade out when Stop input is fired.
     /// </summary>
     public unsafe float FadeOutTime
     {
@@ -151,7 +143,7 @@ public partial class SeqAct_PlaySound : BmSDK.Engine.SeqAct_Latent, BmSDK.IGameO
     }
 
     /// <summary>
-    /// FloatProperty: VolumeMultiplier
+    /// Volume multiplier propagated to audio component
     /// </summary>
     public unsafe float VolumeMultiplier
     {
@@ -160,7 +152,7 @@ public partial class SeqAct_PlaySound : BmSDK.Engine.SeqAct_Latent, BmSDK.IGameO
     }
 
     /// <summary>
-    /// FloatProperty: PitchMultiplier
+    /// Pitch multiplier propagated to audio component
     /// </summary>
     public unsafe float PitchMultiplier
     {
@@ -169,7 +161,7 @@ public partial class SeqAct_PlaySound : BmSDK.Engine.SeqAct_Latent, BmSDK.IGameO
     }
 
     /// <summary>
-    /// BoolProperty: bSuppressSubtitles
+    /// TRUE to suppress display of any subtitles the soundcue may have. FALSE for normal subtitle behavior.
     /// </summary>
     public unsafe bool bSuppressSubtitles
     {
@@ -177,9 +169,6 @@ public partial class SeqAct_PlaySound : BmSDK.Engine.SeqAct_Latent, BmSDK.IGameO
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 248); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 248); }
     }
 
-    /// <summary>
-    /// BoolProperty: bLockVariableLinks
-    /// </summary>
     public unsafe bool bLockVariableLinks
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 248) & 2) != 0; }
@@ -187,7 +176,7 @@ public partial class SeqAct_PlaySound : BmSDK.Engine.SeqAct_Latent, BmSDK.IGameO
     }
 
     /// <summary>
-    /// BoolProperty: bStopped
+    /// Was this sound stopped?
     /// </summary>
     public unsafe bool bStopped
     {
@@ -195,27 +184,18 @@ public partial class SeqAct_PlaySound : BmSDK.Engine.SeqAct_Latent, BmSDK.IGameO
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 248); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 248); }
     }
 
-    /// <summary>
-    /// IntProperty: NumberOfParameters
-    /// </summary>
     public unsafe int NumberOfParameters
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 252); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 252); }
     }
 
-    /// <summary>
-    /// ArrayProperty: StoredFloat
-    /// </summary>
     public unsafe BmSDK.TArray<float> StoredFloat
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<float>>(Ptr + 256); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 256); }
     }
 
-    /// <summary>
-    /// ArrayProperty: ParamNameList
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.FString> ParamNameList
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.FString>>(Ptr + 268); }

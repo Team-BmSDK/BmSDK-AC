@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RSeqEvent_HealthDroppedBelow<br/>
-/// (size = 236)
-/// (flags = 134217874)
-/// </summary>
 public partial class RSeqEvent_HealthDroppedBelow : BmSDK.Engine.SequenceEvent, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,18 +70,12 @@ public partial class RSeqEvent_HealthDroppedBelow : BmSDK.Engine.SequenceEvent, 
         where TComponent : class, Framework.IScriptComponent<RSeqEvent_HealthDroppedBelow>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// IntProperty: HealthThreshold
-    /// </summary>
     public unsafe int HealthThreshold
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 228); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 228); }
     }
 
-    /// <summary>
-    /// BoolProperty: bUsePercentage
-    /// </summary>
     public unsafe bool bUsePercentage
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 232) & 1) != 0; }

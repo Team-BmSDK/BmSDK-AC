@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: TargetPoint<br/>
-/// (size = 440)
-/// (flags = 142606994)
-/// </summary>
 public partial class TargetPoint : BmSDK.Engine.Keypoint, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,7 +71,7 @@ public partial class TargetPoint : BmSDK.Engine.Keypoint, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// ObjectProperty: SpawnSpriteTexture
+    /// Texture to display in the editor when this point is being used as a spawn point
     /// </summary>
     public unsafe BmSDK.Engine.Texture2D SpawnSpriteTexture
     {
@@ -88,7 +80,7 @@ public partial class TargetPoint : BmSDK.Engine.Keypoint, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// IntProperty: SpawnRefCount
+    /// Amount of objects that are using this target point as a spawn point
     /// </summary>
     public unsafe int SpawnRefCount
     {

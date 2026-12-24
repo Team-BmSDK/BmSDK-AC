@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RMagneticDynamicBumperCar<br/>
-/// (size = 1008)
-/// (flags = 8389138)
-/// </summary>
 public partial class RMagneticDynamicBumperCar : BmSDK.BmGame.RMagneticDynamicObjectBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RBMPathNode_GapJump<br/>
-/// (size = 732)
-/// (flags = 142606994)
-/// </summary>
 public partial class RBMPathNode_GapJump : BmSDK.BmGame.RBMPathNode_VariablePositionTraverse, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

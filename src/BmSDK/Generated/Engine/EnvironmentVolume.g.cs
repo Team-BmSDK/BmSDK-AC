@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: EnvironmentVolume<br/>
-/// (size = 484)
-/// (flags = 142606994)
+/// Used to define certain gameplay areas, and has optional support for interacting with the NavMesh (To block some types of enemies from pathing through it).
 /// </summary>
 public partial class EnvironmentVolume : BmSDK.Engine.Volume, BmSDK.Engine.Interface_NavMeshPathObstacle, BmSDK.Engine.Interface_NavMeshPathObject, BmSDK.IGameObject
 {
@@ -79,9 +74,6 @@ public partial class EnvironmentVolume : BmSDK.Engine.Volume, BmSDK.Engine.Inter
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_Destroyed;
-    /// <summary>
-    /// Function: Destroyed
-    /// </summary>
     public unsafe override void Destroyed()
     {
         if (__name_Destroyed.Index == 0) __name_Destroyed = new("Destroyed");
@@ -92,9 +84,6 @@ public partial class EnvironmentVolume : BmSDK.Engine.Volume, BmSDK.Engine.Inter
     }
 
     private static BmSDK.FName __name_PreStreamOut;
-    /// <summary>
-    /// Function: PreStreamOut
-    /// </summary>
     public unsafe override void PreStreamOut()
     {
         if (__name_PreStreamOut.Index == 0) __name_PreStreamOut = new("PreStreamOut");
@@ -106,7 +95,7 @@ public partial class EnvironmentVolume : BmSDK.Engine.Volume, BmSDK.Engine.Inter
 
     private static BmSDK.Function __fn_SetSplitNavMesh;
     /// <summary>
-    /// Function: SetSplitNavMesh
+    /// Should this volume register and split the NavMesh to affect AI pathing?
     /// </summary>
     public unsafe virtual void SetSplitNavMesh(bool bNewValue)
     {
@@ -125,18 +114,12 @@ public partial class EnvironmentVolume : BmSDK.Engine.Volume, BmSDK.Engine.Inter
         return;
     }
 
-    /// <summary>
-    /// StructProperty: VfTable_IInterface_NavMeshPathObstacle
-    /// </summary>
     public unsafe System.IntPtr VfTable_IInterface_NavMeshPathObstacle
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<System.IntPtr>(Ptr + 472); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 472); }
     }
 
-    /// <summary>
-    /// StructProperty: VfTable_IInterface_NavMeshPathObject
-    /// </summary>
     public unsafe System.IntPtr VfTable_IInterface_NavMeshPathObject
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<System.IntPtr>(Ptr + 476); }
@@ -144,7 +127,7 @@ public partial class EnvironmentVolume : BmSDK.Engine.Volume, BmSDK.Engine.Inter
     }
 
     /// <summary>
-    /// BoolProperty: bSplitNavMesh
+    /// Keep track is NavMesh is split by this volume to affect AI pathing. Change this through SetSplitNavMesh()
     /// </summary>
     public unsafe bool bSplitNavMesh
     {

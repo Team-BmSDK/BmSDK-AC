@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RGroupOverlookNavHandleWrapper<br/>
-/// (size = 76)
-/// (flags = 18)
-/// </summary>
 public partial class RGroupOverlookNavHandleWrapper : BmSDK.GameObject, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RGroupOverlookNavHandleWrapper : BmSDK.GameObject, BmSDK.IG
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_NumPawns;
-    /// <summary>
-    /// Function: NumPawns
-    /// </summary>
     public unsafe virtual int NumPawns()
     {
         if (__fn_NumPawns?.IsValid != true) __fn_NumPawns = this.FindFunction("NumPawns", true);
@@ -92,9 +81,6 @@ public partial class RGroupOverlookNavHandleWrapper : BmSDK.GameObject, BmSDK.IG
     }
 
     private static BmSDK.Function __fn_IsFinished;
-    /// <summary>
-    /// Function: IsFinished
-    /// </summary>
     public unsafe virtual bool IsFinished()
     {
         if (__fn_IsFinished?.IsValid != true) __fn_IsFinished = this.FindFunction("IsFinished", true);
@@ -105,9 +91,6 @@ public partial class RGroupOverlookNavHandleWrapper : BmSDK.GameObject, BmSDK.IG
     }
 
     private static BmSDK.Function __fn_InitThugSearch;
-    /// <summary>
-    /// Function: InitThugSearch
-    /// </summary>
     public unsafe virtual void InitThugSearch()
     {
         if (__fn_InitThugSearch?.IsValid != true) __fn_InitThugSearch = this.FindFunction("InitThugSearch", true);
@@ -118,9 +101,6 @@ public partial class RGroupOverlookNavHandleWrapper : BmSDK.GameObject, BmSDK.IG
     }
 
     private static BmSDK.Function __fn_StartSearch;
-    /// <summary>
-    /// Function: StartSearch
-    /// </summary>
     public unsafe virtual void StartSearch(System.Numerics.Vector3 OverlookTarget, float MaxDist, BmSDK.TArray<BmSDK.BmGame.RBMPawnAI> NewStoredSearcher)
     {
         if (__fn_StartSearch?.IsValid != true) __fn_StartSearch = this.FindFunction("StartSearch", true);
@@ -134,9 +114,6 @@ public partial class RGroupOverlookNavHandleWrapper : BmSDK.GameObject, BmSDK.IG
     }
 
     private static BmSDK.Function __fn_Cleanup;
-    /// <summary>
-    /// Function: Cleanup
-    /// </summary>
     public unsafe virtual void Cleanup()
     {
         if (__fn_Cleanup?.IsValid != true) __fn_Cleanup = this.FindFunction("Cleanup", true);
@@ -146,36 +123,24 @@ public partial class RGroupOverlookNavHandleWrapper : BmSDK.GameObject, BmSDK.IG
         return;
     }
 
-    /// <summary>
-    /// ArrayProperty: StoredSearcher
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.BmGame.RBMPawnAI> StoredSearcher
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RBMPawnAI>>(Ptr + 44); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 44); }
     }
 
-    /// <summary>
-    /// ObjectProperty: APS
-    /// </summary>
     public unsafe BmSDK.BmGame.RAttackPointSearch APS
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RAttackPointSearch>(Ptr + 56); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 56); }
     }
 
-    /// <summary>
-    /// BoolProperty: bInPathSearchStage
-    /// </summary>
     public unsafe bool bInPathSearchStage
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 60) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 60); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 60); }
     }
 
-    /// <summary>
-    /// ArrayProperty: PawnSearch
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.BmGame.RMultiNavHandleWrapper> PawnSearch
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RMultiNavHandleWrapper>>(Ptr + 64); }

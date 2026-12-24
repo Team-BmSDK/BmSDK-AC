@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RSeqAct_ForceLockLaserGate<br/>
-/// (size = 208)
-/// (flags = 8210)
-/// </summary>
 public partial class RSeqAct_ForceLockLaserGate : BmSDK.Engine.SequenceAction, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RSeqAct_ForceLockLaserGate : BmSDK.Engine.SequenceAction, B
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_Activated;
-    /// <summary>
-    /// Function: Activated
-    /// </summary>
     public unsafe override void Activated()
     {
         if (__name_Activated.Index == 0) __name_Activated = new("Activated");
@@ -91,9 +80,6 @@ public partial class RSeqAct_ForceLockLaserGate : BmSDK.Engine.SequenceAction, B
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: LG
-    /// </summary>
     public unsafe BmSDK.BmScript.RSecurityLaser LG
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmScript.RSecurityLaser>(Ptr + 204); }

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RBMPathNode_FenceJumpProxy<br/>
-/// (size = 692)
-/// (flags = 142606994)
-/// </summary>
 public partial class RBMPathNode_FenceJumpProxy : BmSDK.BmGame.RBMPathNode_VariablePositionTraverseProxy, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBMPathNode_FenceJumpProxy : BmSDK.BmGame.RBMPathNode_Varia
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_GetLockedPoint;
-    /// <summary>
-    /// Function: GetLockedPoint
-    /// </summary>
     public unsafe virtual System.Numerics.Vector3 GetLockedPoint(BmSDK.BmGame.RPawn PeekingPawn)
     {
         if (__fn_GetLockedPoint?.IsValid != true) __fn_GetLockedPoint = this.FindFunction("GetLockedPoint", true);
@@ -93,9 +82,6 @@ public partial class RBMPathNode_FenceJumpProxy : BmSDK.BmGame.RBMPathNode_Varia
     }
 
     private static BmSDK.Function __fn_Unlock;
-    /// <summary>
-    /// Function: Unlock
-    /// </summary>
     public unsafe virtual void Unlock(BmSDK.BmGame.RBMAIController Unlocker)
     {
         if (__fn_Unlock?.IsValid != true) __fn_Unlock = this.FindFunction("Unlock", true);
@@ -106,27 +92,18 @@ public partial class RBMPathNode_FenceJumpProxy : BmSDK.BmGame.RBMPathNode_Varia
         return;
     }
 
-    /// <summary>
-    /// FloatProperty: FloorZ
-    /// </summary>
     public unsafe float FloorZ
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 680); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 680); }
     }
 
-    /// <summary>
-    /// FloatProperty: ClimbableZTolerance
-    /// </summary>
     public unsafe float ClimbableZTolerance
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 684); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 684); }
     }
 
-    /// <summary>
-    /// BoolProperty: bNodeAtFenceHeight
-    /// </summary>
     public unsafe bool bNodeAtFenceHeight
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 688) & 1) != 0; }

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RSlideVolume<br/>
-/// (size = 508)
-/// (flags = 8389138)
-/// </summary>
 public partial class RSlideVolume : BmSDK.BmGame.REvadeOverrideVolume, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RSlideVolume : BmSDK.BmGame.REvadeOverrideVolume, BmSDK.IGa
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_UnlinkToActor;
-    /// <summary>
-    /// Function: UnlinkToActor
-    /// </summary>
     public unsafe override bool UnlinkToActor(BmSDK.Engine.Actor LinkTarget)
     {
         if (__name_UnlinkToActor.Index == 0) __name_UnlinkToActor = new("UnlinkToActor");
@@ -93,9 +82,6 @@ public partial class RSlideVolume : BmSDK.BmGame.REvadeOverrideVolume, BmSDK.IGa
     }
 
     private static BmSDK.FName __name_LinkToActor;
-    /// <summary>
-    /// Function: LinkToActor
-    /// </summary>
     public unsafe override bool LinkToActor(BmSDK.Engine.Actor LinkTarget)
     {
         if (__name_LinkToActor.Index == 0) __name_LinkToActor = new("LinkToActor");
@@ -107,9 +93,6 @@ public partial class RSlideVolume : BmSDK.BmGame.REvadeOverrideVolume, BmSDK.IGa
     }
 
     private static BmSDK.Function __fn_CalculateSlideDirection;
-    /// <summary>
-    /// Function: CalculateSlideDirection
-    /// </summary>
     public unsafe virtual System.Numerics.Vector3 CalculateSlideDirection()
     {
         if (__fn_CalculateSlideDirection?.IsValid != true) __fn_CalculateSlideDirection = this.FindFunction("CalculateSlideDirection", true);
@@ -119,37 +102,22 @@ public partial class RSlideVolume : BmSDK.BmGame.REvadeOverrideVolume, BmSDK.IGa
         return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 0);
     }
 
-    /// <summary>
-    /// InlineArray{ObjectProperty}: SlideDirection
-    /// </summary>
     public InlineArray<BmSDK.BmGame.RDummyTarget> SlideDirection => new(2, Ptr + 484, 4, this);
 
-    /// <summary>
-    /// ObjectProperty: SlideDirection
-    /// </summary>
     public unsafe BmSDK.BmGame.RDummyTarget SlideDirection_0
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RDummyTarget>(Ptr + 484); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 484); }
     }
-    /// <summary>
-    /// ObjectProperty: SlideDirection
-    /// </summary>
     public unsafe BmSDK.BmGame.RDummyTarget SlideDirection_1
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RDummyTarget>(Ptr + 488); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 488); }
     }
 
-    /// <summary>
-    /// StructProperty: RelativeToRotationSlideDirection
-    /// </summary>
     public unsafe ref BmSDK.Rotator RelativeToRotationSlideDirection
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Rotator>(Ptr + 492);
 
-    /// <summary>
-    /// BoolProperty: bUseRelativeToRotationSlideDirection
-    /// </summary>
     public unsafe bool bUseRelativeToRotationSlideDirection
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 504) & 1) != 0; }

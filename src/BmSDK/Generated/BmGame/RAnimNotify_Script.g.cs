@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RAnimNotify_Script<br/>
-/// (size = 68)
-/// (flags = 134230162)
-/// </summary>
 public partial class RAnimNotify_Script : BmSDK.Engine.AnimNotify_Script, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RGameplayEventsHydra<br/>
-/// (size = 416)
-/// (flags = 134217874)
-/// </summary>
 public partial class RGameplayEventsHydra : BmSDK.Engine.GameplayEventsWriter, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RGameplayEventsHydra : BmSDK.Engine.GameplayEventsWriter, B
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_GetMetricsActionFromGameAction;
-    /// <summary>
-    /// Function: GetMetricsActionFromGameAction
-    /// </summary>
     public unsafe virtual BmSDK.BmGame.RGameplayEventsHydra.EMetricsAction GetMetricsActionFromGameAction(BmSDK.BmGame.RGameInfo.EGameAction TheGameAction)
     {
         if (__fn_GetMetricsActionFromGameAction?.IsValid != true) __fn_GetMetricsActionFromGameAction = this.FindFunction("GetMetricsActionFromGameAction", true);
@@ -93,9 +82,6 @@ public partial class RGameplayEventsHydra : BmSDK.Engine.GameplayEventsWriter, B
     }
 
     private static BmSDK.Function __fn_RecordGameAction;
-    /// <summary>
-    /// Function: RecordGameAction
-    /// </summary>
     public unsafe virtual void RecordGameAction(BmSDK.Engine.Controller Player, BmSDK.BmGame.RGameInfo.EGameAction TheGameAction)
     {
         if (__fn_RecordGameAction?.IsValid != true) __fn_RecordGameAction = this.FindFunction("RecordGameAction", true);
@@ -108,9 +94,6 @@ public partial class RGameplayEventsHydra : BmSDK.Engine.GameplayEventsWriter, B
     }
 
     private static BmSDK.Function __fn_LogBestScoreValue;
-    /// <summary>
-    /// Function: LogBestScoreValue
-    /// </summary>
     public unsafe virtual void LogBestScoreValue(int EventID, BmSDK.Engine.Controller Player, int new_value)
     {
         if (__fn_LogBestScoreValue?.IsValid != true) __fn_LogBestScoreValue = this.FindFunction("LogBestScoreValue", true);
@@ -124,9 +107,6 @@ public partial class RGameplayEventsHydra : BmSDK.Engine.GameplayEventsWriter, B
     }
 
     private static BmSDK.Function __fn_GetValuesFromPlayerControllerBeforeSending;
-    /// <summary>
-    /// Function: GetValuesFromPlayerControllerBeforeSending
-    /// </summary>
     public unsafe virtual void GetValuesFromPlayerControllerBeforeSending(float TimeSinceLast)
     {
         if (__fn_GetValuesFromPlayerControllerBeforeSending?.IsValid != true) __fn_GetValuesFromPlayerControllerBeforeSending = this.FindFunction("GetValuesFromPlayerControllerBeforeSending", true);
@@ -138,9 +118,6 @@ public partial class RGameplayEventsHydra : BmSDK.Engine.GameplayEventsWriter, B
     }
 
     private static BmSDK.FName __name_LogSystemPollEvents;
-    /// <summary>
-    /// Function: LogSystemPollEvents
-    /// </summary>
     public unsafe override void LogSystemPollEvents()
     {
         if (__name_LogSystemPollEvents.Index == 0) __name_LogSystemPollEvents = new("LogSystemPollEvents");
@@ -158,9 +135,6 @@ public partial class RGameplayEventsHydra : BmSDK.Engine.GameplayEventsWriter, B
     }
 
     private static BmSDK.FName __name_LogAllPlayerPositionsEvent;
-    /// <summary>
-    /// Function: LogAllPlayerPositionsEvent
-    /// </summary>
     public unsafe override void LogAllPlayerPositionsEvent(int EventID)
     {
         if (__name_LogAllPlayerPositionsEvent.Index == 0) __name_LogAllPlayerPositionsEvent = new("LogAllPlayerPositionsEvent");
@@ -179,9 +153,6 @@ public partial class RGameplayEventsHydra : BmSDK.Engine.GameplayEventsWriter, B
     }
 
     private static BmSDK.FName __name_LogPlayerIntEvent;
-    /// <summary>
-    /// Function: LogPlayerIntEvent
-    /// </summary>
     public unsafe override void LogPlayerIntEvent(int EventID, BmSDK.Engine.Controller Player, int Value)
     {
         if (__name_LogPlayerIntEvent.Index == 0) __name_LogPlayerIntEvent = new("LogPlayerIntEvent");
@@ -202,9 +173,6 @@ public partial class RGameplayEventsHydra : BmSDK.Engine.GameplayEventsWriter, B
     }
 
     private static BmSDK.FName __name_Poll;
-    /// <summary>
-    /// Function: Poll
-    /// </summary>
     public unsafe override void Poll()
     {
         if (__name_Poll.Index == 0) __name_Poll = new("Poll");
@@ -215,9 +183,6 @@ public partial class RGameplayEventsHydra : BmSDK.Engine.GameplayEventsWriter, B
     }
 
     private static BmSDK.Function __fn_TickHydra;
-    /// <summary>
-    /// Function: TickHydra
-    /// </summary>
     public unsafe virtual void TickHydra()
     {
         if (__fn_TickHydra?.IsValid != true) __fn_TickHydra = this.FindFunction("TickHydra", true);
@@ -235,9 +200,6 @@ public partial class RGameplayEventsHydra : BmSDK.Engine.GameplayEventsWriter, B
     }
 
     private static BmSDK.FName __name_Init;
-    /// <summary>
-    /// Function: Init
-    /// </summary>
     public unsafe virtual void Init()
     {
         if (__name_Init.Index == 0) __name_Init = new("Init");
@@ -254,9 +216,6 @@ public partial class RGameplayEventsHydra : BmSDK.Engine.GameplayEventsWriter, B
         return;
     }
 
-    /// <summary>
-    /// Enum: EMetricsBestScore
-    /// </summary>
     public enum EMetricsBestScore : byte
     {
         MetBest_LongestGlide = 0,
@@ -265,9 +224,6 @@ public partial class RGameplayEventsHydra : BmSDK.Engine.GameplayEventsWriter, B
         MetBest_MAX = 3,
     }
 
-    /// <summary>
-    /// Enum: EMetricsAction
-    /// </summary>
     public enum EMetricsAction : byte
     {
         MetAct_None = 0,
@@ -307,81 +263,54 @@ public partial class RGameplayEventsHydra : BmSDK.Engine.GameplayEventsWriter, B
         MetAct_MAX = 34,
     }
 
-    /// <summary>
-    /// StrProperty: MapName
-    /// </summary>
     public unsafe BmSDK.FString MapName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 324); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 324); }
     }
 
-    /// <summary>
-    /// ArrayProperty: GameActionCounters
-    /// </summary>
     public unsafe BmSDK.TArray<int> GameActionCounters
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<int>>(Ptr + 336); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 336); }
     }
 
-    /// <summary>
-    /// ArrayProperty: MetricsActionCounters
-    /// </summary>
     public unsafe BmSDK.TArray<int> MetricsActionCounters
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<int>>(Ptr + 348); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 348); }
     }
 
-    /// <summary>
-    /// ArrayProperty: MetricsBestCounters
-    /// </summary>
     public unsafe BmSDK.TArray<int> MetricsBestCounters
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<int>>(Ptr + 360); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 360); }
     }
 
-    /// <summary>
-    /// ArrayProperty: GameActionNames
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.FName> GameActionNames
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.FName>>(Ptr + 372); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 372); }
     }
 
-    /// <summary>
-    /// ArrayProperty: MetricsActionNames
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.FName> MetricsActionNames
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.FName>>(Ptr + 384); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 384); }
     }
 
-    /// <summary>
-    /// ArrayProperty: MetricsBestNames
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.FName> MetricsBestNames
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.FName>>(Ptr + 396); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 396); }
     }
 
-    /// <summary>
-    /// FloatProperty: HydraUpdateTime
-    /// </summary>
     public unsafe float HydraUpdateTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 408); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 408); }
     }
 
-    /// <summary>
-    /// FloatProperty: LastHydraUpdateTime
-    /// </summary>
     public unsafe float LastHydraUpdateTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 412); }

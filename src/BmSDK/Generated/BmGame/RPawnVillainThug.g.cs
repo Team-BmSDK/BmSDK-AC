@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RPawnVillainThug<br/>
-/// (size = 3564)
-/// (flags = 10485814)
-/// </summary>
 public partial class RPawnVillainThug : BmSDK.BmGame.RPawnVillainCombat, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RPawnVillainThug : BmSDK.BmGame.RPawnVillainCombat, BmSDK.I
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_GroupAttackHit;
-    /// <summary>
-    /// Function: GroupAttackHit
-    /// </summary>
     public unsafe override BmSDK.BmGame.RPawnCombat.DamageResult GroupAttackHit()
     {
         if (__name_GroupAttackHit.Index == 0) __name_GroupAttackHit = new("GroupAttackHit");
@@ -92,9 +81,6 @@ public partial class RPawnVillainThug : BmSDK.BmGame.RPawnVillainCombat, BmSDK.I
     }
 
     private static BmSDK.FName __name_GetSmokeBombReactionClass;
-    /// <summary>
-    /// Function: GetSmokeBombReactionClass
-    /// </summary>
     public unsafe override BmSDK.Class GetSmokeBombReactionClass()
     {
         if (__name_GetSmokeBombReactionClass.Index == 0) __name_GetSmokeBombReactionClass = new("GetSmokeBombReactionClass");
@@ -105,9 +91,6 @@ public partial class RPawnVillainThug : BmSDK.BmGame.RPawnVillainCombat, BmSDK.I
     }
 
     private static BmSDK.FName __name_CreateWeaponConfigUnarmed;
-    /// <summary>
-    /// Function: CreateWeaponConfigUnarmed
-    /// </summary>
     public unsafe override BmSDK.BmGame.RWeaponConfig CreateWeaponConfigUnarmed(BmSDK.GameObject NewOwner)
     {
         if (__name_CreateWeaponConfigUnarmed.Index == 0) __name_CreateWeaponConfigUnarmed = new("CreateWeaponConfigUnarmed");
@@ -119,9 +102,6 @@ public partial class RPawnVillainThug : BmSDK.BmGame.RPawnVillainCombat, BmSDK.I
     }
 
     private static BmSDK.FName __name_CanPlayBark;
-    /// <summary>
-    /// Function: CanPlayBark
-    /// </summary>
     public unsafe override bool CanPlayBark()
     {
         if (__name_CanPlayBark.Index == 0) __name_CanPlayBark = new("CanPlayBark");
@@ -132,9 +112,6 @@ public partial class RPawnVillainThug : BmSDK.BmGame.RPawnVillainCombat, BmSDK.I
     }
 
     private static BmSDK.FName __name_NewWeaponAttached;
-    /// <summary>
-    /// Function: NewWeaponAttached
-    /// </summary>
     public unsafe override void NewWeaponAttached(BmSDK.BmGame.RBMWeapon NewWeapon)
     {
         if (__name_NewWeaponAttached.Index == 0) __name_NewWeaponAttached = new("NewWeaponAttached");
@@ -146,9 +123,6 @@ public partial class RPawnVillainThug : BmSDK.BmGame.RPawnVillainCombat, BmSDK.I
     }
 
     private static BmSDK.Function __fn_SetCombatMirrored;
-    /// <summary>
-    /// Function: SetCombatMirrored
-    /// </summary>
     public unsafe virtual void SetCombatMirrored()
     {
         if (__fn_SetCombatMirrored?.IsValid != true) __fn_SetCombatMirrored = this.FindFunction("SetCombatMirrored", true);
@@ -159,9 +133,6 @@ public partial class RPawnVillainThug : BmSDK.BmGame.RPawnVillainCombat, BmSDK.I
     }
 
     private static BmSDK.FName __name_PostInitCharacter;
-    /// <summary>
-    /// Function: PostInitCharacter
-    /// </summary>
     public unsafe override void PostInitCharacter()
     {
         if (__name_PostInitCharacter.Index == 0) __name_PostInitCharacter = new("PostInitCharacter");

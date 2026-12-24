@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RSpecialMoveInstance_LedgeShimmy<br/>
-/// (size = 576)
-/// (flags = 8388626)
-/// </summary>
 public partial class RSpecialMoveInstance_LedgeShimmy : BmSDK.BmGame.RSpecialMoveInstance_ActivePoseTransition, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

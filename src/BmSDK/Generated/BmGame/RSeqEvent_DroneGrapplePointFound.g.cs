@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RSeqEvent_DroneGrapplePointFound<br/>
-/// (size = 228)
-/// (flags = 33554450)
-/// </summary>
 public partial class RSeqEvent_DroneGrapplePointFound : BmSDK.Engine.SequenceEvent, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

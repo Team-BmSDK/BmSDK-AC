@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RHelicopterSpotLightComponent<br/>
-/// (size = 552)
-/// (flags = 144707730)
-/// </summary>
 public partial class RHelicopterSpotLightComponent : BmSDK.Engine.SpotLightComponent, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,9 +70,6 @@ public partial class RHelicopterSpotLightComponent : BmSDK.Engine.SpotLightCompo
         where TComponent : class, Framework.IScriptComponent<RHelicopterSpotLightComponent>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// BoolProperty: AbsoluteRotation
-    /// </summary>
     public unsafe bool AbsoluteRotation
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 548) & 1) != 0; }

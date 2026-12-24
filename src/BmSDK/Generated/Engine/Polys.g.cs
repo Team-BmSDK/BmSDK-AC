@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: Polys<br/>
-/// (size = 60)
-/// (flags = 268435584)
+/// List of FPolys.
 /// </summary>
 public partial class Polys : BmSDK.GameObject, BmSDK.IGameObject
 {

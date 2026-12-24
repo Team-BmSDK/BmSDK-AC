@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RBMWeaponCrowdRifle<br/>
-/// (size = 960)
-/// (flags = 8388658)
-/// </summary>
 public partial class RBMWeaponCrowdRifle : BmSDK.BmGame.RBMWeapon, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBMWeaponCrowdRifle : BmSDK.BmGame.RBMWeapon, BmSDK.IGameOb
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_CreateWeaponConfig;
-    /// <summary>
-    /// Function: CreateWeaponConfig
-    /// </summary>
     public unsafe override BmSDK.BmGame.RWeaponConfig CreateWeaponConfig(BmSDK.GameObject NewOwner)
     {
         if (__name_CreateWeaponConfig.Index == 0) __name_CreateWeaponConfig = new("CreateWeaponConfig");
@@ -93,9 +82,6 @@ public partial class RBMWeaponCrowdRifle : BmSDK.BmGame.RBMWeapon, BmSDK.IGameOb
     }
 
     private static BmSDK.Function __fn_GetWeaponUpAimingConfig;
-    /// <summary>
-    /// Function: GetWeaponUpAimingConfig
-    /// </summary>
     public unsafe static BmSDK.BmGame.RAimingConfig GetWeaponUpAimingConfig()
     {
         if (__fn_GetWeaponUpAimingConfig?.IsValid != true) __fn_GetWeaponUpAimingConfig = StaticClass().DefaultObject.FindFunction("GetWeaponUpAimingConfig", true);

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RCombatMove_VillainHoldingFizzingFireEx<br/>
-/// (size = 468)
-/// (flags = 8388626)
-/// </summary>
 public partial class RCombatMove_VillainHoldingFizzingFireEx : BmSDK.BmGame.RCombatMove, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RCombatMove_VillainHoldingFizzingFireEx : BmSDK.BmGame.RCom
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_ExitMove;
-    /// <summary>
-    /// Function: ExitMove
-    /// </summary>
     public unsafe override void ExitMove()
     {
         if (__name_ExitMove.Index == 0) __name_ExitMove = new("ExitMove");
@@ -92,9 +81,6 @@ public partial class RCombatMove_VillainHoldingFizzingFireEx : BmSDK.BmGame.RCom
     }
 
     private static BmSDK.FName __name_Initialise;
-    /// <summary>
-    /// Function: Initialise
-    /// </summary>
     public unsafe override void Initialise()
     {
         if (__name_Initialise.Index == 0) __name_Initialise = new("Initialise");
@@ -104,9 +90,6 @@ public partial class RCombatMove_VillainHoldingFizzingFireEx : BmSDK.BmGame.RCom
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: Villain
-    /// </summary>
     public unsafe BmSDK.BmGame.RPawnCombat Villain
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPawnCombat>(Ptr + 464); }

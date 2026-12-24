@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RBMBehaviour_ActionQueue<br/>
-/// (size = 396)
-/// (flags = 8210)
-/// </summary>
 public partial class RBMBehaviour_ActionQueue : BmSDK.BmGame.RBMBehaviour, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBMBehaviour_ActionQueue : BmSDK.BmGame.RBMBehaviour, BmSDK
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_PlayRandomBark;
-    /// <summary>
-    /// Function: PlayRandomBark
-    /// </summary>
     public unsafe override bool PlayRandomBark()
     {
         if (__name_PlayRandomBark.Index == 0) __name_PlayRandomBark = new("PlayRandomBark");
@@ -92,9 +81,6 @@ public partial class RBMBehaviour_ActionQueue : BmSDK.BmGame.RBMBehaviour, BmSDK
     }
 
     private static BmSDK.FName __name_NotifyEvent;
-    /// <summary>
-    /// Function: NotifyEvent
-    /// </summary>
     public unsafe virtual void NotifyEvent(BmSDK.BmGame.RBMAIAction NotifyAction, BmSDK.FString EventType)
     {
         if (__name_NotifyEvent.Index == 0) __name_NotifyEvent = new("NotifyEvent");
@@ -107,9 +93,6 @@ public partial class RBMBehaviour_ActionQueue : BmSDK.BmGame.RBMBehaviour, BmSDK
     }
 
     private static BmSDK.FName __name_NotifyFailed;
-    /// <summary>
-    /// Function: NotifyFailed
-    /// </summary>
     public unsafe virtual void NotifyFailed(BmSDK.BmGame.RBMAIAction FinishedAction)
     {
         if (__name_NotifyFailed.Index == 0) __name_NotifyFailed = new("NotifyFailed");
@@ -121,9 +104,6 @@ public partial class RBMBehaviour_ActionQueue : BmSDK.BmGame.RBMBehaviour, BmSDK
     }
 
     private static BmSDK.FName __name_NotifyStopped;
-    /// <summary>
-    /// Function: NotifyStopped
-    /// </summary>
     public unsafe virtual void NotifyStopped(BmSDK.BmGame.RBMAIAction FinishedAction)
     {
         if (__name_NotifyStopped.Index == 0) __name_NotifyStopped = new("NotifyStopped");
@@ -135,9 +115,6 @@ public partial class RBMBehaviour_ActionQueue : BmSDK.BmGame.RBMBehaviour, BmSDK
     }
 
     private static BmSDK.FName __name_NotifyFinished;
-    /// <summary>
-    /// Function: NotifyFinished
-    /// </summary>
     public unsafe virtual void NotifyFinished(BmSDK.BmGame.RBMAIAction FinishedAction)
     {
         if (__name_NotifyFinished.Index == 0) __name_NotifyFinished = new("NotifyFinished");
@@ -149,9 +126,6 @@ public partial class RBMBehaviour_ActionQueue : BmSDK.BmGame.RBMBehaviour, BmSDK
     }
 
     private static BmSDK.FName __name_GunFired;
-    /// <summary>
-    /// Function: GunFired
-    /// </summary>
     public unsafe override void GunFired()
     {
         if (__name_GunFired.Index == 0) __name_GunFired = new("GunFired");
@@ -162,9 +136,6 @@ public partial class RBMBehaviour_ActionQueue : BmSDK.BmGame.RBMBehaviour, BmSDK
     }
 
     private static BmSDK.FName __name_OnEndInterrupt;
-    /// <summary>
-    /// Function: OnEndInterrupt
-    /// </summary>
     public unsafe override void OnEndInterrupt()
     {
         if (__name_OnEndInterrupt.Index == 0) __name_OnEndInterrupt = new("OnEndInterrupt");
@@ -175,9 +146,6 @@ public partial class RBMBehaviour_ActionQueue : BmSDK.BmGame.RBMBehaviour, BmSDK
     }
 
     private static BmSDK.FName __name_OnBeginInterrupt;
-    /// <summary>
-    /// Function: OnBeginInterrupt
-    /// </summary>
     public unsafe override void OnBeginInterrupt()
     {
         if (__name_OnBeginInterrupt.Index == 0) __name_OnBeginInterrupt = new("OnBeginInterrupt");
@@ -188,9 +156,6 @@ public partial class RBMBehaviour_ActionQueue : BmSDK.BmGame.RBMBehaviour, BmSDK
     }
 
     private static BmSDK.FName __name_OnDeactivate;
-    /// <summary>
-    /// Function: OnDeactivate
-    /// </summary>
     public unsafe override void OnDeactivate()
     {
         if (__name_OnDeactivate.Index == 0) __name_OnDeactivate = new("OnDeactivate");
@@ -201,9 +166,6 @@ public partial class RBMBehaviour_ActionQueue : BmSDK.BmGame.RBMBehaviour, BmSDK
     }
 
     private static BmSDK.FName __name_OnActivate;
-    /// <summary>
-    /// Function: OnActivate
-    /// </summary>
     public unsafe override void OnActivate()
     {
         if (__name_OnActivate.Index == 0) __name_OnActivate = new("OnActivate");

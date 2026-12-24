@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.GFxUI;
 
 /// <summary>
-/// Class: GFxObject<br/>
-/// (size = 104)
-/// (flags = 134217874)
+/// GFxObject is GFxValue in Scaleform code
 /// </summary>
 public partial class GFxObject : BmSDK.GameObject, BmSDK.IGameObject
 {
@@ -80,7 +75,7 @@ public partial class GFxObject : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.FName __name_WidgetUnloaded;
     /// <summary>
-    /// Function: WidgetUnloaded
+    /// Callback when a child widget with enableInitCallback set to TRUE is unloaded within the path bound to this widget via GFxMoviePlayer::SetWidgetPathBinding(). Returns TRUE if the widget was handled, FALSE if not.
     /// </summary>
     public unsafe virtual bool WidgetUnloaded(BmSDK.FName WidgetName, BmSDK.FName WidgetPath, BmSDK.GFxUI.GFxObject Widget)
     {
@@ -96,7 +91,7 @@ public partial class GFxObject : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.FName __name_WidgetInitialized;
     /// <summary>
-    /// Function: WidgetInitialized
+    /// Callback when a child widget is initialized within the path bound to this widget via GFxMoviePlayer::SetWidgetPathBinding(). Allows for GFxObject subclasses that encapsulate functionality to handle their own initialization for child widgets, instead of the GFxMoviePlayer. Returns TRUE if the widget was handled, FALSE if not.
     /// </summary>
     public unsafe virtual bool WidgetInitialized(BmSDK.FName WidgetName, BmSDK.FName WidgetPath, BmSDK.GFxUI.GFxObject Widget)
     {
@@ -111,23 +106,17 @@ public partial class GFxObject : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FASColorTransform
+    /// Struct for storing color transformation information for manipulation using the Complex Object Interface
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 32)]
     public partial record struct FASColorTransform
     {
-        /// <summary>
-        /// StructProperty: Multiply
-        /// </summary>
         public unsafe BmSDK.GameObject.FLinearColor Multiply
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.GameObject.FLinearColor>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// StructProperty: Add
-        /// </summary>
         public unsafe BmSDK.GameObject.FLinearColor Add
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.GameObject.FLinearColor>(Ptr + 16); }; }
@@ -136,203 +125,137 @@ public partial class GFxObject : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FASDisplayInfo
+    /// Struct for storing properties of display objects for easy and quick manipulation at runtime using the Complex Object Interface
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 44)]
     public partial record struct FASDisplayInfo
     {
-        /// <summary>
-        /// FloatProperty: X
-        /// </summary>
         public unsafe float X
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: Y
-        /// </summary>
         public unsafe float Y
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 4); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 4); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: Z
-        /// </summary>
         public unsafe float Z
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 8); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 8); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: Rotation
-        /// </summary>
         public unsafe float Rotation
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 12); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 12); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: XRotation
-        /// </summary>
         public unsafe float XRotation
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 16); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 16); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: YRotation
-        /// </summary>
         public unsafe float YRotation
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 20); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 20); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: XScale
-        /// </summary>
         public unsafe float XScale
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 24); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 24); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: YScale
-        /// </summary>
         public unsafe float YScale
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 28); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 28); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: ZScale
-        /// </summary>
         public unsafe float ZScale
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 32); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 32); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: Alpha
-        /// </summary>
         public unsafe float Alpha
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 36); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 36); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: Visible
-        /// </summary>
         public unsafe bool Visible
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 40) & 1) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 40); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 40); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: hasX
-        /// </summary>
         public unsafe bool hasX
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 40) & 2) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 40); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 40); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: hasY
-        /// </summary>
         public unsafe bool hasY
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 40) & 4) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 40); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 40); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: hasZ
-        /// </summary>
         public unsafe bool hasZ
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 40) & 8) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 40); var newMask = value ? (currentMask | 8) : (currentMask & ~8); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 40); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: hasRotation
-        /// </summary>
         public unsafe bool hasRotation
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 40) & 16) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 40); var newMask = value ? (currentMask | 16) : (currentMask & ~16); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 40); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: hasXRotation
-        /// </summary>
         public unsafe bool hasXRotation
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 40) & 32) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 40); var newMask = value ? (currentMask | 32) : (currentMask & ~32); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 40); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: hasYRotation
-        /// </summary>
         public unsafe bool hasYRotation
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 40) & 64) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 40); var newMask = value ? (currentMask | 64) : (currentMask & ~64); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 40); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: hasXScale
-        /// </summary>
         public unsafe bool hasXScale
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 40) & 128) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 40); var newMask = value ? (currentMask | 128) : (currentMask & ~128); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 40); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: hasYScale
-        /// </summary>
         public unsafe bool hasYScale
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 40) & 256) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 40); var newMask = value ? (currentMask | 256) : (currentMask & ~256); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 40); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: hasZScale
-        /// </summary>
         public unsafe bool hasZScale
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 40) & 512) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 40); var newMask = value ? (currentMask | 512) : (currentMask & ~512); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 40); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: hasAlpha
-        /// </summary>
         public unsafe bool hasAlpha
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 40) & 1024) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 40); var newMask = value ? (currentMask | 1024) : (currentMask & ~1024); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 40); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: hasVisible
-        /// </summary>
         public unsafe bool hasVisible
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 40) & 2048) != 0; }; }
@@ -341,12 +264,12 @@ public partial class GFxObject : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// InlineArray{IntProperty}: Value
+    /// Stores reference information for the GFx-side GFxValue that this GFxObject refers to
     /// </summary>
     public InlineArray<int> Value => new(12, Ptr + 44, 4, this);
 
     /// <summary>
-    /// IntProperty: Value
+    /// Stores reference information for the GFx-side GFxValue that this GFxObject refers to
     /// </summary>
     public unsafe int Value_0
     {
@@ -354,7 +277,7 @@ public partial class GFxObject : BmSDK.GameObject, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 44); }
     }
     /// <summary>
-    /// IntProperty: Value
+    /// Stores reference information for the GFx-side GFxValue that this GFxObject refers to
     /// </summary>
     public unsafe int Value_1
     {
@@ -362,7 +285,7 @@ public partial class GFxObject : BmSDK.GameObject, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 48); }
     }
     /// <summary>
-    /// IntProperty: Value
+    /// Stores reference information for the GFx-side GFxValue that this GFxObject refers to
     /// </summary>
     public unsafe int Value_2
     {
@@ -370,7 +293,7 @@ public partial class GFxObject : BmSDK.GameObject, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 52); }
     }
     /// <summary>
-    /// IntProperty: Value
+    /// Stores reference information for the GFx-side GFxValue that this GFxObject refers to
     /// </summary>
     public unsafe int Value_3
     {
@@ -378,7 +301,7 @@ public partial class GFxObject : BmSDK.GameObject, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 56); }
     }
     /// <summary>
-    /// IntProperty: Value
+    /// Stores reference information for the GFx-side GFxValue that this GFxObject refers to
     /// </summary>
     public unsafe int Value_4
     {
@@ -386,7 +309,7 @@ public partial class GFxObject : BmSDK.GameObject, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 60); }
     }
     /// <summary>
-    /// IntProperty: Value
+    /// Stores reference information for the GFx-side GFxValue that this GFxObject refers to
     /// </summary>
     public unsafe int Value_5
     {
@@ -394,7 +317,7 @@ public partial class GFxObject : BmSDK.GameObject, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 64); }
     }
     /// <summary>
-    /// IntProperty: Value
+    /// Stores reference information for the GFx-side GFxValue that this GFxObject refers to
     /// </summary>
     public unsafe int Value_6
     {
@@ -402,7 +325,7 @@ public partial class GFxObject : BmSDK.GameObject, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 68); }
     }
     /// <summary>
-    /// IntProperty: Value
+    /// Stores reference information for the GFx-side GFxValue that this GFxObject refers to
     /// </summary>
     public unsafe int Value_7
     {
@@ -410,7 +333,7 @@ public partial class GFxObject : BmSDK.GameObject, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 72); }
     }
     /// <summary>
-    /// IntProperty: Value
+    /// Stores reference information for the GFx-side GFxValue that this GFxObject refers to
     /// </summary>
     public unsafe int Value_8
     {
@@ -418,7 +341,7 @@ public partial class GFxObject : BmSDK.GameObject, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 76); }
     }
     /// <summary>
-    /// IntProperty: Value
+    /// Stores reference information for the GFx-side GFxValue that this GFxObject refers to
     /// </summary>
     public unsafe int Value_9
     {
@@ -426,7 +349,7 @@ public partial class GFxObject : BmSDK.GameObject, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 80); }
     }
     /// <summary>
-    /// IntProperty: Value
+    /// Stores reference information for the GFx-side GFxValue that this GFxObject refers to
     /// </summary>
     public unsafe int Value_10
     {
@@ -434,7 +357,7 @@ public partial class GFxObject : BmSDK.GameObject, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 84); }
     }
     /// <summary>
-    /// IntProperty: Value
+    /// Stores reference information for the GFx-side GFxValue that this GFxObject refers to
     /// </summary>
     public unsafe int Value_11
     {
@@ -443,7 +366,7 @@ public partial class GFxObject : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: SubWidgetBindings
+    /// Array of WidgetBindings for widgets that are forwarded to this widget for their WidgetInitialized() callback. See GFxMoviePlayer's WidgetBindings for details
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.GFxUI.GFxMoviePlayer.FGFxWidgetBinding> SubWidgetBindings
     {

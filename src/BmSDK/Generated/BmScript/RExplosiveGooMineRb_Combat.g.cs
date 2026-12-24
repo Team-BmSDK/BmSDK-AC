@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RExplosiveGooMineRb_Combat<br/>
-/// (size = 676)
-/// (flags = 10486290)
-/// </summary>
 public partial class RExplosiveGooMineRb_Combat : BmSDK.BmScript.RExplosiveGooMineRb, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RBatGelDestroyVolume<br/>
-/// (size = 476)
-/// (flags = 8389138)
-/// </summary>
 public partial class RBatGelDestroyVolume : BmSDK.Engine.Volume, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBatGelDestroyVolume : BmSDK.Engine.Volume, BmSDK.IGameObje
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_OnToggle;
-    /// <summary>
-    /// Function: OnToggle
-    /// </summary>
     public unsafe override void OnToggle(BmSDK.Engine.SeqAct_Toggle inAction)
     {
         if (__name_OnToggle.Index == 0) __name_OnToggle = new("OnToggle");
@@ -92,9 +81,6 @@ public partial class RBatGelDestroyVolume : BmSDK.Engine.Volume, BmSDK.IGameObje
         return;
     }
 
-    /// <summary>
-    /// FloatProperty: DestroyTime
-    /// </summary>
     public unsafe float DestroyTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 472); }

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RBMAIController_Clayface<br/>
-/// (size = 1068)
-/// (flags = 8388626)
-/// </summary>
 public partial class RBMAIController_Clayface : BmSDK.BmGame.RBMAIController, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBMAIController_Clayface : BmSDK.BmGame.RBMAIController, Bm
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_HandleFreezeClusterGrenadeHit;
-    /// <summary>
-    /// Function: HandleFreezeClusterGrenadeHit
-    /// </summary>
     public unsafe override bool HandleFreezeClusterGrenadeHit(BmSDK.BmGame.RPawnPlayer Player, System.Numerics.Vector3 HitNormal)
     {
         if (__name_HandleFreezeClusterGrenadeHit.Index == 0) __name_HandleFreezeClusterGrenadeHit = new("HandleFreezeClusterGrenadeHit");
@@ -94,9 +83,6 @@ public partial class RBMAIController_Clayface : BmSDK.BmGame.RBMAIController, Bm
     }
 
     private static BmSDK.FName __name_HandleFreezeBlastHit;
-    /// <summary>
-    /// Function: HandleFreezeBlastHit
-    /// </summary>
     public unsafe override bool HandleFreezeBlastHit(BmSDK.BmGame.RPawnPlayer Player, System.Numerics.Vector3 HitNormal, BmSDK.BmGame.RFreezeSprayProjectile Proj = default, bool bInstantFreeze = default)
     {
         if (__name_HandleFreezeBlastHit.Index == 0) __name_HandleFreezeBlastHit = new("HandleFreezeBlastHit");

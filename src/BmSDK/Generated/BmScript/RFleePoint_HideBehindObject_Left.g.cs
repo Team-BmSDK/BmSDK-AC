@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RFleePoint_HideBehindObject_Left<br/>
-/// (size = 440)
-/// (flags = 8389138)
-/// </summary>
 public partial class RFleePoint_HideBehindObject_Left : BmSDK.BmScript.RFleePoint_HideBehindObject, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

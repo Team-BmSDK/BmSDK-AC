@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RZsaszPhoneVolume<br/>
-/// (size = 476)
-/// (flags = 8389138)
-/// </summary>
 public partial class RZsaszPhoneVolume : BmSDK.Engine.Volume, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RZsaszPhoneVolume : BmSDK.Engine.Volume, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_Touch;
-    /// <summary>
-    /// Function: Touch
-    /// </summary>
     public unsafe override void Touch(BmSDK.Engine.Actor Other, BmSDK.Engine.PrimitiveComponent OtherComp, System.Numerics.Vector3 HitLocation, System.Numerics.Vector3 HitNormal)
     {
         if (__name_Touch.Index == 0) __name_Touch = new("Touch");
@@ -95,9 +84,6 @@ public partial class RZsaszPhoneVolume : BmSDK.Engine.Volume, BmSDK.IGameObject
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: Phone
-    /// </summary>
     public unsafe BmSDK.BmScript.RZsaszPhone Phone
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmScript.RZsaszPhone>(Ptr + 472); }

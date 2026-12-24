@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// ABSTRACT Class: RAEC_Sub_Formation<br/>
-/// (size = 472)
-/// (flags = 8388627)
-/// </summary>
 public partial class RAEC_Sub_Formation : BmSDK.BmGame.RAlertEventCoordinatorBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -74,9 +66,6 @@ public partial class RAEC_Sub_Formation : BmSDK.BmGame.RAlertEventCoordinatorBas
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_WantsLeaderToWait;
-    /// <summary>
-    /// Function: WantsLeaderToWait
-    /// </summary>
     public unsafe virtual bool WantsLeaderToWait()
     {
         if (__name_WantsLeaderToWait.Index == 0) __name_WantsLeaderToWait = new("WantsLeaderToWait");
@@ -87,9 +76,6 @@ public partial class RAEC_Sub_Formation : BmSDK.BmGame.RAlertEventCoordinatorBas
     }
 
     private static BmSDK.FName __name_IsInFormation;
-    /// <summary>
-    /// Function: IsInFormation
-    /// </summary>
     public unsafe virtual bool IsInFormation()
     {
         if (__name_IsInFormation.Index == 0) __name_IsInFormation = new("IsInFormation");
@@ -100,9 +86,6 @@ public partial class RAEC_Sub_Formation : BmSDK.BmGame.RAlertEventCoordinatorBas
     }
 
     private static BmSDK.FName __name_FollowTargetChanged;
-    /// <summary>
-    /// Function: FollowTargetChanged
-    /// </summary>
     public unsafe virtual void FollowTargetChanged()
     {
         if (__name_FollowTargetChanged.Index == 0) __name_FollowTargetChanged = new("FollowTargetChanged");
@@ -113,9 +96,6 @@ public partial class RAEC_Sub_Formation : BmSDK.BmGame.RAlertEventCoordinatorBas
     }
 
     private static BmSDK.Function __fn_UnChain;
-    /// <summary>
-    /// Function: UnChain
-    /// </summary>
     public unsafe virtual void UnChain()
     {
         if (__fn_UnChain?.IsValid != true) __fn_UnChain = this.FindFunction("UnChain", true);
@@ -126,9 +106,6 @@ public partial class RAEC_Sub_Formation : BmSDK.BmGame.RAlertEventCoordinatorBas
     }
 
     private static BmSDK.Function __fn_HandlePushIn;
-    /// <summary>
-    /// Function: HandlePushIn
-    /// </summary>
     public unsafe virtual void HandlePushIn(BmSDK.BmGame.RAEC_Sub_Formation Pushee)
     {
         if (__fn_HandlePushIn?.IsValid != true) __fn_HandlePushIn = this.FindFunction("HandlePushIn", true);
@@ -140,9 +117,6 @@ public partial class RAEC_Sub_Formation : BmSDK.BmGame.RAlertEventCoordinatorBas
     }
 
     private static BmSDK.Function __fn_StopFollowing;
-    /// <summary>
-    /// Function: StopFollowing
-    /// </summary>
     public unsafe virtual void StopFollowing()
     {
         if (__fn_StopFollowing?.IsValid != true) __fn_StopFollowing = this.FindFunction("StopFollowing", true);
@@ -153,9 +127,6 @@ public partial class RAEC_Sub_Formation : BmSDK.BmGame.RAlertEventCoordinatorBas
     }
 
     private static BmSDK.Function __fn_Follow;
-    /// <summary>
-    /// Function: Follow
-    /// </summary>
     public unsafe virtual void Follow(BmSDK.BmGame.RAEC_Sub_Formation NewTarget)
     {
         if (__fn_Follow?.IsValid != true) __fn_Follow = this.FindFunction("Follow", true);
@@ -167,9 +138,6 @@ public partial class RAEC_Sub_Formation : BmSDK.BmGame.RAlertEventCoordinatorBas
     }
 
     private static BmSDK.FName __name_GetThoughts;
-    /// <summary>
-    /// Function: GetThoughts
-    /// </summary>
     public unsafe override void GetThoughts(out BmSDK.TArray<BmSDK.Engine.Actor.FThought> ThoughtList)
     {
         if (__name_GetThoughts.Index == 0) __name_GetThoughts = new("GetThoughts");
@@ -180,27 +148,18 @@ public partial class RAEC_Sub_Formation : BmSDK.BmGame.RAlertEventCoordinatorBas
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: SearchCon
-    /// </summary>
     public unsafe BmSDK.BmGame.RBMAIController SearchCon
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RBMAIController>(Ptr + 452); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 452); }
     }
 
-    /// <summary>
-    /// ObjectProperty: FollowTarget
-    /// </summary>
     public unsafe BmSDK.BmGame.RAEC_Sub_Formation FollowTarget
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RAEC_Sub_Formation>(Ptr + 456); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 456); }
     }
 
-    /// <summary>
-    /// ArrayProperty: Followers
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.BmGame.RAEC_Sub_Formation> Followers
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RAEC_Sub_Formation>>(Ptr + 460); }

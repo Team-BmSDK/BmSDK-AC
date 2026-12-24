@@ -1,12 +1,8 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// ABSTRACT Class: Mutator<br/>
-/// (size = 448)
-/// (flags = 142606483)
+/// Mutators allow modifications to gameplay while keeping the game rules intact.
+/// <br/>Mutators are given the opportunity to modify player login parameters with ModifyLogin(), to modify player pawn properties with ModifyPlayer(), or to modify, remove, or replace all other actors when they are spawned with CheckRelevance(), which is called from the PreBeginPlay() function of all actors except those (Decals, Effects and Projectiles for performance reasons) which have bGameRelevant==true.
 /// </summary>
 public partial class Mutator : BmSDK.Engine.Info, BmSDK.IGameObject
 {
@@ -74,9 +70,6 @@ public partial class Mutator : BmSDK.Engine.Info, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_NetDamage;
-    /// <summary>
-    /// Function: NetDamage
-    /// </summary>
     public unsafe virtual void NetDamage(int OriginalDamage, out int Damage, BmSDK.Engine.Pawn injured, BmSDK.Engine.Controller InstigatedBy, System.Numerics.Vector3 HitLocation, out System.Numerics.Vector3 Momentum, BmSDK.Class DamageType, BmSDK.Engine.Actor DamageCauser)
     {
         if (__fn_NetDamage?.IsValid != true) __fn_NetDamage = this.FindFunction("NetDamage", true);
@@ -95,9 +88,6 @@ public partial class Mutator : BmSDK.Engine.Info, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_ScoreKill;
-    /// <summary>
-    /// Function: ScoreKill
-    /// </summary>
     public unsafe virtual void ScoreKill(BmSDK.Engine.Controller Killer, BmSDK.Engine.Controller Killed)
     {
         if (__fn_ScoreKill?.IsValid != true) __fn_ScoreKill = this.FindFunction("ScoreKill", true);
@@ -110,9 +100,6 @@ public partial class Mutator : BmSDK.Engine.Info, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_ScoreObjective;
-    /// <summary>
-    /// Function: ScoreObjective
-    /// </summary>
     public unsafe virtual void ScoreObjective(BmSDK.Engine.PlayerReplicationInfo Scorer, int Score)
     {
         if (__fn_ScoreObjective?.IsValid != true) __fn_ScoreObjective = this.FindFunction("ScoreObjective", true);
@@ -125,9 +112,6 @@ public partial class Mutator : BmSDK.Engine.Info, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_PreventDeath;
-    /// <summary>
-    /// Function: PreventDeath
-    /// </summary>
     public unsafe virtual bool PreventDeath(BmSDK.Engine.Pawn Killed, BmSDK.Engine.Controller Killer, BmSDK.Class DamageType, System.Numerics.Vector3 HitLocation)
     {
         if (__fn_PreventDeath?.IsValid != true) __fn_PreventDeath = this.FindFunction("PreventDeath", true);
@@ -143,8 +127,23 @@ public partial class Mutator : BmSDK.Engine.Info, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_OverridePickupQuery;
     /// <summary>
-    /// Function: OverridePickupQuery
+    /// when pawn wants to pickup something, mutators are given a chance to modify it. If this function returns true, bAllowPickup will determine if the object can be picked up.
     /// </summary>
+    /// <param name="Other">
+    /// the Pawn that wants the item
+    /// </param>
+    /// <param name="ItemClass">
+    /// the Inventory class the Pawn can pick up
+    /// </param>
+    /// <param name="Pickup">
+    /// the Actor containing that item (this may be a PickupFactory or it may be a DroppedPickup)
+    /// </param>
+    /// <param name="bAllowPickup">
+    /// (out) whether or not the Pickup actor should give its item to Other (0 == false, anything else == true)
+    /// </param>
+    /// <returns>
+    /// whether or not to override the default behavior with the value of
+    /// </returns>
     public unsafe virtual bool OverridePickupQuery(BmSDK.Engine.Pawn Other, BmSDK.Class ItemClass, BmSDK.Engine.Actor Pickup, out byte bAllowPickup)
     {
         if (__fn_OverridePickupQuery?.IsValid != true) __fn_OverridePickupQuery = this.FindFunction("OverridePickupQuery", true);
@@ -160,7 +159,7 @@ public partial class Mutator : BmSDK.Engine.Info, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_CheckEndGame;
     /// <summary>
-    /// Function: CheckEndGame
+    /// Allows modification of game ending conditions. Return false to prevent game from ending
     /// </summary>
     public unsafe virtual bool CheckEndGame(BmSDK.Engine.PlayerReplicationInfo Winner, BmSDK.FString Reason)
     {
@@ -175,7 +174,7 @@ public partial class Mutator : BmSDK.Engine.Info, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_HandleRestartGame;
     /// <summary>
-    /// Function: HandleRestartGame
+    /// Restart the game.
     /// </summary>
     public unsafe virtual bool HandleRestartGame()
     {
@@ -188,7 +187,7 @@ public partial class Mutator : BmSDK.Engine.Info, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_FindPlayerStart;
     /// <summary>
-    /// Function: FindPlayerStart
+    /// Override GameInfo FindPlayerStart() - called by GameInfo.FindPlayerStart() if a NavigationPoint is returned, it will be used as the playerstart
     /// </summary>
     public unsafe virtual BmSDK.Engine.NavigationPoint FindPlayerStart(BmSDK.Engine.Controller Player, byte InTeam = default, BmSDK.FString IncomingName = default)
     {
@@ -204,8 +203,16 @@ public partial class Mutator : BmSDK.Engine.Info, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_GetSeamlessTravelActorList;
     /// <summary>
-    /// Function: GetSeamlessTravelActorList
+    /// called on the server during seamless level transitions to get the list of Actors that should be moved into the new level PlayerControllers, Role &lt; ROLE_Authority Actors, and any non-Actors that are inside an Actor that is in the list (i.e. Object.Outer == Actor in the list)
+    /// <br/>are all automatically moved regardless of whether they're included here
+    /// <br/>only dynamic (!bStatic and !bNoDelete) actors in the PersistentLevel may be moved (this includes all actors spawned during gameplay) this is called for both parts of the transition because actors might change while in the middle (e.g. players might join or leave the game)
     /// </summary>
+    /// <param name="bToEntry">
+    /// true if we are going from old level -&gt; entry, false if we are going from entry -&gt; new level
+    /// </param>
+    /// <param name="ActorList">
+    /// (out) list of actors to maintain
+    /// </param>
     public unsafe virtual void GetSeamlessTravelActorList(bool bToEntry, out BmSDK.TArray<BmSDK.Engine.Actor> ActorList)
     {
         if (__fn_GetSeamlessTravelActorList?.IsValid != true) __fn_GetSeamlessTravelActorList = this.FindFunction("GetSeamlessTravelActorList", true);
@@ -219,7 +226,7 @@ public partial class Mutator : BmSDK.Engine.Info, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_InitMutator;
     /// <summary>
-    /// Function: InitMutator
+    /// This function can be used to parse the command line parameters when a server starts up
     /// </summary>
     public unsafe virtual void InitMutator(BmSDK.FString Options, out BmSDK.FString ErrorMessage)
     {
@@ -233,9 +240,6 @@ public partial class Mutator : BmSDK.Engine.Info, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_DriverLeftVehicle;
-    /// <summary>
-    /// Function: DriverLeftVehicle
-    /// </summary>
     public unsafe virtual void DriverLeftVehicle(BmSDK.Engine.Vehicle V, BmSDK.Engine.Pawn P)
     {
         if (__fn_DriverLeftVehicle?.IsValid != true) __fn_DriverLeftVehicle = this.FindFunction("DriverLeftVehicle", true);
@@ -248,9 +252,6 @@ public partial class Mutator : BmSDK.Engine.Info, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_CanLeaveVehicle;
-    /// <summary>
-    /// Function: CanLeaveVehicle
-    /// </summary>
     public unsafe virtual bool CanLeaveVehicle(BmSDK.Engine.Vehicle V, BmSDK.Engine.Pawn P)
     {
         if (__fn_CanLeaveVehicle?.IsValid != true) __fn_CanLeaveVehicle = this.FindFunction("CanLeaveVehicle", true);
@@ -263,9 +264,6 @@ public partial class Mutator : BmSDK.Engine.Info, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_DriverEnteredVehicle;
-    /// <summary>
-    /// Function: DriverEnteredVehicle
-    /// </summary>
     public unsafe virtual void DriverEnteredVehicle(BmSDK.Engine.Vehicle V, BmSDK.Engine.Pawn P)
     {
         if (__fn_DriverEnteredVehicle?.IsValid != true) __fn_DriverEnteredVehicle = this.FindFunction("DriverEnteredVehicle", true);
@@ -278,9 +276,6 @@ public partial class Mutator : BmSDK.Engine.Info, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_NotifyLogin;
-    /// <summary>
-    /// Function: NotifyLogin
-    /// </summary>
     public unsafe virtual void NotifyLogin(BmSDK.Engine.Controller NewPlayer)
     {
         if (__fn_NotifyLogin?.IsValid != true) __fn_NotifyLogin = this.FindFunction("NotifyLogin", true);
@@ -292,9 +287,6 @@ public partial class Mutator : BmSDK.Engine.Info, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_NotifyLogout;
-    /// <summary>
-    /// Function: NotifyLogout
-    /// </summary>
     public unsafe virtual void NotifyLogout(BmSDK.Engine.Controller Exiting)
     {
         if (__fn_NotifyLogout?.IsValid != true) __fn_NotifyLogout = this.FindFunction("NotifyLogout", true);
@@ -307,7 +299,7 @@ public partial class Mutator : BmSDK.Engine.Info, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_CheckReplacement;
     /// <summary>
-    /// Function: CheckReplacement
+    /// Returns true to keep this actor
     /// </summary>
     public unsafe virtual bool CheckReplacement(BmSDK.Engine.Actor Other)
     {
@@ -321,7 +313,7 @@ public partial class Mutator : BmSDK.Engine.Info, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_CheckRelevance;
     /// <summary>
-    /// Function: CheckRelevance
+    /// Check whether Other (being spawned) should be allowed to exist
     /// </summary>
     public unsafe virtual bool CheckRelevance(BmSDK.Engine.Actor Other)
     {
@@ -335,7 +327,7 @@ public partial class Mutator : BmSDK.Engine.Info, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_IsRelevant;
     /// <summary>
-    /// Function: IsRelevant
+    /// Returns whether Other (being spawned) is relevant (should be allowed to exist)
     /// </summary>
     public unsafe virtual bool IsRelevant(BmSDK.Engine.Actor Other)
     {
@@ -349,7 +341,7 @@ public partial class Mutator : BmSDK.Engine.Info, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_AlwaysKeep;
     /// <summary>
-    /// Function: AlwaysKeep
+    /// Force game to always keep this actor, even if other mutators want to get rid of it
     /// </summary>
     public unsafe virtual bool AlwaysKeep(BmSDK.Engine.Actor Other)
     {
@@ -363,7 +355,7 @@ public partial class Mutator : BmSDK.Engine.Info, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_AddMutator;
     /// <summary>
-    /// Function: AddMutator
+    /// Add Mutator M to the mutator list.
     /// </summary>
     public unsafe virtual void AddMutator(BmSDK.Engine.Mutator M)
     {
@@ -377,7 +369,8 @@ public partial class Mutator : BmSDK.Engine.Info, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_ModifyPlayer;
     /// <summary>
-    /// Function: ModifyPlayer
+    /// called by GameInfo.RestartPlayer()
+    /// <br/>change the players jumpz, etc. here
     /// </summary>
     public unsafe virtual void ModifyPlayer(BmSDK.Engine.Pawn Other)
     {
@@ -390,9 +383,6 @@ public partial class Mutator : BmSDK.Engine.Info, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_ModifyLogin;
-    /// <summary>
-    /// Function: ModifyLogin
-    /// </summary>
     public unsafe virtual void ModifyLogin(out BmSDK.FString Portal, out BmSDK.FString Options)
     {
         if (__fn_ModifyLogin?.IsValid != true) __fn_ModifyLogin = this.FindFunction("ModifyLogin", true);
@@ -405,9 +395,6 @@ public partial class Mutator : BmSDK.Engine.Info, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_Mutate;
-    /// <summary>
-    /// Function: Mutate
-    /// </summary>
     public unsafe virtual void Mutate(BmSDK.FString MutateString, BmSDK.Engine.PlayerController Sender)
     {
         if (__fn_Mutate?.IsValid != true) __fn_Mutate = this.FindFunction("Mutate", true);
@@ -421,7 +408,7 @@ public partial class Mutator : BmSDK.Engine.Info, BmSDK.IGameObject
 
     private static BmSDK.FName __name_Destroyed;
     /// <summary>
-    /// Function: Destroyed
+    /// Make sure this is removed from the game's mutator list
     /// </summary>
     public unsafe override void Destroyed()
     {
@@ -434,7 +421,7 @@ public partial class Mutator : BmSDK.Engine.Info, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_MutatorIsAllowed;
     /// <summary>
-    /// Function: MutatorIsAllowed
+    /// Returns whether mutator is allowed in this session.
     /// </summary>
     public unsafe virtual bool MutatorIsAllowed()
     {
@@ -447,7 +434,7 @@ public partial class Mutator : BmSDK.Engine.Info, BmSDK.IGameObject
 
     private static BmSDK.FName __name_PreBeginPlay;
     /// <summary>
-    /// Function: PreBeginPlay
+    /// Make sure mutator is allowed in this session. Don't call Actor.PreBeginPlay() for Mutator.
     /// </summary>
     public unsafe override void PreBeginPlay()
     {
@@ -459,7 +446,7 @@ public partial class Mutator : BmSDK.Engine.Info, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: NextMutator
+    /// Next in list of mutators linked from GameInfo.BaseMutator
     /// </summary>
     public unsafe BmSDK.Engine.Mutator NextMutator
     {
@@ -468,7 +455,7 @@ public partial class Mutator : BmSDK.Engine.Info, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: GroupNames
+    /// list of groups this mutator is in. Mutators that share any group cannot be activated simultaneously
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.FString> GroupNames
     {
@@ -477,7 +464,7 @@ public partial class Mutator : BmSDK.Engine.Info, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bUserAdded
+    /// Meant to verify if this mutator was from Command Line parameters or added from other Actors
     /// </summary>
     public unsafe bool bUserAdded
     {

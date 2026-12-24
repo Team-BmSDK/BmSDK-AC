@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RSpecialMoveConfig_PoseTransition<br/>
-/// (size = 332)
-/// (flags = 4114)
-/// </summary>
 public partial class RSpecialMoveConfig_PoseTransition : BmSDK.BmGame.RSpecialMoveConfig, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,63 +70,42 @@ public partial class RSpecialMoveConfig_PoseTransition : BmSDK.BmGame.RSpecialMo
         where TComponent : class, Framework.IScriptComponent<RSpecialMoveConfig_PoseTransition>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// NameProperty: EndMovementStance
-    /// </summary>
     public unsafe BmSDK.FName EndMovementStance
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 296); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 296); }
     }
 
-    /// <summary>
-    /// NameProperty: TransitionName
-    /// </summary>
     public unsafe BmSDK.FName TransitionName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 304); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 304); }
     }
 
-    /// <summary>
-    /// BoolProperty: bMirrored
-    /// </summary>
     public unsafe bool bMirrored
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 312) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 312); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 312); }
     }
 
-    /// <summary>
-    /// BoolProperty: bMirroredNessMatchesInPose
-    /// </summary>
     public unsafe bool bMirroredNessMatchesInPose
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 312) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 312); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 312); }
     }
 
-    /// <summary>
-    /// ByteProperty: EndCheckFuzziness
-    /// </summary>
     public unsafe BmSDK.BmGame.RAnimUtil.EFuzziness EndCheckFuzziness
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RAnimUtil.EFuzziness>(Ptr + 316); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 316); }
     }
 
-    /// <summary>
-    /// NameProperty: CustomAnimName
-    /// </summary>
     public unsafe BmSDK.FName CustomAnimName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 320); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 320); }
     }
 
-    /// <summary>
-    /// ObjectProperty: CustomAnimSet
-    /// </summary>
     public unsafe BmSDK.Engine.AnimSet CustomAnimSet
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AnimSet>(Ptr + 328); }

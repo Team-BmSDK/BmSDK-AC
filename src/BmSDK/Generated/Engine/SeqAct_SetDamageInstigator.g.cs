@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: SeqAct_SetDamageInstigator<br/>
-/// (size = 208)
-/// (flags = 8210)
+/// sets who gets credit for damage caused by the Target Actor
 /// </summary>
 public partial class SeqAct_SetDamageInstigator : BmSDK.Engine.SequenceAction, BmSDK.IGameObject
 {
@@ -78,9 +73,6 @@ public partial class SeqAct_SetDamageInstigator : BmSDK.Engine.SequenceAction, B
         where TComponent : class, Framework.IScriptComponent<SeqAct_SetDamageInstigator>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// ObjectProperty: DamageInstigator
-    /// </summary>
     public unsafe BmSDK.Engine.Actor DamageInstigator
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Actor>(Ptr + 204); }

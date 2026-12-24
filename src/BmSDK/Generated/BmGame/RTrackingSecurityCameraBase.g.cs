@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// ABSTRACT Class: RTrackingSecurityCameraBase<br/>
-/// (size = 612)
-/// (flags = 142606995)
-/// </summary>
 public partial class RTrackingSecurityCameraBase : BmSDK.BmGame.RTrackingObjectBase, BmSDK.BmGame.RSecretInterface, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -74,9 +66,6 @@ public partial class RTrackingSecurityCameraBase : BmSDK.BmGame.RTrackingObjectB
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_TurnTowards;
-    /// <summary>
-    /// Function: TurnTowards
-    /// </summary>
     public unsafe virtual void TurnTowards(BmSDK.Rotator WantedRotation)
     {
         if (__name_TurnTowards.Index == 0) __name_TurnTowards = new("TurnTowards");
@@ -95,9 +84,6 @@ public partial class RTrackingSecurityCameraBase : BmSDK.BmGame.RTrackingObjectB
     }
 
     private static BmSDK.FName __name_GetTrackingOrigin;
-    /// <summary>
-    /// Function: GetTrackingOrigin
-    /// </summary>
     public unsafe virtual System.Numerics.Vector3 GetTrackingOrigin()
     {
         if (__name_GetTrackingOrigin.Index == 0) __name_GetTrackingOrigin = new("GetTrackingOrigin");
@@ -108,9 +94,6 @@ public partial class RTrackingSecurityCameraBase : BmSDK.BmGame.RTrackingObjectB
     }
 
     private static BmSDK.FName __name_PostBeginPlay;
-    /// <summary>
-    /// Function: PostBeginPlay
-    /// </summary>
     public unsafe override void PostBeginPlay()
     {
         if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
@@ -121,9 +104,6 @@ public partial class RTrackingSecurityCameraBase : BmSDK.BmGame.RTrackingObjectB
     }
 
     private static BmSDK.Function __fn_UseSecretLocation;
-    /// <summary>
-    /// Function: UseSecretLocation
-    /// </summary>
     public unsafe virtual bool UseSecretLocation()
     {
         if (__fn_UseSecretLocation?.IsValid != true) __fn_UseSecretLocation = this.FindFunction("UseSecretLocation", true);
@@ -134,9 +114,6 @@ public partial class RTrackingSecurityCameraBase : BmSDK.BmGame.RTrackingObjectB
     }
 
     private static BmSDK.Function __fn_GetSecretLocationY;
-    /// <summary>
-    /// Function: GetSecretLocationY
-    /// </summary>
     public unsafe virtual int GetSecretLocationY()
     {
         if (__fn_GetSecretLocationY?.IsValid != true) __fn_GetSecretLocationY = this.FindFunction("GetSecretLocationY", true);
@@ -147,9 +124,6 @@ public partial class RTrackingSecurityCameraBase : BmSDK.BmGame.RTrackingObjectB
     }
 
     private static BmSDK.Function __fn_GetSecretLocationX;
-    /// <summary>
-    /// Function: GetSecretLocationX
-    /// </summary>
     public unsafe virtual int GetSecretLocationX()
     {
         if (__fn_GetSecretLocationX?.IsValid != true) __fn_GetSecretLocationX = this.FindFunction("GetSecretLocationX", true);
@@ -160,9 +134,6 @@ public partial class RTrackingSecurityCameraBase : BmSDK.BmGame.RTrackingObjectB
     }
 
     private static BmSDK.Function __fn_GetSecretZone;
-    /// <summary>
-    /// Function: GetSecretZone
-    /// </summary>
     public unsafe virtual byte GetSecretZone()
     {
         if (__fn_GetSecretZone?.IsValid != true) __fn_GetSecretZone = this.FindFunction("GetSecretZone", true);
@@ -173,9 +144,6 @@ public partial class RTrackingSecurityCameraBase : BmSDK.BmGame.RTrackingObjectB
     }
 
     private static BmSDK.Function __fn_GetSecretPickupIndex;
-    /// <summary>
-    /// Function: GetSecretPickupIndex
-    /// </summary>
     public unsafe virtual int GetSecretPickupIndex()
     {
         if (__fn_GetSecretPickupIndex?.IsValid != true) __fn_GetSecretPickupIndex = this.FindFunction("GetSecretPickupIndex", true);
@@ -186,9 +154,6 @@ public partial class RTrackingSecurityCameraBase : BmSDK.BmGame.RTrackingObjectB
     }
 
     private static BmSDK.Function __fn_GetSecretSubType;
-    /// <summary>
-    /// Function: GetSecretSubType
-    /// </summary>
     public unsafe virtual BmSDK.FString GetSecretSubType()
     {
         if (__fn_GetSecretSubType?.IsValid != true) __fn_GetSecretSubType = this.FindFunction("GetSecretSubType", true);
@@ -199,9 +164,6 @@ public partial class RTrackingSecurityCameraBase : BmSDK.BmGame.RTrackingObjectB
     }
 
     private static BmSDK.Function __fn_GetSecretName;
-    /// <summary>
-    /// Function: GetSecretName
-    /// </summary>
     public unsafe virtual BmSDK.FString GetSecretName()
     {
         if (__fn_GetSecretName?.IsValid != true) __fn_GetSecretName = this.FindFunction("GetSecretName", true);
@@ -212,9 +174,6 @@ public partial class RTrackingSecurityCameraBase : BmSDK.BmGame.RTrackingObjectB
     }
 
     private static BmSDK.FName __name_IsValidSecret;
-    /// <summary>
-    /// Function: IsValidSecret
-    /// </summary>
     public unsafe virtual bool IsValidSecret()
     {
         if (__name_IsValidSecret.Index == 0) __name_IsValidSecret = new("IsValidSecret");
@@ -224,129 +183,84 @@ public partial class RTrackingSecurityCameraBase : BmSDK.BmGame.RTrackingObjectB
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
-    /// <summary>
-    /// StructProperty: VfTable_IRSecretInterface
-    /// </summary>
     public unsafe System.IntPtr VfTable_IRSecretInterface
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<System.IntPtr>(Ptr + 548); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 548); }
     }
 
-    /// <summary>
-    /// StructProperty: InvestigateLocation
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 InvestigateLocation
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 552);
 
-    /// <summary>
-    /// ObjectProperty: SweepSound
-    /// </summary>
     public unsafe BmSDK.Engine.AkEvent SweepSound
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AkEvent>(Ptr + 564); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 564); }
     }
 
-    /// <summary>
-    /// BoolProperty: bInSweepTimer
-    /// </summary>
     public unsafe bool bInSweepTimer
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 568) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 568); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 568); }
     }
 
-    /// <summary>
-    /// BoolProperty: bUpdating
-    /// </summary>
     public unsafe bool bUpdating
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 568) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 568); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 568); }
     }
 
-    /// <summary>
-    /// BoolProperty: bPlayingSound
-    /// </summary>
     public unsafe bool bPlayingSound
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 568) & 4) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 568); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 568); }
     }
 
-    /// <summary>
-    /// BoolProperty: bUseSecretLocation
-    /// </summary>
     public unsafe bool bUseSecretLocation
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 568) & 8) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 568); var newMask = value ? (currentMask | 8) : (currentMask & ~8); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 568); }
     }
 
-    /// <summary>
-    /// FloatProperty: SweepTimer
-    /// </summary>
     public unsafe float SweepTimer
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 572); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 572); }
     }
 
-    /// <summary>
-    /// FloatProperty: SweepYawRange
-    /// </summary>
     public unsafe float SweepYawRange
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 576); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 576); }
     }
 
-    /// <summary>
-    /// StructProperty: SweepHandle
-    /// </summary>
     public unsafe ref BmSDK.Engine.AkWwise.FAkSoundHandle SweepHandle
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.AkWwise.FAkSoundHandle>(Ptr + 580);
 
-    /// <summary>
-    /// IntProperty: FOV
-    /// </summary>
     public unsafe int FOV
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 592); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 592); }
     }
 
-    /// <summary>
-    /// ByteProperty: Zone
-    /// </summary>
     public unsafe BmSDK.BmGame.RPersistentData.ERiddlerLocationName Zone
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPersistentData.ERiddlerLocationName>(Ptr + 596); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 596); }
     }
 
-    /// <summary>
-    /// IntProperty: SecretIndex
-    /// </summary>
     public unsafe int SecretIndex
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 600); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 600); }
     }
 
-    /// <summary>
-    /// IntProperty: SecretX
-    /// </summary>
     public unsafe int SecretX
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 604); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 604); }
     }
 
-    /// <summary>
-    /// IntProperty: SecretY
-    /// </summary>
     public unsafe int SecretY
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 608); }

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: InterpGroupInst<br/>
-/// (size = 64)
-/// (flags = 134217874)
-/// </summary>
 public partial class InterpGroupInst : BmSDK.GameObject, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,7 +71,7 @@ public partial class InterpGroupInst : BmSDK.GameObject, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// ObjectProperty: Group
+    /// InterpGroup within the InterpData that this is an instance of.
     /// </summary>
     public unsafe BmSDK.Engine.InterpGroup Group
     {
@@ -88,7 +80,8 @@ public partial class InterpGroupInst : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: GroupActor
+    /// Actor that this Group instance is acting upon.
+    /// <br/>NB: that this may be set to NULL at any time as a result of the Actor being destroyed.
     /// </summary>
     public unsafe BmSDK.Engine.Actor GroupActor
     {
@@ -97,7 +90,7 @@ public partial class InterpGroupInst : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: TrackInst
+    /// Array if InterpTrack instances. TrackInst.Num() == InterpGroup.InterpTrack.Num() must be true.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.InterpTrackInst> TrackInst
     {

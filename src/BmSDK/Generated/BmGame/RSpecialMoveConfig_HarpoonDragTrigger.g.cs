@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RSpecialMoveConfig_HarpoonDragTrigger<br/>
-/// (size = 356)
-/// (flags = 4114)
-/// </summary>
 public partial class RSpecialMoveConfig_HarpoonDragTrigger : BmSDK.BmGame.RSpecialMoveConfig_HarpoonDragObject, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

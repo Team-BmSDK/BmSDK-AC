@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: PortalMarker<br/>
-/// (size = 632)
-/// (flags = 142606482)
+/// this Actor marks PortalTeleporters on the navigation network
 /// </summary>
 public partial class PortalMarker : BmSDK.Engine.NavigationPoint, BmSDK.IGameObject
 {
@@ -79,7 +74,7 @@ public partial class PortalMarker : BmSDK.Engine.NavigationPoint, BmSDK.IGameObj
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// ObjectProperty: MyPortal
+    /// the portal being marked by this PortalMarker
     /// </summary>
     public unsafe BmSDK.Engine.PortalTeleporter MyPortal
     {

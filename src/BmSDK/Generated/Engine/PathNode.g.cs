@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: PathNode<br/>
-/// (size = 628)
-/// (flags = 142606994)
-/// </summary>
 public partial class PathNode : BmSDK.Engine.NavigationPoint, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class PathNode : BmSDK.Engine.NavigationPoint, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_GetDebugAbbrev;
-    /// <summary>
-    /// Function: GetDebugAbbrev
-    /// </summary>
     public unsafe override BmSDK.FString GetDebugAbbrev()
     {
         if (__name_GetDebugAbbrev.Index == 0) __name_GetDebugAbbrev = new("GetDebugAbbrev");

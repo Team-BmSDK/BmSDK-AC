@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RBMAIAction_ShootGen<br/>
-/// (size = 580)
-/// (flags = 8388626)
-/// </summary>
 public partial class RBMAIAction_ShootGen : BmSDK.BmGame.RBMAIAction, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBMAIAction_ShootGen : BmSDK.BmGame.RBMAIAction, BmSDK.IGam
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_ActionTick;
-    /// <summary>
-    /// Function: ActionTick
-    /// </summary>
     public unsafe override BmSDK.BmGame.RBMAIAction.ActionTickResult ActionTick(float DeltaTime)
     {
         if (__name_ActionTick.Index == 0) __name_ActionTick = new("ActionTick");
@@ -93,9 +82,6 @@ public partial class RBMAIAction_ShootGen : BmSDK.BmGame.RBMAIAction, BmSDK.IGam
     }
 
     private static BmSDK.FName __name_OnDeactivate;
-    /// <summary>
-    /// Function: OnDeactivate
-    /// </summary>
     public unsafe override void OnDeactivate()
     {
         if (__name_OnDeactivate.Index == 0) __name_OnDeactivate = new("OnDeactivate");
@@ -106,9 +92,6 @@ public partial class RBMAIAction_ShootGen : BmSDK.BmGame.RBMAIAction, BmSDK.IGam
     }
 
     private static BmSDK.FName __name_OnActivate;
-    /// <summary>
-    /// Function: OnActivate
-    /// </summary>
     public unsafe override void OnActivate()
     {
         if (__name_OnActivate.Index == 0) __name_OnActivate = new("OnActivate");
@@ -119,9 +102,6 @@ public partial class RBMAIAction_ShootGen : BmSDK.BmGame.RBMAIAction, BmSDK.IGam
     }
 
     private static BmSDK.Function __fn_SetupGenerator;
-    /// <summary>
-    /// Function: SetupGenerator
-    /// </summary>
     public unsafe virtual void SetupGenerator(BmSDK.BmGame.RMagneticSurfaceSMBase NewGenerator)
     {
         if (__fn_SetupGenerator?.IsValid != true) __fn_SetupGenerator = this.FindFunction("SetupGenerator", true);
@@ -132,18 +112,12 @@ public partial class RBMAIAction_ShootGen : BmSDK.BmGame.RBMAIAction, BmSDK.IGam
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: TargetGenerator
-    /// </summary>
     public unsafe BmSDK.BmGame.RMagneticSurfaceSMBase TargetGenerator
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RMagneticSurfaceSMBase>(Ptr + 572); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 572); }
     }
 
-    /// <summary>
-    /// FloatProperty: WaitTimer
-    /// </summary>
     public unsafe float WaitTimer
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 576); }

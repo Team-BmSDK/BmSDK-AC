@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: SceneCapturePortalActor<br/>
-/// (size = 448)
-/// (flags = 142606994)
+/// Place this actor in a level to capture the scene to a texture target using a SceneCapturePortalComponent
 /// </summary>
 public partial class SceneCapturePortalActor : BmSDK.Engine.SceneCaptureReflectActor, BmSDK.IGameObject
 {

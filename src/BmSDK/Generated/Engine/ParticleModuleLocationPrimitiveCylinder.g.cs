@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: ParticleModuleLocationPrimitiveCylinder<br/>
-/// (size = 177)
-/// (flags = 142610578)
+/// Location primitive spawning within a cylinder.
 /// </summary>
 public partial class ParticleModuleLocationPrimitiveCylinder : BmSDK.Engine.ParticleModuleLocationPrimitiveBase, BmSDK.IGameObject
 {
@@ -78,9 +73,6 @@ public partial class ParticleModuleLocationPrimitiveCylinder : BmSDK.Engine.Part
         where TComponent : class, Framework.IScriptComponent<ParticleModuleLocationPrimitiveCylinder>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// Enum: CylinderHeightAxis
-    /// </summary>
     public enum CylinderHeightAxis : byte
     {
         PMLPC_HEIGHTAXIS_X = 0,
@@ -90,7 +82,7 @@ public partial class ParticleModuleLocationPrimitiveCylinder : BmSDK.Engine.Part
     }
 
     /// <summary>
-    /// BoolProperty: RadialVelocity
+    /// If TRUE, get the particle velocity form the radial distance inside the primitive.
     /// </summary>
     public unsafe bool RadialVelocity
     {
@@ -99,19 +91,24 @@ public partial class ParticleModuleLocationPrimitiveCylinder : BmSDK.Engine.Part
     }
 
     /// <summary>
-    /// StructProperty: StartRadius
+    /// The radius of the cylinder.
     /// </summary>
     public unsafe ref BmSDK.DistributionFloat.FRawDistributionFloat StartRadius
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.DistributionFloat.FRawDistributionFloat>(Ptr + 120);
 
     /// <summary>
-    /// StructProperty: StartHeight
+    /// The height of the cylinder, centered about the location.
     /// </summary>
     public unsafe ref BmSDK.DistributionFloat.FRawDistributionFloat StartHeight
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.DistributionFloat.FRawDistributionFloat>(Ptr + 148);
 
     /// <summary>
-    /// ByteProperty: HeightAxis
+    /// Determines particle particle system axis that should represent the height of the cylinder. Can be one of the following:
+    /// <list type="bullet">
+    /// <item>PMLPC_HEIGHTAXIS_X Orient the height along the particle system X-axis.</item>
+    /// <item>PMLPC_HEIGHTAXIS_Y Orient the height along the particle system Y-axis.</item>
+    /// <item>PMLPC_HEIGHTAXIS_Z Orient the height along the particle system Z-axis.</item>
+    /// </list>
     /// </summary>
     public unsafe BmSDK.Engine.ParticleModuleLocationPrimitiveCylinder.CylinderHeightAxis HeightAxis
     {

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RPawnVillainMadHatterBase<br/>
-/// (size = 3560)
-/// (flags = 10485814)
-/// </summary>
 public partial class RPawnVillainMadHatterBase : BmSDK.BmGame.RPawnVillain, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RPawnVillainMadHatterBase : BmSDK.BmGame.RPawnVillain, BmSD
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_ApplyFakeDamage;
-    /// <summary>
-    /// Function: ApplyFakeDamage
-    /// </summary>
     public unsafe virtual void ApplyFakeDamage()
     {
         if (__name_ApplyFakeDamage.Index == 0) __name_ApplyFakeDamage = new("ApplyFakeDamage");
@@ -92,9 +81,6 @@ public partial class RPawnVillainMadHatterBase : BmSDK.BmGame.RPawnVillain, BmSD
     }
 
     private static BmSDK.FName __name_NotifyBatclawed;
-    /// <summary>
-    /// Function: NotifyBatclawed
-    /// </summary>
     public unsafe virtual void NotifyBatclawed()
     {
         if (__name_NotifyBatclawed.Index == 0) __name_NotifyBatclawed = new("NotifyBatclawed");

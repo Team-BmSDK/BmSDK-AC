@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RSpecialMoveConfigConfigurable<br/>
-/// (size = 300)
-/// (flags = 134221970)
-/// </summary>
 public partial class RSpecialMoveConfigConfigurable : BmSDK.BmGame.RSpecialMoveConfig, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RSpecialMoveConfigConfigurable : BmSDK.BmGame.RSpecialMoveC
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_GetPrompt;
-    /// <summary>
-    /// Function: GetPrompt
-    /// </summary>
     public unsafe override BmSDK.FString GetPrompt()
     {
         if (__name_GetPrompt.Index == 0) __name_GetPrompt = new("GetPrompt");
@@ -92,9 +81,6 @@ public partial class RSpecialMoveConfigConfigurable : BmSDK.BmGame.RSpecialMoveC
     }
 
     private static BmSDK.FName __name_GetSpecialMoveIdealStartLoc;
-    /// <summary>
-    /// Function: GetSpecialMoveIdealStartLoc
-    /// </summary>
     public unsafe override System.Numerics.Vector3 GetSpecialMoveIdealStartLoc(BmSDK.BmGame.RPlayerController Controller, BmSDK.BmGame.RPawnPlayer.FEnvironmentSpecialMoveLocator MoveLocation)
     {
         if (__name_GetSpecialMoveIdealStartLoc.Index == 0) __name_GetSpecialMoveIdealStartLoc = new("GetSpecialMoveIdealStartLoc");
@@ -107,9 +93,6 @@ public partial class RSpecialMoveConfigConfigurable : BmSDK.BmGame.RSpecialMoveC
     }
 
     private static BmSDK.FName __name_TriggerSpecialMove;
-    /// <summary>
-    /// Function: TriggerSpecialMove
-    /// </summary>
     public unsafe override void TriggerSpecialMove(BmSDK.BmGame.RPlayerController Controller, BmSDK.BmGame.RPawnPlayer.FEnvironmentSpecialMoveLocator MoveLocation, bool ForceReplicateToClient = default)
     {
         if (__name_TriggerSpecialMove.Index == 0) __name_TriggerSpecialMove = new("TriggerSpecialMove");
@@ -122,9 +105,6 @@ public partial class RSpecialMoveConfigConfigurable : BmSDK.BmGame.RSpecialMoveC
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: Config
-    /// </summary>
     public unsafe BmSDK.BmGame.RSpecialMoveConfig Config
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RSpecialMoveConfig>(Ptr + 296); }

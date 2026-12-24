@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RBMRagdollBoneFollower<br/>
-/// (size = 84)
-/// (flags = 134217874)
-/// </summary>
 public partial class RBMRagdollBoneFollower : BmSDK.Engine.ActorComponent, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,9 +70,6 @@ public partial class RBMRagdollBoneFollower : BmSDK.Engine.ActorComponent, BmSDK
         where TComponent : class, Framework.IScriptComponent<RBMRagdollBoneFollower>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// StructProperty: Location
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 Location
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 72);
 }

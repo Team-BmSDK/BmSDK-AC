@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RBatarangRb_Controllable<br/>
-/// (size = 1352)
-/// (flags = 8388658)
-/// </summary>
 public partial class RBatarangRb_Controllable : BmSDK.BmScript.RBatarang_Controllable, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBatarangRb_Controllable : BmSDK.BmScript.RBatarang_Control
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_GetReversePromptName;
-    /// <summary>
-    /// Function: GetReversePromptName
-    /// </summary>
     public unsafe override BmSDK.FString GetReversePromptName()
     {
         if (__name_GetReversePromptName.Index == 0) __name_GetReversePromptName = new("GetReversePromptName");
@@ -92,9 +81,6 @@ public partial class RBatarangRb_Controllable : BmSDK.BmScript.RBatarang_Control
     }
 
     private static BmSDK.Function __fn_GetPromptName;
-    /// <summary>
-    /// Function: GetPromptName
-    /// </summary>
     public unsafe static BmSDK.FName GetPromptName()
     {
         if (__fn_GetPromptName?.IsValid != true) __fn_GetPromptName = StaticClass().DefaultObject.FindFunction("GetPromptName", true);

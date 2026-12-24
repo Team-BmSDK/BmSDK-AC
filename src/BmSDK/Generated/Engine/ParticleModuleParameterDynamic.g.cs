@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: ParticleModuleParameterDynamic<br/>
-/// (size = 68)
-/// (flags = 142610578)
-/// </summary>
 public partial class ParticleModuleParameterDynamic : BmSDK.Engine.ParticleModuleParameterBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,7 +71,7 @@ public partial class ParticleModuleParameterDynamic : BmSDK.Engine.ParticleModul
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// ArrayProperty: DynamicParams
+    /// The dynamic parameters this module uses.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.ParticleModuleParameterDynamic.FEmitterDynamicParameter> DynamicParams
     {
@@ -88,13 +80,13 @@ public partial class ParticleModuleParameterDynamic : BmSDK.Engine.ParticleModul
     }
 
     /// <summary>
-    /// Struct: FEmitterDynamicParameter
+    /// Helper structure for displaying the parameter.
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 48)]
     public partial record struct FEmitterDynamicParameter
     {
         /// <summary>
-        /// NameProperty: ParamName
+        /// The parameter name - from the material DynamicParameter expression. READ-ONLY
         /// </summary>
         public unsafe BmSDK.FName ParamName
         {
@@ -103,7 +95,7 @@ public partial class ParticleModuleParameterDynamic : BmSDK.Engine.ParticleModul
         }
 
         /// <summary>
-        /// BoolProperty: bUseEmitterTime
+        /// If TRUE, use the EmitterTime to retrieve the value, otherwise use Particle RelativeTime.
         /// </summary>
         public unsafe bool bUseEmitterTime
         {
@@ -112,7 +104,7 @@ public partial class ParticleModuleParameterDynamic : BmSDK.Engine.ParticleModul
         }
 
         /// <summary>
-        /// BoolProperty: bSpawnTimeOnly
+        /// If TRUE, only set the value at spawn time of the particle, otherwise update each frame.
         /// </summary>
         public unsafe bool bSpawnTimeOnly
         {
@@ -121,7 +113,7 @@ public partial class ParticleModuleParameterDynamic : BmSDK.Engine.ParticleModul
         }
 
         /// <summary>
-        /// ByteProperty: ValueMethod
+        /// Where to get the parameter value from.
         /// </summary>
         public unsafe BmSDK.Engine.ParticleModuleParameterDynamic.EEmitterDynamicParameterValue ValueMethod
         {
@@ -130,7 +122,7 @@ public partial class ParticleModuleParameterDynamic : BmSDK.Engine.ParticleModul
         }
 
         /// <summary>
-        /// BoolProperty: bScaleVelocityByParamValue
+        /// If TRUE, scale the velocity value selected in ValueMethod by the evaluated ParamValue.
         /// </summary>
         public unsafe bool bScaleVelocityByParamValue
         {
@@ -139,7 +131,7 @@ public partial class ParticleModuleParameterDynamic : BmSDK.Engine.ParticleModul
         }
 
         /// <summary>
-        /// StructProperty: ParamValue
+        /// The distriubtion for the parameter value.
         /// </summary>
         public unsafe BmSDK.DistributionFloat.FRawDistributionFloat ParamValue
         {
@@ -149,14 +141,30 @@ public partial class ParticleModuleParameterDynamic : BmSDK.Engine.ParticleModul
     }
 
     /// <summary>
-    /// Enum: EEmitterDynamicParameterValue
+    /// EmitterDynamicParameterValue
+    /// <br/>Enumeration indicating the way a dynamic parameter should be set.
     /// </summary>
     public enum EEmitterDynamicParameterValue : byte
     {
+        /// <summary>
+        /// UserSet - use the user set values in the distribution (the default)
+        /// </summary>
         EDPV_UserSet = 0,
+        /// <summary>
+        /// VelocityX - pass the particle velocity along the X-axis thru
+        /// </summary>
         EDPV_VelocityX = 1,
+        /// <summary>
+        /// VelocityY - pass the particle velocity along the Y-axis thru
+        /// </summary>
         EDPV_VelocityY = 2,
+        /// <summary>
+        /// VelocityZ - pass the particle velocity along the Z-axis thru
+        /// </summary>
         EDPV_VelocityZ = 3,
+        /// <summary>
+        /// VelocityMag - pass the particle velocity magnitude thru
+        /// </summary>
         EDPV_VelocityMag = 4,
         EDPV_MAX = 5,
     }

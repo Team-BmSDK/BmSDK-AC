@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RLineLauncherNw<br/>
-/// (size = 1264)
-/// (flags = 8388658)
-/// </summary>
 public partial class RLineLauncherNw : BmSDK.BmScript.RLineLauncherBm, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RLineLauncherNw : BmSDK.BmScript.RLineLauncherBm, BmSDK.IGa
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_FireDualProjectiles;
-    /// <summary>
-    /// Function: FireDualProjectiles
-    /// </summary>
     public unsafe override void FireDualProjectiles()
     {
         if (__name_FireDualProjectiles.Index == 0) __name_FireDualProjectiles = new("FireDualProjectiles");
@@ -92,9 +81,6 @@ public partial class RLineLauncherNw : BmSDK.BmScript.RLineLauncherBm, BmSDK.IGa
     }
 
     private static BmSDK.FName __name_GetGadgetClassNameForHUD;
-    /// <summary>
-    /// Function: GetGadgetClassNameForHUD
-    /// </summary>
     public unsafe override BmSDK.FName GetGadgetClassNameForHUD()
     {
         if (__name_GetGadgetClassNameForHUD.Index == 0) __name_GetGadgetClassNameForHUD = new("GetGadgetClassNameForHUD");
@@ -105,9 +91,6 @@ public partial class RLineLauncherNw : BmSDK.BmScript.RLineLauncherBm, BmSDK.IGa
     }
 
     private static BmSDK.FName __name_PostBeginPlay;
-    /// <summary>
-    /// Function: PostBeginPlay
-    /// </summary>
     public unsafe override void PostBeginPlay()
     {
         if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");

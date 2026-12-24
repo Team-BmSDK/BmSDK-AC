@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: InteractiveFoliageComponent<br/>
-/// (size = 480)
-/// (flags = 2290094226)
-/// </summary>
 public partial class InteractiveFoliageComponent : BmSDK.Engine.StaticMeshComponent, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,9 +70,6 @@ public partial class InteractiveFoliageComponent : BmSDK.Engine.StaticMeshCompon
         where TComponent : class, Framework.IScriptComponent<InteractiveFoliageComponent>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// StructProperty: FoliageSceneProxy
-    /// </summary>
     public unsafe System.IntPtr FoliageSceneProxy
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<System.IntPtr>(Ptr + 476); }

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RWeakIce<br/>
-/// (size = 472)
-/// (flags = 8389138)
-/// </summary>
 public partial class RWeakIce : BmSDK.BmGame.RWeakIceBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RWeakIce : BmSDK.BmGame.RWeakIceBase, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_BreakTileSFX;
-    /// <summary>
-    /// Function: BreakTileSFX
-    /// </summary>
     public unsafe virtual void BreakTileSFX()
     {
         if (__fn_BreakTileSFX?.IsValid != true) __fn_BreakTileSFX = this.FindFunction("BreakTileSFX", true);
@@ -92,9 +81,6 @@ public partial class RWeakIce : BmSDK.BmGame.RWeakIceBase, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_BreakFromDive;
-    /// <summary>
-    /// Function: BreakFromDive
-    /// </summary>
     public unsafe override void BreakFromDive()
     {
         if (__name_BreakFromDive.Index == 0) __name_BreakFromDive = new("BreakFromDive");
@@ -105,9 +91,6 @@ public partial class RWeakIce : BmSDK.BmGame.RWeakIceBase, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_Tick;
-    /// <summary>
-    /// Function: Tick
-    /// </summary>
     public unsafe override void Tick(float DeltaTime)
     {
         if (__name_Tick.Index == 0) __name_Tick = new("Tick");

@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.GFxUI;
 
 /// <summary>
-/// Class: FlashMovie<br/>
-/// (size = 156)
-/// (flags = 134221970)
+/// DEPRECATED
 /// </summary>
 public partial class FlashMovie : BmSDK.GFxUI.SwfMovie, BmSDK.IGameObject
 {

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RHidePoint_LampPostTop<br/>
-/// (size = 940)
-/// (flags = 2290090642)
-/// </summary>
 public partial class RHidePoint_LampPostTop : BmSDK.BmGame.RHidePoint, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RHidePoint_LampPostTop : BmSDK.BmGame.RHidePoint, BmSDK.IGa
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_SetPerfectConcealment;
-    /// <summary>
-    /// Function: SetPerfectConcealment
-    /// </summary>
     public unsafe override void SetPerfectConcealment(bool bNewPerfectConcealment)
     {
         if (__name_SetPerfectConcealment.Index == 0) __name_SetPerfectConcealment = new("SetPerfectConcealment");
@@ -93,9 +82,6 @@ public partial class RHidePoint_LampPostTop : BmSDK.BmGame.RHidePoint, BmSDK.IGa
     }
 
     private static BmSDK.FName __name_GetCatwomanPerchPosition;
-    /// <summary>
-    /// Function: GetCatwomanPerchPosition
-    /// </summary>
     public unsafe override System.Numerics.Vector3 GetCatwomanPerchPosition()
     {
         if (__name_GetCatwomanPerchPosition.Index == 0) __name_GetCatwomanPerchPosition = new("GetCatwomanPerchPosition");
@@ -106,9 +92,6 @@ public partial class RHidePoint_LampPostTop : BmSDK.BmGame.RHidePoint, BmSDK.IGa
     }
 
     private static BmSDK.FName __name_GetBatmanPerchPosition;
-    /// <summary>
-    /// Function: GetBatmanPerchPosition
-    /// </summary>
     public unsafe override System.Numerics.Vector3 GetBatmanPerchPosition()
     {
         if (__name_GetBatmanPerchPosition.Index == 0) __name_GetBatmanPerchPosition = new("GetBatmanPerchPosition");
@@ -119,9 +102,6 @@ public partial class RHidePoint_LampPostTop : BmSDK.BmGame.RHidePoint, BmSDK.IGa
     }
 
     private static BmSDK.FName __name_UnTouch;
-    /// <summary>
-    /// Function: UnTouch
-    /// </summary>
     public unsafe override void UnTouch(BmSDK.Engine.Actor Other)
     {
         if (__name_UnTouch.Index == 0) __name_UnTouch = new("UnTouch");
@@ -133,9 +113,6 @@ public partial class RHidePoint_LampPostTop : BmSDK.BmGame.RHidePoint, BmSDK.IGa
     }
 
     private static BmSDK.FName __name_Touch;
-    /// <summary>
-    /// Function: Touch
-    /// </summary>
     public unsafe override void Touch(BmSDK.Engine.Actor Other, BmSDK.Engine.PrimitiveComponent OtherComp, System.Numerics.Vector3 HitLocation, System.Numerics.Vector3 HitNormal)
     {
         if (__name_Touch.Index == 0) __name_Touch = new("Touch");

@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: AnimNodeBlendByBase<br/>
-/// (size = 284)
-/// (flags = 144703634)
+/// Looks at the base of the Pawn that owns this node and blends accordingly.
 /// </summary>
 public partial class AnimNodeBlendByBase : BmSDK.Engine.AnimNodeBlendList, BmSDK.IGameObject
 {
@@ -79,7 +74,7 @@ public partial class AnimNodeBlendByBase : BmSDK.Engine.AnimNodeBlendList, BmSDK
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// ByteProperty: Type
+    /// Type of comparison to do
     /// </summary>
     public unsafe BmSDK.Engine.AnimNodeBlendByBase.EBaseBlendType Type
     {
@@ -88,7 +83,7 @@ public partial class AnimNodeBlendByBase : BmSDK.Engine.AnimNodeBlendList, BmSDK
     }
 
     /// <summary>
-    /// NameProperty: ActorTag
+    /// Actor tag that will match the base
     /// </summary>
     public unsafe BmSDK.FName ActorTag
     {
@@ -97,7 +92,7 @@ public partial class AnimNodeBlendByBase : BmSDK.Engine.AnimNodeBlendList, BmSDK
     }
 
     /// <summary>
-    /// ClassProperty: ActorClass
+    /// Actor class that will match the base
     /// </summary>
     public unsafe BmSDK.Class ActorClass
     {
@@ -106,7 +101,7 @@ public partial class AnimNodeBlendByBase : BmSDK.Engine.AnimNodeBlendList, BmSDK
     }
 
     /// <summary>
-    /// FloatProperty: BlendTime
+    /// Duration of blend
     /// </summary>
     public unsafe float BlendTime
     {
@@ -115,7 +110,7 @@ public partial class AnimNodeBlendByBase : BmSDK.Engine.AnimNodeBlendList, BmSDK
     }
 
     /// <summary>
-    /// ObjectProperty: CachedBase
+    /// Cached Base Actor
     /// </summary>
     public unsafe BmSDK.Engine.Actor CachedBase
     {
@@ -123,9 +118,6 @@ public partial class AnimNodeBlendByBase : BmSDK.Engine.AnimNodeBlendList, BmSDK
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 280); }
     }
 
-    /// <summary>
-    /// Enum: EBaseBlendType
-    /// </summary>
     public enum EBaseBlendType : byte
     {
         BBT_ByActorTag = 0,

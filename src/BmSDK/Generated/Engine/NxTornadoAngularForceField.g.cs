@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// ABSTRACT Class: NxTornadoAngularForceField<br/>
-/// (size = 540)
-/// (flags = 142606483)
-/// </summary>
 public partial class NxTornadoAngularForceField : BmSDK.Engine.NxForceField, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -74,7 +66,7 @@ public partial class NxTornadoAngularForceField : BmSDK.Engine.NxForceField, BmS
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// FloatProperty: RadialStrength
+    /// Strength of the force applied by this actor.
     /// </summary>
     public unsafe float RadialStrength
     {
@@ -83,7 +75,7 @@ public partial class NxTornadoAngularForceField : BmSDK.Engine.NxForceField, BmS
     }
 
     /// <summary>
-    /// FloatProperty: RotationalStrength
+    /// Rotational strength of the force applied around the cylinder axis.
     /// </summary>
     public unsafe float RotationalStrength
     {
@@ -92,7 +84,7 @@ public partial class NxTornadoAngularForceField : BmSDK.Engine.NxForceField, BmS
     }
 
     /// <summary>
-    /// FloatProperty: LiftStrength
+    /// Strength of the force applied along the cylinder axis
     /// </summary>
     public unsafe float LiftStrength
     {
@@ -101,7 +93,7 @@ public partial class NxTornadoAngularForceField : BmSDK.Engine.NxForceField, BmS
     }
 
     /// <summary>
-    /// FloatProperty: ForceRadius
+    /// Radius of influence of the force at the bottom of the cylinder.
     /// </summary>
     public unsafe float ForceRadius
     {
@@ -110,7 +102,7 @@ public partial class NxTornadoAngularForceField : BmSDK.Engine.NxForceField, BmS
     }
 
     /// <summary>
-    /// FloatProperty: ForceTopRadius
+    /// Radius of the force field at the top
     /// </summary>
     public unsafe float ForceTopRadius
     {
@@ -119,7 +111,7 @@ public partial class NxTornadoAngularForceField : BmSDK.Engine.NxForceField, BmS
     }
 
     /// <summary>
-    /// FloatProperty: LiftFalloffHeight
+    /// Lift falloff height, 0-1, lift starts to fall off in a linear way above this height
     /// </summary>
     public unsafe float LiftFalloffHeight
     {
@@ -128,7 +120,7 @@ public partial class NxTornadoAngularForceField : BmSDK.Engine.NxForceField, BmS
     }
 
     /// <summary>
-    /// FloatProperty: EscapeVelocity
+    /// Velocity above which the radial force is ignored.
     /// </summary>
     public unsafe float EscapeVelocity
     {
@@ -137,7 +129,7 @@ public partial class NxTornadoAngularForceField : BmSDK.Engine.NxForceField, BmS
     }
 
     /// <summary>
-    /// FloatProperty: ForceHeight
+    /// Height of force cylinder
     /// </summary>
     public unsafe float ForceHeight
     {
@@ -146,7 +138,7 @@ public partial class NxTornadoAngularForceField : BmSDK.Engine.NxForceField, BmS
     }
 
     /// <summary>
-    /// FloatProperty: HeightOffset
+    /// Offset from the actor base to the center of the force field
     /// </summary>
     public unsafe float HeightOffset
     {
@@ -154,18 +146,12 @@ public partial class NxTornadoAngularForceField : BmSDK.Engine.NxForceField, BmS
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 524); }
     }
 
-    /// <summary>
-    /// BoolProperty: BSpecialRadialForceMode
-    /// </summary>
     public unsafe bool BSpecialRadialForceMode
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 528) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 528); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 528); }
     }
 
-    /// <summary>
-    /// FloatProperty: SelfRotationStrength
-    /// </summary>
     public unsafe float SelfRotationStrength
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 532); }
@@ -173,7 +159,7 @@ public partial class NxTornadoAngularForceField : BmSDK.Engine.NxForceField, BmS
     }
 
     /// <summary>
-    /// StructProperty: Kernel
+    /// custom force field kernel
     /// </summary>
     public unsafe System.IntPtr Kernel
     {

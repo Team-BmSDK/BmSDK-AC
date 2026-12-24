@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: ParticleModuleOrientationAxisLock<br/>
-/// (size = 57)
-/// (flags = 134221970)
-/// </summary>
 public partial class ParticleModuleOrientationAxisLock : BmSDK.Engine.ParticleModuleOrientationBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,7 +71,20 @@ public partial class ParticleModuleOrientationAxisLock : BmSDK.Engine.ParticleMo
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// ByteProperty: LockAxisFlags
+    /// The lock axis flag setting.
+    /// <br/>Can be one of the following:
+    /// <list type="bullet">
+    /// <item>EPAL_NONE No locking to an axis.</item>
+    /// <item>EPAL_X Lock the sprite facing towards +X.</item>
+    /// <item>EPAL_Y Lock the sprite facing towards +Y.</item>
+    /// <item>EPAL_Z Lock the sprite facing towards +Z.</item>
+    /// <item>EPAL_NEGATIVE_X Lock the sprite facing towards -X.</item>
+    /// <item>EPAL_NEGATIVE_Y Lock the sprite facing towards -Y.</item>
+    /// <item>EPAL_NEGATIVE_Z Lock the sprite facing towards -Z.</item>
+    /// <item>EPAL_ROTATE_X Lock the sprite rotation on the X-axis.</item>
+    /// <item>EPAL_ROTATE_Y Lock the sprite rotation on the Y-axis.</item>
+    /// <item>EPAL_ROTATE_Z Lock the sprite rotation on the Z-axis.</item>
+    /// </list>
     /// </summary>
     public unsafe BmSDK.Engine.ParticleModuleOrientationAxisLock.EParticleAxisLock LockAxisFlags
     {
@@ -88,19 +93,49 @@ public partial class ParticleModuleOrientationAxisLock : BmSDK.Engine.ParticleMo
     }
 
     /// <summary>
-    /// Enum: EParticleAxisLock
+    /// Flags indicating lock
     /// </summary>
     public enum EParticleAxisLock : byte
     {
+        /// <summary>
+        /// No locking to an axis...
+        /// </summary>
         EPAL_NONE = 0,
+        /// <summary>
+        /// Lock the sprite facing towards the positive X-axis
+        /// </summary>
         EPAL_X = 1,
+        /// <summary>
+        /// Lock the sprite facing towards the positive Y-axis
+        /// </summary>
         EPAL_Y = 2,
+        /// <summary>
+        /// Lock the sprite facing towards the positive Z-axis
+        /// </summary>
         EPAL_Z = 3,
+        /// <summary>
+        /// Lock the sprite facing towards the negative X-axis
+        /// </summary>
         EPAL_NEGATIVE_X = 4,
+        /// <summary>
+        /// Lock the sprite facing towards the negative Y-axis
+        /// </summary>
         EPAL_NEGATIVE_Y = 5,
+        /// <summary>
+        /// Lock the sprite facing towards the negative Z-axis
+        /// </summary>
         EPAL_NEGATIVE_Z = 6,
+        /// <summary>
+        /// Lock the sprite rotation on the X-axis
+        /// </summary>
         EPAL_ROTATE_X = 7,
+        /// <summary>
+        /// Lock the sprite rotation on the Y-axis
+        /// </summary>
         EPAL_ROTATE_Y = 8,
+        /// <summary>
+        /// Lock the sprite rotation on the Z-axis
+        /// </summary>
         EPAL_ROTATE_Z = 9,
         EPAL_MAX = 10,
     }

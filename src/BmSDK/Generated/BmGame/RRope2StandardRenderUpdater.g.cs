@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RRope2StandardRenderUpdater<br/>
-/// (size = 112)
-/// (flags = 142610578)
-/// </summary>
 public partial class RRope2StandardRenderUpdater : BmSDK.BmGame.RRope2RenderUpdater, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RRope2StandardRenderUpdater : BmSDK.BmGame.RRope2RenderUpda
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_SetMaterialOverride;
-    /// <summary>
-    /// Function: SetMaterialOverride
-    /// </summary>
     public unsafe override void SetMaterialOverride(BmSDK.Engine.MaterialInstanceConstant OverrideMat)
     {
         if (__name_SetMaterialOverride.Index == 0) __name_SetMaterialOverride = new("SetMaterialOverride");
@@ -99,81 +88,54 @@ public partial class RRope2StandardRenderUpdater : BmSDK.BmGame.RRope2RenderUpda
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: Material
-    /// </summary>
     public unsafe BmSDK.Engine.MaterialInterface Material
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.MaterialInterface>(Ptr + 76); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 76); }
     }
 
-    /// <summary>
-    /// BoolProperty: DrawAsChain
-    /// </summary>
     public unsafe bool DrawAsChain
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 80) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 80); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 80); }
     }
 
-    /// <summary>
-    /// FloatProperty: RopeDrawWidth
-    /// </summary>
     public unsafe float RopeDrawWidth
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 84); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 84); }
     }
 
-    /// <summary>
-    /// FloatProperty: VOffsetChain
-    /// </summary>
     public unsafe float VOffsetChain
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 88); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 88); }
     }
 
-    /// <summary>
-    /// FloatProperty: UnitsPerV
-    /// </summary>
     public unsafe float UnitsPerV
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 92); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 92); }
     }
 
-    /// <summary>
-    /// FloatProperty: RopeRenderInterpolationScale
-    /// </summary>
     public unsafe float RopeRenderInterpolationScale
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 96); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 96); }
     }
 
-    /// <summary>
-    /// FloatProperty: RopeRenderInterpolationScaleTarget
-    /// </summary>
     public unsafe float RopeRenderInterpolationScaleTarget
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 100); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 100); }
     }
 
-    /// <summary>
-    /// FloatProperty: RopeRenderInterpolationScaleMaxChangeRate
-    /// </summary>
     public unsafe float RopeRenderInterpolationScaleMaxChangeRate
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 104); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 104); }
     }
 
-    /// <summary>
-    /// ObjectProperty: OriginalMaterial
-    /// </summary>
     public unsafe BmSDK.Engine.MaterialInterface OriginalMaterial
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.MaterialInterface>(Ptr + 108); }

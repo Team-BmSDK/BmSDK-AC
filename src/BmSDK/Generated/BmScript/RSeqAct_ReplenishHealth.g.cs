@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RSeqAct_ReplenishHealth<br/>
-/// (size = 212)
-/// (flags = 8210)
-/// </summary>
 public partial class RSeqAct_ReplenishHealth : BmSDK.Engine.SequenceAction, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RSeqAct_ReplenishHealth : BmSDK.Engine.SequenceAction, BmSD
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_Activated;
-    /// <summary>
-    /// Function: Activated
-    /// </summary>
     public unsafe override void Activated()
     {
         if (__name_Activated.Index == 0) __name_Activated = new("Activated");
@@ -91,18 +80,12 @@ public partial class RSeqAct_ReplenishHealth : BmSDK.Engine.SequenceAction, BmSD
         return;
     }
 
-    /// <summary>
-    /// FloatProperty: ReplenishRate
-    /// </summary>
     public unsafe float ReplenishRate
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 204); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 204); }
     }
 
-    /// <summary>
-    /// FloatProperty: TimeBeforeReplenish
-    /// </summary>
     public unsafe float TimeBeforeReplenish
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 208); }

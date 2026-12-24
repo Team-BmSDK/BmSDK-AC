@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// ABSTRACT Class: RPawnVillainCombat<br/>
-/// (size = 3564)
-/// (flags = 10485815)
-/// </summary>
 public partial class RPawnVillainCombat : BmSDK.BmGame.RPawnVillain, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -74,9 +66,6 @@ public partial class RPawnVillainCombat : BmSDK.BmGame.RPawnVillain, BmSDK.IGame
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_GetDodgeMovementStance;
-    /// <summary>
-    /// Function: GetDodgeMovementStance
-    /// </summary>
     public unsafe override BmSDK.FName GetDodgeMovementStance()
     {
         if (__name_GetDodgeMovementStance.Index == 0) __name_GetDodgeMovementStance = new("GetDodgeMovementStance");
@@ -87,9 +76,6 @@ public partial class RPawnVillainCombat : BmSDK.BmGame.RPawnVillain, BmSDK.IGame
     }
 
     private static BmSDK.FName __name_GetThrownObjectClass;
-    /// <summary>
-    /// Function: GetThrownObjectClass
-    /// </summary>
     public unsafe override BmSDK.Class GetThrownObjectClass()
     {
         if (__name_GetThrownObjectClass.Index == 0) __name_GetThrownObjectClass = new("GetThrownObjectClass");
@@ -100,9 +86,6 @@ public partial class RPawnVillainCombat : BmSDK.BmGame.RPawnVillain, BmSDK.IGame
     }
 
     private static BmSDK.FName __name_CreateCombatWeaponConfig;
-    /// <summary>
-    /// Function: CreateCombatWeaponConfig
-    /// </summary>
     public unsafe virtual BmSDK.BmGame.RWeaponConfig CreateCombatWeaponConfig(BmSDK.GameObject NewOwner, BmSDK.Engine.AnimSet AnimSet1, BmSDK.Engine.AnimSet AnimSet2, BmSDK.Engine.AnimSet AnimSet3, BmSDK.Engine.AnimSet AnimSet4 = default)
     {
         if (__name_CreateCombatWeaponConfig.Index == 0) __name_CreateCombatWeaponConfig = new("CreateCombatWeaponConfig");
@@ -118,9 +101,6 @@ public partial class RPawnVillainCombat : BmSDK.BmGame.RPawnVillain, BmSDK.IGame
     }
 
     private static BmSDK.Function __fn_GetCombatAimingConfig;
-    /// <summary>
-    /// Function: GetCombatAimingConfig
-    /// </summary>
     public unsafe virtual BmSDK.BmGame.RAimingConfig GetCombatAimingConfig()
     {
         if (__fn_GetCombatAimingConfig?.IsValid != true) __fn_GetCombatAimingConfig = this.FindFunction("GetCombatAimingConfig", true);
@@ -131,9 +111,6 @@ public partial class RPawnVillainCombat : BmSDK.BmGame.RPawnVillain, BmSDK.IGame
     }
 
     private static BmSDK.FName __name_SetInXrayMode;
-    /// <summary>
-    /// Function: SetInXrayMode
-    /// </summary>
     public unsafe override void SetInXrayMode(bool show, bool bForceOff)
     {
         if (__name_SetInXrayMode.Index == 0) __name_SetInXrayMode = new("SetInXrayMode");
@@ -146,9 +123,6 @@ public partial class RPawnVillainCombat : BmSDK.BmGame.RPawnVillain, BmSDK.IGame
     }
 
     private static BmSDK.FName __name_Died;
-    /// <summary>
-    /// Function: Died
-    /// </summary>
     public unsafe override bool Died(BmSDK.Engine.Controller Killer, BmSDK.Class DamageType, System.Numerics.Vector3 HitLocation)
     {
         if (__name_Died.Index == 0) __name_Died = new("Died");
@@ -162,9 +136,6 @@ public partial class RPawnVillainCombat : BmSDK.BmGame.RPawnVillain, BmSDK.IGame
     }
 
     private static BmSDK.Function __fn_ResetXrayOnDeath;
-    /// <summary>
-    /// Function: ResetXrayOnDeath
-    /// </summary>
     public unsafe virtual void ResetXrayOnDeath()
     {
         if (__fn_ResetXrayOnDeath?.IsValid != true) __fn_ResetXrayOnDeath = this.FindFunction("ResetXrayOnDeath", true);
@@ -175,9 +146,6 @@ public partial class RPawnVillainCombat : BmSDK.BmGame.RPawnVillain, BmSDK.IGame
     }
 
     private static BmSDK.FName __name_PlayCombatBark;
-    /// <summary>
-    /// Function: PlayCombatBark
-    /// </summary>
     public unsafe override void PlayCombatBark(BmSDK.FString EventName, bool bUseWeapon, BmSDK.BmGame.RBMWeapon OverrideWeapon = default, BmSDK.FString OverrideWeaponName = default)
     {
         if (__name_PlayCombatBark.Index == 0) __name_PlayCombatBark = new("PlayCombatBark");
@@ -192,9 +160,6 @@ public partial class RPawnVillainCombat : BmSDK.BmGame.RPawnVillain, BmSDK.IGame
     }
 
     private static BmSDK.FName __name_PlaySound_Splash;
-    /// <summary>
-    /// Function: PlaySound_Splash
-    /// </summary>
     public unsafe override void PlaySound_Splash()
     {
         if (__name_PlaySound_Splash.Index == 0) __name_PlaySound_Splash = new("PlaySound_Splash");
@@ -205,9 +170,6 @@ public partial class RPawnVillainCombat : BmSDK.BmGame.RPawnVillain, BmSDK.IGame
     }
 
     private static BmSDK.FName __name_NewWeaponAttached;
-    /// <summary>
-    /// Function: NewWeaponAttached
-    /// </summary>
     public unsafe override void NewWeaponAttached(BmSDK.BmGame.RBMWeapon NewWeapon)
     {
         if (__name_NewWeaponAttached.Index == 0) __name_NewWeaponAttached = new("NewWeaponAttached");
@@ -219,9 +181,6 @@ public partial class RPawnVillainCombat : BmSDK.BmGame.RPawnVillain, BmSDK.IGame
     }
 
     private static BmSDK.FName __name_ForceDisarm;
-    /// <summary>
-    /// Function: ForceDisarm
-    /// </summary>
     public unsafe override void ForceDisarm()
     {
         if (__name_ForceDisarm.Index == 0) __name_ForceDisarm = new("ForceDisarm");
@@ -232,9 +191,6 @@ public partial class RPawnVillainCombat : BmSDK.BmGame.RPawnVillain, BmSDK.IGame
     }
 
     private static BmSDK.FName __name_Disarm;
-    /// <summary>
-    /// Function: Disarm
-    /// </summary>
     public unsafe override void Disarm()
     {
         if (__name_Disarm.Index == 0) __name_Disarm = new("Disarm");
@@ -245,9 +201,6 @@ public partial class RPawnVillainCombat : BmSDK.BmGame.RPawnVillain, BmSDK.IGame
     }
 
     private static BmSDK.FName __name_CreateWeapon;
-    /// <summary>
-    /// Function: CreateWeapon
-    /// </summary>
     public unsafe override BmSDK.BmGame.RBMWeapon CreateWeapon()
     {
         if (__name_CreateWeapon.Index == 0) __name_CreateWeapon = new("CreateWeapon");
@@ -258,9 +211,6 @@ public partial class RPawnVillainCombat : BmSDK.BmGame.RPawnVillain, BmSDK.IGame
     }
 
     private static BmSDK.FName __name_WeaponChanged;
-    /// <summary>
-    /// Function: WeaponChanged
-    /// </summary>
     public unsafe override void WeaponChanged(BmSDK.BmGame.RBMWeapon NewWeapon)
     {
         if (__name_WeaponChanged.Index == 0) __name_WeaponChanged = new("WeaponChanged");
@@ -272,9 +222,6 @@ public partial class RPawnVillainCombat : BmSDK.BmGame.RPawnVillain, BmSDK.IGame
     }
 
     private static BmSDK.FName __name_PostInitCharacter;
-    /// <summary>
-    /// Function: PostInitCharacter
-    /// </summary>
     public unsafe override void PostInitCharacter()
     {
         if (__name_PostInitCharacter.Index == 0) __name_PostInitCharacter = new("PostInitCharacter");
@@ -284,9 +231,6 @@ public partial class RPawnVillainCombat : BmSDK.BmGame.RPawnVillain, BmSDK.IGame
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: CombatPoseConfig
-    /// </summary>
     public unsafe BmSDK.BmGame.RPoseConfig CombatPoseConfig
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPoseConfig>(Ptr + 3560); }

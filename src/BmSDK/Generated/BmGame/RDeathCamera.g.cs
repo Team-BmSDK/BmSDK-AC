@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RDeathCamera<br/>
-/// (size = 908)
-/// (flags = 10485778)
-/// </summary>
 public partial class RDeathCamera : BmSDK.BmGame.RCameraActor, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RDeathCamera : BmSDK.BmGame.RCameraActor, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_FreezeCamera;
-    /// <summary>
-    /// Function: FreezeCamera
-    /// </summary>
     public unsafe virtual void FreezeCamera()
     {
         if (__fn_FreezeCamera?.IsValid != true) __fn_FreezeCamera = this.FindFunction("FreezeCamera", true);
@@ -92,9 +81,6 @@ public partial class RDeathCamera : BmSDK.BmGame.RCameraActor, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_Tick;
-    /// <summary>
-    /// Function: Tick
-    /// </summary>
     public unsafe override void Tick(float DeltaTime)
     {
         if (__name_Tick.Index == 0) __name_Tick = new("Tick");
@@ -106,9 +92,6 @@ public partial class RDeathCamera : BmSDK.BmGame.RCameraActor, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_CheckForBossRestriction;
-    /// <summary>
-    /// Function: CheckForBossRestriction
-    /// </summary>
     public unsafe virtual void CheckForBossRestriction()
     {
         if (__fn_CheckForBossRestriction?.IsValid != true) __fn_CheckForBossRestriction = this.FindFunction("CheckForBossRestriction", true);
@@ -119,9 +102,6 @@ public partial class RDeathCamera : BmSDK.BmGame.RCameraActor, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_SetUpCamera;
-    /// <summary>
-    /// Function: SetUpCamera
-    /// </summary>
     public unsafe virtual void SetUpCamera(System.Numerics.Vector3 Loc, BmSDK.Engine.SkeletalMeshComponent targetAct)
     {
         if (__fn_SetUpCamera?.IsValid != true) __fn_SetUpCamera = this.FindFunction("SetUpCamera", true);
@@ -133,48 +113,30 @@ public partial class RDeathCamera : BmSDK.BmGame.RCameraActor, BmSDK.IGameObject
         return;
     }
 
-    /// <summary>
-    /// StructProperty: LookFromLocation
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 LookFromLocation
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 864);
 
-    /// <summary>
-    /// ComponentProperty: TargetHead
-    /// </summary>
     public unsafe BmSDK.Engine.SkeletalMeshComponent TargetHead
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.SkeletalMeshComponent>(Ptr + 876); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 876); }
     }
 
-    /// <summary>
-    /// StructProperty: SilentPredCameraOffset
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 SilentPredCameraOffset
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 880);
 
-    /// <summary>
-    /// BoolProperty: bFrozen
-    /// </summary>
     public unsafe bool bFrozen
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 892) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 892); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 892); }
     }
 
-    /// <summary>
-    /// BoolProperty: bBossDeathRestriction
-    /// </summary>
     public unsafe bool bBossDeathRestriction
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 892) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 892); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 892); }
     }
 
-    /// <summary>
-    /// StructProperty: InitialRot
-    /// </summary>
     public unsafe ref BmSDK.Rotator InitialRot
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Rotator>(Ptr + 896);
 }

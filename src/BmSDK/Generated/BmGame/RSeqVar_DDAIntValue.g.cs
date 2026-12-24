@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RSeqVar_DDAIntValue<br/>
-/// (size = 132)
-/// (flags = 134217874)
-/// </summary>
 public partial class RSeqVar_DDAIntValue : BmSDK.Engine.SeqVar_Int, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// ABSTRACT Class: RPredatorGunLockerMesh<br/>
-/// (size = 540)
-/// (flags = 8389139)
-/// </summary>
 public partial class RPredatorGunLockerMesh : BmSDK.BmGame.RPredatorGunLockerBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -74,9 +66,6 @@ public partial class RPredatorGunLockerMesh : BmSDK.BmGame.RPredatorGunLockerBas
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_SetInvestigateHighlighted;
-    /// <summary>
-    /// Function: SetInvestigateHighlighted
-    /// </summary>
     public unsafe override void SetInvestigateHighlighted(BmSDK.Engine.MaterialInstanceConstant highMat, bool On)
     {
         if (__name_SetInvestigateHighlighted.Index == 0) __name_SetInvestigateHighlighted = new("SetInvestigateHighlighted");
@@ -89,9 +78,6 @@ public partial class RPredatorGunLockerMesh : BmSDK.BmGame.RPredatorGunLockerBas
     }
 
     private static BmSDK.FName __name_Tick;
-    /// <summary>
-    /// Function: Tick
-    /// </summary>
     public unsafe override void Tick(float DeltaTime)
     {
         if (__name_Tick.Index == 0) __name_Tick = new("Tick");
@@ -103,9 +89,6 @@ public partial class RPredatorGunLockerMesh : BmSDK.BmGame.RPredatorGunLockerBas
     }
 
     private static BmSDK.FName __name_GetAnimRefYaw;
-    /// <summary>
-    /// Function: GetAnimRefYaw
-    /// </summary>
     public unsafe override int GetAnimRefYaw()
     {
         if (__name_GetAnimRefYaw.Index == 0) __name_GetAnimRefYaw = new("GetAnimRefYaw");
@@ -116,9 +99,6 @@ public partial class RPredatorGunLockerMesh : BmSDK.BmGame.RPredatorGunLockerBas
     }
 
     private static BmSDK.FName __name_GetAnimRefPoint;
-    /// <summary>
-    /// Function: GetAnimRefPoint
-    /// </summary>
     public unsafe override System.Numerics.Vector3 GetAnimRefPoint()
     {
         if (__name_GetAnimRefPoint.Index == 0) __name_GetAnimRefPoint = new("GetAnimRefPoint");
@@ -129,9 +109,6 @@ public partial class RPredatorGunLockerMesh : BmSDK.BmGame.RPredatorGunLockerBas
     }
 
     private static BmSDK.FName __name_GetMoveLoc;
-    /// <summary>
-    /// Function: GetMoveLoc
-    /// </summary>
     public unsafe override System.Numerics.Vector3 GetMoveLoc()
     {
         if (__name_GetMoveLoc.Index == 0) __name_GetMoveLoc = new("GetMoveLoc");
@@ -142,9 +119,6 @@ public partial class RPredatorGunLockerMesh : BmSDK.BmGame.RPredatorGunLockerBas
     }
 
     private static BmSDK.FName __name_PostBeginPlay;
-    /// <summary>
-    /// Function: PostBeginPlay
-    /// </summary>
     public unsafe override void PostBeginPlay()
     {
         if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
@@ -154,33 +128,21 @@ public partial class RPredatorGunLockerMesh : BmSDK.BmGame.RPredatorGunLockerBas
         return;
     }
 
-    /// <summary>
-    /// ComponentProperty: GunLockerMesh
-    /// </summary>
     public unsafe BmSDK.Engine.StaticMeshComponent GunLockerMesh
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.StaticMeshComponent>(Ptr + 508); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 508); }
     }
 
-    /// <summary>
-    /// ComponentProperty: LightEnvironment
-    /// </summary>
     public unsafe BmSDK.Engine.LightEnvironmentComponent LightEnvironment
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.LightEnvironmentComponent>(Ptr + 512); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 512); }
     }
 
-    /// <summary>
-    /// StructProperty: BoneLocation
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 BoneLocation
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 516);
 
-    /// <summary>
-    /// ArrayProperty: OldMaterials
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.MaterialInterface> OldMaterials
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.MaterialInterface>>(Ptr + 528); }

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: SeqAct_Delay<br/>
-/// (size = 240)
-/// (flags = 134226066)
-/// </summary>
 public partial class SeqAct_Delay : BmSDK.Engine.SeqAct_Latent, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class SeqAct_Delay : BmSDK.Engine.SeqAct_Latent, BmSDK.IGameObjec
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_ResetDelayActive;
-    /// <summary>
-    /// Function: ResetDelayActive
-    /// </summary>
     public unsafe virtual void ResetDelayActive()
     {
         if (__fn_ResetDelayActive?.IsValid != true) __fn_ResetDelayActive = this.FindFunction("ResetDelayActive", true);
@@ -99,9 +88,6 @@ public partial class SeqAct_Delay : BmSDK.Engine.SeqAct_Latent, BmSDK.IGameObjec
     }
 
     private static BmSDK.FName __name_Reset;
-    /// <summary>
-    /// Function: Reset
-    /// </summary>
     public unsafe override void Reset()
     {
         if (__name_Reset.Index == 0) __name_Reset = new("Reset");
@@ -112,7 +98,7 @@ public partial class SeqAct_Delay : BmSDK.Engine.SeqAct_Latent, BmSDK.IGameObjec
     }
 
     /// <summary>
-    /// BoolProperty: bDelayActive
+    /// Is this delay currently active?
     /// </summary>
     public unsafe bool bDelayActive
     {
@@ -121,7 +107,7 @@ public partial class SeqAct_Delay : BmSDK.Engine.SeqAct_Latent, BmSDK.IGameObjec
     }
 
     /// <summary>
-    /// BoolProperty: bStartWillRestart
+    /// When set triggering start again with restart the time without triggering the finished output, otherwise default behavior of not changing the initial delay time
     /// </summary>
     public unsafe bool bStartWillRestart
     {
@@ -129,9 +115,6 @@ public partial class SeqAct_Delay : BmSDK.Engine.SeqAct_Latent, BmSDK.IGameObjec
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 220); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 220); }
     }
 
-    /// <summary>
-    /// FloatProperty: DefaultDuration
-    /// </summary>
     public unsafe float DefaultDuration
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 224); }
@@ -139,7 +122,7 @@ public partial class SeqAct_Delay : BmSDK.Engine.SeqAct_Latent, BmSDK.IGameObjec
     }
 
     /// <summary>
-    /// FloatProperty: Duration
+    /// Default duration to use if no variables are linked
     /// </summary>
     public unsafe float Duration
     {
@@ -148,7 +131,7 @@ public partial class SeqAct_Delay : BmSDK.Engine.SeqAct_Latent, BmSDK.IGameObjec
     }
 
     /// <summary>
-    /// FloatProperty: LastUpdateTime
+    /// Time at which this op was last updated, to prevent multiple updates per tick
     /// </summary>
     public unsafe float LastUpdateTime
     {
@@ -157,7 +140,7 @@ public partial class SeqAct_Delay : BmSDK.Engine.SeqAct_Latent, BmSDK.IGameObjec
     }
 
     /// <summary>
-    /// FloatProperty: RemainingTime
+    /// Remaining time left on the duration
     /// </summary>
     public unsafe float RemainingTime
     {

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RBMPawnSpawnerController<br/>
-/// (size = 236)
-/// (flags = 134226066)
-/// </summary>
 public partial class RBMPawnSpawnerController : BmSDK.Engine.SeqAct_Latent, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBMPawnSpawnerController : BmSDK.Engine.SeqAct_Latent, BmSD
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_GetObjClassVersion;
-    /// <summary>
-    /// Function: GetObjClassVersion
-    /// </summary>
     public unsafe static int GetObjClassVersion()
     {
         if (__fn_GetObjClassVersion?.IsValid != true) __fn_GetObjClassVersion = StaticClass().DefaultObject.FindFunction("GetObjClassVersion", true);
@@ -92,9 +81,6 @@ public partial class RBMPawnSpawnerController : BmSDK.Engine.SeqAct_Latent, BmSD
     }
 
     private static BmSDK.FName __name_Deactivated;
-    /// <summary>
-    /// Function: Deactivated
-    /// </summary>
     public unsafe override void Deactivated()
     {
         if (__name_Deactivated.Index == 0) __name_Deactivated = new("Deactivated");
@@ -105,9 +91,6 @@ public partial class RBMPawnSpawnerController : BmSDK.Engine.SeqAct_Latent, BmSD
     }
 
     private static BmSDK.FName __name_Activated;
-    /// <summary>
-    /// Function: Activated
-    /// </summary>
     public unsafe override void Activated()
     {
         if (__name_Activated.Index == 0) __name_Activated = new("Activated");
@@ -118,9 +101,6 @@ public partial class RBMPawnSpawnerController : BmSDK.Engine.SeqAct_Latent, BmSD
     }
 
     private static BmSDK.Function __fn_GetNumberActive;
-    /// <summary>
-    /// Function: GetNumberActive
-    /// </summary>
     public unsafe virtual int GetNumberActive(int Index)
     {
         if (__fn_GetNumberActive?.IsValid != true) __fn_GetNumberActive = this.FindFunction("GetNumberActive", true);
@@ -139,9 +119,6 @@ public partial class RBMPawnSpawnerController : BmSDK.Engine.SeqAct_Latent, BmSD
     }
 
     private static BmSDK.Function __fn_ActiveNumberAltered;
-    /// <summary>
-    /// Function: ActiveNumberAltered
-    /// </summary>
     public unsafe virtual void ActiveNumberAltered(int Index, int NewNumber)
     {
         if (__fn_ActiveNumberAltered?.IsValid != true) __fn_ActiveNumberAltered = this.FindFunction("ActiveNumberAltered", true);
@@ -160,69 +137,45 @@ public partial class RBMPawnSpawnerController : BmSDK.Engine.SeqAct_Latent, BmSD
         return;
     }
 
-    /// <summary>
-    /// ArrayProperty: PawnTypes
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.BmGame.RBMPawnSpawnerController.FPawnSpawnerDesc> PawnTypes
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RBMPawnSpawnerController.FPawnSpawnerDesc>>(Ptr + 220); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 220); }
     }
 
-    /// <summary>
-    /// IntProperty: NumberOfPawnSpawners
-    /// </summary>
     public unsafe int NumberOfPawnSpawners
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 232); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 232); }
     }
 
-    /// <summary>
-    /// Struct: FPawnSpawnerDesc
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 36)]
     public partial record struct FPawnSpawnerDesc
     {
-        /// <summary>
-        /// ClassProperty: CharacterType
-        /// </summary>
         public unsafe BmSDK.Class CharacterType
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Class>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// ClassProperty: WeaponType
-        /// </summary>
         public unsafe BmSDK.Class WeaponType
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Class>(Ptr + 4); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 4); }; }
         }
 
-        /// <summary>
-        /// ClassProperty: PawnType
-        /// </summary>
         public unsafe BmSDK.Class PawnType
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Class>(Ptr + 8); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 8); }; }
         }
 
-        /// <summary>
-        /// StrProperty: PawnName
-        /// </summary>
         public unsafe BmSDK.FString PawnName
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 12); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 12); }; }
         }
 
-        /// <summary>
-        /// ArrayProperty: OptionalCharacterTypes
-        /// </summary>
         public unsafe BmSDK.TArray<BmSDK.Class> OptionalCharacterTypes
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Class>>(Ptr + 24); }; }

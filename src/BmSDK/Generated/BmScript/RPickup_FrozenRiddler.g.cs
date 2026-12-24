@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RPickup_FrozenRiddler<br/>
-/// (size = 556)
-/// (flags = 8389138)
-/// </summary>
 public partial class RPickup_FrozenRiddler : BmSDK.BmGame.RPickup_Riddler, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RPickup_FrozenRiddler : BmSDK.BmGame.RPickup_Riddler, BmSDK
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_PickedUp;
-    /// <summary>
-    /// Function: PickedUp
-    /// </summary>
     public unsafe override void PickedUp(BmSDK.BmGame.RPlayerController PC)
     {
         if (__name_PickedUp.Index == 0) __name_PickedUp = new("PickedUp");
@@ -93,9 +82,6 @@ public partial class RPickup_FrozenRiddler : BmSDK.BmGame.RPickup_Riddler, BmSDK
     }
 
     private static BmSDK.FName __name_FailedHarpoonPickup;
-    /// <summary>
-    /// Function: FailedHarpoonPickup
-    /// </summary>
     public unsafe override void FailedHarpoonPickup()
     {
         if (__name_FailedHarpoonPickup.Index == 0) __name_FailedHarpoonPickup = new("FailedHarpoonPickup");
@@ -106,9 +92,6 @@ public partial class RPickup_FrozenRiddler : BmSDK.BmGame.RPickup_Riddler, BmSDK
     }
 
     private static BmSDK.FName __name_OnToggleHidden;
-    /// <summary>
-    /// Function: OnToggleHidden
-    /// </summary>
     public unsafe override void OnToggleHidden(BmSDK.Engine.SeqAct_ToggleHidden Action)
     {
         if (__name_OnToggleHidden.Index == 0) __name_OnToggleHidden = new("OnToggleHidden");
@@ -120,9 +103,6 @@ public partial class RPickup_FrozenRiddler : BmSDK.BmGame.RPickup_Riddler, BmSDK
     }
 
     private static BmSDK.FName __name_Tick;
-    /// <summary>
-    /// Function: Tick
-    /// </summary>
     public unsafe override void Tick(float DeltaTime)
     {
         if (__name_Tick.Index == 0) __name_Tick = new("Tick");
@@ -134,9 +114,6 @@ public partial class RPickup_FrozenRiddler : BmSDK.BmGame.RPickup_Riddler, BmSDK
     }
 
     private static BmSDK.FName __name_InitialFlagCheck;
-    /// <summary>
-    /// Function: InitialFlagCheck
-    /// </summary>
     public unsafe override void InitialFlagCheck()
     {
         if (__name_InitialFlagCheck.Index == 0) __name_InitialFlagCheck = new("InitialFlagCheck");
@@ -146,63 +123,42 @@ public partial class RPickup_FrozenRiddler : BmSDK.BmGame.RPickup_Riddler, BmSDK
         return;
     }
 
-    /// <summary>
-    /// BoolProperty: bUsedOnWater
-    /// </summary>
     public unsafe bool bUsedOnWater
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 532) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 532); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 532); }
     }
 
-    /// <summary>
-    /// BoolProperty: bCanTargetWithClaw
-    /// </summary>
     public unsafe bool bCanTargetWithClaw
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 532) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 532); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 532); }
     }
 
-    /// <summary>
-    /// ComponentProperty: WaterBob
-    /// </summary>
     public unsafe BmSDK.Engine.ParticleSystemComponent WaterBob
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.ParticleSystemComponent>(Ptr + 536); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 536); }
     }
 
-    /// <summary>
-    /// ComponentProperty: IceMesh
-    /// </summary>
     public unsafe BmSDK.Engine.StaticMeshComponent IceMesh
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.StaticMeshComponent>(Ptr + 540); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 540); }
     }
 
-    /// <summary>
-    /// FloatProperty: BobTimer
-    /// </summary>
     public unsafe float BobTimer
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 544); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 544); }
     }
 
-    /// <summary>
-    /// FloatProperty: DoubleTimeBobTimer
-    /// </summary>
     public unsafe float DoubleTimeBobTimer
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 548); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 548); }
     }
 
-    /// <summary>
-    /// FloatProperty: DoubleBobTime
-    /// </summary>
     public unsafe float DoubleBobTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 552); }

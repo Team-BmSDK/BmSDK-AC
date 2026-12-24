@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: Route<br/>
-/// (size = 456)
-/// (flags = 142606994)
-/// </summary>
 public partial class Route : BmSDK.Engine.Info, BmSDK.Engine.EditorLinkSelectionInterface, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,20 +70,23 @@ public partial class Route : BmSDK.Engine.Info, BmSDK.Engine.EditorLinkSelection
         where TComponent : class, Framework.IScriptComponent<Route>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// Enum: ERouteType
-    /// </summary>
     public enum ERouteType : byte
     {
+        /// <summary>
+        /// Move from beginning to end, then stop
+        /// </summary>
         ERT_Linear = 0,
+        /// <summary>
+        /// Move from beginning to end and then reverse
+        /// </summary>
         ERT_Loop = 1,
+        /// <summary>
+        /// Move from beginning to end, then start at beginning again
+        /// </summary>
         ERT_Circle = 2,
         ERT_MAX = 3,
     }
 
-    /// <summary>
-    /// Enum: ERouteDirection
-    /// </summary>
     public enum ERouteDirection : byte
     {
         ERD_Forward = 0,
@@ -99,9 +94,6 @@ public partial class Route : BmSDK.Engine.Info, BmSDK.Engine.EditorLinkSelection
         ERD_MAX = 2,
     }
 
-    /// <summary>
-    /// Enum: ERouteFillAction
-    /// </summary>
     public enum ERouteFillAction : byte
     {
         RFA_Overwrite = 0,
@@ -111,18 +103,12 @@ public partial class Route : BmSDK.Engine.Info, BmSDK.Engine.EditorLinkSelection
         RFA_MAX = 4,
     }
 
-    /// <summary>
-    /// StructProperty: VfTable_IEditorLinkSelectionInterface
-    /// </summary>
     public unsafe System.IntPtr VfTable_IEditorLinkSelectionInterface
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<System.IntPtr>(Ptr + 428); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 428); }
     }
 
-    /// <summary>
-    /// ByteProperty: RouteType
-    /// </summary>
     public unsafe BmSDK.Engine.Route.ERouteType RouteType
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Route.ERouteType>(Ptr + 432); }
@@ -130,7 +116,7 @@ public partial class Route : BmSDK.Engine.Info, BmSDK.Engine.EditorLinkSelection
     }
 
     /// <summary>
-    /// ArrayProperty: RouteList
+    /// List of move targets in order
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.Actor.FActorReference> RouteList
     {
@@ -139,7 +125,7 @@ public partial class Route : BmSDK.Engine.Info, BmSDK.Engine.EditorLinkSelection
     }
 
     /// <summary>
-    /// FloatProperty: FudgeFactor
+    /// Fudge factor for adjusting to next route position faster
     /// </summary>
     public unsafe float FudgeFactor
     {
@@ -148,7 +134,7 @@ public partial class Route : BmSDK.Engine.Info, BmSDK.Engine.EditorLinkSelection
     }
 
     /// <summary>
-    /// IntProperty: RouteIndexOffset
+    /// routeindex offset (if you want the routeindex to be offset from the 'closest' route point you can plug an offset in here)
     /// </summary>
     public unsafe int RouteIndexOffset
     {

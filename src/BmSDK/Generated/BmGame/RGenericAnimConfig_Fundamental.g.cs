@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// ABSTRACT Class: RGenericAnimConfig_Fundamental<br/>
-/// (size = 68)
-/// (flags = 19)
-/// </summary>
 public partial class RGenericAnimConfig_Fundamental : BmSDK.BmGame.RPoseConfig, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

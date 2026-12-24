@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RPawnVillainSniper<br/>
-/// (size = 3572)
-/// (flags = 10485814)
-/// </summary>
 public partial class RPawnVillainSniper : BmSDK.BmGame.RPawnVillainThug, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RPawnVillainSniper : BmSDK.BmGame.RPawnVillainThug, BmSDK.I
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_GetUpFromRagdoll;
-    /// <summary>
-    /// Function: GetUpFromRagdoll
-    /// </summary>
     public unsafe override void GetUpFromRagdoll(BmSDK.FName TargetMovementStance, BmSDK.FName TargetWeaponStance, bool ForceGetup = default)
     {
         if (__name_GetUpFromRagdoll.Index == 0) __name_GetUpFromRagdoll = new("GetUpFromRagdoll");
@@ -95,9 +84,6 @@ public partial class RPawnVillainSniper : BmSDK.BmGame.RPawnVillainThug, BmSDK.I
     }
 
     private static BmSDK.FName __name_Died;
-    /// <summary>
-    /// Function: Died
-    /// </summary>
     public unsafe override bool Died(BmSDK.Engine.Controller Killer, BmSDK.Class DamageType, System.Numerics.Vector3 HitLocation)
     {
         if (__name_Died.Index == 0) __name_Died = new("Died");
@@ -111,9 +97,6 @@ public partial class RPawnVillainSniper : BmSDK.BmGame.RPawnVillainThug, BmSDK.I
     }
 
     private static BmSDK.FName __name_PostBeginPlay;
-    /// <summary>
-    /// Function: PostBeginPlay
-    /// </summary>
     public unsafe override void PostBeginPlay()
     {
         if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
@@ -124,9 +107,6 @@ public partial class RPawnVillainSniper : BmSDK.BmGame.RPawnVillainThug, BmSDK.I
     }
 
     private static BmSDK.FName __name_ProcessDamagedBy;
-    /// <summary>
-    /// Function: ProcessDamagedBy
-    /// </summary>
     public unsafe override BmSDK.BmGame.RPawnCombat.DamageResult ProcessDamagedBy(out BmSDK.BmGame.RPawnCombat.FDamageInfo DmgInfo)
     {
         if (__name_ProcessDamagedBy.Index == 0) __name_ProcessDamagedBy = new("ProcessDamagedBy");
@@ -138,9 +118,6 @@ public partial class RPawnVillainSniper : BmSDK.BmGame.RPawnVillainThug, BmSDK.I
     }
 
     private static BmSDK.FName __name_GetRedirectWeaponStance;
-    /// <summary>
-    /// Function: GetRedirectWeaponStance
-    /// </summary>
     public unsafe override BmSDK.FName GetRedirectWeaponStance()
     {
         if (__name_GetRedirectWeaponStance.Index == 0) __name_GetRedirectWeaponStance = new("GetRedirectWeaponStance");
@@ -151,9 +128,6 @@ public partial class RPawnVillainSniper : BmSDK.BmGame.RPawnVillainThug, BmSDK.I
     }
 
     private static BmSDK.FName __name_GetWeaponPickupClass;
-    /// <summary>
-    /// Function: GetWeaponPickupClass
-    /// </summary>
     public unsafe override BmSDK.Class GetWeaponPickupClass()
     {
         if (__name_GetWeaponPickupClass.Index == 0) __name_GetWeaponPickupClass = new("GetWeaponPickupClass");
@@ -164,9 +138,6 @@ public partial class RPawnVillainSniper : BmSDK.BmGame.RPawnVillainThug, BmSDK.I
     }
 
     private static BmSDK.FName __name_GetDisarmStance;
-    /// <summary>
-    /// Function: GetDisarmStance
-    /// </summary>
     public unsafe override BmSDK.FName GetDisarmStance()
     {
         if (__name_GetDisarmStance.Index == 0) __name_GetDisarmStance = new("GetDisarmStance");
@@ -177,9 +148,6 @@ public partial class RPawnVillainSniper : BmSDK.BmGame.RPawnVillainThug, BmSDK.I
     }
 
     private static BmSDK.FName __name_GetCombatStance;
-    /// <summary>
-    /// Function: GetCombatStance
-    /// </summary>
     public unsafe override BmSDK.FName GetCombatStance()
     {
         if (__name_GetCombatStance.Index == 0) __name_GetCombatStance = new("GetCombatStance");
@@ -190,9 +158,6 @@ public partial class RPawnVillainSniper : BmSDK.BmGame.RPawnVillainThug, BmSDK.I
     }
 
     private static BmSDK.FName __name_SwitchToSniper;
-    /// <summary>
-    /// Function: SwitchToSniper
-    /// </summary>
     public unsafe override void SwitchToSniper(BmSDK.BmGame.RBMCombatThrownObject WeaponToPickup)
     {
         if (__name_SwitchToSniper.Index == 0) __name_SwitchToSniper = new("SwitchToSniper");
@@ -204,9 +169,6 @@ public partial class RPawnVillainSniper : BmSDK.BmGame.RPawnVillainThug, BmSDK.I
     }
 
     private static BmSDK.FName __name_SwitchToCombat;
-    /// <summary>
-    /// Function: SwitchToCombat
-    /// </summary>
     public unsafe override void SwitchToCombat()
     {
         if (__name_SwitchToCombat.Index == 0) __name_SwitchToCombat = new("SwitchToCombat");
@@ -217,9 +179,6 @@ public partial class RPawnVillainSniper : BmSDK.BmGame.RPawnVillainThug, BmSDK.I
     }
 
     private static BmSDK.FName __name_AddPawnProps;
-    /// <summary>
-    /// Function: AddPawnProps
-    /// </summary>
     public unsafe override void AddPawnProps()
     {
         if (__name_AddPawnProps.Index == 0) __name_AddPawnProps = new("AddPawnProps");
@@ -230,9 +189,6 @@ public partial class RPawnVillainSniper : BmSDK.BmGame.RPawnVillainThug, BmSDK.I
     }
 
     private static BmSDK.FName __name_GetHeartBeatType;
-    /// <summary>
-    /// Function: GetHeartBeatType
-    /// </summary>
     public unsafe override int GetHeartBeatType()
     {
         if (__name_GetHeartBeatType.Index == 0) __name_GetHeartBeatType = new("GetHeartBeatType");
@@ -243,9 +199,6 @@ public partial class RPawnVillainSniper : BmSDK.BmGame.RPawnVillainThug, BmSDK.I
     }
 
     private static BmSDK.FName __name_PlaySound_Splash;
-    /// <summary>
-    /// Function: PlaySound_Splash
-    /// </summary>
     public unsafe override void PlaySound_Splash()
     {
         if (__name_PlaySound_Splash.Index == 0) __name_PlaySound_Splash = new("PlaySound_Splash");
@@ -256,9 +209,6 @@ public partial class RPawnVillainSniper : BmSDK.BmGame.RPawnVillainThug, BmSDK.I
     }
 
     private static BmSDK.FName __name_IsAwareOfPlayer;
-    /// <summary>
-    /// Function: IsAwareOfPlayer
-    /// </summary>
     public unsafe override bool IsAwareOfPlayer(BmSDK.BmGame.RPawnPlayer PlayerPawn, BmSDK.Class dmgType = default)
     {
         if (__name_IsAwareOfPlayer.Index == 0) __name_IsAwareOfPlayer = new("IsAwareOfPlayer");
@@ -271,9 +221,6 @@ public partial class RPawnVillainSniper : BmSDK.BmGame.RPawnVillainThug, BmSDK.I
     }
 
     private static BmSDK.FName __name_CreateWeapon;
-    /// <summary>
-    /// Function: CreateWeapon
-    /// </summary>
     public unsafe override BmSDK.BmGame.RBMWeapon CreateWeapon()
     {
         if (__name_CreateWeapon.Index == 0) __name_CreateWeapon = new("CreateWeapon");
@@ -284,9 +231,6 @@ public partial class RPawnVillainSniper : BmSDK.BmGame.RPawnVillainThug, BmSDK.I
     }
 
     private static BmSDK.FName __name_PostInitCharacter;
-    /// <summary>
-    /// Function: PostInitCharacter
-    /// </summary>
     public unsafe override void PostInitCharacter()
     {
         if (__name_PostInitCharacter.Index == 0) __name_PostInitCharacter = new("PostInitCharacter");
@@ -296,18 +240,12 @@ public partial class RPawnVillainSniper : BmSDK.BmGame.RPawnVillainThug, BmSDK.I
         return;
     }
 
-    /// <summary>
-    /// BoolProperty: bCurrentlySniping
-    /// </summary>
     public unsafe bool bCurrentlySniping
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 3564) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 3564); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 3564); }
     }
 
-    /// <summary>
-    /// ClassProperty: SniperPickupWeaponType
-    /// </summary>
     public unsafe BmSDK.Class SniperPickupWeaponType
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Class>(Ptr + 3568); }

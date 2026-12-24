@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: SpriteComponent<br/>
-/// (size = 432)
-/// (flags = 2290102418)
-/// </summary>
 public partial class SpriteComponent : BmSDK.Engine.PrimitiveComponent, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,63 +70,42 @@ public partial class SpriteComponent : BmSDK.Engine.PrimitiveComponent, BmSDK.IG
         where TComponent : class, Framework.IScriptComponent<SpriteComponent>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// ObjectProperty: Sprite
-    /// </summary>
     public unsafe BmSDK.Engine.Texture2D Sprite
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Texture2D>(Ptr + 404); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 404); }
     }
 
-    /// <summary>
-    /// BoolProperty: bIsScreenSizeScaled
-    /// </summary>
     public unsafe bool bIsScreenSizeScaled
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 408) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 408); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 408); }
     }
 
-    /// <summary>
-    /// FloatProperty: ScreenSize
-    /// </summary>
     public unsafe float ScreenSize
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 412); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 412); }
     }
 
-    /// <summary>
-    /// FloatProperty: U
-    /// </summary>
     public unsafe float U
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 416); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 416); }
     }
 
-    /// <summary>
-    /// FloatProperty: UL
-    /// </summary>
     public unsafe float UL
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 420); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 420); }
     }
 
-    /// <summary>
-    /// FloatProperty: V
-    /// </summary>
     public unsafe float V
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 424); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 424); }
     }
 
-    /// <summary>
-    /// FloatProperty: VL
-    /// </summary>
     public unsafe float VL
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 428); }

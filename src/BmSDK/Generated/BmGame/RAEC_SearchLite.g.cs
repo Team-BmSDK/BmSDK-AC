@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RAEC_SearchLite<br/>
-/// (size = 452)
-/// (flags = 8388626)
-/// </summary>
 public partial class RAEC_SearchLite : BmSDK.BmGame.RAEC_SearchBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RAEC_SearchLite : BmSDK.BmGame.RAEC_SearchBase, BmSDK.IGame
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_GetCurrentPatrolIDs;
-    /// <summary>
-    /// Function: GetCurrentPatrolIDs
-    /// </summary>
     public unsafe virtual BmSDK.TArray<int> GetCurrentPatrolIDs()
     {
         if (__fn_GetCurrentPatrolIDs?.IsValid != true) __fn_GetCurrentPatrolIDs = this.FindFunction("GetCurrentPatrolIDs", true);
@@ -92,9 +81,6 @@ public partial class RAEC_SearchLite : BmSDK.BmGame.RAEC_SearchBase, BmSDK.IGame
     }
 
     private static BmSDK.FName __name_AssignFromFollow;
-    /// <summary>
-    /// Function: AssignFromFollow
-    /// </summary>
     public unsafe override void AssignFromFollow(BmSDK.BmGame.RBMAIController NewMember, BmSDK.BmGame.RAEC_Search_Sub.FRestoreSearchState OldState)
     {
         if (__name_AssignFromFollow.Index == 0) __name_AssignFromFollow = new("AssignFromFollow");
@@ -107,9 +93,6 @@ public partial class RAEC_SearchLite : BmSDK.BmGame.RAEC_SearchBase, BmSDK.IGame
     }
 
     private static BmSDK.FName __name_Assign;
-    /// <summary>
-    /// Function: Assign
-    /// </summary>
     public unsafe override void Assign(BmSDK.BmGame.RBMAIController NewMember, bool bFirstAttempt = default, bool bHasHintLoc = default, System.Numerics.Vector3 HintLoc = default)
     {
         if (__name_Assign.Index == 0) __name_Assign = new("Assign");
@@ -124,9 +107,6 @@ public partial class RAEC_SearchLite : BmSDK.BmGame.RAEC_SearchBase, BmSDK.IGame
     }
 
     private static BmSDK.FName __name_SetNewFearLevel;
-    /// <summary>
-    /// Function: SetNewFearLevel
-    /// </summary>
     public unsafe override void SetNewFearLevel(BmSDK.BmGame.RBMRoomAIState.VillainFearLevel FearLevel)
     {
         if (__name_SetNewFearLevel.Index == 0) __name_SetNewFearLevel = new("SetNewFearLevel");

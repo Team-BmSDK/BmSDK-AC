@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: SeqCond_IsPIE<br/>
-/// (size = 180)
-/// (flags = 134217874)
-/// </summary>
 public partial class SeqCond_IsPIE : BmSDK.Engine.SequenceCondition, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -80,8 +72,11 @@ public partial class SeqCond_IsPIE : BmSDK.Engine.SequenceCondition, BmSDK.IGame
 
     private static BmSDK.Function __fn_GetObjClassVersion;
     /// <summary>
-    /// Function: GetObjClassVersion
+    /// Return the version number for this class. Child classes should increment this method by calling Super then adding a individual class version to the result. When a class is first created, the number should be 0; each time one of the link arrays is modified (VariableLinks, OutputLinks, InputLinks, etc.), the number that is added to the result of Super.GetObjClassVersion() should be incremented by 1.
     /// </summary>
+    /// <returns>
+    /// the version number for this specific class.
+    /// </returns>
     public unsafe static int GetObjClassVersion()
     {
         if (__fn_GetObjClassVersion?.IsValid != true) __fn_GetObjClassVersion = StaticClass().DefaultObject.FindFunction("GetObjClassVersion", true);

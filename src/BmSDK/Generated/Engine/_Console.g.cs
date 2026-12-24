@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: _Console<br/>
-/// (size = 440)
-/// (flags = 134217886)
+/// A quick little command line console that accepts most commands.
 /// </summary>
 public partial class _Console : BmSDK.Engine.Interaction, BmSDK.IGameObject
 {
@@ -79,9 +74,6 @@ public partial class _Console : BmSDK.Engine.Interaction, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_UpdateCompleteIndices;
-    /// <summary>
-    /// Function: UpdateCompleteIndices
-    /// </summary>
     public unsafe virtual void UpdateCompleteIndices()
     {
         if (__fn_UpdateCompleteIndices?.IsValid != true) __fn_UpdateCompleteIndices = this.FindFunction("UpdateCompleteIndices", true);
@@ -100,7 +92,7 @@ public partial class _Console : BmSDK.Engine.Interaction, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_AppendInputText;
     /// <summary>
-    /// Function: AppendInputText
+    /// appends the specified text to the string of typed text
     /// </summary>
     public unsafe virtual void AppendInputText(BmSDK.FString Text)
     {
@@ -114,7 +106,7 @@ public partial class _Console : BmSDK.Engine.Interaction, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_ProcessControlKey;
     /// <summary>
-    /// Function: ProcessControlKey
+    /// looks for Control key presses and the copy/paste combination that apply to both the console bar and the full open console
     /// </summary>
     public unsafe virtual bool ProcessControlKey(BmSDK.FName Key, BmSDK.GameObject.EInputEvent Event)
     {
@@ -129,7 +121,7 @@ public partial class _Console : BmSDK.Engine.Interaction, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_FlushPlayerInput;
     /// <summary>
-    /// Function: FlushPlayerInput
+    /// Clears out all pressed keys from the player's input object.
     /// </summary>
     public unsafe virtual void FlushPlayerInput()
     {
@@ -142,8 +134,17 @@ public partial class _Console : BmSDK.Engine.Interaction, BmSDK.IGameObject
 
     private static BmSDK.FName __name_InputChar;
     /// <summary>
-    /// Function: InputChar
+    /// Process a character input event (typing) routed through unrealscript from another object. This method is assigned as the value for the OnRecievedNativeInputKey delegate so that native input events are routed to this unrealscript function.
     /// </summary>
+    /// <param name="ControllerId">
+    /// the controller that generated this character input event
+    /// </param>
+    /// <param name="Unicode">
+    /// the character that was typed
+    /// </param>
+    /// <returns>
+    /// True to consume the character, false to pass it on.
+    /// </returns>
     public unsafe virtual bool InputChar(int ControllerId, BmSDK.FString Unicode)
     {
         if (__name_InputChar.Index == 0) __name_InputChar = new("InputChar");
@@ -157,8 +158,20 @@ public partial class _Console : BmSDK.Engine.Interaction, BmSDK.IGameObject
 
     private static BmSDK.FName __name_InputKey;
     /// <summary>
-    /// Function: InputKey
+    /// Process an input key event routed through unrealscript from another object. This method is assigned as the value for the OnRecievedNativeInputKey delegate so that native input events are routed to this unrealscript function.
     /// </summary>
+    /// <param name="ControllerId">
+    /// the controller that generated this input key event
+    /// </param>
+    /// <param name="Key">
+    /// the name of the key which an event occured for (KEY_Up, KEY_Down, etc.)
+    /// </param>
+    /// <param name="AmountDepressed">
+    /// for analog keys, the depression percent.
+    /// </param>
+    /// <returns>
+    /// true to consume the key event, false to pass it on.
+    /// </returns>
     public unsafe virtual bool InputKey(int ControllerId, BmSDK.FName Key, BmSDK.GameObject.EInputEvent Event, float AmountDepressed = default, bool bGamepad = default)
     {
         if (__name_InputKey.Index == 0) __name_InputKey = new("InputKey");
@@ -174,9 +187,6 @@ public partial class _Console : BmSDK.Engine.Interaction, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_PostRender_Console;
-    /// <summary>
-    /// Function: PostRender_Console
-    /// </summary>
     public unsafe virtual void PostRender_Console(BmSDK.Engine.Canvas Canvas)
     {
         if (__name_PostRender_Console.Index == 0) __name_PostRender_Console = new("PostRender_Console");
@@ -189,8 +199,11 @@ public partial class _Console : BmSDK.Engine.Interaction, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_OutputText;
     /// <summary>
-    /// Function: OutputText
+    /// Prints a (potentially multi-line) string of text to the console. The text is split into separate lines and passed to OutputTextLine.
     /// </summary>
+    /// <param name="Text">
+    /// Text to display on the console.
+    /// </param>
     public unsafe virtual void OutputText(BmSDK.FString Text)
     {
         if (__fn_OutputText?.IsValid != true) __fn_OutputText = this.FindFunction("OutputText", true);
@@ -203,8 +216,11 @@ public partial class _Console : BmSDK.Engine.Interaction, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_OutputTextLine;
     /// <summary>
-    /// Function: OutputTextLine
+    /// Prints a single line of text to the console.
     /// </summary>
+    /// <param name="Text">
+    /// A line of text to display on the console.
+    /// </param>
     public unsafe virtual void OutputTextLine(BmSDK.FString Text)
     {
         if (__fn_OutputTextLine?.IsValid != true) __fn_OutputTextLine = this.FindFunction("OutputTextLine", true);
@@ -217,7 +233,7 @@ public partial class _Console : BmSDK.Engine.Interaction, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_ClearOutput;
     /// <summary>
-    /// Function: ClearOutput
+    /// Clears the console output buffer.
     /// </summary>
     public unsafe virtual void ClearOutput()
     {
@@ -230,8 +246,11 @@ public partial class _Console : BmSDK.Engine.Interaction, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_ConsoleCommand;
     /// <summary>
-    /// Function: ConsoleCommand
+    /// Executes a console command.
     /// </summary>
+    /// <param name="Command">
+    /// The command to execute.
+    /// </param>
     public unsafe virtual void ConsoleCommand(BmSDK.FString Command)
     {
         if (__fn_ConsoleCommand?.IsValid != true) __fn_ConsoleCommand = this.FindFunction("ConsoleCommand", true);
@@ -244,8 +263,11 @@ public partial class _Console : BmSDK.Engine.Interaction, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_PurgeCommandFromHistory;
     /// <summary>
-    /// Function: PurgeCommandFromHistory
+    /// Searches console command history and removes any entries matching the specified command.
     /// </summary>
+    /// <param name="Command">
+    /// The command to search for and purge from the history.
+    /// </param>
     public unsafe virtual void PurgeCommandFromHistory(BmSDK.FString Command)
     {
         if (__fn_PurgeCommandFromHistory?.IsValid != true) __fn_PurgeCommandFromHistory = this.FindFunction("PurgeCommandFromHistory", true);
@@ -257,9 +279,6 @@ public partial class _Console : BmSDK.Engine.Interaction, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_SetCursorPos;
-    /// <summary>
-    /// Function: SetCursorPos
-    /// </summary>
     public unsafe virtual void SetCursorPos(int Position)
     {
         if (__fn_SetCursorPos?.IsValid != true) __fn_SetCursorPos = this.FindFunction("SetCursorPos", true);
@@ -271,9 +290,6 @@ public partial class _Console : BmSDK.Engine.Interaction, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_SetInputText;
-    /// <summary>
-    /// Function: SetInputText
-    /// </summary>
     public unsafe virtual void SetInputText(BmSDK.FString Text)
     {
         if (__fn_SetInputText?.IsValid != true) __fn_SetInputText = this.FindFunction("SetInputText", true);
@@ -286,7 +302,7 @@ public partial class _Console : BmSDK.Engine.Interaction, BmSDK.IGameObject
 
     private static BmSDK.FName __name_Initialized;
     /// <summary>
-    /// Function: Initialized
+    /// Called when the Console is added to the GameViewportClient's Interactions array.
     /// </summary>
     public unsafe override void Initialized()
     {
@@ -298,13 +314,13 @@ public partial class _Console : BmSDK.Engine.Interaction, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FAutoCompleteNode
+    /// Node for storing an auto-complete tree based on each char in the command
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 28)]
     public partial record struct FAutoCompleteNode
     {
         /// <summary>
-        /// IntProperty: IndexChar
+        /// Char for node in the tree
         /// </summary>
         public unsafe int IndexChar
         {
@@ -313,7 +329,7 @@ public partial class _Console : BmSDK.Engine.Interaction, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// ArrayProperty: AutoCompleteListIndices
+        /// Indicies into AutoCompleteList for commands that match to this level
         /// </summary>
         public unsafe BmSDK.TArray<int> AutoCompleteListIndices
         {
@@ -322,7 +338,7 @@ public partial class _Console : BmSDK.Engine.Interaction, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// ArrayProperty: ChildNodes
+        /// Children for further matching
         /// </summary>
         public unsafe BmSDK.TArray<System.IntPtr> ChildNodes
         {
@@ -331,24 +347,15 @@ public partial class _Console : BmSDK.Engine.Interaction, BmSDK.IGameObject
         }
     }
 
-    /// <summary>
-    /// Struct: FAutoCompleteCommand
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 24)]
     public partial record struct FAutoCompleteCommand
     {
-        /// <summary>
-        /// StrProperty: Command
-        /// </summary>
         public unsafe BmSDK.FString Command
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// StrProperty: Desc
-        /// </summary>
         public unsafe BmSDK.FString Desc
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 12); }; }
@@ -357,7 +364,7 @@ public partial class _Console : BmSDK.Engine.Interaction, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: ConsoleTargetPlayer
+    /// The player which the next console command should be executed in the context of. If NULL, execute in the viewport.
     /// </summary>
     public unsafe BmSDK.Engine.LocalPlayer ConsoleTargetPlayer
     {
@@ -365,18 +372,12 @@ public partial class _Console : BmSDK.Engine.Interaction, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 96); }
     }
 
-    /// <summary>
-    /// ObjectProperty: DefaultTexture_Black
-    /// </summary>
     public unsafe BmSDK.Engine.Texture2D DefaultTexture_Black
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Texture2D>(Ptr + 100); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 100); }
     }
 
-    /// <summary>
-    /// ObjectProperty: DefaultTexture_White
-    /// </summary>
     public unsafe BmSDK.Engine.Texture2D DefaultTexture_White
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Texture2D>(Ptr + 104); }
@@ -384,7 +385,7 @@ public partial class _Console : BmSDK.Engine.Interaction, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// NameProperty: ConsoleKey
+    /// The key which opens the console.
     /// </summary>
     public unsafe BmSDK.FName ConsoleKey
     {
@@ -393,7 +394,7 @@ public partial class _Console : BmSDK.Engine.Interaction, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// NameProperty: TypeKey
+    /// The key which opens the typing bar.
     /// </summary>
     public unsafe BmSDK.FName TypeKey
     {
@@ -402,7 +403,7 @@ public partial class _Console : BmSDK.Engine.Interaction, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// IntProperty: MaxScrollbackSize
+    /// Visible Console stuff
     /// </summary>
     public unsafe int MaxScrollbackSize
     {
@@ -411,7 +412,7 @@ public partial class _Console : BmSDK.Engine.Interaction, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: Scrollback
+    /// Holds the scrollback buffer
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.FString> Scrollback
     {
@@ -420,7 +421,7 @@ public partial class _Console : BmSDK.Engine.Interaction, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// IntProperty: SBHead
+    /// Where in the scrollback buffer are we
     /// </summary>
     public unsafe int SBHead
     {
@@ -429,7 +430,7 @@ public partial class _Console : BmSDK.Engine.Interaction, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// IntProperty: SBPos
+    /// Where in the scrollback buffer are we
     /// </summary>
     public unsafe int SBPos
     {
@@ -438,7 +439,7 @@ public partial class _Console : BmSDK.Engine.Interaction, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// IntProperty: HistoryTop
+    /// index into the History array for the latest command that was entered
     /// </summary>
     public unsafe int HistoryTop
     {
@@ -447,7 +448,7 @@ public partial class _Console : BmSDK.Engine.Interaction, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// IntProperty: HistoryBot
+    /// index into the History array for the earliest command that was entered
     /// </summary>
     public unsafe int HistoryBot
     {
@@ -456,7 +457,7 @@ public partial class _Console : BmSDK.Engine.Interaction, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// IntProperty: HistoryCur
+    /// the index of the current position in the History array
     /// </summary>
     public unsafe int HistoryCur
     {
@@ -465,12 +466,12 @@ public partial class _Console : BmSDK.Engine.Interaction, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// InlineArray{StrProperty}: History
+    /// tracks previously entered console commands
     /// </summary>
     public InlineArray<BmSDK.FString> History => new(16, Ptr + 160, 12, this);
 
     /// <summary>
-    /// StrProperty: History
+    /// tracks previously entered console commands
     /// </summary>
     public unsafe BmSDK.FString History_0
     {
@@ -478,7 +479,7 @@ public partial class _Console : BmSDK.Engine.Interaction, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 160); }
     }
     /// <summary>
-    /// StrProperty: History
+    /// tracks previously entered console commands
     /// </summary>
     public unsafe BmSDK.FString History_1
     {
@@ -486,7 +487,7 @@ public partial class _Console : BmSDK.Engine.Interaction, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 172); }
     }
     /// <summary>
-    /// StrProperty: History
+    /// tracks previously entered console commands
     /// </summary>
     public unsafe BmSDK.FString History_2
     {
@@ -494,7 +495,7 @@ public partial class _Console : BmSDK.Engine.Interaction, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 184); }
     }
     /// <summary>
-    /// StrProperty: History
+    /// tracks previously entered console commands
     /// </summary>
     public unsafe BmSDK.FString History_3
     {
@@ -502,7 +503,7 @@ public partial class _Console : BmSDK.Engine.Interaction, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 196); }
     }
     /// <summary>
-    /// StrProperty: History
+    /// tracks previously entered console commands
     /// </summary>
     public unsafe BmSDK.FString History_4
     {
@@ -510,7 +511,7 @@ public partial class _Console : BmSDK.Engine.Interaction, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 208); }
     }
     /// <summary>
-    /// StrProperty: History
+    /// tracks previously entered console commands
     /// </summary>
     public unsafe BmSDK.FString History_5
     {
@@ -518,7 +519,7 @@ public partial class _Console : BmSDK.Engine.Interaction, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 220); }
     }
     /// <summary>
-    /// StrProperty: History
+    /// tracks previously entered console commands
     /// </summary>
     public unsafe BmSDK.FString History_6
     {
@@ -526,7 +527,7 @@ public partial class _Console : BmSDK.Engine.Interaction, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 232); }
     }
     /// <summary>
-    /// StrProperty: History
+    /// tracks previously entered console commands
     /// </summary>
     public unsafe BmSDK.FString History_7
     {
@@ -534,7 +535,7 @@ public partial class _Console : BmSDK.Engine.Interaction, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 244); }
     }
     /// <summary>
-    /// StrProperty: History
+    /// tracks previously entered console commands
     /// </summary>
     public unsafe BmSDK.FString History_8
     {
@@ -542,7 +543,7 @@ public partial class _Console : BmSDK.Engine.Interaction, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 256); }
     }
     /// <summary>
-    /// StrProperty: History
+    /// tracks previously entered console commands
     /// </summary>
     public unsafe BmSDK.FString History_9
     {
@@ -550,7 +551,7 @@ public partial class _Console : BmSDK.Engine.Interaction, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 268); }
     }
     /// <summary>
-    /// StrProperty: History
+    /// tracks previously entered console commands
     /// </summary>
     public unsafe BmSDK.FString History_10
     {
@@ -558,7 +559,7 @@ public partial class _Console : BmSDK.Engine.Interaction, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 280); }
     }
     /// <summary>
-    /// StrProperty: History
+    /// tracks previously entered console commands
     /// </summary>
     public unsafe BmSDK.FString History_11
     {
@@ -566,7 +567,7 @@ public partial class _Console : BmSDK.Engine.Interaction, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 292); }
     }
     /// <summary>
-    /// StrProperty: History
+    /// tracks previously entered console commands
     /// </summary>
     public unsafe BmSDK.FString History_12
     {
@@ -574,7 +575,7 @@ public partial class _Console : BmSDK.Engine.Interaction, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 304); }
     }
     /// <summary>
-    /// StrProperty: History
+    /// tracks previously entered console commands
     /// </summary>
     public unsafe BmSDK.FString History_13
     {
@@ -582,7 +583,7 @@ public partial class _Console : BmSDK.Engine.Interaction, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 316); }
     }
     /// <summary>
-    /// StrProperty: History
+    /// tracks previously entered console commands
     /// </summary>
     public unsafe BmSDK.FString History_14
     {
@@ -590,7 +591,7 @@ public partial class _Console : BmSDK.Engine.Interaction, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 328); }
     }
     /// <summary>
-    /// StrProperty: History
+    /// tracks previously entered console commands
     /// </summary>
     public unsafe BmSDK.FString History_15
     {
@@ -599,7 +600,7 @@ public partial class _Console : BmSDK.Engine.Interaction, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bNavigatingHistory
+    /// tracks whether the user is using arrows keys to navigate the history, so that auto-complete doesn't override
     /// </summary>
     public unsafe bool bNavigatingHistory
     {
@@ -608,7 +609,7 @@ public partial class _Console : BmSDK.Engine.Interaction, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bCaptureKeyInput
+    /// Indicates that InputChar events should be captured to prevent them from being passed on to other interactions. Reset when the another keydown event is received.
     /// </summary>
     public unsafe bool bCaptureKeyInput
     {
@@ -617,7 +618,7 @@ public partial class _Console : BmSDK.Engine.Interaction, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bCtrl
+    /// True while a control key is pressed.
     /// </summary>
     public unsafe bool bCtrl
     {
@@ -625,9 +626,6 @@ public partial class _Console : BmSDK.Engine.Interaction, BmSDK.IGameObject
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 352); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 352); }
     }
 
-    /// <summary>
-    /// BoolProperty: bEnableUI
-    /// </summary>
     public unsafe bool bEnableUI
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 352) & 8) != 0; }
@@ -635,7 +633,7 @@ public partial class _Console : BmSDK.Engine.Interaction, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bAutoCompleteLocked
+    /// Is the current auto-complete selection locked
     /// </summary>
     public unsafe bool bAutoCompleteLocked
     {
@@ -644,7 +642,7 @@ public partial class _Console : BmSDK.Engine.Interaction, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bRequireCtrlToNavigateAutoComplete
+    /// Should the user be required to hold ctrl to use the up/down arrows when navigating auto-complete
     /// </summary>
     public unsafe bool bRequireCtrlToNavigateAutoComplete
     {
@@ -653,7 +651,7 @@ public partial class _Console : BmSDK.Engine.Interaction, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bIsRuntimeAutoCompleteUpToDate
+    /// Do we need to rebuild auto complete?
     /// </summary>
     public unsafe bool bIsRuntimeAutoCompleteUpToDate
     {
@@ -662,7 +660,7 @@ public partial class _Console : BmSDK.Engine.Interaction, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StrProperty: TypedStr
+    /// The command the user is currently typing.
     /// </summary>
     public unsafe BmSDK.FString TypedStr
     {
@@ -671,7 +669,7 @@ public partial class _Console : BmSDK.Engine.Interaction, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// IntProperty: TypedStrPos
+    /// Current position in TypedStr
     /// </summary>
     public unsafe int TypedStrPos
     {
@@ -680,7 +678,7 @@ public partial class _Console : BmSDK.Engine.Interaction, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: ManualAutoCompleteList
+    /// Manual list of auto-complete commands and info specified in BaseInput.ini
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine._Console.FAutoCompleteCommand> ManualAutoCompleteList
     {
@@ -689,7 +687,7 @@ public partial class _Console : BmSDK.Engine.Interaction, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: AutoCompleteList
+    /// Full list of auto-complete commands and info
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine._Console.FAutoCompleteCommand> AutoCompleteList
     {
@@ -698,7 +696,7 @@ public partial class _Console : BmSDK.Engine.Interaction, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// IntProperty: AutoCompleteIndex
+    /// Currently selected auto complete index
     /// </summary>
     public unsafe int AutoCompleteIndex
     {
@@ -706,14 +704,11 @@ public partial class _Console : BmSDK.Engine.Interaction, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 396); }
     }
 
-    /// <summary>
-    /// StructProperty: AutoCompleteTree
-    /// </summary>
     public unsafe ref BmSDK.Engine._Console.FAutoCompleteNode AutoCompleteTree
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine._Console.FAutoCompleteNode>(Ptr + 400);
 
     /// <summary>
-    /// ArrayProperty: AutoCompleteIndices
+    /// Current list of matching commands for auto-complete, see UpdateCompleteIndices()
     /// </summary>
     public unsafe BmSDK.TArray<int> AutoCompleteIndices
     {

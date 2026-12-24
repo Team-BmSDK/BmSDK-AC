@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RSeqAct_PYLCStats<br/>
-/// (size = 284)
-/// (flags = 8210)
-/// </summary>
 public partial class RSeqAct_PYLCStats : BmSDK.BmScript.RSeqAct_StartCombatChallengeStats, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RSeqAct_PYLCStats : BmSDK.BmScript.RSeqAct_StartCombatChall
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_PublishStats;
-    /// <summary>
-    /// Function: PublishStats
-    /// </summary>
     public unsafe override void PublishStats(BmSDK.BmGame.RGFxMovieChallengeHUD GFXHud)
     {
         if (__name_PublishStats.Index == 0) __name_PublishStats = new("PublishStats");
@@ -93,9 +82,6 @@ public partial class RSeqAct_PYLCStats : BmSDK.BmScript.RSeqAct_StartCombatChall
     }
 
     private static BmSDK.Function __fn_EnemyDefeated;
-    /// <summary>
-    /// Function: EnemyDefeated
-    /// </summary>
     public unsafe virtual void EnemyDefeated(BmSDK.BmGame.RPawnVillain Enemy)
     {
         if (__fn_EnemyDefeated?.IsValid != true) __fn_EnemyDefeated = this.FindFunction("EnemyDefeated", true);
@@ -107,9 +93,6 @@ public partial class RSeqAct_PYLCStats : BmSDK.BmScript.RSeqAct_StartCombatChall
     }
 
     private static BmSDK.Function __fn_UpdateCombo;
-    /// <summary>
-    /// Function: UpdateCombo
-    /// </summary>
     public unsafe virtual void UpdateCombo(int NewCombo)
     {
         if (__fn_UpdateCombo?.IsValid != true) __fn_UpdateCombo = this.FindFunction("UpdateCombo", true);
@@ -121,9 +104,6 @@ public partial class RSeqAct_PYLCStats : BmSDK.BmScript.RSeqAct_StartCombatChall
     }
 
     private static BmSDK.Function __fn_MaxGaugeBanked;
-    /// <summary>
-    /// Function: MaxGaugeBanked
-    /// </summary>
     public unsafe virtual void MaxGaugeBanked(int Points)
     {
         if (__fn_MaxGaugeBanked?.IsValid != true) __fn_MaxGaugeBanked = this.FindFunction("MaxGaugeBanked", true);
@@ -135,9 +115,6 @@ public partial class RSeqAct_PYLCStats : BmSDK.BmScript.RSeqAct_StartCombatChall
     }
 
     private static BmSDK.Function __fn_AddTime;
-    /// <summary>
-    /// Function: AddTime
-    /// </summary>
     public unsafe virtual void AddTime(int Time)
     {
         if (__fn_AddTime?.IsValid != true) __fn_AddTime = this.FindFunction("AddTime", true);
@@ -149,9 +126,6 @@ public partial class RSeqAct_PYLCStats : BmSDK.BmScript.RSeqAct_StartCombatChall
     }
 
     private static BmSDK.Function __fn_AddPoints;
-    /// <summary>
-    /// Function: AddPoints
-    /// </summary>
     public unsafe virtual void AddPoints(int Points)
     {
         if (__fn_AddPoints?.IsValid != true) __fn_AddPoints = this.FindFunction("AddPoints", true);
@@ -163,9 +137,6 @@ public partial class RSeqAct_PYLCStats : BmSDK.BmScript.RSeqAct_StartCombatChall
     }
 
     private static BmSDK.Function __fn_BankedLevel;
-    /// <summary>
-    /// Function: BankedLevel
-    /// </summary>
     public unsafe virtual void BankedLevel(int NewLevel)
     {
         if (__fn_BankedLevel?.IsValid != true) __fn_BankedLevel = this.FindFunction("BankedLevel", true);
@@ -177,9 +148,6 @@ public partial class RSeqAct_PYLCStats : BmSDK.BmScript.RSeqAct_StartCombatChall
     }
 
     private static BmSDK.Function __fn_ReachedLevel;
-    /// <summary>
-    /// Function: ReachedLevel
-    /// </summary>
     public unsafe virtual void ReachedLevel(int NewLevel)
     {
         if (__fn_ReachedLevel?.IsValid != true) __fn_ReachedLevel = this.FindFunction("ReachedLevel", true);
@@ -191,9 +159,6 @@ public partial class RSeqAct_PYLCStats : BmSDK.BmScript.RSeqAct_StartCombatChall
     }
 
     private static BmSDK.FName __name_ClearChallengeStats;
-    /// <summary>
-    /// Function: ClearChallengeStats
-    /// </summary>
     public unsafe override void ClearChallengeStats()
     {
         if (__name_ClearChallengeStats.Index == 0) __name_ClearChallengeStats = new("ClearChallengeStats");
@@ -204,9 +169,6 @@ public partial class RSeqAct_PYLCStats : BmSDK.BmScript.RSeqAct_StartCombatChall
     }
 
     private static BmSDK.FName __name_OutputMoveScores;
-    /// <summary>
-    /// Function: OutputMoveScores
-    /// </summary>
     public unsafe override void OutputMoveScores()
     {
         if (__name_OutputMoveScores.Index == 0) __name_OutputMoveScores = new("OutputMoveScores");
@@ -217,9 +179,6 @@ public partial class RSeqAct_PYLCStats : BmSDK.BmScript.RSeqAct_StartCombatChall
     }
 
     private static BmSDK.FName __name_AddCombatMove;
-    /// <summary>
-    /// Function: AddCombatMove
-    /// </summary>
     public unsafe override void AddCombatMove(BmSDK.BmGame.RGameInfo.EComboMoveType MoveType, int MoveScore, int MoveMultiplier)
     {
         if (__name_AddCombatMove.Index == 0) __name_AddCombatMove = new("AddCombatMove");
@@ -232,117 +191,78 @@ public partial class RSeqAct_PYLCStats : BmSDK.BmScript.RSeqAct_StartCombatChall
         return;
     }
 
-    /// <summary>
-    /// IntProperty: MaxLevelReached
-    /// </summary>
     public unsafe int MaxLevelReached
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 232); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 232); }
     }
 
-    /// <summary>
-    /// IntProperty: MaxLevelBanked
-    /// </summary>
     public unsafe int MaxLevelBanked
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 236); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 236); }
     }
 
-    /// <summary>
-    /// IntProperty: PointsBanked
-    /// </summary>
     public unsafe int PointsBanked
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 240); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 240); }
     }
 
-    /// <summary>
-    /// IntProperty: TimeBanked
-    /// </summary>
     public unsafe int TimeBanked
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 244); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 244); }
     }
 
-    /// <summary>
-    /// IntProperty: MaxCombo
-    /// </summary>
     public unsafe int MaxCombo
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 248); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 248); }
     }
 
-    /// <summary>
-    /// IntProperty: EnemiesDefeated
-    /// </summary>
     public unsafe int EnemiesDefeated
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 252); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 252); }
     }
 
-    /// <summary>
-    /// IntProperty: ThugsDefeated
-    /// </summary>
     public unsafe int ThugsDefeated
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 256); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 256); }
     }
 
-    /// <summary>
-    /// IntProperty: ArmouredThugsDefeated
-    /// </summary>
     public unsafe int ArmouredThugsDefeated
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 260); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 260); }
     }
 
-    /// <summary>
-    /// IntProperty: NinjasDefeated
-    /// </summary>
     public unsafe int NinjasDefeated
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 264); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 264); }
     }
 
-    /// <summary>
-    /// IntProperty: TitansDefeated
-    /// </summary>
     public unsafe int TitansDefeated
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 268); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 268); }
     }
 
-    /// <summary>
-    /// IntProperty: LieutenantsDefeated
-    /// </summary>
     public unsafe int LieutenantsDefeated
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 272); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 272); }
     }
 
-    /// <summary>
-    /// IntProperty: MaxGaugeBonus
-    /// </summary>
     public unsafe int MaxGaugeBonus
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 276); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 276); }
     }
 
-    /// <summary>
-    /// BoolProperty: bDefeatedJoker
-    /// </summary>
     public unsafe bool bDefeatedJoker
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 280) & 1) != 0; }

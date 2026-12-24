@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: SequenceFrameWrapped<br/>
-/// (size = 152)
-/// (flags = 134217874)
+/// This is a version of the comment box which wraps the comment text within the box region.
 /// </summary>
 public partial class SequenceFrameWrapped : BmSDK.Engine.SequenceFrame, BmSDK.IGameObject
 {

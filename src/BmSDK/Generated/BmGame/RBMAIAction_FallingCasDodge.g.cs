@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RBMAIAction_FallingCasDodge<br/>
-/// (size = 588)
-/// (flags = 8388626)
-/// </summary>
 public partial class RBMAIAction_FallingCasDodge : BmSDK.BmGame.RBMAIAction, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBMAIAction_FallingCasDodge : BmSDK.BmGame.RBMAIAction, BmS
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_ActionTick;
-    /// <summary>
-    /// Function: ActionTick
-    /// </summary>
     public unsafe override BmSDK.BmGame.RBMAIAction.ActionTickResult ActionTick(float DeltaTime)
     {
         if (__name_ActionTick.Index == 0) __name_ActionTick = new("ActionTick");
@@ -93,9 +82,6 @@ public partial class RBMAIAction_FallingCasDodge : BmSDK.BmGame.RBMAIAction, BmS
     }
 
     private static BmSDK.Function __fn_PlayStartleAnim;
-    /// <summary>
-    /// Function: PlayStartleAnim
-    /// </summary>
     public unsafe virtual void PlayStartleAnim()
     {
         if (__fn_PlayStartleAnim?.IsValid != true) __fn_PlayStartleAnim = this.FindFunction("PlayStartleAnim", true);
@@ -106,9 +92,6 @@ public partial class RBMAIAction_FallingCasDodge : BmSDK.BmGame.RBMAIAction, BmS
     }
 
     private static BmSDK.FName __name_OnActivate;
-    /// <summary>
-    /// Function: OnActivate
-    /// </summary>
     public unsafe override void OnActivate()
     {
         if (__name_OnActivate.Index == 0) __name_OnActivate = new("OnActivate");
@@ -119,9 +102,6 @@ public partial class RBMAIAction_FallingCasDodge : BmSDK.BmGame.RBMAIAction, BmS
     }
 
     private static BmSDK.Function __fn_SetStartleLoc;
-    /// <summary>
-    /// Function: SetStartleLoc
-    /// </summary>
     public unsafe virtual void SetStartleLoc(System.Numerics.Vector3 NewLoc)
     {
         if (__fn_SetStartleLoc?.IsValid != true) __fn_SetStartleLoc = this.FindFunction("SetStartleLoc", true);
@@ -132,15 +112,9 @@ public partial class RBMAIAction_FallingCasDodge : BmSDK.BmGame.RBMAIAction, BmS
         return;
     }
 
-    /// <summary>
-    /// StructProperty: StartleLoc
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 StartleLoc
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 572);
 
-    /// <summary>
-    /// StructProperty: StartleAnimID
-    /// </summary>
     public unsafe ref BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId StartleAnimID
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId>(Ptr + 584);
 }

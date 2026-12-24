@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: ActorFactoryMover<br/>
-/// (size = 116)
-/// (flags = 134230166)
-/// </summary>
 public partial class ActorFactoryMover : BmSDK.Engine.ActorFactoryDynamicSM, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

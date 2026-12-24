@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// ABSTRACT Class: AnimNodeSequenceBlendBase<br/>
-/// (size = 312)
-/// (flags = 142606483)
+/// This class encapsulates a common interface to extract multiple animation data and blend it.
 /// </summary>
 public partial class AnimNodeSequenceBlendBase : BmSDK.Engine.AnimNodeSequence, BmSDK.IGameObject
 {
@@ -74,7 +69,7 @@ public partial class AnimNodeSequenceBlendBase : BmSDK.Engine.AnimNodeSequence, 
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// ArrayProperty: Anims
+    /// Array of animations to blend
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.AnimNodeSequenceBlendBase.FAnimBlendInfo> Anims
     {
@@ -83,13 +78,13 @@ public partial class AnimNodeSequenceBlendBase : BmSDK.Engine.AnimNodeSequence, 
     }
 
     /// <summary>
-    /// Struct: FAnimBlendInfo
+    /// Structure to define animation blending.
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 28)]
     public partial record struct FAnimBlendInfo
     {
         /// <summary>
-        /// NameProperty: AnimName
+        /// Name of animation sequence
         /// </summary>
         public unsafe BmSDK.FName AnimName
         {
@@ -98,7 +93,7 @@ public partial class AnimNodeSequenceBlendBase : BmSDK.Engine.AnimNodeSequence, 
         }
 
         /// <summary>
-        /// StructProperty: AnimInfo
+        /// Animation info
         /// </summary>
         public unsafe BmSDK.Engine.AnimNodeSequenceBlendBase.FAnimInfo AnimInfo
         {
@@ -107,7 +102,7 @@ public partial class AnimNodeSequenceBlendBase : BmSDK.Engine.AnimNodeSequence, 
         }
 
         /// <summary>
-        /// FloatProperty: Weight
+        /// Weight i the blend
         /// </summary>
         public unsafe float Weight
         {
@@ -117,13 +112,13 @@ public partial class AnimNodeSequenceBlendBase : BmSDK.Engine.AnimNodeSequence, 
     }
 
     /// <summary>
-    /// Struct: FAnimInfo
+    /// Structure regrouping all we need to extract an animation.
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 16)]
     public partial record struct FAnimInfo
     {
         /// <summary>
-        /// NameProperty: AnimSeqName
+        /// Animation Name
         /// </summary>
         public unsafe BmSDK.FName AnimSeqName
         {
@@ -132,7 +127,8 @@ public partial class AnimNodeSequenceBlendBase : BmSDK.Engine.AnimNodeSequence, 
         }
 
         /// <summary>
-        /// ObjectProperty: AnimSeq
+        /// Pointer to actual AnimSequence.
+        /// <br/>Found from SkeletalMeshComponent using AnimSeqName when you call SetAnim.
         /// </summary>
         public unsafe BmSDK.Engine.AnimSequence AnimSeq
         {
@@ -141,7 +137,7 @@ public partial class AnimNodeSequenceBlendBase : BmSDK.Engine.AnimNodeSequence, 
         }
 
         /// <summary>
-        /// IntProperty: AnimLinkupIndex
+        /// Bone -&gt; Track mapping info for this player node. Index into the LinkupCache array in the AnimSet. Found from AnimSet when you call SetAnim.
         /// </summary>
         public unsafe int AnimLinkupIndex
         {

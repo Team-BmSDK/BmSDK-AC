@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: FaceFXAnimSet<br/>
-/// (size = 92)
-/// (flags = 134217874)
-/// </summary>
 public partial class FaceFXAnimSet : BmSDK.GameObject, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,7 +71,7 @@ public partial class FaceFXAnimSet : BmSDK.GameObject, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// ObjectProperty: DefaultFaceFXAsset
+    /// Default FaceFXAsset to use when editing this FaceFXAnimSet etc. Is the one that was used as the basis for creating this AnimSet.
     /// </summary>
     public unsafe BmSDK.Engine.FaceFXAsset DefaultFaceFXAsset
     {
@@ -88,7 +80,7 @@ public partial class FaceFXAnimSet : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StructProperty: InternalFaceFXAnimSet
+    /// Internal use. FaceFX representation of this AnimSet.
     /// </summary>
     public unsafe System.IntPtr InternalFaceFXAnimSet
     {
@@ -97,7 +89,7 @@ public partial class FaceFXAnimSet : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: RawFaceFXAnimSetBytes
+    /// Internal use. Raw bytes of the FaceFX AnimSet. This only stays loaded in the editor.
     /// </summary>
     public unsafe BmSDK.TArray<byte> RawFaceFXAnimSetBytes
     {
@@ -106,7 +98,7 @@ public partial class FaceFXAnimSet : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: RawFaceFXMiniSessionBytes
+    /// Internal use. Raw bytes of the FaceFX Studio mini session for this AnimSet. This only stays loaded in the editor.
     /// </summary>
     public unsafe BmSDK.TArray<byte> RawFaceFXMiniSessionBytes
     {
@@ -114,9 +106,6 @@ public partial class FaceFXAnimSet : BmSDK.GameObject, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 64); }
     }
 
-    /// <summary>
-    /// ArrayProperty: ReferencedDialogueCues
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.RDialogueEvent> ReferencedDialogueCues
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.RDialogueEvent>>(Ptr + 76); }
@@ -124,7 +113,7 @@ public partial class FaceFXAnimSet : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// IntProperty: NumLoadErrors
+    /// Internal use. The number of errors generated during load.
     /// </summary>
     public unsafe int NumLoadErrors
     {

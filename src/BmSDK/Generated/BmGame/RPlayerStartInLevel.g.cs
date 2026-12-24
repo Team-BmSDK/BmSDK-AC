@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RPlayerStartInLevel<br/>
-/// (size = 684)
-/// (flags = 142606994)
-/// </summary>
 public partial class RPlayerStartInLevel : BmSDK.Engine.PlayerStart, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RPlayerStartInLevel : BmSDK.Engine.PlayerStart, BmSDK.IGame
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_PostBeginPlay;
-    /// <summary>
-    /// Function: PostBeginPlay
-    /// </summary>
     public unsafe override void PostBeginPlay()
     {
         if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
@@ -92,9 +81,6 @@ public partial class RPlayerStartInLevel : BmSDK.Engine.PlayerStart, BmSDK.IGame
     }
 
     private static BmSDK.FName __name_EnableCheckpoints;
-    /// <summary>
-    /// Function: EnableCheckpoints
-    /// </summary>
     public unsafe virtual void EnableCheckpoints()
     {
         if (__name_EnableCheckpoints.Index == 0) __name_EnableCheckpoints = new("EnableCheckpoints");
@@ -105,9 +91,6 @@ public partial class RPlayerStartInLevel : BmSDK.Engine.PlayerStart, BmSDK.IGame
     }
 
     private static BmSDK.Function __fn_ActivateCheckpoint;
-    /// <summary>
-    /// Function: ActivateCheckpoint
-    /// </summary>
     public unsafe virtual void ActivateCheckpoint()
     {
         if (__fn_ActivateCheckpoint?.IsValid != true) __fn_ActivateCheckpoint = this.FindFunction("ActivateCheckpoint", true);
@@ -118,9 +101,6 @@ public partial class RPlayerStartInLevel : BmSDK.Engine.PlayerStart, BmSDK.IGame
     }
 
     private static BmSDK.Function __fn_OnLockDown;
-    /// <summary>
-    /// Function: OnLockDown
-    /// </summary>
     public unsafe virtual void OnLockDown(BmSDK.BmGame.RSeqAct_LockDown Action)
     {
         if (__fn_OnLockDown?.IsValid != true) __fn_OnLockDown = this.FindFunction("OnLockDown", true);
@@ -132,9 +112,6 @@ public partial class RPlayerStartInLevel : BmSDK.Engine.PlayerStart, BmSDK.IGame
     }
 
     private static BmSDK.Function __fn_HandleKismetAction;
-    /// <summary>
-    /// Function: HandleKismetAction
-    /// </summary>
     public unsafe virtual void HandleKismetAction(int Index, BmSDK.BmGame.RSeqAct_LockDown Action)
     {
         if (__fn_HandleKismetAction?.IsValid != true) __fn_HandleKismetAction = this.FindFunction("HandleKismetAction", true);
@@ -147,9 +124,6 @@ public partial class RPlayerStartInLevel : BmSDK.Engine.PlayerStart, BmSDK.IGame
     }
 
     private static BmSDK.Function __fn_StartLevelFromHere;
-    /// <summary>
-    /// Function: StartLevelFromHere
-    /// </summary>
     public unsafe virtual void StartLevelFromHere(bool LevelStart = default)
     {
         if (__fn_StartLevelFromHere?.IsValid != true) __fn_StartLevelFromHere = this.FindFunction("StartLevelFromHere", true);
@@ -161,9 +135,6 @@ public partial class RPlayerStartInLevel : BmSDK.Engine.PlayerStart, BmSDK.IGame
     }
 
     private static BmSDK.Function __fn_SaveGameHere;
-    /// <summary>
-    /// Function: SaveGameHere
-    /// </summary>
     public unsafe virtual void SaveGameHere(BmSDK.FString Filename = default)
     {
         if (__fn_SaveGameHere?.IsValid != true) __fn_SaveGameHere = this.FindFunction("SaveGameHere", true);
@@ -175,9 +146,6 @@ public partial class RPlayerStartInLevel : BmSDK.Engine.PlayerStart, BmSDK.IGame
     }
 
     private static BmSDK.Function __fn_ExitTransition;
-    /// <summary>
-    /// Function: ExitTransition
-    /// </summary>
     public unsafe virtual void ExitTransition(bool LevelStart = default)
     {
         if (__fn_ExitTransition?.IsValid != true) __fn_ExitTransition = this.FindFunction("ExitTransition", true);
@@ -189,9 +157,6 @@ public partial class RPlayerStartInLevel : BmSDK.Engine.PlayerStart, BmSDK.IGame
     }
 
     private static BmSDK.Function __fn_CheckPlayerStartFromHere;
-    /// <summary>
-    /// Function: CheckPlayerStartFromHere
-    /// </summary>
     public unsafe virtual void CheckPlayerStartFromHere()
     {
         if (__fn_CheckPlayerStartFromHere?.IsValid != true) __fn_CheckPlayerStartFromHere = this.FindFunction("CheckPlayerStartFromHere", true);
@@ -202,9 +167,6 @@ public partial class RPlayerStartInLevel : BmSDK.Engine.PlayerStart, BmSDK.IGame
     }
 
     private static BmSDK.Function __fn_CheckPlayerStart;
-    /// <summary>
-    /// Function: CheckPlayerStart
-    /// </summary>
     public unsafe virtual void CheckPlayerStart(BmSDK.Engine.PlayerController PC)
     {
         if (__fn_CheckPlayerStart?.IsValid != true) __fn_CheckPlayerStart = this.FindFunction("CheckPlayerStart", true);
@@ -216,9 +178,6 @@ public partial class RPlayerStartInLevel : BmSDK.Engine.PlayerStart, BmSDK.IGame
     }
 
     private static BmSDK.Function __fn_MovePlayerHere;
-    /// <summary>
-    /// Function: MovePlayerHere
-    /// </summary>
     public unsafe virtual void MovePlayerHere()
     {
         if (__fn_MovePlayerHere?.IsValid != true) __fn_MovePlayerHere = this.FindFunction("MovePlayerHere", true);
@@ -229,9 +188,6 @@ public partial class RPlayerStartInLevel : BmSDK.Engine.PlayerStart, BmSDK.IGame
     }
 
     private static BmSDK.Function __fn_TeleportPlayerToHere;
-    /// <summary>
-    /// Function: TeleportPlayerToHere
-    /// </summary>
     public unsafe virtual void TeleportPlayerToHere()
     {
         if (__fn_TeleportPlayerToHere?.IsValid != true) __fn_TeleportPlayerToHere = this.FindFunction("TeleportPlayerToHere", true);
@@ -242,9 +198,6 @@ public partial class RPlayerStartInLevel : BmSDK.Engine.PlayerStart, BmSDK.IGame
     }
 
     private static BmSDK.Function __fn_FinishPreloadingLevelsForEntering;
-    /// <summary>
-    /// Function: FinishPreloadingLevelsForEntering
-    /// </summary>
     public unsafe virtual void FinishPreloadingLevelsForEntering()
     {
         if (__fn_FinishPreloadingLevelsForEntering?.IsValid != true) __fn_FinishPreloadingLevelsForEntering = this.FindFunction("FinishPreloadingLevelsForEntering", true);
@@ -255,9 +208,6 @@ public partial class RPlayerStartInLevel : BmSDK.Engine.PlayerStart, BmSDK.IGame
     }
 
     private static BmSDK.Function __fn_PreloadLevelsForEntering;
-    /// <summary>
-    /// Function: PreloadLevelsForEntering
-    /// </summary>
     public unsafe virtual void PreloadLevelsForEntering()
     {
         if (__fn_PreloadLevelsForEntering?.IsValid != true) __fn_PreloadLevelsForEntering = this.FindFunction("PreloadLevelsForEntering", true);
@@ -268,9 +218,6 @@ public partial class RPlayerStartInLevel : BmSDK.Engine.PlayerStart, BmSDK.IGame
     }
 
     private static BmSDK.Function __fn_FacingSameDirection;
-    /// <summary>
-    /// Function: FacingSameDirection
-    /// </summary>
     public unsafe virtual bool FacingSameDirection(BmSDK.Rotator PlayerRot)
     {
         if (__fn_FacingSameDirection?.IsValid != true) __fn_FacingSameDirection = this.FindFunction("FacingSameDirection", true);
@@ -282,9 +229,6 @@ public partial class RPlayerStartInLevel : BmSDK.Engine.PlayerStart, BmSDK.IGame
     }
 
     private static BmSDK.Function __fn_StopLoadingSymbol;
-    /// <summary>
-    /// Function: StopLoadingSymbol
-    /// </summary>
     public unsafe virtual void StopLoadingSymbol()
     {
         if (__fn_StopLoadingSymbol?.IsValid != true) __fn_StopLoadingSymbol = this.FindFunction("StopLoadingSymbol", true);
@@ -302,9 +246,6 @@ public partial class RPlayerStartInLevel : BmSDK.Engine.PlayerStart, BmSDK.IGame
     }
 
     private static BmSDK.Function __fn_FlushTexturesStreaming;
-    /// <summary>
-    /// Function: FlushTexturesStreaming
-    /// </summary>
     public unsafe virtual void FlushTexturesStreaming()
     {
         if (__fn_FlushTexturesStreaming?.IsValid != true) __fn_FlushTexturesStreaming = this.FindFunction("FlushTexturesStreaming", true);
@@ -322,9 +263,6 @@ public partial class RPlayerStartInLevel : BmSDK.Engine.PlayerStart, BmSDK.IGame
     }
 
     private static BmSDK.Function __fn_GetMyLevelVolume;
-    /// <summary>
-    /// Function: GetMyLevelVolume
-    /// </summary>
     public unsafe virtual BmSDK.BmGame.RLevelVolume GetMyLevelVolume()
     {
         if (__fn_GetMyLevelVolume?.IsValid != true) __fn_GetMyLevelVolume = this.FindFunction("GetMyLevelVolume", true);
@@ -342,9 +280,6 @@ public partial class RPlayerStartInLevel : BmSDK.Engine.PlayerStart, BmSDK.IGame
     }
 
     private static BmSDK.Function __fn_GetGRI;
-    /// <summary>
-    /// Function: GetGRI
-    /// </summary>
     public unsafe virtual BmSDK.BmGame.RGameRI GetGRI()
     {
         if (__fn_GetGRI?.IsValid != true) __fn_GetGRI = this.FindFunction("GetGRI", true);
@@ -361,198 +296,132 @@ public partial class RPlayerStartInLevel : BmSDK.Engine.PlayerStart, BmSDK.IGame
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RGameRI>(paramsPtr + 0);
     }
 
-    /// <summary>
-    /// NameProperty: Level
-    /// </summary>
     public unsafe BmSDK.FName Level
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 636); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 636); }
     }
 
-    /// <summary>
-    /// ArrayProperty: AdditionalStreamingLevels
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.FName> AdditionalStreamingLevels
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.FName>>(Ptr + 644); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 644); }
     }
 
-    /// <summary>
-    /// ArrayProperty: AdditionalStreamingLODLevels
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.FName> AdditionalStreamingLODLevels
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.FName>>(Ptr + 656); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 656); }
     }
 
-    /// <summary>
-    /// BoolProperty: bSaveWhenTeleportedTo
-    /// </summary>
     public unsafe bool bSaveWhenTeleportedTo
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 668) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 668); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 668); }
     }
 
-    /// <summary>
-    /// BoolProperty: bOnlySaveOnce
-    /// </summary>
     public unsafe bool bOnlySaveOnce
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 668) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 668); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 668); }
     }
 
-    /// <summary>
-    /// BoolProperty: bHideOtherLevelWhenTeleportedTo
-    /// </summary>
     public unsafe bool bHideOtherLevelWhenTeleportedTo
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 668) & 4) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 668); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 668); }
     }
 
-    /// <summary>
-    /// BoolProperty: bStartCrouched
-    /// </summary>
     public unsafe bool bStartCrouched
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 668) & 8) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 668); var newMask = value ? (currentMask | 8) : (currentMask & ~8); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 668); }
     }
 
-    /// <summary>
-    /// BoolProperty: bChallengeStartPoint
-    /// </summary>
     public unsafe bool bChallengeStartPoint
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 668) & 16) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 668); var newMask = value ? (currentMask | 16) : (currentMask & ~16); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 668); }
     }
 
-    /// <summary>
-    /// BoolProperty: bUsableForAutoSaving
-    /// </summary>
     public unsafe bool bUsableForAutoSaving
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 668) & 32) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 668); var newMask = value ? (currentMask | 32) : (currentMask & ~32); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 668); }
     }
 
-    /// <summary>
-    /// BoolProperty: bFlushTextureStreaming
-    /// </summary>
     public unsafe bool bFlushTextureStreaming
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 668) & 64) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 668); var newMask = value ? (currentMask | 64) : (currentMask & ~64); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 668); }
     }
 
-    /// <summary>
-    /// BoolProperty: PreloadedLevelsFromKismet
-    /// </summary>
     public unsafe bool PreloadedLevelsFromKismet
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 668) & 128) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 668); var newMask = value ? (currentMask | 128) : (currentMask & ~128); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 668); }
     }
 
-    /// <summary>
-    /// BoolProperty: TeleportFromKismet
-    /// </summary>
     public unsafe bool TeleportFromKismet
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 668) & 256) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 668); var newMask = value ? (currentMask | 256) : (currentMask & ~256); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 668); }
     }
 
-    /// <summary>
-    /// BoolProperty: bForceSave
-    /// </summary>
     public unsafe bool bForceSave
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 668) & 512) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 668); var newMask = value ? (currentMask | 512) : (currentMask & ~512); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 668); }
     }
 
-    /// <summary>
-    /// BoolProperty: bWasInsideBox
-    /// </summary>
     public unsafe bool bWasInsideBox
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 668) & 1024) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 668); var newMask = value ? (currentMask | 1024) : (currentMask & ~1024); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 668); }
     }
 
-    /// <summary>
-    /// BoolProperty: bStreamingInLevel
-    /// </summary>
     public unsafe bool bStreamingInLevel
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 668) & 2048) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 668); var newMask = value ? (currentMask | 2048) : (currentMask & ~2048); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 668); }
     }
 
-    /// <summary>
-    /// BoolProperty: bEnableCheckpointSystem
-    /// </summary>
     public unsafe bool bEnableCheckpointSystem
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 668) & 4096) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 668); var newMask = value ? (currentMask | 4096) : (currentMask & ~4096); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 668); }
     }
 
-    /// <summary>
-    /// BoolProperty: bForceDisableCheckpointSystem
-    /// </summary>
     public unsafe bool bForceDisableCheckpointSystem
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 668) & 8192) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 668); var newMask = value ? (currentMask | 8192) : (currentMask & ~8192); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 668); }
     }
 
-    /// <summary>
-    /// BoolProperty: bForceCinematicModeOnTeleport
-    /// </summary>
     public unsafe bool bForceCinematicModeOnTeleport
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 668) & 16384) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 668); var newMask = value ? (currentMask | 16384) : (currentMask & ~16384); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 668); }
     }
 
-    /// <summary>
-    /// BoolProperty: bSkipMovingPlayer
-    /// </summary>
     public unsafe bool bSkipMovingPlayer
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 668) & 32768) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 668); var newMask = value ? (currentMask | 32768) : (currentMask & ~32768); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 668); }
     }
 
-    /// <summary>
-    /// FloatProperty: CheckpointWidth
-    /// </summary>
     public unsafe float CheckpointWidth
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 672); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 672); }
     }
 
-    /// <summary>
-    /// FloatProperty: CheckpointLength
-    /// </summary>
     public unsafe float CheckpointLength
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 676); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 676); }
     }
 
-    /// <summary>
-    /// FloatProperty: LastCheckpointTime
-    /// </summary>
     public unsafe float LastCheckpointTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 680); }

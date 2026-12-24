@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: GameStateObject<br/>
-/// (size = 112)
-/// (flags = 134217878)
+/// Keeps track of current state as a game stats stream is parsed
 /// </summary>
 public partial class GameStateObject : BmSDK.Engine.GameplayEventsHandler, BmSDK.IGameObject
 {
@@ -80,7 +75,7 @@ public partial class GameStateObject : BmSDK.Engine.GameplayEventsHandler, BmSDK
 
     private static BmSDK.FName __name_PreProcessStream;
     /// <summary>
-    /// Function: PreProcessStream
+    /// A chance to do something before the stream starts
     /// </summary>
     public unsafe override void PreProcessStream()
     {
@@ -99,13 +94,13 @@ public partial class GameStateObject : BmSDK.Engine.GameplayEventsHandler, BmSDK
     }
 
     /// <summary>
-    /// Struct: FPlayerState
+    /// Contains the notion of player state while parsing the stats stream
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 16)]
     public partial record struct FPlayerState
     {
         /// <summary>
-        /// IntProperty: PlayerIndex
+        /// Player index related to player metadata array
         /// </summary>
         public unsafe int PlayerIndex
         {
@@ -114,7 +109,7 @@ public partial class GameStateObject : BmSDK.Engine.GameplayEventsHandler, BmSDK
         }
 
         /// <summary>
-        /// IntProperty: CurrentTeamIndex
+        /// Current team index (changes with TEAM_CHANGE event)
         /// </summary>
         public unsafe int CurrentTeamIndex
         {
@@ -123,7 +118,7 @@ public partial class GameStateObject : BmSDK.Engine.GameplayEventsHandler, BmSDK
         }
 
         /// <summary>
-        /// FloatProperty: TimeSpawned
+        /// Last time player spawned
         /// </summary>
         public unsafe float TimeSpawned
         {
@@ -132,7 +127,7 @@ public partial class GameStateObject : BmSDK.Engine.GameplayEventsHandler, BmSDK
         }
 
         /// <summary>
-        /// FloatProperty: TimeAliveSinceLastDeath
+        /// If non-zero represents the time between a spawn and death event
         /// </summary>
         public unsafe float TimeAliveSinceLastDeath
         {
@@ -142,19 +137,19 @@ public partial class GameStateObject : BmSDK.Engine.GameplayEventsHandler, BmSDK
     }
 
     /// <summary>
-    /// StructProperty: TeamStates
+    /// All teams present in the game over the course of the stream
     /// </summary>
     public unsafe ref BmSDK.GameObject.FArray_Mirror TeamStates
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FArray_Mirror>(Ptr + 72);
 
     /// <summary>
-    /// StructProperty: PlayerStates
+    /// All players present in the game over the course of the stream
     /// </summary>
     public unsafe ref BmSDK.GameObject.FArray_Mirror PlayerStates
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FArray_Mirror>(Ptr + 84);
 
     /// <summary>
-    /// ByteProperty: SessionType
+    /// Type of game session we are parsing
     /// </summary>
     public unsafe BmSDK.Engine.GameStateObject.GameSessionType SessionType
     {
@@ -163,7 +158,7 @@ public partial class GameStateObject : BmSDK.Engine.GameplayEventsHandler, BmSDK
     }
 
     /// <summary>
-    /// BoolProperty: bIsMatchStarted
+    /// Has the stream passed a match started event
     /// </summary>
     public unsafe bool bIsMatchStarted
     {
@@ -172,7 +167,7 @@ public partial class GameStateObject : BmSDK.Engine.GameplayEventsHandler, BmSDK
     }
 
     /// <summary>
-    /// BoolProperty: bIsRoundStarted
+    /// True if between round started and ended events
     /// </summary>
     public unsafe bool bIsRoundStarted
     {
@@ -181,7 +176,7 @@ public partial class GameStateObject : BmSDK.Engine.GameplayEventsHandler, BmSDK
     }
 
     /// <summary>
-    /// IntProperty: RoundNumber
+    /// Current round number reported by the last round started event
     /// </summary>
     public unsafe int RoundNumber
     {
@@ -190,7 +185,7 @@ public partial class GameStateObject : BmSDK.Engine.GameplayEventsHandler, BmSDK
     }
 
     /// <summary>
-    /// IntProperty: MaxRoundNumber
+    /// Maximum round number reported during the match
     /// </summary>
     public unsafe int MaxRoundNumber
     {
@@ -199,13 +194,13 @@ public partial class GameStateObject : BmSDK.Engine.GameplayEventsHandler, BmSDK
     }
 
     /// <summary>
-    /// Struct: FTeamState
+    /// State variables related to a game team
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 16)]
     public partial record struct FTeamState
     {
         /// <summary>
-        /// IntProperty: TeamIndex
+        /// Team Index related to team metadata array
         /// </summary>
         public unsafe int TeamIndex
         {
@@ -214,7 +209,7 @@ public partial class GameStateObject : BmSDK.Engine.GameplayEventsHandler, BmSDK
         }
 
         /// <summary>
-        /// ArrayProperty: PlayerIndices
+        /// Array of player indices that were ever on a given team
         /// </summary>
         public unsafe BmSDK.TArray<int> PlayerIndices
         {
@@ -224,7 +219,7 @@ public partial class GameStateObject : BmSDK.Engine.GameplayEventsHandler, BmSDK
     }
 
     /// <summary>
-    /// Enum: GameSessionType
+    /// Types of game sessions the state object can handle
     /// </summary>
     public enum GameSessionType : byte
     {

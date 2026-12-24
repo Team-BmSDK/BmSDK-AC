@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: Light<br/>
-/// (size = 444)
-/// (flags = 142606482)
+/// Abstract Light
 /// </summary>
 public partial class Light : BmSDK.Engine.Actor, BmSDK.IGameObject
 {
@@ -80,7 +75,13 @@ public partial class Light : BmSDK.Engine.Actor, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_OnToggle;
     /// <summary>
-    /// Function: OnToggle
+    /// Scripted support for toggling a light, checks which operation to perform by looking at the action input.
+    /// <para/>
+    /// <list type="bullet">
+    /// <item>Input 1: turn on</item>
+    /// <item>Input 2: turn off</item>
+    /// <item>Input 3: toggle</item>
+    /// </list>
     /// </summary>
     public unsafe virtual void OnToggle(BmSDK.Engine.SeqAct_Toggle Action)
     {
@@ -93,9 +94,6 @@ public partial class Light : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_ReplicatedEvent;
-    /// <summary>
-    /// Function: ReplicatedEvent
-    /// </summary>
     public unsafe override void ReplicatedEvent(BmSDK.FName VarName)
     {
         if (__name_ReplicatedEvent.Index == 0) __name_ReplicatedEvent = new("ReplicatedEvent");
@@ -106,18 +104,12 @@ public partial class Light : BmSDK.Engine.Actor, BmSDK.IGameObject
         return;
     }
 
-    /// <summary>
-    /// ComponentProperty: LightComponent
-    /// </summary>
     public unsafe BmSDK.Engine.LightComponent LightComponent
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.LightComponent>(Ptr + 428); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 428); }
     }
 
-    /// <summary>
-    /// NameProperty: LightGroup
-    /// </summary>
     public unsafe BmSDK.FName LightGroup
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 432); }
@@ -125,7 +117,7 @@ public partial class Light : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bEnabled
+    /// replicated copy of LightComponent's bEnabled property
     /// </summary>
     public unsafe bool bEnabled
     {

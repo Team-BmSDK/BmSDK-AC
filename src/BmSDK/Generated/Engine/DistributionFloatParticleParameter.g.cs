@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: DistributionFloatParticleParameter<br/>
-/// (size = 96)
-/// (flags = 134230162)
-/// </summary>
 public partial class DistributionFloatParticleParameter : BmSDK.Engine.DistributionFloatParameterBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

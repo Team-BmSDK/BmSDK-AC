@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RCombatMove_BatmanTitanStun<br/>
-/// (size = 876)
-/// (flags = 8388626)
-/// </summary>
 public partial class RCombatMove_BatmanTitanStun : BmSDK.BmGame.RCombatMove_BatmanTitanCounter, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

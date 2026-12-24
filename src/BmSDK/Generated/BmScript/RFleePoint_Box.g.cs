@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RFleePoint_Box<br/>
-/// (size = 440)
-/// (flags = 8389138)
-/// </summary>
 public partial class RFleePoint_Box : BmSDK.BmGame.RFleePoint, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RFleePoint_Box : BmSDK.BmGame.RFleePoint, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_StopScaredIdle;
-    /// <summary>
-    /// Function: StopScaredIdle
-    /// </summary>
     public unsafe override void StopScaredIdle(BmSDK.BmGame.RBMPawnAI CurrentUser)
     {
         if (__name_StopScaredIdle.Index == 0) __name_StopScaredIdle = new("StopScaredIdle");
@@ -93,9 +82,6 @@ public partial class RFleePoint_Box : BmSDK.BmGame.RFleePoint, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_StartScaredIdle;
-    /// <summary>
-    /// Function: StartScaredIdle
-    /// </summary>
     public unsafe override void StartScaredIdle(BmSDK.BmGame.RBMPawnAI CurrentUser)
     {
         if (__name_StartScaredIdle.Index == 0) __name_StartScaredIdle = new("StartScaredIdle");
@@ -107,9 +93,6 @@ public partial class RFleePoint_Box : BmSDK.BmGame.RFleePoint, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_IsPlayerScary;
-    /// <summary>
-    /// Function: IsPlayerScary
-    /// </summary>
     public unsafe override bool IsPlayerScary(bool bCurrentlyScared, BmSDK.BmGame.RBMPawnAI CurrentUser, BmSDK.BmGame.RPawn Player)
     {
         if (__name_IsPlayerScary.Index == 0) __name_IsPlayerScary = new("IsPlayerScary");
@@ -123,9 +106,6 @@ public partial class RFleePoint_Box : BmSDK.BmGame.RFleePoint, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_GetMoveToPoint;
-    /// <summary>
-    /// Function: GetMoveToPoint
-    /// </summary>
     public unsafe override System.Numerics.Vector3 GetMoveToPoint(BmSDK.BmGame.RBMPawnAI Mover)
     {
         if (__name_GetMoveToPoint.Index == 0) __name_GetMoveToPoint = new("GetMoveToPoint");
@@ -137,9 +117,6 @@ public partial class RFleePoint_Box : BmSDK.BmGame.RFleePoint, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_UsedByPawn;
-    /// <summary>
-    /// Function: UsedByPawn
-    /// </summary>
     public unsafe override bool UsedByPawn(BmSDK.BmGame.RBMPawnAI NewUser, bool bInstantUse = default)
     {
         if (__name_UsedByPawn.Index == 0) __name_UsedByPawn = new("UsedByPawn");
@@ -151,9 +128,6 @@ public partial class RFleePoint_Box : BmSDK.BmGame.RFleePoint, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 8);
     }
 
-    /// <summary>
-    /// ComponentProperty: BoxMesh
-    /// </summary>
     public unsafe BmSDK.Engine.StaticMeshComponent BoxMesh
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.StaticMeshComponent>(Ptr + 436); }

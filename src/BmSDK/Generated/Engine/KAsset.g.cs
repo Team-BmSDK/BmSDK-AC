@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: KAsset<br/>
-/// (size = 456)
-/// (flags = 142609042)
-/// </summary>
 public partial class KAsset : BmSDK.Engine.Actor, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -80,7 +72,7 @@ public partial class KAsset : BmSDK.Engine.Actor, BmSDK.IGameObject
 
     private static BmSDK.FName __name_DoKismetAttachment;
     /// <summary>
-    /// Function: DoKismetAttachment
+    /// Performs actual attachment. Can be subclassed for class specific behaviors.
     /// </summary>
     public unsafe override void DoKismetAttachment(BmSDK.Engine.Actor Attachment, BmSDK.Engine.SeqAct_AttachToActor Action)
     {
@@ -94,9 +86,6 @@ public partial class KAsset : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_OnTeleport;
-    /// <summary>
-    /// Function: OnTeleport
-    /// </summary>
     public unsafe override void OnTeleport(BmSDK.Engine.SeqAct_Teleport inAction)
     {
         if (__name_OnTeleport.Index == 0) __name_OnTeleport = new("OnTeleport");
@@ -109,7 +98,7 @@ public partial class KAsset : BmSDK.Engine.Actor, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_OnToggle;
     /// <summary>
-    /// Function: OnToggle
+    /// If this KAsset receives a Toggle ON event from Kismet, wake the physics up.
     /// </summary>
     public unsafe virtual void OnToggle(BmSDK.Engine.SeqAct_Toggle Action)
     {
@@ -123,8 +112,23 @@ public partial class KAsset : BmSDK.Engine.Actor, BmSDK.IGameObject
 
     private static BmSDK.FName __name_TakeRadiusDamage;
     /// <summary>
-    /// Function: TakeRadiusDamage
+    /// Take Radius Damage
     /// </summary>
+    /// <param name="InstigatedBy">
+    /// instigator of the damage
+    /// </param>
+    /// <param name="DamageType">
+    /// class
+    /// </param>
+    /// <param name="Momentum">
+    /// (float)
+    /// </param>
+    /// <param name="HurtOrigin">
+    /// origin of the damage radius.
+    /// </param>
+    /// <param name="DamageCauser">
+    /// the Actor that directly caused the damage (i.e. the Projectile that exploded, the Weapon that fired, etc)
+    /// </param>
     public unsafe override void TakeRadiusDamage(BmSDK.Engine.Controller InstigatedBy, float BaseDamage, float DamageRadius, BmSDK.Class DamageType, float Momentum, System.Numerics.Vector3 HurtOrigin, bool bFullDamage, BmSDK.Engine.Actor DamageCauser, float DamageFalloffExponent = default)
     {
         if (__name_TakeRadiusDamage.Index == 0) __name_TakeRadiusDamage = new("TakeRadiusDamage");
@@ -145,7 +149,7 @@ public partial class KAsset : BmSDK.Engine.Actor, BmSDK.IGameObject
 
     private static BmSDK.FName __name_TakeDamage;
     /// <summary>
-    /// Function: TakeDamage
+    /// Default behaviour when shot is to apply an impulse and kick the KActor.
     /// </summary>
     public unsafe override void TakeDamage(int Damage, BmSDK.Engine.Controller EventInstigator, System.Numerics.Vector3 HitLocation, System.Numerics.Vector3 Momentum, BmSDK.Class DamageType, BmSDK.Engine.Actor.FTraceHitInfo HitInfo = default, BmSDK.Engine.Actor DamageCauser = default)
     {
@@ -164,9 +168,6 @@ public partial class KAsset : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_ReplicatedEvent;
-    /// <summary>
-    /// Function: ReplicatedEvent
-    /// </summary>
     public unsafe override void ReplicatedEvent(BmSDK.FName VarName)
     {
         if (__name_ReplicatedEvent.Index == 0) __name_ReplicatedEvent = new("ReplicatedEvent");
@@ -178,9 +179,6 @@ public partial class KAsset : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_PostBeginPlay;
-    /// <summary>
-    /// Function: PostBeginPlay
-    /// </summary>
     public unsafe override void PostBeginPlay()
     {
         if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
@@ -191,9 +189,6 @@ public partial class KAsset : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_SetPhysicalCollisionProperties;
-    /// <summary>
-    /// Function: SetPhysicalCollisionProperties
-    /// </summary>
     public unsafe virtual void SetPhysicalCollisionProperties()
     {
         if (__fn_SetPhysicalCollisionProperties?.IsValid != true) __fn_SetPhysicalCollisionProperties = this.FindFunction("SetPhysicalCollisionProperties", true);
@@ -203,27 +198,18 @@ public partial class KAsset : BmSDK.Engine.Actor, BmSDK.IGameObject
         return;
     }
 
-    /// <summary>
-    /// ComponentProperty: SkeletalMeshComponent
-    /// </summary>
     public unsafe BmSDK.Engine.SkeletalMeshComponent SkeletalMeshComponent
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.SkeletalMeshComponent>(Ptr + 428); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 428); }
     }
 
-    /// <summary>
-    /// BoolProperty: bDamageAppliesImpulse
-    /// </summary>
     public unsafe bool bDamageAppliesImpulse
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 432) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 432); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 432); }
     }
 
-    /// <summary>
-    /// BoolProperty: bWakeOnLevelStart
-    /// </summary>
     public unsafe bool bWakeOnLevelStart
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 432) & 2) != 0; }
@@ -231,7 +217,7 @@ public partial class KAsset : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bBlockPawns
+    /// Whether this KAsset should block Pawns.
     /// </summary>
     public unsafe bool bBlockPawns
     {
@@ -240,7 +226,7 @@ public partial class KAsset : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: ReplicatedMesh
+    /// Used to replicate mesh to clients
     /// </summary>
     public unsafe BmSDK.Engine.SkeletalMesh ReplicatedMesh
     {
@@ -249,7 +235,7 @@ public partial class KAsset : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: ReplicatedPhysAsset
+    /// Used to replicate physics asset to clients
     /// </summary>
     public unsafe BmSDK.Engine.PhysicsAsset ReplicatedPhysAsset
     {
@@ -257,27 +243,18 @@ public partial class KAsset : BmSDK.Engine.Actor, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 440); }
     }
 
-    /// <summary>
-    /// ObjectProperty: ImpactSoundEvent
-    /// </summary>
     public unsafe BmSDK.Engine.AkEvent ImpactSoundEvent
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AkEvent>(Ptr + 444); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 444); }
     }
 
-    /// <summary>
-    /// FloatProperty: LastImpactTime
-    /// </summary>
     public unsafe float LastImpactTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 448); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 448); }
     }
 
-    /// <summary>
-    /// ComponentProperty: ImpactForceComponent
-    /// </summary>
     public unsafe BmSDK.Engine.RB_ForceComponent ImpactForceComponent
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.RB_ForceComponent>(Ptr + 452); }

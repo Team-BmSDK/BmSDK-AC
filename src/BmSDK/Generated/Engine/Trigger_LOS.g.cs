@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: Trigger_LOS<br/>
-/// (size = 456)
-/// (flags = 8389138)
-/// </summary>
 public partial class Trigger_LOS : BmSDK.Engine.Trigger, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class Trigger_LOS : BmSDK.Engine.Trigger, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_PostBeginPlay;
-    /// <summary>
-    /// Function: PostBeginPlay
-    /// </summary>
     public unsafe override void PostBeginPlay()
     {
         if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
@@ -92,9 +81,6 @@ public partial class Trigger_LOS : BmSDK.Engine.Trigger, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_SetTickTimer;
-    /// <summary>
-    /// Function: SetTickTimer
-    /// </summary>
     public unsafe virtual void SetTickTimer()
     {
         if (__fn_SetTickTimer?.IsValid != true) __fn_SetTickTimer = this.FindFunction("SetTickTimer", true);
@@ -105,9 +91,6 @@ public partial class Trigger_LOS : BmSDK.Engine.Trigger, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_TickLOS;
-    /// <summary>
-    /// Function: TickLOS
-    /// </summary>
     public unsafe virtual void TickLOS()
     {
         if (__fn_TickLOS?.IsValid != true) __fn_TickLOS = this.FindFunction("TickLOS", true);
@@ -117,18 +100,12 @@ public partial class Trigger_LOS : BmSDK.Engine.Trigger, BmSDK.IGameObject
         return;
     }
 
-    /// <summary>
-    /// FloatProperty: TimeBetweenChecks
-    /// </summary>
     public unsafe float TimeBetweenChecks
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 440); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 440); }
     }
 
-    /// <summary>
-    /// ArrayProperty: PCsWithLOS
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.PlayerController> PCsWithLOS
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.PlayerController>>(Ptr + 444); }

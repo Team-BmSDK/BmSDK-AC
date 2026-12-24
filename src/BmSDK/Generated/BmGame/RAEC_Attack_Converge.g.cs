@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RAEC_Attack_Converge<br/>
-/// (size = 524)
-/// (flags = 8388626)
-/// </summary>
 public partial class RAEC_Attack_Converge : BmSDK.BmGame.RAEC_SubGroup, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RAEC_Attack_Converge : BmSDK.BmGame.RAEC_SubGroup, BmSDK.IG
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_SpecialMoveEndNotify;
-    /// <summary>
-    /// Function: SpecialMoveEndNotify
-    /// </summary>
     public unsafe virtual void SpecialMoveEndNotify(System.Numerics.Vector3 NotifyLoc)
     {
         if (__fn_SpecialMoveEndNotify?.IsValid != true) __fn_SpecialMoveEndNotify = this.FindFunction("SpecialMoveEndNotify", true);
@@ -93,9 +82,6 @@ public partial class RAEC_Attack_Converge : BmSDK.BmGame.RAEC_SubGroup, BmSDK.IG
     }
 
     private static BmSDK.Function __fn_WaitingForSpecialMoveNotify;
-    /// <summary>
-    /// Function: WaitingForSpecialMoveNotify
-    /// </summary>
     public unsafe virtual bool WaitingForSpecialMoveNotify()
     {
         if (__fn_WaitingForSpecialMoveNotify?.IsValid != true) __fn_WaitingForSpecialMoveNotify = this.FindFunction("WaitingForSpecialMoveNotify", true);
@@ -106,9 +92,6 @@ public partial class RAEC_Attack_Converge : BmSDK.BmGame.RAEC_SubGroup, BmSDK.IG
     }
 
     private static BmSDK.Function __fn_InitRail;
-    /// <summary>
-    /// Function: InitRail
-    /// </summary>
     public unsafe virtual BmSDK.BmGame.RAEC_Attack_Sub_Rail InitRail(BmSDK.BmGame.RBMAIController NewCon, int NewPriority)
     {
         if (__fn_InitRail?.IsValid != true) __fn_InitRail = this.FindFunction("InitRail", true);
@@ -121,9 +104,6 @@ public partial class RAEC_Attack_Converge : BmSDK.BmGame.RAEC_SubGroup, BmSDK.IG
     }
 
     private static BmSDK.Function __fn_InitHoldPos;
-    /// <summary>
-    /// Function: InitHoldPos
-    /// </summary>
     public unsafe virtual BmSDK.BmGame.RAEC_Attack_Sub_HoldPos InitHoldPos(BmSDK.BmGame.RBMAIController NewCon, int NewPriority)
     {
         if (__fn_InitHoldPos?.IsValid != true) __fn_InitHoldPos = this.FindFunction("InitHoldPos", true);
@@ -136,9 +116,6 @@ public partial class RAEC_Attack_Converge : BmSDK.BmGame.RAEC_SubGroup, BmSDK.IG
     }
 
     private static BmSDK.Function __fn_ShouldStartOnRail;
-    /// <summary>
-    /// Function: ShouldStartOnRail
-    /// </summary>
     public unsafe virtual bool ShouldStartOnRail(BmSDK.BmGame.RBMAIController TestCon, out BmSDK.BmGame.RBMPathNode_FenceJumpProxy CurrentFenceProxy)
     {
         if (__fn_ShouldStartOnRail?.IsValid != true) __fn_ShouldStartOnRail = this.FindFunction("ShouldStartOnRail", true);
@@ -151,9 +128,6 @@ public partial class RAEC_Attack_Converge : BmSDK.BmGame.RAEC_SubGroup, BmSDK.IG
     }
 
     private static BmSDK.FName __name_AddToGroup;
-    /// <summary>
-    /// Function: AddToGroup
-    /// </summary>
     public unsafe override void AddToGroup(BmSDK.BmGame.RBMAIController NewCon)
     {
         if (__name_AddToGroup.Index == 0) __name_AddToGroup = new("AddToGroup");
@@ -165,9 +139,6 @@ public partial class RAEC_Attack_Converge : BmSDK.BmGame.RAEC_SubGroup, BmSDK.IG
     }
 
     private static BmSDK.Function __fn_ClearThugSearch;
-    /// <summary>
-    /// Function: ClearThugSearch
-    /// </summary>
     public unsafe virtual void ClearThugSearch()
     {
         if (__fn_ClearThugSearch?.IsValid != true) __fn_ClearThugSearch = this.FindFunction("ClearThugSearch", true);
@@ -178,9 +149,6 @@ public partial class RAEC_Attack_Converge : BmSDK.BmGame.RAEC_SubGroup, BmSDK.IG
     }
 
     private static BmSDK.Function __fn_InitThugSearch;
-    /// <summary>
-    /// Function: InitThugSearch
-    /// </summary>
     public unsafe virtual void InitThugSearch(int TS_j)
     {
         if (__fn_InitThugSearch?.IsValid != true) __fn_InitThugSearch = this.FindFunction("InitThugSearch", true);
@@ -192,9 +160,6 @@ public partial class RAEC_Attack_Converge : BmSDK.BmGame.RAEC_SubGroup, BmSDK.IG
     }
 
     private static BmSDK.Function __fn_InitMultiNavHandleWrapper;
-    /// <summary>
-    /// Function: InitMultiNavHandleWrapper
-    /// </summary>
     public unsafe virtual void InitMultiNavHandleWrapper()
     {
         if (__fn_InitMultiNavHandleWrapper?.IsValid != true) __fn_InitMultiNavHandleWrapper = this.FindFunction("InitMultiNavHandleWrapper", true);
@@ -205,9 +170,6 @@ public partial class RAEC_Attack_Converge : BmSDK.BmGame.RAEC_SubGroup, BmSDK.IG
     }
 
     private static BmSDK.FName __name_GetThoughts;
-    /// <summary>
-    /// Function: GetThoughts
-    /// </summary>
     public unsafe override void GetThoughts(out BmSDK.TArray<BmSDK.Engine.Actor.FThought> ThoughtList)
     {
         if (__name_GetThoughts.Index == 0) __name_GetThoughts = new("GetThoughts");
@@ -219,9 +181,6 @@ public partial class RAEC_Attack_Converge : BmSDK.BmGame.RAEC_SubGroup, BmSDK.IG
     }
 
     private static BmSDK.Function __fn_SetStable;
-    /// <summary>
-    /// Function: SetStable
-    /// </summary>
     public unsafe virtual void SetStable()
     {
         if (__fn_SetStable?.IsValid != true) __fn_SetStable = this.FindFunction("SetStable", true);
@@ -232,9 +191,6 @@ public partial class RAEC_Attack_Converge : BmSDK.BmGame.RAEC_SubGroup, BmSDK.IG
     }
 
     private static BmSDK.FName __name_Tick;
-    /// <summary>
-    /// Function: Tick
-    /// </summary>
     public unsafe override void Tick(float DeltaTime)
     {
         if (__name_Tick.Index == 0) __name_Tick = new("Tick");
@@ -246,9 +202,6 @@ public partial class RAEC_Attack_Converge : BmSDK.BmGame.RAEC_SubGroup, BmSDK.IG
     }
 
     private static BmSDK.Function __fn_FindOverLookFences;
-    /// <summary>
-    /// Function: FindOverLookFences
-    /// </summary>
     public unsafe virtual void FindOverLookFences()
     {
         if (__fn_FindOverLookFences?.IsValid != true) __fn_FindOverLookFences = this.FindFunction("FindOverLookFences", true);
@@ -259,9 +212,6 @@ public partial class RAEC_Attack_Converge : BmSDK.BmGame.RAEC_SubGroup, BmSDK.IG
     }
 
     private static BmSDK.Function __fn_GetDangerLadder;
-    /// <summary>
-    /// Function: GetDangerLadder
-    /// </summary>
     public unsafe virtual BmSDK.BmGame.RLadder GetDangerLadder()
     {
         if (__fn_GetDangerLadder?.IsValid != true) __fn_GetDangerLadder = this.FindFunction("GetDangerLadder", true);
@@ -272,9 +222,6 @@ public partial class RAEC_Attack_Converge : BmSDK.BmGame.RAEC_SubGroup, BmSDK.IG
     }
 
     private static BmSDK.Function __fn_ForceStartAttack;
-    /// <summary>
-    /// Function: ForceStartAttack
-    /// </summary>
     public unsafe virtual void ForceStartAttack(bool bForceRestart = default)
     {
         if (__fn_ForceStartAttack?.IsValid != true) __fn_ForceStartAttack = this.FindFunction("ForceStartAttack", true);
@@ -286,9 +233,6 @@ public partial class RAEC_Attack_Converge : BmSDK.BmGame.RAEC_SubGroup, BmSDK.IG
     }
 
     private static BmSDK.FName __name_PreStreamOut;
-    /// <summary>
-    /// Function: PreStreamOut
-    /// </summary>
     public unsafe override void PreStreamOut()
     {
         if (__name_PreStreamOut.Index == 0) __name_PreStreamOut = new("PreStreamOut");
@@ -298,15 +242,9 @@ public partial class RAEC_Attack_Converge : BmSDK.BmGame.RAEC_SubGroup, BmSDK.IG
         return;
     }
 
-    /// <summary>
-    /// Struct: FPreSearchList
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 12)]
     public partial record struct FPreSearchList
     {
-        /// <summary>
-        /// ArrayProperty: PSDIList
-        /// </summary>
         public unsafe BmSDK.TArray<BmSDK.BmGame.RAEC_Attack_Converge.FPreSearchDestIndex> PSDIList
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RAEC_Attack_Converge.FPreSearchDestIndex>>(Ptr + 0); }; }
@@ -314,33 +252,21 @@ public partial class RAEC_Attack_Converge : BmSDK.BmGame.RAEC_SubGroup, BmSDK.IG
         }
     }
 
-    /// <summary>
-    /// Struct: FPreSearchDestIndex
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 20)]
     public partial record struct FPreSearchDestIndex
     {
-        /// <summary>
-        /// StructProperty: Loc
-        /// </summary>
         public unsafe System.Numerics.Vector3 Loc
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// IntProperty: Index
-        /// </summary>
         public unsafe int Index
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 12); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 12); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: Dist
-        /// </summary>
         public unsafe float Dist
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 16); }; }
@@ -348,9 +274,6 @@ public partial class RAEC_Attack_Converge : BmSDK.BmGame.RAEC_SubGroup, BmSDK.IG
         }
     }
 
-    /// <summary>
-    /// Enum: ConvergeProcessState
-    /// </summary>
     public enum ConvergeProcessState : byte
     {
         CPS_Begin = 0,
@@ -362,87 +285,57 @@ public partial class RAEC_Attack_Converge : BmSDK.BmGame.RAEC_SubGroup, BmSDK.IG
         CPS_MAX = 6,
     }
 
-    /// <summary>
-    /// ObjectProperty: TargetPlayer
-    /// </summary>
     public unsafe BmSDK.BmGame.RPawnPlayer TargetPlayer
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPawnPlayer>(Ptr + 452); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 452); }
     }
 
-    /// <summary>
-    /// ByteProperty: CurrentState
-    /// </summary>
     public unsafe BmSDK.BmGame.RAEC_Attack_Converge.ConvergeProcessState CurrentState
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RAEC_Attack_Converge.ConvergeProcessState>(Ptr + 456); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 456); }
     }
 
-    /// <summary>
-    /// BoolProperty: bDoOnceWithoutThugs
-    /// </summary>
     public unsafe bool bDoOnceWithoutThugs
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 460) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 460); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 460); }
     }
 
-    /// <summary>
-    /// ObjectProperty: APS
-    /// </summary>
     public unsafe BmSDK.BmGame.RAttackPointSearch APS
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RAttackPointSearch>(Ptr + 464); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 464); }
     }
 
-    /// <summary>
-    /// ObjectProperty: DangerLadder
-    /// </summary>
     public unsafe BmSDK.BmGame.RLadder DangerLadder
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RLadder>(Ptr + 468); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 468); }
     }
 
-    /// <summary>
-    /// StructProperty: CurrentCentre
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 CurrentCentre
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 472);
 
-    /// <summary>
-    /// ArrayProperty: OverLookFence
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.BmGame.RBMPathNode_FenceJumpProxy> OverLookFence
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RBMPathNode_FenceJumpProxy>>(Ptr + 484); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 484); }
     }
 
-    /// <summary>
-    /// ArrayProperty: OverLookFencePos
-    /// </summary>
     public unsafe BmSDK.TArray<System.Numerics.Vector3> OverLookFencePos
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<System.Numerics.Vector3>>(Ptr + 496); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 496); }
     }
 
-    /// <summary>
-    /// IntProperty: ThugSearchIndex
-    /// </summary>
     public unsafe int ThugSearchIndex
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 508); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 508); }
     }
 
-    /// <summary>
-    /// ArrayProperty: ThugSearch
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.BmGame.RMultiNavHandleWrapper> ThugSearch
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RMultiNavHandleWrapper>>(Ptr + 512); }

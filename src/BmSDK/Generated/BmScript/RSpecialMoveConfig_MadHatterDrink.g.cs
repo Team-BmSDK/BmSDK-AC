@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RSpecialMoveConfig_MadHatterDrink<br/>
-/// (size = 352)
-/// (flags = 8392722)
-/// </summary>
 public partial class RSpecialMoveConfig_MadHatterDrink : BmSDK.BmGame.RSpecialMoveConfig_RelativeAnimMove, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,9 +70,6 @@ public partial class RSpecialMoveConfig_MadHatterDrink : BmSDK.BmGame.RSpecialMo
         where TComponent : class, Framework.IScriptComponent<RSpecialMoveConfig_MadHatterDrink>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// ComponentProperty: injector
-    /// </summary>
     public unsafe BmSDK.Engine.SkeletalMeshComponent injector
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.SkeletalMeshComponent>(Ptr + 348); }

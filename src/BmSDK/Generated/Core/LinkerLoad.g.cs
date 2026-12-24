@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK;
 
 /// <summary>
-/// Class: LinkerLoad<br/>
-/// (size = 1796)
-/// (flags = 268435592)
+/// Handles loading Unreal package files, including reading UObject data from disk.
 /// </summary>
 public partial class LinkerLoad : BmSDK.Linker, BmSDK.IGameObject
 {

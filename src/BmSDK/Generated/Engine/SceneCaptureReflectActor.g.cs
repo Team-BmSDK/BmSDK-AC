@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: SceneCaptureReflectActor<br/>
-/// (size = 448)
-/// (flags = 142606994)
+/// Place this actor in a level to capture the reflected/clipped scene to a texture target using a SceneCaptureReflectComponent
 /// </summary>
 public partial class SceneCaptureReflectActor : BmSDK.Engine.SceneCaptureActor, BmSDK.IGameObject
 {
@@ -79,7 +74,7 @@ public partial class SceneCaptureReflectActor : BmSDK.Engine.SceneCaptureActor, 
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// ComponentProperty: StaticMesh
+    /// draws the face using a static mesh
     /// </summary>
     public unsafe BmSDK.Engine.StaticMeshComponent StaticMesh
     {
@@ -88,7 +83,7 @@ public partial class SceneCaptureReflectActor : BmSDK.Engine.SceneCaptureActor, 
     }
 
     /// <summary>
-    /// ObjectProperty: ReflectMaterialInst
+    /// material instance used to apply the target texture to the static mesh
     /// </summary>
     public unsafe BmSDK.Engine.MaterialInstanceConstant ReflectMaterialInst
     {
@@ -96,9 +91,6 @@ public partial class SceneCaptureReflectActor : BmSDK.Engine.SceneCaptureActor, 
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 440); }
     }
 
-    /// <summary>
-    /// BoolProperty: bNeverDisable
-    /// </summary>
     public unsafe bool bNeverDisable
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 444) & 1) != 0; }

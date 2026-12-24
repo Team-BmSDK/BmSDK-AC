@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: SeqAct_Trace<br/>
-/// (size = 264)
-/// (flags = 134226066)
-/// </summary>
 public partial class SeqAct_Trace : BmSDK.Engine.SequenceAction, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -80,8 +72,11 @@ public partial class SeqAct_Trace : BmSDK.Engine.SequenceAction, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_GetObjClassVersion;
     /// <summary>
-    /// Function: GetObjClassVersion
+    /// Return the version number for this class. Child classes should increment this method by calling Super then adding a individual class version to the result. When a class is first created, the number should be 0; each time one of the link arrays is modified (VariableLinks, OutputLinks, InputLinks, etc.), the number that is added to the result of Super.GetObjClassVersion() should be incremented by 1.
     /// </summary>
+    /// <returns>
+    /// the version number for this specific class.
+    /// </returns>
     public unsafe static int GetObjClassVersion()
     {
         if (__fn_GetObjClassVersion?.IsValid != true) __fn_GetObjClassVersion = StaticClass().DefaultObject.FindFunction("GetObjClassVersion", true);
@@ -92,7 +87,7 @@ public partial class SeqAct_Trace : BmSDK.Engine.SequenceAction, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// BoolProperty: bTraceActors
+    /// Should actors be traced against?
     /// </summary>
     public unsafe bool bTraceActors
     {
@@ -101,7 +96,7 @@ public partial class SeqAct_Trace : BmSDK.Engine.SequenceAction, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// BoolProperty: bTraceWorld
+    /// Should the world be traced against?
     /// </summary>
     public unsafe bool bTraceWorld
     {
@@ -110,44 +105,29 @@ public partial class SeqAct_Trace : BmSDK.Engine.SequenceAction, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// StructProperty: TraceExtent
+    /// What extent should be used for the trace?
     /// </summary>
     public unsafe ref System.Numerics.Vector3 TraceExtent
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 208);
 
-    /// <summary>
-    /// StructProperty: StartOffset
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 StartOffset
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 220);
 
-    /// <summary>
-    /// StructProperty: EndOffset
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 EndOffset
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 232);
 
-    /// <summary>
-    /// ObjectProperty: HitObject
-    /// </summary>
     public unsafe BmSDK.GameObject HitObject
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.GameObject>(Ptr + 244); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 244); }
     }
 
-    /// <summary>
-    /// FloatProperty: Distance
-    /// </summary>
     public unsafe float Distance
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 248); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 248); }
     }
 
-    /// <summary>
-    /// StructProperty: HitLocation
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 HitLocation
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 252);
 }

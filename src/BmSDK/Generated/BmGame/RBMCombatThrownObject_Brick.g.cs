@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RBMCombatThrownObject_Brick<br/>
-/// (size = 724)
-/// (flags = 8389138)
-/// </summary>
 public partial class RBMCombatThrownObject_Brick : BmSDK.BmGame.RBMCombatThrownObject, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBMCombatThrownObject_Brick : BmSDK.BmGame.RBMCombatThrownO
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_HitCombatPawn;
-    /// <summary>
-    /// Function: HitCombatPawn
-    /// </summary>
     public unsafe override void HitCombatPawn(BmSDK.BmGame.RPawnCombat HitPawn, float Speed)
     {
         if (__name_HitCombatPawn.Index == 0) __name_HitCombatPawn = new("HitCombatPawn");
@@ -93,9 +82,6 @@ public partial class RBMCombatThrownObject_Brick : BmSDK.BmGame.RBMCombatThrownO
         return;
     }
 
-    /// <summary>
-    /// FloatProperty: DamageGiven
-    /// </summary>
     public unsafe float DamageGiven
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 720); }

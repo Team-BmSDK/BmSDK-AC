@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: ApexStaticDestructibleComponent<br/>
-/// (size = 456)
-/// (flags = 2290094226)
+/// This is the base class for static destructible components
 /// </summary>
 public partial class ApexStaticDestructibleComponent : BmSDK.Engine.ApexStaticComponent, BmSDK.IGameObject
 {
@@ -79,7 +74,7 @@ public partial class ApexStaticDestructibleComponent : BmSDK.Engine.ApexStaticCo
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// FloatProperty: SleepEnergyThreshold
+    /// Increasing this value will cause fracture chunks to be put to sleep more quickly.
     /// </summary>
     public unsafe float SleepEnergyThreshold
     {
@@ -88,7 +83,7 @@ public partial class ApexStaticDestructibleComponent : BmSDK.Engine.ApexStaticCo
     }
 
     /// <summary>
-    /// FloatProperty: SleepDamping
+    /// Increasing this value will cause fracture chunks to be gradually slowed down before putting them to sleep.
     /// </summary>
     public unsafe float SleepDamping
     {
@@ -97,7 +92,7 @@ public partial class ApexStaticDestructibleComponent : BmSDK.Engine.ApexStaticCo
     }
 
     /// <summary>
-    /// StructProperty: ApexDestructibleActor
+    /// The APEX destructible actor (instantiated destructible asset) (duplicatetransients to avoid a pointer copy)
     /// </summary>
     public unsafe System.IntPtr ApexDestructibleActor
     {
@@ -106,7 +101,7 @@ public partial class ApexStaticDestructibleComponent : BmSDK.Engine.ApexStaticCo
     }
 
     /// <summary>
-    /// StructProperty: ApexDestructiblePreview
+    /// The APEX preview class which can render a preview of a destructible asset
     /// </summary>
     public unsafe System.IntPtr ApexDestructiblePreview
     {
@@ -115,7 +110,7 @@ public partial class ApexStaticDestructibleComponent : BmSDK.Engine.ApexStaticCo
     }
 
     /// <summary>
-    /// BoolProperty: bIsThumbnailComponent
+    /// If this component is being used for a thumbnail render
     /// </summary>
     public unsafe bool bIsThumbnailComponent
     {

@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: KActorFromStatic<br/>
-/// (size = 704)
-/// (flags = 142606490)
+/// Version of KActor that can be dynamically spawned and destroyed during gameplay
 /// </summary>
 public partial class KActorFromStatic : BmSDK.Engine.KActor, BmSDK.IGameObject
 {
@@ -80,7 +75,7 @@ public partial class KActorFromStatic : BmSDK.Engine.KActor, BmSDK.IGameObject
 
     private static BmSDK.FName __name_TakeRadiusDamage;
     /// <summary>
-    /// Function: TakeRadiusDamage
+    /// Respond to radial damage as well.
     /// </summary>
     public unsafe override void TakeRadiusDamage(BmSDK.Engine.Controller InstigatedBy, float BaseDamage, float DamageRadius, BmSDK.Class DamageType, float Momentum, System.Numerics.Vector3 HurtOrigin, bool bFullDamage, BmSDK.Engine.Actor DamageCauser, float DamageFalloffExponent = default)
     {
@@ -102,7 +97,7 @@ public partial class KActorFromStatic : BmSDK.Engine.KActor, BmSDK.IGameObject
 
     private static BmSDK.FName __name_Touch;
     /// <summary>
-    /// Function: Touch
+    /// Pawns will Touch rather than Bump
     /// </summary>
     public unsafe override void Touch(BmSDK.Engine.Actor Other, BmSDK.Engine.PrimitiveComponent OtherComp, System.Numerics.Vector3 HitLocation, System.Numerics.Vector3 HitNormal)
     {
@@ -119,7 +114,7 @@ public partial class KActorFromStatic : BmSDK.Engine.KActor, BmSDK.IGameObject
 
     private static BmSDK.FName __name_Bump;
     /// <summary>
-    /// Function: Bump
+    /// Bump event is only called for KActorFromStatic if Other is a Pawn
     /// </summary>
     public unsafe override void Bump(BmSDK.Engine.Actor Other, BmSDK.Engine.PrimitiveComponent OtherComp, System.Numerics.Vector3 HitNormal)
     {
@@ -135,7 +130,7 @@ public partial class KActorFromStatic : BmSDK.Engine.KActor, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_ReceiveImpulse;
     /// <summary>
-    /// Function: ReceiveImpulse
+    /// Bumped or touched by pawn, so take impulse from it.
     /// </summary>
     public unsafe virtual void ReceiveImpulse(BmSDK.Engine.Pawn Other, System.Numerics.Vector3 HitLocation, System.Numerics.Vector3 HitNormal)
     {
@@ -151,7 +146,7 @@ public partial class KActorFromStatic : BmSDK.Engine.KActor, BmSDK.IGameObject
 
     private static BmSDK.FName __name_ApplyImpulse;
     /// <summary>
-    /// Function: ApplyImpulse
+    /// Figure out velocity change here so we can bound it.
     /// </summary>
     public unsafe override void ApplyImpulse(System.Numerics.Vector3 ImpulseDir, float ImpulseMag, System.Numerics.Vector3 HitLocation, BmSDK.Engine.Actor.FTraceHitInfo HitInfo = default, BmSDK.Class DamageType = default)
     {
@@ -168,9 +163,12 @@ public partial class KActorFromStatic : BmSDK.Engine.KActor, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_MakeDynamic;
-    /// <summary>
-    /// Function: MakeDynamic
-    /// </summary>
+    /// <param name="MovableMesh">
+    /// Move this StaticMeshComponent to a KActorFromStatic
+    /// </param>
+    /// <returns>
+    /// a KActorSpawnable actor with MovableMesh as its mesh (removing MovableMesh from its current owner)
+    /// </returns>
     public unsafe static BmSDK.Engine.KActorFromStatic MakeDynamic(BmSDK.Engine.StaticMeshComponent MovableMesh)
     {
         if (__fn_MakeDynamic?.IsValid != true) __fn_MakeDynamic = StaticClass().DefaultObject.FindFunction("MakeDynamic", true);
@@ -190,7 +188,7 @@ public partial class KActorFromStatic : BmSDK.Engine.KActor, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_MakeStatic;
     /// <summary>
-    /// Function: MakeStatic
+    /// Move the StaticMeshComponent back to its original actor owner (MyStaticMeshActor), and fix its position again.
     /// </summary>
     public unsafe static void MakeStatic()
     {
@@ -210,7 +208,7 @@ public partial class KActorFromStatic : BmSDK.Engine.KActor, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_BecomeStatic;
     /// <summary>
-    /// Function: BecomeStatic
+    /// If still asleep, make static
     /// </summary>
     public unsafe virtual void BecomeStatic()
     {
@@ -223,7 +221,7 @@ public partial class KActorFromStatic : BmSDK.Engine.KActor, BmSDK.IGameObject
 
     private static BmSDK.FName __name_OnWakeRBPhysics;
     /// <summary>
-    /// Function: OnWakeRBPhysics
+    /// Cancel becoming static
     /// </summary>
     public unsafe override void OnWakeRBPhysics()
     {
@@ -236,7 +234,7 @@ public partial class KActorFromStatic : BmSDK.Engine.KActor, BmSDK.IGameObject
 
     private static BmSDK.FName __name_OnSleepRBPhysics;
     /// <summary>
-    /// Function: OnSleepRBPhysics
+    /// A little while after it goes to sleep, make the static mesh static again
     /// </summary>
     public unsafe override void OnSleepRBPhysics()
     {
@@ -249,7 +247,7 @@ public partial class KActorFromStatic : BmSDK.Engine.KActor, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_DisablePrecomputedLighting;
     /// <summary>
-    /// Function: DisablePrecomputedLighting
+    /// Disable precomputed lighting when become dynamic
     /// </summary>
     public unsafe virtual void DisablePrecomputedLighting()
     {
@@ -268,7 +266,7 @@ public partial class KActorFromStatic : BmSDK.Engine.KActor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: MyStaticMeshActor
+    /// Actor from whome this static mesh came
     /// </summary>
     public unsafe BmSDK.Engine.Actor MyStaticMeshActor
     {
@@ -277,7 +275,7 @@ public partial class KActorFromStatic : BmSDK.Engine.KActor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: MaxImpulseSpeed
+    /// Max speed from an impulse
     /// </summary>
     public unsafe float MaxImpulseSpeed
     {

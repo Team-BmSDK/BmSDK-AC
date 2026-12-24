@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: ProcBuildingRuleset<br/>
-/// (size = 128)
-/// (flags = 136315026)
-/// </summary>
 public partial class ProcBuildingRuleset : BmSDK.GameObject, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,9 +70,6 @@ public partial class ProcBuildingRuleset : BmSDK.GameObject, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<ProcBuildingRuleset>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// Enum: EProcBuildingAxis
-    /// </summary>
     public enum EProcBuildingAxis : byte
     {
         EPBAxis_X = 0,
@@ -89,13 +78,13 @@ public partial class ProcBuildingRuleset : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FPBParamSwatch
+    /// Struct holding a defined 'swatch' of parameters that can be selected by name
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 20)]
     public partial record struct FPBParamSwatch
     {
         /// <summary>
-        /// NameProperty: SwatchName
+        /// Name of this swatch
         /// </summary>
         public unsafe BmSDK.FName SwatchName
         {
@@ -104,7 +93,7 @@ public partial class ProcBuildingRuleset : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// ArrayProperty: Params
+        /// Set of parameters that should be applied when this swatch is selected for a building
         /// </summary>
         public unsafe BmSDK.TArray<BmSDK.Engine.ProcBuilding.FPBMaterialParam> Params
         {
@@ -114,13 +103,13 @@ public partial class ProcBuildingRuleset : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FPBVariationInfo
+    /// Struct contain information about 'variations' supported within this ruleset
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 12)]
     public partial record struct FPBVariationInfo
     {
         /// <summary>
-        /// NameProperty: VariationName
+        /// Name of this variation
         /// </summary>
         public unsafe BmSDK.FName VariationName
         {
@@ -129,7 +118,7 @@ public partial class ProcBuildingRuleset : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bMeshOnTopOfFacePoly
+        /// If TRUE, meshes are placed on top of simple face poly, rather than making hole for meshes.
         /// </summary>
         public unsafe bool bMeshOnTopOfFacePoly
         {
@@ -139,7 +128,7 @@ public partial class ProcBuildingRuleset : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: RootRule
+    /// Pointer to first rule to execute
     /// </summary>
     public unsafe BmSDK.Engine.PBRuleNodeBase RootRule
     {
@@ -148,7 +137,7 @@ public partial class ProcBuildingRuleset : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bBeingEdited
+    /// Used to avoid editing the same ruleset in multiple Facade windows at the same time.
     /// </summary>
     public unsafe bool bBeingEdited
     {
@@ -157,7 +146,7 @@ public partial class ProcBuildingRuleset : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bEnableInteriorTexture
+    /// Whether to have any 'interior' texture on the LOD building windows
     /// </summary>
     public unsafe bool bEnableInteriorTexture
     {
@@ -166,7 +155,7 @@ public partial class ProcBuildingRuleset : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bLODOnlyRoof
+    /// If TRUE, roof only displays in when building drops to low-detail version
     /// </summary>
     public unsafe bool bLODOnlyRoof
     {
@@ -175,7 +164,7 @@ public partial class ProcBuildingRuleset : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bPickRandomSwatch
+    /// If TRUE, then pick a random swatch if a building is currently None (or not supported by current ruleset)
     /// </summary>
     public unsafe bool bPickRandomSwatch
     {
@@ -184,7 +173,7 @@ public partial class ProcBuildingRuleset : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: DefaultRoofMaterial
+    /// Material applied to roof surface by default (can be overridden)
     /// </summary>
     public unsafe BmSDK.Engine.MaterialInterface DefaultRoofMaterial
     {
@@ -193,7 +182,7 @@ public partial class ProcBuildingRuleset : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: DefaultFloorMaterial
+    /// Material applied to floor surface by default (can be overridden)
     /// </summary>
     public unsafe BmSDK.Engine.MaterialInterface DefaultFloorMaterial
     {
@@ -202,7 +191,7 @@ public partial class ProcBuildingRuleset : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: DefaultNonRectWallMaterial
+    /// Material applied to non-rectangular surfaces by default (can be overridden)
     /// </summary>
     public unsafe BmSDK.Engine.MaterialInterface DefaultNonRectWallMaterial
     {
@@ -211,7 +200,7 @@ public partial class ProcBuildingRuleset : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: RoofZOffset
+    /// Offset applied to floor poly if at very top of overall building
     /// </summary>
     public unsafe float RoofZOffset
     {
@@ -220,7 +209,7 @@ public partial class ProcBuildingRuleset : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: NotRoofZOffset
+    /// Offset applied to roof poly if not at very top of overall building
     /// </summary>
     public unsafe float NotRoofZOffset
     {
@@ -229,7 +218,7 @@ public partial class ProcBuildingRuleset : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: FloorZOffset
+    /// Offset applied to floor poly if at very bottom of overall building
     /// </summary>
     public unsafe float FloorZOffset
     {
@@ -238,7 +227,7 @@ public partial class ProcBuildingRuleset : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: NotFloorZOffset
+    /// Offset applied to floor poly if not at very bottom of overall building
     /// </summary>
     public unsafe float NotFloorZOffset
     {
@@ -247,7 +236,7 @@ public partial class ProcBuildingRuleset : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: RoofPolyInset
+    /// Amount to 'pull in' vertices of the generated roof poly.
     /// </summary>
     public unsafe float RoofPolyInset
     {
@@ -256,7 +245,7 @@ public partial class ProcBuildingRuleset : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: FloorPolyInset
+    /// Amount to 'pull in' vertices of the generated floor poly.
     /// </summary>
     public unsafe float FloorPolyInset
     {
@@ -265,7 +254,7 @@ public partial class ProcBuildingRuleset : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: BuildingLODSpecular
+    /// Amount of specular to apply to low LOD building material
     /// </summary>
     public unsafe float BuildingLODSpecular
     {
@@ -274,7 +263,7 @@ public partial class ProcBuildingRuleset : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: RoofEdgeScopeRaise
+    /// How much to raise top of scopes that meet the roof of the building, forming a short wall around the roof.
     /// </summary>
     public unsafe float RoofEdgeScopeRaise
     {
@@ -283,7 +272,7 @@ public partial class ProcBuildingRuleset : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: LODCubemap
+    /// Cubemap texture to use for the LOD version of the building.
     /// </summary>
     public unsafe BmSDK.Engine.Texture LODCubemap
     {
@@ -292,7 +281,7 @@ public partial class ProcBuildingRuleset : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: InteriorTexture
+    /// Texture to use for 'interior' of LOD building windows
     /// </summary>
     public unsafe BmSDK.Engine.Texture InteriorTexture
     {
@@ -301,7 +290,7 @@ public partial class ProcBuildingRuleset : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: Variations
+    /// Array of 'variations' supported within this ruleset
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.ProcBuildingRuleset.FPBVariationInfo> Variations
     {
@@ -310,7 +299,7 @@ public partial class ProcBuildingRuleset : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: ParamSwatches
+    /// Pre-defined, names 'swatches' (or sets) of parameters that can be selected on a building
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.ProcBuildingRuleset.FPBParamSwatch> ParamSwatches
     {

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RCombatMove_LieutenantJumpAttack<br/>
-/// (size = 520)
-/// (flags = 8388626)
-/// </summary>
 public partial class RCombatMove_LieutenantJumpAttack : BmSDK.BmGame.RCombatMove_LieutenantSledgehammerAttack, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RCombatMove_LieutenantJumpAttack : BmSDK.BmGame.RCombatMove
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_ExitMove;
-    /// <summary>
-    /// Function: ExitMove
-    /// </summary>
     public unsafe override void ExitMove()
     {
         if (__name_ExitMove.Index == 0) __name_ExitMove = new("ExitMove");
@@ -92,9 +81,6 @@ public partial class RCombatMove_LieutenantJumpAttack : BmSDK.BmGame.RCombatMove
     }
 
     private static BmSDK.FName __name_CanPlayHitReaction;
-    /// <summary>
-    /// Function: CanPlayHitReaction
-    /// </summary>
     public unsafe override bool CanPlayHitReaction()
     {
         if (__name_CanPlayHitReaction.Index == 0) __name_CanPlayHitReaction = new("CanPlayHitReaction");
@@ -105,9 +91,6 @@ public partial class RCombatMove_LieutenantJumpAttack : BmSDK.BmGame.RCombatMove
     }
 
     private static BmSDK.FName __name_DamageCollisionBetween;
-    /// <summary>
-    /// Function: DamageCollisionBetween
-    /// </summary>
     public unsafe override void DamageCollisionBetween(BmSDK.BmGame.RPawnCombat Pawn1, BmSDK.BmGame.RPawnCombat Pawn2, System.Numerics.Vector3 DamageDir)
     {
         if (__name_DamageCollisionBetween.Index == 0) __name_DamageCollisionBetween = new("DamageCollisionBetween");
@@ -121,9 +104,6 @@ public partial class RCombatMove_LieutenantJumpAttack : BmSDK.BmGame.RCombatMove
     }
 
     private static BmSDK.Function __fn_StopTracking;
-    /// <summary>
-    /// Function: StopTracking
-    /// </summary>
     public unsafe virtual void StopTracking()
     {
         if (__fn_StopTracking?.IsValid != true) __fn_StopTracking = this.FindFunction("StopTracking", true);
@@ -134,9 +114,6 @@ public partial class RCombatMove_LieutenantJumpAttack : BmSDK.BmGame.RCombatMove
     }
 
     private static BmSDK.Function __fn_CheckCancel;
-    /// <summary>
-    /// Function: CheckCancel
-    /// </summary>
     public unsafe virtual void CheckCancel()
     {
         if (__fn_CheckCancel?.IsValid != true) __fn_CheckCancel = this.FindFunction("CheckCancel", true);
@@ -147,9 +124,6 @@ public partial class RCombatMove_LieutenantJumpAttack : BmSDK.BmGame.RCombatMove
     }
 
     private static BmSDK.FName __name_CombatAnimHitEnd;
-    /// <summary>
-    /// Function: CombatAnimHitEnd
-    /// </summary>
     public unsafe override void CombatAnimHitEnd()
     {
         if (__name_CombatAnimHitEnd.Index == 0) __name_CombatAnimHitEnd = new("CombatAnimHitEnd");
@@ -160,9 +134,6 @@ public partial class RCombatMove_LieutenantJumpAttack : BmSDK.BmGame.RCombatMove
     }
 
     private static BmSDK.FName __name_CombatAnimHit;
-    /// <summary>
-    /// Function: CombatAnimHit
-    /// </summary>
     public unsafe override void CombatAnimHit()
     {
         if (__name_CombatAnimHit.Index == 0) __name_CombatAnimHit = new("CombatAnimHit");
@@ -173,9 +144,6 @@ public partial class RCombatMove_LieutenantJumpAttack : BmSDK.BmGame.RCombatMove
     }
 
     private static BmSDK.FName __name_CanRespondToDamageType;
-    /// <summary>
-    /// Function: CanRespondToDamageType
-    /// </summary>
     public unsafe override bool CanRespondToDamageType(BmSDK.Class dmgType)
     {
         if (__name_CanRespondToDamageType.Index == 0) __name_CanRespondToDamageType = new("CanRespondToDamageType");
@@ -187,9 +155,6 @@ public partial class RCombatMove_LieutenantJumpAttack : BmSDK.BmGame.RCombatMove
     }
 
     private static BmSDK.FName __name_Initialise;
-    /// <summary>
-    /// Function: Initialise
-    /// </summary>
     public unsafe override void Initialise()
     {
         if (__name_Initialise.Index == 0) __name_Initialise = new("Initialise");
@@ -200,9 +165,6 @@ public partial class RCombatMove_LieutenantJumpAttack : BmSDK.BmGame.RCombatMove
     }
 
     private static BmSDK.Function __fn_CanBeUsed;
-    /// <summary>
-    /// Function: CanBeUsed
-    /// </summary>
     public unsafe static bool CanBeUsed(BmSDK.BmGame.RBMCombatManager CombatManager, BmSDK.BmGame.RPawnCombat User, BmSDK.BmGame.RPawnCombat NewTarget)
     {
         if (__fn_CanBeUsed?.IsValid != true) __fn_CanBeUsed = StaticClass().DefaultObject.FindFunction("CanBeUsed", true);

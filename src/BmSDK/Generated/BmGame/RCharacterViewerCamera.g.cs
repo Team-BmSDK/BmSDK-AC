@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RCharacterViewerCamera<br/>
-/// (size = 968)
-/// (flags = 144704146)
-/// </summary>
 public partial class RCharacterViewerCamera : BmSDK.BmGame.RCameraActor, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RCharacterViewerCamera : BmSDK.BmGame.RCameraActor, BmSDK.I
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_UnlinkToActor;
-    /// <summary>
-    /// Function: UnlinkToActor
-    /// </summary>
     public unsafe override bool UnlinkToActor(BmSDK.Engine.Actor LinkTarget)
     {
         if (__name_UnlinkToActor.Index == 0) __name_UnlinkToActor = new("UnlinkToActor");
@@ -93,9 +82,6 @@ public partial class RCharacterViewerCamera : BmSDK.BmGame.RCameraActor, BmSDK.I
     }
 
     private static BmSDK.FName __name_LinkToActor;
-    /// <summary>
-    /// Function: LinkToActor
-    /// </summary>
     public unsafe override bool LinkToActor(BmSDK.Engine.Actor LinkTarget)
     {
         if (__name_LinkToActor.Index == 0) __name_LinkToActor = new("LinkToActor");
@@ -107,9 +93,6 @@ public partial class RCharacterViewerCamera : BmSDK.BmGame.RCameraActor, BmSDK.I
     }
 
     private static BmSDK.Function __fn_UpdateInput;
-    /// <summary>
-    /// Function: UpdateInput
-    /// </summary>
     public unsafe virtual void UpdateInput(float DeltaSeconds, BmSDK.BmGame.RPlayerInput PlayerInput)
     {
         if (__fn_UpdateInput?.IsValid != true) __fn_UpdateInput = this.FindFunction("UpdateInput", true);
@@ -122,9 +105,6 @@ public partial class RCharacterViewerCamera : BmSDK.BmGame.RCameraActor, BmSDK.I
     }
 
     private static BmSDK.FName __name_Tick;
-    /// <summary>
-    /// Function: Tick
-    /// </summary>
     public unsafe override void Tick(float DeltaSeconds)
     {
         if (__name_Tick.Index == 0) __name_Tick = new("Tick");
@@ -136,9 +116,6 @@ public partial class RCharacterViewerCamera : BmSDK.BmGame.RCameraActor, BmSDK.I
     }
 
     private static BmSDK.Function __fn_InitControls;
-    /// <summary>
-    /// Function: InitControls
-    /// </summary>
     public unsafe virtual void InitControls(float InAutoRotateIdleTimeRemaining)
     {
         if (__fn_InitControls?.IsValid != true) __fn_InitControls = this.FindFunction("InitControls", true);
@@ -157,9 +134,6 @@ public partial class RCharacterViewerCamera : BmSDK.BmGame.RCameraActor, BmSDK.I
     }
 
     private static BmSDK.FName __name_PostBeginPlay;
-    /// <summary>
-    /// Function: PostBeginPlay
-    /// </summary>
     public unsafe override void PostBeginPlay()
     {
         if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
@@ -169,33 +143,21 @@ public partial class RCharacterViewerCamera : BmSDK.BmGame.RCameraActor, BmSDK.I
         return;
     }
 
-    /// <summary>
-    /// Struct: FCapturedActorState
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 12)]
     public partial record struct FCapturedActorState
     {
-        /// <summary>
-        /// ObjectProperty: Actor
-        /// </summary>
         public unsafe BmSDK.Engine.Actor Actor
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Actor>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// IntProperty: Yaw
-        /// </summary>
         public unsafe int Yaw
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 4); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 4); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: DistanceXY
-        /// </summary>
         public unsafe float DistanceXY
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 8); }; }
@@ -203,177 +165,117 @@ public partial class RCharacterViewerCamera : BmSDK.BmGame.RCameraActor, BmSDK.I
         }
     }
 
-    /// <summary>
-    /// ObjectProperty: AutomaticallyUseConfig
-    /// </summary>
     public unsafe BmSDK.BmGame.RCharacterViewerConfig AutomaticallyUseConfig
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RCharacterViewerConfig>(Ptr + 864); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 864); }
     }
 
-    /// <summary>
-    /// FloatProperty: FOVSpeed
-    /// </summary>
     public unsafe float FOVSpeed
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 868); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 868); }
     }
 
-    /// <summary>
-    /// FloatProperty: RotateSpeed
-    /// </summary>
     public unsafe float RotateSpeed
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 872); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 872); }
     }
 
-    /// <summary>
-    /// FloatProperty: HeightSpeed
-    /// </summary>
     public unsafe float HeightSpeed
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 876); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 876); }
     }
 
-    /// <summary>
-    /// FloatProperty: AutoRotateSpeed
-    /// </summary>
     public unsafe float AutoRotateSpeed
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 880); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 880); }
     }
 
-    /// <summary>
-    /// FloatProperty: AutoRotateBlendOutDuration
-    /// </summary>
     public unsafe float AutoRotateBlendOutDuration
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 884); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 884); }
     }
 
-    /// <summary>
-    /// FloatProperty: AutoRotateBlendInDuration
-    /// </summary>
     public unsafe float AutoRotateBlendInDuration
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 888); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 888); }
     }
 
-    /// <summary>
-    /// FloatProperty: AutoRotateIdleDuration
-    /// </summary>
     public unsafe float AutoRotateIdleDuration
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 892); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 892); }
     }
 
-    /// <summary>
-    /// ObjectProperty: LiveConfig
-    /// </summary>
     public unsafe BmSDK.BmGame.RCharacterViewerConfig LiveConfig
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RCharacterViewerConfig>(Ptr + 896); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 896); }
     }
 
-    /// <summary>
-    /// FloatProperty: AutoRotateIdleTimeRemaining
-    /// </summary>
     public unsafe float AutoRotateIdleTimeRemaining
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 900); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 900); }
     }
 
-    /// <summary>
-    /// FloatProperty: AutoRotateWeight
-    /// </summary>
     public unsafe float AutoRotateWeight
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 904); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 904); }
     }
 
-    /// <summary>
-    /// BoolProperty: AutoSwitchPlayerToMe
-    /// </summary>
     public unsafe bool AutoSwitchPlayerToMe
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 908) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 908); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 908); }
     }
 
-    /// <summary>
-    /// ArrayProperty: LinkedActors
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.Actor> LinkedActors
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.Actor>>(Ptr + 912); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 912); }
     }
 
-    /// <summary>
-    /// ArrayProperty: CapturedActors
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.BmGame.RCharacterViewerCamera.FCapturedActorState> CapturedActors
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RCharacterViewerCamera.FCapturedActorState>>(Ptr + 924); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 924); }
     }
 
-    /// <summary>
-    /// IntProperty: InitialYaw
-    /// </summary>
     public unsafe int InitialYaw
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 936); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 936); }
     }
 
-    /// <summary>
-    /// FloatProperty: CurrentHeightControl
-    /// </summary>
     public unsafe float CurrentHeightControl
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 940); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 940); }
     }
 
-    /// <summary>
-    /// FloatProperty: CurrentFOVControl
-    /// </summary>
     public unsafe float CurrentFOVControl
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 944); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 944); }
     }
 
-    /// <summary>
-    /// StructProperty: CurrentAngleControl
-    /// </summary>
     public unsafe ref BmSDK.Rotator CurrentAngleControl
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Rotator>(Ptr + 948);
 
-    /// <summary>
-    /// FloatProperty: ZoomedInHeightSpeedScale
-    /// </summary>
     public unsafe float ZoomedInHeightSpeedScale
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 960); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 960); }
     }
 
-    /// <summary>
-    /// FloatProperty: ZoomedOutHeightSpeedScale
-    /// </summary>
     public unsafe float ZoomedOutHeightSpeedScale
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 964); }

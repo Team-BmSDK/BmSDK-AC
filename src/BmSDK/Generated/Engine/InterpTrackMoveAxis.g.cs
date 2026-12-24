@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: InterpTrackMoveAxis<br/>
-/// (size = 200)
-/// (flags = 134226066)
-/// </summary>
 public partial class InterpTrackMoveAxis : BmSDK.Engine.InterpTrackFloatBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,7 +71,7 @@ public partial class InterpTrackMoveAxis : BmSDK.Engine.InterpTrackFloatBase, Bm
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// ByteProperty: MoveAxis
+    /// The axis which this track will use when transforming an actor
     /// </summary>
     public unsafe BmSDK.Engine.InterpTrackMoveAxis.EInterpMoveAxis MoveAxis
     {
@@ -88,13 +80,13 @@ public partial class InterpTrackMoveAxis : BmSDK.Engine.InterpTrackFloatBase, Bm
     }
 
     /// <summary>
-    /// StructProperty: LookupTrack
+    /// Lookup track to use when looking at different groups for transform information
     /// </summary>
     public unsafe ref BmSDK.Engine.InterpTrackMove.FInterpLookupTrack LookupTrack
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.InterpTrackMove.FInterpLookupTrack>(Ptr + 188);
 
     /// <summary>
-    /// Enum: EInterpMoveAxis
+    /// List of axies this track can use
     /// </summary>
     public enum EInterpMoveAxis : byte
     {

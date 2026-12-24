@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: DownloadableContentManager<br/>
-/// (size = 216)
-/// (flags = 134217874)
+/// This object is responsible for the installation and removal of downloadable content
 /// </summary>
 public partial class DownloadableContentManager : BmSDK.GameObject, BmSDK.IGameObject
 {
@@ -80,7 +75,7 @@ public partial class DownloadableContentManager : BmSDK.GameObject, BmSDK.IGameO
 
     private static BmSDK.FName __name_RefreshDLCEnumComplete;
     /// <summary>
-    /// Function: RefreshDLCEnumComplete
+    /// Installs the DLC when the enumeration is complete
     /// </summary>
     public unsafe virtual void RefreshDLCEnumComplete()
     {
@@ -93,7 +88,7 @@ public partial class DownloadableContentManager : BmSDK.GameObject, BmSDK.IGameO
 
     private static BmSDK.FName __name_RefreshDLC;
     /// <summary>
-    /// Function: RefreshDLC
+    /// Delegate used when content is changed (add or deletion) for any user or when any storage devices are changed
     /// </summary>
     public unsafe virtual void RefreshDLC()
     {
@@ -105,9 +100,6 @@ public partial class DownloadableContentManager : BmSDK.GameObject, BmSDK.IGameO
     }
 
     private static BmSDK.Function __fn_GetListOfBadBundles;
-    /// <summary>
-    /// Function: GetListOfBadBundles
-    /// </summary>
     public unsafe virtual BmSDK.TArray<BmSDK.FString> GetListOfBadBundles(bool bCorrupt)
     {
         if (__fn_GetListOfBadBundles?.IsValid != true) __fn_GetListOfBadBundles = this.FindFunction("GetListOfBadBundles", true);
@@ -119,9 +111,6 @@ public partial class DownloadableContentManager : BmSDK.GameObject, BmSDK.IGameO
     }
 
     private static BmSDK.Function __fn_AreAnyBundlesInvalidUser;
-    /// <summary>
-    /// Function: AreAnyBundlesInvalidUser
-    /// </summary>
     public unsafe virtual bool AreAnyBundlesInvalidUser()
     {
         if (__fn_AreAnyBundlesInvalidUser?.IsValid != true) __fn_AreAnyBundlesInvalidUser = this.FindFunction("AreAnyBundlesInvalidUser", true);
@@ -132,9 +121,6 @@ public partial class DownloadableContentManager : BmSDK.GameObject, BmSDK.IGameO
     }
 
     private static BmSDK.Function __fn_AreAnyBundlesCorrupt;
-    /// <summary>
-    /// Function: AreAnyBundlesCorrupt
-    /// </summary>
     public unsafe virtual bool AreAnyBundlesCorrupt()
     {
         if (__fn_AreAnyBundlesCorrupt?.IsValid != true) __fn_AreAnyBundlesCorrupt = this.FindFunction("AreAnyBundlesCorrupt", true);
@@ -145,9 +131,6 @@ public partial class DownloadableContentManager : BmSDK.GameObject, BmSDK.IGameO
     }
 
     private static BmSDK.Function __fn_ClearALLDLC;
-    /// <summary>
-    /// Function: ClearALLDLC
-    /// </summary>
     public unsafe virtual void ClearALLDLC()
     {
         if (__fn_ClearALLDLC?.IsValid != true) __fn_ClearALLDLC = this.FindFunction("ClearALLDLC", true);
@@ -159,7 +142,7 @@ public partial class DownloadableContentManager : BmSDK.GameObject, BmSDK.IGameO
 
     private static BmSDK.Function __fn_Init;
     /// <summary>
-    /// Function: Init
+    /// Registers the callback events with the online subsystem that it cares about
     /// </summary>
     public unsafe virtual void Init()
     {
@@ -171,9 +154,6 @@ public partial class DownloadableContentManager : BmSDK.GameObject, BmSDK.IGameO
     }
 
     private static BmSDK.Function __fn_FlushOpenHandles;
-    /// <summary>
-    /// Function: FlushOpenHandles
-    /// </summary>
     public unsafe virtual void FlushOpenHandles()
     {
         if (__fn_FlushOpenHandles?.IsValid != true) __fn_FlushOpenHandles = this.FindFunction("FlushOpenHandles", true);
@@ -192,7 +172,7 @@ public partial class DownloadableContentManager : BmSDK.GameObject, BmSDK.IGameO
 
     private static BmSDK.Function __fn_ClearDLC;
     /// <summary>
-    /// Function: ClearDLC
+    /// Clears the DLC cache and restores the config cache to its pre-DLC state
     /// </summary>
     public unsafe virtual void ClearDLC()
     {
@@ -212,8 +192,11 @@ public partial class DownloadableContentManager : BmSDK.GameObject, BmSDK.IGameO
 
     private static BmSDK.Function __fn_InstallDLCs;
     /// <summary>
-    /// Function: InstallDLCs
+    /// Installs a set of DLC bundles
     /// </summary>
+    /// <param name="DLCBundles">
+    /// the set of bundles that are to be installed
+    /// </param>
     public unsafe virtual void InstallDLCs(out BmSDK.TArray<BmSDK.Engine.OnlineSubsystem.FOnlineContent> DLCBundles)
     {
         if (__fn_InstallDLCs?.IsValid != true) __fn_InstallDLCs = this.FindFunction("InstallDLCs", true);
@@ -232,7 +215,7 @@ public partial class DownloadableContentManager : BmSDK.GameObject, BmSDK.IGameO
     }
 
     /// <summary>
-    /// ArrayProperty: DLCConfigCacheChanges
+    /// The list of DLC config cache changes made by the installed DLC
     /// </summary>
     public unsafe BmSDK.TArray<System.IntPtr> DLCConfigCacheChanges
     {
@@ -241,7 +224,7 @@ public partial class DownloadableContentManager : BmSDK.GameObject, BmSDK.IGameO
     }
 
     /// <summary>
-    /// ArrayProperty: InstalledDLC
+    /// The list of installed DLC bundles
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.FString> InstalledDLC
     {
@@ -249,20 +232,14 @@ public partial class DownloadableContentManager : BmSDK.GameObject, BmSDK.IGameO
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 56); }
     }
 
-    /// <summary>
-    /// StructProperty: TextureCachePathMap
-    /// </summary>
     public unsafe ref BmSDK.GameObject.FMap_Mirror TextureCachePathMap
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FMap_Mirror>(Ptr + 68);
 
-    /// <summary>
-    /// StructProperty: RockDLCCachePathMap
-    /// </summary>
     public unsafe ref BmSDK.GameObject.FMap_Mirror RockDLCCachePathMap
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FMap_Mirror>(Ptr + 128);
 
     /// <summary>
-    /// ArrayProperty: ClassesToReload
+    /// The list of classes that need reloading due to a config change
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Class> ClassesToReload
     {
@@ -271,7 +248,7 @@ public partial class DownloadableContentManager : BmSDK.GameObject, BmSDK.IGameO
     }
 
     /// <summary>
-    /// ArrayProperty: ObjectsToReload
+    /// The list of per object config objects that need updating due to a config change
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.GameObject> ObjectsToReload
     {
@@ -280,7 +257,7 @@ public partial class DownloadableContentManager : BmSDK.GameObject, BmSDK.IGameO
     }
 
     /// <summary>
-    /// ObjectProperty: GameEngine
+    /// The owning game engine
     /// </summary>
     public unsafe BmSDK.Engine.GameEngine GameEngine
     {

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RSeqAct_BatmanOnKneesCounterPenguin<br/>
-/// (size = 256)
-/// (flags = 8210)
-/// </summary>
 public partial class RSeqAct_BatmanOnKneesCounterPenguin : BmSDK.Engine.SeqAct_Latent, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RSeqAct_BatmanOnKneesCounterPenguin : BmSDK.Engine.SeqAct_L
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_Update;
-    /// <summary>
-    /// Function: Update
-    /// </summary>
     public unsafe override bool Update(float DeltaTime)
     {
         if (__name_Update.Index == 0) __name_Update = new("Update");
@@ -93,9 +82,6 @@ public partial class RSeqAct_BatmanOnKneesCounterPenguin : BmSDK.Engine.SeqAct_L
     }
 
     private static BmSDK.Function __fn_GetObjClassVersion;
-    /// <summary>
-    /// Function: GetObjClassVersion
-    /// </summary>
     public unsafe static int GetObjClassVersion()
     {
         if (__fn_GetObjClassVersion?.IsValid != true) __fn_GetObjClassVersion = StaticClass().DefaultObject.FindFunction("GetObjClassVersion", true);
@@ -106,9 +92,6 @@ public partial class RSeqAct_BatmanOnKneesCounterPenguin : BmSDK.Engine.SeqAct_L
     }
 
     private static BmSDK.Function __fn_ForceLookDirection;
-    /// <summary>
-    /// Function: ForceLookDirection
-    /// </summary>
     public unsafe virtual void ForceLookDirection(bool Force)
     {
         if (__fn_ForceLookDirection?.IsValid != true) __fn_ForceLookDirection = this.FindFunction("ForceLookDirection", true);
@@ -120,9 +103,6 @@ public partial class RSeqAct_BatmanOnKneesCounterPenguin : BmSDK.Engine.SeqAct_L
     }
 
     private static BmSDK.Function __fn_ExitAction;
-    /// <summary>
-    /// Function: ExitAction
-    /// </summary>
     public unsafe virtual void ExitAction()
     {
         if (__fn_ExitAction?.IsValid != true) __fn_ExitAction = this.FindFunction("ExitAction", true);
@@ -133,9 +113,6 @@ public partial class RSeqAct_BatmanOnKneesCounterPenguin : BmSDK.Engine.SeqAct_L
     }
 
     private static BmSDK.Function __fn_StopCamera;
-    /// <summary>
-    /// Function: StopCamera
-    /// </summary>
     public unsafe virtual void StopCamera()
     {
         if (__fn_StopCamera?.IsValid != true) __fn_StopCamera = this.FindFunction("StopCamera", true);
@@ -146,9 +123,6 @@ public partial class RSeqAct_BatmanOnKneesCounterPenguin : BmSDK.Engine.SeqAct_L
     }
 
     private static BmSDK.Function __fn_ActivateCamera;
-    /// <summary>
-    /// Function: ActivateCamera
-    /// </summary>
     public unsafe virtual void ActivateCamera()
     {
         if (__fn_ActivateCamera?.IsValid != true) __fn_ActivateCamera = this.FindFunction("ActivateCamera", true);
@@ -158,72 +132,48 @@ public partial class RSeqAct_BatmanOnKneesCounterPenguin : BmSDK.Engine.SeqAct_L
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: Camera
-    /// </summary>
     public unsafe BmSDK.BmGame.RStationary1stPersonCamera Camera
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RStationary1stPersonCamera>(Ptr + 220); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 220); }
     }
 
-    /// <summary>
-    /// ObjectProperty: Player
-    /// </summary>
     public unsafe BmSDK.BmGame.RPlayerController Player
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPlayerController>(Ptr + 224); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 224); }
     }
 
-    /// <summary>
-    /// ObjectProperty: PPawn
-    /// </summary>
     public unsafe BmSDK.BmGame.RPawnPlayer PPawn
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPawnPlayer>(Ptr + 228); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 228); }
     }
 
-    /// <summary>
-    /// NameProperty: PCState
-    /// </summary>
     public unsafe BmSDK.FName PCState
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 232); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 232); }
     }
 
-    /// <summary>
-    /// ObjectProperty: LookActor
-    /// </summary>
     public unsafe BmSDK.Engine.Actor LookActor
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Actor>(Ptr + 240); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 240); }
     }
 
-    /// <summary>
-    /// ObjectProperty: StartActor
-    /// </summary>
     public unsafe BmSDK.Engine.Actor StartActor
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Actor>(Ptr + 244); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 244); }
     }
 
-    /// <summary>
-    /// ObjectProperty: BMAnimset
-    /// </summary>
     public unsafe BmSDK.Engine.AnimSet BMAnimset
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AnimSet>(Ptr + 248); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 248); }
     }
 
-    /// <summary>
-    /// FloatProperty: ExitTime
-    /// </summary>
     public unsafe float ExitTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 252); }

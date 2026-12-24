@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RBMAIAction_ThermalCheck_Cocky<br/>
-/// (size = 616)
-/// (flags = 8388626)
-/// </summary>
 public partial class RBMAIAction_ThermalCheck_Cocky : BmSDK.BmGame.RBMAIAction_ThermalCheck, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBMAIAction_ThermalCheck_Cocky : BmSDK.BmGame.RBMAIAction_T
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_GetInTransName;
-    /// <summary>
-    /// Function: GetInTransName
-    /// </summary>
     public unsafe override BmSDK.FName GetInTransName()
     {
         if (__name_GetInTransName.Index == 0) __name_GetInTransName = new("GetInTransName");

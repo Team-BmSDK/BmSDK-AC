@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RCwCaltropsProjectile<br/>
-/// (size = 548)
-/// (flags = 8388626)
-/// </summary>
 public partial class RCwCaltropsProjectile : BmSDK.BmGame.RGadgetProjectileBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RCwCaltropsProjectile : BmSDK.BmGame.RGadgetProjectileBase,
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_Touch;
-    /// <summary>
-    /// Function: Touch
-    /// </summary>
     public unsafe override void Touch(BmSDK.Engine.Actor Other, BmSDK.Engine.PrimitiveComponent OtherComp, System.Numerics.Vector3 HitLocation, System.Numerics.Vector3 HitNormal)
     {
         if (__name_Touch.Index == 0) __name_Touch = new("Touch");
@@ -96,9 +85,6 @@ public partial class RCwCaltropsProjectile : BmSDK.BmGame.RGadgetProjectileBase,
     }
 
     private static BmSDK.FName __name_HitWall;
-    /// <summary>
-    /// Function: HitWall
-    /// </summary>
     public unsafe override void HitWall(System.Numerics.Vector3 HitNormal, BmSDK.Engine.Actor Wall, BmSDK.Engine.PrimitiveComponent WallComp)
     {
         if (__name_HitWall.Index == 0) __name_HitWall = new("HitWall");
@@ -112,9 +98,6 @@ public partial class RCwCaltropsProjectile : BmSDK.BmGame.RGadgetProjectileBase,
     }
 
     private static BmSDK.Function __fn_Deploy;
-    /// <summary>
-    /// Function: Deploy
-    /// </summary>
     public unsafe virtual BmSDK.BmScript.RCwCaltropsTrap Deploy(BmSDK.Engine.Actor Other, BmSDK.Engine.PrimitiveComponent OtherComp, System.Numerics.Vector3 HitLocation, System.Numerics.Vector3 HitNormal)
     {
         if (__fn_Deploy?.IsValid != true) __fn_Deploy = this.FindFunction("Deploy", true);

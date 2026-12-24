@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RDivePressurePadTen<br/>
-/// (size = 560)
-/// (flags = 8389138)
-/// </summary>
 public partial class RDivePressurePadTen : BmSDK.BmScript.RDivePressurePad, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RDivePressurePadTen : BmSDK.BmScript.RDivePressurePad, BmSD
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_PostBeginPlay;
-    /// <summary>
-    /// Function: PostBeginPlay
-    /// </summary>
     public unsafe override void PostBeginPlay()
     {
         if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
@@ -92,9 +81,6 @@ public partial class RDivePressurePadTen : BmSDK.BmScript.RDivePressurePad, BmSD
     }
 
     private static BmSDK.FName __name_GetBatarangPos;
-    /// <summary>
-    /// Function: GetBatarangPos
-    /// </summary>
     public unsafe override System.Numerics.Vector3 GetBatarangPos()
     {
         if (__name_GetBatarangPos.Index == 0) __name_GetBatarangPos = new("GetBatarangPos");
@@ -104,36 +90,24 @@ public partial class RDivePressurePadTen : BmSDK.BmScript.RDivePressurePad, BmSD
         return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 0);
     }
 
-    /// <summary>
-    /// ComponentProperty: Light9
-    /// </summary>
     public unsafe BmSDK.Engine.StaticMeshComponent Light9
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.StaticMeshComponent>(Ptr + 544); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 544); }
     }
 
-    /// <summary>
-    /// ComponentProperty: Light10
-    /// </summary>
     public unsafe BmSDK.Engine.StaticMeshComponent Light10
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.StaticMeshComponent>(Ptr + 548); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 548); }
     }
 
-    /// <summary>
-    /// ComponentProperty: Light11
-    /// </summary>
     public unsafe BmSDK.Engine.StaticMeshComponent Light11
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.StaticMeshComponent>(Ptr + 552); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 552); }
     }
 
-    /// <summary>
-    /// ComponentProperty: Light12
-    /// </summary>
     public unsafe BmSDK.Engine.StaticMeshComponent Light12
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.StaticMeshComponent>(Ptr + 556); }

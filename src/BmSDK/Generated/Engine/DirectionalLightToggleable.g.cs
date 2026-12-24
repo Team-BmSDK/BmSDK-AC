@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: DirectionalLightToggleable<br/>
-/// (size = 444)
-/// (flags = 142606994)
+/// Toggleable version of DirectionalLight.
 /// </summary>
 public partial class DirectionalLightToggleable : BmSDK.Engine.DirectionalLight, BmSDK.IGameObject
 {

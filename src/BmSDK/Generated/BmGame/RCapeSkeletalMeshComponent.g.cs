@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RCapeSkeletalMeshComponent<br/>
-/// (size = 1760)
-/// (flags = 2292191382)
-/// </summary>
 public partial class RCapeSkeletalMeshComponent : BmSDK.Engine.SkeletalMeshComponent, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RCapeSkeletalMeshComponent : BmSDK.Engine.SkeletalMeshCompo
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_InternalUpdateMaterial;
-    /// <summary>
-    /// Function: InternalUpdateMaterial
-    /// </summary>
     public unsafe virtual void InternalUpdateMaterial()
     {
         if (__fn_InternalUpdateMaterial?.IsValid != true) __fn_InternalUpdateMaterial = this.FindFunction("InternalUpdateMaterial", true);
@@ -92,9 +81,6 @@ public partial class RCapeSkeletalMeshComponent : BmSDK.Engine.SkeletalMeshCompo
     }
 
     private static BmSDK.Function __fn_SetupMaterialConstants;
-    /// <summary>
-    /// Function: SetupMaterialConstants
-    /// </summary>
     public unsafe virtual void SetupMaterialConstants()
     {
         if (__fn_SetupMaterialConstants?.IsValid != true) __fn_SetupMaterialConstants = this.FindFunction("SetupMaterialConstants", true);
@@ -105,9 +91,6 @@ public partial class RCapeSkeletalMeshComponent : BmSDK.Engine.SkeletalMeshCompo
     }
 
     private static BmSDK.Function __fn_UpdateOverrideMaterial;
-    /// <summary>
-    /// Function: UpdateOverrideMaterial
-    /// </summary>
     public unsafe virtual void UpdateOverrideMaterial(BmSDK.Engine.MaterialInterface NewMat)
     {
         if (__fn_UpdateOverrideMaterial?.IsValid != true) __fn_UpdateOverrideMaterial = this.FindFunction("UpdateOverrideMaterial", true);
@@ -119,9 +102,6 @@ public partial class RCapeSkeletalMeshComponent : BmSDK.Engine.SkeletalMeshCompo
     }
 
     private static BmSDK.Function __fn_UpdateDefaultMaterial;
-    /// <summary>
-    /// Function: UpdateDefaultMaterial
-    /// </summary>
     public unsafe virtual void UpdateDefaultMaterial(BmSDK.Engine.MaterialInterface NewMat)
     {
         if (__fn_UpdateDefaultMaterial?.IsValid != true) __fn_UpdateDefaultMaterial = this.FindFunction("UpdateDefaultMaterial", true);
@@ -132,72 +112,48 @@ public partial class RCapeSkeletalMeshComponent : BmSDK.Engine.SkeletalMeshCompo
         return;
     }
 
-    /// <summary>
-    /// ArrayProperty: CoreAnimSets
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.AnimSet> CoreAnimSets
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.AnimSet>>(Ptr + 1716); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1716); }
     }
 
-    /// <summary>
-    /// ByteProperty: CapeBoundsCalculationType
-    /// </summary>
     public unsafe BmSDK.BmGame.RCapeSkeletalMeshComponent.ECapeBoundsCalculationType CapeBoundsCalculationType
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RCapeSkeletalMeshComponent.ECapeBoundsCalculationType>(Ptr + 1728); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1728); }
     }
 
-    /// <summary>
-    /// FloatProperty: LooseCapeBoundsRadius
-    /// </summary>
     public unsafe float LooseCapeBoundsRadius
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 1732); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1732); }
     }
 
-    /// <summary>
-    /// ArrayProperty: BoneUseComponentReferenceRotationFlags
-    /// </summary>
     public unsafe BmSDK.TArray<int> BoneUseComponentReferenceRotationFlags
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<int>>(Ptr + 1736); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1736); }
     }
 
-    /// <summary>
-    /// ObjectProperty: MatInstConst
-    /// </summary>
     public unsafe BmSDK.Engine.MaterialInstanceConstant MatInstConst
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.MaterialInstanceConstant>(Ptr + 1748); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1748); }
     }
 
-    /// <summary>
-    /// ObjectProperty: DefaultMaterial
-    /// </summary>
     public unsafe BmSDK.Engine.MaterialInterface DefaultMaterial
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.MaterialInterface>(Ptr + 1752); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1752); }
     }
 
-    /// <summary>
-    /// ObjectProperty: OverrideMaterial
-    /// </summary>
     public unsafe BmSDK.Engine.MaterialInterface OverrideMaterial
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.MaterialInterface>(Ptr + 1756); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1756); }
     }
 
-    /// <summary>
-    /// Enum: ECapeBoundsCalculationType
-    /// </summary>
     public enum ECapeBoundsCalculationType : byte
     {
         CAPEBOUNDSCALCULATION_Tight = 0,

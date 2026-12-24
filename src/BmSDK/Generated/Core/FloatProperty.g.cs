@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK;
 
 /// <summary>
-/// Class: FloatProperty<br/>
-/// (size = 88)
-/// (flags = 268435584)
+/// Describes an IEEE 32-bit floating point variable.
 /// </summary>
 public partial class FloatProperty : BmSDK.Property, BmSDK.IGameObject
 {

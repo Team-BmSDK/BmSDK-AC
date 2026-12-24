@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RGrapplePoint_Unusable<br/>
-/// (size = 600)
-/// (flags = 8389138)
-/// </summary>
 public partial class RGrapplePoint_Unusable : BmSDK.BmGame.RGrapplePoint, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

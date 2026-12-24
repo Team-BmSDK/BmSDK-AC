@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.IpDrv;
 
 /// <summary>
-/// ABSTRACT Class: MCPBase<br/>
-/// (size = 48)
-/// (flags = 134217875)
+/// Provides a base class for commonly needed MCP functions
 /// </summary>
 public partial class MCPBase : BmSDK.GameObject, BmSDK.IGameObject
 {
@@ -73,9 +68,6 @@ public partial class MCPBase : BmSDK.GameObject, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<MCPBase>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// StructProperty: VfTable_FTickableObject
-    /// </summary>
     public unsafe System.IntPtr VfTable_FTickableObject
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<System.IntPtr>(Ptr + 44); }

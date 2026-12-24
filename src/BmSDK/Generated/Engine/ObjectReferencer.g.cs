@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: ObjectReferencer<br/>
-/// (size = 56)
-/// (flags = 134217874)
+/// Helper class to force object references for various reasons.
 /// </summary>
 public partial class ObjectReferencer : BmSDK.GameObject, BmSDK.IGameObject
 {
@@ -79,7 +74,7 @@ public partial class ObjectReferencer : BmSDK.GameObject, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// ArrayProperty: ReferencedObjects
+    /// Array of objects being referenced.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.GameObject> ReferencedObjects
     {

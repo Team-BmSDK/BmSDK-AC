@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RAnimNotify_Rumble<br/>
-/// (size = 52)
-/// (flags = 134230162)
-/// </summary>
 public partial class RAnimNotify_Rumble : BmSDK.Engine.AnimNotify, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,18 +70,12 @@ public partial class RAnimNotify_Rumble : BmSDK.Engine.AnimNotify, BmSDK.IGameOb
         where TComponent : class, Framework.IScriptComponent<RAnimNotify_Rumble>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// ObjectProperty: WaveForm
-    /// </summary>
     public unsafe BmSDK.Engine.ForceFeedbackWaveform WaveForm
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.ForceFeedbackWaveform>(Ptr + 44); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 44); }
     }
 
-    /// <summary>
-    /// BoolProperty: bPlayIfNotOnPlayer
-    /// </summary>
     public unsafe bool bPlayIfNotOnPlayer
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 48) & 1) != 0; }

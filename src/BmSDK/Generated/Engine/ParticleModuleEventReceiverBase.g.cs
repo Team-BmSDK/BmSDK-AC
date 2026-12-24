@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// ABSTRACT Class: ParticleModuleEventReceiverBase<br/>
-/// (size = 68)
-/// (flags = 134221971)
-/// </summary>
 public partial class ParticleModuleEventReceiverBase : BmSDK.Engine.ParticleModuleEventBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -74,7 +66,7 @@ public partial class ParticleModuleEventReceiverBase : BmSDK.Engine.ParticleModu
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// ByteProperty: EventGeneratorType
+    /// The type of event that will generate the kill.
     /// </summary>
     public unsafe BmSDK.Engine.ParticleSystemComponent.EParticleEventType EventGeneratorType
     {
@@ -83,7 +75,7 @@ public partial class ParticleModuleEventReceiverBase : BmSDK.Engine.ParticleModu
     }
 
     /// <summary>
-    /// NameProperty: EventName
+    /// The name of the emitter of interest for generating the event.
     /// </summary>
     public unsafe BmSDK.FName EventName
     {

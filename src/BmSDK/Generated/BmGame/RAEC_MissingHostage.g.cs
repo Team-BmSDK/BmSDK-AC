@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RAEC_MissingHostage<br/>
-/// (size = 468)
-/// (flags = 8388626)
-/// </summary>
 public partial class RAEC_MissingHostage : BmSDK.BmGame.RAlertEventCoordinatorBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RAEC_MissingHostage : BmSDK.BmGame.RAlertEventCoordinatorBa
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_GetHostageCount;
-    /// <summary>
-    /// Function: GetHostageCount
-    /// </summary>
     public unsafe virtual int GetHostageCount()
     {
         if (__fn_GetHostageCount?.IsValid != true) __fn_GetHostageCount = this.FindFunction("GetHostageCount", true);
@@ -92,9 +81,6 @@ public partial class RAEC_MissingHostage : BmSDK.BmGame.RAlertEventCoordinatorBa
     }
 
     private static BmSDK.Function __fn_PlayMissingHostageBark;
-    /// <summary>
-    /// Function: PlayMissingHostageBark
-    /// </summary>
     public unsafe virtual void PlayMissingHostageBark(int NumMissing)
     {
         if (__fn_PlayMissingHostageBark?.IsValid != true) __fn_PlayMissingHostageBark = this.FindFunction("PlayMissingHostageBark", true);
@@ -106,9 +92,6 @@ public partial class RAEC_MissingHostage : BmSDK.BmGame.RAlertEventCoordinatorBa
     }
 
     private static BmSDK.Function __fn_Init;
-    /// <summary>
-    /// Function: Init
-    /// </summary>
     public unsafe virtual void Init(int NumMissing)
     {
         if (__fn_Init?.IsValid != true) __fn_Init = this.FindFunction("Init", true);
@@ -120,9 +103,6 @@ public partial class RAEC_MissingHostage : BmSDK.BmGame.RAlertEventCoordinatorBa
     }
 
     private static BmSDK.Function __fn_StartChild;
-    /// <summary>
-    /// Function: StartChild
-    /// </summary>
     public unsafe virtual bool StartChild(BmSDK.BmGame.RBMAIController NewCon, int NewPriority, bool bForceClaim = default)
     {
         if (__fn_StartChild?.IsValid != true) __fn_StartChild = this.FindFunction("StartChild", true);
@@ -136,9 +116,6 @@ public partial class RAEC_MissingHostage : BmSDK.BmGame.RAlertEventCoordinatorBa
     }
 
     private static BmSDK.FName __name_VillainStolen;
-    /// <summary>
-    /// Function: VillainStolen
-    /// </summary>
     public unsafe override void VillainStolen(BmSDK.BmGame.RBMAIController Stolen)
     {
         if (__name_VillainStolen.Index == 0) __name_VillainStolen = new("VillainStolen");
@@ -150,9 +127,6 @@ public partial class RAEC_MissingHostage : BmSDK.BmGame.RAlertEventCoordinatorBa
     }
 
     private static BmSDK.Function __fn_SetMissingPoint;
-    /// <summary>
-    /// Function: SetMissingPoint
-    /// </summary>
     public unsafe virtual void SetMissingPoint(BmSDK.BmGame.RMissingHostageAIMarker NewPoint)
     {
         if (__fn_SetMissingPoint?.IsValid != true) __fn_SetMissingPoint = this.FindFunction("SetMissingPoint", true);
@@ -163,36 +137,24 @@ public partial class RAEC_MissingHostage : BmSDK.BmGame.RAlertEventCoordinatorBa
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: LookCon
-    /// </summary>
     public unsafe BmSDK.BmGame.RBMAIController LookCon
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RBMAIController>(Ptr + 452); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 452); }
     }
 
-    /// <summary>
-    /// ObjectProperty: MissingPoint
-    /// </summary>
     public unsafe BmSDK.BmGame.RMissingHostageAIMarker MissingPoint
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RMissingHostageAIMarker>(Ptr + 456); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 456); }
     }
 
-    /// <summary>
-    /// FloatProperty: LookTimer
-    /// </summary>
     public unsafe float LookTimer
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 460); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 460); }
     }
 
-    /// <summary>
-    /// FloatProperty: WaitTime
-    /// </summary>
     public unsafe float WaitTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 464); }

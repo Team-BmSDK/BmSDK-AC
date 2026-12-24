@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RBMBehaviour_StationaryTutorialThug<br/>
-/// (size = 488)
-/// (flags = 134226066)
-/// </summary>
 public partial class RBMBehaviour_StationaryTutorialThug : BmSDK.BmGame.RBMBehaviour, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBMBehaviour_StationaryTutorialThug : BmSDK.BmGame.RBMBehav
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_TryStartScriptedShooting;
-    /// <summary>
-    /// Function: TryStartScriptedShooting
-    /// </summary>
     public unsafe virtual void TryStartScriptedShooting()
     {
         if (__fn_TryStartScriptedShooting?.IsValid != true) __fn_TryStartScriptedShooting = this.FindFunction("TryStartScriptedShooting", true);
@@ -92,9 +81,6 @@ public partial class RBMBehaviour_StationaryTutorialThug : BmSDK.BmGame.RBMBehav
     }
 
     private static BmSDK.FName __name_GadgetNoise;
-    /// <summary>
-    /// Function: GadgetNoise
-    /// </summary>
     public unsafe override void GadgetNoise(System.Numerics.Vector3 SafeNoiseLocation)
     {
         if (__name_GadgetNoise.Index == 0) __name_GadgetNoise = new("GadgetNoise");
@@ -106,9 +92,6 @@ public partial class RBMBehaviour_StationaryTutorialThug : BmSDK.BmGame.RBMBehav
     }
 
     private static BmSDK.FName __name_HandleNoise;
-    /// <summary>
-    /// Function: HandleNoise
-    /// </summary>
     public unsafe override void HandleNoise(BmSDK.BmGame.RPawnPlayer PlayerInstigator)
     {
         if (__name_HandleNoise.Index == 0) __name_HandleNoise = new("HandleNoise");
@@ -120,9 +103,6 @@ public partial class RBMBehaviour_StationaryTutorialThug : BmSDK.BmGame.RBMBehav
     }
 
     private static BmSDK.FName __name_PlayerBumped;
-    /// <summary>
-    /// Function: PlayerBumped
-    /// </summary>
     public unsafe override void PlayerBumped(bool bFriendly)
     {
         if (__name_PlayerBumped.Index == 0) __name_PlayerBumped = new("PlayerBumped");
@@ -134,9 +114,6 @@ public partial class RBMBehaviour_StationaryTutorialThug : BmSDK.BmGame.RBMBehav
     }
 
     private static BmSDK.FName __name_AwareOfPlayer;
-    /// <summary>
-    /// Function: AwareOfPlayer
-    /// </summary>
     public unsafe override bool AwareOfPlayer(BmSDK.Class dmgType = default)
     {
         if (__name_AwareOfPlayer.Index == 0) __name_AwareOfPlayer = new("AwareOfPlayer");
@@ -148,9 +125,6 @@ public partial class RBMBehaviour_StationaryTutorialThug : BmSDK.BmGame.RBMBehav
     }
 
     private static BmSDK.Function __fn_TakeDamage;
-    /// <summary>
-    /// Function: TakeDamage
-    /// </summary>
     public unsafe virtual void TakeDamage(BmSDK.Class DamageType, BmSDK.Engine.Controller InstigatedBy)
     {
         if (__fn_TakeDamage?.IsValid != true) __fn_TakeDamage = this.FindFunction("TakeDamage", true);
@@ -163,9 +137,6 @@ public partial class RBMBehaviour_StationaryTutorialThug : BmSDK.BmGame.RBMBehav
     }
 
     private static BmSDK.FName __name_GetRandomLookAtPos;
-    /// <summary>
-    /// Function: GetRandomLookAtPos
-    /// </summary>
     public unsafe override System.Numerics.Vector3 GetRandomLookAtPos(float RandWidth)
     {
         if (__name_GetRandomLookAtPos.Index == 0) __name_GetRandomLookAtPos = new("GetRandomLookAtPos");
@@ -177,9 +148,6 @@ public partial class RBMBehaviour_StationaryTutorialThug : BmSDK.BmGame.RBMBehav
     }
 
     private static BmSDK.FName __name_BehaviourFixedUpAnimatedAimDir;
-    /// <summary>
-    /// Function: BehaviourFixedUpAnimatedAimDir
-    /// </summary>
     public unsafe override bool BehaviourFixedUpAnimatedAimDir(System.Numerics.Vector3 RawDir, out System.Numerics.Vector3 OutDir)
     {
         if (__name_BehaviourFixedUpAnimatedAimDir.Index == 0) __name_BehaviourFixedUpAnimatedAimDir = new("BehaviourFixedUpAnimatedAimDir");
@@ -192,9 +160,6 @@ public partial class RBMBehaviour_StationaryTutorialThug : BmSDK.BmGame.RBMBehav
     }
 
     private static BmSDK.FName __name_OnEndInterrupt;
-    /// <summary>
-    /// Function: OnEndInterrupt
-    /// </summary>
     public unsafe override void OnEndInterrupt()
     {
         if (__name_OnEndInterrupt.Index == 0) __name_OnEndInterrupt = new("OnEndInterrupt");
@@ -205,9 +170,6 @@ public partial class RBMBehaviour_StationaryTutorialThug : BmSDK.BmGame.RBMBehav
     }
 
     private static BmSDK.FName __name_OnBeginInterrupt;
-    /// <summary>
-    /// Function: OnBeginInterrupt
-    /// </summary>
     public unsafe override void OnBeginInterrupt()
     {
         if (__name_OnBeginInterrupt.Index == 0) __name_OnBeginInterrupt = new("OnBeginInterrupt");
@@ -218,9 +180,6 @@ public partial class RBMBehaviour_StationaryTutorialThug : BmSDK.BmGame.RBMBehav
     }
 
     private static BmSDK.FName __name_OnDeactivate;
-    /// <summary>
-    /// Function: OnDeactivate
-    /// </summary>
     public unsafe override void OnDeactivate()
     {
         if (__name_OnDeactivate.Index == 0) __name_OnDeactivate = new("OnDeactivate");
@@ -231,9 +190,6 @@ public partial class RBMBehaviour_StationaryTutorialThug : BmSDK.BmGame.RBMBehav
     }
 
     private static BmSDK.FName __name_OnActivate;
-    /// <summary>
-    /// Function: OnActivate
-    /// </summary>
     public unsafe override void OnActivate()
     {
         if (__name_OnActivate.Index == 0) __name_OnActivate = new("OnActivate");
@@ -243,120 +199,75 @@ public partial class RBMBehaviour_StationaryTutorialThug : BmSDK.BmGame.RBMBehav
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: HoldPoint
-    /// </summary>
     public unsafe BmSDK.BmGame.RStationaryTutorialPoint HoldPoint
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RStationaryTutorialPoint>(Ptr + 396); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 396); }
     }
 
-    /// <summary>
-    /// ObjectProperty: WatchTarget_One
-    /// </summary>
     public unsafe BmSDK.BmGame.RDummyTarget WatchTarget_One
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RDummyTarget>(Ptr + 400); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 400); }
     }
 
-    /// <summary>
-    /// ObjectProperty: WatchTarget_Two
-    /// </summary>
     public unsafe BmSDK.BmGame.RDummyTarget WatchTarget_Two
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RDummyTarget>(Ptr + 404); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 404); }
     }
 
-    /// <summary>
-    /// ObjectProperty: CurrentWatchTarget
-    /// </summary>
     public unsafe BmSDK.BmGame.RDummyTarget CurrentWatchTarget
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RDummyTarget>(Ptr + 408); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 408); }
     }
 
-    /// <summary>
-    /// ObjectProperty: BmPlayer
-    /// </summary>
     public unsafe BmSDK.BmGame.RPawnPlayer BmPlayer
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPawnPlayer>(Ptr + 412); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 412); }
     }
 
-    /// <summary>
-    /// ObjectProperty: NavHandle
-    /// </summary>
     public unsafe BmSDK.BmGame.RNavigationHandle NavHandle
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RNavigationHandle>(Ptr + 416); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 416); }
     }
 
-    /// <summary>
-    /// StructProperty: AR_Reload
-    /// </summary>
     public unsafe ref BmSDK.BmGame.RAnimUtil_OverlayPlayer.FOverlayId AR_Reload
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.BmGame.RAnimUtil_OverlayPlayer.FOverlayId>(Ptr + 420);
 
-    /// <summary>
-    /// FloatProperty: OverlayTimer
-    /// </summary>
     public unsafe float OverlayTimer
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 428); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 428); }
     }
 
-    /// <summary>
-    /// NameProperty: NextOverlay
-    /// </summary>
     public unsafe BmSDK.FName NextOverlay
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 432); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 432); }
     }
 
-    /// <summary>
-    /// StructProperty: OverlayAnimID
-    /// </summary>
     public unsafe ref BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId OverlayAnimID
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId>(Ptr + 440);
 
-    /// <summary>
-    /// StructProperty: CurrentAimDir
-    /// </summary>
     public unsafe ref BmSDK.Rotator CurrentAimDir
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Rotator>(Ptr + 444);
 
-    /// <summary>
-    /// StructProperty: AimDiffPerSec
-    /// </summary>
     public unsafe ref BmSDK.Rotator AimDiffPerSec
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Rotator>(Ptr + 456);
 
-    /// <summary>
-    /// BoolProperty: bFiringStarted
-    /// </summary>
     public unsafe bool bFiringStarted
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 468) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 468); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 468); }
     }
 
-    /// <summary>
-    /// StructProperty: StartleLoc
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 StartleLoc
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 472);
 
-    /// <summary>
-    /// StructProperty: StartleAnimID
-    /// </summary>
     public unsafe ref BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId StartleAnimID
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId>(Ptr + 484);
 }

@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: ApexDynamicComponent<br/>
-/// (size = 440)
-/// (flags = 2290094226)
+/// This class defines a default APEX dynamic component
 /// </summary>
 public partial class ApexDynamicComponent : BmSDK.Engine.ApexComponentBase, BmSDK.IGameObject
 {
@@ -79,7 +74,7 @@ public partial class ApexDynamicComponent : BmSDK.Engine.ApexComponentBase, BmSD
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// StructProperty: ComponentDynamicResources
+    /// Render resources used by this component, and whose release progress is tracked by the FRenderCommandFence in FracturedBaseComponent.
     /// </summary>
     public unsafe System.IntPtr ComponentDynamicResources
     {

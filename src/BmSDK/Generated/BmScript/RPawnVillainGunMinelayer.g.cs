@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RPawnVillainGunMinelayer<br/>
-/// (size = 3656)
-/// (flags = 10485814)
-/// </summary>
 public partial class RPawnVillainGunMinelayer : BmSDK.BmScript.RPawnVillainGun, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RPawnVillainGunMinelayer : BmSDK.BmScript.RPawnVillainGun, 
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_GetMinelayerAnimset;
-    /// <summary>
-    /// Function: GetMinelayerAnimset
-    /// </summary>
     public unsafe override BmSDK.Engine.AnimSet GetMinelayerAnimset()
     {
         if (__name_GetMinelayerAnimset.Index == 0) __name_GetMinelayerAnimset = new("GetMinelayerAnimset");
@@ -92,9 +81,6 @@ public partial class RPawnVillainGunMinelayer : BmSDK.BmScript.RPawnVillainGun, 
     }
 
     private static BmSDK.FName __name_SetGrabMineHidden;
-    /// <summary>
-    /// Function: SetGrabMineHidden
-    /// </summary>
     public unsafe override void SetGrabMineHidden(bool bNewVal)
     {
         if (__name_SetGrabMineHidden.Index == 0) __name_SetGrabMineHidden = new("SetGrabMineHidden");
@@ -106,9 +92,6 @@ public partial class RPawnVillainGunMinelayer : BmSDK.BmScript.RPawnVillainGun, 
     }
 
     private static BmSDK.FName __name_AddPawnProps;
-    /// <summary>
-    /// Function: AddPawnProps
-    /// </summary>
     public unsafe override void AddPawnProps()
     {
         if (__name_AddPawnProps.Index == 0) __name_AddPawnProps = new("AddPawnProps");
@@ -119,9 +102,6 @@ public partial class RPawnVillainGunMinelayer : BmSDK.BmScript.RPawnVillainGun, 
     }
 
     private static BmSDK.FName __name_PostInitCharacter;
-    /// <summary>
-    /// Function: PostInitCharacter
-    /// </summary>
     public unsafe override void PostInitCharacter()
     {
         if (__name_PostInitCharacter.Index == 0) __name_PostInitCharacter = new("PostInitCharacter");
@@ -132,9 +112,6 @@ public partial class RPawnVillainGunMinelayer : BmSDK.BmScript.RPawnVillainGun, 
     }
 
     private static BmSDK.FName __name_SpawnMine;
-    /// <summary>
-    /// Function: SpawnMine
-    /// </summary>
     public unsafe override void SpawnMine(BmSDK.BmGame.RThugMineablePointBase TargetMinePoint)
     {
         if (__name_SpawnMine.Index == 0) __name_SpawnMine = new("SpawnMine");
@@ -145,9 +122,6 @@ public partial class RPawnVillainGunMinelayer : BmSDK.BmScript.RPawnVillainGun, 
         return;
     }
 
-    /// <summary>
-    /// ComponentProperty: GrabMineMeshStandard
-    /// </summary>
     public unsafe BmSDK.Engine.StaticMeshComponent GrabMineMeshStandard
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.StaticMeshComponent>(Ptr + 3652); }

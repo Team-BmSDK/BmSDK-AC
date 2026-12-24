@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: MaterialExpressionPanner<br/>
-/// (size = 156)
-/// (flags = 134226066)
-/// </summary>
 public partial class MaterialExpressionPanner : BmSDK.Engine.MaterialExpression, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,30 +70,18 @@ public partial class MaterialExpressionPanner : BmSDK.Engine.MaterialExpression,
         where TComponent : class, Framework.IScriptComponent<MaterialExpressionPanner>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// StructProperty: Coordinate
-    /// </summary>
     public unsafe ref BmSDK.Engine.MaterialExpression.FExpressionInput Coordinate
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.MaterialExpression.FExpressionInput>(Ptr + 92);
 
-    /// <summary>
-    /// StructProperty: Time
-    /// </summary>
     public unsafe ref BmSDK.Engine.MaterialExpression.FExpressionInput Time
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.MaterialExpression.FExpressionInput>(Ptr + 120);
 
-    /// <summary>
-    /// FloatProperty: SpeedX
-    /// </summary>
     public unsafe float SpeedX
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 148); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 148); }
     }
 
-    /// <summary>
-    /// FloatProperty: SpeedY
-    /// </summary>
     public unsafe float SpeedY
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 152); }

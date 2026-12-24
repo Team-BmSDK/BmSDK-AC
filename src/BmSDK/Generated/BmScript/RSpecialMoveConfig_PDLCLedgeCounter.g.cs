@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RSpecialMoveConfig_PDLCLedgeCounter<br/>
-/// (size = 348)
-/// (flags = 4114)
-/// </summary>
 public partial class RSpecialMoveConfig_PDLCLedgeCounter : BmSDK.BmGame.RSpecialMoveConfig_RelativeAnimMove, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

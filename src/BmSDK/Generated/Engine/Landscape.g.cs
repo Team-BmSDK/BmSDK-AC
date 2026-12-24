@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: Landscape<br/>
-/// (size = 776)
-/// (flags = 142606482)
-/// </summary>
 public partial class Landscape : BmSDK.Engine.Info, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,38 +71,26 @@ public partial class Landscape : BmSDK.Engine.Info, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// Struct: FLandscapeWeightmapUsage
+    /// Structure storing channel usage for weightmap textures
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 16)]
     public partial record struct FLandscapeWeightmapUsage
     {
-        /// <summary>
-        /// ComponentProperty: ChannelUsage
-        /// </summary>
         public unsafe BmSDK.Engine.LandscapeComponent ChannelUsage_0
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.LandscapeComponent>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
-        /// <summary>
-        /// ComponentProperty: ChannelUsage
-        /// </summary>
         public unsafe BmSDK.Engine.LandscapeComponent ChannelUsage_1
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.LandscapeComponent>(Ptr + 4); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 4); }; }
         }
-        /// <summary>
-        /// ComponentProperty: ChannelUsage
-        /// </summary>
         public unsafe BmSDK.Engine.LandscapeComponent ChannelUsage_2
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.LandscapeComponent>(Ptr + 8); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 8); }; }
         }
-        /// <summary>
-        /// ComponentProperty: ChannelUsage
-        /// </summary>
         public unsafe BmSDK.Engine.LandscapeComponent ChannelUsage_3
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.LandscapeComponent>(Ptr + 12); }; }
@@ -119,41 +99,29 @@ public partial class Landscape : BmSDK.Engine.Info, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FLandscapeLayerInfo
+    /// Structure storing Layer Data
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 20)]
     public partial record struct FLandscapeLayerInfo
     {
-        /// <summary>
-        /// NameProperty: LayerName
-        /// </summary>
         public unsafe BmSDK.FName LayerName
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: Hardness
-        /// </summary>
         public unsafe float Hardness
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 8); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 8); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: bNoWeightBlend
-        /// </summary>
         public unsafe bool bNoWeightBlend
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 12) & 1) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 12); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 12); }; }
         }
 
-        /// <summary>
-        /// ObjectProperty: ThumbnailMIC
-        /// </summary>
         public unsafe BmSDK.Engine.MaterialInstanceConstant ThumbnailMIC
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.MaterialInstanceConstant>(Ptr + 16); }; }
@@ -162,7 +130,7 @@ public partial class Landscape : BmSDK.Engine.Info, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: LandscapeMaterial
+    /// Combined material used to render the landscape
     /// </summary>
     public unsafe BmSDK.Engine.Material LandscapeMaterial
     {
@@ -171,7 +139,7 @@ public partial class Landscape : BmSDK.Engine.Info, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// IntProperty: MaxLODLevel
+    /// Max LOD level to use when rendering
     /// </summary>
     public unsafe int MaxLODLevel
     {
@@ -180,7 +148,7 @@ public partial class Landscape : BmSDK.Engine.Info, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: LayerNames
+    /// Layers that can be painted on the landscape
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.FName> LayerNames
     {
@@ -188,9 +156,6 @@ public partial class Landscape : BmSDK.Engine.Info, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 436); }
     }
 
-    /// <summary>
-    /// ArrayProperty: LayerInfos
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.Landscape.FLandscapeLayerInfo> LayerInfos
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.Landscape.FLandscapeLayerInfo>>(Ptr + 448); }
@@ -198,7 +163,7 @@ public partial class Landscape : BmSDK.Engine.Info, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// MapProperty: MaterialInstanceConstantMap
+    /// Map of material instance constants used to for the components. Key is generated with ULandscapeComponent::GetLayerAllocationKey()
     /// </summary>
     public unsafe BmSDK.TMap<object, object> /* TODO */ MaterialInstanceConstantMap
     {
@@ -207,13 +172,14 @@ public partial class Landscape : BmSDK.Engine.Info, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StructProperty: LightmassSettings
+    /// The Lightmass settings for this object.
     /// </summary>
     public unsafe ref BmSDK.Engine.EngineTypes.FLightmassPrimitiveSettings LightmassSettings
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.EngineTypes.FLightmassPrimitiveSettings>(Ptr + 520);
 
     /// <summary>
-    /// IntProperty: StaticLightingResolution
+    /// The resolution to cache lighting at, in texels/patch.
+    /// <br/>A separate shadow-map is used for each terrain component, which is up to (MaxComponentSize * StaticLightingResolution + 1) pixels on a side. Must be a power of two, 1 &lt;= StaticLightingResolution &lt;= MaxTesselationLevel.
     /// </summary>
     public unsafe int StaticLightingResolution
     {
@@ -222,7 +188,7 @@ public partial class Landscape : BmSDK.Engine.Info, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: StreamingDistanceMultiplier
+    /// Allows artists to adjust the distance where textures using UV 0 are streamed in/out. 1.0 is the default, whereas a higher value increases the streamed-in resolution.
     /// </summary>
     public unsafe float StreamingDistanceMultiplier
     {
@@ -231,7 +197,7 @@ public partial class Landscape : BmSDK.Engine.Info, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: LandscapeComponents
+    /// The array of LandscapeComponent that are used by the landscape
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.LandscapeComponent> LandscapeComponents
     {
@@ -240,7 +206,7 @@ public partial class Landscape : BmSDK.Engine.Info, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: CollisionComponents
+    /// Array of LandscapeHeightfieldCollisionComponent
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.LandscapeHeightfieldCollisionComponent> CollisionComponents
     {
@@ -248,18 +214,12 @@ public partial class Landscape : BmSDK.Engine.Info, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 568); }
     }
 
-    /// <summary>
-    /// MapProperty: XYtoComponentMap
-    /// </summary>
     public unsafe BmSDK.TMap<object, object> /* TODO */ XYtoComponentMap
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TMap<object, object> /* TODO */>(Ptr + 580); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 580); }
     }
 
-    /// <summary>
-    /// MapProperty: XYtoCollisionComponentMap
-    /// </summary>
     public unsafe BmSDK.TMap<object, object> /* TODO */ XYtoCollisionComponentMap
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TMap<object, object> /* TODO */>(Ptr + 640); }
@@ -267,7 +227,7 @@ public partial class Landscape : BmSDK.Engine.Info, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// MapProperty: WeightmapUsageMap
+    /// Map of weightmap usage
     /// </summary>
     public unsafe BmSDK.TMap<object, object> /* TODO */ WeightmapUsageMap
     {
@@ -275,9 +235,6 @@ public partial class Landscape : BmSDK.Engine.Info, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 700); }
     }
 
-    /// <summary>
-    /// StructProperty: DataInterface
-    /// </summary>
     public unsafe System.IntPtr DataInterface
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<System.IntPtr>(Ptr + 760); }
@@ -285,7 +242,9 @@ public partial class Landscape : BmSDK.Engine.Info, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// IntProperty: ComponentSizeQuads
+    /// Data set at creation time
+    /// <para/>
+    /// Total number of quads in each component
     /// </summary>
     public unsafe int ComponentSizeQuads
     {
@@ -294,7 +253,7 @@ public partial class Landscape : BmSDK.Engine.Info, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// IntProperty: SubsectionSizeQuads
+    /// Number of quads for a subsection of a component. SubsectionSizeQuads+1 must be a power of two.
     /// </summary>
     public unsafe int SubsectionSizeQuads
     {
@@ -303,7 +262,7 @@ public partial class Landscape : BmSDK.Engine.Info, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// IntProperty: NumSubsections
+    /// Number of subsections in X and Y axis
     /// </summary>
     public unsafe int NumSubsections
     {

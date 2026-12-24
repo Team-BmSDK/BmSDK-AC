@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: DecalComponent<br/>
-/// (size = 700)
-/// (flags = 2290094226)
-/// </summary>
 public partial class DecalComponent : BmSDK.Engine.PrimitiveComponent, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -80,7 +72,7 @@ public partial class DecalComponent : BmSDK.Engine.PrimitiveComponent, BmSDK.IGa
 
     private static BmSDK.Function __fn_GetDecalMaterial;
     /// <summary>
-    /// Function: GetDecalMaterial
+    /// Accessor for decal material
     /// </summary>
     public unsafe virtual BmSDK.Engine.MaterialInterface GetDecalMaterial()
     {
@@ -100,7 +92,7 @@ public partial class DecalComponent : BmSDK.Engine.PrimitiveComponent, BmSDK.IGa
 
     private static BmSDK.Function __fn_SetDecalMaterial;
     /// <summary>
-    /// Function: SetDecalMaterial
+    /// setting decal material on decal component. This will force the decal to reattach
     /// </summary>
     public unsafe virtual void SetDecalMaterial(BmSDK.Engine.MaterialInterface NewDecalMaterial)
     {
@@ -121,7 +113,7 @@ public partial class DecalComponent : BmSDK.Engine.PrimitiveComponent, BmSDK.IGa
 
     private static BmSDK.Function __fn_ResetToDefaults;
     /// <summary>
-    /// Function: ResetToDefaults
+    /// detaches the component and resets the component's properties to the values of its template
     /// </summary>
     public unsafe virtual void ResetToDefaults()
     {
@@ -140,45 +132,54 @@ public partial class DecalComponent : BmSDK.Engine.PrimitiveComponent, BmSDK.IGa
     }
 
     /// <summary>
-    /// Enum: EFilterMode
+    /// Specifies how the decal application filter should be interpreted.
     /// </summary>
     public enum EFilterMode : byte
     {
+        /// <summary>
+        /// Filter is ignored.
+        /// </summary>
         FM_None = 0,
+        /// <summary>
+        /// Filter specifies list of components to ignore.
+        /// </summary>
         FM_Ignore = 1,
+        /// <summary>
+        /// Filter specifies list of components to affect.
+        /// </summary>
         FM_Affect = 2,
         FM_MAX = 3,
     }
 
-    /// <summary>
-    /// Enum: EDecalTransform
-    /// </summary>
     public enum EDecalTransform : byte
     {
+        /// <summary>
+        /// Location/Orientation are obtained from the owning actor's absolute world coordinates
+        /// </summary>
         DecalTransform_OwnerAbsolute = 0,
+        /// <summary>
+        /// Location/Orientation are transformed relative to the owning actor's coordinates
+        /// </summary>
         DecalTransform_OwnerRelative = 1,
+        /// <summary>
+        /// Location/Orientation are relative to the original spawn point in world coordinates
+        /// </summary>
         DecalTransform_SpawnRelative = 2,
         DecalTransform_MAX = 3,
     }
 
     /// <summary>
-    /// Struct: FDecalReceiver
+    /// A decal receiver and its associated render data.
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 8)]
     public partial record struct FDecalReceiver
     {
-        /// <summary>
-        /// ComponentProperty: Component
-        /// </summary>
         public unsafe BmSDK.Engine.PrimitiveComponent Component
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.PrimitiveComponent>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// StructProperty: RenderData
-        /// </summary>
         public unsafe System.IntPtr RenderData
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<System.IntPtr>(Ptr + 4); }; }
@@ -187,7 +188,7 @@ public partial class DecalComponent : BmSDK.Engine.PrimitiveComponent, BmSDK.IGa
     }
 
     /// <summary>
-    /// ObjectProperty: DecalMaterial
+    /// Decal material.
     /// </summary>
     public unsafe BmSDK.Engine.MaterialInterface DecalMaterial
     {
@@ -196,7 +197,7 @@ public partial class DecalComponent : BmSDK.Engine.PrimitiveComponent, BmSDK.IGa
     }
 
     /// <summary>
-    /// FloatProperty: Width
+    /// Decal world space width.
     /// </summary>
     public unsafe float Width
     {
@@ -205,7 +206,7 @@ public partial class DecalComponent : BmSDK.Engine.PrimitiveComponent, BmSDK.IGa
     }
 
     /// <summary>
-    /// FloatProperty: Height
+    /// Decal world space height.
     /// </summary>
     public unsafe float Height
     {
@@ -214,7 +215,7 @@ public partial class DecalComponent : BmSDK.Engine.PrimitiveComponent, BmSDK.IGa
     }
 
     /// <summary>
-    /// FloatProperty: TileX
+    /// Decal tiling along the tangent.
     /// </summary>
     public unsafe float TileX
     {
@@ -223,7 +224,7 @@ public partial class DecalComponent : BmSDK.Engine.PrimitiveComponent, BmSDK.IGa
     }
 
     /// <summary>
-    /// FloatProperty: TileY
+    /// Decal tiling along the binormal.
     /// </summary>
     public unsafe float TileY
     {
@@ -232,7 +233,7 @@ public partial class DecalComponent : BmSDK.Engine.PrimitiveComponent, BmSDK.IGa
     }
 
     /// <summary>
-    /// FloatProperty: OffsetX
+    /// Decal offset along the tangent.
     /// </summary>
     public unsafe float OffsetX
     {
@@ -241,7 +242,7 @@ public partial class DecalComponent : BmSDK.Engine.PrimitiveComponent, BmSDK.IGa
     }
 
     /// <summary>
-    /// FloatProperty: OffsetY
+    /// Decal offset along the binormal.
     /// </summary>
     public unsafe float OffsetY
     {
@@ -250,7 +251,7 @@ public partial class DecalComponent : BmSDK.Engine.PrimitiveComponent, BmSDK.IGa
     }
 
     /// <summary>
-    /// FloatProperty: DecalRotation
+    /// Decal in-plane rotation, in degrees.
     /// </summary>
     public unsafe float DecalRotation
     {
@@ -259,7 +260,7 @@ public partial class DecalComponent : BmSDK.Engine.PrimitiveComponent, BmSDK.IGa
     }
 
     /// <summary>
-    /// FloatProperty: FieldOfView
+    /// Horizontal field of view.
     /// </summary>
     public unsafe float FieldOfView
     {
@@ -268,7 +269,7 @@ public partial class DecalComponent : BmSDK.Engine.PrimitiveComponent, BmSDK.IGa
     }
 
     /// <summary>
-    /// FloatProperty: NearPlane
+    /// Near plane clip distance.
     /// </summary>
     public unsafe float NearPlane
     {
@@ -277,7 +278,7 @@ public partial class DecalComponent : BmSDK.Engine.PrimitiveComponent, BmSDK.IGa
     }
 
     /// <summary>
-    /// FloatProperty: FarPlane
+    /// Far plane clip distance.
     /// </summary>
     public unsafe float FarPlane
     {
@@ -286,43 +287,44 @@ public partial class DecalComponent : BmSDK.Engine.PrimitiveComponent, BmSDK.IGa
     }
 
     /// <summary>
-    /// StructProperty: Location
+    /// Decal's frustum location, set in code or copied from DecalActor in UnrealEd.
     /// </summary>
     public unsafe ref System.Numerics.Vector3 Location
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 448);
 
     /// <summary>
-    /// StructProperty: Orientation
+    /// Decal's frustum orientation, set in code or copied from DecalActor in UnrealEd.
     /// </summary>
     public unsafe ref BmSDK.Rotator Orientation
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Rotator>(Ptr + 460);
 
     /// <summary>
-    /// StructProperty: HitLocation
+    /// Decal's impact location, as computed by eg weapon trace.
     /// </summary>
     public unsafe ref System.Numerics.Vector3 HitLocation
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 472);
 
     /// <summary>
-    /// StructProperty: HitNormal
+    /// Decal's impact normal, as computed by eg weapon trace.
     /// </summary>
     public unsafe ref System.Numerics.Vector3 HitNormal
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 484);
 
     /// <summary>
-    /// StructProperty: HitTangent
+    /// Decal's impact tangent, as computed by eg weapon trace.
     /// </summary>
     public unsafe ref System.Numerics.Vector3 HitTangent
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 496);
 
     /// <summary>
-    /// StructProperty: HitBinormal
+    /// Decal's impact binormal, as computed by eg weapon trace.
     /// </summary>
     public unsafe ref System.Numerics.Vector3 HitBinormal
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 508);
 
     /// <summary>
-    /// BoolProperty: bNoClip
+    /// If FALSE (the default), use precise clipping to compute the decal geometry.
+    /// <br/>If TRUE, decal geometry generation is faster, but the decal material will have to use clamped texture coordinates.
     /// </summary>
     public unsafe bool bNoClip
     {
@@ -331,7 +333,7 @@ public partial class DecalComponent : BmSDK.Engine.PrimitiveComponent, BmSDK.IGa
     }
 
     /// <summary>
-    /// BoolProperty: bStaticDecal
+    /// TRUE for decals created in the editor, FALSE for decals created at runtime.
     /// </summary>
     public unsafe bool bStaticDecal
     {
@@ -340,7 +342,7 @@ public partial class DecalComponent : BmSDK.Engine.PrimitiveComponent, BmSDK.IGa
     }
 
     /// <summary>
-    /// BoolProperty: bProjectOnBackfaces
+    /// If FALSE (the default), don't project decal onto back-facing polygons.
     /// </summary>
     public unsafe bool bProjectOnBackfaces
     {
@@ -349,7 +351,7 @@ public partial class DecalComponent : BmSDK.Engine.PrimitiveComponent, BmSDK.IGa
     }
 
     /// <summary>
-    /// BoolProperty: bProjectOnHidden
+    /// If FALSE (the default), don't project decal onto hidden receivers.
     /// </summary>
     public unsafe bool bProjectOnHidden
     {
@@ -358,7 +360,7 @@ public partial class DecalComponent : BmSDK.Engine.PrimitiveComponent, BmSDK.IGa
     }
 
     /// <summary>
-    /// BoolProperty: bProjectOnBSP
+    /// If FALSE, don't project decal onto BSP.
     /// </summary>
     public unsafe bool bProjectOnBSP
     {
@@ -367,7 +369,7 @@ public partial class DecalComponent : BmSDK.Engine.PrimitiveComponent, BmSDK.IGa
     }
 
     /// <summary>
-    /// BoolProperty: bProjectOnStaticMeshes
+    /// If FALSE, don't project decal onto static meshes.
     /// </summary>
     public unsafe bool bProjectOnStaticMeshes
     {
@@ -376,7 +378,7 @@ public partial class DecalComponent : BmSDK.Engine.PrimitiveComponent, BmSDK.IGa
     }
 
     /// <summary>
-    /// BoolProperty: bProjectOnSkeletalMeshes
+    /// If FALSE, don't project decal onto skeletal meshes.
     /// </summary>
     public unsafe bool bProjectOnSkeletalMeshes
     {
@@ -385,7 +387,7 @@ public partial class DecalComponent : BmSDK.Engine.PrimitiveComponent, BmSDK.IGa
     }
 
     /// <summary>
-    /// BoolProperty: bProjectOnTerrain
+    /// If FALSE, don't project decal onto terrain.
     /// </summary>
     public unsafe bool bProjectOnTerrain
     {
@@ -394,7 +396,7 @@ public partial class DecalComponent : BmSDK.Engine.PrimitiveComponent, BmSDK.IGa
     }
 
     /// <summary>
-    /// BoolProperty: bFlipBackfaceDirection
+    /// If TRUE, invert the direction considered to be backfacing receiver triangles. Set e.g. when decal actors are mirrored.
     /// </summary>
     public unsafe bool bFlipBackfaceDirection
     {
@@ -403,7 +405,7 @@ public partial class DecalComponent : BmSDK.Engine.PrimitiveComponent, BmSDK.IGa
     }
 
     /// <summary>
-    /// BoolProperty: bMovableDecal
+    /// If TRUE, then the decal will recompute its receivers whenever its transform is updated. Allowing for dynamic movable decals
     /// </summary>
     public unsafe bool bMovableDecal
     {
@@ -412,7 +414,7 @@ public partial class DecalComponent : BmSDK.Engine.PrimitiveComponent, BmSDK.IGa
     }
 
     /// <summary>
-    /// BoolProperty: bHasBeenAttached
+    /// TRUE if the decal has already been attached once. Allows for static decals to be reattached
     /// </summary>
     public unsafe bool bHasBeenAttached
     {
@@ -421,7 +423,7 @@ public partial class DecalComponent : BmSDK.Engine.PrimitiveComponent, BmSDK.IGa
     }
 
     /// <summary>
-    /// ComponentProperty: HitComponent
+    /// If non-NULL, consider HitComponent only when computing receivers.
     /// </summary>
     public unsafe BmSDK.Engine.PrimitiveComponent HitComponent
     {
@@ -430,7 +432,7 @@ public partial class DecalComponent : BmSDK.Engine.PrimitiveComponent, BmSDK.IGa
     }
 
     /// <summary>
-    /// NameProperty: HitBone
+    /// The name of hit bone.
     /// </summary>
     public unsafe BmSDK.FName HitBone
     {
@@ -439,7 +441,7 @@ public partial class DecalComponent : BmSDK.Engine.PrimitiveComponent, BmSDK.IGa
     }
 
     /// <summary>
-    /// IntProperty: HitNodeIndex
+    /// If not -1, specifies the index of the BSP node that was hit.
     /// </summary>
     public unsafe int HitNodeIndex
     {
@@ -448,7 +450,7 @@ public partial class DecalComponent : BmSDK.Engine.PrimitiveComponent, BmSDK.IGa
     }
 
     /// <summary>
-    /// IntProperty: HitLevelIndex
+    /// If not -1, specifies the level into the world's level array of the BSP node that was hit.
     /// </summary>
     public unsafe int HitLevelIndex
     {
@@ -457,7 +459,7 @@ public partial class DecalComponent : BmSDK.Engine.PrimitiveComponent, BmSDK.IGa
     }
 
     /// <summary>
-    /// IntProperty: FracturedStaticMeshComponentIndex
+    /// If not -1, specifies the index of the FracturedStaticMeshComponent we hit
     /// </summary>
     public unsafe int FracturedStaticMeshComponentIndex
     {
@@ -466,7 +468,7 @@ public partial class DecalComponent : BmSDK.Engine.PrimitiveComponent, BmSDK.IGa
     }
 
     /// <summary>
-    /// ArrayProperty: HitNodeIndices
+    /// Used to pass information of which BSP nodes where hit
     /// </summary>
     public unsafe BmSDK.TArray<int> HitNodeIndices
     {
@@ -475,7 +477,7 @@ public partial class DecalComponent : BmSDK.Engine.PrimitiveComponent, BmSDK.IGa
     }
 
     /// <summary>
-    /// ArrayProperty: DecalReceivers
+    /// List of receivers to which this decal is attached.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.DecalComponent.FDecalReceiver> DecalReceivers
     {
@@ -484,7 +486,7 @@ public partial class DecalComponent : BmSDK.Engine.PrimitiveComponent, BmSDK.IGa
     }
 
     /// <summary>
-    /// ArrayProperty: StaticReceivers
+    /// List of receivers for static decals. Empty if the decal has bStaticDecal=FALSE.
     /// </summary>
     public unsafe BmSDK.TArray<System.IntPtr> StaticReceivers
     {
@@ -493,7 +495,7 @@ public partial class DecalComponent : BmSDK.Engine.PrimitiveComponent, BmSDK.IGa
     }
 
     /// <summary>
-    /// StructProperty: ReleaseResourcesFence
+    /// Command fence used to shut down properly.
     /// </summary>
     public unsafe System.IntPtr ReleaseResourcesFence
     {
@@ -502,7 +504,7 @@ public partial class DecalComponent : BmSDK.Engine.PrimitiveComponent, BmSDK.IGa
     }
 
     /// <summary>
-    /// ArrayProperty: Planes
+    /// Ortho planes.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.GameObject.FPlane> Planes
     {
@@ -510,18 +512,12 @@ public partial class DecalComponent : BmSDK.Engine.PrimitiveComponent, BmSDK.IGa
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 588); }
     }
 
-    /// <summary>
-    /// FloatProperty: DepthBias
-    /// </summary>
     public unsafe float DepthBias
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 600); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 600); }
     }
 
-    /// <summary>
-    /// FloatProperty: SlopeScaleDepthBias
-    /// </summary>
     public unsafe float SlopeScaleDepthBias
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 604); }
@@ -529,7 +525,7 @@ public partial class DecalComponent : BmSDK.Engine.PrimitiveComponent, BmSDK.IGa
     }
 
     /// <summary>
-    /// IntProperty: SortOrder
+    /// Controls the order in which decal elements are rendered. Higher values draw later (on top).
     /// </summary>
     public unsafe int SortOrder
     {
@@ -538,7 +534,7 @@ public partial class DecalComponent : BmSDK.Engine.PrimitiveComponent, BmSDK.IGa
     }
 
     /// <summary>
-    /// FloatProperty: BackfaceAngle
+    /// Dot product of the minimum angle that surfaces can make with the decal normal to be considered backfacing.
     /// </summary>
     public unsafe float BackfaceAngle
     {
@@ -547,13 +543,13 @@ public partial class DecalComponent : BmSDK.Engine.PrimitiveComponent, BmSDK.IGa
     }
 
     /// <summary>
-    /// StructProperty: BlendRange
+    /// Start/End blend range specified as an angle in degrees. Controls where to start blending out the decal on a surface
     /// </summary>
     public unsafe ref System.Numerics.Vector2 BlendRange
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector2>(Ptr + 616);
 
     /// <summary>
-    /// ByteProperty: DecalTransform
+    /// Determines how the Location/Orientation of the decal are used
     /// </summary>
     public unsafe BmSDK.Engine.DecalComponent.EDecalTransform DecalTransform
     {
@@ -562,7 +558,7 @@ public partial class DecalComponent : BmSDK.Engine.PrimitiveComponent, BmSDK.IGa
     }
 
     /// <summary>
-    /// ByteProperty: FilterMode
+    /// Current filter application mode.
     /// </summary>
     public unsafe BmSDK.Engine.DecalComponent.EFilterMode FilterMode
     {
@@ -571,7 +567,7 @@ public partial class DecalComponent : BmSDK.Engine.PrimitiveComponent, BmSDK.IGa
     }
 
     /// <summary>
-    /// ArrayProperty: Filter
+    /// Component filter.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.Actor> Filter
     {
@@ -580,7 +576,7 @@ public partial class DecalComponent : BmSDK.Engine.PrimitiveComponent, BmSDK.IGa
     }
 
     /// <summary>
-    /// ArrayProperty: ReceiverImages
+    /// Hack: Gears hack to avoid an octree look-up for level-placed decals. To be replaced with receiver serialization after ship.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.PrimitiveComponent> ReceiverImages
     {
@@ -589,26 +585,20 @@ public partial class DecalComponent : BmSDK.Engine.PrimitiveComponent, BmSDK.IGa
     }
 
     /// <summary>
-    /// StructProperty: ParentRelativeLocation
+    /// Decal location relative to parent transform used with DecalTransform_OwnerRelative mode
     /// </summary>
     public unsafe ref System.Numerics.Vector3 ParentRelativeLocation
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 652);
 
     /// <summary>
-    /// StructProperty: ParentRelativeOrientation
+    /// Decal orientation vector relative to parent transform used with DecalTransform_OwnerRelative mode
     /// </summary>
     public unsafe ref BmSDK.Rotator ParentRelativeOrientation
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Rotator>(Ptr + 664);
 
-    /// <summary>
-    /// StructProperty: OriginalParentRelativeLocation
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 OriginalParentRelativeLocation
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 676);
 
-    /// <summary>
-    /// StructProperty: OriginalParentRelativeOrientationVec
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 OriginalParentRelativeOrientationVec
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 688);
 }

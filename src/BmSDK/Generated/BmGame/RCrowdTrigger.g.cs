@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RCrowdTrigger<br/>
-/// (size = 452)
-/// (flags = 142606994)
-/// </summary>
 public partial class RCrowdTrigger : BmSDK.Engine.Actor, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,36 +70,24 @@ public partial class RCrowdTrigger : BmSDK.Engine.Actor, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<RCrowdTrigger>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// ObjectProperty: CurrPawn
-    /// </summary>
     public unsafe BmSDK.Engine.Pawn CurrPawn
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Pawn>(Ptr + 428); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 428); }
     }
 
-    /// <summary>
-    /// IntProperty: ChecksPerFrame
-    /// </summary>
     public unsafe int ChecksPerFrame
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 432); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 432); }
     }
 
-    /// <summary>
-    /// FloatProperty: CheckRadius
-    /// </summary>
     public unsafe float CheckRadius
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 436); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 436); }
     }
 
-    /// <summary>
-    /// ArrayProperty: TouchingPawns
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.Pawn> TouchingPawns
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.Pawn>>(Ptr + 440); }

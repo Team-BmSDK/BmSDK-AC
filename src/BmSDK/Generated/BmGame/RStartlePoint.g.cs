@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RStartlePoint<br/>
-/// (size = 433)
-/// (flags = 8389138)
-/// </summary>
 public partial class RStartlePoint : BmSDK.BmGame.RDummyTarget, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RStartlePoint : BmSDK.BmGame.RDummyTarget, BmSDK.IGameObjec
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_GetTargetLocString;
-    /// <summary>
-    /// Function: GetTargetLocString
-    /// </summary>
     public unsafe virtual BmSDK.FString GetTargetLocString()
     {
         if (__fn_GetTargetLocString?.IsValid != true) __fn_GetTargetLocString = this.FindFunction("GetTargetLocString", true);
@@ -92,9 +81,6 @@ public partial class RStartlePoint : BmSDK.BmGame.RDummyTarget, BmSDK.IGameObjec
     }
 
     private static BmSDK.Function __fn_Trigger;
-    /// <summary>
-    /// Function: Trigger
-    /// </summary>
     public unsafe virtual void Trigger()
     {
         if (__fn_Trigger?.IsValid != true) __fn_Trigger = this.FindFunction("Trigger", true);
@@ -104,9 +90,6 @@ public partial class RStartlePoint : BmSDK.BmGame.RDummyTarget, BmSDK.IGameObjec
         return;
     }
 
-    /// <summary>
-    /// Enum: StartleType
-    /// </summary>
     public enum StartleType : byte
     {
         ST_Furnace = 0,
@@ -115,18 +98,12 @@ public partial class RStartlePoint : BmSDK.BmGame.RDummyTarget, BmSDK.IGameObjec
         ST_MAX = 3,
     }
 
-    /// <summary>
-    /// FloatProperty: LastTriggerTime
-    /// </summary>
     public unsafe float LastTriggerTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 428); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 428); }
     }
 
-    /// <summary>
-    /// ByteProperty: ReactionType
-    /// </summary>
     public unsafe BmSDK.BmGame.RStartlePoint.StartleType ReactionType
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RStartlePoint.StartleType>(Ptr + 432); }

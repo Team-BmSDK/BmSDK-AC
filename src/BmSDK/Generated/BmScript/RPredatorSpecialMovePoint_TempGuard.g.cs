@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RPredatorSpecialMovePoint_TempGuard<br/>
-/// (size = 464)
-/// (flags = 8389138)
-/// </summary>
 public partial class RPredatorSpecialMovePoint_TempGuard : BmSDK.BmScript.RPredatorSpecialMovePoint, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RPredatorSpecialMovePoint_TempGuard : BmSDK.BmScript.RPreda
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_GetUseTime;
-    /// <summary>
-    /// Function: GetUseTime
-    /// </summary>
     public unsafe virtual float GetUseTime()
     {
         if (__fn_GetUseTime?.IsValid != true) __fn_GetUseTime = this.FindFunction("GetUseTime", true);
@@ -92,9 +81,6 @@ public partial class RPredatorSpecialMovePoint_TempGuard : BmSDK.BmScript.RPreda
     }
 
     private static BmSDK.FName __name_UnlinkToActor;
-    /// <summary>
-    /// Function: UnlinkToActor
-    /// </summary>
     public unsafe override bool UnlinkToActor(BmSDK.Engine.Actor LinkTarget)
     {
         if (__name_UnlinkToActor.Index == 0) __name_UnlinkToActor = new("UnlinkToActor");
@@ -106,9 +92,6 @@ public partial class RPredatorSpecialMovePoint_TempGuard : BmSDK.BmScript.RPreda
     }
 
     private static BmSDK.FName __name_LinkToActor;
-    /// <summary>
-    /// Function: LinkToActor
-    /// </summary>
     public unsafe override bool LinkToActor(BmSDK.Engine.Actor LinkTarget)
     {
         if (__name_LinkToActor.Index == 0) __name_LinkToActor = new("LinkToActor");
@@ -120,9 +103,6 @@ public partial class RPredatorSpecialMovePoint_TempGuard : BmSDK.BmScript.RPreda
     }
 
     private static BmSDK.FName __name_AddActionsToQueue;
-    /// <summary>
-    /// Function: AddActionsToQueue
-    /// </summary>
     public unsafe override void AddActionsToQueue(BmSDK.BmGame.RAEC_Search_Sub_PredatorPoint UserAEC, BmSDK.FString ActionID)
     {
         if (__name_AddActionsToQueue.Index == 0) __name_AddActionsToQueue = new("AddActionsToQueue");
@@ -134,36 +114,24 @@ public partial class RPredatorSpecialMovePoint_TempGuard : BmSDK.BmScript.RPreda
         return;
     }
 
-    /// <summary>
-    /// ArrayProperty: WatchPoints
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.Actor> WatchPoints
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.Actor>>(Ptr + 440); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 440); }
     }
 
-    /// <summary>
-    /// FloatProperty: MinUseTime
-    /// </summary>
     public unsafe float MinUseTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 452); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 452); }
     }
 
-    /// <summary>
-    /// FloatProperty: MaxUseTime
-    /// </summary>
     public unsafe float MaxUseTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 456); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 456); }
     }
 
-    /// <summary>
-    /// ObjectProperty: CurrAEC
-    /// </summary>
     public unsafe BmSDK.BmGame.RAEC_Search_Sub_PredatorPoint CurrAEC
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RAEC_Search_Sub_PredatorPoint>(Ptr + 460); }

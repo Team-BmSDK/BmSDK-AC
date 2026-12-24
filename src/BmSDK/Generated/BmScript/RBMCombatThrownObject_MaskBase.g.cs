@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// ABSTRACT Class: RBMCombatThrownObject_MaskBase<br/>
-/// (size = 728)
-/// (flags = 8389139)
-/// </summary>
 public partial class RBMCombatThrownObject_MaskBase : BmSDK.BmGame.RBMCombatThrownObject, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -74,9 +66,6 @@ public partial class RBMCombatThrownObject_MaskBase : BmSDK.BmGame.RBMCombatThro
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_HitSomething;
-    /// <summary>
-    /// Function: HitSomething
-    /// </summary>
     public unsafe override void HitSomething(BmSDK.BmGame.RPawnCombat HitPawn, float Speed)
     {
         if (__name_HitSomething.Index == 0) __name_HitSomething = new("HitSomething");
@@ -89,9 +78,6 @@ public partial class RBMCombatThrownObject_MaskBase : BmSDK.BmGame.RBMCombatThro
     }
 
     private static BmSDK.FName __name_ThrowWithVelocity;
-    /// <summary>
-    /// Function: ThrowWithVelocity
-    /// </summary>
     public unsafe override void ThrowWithVelocity(System.Numerics.Vector3 NewVel, System.Numerics.Vector3 NewAngVel = default)
     {
         if (__name_ThrowWithVelocity.Index == 0) __name_ThrowWithVelocity = new("ThrowWithVelocity");
@@ -103,18 +89,12 @@ public partial class RBMCombatThrownObject_MaskBase : BmSDK.BmGame.RBMCombatThro
         return;
     }
 
-    /// <summary>
-    /// FloatProperty: SmashOnThrowChance
-    /// </summary>
     public unsafe float SmashOnThrowChance
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 720); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 720); }
     }
 
-    /// <summary>
-    /// ComponentProperty: breakFX
-    /// </summary>
     public unsafe BmSDK.Engine.ParticleSystemComponent breakFX
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.ParticleSystemComponent>(Ptr + 724); }

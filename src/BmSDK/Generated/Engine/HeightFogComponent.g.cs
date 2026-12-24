@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: HeightFogComponent<br/>
-/// (size = 100)
-/// (flags = 134230162)
-/// </summary>
 public partial class HeightFogComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -80,8 +72,11 @@ public partial class HeightFogComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
 
     private static BmSDK.Function __fn_SetEnabled;
     /// <summary>
-    /// Function: SetEnabled
+    /// Changes the enabled state of the height fog component.
     /// </summary>
+    /// <param name="bSetEnabled">
+    /// The new value for bEnabled.
+    /// </param>
     public unsafe virtual void SetEnabled(bool bSetEnabled)
     {
         if (__fn_SetEnabled?.IsValid != true) __fn_SetEnabled = this.FindFunction("SetEnabled", true);
@@ -100,7 +95,7 @@ public partial class HeightFogComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
     }
 
     /// <summary>
-    /// BoolProperty: bEnabled
+    /// True if the fog is enabled.
     /// </summary>
     public unsafe bool bEnabled
     {
@@ -109,7 +104,7 @@ public partial class HeightFogComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
     }
 
     /// <summary>
-    /// FloatProperty: Height
+    /// z-height for the fog plane - updated by the owning actor
     /// </summary>
     public unsafe float Height
     {
@@ -118,7 +113,7 @@ public partial class HeightFogComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
     }
 
     /// <summary>
-    /// FloatProperty: Density
+    /// affects the scale for the fog layer's thickness
     /// </summary>
     public unsafe float Density
     {
@@ -127,7 +122,7 @@ public partial class HeightFogComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
     }
 
     /// <summary>
-    /// FloatProperty: LightBrightness
+    /// affects the inscattering color
     /// </summary>
     public unsafe float LightBrightness
     {
@@ -136,13 +131,13 @@ public partial class HeightFogComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
     }
 
     /// <summary>
-    /// StructProperty: LightColor
+    /// Fog color to blend with the scene
     /// </summary>
     public unsafe ref BmSDK.GameObject.FColor LightColor
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FColor>(Ptr + 88);
 
     /// <summary>
-    /// FloatProperty: ExtinctionDistance
+    /// The distance at which light passing through the fog is 100% extinguished.
     /// </summary>
     public unsafe float ExtinctionDistance
     {
@@ -151,7 +146,7 @@ public partial class HeightFogComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
     }
 
     /// <summary>
-    /// FloatProperty: StartDistance
+    /// distance at which fog starts affecting the scene
     /// </summary>
     public unsafe float StartDistance
     {

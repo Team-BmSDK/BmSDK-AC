@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: MaterialExpressionTransform<br/>
-/// (size = 122)
-/// (flags = 134226066)
-/// </summary>
 public partial class MaterialExpressionTransform : BmSDK.Engine.MaterialExpression, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,7 +71,7 @@ public partial class MaterialExpressionTransform : BmSDK.Engine.MaterialExpressi
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// Enum: EMaterialVectorCoordTransform
+    /// Destination coordinate space of the vector
     /// </summary>
     public enum EMaterialVectorCoordTransform : byte
     {
@@ -91,7 +83,7 @@ public partial class MaterialExpressionTransform : BmSDK.Engine.MaterialExpressi
     }
 
     /// <summary>
-    /// Enum: EMaterialVectorCoordTransformSource
+    /// Source coordinate space of the vector
     /// </summary>
     public enum EMaterialVectorCoordTransformSource : byte
     {
@@ -102,13 +94,13 @@ public partial class MaterialExpressionTransform : BmSDK.Engine.MaterialExpressi
     }
 
     /// <summary>
-    /// StructProperty: Input
+    /// input expression for this transform
     /// </summary>
     public unsafe ref BmSDK.Engine.MaterialExpression.FExpressionInput Input
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.MaterialExpression.FExpressionInput>(Ptr + 92);
 
     /// <summary>
-    /// ByteProperty: TransformSourceType
+    /// Source coordinate space of the vector
     /// </summary>
     public unsafe BmSDK.Engine.MaterialExpressionTransform.EMaterialVectorCoordTransformSource TransformSourceType
     {
@@ -117,7 +109,7 @@ public partial class MaterialExpressionTransform : BmSDK.Engine.MaterialExpressi
     }
 
     /// <summary>
-    /// ByteProperty: TransformType
+    /// Destination coordinate space of the vector
     /// </summary>
     public unsafe BmSDK.Engine.MaterialExpressionTransform.EMaterialVectorCoordTransform TransformType
     {

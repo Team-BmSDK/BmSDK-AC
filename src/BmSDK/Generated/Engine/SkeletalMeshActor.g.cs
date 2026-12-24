@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: SkeletalMeshActor<br/>
-/// (size = 496)
-/// (flags = 142606482)
-/// </summary>
 public partial class SkeletalMeshActor : BmSDK.Engine.Actor, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -80,8 +72,15 @@ public partial class SkeletalMeshActor : BmSDK.Engine.Actor, BmSDK.IGameObject
 
     private static BmSDK.FName __name_CreateForceField;
     /// <summary>
-    /// Function: CreateForceField
+    /// Called by AnimNotify_ForceField
+    /// <br/>Looks for a socket name first then bone name
     /// </summary>
+    /// <param name="AnimNotifyData">
+    /// The AnimNotify_ForceField which will have all of the various params on it
+    /// </param>
+    /// <returns>
+    /// bool true if the forcefield was created, false if not;
+    /// </returns>
     public unsafe override bool CreateForceField(BmSDK.Engine.AnimNotify_ForceField AnimNotifyData)
     {
         if (__name_CreateForceField.Index == 0) __name_CreateForceField = new("CreateForceField");
@@ -94,7 +93,7 @@ public partial class SkeletalMeshActor : BmSDK.Engine.Actor, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_SkelMeshActorOnParticleSystemFinished;
     /// <summary>
-    /// Function: SkelMeshActorOnParticleSystemFinished
+    /// We so we detach the Component once we are done playing it
     /// </summary>
     public unsafe virtual void SkelMeshActorOnParticleSystemFinished(BmSDK.Engine.ParticleSystemComponent PSC)
     {
@@ -108,8 +107,15 @@ public partial class SkeletalMeshActor : BmSDK.Engine.Actor, BmSDK.IGameObject
 
     private static BmSDK.FName __name_PlayParticleEffect;
     /// <summary>
-    /// Function: PlayParticleEffect
+    /// Called by AnimNotify_PlayParticleEffect
+    /// <br/>Looks for a socket name first then bone name
     /// </summary>
+    /// <param name="AnimNotifyData">
+    /// The AnimNotify_PlayParticleEffect which will have all of the various params on it
+    /// </param>
+    /// <returns>
+    /// bool true if the particle effect was played, false if not;
+    /// </returns>
     public unsafe override bool PlayParticleEffect(BmSDK.Engine.AnimNotify_PlayParticleEffect AnimNotifyData)
     {
         if (__name_PlayParticleEffect.Index == 0) __name_PlayParticleEffect = new("PlayParticleEffect");
@@ -122,7 +128,7 @@ public partial class SkeletalMeshActor : BmSDK.Engine.Actor, BmSDK.IGameObject
 
     private static BmSDK.FName __name_TakeDamage;
     /// <summary>
-    /// Function: TakeDamage
+    /// Default behaviour when shot is to apply an impulse and kick the KActor.
     /// </summary>
     public unsafe override void TakeDamage(int Damage, BmSDK.Engine.Controller EventInstigator, System.Numerics.Vector3 HitLocation, System.Numerics.Vector3 Momentum, BmSDK.Class DamageType, BmSDK.Engine.Actor.FTraceHitInfo HitInfo = default, BmSDK.Engine.Actor DamageCauser = default)
     {
@@ -142,7 +148,7 @@ public partial class SkeletalMeshActor : BmSDK.Engine.Actor, BmSDK.IGameObject
 
     private static BmSDK.FName __name_DoKismetAttachment;
     /// <summary>
-    /// Function: DoKismetAttachment
+    /// Performs actual attachment. Can be subclassed for class specific behaviors.
     /// </summary>
     public unsafe override void DoKismetAttachment(BmSDK.Engine.Actor Attachment, BmSDK.Engine.SeqAct_AttachToActor Action)
     {
@@ -156,9 +162,6 @@ public partial class SkeletalMeshActor : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_ShutDown;
-    /// <summary>
-    /// Function: ShutDown
-    /// </summary>
     public unsafe override void ShutDown()
     {
         if (__name_ShutDown.Index == 0) __name_ShutDown = new("ShutDown");
@@ -169,9 +172,6 @@ public partial class SkeletalMeshActor : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_OnSetMaterialInstance;
-    /// <summary>
-    /// Function: OnSetMaterialInstance
-    /// </summary>
     public unsafe virtual void OnSetMaterialInstance(BmSDK.Engine.RSeqAct_SetMaterialInstance Action)
     {
         if (__fn_OnSetMaterialInstance?.IsValid != true) __fn_OnSetMaterialInstance = this.FindFunction("OnSetMaterialInstance", true);
@@ -184,7 +184,7 @@ public partial class SkeletalMeshActor : BmSDK.Engine.Actor, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_OnSetSkelControlTarget;
     /// <summary>
-    /// Function: OnSetSkelControlTarget
+    /// Handle action to set skel control target from kismet.
     /// </summary>
     public unsafe virtual void OnSetSkelControlTarget(BmSDK.Engine.SeqAct_SetSkelControlTarget Action)
     {
@@ -198,7 +198,7 @@ public partial class SkeletalMeshActor : BmSDK.Engine.Actor, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_OnUpdatePhysBonesFromAnim;
     /// <summary>
-    /// Function: OnUpdatePhysBonesFromAnim
+    /// Handle action that forces bodies to sync to their animated location
     /// </summary>
     public unsafe virtual void OnUpdatePhysBonesFromAnim(BmSDK.Engine.SeqAct_UpdatePhysBonesFromAnim Action)
     {
@@ -211,9 +211,6 @@ public partial class SkeletalMeshActor : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_OnSetMesh;
-    /// <summary>
-    /// Function: OnSetMesh
-    /// </summary>
     public unsafe virtual void OnSetMesh(BmSDK.Engine.SeqAct_SetMesh Action)
     {
         if (__fn_OnSetMesh?.IsValid != true) __fn_OnSetMesh = this.FindFunction("OnSetMesh", true);
@@ -226,7 +223,7 @@ public partial class SkeletalMeshActor : BmSDK.Engine.Actor, BmSDK.IGameObject
 
     private static BmSDK.FName __name_IsActorPlayingFaceFXAnim;
     /// <summary>
-    /// Function: IsActorPlayingFaceFXAnim
+    /// Returns TRUE if this actor is playing a FaceFX anim.
     /// </summary>
     public unsafe override bool IsActorPlayingFaceFXAnim()
     {
@@ -239,7 +236,7 @@ public partial class SkeletalMeshActor : BmSDK.Engine.Actor, BmSDK.IGameObject
 
     private static BmSDK.FName __name_GetActorFaceFXAsset;
     /// <summary>
-    /// Function: GetActorFaceFXAsset
+    /// Used by Matinee in-game to mount FaceFXAnimSets before playing animations.
     /// </summary>
     public unsafe override BmSDK.Engine.FaceFXAsset GetActorFaceFXAsset()
     {
@@ -252,7 +249,7 @@ public partial class SkeletalMeshActor : BmSDK.Engine.Actor, BmSDK.IGameObject
 
     private static BmSDK.FName __name_OnPlayFaceFXAnim;
     /// <summary>
-    /// Function: OnPlayFaceFXAnim
+    /// Function for handling the SeqAct_PlayFaceFXAnim Kismet action working on this Actor.
     /// </summary>
     public unsafe virtual void OnPlayFaceFXAnim(BmSDK.Engine.SeqAct_PlayFaceFXAnim inAction)
     {
@@ -266,7 +263,7 @@ public partial class SkeletalMeshActor : BmSDK.Engine.Actor, BmSDK.IGameObject
 
     private static BmSDK.FName __name_StopActorFaceFXAnim;
     /// <summary>
-    /// Function: StopActorFaceFXAnim
+    /// Handler for Matinee wanting to stop FaceFX animations in the game.
     /// </summary>
     public unsafe override void StopActorFaceFXAnim()
     {
@@ -279,7 +276,7 @@ public partial class SkeletalMeshActor : BmSDK.Engine.Actor, BmSDK.IGameObject
 
     private static BmSDK.FName __name_PlayActorFaceFXAnim;
     /// <summary>
-    /// Function: PlayActorFaceFXAnim
+    /// Handler for Matinee wanting to play FaceFX animations in the game.
     /// </summary>
     public unsafe override bool PlayActorFaceFXAnim(BmSDK.Engine.FaceFXAnimSet AnimSet, BmSDK.FString GroupName, BmSDK.FString SeqName, BmSDK.Engine.RDialogueEvent DialogueEvent)
     {
@@ -296,7 +293,7 @@ public partial class SkeletalMeshActor : BmSDK.Engine.Actor, BmSDK.IGameObject
 
     private static BmSDK.FName __name_MAT_FinishAnimControl;
     /// <summary>
-    /// Function: MAT_FinishAnimControl
+    /// End AnimControl. Release required AnimSets
     /// </summary>
     public unsafe virtual void MAT_FinishAnimControl(BmSDK.Engine.InterpGroup InInterpGroup)
     {
@@ -317,7 +314,7 @@ public partial class SkeletalMeshActor : BmSDK.Engine.Actor, BmSDK.IGameObject
 
     private static BmSDK.FName __name_FinishAnimControl;
     /// <summary>
-    /// Function: FinishAnimControl
+    /// Called when we are done with the AnimControl track.
     /// </summary>
     public unsafe override void FinishAnimControl(BmSDK.Engine.InterpGroup InInterpGroup)
     {
@@ -330,9 +327,6 @@ public partial class SkeletalMeshActor : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_SetAnimPosition;
-    /// <summary>
-    /// Function: SetAnimPosition
-    /// </summary>
     public unsafe override void SetAnimPosition(BmSDK.FName SlotName, int ChannelIndex, BmSDK.FName InAnimSeqName, float InPosition, bool bFireNotifies, bool bLooping, bool bEnableRootMotion)
     {
         if (__name_SetAnimPosition.Index == 0) __name_SetAnimPosition = new("SetAnimPosition");
@@ -351,7 +345,7 @@ public partial class SkeletalMeshActor : BmSDK.Engine.Actor, BmSDK.IGameObject
 
     private static BmSDK.FName __name_MAT_BeginAnimControl;
     /// <summary>
-    /// Function: MAT_BeginAnimControl
+    /// Start AnimControl. Add required AnimSets.
     /// </summary>
     public unsafe virtual void MAT_BeginAnimControl(BmSDK.Engine.InterpGroup InInterpGroup)
     {
@@ -371,9 +365,6 @@ public partial class SkeletalMeshActor : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_BeginAnimControl;
-    /// <summary>
-    /// Function: BeginAnimControl
-    /// </summary>
     public unsafe override void BeginAnimControl(BmSDK.Engine.InterpGroup InInterpGroup)
     {
         if (__name_BeginAnimControl.Index == 0) __name_BeginAnimControl = new("BeginAnimControl");
@@ -385,9 +376,6 @@ public partial class SkeletalMeshActor : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_OnSetMaterial;
-    /// <summary>
-    /// Function: OnSetMaterial
-    /// </summary>
     public unsafe virtual void OnSetMaterial(BmSDK.Engine.SeqAct_SetMaterial Action)
     {
         if (__fn_OnSetMaterial?.IsValid != true) __fn_OnSetMaterial = this.FindFunction("OnSetMaterial", true);
@@ -400,7 +388,7 @@ public partial class SkeletalMeshActor : BmSDK.Engine.Actor, BmSDK.IGameObject
 
     private static BmSDK.FName __name_OnToggle;
     /// <summary>
-    /// Function: OnToggle
+    /// Handling Toggle event from Kismet.
     /// </summary>
     public unsafe virtual void OnToggle(BmSDK.Engine.SeqAct_Toggle Action)
     {
@@ -413,9 +401,6 @@ public partial class SkeletalMeshActor : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_ReplicatedEvent;
-    /// <summary>
-    /// Function: ReplicatedEvent
-    /// </summary>
     public unsafe override void ReplicatedEvent(BmSDK.FName VarName)
     {
         if (__name_ReplicatedEvent.Index == 0) __name_ReplicatedEvent = new("ReplicatedEvent");
@@ -428,7 +413,7 @@ public partial class SkeletalMeshActor : BmSDK.Engine.Actor, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_UpdateAnimSetList;
     /// <summary>
-    /// Function: UpdateAnimSetList
+    /// Update list of AnimSets for this Pawn
     /// </summary>
     public unsafe virtual void UpdateAnimSetList()
     {
@@ -447,9 +432,6 @@ public partial class SkeletalMeshActor : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_Destroyed;
-    /// <summary>
-    /// Function: Destroyed
-    /// </summary>
     public unsafe override void Destroyed()
     {
         if (__name_Destroyed.Index == 0) __name_Destroyed = new("Destroyed");
@@ -460,9 +442,6 @@ public partial class SkeletalMeshActor : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_PostBeginPlay;
-    /// <summary>
-    /// Function: PostBeginPlay
-    /// </summary>
     public unsafe override void PostBeginPlay()
     {
         if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
@@ -473,9 +452,6 @@ public partial class SkeletalMeshActor : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_SetPhysicalCollisionProperties;
-    /// <summary>
-    /// Function: SetPhysicalCollisionProperties
-    /// </summary>
     public unsafe virtual void SetPhysicalCollisionProperties()
     {
         if (__fn_SetPhysicalCollisionProperties?.IsValid != true) __fn_SetPhysicalCollisionProperties = this.FindFunction("SetPhysicalCollisionProperties", true);
@@ -486,13 +462,13 @@ public partial class SkeletalMeshActor : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FSkelMeshActorControlTarget
+    /// Struct that stores info to update one skel control with a location target
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 12)]
     public partial record struct FSkelMeshActorControlTarget
     {
         /// <summary>
-        /// NameProperty: ControlName
+        /// Name of SkelControl to update
         /// </summary>
         public unsafe BmSDK.FName ControlName
         {
@@ -501,7 +477,7 @@ public partial class SkeletalMeshActor : BmSDK.Engine.Actor, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// ObjectProperty: TargetActor
+        /// Actor to use for location of skel control target.
         /// </summary>
         public unsafe BmSDK.Engine.Actor TargetActor
         {
@@ -510,51 +486,33 @@ public partial class SkeletalMeshActor : BmSDK.Engine.Actor, BmSDK.IGameObject
         }
     }
 
-    /// <summary>
-    /// Struct: FCheckpointRecord
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 28)]
     public partial record struct FCheckpointRecord
     {
-        /// <summary>
-        /// BoolProperty: bReplicated
-        /// </summary>
         public unsafe bool bReplicated
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 1) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: bHidden
-        /// </summary>
         public unsafe bool bHidden
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 2) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: bSavedPosition
-        /// </summary>
         public unsafe bool bSavedPosition
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 4) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// StructProperty: Location
-        /// </summary>
         public unsafe System.Numerics.Vector3 Location
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(Ptr + 4); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 4); }; }
         }
 
-        /// <summary>
-        /// StructProperty: Rotation
-        /// </summary>
         public unsafe BmSDK.Rotator Rotation
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Rotator>(Ptr + 16); }; }
@@ -562,9 +520,6 @@ public partial class SkeletalMeshActor : BmSDK.Engine.Actor, BmSDK.IGameObject
         }
     }
 
-    /// <summary>
-    /// BoolProperty: bDamageAppliesImpulse
-    /// </summary>
     public unsafe bool bDamageAppliesImpulse
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 428) & 1) != 0; }
@@ -572,7 +527,7 @@ public partial class SkeletalMeshActor : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bShouldDoAnimNotifies
+    /// Whether or not this actor should respond to anim notifies - CURRENTLY ONLY AFFECTS PlayParticleEffect NOTIFIES
     /// </summary>
     public unsafe bool bShouldDoAnimNotifies
     {
@@ -581,7 +536,7 @@ public partial class SkeletalMeshActor : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bForceSaveInCheckpoint
+    /// Hack: force saving positional data in checkpoint - some uses in Matinee require this
     /// </summary>
     public unsafe bool bForceSaveInCheckpoint
     {
@@ -590,7 +545,7 @@ public partial class SkeletalMeshActor : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bCollideActors_OldValue
+    /// mirror of bCollideActors used for backwards compatibility with change of default bCollideActors to FALSE we save the value in previous package versions into this property instead and copy back thus preserving the value of the property in old content regardless of whether they modified it
     /// </summary>
     public unsafe bool bCollideActors_OldValue
     {
@@ -598,45 +553,30 @@ public partial class SkeletalMeshActor : BmSDK.Engine.Actor, BmSDK.IGameObject
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 428); var newMask = value ? (currentMask | 8) : (currentMask & ~8); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 428); }
     }
 
-    /// <summary>
-    /// ComponentProperty: SkeletalMeshComponent
-    /// </summary>
     public unsafe BmSDK.Engine.SkeletalMeshComponent SkeletalMeshComponent
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.SkeletalMeshComponent>(Ptr + 432); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 432); }
     }
 
-    /// <summary>
-    /// ComponentProperty: LightEnvironment
-    /// </summary>
     public unsafe BmSDK.Engine.LightEnvironmentComponent LightEnvironment
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.LightEnvironmentComponent>(Ptr + 436); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 436); }
     }
 
-    /// <summary>
-    /// ObjectProperty: ImpactSoundEvent
-    /// </summary>
     public unsafe BmSDK.Engine.AkEvent ImpactSoundEvent
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AkEvent>(Ptr + 440); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 440); }
     }
 
-    /// <summary>
-    /// FloatProperty: LastImpactTime
-    /// </summary>
     public unsafe float LastImpactTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 444); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 444); }
     }
 
-    /// <summary>
-    /// ComponentProperty: ImpactForceComponent
-    /// </summary>
     public unsafe BmSDK.Engine.RB_ForceComponent ImpactForceComponent
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.RB_ForceComponent>(Ptr + 448); }
@@ -644,7 +584,7 @@ public partial class SkeletalMeshActor : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: ReplicatedMesh
+    /// Used to replicate mesh to clients
     /// </summary>
     public unsafe BmSDK.Engine.SkeletalMesh ReplicatedMesh
     {
@@ -652,9 +592,6 @@ public partial class SkeletalMeshActor : BmSDK.Engine.Actor, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 452); }
     }
 
-    /// <summary>
-    /// ObjectProperty: ReplicatedMaterial
-    /// </summary>
     public unsafe BmSDK.Engine.MaterialInterface ReplicatedMaterial
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.MaterialInterface>(Ptr + 456); }
@@ -662,7 +599,7 @@ public partial class SkeletalMeshActor : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: ControlTargets
+    /// Set of skel controls to update targets of, based on Actor location
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.SkeletalMeshActor.FSkelMeshActorControlTarget> ControlTargets
     {
@@ -671,7 +608,7 @@ public partial class SkeletalMeshActor : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: InterpGroupList
+    /// List of Matinee InterpGroup controlling this actor.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.InterpGroup> InterpGroupList
     {
@@ -680,7 +617,7 @@ public partial class SkeletalMeshActor : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// NameProperty: SavedAnimSeqName
+    /// This is only editor only, when exiting Matinee, it should preserve previous position
     /// </summary>
     public unsafe BmSDK.FName SavedAnimSeqName
     {
@@ -688,9 +625,6 @@ public partial class SkeletalMeshActor : BmSDK.Engine.Actor, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 484); }
     }
 
-    /// <summary>
-    /// FloatProperty: SavedCurrentTime
-    /// </summary>
     public unsafe float SavedCurrentTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 492); }

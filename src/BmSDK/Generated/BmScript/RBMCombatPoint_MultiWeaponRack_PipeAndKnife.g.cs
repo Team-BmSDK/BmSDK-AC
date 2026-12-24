@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RBMCombatPoint_MultiWeaponRack_PipeAndKnife<br/>
-/// (size = 544)
-/// (flags = 8389138)
-/// </summary>
 public partial class RBMCombatPoint_MultiWeaponRack_PipeAndKnife : BmSDK.BmScript.RBMCombatPoint_MultiWeaponRackBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

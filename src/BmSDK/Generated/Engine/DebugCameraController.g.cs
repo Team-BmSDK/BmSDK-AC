@@ -1,12 +1,14 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: DebugCameraController<br/>
-/// (size = 1472)
-/// (flags = 142606486)
+/// Debug Camera Controller
+/// <para/>
+/// To turn it on, please press Alt+C or both (left and right) analogs on xbox pad After turning:
+/// <br/>WASD | Left Analog - moving
+/// <br/>Mouse | Right Analog - rotating
+/// <br/>Shift | XBOX_KeyB - move faster
+/// <br/>Q/E | LT/RT - move Up/Down
+/// <br/>Enter | XBOX_KeyA - to call "FreezeRendering" console command Alt+C | LeftThumbstick - to toggle debug camera
 /// </summary>
 public partial class DebugCameraController : BmSDK.Engine.PlayerController, BmSDK.IGameObject
 {
@@ -80,7 +82,7 @@ public partial class DebugCameraController : BmSDK.Engine.PlayerController, BmSD
 
     private static BmSDK.FName __name_ConsoleCommand;
     /// <summary>
-    /// Function: ConsoleCommand
+    /// Overridden to potentially pipe commands to regular PlayerController
     /// </summary>
     public unsafe override BmSDK.FString ConsoleCommand(BmSDK.FString Command, bool bWriteToLog = default)
     {
@@ -101,9 +103,6 @@ public partial class DebugCameraController : BmSDK.Engine.PlayerController, BmSD
     }
 
     private static BmSDK.Function __fn_ShowDebugSelectedInfo;
-    /// <summary>
-    /// Function: ShowDebugSelectedInfo
-    /// </summary>
     public unsafe virtual void ShowDebugSelectedInfo()
     {
         if (__fn_ShowDebugSelectedInfo?.IsValid != true) __fn_ShowDebugSelectedInfo = this.FindFunction("ShowDebugSelectedInfo", true);
@@ -115,8 +114,21 @@ public partial class DebugCameraController : BmSDK.Engine.PlayerController, BmSD
 
     private static BmSDK.Function __fn_NativeInputKey;
     /// <summary>
-    /// Function: NativeInputKey
+    /// Called from DebugCameraInput
+    /// <br/>Process an input key event routed through unrealscript from another object. This method is assigned as the value for the OnRecievedNativeInputKey delegate so that native input events are routed to this unrealscript function.
     /// </summary>
+    /// <param name="ControllerId">
+    /// the controller that generated this input key event
+    /// </param>
+    /// <param name="Key">
+    /// the name of the key which an event occured for (KEY_Up, KEY_Down, etc.)
+    /// </param>
+    /// <param name="AmountDepressed">
+    /// for analog keys, the depression percent.
+    /// </param>
+    /// <returns>
+    /// true to consume the key event, false to pass it on.
+    /// </returns>
     public unsafe virtual bool NativeInputKey(int ControllerId, BmSDK.FName Key, BmSDK.GameObject.EInputEvent Event, float AmountDepressed = default, bool bGamepad = default)
     {
         if (__fn_NativeInputKey?.IsValid != true) __fn_NativeInputKey = this.FindFunction("NativeInputKey", true);
@@ -133,7 +145,7 @@ public partial class DebugCameraController : BmSDK.Engine.PlayerController, BmSD
 
     private static BmSDK.Function __fn_DisableDebugCamera;
     /// <summary>
-    /// Function: DisableDebugCamera
+    /// Switch from debug camera controller to local player controller
     /// </summary>
     public unsafe virtual void DisableDebugCamera()
     {
@@ -146,7 +158,7 @@ public partial class DebugCameraController : BmSDK.Engine.PlayerController, BmSD
 
     private static BmSDK.Function __fn_NormalSpeed;
     /// <summary>
-    /// Function: NormalSpeed
+    /// function called from key bindings command
     /// </summary>
     public unsafe virtual void NormalSpeed()
     {
@@ -159,7 +171,7 @@ public partial class DebugCameraController : BmSDK.Engine.PlayerController, BmSD
 
     private static BmSDK.Function __fn_MoreSpeed;
     /// <summary>
-    /// Function: MoreSpeed
+    /// function called from key bindings command
     /// </summary>
     public unsafe virtual void MoreSpeed()
     {
@@ -172,7 +184,7 @@ public partial class DebugCameraController : BmSDK.Engine.PlayerController, BmSD
 
     private static BmSDK.Function __fn_SetFreezeRendering;
     /// <summary>
-    /// Function: SetFreezeRendering
+    /// function called from key bindings command to save information about turning on/off FreezeRendering command.
     /// </summary>
     public unsafe virtual void SetFreezeRendering()
     {
@@ -185,7 +197,7 @@ public partial class DebugCameraController : BmSDK.Engine.PlayerController, BmSD
 
     private static BmSDK.FName __name_OnDeactivate;
     /// <summary>
-    /// Function: OnDeactivate
+    /// Function called on deactivation debug camera controller
     /// </summary>
     public unsafe virtual void OnDeactivate(BmSDK.Engine.PlayerController PC)
     {
@@ -199,7 +211,7 @@ public partial class DebugCameraController : BmSDK.Engine.PlayerController, BmSD
 
     private static BmSDK.FName __name_OnActivate;
     /// <summary>
-    /// Function: OnActivate
+    /// Function called on activation debug camera controller
     /// </summary>
     public unsafe virtual void OnActivate(BmSDK.Engine.PlayerController PC)
     {
@@ -212,9 +224,6 @@ public partial class DebugCameraController : BmSDK.Engine.PlayerController, BmSD
     }
 
     private static BmSDK.FName __name_PostBeginPlay;
-    /// <summary>
-    /// Function: PostBeginPlay
-    /// </summary>
     public unsafe override void PostBeginPlay()
     {
         if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
@@ -226,7 +235,7 @@ public partial class DebugCameraController : BmSDK.Engine.PlayerController, BmSD
 
     private static BmSDK.Function __fn_Unselect;
     /// <summary>
-    /// Function: Unselect
+    /// Called when the user pressed the unselect key, just before the selected actor is cleared.
     /// </summary>
     public unsafe virtual void Unselect()
     {
@@ -246,8 +255,17 @@ public partial class DebugCameraController : BmSDK.Engine.PlayerController, BmSD
 
     private static BmSDK.Function __fn_SecondarySelect;
     /// <summary>
-    /// Function: SecondarySelect
+    /// Called when an actor has been selected with the secondary key (e.g. right mouse button).
     /// </summary>
+    /// <param name="HitLoc">
+    /// World-space position of the selection point.
+    /// </param>
+    /// <param name="HitNormal">
+    /// World-space normal of the selection point.
+    /// </param>
+    /// <param name="HitInfo">
+    /// Info struct for the selection point.
+    /// </param>
     public unsafe virtual void SecondarySelect(System.Numerics.Vector3 HitLoc, System.Numerics.Vector3 HitNormal, BmSDK.Engine.Actor.FTraceHitInfo HitInfo)
     {
         if (__fn_SecondarySelect?.IsValid != true) __fn_SecondarySelect = this.FindFunction("SecondarySelect", true);
@@ -269,8 +287,17 @@ public partial class DebugCameraController : BmSDK.Engine.PlayerController, BmSD
 
     private static BmSDK.Function __fn_PrimarySelect;
     /// <summary>
-    /// Function: PrimarySelect
+    /// Called when an actor has been selected with the primary key (e.g. left mouse button).
     /// </summary>
+    /// <param name="HitLoc">
+    /// World-space position of the selection point.
+    /// </param>
+    /// <param name="HitNormal">
+    /// World-space normal of the selection point.
+    /// </param>
+    /// <param name="HitInfo">
+    /// Info struct for the selection point.
+    /// </param>
     public unsafe virtual void PrimarySelect(System.Numerics.Vector3 HitLoc, System.Numerics.Vector3 HitNormal, BmSDK.Engine.Actor.FTraceHitInfo HitInfo)
     {
         if (__fn_PrimarySelect?.IsValid != true) __fn_PrimarySelect = this.FindFunction("PrimarySelect", true);
@@ -291,7 +318,7 @@ public partial class DebugCameraController : BmSDK.Engine.PlayerController, BmSD
     }
 
     /// <summary>
-    /// NameProperty: PrimaryKey
+    /// The key that triggers PrimarySelect().
     /// </summary>
     public unsafe BmSDK.FName PrimaryKey
     {
@@ -300,7 +327,7 @@ public partial class DebugCameraController : BmSDK.Engine.PlayerController, BmSD
     }
 
     /// <summary>
-    /// NameProperty: SecondaryKey
+    /// The key that triggers SecondarySelect().
     /// </summary>
     public unsafe BmSDK.FName SecondaryKey
     {
@@ -309,7 +336,7 @@ public partial class DebugCameraController : BmSDK.Engine.PlayerController, BmSD
     }
 
     /// <summary>
-    /// NameProperty: UnselectKey
+    /// The key that triggers Unselect().
     /// </summary>
     public unsafe BmSDK.FName UnselectKey
     {
@@ -318,7 +345,7 @@ public partial class DebugCameraController : BmSDK.Engine.PlayerController, BmSD
     }
 
     /// <summary>
-    /// BoolProperty: bShowSelectedInfo
+    /// Whether to show information about the selected actor on the debug camera HUD.
     /// </summary>
     public unsafe bool bShowSelectedInfo
     {
@@ -326,54 +353,36 @@ public partial class DebugCameraController : BmSDK.Engine.PlayerController, BmSD
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1448); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 1448); }
     }
 
-    /// <summary>
-    /// BoolProperty: bIsFrozenRendering
-    /// </summary>
     public unsafe bool bIsFrozenRendering
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1448) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1448); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 1448); }
     }
 
-    /// <summary>
-    /// ObjectProperty: OryginalControllerRef
-    /// </summary>
     public unsafe BmSDK.Engine.PlayerController OryginalControllerRef
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.PlayerController>(Ptr + 1452); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1452); }
     }
 
-    /// <summary>
-    /// ObjectProperty: OryginalPlayer
-    /// </summary>
     public unsafe BmSDK.Engine.Player OryginalPlayer
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Player>(Ptr + 1456); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1456); }
     }
 
-    /// <summary>
-    /// ComponentProperty: DrawFrustum
-    /// </summary>
     public unsafe BmSDK.Engine.DrawFrustumComponent DrawFrustum
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.DrawFrustumComponent>(Ptr + 1460); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1460); }
     }
 
-    /// <summary>
-    /// ObjectProperty: SelectedActor
-    /// </summary>
     public unsafe BmSDK.Engine.Actor SelectedActor
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Actor>(Ptr + 1464); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1464); }
     }
 
-    /// <summary>
-    /// ComponentProperty: SelectedComponent
-    /// </summary>
     public unsafe BmSDK.Engine.PrimitiveComponent SelectedComponent
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.PrimitiveComponent>(Ptr + 1468); }

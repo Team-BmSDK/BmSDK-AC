@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: Texture2D<br/>
-/// (size = 328)
-/// (flags = 134217874)
-/// </summary>
 public partial class Texture2D : BmSDK.Engine.Texture, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,32 +71,23 @@ public partial class Texture2D : BmSDK.Engine.Texture, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// Struct: FTextureLinkedListMirror
+    /// Mirror helper structure for linked list of texture objects. The linked list should NOT be traversed by the garbage collector, which is why Element is declared as a pointer.
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 12)]
     public partial record struct FTextureLinkedListMirror
     {
-        /// <summary>
-        /// StructProperty: Element
-        /// </summary>
         public unsafe System.IntPtr Element
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<System.IntPtr>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// StructProperty: Next
-        /// </summary>
         public unsafe System.IntPtr Next
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<System.IntPtr>(Ptr + 4); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 4); }; }
         }
 
-        /// <summary>
-        /// StructProperty: PrevLink
-        /// </summary>
         public unsafe System.IntPtr PrevLink
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<System.IntPtr>(Ptr + 8); }; }
@@ -113,13 +96,13 @@ public partial class Texture2D : BmSDK.Engine.Texture, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StructProperty: Mips
+    /// The texture's mip-map data.
     /// </summary>
     public unsafe ref BmSDK.GameObject.FIndirectArray_Mirror Mips
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FIndirectArray_Mirror>(Ptr + 212);
 
     /// <summary>
-    /// IntProperty: SizeX
+    /// The width of the texture.
     /// </summary>
     public unsafe int SizeX
     {
@@ -128,7 +111,7 @@ public partial class Texture2D : BmSDK.Engine.Texture, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// IntProperty: SizeY
+    /// The height of the texture.
     /// </summary>
     public unsafe int SizeY
     {
@@ -137,7 +120,7 @@ public partial class Texture2D : BmSDK.Engine.Texture, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// IntProperty: OriginalSizeX
+    /// The original width of the texture source art we imported from.
     /// </summary>
     public unsafe int OriginalSizeX
     {
@@ -146,7 +129,7 @@ public partial class Texture2D : BmSDK.Engine.Texture, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// IntProperty: OriginalSizeY
+    /// The original height of the texture source art we imported from.
     /// </summary>
     public unsafe int OriginalSizeY
     {
@@ -154,18 +137,12 @@ public partial class Texture2D : BmSDK.Engine.Texture, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 236); }
     }
 
-    /// <summary>
-    /// IntProperty: AutoLODSizeX
-    /// </summary>
     public unsafe int AutoLODSizeX
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 240); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 240); }
     }
 
-    /// <summary>
-    /// IntProperty: AutoLODSizeY
-    /// </summary>
     public unsafe int AutoLODSizeY
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 244); }
@@ -173,7 +150,7 @@ public partial class Texture2D : BmSDK.Engine.Texture, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ByteProperty: Format
+    /// The format of the texture data.
     /// </summary>
     public unsafe BmSDK.Engine.Texture.EPixelFormat Format
     {
@@ -182,7 +159,7 @@ public partial class Texture2D : BmSDK.Engine.Texture, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ByteProperty: AddressX
+    /// The addressing mode to use for the X axis.
     /// </summary>
     public unsafe BmSDK.Engine.Texture.TextureAddress AddressX
     {
@@ -191,7 +168,7 @@ public partial class Texture2D : BmSDK.Engine.Texture, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ByteProperty: AddressY
+    /// The addressing mode to use for the Y axis.
     /// </summary>
     public unsafe BmSDK.Engine.Texture.TextureAddress AddressY
     {
@@ -199,9 +176,6 @@ public partial class Texture2D : BmSDK.Engine.Texture, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 250); }
     }
 
-    /// <summary>
-    /// BoolProperty: XboxForcePWLCorrection
-    /// </summary>
     public unsafe bool XboxForcePWLCorrection
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 252) & 1) != 0; }
@@ -209,7 +183,7 @@ public partial class Texture2D : BmSDK.Engine.Texture, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bIsStreamable
+    /// Whether the texture is currently streamable or not.
     /// </summary>
     public unsafe bool bIsStreamable
     {
@@ -218,7 +192,7 @@ public partial class Texture2D : BmSDK.Engine.Texture, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bHasCancelationPending
+    /// Whether the current texture mip change request is pending cancelation.
     /// </summary>
     public unsafe bool bHasCancelationPending
     {
@@ -227,7 +201,7 @@ public partial class Texture2D : BmSDK.Engine.Texture, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bHasBeenLoadedFromPersistentArchive
+    /// Whether the texture has been loaded from a persistent archive. We keep track of this in order to not stream textures that are being re-imported over as they will have a linker but won't have been serialized from disk and are therefore not streamable.
     /// </summary>
     public unsafe bool bHasBeenLoadedFromPersistentArchive
     {
@@ -236,7 +210,7 @@ public partial class Texture2D : BmSDK.Engine.Texture, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bForceMiplevelsToBeResident
+    /// Override whether to fully stream even if texture hasn't been rendered.
     /// </summary>
     public unsafe bool bForceMiplevelsToBeResident
     {
@@ -245,7 +219,7 @@ public partial class Texture2D : BmSDK.Engine.Texture, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bGlobalForceMipLevelsToBeResident
+    /// Global/ serialized version of ForceMiplevelsToBeResident.
     /// </summary>
     public unsafe bool bGlobalForceMipLevelsToBeResident
     {
@@ -254,7 +228,7 @@ public partial class Texture2D : BmSDK.Engine.Texture, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: ForceMipLevelsToBeResidentTimestamp
+    /// WorldInfo timestamp that tells the streamer to force all miplevels to be resident up until that time.
     /// </summary>
     public unsafe float ForceMipLevelsToBeResidentTimestamp
     {
@@ -263,7 +237,7 @@ public partial class Texture2D : BmSDK.Engine.Texture, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// NameProperty: TextureFileCacheName
+    /// Name of texture file cache texture mips are stored in, NAME_None if it is not part of one.
     /// </summary>
     public unsafe BmSDK.FName TextureFileCacheName
     {
@@ -272,13 +246,13 @@ public partial class Texture2D : BmSDK.Engine.Texture, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StructProperty: TextureFileCacheGuid
+    /// ID generated whenever the texture is changed so that its bulk data can be updated in the TextureFileCache during cook
     /// </summary>
     public unsafe ref BmSDK.GameObject.FGuid TextureFileCacheGuid
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FGuid>(Ptr + 268);
 
     /// <summary>
-    /// IntProperty: RequestedMips
+    /// Number of miplevels the texture should have resident.
     /// </summary>
     public unsafe int RequestedMips
     {
@@ -287,7 +261,7 @@ public partial class Texture2D : BmSDK.Engine.Texture, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// IntProperty: ResidentMips
+    /// Number of miplevels currently resident.
     /// </summary>
     public unsafe int ResidentMips
     {
@@ -296,13 +270,34 @@ public partial class Texture2D : BmSDK.Engine.Texture, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StructProperty: PendingMipChangeRequestStatus
+    /// Thread-safe counter indicating the texture streaming state. The definitions below are mirrored in UnTex.h.
+    /// <para/>
+    /// enum ETextureStreamingState
+    /// <br/>{
+    /// <br/>// The renderer hasn't created the resource yet.
+    /// <br/>TexState_InProgress_Initialization = -1,
+    /// <br/>// There are no pending requests/ all requests have been fulfilled.
+    /// <br/>TexState_ReadyFor_Requests = 0,
+    /// <br/>// Finalization has been kicked off and is in progress.
+    /// <br/>TexState_InProgress_Finalization = 1,
+    /// <br/>// Initial request has completed and finalization needs to be kicked off.
+    /// <br/>TexState_ReadyFor_Finalization = 2,
+    /// <br/>// We're currently loading in mip data.
+    /// <br/>TexState_InProgress_Loading = 3,
+    /// <br/>// ...
+    /// <br/>// States 3+N means we're currently loading in N mips
+    /// <br/>// ...
+    /// <br/>// Memory has been allocated and we're ready to start loading in mips.
+    /// <br/>TexState_ReadyFor_Loading = 100,
+    /// <br/>// We're currently allocating/preparing memory for the new mip count.
+    /// <br/>TexState_InProgress_Allocating = 101,
+    /// <br/>};
     /// </summary>
     public unsafe ref BmSDK.GameObject.FThreadSafeCounter PendingMipChangeRequestStatus
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FThreadSafeCounter>(Ptr + 280);
 
     /// <summary>
-    /// ArrayProperty: SystemMemoryData
+    /// Data formatted only for 1 bit textures which are CPU based and never allocate GPU Memory
     /// </summary>
     public unsafe BmSDK.TArray<byte> SystemMemoryData
     {
@@ -311,13 +306,13 @@ public partial class Texture2D : BmSDK.Engine.Texture, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StructProperty: StreamableTexturesLink
+    /// This texture's link in the global streamable texture list.
     /// </summary>
     public unsafe ref BmSDK.Engine.Texture2D.FTextureLinkedListMirror StreamableTexturesLink
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.Texture2D.FTextureLinkedListMirror>(Ptr + 296);
 
     /// <summary>
-    /// IntProperty: StreamingIndex
+    /// FStreamingTexture index used by the texture streaming system.
     /// </summary>
     public unsafe int StreamingIndex
     {
@@ -326,7 +321,7 @@ public partial class Texture2D : BmSDK.Engine.Texture, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// IntProperty: MipTailBaseIdx
+    /// Keep track of the first mip level stored in the packed miptail. it's set to highest mip level if no there's no packed miptail
     /// </summary>
     public unsafe int MipTailBaseIdx
     {
@@ -335,7 +330,7 @@ public partial class Texture2D : BmSDK.Engine.Texture, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StructProperty: ResourceMem
+    /// memory used for directly loading bulk mip data
     /// </summary>
     public unsafe System.IntPtr ResourceMem
     {
@@ -344,7 +339,7 @@ public partial class Texture2D : BmSDK.Engine.Texture, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// IntProperty: FirstResourceMemMip
+    /// keep track of first mip level used for ResourceMem creation
     /// </summary>
     public unsafe int FirstResourceMemMip
     {
@@ -353,7 +348,7 @@ public partial class Texture2D : BmSDK.Engine.Texture, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: Timer
+    /// Used for various timing measurements, e.g. streaming latency.
     /// </summary>
     public unsafe float Timer
     {
@@ -362,23 +357,17 @@ public partial class Texture2D : BmSDK.Engine.Texture, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FTexture2DMipMap
+    /// A mip-map of the texture.
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 48)]
     public partial record struct FTexture2DMipMap
     {
-        /// <summary>
-        /// StructProperty: Data
-        /// </summary>
         public unsafe BmSDK.GameObject.FUntypedBulkData_Mirror Data
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.GameObject.FUntypedBulkData_Mirror>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// IntProperty: Size
-        /// </summary>
         public unsafe int Size
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 44); }; }

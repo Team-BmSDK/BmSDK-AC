@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// ABSTRACT Class: DynamicSMActor<br/>
-/// (size = 484)
-/// (flags = 142606483)
+/// A non-static version of StaticMeshActor. This class is abstract, but used as a base class for things like KActor and InterpActor.
 /// </summary>
 public partial class DynamicSMActor : BmSDK.Engine.Actor, BmSDK.IGameObject
 {
@@ -75,7 +70,8 @@ public partial class DynamicSMActor : BmSDK.Engine.Actor, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_SetLightEnvironmentToNotBeDynamic;
     /// <summary>
-    /// Function: SetLightEnvironmentToNotBeDynamic
+    /// This will turn "off" the light environment so it will no longer update.
+    /// <br/>This is useful for having a Timer call this once something has come to a stop and doesn't need 100% correct lighting.
     /// </summary>
     public unsafe virtual void SetLightEnvironmentToNotBeDynamic()
     {
@@ -88,7 +84,7 @@ public partial class DynamicSMActor : BmSDK.Engine.Actor, BmSDK.IGameObject
 
     private static BmSDK.FName __name_Detach;
     /// <summary>
-    /// Function: Detach
+    /// If pawn is detached, turn back on physics (make sure no other pawns are based on it)
     /// </summary>
     public unsafe override void Detach(BmSDK.Engine.Actor Other)
     {
@@ -102,7 +98,7 @@ public partial class DynamicSMActor : BmSDK.Engine.Actor, BmSDK.IGameObject
 
     private static BmSDK.FName __name_Attach;
     /// <summary>
-    /// Function: Attach
+    /// If pawn is attached while asleep, turn off physics while pawn is on it
     /// </summary>
     public unsafe override void Attach(BmSDK.Engine.Actor Other)
     {
@@ -116,7 +112,7 @@ public partial class DynamicSMActor : BmSDK.Engine.Actor, BmSDK.IGameObject
 
     private static BmSDK.FName __name_CanBasePawn;
     /// <summary>
-    /// Function: CanBasePawn
+    /// Query to see if this DynamicSMActor can base the given Pawn
     /// </summary>
     public unsafe override bool CanBasePawn(BmSDK.Engine.Pawn P)
     {
@@ -129,9 +125,6 @@ public partial class DynamicSMActor : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_OnSetMaterialInstance;
-    /// <summary>
-    /// Function: OnSetMaterialInstance
-    /// </summary>
     public unsafe virtual void OnSetMaterialInstance(BmSDK.Engine.RSeqAct_SetMaterialInstance Action)
     {
         if (__fn_OnSetMaterialInstance?.IsValid != true) __fn_OnSetMaterialInstance = this.FindFunction("OnSetMaterialInstance", true);
@@ -143,9 +136,6 @@ public partial class DynamicSMActor : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_OnSetMaterial;
-    /// <summary>
-    /// Function: OnSetMaterial
-    /// </summary>
     public unsafe virtual void OnSetMaterial(BmSDK.Engine.SeqAct_SetMaterial Action)
     {
         if (__fn_OnSetMaterial?.IsValid != true) __fn_OnSetMaterial = this.FindFunction("OnSetMaterial", true);
@@ -157,9 +147,6 @@ public partial class DynamicSMActor : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_OnSetMesh;
-    /// <summary>
-    /// Function: OnSetMesh
-    /// </summary>
     public unsafe virtual void OnSetMesh(BmSDK.Engine.SeqAct_SetMesh Action)
     {
         if (__fn_OnSetMesh?.IsValid != true) __fn_OnSetMesh = this.FindFunction("OnSetMesh", true);
@@ -171,9 +158,6 @@ public partial class DynamicSMActor : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_ReplicatedEvent;
-    /// <summary>
-    /// Function: ReplicatedEvent
-    /// </summary>
     public unsafe override void ReplicatedEvent(BmSDK.FName VarName)
     {
         if (__name_ReplicatedEvent.Index == 0) __name_ReplicatedEvent = new("ReplicatedEvent");
@@ -185,9 +169,6 @@ public partial class DynamicSMActor : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_PostBeginPlay;
-    /// <summary>
-    /// Function: PostBeginPlay
-    /// </summary>
     public unsafe override void PostBeginPlay()
     {
         if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
@@ -197,18 +178,12 @@ public partial class DynamicSMActor : BmSDK.Engine.Actor, BmSDK.IGameObject
         return;
     }
 
-    /// <summary>
-    /// ComponentProperty: StaticMeshComponent
-    /// </summary>
     public unsafe BmSDK.Engine.StaticMeshComponent StaticMeshComponent
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.StaticMeshComponent>(Ptr + 428); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 428); }
     }
 
-    /// <summary>
-    /// ComponentProperty: LightEnvironment
-    /// </summary>
     public unsafe BmSDK.Engine.DynamicLightEnvironmentComponent LightEnvironment
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.DynamicLightEnvironmentComponent>(Ptr + 432); }
@@ -216,7 +191,7 @@ public partial class DynamicSMActor : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: ReplicatedMesh
+    /// Used to replicate mesh to clients
     /// </summary>
     public unsafe BmSDK.Engine.StaticMesh ReplicatedMesh
     {
@@ -224,9 +199,6 @@ public partial class DynamicSMActor : BmSDK.Engine.Actor, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 436); }
     }
 
-    /// <summary>
-    /// ObjectProperty: ReplicatedMaterial
-    /// </summary>
     public unsafe BmSDK.Engine.MaterialInterface ReplicatedMaterial
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.MaterialInterface>(Ptr + 440); }
@@ -234,7 +206,7 @@ public partial class DynamicSMActor : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bForceStaticDecals
+    /// used to replicate StaticMeshComponent.bForceStaticDecals
     /// </summary>
     public unsafe bool bForceStaticDecals
     {
@@ -243,7 +215,7 @@ public partial class DynamicSMActor : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bPawnCanBaseOn
+    /// If a Pawn can be 'based' on this KActor. If not, they will 'bounce' off when they try to.
     /// </summary>
     public unsafe bool bPawnCanBaseOn
     {
@@ -252,7 +224,7 @@ public partial class DynamicSMActor : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bSafeBaseIfAsleep
+    /// Pawn can base on this KActor if it is asleep -- Pawn will disable KActor physics while based
     /// </summary>
     public unsafe bool bSafeBaseIfAsleep
     {
@@ -260,9 +232,6 @@ public partial class DynamicSMActor : BmSDK.Engine.Actor, BmSDK.IGameObject
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 444); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 444); }
     }
 
-    /// <summary>
-    /// BoolProperty: bGoIntoStasisWhenHidden
-    /// </summary>
     public unsafe bool bGoIntoStasisWhenHidden
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 444) & 8) != 0; }
@@ -270,20 +239,14 @@ public partial class DynamicSMActor : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StructProperty: ReplicatedMeshTranslation
+    /// Extra component properties to replicate
     /// </summary>
     public unsafe ref System.Numerics.Vector3 ReplicatedMeshTranslation
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 448);
 
-    /// <summary>
-    /// StructProperty: ReplicatedMeshRotation
-    /// </summary>
     public unsafe ref BmSDK.Rotator ReplicatedMeshRotation
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Rotator>(Ptr + 460);
 
-    /// <summary>
-    /// StructProperty: ReplicatedMeshScale3D
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 ReplicatedMeshScale3D
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 472);
 }

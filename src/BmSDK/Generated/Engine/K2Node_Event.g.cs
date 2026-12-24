@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: K2Node_Event<br/>
-/// (size = 92)
-/// (flags = 134217874)
-/// </summary>
 public partial class K2Node_Event : BmSDK.Engine.K2Node_Code, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,18 +70,12 @@ public partial class K2Node_Event : BmSDK.Engine.K2Node_Code, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<K2Node_Event>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// StrProperty: EventName
-    /// </summary>
     public unsafe BmSDK.FString EventName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 76); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 76); }
     }
 
-    /// <summary>
-    /// ObjectProperty: Function
-    /// </summary>
     public unsafe BmSDK.Function Function
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Function>(Ptr + 88); }

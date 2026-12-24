@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: CameraAnimInst<br/>
-/// (size = 592)
-/// (flags = 136315026)
+/// CameraAnim: defines a pre-packaged animation to be played on a camera.
 /// </summary>
 public partial class CameraAnimInst : BmSDK.GameObject, BmSDK.IGameObject
 {
@@ -80,7 +75,7 @@ public partial class CameraAnimInst : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_SetPlaySpace;
     /// <summary>
-    /// Function: SetPlaySpace
+    /// Sets this anim to play in an alternate playspace
     /// </summary>
     public unsafe virtual void SetPlaySpace(BmSDK.Engine.Camera.ECameraAnimPlaySpace NewSpace, BmSDK.Rotator UserPlaySpace = default)
     {
@@ -101,7 +96,7 @@ public partial class CameraAnimInst : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: CamAnim
+    /// which CameraAnim this is an instance of
     /// </summary>
     public unsafe BmSDK.Engine.CameraAnim CamAnim
     {
@@ -110,7 +105,7 @@ public partial class CameraAnimInst : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: InterpGroupInst
+    /// the InterpGroupInst used to do the interpolation
     /// </summary>
     public unsafe BmSDK.Engine.InterpGroupInst InterpGroupInst
     {
@@ -119,7 +114,7 @@ public partial class CameraAnimInst : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: CurTime
+    /// Current time for the animation
     /// </summary>
     public unsafe float CurTime
     {
@@ -128,7 +123,7 @@ public partial class CameraAnimInst : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bLooping
+    /// True if the animation should loop, false otherwise.
     /// </summary>
     public unsafe bool bLooping
     {
@@ -137,7 +132,7 @@ public partial class CameraAnimInst : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bFinished
+    /// True if the animation has finished, false otherwise.
     /// </summary>
     public unsafe bool bFinished
     {
@@ -146,7 +141,7 @@ public partial class CameraAnimInst : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bAutoReleaseWhenFinished
+    /// True if it's ok for the system to auto-release this instance upon completion.
     /// </summary>
     public unsafe bool bAutoReleaseWhenFinished
     {
@@ -155,7 +150,7 @@ public partial class CameraAnimInst : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bBlendingIn
+    /// True if currently blending in.
     /// </summary>
     public unsafe bool bBlendingIn
     {
@@ -164,7 +159,7 @@ public partial class CameraAnimInst : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bBlendingOut
+    /// True if currently blending out.
     /// </summary>
     public unsafe bool bBlendingOut
     {
@@ -173,7 +168,7 @@ public partial class CameraAnimInst : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: BlendInTime
+    /// Time to interpolate in from zero, for smooth starts.
     /// </summary>
     public unsafe float BlendInTime
     {
@@ -182,7 +177,7 @@ public partial class CameraAnimInst : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: BlendOutTime
+    /// Time to interpolate out to zero, for smooth finishes.
     /// </summary>
     public unsafe float BlendOutTime
     {
@@ -191,7 +186,7 @@ public partial class CameraAnimInst : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: CurBlendInTime
+    /// Current time for the blend-in. I.e. how long we have been blending.
     /// </summary>
     public unsafe float CurBlendInTime
     {
@@ -200,7 +195,7 @@ public partial class CameraAnimInst : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: CurBlendOutTime
+    /// Current time for the blend-out. I.e. how long we have been blending.
     /// </summary>
     public unsafe float CurBlendOutTime
     {
@@ -209,7 +204,7 @@ public partial class CameraAnimInst : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: PlayRate
+    /// Multiplier for playback rate. 1.0 = normal.
     /// </summary>
     public unsafe float PlayRate
     {
@@ -218,7 +213,7 @@ public partial class CameraAnimInst : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: BasePlayScale
+    /// "Intensity" scalar. This is the scale at which the anim was first played.
     /// </summary>
     public unsafe float BasePlayScale
     {
@@ -227,7 +222,7 @@ public partial class CameraAnimInst : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: TransientScaleModifier
+    /// A supplemental scale factor, allowing external systems to scale this anim as necessary. This is reset to 1.f each frame.
     /// </summary>
     public unsafe float TransientScaleModifier
     {
@@ -236,7 +231,7 @@ public partial class CameraAnimInst : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: CurrentBlendWeight
+    /// Number in range [0..1], controlling how much this influence this instance should have.
     /// </summary>
     public unsafe float CurrentBlendWeight
     {
@@ -245,7 +240,7 @@ public partial class CameraAnimInst : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: RemainingTime
+    /// How much longer to play the anim, if a specific duration is desired. Has no effect if 0.
     /// </summary>
     public unsafe float RemainingTime
     {
@@ -254,7 +249,7 @@ public partial class CameraAnimInst : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: MoveTrack
+    /// cached movement track from the currently playing anim so we don't have to go find it every frame
     /// </summary>
     public unsafe BmSDK.Engine.InterpTrackMove MoveTrack
     {
@@ -262,9 +257,6 @@ public partial class CameraAnimInst : BmSDK.GameObject, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 96); }
     }
 
-    /// <summary>
-    /// ObjectProperty: MoveInst
-    /// </summary>
     public unsafe BmSDK.Engine.InterpTrackInstMove MoveInst
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.InterpTrackInstMove>(Ptr + 100); }
@@ -272,7 +264,7 @@ public partial class CameraAnimInst : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: SourceAnimNode
+    /// Ref to the AnimNodeSequence that's instigating this anim. Can be None.
     /// </summary>
     public unsafe BmSDK.Engine.AnimNodeSequence SourceAnimNode
     {
@@ -280,9 +272,6 @@ public partial class CameraAnimInst : BmSDK.GameObject, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 104); }
     }
 
-    /// <summary>
-    /// ByteProperty: PlaySpace
-    /// </summary>
     public unsafe BmSDK.Engine.Camera.ECameraAnimPlaySpace PlaySpace
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Camera.ECameraAnimPlaySpace>(Ptr + 108); }
@@ -290,20 +279,17 @@ public partial class CameraAnimInst : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StructProperty: UserPlaySpaceMatrix
+    /// The user-defined space for CAPS_UserDefined
     /// </summary>
     public unsafe ref BmSDK.GameObject.FMatrix UserPlaySpaceMatrix
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FMatrix>(Ptr + 112);
 
     /// <summary>
-    /// StructProperty: LastPPSettings
+    /// PP settings stored for this inst, to be applied at the proper time
     /// </summary>
     public unsafe ref BmSDK.Engine.PostProcessVolume.FPostProcessSettings LastPPSettings
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.PostProcessVolume.FPostProcessSettings>(Ptr + 176);
 
-    /// <summary>
-    /// FloatProperty: LastPPSettingsAlpha
-    /// </summary>
     public unsafe float LastPPSettingsAlpha
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 576); }
@@ -311,7 +297,7 @@ public partial class CameraAnimInst : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StructProperty: LastCameraLoc
+    /// Camera Anim debug variable to trace back to previous location
     /// </summary>
     public unsafe ref System.Numerics.Vector3 LastCameraLoc
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 580);

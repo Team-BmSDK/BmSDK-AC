@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: DynamicSMActor_Spawnable<br/>
-/// (size = 484)
-/// (flags = 8388626)
+/// Concrete version of DynamicSMActor for spawning mid-game.
 /// </summary>
 public partial class DynamicSMActor_Spawnable : BmSDK.Engine.DynamicSMActor, BmSDK.IGameObject
 {

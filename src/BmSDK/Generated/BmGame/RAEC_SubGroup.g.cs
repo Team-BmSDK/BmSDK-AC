@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RAEC_SubGroup<br/>
-/// (size = 452)
-/// (flags = 8388626)
-/// </summary>
 public partial class RAEC_SubGroup : BmSDK.BmGame.RAlertEventCoordinatorBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RAEC_SubGroup : BmSDK.BmGame.RAlertEventCoordinatorBase, Bm
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_IsActive;
-    /// <summary>
-    /// Function: IsActive
-    /// </summary>
     public unsafe virtual bool IsActive()
     {
         if (__fn_IsActive?.IsValid != true) __fn_IsActive = this.FindFunction("IsActive", true);
@@ -92,9 +81,6 @@ public partial class RAEC_SubGroup : BmSDK.BmGame.RAlertEventCoordinatorBase, Bm
     }
 
     private static BmSDK.FName __name_AddToGroup;
-    /// <summary>
-    /// Function: AddToGroup
-    /// </summary>
     public unsafe virtual void AddToGroup(BmSDK.BmGame.RBMAIController NewCon)
     {
         if (__name_AddToGroup.Index == 0) __name_AddToGroup = new("AddToGroup");

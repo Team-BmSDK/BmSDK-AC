@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RSeqAct_GFxMovieChallengeHUD<br/>
-/// (size = 216)
-/// (flags = 8210)
-/// </summary>
 public partial class RSeqAct_GFxMovieChallengeHUD : BmSDK.Engine.SequenceAction, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RSeqAct_GFxMovieChallengeHUD : BmSDK.Engine.SequenceAction,
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_LaunchCampaignProgressScreenIfActive;
-    /// <summary>
-    /// Function: LaunchCampaignProgressScreenIfActive
-    /// </summary>
     public unsafe virtual void LaunchCampaignProgressScreenIfActive(BmSDK.BmGame.RPlayerController RPC)
     {
         if (__fn_LaunchCampaignProgressScreenIfActive?.IsValid != true) __fn_LaunchCampaignProgressScreenIfActive = this.FindFunction("LaunchCampaignProgressScreenIfActive", true);
@@ -93,9 +82,6 @@ public partial class RSeqAct_GFxMovieChallengeHUD : BmSDK.Engine.SequenceAction,
     }
 
     private static BmSDK.FName __name_Activated;
-    /// <summary>
-    /// Function: Activated
-    /// </summary>
     public unsafe override void Activated()
     {
         if (__name_Activated.Index == 0) __name_Activated = new("Activated");
@@ -105,27 +91,18 @@ public partial class RSeqAct_GFxMovieChallengeHUD : BmSDK.Engine.SequenceAction,
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: HUD
-    /// </summary>
     public unsafe BmSDK.BmGame.RGFxMovieChallengeHUD HUD
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RGFxMovieChallengeHUD>(Ptr + 204); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 204); }
     }
 
-    /// <summary>
-    /// ObjectProperty: TheMovieInstance
-    /// </summary>
     public unsafe BmSDK.GFxUI.SwfMovie TheMovieInstance
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.GFxUI.SwfMovie>(Ptr + 208); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 208); }
     }
 
-    /// <summary>
-    /// ObjectProperty: ProgressHudMovieInstance
-    /// </summary>
     public unsafe BmSDK.GFxUI.SwfMovie ProgressHudMovieInstance
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.GFxUI.SwfMovie>(Ptr + 212); }

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.GFxUI;
 
-/// <summary>
-/// Class: GFxMoviePlayer<br/>
-/// (size = 444)
-/// (flags = 134217874)
-/// </summary>
 public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -80,8 +72,11 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.FName __name_OnFocusLost;
     /// <summary>
-    /// Function: OnFocusLost
+    /// Event triggered when focus is removed from this MoviePlayer for a given LocalPlayer
     /// </summary>
+    /// <param name="LocalPlayerIndex">
+    /// The index of the local player that is no longer focusing on this MoviePlayer
+    /// </param>
     public unsafe virtual void OnFocusLost(int LocalPlayerIndex)
     {
         if (__name_OnFocusLost.Index == 0) __name_OnFocusLost = new("OnFocusLost");
@@ -94,8 +89,11 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.FName __name_OnFocusGained;
     /// <summary>
-    /// Function: OnFocusGained
+    /// Event triggered when focus is given to this MoviePlayer for a given LocalPlayer
     /// </summary>
+    /// <param name="LocalPlayerIndex">
+    /// The index of the local player that is now focusing on this MoviePlayer
+    /// </param>
     public unsafe virtual void OnFocusGained(int LocalPlayerIndex)
     {
         if (__name_OnFocusGained.Index == 0) __name_OnFocusGained = new("OnFocusGained");
@@ -108,8 +106,11 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_ConsoleCommand;
     /// <summary>
-    /// Function: ConsoleCommand
+    /// Routes a console command through the player's PlayerController
     /// </summary>
+    /// <param name="Command">
+    /// The console command to run
+    /// </param>
     public unsafe virtual void ConsoleCommand(BmSDK.FString Command)
     {
         if (__fn_ConsoleCommand?.IsValid != true) __fn_ConsoleCommand = this.FindFunction("ConsoleCommand", true);
@@ -122,8 +123,11 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.FName __name_GetPC;
     /// <summary>
-    /// Function: GetPC
+    /// Helper function to get the owning player controller for this movie
     /// </summary>
+    /// <returns>
+    /// The PlayerController corresponding to the LocalPlayerOwnerIndex that owns this movie
+    /// </returns>
     public unsafe virtual BmSDK.Engine.PlayerController GetPC()
     {
         if (__name_GetPC.Index == 0) __name_GetPC = new("GetPC");
@@ -135,8 +139,11 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.FName __name_GetLP;
     /// <summary>
-    /// Function: GetLP
+    /// Helper function to get the owning local player for this movie
     /// </summary>
+    /// <returns>
+    /// The LocalPlayer corresponding to the LocalPlayerOwnerIndex that owns this movie
+    /// </returns>
     public unsafe virtual BmSDK.Engine.LocalPlayer GetLP()
     {
         if (__name_GetLP.Index == 0) __name_GetLP = new("GetLP");
@@ -148,7 +155,7 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.FName __name_Init;
     /// <summary>
-    /// Function: Init
+    /// This should be called when a new GFxMoviePlayer is initialized. Handles the setting up of the LocalPlayerIndex, as well as automatically starting / advancing the movie if desired
     /// </summary>
     public unsafe virtual void Init(BmSDK.Engine.LocalPlayer LocPlay = default)
     {
@@ -162,7 +169,11 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_SetWidgetPathBinding;
     /// <summary>
-    /// Function: SetWidgetPathBinding
+    /// Sets a widget to handle WidgetInitialized() callbacks for a given widget path. Used when you want a specific widget within the movie to handle WidgetInitialized() calls for its own children. The most derived path handler will be called for any given widget
+    /// <para/>
+    /// Example: For WidgetInitialized() on the widget with the path _level0.a.b.c.d, if a path binding was set for _level0.a and _level0.a.b, the widget bound to path _level0.a.b would receive the call
+    /// <para/>
+    /// Passing in None for WidgetToBind will remove a Widget from being bound to that path
     /// </summary>
     public unsafe virtual void SetWidgetPathBinding(BmSDK.GFxUI.GFxObject WidgetToBind, BmSDK.FName Path)
     {
@@ -184,7 +195,7 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.FName __name_PostWidgetInit;
     /// <summary>
-    /// Function: PostWidgetInit
+    /// Callback when at least one CLIK widget with enableInitCallback set to TRUE has been initialized in a frame
     /// </summary>
     public unsafe virtual void PostWidgetInit()
     {
@@ -197,7 +208,7 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.FName __name_WidgetUnloaded;
     /// <summary>
-    /// Function: WidgetUnloaded
+    /// Callback when a CLIK widget with enableInitCallback set to TRUE is unloaded. Returns TRUE if the widget was handled, FALSE if not.
     /// </summary>
     public unsafe virtual bool WidgetUnloaded(BmSDK.FName WidgetName, BmSDK.FName WidgetPath, BmSDK.GFxUI.GFxObject Widget)
     {
@@ -213,7 +224,7 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.FName __name_WidgetInitialized;
     /// <summary>
-    /// Function: WidgetInitialized
+    /// Callback when a CLIK widget with enableInitCallback set to TRUE is initialized. Returns TRUE if the widget was handled, FALSE if not.
     /// </summary>
     public unsafe virtual bool WidgetInitialized(BmSDK.FName WidgetName, BmSDK.FName WidgetPath, BmSDK.GFxUI.GFxObject Widget)
     {
@@ -228,9 +239,6 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_ActionScriptObject;
-    /// <summary>
-    /// Function: ActionScriptObject
-    /// </summary>
     public unsafe virtual BmSDK.GFxUI.GFxObject ActionScriptObject(BmSDK.FString Path)
     {
         if (__fn_ActionScriptObject?.IsValid != true) __fn_ActionScriptObject = this.FindFunction("ActionScriptObject", true);
@@ -249,9 +257,6 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_ActionScriptString;
-    /// <summary>
-    /// Function: ActionScriptString
-    /// </summary>
     public unsafe virtual BmSDK.FString ActionScriptString(BmSDK.FString Path)
     {
         if (__fn_ActionScriptString?.IsValid != true) __fn_ActionScriptString = this.FindFunction("ActionScriptString", true);
@@ -270,9 +275,6 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_ActionScriptFloat;
-    /// <summary>
-    /// Function: ActionScriptFloat
-    /// </summary>
     public unsafe virtual float ActionScriptFloat(BmSDK.FString Path)
     {
         if (__fn_ActionScriptFloat?.IsValid != true) __fn_ActionScriptFloat = this.FindFunction("ActionScriptFloat", true);
@@ -291,9 +293,6 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_ActionScriptInt;
-    /// <summary>
-    /// Function: ActionScriptInt
-    /// </summary>
     public unsafe virtual int ActionScriptInt(BmSDK.FString Path)
     {
         if (__fn_ActionScriptInt?.IsValid != true) __fn_ActionScriptInt = this.FindFunction("ActionScriptInt", true);
@@ -313,7 +312,20 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_ActionScriptVoid;
     /// <summary>
-    /// Function: ActionScriptVoid
+    /// ActionScript function call wrappers
+    /// <para/>
+    /// These functions, when called from within a UnrealScript function, invoke an ActionScript function with the specified method name, with the parameters of the wrapping UnrealScript function. This is the preferred method for calling ActionScript functions from UnrealScript, as it is faster than Invoke, with less overhead.
+    /// <para/>
+    /// Example: To call the following ActionScript function from UnrealScript -
+    /// <para/>
+    /// function MyActionScriptFunction(Param1:String, Param2:Number, Param3:Object):Void;
+    /// <para/>
+    /// Use the following UnrealScript code -
+    /// <para/>
+    /// function CallMyActionScriptFunction(string Param1, float Param2, GFxObject Param3)
+    /// <br/>{
+    /// <br/>ActionScriptVoid("_root.MyActionScriptFunction");
+    /// <br/>}
     /// </summary>
     public unsafe virtual void ActionScriptVoid(BmSDK.FString Path)
     {
@@ -334,7 +346,7 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_Invoke;
     /// <summary>
-    /// Function: Invoke
+    /// Calls an ActionScript function on the movie, with the values from the args array as its parameters. This is slower than creating a wrapper function to call the ActionScript method using one of the ActionScript*() methods below, but does not require a subclass to implement. Use this for one-off functions, or functions with variable length arguments
     /// </summary>
     public unsafe virtual BmSDK.GFxUI.GFxMoviePlayer.FASValue Invoke(BmSDK.FString method, BmSDK.TArray<BmSDK.GFxUI.GFxMoviePlayer.FASValue> args)
     {
@@ -356,7 +368,16 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_ActionScriptSetFunction;
     /// <summary>
-    /// Function: ActionScriptSetFunction
+    /// Function property setters
+    /// <para/>
+    /// Use this function to set function properties in ActionScript to UnrealScript delegates, using the delegate from the calling UnrealScript function. This is a useful method for getting callbacks from ActionScript into UnrealScript.
+    /// <para/>
+    /// Example:
+    /// <br/>// Sets OtherObject's "onClick" function object to the delegate specified in f
+    /// <br/>function SetOnEvent(GFxObject OtherObject, delegate&lt;OnEvent&gt; f)
+    /// <br/>{
+    /// <br/>ActionScriptSetFunction(OtherObject, "onClick");
+    /// <br/>}
     /// </summary>
     public unsafe virtual void ActionScriptSetFunction(BmSDK.GFxUI.GFxObject Object, BmSDK.FString Member)
     {
@@ -377,9 +398,6 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_CreateArray;
-    /// <summary>
-    /// Function: CreateArray
-    /// </summary>
     public unsafe virtual BmSDK.GFxUI.GFxObject CreateArray()
     {
         if (__fn_CreateArray?.IsValid != true) __fn_CreateArray = this.FindFunction("CreateArray", true);
@@ -398,7 +416,7 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_CreateObject;
     /// <summary>
-    /// Function: CreateObject
+    /// Used to create a new object of a specific ActionScript class. Note that the ASClass specified must be available in the movie you are trying to create it in!
     /// </summary>
     public unsafe virtual BmSDK.GFxUI.GFxObject CreateObject(BmSDK.FString ASClass, BmSDK.Class Type = default)
     {
@@ -419,9 +437,6 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_SetVariableStringArray;
-    /// <summary>
-    /// Function: SetVariableStringArray
-    /// </summary>
     public unsafe virtual bool SetVariableStringArray(BmSDK.FString Path, int Index, BmSDK.TArray<BmSDK.FString> Arg)
     {
         if (__fn_SetVariableStringArray?.IsValid != true) __fn_SetVariableStringArray = this.FindFunction("SetVariableStringArray", true);
@@ -442,9 +457,6 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_SetVariableFloatArray;
-    /// <summary>
-    /// Function: SetVariableFloatArray
-    /// </summary>
     public unsafe virtual bool SetVariableFloatArray(BmSDK.FString Path, int Index, BmSDK.TArray<float> Arg)
     {
         if (__fn_SetVariableFloatArray?.IsValid != true) __fn_SetVariableFloatArray = this.FindFunction("SetVariableFloatArray", true);
@@ -465,9 +477,6 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_SetVariableIntArray;
-    /// <summary>
-    /// Function: SetVariableIntArray
-    /// </summary>
     public unsafe virtual bool SetVariableIntArray(BmSDK.FString Path, int Index, BmSDK.TArray<int> Arg)
     {
         if (__fn_SetVariableIntArray?.IsValid != true) __fn_SetVariableIntArray = this.FindFunction("SetVariableIntArray", true);
@@ -488,9 +497,6 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_SetVariableArray;
-    /// <summary>
-    /// Function: SetVariableArray
-    /// </summary>
     public unsafe virtual bool SetVariableArray(BmSDK.FString Path, int Index, BmSDK.TArray<BmSDK.GFxUI.GFxMoviePlayer.FASValue> Arg)
     {
         if (__fn_SetVariableArray?.IsValid != true) __fn_SetVariableArray = this.FindFunction("SetVariableArray", true);
@@ -511,9 +517,6 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_GetVariableStringArray;
-    /// <summary>
-    /// Function: GetVariableStringArray
-    /// </summary>
     public unsafe virtual bool GetVariableStringArray(BmSDK.FString Path, int Index, out BmSDK.TArray<BmSDK.FString> Arg)
     {
         if (__fn_GetVariableStringArray?.IsValid != true) __fn_GetVariableStringArray = this.FindFunction("GetVariableStringArray", true);
@@ -534,9 +537,6 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_GetVariableFloatArray;
-    /// <summary>
-    /// Function: GetVariableFloatArray
-    /// </summary>
     public unsafe virtual bool GetVariableFloatArray(BmSDK.FString Path, int Index, out BmSDK.TArray<float> Arg)
     {
         if (__fn_GetVariableFloatArray?.IsValid != true) __fn_GetVariableFloatArray = this.FindFunction("GetVariableFloatArray", true);
@@ -557,9 +557,6 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_GetVariableIntArray;
-    /// <summary>
-    /// Function: GetVariableIntArray
-    /// </summary>
     public unsafe virtual bool GetVariableIntArray(BmSDK.FString Path, int Index, out BmSDK.TArray<int> Arg)
     {
         if (__fn_GetVariableIntArray?.IsValid != true) __fn_GetVariableIntArray = this.FindFunction("GetVariableIntArray", true);
@@ -581,7 +578,9 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_GetVariableArray;
     /// <summary>
-    /// Function: GetVariableArray
+    /// Array accessor functions
+    /// <para/>
+    /// As with the normal member accessor functions, it is always best to use the accessor for the specific type, rather than the generic ASValue implementations
     /// </summary>
     public unsafe virtual bool GetVariableArray(BmSDK.FString Path, int Index, out BmSDK.TArray<BmSDK.GFxUI.GFxMoviePlayer.FASValue> Arg)
     {
@@ -603,9 +602,6 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_SetVariableObject;
-    /// <summary>
-    /// Function: SetVariableObject
-    /// </summary>
     public unsafe virtual void SetVariableObject(BmSDK.FString Path, BmSDK.GFxUI.GFxObject Object)
     {
         if (__fn_SetVariableObject?.IsValid != true) __fn_SetVariableObject = this.FindFunction("SetVariableObject", true);
@@ -625,9 +621,6 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_SetVariableString;
-    /// <summary>
-    /// Function: SetVariableString
-    /// </summary>
     public unsafe virtual void SetVariableString(BmSDK.FString Path, BmSDK.FString S)
     {
         if (__fn_SetVariableString?.IsValid != true) __fn_SetVariableString = this.FindFunction("SetVariableString", true);
@@ -647,9 +640,6 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_SetVariableNumber;
-    /// <summary>
-    /// Function: SetVariableNumber
-    /// </summary>
     public unsafe virtual void SetVariableNumber(BmSDK.FString Path, float F)
     {
         if (__fn_SetVariableNumber?.IsValid != true) __fn_SetVariableNumber = this.FindFunction("SetVariableNumber", true);
@@ -669,9 +659,6 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_SetVariableBool;
-    /// <summary>
-    /// Function: SetVariableBool
-    /// </summary>
     public unsafe virtual void SetVariableBool(BmSDK.FString Path, bool B)
     {
         if (__fn_SetVariableBool?.IsValid != true) __fn_SetVariableBool = this.FindFunction("SetVariableBool", true);
@@ -691,9 +678,6 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_SetVariable;
-    /// <summary>
-    /// Function: SetVariable
-    /// </summary>
     public unsafe virtual void SetVariable(BmSDK.FString Path, BmSDK.GFxUI.GFxMoviePlayer.FASValue Arg)
     {
         if (__fn_SetVariable?.IsValid != true) __fn_SetVariable = this.FindFunction("SetVariable", true);
@@ -714,7 +698,7 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_GetVariableObject;
     /// <summary>
-    /// Function: GetVariableObject
+    /// Returns a GFxObject for the specified path. If the type parameter is specified, the returned object will be of the specified class. Note the return value is not coerced though, so if you specify a type, you must manually cast the result
     /// </summary>
     public unsafe virtual BmSDK.GFxUI.GFxObject GetVariableObject(BmSDK.FString Path, BmSDK.Class Type = default)
     {
@@ -735,9 +719,6 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_GetVariableString;
-    /// <summary>
-    /// Function: GetVariableString
-    /// </summary>
     public unsafe virtual BmSDK.FString GetVariableString(BmSDK.FString Path)
     {
         if (__fn_GetVariableString?.IsValid != true) __fn_GetVariableString = this.FindFunction("GetVariableString", true);
@@ -756,9 +737,6 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_GetVariableNumber;
-    /// <summary>
-    /// Function: GetVariableNumber
-    /// </summary>
     public unsafe virtual float GetVariableNumber(BmSDK.FString Path)
     {
         if (__fn_GetVariableNumber?.IsValid != true) __fn_GetVariableNumber = this.FindFunction("GetVariableNumber", true);
@@ -777,9 +755,6 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_GetVariableBool;
-    /// <summary>
-    /// Function: GetVariableBool
-    /// </summary>
     public unsafe virtual bool GetVariableBool(BmSDK.FString Path)
     {
         if (__fn_GetVariableBool?.IsValid != true) __fn_GetVariableBool = this.FindFunction("GetVariableBool", true);
@@ -799,7 +774,9 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_GetVariable;
     /// <summary>
-    /// Function: GetVariable
+    /// Accessors for ActionScript / GFx Objects
+    /// <para/>
+    /// If you know the type of the variable or object you're accessing, it is best to use one of the type specific accessor functions, as they are significantly faster. Avoid using the slower ASValue functions if possible.
     /// </summary>
     public unsafe virtual BmSDK.GFxUI.GFxMoviePlayer.FASValue GetVariable(BmSDK.FString Path)
     {
@@ -820,7 +797,7 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.FName __name_FilterButtonInput;
     /// <summary>
-    /// Function: FilterButtonInput
+    /// Can be overridden to filter input to this movie. Return TRUE to trap the input, FALSE to let it pass through to Gfx
     /// </summary>
     public unsafe virtual bool FilterButtonInput(int ControllerId, BmSDK.FName ButtonName, BmSDK.GameObject.EInputEvent InputEvent)
     {
@@ -836,7 +813,7 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_FlushPlayerInput;
     /// <summary>
-    /// Function: FlushPlayerInput
+    /// Clears out all pressed keys from the player's input
     /// </summary>
     public unsafe virtual void FlushPlayerInput(bool capturekeysonly)
     {
@@ -856,9 +833,6 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_ClearFocusIgnoreKeys;
-    /// <summary>
-    /// Function: ClearFocusIgnoreKeys
-    /// </summary>
     public unsafe virtual void ClearFocusIgnoreKeys()
     {
         if (__fn_ClearFocusIgnoreKeys?.IsValid != true) __fn_ClearFocusIgnoreKeys = this.FindFunction("ClearFocusIgnoreKeys", true);
@@ -877,7 +851,7 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_AddFocusIgnoreKey;
     /// <summary>
-    /// Function: AddFocusIgnoreKey
+    /// Adds a key to the FocusIgnore list, which prevents key presses from being sent to the movie if this is the focus movie
     /// </summary>
     public unsafe virtual void AddFocusIgnoreKey(BmSDK.FName Key)
     {
@@ -897,9 +871,6 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_ClearCaptureKeys;
-    /// <summary>
-    /// Function: ClearCaptureKeys
-    /// </summary>
     public unsafe virtual void ClearCaptureKeys()
     {
         if (__fn_ClearCaptureKeys?.IsValid != true) __fn_ClearCaptureKeys = this.FindFunction("ClearCaptureKeys", true);
@@ -918,7 +889,7 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_AddCaptureKey;
     /// <summary>
-    /// Function: AddCaptureKey
+    /// Adds a key to the list of keys that get eaten by the movie being played, and not passed down to the game
     /// </summary>
     public unsafe virtual void AddCaptureKey(BmSDK.FName Key)
     {
@@ -939,7 +910,7 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_SetMovieCanReceiveInput;
     /// <summary>
-    /// Function: SetMovieCanReceiveInput
+    /// Sets whether or not a movie is allowed to receive input. Defaults to true
     /// </summary>
     public unsafe virtual void SetMovieCanReceiveInput(bool bCanReceiveInput)
     {
@@ -960,7 +931,7 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_SetMovieCanReceiveFocus;
     /// <summary>
-    /// Function: SetMovieCanReceiveFocus
+    /// Sets whether or not a movie is allowed to receive focus. Defaults to true
     /// </summary>
     public unsafe virtual void SetMovieCanReceiveFocus(bool bCanReceiveFocus)
     {
@@ -980,9 +951,6 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_SetFocus;
-    /// <summary>
-    /// Function: SetFocus
-    /// </summary>
     public unsafe virtual void SetFocus(bool CaptureInput, bool Focus = default)
     {
         if (__fn_SetFocus?.IsValid != true) __fn_SetFocus = this.FindFunction("SetFocus", true);
@@ -1002,9 +970,6 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_GetStickMagAng;
-    /// <summary>
-    /// Function: GetStickMagAng
-    /// </summary>
     public unsafe virtual System.Numerics.Vector2 GetStickMagAng(int Stick)
     {
         if (__fn_GetStickMagAng?.IsValid != true) __fn_GetStickMagAng = this.FindFunction("GetStickMagAng", true);
@@ -1023,9 +988,6 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_HasFocus;
-    /// <summary>
-    /// Function: HasFocus
-    /// </summary>
     public unsafe virtual bool HasFocus()
     {
         if (__fn_HasFocus?.IsValid != true) __fn_HasFocus = this.FindFunction("HasFocus", true);
@@ -1043,9 +1005,6 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_SetSceneDPG;
-    /// <summary>
-    /// Function: SetSceneDPG
-    /// </summary>
     public unsafe virtual void SetSceneDPG(BmSDK.Engine.Scene.ESceneDepthPriorityGroup NewDPG)
     {
         if (__fn_SetSceneDPG?.IsValid != true) __fn_SetSceneDPG = this.FindFunction("SetSceneDPG", true);
@@ -1064,9 +1023,6 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_SetPerspective3D;
-    /// <summary>
-    /// Function: SetPerspective3D
-    /// </summary>
     public unsafe virtual void SetPerspective3D(out BmSDK.GameObject.FMatrix matPersp)
     {
         if (__fn_SetPerspective3D?.IsValid != true) __fn_SetPerspective3D = this.FindFunction("SetPerspective3D", true);
@@ -1086,7 +1042,9 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_SetView3D;
     /// <summary>
-    /// Function: SetView3D
+    /// 3D View functions
+    /// <para/>
+    /// const out - force pass by reference
     /// </summary>
     public unsafe virtual void SetView3D(out BmSDK.GameObject.FMatrix matView)
     {
@@ -1106,9 +1064,6 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_GetVisibleFrameRect;
-    /// <summary>
-    /// Function: GetVisibleFrameRect
-    /// </summary>
     public unsafe virtual void GetVisibleFrameRect(out float x0, out float y0, out float X1, out float Y1)
     {
         if (__fn_GetVisibleFrameRect?.IsValid != true) __fn_GetVisibleFrameRect = this.FindFunction("GetVisibleFrameRect", true);
@@ -1130,9 +1085,6 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_SetAlignment;
-    /// <summary>
-    /// Function: SetAlignment
-    /// </summary>
     public unsafe virtual void SetAlignment(BmSDK.GFxUI.GFxMoviePlayer.GFxAlign A)
     {
         if (__fn_SetAlignment?.IsValid != true) __fn_SetAlignment = this.FindFunction("SetAlignment", true);
@@ -1151,9 +1103,6 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_SetViewScaleMode;
-    /// <summary>
-    /// Function: SetViewScaleMode
-    /// </summary>
     public unsafe virtual void SetViewScaleMode(BmSDK.GFxUI.GFxMoviePlayer.GFxScaleMode SM)
     {
         if (__fn_SetViewScaleMode?.IsValid != true) __fn_SetViewScaleMode = this.FindFunction("SetViewScaleMode", true);
@@ -1173,7 +1122,7 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_SetViewport;
     /// <summary>
-    /// Function: SetViewport
+    /// Sets the viewport location and size for the movie being played
     /// </summary>
     public unsafe virtual void SetViewport(int X, int Y, int Width, int Height)
     {
@@ -1196,9 +1145,6 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_GetGameViewportClient;
-    /// <summary>
-    /// Function: GetGameViewportClient
-    /// </summary>
     public unsafe virtual BmSDK.Engine.GameViewportClient GetGameViewportClient()
     {
         if (__fn_GetGameViewportClient?.IsValid != true) __fn_GetGameViewportClient = this.FindFunction("GetGameViewportClient", true);
@@ -1216,9 +1162,6 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_SetPriority;
-    /// <summary>
-    /// Function: SetPriority
-    /// </summary>
     public unsafe virtual void SetPriority(byte NewPriority)
     {
         if (__fn_SetPriority?.IsValid != true) __fn_SetPriority = this.FindFunction("SetPriority", true);
@@ -1237,9 +1180,6 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_PublishDataStoreValues;
-    /// <summary>
-    /// Function: PublishDataStoreValues
-    /// </summary>
     public unsafe virtual void PublishDataStoreValues()
     {
         if (__fn_PublishDataStoreValues?.IsValid != true) __fn_PublishDataStoreValues = this.FindFunction("PublishDataStoreValues", true);
@@ -1257,9 +1197,6 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_RefreshDataStoreBindings;
-    /// <summary>
-    /// Function: RefreshDataStoreBindings
-    /// </summary>
     public unsafe virtual void RefreshDataStoreBindings()
     {
         if (__fn_RefreshDataStoreBindings?.IsValid != true) __fn_RefreshDataStoreBindings = this.FindFunction("RefreshDataStoreBindings", true);
@@ -1278,7 +1215,7 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_SetExternalTexture;
     /// <summary>
-    /// Function: SetExternalTexture
+    /// Specifies a resource (linkage identifier in the movie) to be replaced by the specified texture
     /// </summary>
     public unsafe virtual bool SetExternalTexture(BmSDK.FString Resource, BmSDK.Engine.Texture Texture)
     {
@@ -1300,7 +1237,7 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_SetExternalInterface;
     /// <summary>
-    /// Function: SetExternalInterface
+    /// Set a handler for ActionScript ExternalInterface calls for the movie being played. If no handler is specified, calls will be processed by this GFxMoviePlayer
     /// </summary>
     public unsafe virtual void SetExternalInterface(BmSDK.GameObject H)
     {
@@ -1314,7 +1251,7 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_SetTimingMode;
     /// <summary>
-    /// Function: SetTimingMode
+    /// Sets the timing mode of the movie to either advance with game time (respecting game pause and time dilation), or real time (disregards game pause and time dilation)
     /// </summary>
     public unsafe virtual void SetTimingMode(BmSDK.GFxUI.GFxMoviePlayer.GFxTimingMode Mode)
     {
@@ -1335,7 +1272,7 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_SetMovieInfo;
     /// <summary>
-    /// Function: SetMovieInfo
+    /// Set movie to play (for script-created objects)
     /// </summary>
     public unsafe virtual void SetMovieInfo(BmSDK.GFxUI.SwfMovie Data)
     {
@@ -1349,7 +1286,7 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_ConditionalClearPause;
     /// <summary>
-    /// Function: ConditionalClearPause
+    /// See whether we need to attempt to unpause the game when the scene closes
     /// </summary>
     public unsafe virtual void ConditionalClearPause()
     {
@@ -1361,9 +1298,6 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_SetViewportSplitscreenIndex;
-    /// <summary>
-    /// Function: SetViewportSplitscreenIndex
-    /// </summary>
     public unsafe virtual void SetViewportSplitscreenIndex(int _ViewportSplitscreenIndex)
     {
         if (__fn_SetViewportSplitscreenIndex?.IsValid != true) __fn_SetViewportSplitscreenIndex = this.FindFunction("SetViewportSplitscreenIndex", true);
@@ -1382,9 +1316,6 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_GetFocusMovie;
-    /// <summary>
-    /// Function: GetFocusMovie
-    /// </summary>
     public unsafe virtual BmSDK.GFxUI.GFxMoviePlayer GetFocusMovie()
     {
         if (__fn_GetFocusMovie?.IsValid != true) __fn_GetFocusMovie = this.FindFunction("GetFocusMovie", true);
@@ -1402,9 +1333,6 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_UpdateGamePadStatus;
-    /// <summary>
-    /// Function: UpdateGamePadStatus
-    /// </summary>
     public unsafe virtual void UpdateGamePadStatus(bool bUsingPad)
     {
         if (__fn_UpdateGamePadStatus?.IsValid != true) __fn_UpdateGamePadStatus = this.FindFunction("UpdateGamePadStatus", true);
@@ -1423,9 +1351,6 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_OnOutroClose;
-    /// <summary>
-    /// Function: OnOutroClose
-    /// </summary>
     public unsafe virtual void OnOutroClose()
     {
         if (__name_OnOutroClose.Index == 0) __name_OnOutroClose = new("OnOutroClose");
@@ -1444,7 +1369,7 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.FName __name_OnClose;
     /// <summary>
-    /// Function: OnClose
+    /// Called when a movie is closed to allow cleanup and handling
     /// </summary>
     public unsafe virtual void OnClose()
     {
@@ -1457,7 +1382,7 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_Close;
     /// <summary>
-    /// Function: Close
+    /// Close the movie
     /// </summary>
     public unsafe virtual void Close(bool Unload = default)
     {
@@ -1478,7 +1403,7 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_SetPause;
     /// <summary>
-    /// Function: SetPause
+    /// Pauses / unpauses the movie playback
     /// </summary>
     public unsafe virtual void SetPause(bool bPausePlayback = default)
     {
@@ -1499,8 +1424,11 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.FName __name_OnPostAdvance;
     /// <summary>
-    /// Function: OnPostAdvance
+    /// Delegate that if set, will be fired whenever the movie gets an Advance() call.
     /// </summary>
+    /// <param name="DeltaTime">
+    /// Amount of time the movie has advanced
+    /// </param>
     public unsafe virtual void OnPostAdvance(float DeltaTime)
     {
         if (__name_OnPostAdvance.Index == 0) __name_OnPostAdvance = new("OnPostAdvance");
@@ -1513,8 +1441,11 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_PostAdvance;
     /// <summary>
-    /// Function: PostAdvance
+    /// Called after the movie is advanced, and handles things like calling OnPostAdvance(), if specified
     /// </summary>
+    /// <param name="DeltaTime">
+    /// Time that the movie was advanced
+    /// </param>
     public unsafe virtual void PostAdvance(float DeltaTime)
     {
         if (__fn_PostAdvance?.IsValid != true) __fn_PostAdvance = this.FindFunction("PostAdvance", true);
@@ -1534,7 +1465,7 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_Advance;
     /// <summary>
-    /// Function: Advance
+    /// Advances the movie by the specified time. After the movie is started via Start(), Advance(0.f) can be called to initialize all the objects on the first frame without actually advancing the movie
     /// </summary>
     public unsafe virtual void Advance(float Time)
     {
@@ -1555,7 +1486,7 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.FName __name_Start;
     /// <summary>
-    /// Function: Start
+    /// Start playing the movie. Returns false if there were load errors. Can be overridden to perform other setup, but be sure to call Super.Start() first.
     /// </summary>
     public unsafe virtual bool Start(bool StartPaused = default)
     {
@@ -1574,9 +1505,6 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 4);
     }
 
-    /// <summary>
-    /// Enum: GFxAlign
-    /// </summary>
     public enum GFxAlign : byte
     {
         Align_Center = 0,
@@ -1591,9 +1519,6 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
         Align_MAX = 9,
     }
 
-    /// <summary>
-    /// Enum: GFxScaleMode
-    /// </summary>
     public enum GFxScaleMode : byte
     {
         SM_NoScale = 0,
@@ -1604,41 +1529,29 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FASValue
+    /// Generic struct used for passing generic data to and from ActionScript. Should be used as little as possible because of overhead, except in cases where it is unavoidable
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 24)]
     public partial record struct FASValue
     {
-        /// <summary>
-        /// ByteProperty: Type
-        /// </summary>
         public unsafe BmSDK.GFxUI.GFxMoviePlayer.ASType Type
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.GFxUI.GFxMoviePlayer.ASType>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: B
-        /// </summary>
         public unsafe bool B
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 4) & 1) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 4); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 4); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: N
-        /// </summary>
         public unsafe float N
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 8); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 8); }; }
         }
 
-        /// <summary>
-        /// StrProperty: S
-        /// </summary>
         public unsafe BmSDK.FString S
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 12); }; }
@@ -1647,7 +1560,7 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Enum: ASType
+    /// ActionScript type specifiers, for use with ASValue. Note that AS_Number corresponds to a float in UnrealScript.
     /// </summary>
     public enum ASType : byte
     {
@@ -1660,23 +1573,17 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FGFxWidgetBinding
+    /// Widget class binding: To associate a CLIK widget instance in a movie with a particular UnrealScript subclass of GFxObject, add the widget's Flash name here, and specify the class. This will cause the GFxObject parameter of WidgetInitialized() to be created as the appropriate subclass.
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 12)]
     public partial record struct FGFxWidgetBinding
     {
-        /// <summary>
-        /// NameProperty: WidgetName
-        /// </summary>
         public unsafe BmSDK.FName WidgetName
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// ClassProperty: WidgetClass
-        /// </summary>
         public unsafe BmSDK.Class WidgetClass
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Class>(Ptr + 8); }; }
@@ -1684,114 +1591,75 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
         }
     }
 
-    /// <summary>
-    /// Struct: FGFxDataStoreBinding
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 152)]
     public partial record struct FGFxDataStoreBinding
     {
-        /// <summary>
-        /// StructProperty: DataSource
-        /// </summary>
         public unsafe BmSDK.Engine.UIRoot.FUIDataStoreBinding DataSource
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.UIRoot.FUIDataStoreBinding>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// StrProperty: VarPath
-        /// </summary>
         public unsafe BmSDK.FString VarPath
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 48); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 48); }; }
         }
 
-        /// <summary>
-        /// StrProperty: ModelId
-        /// </summary>
         public unsafe BmSDK.FString ModelId
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 60); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 60); }; }
         }
 
-        /// <summary>
-        /// StrProperty: ControlId
-        /// </summary>
         public unsafe BmSDK.FString ControlId
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 72); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 72); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: bEditable
-        /// </summary>
         public unsafe bool bEditable
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 84) & 1) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 84); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 84); }; }
         }
 
-        /// <summary>
-        /// ArrayProperty: CellTags
-        /// </summary>
         public unsafe BmSDK.TArray<BmSDK.FName> CellTags
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.FName>>(Ptr + 88); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 88); }; }
         }
 
-        /// <summary>
-        /// ArrayProperty: ModelIdUtf8
-        /// </summary>
         public unsafe BmSDK.TArray<byte> ModelIdUtf8
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<byte>>(Ptr + 100); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 100); }; }
         }
 
-        /// <summary>
-        /// ArrayProperty: ControlIdUtf8
-        /// </summary>
         public unsafe BmSDK.TArray<byte> ControlIdUtf8
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<byte>>(Ptr + 112); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 112); }; }
         }
 
-        /// <summary>
-        /// InterfaceProperty: ListDataProvider
-        /// </summary>
         public unsafe BmSDK.Engine.UIListElementProvider ListDataProvider
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.UIListElementProvider>(Ptr + 124); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 124); }; }
         }
 
-        /// <summary>
-        /// ArrayProperty: FullCellTags
-        /// </summary>
         public unsafe BmSDK.TArray<BmSDK.FName> FullCellTags
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.FName>>(Ptr + 132); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 132); }; }
         }
 
-        /// <summary>
-        /// StructProperty: ModelRef
-        /// </summary>
         public unsafe System.IntPtr ModelRef
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<System.IntPtr>(Ptr + 144); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 144); }; }
         }
 
-        /// <summary>
-        /// StructProperty: ControlRef
-        /// </summary>
         public unsafe System.IntPtr ControlRef
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<System.IntPtr>(Ptr + 148); }; }
@@ -1800,7 +1668,12 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Enum: GFxRenderTextureMode
+    /// Rendering modes for the player
+    /// <list type="bullet">
+    /// <item>RTM_Opaque: No blending, opaque overlay</item>
+    /// <item>RTM_Alpha: Use with BLEND_Translucent, doesn't support add</item>
+    /// <item>RTM_AlphaComposite: Use with BLEND_AlphaComposite</item>
+    /// </list>
     /// </summary>
     public enum GFxRenderTextureMode : byte
     {
@@ -1811,7 +1684,11 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Enum: GFxTimingMode
+    /// Timing modes for playback of the movie
+    /// <list type="bullet">
+    /// <item>TM_Game: Movie will be advanced using the game's delta time (i.e. pausing the game pauses the movie)</item>
+    /// <item>TM_Real: Movie will proceed at normal playback speed, disregarding slomo and pause</item>
+    /// </list>
     /// </summary>
     public enum GFxTimingMode : byte
     {
@@ -1820,9 +1697,6 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
         TM_MAX = 2,
     }
 
-    /// <summary>
-    /// Enum: GFxDPGBias
-    /// </summary>
     public enum GFxDPGBias : byte
     {
         DPGB_BackMost = 0,
@@ -1838,13 +1712,13 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FSoundThemeBinding
+    /// Structure that binds a sound theme name to an actual UISoundTheme to handle sound events from objects in this movie. Sound events can be fired by CLIK widgets or manually by the artist. Each event contains a theme name, and an event to play. This mapping binds the theme names specified by the artist to a UISoundTheme asset, which then binds event names to various sound cues or actions.
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 12)]
     public partial record struct FSoundThemeBinding
     {
         /// <summary>
-        /// NameProperty: ThemeName
+        /// Name of the sound theme, specified by the artist in the movie
         /// </summary>
         public unsafe BmSDK.FName ThemeName
         {
@@ -1853,7 +1727,7 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// ObjectProperty: Theme
+        /// Corresponding sound theme to handle sound events for this ThemeName. Setting this directly will create a hardlink. You may optionally just set ThemeClassName.
         /// </summary>
         public unsafe BmSDK.Engine.UISoundTheme Theme
         {
@@ -1863,23 +1737,17 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FExternalTexture
+    /// Stores a mapping between a movie's image resource ("Linkage" identifier on an image resource in the movie) and an Unreal texture resource. This allows runtime remapping of the images used by the movie. Any texture with a linkage identifier can be replaced at runtime using SetExternalTexture()
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 16)]
     public partial record struct FExternalTexture
     {
-        /// <summary>
-        /// StrProperty: Resource
-        /// </summary>
         public unsafe BmSDK.FString Resource
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// ObjectProperty: Texture
-        /// </summary>
         public unsafe BmSDK.Engine.Texture Texture
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Texture>(Ptr + 12); }; }
@@ -1888,7 +1756,7 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StructProperty: pMovie
+    /// GFx Internals
     /// </summary>
     public unsafe System.IntPtr pMovie
     {
@@ -1896,45 +1764,30 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 44); }
     }
 
-    /// <summary>
-    /// StructProperty: pCaptureKeys
-    /// </summary>
     public unsafe System.IntPtr pCaptureKeys
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<System.IntPtr>(Ptr + 48); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 48); }
     }
 
-    /// <summary>
-    /// StructProperty: pFocusIgnoreKeys
-    /// </summary>
     public unsafe System.IntPtr pFocusIgnoreKeys
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<System.IntPtr>(Ptr + 52); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 52); }
     }
 
-    /// <summary>
-    /// MapProperty: ASUClasses
-    /// </summary>
     public unsafe BmSDK.TMap<object, object> /* TODO */ ASUClasses
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TMap<object, object> /* TODO */>(Ptr + 56); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 56); }
     }
 
-    /// <summary>
-    /// MapProperty: ASUObjects
-    /// </summary>
     public unsafe BmSDK.TMap<object, object> /* TODO */ ASUObjects
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TMap<object, object> /* TODO */>(Ptr + 116); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 116); }
     }
 
-    /// <summary>
-    /// IntProperty: NextASUObject
-    /// </summary>
     public unsafe int NextASUObject
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 176); }
@@ -1942,7 +1795,7 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: MovieInfo
+    /// Reference to the movie currently being played
     /// </summary>
     public unsafe BmSDK.GFxUI.SwfMovie MovieInfo
     {
@@ -1951,7 +1804,7 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bMovieIsOpen
+    /// TRUE after Start() is called, FALSE after Close() is called.
     /// </summary>
     public unsafe bool bMovieIsOpen
     {
@@ -1959,18 +1812,12 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 184); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 184); }
     }
 
-    /// <summary>
-    /// BoolProperty: bDepthTested
-    /// </summary>
     public unsafe bool bDepthTested
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 184) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 184); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 184); }
     }
 
-    /// <summary>
-    /// BoolProperty: bWorldRendered
-    /// </summary>
     public unsafe bool bWorldRendered
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 184) & 4) != 0; }
@@ -1978,7 +1825,7 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bDisplayWithHudOff
+    /// If TRUE, this movie player will render even if bShowHud is FALSE. Usually set to TRUE for menus, and FALSE for HUDs
     /// </summary>
     public unsafe bool bDisplayWithHudOff
     {
@@ -1987,7 +1834,7 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bEnableGammaCorrection
+    /// Whether to gamma correct this movie before writing to the destination surface.
     /// </summary>
     public unsafe bool bEnableGammaCorrection
     {
@@ -1996,7 +1843,7 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bWidgetsInitializedThisFrame
+    /// If TRUE, a widget within this movie player was initialized this frame. This will cause the PostWidgetInit event to be fired after the Advance() of the movie is complete
     /// </summary>
     public unsafe bool bWidgetsInitializedThisFrame
     {
@@ -2005,7 +1852,7 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bLogUnhandedWidgetInitializations
+    /// If TRUE, widgets that have an initialization callback that are NOT handled by WidgetInitialized() will log out a notification for debugging
     /// </summary>
     public unsafe bool bLogUnhandedWidgetInitializations
     {
@@ -2014,7 +1861,7 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bAllowInput
+    /// If TRUE, this movie player will be allowed to accept input events. Defaults to TRUE
     /// </summary>
     public unsafe bool bAllowInput
     {
@@ -2023,7 +1870,7 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bAllowFocus
+    /// If TRUE, this movie player will be allowed to accept focus events. Defaults to TRUE
     /// </summary>
     public unsafe bool bAllowFocus
     {
@@ -2031,9 +1878,6 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 184); var newMask = value ? (currentMask | 256) : (currentMask & ~256); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 184); }
     }
 
-    /// <summary>
-    /// BoolProperty: bAlwaysReceiveMouseInput
-    /// </summary>
     public unsafe bool bAlwaysReceiveMouseInput
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 184) & 512) != 0; }
@@ -2041,7 +1885,7 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bAutoPlay
+    /// If TRUE, MovieToLoad will be played immediately after loading
     /// </summary>
     public unsafe bool bAutoPlay
     {
@@ -2050,7 +1894,7 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bPauseGameWhileActive
+    /// If TRUE, the game will pause while this scene is up
     /// </summary>
     public unsafe bool bPauseGameWhileActive
     {
@@ -2059,7 +1903,8 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bCloseOnLevelChange
+    /// If TRUE, the movie will be closed on a level change
+    /// <br/>NOTE: ONLY TIMINGMODE TM_REAL movies can stay open during level change
     /// </summary>
     public unsafe bool bCloseOnLevelChange
     {
@@ -2068,7 +1913,7 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bOnlyOwnerFocusable
+    /// If TRUE, only the LocalPlayerOwner's input can be directed here
     /// </summary>
     public unsafe bool bOnlyOwnerFocusable
     {
@@ -2077,7 +1922,7 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bDiscardNonOwnerInput
+    /// If TRUE, any input received from a LocalPlayer that is not the owner of this movieplayer will be discarded and not acted upon This should be used in conjunction with bOnlyOwnerFocusable to make movieplayers that only respond to one player, but consume all input from the other players
     /// </summary>
     public unsafe bool bDiscardNonOwnerInput
     {
@@ -2086,7 +1931,7 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bCaptureInput
+    /// If TRUE, this movie player will capture input
     /// </summary>
     public unsafe bool bCaptureInput
     {
@@ -2095,7 +1940,7 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bIgnoreMouseInput
+    /// IF TRUE, this movie player will ignore mouse input
     /// </summary>
     public unsafe bool bIgnoreMouseInput
     {
@@ -2104,7 +1949,7 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: RenderTexture
+    /// Texture that the movie should be rendered to. If NULL, the movie will be rendered to the frame buffer.
     /// </summary>
     public unsafe BmSDK.Engine.TextureRenderTarget2D RenderTexture
     {
@@ -2113,7 +1958,7 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// IntProperty: LocalPlayerOwnerIndex
+    /// Index into the GamePlayers array for the LocalPlayer who owns this movie
     /// </summary>
     public unsafe int LocalPlayerOwnerIndex
     {
@@ -2121,23 +1966,17 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 192); }
     }
 
-    /// <summary>
-    /// StructProperty: OwnerAction
-    /// </summary>
     public unsafe System.IntPtr OwnerAction
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<System.IntPtr>(Ptr + 196); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 196); }
     }
 
-    /// <summary>
-    /// StructProperty: ViewMatrix
-    /// </summary>
     public unsafe ref BmSDK.GameObject.FMatrix ViewMatrix
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FMatrix>(Ptr + 208);
 
     /// <summary>
-    /// ObjectProperty: ExternalInterface
+    /// Object that should receive ExternalInterface calls from ActionScript. If unspecified, all ExternalInterface calls will be routed through the movie player itself
     /// </summary>
     public unsafe BmSDK.GameObject ExternalInterface
     {
@@ -2146,7 +1985,7 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: CaptureKeys
+    /// List of keys that this movie player is listening for, and will capture (i.e. not send on to the game)
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.FName> CaptureKeys
     {
@@ -2155,7 +1994,7 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: FocusIgnoreKeys
+    /// If this is a focus movie, all input will be sent to the movie EXCEPT these keys
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.FName> FocusIgnoreKeys
     {
@@ -2163,27 +2002,18 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 288); }
     }
 
-    /// <summary>
-    /// ByteProperty: SceneDPG
-    /// </summary>
     public unsafe BmSDK.Engine.Scene.ESceneDepthPriorityGroup SceneDPG
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Scene.ESceneDepthPriorityGroup>(Ptr + 300); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 300); }
     }
 
-    /// <summary>
-    /// ByteProperty: TimingMode
-    /// </summary>
     public unsafe BmSDK.GFxUI.GFxMoviePlayer.GFxTimingMode TimingMode
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.GFxUI.GFxMoviePlayer.GFxTimingMode>(Ptr + 301); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 301); }
     }
 
-    /// <summary>
-    /// ByteProperty: RenderTextureMode
-    /// </summary>
     public unsafe BmSDK.GFxUI.GFxMoviePlayer.GFxRenderTextureMode RenderTextureMode
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.GFxUI.GFxMoviePlayer.GFxRenderTextureMode>(Ptr + 302); }
@@ -2191,7 +2021,7 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ByteProperty: Priority
+    /// The priority of this movie player. Used to determine render and focus order when multiple movie players are open simultaneously
     /// </summary>
     public unsafe BmSDK.GFxUI.GFxMoviePlayer.GFxDPGBias Priority
     {
@@ -2200,7 +2030,7 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: ExternalTextures
+    /// Array of ExternalTexture bindings that will automatically replaced when the movie player loads a new movie
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.GFxUI.GFxMoviePlayer.FExternalTexture> ExternalTextures
     {
@@ -2209,7 +2039,7 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: SoundThemes
+    /// Stores an array of bindings between sound theme names and actual UISoundThemes
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.GFxUI.GFxMoviePlayer.FSoundThemeBinding> SoundThemes
     {
@@ -2217,36 +2047,24 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 316); }
     }
 
-    /// <summary>
-    /// IntProperty: ViewportSplitscreenIndex
-    /// </summary>
     public unsafe int ViewportSplitscreenIndex
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 328); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 328); }
     }
 
-    /// <summary>
-    /// ArrayProperty: DataStoreBindings
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.GFxUI.GFxMoviePlayer.FGFxDataStoreBinding> DataStoreBindings
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.GFxUI.GFxMoviePlayer.FGFxDataStoreBinding>>(Ptr + 332); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 332); }
     }
 
-    /// <summary>
-    /// ObjectProperty: DataStoreSubscriber
-    /// </summary>
     public unsafe BmSDK.GFxUI.GFxDataStoreSubscriber DataStoreSubscriber
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.GFxUI.GFxDataStoreSubscriber>(Ptr + 344); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 344); }
     }
 
-    /// <summary>
-    /// ArrayProperty: WidgetBindings
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.GFxUI.GFxMoviePlayer.FGFxWidgetBinding> WidgetBindings
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.GFxUI.GFxMoviePlayer.FGFxWidgetBinding>>(Ptr + 348); }
@@ -2254,7 +2072,7 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// MapProperty: WidgetPathBindings
+    /// Stores bindings for forwarding WidgetInitialized() calls on to a specific GFxObject instance for widgets within a certain movie object path. Entries can be added / removed from the widget binding mapping using SetWidgetPathBinding()
     /// </summary>
     public unsafe BmSDK.TMap<object, object> /* TODO */ WidgetPathBindings
     {
@@ -2262,18 +2080,12 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 360); }
     }
 
-    /// <summary>
-    /// ArrayProperty: ObjectValues
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.GFxUI.GFxObject> ObjectValues
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.GFxUI.GFxObject>>(Ptr + 420); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 420); }
     }
 
-    /// <summary>
-    /// DelegateProperty: __OnPostAdvance__Delegate
-    /// </summary>
     public unsafe System.IntPtr __OnPostAdvance__Delegate
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<System.IntPtr>(Ptr + 432); }

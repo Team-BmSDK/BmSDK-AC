@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: MaterialExpressionAddNormalMap<br/>
-/// (size = 176)
-/// (flags = 134226066)
-/// </summary>
 public partial class MaterialExpressionAddNormalMap : BmSDK.Engine.MaterialExpression, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,78 +70,51 @@ public partial class MaterialExpressionAddNormalMap : BmSDK.Engine.MaterialExpre
         where TComponent : class, Framework.IScriptComponent<MaterialExpressionAddNormalMap>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// ObjectProperty: Texture
-    /// </summary>
     public unsafe BmSDK.Engine.Texture Texture
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Texture>(Ptr + 92); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 92); }
     }
 
-    /// <summary>
-    /// FloatProperty: AddU
-    /// </summary>
     public unsafe float AddU
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 96); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 96); }
     }
 
-    /// <summary>
-    /// FloatProperty: AddV
-    /// </summary>
     public unsafe float AddV
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 100); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 100); }
     }
 
-    /// <summary>
-    /// FloatProperty: MultiplyU
-    /// </summary>
     public unsafe float MultiplyU
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 104); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 104); }
     }
 
-    /// <summary>
-    /// FloatProperty: MultiplyV
-    /// </summary>
     public unsafe float MultiplyV
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 108); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 108); }
     }
 
-    /// <summary>
-    /// FloatProperty: TileU
-    /// </summary>
     public unsafe float TileU
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 112); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 112); }
     }
 
-    /// <summary>
-    /// FloatProperty: TileV
-    /// </summary>
     public unsafe float TileV
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 116); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 116); }
     }
 
-    /// <summary>
-    /// StructProperty: Scale
-    /// </summary>
     public unsafe ref BmSDK.Engine.MaterialExpression.FExpressionInput Scale
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.MaterialExpression.FExpressionInput>(Ptr + 120);
 
-    /// <summary>
-    /// StructProperty: Base
-    /// </summary>
     public unsafe ref BmSDK.Engine.MaterialExpression.FExpressionInput Base
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.MaterialExpression.FExpressionInput>(Ptr + 148);
 }

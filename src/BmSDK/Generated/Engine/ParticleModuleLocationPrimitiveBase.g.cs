@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: ParticleModuleLocationPrimitiveBase<br/>
-/// (size = 116)
-/// (flags = 142610578)
+/// Base class for setting particle spawn locations based on primitives.
 /// </summary>
 public partial class ParticleModuleLocationPrimitiveBase : BmSDK.Engine.ParticleModuleLocationBase, BmSDK.IGameObject
 {
@@ -79,7 +74,7 @@ public partial class ParticleModuleLocationPrimitiveBase : BmSDK.Engine.Particle
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// BoolProperty: Positive_X
+    /// If TRUE, the positive X axis is valid for spawning.
     /// </summary>
     public unsafe bool Positive_X
     {
@@ -88,7 +83,7 @@ public partial class ParticleModuleLocationPrimitiveBase : BmSDK.Engine.Particle
     }
 
     /// <summary>
-    /// BoolProperty: Positive_Y
+    /// If TRUE, the positive Y axis is valid for spawning.
     /// </summary>
     public unsafe bool Positive_Y
     {
@@ -97,7 +92,7 @@ public partial class ParticleModuleLocationPrimitiveBase : BmSDK.Engine.Particle
     }
 
     /// <summary>
-    /// BoolProperty: Positive_Z
+    /// If TRUE, the positive Z axis is valid for spawning.
     /// </summary>
     public unsafe bool Positive_Z
     {
@@ -106,7 +101,7 @@ public partial class ParticleModuleLocationPrimitiveBase : BmSDK.Engine.Particle
     }
 
     /// <summary>
-    /// BoolProperty: Negative_X
+    /// If TRUE, the negative X axis is valid for spawning.
     /// </summary>
     public unsafe bool Negative_X
     {
@@ -115,7 +110,7 @@ public partial class ParticleModuleLocationPrimitiveBase : BmSDK.Engine.Particle
     }
 
     /// <summary>
-    /// BoolProperty: Negative_Y
+    /// If TRUE, the negative Y axis is valid for spawning.
     /// </summary>
     public unsafe bool Negative_Y
     {
@@ -124,7 +119,7 @@ public partial class ParticleModuleLocationPrimitiveBase : BmSDK.Engine.Particle
     }
 
     /// <summary>
-    /// BoolProperty: Negative_Z
+    /// If TRUE, the negative Zaxis is valid for spawning.
     /// </summary>
     public unsafe bool Negative_Z
     {
@@ -133,7 +128,7 @@ public partial class ParticleModuleLocationPrimitiveBase : BmSDK.Engine.Particle
     }
 
     /// <summary>
-    /// BoolProperty: SurfaceOnly
+    /// If TRUE, particles will only spawn on the surface of the primitive.
     /// </summary>
     public unsafe bool SurfaceOnly
     {
@@ -142,7 +137,7 @@ public partial class ParticleModuleLocationPrimitiveBase : BmSDK.Engine.Particle
     }
 
     /// <summary>
-    /// BoolProperty: Velocity
+    /// If TRUE, the particle should get its velocity from the position within the primitive.
     /// </summary>
     public unsafe bool Velocity
     {
@@ -151,13 +146,13 @@ public partial class ParticleModuleLocationPrimitiveBase : BmSDK.Engine.Particle
     }
 
     /// <summary>
-    /// StructProperty: VelocityScale
+    /// The scale applied to the velocity. (Only used if 'Velocity' is checked).
     /// </summary>
     public unsafe ref BmSDK.DistributionFloat.FRawDistributionFloat VelocityScale
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.DistributionFloat.FRawDistributionFloat>(Ptr + 60);
 
     /// <summary>
-    /// StructProperty: StartLocation
+    /// The location of the bounding primitive relative to the position of the emitter.
     /// </summary>
     public unsafe ref BmSDK.DistributionVector.FRawDistributionVector StartLocation
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.DistributionVector.FRawDistributionVector>(Ptr + 88);

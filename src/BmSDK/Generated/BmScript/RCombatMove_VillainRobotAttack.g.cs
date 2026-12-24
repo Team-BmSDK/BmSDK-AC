@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RCombatMove_VillainRobotAttack<br/>
-/// (size = 636)
-/// (flags = 8388626)
-/// </summary>
 public partial class RCombatMove_VillainRobotAttack : BmSDK.BmGame.RCombatMove_VillainCloseAttack, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RCombatMove_VillainRobotAttack : BmSDK.BmGame.RCombatMove_V
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_ChooseAttack;
-    /// <summary>
-    /// Function: ChooseAttack
-    /// </summary>
     public unsafe override void ChooseAttack()
     {
         if (__name_ChooseAttack.Index == 0) __name_ChooseAttack = new("ChooseAttack");

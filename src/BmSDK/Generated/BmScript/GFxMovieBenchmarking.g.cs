@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: GFxMovieBenchmarking<br/>
-/// (size = 496)
-/// (flags = 18)
-/// </summary>
 public partial class GFxMovieBenchmarking : BmSDK.BmGame.RGFxMovie, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class GFxMovieBenchmarking : BmSDK.BmGame.RGFxMovie, BmSDK.IGameO
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_SendStatusToFlash;
-    /// <summary>
-    /// Function: SendStatusToFlash
-    /// </summary>
     public unsafe virtual void SendStatusToFlash(bool BenchmarkingActive, int BenchmarkMin, int BenchmarkMax, int BenchmarkAverage)
     {
         if (__fn_SendStatusToFlash?.IsValid != true) __fn_SendStatusToFlash = this.FindFunction("SendStatusToFlash", true);
@@ -96,9 +85,6 @@ public partial class GFxMovieBenchmarking : BmSDK.BmGame.RGFxMovie, BmSDK.IGameO
     }
 
     private static BmSDK.Function __fn_OnCloseHUD;
-    /// <summary>
-    /// Function: OnCloseHUD
-    /// </summary>
     public unsafe virtual void OnCloseHUD()
     {
         if (__fn_OnCloseHUD?.IsValid != true) __fn_OnCloseHUD = this.FindFunction("OnCloseHUD", true);
@@ -109,9 +95,6 @@ public partial class GFxMovieBenchmarking : BmSDK.BmGame.RGFxMovie, BmSDK.IGameO
     }
 
     private static BmSDK.Function __fn_CloseScreen;
-    /// <summary>
-    /// Function: CloseScreen
-    /// </summary>
     public unsafe virtual void CloseScreen()
     {
         if (__fn_CloseScreen?.IsValid != true) __fn_CloseScreen = this.FindFunction("CloseScreen", true);
@@ -122,9 +105,6 @@ public partial class GFxMovieBenchmarking : BmSDK.BmGame.RGFxMovie, BmSDK.IGameO
     }
 
     private static BmSDK.Function __fn_Hide;
-    /// <summary>
-    /// Function: Hide
-    /// </summary>
     public unsafe virtual void Hide()
     {
         if (__fn_Hide?.IsValid != true) __fn_Hide = this.FindFunction("Hide", true);
@@ -135,9 +115,6 @@ public partial class GFxMovieBenchmarking : BmSDK.BmGame.RGFxMovie, BmSDK.IGameO
     }
 
     private static BmSDK.Function __fn_show;
-    /// <summary>
-    /// Function: show
-    /// </summary>
     public unsafe virtual void show()
     {
         if (__fn_show?.IsValid != true) __fn_show = this.FindFunction("show", true);
@@ -148,9 +125,6 @@ public partial class GFxMovieBenchmarking : BmSDK.BmGame.RGFxMovie, BmSDK.IGameO
     }
 
     private static BmSDK.Function __fn_HideItem;
-    /// <summary>
-    /// Function: HideItem
-    /// </summary>
     public unsafe virtual void HideItem(BmSDK.FString ItemName)
     {
         if (__fn_HideItem?.IsValid != true) __fn_HideItem = this.FindFunction("HideItem", true);
@@ -162,9 +136,6 @@ public partial class GFxMovieBenchmarking : BmSDK.BmGame.RGFxMovie, BmSDK.IGameO
     }
 
     private static BmSDK.Function __fn_ShowItem;
-    /// <summary>
-    /// Function: ShowItem
-    /// </summary>
     public unsafe virtual void ShowItem(BmSDK.FString ItemName)
     {
         if (__fn_ShowItem?.IsValid != true) __fn_ShowItem = this.FindFunction("ShowItem", true);
@@ -176,9 +147,6 @@ public partial class GFxMovieBenchmarking : BmSDK.BmGame.RGFxMovie, BmSDK.IGameO
     }
 
     private static BmSDK.Function __fn_KismetControlsInOut;
-    /// <summary>
-    /// Function: KismetControlsInOut
-    /// </summary>
     public unsafe virtual void KismetControlsInOut(bool bTrue)
     {
         if (__fn_KismetControlsInOut?.IsValid != true) __fn_KismetControlsInOut = this.FindFunction("KismetControlsInOut", true);
@@ -190,9 +158,6 @@ public partial class GFxMovieBenchmarking : BmSDK.BmGame.RGFxMovie, BmSDK.IGameO
     }
 
     private static BmSDK.FName __name_Init;
-    /// <summary>
-    /// Function: Init
-    /// </summary>
     public unsafe override void Init(BmSDK.Engine.LocalPlayer LocPlay = default)
     {
         if (__name_Init.Index == 0) __name_Init = new("Init");

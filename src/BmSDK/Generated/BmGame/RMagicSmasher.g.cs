@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RMagicSmasher<br/>
-/// (size = 992)
-/// (flags = 8388658)
-/// </summary>
 public partial class RMagicSmasher : BmSDK.BmGame.RInventoryGadget, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RMagicSmasher : BmSDK.BmGame.RInventoryGadget, BmSDK.IGameO
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_DrawHUD;
-    /// <summary>
-    /// Function: DrawHUD
-    /// </summary>
     public unsafe override void DrawHUD(BmSDK.Engine.HUD H)
     {
         if (__name_DrawHUD.Index == 0) __name_DrawHUD = new("DrawHUD");
@@ -93,9 +82,6 @@ public partial class RMagicSmasher : BmSDK.BmGame.RInventoryGadget, BmSDK.IGameO
     }
 
     private static BmSDK.FName __name_ButtonPressed;
-    /// <summary>
-    /// Function: ButtonPressed
-    /// </summary>
     public unsafe override void ButtonPressed()
     {
         if (__name_ButtonPressed.Index == 0) __name_ButtonPressed = new("ButtonPressed");
@@ -106,9 +92,6 @@ public partial class RMagicSmasher : BmSDK.BmGame.RInventoryGadget, BmSDK.IGameO
     }
 
     private static BmSDK.FName __name_GetName;
-    /// <summary>
-    /// Function: GetName
-    /// </summary>
     public unsafe override BmSDK.FString GetName()
     {
         if (__name_GetName.Index == 0) __name_GetName = new("GetName");
@@ -118,27 +101,18 @@ public partial class RMagicSmasher : BmSDK.BmGame.RInventoryGadget, BmSDK.IGameO
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(paramsPtr + 0);
     }
 
-    /// <summary>
-    /// ComponentProperty: PhysicsGrabber
-    /// </summary>
     public unsafe BmSDK.Engine.RB_Handle PhysicsGrabber
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.RB_Handle>(Ptr + 968); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 968); }
     }
 
-    /// <summary>
-    /// FloatProperty: HoldDistance
-    /// </summary>
     public unsafe float HoldDistance
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 972); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 972); }
     }
 
-    /// <summary>
-    /// StructProperty: HoldOrientation
-    /// </summary>
     public unsafe ref BmSDK.GameObject.FQuat HoldOrientation
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FQuat>(Ptr + 976);
 }

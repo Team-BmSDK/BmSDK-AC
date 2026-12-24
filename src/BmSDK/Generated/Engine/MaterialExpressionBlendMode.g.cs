@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: MaterialExpressionBlendMode<br/>
-/// (size = 181)
-/// (flags = 134226066)
-/// </summary>
 public partial class MaterialExpressionBlendMode : BmSDK.Engine.MaterialExpression, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,9 +70,6 @@ public partial class MaterialExpressionBlendMode : BmSDK.Engine.MaterialExpressi
         where TComponent : class, Framework.IScriptComponent<MaterialExpressionBlendMode>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// Enum: EBlendModeFilter
-    /// </summary>
     public enum EBlendModeFilter : byte
     {
         BlendMode_Normal = 0,
@@ -103,36 +92,21 @@ public partial class MaterialExpressionBlendMode : BmSDK.Engine.MaterialExpressi
         BlendMode_MAX = 17,
     }
 
-    /// <summary>
-    /// StructProperty: A
-    /// </summary>
     public unsafe ref BmSDK.Engine.MaterialExpression.FExpressionInput A
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.MaterialExpression.FExpressionInput>(Ptr + 92);
 
-    /// <summary>
-    /// StructProperty: B
-    /// </summary>
     public unsafe ref BmSDK.Engine.MaterialExpression.FExpressionInput B
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.MaterialExpression.FExpressionInput>(Ptr + 120);
 
-    /// <summary>
-    /// StructProperty: Percent
-    /// </summary>
     public unsafe ref BmSDK.Engine.MaterialExpression.FExpressionInput Percent
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.MaterialExpression.FExpressionInput>(Ptr + 148);
 
-    /// <summary>
-    /// FloatProperty: DefaultPercent
-    /// </summary>
     public unsafe float DefaultPercent
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 176); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 176); }
     }
 
-    /// <summary>
-    /// ByteProperty: BlendModeSelect
-    /// </summary>
     public unsafe BmSDK.Engine.MaterialExpressionBlendMode.EBlendModeFilter BlendModeSelect
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.MaterialExpressionBlendMode.EBlendModeFilter>(Ptr + 180); }

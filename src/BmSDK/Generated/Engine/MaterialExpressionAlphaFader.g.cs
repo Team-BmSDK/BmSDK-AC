@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: MaterialExpressionAlphaFader<br/>
-/// (size = 168)
-/// (flags = 134217874)
-/// </summary>
 public partial class MaterialExpressionAlphaFader : BmSDK.Engine.MaterialExpression, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,102 +70,66 @@ public partial class MaterialExpressionAlphaFader : BmSDK.Engine.MaterialExpress
         where TComponent : class, Framework.IScriptComponent<MaterialExpressionAlphaFader>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// StructProperty: AlphaIn
-    /// </summary>
     public unsafe ref BmSDK.Engine.MaterialExpression.FExpressionInput AlphaIn
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.MaterialExpression.FExpressionInput>(Ptr + 92);
 
-    /// <summary>
-    /// StructProperty: Bias
-    /// </summary>
     public unsafe ref BmSDK.Engine.MaterialExpression.FExpressionInput Bias
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.MaterialExpression.FExpressionInput>(Ptr + 120);
 
-    /// <summary>
-    /// BoolProperty: bNormalize
-    /// </summary>
     public unsafe bool bNormalize
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 148) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 148); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 148); }
     }
 
-    /// <summary>
-    /// BoolProperty: DistanceFade
-    /// </summary>
     public unsafe bool DistanceFade
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 148) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 148); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 148); }
     }
 
-    /// <summary>
-    /// BoolProperty: AngularFade
-    /// </summary>
     public unsafe bool AngularFade
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 148) & 4) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 148); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 148); }
     }
 
-    /// <summary>
-    /// BoolProperty: AngularFade_Invert
-    /// </summary>
     public unsafe bool AngularFade_Invert
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 148) & 8) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 148); var newMask = value ? (currentMask | 8) : (currentMask & ~8); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 148); }
     }
 
-    /// <summary>
-    /// BoolProperty: DepthCompareFade
-    /// </summary>
     public unsafe bool DepthCompareFade
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 148) & 16) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 148); var newMask = value ? (currentMask | 16) : (currentMask & ~16); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 148); }
     }
 
-    /// <summary>
-    /// BoolProperty: DepthCompareFade_Invert
-    /// </summary>
     public unsafe bool DepthCompareFade_Invert
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 148) & 32) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 148); var newMask = value ? (currentMask | 32) : (currentMask & ~32); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 148); }
     }
 
-    /// <summary>
-    /// FloatProperty: DistanceFade_Start
-    /// </summary>
     public unsafe float DistanceFade_Start
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 152); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 152); }
     }
 
-    /// <summary>
-    /// FloatProperty: DistanceFade_End
-    /// </summary>
     public unsafe float DistanceFade_End
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 156); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 156); }
     }
 
-    /// <summary>
-    /// FloatProperty: AngularFade_Power
-    /// </summary>
     public unsafe float AngularFade_Power
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 160); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 160); }
     }
 
-    /// <summary>
-    /// FloatProperty: BiasScale
-    /// </summary>
     public unsafe float BiasScale
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 164); }

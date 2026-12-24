@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: MaterialExpressionDirtyDepth<br/>
-/// (size = 120)
-/// (flags = 134226066)
-/// </summary>
 public partial class MaterialExpressionDirtyDepth : BmSDK.Engine.MaterialExpression, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,9 +70,6 @@ public partial class MaterialExpressionDirtyDepth : BmSDK.Engine.MaterialExpress
         where TComponent : class, Framework.IScriptComponent<MaterialExpressionDirtyDepth>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// StructProperty: Coordinates
-    /// </summary>
     public unsafe ref BmSDK.Engine.MaterialExpression.FExpressionInput Coordinates
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.MaterialExpression.FExpressionInput>(Ptr + 92);
 }

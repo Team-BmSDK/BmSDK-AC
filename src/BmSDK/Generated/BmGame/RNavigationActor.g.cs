@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RNavigationActor<br/>
-/// (size = 449)
-/// (flags = 142606482)
-/// </summary>
 public partial class RNavigationActor : BmSDK.Engine.Actor, BmSDK.Engine.Interface_NavigationHandle, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RNavigationActor : BmSDK.Engine.Actor, BmSDK.Engine.Interfa
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_Destroyed;
-    /// <summary>
-    /// Function: Destroyed
-    /// </summary>
     public unsafe override void Destroyed()
     {
         if (__name_Destroyed.Index == 0) __name_Destroyed = new("Destroyed");
@@ -92,9 +81,6 @@ public partial class RNavigationActor : BmSDK.Engine.Actor, BmSDK.Engine.Interfa
     }
 
     private static BmSDK.FName __name_PreStreamOut;
-    /// <summary>
-    /// Function: PreStreamOut
-    /// </summary>
     public unsafe override void PreStreamOut()
     {
         if (__name_PreStreamOut.Index == 0) __name_PreStreamOut = new("PreStreamOut");
@@ -105,9 +91,6 @@ public partial class RNavigationActor : BmSDK.Engine.Actor, BmSDK.Engine.Interfa
     }
 
     private static BmSDK.Function __fn_GetThoughtString;
-    /// <summary>
-    /// Function: GetThoughtString
-    /// </summary>
     public unsafe virtual BmSDK.FString GetThoughtString()
     {
         if (__fn_GetThoughtString?.IsValid != true) __fn_GetThoughtString = this.FindFunction("GetThoughtString", true);
@@ -118,9 +101,6 @@ public partial class RNavigationActor : BmSDK.Engine.Actor, BmSDK.Engine.Interfa
     }
 
     private static BmSDK.Function __fn_Release;
-    /// <summary>
-    /// Function: Release
-    /// </summary>
     public unsafe virtual void Release()
     {
         if (__fn_Release?.IsValid != true) __fn_Release = this.FindFunction("Release", true);
@@ -131,9 +111,6 @@ public partial class RNavigationActor : BmSDK.Engine.Actor, BmSDK.Engine.Interfa
     }
 
     private static BmSDK.Function __fn_Claim;
-    /// <summary>
-    /// Function: Claim
-    /// </summary>
     public unsafe virtual void Claim(System.Numerics.Vector3 StartLocation, BmSDK.FName ClaimName)
     {
         if (__fn_Claim?.IsValid != true) __fn_Claim = this.FindFunction("Claim", true);
@@ -146,9 +123,6 @@ public partial class RNavigationActor : BmSDK.Engine.Actor, BmSDK.Engine.Interfa
     }
 
     private static BmSDK.Function __fn_IsAvailable;
-    /// <summary>
-    /// Function: IsAvailable
-    /// </summary>
     public unsafe virtual bool IsAvailable()
     {
         if (__fn_IsAvailable?.IsValid != true) __fn_IsAvailable = this.FindFunction("IsAvailable", true);
@@ -159,9 +133,6 @@ public partial class RNavigationActor : BmSDK.Engine.Actor, BmSDK.Engine.Interfa
     }
 
     private static BmSDK.Function __fn_Initialise;
-    /// <summary>
-    /// Function: Initialise
-    /// </summary>
     public unsafe virtual void Initialise()
     {
         if (__fn_Initialise?.IsValid != true) __fn_Initialise = this.FindFunction("Initialise", true);
@@ -172,9 +143,6 @@ public partial class RNavigationActor : BmSDK.Engine.Actor, BmSDK.Engine.Interfa
     }
 
     private static BmSDK.FName __name_NotifyPathChanged;
-    /// <summary>
-    /// Function: NotifyPathChanged
-    /// </summary>
     public unsafe virtual void NotifyPathChanged()
     {
         if (__name_NotifyPathChanged.Index == 0) __name_NotifyPathChanged = new("NotifyPathChanged");
@@ -184,9 +152,6 @@ public partial class RNavigationActor : BmSDK.Engine.Actor, BmSDK.Engine.Interfa
         return;
     }
 
-    /// <summary>
-    /// Enum: NavActorState
-    /// </summary>
     public enum NavActorState : byte
     {
         ENAS_None = 0,
@@ -195,33 +160,21 @@ public partial class RNavigationActor : BmSDK.Engine.Actor, BmSDK.Engine.Interfa
         ENAS_MAX = 3,
     }
 
-    /// <summary>
-    /// StructProperty: VfTable_IInterface_NavigationHandle
-    /// </summary>
     public unsafe System.IntPtr VfTable_IInterface_NavigationHandle
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<System.IntPtr>(Ptr + 428); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 428); }
     }
 
-    /// <summary>
-    /// ObjectProperty: NavHandle
-    /// </summary>
     public unsafe BmSDK.BmGame.RNavigationHandle NavHandle
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RNavigationHandle>(Ptr + 432); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 432); }
     }
 
-    /// <summary>
-    /// StructProperty: SearchExtent
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 SearchExtent
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 436);
 
-    /// <summary>
-    /// ByteProperty: CurrState
-    /// </summary>
     public unsafe BmSDK.BmGame.RNavigationActor.NavActorState CurrState
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RNavigationActor.NavActorState>(Ptr + 448); }

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: ActorFactoryFogVolumeConstantDensityInfo<br/>
-/// (size = 100)
-/// (flags = 134230166)
-/// </summary>
 public partial class ActorFactoryFogVolumeConstantDensityInfo : BmSDK.Engine.ActorFactory, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,18 +70,12 @@ public partial class ActorFactoryFogVolumeConstantDensityInfo : BmSDK.Engine.Act
         where TComponent : class, Framework.IScriptComponent<ActorFactoryFogVolumeConstantDensityInfo>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// ObjectProperty: SelectedMaterial
-    /// </summary>
     public unsafe BmSDK.Engine.MaterialInterface SelectedMaterial
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.MaterialInterface>(Ptr + 92); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 92); }
     }
 
-    /// <summary>
-    /// BoolProperty: bNothingSelected
-    /// </summary>
     public unsafe bool bNothingSelected
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 96) & 1) != 0; }

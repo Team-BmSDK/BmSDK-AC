@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RBMSeqAct_StopSpeech<br/>
-/// (size = 204)
-/// (flags = 8210)
-/// </summary>
 public partial class RBMSeqAct_StopSpeech : BmSDK.Engine.SequenceAction, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

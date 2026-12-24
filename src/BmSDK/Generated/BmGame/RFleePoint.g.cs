@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// ABSTRACT Class: RFleePoint<br/>
-/// (size = 436)
-/// (flags = 142606995)
-/// </summary>
 public partial class RFleePoint : BmSDK.Engine.Actor, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -74,9 +66,6 @@ public partial class RFleePoint : BmSDK.Engine.Actor, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_StopScaredIdle;
-    /// <summary>
-    /// Function: StopScaredIdle
-    /// </summary>
     public unsafe virtual void StopScaredIdle(BmSDK.BmGame.RBMPawnAI CurrentUser)
     {
         if (__name_StopScaredIdle.Index == 0) __name_StopScaredIdle = new("StopScaredIdle");
@@ -88,9 +77,6 @@ public partial class RFleePoint : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_StartScaredIdle;
-    /// <summary>
-    /// Function: StartScaredIdle
-    /// </summary>
     public unsafe virtual void StartScaredIdle(BmSDK.BmGame.RBMPawnAI CurrentUser)
     {
         if (__name_StartScaredIdle.Index == 0) __name_StartScaredIdle = new("StartScaredIdle");
@@ -102,9 +88,6 @@ public partial class RFleePoint : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_IsPlayerScary;
-    /// <summary>
-    /// Function: IsPlayerScary
-    /// </summary>
     public unsafe virtual bool IsPlayerScary(bool bCurrentlyScared, BmSDK.BmGame.RBMPawnAI CurrentUser, BmSDK.BmGame.RPawn Player)
     {
         if (__name_IsPlayerScary.Index == 0) __name_IsPlayerScary = new("IsPlayerScary");
@@ -118,9 +101,6 @@ public partial class RFleePoint : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_UsedByPawn;
-    /// <summary>
-    /// Function: UsedByPawn
-    /// </summary>
     public unsafe virtual bool UsedByPawn(BmSDK.BmGame.RBMPawnAI NewUser, bool bInstantUse = default)
     {
         if (__name_UsedByPawn.Index == 0) __name_UsedByPawn = new("UsedByPawn");
@@ -133,9 +113,6 @@ public partial class RFleePoint : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_GetMoveToPoint;
-    /// <summary>
-    /// Function: GetMoveToPoint
-    /// </summary>
     public unsafe virtual System.Numerics.Vector3 GetMoveToPoint(BmSDK.BmGame.RBMPawnAI Mover)
     {
         if (__name_GetMoveToPoint.Index == 0) __name_GetMoveToPoint = new("GetMoveToPoint");
@@ -147,9 +124,6 @@ public partial class RFleePoint : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_Lock;
-    /// <summary>
-    /// Function: Lock
-    /// </summary>
     public unsafe virtual void Lock(BmSDK.BmGame.RBMPawnAI NewUser)
     {
         if (__fn_Lock?.IsValid != true) __fn_Lock = this.FindFunction("Lock", true);
@@ -161,9 +135,6 @@ public partial class RFleePoint : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_CanBeUsedByPawn;
-    /// <summary>
-    /// Function: CanBeUsedByPawn
-    /// </summary>
     public unsafe virtual bool CanBeUsedByPawn(BmSDK.BmGame.RBMPawnAI NewUser, bool bDesignerSpecified = default)
     {
         if (__fn_CanBeUsedByPawn?.IsValid != true) __fn_CanBeUsedByPawn = this.FindFunction("CanBeUsedByPawn", true);
@@ -176,9 +147,6 @@ public partial class RFleePoint : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_IsLockedBy;
-    /// <summary>
-    /// Function: IsLockedBy
-    /// </summary>
     public unsafe virtual bool IsLockedBy(BmSDK.BmGame.RBMPawnAI NewUser)
     {
         if (__fn_IsLockedBy?.IsValid != true) __fn_IsLockedBy = this.FindFunction("IsLockedBy", true);
@@ -190,9 +158,6 @@ public partial class RFleePoint : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_IsLocked;
-    /// <summary>
-    /// Function: IsLocked
-    /// </summary>
     public unsafe virtual bool IsLocked()
     {
         if (__fn_IsLocked?.IsValid != true) __fn_IsLocked = this.FindFunction("IsLocked", true);
@@ -203,9 +168,6 @@ public partial class RFleePoint : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_OnToggle;
-    /// <summary>
-    /// Function: OnToggle
-    /// </summary>
     public unsafe virtual void OnToggle(BmSDK.Engine.SeqAct_Toggle Action)
     {
         if (__fn_OnToggle?.IsValid != true) __fn_OnToggle = this.FindFunction("OnToggle", true);
@@ -217,9 +179,6 @@ public partial class RFleePoint : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_PreStreamOut;
-    /// <summary>
-    /// Function: PreStreamOut
-    /// </summary>
     public unsafe override void PreStreamOut()
     {
         if (__name_PreStreamOut.Index == 0) __name_PreStreamOut = new("PreStreamOut");
@@ -230,9 +189,6 @@ public partial class RFleePoint : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_Destroyed;
-    /// <summary>
-    /// Function: Destroyed
-    /// </summary>
     public unsafe override void Destroyed()
     {
         if (__name_Destroyed.Index == 0) __name_Destroyed = new("Destroyed");
@@ -243,9 +199,6 @@ public partial class RFleePoint : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_PostBeginPlay;
-    /// <summary>
-    /// Function: PostBeginPlay
-    /// </summary>
     public unsafe override void PostBeginPlay()
     {
         if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
@@ -255,36 +208,24 @@ public partial class RFleePoint : BmSDK.Engine.Actor, BmSDK.IGameObject
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: User
-    /// </summary>
     public unsafe BmSDK.BmGame.RBMPawnAI User
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RBMPawnAI>(Ptr + 428); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 428); }
     }
 
-    /// <summary>
-    /// BoolProperty: bActive
-    /// </summary>
     public unsafe bool bActive
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 432) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 432); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 432); }
     }
 
-    /// <summary>
-    /// BoolProperty: bCannotBeUsedAutomatically
-    /// </summary>
     public unsafe bool bCannotBeUsedAutomatically
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 432) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 432); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 432); }
     }
 
-    /// <summary>
-    /// BoolProperty: bAllowStasis
-    /// </summary>
     public unsafe bool bAllowStasis
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 432) & 4) != 0; }

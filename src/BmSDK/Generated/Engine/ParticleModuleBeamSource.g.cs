@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: ParticleModuleBeamSource<br/>
-/// (size = 156)
-/// (flags = 142610578)
+/// This module implements a single source for a beam emitter.
 /// </summary>
 public partial class ParticleModuleBeamSource : BmSDK.Engine.ParticleModuleBeamBase, BmSDK.IGameObject
 {
@@ -79,7 +74,7 @@ public partial class ParticleModuleBeamSource : BmSDK.Engine.ParticleModuleBeamB
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// ByteProperty: SourceMethod
+    /// The method flag.
     /// </summary>
     public unsafe BmSDK.Engine.ParticleModuleBeamBase.Beam2SourceTargetMethod SourceMethod
     {
@@ -88,7 +83,7 @@ public partial class ParticleModuleBeamSource : BmSDK.Engine.ParticleModuleBeamB
     }
 
     /// <summary>
-    /// ByteProperty: SourceTangentMethod
+    /// The method to use for the source tangent.
     /// </summary>
     public unsafe BmSDK.Engine.ParticleModuleBeamBase.Beam2SourceTargetTangentMethod SourceTangentMethod
     {
@@ -97,7 +92,7 @@ public partial class ParticleModuleBeamSource : BmSDK.Engine.ParticleModuleBeamB
     }
 
     /// <summary>
-    /// NameProperty: SourceName
+    /// The strength of the tangent from the source point for each beam.
     /// </summary>
     public unsafe BmSDK.FName SourceName
     {
@@ -106,7 +101,7 @@ public partial class ParticleModuleBeamSource : BmSDK.Engine.ParticleModuleBeamB
     }
 
     /// <summary>
-    /// BoolProperty: bSourceAbsolute
+    /// Whether to treat the as an absolute position in world space.
     /// </summary>
     public unsafe bool bSourceAbsolute
     {
@@ -115,7 +110,7 @@ public partial class ParticleModuleBeamSource : BmSDK.Engine.ParticleModuleBeamB
     }
 
     /// <summary>
-    /// BoolProperty: bLockSource
+    /// Whether to lock the source to the life of the particle.
     /// </summary>
     public unsafe bool bLockSource
     {
@@ -124,7 +119,7 @@ public partial class ParticleModuleBeamSource : BmSDK.Engine.ParticleModuleBeamB
     }
 
     /// <summary>
-    /// BoolProperty: bLockSourceTangent
+    /// Whether to lock the source to the life of the particle.
     /// </summary>
     public unsafe bool bLockSourceTangent
     {
@@ -133,7 +128,7 @@ public partial class ParticleModuleBeamSource : BmSDK.Engine.ParticleModuleBeamB
     }
 
     /// <summary>
-    /// BoolProperty: bLockSourceStength
+    /// Whether to lock the source to the life of the particle.
     /// </summary>
     public unsafe bool bLockSourceStength
     {
@@ -142,19 +137,19 @@ public partial class ParticleModuleBeamSource : BmSDK.Engine.ParticleModuleBeamB
     }
 
     /// <summary>
-    /// StructProperty: Source
+    /// Default source-point to use.
     /// </summary>
     public unsafe ref BmSDK.DistributionVector.FRawDistributionVector Source
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.DistributionVector.FRawDistributionVector>(Ptr + 72);
 
     /// <summary>
-    /// StructProperty: SourceTangent
+    /// The tangent for the source point for each beam.
     /// </summary>
     public unsafe ref BmSDK.DistributionVector.FRawDistributionVector SourceTangent
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.DistributionVector.FRawDistributionVector>(Ptr + 100);
 
     /// <summary>
-    /// StructProperty: SourceStrength
+    /// The strength of the tangent from the source point for each beam.
     /// </summary>
     public unsafe ref BmSDK.DistributionFloat.FRawDistributionFloat SourceStrength
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.DistributionFloat.FRawDistributionFloat>(Ptr + 128);

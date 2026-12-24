@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RAnimNotify_EndRagdoll<br/>
-/// (size = 48)
-/// (flags = 134230162)
-/// </summary>
 public partial class RAnimNotify_EndRagdoll : BmSDK.Engine.AnimNotify, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,9 +70,6 @@ public partial class RAnimNotify_EndRagdoll : BmSDK.Engine.AnimNotify, BmSDK.IGa
         where TComponent : class, Framework.IScriptComponent<RAnimNotify_EndRagdoll>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// FloatProperty: BlendOutDuration
-    /// </summary>
     public unsafe float BlendOutDuration
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 44); }

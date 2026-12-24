@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// ABSTRACT Class: AkAudioAction<br/>
-/// (size = 52)
-/// (flags = 134226067)
-/// </summary>
 public partial class AkAudioAction : BmSDK.GameObject, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -73,27 +65,18 @@ public partial class AkAudioAction : BmSDK.GameObject, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<AkAudioAction>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// BoolProperty: Stacked
-    /// </summary>
     public unsafe bool Stacked
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 44) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 44); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 44); }
     }
 
-    /// <summary>
-    /// BoolProperty: EnableAction
-    /// </summary>
     public unsafe bool EnableAction
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 44) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 44); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 44); }
     }
 
-    /// <summary>
-    /// IntProperty: ActivationCount
-    /// </summary>
     public unsafe int ActivationCount
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 48); }

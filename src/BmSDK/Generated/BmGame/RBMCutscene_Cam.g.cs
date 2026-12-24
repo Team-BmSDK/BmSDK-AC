@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RBMCutscene_Cam<br/>
-/// (size = 52)
-/// (flags = 18)
-/// </summary>
 public partial class RBMCutscene_Cam : BmSDK.GameObject, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBMCutscene_Cam : BmSDK.GameObject, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_EndCam;
-    /// <summary>
-    /// Function: EndCam
-    /// </summary>
     public unsafe virtual void EndCam()
     {
         if (__fn_EndCam?.IsValid != true) __fn_EndCam = this.FindFunction("EndCam", true);
@@ -92,9 +81,6 @@ public partial class RBMCutscene_Cam : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_CanSkip;
-    /// <summary>
-    /// Function: CanSkip
-    /// </summary>
     public unsafe virtual bool CanSkip()
     {
         if (__name_CanSkip.Index == 0) __name_CanSkip = new("CanSkip");
@@ -105,9 +91,6 @@ public partial class RBMCutscene_Cam : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_UseCinematicMode;
-    /// <summary>
-    /// Function: UseCinematicMode
-    /// </summary>
     public unsafe static bool UseCinematicMode()
     {
         if (__fn_UseCinematicMode?.IsValid != true) __fn_UseCinematicMode = StaticClass().DefaultObject.FindFunction("UseCinematicMode", true);
@@ -118,9 +101,6 @@ public partial class RBMCutscene_Cam : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_GetTargetBone;
-    /// <summary>
-    /// Function: GetTargetBone
-    /// </summary>
     public unsafe static BmSDK.FName GetTargetBone()
     {
         if (__fn_GetTargetBone?.IsValid != true) __fn_GetTargetBone = StaticClass().DefaultObject.FindFunction("GetTargetBone", true);
@@ -131,9 +111,6 @@ public partial class RBMCutscene_Cam : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_CanUseCam;
-    /// <summary>
-    /// Function: CanUseCam
-    /// </summary>
     public unsafe static bool CanUseCam(BmSDK.BmGame.RBMCutsceneBase CheckCutscene)
     {
         if (__fn_CanUseCam?.IsValid != true) __fn_CanUseCam = StaticClass().DefaultObject.FindFunction("CanUseCam", true);
@@ -145,9 +122,6 @@ public partial class RBMCutscene_Cam : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_TestMovement;
-    /// <summary>
-    /// Function: TestMovement
-    /// </summary>
     public unsafe static BmSDK.BmGame.RBMCutscene_Cam.CamMovementTestResults TestMovement(BmSDK.BmGame.RBMCutsceneBase DCutscene, System.Numerics.Vector3 currentLoc, System.Numerics.Vector3 NewLoc, System.Numerics.Vector3 lookDest, bool TestBellyView = default, bool bTestAgainstActors = default)
     {
         if (__fn_TestMovement?.IsValid != true) __fn_TestMovement = StaticClass().DefaultObject.FindFunction("TestMovement", true);
@@ -164,9 +138,6 @@ public partial class RBMCutscene_Cam : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_InitialiseCamEffects;
-    /// <summary>
-    /// Function: InitialiseCamEffects
-    /// </summary>
     public unsafe virtual void InitialiseCamEffects()
     {
         if (__fn_InitialiseCamEffects?.IsValid != true) __fn_InitialiseCamEffects = this.FindFunction("InitialiseCamEffects", true);
@@ -177,9 +148,6 @@ public partial class RBMCutscene_Cam : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_OnDeactivate;
-    /// <summary>
-    /// Function: OnDeactivate
-    /// </summary>
     public unsafe virtual void OnDeactivate()
     {
         if (__name_OnDeactivate.Index == 0) __name_OnDeactivate = new("OnDeactivate");
@@ -190,9 +158,6 @@ public partial class RBMCutscene_Cam : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_Initialise;
-    /// <summary>
-    /// Function: Initialise
-    /// </summary>
     public unsafe virtual bool Initialise(BmSDK.BmGame.RBMCutsceneBase NewCutscene)
     {
         if (__fn_Initialise?.IsValid != true) __fn_Initialise = this.FindFunction("Initialise", true);
@@ -204,9 +169,6 @@ public partial class RBMCutscene_Cam : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_Deactivate;
-    /// <summary>
-    /// Function: Deactivate
-    /// </summary>
     public unsafe virtual void Deactivate()
     {
         if (__fn_Deactivate?.IsValid != true) __fn_Deactivate = this.FindFunction("Deactivate", true);
@@ -217,9 +179,6 @@ public partial class RBMCutscene_Cam : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_OnSkip;
-    /// <summary>
-    /// Function: OnSkip
-    /// </summary>
     public unsafe virtual void OnSkip()
     {
         if (__name_OnSkip.Index == 0) __name_OnSkip = new("OnSkip");
@@ -230,9 +189,6 @@ public partial class RBMCutscene_Cam : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_Skip;
-    /// <summary>
-    /// Function: Skip
-    /// </summary>
     public unsafe virtual void Skip()
     {
         if (__fn_Skip?.IsValid != true) __fn_Skip = this.FindFunction("Skip", true);
@@ -243,9 +199,6 @@ public partial class RBMCutscene_Cam : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_Tick;
-    /// <summary>
-    /// Function: Tick
-    /// </summary>
     public unsafe virtual void Tick(float DeltaTime)
     {
         if (__name_Tick.Index == 0) __name_Tick = new("Tick");
@@ -257,9 +210,6 @@ public partial class RBMCutscene_Cam : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_ResetViewTarget;
-    /// <summary>
-    /// Function: ResetViewTarget
-    /// </summary>
     public unsafe virtual void ResetViewTarget()
     {
         if (__name_ResetViewTarget.Index == 0) __name_ResetViewTarget = new("ResetViewTarget");
@@ -270,9 +220,6 @@ public partial class RBMCutscene_Cam : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_SetViewTarget;
-    /// <summary>
-    /// Function: SetViewTarget
-    /// </summary>
     public unsafe virtual void SetViewTarget()
     {
         if (__name_SetViewTarget.Index == 0) __name_SetViewTarget = new("SetViewTarget");
@@ -283,9 +230,6 @@ public partial class RBMCutscene_Cam : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_Update;
-    /// <summary>
-    /// Function: Update
-    /// </summary>
     public unsafe virtual bool Update(float DeltaTime)
     {
         if (__fn_Update?.IsValid != true) __fn_Update = this.FindFunction("Update", true);
@@ -297,9 +241,6 @@ public partial class RBMCutscene_Cam : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_OnActivate;
-    /// <summary>
-    /// Function: OnActivate
-    /// </summary>
     public unsafe virtual bool OnActivate()
     {
         if (__name_OnActivate.Index == 0) __name_OnActivate = new("OnActivate");
@@ -309,9 +250,6 @@ public partial class RBMCutscene_Cam : BmSDK.GameObject, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
-    /// <summary>
-    /// Enum: CamMovementTestResults
-    /// </summary>
     public enum CamMovementTestResults : byte
     {
         CMTR_AllFine = 0,
@@ -321,45 +259,30 @@ public partial class RBMCutscene_Cam : BmSDK.GameObject, BmSDK.IGameObject
         CMTR_MAX = 4,
     }
 
-    /// <summary>
-    /// ObjectProperty: Cutscene
-    /// </summary>
     public unsafe BmSDK.BmGame.RBMCutsceneBase Cutscene
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RBMCutsceneBase>(Ptr + 44); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 44); }
     }
 
-    /// <summary>
-    /// BoolProperty: bSkipped
-    /// </summary>
     public unsafe bool bSkipped
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 48) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 48); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 48); }
     }
 
-    /// <summary>
-    /// BoolProperty: bActive
-    /// </summary>
     public unsafe bool bActive
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 48) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 48); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 48); }
     }
 
-    /// <summary>
-    /// BoolProperty: bDeActivated
-    /// </summary>
     public unsafe bool bDeActivated
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 48) & 4) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 48); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 48); }
     }
 
-    /// <summary>
-    /// BoolProperty: MovementInterupted
-    /// </summary>
     public unsafe bool MovementInterupted
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 48) & 8) != 0; }

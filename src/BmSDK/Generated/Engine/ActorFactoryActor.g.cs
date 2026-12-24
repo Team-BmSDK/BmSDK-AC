@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: ActorFactoryActor<br/>
-/// (size = 96)
-/// (flags = 134230166)
-/// </summary>
 public partial class ActorFactoryActor : BmSDK.Engine.ActorFactory, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,9 +70,6 @@ public partial class ActorFactoryActor : BmSDK.Engine.ActorFactory, BmSDK.IGameO
         where TComponent : class, Framework.IScriptComponent<ActorFactoryActor>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// ClassProperty: ActorClass
-    /// </summary>
     public unsafe BmSDK.Class ActorClass
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Class>(Ptr + 92); }

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RSeqEvent_TalkedTo<br/>
-/// (size = 244)
-/// (flags = 18)
-/// </summary>
 public partial class RSeqEvent_TalkedTo : BmSDK.Engine.SequenceEvent, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RSeqEvent_TalkedTo : BmSDK.Engine.SequenceEvent, BmSDK.IGam
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_Toggled;
-    /// <summary>
-    /// Function: Toggled
-    /// </summary>
     public unsafe override void Toggled()
     {
         if (__name_Toggled.Index == 0) __name_Toggled = new("Toggled");
@@ -91,45 +80,30 @@ public partial class RSeqEvent_TalkedTo : BmSDK.Engine.SequenceEvent, BmSDK.IGam
         return;
     }
 
-    /// <summary>
-    /// BoolProperty: bAllowInteruptions
-    /// </summary>
     public unsafe bool bAllowInteruptions
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 228) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 228); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 228); }
     }
 
-    /// <summary>
-    /// BoolProperty: bAllowTransitions
-    /// </summary>
     public unsafe bool bAllowTransitions
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 228) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 228); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 228); }
     }
 
-    /// <summary>
-    /// FloatProperty: CustomRange
-    /// </summary>
     public unsafe float CustomRange
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 232); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 232); }
     }
 
-    /// <summary>
-    /// FloatProperty: CustomHeightRange
-    /// </summary>
     public unsafe float CustomHeightRange
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 236); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 236); }
     }
 
-    /// <summary>
-    /// FloatProperty: CustomAngleRange
-    /// </summary>
     public unsafe float CustomAngleRange
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 240); }

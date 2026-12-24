@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: CameraModifier<br/>
-/// (size = 72)
-/// (flags = 134217874)
-/// </summary>
 public partial class CameraModifier : BmSDK.GameObject, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -80,8 +72,11 @@ public partial class CameraModifier : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.FName __name_ProcessViewRotation;
     /// <summary>
-    /// Function: ProcessViewRotation
+    /// Allow this modifier a chance to change view rotation and deltarot Default just returns ViewRotation unchanged
     /// </summary>
+    /// <returns>
+    /// bool - TRUE if should stop looping modifiers to adjust rotation, FALSE otherwise
+    /// </returns>
     public unsafe virtual bool ProcessViewRotation(BmSDK.Engine.Actor ViewTarget, float DeltaTime, out BmSDK.Rotator out_ViewRotation, out BmSDK.Rotator out_DeltaRot)
     {
         if (__name_ProcessViewRotation.Index == 0) __name_ProcessViewRotation = new("ProcessViewRotation");
@@ -97,8 +92,11 @@ public partial class CameraModifier : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_DisableModifier;
     /// <summary>
-    /// Function: DisableModifier
+    /// Accessor functions for changing disable flag
     /// </summary>
+    /// <param name="bImmediate">
+    /// TRUE to disable with no blend out, FALSE (default) to allow blend out
+    /// </param>
     public unsafe virtual void DisableModifier(bool bImmediate = default)
     {
         if (__fn_DisableModifier?.IsValid != true) __fn_DisableModifier = this.FindFunction("DisableModifier", true);
@@ -111,8 +109,14 @@ public partial class CameraModifier : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_AddCameraModifier;
     /// <summary>
-    /// Function: AddCameraModifier
+    /// Camera modifier evaluates itself vs the given camera's modifier list and decides whether to add itself or not. Handles adding by priority and avoiding adding the same modifier twice.
     /// </summary>
+    /// <param name="Camera">
+    /// reference to camera actor we want add this modifier to
+    /// </param>
+    /// <returns>
+    /// bool - TRUE if modifier added to camera's modifier list, FALSE otherwise
+    /// </returns>
     public unsafe virtual bool AddCameraModifier(BmSDK.Engine.Camera Camera)
     {
         if (__fn_AddCameraModifier?.IsValid != true) __fn_AddCameraModifier = this.FindFunction("AddCameraModifier", true);
@@ -125,7 +129,7 @@ public partial class CameraModifier : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.FName __name_Init;
     /// <summary>
-    /// Function: Init
+    /// Allow anything to happen right after creation
     /// </summary>
     public unsafe virtual void Init()
     {
@@ -137,7 +141,7 @@ public partial class CameraModifier : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bDisabled
+    /// Do not apply this modifier
     /// </summary>
     public unsafe bool bDisabled
     {
@@ -146,7 +150,7 @@ public partial class CameraModifier : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bPendingDisable
+    /// This modifier is still being applied and will disable itself
     /// </summary>
     public unsafe bool bPendingDisable
     {
@@ -155,7 +159,7 @@ public partial class CameraModifier : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bExclusive
+    /// This modifier can only be used exclusively - no modifiers of same priority allowed
     /// </summary>
     public unsafe bool bExclusive
     {
@@ -164,7 +168,7 @@ public partial class CameraModifier : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bDebug
+    /// debug
     /// </summary>
     public unsafe bool bDebug
     {
@@ -173,7 +177,7 @@ public partial class CameraModifier : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: CameraOwner
+    /// Camera this object is attached to
     /// </summary>
     public unsafe BmSDK.Engine.Camera CameraOwner
     {
@@ -182,7 +186,8 @@ public partial class CameraModifier : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ByteProperty: Priority
+    /// Priority of this modifier - determines where it is added in the modifier list.
+    /// <br/>0 = highest priority, 255 = lowest
     /// </summary>
     public unsafe byte Priority
     {
@@ -191,7 +196,7 @@ public partial class CameraModifier : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: AlphaInTime
+    /// When blending in, alpha proceeds from 0 to 1 over this time
     /// </summary>
     public unsafe float AlphaInTime
     {
@@ -200,7 +205,7 @@ public partial class CameraModifier : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: AlphaOutTime
+    /// When blending out, alpha proceeds from 1 to 0 over this time
     /// </summary>
     public unsafe float AlphaOutTime
     {
@@ -209,7 +214,7 @@ public partial class CameraModifier : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: Alpha
+    /// Current blend alpha
     /// </summary>
     public unsafe float Alpha
     {
@@ -218,7 +223,7 @@ public partial class CameraModifier : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: TargetAlpha
+    /// Desired alpha we are interpolating towards.
     /// </summary>
     public unsafe float TargetAlpha
     {

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RBMBehaviour_RunAwayFromPoint<br/>
-/// (size = 420)
-/// (flags = 8210)
-/// </summary>
 public partial class RBMBehaviour_RunAwayFromPoint : BmSDK.BmGame.RBMBehaviour, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBMBehaviour_RunAwayFromPoint : BmSDK.BmGame.RBMBehaviour, 
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_OnDeactivate;
-    /// <summary>
-    /// Function: OnDeactivate
-    /// </summary>
     public unsafe override void OnDeactivate()
     {
         if (__name_OnDeactivate.Index == 0) __name_OnDeactivate = new("OnDeactivate");
@@ -92,9 +81,6 @@ public partial class RBMBehaviour_RunAwayFromPoint : BmSDK.BmGame.RBMBehaviour, 
     }
 
     private static BmSDK.Function __fn_LookAtSpotOnCeiling;
-    /// <summary>
-    /// Function: LookAtSpotOnCeiling
-    /// </summary>
     public unsafe virtual void LookAtSpotOnCeiling()
     {
         if (__fn_LookAtSpotOnCeiling?.IsValid != true) __fn_LookAtSpotOnCeiling = this.FindFunction("LookAtSpotOnCeiling", true);
@@ -105,9 +91,6 @@ public partial class RBMBehaviour_RunAwayFromPoint : BmSDK.BmGame.RBMBehaviour, 
     }
 
     private static BmSDK.FName __name_Tick;
-    /// <summary>
-    /// Function: Tick
-    /// </summary>
     public unsafe override void Tick(float DeltaTime)
     {
         if (__name_Tick.Index == 0) __name_Tick = new("Tick");
@@ -119,9 +102,6 @@ public partial class RBMBehaviour_RunAwayFromPoint : BmSDK.BmGame.RBMBehaviour, 
     }
 
     private static BmSDK.Function __fn_StopRunning;
-    /// <summary>
-    /// Function: StopRunning
-    /// </summary>
     public unsafe virtual void StopRunning()
     {
         if (__fn_StopRunning?.IsValid != true) __fn_StopRunning = this.FindFunction("StopRunning", true);
@@ -132,9 +112,6 @@ public partial class RBMBehaviour_RunAwayFromPoint : BmSDK.BmGame.RBMBehaviour, 
     }
 
     private static BmSDK.FName __name_OnActivate;
-    /// <summary>
-    /// Function: OnActivate
-    /// </summary>
     public unsafe override void OnActivate()
     {
         if (__name_OnActivate.Index == 0) __name_OnActivate = new("OnActivate");
@@ -144,51 +121,33 @@ public partial class RBMBehaviour_RunAwayFromPoint : BmSDK.BmGame.RBMBehaviour, 
         return;
     }
 
-    /// <summary>
-    /// StructProperty: RunAwayPoint
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 RunAwayPoint
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 396);
 
-    /// <summary>
-    /// BoolProperty: bRunAway
-    /// </summary>
     public unsafe bool bRunAway
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 408) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 408); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 408); }
     }
 
-    /// <summary>
-    /// BoolProperty: bPlayedTurnStep
-    /// </summary>
     public unsafe bool bPlayedTurnStep
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 408) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 408); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 408); }
     }
 
-    /// <summary>
-    /// BoolProperty: bLookLeft
-    /// </summary>
     public unsafe bool bLookLeft
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 408) & 4) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 408); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 408); }
     }
 
-    /// <summary>
-    /// FloatProperty: RunTimer
-    /// </summary>
     public unsafe float RunTimer
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 412); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 412); }
     }
 
-    /// <summary>
-    /// FloatProperty: NextLookAtTime
-    /// </summary>
     public unsafe float NextLookAtTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 416); }

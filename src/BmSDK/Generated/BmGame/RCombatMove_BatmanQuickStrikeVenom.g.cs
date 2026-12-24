@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RCombatMove_BatmanQuickStrikeVenom<br/>
-/// (size = 1040)
-/// (flags = 8388626)
-/// </summary>
 public partial class RCombatMove_BatmanQuickStrikeVenom : BmSDK.BmGame.RCombatMove_BatmanStrike, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RCombatMove_BatmanQuickStrikeVenom : BmSDK.BmGame.RCombatMo
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_GetStrikeTargetLocation;
-    /// <summary>
-    /// Function: GetStrikeTargetLocation
-    /// </summary>
     public unsafe override System.Numerics.Vector3 GetStrikeTargetLocation()
     {
         if (__name_GetStrikeTargetLocation.Index == 0) __name_GetStrikeTargetLocation = new("GetStrikeTargetLocation");
@@ -92,9 +81,6 @@ public partial class RCombatMove_BatmanQuickStrikeVenom : BmSDK.BmGame.RCombatMo
     }
 
     private static BmSDK.FName __name_Initialise;
-    /// <summary>
-    /// Function: Initialise
-    /// </summary>
     public unsafe override void Initialise()
     {
         if (__name_Initialise.Index == 0) __name_Initialise = new("Initialise");
@@ -104,9 +90,6 @@ public partial class RCombatMove_BatmanQuickStrikeVenom : BmSDK.BmGame.RCombatMo
         return;
     }
 
-    /// <summary>
-    /// FloatProperty: MaxStrikeDistance
-    /// </summary>
     public unsafe float MaxStrikeDistance
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 1036); }

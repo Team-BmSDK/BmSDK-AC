@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: NavMeshGoal_At<br/>
-/// (size = 92)
-/// (flags = 134217874)
-/// </summary>
 public partial class NavMeshGoal_At : BmSDK.Engine.NavMeshPathGoalEvaluator, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class NavMeshGoal_At : BmSDK.Engine.NavMeshPathGoalEvaluator, BmS
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_RestartPathFind;
-    /// <summary>
-    /// Function: RestartPathFind
-    /// </summary>
     public unsafe override void RestartPathFind()
     {
         if (__name_RestartPathFind.Index == 0) __name_RestartPathFind = new("RestartPathFind");
@@ -92,9 +81,6 @@ public partial class NavMeshGoal_At : BmSDK.Engine.NavMeshPathGoalEvaluator, BmS
     }
 
     private static BmSDK.FName __name_Recycle;
-    /// <summary>
-    /// Function: Recycle
-    /// </summary>
     public unsafe override void Recycle()
     {
         if (__name_Recycle.Index == 0) __name_Recycle = new("Recycle");
@@ -105,9 +91,6 @@ public partial class NavMeshGoal_At : BmSDK.Engine.NavMeshPathGoalEvaluator, BmS
     }
 
     private static BmSDK.Function __fn_AtLocation;
-    /// <summary>
-    /// Function: AtLocation
-    /// </summary>
     public unsafe static bool AtLocation(BmSDK.Engine.NavigationHandle NavHandle, System.Numerics.Vector3 GoalLocation, float Dist = default, bool bReturnPartial = default)
     {
         if (__fn_AtLocation?.IsValid != true) __fn_AtLocation = StaticClass().DefaultObject.FindFunction("AtLocation", true);
@@ -122,9 +105,6 @@ public partial class NavMeshGoal_At : BmSDK.Engine.NavMeshPathGoalEvaluator, BmS
     }
 
     private static BmSDK.Function __fn_AtActor;
-    /// <summary>
-    /// Function: AtActor
-    /// </summary>
     public unsafe static bool AtActor(BmSDK.Engine.NavigationHandle NavHandle, BmSDK.Engine.Actor GoalActor, float Dist = default, bool bReturnPartial = default)
     {
         if (__fn_AtActor?.IsValid != true) __fn_AtActor = StaticClass().DefaultObject.FindFunction("AtActor", true);
@@ -139,9 +119,6 @@ public partial class NavMeshGoal_At : BmSDK.Engine.NavMeshPathGoalEvaluator, BmS
     }
 
     private static BmSDK.Function __fn_RecycleNative;
-    /// <summary>
-    /// Function: RecycleNative
-    /// </summary>
     public unsafe virtual void RecycleNative()
     {
         if (__fn_RecycleNative?.IsValid != true) __fn_RecycleNative = this.FindFunction("RecycleNative", true);
@@ -159,13 +136,13 @@ public partial class NavMeshGoal_At : BmSDK.Engine.NavMeshPathGoalEvaluator, BmS
     }
 
     /// <summary>
-    /// StructProperty: Goal
+    /// Location to reach
     /// </summary>
     public unsafe ref System.Numerics.Vector3 Goal
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 64);
 
     /// <summary>
-    /// FloatProperty: GoalDist
+    /// Within this acceptable distance
     /// </summary>
     public unsafe float GoalDist
     {
@@ -174,7 +151,7 @@ public partial class NavMeshGoal_At : BmSDK.Engine.NavMeshPathGoalEvaluator, BmS
     }
 
     /// <summary>
-    /// BoolProperty: bKeepPartial
+    /// Should keep track of cheapest path even if don't reach goal
     /// </summary>
     public unsafe bool bKeepPartial
     {
@@ -183,7 +160,7 @@ public partial class NavMeshGoal_At : BmSDK.Engine.NavMeshPathGoalEvaluator, BmS
     }
 
     /// <summary>
-    /// StructProperty: GoalPoly
+    /// the polygon that contains our goal point
     /// </summary>
     public unsafe System.IntPtr GoalPoly
     {
@@ -192,7 +169,7 @@ public partial class NavMeshGoal_At : BmSDK.Engine.NavMeshPathGoalEvaluator, BmS
     }
 
     /// <summary>
-    /// StructProperty: PartialGoal
+    /// the last partial goal (used when no true path is found)
     /// </summary>
     public unsafe System.IntPtr PartialGoal
     {

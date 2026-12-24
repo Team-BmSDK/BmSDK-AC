@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: ArrowComponent<br/>
-/// (size = 416)
-/// (flags = 2155884946)
-/// </summary>
 public partial class ArrowComponent : BmSDK.Engine.PrimitiveComponent, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,15 +70,9 @@ public partial class ArrowComponent : BmSDK.Engine.PrimitiveComponent, BmSDK.IGa
         where TComponent : class, Framework.IScriptComponent<ArrowComponent>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// StructProperty: ArrowColor
-    /// </summary>
     public unsafe ref BmSDK.GameObject.FColor ArrowColor
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FColor>(Ptr + 404);
 
-    /// <summary>
-    /// FloatProperty: ArrowSize
-    /// </summary>
     public unsafe float ArrowSize
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 408); }
@@ -94,7 +80,7 @@ public partial class ArrowComponent : BmSDK.Engine.PrimitiveComponent, BmSDK.IGa
     }
 
     /// <summary>
-    /// BoolProperty: bTreatAsASprite
+    /// If TRUE, don't show the arrow when SHOW_Sprites is disabled.
     /// </summary>
     public unsafe bool bTreatAsASprite
     {

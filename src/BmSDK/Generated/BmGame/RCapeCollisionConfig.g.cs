@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RCapeCollisionConfig<br/>
-/// (size = 56)
-/// (flags = 134217874)
-/// </summary>
 public partial class RCapeCollisionConfig : BmSDK.GameObject, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,9 +70,6 @@ public partial class RCapeCollisionConfig : BmSDK.GameObject, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<RCapeCollisionConfig>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// ArrayProperty: CollisionShapeConfigs
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.BmGame.RCapeCollisionShapeConfig> CollisionShapeConfigs
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RCapeCollisionShapeConfig>>(Ptr + 44); }

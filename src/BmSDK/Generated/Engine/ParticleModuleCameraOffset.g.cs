@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: ParticleModuleCameraOffset<br/>
-/// (size = 89)
-/// (flags = 142610578)
-/// </summary>
 public partial class ParticleModuleCameraOffset : BmSDK.Engine.ParticleModuleCameraBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,7 +71,7 @@ public partial class ParticleModuleCameraOffset : BmSDK.Engine.ParticleModuleCam
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// Enum: EParticleCameraOffsetUpdateMethod
+    /// The update method for the offset
     /// </summary>
     public enum EParticleCameraOffsetUpdateMethod : byte
     {
@@ -90,13 +82,13 @@ public partial class ParticleModuleCameraOffset : BmSDK.Engine.ParticleModuleCam
     }
 
     /// <summary>
-    /// StructProperty: CameraOffset
+    /// The camera-relative offset to apply to sprite location
     /// </summary>
     public unsafe ref BmSDK.DistributionFloat.FRawDistributionFloat CameraOffset
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.DistributionFloat.FRawDistributionFloat>(Ptr + 56);
 
     /// <summary>
-    /// BoolProperty: bSpawnTimeOnly
+    /// If TRUE, the offset will only be processed at spawn time
     /// </summary>
     public unsafe bool bSpawnTimeOnly
     {
@@ -105,7 +97,12 @@ public partial class ParticleModuleCameraOffset : BmSDK.Engine.ParticleModuleCam
     }
 
     /// <summary>
-    /// ByteProperty: UpdateMethod
+    /// How to update the offset for this module.
+    /// <list type="bullet">
+    /// <item>DirectSet - Set the value directly (overwrite any previous setting)</item>
+    /// <item>Additive - Add the offset of this module to the existing offset</item>
+    /// <item>Scalar - Scale the existing offset by the value of this module</item>
+    /// </list>
     /// </summary>
     public unsafe BmSDK.Engine.ParticleModuleCameraOffset.EParticleCameraOffsetUpdateMethod UpdateMethod
     {

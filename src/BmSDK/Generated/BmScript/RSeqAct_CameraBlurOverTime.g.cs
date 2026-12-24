@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RSeqAct_CameraBlurOverTime<br/>
-/// (size = 392)
-/// (flags = 8210)
-/// </summary>
 public partial class RSeqAct_CameraBlurOverTime : BmSDK.Engine.SeqAct_Latent, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RSeqAct_CameraBlurOverTime : BmSDK.Engine.SeqAct_Latent, Bm
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_InterpBlurValues;
-    /// <summary>
-    /// Function: InterpBlurValues
-    /// </summary>
     public unsafe virtual void InterpBlurValues(float Interp)
     {
         if (__fn_InterpBlurValues?.IsValid != true) __fn_InterpBlurValues = this.FindFunction("InterpBlurValues", true);
@@ -93,9 +82,6 @@ public partial class RSeqAct_CameraBlurOverTime : BmSDK.Engine.SeqAct_Latent, Bm
     }
 
     private static BmSDK.FName __name_Update;
-    /// <summary>
-    /// Function: Update
-    /// </summary>
     public unsafe override bool Update(float DeltaTime)
     {
         if (__name_Update.Index == 0) __name_Update = new("Update");
@@ -106,111 +92,72 @@ public partial class RSeqAct_CameraBlurOverTime : BmSDK.Engine.SeqAct_Latent, Bm
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 4);
     }
 
-    /// <summary>
-    /// FloatProperty: startDelay
-    /// </summary>
     public unsafe float startDelay
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 220); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 220); }
     }
 
-    /// <summary>
-    /// FloatProperty: Duration
-    /// </summary>
     public unsafe float Duration
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 224); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 224); }
     }
 
-    /// <summary>
-    /// FloatProperty: elapsed
-    /// </summary>
     public unsafe float elapsed
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 228); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 228); }
     }
 
-    /// <summary>
-    /// ObjectProperty: PlayerCam
-    /// </summary>
     public unsafe BmSDK.BmGame.R3rdPersonCamera PlayerCam
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.R3rdPersonCamera>(Ptr + 232); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 232); }
     }
 
-    /// <summary>
-    /// StructProperty: oldSettings
-    /// </summary>
     public unsafe ref BmSDK.BmGame.RDOFManager.FDofStruct oldSettings
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.BmGame.RDOFManager.FDofStruct>(Ptr + 236);
 
-    /// <summary>
-    /// StructProperty: NewSettings
-    /// </summary>
     public unsafe ref BmSDK.BmGame.RDOFManager.FDofStruct NewSettings
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.BmGame.RDOFManager.FDofStruct>(Ptr + 300);
 
-    /// <summary>
-    /// FloatProperty: BlurKernelSize
-    /// </summary>
     public unsafe float BlurKernelSize
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 364); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 364); }
     }
 
-    /// <summary>
-    /// FloatProperty: MaxNearBlurAmount
-    /// </summary>
     public unsafe float MaxNearBlurAmount
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 368); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 368); }
     }
 
-    /// <summary>
-    /// FloatProperty: MaxFarBlurAmount
-    /// </summary>
     public unsafe float MaxFarBlurAmount
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 372); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 372); }
     }
 
-    /// <summary>
-    /// FloatProperty: FalloffExponent
-    /// </summary>
     public unsafe float FalloffExponent
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 376); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 376); }
     }
 
-    /// <summary>
-    /// FloatProperty: FocusDistance
-    /// </summary>
     public unsafe float FocusDistance
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 380); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 380); }
     }
 
-    /// <summary>
-    /// FloatProperty: FocusInnerRadius
-    /// </summary>
     public unsafe float FocusInnerRadius
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 384); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 384); }
     }
 
-    /// <summary>
-    /// BoolProperty: bInterpFocus
-    /// </summary>
     public unsafe bool bInterpFocus
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 388) & 1) != 0; }

@@ -1,12 +1,8 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: InventoryManager<br/>
-/// (size = 456)
-/// (flags = 142606482)
+/// Base class to manage Pawn's inventory
+/// <br/>This provides a simple interface to control and interact with the Pawn's inventory, such as weapons, items and ammunition.
 /// </summary>
 public partial class InventoryManager : BmSDK.Engine.Actor, BmSDK.IGameObject
 {
@@ -79,9 +75,6 @@ public partial class InventoryManager : BmSDK.Engine.Actor, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_UpdateController;
-    /// <summary>
-    /// Function: UpdateController
-    /// </summary>
     public unsafe virtual void UpdateController()
     {
         if (__fn_UpdateController?.IsValid != true) __fn_UpdateController = this.FindFunction("UpdateController", true);
@@ -93,7 +86,9 @@ public partial class InventoryManager : BmSDK.Engine.Actor, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_ClientWeaponSet;
     /// <summary>
-    /// Function: ClientWeaponSet
+    /// Weapon just given to a player, check if player should switch to this weapon
+    /// <br/>Network: LocalPlayer
+    /// <br/>Called from Weapon.ClientWeaponSet()
     /// </summary>
     public unsafe virtual void ClientWeaponSet(BmSDK.Engine.Weapon NewWeapon, bool bOptionalSet, bool bDoNotActivate = default)
     {
@@ -109,7 +104,7 @@ public partial class InventoryManager : BmSDK.Engine.Actor, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_ChangedWeapon;
     /// <summary>
-    /// Function: ChangedWeapon
+    /// ChangedWeapon is called when the current weapon is finished being deactivated
     /// </summary>
     public unsafe virtual void ChangedWeapon()
     {
@@ -122,7 +117,7 @@ public partial class InventoryManager : BmSDK.Engine.Actor, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_ClearPendingWeapon;
     /// <summary>
-    /// Function: ClearPendingWeapon
+    /// Clear pending weapon, put it in a good state.
     /// </summary>
     public unsafe virtual void ClearPendingWeapon()
     {
@@ -135,7 +130,7 @@ public partial class InventoryManager : BmSDK.Engine.Actor, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_CancelWeaponChange;
     /// <summary>
-    /// Function: CancelWeaponChange
+    /// Prevents player from being without a weapon.
     /// </summary>
     public unsafe virtual bool CancelWeaponChange()
     {
@@ -148,7 +143,8 @@ public partial class InventoryManager : BmSDK.Engine.Actor, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_SetPendingWeapon;
     /// <summary>
-    /// Function: SetPendingWeapon
+    /// Set the pending weapon for switching.
+    /// <br/>This shouldn't be called outside of SetCurrentWeapon()
     /// </summary>
     public unsafe virtual void SetPendingWeapon(BmSDK.Engine.Weapon DesiredWeapon, BmSDK.FName MovementStance, BmSDK.FName WeaponStance)
     {
@@ -163,9 +159,6 @@ public partial class InventoryManager : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_InternalSetCurrentWeapon;
-    /// <summary>
-    /// Function: InternalSetCurrentWeapon
-    /// </summary>
     public unsafe void InternalSetCurrentWeapon(BmSDK.Engine.Weapon DesiredWeapon, BmSDK.FName MovementStance = default, BmSDK.FName WeaponStance = default)
     {
         if (__fn_InternalSetCurrentWeapon?.IsValid != true) __fn_InternalSetCurrentWeapon = StaticClass().DefaultObject.FindFunction("InternalSetCurrentWeapon", true);
@@ -180,7 +173,9 @@ public partial class InventoryManager : BmSDK.Engine.Actor, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_ServerSetCurrentWeapon;
     /// <summary>
-    /// Function: ServerSetCurrentWeapon
+    /// ServerSetCurrentWeapon begins the Putdown sequence on the server. This function makes the assumption that if TryPutDown succeeded on the client, it will succeed on the server. This function shouldn't be called from anywhere except SetCurrentWeapon
+    /// <para/>
+    /// Network: Dedicated Server
     /// </summary>
     public unsafe virtual void ServerSetCurrentWeapon(BmSDK.Engine.Weapon DesiredWeapon, BmSDK.FName MovementStance = default, BmSDK.FName WeaponStance = default)
     {
@@ -196,8 +191,12 @@ public partial class InventoryManager : BmSDK.Engine.Actor, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_SetCurrentWeapon;
     /// <summary>
-    /// Function: SetCurrentWeapon
+    /// Set DesiredWeapon as Current (Active) Weapon.
+    /// <br/>Network: LocalPlayer
     /// </summary>
+    /// <param name="DesiredWeapon">
+    /// Desired weapon to assign to player
+    /// </param>
     public unsafe virtual void SetCurrentWeapon(BmSDK.Engine.Weapon DesiredWeapon, BmSDK.FName MovementStance = default, BmSDK.FName WeaponStance = default)
     {
         if (__fn_SetCurrentWeapon?.IsValid != true) __fn_SetCurrentWeapon = this.FindFunction("SetCurrentWeapon", true);
@@ -212,7 +211,8 @@ public partial class InventoryManager : BmSDK.Engine.Actor, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_NextWeapon;
     /// <summary>
-    /// Function: NextWeapon
+    /// Switches to Next weapon
+    /// <br/>Network: Client
     /// </summary>
     public unsafe virtual void NextWeapon()
     {
@@ -225,7 +225,8 @@ public partial class InventoryManager : BmSDK.Engine.Actor, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_PrevWeapon;
     /// <summary>
-    /// Function: PrevWeapon
+    /// Switches to Previous weapon
+    /// <br/>Network: Client
     /// </summary>
     public unsafe virtual void PrevWeapon()
     {
@@ -238,7 +239,8 @@ public partial class InventoryManager : BmSDK.Engine.Actor, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_SwitchToBestWeapon;
     /// <summary>
-    /// Function: SwitchToBestWeapon
+    /// Switch to best weapon available in loadout
+    /// <br/>Network: LocalPlayer
     /// </summary>
     public unsafe virtual void SwitchToBestWeapon(bool bForceADifferentWeapon = default)
     {
@@ -252,7 +254,7 @@ public partial class InventoryManager : BmSDK.Engine.Actor, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_GetBestWeapon;
     /// <summary>
-    /// Function: GetBestWeapon
+    /// returns the best weapon for this Pawn in loadout
     /// </summary>
     public unsafe virtual BmSDK.Engine.Weapon GetBestWeapon(bool bForceADifferentWeapon = default)
     {
@@ -266,8 +268,11 @@ public partial class InventoryManager : BmSDK.Engine.Actor, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_GetWeaponRatingFor;
     /// <summary>
-    /// Function: GetWeaponRatingFor
+    /// Returns a weight reflecting the desire to use the given weapon, used for AI and player best weapon selection.
     /// </summary>
+    /// <returns>
+    /// Weapon rating (range -1.f to 1.f)
+    /// </returns>
     public unsafe virtual float GetWeaponRatingFor(BmSDK.Engine.Weapon W)
     {
         if (__fn_GetWeaponRatingFor?.IsValid != true) __fn_GetWeaponRatingFor = this.FindFunction("GetWeaponRatingFor", true);
@@ -280,8 +285,11 @@ public partial class InventoryManager : BmSDK.Engine.Actor, BmSDK.IGameObject
 
     private static BmSDK.FName __name_DrawHUD;
     /// <summary>
-    /// Function: DrawHUD
+    /// Hook called from HUD actor. Gives access to HUD and Canvas
     /// </summary>
+    /// <param name="H">
+    /// HUD
+    /// </param>
     public unsafe virtual void DrawHUD(BmSDK.Engine.HUD H)
     {
         if (__name_DrawHUD.Index == 0) __name_DrawHUD = new("DrawHUD");
@@ -294,7 +302,7 @@ public partial class InventoryManager : BmSDK.Engine.Actor, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_OwnerDied;
     /// <summary>
-    /// Function: OwnerDied
+    /// called when our owner is killed
     /// </summary>
     public unsafe virtual void OwnerDied()
     {
@@ -307,7 +315,7 @@ public partial class InventoryManager : BmSDK.Engine.Actor, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_DiscardInventory;
     /// <summary>
-    /// Function: DiscardInventory
+    /// Discard full inventory, generally because the owner died
     /// </summary>
     public unsafe virtual void DiscardInventory()
     {
@@ -320,7 +328,7 @@ public partial class InventoryManager : BmSDK.Engine.Actor, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_RemoveFromInventory;
     /// <summary>
-    /// Function: RemoveFromInventory
+    /// Attempts to remove an item from the inventory list if it exists.
     /// </summary>
     public unsafe virtual void RemoveFromInventory(BmSDK.Engine.Inventory ItemToRemove)
     {
@@ -334,8 +342,15 @@ public partial class InventoryManager : BmSDK.Engine.Actor, BmSDK.IGameObject
 
     private static BmSDK.FName __name_AddInventory;
     /// <summary>
-    /// Function: AddInventory
+    /// Adds an existing inventory item to the list.
+    /// <br/>Returns true to indicate it was added, false if it was already in the list.
     /// </summary>
+    /// <param name="NewItem">
+    /// Item to add to inventory manager.
+    /// </param>
+    /// <returns>
+    /// true if item was added, false otherwise.
+    /// </returns>
     public unsafe virtual bool AddInventory(BmSDK.Engine.Inventory NewItem, bool bDoNotActivate = default)
     {
         if (__name_AddInventory.Index == 0) __name_AddInventory = new("AddInventory");
@@ -349,8 +364,14 @@ public partial class InventoryManager : BmSDK.Engine.Actor, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_CreateInventory;
     /// <summary>
-    /// Function: CreateInventory
+    /// Spawns a new Inventory actor of NewInventoryItemClass type, and adds it to the Inventory Manager.
     /// </summary>
+    /// <param name="NewInventoryItemClass">
+    /// Class of inventory item to spawn and add.
+    /// </param>
+    /// <returns>
+    /// Inventory actor, None if couldn't be spawned.
+    /// </returns>
     public unsafe virtual BmSDK.Engine.Inventory CreateInventory(BmSDK.Class NewInventoryItemClass, bool bDoNotActivate = default)
     {
         if (__fn_CreateInventory?.IsValid != true) __fn_CreateInventory = this.FindFunction("CreateInventory", true);
@@ -364,8 +385,17 @@ public partial class InventoryManager : BmSDK.Engine.Actor, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_FindInventoryType;
     /// <summary>
-    /// Function: FindInventoryType
+    /// returns the inventory item of the requested class if it exists in this inventory manager.
     /// </summary>
+    /// <param name="DesiredClass">
+    /// class of inventory item we're trying to find.
+    /// </param>
+    /// <param name="bAllowSubclass">
+    /// whether subclasses of the desired class are acceptable
+    /// </param>
+    /// <returns>
+    /// Inventory actor if found, None otherwise.
+    /// </returns>
     public unsafe virtual BmSDK.Engine.Inventory FindInventoryType(BmSDK.Class DesiredClass, bool bAllowSubclass = default)
     {
         if (__fn_FindInventoryType?.IsValid != true) __fn_FindInventoryType = this.FindFunction("FindInventoryType", true);
@@ -379,8 +409,17 @@ public partial class InventoryManager : BmSDK.Engine.Actor, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_HandlePickupQuery;
     /// <summary>
-    /// Function: HandlePickupQuery
+    /// Handle Pickup. Can Pawn pickup this item?
     /// </summary>
+    /// <param name="ItemClass">
+    /// Class of Inventory our Owner is trying to pick up
+    /// </param>
+    /// <param name="Pickup">
+    /// the Actor containing that item (this may be a PickupFactory or it may be a DroppedPickup)
+    /// </param>
+    /// <returns>
+    /// whether or not the Pickup actor should give its item to Other
+    /// </returns>
     public unsafe virtual bool HandlePickupQuery(BmSDK.Class ItemClass, BmSDK.Engine.Actor Pickup)
     {
         if (__fn_HandlePickupQuery?.IsValid != true) __fn_HandlePickupQuery = this.FindFunction("HandlePickupQuery", true);
@@ -394,7 +433,7 @@ public partial class InventoryManager : BmSDK.Engine.Actor, BmSDK.IGameObject
 
     private static BmSDK.FName __name_Destroyed;
     /// <summary>
-    /// Function: Destroyed
+    /// Event called when inventory manager is destroyed, called from Pawn.Destroyed()
     /// </summary>
     public unsafe override void Destroyed()
     {
@@ -407,7 +446,9 @@ public partial class InventoryManager : BmSDK.Engine.Actor, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_SetupFor;
     /// <summary>
-    /// Function: SetupFor
+    /// Setup Inventory for Pawn P.
+    /// <br/>Override this to change inventory assignment (from a pawn to another)
+    /// <br/>Network: Server only
     /// </summary>
     public unsafe virtual void SetupFor(BmSDK.Engine.Pawn P)
     {
@@ -420,9 +461,6 @@ public partial class InventoryManager : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_IsPendingFire;
-    /// <summary>
-    /// Function: IsPendingFire
-    /// </summary>
     public unsafe virtual bool IsPendingFire(BmSDK.Engine.Weapon InWeapon, int InFiringMode)
     {
         if (__fn_IsPendingFire?.IsValid != true) __fn_IsPendingFire = this.FindFunction("IsPendingFire", true);
@@ -435,9 +473,6 @@ public partial class InventoryManager : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_ClearPendingFire;
-    /// <summary>
-    /// Function: ClearPendingFire
-    /// </summary>
     public unsafe virtual void ClearPendingFire(BmSDK.Engine.Weapon InWeapon, int InFiringMode)
     {
         if (__fn_ClearPendingFire?.IsValid != true) __fn_ClearPendingFire = this.FindFunction("ClearPendingFire", true);
@@ -450,9 +485,6 @@ public partial class InventoryManager : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_SetPendingFire;
-    /// <summary>
-    /// Function: SetPendingFire
-    /// </summary>
     public unsafe virtual void SetPendingFire(BmSDK.Engine.Weapon InWeapon, int InFiringMode)
     {
         if (__fn_SetPendingFire?.IsValid != true) __fn_SetPendingFire = this.FindFunction("SetPendingFire", true);
@@ -465,9 +497,6 @@ public partial class InventoryManager : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_GetPendingFireLength;
-    /// <summary>
-    /// Function: GetPendingFireLength
-    /// </summary>
     public unsafe virtual int GetPendingFireLength(BmSDK.Engine.Weapon InWeapon)
     {
         if (__fn_GetPendingFireLength?.IsValid != true) __fn_GetPendingFireLength = this.FindFunction("GetPendingFireLength", true);
@@ -479,9 +508,6 @@ public partial class InventoryManager : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_PostBeginPlay;
-    /// <summary>
-    /// Function: PostBeginPlay
-    /// </summary>
     public unsafe override void PostBeginPlay()
     {
         if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
@@ -492,7 +518,7 @@ public partial class InventoryManager : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: InventoryChain
+    /// First inventory item in inventory linked list
     /// </summary>
     public unsafe BmSDK.Engine.Inventory InventoryChain
     {
@@ -501,7 +527,7 @@ public partial class InventoryManager : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: PendingWeapon
+    /// Player will switch to PendingWeapon, once the current weapon has been put down.
     /// </summary>
     public unsafe BmSDK.Engine.Weapon PendingWeapon
     {
@@ -509,9 +535,6 @@ public partial class InventoryManager : BmSDK.Engine.Actor, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 432); }
     }
 
-    /// <summary>
-    /// ObjectProperty: LastAttemptedSwitchToWeapon
-    /// </summary>
     public unsafe BmSDK.Engine.Weapon LastAttemptedSwitchToWeapon
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Weapon>(Ptr + 436); }
@@ -519,7 +542,7 @@ public partial class InventoryManager : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bMustHoldWeapon
+    /// if true, don't allow player to put down weapon without switching to another one
     /// </summary>
     public unsafe bool bMustHoldWeapon
     {
@@ -528,7 +551,7 @@ public partial class InventoryManager : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: PendingFire
+    /// Holds the current "Fire" status for both firing modes
     /// </summary>
     public unsafe BmSDK.TArray<int> PendingFire
     {

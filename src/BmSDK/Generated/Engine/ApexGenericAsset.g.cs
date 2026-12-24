@@ -1,12 +1,8 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: ApexGenericAsset<br/>
-/// (size = 132)
-/// (flags = 142606482)
+/// This class defines an Apex Generic Asset
+/// <br/>An Apex Generic asset is any APEX asset that is described purely as a data blob and does not have any factories associated with it.
 /// </summary>
 public partial class ApexGenericAsset : BmSDK.Engine.ApexAsset, BmSDK.IGameObject
 {
@@ -79,7 +75,7 @@ public partial class ApexGenericAsset : BmSDK.Engine.ApexAsset, BmSDK.IGameObjec
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// StructProperty: MApexAsset
+    /// Contains a pointer to the allocated Apex asset interface
     /// </summary>
     public unsafe System.IntPtr MApexAsset
     {
@@ -87,27 +83,18 @@ public partial class ApexGenericAsset : BmSDK.Engine.ApexAsset, BmSDK.IGameObjec
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 92); }
     }
 
-    /// <summary>
-    /// ArrayProperty: Materials
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.MaterialInterface> Materials
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.MaterialInterface>>(Ptr + 96); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 96); }
     }
 
-    /// <summary>
-    /// ArrayProperty: AssetDependencies
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.ApexGenericAsset> AssetDependencies
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.ApexGenericAsset>>(Ptr + 108); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 108); }
     }
 
-    /// <summary>
-    /// ArrayProperty: MeshDependencies
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.StaticMesh> MeshDependencies
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.StaticMesh>>(Ptr + 120); }

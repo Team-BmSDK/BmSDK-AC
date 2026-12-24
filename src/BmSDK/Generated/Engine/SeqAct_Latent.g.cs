@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// ABSTRACT Class: SeqAct_Latent<br/>
-/// (size = 220)
-/// (flags = 134226067)
+/// This is a basic action that supports latent execution on actors. It will remain active by default until all targeted actors have either finished the latent behavior, or have been destroyed.
 /// </summary>
 public partial class SeqAct_Latent : BmSDK.Engine.SequenceAction, BmSDK.IGameObject
 {
@@ -75,8 +70,12 @@ public partial class SeqAct_Latent : BmSDK.Engine.SequenceAction, BmSDK.IGameObj
 
     private static BmSDK.FName __name_Update;
     /// <summary>
-    /// Function: Update
+    /// script tick interface
+    /// <br/>the action deactivates when this function returns false and LatentActors is empty
     /// </summary>
+    /// <returns>
+    /// whether the action needs to keep ticking
+    /// </returns>
     public unsafe virtual bool Update(float DeltaTime)
     {
         if (__name_Update.Index == 0) __name_Update = new("Update");
@@ -89,8 +88,11 @@ public partial class SeqAct_Latent : BmSDK.Engine.SequenceAction, BmSDK.IGameObj
 
     private static BmSDK.Function __fn_AbortFor;
     /// <summary>
-    /// Function: AbortFor
+    /// Allows an actor to abort this current latent action, forcing the Aborted output link to be activated instead of the default one on normal completion.
     /// </summary>
+    /// <param name="latentActor">
+    /// actor aborting the latent action
+    /// </param>
     public unsafe virtual void AbortFor(BmSDK.Engine.Actor latentActor)
     {
         if (__fn_AbortFor?.IsValid != true) __fn_AbortFor = this.FindFunction("AbortFor", true);
@@ -109,7 +111,7 @@ public partial class SeqAct_Latent : BmSDK.Engine.SequenceAction, BmSDK.IGameObj
     }
 
     /// <summary>
-    /// ArrayProperty: LatentActors
+    /// List of all actors currently performing this op
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.Actor> LatentActors
     {
@@ -118,7 +120,7 @@ public partial class SeqAct_Latent : BmSDK.Engine.SequenceAction, BmSDK.IGameObj
     }
 
     /// <summary>
-    /// BoolProperty: bAborted
+    /// Indicates whether or not this latent action has been aborted
     /// </summary>
     public unsafe bool bAborted
     {

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RSeqAct_ChangeDebugLabelText<br/>
-/// (size = 220)
-/// (flags = 8210)
-/// </summary>
 public partial class RSeqAct_ChangeDebugLabelText : BmSDK.Engine.SequenceAction, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,18 +70,12 @@ public partial class RSeqAct_ChangeDebugLabelText : BmSDK.Engine.SequenceAction,
         where TComponent : class, Framework.IScriptComponent<RSeqAct_ChangeDebugLabelText>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// StrProperty: Text
-    /// </summary>
     public unsafe BmSDK.FString Text
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 204); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 204); }
     }
 
-    /// <summary>
-    /// IntProperty: Int
-    /// </summary>
     public unsafe int Int
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 216); }

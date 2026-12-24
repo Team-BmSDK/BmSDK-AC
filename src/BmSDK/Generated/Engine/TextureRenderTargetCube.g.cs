@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: TextureRenderTargetCube<br/>
-/// (size = 241)
-/// (flags = 134217874)
+/// Cube render target texture resource. This can be used as a target for rendering as well as rendered as a regular cube texture resource.
 /// </summary>
 public partial class TextureRenderTargetCube : BmSDK.Engine.TextureRenderTarget, BmSDK.IGameObject
 {
@@ -79,7 +74,7 @@ public partial class TextureRenderTargetCube : BmSDK.Engine.TextureRenderTarget,
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// IntProperty: SizeX
+    /// The width of the texture.
     /// </summary>
     public unsafe int SizeX
     {
@@ -87,14 +82,11 @@ public partial class TextureRenderTargetCube : BmSDK.Engine.TextureRenderTarget,
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 220); }
     }
 
-    /// <summary>
-    /// StructProperty: ClearColor
-    /// </summary>
     public unsafe ref BmSDK.GameObject.FLinearColor ClearColor
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FLinearColor>(Ptr + 224);
 
     /// <summary>
-    /// ByteProperty: Format
+    /// The format of the texture data.
     /// </summary>
     public unsafe BmSDK.Engine.Texture.EPixelFormat Format
     {

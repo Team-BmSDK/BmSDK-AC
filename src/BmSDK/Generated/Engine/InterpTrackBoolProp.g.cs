@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: InterpTrackBoolProp<br/>
-/// (size = 132)
-/// (flags = 134226066)
-/// </summary>
 public partial class InterpTrackBoolProp : BmSDK.Engine.InterpTrack, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,7 +71,7 @@ public partial class InterpTrackBoolProp : BmSDK.Engine.InterpTrack, BmSDK.IGame
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// ArrayProperty: BoolTrack
+    /// Array of booleans to set.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.InterpTrackBoolProp.FBoolTrackKey> BoolTrack
     {
@@ -88,7 +80,7 @@ public partial class InterpTrackBoolProp : BmSDK.Engine.InterpTrack, BmSDK.IGame
     }
 
     /// <summary>
-    /// NameProperty: PropertyName
+    /// Name of property in Group Actor which this track will modify over time.
     /// </summary>
     public unsafe BmSDK.FName PropertyName
     {
@@ -97,23 +89,17 @@ public partial class InterpTrackBoolProp : BmSDK.Engine.InterpTrack, BmSDK.IGame
     }
 
     /// <summary>
-    /// Struct: FBoolTrackKey
+    /// Information for one event in the track.
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 8)]
     public partial record struct FBoolTrackKey
     {
-        /// <summary>
-        /// FloatProperty: Time
-        /// </summary>
         public unsafe float Time
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: Value
-        /// </summary>
         public unsafe bool Value
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 4) & 1) != 0; }; }

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RCombatMove_BaneSwing<br/>
-/// (size = 488)
-/// (flags = 8388626)
-/// </summary>
 public partial class RCombatMove_BaneSwing : BmSDK.BmScript.RCombatMove_BaneAttack, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RCombatMove_BaneSwing : BmSDK.BmScript.RCombatMove_BaneAtta
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_GetAttackAnimName;
-    /// <summary>
-    /// Function: GetAttackAnimName
-    /// </summary>
     public unsafe virtual BmSDK.FName GetAttackAnimName()
     {
         if (__fn_GetAttackAnimName?.IsValid != true) __fn_GetAttackAnimName = this.FindFunction("GetAttackAnimName", true);
@@ -92,9 +81,6 @@ public partial class RCombatMove_BaneSwing : BmSDK.BmScript.RCombatMove_BaneAtta
     }
 
     private static BmSDK.FName __name_Initialise;
-    /// <summary>
-    /// Function: Initialise
-    /// </summary>
     public unsafe override void Initialise()
     {
         if (__name_Initialise.Index == 0) __name_Initialise = new("Initialise");
@@ -104,9 +90,6 @@ public partial class RCombatMove_BaneSwing : BmSDK.BmScript.RCombatMove_BaneAtta
         return;
     }
 
-    /// <summary>
-    /// FloatProperty: MoveTimer
-    /// </summary>
     public unsafe float MoveTimer
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 484); }

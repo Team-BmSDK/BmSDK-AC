@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK;
 
 /// <summary>
-/// Class: Linker<br/>
-/// (size = 324)
-/// (flags = 268435592)
+/// Manages the data associated with an Unreal package. Acts as the bridge between the file on disk and the UPackage object in memory for all Unreal package types.
 /// </summary>
 public partial class Linker : BmSDK.GameObject, BmSDK.IGameObject
 {

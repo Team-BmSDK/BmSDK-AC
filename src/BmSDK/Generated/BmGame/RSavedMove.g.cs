@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RSavedMove<br/>
-/// (size = 248)
-/// (flags = 18)
-/// </summary>
 public partial class RSavedMove : BmSDK.Engine.SavedMove, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RSavedMove : BmSDK.Engine.SavedMove, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_SetFlags;
-    /// <summary>
-    /// Function: SetFlags
-    /// </summary>
     public unsafe static BmSDK.Engine.Actor.EDoubleClickDir SetFlags(byte Flags, BmSDK.Engine.PlayerController PC)
     {
         if (__fn_SetFlags?.IsValid != true) __fn_SetFlags = StaticClass().DefaultObject.FindFunction("SetFlags", true);
@@ -94,9 +83,6 @@ public partial class RSavedMove : BmSDK.Engine.SavedMove, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_CanCombineWith;
-    /// <summary>
-    /// Function: CanCombineWith
-    /// </summary>
     public unsafe override bool CanCombineWith(BmSDK.Engine.SavedMove NewMove, BmSDK.Engine.Pawn inPawn, float MaxDelta)
     {
         if (__name_CanCombineWith.Index == 0) __name_CanCombineWith = new("CanCombineWith");
@@ -109,48 +95,30 @@ public partial class RSavedMove : BmSDK.Engine.SavedMove, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 12);
     }
 
-    /// <summary>
-    /// StructProperty: MoveVelocity
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 MoveVelocity
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 216);
 
-    /// <summary>
-    /// StructProperty: AimDirection
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 AimDirection
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 228);
 
-    /// <summary>
-    /// ByteProperty: MovementSpeed
-    /// </summary>
     public unsafe BmSDK.BmGame.RPoseConfig.EMovementSpeed MovementSpeed
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPoseConfig.EMovementSpeed>(Ptr + 240); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 240); }
     }
 
-    /// <summary>
-    /// BoolProperty: bStandingOffEdge
-    /// </summary>
     public unsafe bool bStandingOffEdge
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 244) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 244); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 244); }
     }
 
-    /// <summary>
-    /// BoolProperty: bStopPlayerFallingOffEdges
-    /// </summary>
     public unsafe bool bStopPlayerFallingOffEdges
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 244) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 244); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 244); }
     }
 
-    /// <summary>
-    /// BoolProperty: bHoldingRun
-    /// </summary>
     public unsafe bool bHoldingRun
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 244) & 4) != 0; }

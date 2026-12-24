@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// ABSTRACT Class: ForceFeedbackManager<br/>
-/// (size = 68)
-/// (flags = 134217883)
+/// This class handles various waveform activities. It manages the waveform data that is being played on any given gamepad at any given time. It is called by the player controller to start/stop/pause a waveform for a given gamepad. It is queried by the Viewport to get the current rumble state information to apply that to the gamepad. It does this by evaluating the function defined in the waveform sample data.
 /// </summary>
 public partial class ForceFeedbackManager : BmSDK.GameObject, BmSDK.IGameObject
 {
@@ -75,7 +70,7 @@ public partial class ForceFeedbackManager : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_PlayForceFeedbackWaveform;
     /// <summary>
-    /// Function: PlayForceFeedbackWaveform
+    /// Sets the waveform to play for the gamepad
     /// </summary>
     public unsafe virtual void PlayForceFeedbackWaveform(BmSDK.Engine.ForceFeedbackWaveform WaveForm, BmSDK.Engine.Actor WaveInstigator)
     {
@@ -97,8 +92,11 @@ public partial class ForceFeedbackManager : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_PauseWaveform;
     /// <summary>
-    /// Function: PauseWaveform
+    /// Pauses/unpauses the playback of the waveform for the gamepad
     /// </summary>
+    /// <param name="bPause">
+    /// True to pause, False to resume
+    /// </param>
     public unsafe virtual void PauseWaveform(bool bPause = default)
     {
         if (__fn_PauseWaveform?.IsValid != true) __fn_PauseWaveform = this.FindFunction("PauseWaveform", true);
@@ -111,7 +109,7 @@ public partial class ForceFeedbackManager : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_StopForceFeedbackWaveform;
     /// <summary>
-    /// Function: StopForceFeedbackWaveform
+    /// Stops the waveform by nulling out the waveform
     /// </summary>
     public unsafe virtual void StopForceFeedbackWaveform(BmSDK.Engine.ForceFeedbackWaveform WaveForm = default)
     {
@@ -124,7 +122,7 @@ public partial class ForceFeedbackManager : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bAllowsForceFeedback
+    /// Whether the player has disabled gamepad rumble or not (TCR C5-3)
     /// </summary>
     public unsafe bool bAllowsForceFeedback
     {
@@ -133,7 +131,7 @@ public partial class ForceFeedbackManager : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bIsPaused
+    /// Whether it was paused by the player controller or not
     /// </summary>
     public unsafe bool bIsPaused
     {
@@ -142,7 +140,7 @@ public partial class ForceFeedbackManager : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: FFWaveform
+    /// The currently playing waveform
     /// </summary>
     public unsafe BmSDK.Engine.ForceFeedbackWaveform FFWaveform
     {
@@ -151,7 +149,7 @@ public partial class ForceFeedbackManager : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// IntProperty: CurrentSample
+    /// The current waveform sample being played
     /// </summary>
     public unsafe int CurrentSample
     {
@@ -160,7 +158,7 @@ public partial class ForceFeedbackManager : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: ElapsedTime
+    /// The amount of time elapsed since the start of this waveform
     /// </summary>
     public unsafe float ElapsedTime
     {
@@ -169,7 +167,7 @@ public partial class ForceFeedbackManager : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: ScaleAllWaveformsBy
+    /// The amount to scale all waveforms by (user settable) (TCR C5-3)
     /// </summary>
     public unsafe float ScaleAllWaveformsBy
     {
@@ -178,7 +176,7 @@ public partial class ForceFeedbackManager : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: WaveformInstigator
+    /// Used with max waveform distance on the waveform to determine waveform attenuation
     /// </summary>
     public unsafe BmSDK.Engine.Actor WaveformInstigator
     {

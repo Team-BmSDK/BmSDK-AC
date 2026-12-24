@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// ABSTRACT Class: AnimNotify_PlayParticleEffect<br/>
-/// (size = 68)
-/// (flags = 134230163)
-/// </summary>
 public partial class AnimNotify_PlayParticleEffect : BmSDK.Engine.AnimNotify, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -74,7 +66,7 @@ public partial class AnimNotify_PlayParticleEffect : BmSDK.Engine.AnimNotify, Bm
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// ObjectProperty: PSTemplate
+    /// The Particle system to play
     /// </summary>
     public unsafe BmSDK.Engine.ParticleSystem PSTemplate
     {
@@ -83,7 +75,7 @@ public partial class AnimNotify_PlayParticleEffect : BmSDK.Engine.AnimNotify, Bm
     }
 
     /// <summary>
-    /// BoolProperty: bIsExtremeContent
+    /// If this effect should be considered extreme content
     /// </summary>
     public unsafe bool bIsExtremeContent
     {
@@ -92,7 +84,7 @@ public partial class AnimNotify_PlayParticleEffect : BmSDK.Engine.AnimNotify, Bm
     }
 
     /// <summary>
-    /// BoolProperty: bAttach
+    /// If this particle system should be attached to the location.
     /// </summary>
     public unsafe bool bAttach
     {
@@ -101,7 +93,7 @@ public partial class AnimNotify_PlayParticleEffect : BmSDK.Engine.AnimNotify, Bm
     }
 
     /// <summary>
-    /// BoolProperty: bPreview
+    /// If TRUE, the particle system will play in the viewer as well as in game
     /// </summary>
     public unsafe bool bPreview
     {
@@ -110,7 +102,7 @@ public partial class AnimNotify_PlayParticleEffect : BmSDK.Engine.AnimNotify, Bm
     }
 
     /// <summary>
-    /// BoolProperty: bSkipIfOwnerIsHidden
+    /// If Owner is hidden, skip particle effect
     /// </summary>
     public unsafe bool bSkipIfOwnerIsHidden
     {
@@ -119,7 +111,7 @@ public partial class AnimNotify_PlayParticleEffect : BmSDK.Engine.AnimNotify, Bm
     }
 
     /// <summary>
-    /// NameProperty: SocketName
+    /// The socketname in which to play the particle effect. Looks for a socket name first then bone name
     /// </summary>
     public unsafe BmSDK.FName SocketName
     {
@@ -128,7 +120,7 @@ public partial class AnimNotify_PlayParticleEffect : BmSDK.Engine.AnimNotify, Bm
     }
 
     /// <summary>
-    /// NameProperty: BoneName
+    /// The bone name in which to play the particle effect. Looks for a socket name first then bone name
     /// </summary>
     public unsafe BmSDK.FName BoneName
     {

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RPredatorGunLockerLite<br/>
-/// (size = 540)
-/// (flags = 8389138)
-/// </summary>
 public partial class RPredatorGunLockerLite : BmSDK.BmScript.RPredatorGunLockerMesh, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

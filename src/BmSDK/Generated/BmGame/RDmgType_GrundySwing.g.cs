@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RDmgType_GrundySwing<br/>
-/// (size = 120)
-/// (flags = 18)
-/// </summary>
 public partial class RDmgType_GrundySwing : BmSDK.BmGame.RDmgType_Grundy, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: Trigger<br/>
-/// (size = 440)
-/// (flags = 142606994)
+/// An actor used to generate collision events (touch/untouch), and interactions events (ue) as inputs into the scripting system.
 /// </summary>
 public partial class Trigger : BmSDK.Engine.Actor, BmSDK.IGameObject
 {
@@ -79,9 +74,6 @@ public partial class Trigger : BmSDK.Engine.Actor, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_StopsProjectile;
-    /// <summary>
-    /// Function: StopsProjectile
-    /// </summary>
     public unsafe override bool StopsProjectile(BmSDK.Engine.Projectile P)
     {
         if (__name_StopsProjectile.Index == 0) __name_StopsProjectile = new("StopsProjectile");
@@ -93,9 +85,6 @@ public partial class Trigger : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_UnTrigger;
-    /// <summary>
-    /// Function: UnTrigger
-    /// </summary>
     public unsafe virtual void UnTrigger()
     {
         if (__fn_UnTrigger?.IsValid != true) __fn_UnTrigger = this.FindFunction("UnTrigger", true);
@@ -107,7 +96,7 @@ public partial class Trigger : BmSDK.Engine.Actor, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_NotifyTriggered;
     /// <summary>
-    /// Function: NotifyTriggered
+    /// called when this trigger has successfully been used to activate a Kismet event
     /// </summary>
     public unsafe virtual void NotifyTriggered()
     {
@@ -119,9 +108,6 @@ public partial class Trigger : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_Touch;
-    /// <summary>
-    /// Function: Touch
-    /// </summary>
     public unsafe override void Touch(BmSDK.Engine.Actor Other, BmSDK.Engine.PrimitiveComponent OtherComp, System.Numerics.Vector3 HitLocation, System.Numerics.Vector3 HitNormal)
     {
         if (__name_Touch.Index == 0) __name_Touch = new("Touch");
@@ -136,7 +122,7 @@ public partial class Trigger : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ComponentProperty: CylinderComponent
+    /// Base cylinder component for collision
     /// </summary>
     public unsafe BmSDK.Engine.CylinderComponent CylinderComponent
     {
@@ -145,7 +131,7 @@ public partial class Trigger : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bRecentlyTriggered
+    /// for AI, true if we have been recently triggered (so AI doesn't try to trigger it again)
     /// </summary>
     public unsafe bool bRecentlyTriggered
     {
@@ -154,7 +140,7 @@ public partial class Trigger : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: AITriggerDelay
+    /// how long bRecentlyTriggered should stay set after each triggering
     /// </summary>
     public unsafe float AITriggerDelay
     {
@@ -162,15 +148,9 @@ public partial class Trigger : BmSDK.Engine.Actor, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 436); }
     }
 
-    /// <summary>
-    /// Struct: FCheckpointRecord
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 4)]
     public partial record struct FCheckpointRecord
     {
-        /// <summary>
-        /// BoolProperty: bCollideActors
-        /// </summary>
         public unsafe bool bCollideActors
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 1) != 0; }; }

@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: PhysicsLODVerticalEmitter<br/>
-/// (size = 48)
-/// (flags = 134217878)
+/// PhysXLODVerticalEmitter.uc: Destructible Vertical Component.
 /// </summary>
 public partial class PhysicsLODVerticalEmitter : BmSDK.GameObject, BmSDK.IGameObject
 {
@@ -78,9 +73,6 @@ public partial class PhysicsLODVerticalEmitter : BmSDK.GameObject, BmSDK.IGameOb
         where TComponent : class, Framework.IScriptComponent<PhysicsLODVerticalEmitter>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// IntProperty: ParticlePercentage
-    /// </summary>
     public unsafe int ParticlePercentage
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 44); }

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: AkAudioActionAltitude<br/>
-/// (size = 80)
-/// (flags = 134230162)
-/// </summary>
 public partial class AkAudioActionAltitude : BmSDK.Engine.AkAudioAction, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,54 +70,36 @@ public partial class AkAudioActionAltitude : BmSDK.Engine.AkAudioAction, BmSDK.I
         where TComponent : class, Framework.IScriptComponent<AkAudioActionAltitude>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// ByteProperty: AltitudeFollowListener
-    /// </summary>
     public unsafe BmSDK.Engine.AkWwise.EListenerID AltitudeFollowListener
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AkWwise.EListenerID>(Ptr + 52); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 52); }
     }
 
-    /// <summary>
-    /// ObjectProperty: AltitudeParameter
-    /// </summary>
     public unsafe BmSDK.Engine.AkParameterName AltitudeParameter
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AkParameterName>(Ptr + 56); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 56); }
     }
 
-    /// <summary>
-    /// FloatProperty: Highest
-    /// </summary>
     public unsafe float Highest
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 60); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 60); }
     }
 
-    /// <summary>
-    /// FloatProperty: Lowest
-    /// </summary>
     public unsafe float Lowest
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 64); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 64); }
     }
 
-    /// <summary>
-    /// FloatProperty: AltitudeParameterCurrent
-    /// </summary>
     public unsafe float AltitudeParameterCurrent
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 68); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 68); }
     }
 
-    /// <summary>
-    /// StructProperty: AltitudeParameterLastUpdate
-    /// </summary>
     public unsafe double AltitudeParameterLastUpdate
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<double>(Ptr + 72); }

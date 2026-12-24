@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: LevelGridVolume<br/>
-/// (size = 612)
-/// (flags = 142606482)
-/// </summary>
 public partial class LevelGridVolume : BmSDK.Engine.Volume, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,7 +71,7 @@ public partial class LevelGridVolume : BmSDK.Engine.Volume, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// StrProperty: LevelGridVolumeName
+    /// Name of this level grid volume, which is also the prefix for level names created for volume. If empty, the level grid volume actor's name will be used instead. You should set this name before placing any actors into the level, and never change it afterwards!
     /// </summary>
     public unsafe BmSDK.FString LevelGridVolumeName
     {
@@ -88,7 +80,7 @@ public partial class LevelGridVolume : BmSDK.Engine.Volume, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ByteProperty: CellShape
+    /// Shape of the cells this grid is composed of
     /// </summary>
     public unsafe BmSDK.Engine.LevelGridVolume.LevelGridCellShape CellShape
     {
@@ -97,12 +89,12 @@ public partial class LevelGridVolume : BmSDK.Engine.Volume, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// InlineArray{IntProperty}: Subdivisions
+    /// The number of streaming volumes should the grid be subdivided into along each axis. Be careful when changing this after actors have been added to the level grid volume!
     /// </summary>
     public InlineArray<int> Subdivisions => new(3, Ptr + 488, 4, this);
 
     /// <summary>
-    /// IntProperty: Subdivisions
+    /// The number of streaming volumes should the grid be subdivided into along each axis. Be careful when changing this after actors have been added to the level grid volume!
     /// </summary>
     public unsafe int Subdivisions_0
     {
@@ -110,7 +102,7 @@ public partial class LevelGridVolume : BmSDK.Engine.Volume, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 488); }
     }
     /// <summary>
-    /// IntProperty: Subdivisions
+    /// The number of streaming volumes should the grid be subdivided into along each axis. Be careful when changing this after actors have been added to the level grid volume!
     /// </summary>
     public unsafe int Subdivisions_1
     {
@@ -118,7 +110,7 @@ public partial class LevelGridVolume : BmSDK.Engine.Volume, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 492); }
     }
     /// <summary>
-    /// IntProperty: Subdivisions
+    /// The number of streaming volumes should the grid be subdivided into along each axis. Be careful when changing this after actors have been added to the level grid volume!
     /// </summary>
     public unsafe int Subdivisions_2
     {
@@ -127,7 +119,7 @@ public partial class LevelGridVolume : BmSDK.Engine.Volume, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: LoadingDistance
+    /// Minimum distance between a grid cell and the viewer before a cell's level will be queued to stream in
     /// </summary>
     public unsafe float LoadingDistance
     {
@@ -136,7 +128,7 @@ public partial class LevelGridVolume : BmSDK.Engine.Volume, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: KeepLoadedRange
+    /// Extra distance before the LoadingDistance which levels should stay loaded. This can be used to prevent a level from continuously being loaded and unloaded as the viewer's distance to the cell crosses the LoadingDistance threshold.
     /// </summary>
     public unsafe float KeepLoadedRange
     {
@@ -145,29 +137,35 @@ public partial class LevelGridVolume : BmSDK.Engine.Volume, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StructProperty: CellConvexElem
+    /// Grid cell convex shape, used for fast distance tests
     /// </summary>
     public unsafe ref BmSDK.Engine.KMeshProps.FKConvexElem CellConvexElem
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.KMeshProps.FKConvexElem>(Ptr + 508);
 
     /// <summary>
-    /// Enum: LevelGridCellShape
+    /// Possible shapes for grid cells
     /// </summary>
     public enum LevelGridCellShape : byte
     {
+        /// <summary>
+        /// Axis-aligned boxes
+        /// </summary>
         LGCS_Box = 0,
+        /// <summary>
+        /// Hexagonal prism
+        /// </summary>
         LGCS_Hex = 1,
         LGCS_MAX = 2,
     }
 
     /// <summary>
-    /// Struct: FLevelGridCellCoordinate
+    /// Structure contains coordinates for a single grid cell
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 12)]
     public partial record struct FLevelGridCellCoordinate
     {
         /// <summary>
-        /// IntProperty: X
+        /// Cell X coordinate
         /// </summary>
         public unsafe int X
         {
@@ -176,7 +174,7 @@ public partial class LevelGridVolume : BmSDK.Engine.Volume, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// IntProperty: Y
+        /// Cell Y coordinate
         /// </summary>
         public unsafe int Y
         {
@@ -185,7 +183,7 @@ public partial class LevelGridVolume : BmSDK.Engine.Volume, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// IntProperty: Z
+        /// Cell Z coordinate
         /// </summary>
         public unsafe int Z
         {

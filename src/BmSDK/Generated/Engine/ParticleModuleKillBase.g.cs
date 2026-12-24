@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// ABSTRACT Class: ParticleModuleKillBase<br/>
-/// (size = 56)
-/// (flags = 134221971)
-/// </summary>
 public partial class ParticleModuleKillBase : BmSDK.Engine.ParticleModule, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: MaterialExpressionFontSample<br/>
-/// (size = 100)
-/// (flags = 134226066)
-/// </summary>
 public partial class MaterialExpressionFontSample : BmSDK.Engine.MaterialExpression, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,7 +71,7 @@ public partial class MaterialExpressionFontSample : BmSDK.Engine.MaterialExpress
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// ObjectProperty: Font
+    /// font resource that will be sampled
     /// </summary>
     public unsafe BmSDK.Engine.Font Font
     {
@@ -88,7 +80,7 @@ public partial class MaterialExpressionFontSample : BmSDK.Engine.MaterialExpress
     }
 
     /// <summary>
-    /// IntProperty: FontTexturePage
+    /// allow access to the various font pages
     /// </summary>
     public unsafe int FontTexturePage
     {

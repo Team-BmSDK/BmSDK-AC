@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: MaterialExpressionComment<br/>
-/// (size = 120)
-/// (flags = 134217874)
-/// </summary>
 public partial class MaterialExpressionComment : BmSDK.Engine.MaterialExpression, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,45 +70,30 @@ public partial class MaterialExpressionComment : BmSDK.Engine.MaterialExpression
         where TComponent : class, Framework.IScriptComponent<MaterialExpressionComment>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// IntProperty: PosX
-    /// </summary>
     public unsafe int PosX
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 92); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 92); }
     }
 
-    /// <summary>
-    /// IntProperty: PosY
-    /// </summary>
     public unsafe int PosY
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 96); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 96); }
     }
 
-    /// <summary>
-    /// IntProperty: SizeX
-    /// </summary>
     public unsafe int SizeX
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 100); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 100); }
     }
 
-    /// <summary>
-    /// IntProperty: SizeY
-    /// </summary>
     public unsafe int SizeY
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 104); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 104); }
     }
 
-    /// <summary>
-    /// StrProperty: Text
-    /// </summary>
     public unsafe BmSDK.FString Text
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 108); }

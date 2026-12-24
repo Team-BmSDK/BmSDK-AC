@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RStealthTakeDownStage_HangingFearFinish<br/>
-/// (size = 1060)
-/// (flags = 8388626)
-/// </summary>
 public partial class RStealthTakeDownStage_HangingFearFinish : BmSDK.BmGame.RStealthTakeDownStage, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RStealthTakeDownStage_HangingFearFinish : BmSDK.BmGame.RSte
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_GetFinishState;
-    /// <summary>
-    /// Function: GetFinishState
-    /// </summary>
     public unsafe override BmSDK.FName GetFinishState()
     {
         if (__name_GetFinishState.Index == 0) __name_GetFinishState = new("GetFinishState");
@@ -92,9 +81,6 @@ public partial class RStealthTakeDownStage_HangingFearFinish : BmSDK.BmGame.RSte
     }
 
     private static BmSDK.FName __name_AttackerDamaged;
-    /// <summary>
-    /// Function: AttackerDamaged
-    /// </summary>
     public unsafe override void AttackerDamaged()
     {
         if (__name_AttackerDamaged.Index == 0) __name_AttackerDamaged = new("AttackerDamaged");
@@ -105,9 +91,6 @@ public partial class RStealthTakeDownStage_HangingFearFinish : BmSDK.BmGame.RSte
     }
 
     private static BmSDK.FName __name_GetReferencePosition;
-    /// <summary>
-    /// Function: GetReferencePosition
-    /// </summary>
     public unsafe override void GetReferencePosition(out System.Numerics.Vector3 ReferencePosition, out BmSDK.Rotator ReferenceRotation)
     {
         if (__name_GetReferencePosition.Index == 0) __name_GetReferencePosition = new("GetReferencePosition");
@@ -120,9 +103,6 @@ public partial class RStealthTakeDownStage_HangingFearFinish : BmSDK.BmGame.RSte
     }
 
     private static BmSDK.FName __name_ResetCameraBehindBatman;
-    /// <summary>
-    /// Function: ResetCameraBehindBatman
-    /// </summary>
     public unsafe override bool ResetCameraBehindBatman(out BmSDK.Rotator out_ResetRotation)
     {
         if (__name_ResetCameraBehindBatman.Index == 0) __name_ResetCameraBehindBatman = new("ResetCameraBehindBatman");
@@ -134,9 +114,6 @@ public partial class RStealthTakeDownStage_HangingFearFinish : BmSDK.BmGame.RSte
     }
 
     private static BmSDK.FName __name_Begin;
-    /// <summary>
-    /// Function: Begin
-    /// </summary>
     public unsafe override void Begin()
     {
         if (__name_Begin.Index == 0) __name_Begin = new("Begin");
@@ -147,9 +124,6 @@ public partial class RStealthTakeDownStage_HangingFearFinish : BmSDK.BmGame.RSte
     }
 
     private static BmSDK.Function __fn_HideMove;
-    /// <summary>
-    /// Function: HideMove
-    /// </summary>
     public unsafe virtual void HideMove(BmSDK.BmGame.RHidePoint NewHidePoint, float TravelTime, BmSDK.BmGame.RPawnPlayer Pawn)
     {
         if (__fn_HideMove?.IsValid != true) __fn_HideMove = this.FindFunction("HideMove", true);
@@ -163,9 +137,6 @@ public partial class RStealthTakeDownStage_HangingFearFinish : BmSDK.BmGame.RSte
     }
 
     private static BmSDK.FName __name_End;
-    /// <summary>
-    /// Function: End
-    /// </summary>
     public unsafe override void End(bool bLastStage = default)
     {
         if (__name_End.Index == 0) __name_End = new("End");
@@ -177,9 +148,6 @@ public partial class RStealthTakeDownStage_HangingFearFinish : BmSDK.BmGame.RSte
     }
 
     private static BmSDK.FName __name_FinishAttackVictim;
-    /// <summary>
-    /// Function: FinishAttackVictim
-    /// </summary>
     public unsafe override bool FinishAttackVictim()
     {
         if (__name_FinishAttackVictim.Index == 0) __name_FinishAttackVictim = new("FinishAttackVictim");
@@ -190,9 +158,6 @@ public partial class RStealthTakeDownStage_HangingFearFinish : BmSDK.BmGame.RSte
     }
 
     private static BmSDK.FName __name_GetWritheAnim;
-    /// <summary>
-    /// Function: GetWritheAnim
-    /// </summary>
     public unsafe override BmSDK.FName GetWritheAnim()
     {
         if (__name_GetWritheAnim.Index == 0) __name_GetWritheAnim = new("GetWritheAnim");
@@ -203,9 +168,6 @@ public partial class RStealthTakeDownStage_HangingFearFinish : BmSDK.BmGame.RSte
     }
 
     private static BmSDK.Function __fn_ServerCreateRope;
-    /// <summary>
-    /// Function: ServerCreateRope
-    /// </summary>
     public unsafe virtual void ServerCreateRope()
     {
         if (__fn_ServerCreateRope?.IsValid != true) __fn_ServerCreateRope = this.FindFunction("ServerCreateRope", true);
@@ -215,36 +177,24 @@ public partial class RStealthTakeDownStage_HangingFearFinish : BmSDK.BmGame.RSte
         return;
     }
 
-    /// <summary>
-    /// NameProperty: RopeBoneAttachName
-    /// </summary>
     public unsafe BmSDK.FName RopeBoneAttachName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 1032); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1032); }
     }
 
-    /// <summary>
-    /// FloatProperty: RopeAttachConnectionDistance
-    /// </summary>
     public unsafe float RopeAttachConnectionDistance
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 1040); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1040); }
     }
 
-    /// <summary>
-    /// ArrayProperty: RopeExtraAttachConnections
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.BmGame.RRopeComponent.FRopeExtraAttachConnection> RopeExtraAttachConnections
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RRopeComponent.FRopeExtraAttachConnection>>(Ptr + 1044); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1044); }
     }
 
-    /// <summary>
-    /// BoolProperty: bConstraintAttached
-    /// </summary>
     public unsafe bool bConstraintAttached
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1056) & 1) != 0; }

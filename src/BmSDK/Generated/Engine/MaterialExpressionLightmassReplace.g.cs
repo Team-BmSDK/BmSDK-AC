@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: MaterialExpressionLightmassReplace<br/>
-/// (size = 148)
-/// (flags = 134217874)
-/// </summary>
 public partial class MaterialExpressionLightmassReplace : BmSDK.Engine.MaterialExpression, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,15 +70,9 @@ public partial class MaterialExpressionLightmassReplace : BmSDK.Engine.MaterialE
         where TComponent : class, Framework.IScriptComponent<MaterialExpressionLightmassReplace>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// StructProperty: Realtime
-    /// </summary>
     public unsafe ref BmSDK.Engine.MaterialExpression.FExpressionInput Realtime
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.MaterialExpression.FExpressionInput>(Ptr + 92);
 
-    /// <summary>
-    /// StructProperty: Lightmass
-    /// </summary>
     public unsafe ref BmSDK.Engine.MaterialExpression.FExpressionInput Lightmass
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.MaterialExpression.FExpressionInput>(Ptr + 120);
 }

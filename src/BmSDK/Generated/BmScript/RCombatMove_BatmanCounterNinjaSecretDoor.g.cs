@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RCombatMove_BatmanCounterNinjaSecretDoor<br/>
-/// (size = 872)
-/// (flags = 8388626)
-/// </summary>
 public partial class RCombatMove_BatmanCounterNinjaSecretDoor : BmSDK.BmGame.RCombatMove_BatmanCounter, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RCombatMove_BatmanCounterNinjaSecretDoor : BmSDK.BmGame.RCo
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_PlayTargetAnimation;
-    /// <summary>
-    /// Function: PlayTargetAnimation
-    /// </summary>
     public unsafe override void PlayTargetAnimation(BmSDK.BmGame.RAnimUtil.EMirrorChoice MC, float WindingStartTime)
     {
         if (__name_PlayTargetAnimation.Index == 0) __name_PlayTargetAnimation = new("PlayTargetAnimation");
@@ -94,9 +83,6 @@ public partial class RCombatMove_BatmanCounterNinjaSecretDoor : BmSDK.BmGame.RCo
     }
 
     private static BmSDK.FName __name_AllowNextStrike;
-    /// <summary>
-    /// Function: AllowNextStrike
-    /// </summary>
     public unsafe override void AllowNextStrike()
     {
         if (__name_AllowNextStrike.Index == 0) __name_AllowNextStrike = new("AllowNextStrike");
@@ -107,9 +93,6 @@ public partial class RCombatMove_BatmanCounterNinjaSecretDoor : BmSDK.BmGame.RCo
     }
 
     private static BmSDK.FName __name_PlayBatmanAnimation;
-    /// <summary>
-    /// Function: PlayBatmanAnimation
-    /// </summary>
     public unsafe override void PlayBatmanAnimation(BmSDK.BmGame.RAnimUtil.EMirrorChoice MC, float WindingStartTime)
     {
         if (__name_PlayBatmanAnimation.Index == 0) __name_PlayBatmanAnimation = new("PlayBatmanAnimation");
@@ -122,9 +105,6 @@ public partial class RCombatMove_BatmanCounterNinjaSecretDoor : BmSDK.BmGame.RCo
     }
 
     private static BmSDK.FName __name_GetCounterAnim;
-    /// <summary>
-    /// Function: GetCounterAnim
-    /// </summary>
     public unsafe override BmSDK.FName GetCounterAnim()
     {
         if (__name_GetCounterAnim.Index == 0) __name_GetCounterAnim = new("GetCounterAnim");
@@ -135,9 +115,6 @@ public partial class RCombatMove_BatmanCounterNinjaSecretDoor : BmSDK.BmGame.RCo
     }
 
     private static BmSDK.FName __name_PlayCapeAnim;
-    /// <summary>
-    /// Function: PlayCapeAnim
-    /// </summary>
     public unsafe override void PlayCapeAnim(BmSDK.FName DestCapeState, BmSDK.FName CapeAnimName = default)
     {
         if (__name_PlayCapeAnim.Index == 0) __name_PlayCapeAnim = new("PlayCapeAnim");
@@ -150,9 +127,6 @@ public partial class RCombatMove_BatmanCounterNinjaSecretDoor : BmSDK.BmGame.RCo
     }
 
     private static BmSDK.FName __name_InitialiseSimulated;
-    /// <summary>
-    /// Function: InitialiseSimulated
-    /// </summary>
     public unsafe override void InitialiseSimulated()
     {
         if (__name_InitialiseSimulated.Index == 0) __name_InitialiseSimulated = new("InitialiseSimulated");
@@ -163,9 +137,6 @@ public partial class RCombatMove_BatmanCounterNinjaSecretDoor : BmSDK.BmGame.RCo
     }
 
     private static BmSDK.FName __name_Initialise;
-    /// <summary>
-    /// Function: Initialise
-    /// </summary>
     public unsafe override void Initialise()
     {
         if (__name_Initialise.Index == 0) __name_Initialise = new("Initialise");
@@ -176,9 +147,6 @@ public partial class RCombatMove_BatmanCounterNinjaSecretDoor : BmSDK.BmGame.RCo
     }
 
     private static BmSDK.FName __name_DamageTarget;
-    /// <summary>
-    /// Function: DamageTarget
-    /// </summary>
     public unsafe override void DamageTarget()
     {
         if (__name_DamageTarget.Index == 0) __name_DamageTarget = new("DamageTarget");

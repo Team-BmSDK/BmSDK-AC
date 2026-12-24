@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: SeqEvent_AnimNotify<br/>
-/// (size = 236)
-/// (flags = 134217874)
+/// Activated when an AnimNotify_Kismet is fired on this actor
 /// </summary>
 public partial class SeqEvent_AnimNotify : BmSDK.Engine.SequenceEvent, BmSDK.IGameObject
 {
@@ -78,9 +73,6 @@ public partial class SeqEvent_AnimNotify : BmSDK.Engine.SequenceEvent, BmSDK.IGa
         where TComponent : class, Framework.IScriptComponent<SeqEvent_AnimNotify>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// NameProperty: NotifyName
-    /// </summary>
     public unsafe BmSDK.FName NotifyName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 228); }

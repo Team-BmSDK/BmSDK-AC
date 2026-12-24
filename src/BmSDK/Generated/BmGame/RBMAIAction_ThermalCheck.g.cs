@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// ABSTRACT Class: RBMAIAction_ThermalCheck<br/>
-/// (size = 616)
-/// (flags = 8388627)
-/// </summary>
 public partial class RBMAIAction_ThermalCheck : BmSDK.BmGame.RBMAIAction, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -74,9 +66,6 @@ public partial class RBMAIAction_ThermalCheck : BmSDK.BmGame.RBMAIAction, BmSDK.
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_ActionTick;
-    /// <summary>
-    /// Function: ActionTick
-    /// </summary>
     public unsafe override BmSDK.BmGame.RBMAIAction.ActionTickResult ActionTick(float DeltaTime)
     {
         if (__name_ActionTick.Index == 0) __name_ActionTick = new("ActionTick");
@@ -88,9 +77,6 @@ public partial class RBMAIAction_ThermalCheck : BmSDK.BmGame.RBMAIAction, BmSDK.
     }
 
     private static BmSDK.Function __fn_SwitchOff;
-    /// <summary>
-    /// Function: SwitchOff
-    /// </summary>
     public unsafe virtual void SwitchOff()
     {
         if (__fn_SwitchOff?.IsValid != true) __fn_SwitchOff = this.FindFunction("SwitchOff", true);
@@ -101,9 +87,6 @@ public partial class RBMAIAction_ThermalCheck : BmSDK.BmGame.RBMAIAction, BmSDK.
     }
 
     private static BmSDK.Function __fn_EnableLookAt;
-    /// <summary>
-    /// Function: EnableLookAt
-    /// </summary>
     public unsafe virtual void EnableLookAt()
     {
         if (__fn_EnableLookAt?.IsValid != true) __fn_EnableLookAt = this.FindFunction("EnableLookAt", true);
@@ -114,9 +97,6 @@ public partial class RBMAIAction_ThermalCheck : BmSDK.BmGame.RBMAIAction, BmSDK.
     }
 
     private static BmSDK.Function __fn_SpotPlayers;
-    /// <summary>
-    /// Function: SpotPlayers
-    /// </summary>
     public unsafe virtual void SpotPlayers()
     {
         if (__fn_SpotPlayers?.IsValid != true) __fn_SpotPlayers = this.FindFunction("SpotPlayers", true);
@@ -127,9 +107,6 @@ public partial class RBMAIAction_ThermalCheck : BmSDK.BmGame.RBMAIAction, BmSDK.
     }
 
     private static BmSDK.FName __name_GetInTransName;
-    /// <summary>
-    /// Function: GetInTransName
-    /// </summary>
     public unsafe virtual BmSDK.FName GetInTransName()
     {
         if (__name_GetInTransName.Index == 0) __name_GetInTransName = new("GetInTransName");
@@ -140,9 +117,6 @@ public partial class RBMAIAction_ThermalCheck : BmSDK.BmGame.RBMAIAction, BmSDK.
     }
 
     private static BmSDK.Function __fn_FaceAtIsCloseEnoughToTarget;
-    /// <summary>
-    /// Function: FaceAtIsCloseEnoughToTarget
-    /// </summary>
     public unsafe virtual bool FaceAtIsCloseEnoughToTarget()
     {
         if (__fn_FaceAtIsCloseEnoughToTarget?.IsValid != true) __fn_FaceAtIsCloseEnoughToTarget = this.FindFunction("FaceAtIsCloseEnoughToTarget", true);
@@ -153,9 +127,6 @@ public partial class RBMAIAction_ThermalCheck : BmSDK.BmGame.RBMAIAction, BmSDK.
     }
 
     private static BmSDK.FName __name_OnDeactivate;
-    /// <summary>
-    /// Function: OnDeactivate
-    /// </summary>
     public unsafe override void OnDeactivate()
     {
         if (__name_OnDeactivate.Index == 0) __name_OnDeactivate = new("OnDeactivate");
@@ -166,9 +137,6 @@ public partial class RBMAIAction_ThermalCheck : BmSDK.BmGame.RBMAIAction, BmSDK.
     }
 
     private static BmSDK.FName __name_OnActivate;
-    /// <summary>
-    /// Function: OnActivate
-    /// </summary>
     public unsafe override void OnActivate()
     {
         if (__name_OnActivate.Index == 0) __name_OnActivate = new("OnActivate");
@@ -179,9 +147,6 @@ public partial class RBMAIAction_ThermalCheck : BmSDK.BmGame.RBMAIAction, BmSDK.
     }
 
     private static BmSDK.Function __fn_SetupVantage;
-    /// <summary>
-    /// Function: SetupVantage
-    /// </summary>
     public unsafe virtual void SetupVantage(BmSDK.BmGame.RHidePoint NewVantage)
     {
         if (__fn_SetupVantage?.IsValid != true) __fn_SetupVantage = this.FindFunction("SetupVantage", true);
@@ -192,99 +157,66 @@ public partial class RBMAIAction_ThermalCheck : BmSDK.BmGame.RBMAIAction, BmSDK.
         return;
     }
 
-    /// <summary>
-    /// FloatProperty: PauseTimer
-    /// </summary>
     public unsafe float PauseTimer
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 572); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 572); }
     }
 
-    /// <summary>
-    /// NameProperty: CheckStance
-    /// </summary>
     public unsafe BmSDK.FName CheckStance
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 576); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 576); }
     }
 
-    /// <summary>
-    /// NameProperty: ExitStance
-    /// </summary>
     public unsafe BmSDK.FName ExitStance
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 584); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 584); }
     }
 
-    /// <summary>
-    /// NameProperty: OutTransName
-    /// </summary>
     public unsafe BmSDK.FName OutTransName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 592); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 592); }
     }
 
-    /// <summary>
-    /// ObjectProperty: Vantage
-    /// </summary>
     public unsafe BmSDK.BmGame.RHidePoint Vantage
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RHidePoint>(Ptr + 600); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 600); }
     }
 
-    /// <summary>
-    /// BoolProperty: bCheckStarted
-    /// </summary>
     public unsafe bool bCheckStarted
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 604) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 604); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 604); }
     }
 
-    /// <summary>
-    /// BoolProperty: bFacingTarget
-    /// </summary>
     public unsafe bool bFacingTarget
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 604) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 604); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 604); }
     }
 
-    /// <summary>
-    /// BoolProperty: bExitStarted
-    /// </summary>
     public unsafe bool bExitStarted
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 604) & 4) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 604); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 604); }
     }
 
-    /// <summary>
-    /// BoolProperty: bPlayFailBark
-    /// </summary>
     public unsafe bool bPlayFailBark
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 604) & 8) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 604); var newMask = value ? (currentMask | 8) : (currentMask & ~8); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 604); }
     }
 
-    /// <summary>
-    /// FloatProperty: CheckTimer
-    /// </summary>
     public unsafe float CheckTimer
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 608); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 608); }
     }
 
-    /// <summary>
-    /// IntProperty: FaceAtDoesntRegisterAsStartedWhenYouCallItHack
-    /// </summary>
     public unsafe int FaceAtDoesntRegisterAsStartedWhenYouCallItHack
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 612); }

@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: UIDataProvider_OnlinePlayerStorageArray<br/>
-/// (size = 124)
-/// (flags = 134217882)
+/// This class is responsible for exposing string settings as arrays to the ui
 /// </summary>
 public partial class UIDataProvider_OnlinePlayerStorageArray : BmSDK.Engine.UIDataProvider, BmSDK.Engine.UIListElementProvider, BmSDK.Engine.UIListElementCellProvider, BmSDK.IGameObject
 {
@@ -78,18 +73,12 @@ public partial class UIDataProvider_OnlinePlayerStorageArray : BmSDK.Engine.UIDa
         where TComponent : class, Framework.IScriptComponent<UIDataProvider_OnlinePlayerStorageArray>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// StructProperty: VfTable_IUIListElementProvider
-    /// </summary>
     public unsafe System.IntPtr VfTable_IUIListElementProvider
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<System.IntPtr>(Ptr + 76); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 76); }
     }
 
-    /// <summary>
-    /// StructProperty: VfTable_IUIListElementCellProvider
-    /// </summary>
     public unsafe System.IntPtr VfTable_IUIListElementCellProvider
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<System.IntPtr>(Ptr + 80); }
@@ -97,7 +86,7 @@ public partial class UIDataProvider_OnlinePlayerStorageArray : BmSDK.Engine.UIDa
     }
 
     /// <summary>
-    /// ObjectProperty: PlayerStorage
+    /// Holds the storage object that will be exposed to the UI
     /// </summary>
     public unsafe BmSDK.Engine.OnlinePlayerStorage PlayerStorage
     {
@@ -106,7 +95,7 @@ public partial class UIDataProvider_OnlinePlayerStorageArray : BmSDK.Engine.UIDa
     }
 
     /// <summary>
-    /// IntProperty: PlayerStorageId
+    /// The settings id this provider is responsible for managing
     /// </summary>
     public unsafe int PlayerStorageId
     {
@@ -114,9 +103,6 @@ public partial class UIDataProvider_OnlinePlayerStorageArray : BmSDK.Engine.UIDa
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 88); }
     }
 
-    /// <summary>
-    /// NameProperty: PlayerStorageName
-    /// </summary>
     public unsafe BmSDK.FName PlayerStorageName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 92); }
@@ -124,7 +110,7 @@ public partial class UIDataProvider_OnlinePlayerStorageArray : BmSDK.Engine.UIDa
     }
 
     /// <summary>
-    /// StrProperty: ColumnHeaderText
+    /// string to use in list column headers for this setting; assigned from the ColumnHeaderText property for the corresponding property or setting from the Settings object.
     /// </summary>
     public unsafe BmSDK.FString ColumnHeaderText
     {
@@ -133,7 +119,7 @@ public partial class UIDataProvider_OnlinePlayerStorageArray : BmSDK.Engine.UIDa
     }
 
     /// <summary>
-    /// ArrayProperty: Values
+    /// Cached set of possible values for this array
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.FName> Values
     {

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: SeqAct_SetPhysics<br/>
-/// (size = 212)
-/// (flags = 134226066)
-/// </summary>
 public partial class SeqAct_SetPhysics : BmSDK.Engine.SequenceAction, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,7 +71,7 @@ public partial class SeqAct_SetPhysics : BmSDK.Engine.SequenceAction, BmSDK.IGam
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// ByteProperty: newPhysics
+    /// Physics mode to change the Actor to.
     /// </summary>
     public unsafe BmSDK.Engine.Actor.EPhysics newPhysics
     {
@@ -87,9 +79,6 @@ public partial class SeqAct_SetPhysics : BmSDK.Engine.SequenceAction, BmSDK.IGam
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 204); }
     }
 
-    /// <summary>
-    /// BoolProperty: bWakePhysics
-    /// </summary>
     public unsafe bool bWakePhysics
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 208) & 1) != 0; }

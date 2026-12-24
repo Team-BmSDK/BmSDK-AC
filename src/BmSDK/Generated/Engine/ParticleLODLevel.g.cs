@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: ParticleLODLevel<br/>
-/// (size = 144)
-/// (flags = 136327314)
-/// </summary>
 public partial class ParticleLODLevel : BmSDK.GameObject, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,7 +71,7 @@ public partial class ParticleLODLevel : BmSDK.GameObject, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// IntProperty: Level
+    /// The index value of the LOD level
     /// </summary>
     public unsafe int Level
     {
@@ -88,7 +80,7 @@ public partial class ParticleLODLevel : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bEnabled
+    /// True if the LOD level is enabled, meaning it should be updated and rendered.
     /// </summary>
     public unsafe bool bEnabled
     {
@@ -96,9 +88,6 @@ public partial class ParticleLODLevel : BmSDK.GameObject, BmSDK.IGameObject
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 48); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 48); }
     }
 
-    /// <summary>
-    /// BoolProperty: ConvertedModules
-    /// </summary>
     public unsafe bool ConvertedModules
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 48) & 2) != 0; }
@@ -106,7 +95,7 @@ public partial class ParticleLODLevel : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: RequiredModule
+    /// The required module for this LOD level
     /// </summary>
     public unsafe BmSDK.Engine.ParticleModuleRequired RequiredModule
     {
@@ -115,7 +104,7 @@ public partial class ParticleLODLevel : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: Modules
+    /// An array of particle modules that contain the adjusted data for the LOD level
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.ParticleModule> Modules
     {
@@ -124,7 +113,7 @@ public partial class ParticleLODLevel : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: TypeDataModule
+    /// Module&lt;SINGULAR&gt; used for emitter type "extension".
     /// </summary>
     public unsafe BmSDK.Engine.ParticleModule TypeDataModule
     {
@@ -133,7 +122,7 @@ public partial class ParticleLODLevel : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: SpawnModule
+    /// The SpawnRate/Burst module - required by all emitters.
     /// </summary>
     public unsafe BmSDK.Engine.ParticleModuleSpawn SpawnModule
     {
@@ -142,7 +131,7 @@ public partial class ParticleLODLevel : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: EventGenerator
+    /// The optional EventGenerator module.
     /// </summary>
     public unsafe BmSDK.Engine.ParticleModuleEventGenerator EventGenerator
     {
@@ -151,7 +140,7 @@ public partial class ParticleLODLevel : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: SpawningModules
+    /// These are called to determine how many particles to spawn.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.ParticleModuleSpawnBase> SpawningModules
     {
@@ -160,7 +149,7 @@ public partial class ParticleLODLevel : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: SpawnModules
+    /// These are called when particles are spawned.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.ParticleModule> SpawnModules
     {
@@ -169,7 +158,7 @@ public partial class ParticleLODLevel : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: UpdateModules
+    /// These are called when particles are updated.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.ParticleModule> UpdateModules
     {
@@ -178,7 +167,7 @@ public partial class ParticleLODLevel : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: OrbitModules
+    /// These are used to do offsets of the sprite from the particle location.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.ParticleModuleOrbit> OrbitModules
     {
@@ -187,7 +176,7 @@ public partial class ParticleLODLevel : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: EventReceiverModules
+    /// Event receiver modules only!
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.ParticleModuleEventReceiverBase> EventReceiverModules
     {
@@ -195,9 +184,6 @@ public partial class ParticleLODLevel : BmSDK.GameObject, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 128); }
     }
 
-    /// <summary>
-    /// IntProperty: PeakActiveParticles
-    /// </summary>
     public unsafe int PeakActiveParticles
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 140); }

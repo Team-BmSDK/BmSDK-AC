@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: AnimNodeSequence<br/>
-/// (size = 300)
-/// (flags = 142606482)
-/// </summary>
 public partial class AnimNodeSequence : BmSDK.Engine.AnimNode, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -80,7 +72,7 @@ public partial class AnimNodeSequence : BmSDK.Engine.AnimNode, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_GetAnimPlaybackLength;
     /// <summary>
-    /// Function: GetAnimPlaybackLength
+    /// Returns the duration (in seconds) of the current animation at the current play rate. Returns 0.0 if no animation.
     /// </summary>
     public unsafe virtual float GetAnimPlaybackLength()
     {
@@ -100,7 +92,7 @@ public partial class AnimNodeSequence : BmSDK.Engine.AnimNode, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_GetNormalizedPosition;
     /// <summary>
-    /// Function: GetNormalizedPosition
+    /// Get normalized position, from 0.f to 1.f.
     /// </summary>
     public unsafe virtual float GetNormalizedPosition()
     {
@@ -120,7 +112,7 @@ public partial class AnimNodeSequence : BmSDK.Engine.AnimNode, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_SetPosition;
     /// <summary>
-    /// Function: SetPosition
+    /// Force the animation to a particular time. NewTime is in seconds.
     /// </summary>
     public unsafe virtual void SetPosition(float NewTime, bool bFireNotifies)
     {
@@ -142,7 +134,7 @@ public partial class AnimNodeSequence : BmSDK.Engine.AnimNode, BmSDK.IGameObject
 
     private static BmSDK.FName __name_StopAnim;
     /// <summary>
-    /// Function: StopAnim
+    /// Stop the current animation playing. CurrentTime will stay where it was.
     /// </summary>
     public unsafe override void StopAnim()
     {
@@ -162,7 +154,7 @@ public partial class AnimNodeSequence : BmSDK.Engine.AnimNode, BmSDK.IGameObject
 
     private static BmSDK.FName __name_PlayAnim;
     /// <summary>
-    /// Function: PlayAnim
+    /// Start the current animation playing with the supplied parameters.
     /// </summary>
     public unsafe override void PlayAnim(bool bLoop = default, float InRate = default, float StartTime = default)
     {
@@ -185,7 +177,7 @@ public partial class AnimNodeSequence : BmSDK.Engine.AnimNode, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_SetAnim;
     /// <summary>
-    /// Function: SetAnim
+    /// Change the animation this node is playing to the new name. Will be looked up in owning SkeletaMeshComponent's AnimSets array.
     /// </summary>
     public unsafe virtual void SetAnim(BmSDK.FName Sequence)
     {
@@ -205,29 +197,48 @@ public partial class AnimNodeSequence : BmSDK.Engine.AnimNode, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Enum: ERootRotationOption
+    /// Root Motion Rotation.
     /// </summary>
     public enum ERootRotationOption : byte
     {
+        /// <summary>
+        /// Default, leaves root rotation in the animation. Does not affect actor.
+        /// </summary>
         RRO_Default = 0,
+        /// <summary>
+        /// Discards root rotation from the animation, locks to first frame rotation of animation. Does not affect actor's rotation.
+        /// </summary>
         RRO_Discard = 1,
+        /// <summary>
+        /// Discard root rotation from animation, and forwards it to the actor. (to be used by it or not).
+        /// </summary>
         RRO_Extract = 2,
         RRO_MAX = 3,
     }
 
     /// <summary>
-    /// Enum: ERootBoneAxis
+    /// This will actually call MoveActor to move the Actor owning this SkeletalMeshComponent. You can specify the behaviour for each axis (mesh space).
+    /// <br/>Doing this for multiple skeletal meshes on the same Actor does not make much sense!
     /// </summary>
     public enum ERootBoneAxis : byte
     {
+        /// <summary>
+        /// the default behaviour, leave root translation from animation and do no affect owning Actor movement.
+        /// </summary>
         RBA_Default = 0,
+        /// <summary>
+        /// discard any root bone movement, locking it to the first frame's location.
+        /// </summary>
         RBA_Discard = 1,
+        /// <summary>
+        /// discard root movement on animation, and forward its velocity to the owning actor.
+        /// </summary>
         RBA_Translate = 2,
         RBA_MAX = 3,
     }
 
     /// <summary>
-    /// NameProperty: AnimSeqName
+    /// This name will be looked for in all AnimSet's specified in the AnimSets array in the SkeletalMeshComponent.
     /// </summary>
     public unsafe BmSDK.FName AnimSeqName
     {
@@ -236,7 +247,7 @@ public partial class AnimNodeSequence : BmSDK.Engine.AnimNode, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: Rate
+    /// Speed at which the animation will be played back. Multiplied by the RateScale in the AnimSequence. Default is 1.0
     /// </summary>
     public unsafe float Rate
     {
@@ -245,7 +256,7 @@ public partial class AnimNodeSequence : BmSDK.Engine.AnimNode, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bPlaying
+    /// Whether this animation is currently playing ie. if the CurrentTime will be advanced when Tick is called.
     /// </summary>
     public unsafe bool bPlaying
     {
@@ -254,7 +265,7 @@ public partial class AnimNodeSequence : BmSDK.Engine.AnimNode, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bLooping
+    /// If animation is looping. If false, animation will stop when it reaches end, otherwise will continue from beginning.
     /// </summary>
     public unsafe bool bLooping
     {
@@ -263,7 +274,7 @@ public partial class AnimNodeSequence : BmSDK.Engine.AnimNode, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bCauseActorAnimEnd
+    /// Should this node call the OnAnimEnd event on its parent Actor when it reaches the end and stops.
     /// </summary>
     public unsafe bool bCauseActorAnimEnd
     {
@@ -272,7 +283,7 @@ public partial class AnimNodeSequence : BmSDK.Engine.AnimNode, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bCauseActorAnimPlay
+    /// Should this node call the OnAnimPlay event on its parent Actor when PlayAnim is called on it.
     /// </summary>
     public unsafe bool bCauseActorAnimPlay
     {
@@ -281,7 +292,7 @@ public partial class AnimNodeSequence : BmSDK.Engine.AnimNode, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bZeroRootRotation
+    /// Always return a zero rotation (unit quaternion) for the root bone of this animation.
     /// </summary>
     public unsafe bool bZeroRootRotation
     {
@@ -290,7 +301,7 @@ public partial class AnimNodeSequence : BmSDK.Engine.AnimNode, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bZeroRootTranslation
+    /// Always return root bone translation at the origin.
     /// </summary>
     public unsafe bool bZeroRootTranslation
     {
@@ -299,7 +310,7 @@ public partial class AnimNodeSequence : BmSDK.Engine.AnimNode, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bDisableWarningWhenAnimNotFound
+    /// if TRUE, don't display a warning when animation is not found.
     /// </summary>
     public unsafe bool bDisableWarningWhenAnimNotFound
     {
@@ -308,7 +319,7 @@ public partial class AnimNodeSequence : BmSDK.Engine.AnimNode, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bNoNotifies
+    /// Whether any notifies in the animation sequence should be executed for this node.
     /// </summary>
     public unsafe bool bNoNotifies
     {
@@ -317,7 +328,7 @@ public partial class AnimNodeSequence : BmSDK.Engine.AnimNode, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bForceRefposeWhenNotPlaying
+    /// Forces the skeletal mesh into the ref pose by setting bForceRespose on the skelmesh comp when not playing. (Optimization)
     /// </summary>
     public unsafe bool bForceRefposeWhenNotPlaying
     {
@@ -326,7 +337,7 @@ public partial class AnimNodeSequence : BmSDK.Engine.AnimNode, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bIsIssuingNotifies
+    /// Flag that indicates if Notifies are currently being executed. Allows you to avoid doing dangerous things to this Node while this is going on.
     /// </summary>
     public unsafe bool bIsIssuingNotifies
     {
@@ -335,7 +346,7 @@ public partial class AnimNodeSequence : BmSDK.Engine.AnimNode, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bForceAlwaysSlave
+    /// If TRUE, this node can never be a synchronization master node, always slave.
     /// </summary>
     public unsafe bool bForceAlwaysSlave
     {
@@ -344,7 +355,7 @@ public partial class AnimNodeSequence : BmSDK.Engine.AnimNode, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bSynchronize
+    /// TRUE by default. This node can be synchronized with others, when part of a SynchGroup. Set to FALSE if node shouldn't be synchronized, but still part of notification group.
     /// </summary>
     public unsafe bool bSynchronize
     {
@@ -353,7 +364,7 @@ public partial class AnimNodeSequence : BmSDK.Engine.AnimNode, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bReverseSync
+    /// Reverse synchronization. Go in opposite direction.
     /// </summary>
     public unsafe bool bReverseSync
     {
@@ -362,7 +373,7 @@ public partial class AnimNodeSequence : BmSDK.Engine.AnimNode, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bShowTimeLineSlider
+    /// Display time line slider
     /// </summary>
     public unsafe bool bShowTimeLineSlider
     {
@@ -371,7 +382,7 @@ public partial class AnimNodeSequence : BmSDK.Engine.AnimNode, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bLoopCameraAnim
+    /// True to loop the CameraAnim, false for a one-off.
     /// </summary>
     public unsafe bool bLoopCameraAnim
     {
@@ -380,7 +391,7 @@ public partial class AnimNodeSequence : BmSDK.Engine.AnimNode, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bRandomizeCameraAnimLoopStartTime
+    /// True to randomize the CameraAnims start position, so it doesn't look the same every time. Ignored if bLoopCameraAnim is false.
     /// </summary>
     public unsafe bool bRandomizeCameraAnimLoopStartTime
     {
@@ -389,7 +400,8 @@ public partial class AnimNodeSequence : BmSDK.Engine.AnimNode, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bEditorOnlyAddRefPoseToAdditiveAnimation
+    /// EDITOR ONLY
+    /// <br/>Add Ref Pose to Additive Animation, so it can be viewed fully into the AnimSetViewer.
     /// </summary>
     public unsafe bool bEditorOnlyAddRefPoseToAdditiveAnimation
     {
@@ -398,7 +410,7 @@ public partial class AnimNodeSequence : BmSDK.Engine.AnimNode, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: CurrentTime
+    /// Current position (in seconds)
     /// </summary>
     public unsafe float CurrentTime
     {
@@ -407,7 +419,7 @@ public partial class AnimNodeSequence : BmSDK.Engine.AnimNode, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: PreviousTime
+    /// Keep track of where animation was at before being ticked
     /// </summary>
     public unsafe float PreviousTime
     {
@@ -416,7 +428,7 @@ public partial class AnimNodeSequence : BmSDK.Engine.AnimNode, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: EndTime
+    /// This is the time at which to end the anim. Example: You have a 10 second anim where you just want a portion of the anim! Great for prototyping!
     /// </summary>
     public unsafe float EndTime
     {
@@ -425,7 +437,7 @@ public partial class AnimNodeSequence : BmSDK.Engine.AnimNode, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: AnimSeq
+    /// Pointer to actual AnimSequence. Found from SkeletalMeshComponent using AnimSeqName when you call SetAnim.
     /// </summary>
     public unsafe BmSDK.Engine.AnimSequence AnimSeq
     {
@@ -434,7 +446,7 @@ public partial class AnimNodeSequence : BmSDK.Engine.AnimNode, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: NotifyWeightThreshold
+    /// Total weight that this node must be at in the final blend for notifies to be executed. This is ignored when the node is part of a group.
     /// </summary>
     public unsafe float NotifyWeightThreshold
     {
@@ -443,7 +455,7 @@ public partial class AnimNodeSequence : BmSDK.Engine.AnimNode, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// NameProperty: SynchGroupName
+    /// name of group this node belongs to
     /// </summary>
     public unsafe BmSDK.FName SynchGroupName
     {
@@ -452,7 +464,7 @@ public partial class AnimNodeSequence : BmSDK.Engine.AnimNode, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: SynchPosOffset
+    /// Relative position offset.
     /// </summary>
     public unsafe float SynchPosOffset
     {
@@ -461,7 +473,7 @@ public partial class AnimNodeSequence : BmSDK.Engine.AnimNode, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: CameraAnim
+    /// Reference to the CameraAnim to play in conjunction with this animation.
     /// </summary>
     public unsafe BmSDK.Engine.CameraAnim CameraAnim
     {
@@ -470,7 +482,7 @@ public partial class AnimNodeSequence : BmSDK.Engine.AnimNode, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: ActiveCameraAnimInstance
+    /// Ref to the CameraAnimInst that is currently playing.
     /// </summary>
     public unsafe BmSDK.Engine.CameraAnimInst ActiveCameraAnimInstance
     {
@@ -479,7 +491,7 @@ public partial class AnimNodeSequence : BmSDK.Engine.AnimNode, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: CameraAnimScale
+    /// "Intensity" multiplier applied to the camera anim.
     /// </summary>
     public unsafe float CameraAnimScale
     {
@@ -488,7 +500,7 @@ public partial class AnimNodeSequence : BmSDK.Engine.AnimNode, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: CameraAnimPlayRate
+    /// How fast to playback the camera anim.
     /// </summary>
     public unsafe float CameraAnimPlayRate
     {
@@ -497,7 +509,7 @@ public partial class AnimNodeSequence : BmSDK.Engine.AnimNode, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: CameraAnimBlendInTime
+    /// How long to blend in the camera anim.
     /// </summary>
     public unsafe float CameraAnimBlendInTime
     {
@@ -506,7 +518,7 @@ public partial class AnimNodeSequence : BmSDK.Engine.AnimNode, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: CameraAnimBlendOutTime
+    /// How long to blend out the camera anim.
     /// </summary>
     public unsafe float CameraAnimBlendOutTime
     {
@@ -515,12 +527,12 @@ public partial class AnimNodeSequence : BmSDK.Engine.AnimNode, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// InlineArray{ByteProperty}: RootBoneOption
+    /// [X, Y, Z] axes
     /// </summary>
     public InlineArray<BmSDK.Engine.AnimNodeSequence.ERootBoneAxis> RootBoneOption => new(3, Ptr + 280, 1, this);
 
     /// <summary>
-    /// ByteProperty: RootBoneOption
+    /// [X, Y, Z] axes
     /// </summary>
     public unsafe BmSDK.Engine.AnimNodeSequence.ERootBoneAxis RootBoneOption_0
     {
@@ -528,7 +540,7 @@ public partial class AnimNodeSequence : BmSDK.Engine.AnimNode, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 280); }
     }
     /// <summary>
-    /// ByteProperty: RootBoneOption
+    /// [X, Y, Z] axes
     /// </summary>
     public unsafe BmSDK.Engine.AnimNodeSequence.ERootBoneAxis RootBoneOption_1
     {
@@ -536,7 +548,7 @@ public partial class AnimNodeSequence : BmSDK.Engine.AnimNode, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 281); }
     }
     /// <summary>
-    /// ByteProperty: RootBoneOption
+    /// [X, Y, Z] axes
     /// </summary>
     public unsafe BmSDK.Engine.AnimNodeSequence.ERootBoneAxis RootBoneOption_2
     {
@@ -545,12 +557,12 @@ public partial class AnimNodeSequence : BmSDK.Engine.AnimNode, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// InlineArray{ByteProperty}: RootRotationOption
+    /// Roll (X), Pitch (Y), Yaw (Z) axes.
     /// </summary>
     public InlineArray<BmSDK.Engine.AnimNodeSequence.ERootRotationOption> RootRotationOption => new(3, Ptr + 283, 1, this);
 
     /// <summary>
-    /// ByteProperty: RootRotationOption
+    /// Roll (X), Pitch (Y), Yaw (Z) axes.
     /// </summary>
     public unsafe BmSDK.Engine.AnimNodeSequence.ERootRotationOption RootRotationOption_0
     {
@@ -558,7 +570,7 @@ public partial class AnimNodeSequence : BmSDK.Engine.AnimNode, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 283); }
     }
     /// <summary>
-    /// ByteProperty: RootRotationOption
+    /// Roll (X), Pitch (Y), Yaw (Z) axes.
     /// </summary>
     public unsafe BmSDK.Engine.AnimNodeSequence.ERootRotationOption RootRotationOption_1
     {
@@ -566,7 +578,7 @@ public partial class AnimNodeSequence : BmSDK.Engine.AnimNode, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 284); }
     }
     /// <summary>
-    /// ByteProperty: RootRotationOption
+    /// Roll (X), Pitch (Y), Yaw (Z) axes.
     /// </summary>
     public unsafe BmSDK.Engine.AnimNodeSequence.ERootRotationOption RootRotationOption_2
     {
@@ -575,7 +587,7 @@ public partial class AnimNodeSequence : BmSDK.Engine.AnimNode, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: MetaDataSkelControlList
+    /// List of SkelControl controlled by MetaData
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.SkelControlBase> MetaDataSkelControlList
     {

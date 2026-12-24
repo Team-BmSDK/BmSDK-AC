@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RNwStealthTakeDownStage_GrabFromCrouch<br/>
-/// (size = 1060)
-/// (flags = 8388626)
-/// </summary>
 public partial class RNwStealthTakeDownStage_GrabFromCrouch : BmSDK.BmGame.RStealthTakeDownStage_GrabFromCrouch2, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

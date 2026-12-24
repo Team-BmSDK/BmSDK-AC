@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: PhysicsVolume<br/>
-/// (size = 560)
-/// (flags = 142609042)
+/// a bounding volume which affects actor physics Each Actor is affected at any time by one PhysicsVolume
 /// </summary>
 public partial class PhysicsVolume : BmSDK.Engine.Volume, BmSDK.IGameObject
 {
@@ -80,7 +75,7 @@ public partial class PhysicsVolume : BmSDK.Engine.Volume, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_OnSetDamageInstigator;
     /// <summary>
-    /// Function: OnSetDamageInstigator
+    /// Kismet hook to set DamageInstigator
     /// </summary>
     public unsafe virtual void OnSetDamageInstigator(BmSDK.Engine.SeqAct_SetDamageInstigator Action)
     {
@@ -94,7 +89,7 @@ public partial class PhysicsVolume : BmSDK.Engine.Volume, BmSDK.IGameObject
 
     private static BmSDK.FName __name_NotifyPawnBecameViewTarget;
     /// <summary>
-    /// Function: NotifyPawnBecameViewTarget
+    /// notification when a Pawn inside this volume becomes the ViewTarget for a PlayerController
     /// </summary>
     public unsafe virtual void NotifyPawnBecameViewTarget(BmSDK.Engine.Pawn P, BmSDK.Engine.PlayerController PC)
     {
@@ -109,7 +104,7 @@ public partial class PhysicsVolume : BmSDK.Engine.Volume, BmSDK.IGameObject
 
     private static BmSDK.FName __name_ModifyPlayer;
     /// <summary>
-    /// Function: ModifyPlayer
+    /// called from GameInfo::SetPlayerDefaults() on the Pawn's PhysicsVolume after the its default movement properties have been restored allows the volume to reapply any movement modifiers on the Pawn
     /// </summary>
     public unsafe virtual void ModifyPlayer(BmSDK.Engine.Pawn PlayerPawn)
     {
@@ -122,9 +117,6 @@ public partial class PhysicsVolume : BmSDK.Engine.Volume, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_CausePainTo;
-    /// <summary>
-    /// Function: CausePainTo
-    /// </summary>
     public unsafe virtual void CausePainTo(BmSDK.Engine.Actor Other)
     {
         if (__fn_CausePainTo?.IsValid != true) __fn_CausePainTo = this.FindFunction("CausePainTo", true);
@@ -136,9 +128,6 @@ public partial class PhysicsVolume : BmSDK.Engine.Volume, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_Touch;
-    /// <summary>
-    /// Function: Touch
-    /// </summary>
     public unsafe override void Touch(BmSDK.Engine.Actor Other, BmSDK.Engine.PrimitiveComponent OtherComp, System.Numerics.Vector3 HitLocation, System.Numerics.Vector3 HitNormal)
     {
         if (__name_Touch.Index == 0) __name_Touch = new("Touch");
@@ -154,7 +143,8 @@ public partial class PhysicsVolume : BmSDK.Engine.Volume, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_TimerPop;
     /// <summary>
-    /// Function: TimerPop
+    /// damage touched actors if pain causing.
+    /// <br/>since PhysicsVolume is static, this function is actually called by a volumetimer
     /// </summary>
     public unsafe virtual void TimerPop(BmSDK.Engine.VolumeTimer T)
     {
@@ -167,9 +157,6 @@ public partial class PhysicsVolume : BmSDK.Engine.Volume, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_CollisionChanged;
-    /// <summary>
-    /// Function: CollisionChanged
-    /// </summary>
     public unsafe override void CollisionChanged()
     {
         if (__name_CollisionChanged.Index == 0) __name_CollisionChanged = new("CollisionChanged");
@@ -180,9 +167,6 @@ public partial class PhysicsVolume : BmSDK.Engine.Volume, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_OnToggle;
-    /// <summary>
-    /// Function: OnToggle
-    /// </summary>
     public unsafe override void OnToggle(BmSDK.Engine.SeqAct_Toggle inAction)
     {
         if (__name_OnToggle.Index == 0) __name_OnToggle = new("OnToggle");
@@ -194,9 +178,6 @@ public partial class PhysicsVolume : BmSDK.Engine.Volume, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_PawnLeavingVolume;
-    /// <summary>
-    /// Function: PawnLeavingVolume
-    /// </summary>
     public unsafe virtual void PawnLeavingVolume(BmSDK.Engine.Pawn Other)
     {
         if (__name_PawnLeavingVolume.Index == 0) __name_PawnLeavingVolume = new("PawnLeavingVolume");
@@ -208,9 +189,6 @@ public partial class PhysicsVolume : BmSDK.Engine.Volume, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_PawnEnteredVolume;
-    /// <summary>
-    /// Function: PawnEnteredVolume
-    /// </summary>
     public unsafe virtual void PawnEnteredVolume(BmSDK.Engine.Pawn Other)
     {
         if (__name_PawnEnteredVolume.Index == 0) __name_PawnEnteredVolume = new("PawnEnteredVolume");
@@ -222,9 +200,6 @@ public partial class PhysicsVolume : BmSDK.Engine.Volume, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_ActorLeavingVolume;
-    /// <summary>
-    /// Function: ActorLeavingVolume
-    /// </summary>
     public unsafe virtual void ActorLeavingVolume(BmSDK.Engine.Actor Other)
     {
         if (__name_ActorLeavingVolume.Index == 0) __name_ActorLeavingVolume = new("ActorLeavingVolume");
@@ -236,9 +211,6 @@ public partial class PhysicsVolume : BmSDK.Engine.Volume, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_ActorEnteredVolume;
-    /// <summary>
-    /// Function: ActorEnteredVolume
-    /// </summary>
     public unsafe virtual void ActorEnteredVolume(BmSDK.Engine.Actor Other)
     {
         if (__name_ActorEnteredVolume.Index == 0) __name_ActorEnteredVolume = new("ActorEnteredVolume");
@@ -251,7 +223,7 @@ public partial class PhysicsVolume : BmSDK.Engine.Volume, BmSDK.IGameObject
 
     private static BmSDK.FName __name_PhysicsChangedFor;
     /// <summary>
-    /// Function: PhysicsChangedFor
+    /// Called when an actor in this PhysicsVolume changes its physics mode
     /// </summary>
     public unsafe virtual void PhysicsChangedFor(BmSDK.Engine.Actor Other)
     {
@@ -265,7 +237,7 @@ public partial class PhysicsVolume : BmSDK.Engine.Volume, BmSDK.IGameObject
 
     private static BmSDK.FName __name_Reset;
     /// <summary>
-    /// Function: Reset
+    /// Reset() - reset actor to initial state - used when restarting level without reloading.
     /// </summary>
     public unsafe override void Reset()
     {
@@ -277,9 +249,6 @@ public partial class PhysicsVolume : BmSDK.Engine.Volume, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_PostBeginPlay;
-    /// <summary>
-    /// Function: PostBeginPlay
-    /// </summary>
     public unsafe override void PostBeginPlay()
     {
         if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
@@ -290,9 +259,6 @@ public partial class PhysicsVolume : BmSDK.Engine.Volume, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_GetGravityZ;
-    /// <summary>
-    /// Function: GetGravityZ
-    /// </summary>
     public unsafe override float GetGravityZ()
     {
         if (__name_GetGravityZ.Index == 0) __name_GetGravityZ = new("GetGravityZ");
@@ -309,24 +275,15 @@ public partial class PhysicsVolume : BmSDK.Engine.Volume, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<float>(paramsPtr + 0);
     }
 
-    /// <summary>
-    /// Struct: FCheckpointRecord
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 4)]
     public partial record struct FCheckpointRecord
     {
-        /// <summary>
-        /// BoolProperty: bPainCausing
-        /// </summary>
         public unsafe bool bPainCausing
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 1) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: bActive
-        /// </summary>
         public unsafe bool bActive
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 2) != 0; }; }
@@ -335,13 +292,13 @@ public partial class PhysicsVolume : BmSDK.Engine.Volume, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StructProperty: ZoneVelocity
+    /// This property is a bit like gravity, though it can be used to apply force in any direction using the three axes. Objects within the volume will be accelerated up to the designated velocity while taking friction values into effect
     /// </summary>
     public unsafe ref System.Numerics.Vector3 ZoneVelocity
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 472);
 
     /// <summary>
-    /// BoolProperty: bVelocityAffectsWalking
+    /// Will the zone velocity affect walking?
     /// </summary>
     public unsafe bool bVelocityAffectsWalking
     {
@@ -350,7 +307,7 @@ public partial class PhysicsVolume : BmSDK.Engine.Volume, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bPainCausing
+    /// This property activates the ability to cause damage. Used in conjunction with DamagePerSecond and PainInterval
     /// </summary>
     public unsafe bool bPainCausing
     {
@@ -359,7 +316,7 @@ public partial class PhysicsVolume : BmSDK.Engine.Volume, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bAIShouldIgnorePain
+    /// If this property is TRUE AI should not treat paths inside this volume differently even if the volume causes pain
     /// </summary>
     public unsafe bool bAIShouldIgnorePain
     {
@@ -368,7 +325,7 @@ public partial class PhysicsVolume : BmSDK.Engine.Volume, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bEntryPain
+    /// This property describes whether or not pain should be caused when something enters the volume - this is in addition to damage per second. NB. bPainCausing must be set to TRUE to activate this
     /// </summary>
     public unsafe bool bEntryPain
     {
@@ -376,9 +333,6 @@ public partial class PhysicsVolume : BmSDK.Engine.Volume, BmSDK.IGameObject
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 484); var newMask = value ? (currentMask | 8) : (currentMask & ~8); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 484); }
     }
 
-    /// <summary>
-    /// BoolProperty: BACKUP_bPainCausing
-    /// </summary>
     public unsafe bool BACKUP_bPainCausing
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 484) & 16) != 0; }
@@ -386,7 +340,7 @@ public partial class PhysicsVolume : BmSDK.Engine.Volume, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bDestructive
+    /// Destroys most actors which enter it
     /// </summary>
     public unsafe bool bDestructive
     {
@@ -395,7 +349,7 @@ public partial class PhysicsVolume : BmSDK.Engine.Volume, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bNoInventory
+    /// If set, any items dropped within this volume will have a limited lifetime
     /// </summary>
     public unsafe bool bNoInventory
     {
@@ -404,7 +358,7 @@ public partial class PhysicsVolume : BmSDK.Engine.Volume, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bMoveProjectiles
+    /// this velocity zone should impart velocity to projectiles and effects
     /// </summary>
     public unsafe bool bMoveProjectiles
     {
@@ -413,7 +367,7 @@ public partial class PhysicsVolume : BmSDK.Engine.Volume, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bBounceVelocity
+    /// this velocity zone should bounce actors that land in it
     /// </summary>
     public unsafe bool bBounceVelocity
     {
@@ -422,7 +376,7 @@ public partial class PhysicsVolume : BmSDK.Engine.Volume, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bNeutralZone
+    /// Players can't take damage in this zone
     /// </summary>
     public unsafe bool bNeutralZone
     {
@@ -431,7 +385,7 @@ public partial class PhysicsVolume : BmSDK.Engine.Volume, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bCrowdAgentsPlayDeathAnim
+    /// If TRUE, crowd agents entering this volume play their death animation
     /// </summary>
     public unsafe bool bCrowdAgentsPlayDeathAnim
     {
@@ -440,7 +394,7 @@ public partial class PhysicsVolume : BmSDK.Engine.Volume, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bPhysicsOnContact
+    /// By default, the origin of an Actor must be inside a PhysicsVolume for it to affect it. If this flag is true though, if this Actor touches the volume at all, it will affect it
     /// </summary>
     public unsafe bool bPhysicsOnContact
     {
@@ -449,7 +403,7 @@ public partial class PhysicsVolume : BmSDK.Engine.Volume, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bWaterVolume
+    /// If set to TRUE, this volume becomes a water volume - applying FluidFriction and allowing sound effects etc as the player enters and exits the water
     /// </summary>
     public unsafe bool bWaterVolume
     {
@@ -457,18 +411,12 @@ public partial class PhysicsVolume : BmSDK.Engine.Volume, BmSDK.IGameObject
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 484); var newMask = value ? (currentMask | 4096) : (currentMask & ~4096); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 484); }
     }
 
-    /// <summary>
-    /// BoolProperty: bWindVolume
-    /// </summary>
     public unsafe bool bWindVolume
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 484) & 8192) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 484); var newMask = value ? (currentMask | 8192) : (currentMask & ~8192); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 484); }
     }
 
-    /// <summary>
-    /// BoolProperty: bPerformTorque
-    /// </summary>
     public unsafe bool bPerformTorque
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 484) & 16384) != 0; }
@@ -476,7 +424,7 @@ public partial class PhysicsVolume : BmSDK.Engine.Volume, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: GroundFriction
+    /// This property allows you to control how much friction you will have as you move across the ground while within the volume. This can be used to simulate slippery surfaces such as ice or oil
     /// </summary>
     public unsafe float GroundFriction
     {
@@ -485,7 +433,7 @@ public partial class PhysicsVolume : BmSDK.Engine.Volume, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: TerminalVelocity
+    /// Terminal velocity
     /// </summary>
     public unsafe float TerminalVelocity
     {
@@ -494,7 +442,7 @@ public partial class PhysicsVolume : BmSDK.Engine.Volume, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: DamagePerSec
+    /// This property allows a volume to damage a player as long as they are within it. Using a negative value will allow the volume to have a regenerative effect. NB. bPainCausing must be set to TRUE to activate this
     /// </summary>
     public unsafe float DamagePerSec
     {
@@ -503,7 +451,7 @@ public partial class PhysicsVolume : BmSDK.Engine.Volume, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ClassProperty: DamageType
+    /// When damage is applied to an object, it is done so using a specific DamageType. Each available DamageType has a KDamageImpulse property which controls the magnitude of the impulse to be applied along the momentum vector. Runtime users should be aware that due to the lack of default weapons and the limited number of damage types, this property will not be extremely useful.
     /// </summary>
     public unsafe BmSDK.Class DamageType
     {
@@ -512,7 +460,7 @@ public partial class PhysicsVolume : BmSDK.Engine.Volume, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// IntProperty: Priority
+    /// This property determines which PhysicsVolume takes precedence if they overlap
     /// </summary>
     public unsafe int Priority
     {
@@ -521,7 +469,7 @@ public partial class PhysicsVolume : BmSDK.Engine.Volume, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: FluidFriction
+    /// This property controls the amount of friction applied by the volume as you move through it. The higher this value, the harder it will feel to move through
     /// </summary>
     public unsafe float FluidFriction
     {
@@ -530,7 +478,7 @@ public partial class PhysicsVolume : BmSDK.Engine.Volume, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: PainInterval
+    /// Amount of time, in seconds, between damage applications. NB. bPainCausing must be set to TRUE to activate this
     /// </summary>
     public unsafe float PainInterval
     {
@@ -539,7 +487,7 @@ public partial class PhysicsVolume : BmSDK.Engine.Volume, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: RigidBodyDamping
+    /// This controls the force that will be applied to PHYS_RigidBody objects in this volume to get them to match the ZoneVelocity
     /// </summary>
     public unsafe float RigidBodyDamping
     {
@@ -548,7 +496,7 @@ public partial class PhysicsVolume : BmSDK.Engine.Volume, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: MaxDampingForce
+    /// Applies a cap on the maximum damping force that is applied to objects
     /// </summary>
     public unsafe float MaxDampingForce
     {
@@ -556,9 +504,6 @@ public partial class PhysicsVolume : BmSDK.Engine.Volume, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 520); }
     }
 
-    /// <summary>
-    /// ObjectProperty: PainTimer
-    /// </summary>
     public unsafe BmSDK.Engine.Info PainTimer
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Info>(Ptr + 524); }
@@ -566,7 +511,7 @@ public partial class PhysicsVolume : BmSDK.Engine.Volume, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: DamageInstigator
+    /// Controller that gets credit for any damage caused by this volume
     /// </summary>
     public unsafe BmSDK.Engine.Controller DamageInstigator
     {
@@ -574,24 +519,15 @@ public partial class PhysicsVolume : BmSDK.Engine.Volume, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 528); }
     }
 
-    /// <summary>
-    /// ObjectProperty: NextPhysicsVolume
-    /// </summary>
     public unsafe BmSDK.Engine.PhysicsVolume NextPhysicsVolume
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.PhysicsVolume>(Ptr + 532); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 532); }
     }
 
-    /// <summary>
-    /// StructProperty: ZoneTorque
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 ZoneTorque
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 536);
 
-    /// <summary>
-    /// StructProperty: BACKUP_ZoneVelocity
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 BACKUP_ZoneVelocity
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 548);
 }

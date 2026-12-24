@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RPatrolPoint<br/>
-/// (size = 460)
-/// (flags = 142606994)
-/// </summary>
 public partial class RPatrolPoint : BmSDK.Engine.Actor, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RPatrolPoint : BmSDK.Engine.Actor, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_ShouldPauseAtPoint;
-    /// <summary>
-    /// Function: ShouldPauseAtPoint
-    /// </summary>
     public unsafe virtual bool ShouldPauseAtPoint()
     {
         if (__fn_ShouldPauseAtPoint?.IsValid != true) __fn_ShouldPauseAtPoint = this.FindFunction("ShouldPauseAtPoint", true);
@@ -92,9 +81,6 @@ public partial class RPatrolPoint : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_GetPauseTime;
-    /// <summary>
-    /// Function: GetPauseTime
-    /// </summary>
     public unsafe virtual float GetPauseTime()
     {
         if (__fn_GetPauseTime?.IsValid != true) __fn_GetPauseTime = this.FindFunction("GetPauseTime", true);
@@ -105,9 +91,6 @@ public partial class RPatrolPoint : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_UnlinkToActor;
-    /// <summary>
-    /// Function: UnlinkToActor
-    /// </summary>
     public unsafe override bool UnlinkToActor(BmSDK.Engine.Actor LinkTarget)
     {
         if (__name_UnlinkToActor.Index == 0) __name_UnlinkToActor = new("UnlinkToActor");
@@ -119,9 +102,6 @@ public partial class RPatrolPoint : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_LinkToActor;
-    /// <summary>
-    /// Function: LinkToActor
-    /// </summary>
     public unsafe override bool LinkToActor(BmSDK.Engine.Actor LinkTarget)
     {
         if (__name_LinkToActor.Index == 0) __name_LinkToActor = new("LinkToActor");
@@ -133,9 +113,6 @@ public partial class RPatrolPoint : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_UpdateDisplayLines;
-    /// <summary>
-    /// Function: UpdateDisplayLines
-    /// </summary>
     public unsafe virtual void UpdateDisplayLines()
     {
         if (__fn_UpdateDisplayLines?.IsValid != true) __fn_UpdateDisplayLines = this.FindFunction("UpdateDisplayLines", true);
@@ -152,72 +129,48 @@ public partial class RPatrolPoint : BmSDK.Engine.Actor, BmSDK.IGameObject
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: NextPoint
-    /// </summary>
     public unsafe BmSDK.BmGame.RPatrolPoint NextPoint
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPatrolPoint>(Ptr + 428); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 428); }
     }
 
-    /// <summary>
-    /// ObjectProperty: PrevPoint
-    /// </summary>
     public unsafe BmSDK.BmGame.RPatrolPoint PrevPoint
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPatrolPoint>(Ptr + 432); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 432); }
     }
 
-    /// <summary>
-    /// FloatProperty: PauseTime
-    /// </summary>
     public unsafe float PauseTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 436); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 436); }
     }
 
-    /// <summary>
-    /// FloatProperty: PauseTimeMax
-    /// </summary>
     public unsafe float PauseTimeMax
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 440); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 440); }
     }
 
-    /// <summary>
-    /// BoolProperty: RandomiseLookatOrder
-    /// </summary>
     public unsafe bool RandomiseLookatOrder
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 444) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 444); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 444); }
     }
 
-    /// <summary>
-    /// BoolProperty: MustLookAtAllPoints
-    /// </summary>
     public unsafe bool MustLookAtAllPoints
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 444) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 444); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 444); }
     }
 
-    /// <summary>
-    /// BoolProperty: bMustBeMovedToExactly
-    /// </summary>
     public unsafe bool bMustBeMovedToExactly
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 444) & 4) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 444); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 444); }
     }
 
-    /// <summary>
-    /// ArrayProperty: LookTargets
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.Actor> LookTargets
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.Actor>>(Ptr + 448); }

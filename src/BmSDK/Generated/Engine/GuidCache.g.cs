@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: GuidCache<br/>
-/// (size = 116)
-/// (flags = 268435584)
+/// A package to guid cache, so that we can easily find cooked package guids
 /// </summary>
 public partial class GuidCache : BmSDK.GameObject, BmSDK.IGameObject
 {

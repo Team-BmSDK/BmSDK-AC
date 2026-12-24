@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RSeqEvent_CustomBackscreenRequested_NoCinematicMode<br/>
-/// (size = 228)
-/// (flags = 18)
-/// </summary>
 public partial class RSeqEvent_CustomBackscreenRequested_NoCinematicMode : BmSDK.BmGame.RSeqEvent_CustomBackscreenRequested, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RSeqEvent_CustomBackscreenRequested_NoCinematicMode : BmSDK
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_GetAvailability;
-    /// <summary>
-    /// Function: GetAvailability
-    /// </summary>
     public unsafe override BmSDK.BmGame.RSeqEvent_CustomBackscreenRequested.BackscreenAvailability GetAvailability()
     {
         if (__name_GetAvailability.Index == 0) __name_GetAvailability = new("GetAvailability");

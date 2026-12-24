@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RBMAIAction_TerrifiedSearchMove<br/>
-/// (size = 604)
-/// (flags = 8388626)
-/// </summary>
 public partial class RBMAIAction_TerrifiedSearchMove : BmSDK.BmGame.RBMAIAction_BaseMove, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBMAIAction_TerrifiedSearchMove : BmSDK.BmGame.RBMAIAction_
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_EndTurn;
-    /// <summary>
-    /// Function: EndTurn
-    /// </summary>
     public unsafe virtual void EndTurn()
     {
         if (__fn_EndTurn?.IsValid != true) __fn_EndTurn = this.FindFunction("EndTurn", true);
@@ -92,9 +81,6 @@ public partial class RBMAIAction_TerrifiedSearchMove : BmSDK.BmGame.RBMAIAction_
     }
 
     private static BmSDK.Function __fn_DoTerrorTurn;
-    /// <summary>
-    /// Function: DoTerrorTurn
-    /// </summary>
     public unsafe virtual void DoTerrorTurn(bool bBackToFront)
     {
         if (__fn_DoTerrorTurn?.IsValid != true) __fn_DoTerrorTurn = this.FindFunction("DoTerrorTurn", true);
@@ -106,9 +92,6 @@ public partial class RBMAIAction_TerrifiedSearchMove : BmSDK.BmGame.RBMAIAction_
     }
 
     private static BmSDK.FName __name_HandlesGlance;
-    /// <summary>
-    /// Function: HandlesGlance
-    /// </summary>
     public unsafe override bool HandlesGlance()
     {
         if (__name_HandlesGlance.Index == 0) __name_HandlesGlance = new("HandlesGlance");
@@ -119,9 +102,6 @@ public partial class RBMAIAction_TerrifiedSearchMove : BmSDK.BmGame.RBMAIAction_
     }
 
     private static BmSDK.FName __name_CheckForPlayerCollision;
-    /// <summary>
-    /// Function: CheckForPlayerCollision
-    /// </summary>
     public unsafe virtual void CheckForPlayerCollision()
     {
         if (__name_CheckForPlayerCollision.Index == 0) __name_CheckForPlayerCollision = new("CheckForPlayerCollision");
@@ -132,9 +112,6 @@ public partial class RBMAIAction_TerrifiedSearchMove : BmSDK.BmGame.RBMAIAction_
     }
 
     private static BmSDK.FName __name_PathFound;
-    /// <summary>
-    /// Function: PathFound
-    /// </summary>
     public unsafe override void PathFound(BmSDK.BmGame.RNavigationHandle NotifyHandle)
     {
         if (__name_PathFound.Index == 0) __name_PathFound = new("PathFound");
@@ -146,9 +123,6 @@ public partial class RBMAIAction_TerrifiedSearchMove : BmSDK.BmGame.RBMAIAction_
     }
 
     private static BmSDK.FName __name_ActionTick;
-    /// <summary>
-    /// Function: ActionTick
-    /// </summary>
     public unsafe override BmSDK.BmGame.RBMAIAction.ActionTickResult ActionTick(float DeltaTime)
     {
         if (__name_ActionTick.Index == 0) __name_ActionTick = new("ActionTick");
@@ -160,9 +134,6 @@ public partial class RBMAIAction_TerrifiedSearchMove : BmSDK.BmGame.RBMAIAction_
     }
 
     private static BmSDK.Function __fn_GetDirectionOfFocus;
-    /// <summary>
-    /// Function: GetDirectionOfFocus
-    /// </summary>
     public unsafe virtual BmSDK.Rotator GetDirectionOfFocus()
     {
         if (__fn_GetDirectionOfFocus?.IsValid != true) __fn_GetDirectionOfFocus = this.FindFunction("GetDirectionOfFocus", true);
@@ -173,9 +144,6 @@ public partial class RBMAIAction_TerrifiedSearchMove : BmSDK.BmGame.RBMAIAction_
     }
 
     private static BmSDK.Function __fn_IsAlignedForTurn;
-    /// <summary>
-    /// Function: IsAlignedForTurn
-    /// </summary>
     public unsafe virtual bool IsAlignedForTurn()
     {
         if (__fn_IsAlignedForTurn?.IsValid != true) __fn_IsAlignedForTurn = this.FindFunction("IsAlignedForTurn", true);
@@ -186,9 +154,6 @@ public partial class RBMAIAction_TerrifiedSearchMove : BmSDK.BmGame.RBMAIAction_
     }
 
     private static BmSDK.Function __fn_CanTurn;
-    /// <summary>
-    /// Function: CanTurn
-    /// </summary>
     public unsafe virtual bool CanTurn()
     {
         if (__fn_CanTurn?.IsValid != true) __fn_CanTurn = this.FindFunction("CanTurn", true);
@@ -199,9 +164,6 @@ public partial class RBMAIAction_TerrifiedSearchMove : BmSDK.BmGame.RBMAIAction_
     }
 
     private static BmSDK.FName __name_BuildHandle;
-    /// <summary>
-    /// Function: BuildHandle
-    /// </summary>
     public unsafe override BmSDK.BmGame.RNavigationHandle BuildHandle()
     {
         if (__name_BuildHandle.Index == 0) __name_BuildHandle = new("BuildHandle");
@@ -212,9 +174,6 @@ public partial class RBMAIAction_TerrifiedSearchMove : BmSDK.BmGame.RBMAIAction_
     }
 
     private static BmSDK.FName __name_OnActivate;
-    /// <summary>
-    /// Function: OnActivate
-    /// </summary>
     public unsafe override void OnActivate()
     {
         if (__name_OnActivate.Index == 0) __name_OnActivate = new("OnActivate");
@@ -225,9 +184,6 @@ public partial class RBMAIAction_TerrifiedSearchMove : BmSDK.BmGame.RBMAIAction_
     }
 
     private static BmSDK.Function __fn_SetupGoal;
-    /// <summary>
-    /// Function: SetupGoal
-    /// </summary>
     public unsafe virtual void SetupGoal(System.Numerics.Vector3 NewGoalPos, bool bNewBacktrackAvoidance = default)
     {
         if (__fn_SetupGoal?.IsValid != true) __fn_SetupGoal = this.FindFunction("SetupGoal", true);
@@ -239,42 +195,27 @@ public partial class RBMAIAction_TerrifiedSearchMove : BmSDK.BmGame.RBMAIAction_
         return;
     }
 
-    /// <summary>
-    /// StructProperty: GoalPos
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 GoalPos
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 580);
 
-    /// <summary>
-    /// FloatProperty: TimeBetweenTurns
-    /// </summary>
     public unsafe float TimeBetweenTurns
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 592); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 592); }
     }
 
-    /// <summary>
-    /// BoolProperty: bBackwards
-    /// </summary>
     public unsafe bool bBackwards
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 596) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 596); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 596); }
     }
 
-    /// <summary>
-    /// BoolProperty: bBacktrackAvoidance
-    /// </summary>
     public unsafe bool bBacktrackAvoidance
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 596) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 596); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 596); }
     }
 
-    /// <summary>
-    /// FloatProperty: NextTurnTime
-    /// </summary>
     public unsafe float NextTurnTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 600); }

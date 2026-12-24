@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// ABSTRACT Class: NxForceFieldComponent<br/>
-/// (size = 488)
-/// (flags = 2292199571)
-/// </summary>
 public partial class NxForceFieldComponent : BmSDK.Engine.PrimitiveComponent, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -74,9 +66,6 @@ public partial class NxForceFieldComponent : BmSDK.Engine.PrimitiveComponent, Bm
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_DoInitRBPhys;
-    /// <summary>
-    /// Function: DoInitRBPhys
-    /// </summary>
     public unsafe virtual void DoInitRBPhys()
     {
         if (__fn_DoInitRBPhys?.IsValid != true) __fn_DoInitRBPhys = this.FindFunction("DoInitRBPhys", true);
@@ -93,18 +82,12 @@ public partial class NxForceFieldComponent : BmSDK.Engine.PrimitiveComponent, Bm
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: Shape
-    /// </summary>
     public unsafe BmSDK.Engine.ForceFieldShape Shape
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.ForceFieldShape>(Ptr + 404); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 404); }
     }
 
-    /// <summary>
-    /// ComponentProperty: DrawComponent
-    /// </summary>
     public unsafe BmSDK.Engine.ActorComponent DrawComponent
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.ActorComponent>(Ptr + 408); }
@@ -112,7 +95,7 @@ public partial class NxForceFieldComponent : BmSDK.Engine.PrimitiveComponent, Bm
     }
 
     /// <summary>
-    /// IntProperty: ExcludeChannel
+    /// Channel id, used to identify which force field exclude volumes apply to this force field
     /// </summary>
     public unsafe int ExcludeChannel
     {
@@ -121,7 +104,7 @@ public partial class NxForceFieldComponent : BmSDK.Engine.PrimitiveComponent, Bm
     }
 
     /// <summary>
-    /// BoolProperty: bForceActive
+    /// Indicates whether the force is active at the moment.
     /// </summary>
     public unsafe bool bForceActive
     {
@@ -130,7 +113,7 @@ public partial class NxForceFieldComponent : BmSDK.Engine.PrimitiveComponent, Bm
     }
 
     /// <summary>
-    /// BoolProperty: bDestroyWhenInactive
+    /// Destroy the forcefield from the actor when it become inactive
     /// </summary>
     public unsafe bool bDestroyWhenInactive
     {
@@ -138,9 +121,6 @@ public partial class NxForceFieldComponent : BmSDK.Engine.PrimitiveComponent, Bm
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 416); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 416); }
     }
 
-    /// <summary>
-    /// BoolProperty: MirrorRotation
-    /// </summary>
     public unsafe bool MirrorRotation
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 416) & 4) != 0; }
@@ -148,13 +128,13 @@ public partial class NxForceFieldComponent : BmSDK.Engine.PrimitiveComponent, Bm
     }
 
     /// <summary>
-    /// StructProperty: CollideWithChannels
+    /// Which types of object to apply this force field to
     /// </summary>
     public unsafe ref BmSDK.Engine.PrimitiveComponent.FRBCollisionChannelContainer CollideWithChannels
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.PrimitiveComponent.FRBCollisionChannelContainer>(Ptr + 420);
 
     /// <summary>
-    /// FloatProperty: Duration
+    /// Time in seconds until force field expiration for FMT_CONSTANT type force mode. 0 = Infinite
     /// </summary>
     public unsafe float Duration
     {
@@ -163,7 +143,7 @@ public partial class NxForceFieldComponent : BmSDK.Engine.PrimitiveComponent, Bm
     }
 
     /// <summary>
-    /// StructProperty: ForceField
+    /// Pointer that stores force field
     /// </summary>
     public unsafe System.IntPtr ForceField
     {
@@ -172,7 +152,7 @@ public partial class NxForceFieldComponent : BmSDK.Engine.PrimitiveComponent, Bm
     }
 
     /// <summary>
-    /// ArrayProperty: ConvexMeshes
+    /// Array storing pointers to convex meshes
     /// </summary>
     public unsafe BmSDK.TArray<System.IntPtr> ConvexMeshes
     {
@@ -181,7 +161,7 @@ public partial class NxForceFieldComponent : BmSDK.Engine.PrimitiveComponent, Bm
     }
 
     /// <summary>
-    /// ArrayProperty: ExclusionShapes
+    /// Array storing pointers to exclusion shapes (used to make them static)
     /// </summary>
     public unsafe BmSDK.TArray<System.IntPtr> ExclusionShapes
     {
@@ -190,7 +170,7 @@ public partial class NxForceFieldComponent : BmSDK.Engine.PrimitiveComponent, Bm
     }
 
     /// <summary>
-    /// ArrayProperty: ExclusionShapePoses
+    /// Array storing pointers to global shape poses (used to make them static)
     /// </summary>
     public unsafe BmSDK.TArray<System.IntPtr> ExclusionShapePoses
     {
@@ -199,7 +179,7 @@ public partial class NxForceFieldComponent : BmSDK.Engine.PrimitiveComponent, Bm
     }
 
     /// <summary>
-    /// IntProperty: SceneIndex
+    /// Physics scene index.
     /// </summary>
     public unsafe int SceneIndex
     {
@@ -208,7 +188,7 @@ public partial class NxForceFieldComponent : BmSDK.Engine.PrimitiveComponent, Bm
     }
 
     /// <summary>
-    /// FloatProperty: ElapsedTime
+    /// Internal variable for storing the elapsed time of the force field
     /// </summary>
     public unsafe float ElapsedTime
     {
@@ -217,7 +197,7 @@ public partial class NxForceFieldComponent : BmSDK.Engine.PrimitiveComponent, Bm
     }
 
     /// <summary>
-    /// ComponentProperty: RenderComponent
+    /// Internal variable to hold the render component for attaching and detaching
     /// </summary>
     public unsafe BmSDK.Engine.PrimitiveComponent RenderComponent
     {
@@ -226,7 +206,7 @@ public partial class NxForceFieldComponent : BmSDK.Engine.PrimitiveComponent, Bm
     }
 
     /// <summary>
-    /// StructProperty: RBPhysScene
+    /// Pointer that stores the physics Scene
     /// </summary>
     public unsafe System.IntPtr RBPhysScene
     {
@@ -234,9 +214,6 @@ public partial class NxForceFieldComponent : BmSDK.Engine.PrimitiveComponent, Bm
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 480); }
     }
 
-    /// <summary>
-    /// ComponentProperty: SMComp
-    /// </summary>
     public unsafe BmSDK.Engine.SkeletalMeshComponent SMComp
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.SkeletalMeshComponent>(Ptr + 484); }

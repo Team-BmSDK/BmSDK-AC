@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RDisruptableSecurityLaserBox<br/>
-/// (size = 744)
-/// (flags = 8389138)
-/// </summary>
 public partial class RDisruptableSecurityLaserBox : BmSDK.BmScript.RDisruptableControlBox, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RDisruptableSecurityLaserBox : BmSDK.BmScript.RDisruptableC
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_ChangeState;
-    /// <summary>
-    /// Function: ChangeState
-    /// </summary>
     public unsafe override void ChangeState()
     {
         if (__name_ChangeState.Index == 0) __name_ChangeState = new("ChangeState");
@@ -92,9 +81,6 @@ public partial class RDisruptableSecurityLaserBox : BmSDK.BmScript.RDisruptableC
     }
 
     private static BmSDK.FName __name_SuccessfullyDisrupted;
-    /// <summary>
-    /// Function: SuccessfullyDisrupted
-    /// </summary>
     public unsafe override void SuccessfullyDisrupted()
     {
         if (__name_SuccessfullyDisrupted.Index == 0) __name_SuccessfullyDisrupted = new("SuccessfullyDisrupted");
@@ -104,9 +90,6 @@ public partial class RDisruptableSecurityLaserBox : BmSDK.BmScript.RDisruptableC
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: DisruptableSecurityLaser
-    /// </summary>
     public unsafe BmSDK.BmGame.RSecurityLaserBase DisruptableSecurityLaser
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RSecurityLaserBase>(Ptr + 740); }

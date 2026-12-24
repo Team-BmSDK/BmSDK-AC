@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RBMBehaviour_Conversation<br/>
-/// (size = 396)
-/// (flags = 134226066)
-/// </summary>
 public partial class RBMBehaviour_Conversation : BmSDK.BmGame.RBMBehaviour_Controlled, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBMBehaviour_Conversation : BmSDK.BmGame.RBMBehaviour_Contr
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_CanCheckFalling;
-    /// <summary>
-    /// Function: CanCheckFalling
-    /// </summary>
     public unsafe override bool CanCheckFalling()
     {
         if (__name_CanCheckFalling.Index == 0) __name_CanCheckFalling = new("CanCheckFalling");
@@ -92,9 +81,6 @@ public partial class RBMBehaviour_Conversation : BmSDK.BmGame.RBMBehaviour_Contr
     }
 
     private static BmSDK.FName __name_Tick;
-    /// <summary>
-    /// Function: Tick
-    /// </summary>
     public unsafe override void Tick(float DeltaTime)
     {
         if (__name_Tick.Index == 0) __name_Tick = new("Tick");
@@ -106,9 +92,6 @@ public partial class RBMBehaviour_Conversation : BmSDK.BmGame.RBMBehaviour_Contr
     }
 
     private static BmSDK.FName __name_OnDeactivate;
-    /// <summary>
-    /// Function: OnDeactivate
-    /// </summary>
     public unsafe override void OnDeactivate()
     {
         if (__name_OnDeactivate.Index == 0) __name_OnDeactivate = new("OnDeactivate");
@@ -119,9 +102,6 @@ public partial class RBMBehaviour_Conversation : BmSDK.BmGame.RBMBehaviour_Contr
     }
 
     private static BmSDK.Function __fn_TellBehavioursOfTalkRequest;
-    /// <summary>
-    /// Function: TellBehavioursOfTalkRequest
-    /// </summary>
     public unsafe virtual void TellBehavioursOfTalkRequest()
     {
         if (__fn_TellBehavioursOfTalkRequest?.IsValid != true) __fn_TellBehavioursOfTalkRequest = this.FindFunction("TellBehavioursOfTalkRequest", true);
@@ -132,9 +112,6 @@ public partial class RBMBehaviour_Conversation : BmSDK.BmGame.RBMBehaviour_Contr
     }
 
     private static BmSDK.Function __fn_SnapForFirstFrame;
-    /// <summary>
-    /// Function: SnapForFirstFrame
-    /// </summary>
     public unsafe virtual void SnapForFirstFrame(out System.Numerics.Vector3 Loc, out BmSDK.Rotator Rot, bool bForceLoc)
     {
         if (__fn_SnapForFirstFrame?.IsValid != true) __fn_SnapForFirstFrame = this.FindFunction("SnapForFirstFrame", true);
@@ -148,9 +125,6 @@ public partial class RBMBehaviour_Conversation : BmSDK.BmGame.RBMBehaviour_Contr
     }
 
     private static BmSDK.FName __name_OnActivate;
-    /// <summary>
-    /// Function: OnActivate
-    /// </summary>
     public unsafe override void OnActivate()
     {
         if (__name_OnActivate.Index == 0) __name_OnActivate = new("OnActivate");

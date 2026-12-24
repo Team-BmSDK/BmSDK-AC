@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.GFxUI;
 
-/// <summary>
-/// Class: GFxAction_GetVariable<br/>
-/// (size = 220)
-/// (flags = 134226066)
-/// </summary>
 public partial class GFxAction_GetVariable : BmSDK.Engine.SequenceAction, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class GFxAction_GetVariable : BmSDK.Engine.SequenceAction, BmSDK.
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_IsValidLevelSequenceObject;
-    /// <summary>
-    /// Function: IsValidLevelSequenceObject
-    /// </summary>
     public unsafe override bool IsValidLevelSequenceObject()
     {
         if (__name_IsValidLevelSequenceObject.Index == 0) __name_IsValidLevelSequenceObject = new("IsValidLevelSequenceObject");
@@ -91,18 +80,12 @@ public partial class GFxAction_GetVariable : BmSDK.Engine.SequenceAction, BmSDK.
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
-    /// <summary>
-    /// ObjectProperty: Movie
-    /// </summary>
     public unsafe BmSDK.GFxUI.GFxMoviePlayer Movie
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.GFxUI.GFxMoviePlayer>(Ptr + 204); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 204); }
     }
 
-    /// <summary>
-    /// StrProperty: Variable
-    /// </summary>
     public unsafe BmSDK.FString Variable
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 208); }

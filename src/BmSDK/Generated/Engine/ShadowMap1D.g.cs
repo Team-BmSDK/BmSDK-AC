@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: ShadowMap1D<br/>
-/// (size = 100)
-/// (flags = 268435584)
+/// A 1D array of shadow occlusion data.
 /// </summary>
 public partial class ShadowMap1D : BmSDK.GameObject, BmSDK.IGameObject
 {

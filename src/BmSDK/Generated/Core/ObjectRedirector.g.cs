@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK;
 
 /// <summary>
-/// Class: ObjectRedirector<br/>
-/// (size = 48)
-/// (flags = 268435584)
+/// This class will redirect an object load to another object, so if an object is renamed to a different package or group, external references to the object can be found
 /// </summary>
 public partial class ObjectRedirector : BmSDK.GameObject, BmSDK.IGameObject
 {

@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: SeqAct_FinishSequence<br/>
-/// (size = 216)
-/// (flags = 134226066)
+/// Upon activation this action triggers the associated output link of the owning Sequence.
 /// </summary>
 public partial class SeqAct_FinishSequence : BmSDK.Engine.SequenceAction, BmSDK.IGameObject
 {
@@ -79,7 +74,7 @@ public partial class SeqAct_FinishSequence : BmSDK.Engine.SequenceAction, BmSDK.
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// StrProperty: OutputLabel
+    /// Text label to use on the sequence output link
     /// </summary>
     public unsafe BmSDK.FString OutputLabel
     {

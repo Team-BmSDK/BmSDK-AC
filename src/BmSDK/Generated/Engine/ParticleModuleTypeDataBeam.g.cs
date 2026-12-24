@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: ParticleModuleTypeDataBeam<br/>
-/// (size = 212)
-/// (flags = 142618770)
-/// </summary>
 public partial class ParticleModuleTypeDataBeam : BmSDK.Engine.ParticleModuleTypeDataBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,9 +70,6 @@ public partial class ParticleModuleTypeDataBeam : BmSDK.Engine.ParticleModuleTyp
         where TComponent : class, Framework.IScriptComponent<ParticleModuleTypeDataBeam>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// Enum: EBeamEndPointMethod
-    /// </summary>
     public enum EBeamEndPointMethod : byte
     {
         PEBEPM_Calculated = 0,
@@ -89,18 +78,12 @@ public partial class ParticleModuleTypeDataBeam : BmSDK.Engine.ParticleModuleTyp
         PEBEPM_MAX = 3,
     }
 
-    /// <summary>
-    /// ByteProperty: BeamMethod
-    /// </summary>
     public unsafe BmSDK.Engine.ParticleModuleTypeDataBeam.EBeamMethod BeamMethod
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.ParticleModuleTypeDataBeam.EBeamMethod>(Ptr + 56); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 56); }
     }
 
-    /// <summary>
-    /// ByteProperty: EndPointMethod
-    /// </summary>
     public unsafe BmSDK.Engine.ParticleModuleTypeDataBeam.EBeamEndPointMethod EndPointMethod
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.ParticleModuleTypeDataBeam.EBeamEndPointMethod>(Ptr + 57); }
@@ -108,46 +91,31 @@ public partial class ParticleModuleTypeDataBeam : BmSDK.Engine.ParticleModuleTyp
     }
 
     /// <summary>
-    /// StructProperty: Distance
+    /// Distance is only used if BeamMethod is Distance
     /// </summary>
     public unsafe ref BmSDK.DistributionFloat.FRawDistributionFloat Distance
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.DistributionFloat.FRawDistributionFloat>(Ptr + 60);
 
-    /// <summary>
-    /// StructProperty: EndPoint
-    /// </summary>
     public unsafe ref BmSDK.DistributionVector.FRawDistributionVector EndPoint
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.DistributionVector.FRawDistributionVector>(Ptr + 88);
 
-    /// <summary>
-    /// IntProperty: TessellationFactor
-    /// </summary>
     public unsafe int TessellationFactor
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 116); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 116); }
     }
 
-    /// <summary>
-    /// StructProperty: EmitterStrength
-    /// </summary>
     public unsafe ref BmSDK.DistributionFloat.FRawDistributionFloat EmitterStrength
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.DistributionFloat.FRawDistributionFloat>(Ptr + 120);
 
-    /// <summary>
-    /// StructProperty: TargetStrength
-    /// </summary>
     public unsafe ref BmSDK.DistributionFloat.FRawDistributionFloat TargetStrength
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.DistributionFloat.FRawDistributionFloat>(Ptr + 148);
 
-    /// <summary>
-    /// StructProperty: EndPointDirection
-    /// </summary>
     public unsafe ref BmSDK.DistributionVector.FRawDistributionVector EndPointDirection
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.DistributionVector.FRawDistributionVector>(Ptr + 176);
 
     /// <summary>
-    /// IntProperty: TextureTile
+    /// Texture settings
     /// </summary>
     public unsafe int TextureTile
     {
@@ -155,45 +123,30 @@ public partial class ParticleModuleTypeDataBeam : BmSDK.Engine.ParticleModuleTyp
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 204); }
     }
 
-    /// <summary>
-    /// BoolProperty: RenderGeometry
-    /// </summary>
     public unsafe bool RenderGeometry
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 208) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 208); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 208); }
     }
 
-    /// <summary>
-    /// BoolProperty: RenderDirectLine
-    /// </summary>
     public unsafe bool RenderDirectLine
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 208) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 208); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 208); }
     }
 
-    /// <summary>
-    /// BoolProperty: RenderLines
-    /// </summary>
     public unsafe bool RenderLines
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 208) & 4) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 208); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 208); }
     }
 
-    /// <summary>
-    /// BoolProperty: RenderTessellation
-    /// </summary>
     public unsafe bool RenderTessellation
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 208) & 8) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 208); var newMask = value ? (currentMask | 8) : (currentMask & ~8); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 208); }
     }
 
-    /// <summary>
-    /// Enum: EBeamMethod
-    /// </summary>
     public enum EBeamMethod : byte
     {
         PEBM_Distance = 0,

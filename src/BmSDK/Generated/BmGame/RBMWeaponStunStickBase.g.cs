@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// ABSTRACT Class: RBMWeaponStunStickBase<br/>
-/// (size = 968)
-/// (flags = 209715379)
-/// </summary>
 public partial class RBMWeaponStunStickBase : BmSDK.BmGame.RBMWeaponMelee, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -74,9 +66,6 @@ public partial class RBMWeaponStunStickBase : BmSDK.BmGame.RBMWeaponMelee, BmSDK
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_GetBatClawPriority;
-    /// <summary>
-    /// Function: GetBatClawPriority
-    /// </summary>
     public unsafe override float GetBatClawPriority()
     {
         if (__name_GetBatClawPriority.Index == 0) __name_GetBatClawPriority = new("GetBatClawPriority");
@@ -87,9 +76,6 @@ public partial class RBMWeaponStunStickBase : BmSDK.BmGame.RBMWeaponMelee, BmSDK
     }
 
     private static BmSDK.FName __name_GetRECPriority;
-    /// <summary>
-    /// Function: GetRECPriority
-    /// </summary>
     public unsafe override float GetRECPriority()
     {
         if (__name_GetRECPriority.Index == 0) __name_GetRECPriority = new("GetRECPriority");
@@ -100,9 +86,6 @@ public partial class RBMWeaponStunStickBase : BmSDK.BmGame.RBMWeaponMelee, BmSDK
     }
 
     private static BmSDK.FName __name_GetRECFlailDamageType;
-    /// <summary>
-    /// Function: GetRECFlailDamageType
-    /// </summary>
     public unsafe override BmSDK.Class GetRECFlailDamageType()
     {
         if (__name_GetRECFlailDamageType.Index == 0) __name_GetRECFlailDamageType = new("GetRECFlailDamageType");
@@ -113,9 +96,6 @@ public partial class RBMWeaponStunStickBase : BmSDK.BmGame.RBMWeaponMelee, BmSDK
     }
 
     private static BmSDK.FName __name_Tick;
-    /// <summary>
-    /// Function: Tick
-    /// </summary>
     public unsafe override void Tick(float DeltaTime)
     {
         if (__name_Tick.Index == 0) __name_Tick = new("Tick");
@@ -127,9 +107,6 @@ public partial class RBMWeaponStunStickBase : BmSDK.BmGame.RBMWeaponMelee, BmSDK
     }
 
     private static BmSDK.FName __name_HitTarget;
-    /// <summary>
-    /// Function: HitTarget
-    /// </summary>
     public unsafe virtual void HitTarget()
     {
         if (__name_HitTarget.Index == 0) __name_HitTarget = new("HitTarget");
@@ -140,9 +117,6 @@ public partial class RBMWeaponStunStickBase : BmSDK.BmGame.RBMWeaponMelee, BmSDK
     }
 
     private static BmSDK.FName __name_TurnOff;
-    /// <summary>
-    /// Function: TurnOff
-    /// </summary>
     public unsafe virtual void TurnOff()
     {
         if (__name_TurnOff.Index == 0) __name_TurnOff = new("TurnOff");
@@ -153,9 +127,6 @@ public partial class RBMWeaponStunStickBase : BmSDK.BmGame.RBMWeaponMelee, BmSDK
     }
 
     private static BmSDK.FName __name_TurnOn;
-    /// <summary>
-    /// Function: TurnOn
-    /// </summary>
     public unsafe virtual void TurnOn()
     {
         if (__name_TurnOn.Index == 0) __name_TurnOn = new("TurnOn");
@@ -166,9 +137,6 @@ public partial class RBMWeaponStunStickBase : BmSDK.BmGame.RBMWeaponMelee, BmSDK
     }
 
     private static BmSDK.Function __fn_IsOn;
-    /// <summary>
-    /// Function: IsOn
-    /// </summary>
     public unsafe virtual bool IsOn()
     {
         if (__fn_IsOn?.IsValid != true) __fn_IsOn = this.FindFunction("IsOn", true);
@@ -185,18 +153,12 @@ public partial class RBMWeaponStunStickBase : BmSDK.BmGame.RBMWeaponMelee, BmSDK
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
-    /// <summary>
-    /// FloatProperty: DamageAmount
-    /// </summary>
     public unsafe float DamageAmount
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 960); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 960); }
     }
 
-    /// <summary>
-    /// BoolProperty: bOn
-    /// </summary>
     public unsafe bool bOn
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 964) & 1) != 0; }

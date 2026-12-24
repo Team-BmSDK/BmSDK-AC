@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: FracturedStaticMesh<br/>
-/// (size = 672)
-/// (flags = 268443840)
+/// A static mesh that contains additional information about how it can be split up
 /// </summary>
 public partial class FracturedStaticMesh : BmSDK.Engine.StaticMesh, BmSDK.IGameObject
 {

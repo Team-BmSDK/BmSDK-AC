@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: FogVolumeSphericalDensityComponent<br/>
-/// (size = 160)
-/// (flags = 142618770)
-/// </summary>
 public partial class FogVolumeSphericalDensityComponent : BmSDK.Engine.FogVolumeDensityComponent, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,7 +71,7 @@ public partial class FogVolumeSphericalDensityComponent : BmSDK.Engine.FogVolume
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// FloatProperty: MaxDensity
+    /// This is the density at the center of the sphere, which will be the maximum.
     /// </summary>
     public unsafe float MaxDensity
     {
@@ -87,9 +79,6 @@ public partial class FogVolumeSphericalDensityComponent : BmSDK.Engine.FogVolume
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 132); }
     }
 
-    /// <summary>
-    /// BoolProperty: bTreatAsCheapLight
-    /// </summary>
     public unsafe bool bTreatAsCheapLight
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 136) & 1) != 0; }
@@ -97,13 +86,13 @@ public partial class FogVolumeSphericalDensityComponent : BmSDK.Engine.FogVolume
     }
 
     /// <summary>
-    /// StructProperty: SphereCenter
+    /// The sphere's center in world space.
     /// </summary>
     public unsafe ref System.Numerics.Vector3 SphereCenter
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 140);
 
     /// <summary>
-    /// FloatProperty: SphereRadius
+    /// The sphere's radius.
     /// </summary>
     public unsafe float SphereRadius
     {
@@ -112,7 +101,7 @@ public partial class FogVolumeSphericalDensityComponent : BmSDK.Engine.FogVolume
     }
 
     /// <summary>
-    /// ComponentProperty: PreviewSphereRadius
+    /// A preview component for visualizing the sphere in the editor.
     /// </summary>
     public unsafe BmSDK.Engine.DrawLightRadiusComponent PreviewSphereRadius
     {

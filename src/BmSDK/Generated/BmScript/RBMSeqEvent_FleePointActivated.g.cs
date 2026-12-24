@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RBMSeqEvent_FleePointActivated<br/>
-/// (size = 228)
-/// (flags = 18)
-/// </summary>
 public partial class RBMSeqEvent_FleePointActivated : BmSDK.BmGame.RBMSeqEvent_BehaviourRoot, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBMSeqEvent_FleePointActivated : BmSDK.BmGame.RBMSeqEvent_B
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_AttachedToWanderingBehaviour;
-    /// <summary>
-    /// Function: AttachedToWanderingBehaviour
-    /// </summary>
     public unsafe virtual bool AttachedToWanderingBehaviour()
     {
         if (__fn_AttachedToWanderingBehaviour?.IsValid != true) __fn_AttachedToWanderingBehaviour = this.FindFunction("AttachedToWanderingBehaviour", true);

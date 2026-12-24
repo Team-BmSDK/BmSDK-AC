@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RCombatMove_LieutenantSmokeReaction<br/>
-/// (size = 520)
-/// (flags = 8388626)
-/// </summary>
 public partial class RCombatMove_LieutenantSmokeReaction : BmSDK.BmGame.RCombatMove_LieutenantSledgehammerAttack, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RCombatMove_LieutenantSmokeReaction : BmSDK.BmGame.RCombatM
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_CombatAnimHitStart;
-    /// <summary>
-    /// Function: CombatAnimHitStart
-    /// </summary>
     public unsafe virtual void CombatAnimHitStart()
     {
         if (__fn_CombatAnimHitStart?.IsValid != true) __fn_CombatAnimHitStart = this.FindFunction("CombatAnimHitStart", true);
@@ -92,9 +81,6 @@ public partial class RCombatMove_LieutenantSmokeReaction : BmSDK.BmGame.RCombatM
     }
 
     private static BmSDK.FName __name_GetAnimInfo;
-    /// <summary>
-    /// Function: GetAnimInfo
-    /// </summary>
     public unsafe override void GetAnimInfo(out BmSDK.FName AnimName, out float DurationScale)
     {
         if (__name_GetAnimInfo.Index == 0) __name_GetAnimInfo = new("GetAnimInfo");

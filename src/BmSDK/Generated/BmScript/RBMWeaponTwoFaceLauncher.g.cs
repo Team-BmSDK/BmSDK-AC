@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RBMWeaponTwoFaceLauncher<br/>
-/// (size = 1112)
-/// (flags = 8388658)
-/// </summary>
 public partial class RBMWeaponTwoFaceLauncher : BmSDK.BmGame.RBMWeaponRanged, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBMWeaponTwoFaceLauncher : BmSDK.BmGame.RBMWeaponRanged, Bm
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_GetRECHitReactionAnimset;
-    /// <summary>
-    /// Function: GetRECHitReactionAnimset
-    /// </summary>
     public unsafe override BmSDK.Engine.AnimSet GetRECHitReactionAnimset()
     {
         if (__name_GetRECHitReactionAnimset.Index == 0) __name_GetRECHitReactionAnimset = new("GetRECHitReactionAnimset");
@@ -92,9 +81,6 @@ public partial class RBMWeaponTwoFaceLauncher : BmSDK.BmGame.RBMWeaponRanged, Bm
     }
 
     private static BmSDK.FName __name_SetupWeaponAudio;
-    /// <summary>
-    /// Function: SetupWeaponAudio
-    /// </summary>
     public unsafe override void SetupWeaponAudio()
     {
         if (__name_SetupWeaponAudio.Index == 0) __name_SetupWeaponAudio = new("SetupWeaponAudio");
@@ -105,9 +91,6 @@ public partial class RBMWeaponTwoFaceLauncher : BmSDK.BmGame.RBMWeaponRanged, Bm
     }
 
     private static BmSDK.FName __name_GetDamage;
-    /// <summary>
-    /// Function: GetDamage
-    /// </summary>
     public unsafe override float GetDamage(BmSDK.Engine.Actor Target)
     {
         if (__name_GetDamage.Index == 0) __name_GetDamage = new("GetDamage");
@@ -119,9 +102,6 @@ public partial class RBMWeaponTwoFaceLauncher : BmSDK.BmGame.RBMWeaponRanged, Bm
     }
 
     private static BmSDK.Function __fn_CanBeUsedByFriendly;
-    /// <summary>
-    /// Function: CanBeUsedByFriendly
-    /// </summary>
     public unsafe static bool CanBeUsedByFriendly()
     {
         if (__fn_CanBeUsedByFriendly?.IsValid != true) __fn_CanBeUsedByFriendly = StaticClass().DefaultObject.FindFunction("CanBeUsedByFriendly", true);
@@ -132,9 +112,6 @@ public partial class RBMWeaponTwoFaceLauncher : BmSDK.BmGame.RBMWeaponRanged, Bm
     }
 
     private static BmSDK.Function __fn_CreateRagdollWeaponConfig;
-    /// <summary>
-    /// Function: CreateRagdollWeaponConfig
-    /// </summary>
     public unsafe virtual BmSDK.BmGame.RWeaponConfig CreateRagdollWeaponConfig(BmSDK.GameObject NewOwner)
     {
         if (__fn_CreateRagdollWeaponConfig?.IsValid != true) __fn_CreateRagdollWeaponConfig = this.FindFunction("CreateRagdollWeaponConfig", true);
@@ -146,9 +123,6 @@ public partial class RBMWeaponTwoFaceLauncher : BmSDK.BmGame.RBMWeaponRanged, Bm
     }
 
     private static BmSDK.FName __name_CreateWeaponConfig;
-    /// <summary>
-    /// Function: CreateWeaponConfig
-    /// </summary>
     public unsafe override BmSDK.BmGame.RWeaponConfig CreateWeaponConfig(BmSDK.GameObject NewOwner)
     {
         if (__name_CreateWeaponConfig.Index == 0) __name_CreateWeaponConfig = new("CreateWeaponConfig");
@@ -160,9 +134,6 @@ public partial class RBMWeaponTwoFaceLauncher : BmSDK.BmGame.RBMWeaponRanged, Bm
     }
 
     private static BmSDK.Function __fn_CreateTwoFaceWeaponConfig;
-    /// <summary>
-    /// Function: CreateTwoFaceWeaponConfig
-    /// </summary>
     public unsafe virtual BmSDK.BmGame.RWeaponConfig CreateTwoFaceWeaponConfig(BmSDK.GameObject NewOwner)
     {
         if (__fn_CreateTwoFaceWeaponConfig?.IsValid != true) __fn_CreateTwoFaceWeaponConfig = this.FindFunction("CreateTwoFaceWeaponConfig", true);
@@ -174,9 +145,6 @@ public partial class RBMWeaponTwoFaceLauncher : BmSDK.BmGame.RBMWeaponRanged, Bm
     }
 
     private static BmSDK.Function __fn_GetWeaponUpAimingConfig;
-    /// <summary>
-    /// Function: GetWeaponUpAimingConfig
-    /// </summary>
     public unsafe static BmSDK.BmGame.RAimingConfig GetWeaponUpAimingConfig()
     {
         if (__fn_GetWeaponUpAimingConfig?.IsValid != true) __fn_GetWeaponUpAimingConfig = StaticClass().DefaultObject.FindFunction("GetWeaponUpAimingConfig", true);
@@ -186,9 +154,6 @@ public partial class RBMWeaponTwoFaceLauncher : BmSDK.BmGame.RBMWeaponRanged, Bm
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RAimingConfig>(paramsPtr + 0);
     }
 
-    /// <summary>
-    /// NameProperty: ReloadAnimName
-    /// </summary>
     public unsafe BmSDK.FName ReloadAnimName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 1104); }

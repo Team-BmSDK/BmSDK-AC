@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: AITree<br/>
-/// (size = 72)
-/// (flags = 134217874)
-/// </summary>
 public partial class AITree : BmSDK.Engine.K2GraphBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,69 +70,45 @@ public partial class AITree : BmSDK.Engine.K2GraphBase, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<AITree>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// ArrayProperty: RootList
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.AICommandNodeRoot> RootList
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.AICommandNodeRoot>>(Ptr + 56); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 56); }
     }
 
-    /// <summary>
-    /// ObjectProperty: GatherList
-    /// </summary>
     public unsafe BmSDK.Engine.K2GraphBase GatherList
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.K2GraphBase>(Ptr + 68); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 68); }
     }
 
-    /// <summary>
-    /// Struct: FAITreeHandle
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 48)]
     public partial record struct FAITreeHandle
     {
-        /// <summary>
-        /// NameProperty: ActiveRootName
-        /// </summary>
         public unsafe BmSDK.FName ActiveRootName
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// ObjectProperty: ActiveRoot
-        /// </summary>
         public unsafe BmSDK.Engine.AICommandNodeRoot ActiveRoot
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AICommandNodeRoot>(Ptr + 8); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 8); }; }
         }
 
-        /// <summary>
-        /// ArrayProperty: DisabledNodes
-        /// </summary>
         public unsafe BmSDK.TArray<BmSDK.Engine.AICommandNodeBase> DisabledNodes
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.AICommandNodeBase>>(Ptr + 12); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 12); }; }
         }
 
-        /// <summary>
-        /// ArrayProperty: LastUtilityRatingList
-        /// </summary>
         public unsafe BmSDK.TArray<BmSDK.Engine.AITree.FAITreeUtilityInfo> LastUtilityRatingList
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.AITree.FAITreeUtilityInfo>>(Ptr + 24); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 24); }; }
         }
 
-        /// <summary>
-        /// ArrayProperty: LastUtilityRatingListAtChange
-        /// </summary>
         public unsafe BmSDK.TArray<BmSDK.Engine.AITree.FAITreeUtilityInfo> LastUtilityRatingListAtChange
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.AITree.FAITreeUtilityInfo>>(Ptr + 36); }; }
@@ -148,24 +116,15 @@ public partial class AITree : BmSDK.Engine.K2GraphBase, BmSDK.IGameObject
         }
     }
 
-    /// <summary>
-    /// Struct: FAITreeUtilityInfo
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 8)]
     public partial record struct FAITreeUtilityInfo
     {
-        /// <summary>
-        /// ClassProperty: CommandClass
-        /// </summary>
         public unsafe BmSDK.Class CommandClass
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Class>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: UtilityRating
-        /// </summary>
         public unsafe float UtilityRating
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 4); }; }

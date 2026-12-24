@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RSpecialMoveInstance_CwJump<br/>
-/// (size = 800)
-/// (flags = 8388626)
-/// </summary>
 public partial class RSpecialMoveInstance_CwJump : BmSDK.BmGame.RSpecialMoveInstance_RunningRelativeAnimMove, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RSpecialMoveInstance_CwJump : BmSDK.BmGame.RSpecialMoveInst
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_GetPredictedEndParameters;
-    /// <summary>
-    /// Function: GetPredictedEndParameters
-    /// </summary>
     public unsafe override void GetPredictedEndParameters(out System.Numerics.Vector3 EndLocation, out System.Numerics.Vector3 EndVelocity)
     {
         if (__name_GetPredictedEndParameters.Index == 0) __name_GetPredictedEndParameters = new("GetPredictedEndParameters");
@@ -94,9 +83,6 @@ public partial class RSpecialMoveInstance_CwJump : BmSDK.BmGame.RSpecialMoveInst
     }
 
     private static BmSDK.FName __name_UpdateSpecialMove;
-    /// <summary>
-    /// Function: UpdateSpecialMove
-    /// </summary>
     public unsafe override bool UpdateSpecialMove(float DeltaTime)
     {
         if (__name_UpdateSpecialMove.Index == 0) __name_UpdateSpecialMove = new("UpdateSpecialMove");
@@ -108,9 +94,6 @@ public partial class RSpecialMoveInstance_CwJump : BmSDK.BmGame.RSpecialMoveInst
     }
 
     private static BmSDK.FName __name_FinishSpecialMove;
-    /// <summary>
-    /// Function: FinishSpecialMove
-    /// </summary>
     public unsafe override void FinishSpecialMove()
     {
         if (__name_FinishSpecialMove.Index == 0) __name_FinishSpecialMove = new("FinishSpecialMove");
@@ -121,9 +104,6 @@ public partial class RSpecialMoveInstance_CwJump : BmSDK.BmGame.RSpecialMoveInst
     }
 
     private static BmSDK.Function __fn_TriggerCameraLookAt;
-    /// <summary>
-    /// Function: TriggerCameraLookAt
-    /// </summary>
     public unsafe virtual void TriggerCameraLookAt()
     {
         if (__fn_TriggerCameraLookAt?.IsValid != true) __fn_TriggerCameraLookAt = this.FindFunction("TriggerCameraLookAt", true);
@@ -134,9 +114,6 @@ public partial class RSpecialMoveInstance_CwJump : BmSDK.BmGame.RSpecialMoveInst
     }
 
     private static BmSDK.Function __fn_UpdateLocator;
-    /// <summary>
-    /// Function: UpdateLocator
-    /// </summary>
     public unsafe virtual void UpdateLocator(out BmSDK.BmGame.RPawnPlayer.FEnvironmentSpecialMoveLocator Loc)
     {
         if (__fn_UpdateLocator?.IsValid != true) __fn_UpdateLocator = this.FindFunction("UpdateLocator", true);
@@ -148,9 +125,6 @@ public partial class RSpecialMoveInstance_CwJump : BmSDK.BmGame.RSpecialMoveInst
     }
 
     private static BmSDK.FName __name_GetEndMovementStance;
-    /// <summary>
-    /// Function: GetEndMovementStance
-    /// </summary>
     public unsafe override BmSDK.FName GetEndMovementStance()
     {
         if (__name_GetEndMovementStance.Index == 0) __name_GetEndMovementStance = new("GetEndMovementStance");
@@ -161,9 +135,6 @@ public partial class RSpecialMoveInstance_CwJump : BmSDK.BmGame.RSpecialMoveInst
     }
 
     private static BmSDK.FName __name_PickRandomAnim;
-    /// <summary>
-    /// Function: PickRandomAnim
-    /// </summary>
     public unsafe override void PickRandomAnim()
     {
         if (__name_PickRandomAnim.Index == 0) __name_PickRandomAnim = new("PickRandomAnim");
@@ -174,9 +145,6 @@ public partial class RSpecialMoveInstance_CwJump : BmSDK.BmGame.RSpecialMoveInst
     }
 
     private static BmSDK.FName __name_TriggerSpecialMove;
-    /// <summary>
-    /// Function: TriggerSpecialMove
-    /// </summary>
     public unsafe override void TriggerSpecialMove(BmSDK.BmGame.RPawnPlayer.FEnvironmentSpecialMoveLocator Loc)
     {
         if (__name_TriggerSpecialMove.Index == 0) __name_TriggerSpecialMove = new("TriggerSpecialMove");
@@ -187,39 +155,24 @@ public partial class RSpecialMoveInstance_CwJump : BmSDK.BmGame.RSpecialMoveInst
         return;
     }
 
-    /// <summary>
-    /// StructProperty: InitialJumpVelocity
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 InitialJumpVelocity
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 656);
 
-    /// <summary>
-    /// ObjectProperty: MyConfig
-    /// </summary>
     public unsafe BmSDK.BmScript.RSpecialMoveConfig_CwJump MyConfig
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmScript.RSpecialMoveConfig_CwJump>(Ptr + 668); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 668); }
     }
 
-    /// <summary>
-    /// IntProperty: Phase
-    /// </summary>
     public unsafe int Phase
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 672); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 672); }
     }
 
-    /// <summary>
-    /// StructProperty: JumpLocator
-    /// </summary>
     public unsafe ref BmSDK.BmGame.RPawnPlayer.FEnvironmentSpecialMoveLocator JumpLocator
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.BmGame.RPawnPlayer.FEnvironmentSpecialMoveLocator>(Ptr + 676);
 
-    /// <summary>
-    /// StructProperty: JumpVelocity
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 JumpVelocity
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 788);
 }

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RStealthTakedownStage_MadHatterGroundTakedown<br/>
-/// (size = 1032)
-/// (flags = 8388626)
-/// </summary>
 public partial class RStealthTakedownStage_MadHatterGroundTakedown : BmSDK.BmGame.RStealthTakeDownStage_GrabFromCrouch, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RStealthTakedownStage_MadHatterGroundTakedown : BmSDK.BmGam
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_End;
-    /// <summary>
-    /// Function: End
-    /// </summary>
     public unsafe override void End(bool bLastStage = default)
     {
         if (__name_End.Index == 0) __name_End = new("End");
@@ -93,9 +82,6 @@ public partial class RStealthTakedownStage_MadHatterGroundTakedown : BmSDK.BmGam
     }
 
     private static BmSDK.Function __fn_TriggerSecondCamAnim;
-    /// <summary>
-    /// Function: TriggerSecondCamAnim
-    /// </summary>
     public unsafe virtual void TriggerSecondCamAnim(System.Numerics.Vector3 newRootLoc, BmSDK.Rotator newRootRot)
     {
         if (__fn_TriggerSecondCamAnim?.IsValid != true) __fn_TriggerSecondCamAnim = this.FindFunction("TriggerSecondCamAnim", true);
@@ -108,9 +94,6 @@ public partial class RStealthTakedownStage_MadHatterGroundTakedown : BmSDK.BmGam
     }
 
     private static BmSDK.FName __name_Begin;
-    /// <summary>
-    /// Function: Begin
-    /// </summary>
     public unsafe override void Begin()
     {
         if (__name_Begin.Index == 0) __name_Begin = new("Begin");

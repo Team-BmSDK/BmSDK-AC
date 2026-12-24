@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RGFxMovieUI_PauseBase<br/>
-/// (size = 672)
-/// (flags = 18)
-/// </summary>
 public partial class RGFxMovieUI_PauseBase : BmSDK.BmGame.RGFxMovieUI, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RGFxMovieUI_PauseBase : BmSDK.BmGame.RGFxMovieUI, BmSDK.IGa
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_SetRPCPauseMenuMovieRef;
-    /// <summary>
-    /// Function: SetRPCPauseMenuMovieRef
-    /// </summary>
     public unsafe virtual void SetRPCPauseMenuMovieRef(BmSDK.BmGame.RGFxMovieUI MovieUI)
     {
         if (__fn_SetRPCPauseMenuMovieRef?.IsValid != true) __fn_SetRPCPauseMenuMovieRef = this.FindFunction("SetRPCPauseMenuMovieRef", true);
@@ -93,9 +82,6 @@ public partial class RGFxMovieUI_PauseBase : BmSDK.BmGame.RGFxMovieUI, BmSDK.IGa
     }
 
     private static BmSDK.Function __fn_GotoPauseScreen;
-    /// <summary>
-    /// Function: GotoPauseScreen
-    /// </summary>
     public unsafe virtual void GotoPauseScreen(int ScreenId)
     {
         if (__fn_GotoPauseScreen?.IsValid != true) __fn_GotoPauseScreen = this.FindFunction("GotoPauseScreen", true);
@@ -107,9 +93,6 @@ public partial class RGFxMovieUI_PauseBase : BmSDK.BmGame.RGFxMovieUI, BmSDK.IGa
     }
 
     private static BmSDK.FName __name_OnBack;
-    /// <summary>
-    /// Function: OnBack
-    /// </summary>
     public unsafe override void OnBack()
     {
         if (__name_OnBack.Index == 0) __name_OnBack = new("OnBack");
@@ -120,9 +103,6 @@ public partial class RGFxMovieUI_PauseBase : BmSDK.BmGame.RGFxMovieUI, BmSDK.IGa
     }
 
     private static BmSDK.FName __name_CloseScreen;
-    /// <summary>
-    /// Function: CloseScreen
-    /// </summary>
     public unsafe override void CloseScreen()
     {
         if (__name_CloseScreen.Index == 0) __name_CloseScreen = new("CloseScreen");
@@ -132,33 +112,21 @@ public partial class RGFxMovieUI_PauseBase : BmSDK.BmGame.RGFxMovieUI, BmSDK.IGa
         return;
     }
 
-    /// <summary>
-    /// ArrayProperty: PauseScreens
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.BmGame.RGFxMovieUI_PauseBase.FScreenDef> PauseScreens
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RGFxMovieUI_PauseBase.FScreenDef>>(Ptr + 660); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 660); }
     }
 
-    /// <summary>
-    /// Struct: FScreenDef
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 8)]
     public partial record struct FScreenDef
     {
-        /// <summary>
-        /// ObjectProperty: TheMovieInstance
-        /// </summary>
         public unsafe BmSDK.GFxUI.SwfMovie TheMovieInstance
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.GFxUI.SwfMovie>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// ClassProperty: TheClass
-        /// </summary>
         public unsafe BmSDK.Class TheClass
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Class>(Ptr + 4); }; }

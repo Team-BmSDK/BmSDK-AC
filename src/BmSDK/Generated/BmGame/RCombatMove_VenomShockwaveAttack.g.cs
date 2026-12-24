@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RCombatMove_VenomShockwaveAttack<br/>
-/// (size = 668)
-/// (flags = 8388626)
-/// </summary>
 public partial class RCombatMove_VenomShockwaveAttack : BmSDK.BmGame.RCombatMove_VillainAttack, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RCombatMove_VenomShockwaveAttack : BmSDK.BmGame.RCombatMove
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_ExitMove;
-    /// <summary>
-    /// Function: ExitMove
-    /// </summary>
     public unsafe override void ExitMove()
     {
         if (__name_ExitMove.Index == 0) __name_ExitMove = new("ExitMove");
@@ -92,9 +81,6 @@ public partial class RCombatMove_VenomShockwaveAttack : BmSDK.BmGame.RCombatMove
     }
 
     private static BmSDK.FName __name_CanRedirect;
-    /// <summary>
-    /// Function: CanRedirect
-    /// </summary>
     public unsafe override bool CanRedirect()
     {
         if (__name_CanRedirect.Index == 0) __name_CanRedirect = new("CanRedirect");
@@ -105,9 +91,6 @@ public partial class RCombatMove_VenomShockwaveAttack : BmSDK.BmGame.RCombatMove
     }
 
     private static BmSDK.FName __name_DamageCollisionBetween;
-    /// <summary>
-    /// Function: DamageCollisionBetween
-    /// </summary>
     public unsafe override void DamageCollisionBetween(BmSDK.BmGame.RPawnCombat Pawn1, BmSDK.BmGame.RPawnCombat Pawn2, System.Numerics.Vector3 DamageDir)
     {
         if (__name_DamageCollisionBetween.Index == 0) __name_DamageCollisionBetween = new("DamageCollisionBetween");
@@ -121,9 +104,6 @@ public partial class RCombatMove_VenomShockwaveAttack : BmSDK.BmGame.RCombatMove
     }
 
     private static BmSDK.Function __fn_EnableRedirect;
-    /// <summary>
-    /// Function: EnableRedirect
-    /// </summary>
     public unsafe virtual void EnableRedirect()
     {
         if (__fn_EnableRedirect?.IsValid != true) __fn_EnableRedirect = this.FindFunction("EnableRedirect", true);
@@ -134,9 +114,6 @@ public partial class RCombatMove_VenomShockwaveAttack : BmSDK.BmGame.RCombatMove
     }
 
     private static BmSDK.Function __fn_StartShockwave;
-    /// <summary>
-    /// Function: StartShockwave
-    /// </summary>
     public unsafe virtual void StartShockwave()
     {
         if (__fn_StartShockwave?.IsValid != true) __fn_StartShockwave = this.FindFunction("StartShockwave", true);
@@ -147,9 +124,6 @@ public partial class RCombatMove_VenomShockwaveAttack : BmSDK.BmGame.RCombatMove
     }
 
     private static BmSDK.FName __name_Initialise;
-    /// <summary>
-    /// Function: Initialise
-    /// </summary>
     public unsafe override void Initialise()
     {
         if (__name_Initialise.Index == 0) __name_Initialise = new("Initialise");
@@ -160,9 +134,6 @@ public partial class RCombatMove_VenomShockwaveAttack : BmSDK.BmGame.RCombatMove
     }
 
     private static BmSDK.Function __fn_CanBeUsed;
-    /// <summary>
-    /// Function: CanBeUsed
-    /// </summary>
     public unsafe static bool CanBeUsed(BmSDK.BmGame.RBMCombatManager CombatManager, BmSDK.BmGame.RPawnCombat User, BmSDK.BmGame.RPawnCombat NewTarget)
     {
         if (__fn_CanBeUsed?.IsValid != true) __fn_CanBeUsed = StaticClass().DefaultObject.FindFunction("CanBeUsed", true);
@@ -175,84 +146,54 @@ public partial class RCombatMove_VenomShockwaveAttack : BmSDK.BmGame.RCombatMove
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 12);
     }
 
-    /// <summary>
-    /// StructProperty: AttackTransition
-    /// </summary>
     public unsafe ref BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId AttackTransition
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId>(Ptr + 484);
 
-    /// <summary>
-    /// ArrayProperty: HitTargets
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.BmGame.RPawnCombat> HitTargets
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RPawnCombat>>(Ptr + 488); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 488); }
     }
 
-    /// <summary>
-    /// StructProperty: GroundImpactScreenShake
-    /// </summary>
     public unsafe ref BmSDK.BmGame.RBMScreenShakeModifier.FBMScreenShakeStruct GroundImpactScreenShake
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.BmGame.RBMScreenShakeModifier.FBMScreenShakeStruct>(Ptr + 500);
 
-    /// <summary>
-    /// FloatProperty: MaxScreenShakeScale
-    /// </summary>
     public unsafe float MaxScreenShakeScale
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 644); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 644); }
     }
 
-    /// <summary>
-    /// FloatProperty: ShockwaveActiveTime
-    /// </summary>
     public unsafe float ShockwaveActiveTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 648); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 648); }
     }
 
-    /// <summary>
-    /// FloatProperty: ShockwaveTime
-    /// </summary>
     public unsafe float ShockwaveTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 652); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 652); }
     }
 
-    /// <summary>
-    /// BoolProperty: bCanRedirect
-    /// </summary>
     public unsafe bool bCanRedirect
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 656) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 656); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 656); }
     }
 
-    /// <summary>
-    /// BoolProperty: bLastHitWasRagdoll
-    /// </summary>
     public unsafe bool bLastHitWasRagdoll
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 656) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 656); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 656); }
     }
 
-    /// <summary>
-    /// FloatProperty: DamageRange
-    /// </summary>
     public unsafe float DamageRange
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 660); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 660); }
     }
 
-    /// <summary>
-    /// IntProperty: TotalRagdolls
-    /// </summary>
     public unsafe int TotalRagdolls
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 664); }

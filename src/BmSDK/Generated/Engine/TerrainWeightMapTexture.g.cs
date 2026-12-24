@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: TerrainWeightMapTexture<br/>
-/// (size = 344)
-/// (flags = 134217874)
-/// </summary>
 public partial class TerrainWeightMapTexture : BmSDK.Engine.Texture2D, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,18 +70,12 @@ public partial class TerrainWeightMapTexture : BmSDK.Engine.Texture2D, BmSDK.IGa
         where TComponent : class, Framework.IScriptComponent<TerrainWeightMapTexture>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// ObjectProperty: ParentTerrain
-    /// </summary>
     public unsafe BmSDK.Engine.Terrain ParentTerrain
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Terrain>(Ptr + 328); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 328); }
     }
 
-    /// <summary>
-    /// ArrayProperty: WeightedMaterials
-    /// </summary>
     public unsafe BmSDK.TArray<System.IntPtr> WeightedMaterials
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<System.IntPtr>>(Ptr + 332); }
@@ -97,7 +83,7 @@ public partial class TerrainWeightMapTexture : BmSDK.Engine.Texture2D, BmSDK.IGa
     }
 
     /// <summary>
-    /// Struct: FTerrainWeightedMaterial
+    /// Structs that are mirrored properly in C++.
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 0)]
     public partial record struct FTerrainWeightedMaterial

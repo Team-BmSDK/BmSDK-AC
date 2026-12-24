@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: AnimNotify_Script<br/>
-/// (size = 68)
-/// (flags = 201339026)
+/// The implmenting class (usually a pawn) needs to have a function named the same as the &lt;NotifyName&gt; that is specified in the AnimNotify.
 /// </summary>
 public partial class AnimNotify_Script : BmSDK.Engine.AnimNotify, BmSDK.IGameObject
 {
@@ -78,9 +73,6 @@ public partial class AnimNotify_Script : BmSDK.Engine.AnimNotify, BmSDK.IGameObj
         where TComponent : class, Framework.IScriptComponent<AnimNotify_Script>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// NameProperty: NotifyName
-    /// </summary>
     public unsafe BmSDK.FName NotifyName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 44); }
@@ -88,7 +80,7 @@ public partial class AnimNotify_Script : BmSDK.Engine.AnimNotify, BmSDK.IGameObj
     }
 
     /// <summary>
-    /// NameProperty: NotifyTickName
+    /// If this notify has a duration, name of the function to call each update
     /// </summary>
     public unsafe BmSDK.FName NotifyTickName
     {
@@ -97,7 +89,7 @@ public partial class AnimNotify_Script : BmSDK.Engine.AnimNotify, BmSDK.IGameObj
     }
 
     /// <summary>
-    /// NameProperty: NotifyEndName
+    /// If this notify has a duration, name of the function to call at the end
     /// </summary>
     public unsafe BmSDK.FName NotifyEndName
     {

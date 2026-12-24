@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: MorphNodePose<br/>
-/// (size = 108)
-/// (flags = 142606482)
-/// </summary>
 public partial class MorphNodePose : BmSDK.Engine.MorphNodeBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,7 +71,7 @@ public partial class MorphNodePose : BmSDK.Engine.MorphNodeBase, BmSDK.IGameObje
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// ObjectProperty: Target
+    /// Cached pointer to actual MorphTarget object.
     /// </summary>
     public unsafe BmSDK.Engine.MorphTarget Target
     {
@@ -88,7 +80,8 @@ public partial class MorphNodePose : BmSDK.Engine.MorphNodeBase, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// NameProperty: MorphName
+    /// Name of morph target to use for this pose node.
+    /// <br/>Actual MorphTarget is looked up by name in the MorphSets array in the SkeletalMeshComponent.
     /// </summary>
     public unsafe BmSDK.FName MorphName
     {
@@ -97,7 +90,7 @@ public partial class MorphNodePose : BmSDK.Engine.MorphNodeBase, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// FloatProperty: Weight
+    /// default weight is 1.f. But it can be scaled for tweaking.
     /// </summary>
     public unsafe float Weight
     {

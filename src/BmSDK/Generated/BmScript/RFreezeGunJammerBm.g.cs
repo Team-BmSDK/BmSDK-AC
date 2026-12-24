@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RFreezeGunJammerBm<br/>
-/// (size = 1024)
-/// (flags = 8388658)
-/// </summary>
 public partial class RFreezeGunJammerBm : BmSDK.BmGame.RFreezeGunJammer, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

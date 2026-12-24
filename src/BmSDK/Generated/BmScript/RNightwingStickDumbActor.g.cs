@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RNightwingStickDumbActor<br/>
-/// (size = 536)
-/// (flags = 8388626)
-/// </summary>
 public partial class RNightwingStickDumbActor : BmSDK.BmScript.RSkeletalMeshActorSpawnable, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RNightwingStickDumbActor : BmSDK.BmScript.RSkeletalMeshActo
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_PostBeginPlay;
-    /// <summary>
-    /// Function: PostBeginPlay
-    /// </summary>
     public unsafe override void PostBeginPlay()
     {
         if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
@@ -91,18 +80,12 @@ public partial class RNightwingStickDumbActor : BmSDK.BmScript.RSkeletalMeshActo
         return;
     }
 
-    /// <summary>
-    /// ComponentProperty: MeshComp
-    /// </summary>
     public unsafe BmSDK.Engine.SkeletalMeshComponent MeshComp
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.SkeletalMeshComponent>(Ptr + 528); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 528); }
     }
 
-    /// <summary>
-    /// ComponentProperty: Trail
-    /// </summary>
     public unsafe BmSDK.Engine.ParticleSystemComponent Trail
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.ParticleSystemComponent>(Ptr + 532); }

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RSeqEvent_FreezeIceMeshActivated<br/>
-/// (size = 236)
-/// (flags = 18)
-/// </summary>
 public partial class RSeqEvent_FreezeIceMeshActivated : BmSDK.Engine.SequenceEvent, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RSeqEvent_FreezeIceMeshActivated : BmSDK.Engine.SequenceEve
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_GetObjClassVersion;
-    /// <summary>
-    /// Function: GetObjClassVersion
-    /// </summary>
     public unsafe static int GetObjClassVersion()
     {
         if (__fn_GetObjClassVersion?.IsValid != true) __fn_GetObjClassVersion = StaticClass().DefaultObject.FindFunction("GetObjClassVersion", true);
@@ -92,9 +81,6 @@ public partial class RSeqEvent_FreezeIceMeshActivated : BmSDK.Engine.SequenceEve
     }
 
     private static BmSDK.Function __fn_GetRailsTarget;
-    /// <summary>
-    /// Function: GetRailsTarget
-    /// </summary>
     public unsafe virtual BmSDK.BmScript.RFreezeEnvironmentTarget GetRailsTarget()
     {
         if (__fn_GetRailsTarget?.IsValid != true) __fn_GetRailsTarget = this.FindFunction("GetRailsTarget", true);
@@ -105,9 +91,6 @@ public partial class RSeqEvent_FreezeIceMeshActivated : BmSDK.Engine.SequenceEve
     }
 
     private static BmSDK.Function __fn_GetIceMesh;
-    /// <summary>
-    /// Function: GetIceMesh
-    /// </summary>
     public unsafe virtual BmSDK.BmScript.RFreezeDynamicSMIceFormation GetIceMesh()
     {
         if (__fn_GetIceMesh?.IsValid != true) __fn_GetIceMesh = this.FindFunction("GetIceMesh", true);
@@ -117,18 +100,12 @@ public partial class RSeqEvent_FreezeIceMeshActivated : BmSDK.Engine.SequenceEve
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmScript.RFreezeDynamicSMIceFormation>(paramsPtr + 0);
     }
 
-    /// <summary>
-    /// ObjectProperty: IceMesh
-    /// </summary>
     public unsafe BmSDK.BmScript.RFreezeDynamicSMIceFormation IceMesh
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmScript.RFreezeDynamicSMIceFormation>(Ptr + 228); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 228); }
     }
 
-    /// <summary>
-    /// ObjectProperty: RailsTarget
-    /// </summary>
     public unsafe BmSDK.BmScript.RFreezeEnvironmentTarget RailsTarget
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmScript.RFreezeEnvironmentTarget>(Ptr + 232); }

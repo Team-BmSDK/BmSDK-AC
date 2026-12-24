@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: FontImportOptions<br/>
-/// (size = 192)
-/// (flags = 134217882)
-/// </summary>
 public partial class FontImportOptions : BmSDK.GameObject, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,19 +71,19 @@ public partial class FontImportOptions : BmSDK.GameObject, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// StructProperty: Data
+    /// The actual data for this object. We wrap it in a struct so that we can copy it around between objects.
     /// </summary>
     public unsafe ref BmSDK.Engine.FontImportOptions.FFontImportOptionsData Data
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.FontImportOptions.FFontImportOptionsData>(Ptr + 44);
 
     /// <summary>
-    /// Struct: FFontImportOptionsData
+    /// Font import options
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 148)]
     public partial record struct FFontImportOptionsData
     {
         /// <summary>
-        /// StrProperty: FontName
+        /// Name of the typeface for the font to import
         /// </summary>
         public unsafe BmSDK.FString FontName
         {
@@ -100,7 +92,7 @@ public partial class FontImportOptions : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// FloatProperty: Height
+        /// Height of font (point size)
         /// </summary>
         public unsafe float Height
         {
@@ -109,7 +101,7 @@ public partial class FontImportOptions : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bEnableAntialiasing
+        /// Whether the font should be antialiased or not. Usually you should leave this enabled.
         /// </summary>
         public unsafe bool bEnableAntialiasing
         {
@@ -118,7 +110,7 @@ public partial class FontImportOptions : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bEnableBold
+        /// Whether the font should be generated in bold or not
         /// </summary>
         public unsafe bool bEnableBold
         {
@@ -127,7 +119,7 @@ public partial class FontImportOptions : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bEnableItalic
+        /// Whether the font should be generated in italics or not
         /// </summary>
         public unsafe bool bEnableItalic
         {
@@ -136,7 +128,7 @@ public partial class FontImportOptions : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bEnableUnderline
+        /// Whether the font should be generated with an underline or not
         /// </summary>
         public unsafe bool bEnableUnderline
         {
@@ -145,7 +137,7 @@ public partial class FontImportOptions : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bAlphaOnly
+        /// if TRUE then forces PF_G8 and only maintains Alpha value and discards color
         /// </summary>
         public unsafe bool bAlphaOnly
         {
@@ -154,7 +146,7 @@ public partial class FontImportOptions : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// ByteProperty: CharacterSet
+        /// Character set for this font
         /// </summary>
         public unsafe BmSDK.Engine.FontImportOptions.EFontImportCharacterSet CharacterSet
         {
@@ -163,7 +155,7 @@ public partial class FontImportOptions : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// StrProperty: Chars
+        /// Explicit list of characters to include in the font
         /// </summary>
         public unsafe BmSDK.FString Chars
         {
@@ -172,7 +164,7 @@ public partial class FontImportOptions : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// StrProperty: UnicodeRange
+        /// Range of Unicode character values to include in the font. You can specify ranges using hyphens and/or commas (e.g. '400-900')
         /// </summary>
         public unsafe BmSDK.FString UnicodeRange
         {
@@ -181,7 +173,7 @@ public partial class FontImportOptions : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// StrProperty: CharsFilePath
+        /// Path on disk to a folder where files that contain a list of characters to include in the font
         /// </summary>
         public unsafe BmSDK.FString CharsFilePath
         {
@@ -190,7 +182,7 @@ public partial class FontImportOptions : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// StrProperty: CharsFileWildcard
+        /// File mask wildcard that specifies which files within the CharsFilePath to scan for characters in include in the font
         /// </summary>
         public unsafe BmSDK.FString CharsFileWildcard
         {
@@ -199,7 +191,7 @@ public partial class FontImportOptions : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bCreatePrintableOnly
+        /// Skips generation of glyphs for any characters that are not considered 'printable'
         /// </summary>
         public unsafe bool bCreatePrintableOnly
         {
@@ -208,7 +200,7 @@ public partial class FontImportOptions : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bIncludeASCIIRange
+        /// When specifying a range of characters and this is enabled, forces ASCII characters (0 thru 255) to be included as well
         /// </summary>
         public unsafe bool bIncludeASCIIRange
         {
@@ -217,7 +209,7 @@ public partial class FontImportOptions : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// StructProperty: ForegroundColor
+        /// Color of the foreground font pixels. Usually you should leave this white and instead use the UI Styles editor to change the color of the font on the fly
         /// </summary>
         public unsafe BmSDK.GameObject.FLinearColor ForegroundColor
         {
@@ -226,7 +218,7 @@ public partial class FontImportOptions : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bEnableDropShadow
+        /// Enables a very simple, 1-pixel, black colored drop shadow for the generated font
         /// </summary>
         public unsafe bool bEnableDropShadow
         {
@@ -235,7 +227,7 @@ public partial class FontImportOptions : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// IntProperty: TexturePageWidth
+        /// Horizontal size of each texture page for this font in pixels
         /// </summary>
         public unsafe int TexturePageWidth
         {
@@ -244,7 +236,7 @@ public partial class FontImportOptions : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// IntProperty: TexturePageMaxHeight
+        /// The maximum vertical size of a texture page for this font in pixels. The actual height of a texture page may be less than this if the font can fit within a smaller sized texture page.
         /// </summary>
         public unsafe int TexturePageMaxHeight
         {
@@ -253,7 +245,7 @@ public partial class FontImportOptions : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// IntProperty: XPadding
+        /// Horizontal padding between each font character on the texture page in pixels
         /// </summary>
         public unsafe int XPadding
         {
@@ -262,7 +254,7 @@ public partial class FontImportOptions : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// IntProperty: YPadding
+        /// Vertical padding between each font character on the texture page in pixels
         /// </summary>
         public unsafe int YPadding
         {
@@ -271,7 +263,7 @@ public partial class FontImportOptions : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// IntProperty: ExtendBoxTop
+        /// How much to extend the top of the UV coordinate rectangle for each character in pixels
         /// </summary>
         public unsafe int ExtendBoxTop
         {
@@ -280,7 +272,7 @@ public partial class FontImportOptions : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// IntProperty: ExtendBoxBottom
+        /// How much to extend the bottom of the UV coordinate rectangle for each character in pixels
         /// </summary>
         public unsafe int ExtendBoxBottom
         {
@@ -289,7 +281,7 @@ public partial class FontImportOptions : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// IntProperty: ExtendBoxRight
+        /// How much to extend the right of the UV coordinate rectangle for each character in pixels
         /// </summary>
         public unsafe int ExtendBoxRight
         {
@@ -298,7 +290,7 @@ public partial class FontImportOptions : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// IntProperty: ExtendBoxLeft
+        /// How much to extend the left of the UV coordinate rectangle for each character in pixels
         /// </summary>
         public unsafe int ExtendBoxLeft
         {
@@ -307,7 +299,7 @@ public partial class FontImportOptions : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bEnableLegacyMode
+        /// Enables legacy font import mode. This results in lower quality antialiasing and larger glyph bounds, but may be useful when debugging problems
         /// </summary>
         public unsafe bool bEnableLegacyMode
         {
@@ -316,7 +308,7 @@ public partial class FontImportOptions : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// IntProperty: Kerning
+        /// The initial horizontal spacing adjustment between rendered characters. This setting will be copied directly into the generated Font object's properties.
         /// </summary>
         public unsafe int Kerning
         {
@@ -325,7 +317,7 @@ public partial class FontImportOptions : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bUseDistanceFieldAlpha
+        /// If TRUE then the alpha channel of the font textures will store a distance field instead of a color mask
         /// </summary>
         public unsafe bool bUseDistanceFieldAlpha
         {
@@ -334,7 +326,7 @@ public partial class FontImportOptions : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// IntProperty: DistanceFieldScaleFactor
+        /// Scale factor determines how big to scale the font bitmap during import when generating distance field values Note that higher values give better quality but importing will take much longer.
         /// </summary>
         public unsafe int DistanceFieldScaleFactor
         {
@@ -343,7 +335,7 @@ public partial class FontImportOptions : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// FloatProperty: DistanceFieldScanRadiusScale
+        /// Shrinks or expands the scan radius used to determine the silhouette of the font edges.
         /// </summary>
         public unsafe float DistanceFieldScanRadiusScale
         {
@@ -353,7 +345,7 @@ public partial class FontImportOptions : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Enum: EFontImportCharacterSet
+    /// Font character set type for importing TrueType fonts
     /// </summary>
     public enum EFontImportCharacterSet : byte
     {

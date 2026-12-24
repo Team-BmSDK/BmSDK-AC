@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RCombatMove_ClayfaceDroneHug<br/>
-/// (size = 508)
-/// (flags = 8388626)
-/// </summary>
 public partial class RCombatMove_ClayfaceDroneHug : BmSDK.BmGame.RCombatMove_VillainAttack, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RCombatMove_ClayfaceDroneHug : BmSDK.BmGame.RCombatMove_Vil
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_CanRedirect;
-    /// <summary>
-    /// Function: CanRedirect
-    /// </summary>
     public unsafe override bool CanRedirect()
     {
         if (__name_CanRedirect.Index == 0) __name_CanRedirect = new("CanRedirect");
@@ -92,9 +81,6 @@ public partial class RCombatMove_ClayfaceDroneHug : BmSDK.BmGame.RCombatMove_Vil
     }
 
     private static BmSDK.Function __fn_GetAttackTransition;
-    /// <summary>
-    /// Function: GetAttackTransition
-    /// </summary>
     public unsafe virtual BmSDK.FName GetAttackTransition()
     {
         if (__fn_GetAttackTransition?.IsValid != true) __fn_GetAttackTransition = this.FindFunction("GetAttackTransition", true);
@@ -105,9 +91,6 @@ public partial class RCombatMove_ClayfaceDroneHug : BmSDK.BmGame.RCombatMove_Vil
     }
 
     private static BmSDK.FName __name_ExitMove;
-    /// <summary>
-    /// Function: ExitMove
-    /// </summary>
     public unsafe override void ExitMove()
     {
         if (__name_ExitMove.Index == 0) __name_ExitMove = new("ExitMove");
@@ -118,9 +101,6 @@ public partial class RCombatMove_ClayfaceDroneHug : BmSDK.BmGame.RCombatMove_Vil
     }
 
     private static BmSDK.FName __name_GetHitPS;
-    /// <summary>
-    /// Function: GetHitPS
-    /// </summary>
     public unsafe override BmSDK.Engine.ParticleSystem GetHitPS()
     {
         if (__name_GetHitPS.Index == 0) __name_GetHitPS = new("GetHitPS");
@@ -131,9 +111,6 @@ public partial class RCombatMove_ClayfaceDroneHug : BmSDK.BmGame.RCombatMove_Vil
     }
 
     private static BmSDK.FName __name_DamageCollisionBetween;
-    /// <summary>
-    /// Function: DamageCollisionBetween
-    /// </summary>
     public unsafe override void DamageCollisionBetween(BmSDK.BmGame.RPawnCombat Pawn1, BmSDK.BmGame.RPawnCombat Pawn2, System.Numerics.Vector3 DamageDir)
     {
         if (__name_DamageCollisionBetween.Index == 0) __name_DamageCollisionBetween = new("DamageCollisionBetween");
@@ -147,9 +124,6 @@ public partial class RCombatMove_ClayfaceDroneHug : BmSDK.BmGame.RCombatMove_Vil
     }
 
     private static BmSDK.FName __name_Initialise;
-    /// <summary>
-    /// Function: Initialise
-    /// </summary>
     public unsafe override void Initialise()
     {
         if (__name_Initialise.Index == 0) __name_Initialise = new("Initialise");
@@ -160,9 +134,6 @@ public partial class RCombatMove_ClayfaceDroneHug : BmSDK.BmGame.RCombatMove_Vil
     }
 
     private static BmSDK.Function __fn_CanBeUsed;
-    /// <summary>
-    /// Function: CanBeUsed
-    /// </summary>
     public unsafe static bool CanBeUsed(BmSDK.BmGame.RBMCombatManager CombatManager, BmSDK.BmGame.RPawnCombat User, BmSDK.BmGame.RPawnCombat NewTarget)
     {
         if (__fn_CanBeUsed?.IsValid != true) __fn_CanBeUsed = StaticClass().DefaultObject.FindFunction("CanBeUsed", true);
@@ -175,36 +146,24 @@ public partial class RCombatMove_ClayfaceDroneHug : BmSDK.BmGame.RCombatMove_Vil
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 12);
     }
 
-    /// <summary>
-    /// ArrayProperty: HitTargets
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.BmGame.RPawnCombat> HitTargets
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RPawnCombat>>(Ptr + 484); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 484); }
     }
 
-    /// <summary>
-    /// ObjectProperty: Drone
-    /// </summary>
     public unsafe BmSDK.BmScript.RPawnVillainClayfaceDrone Drone
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmScript.RPawnVillainClayfaceDrone>(Ptr + 496); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 496); }
     }
 
-    /// <summary>
-    /// BoolProperty: bCanRedirect
-    /// </summary>
     public unsafe bool bCanRedirect
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 500) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 500); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 500); }
     }
 
-    /// <summary>
-    /// FloatProperty: HugTime
-    /// </summary>
     public unsafe float HugTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 504); }

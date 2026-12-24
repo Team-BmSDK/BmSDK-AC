@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RSeqAct_ShowChallengeResults<br/>
-/// (size = 228)
-/// (flags = 8210)
-/// </summary>
 public partial class RSeqAct_ShowChallengeResults : BmSDK.Engine.SeqAct_Latent, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RSeqAct_ShowChallengeResults : BmSDK.Engine.SeqAct_Latent, 
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_GetObjClassVersion;
-    /// <summary>
-    /// Function: GetObjClassVersion
-    /// </summary>
     public unsafe static int GetObjClassVersion()
     {
         if (__fn_GetObjClassVersion?.IsValid != true) __fn_GetObjClassVersion = StaticClass().DefaultObject.FindFunction("GetObjClassVersion", true);
@@ -92,9 +81,6 @@ public partial class RSeqAct_ShowChallengeResults : BmSDK.Engine.SeqAct_Latent, 
     }
 
     private static BmSDK.FName __name_Update;
-    /// <summary>
-    /// Function: Update
-    /// </summary>
     public unsafe override bool Update(float DeltaTime)
     {
         if (__name_Update.Index == 0) __name_Update = new("Update");
@@ -106,9 +92,6 @@ public partial class RSeqAct_ShowChallengeResults : BmSDK.Engine.SeqAct_Latent, 
     }
 
     private static BmSDK.Function __fn_SetUpPlayerController;
-    /// <summary>
-    /// Function: SetUpPlayerController
-    /// </summary>
     public unsafe virtual void SetUpPlayerController()
     {
         if (__fn_SetUpPlayerController?.IsValid != true) __fn_SetUpPlayerController = this.FindFunction("SetUpPlayerController", true);
@@ -119,9 +102,6 @@ public partial class RSeqAct_ShowChallengeResults : BmSDK.Engine.SeqAct_Latent, 
     }
 
     private static BmSDK.FName __name_Activated;
-    /// <summary>
-    /// Function: Activated
-    /// </summary>
     public unsafe override void Activated()
     {
         if (__name_Activated.Index == 0) __name_Activated = new("Activated");
@@ -131,18 +111,12 @@ public partial class RSeqAct_ShowChallengeResults : BmSDK.Engine.SeqAct_Latent, 
         return;
     }
 
-    /// <summary>
-    /// BoolProperty: bSequenceFinished
-    /// </summary>
     public unsafe bool bSequenceFinished
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 220) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 220); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 220); }
     }
 
-    /// <summary>
-    /// ObjectProperty: RPC
-    /// </summary>
     public unsafe BmSDK.BmGame.RPlayerController RPC
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPlayerController>(Ptr + 224); }

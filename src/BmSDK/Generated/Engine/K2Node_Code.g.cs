@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: K2Node_Code<br/>
-/// (size = 76)
-/// (flags = 134217874)
-/// </summary>
 public partial class K2Node_Code : BmSDK.Engine.K2NodeBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

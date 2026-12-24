@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: ParticleModuleMaterialByParameter<br/>
-/// (size = 80)
-/// (flags = 134221970)
-/// </summary>
 public partial class ParticleModuleMaterialByParameter : BmSDK.Engine.ParticleModuleMaterialBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,7 +71,10 @@ public partial class ParticleModuleMaterialByParameter : BmSDK.Engine.ParticleMo
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// ArrayProperty: MaterialParameters
+    /// For Sprite and SubUV emitters only the first entry in these arrays will be valid.
+    /// <br/>For Mesh emitters the code will try to match the order of the materials to the ones in the mesh material arrays.
+    /// <para/>
+    /// See: UParticleModuleMaterialByParameter::Update
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.FName> MaterialParameters
     {
@@ -88,7 +83,7 @@ public partial class ParticleModuleMaterialByParameter : BmSDK.Engine.ParticleMo
     }
 
     /// <summary>
-    /// ArrayProperty: DefaultMaterials
+    /// The default materials to use when the MaterialParameter is not found.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.MaterialInterface> DefaultMaterials
     {

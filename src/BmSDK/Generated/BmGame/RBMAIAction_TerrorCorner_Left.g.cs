@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RBMAIAction_TerrorCorner_Left<br/>
-/// (size = 640)
-/// (flags = 8388626)
-/// </summary>
 public partial class RBMAIAction_TerrorCorner_Left : BmSDK.BmGame.RBMAIAction_TerrorCorner, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBMAIAction_TerrorCorner_Left : BmSDK.BmGame.RBMAIAction_Te
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_GetOutTransition;
-    /// <summary>
-    /// Function: GetOutTransition
-    /// </summary>
     public unsafe override BmSDK.FName GetOutTransition()
     {
         if (__name_GetOutTransition.Index == 0) __name_GetOutTransition = new("GetOutTransition");

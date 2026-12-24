@@ -1,12 +1,8 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: SeqEvent_Mover<br/>
-/// (size = 232)
-/// (flags = 134217874)
+/// event that encapsulates basic mover functionality such as activating when a player gets on/off, automatically reversing direction after a delay, and handling hitting other actors in transit
+/// <br/>the Originator of this event should be the mover (InterpActor or subclass), which notifies us when things we might care about happen
 /// </summary>
 public partial class SeqEvent_Mover : BmSDK.Engine.SequenceEvent, BmSDK.IGameObject
 {
@@ -80,7 +76,7 @@ public partial class SeqEvent_Mover : BmSDK.Engine.SequenceEvent, BmSDK.IGameObj
 
     private static BmSDK.Function __fn_NotifyFinishedOpen;
     /// <summary>
-    /// Function: NotifyFinishedOpen
+    /// notification that the mover has completed all opening actions and is now ready to close
     /// </summary>
     public unsafe virtual void NotifyFinishedOpen()
     {
@@ -93,7 +89,7 @@ public partial class SeqEvent_Mover : BmSDK.Engine.SequenceEvent, BmSDK.IGameObj
 
     private static BmSDK.Function __fn_NotifyDetached;
     /// <summary>
-    /// Function: NotifyDetached
+    /// notification that an Actor has been detached from the mover
     /// </summary>
     public unsafe virtual void NotifyDetached(BmSDK.Engine.Actor Other)
     {
@@ -107,7 +103,7 @@ public partial class SeqEvent_Mover : BmSDK.Engine.SequenceEvent, BmSDK.IGameObj
 
     private static BmSDK.Function __fn_NotifyAttached;
     /// <summary>
-    /// Function: NotifyAttached
+    /// notification that an Actor has attached itself to the mover
     /// </summary>
     public unsafe virtual void NotifyAttached(BmSDK.Engine.Actor Other)
     {
@@ -121,7 +117,7 @@ public partial class SeqEvent_Mover : BmSDK.Engine.SequenceEvent, BmSDK.IGameObj
 
     private static BmSDK.Function __fn_NotifyEncroachingOn;
     /// <summary>
-    /// Function: NotifyEncroachingOn
+    /// notification that our linked Mover has encroached on the given Actor
     /// </summary>
     public unsafe virtual void NotifyEncroachingOn(BmSDK.Engine.Actor Hit)
     {
@@ -134,9 +130,6 @@ public partial class SeqEvent_Mover : BmSDK.Engine.SequenceEvent, BmSDK.IGameObj
     }
 
     private static BmSDK.FName __name_RegisterEvent;
-    /// <summary>
-    /// Function: RegisterEvent
-    /// </summary>
     public unsafe override void RegisterEvent()
     {
         if (__name_RegisterEvent.Index == 0) __name_RegisterEvent = new("RegisterEvent");
@@ -147,7 +140,8 @@ public partial class SeqEvent_Mover : BmSDK.Engine.SequenceEvent, BmSDK.IGameObj
     }
 
     /// <summary>
-    /// FloatProperty: StayOpenTime
+    /// how long the mover should stay open before automatically closing (reverse playback)
+    /// <br/>values &lt;= 0.0 turn off this auto behavior and allow manual control (via the "Completed" and "Reversed" output links for the attached matinee action)
     /// </summary>
     public unsafe float StayOpenTime
     {

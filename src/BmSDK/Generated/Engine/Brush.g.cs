@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: Brush<br/>
-/// (size = 464)
-/// (flags = 142606482)
+/// The brush class.
 /// </summary>
 public partial class Brush : BmSDK.Engine.Actor, BmSDK.IGameObject
 {
@@ -78,14 +73,11 @@ public partial class Brush : BmSDK.Engine.Actor, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<Brush>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// Struct: FGeomSelection
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 12)]
     public partial record struct FGeomSelection
     {
         /// <summary>
-        /// IntProperty: Type
+        /// EGeometrySelectionType_
         /// </summary>
         public unsafe int Type
         {
@@ -94,7 +86,7 @@ public partial class Brush : BmSDK.Engine.Actor, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// IntProperty: Index
+        /// Index into the geometry data structures
         /// </summary>
         public unsafe int Index
         {
@@ -103,7 +95,7 @@ public partial class Brush : BmSDK.Engine.Actor, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// IntProperty: SelectionIndex
+        /// The selection index of this item
         /// </summary>
         public unsafe int SelectionIndex
         {
@@ -113,7 +105,7 @@ public partial class Brush : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ByteProperty: CsgOper
+    /// CSG operation performed in editor.
     /// </summary>
     public unsafe BmSDK.Engine.Brush.ECsgOper CsgOper
     {
@@ -121,33 +113,21 @@ public partial class Brush : BmSDK.Engine.Actor, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 428); }
     }
 
-    /// <summary>
-    /// StructProperty: BrushColor
-    /// </summary>
     public unsafe ref BmSDK.GameObject.FColor BrushColor
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FColor>(Ptr + 432);
 
-    /// <summary>
-    /// IntProperty: PolyFlags
-    /// </summary>
     public unsafe int PolyFlags
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 436); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 436); }
     }
 
-    /// <summary>
-    /// BoolProperty: bColored
-    /// </summary>
     public unsafe bool bColored
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 440) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 440); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 440); }
     }
 
-    /// <summary>
-    /// BoolProperty: bSolidWhenSelected
-    /// </summary>
     public unsafe bool bSolidWhenSelected
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 440) & 2) != 0; }
@@ -155,7 +135,7 @@ public partial class Brush : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bPlaceableFromClassBrowser
+    /// If TRUE, this brush class can be placed using the class browser like other simple class types
     /// </summary>
     public unsafe bool bPlaceableFromClassBrowser
     {
@@ -163,18 +143,12 @@ public partial class Brush : BmSDK.Engine.Actor, BmSDK.IGameObject
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 440); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 440); }
     }
 
-    /// <summary>
-    /// ObjectProperty: Brush
-    /// </summary>
     public unsafe BmSDK.Engine.Model _Brush
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Model>(Ptr + 444); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 444); }
     }
 
-    /// <summary>
-    /// ComponentProperty: BrushComponent
-    /// </summary>
     public unsafe BmSDK.Engine.BrushComponent BrushComponent
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.BrushComponent>(Ptr + 448); }
@@ -182,7 +156,7 @@ public partial class Brush : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: SavedSelections
+    /// Stores selection information from geometry mode. This is the only information that we can't regenerate by looking at the source brushes following an undo operation.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.Brush.FGeomSelection> SavedSelections
     {
@@ -191,14 +165,29 @@ public partial class Brush : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Enum: ECsgOper
+    /// CSG operation performed in editor.
     /// </summary>
     public enum ECsgOper : byte
     {
+        /// <summary>
+        /// Active brush.
+        /// </summary>
         CSG_Active = 0,
+        /// <summary>
+        /// Add to world.
+        /// </summary>
         CSG_Add = 1,
+        /// <summary>
+        /// Subtract from world.
+        /// </summary>
         CSG_Subtract = 2,
+        /// <summary>
+        /// Form from intersection with world.
+        /// </summary>
         CSG_Intersect = 3,
+        /// <summary>
+        /// Form from negative intersection with world.
+        /// </summary>
         CSG_Deintersect = 4,
         CSG_MAX = 5,
     }

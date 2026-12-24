@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: ParticleModuleBeamModifier<br/>
-/// (size = 160)
-/// (flags = 142610578)
+/// This module implements a single modifier for a beam emitter.
 /// </summary>
 public partial class ParticleModuleBeamModifier : BmSDK.Engine.ParticleModuleBeamBase, BmSDK.IGameObject
 {
@@ -78,14 +73,11 @@ public partial class ParticleModuleBeamModifier : BmSDK.Engine.ParticleModuleBea
         where TComponent : class, Framework.IScriptComponent<ParticleModuleBeamModifier>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// Struct: FBeamModifierOptions
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 4)]
     public partial record struct FBeamModifierOptions
     {
         /// <summary>
-        /// BoolProperty: bModify
+        /// If TRUE, modify the value associated with this grouping.
         /// </summary>
         public unsafe bool bModify
         {
@@ -94,7 +86,7 @@ public partial class ParticleModuleBeamModifier : BmSDK.Engine.ParticleModuleBea
         }
 
         /// <summary>
-        /// BoolProperty: bScale
+        /// If TRUE, scale the associated value by the given value.
         /// </summary>
         public unsafe bool bScale
         {
@@ -103,7 +95,7 @@ public partial class ParticleModuleBeamModifier : BmSDK.Engine.ParticleModuleBea
         }
 
         /// <summary>
-        /// BoolProperty: bLock
+        /// If TRUE, lock the modifier to the life of the particle.
         /// </summary>
         public unsafe bool bLock
         {
@@ -113,7 +105,7 @@ public partial class ParticleModuleBeamModifier : BmSDK.Engine.ParticleModuleBea
     }
 
     /// <summary>
-    /// ByteProperty: ModifierType
+    /// Whether this module modifies the Source or the Target.
     /// </summary>
     public unsafe BmSDK.Engine.ParticleModuleBeamModifier.BeamModifierType ModifierType
     {
@@ -122,31 +114,31 @@ public partial class ParticleModuleBeamModifier : BmSDK.Engine.ParticleModuleBea
     }
 
     /// <summary>
-    /// StructProperty: PositionOptions
+    /// The options associated with the position.
     /// </summary>
     public unsafe ref BmSDK.Engine.ParticleModuleBeamModifier.FBeamModifierOptions PositionOptions
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.ParticleModuleBeamModifier.FBeamModifierOptions>(Ptr + 60);
 
     /// <summary>
-    /// StructProperty: Position
+    /// The value to use when modifying the position.
     /// </summary>
     public unsafe ref BmSDK.DistributionVector.FRawDistributionVector Position
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.DistributionVector.FRawDistributionVector>(Ptr + 64);
 
     /// <summary>
-    /// StructProperty: TangentOptions
+    /// The options associated with the Tangent.
     /// </summary>
     public unsafe ref BmSDK.Engine.ParticleModuleBeamModifier.FBeamModifierOptions TangentOptions
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.ParticleModuleBeamModifier.FBeamModifierOptions>(Ptr + 92);
 
     /// <summary>
-    /// StructProperty: Tangent
+    /// The value to use when modifying the Tangent.
     /// </summary>
     public unsafe ref BmSDK.DistributionVector.FRawDistributionVector Tangent
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.DistributionVector.FRawDistributionVector>(Ptr + 96);
 
     /// <summary>
-    /// BoolProperty: bAbsoluteTangent
+    /// If TRUE, don't transform the tangent modifier into the tangent basis.
     /// </summary>
     public unsafe bool bAbsoluteTangent
     {
@@ -155,23 +147,29 @@ public partial class ParticleModuleBeamModifier : BmSDK.Engine.ParticleModuleBea
     }
 
     /// <summary>
-    /// StructProperty: StrengthOptions
+    /// The options associated with the Strength.
     /// </summary>
     public unsafe ref BmSDK.Engine.ParticleModuleBeamModifier.FBeamModifierOptions StrengthOptions
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.ParticleModuleBeamModifier.FBeamModifierOptions>(Ptr + 128);
 
     /// <summary>
-    /// StructProperty: Strength
+    /// The value to use when modifying the Strength.
     /// </summary>
     public unsafe ref BmSDK.DistributionFloat.FRawDistributionFloat Strength
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.DistributionFloat.FRawDistributionFloat>(Ptr + 132);
 
     /// <summary>
-    /// Enum: BeamModifierType
+    /// What to modify.
     /// </summary>
     public enum BeamModifierType : byte
     {
+        /// <summary>
+        /// Modify the source of the beam.
+        /// </summary>
         PEB2MT_Source = 0,
+        /// <summary>
+        /// Modify the target of the beam.
+        /// </summary>
         PEB2MT_Target = 1,
         PEB2MT_MAX = 2,
     }

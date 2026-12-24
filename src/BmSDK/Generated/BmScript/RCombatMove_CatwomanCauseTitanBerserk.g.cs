@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RCombatMove_CatwomanCauseTitanBerserk<br/>
-/// (size = 536)
-/// (flags = 8388626)
-/// </summary>
 public partial class RCombatMove_CatwomanCauseTitanBerserk : BmSDK.BmGame.RCombatMove_BatmanAttack, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RCombatMove_CatwomanCauseTitanBerserk : BmSDK.BmGame.RComba
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_AllowMovementExit;
-    /// <summary>
-    /// Function: AllowMovementExit
-    /// </summary>
     public unsafe override void AllowMovementExit()
     {
         if (__name_AllowMovementExit.Index == 0) __name_AllowMovementExit = new("AllowMovementExit");
@@ -92,9 +81,6 @@ public partial class RCombatMove_CatwomanCauseTitanBerserk : BmSDK.BmGame.RComba
     }
 
     private static BmSDK.FName __name_AllowNextStrike;
-    /// <summary>
-    /// Function: AllowNextStrike
-    /// </summary>
     public unsafe override void AllowNextStrike()
     {
         if (__name_AllowNextStrike.Index == 0) __name_AllowNextStrike = new("AllowNextStrike");
@@ -105,9 +91,6 @@ public partial class RCombatMove_CatwomanCauseTitanBerserk : BmSDK.BmGame.RComba
     }
 
     private static BmSDK.FName __name_MoveOverridenForPawn;
-    /// <summary>
-    /// Function: MoveOverridenForPawn
-    /// </summary>
     public unsafe override void MoveOverridenForPawn(BmSDK.BmGame.RPawnCombat OverridenPawn, BmSDK.BmGame.RCombatMove NewMove)
     {
         if (__name_MoveOverridenForPawn.Index == 0) __name_MoveOverridenForPawn = new("MoveOverridenForPawn");
@@ -120,9 +103,6 @@ public partial class RCombatMove_CatwomanCauseTitanBerserk : BmSDK.BmGame.RComba
     }
 
     private static BmSDK.FName __name_ExitMove;
-    /// <summary>
-    /// Function: ExitMove
-    /// </summary>
     public unsafe override void ExitMove()
     {
         if (__name_ExitMove.Index == 0) __name_ExitMove = new("ExitMove");
@@ -133,9 +113,6 @@ public partial class RCombatMove_CatwomanCauseTitanBerserk : BmSDK.BmGame.RComba
     }
 
     private static BmSDK.FName __name_ExitMoveForPawn;
-    /// <summary>
-    /// Function: ExitMoveForPawn
-    /// </summary>
     public unsafe override void ExitMoveForPawn(BmSDK.BmGame.RPawnCombat ExitPawn)
     {
         if (__name_ExitMoveForPawn.Index == 0) __name_ExitMoveForPawn = new("ExitMoveForPawn");
@@ -147,9 +124,6 @@ public partial class RCombatMove_CatwomanCauseTitanBerserk : BmSDK.BmGame.RComba
     }
 
     private static BmSDK.FName __name_Initialise;
-    /// <summary>
-    /// Function: Initialise
-    /// </summary>
     public unsafe override void Initialise()
     {
         if (__name_Initialise.Index == 0) __name_Initialise = new("Initialise");
@@ -160,9 +134,6 @@ public partial class RCombatMove_CatwomanCauseTitanBerserk : BmSDK.BmGame.RComba
     }
 
     private static BmSDK.Function __fn_GetDamageDir;
-    /// <summary>
-    /// Function: GetDamageDir
-    /// </summary>
     public unsafe virtual System.Numerics.Vector3 GetDamageDir()
     {
         if (__fn_GetDamageDir?.IsValid != true) __fn_GetDamageDir = this.FindFunction("GetDamageDir", true);
@@ -173,9 +144,6 @@ public partial class RCombatMove_CatwomanCauseTitanBerserk : BmSDK.BmGame.RComba
     }
 
     private static BmSDK.Function __fn_SlowMoOff;
-    /// <summary>
-    /// Function: SlowMoOff
-    /// </summary>
     public unsafe virtual void SlowMoOff()
     {
         if (__fn_SlowMoOff?.IsValid != true) __fn_SlowMoOff = this.FindFunction("SlowMoOff", true);
@@ -186,9 +154,6 @@ public partial class RCombatMove_CatwomanCauseTitanBerserk : BmSDK.BmGame.RComba
     }
 
     private static BmSDK.Function __fn_SlowishMoOn;
-    /// <summary>
-    /// Function: SlowishMoOn
-    /// </summary>
     public unsafe virtual void SlowishMoOn()
     {
         if (__fn_SlowishMoOn?.IsValid != true) __fn_SlowishMoOn = this.FindFunction("SlowishMoOn", true);
@@ -199,9 +164,6 @@ public partial class RCombatMove_CatwomanCauseTitanBerserk : BmSDK.BmGame.RComba
     }
 
     private static BmSDK.Function __fn_SlowMoOn;
-    /// <summary>
-    /// Function: SlowMoOn
-    /// </summary>
     public unsafe virtual void SlowMoOn()
     {
         if (__fn_SlowMoOn?.IsValid != true) __fn_SlowMoOn = this.FindFunction("SlowMoOn", true);
@@ -212,9 +174,6 @@ public partial class RCombatMove_CatwomanCauseTitanBerserk : BmSDK.BmGame.RComba
     }
 
     private static BmSDK.Function __fn_StopTrail;
-    /// <summary>
-    /// Function: StopTrail
-    /// </summary>
     public unsafe virtual void StopTrail()
     {
         if (__fn_StopTrail?.IsValid != true) __fn_StopTrail = this.FindFunction("StopTrail", true);
@@ -225,9 +184,6 @@ public partial class RCombatMove_CatwomanCauseTitanBerserk : BmSDK.BmGame.RComba
     }
 
     private static BmSDK.Function __fn_StartTrailHand;
-    /// <summary>
-    /// Function: StartTrailHand
-    /// </summary>
     public unsafe virtual void StartTrailHand()
     {
         if (__fn_StartTrailHand?.IsValid != true) __fn_StartTrailHand = this.FindFunction("StartTrailHand", true);
@@ -238,9 +194,6 @@ public partial class RCombatMove_CatwomanCauseTitanBerserk : BmSDK.BmGame.RComba
     }
 
     private static BmSDK.Function __fn_StartTrail;
-    /// <summary>
-    /// Function: StartTrail
-    /// </summary>
     public unsafe virtual void StartTrail()
     {
         if (__fn_StartTrail?.IsValid != true) __fn_StartTrail = this.FindFunction("StartTrail", true);
@@ -251,9 +204,6 @@ public partial class RCombatMove_CatwomanCauseTitanBerserk : BmSDK.BmGame.RComba
     }
 
     private static BmSDK.Function __fn_FinalBlow;
-    /// <summary>
-    /// Function: FinalBlow
-    /// </summary>
     public unsafe virtual void FinalBlow()
     {
         if (__fn_FinalBlow?.IsValid != true) __fn_FinalBlow = this.FindFunction("FinalBlow", true);
@@ -264,9 +214,6 @@ public partial class RCombatMove_CatwomanCauseTitanBerserk : BmSDK.BmGame.RComba
     }
 
     private static BmSDK.FName __name_StrikeContact;
-    /// <summary>
-    /// Function: StrikeContact
-    /// </summary>
     public unsafe override void StrikeContact(bool bPreStrike)
     {
         if (__name_StrikeContact.Index == 0) __name_StrikeContact = new("StrikeContact");
@@ -278,9 +225,6 @@ public partial class RCombatMove_CatwomanCauseTitanBerserk : BmSDK.BmGame.RComba
     }
 
     private static BmSDK.FName __name_CanHitLaserGrid;
-    /// <summary>
-    /// Function: CanHitLaserGrid
-    /// </summary>
     public unsafe override bool CanHitLaserGrid()
     {
         if (__name_CanHitLaserGrid.Index == 0) __name_CanHitLaserGrid = new("CanHitLaserGrid");
@@ -291,9 +235,6 @@ public partial class RCombatMove_CatwomanCauseTitanBerserk : BmSDK.BmGame.RComba
     }
 
     private static BmSDK.FName __name_CanBeStruckBy;
-    /// <summary>
-    /// Function: CanBeStruckBy
-    /// </summary>
     public unsafe override bool CanBeStruckBy(BmSDK.BmGame.RPawnCombat Attacker, BmSDK.BmGame.RPawnCombat Defender)
     {
         if (__name_CanBeStruckBy.Index == 0) __name_CanBeStruckBy = new("CanBeStruckBy");
@@ -306,9 +247,6 @@ public partial class RCombatMove_CatwomanCauseTitanBerserk : BmSDK.BmGame.RComba
     }
 
     private static BmSDK.FName __name_IsPawnVulnerableToPawn;
-    /// <summary>
-    /// Function: IsPawnVulnerableToPawn
-    /// </summary>
     public unsafe override bool IsPawnVulnerableToPawn(BmSDK.BmGame.RPawnCombat Defender, BmSDK.BmGame.RPawnCombat Attacker)
     {
         if (__name_IsPawnVulnerableToPawn.Index == 0) __name_IsPawnVulnerableToPawn = new("IsPawnVulnerableToPawn");
@@ -321,9 +259,6 @@ public partial class RCombatMove_CatwomanCauseTitanBerserk : BmSDK.BmGame.RComba
     }
 
     private static BmSDK.FName __name_CanReceiveAttackFromPawn;
-    /// <summary>
-    /// Function: CanReceiveAttackFromPawn
-    /// </summary>
     public unsafe override bool CanReceiveAttackFromPawn(BmSDK.BmGame.RPawnCombat TestPawn, BmSDK.BmGame.RPawnCombat NewAttacker)
     {
         if (__name_CanReceiveAttackFromPawn.Index == 0) __name_CanReceiveAttackFromPawn = new("CanReceiveAttackFromPawn");
@@ -335,63 +270,39 @@ public partial class RCombatMove_CatwomanCauseTitanBerserk : BmSDK.BmGame.RComba
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 8);
     }
 
-    /// <summary>
-    /// StructProperty: TransitionId
-    /// </summary>
     public unsafe ref BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId TransitionId
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId>(Ptr + 492);
 
-    /// <summary>
-    /// StructProperty: AttackAnimID
-    /// </summary>
     public unsafe ref BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId AttackAnimID
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId>(Ptr + 496);
 
-    /// <summary>
-    /// ObjectProperty: Venom
-    /// </summary>
     public unsafe BmSDK.BmGame.RPawnBossVenomBase Venom
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPawnBossVenomBase>(Ptr + 500); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 500); }
     }
 
-    /// <summary>
-    /// StructProperty: TargetDir
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 TargetDir
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 504);
 
-    /// <summary>
-    /// ComponentProperty: StrikeTrail
-    /// </summary>
     public unsafe BmSDK.Engine.ParticleSystemComponent StrikeTrail
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.ParticleSystemComponent>(Ptr + 516); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 516); }
     }
 
-    /// <summary>
-    /// IntProperty: SpawnCamCount
-    /// </summary>
     public unsafe int SpawnCamCount
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 520); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 520); }
     }
 
-    /// <summary>
-    /// NameProperty: CameraAnim
-    /// </summary>
     public unsafe BmSDK.FName CameraAnim
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 524); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 524); }
     }
 
-    /// <summary>
-    /// BoolProperty: bPlayedCameraAnim
-    /// </summary>
     public unsafe bool bPlayedCameraAnim
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 532) & 1) != 0; }

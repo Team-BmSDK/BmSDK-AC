@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RSeqVar_RandomVector<br/>
-/// (size = 164)
-/// (flags = 134217874)
-/// </summary>
 public partial class RSeqVar_RandomVector : BmSDK.Engine.SeqVar_Vector, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,15 +70,9 @@ public partial class RSeqVar_RandomVector : BmSDK.Engine.SeqVar_Vector, BmSDK.IG
         where TComponent : class, Framework.IScriptComponent<RSeqVar_RandomVector>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// StructProperty: Min
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 Min
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 140);
 
-    /// <summary>
-    /// StructProperty: Max
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 Max
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 152);
 }

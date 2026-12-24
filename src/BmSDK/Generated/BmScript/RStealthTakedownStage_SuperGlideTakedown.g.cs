@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RStealthTakedownStage_SuperGlideTakedown<br/>
-/// (size = 1064)
-/// (flags = 8388626)
-/// </summary>
 public partial class RStealthTakedownStage_SuperGlideTakedown : BmSDK.BmScript.RStealthTakedownStage_GlideBoostTackle, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RStealthTakedownStage_SuperGlideTakedown : BmSDK.BmScript.R
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_FinishAttackAttacker;
-    /// <summary>
-    /// Function: FinishAttackAttacker
-    /// </summary>
     public unsafe override void FinishAttackAttacker()
     {
         if (__name_FinishAttackAttacker.Index == 0) __name_FinishAttackAttacker = new("FinishAttackAttacker");
@@ -92,9 +81,6 @@ public partial class RStealthTakedownStage_SuperGlideTakedown : BmSDK.BmScript.R
     }
 
     private static BmSDK.FName __name_Cancel;
-    /// <summary>
-    /// Function: Cancel
-    /// </summary>
     public unsafe override void Cancel(bool SetState = default)
     {
         if (__name_Cancel.Index == 0) __name_Cancel = new("Cancel");
@@ -106,9 +92,6 @@ public partial class RStealthTakedownStage_SuperGlideTakedown : BmSDK.BmScript.R
     }
 
     private static BmSDK.FName __name_FinishAttackVictim;
-    /// <summary>
-    /// Function: FinishAttackVictim
-    /// </summary>
     public unsafe override bool FinishAttackVictim()
     {
         if (__name_FinishAttackVictim.Index == 0) __name_FinishAttackVictim = new("FinishAttackVictim");
@@ -119,9 +102,6 @@ public partial class RStealthTakedownStage_SuperGlideTakedown : BmSDK.BmScript.R
     }
 
     private static BmSDK.FName __name_Tick;
-    /// <summary>
-    /// Function: Tick
-    /// </summary>
     public unsafe override void Tick(float DeltaTime)
     {
         if (__name_Tick.Index == 0) __name_Tick = new("Tick");
@@ -133,9 +113,6 @@ public partial class RStealthTakedownStage_SuperGlideTakedown : BmSDK.BmScript.R
     }
 
     private static BmSDK.FName __name_Begin;
-    /// <summary>
-    /// Function: Begin
-    /// </summary>
     public unsafe override void Begin()
     {
         if (__name_Begin.Index == 0) __name_Begin = new("Begin");
@@ -146,9 +123,6 @@ public partial class RStealthTakedownStage_SuperGlideTakedown : BmSDK.BmScript.R
     }
 
     private static BmSDK.FName __name_GetStageAnim;
-    /// <summary>
-    /// Function: GetStageAnim
-    /// </summary>
     public unsafe override int GetStageAnim()
     {
         if (__name_GetStageAnim.Index == 0) __name_GetStageAnim = new("GetStageAnim");
@@ -158,27 +132,18 @@ public partial class RStealthTakedownStage_SuperGlideTakedown : BmSDK.BmScript.R
         return BmSDK.Framework.MarshalUtil.ToManaged<int>(paramsPtr + 0);
     }
 
-    /// <summary>
-    /// ArrayProperty: AttackTargets
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.BmGame.RPawnVillain> AttackTargets
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RPawnVillain>>(Ptr + 1044); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1044); }
     }
 
-    /// <summary>
-    /// ObjectProperty: TrailEmitter
-    /// </summary>
     public unsafe BmSDK.Engine.Emitter TrailEmitter
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Emitter>(Ptr + 1056); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1056); }
     }
 
-    /// <summary>
-    /// IntProperty: KOdVillains
-    /// </summary>
     public unsafe int KOdVillains
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1060); }

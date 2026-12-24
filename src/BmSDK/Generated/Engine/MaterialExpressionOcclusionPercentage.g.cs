@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: MaterialExpressionOcclusionPercentage<br/>
-/// (size = 92)
-/// (flags = 134217874)
-/// </summary>
 public partial class MaterialExpressionOcclusionPercentage : BmSDK.Engine.MaterialExpression, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

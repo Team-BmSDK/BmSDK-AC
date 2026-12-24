@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: RInteractionManager<br/>
-/// (size = 128)
-/// (flags = 134217874)
-/// </summary>
 public partial class RInteractionManager : BmSDK.Component, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RInteractionManager : BmSDK.Component, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_GetInteractionClass;
-    /// <summary>
-    /// Function: GetInteractionClass
-    /// </summary>
     public unsafe virtual BmSDK.Engine.RInteractionClass GetInteractionClass(BmSDK.FName ClassName)
     {
         if (__fn_GetInteractionClass?.IsValid != true) __fn_GetInteractionClass = this.FindFunction("GetInteractionClass", true);
@@ -99,18 +88,12 @@ public partial class RInteractionManager : BmSDK.Component, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.RInteractionClass>(paramsPtr + 8);
     }
 
-    /// <summary>
-    /// MapProperty: InteractionClasses
-    /// </summary>
     public unsafe BmSDK.TMap<object, object> /* TODO */ InteractionClasses
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TMap<object, object> /* TODO */>(Ptr + 56); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 56); }
     }
 
-    /// <summary>
-    /// ArrayProperty: ReferencedClasses
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.RInteractionClass> ReferencedClasses
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.RInteractionClass>>(Ptr + 116); }

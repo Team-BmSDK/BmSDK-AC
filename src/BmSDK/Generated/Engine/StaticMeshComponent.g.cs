@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: StaticMeshComponent<br/>
-/// (size = 476)
-/// (flags = 2155876754)
-/// </summary>
 public partial class StaticMeshComponent : BmSDK.Engine.MeshComponent, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,9 @@ public partial class StaticMeshComponent : BmSDK.Engine.MeshComponent, BmSDK.IGa
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_CanBecomeDynamic;
-    /// <summary>
-    /// Function: CanBecomeDynamic
-    /// </summary>
+    /// <returns>
+    /// true if this mesh can become dynamic
+    /// </returns>
     public unsafe virtual bool CanBecomeDynamic()
     {
         if (__fn_CanBecomeDynamic?.IsValid != true) __fn_CanBecomeDynamic = this.FindFunction("CanBecomeDynamic", true);
@@ -100,8 +92,11 @@ public partial class StaticMeshComponent : BmSDK.Engine.MeshComponent, BmSDK.IGa
 
     private static BmSDK.Function __fn_SetForceStaticDecals;
     /// <summary>
-    /// Function: SetForceStaticDecals
+    /// Changes the value of bForceStaticDecals.
     /// </summary>
+    /// <param name="bInForceStaticDecals">
+    /// The value to assign to bForceStaticDecals.
+    /// </param>
     public unsafe virtual void SetForceStaticDecals(bool bInForceStaticDecals)
     {
         if (__fn_SetForceStaticDecals?.IsValid != true) __fn_SetForceStaticDecals = this.FindFunction("SetForceStaticDecals", true);
@@ -121,7 +116,7 @@ public partial class StaticMeshComponent : BmSDK.Engine.MeshComponent, BmSDK.IGa
 
     private static BmSDK.Function __fn_DisableRBCollisionWithSMC;
     /// <summary>
-    /// Function: DisableRBCollisionWithSMC
+    /// Disables physics collision between a specific pair of primitive components.
     /// </summary>
     public unsafe virtual void DisableRBCollisionWithSMC(BmSDK.Engine.PrimitiveComponent OtherSMC, bool bDisabled)
     {
@@ -143,7 +138,7 @@ public partial class StaticMeshComponent : BmSDK.Engine.MeshComponent, BmSDK.IGa
 
     private static BmSDK.FName __name_SetStaticMesh;
     /// <summary>
-    /// Function: SetStaticMesh
+    /// Change the StaticMesh used by this instance.
     /// </summary>
     public unsafe virtual bool SetStaticMesh(BmSDK.Engine.StaticMesh NewMesh, bool bForce = default)
     {
@@ -163,33 +158,21 @@ public partial class StaticMeshComponent : BmSDK.Engine.MeshComponent, BmSDK.IGa
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 8);
     }
 
-    /// <summary>
-    /// Struct: FStaticMeshComponentLODInfo
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 28)]
     public partial record struct FStaticMeshComponentLODInfo
     {
-        /// <summary>
-        /// ObjectProperty: ShadowMap
-        /// </summary>
         public unsafe BmSDK.Engine.ShadowMap2D ShadowMap
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.ShadowMap2D>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// ObjectProperty: ShadowVertexBuffer
-        /// </summary>
         public unsafe BmSDK.Engine.ShadowMap1D ShadowVertexBuffer
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.ShadowMap1D>(Ptr + 4); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 4); }; }
         }
 
-        /// <summary>
-        /// StructProperty: LightMap
-        /// </summary>
         public unsafe System.IntPtr LightMap
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<System.IntPtr>(Ptr + 8); }; }
@@ -197,7 +180,7 @@ public partial class StaticMeshComponent : BmSDK.Engine.MeshComponent, BmSDK.IGa
         }
 
         /// <summary>
-        /// StructProperty: OverrideVertexColors
+        /// Vertex colors to use for this mesh LOD
         /// </summary>
         public unsafe System.IntPtr OverrideVertexColors
         {
@@ -205,9 +188,6 @@ public partial class StaticMeshComponent : BmSDK.Engine.MeshComponent, BmSDK.IGa
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 12); }; }
         }
 
-        /// <summary>
-        /// ArrayProperty: VertexColorPositions
-        /// </summary>
         public unsafe BmSDK.TArray<System.Numerics.Vector3> VertexColorPositions
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<System.Numerics.Vector3>>(Ptr + 16); }; }
@@ -215,23 +195,17 @@ public partial class StaticMeshComponent : BmSDK.Engine.MeshComponent, BmSDK.IGa
         }
     }
 
-    /// <summary>
-    /// ObjectProperty: StaticMesh
-    /// </summary>
     public unsafe BmSDK.Engine.StaticMesh StaticMesh
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.StaticMesh>(Ptr + 416); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 416); }
     }
 
-    /// <summary>
-    /// StructProperty: WireframeColor
-    /// </summary>
     public unsafe ref BmSDK.GameObject.FColor WireframeColor
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FColor>(Ptr + 420);
 
     /// <summary>
-    /// IntProperty: OverriddenLightMapRes
+    /// Light map resolution used if bOverrideLightMapRes is TRUE
     /// </summary>
     public unsafe int OverriddenLightMapRes
     {
@@ -239,9 +213,6 @@ public partial class StaticMeshComponent : BmSDK.Engine.MeshComponent, BmSDK.IGa
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 424); }
     }
 
-    /// <summary>
-    /// BoolProperty: bPerVertexRockAtmosFog
-    /// </summary>
     public unsafe bool bPerVertexRockAtmosFog
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 428) & 1) != 0; }
@@ -249,7 +220,7 @@ public partial class StaticMeshComponent : BmSDK.Engine.MeshComponent, BmSDK.IGa
     }
 
     /// <summary>
-    /// BoolProperty: bIgnoreInstanceForTextureStreaming
+    /// Ignore this instance of this static mesh when calculating streaming information. This can be useful when doing things like applying character textures to static geometry, to avoid them using distance-based streaming.
     /// </summary>
     public unsafe bool bIgnoreInstanceForTextureStreaming
     {
@@ -258,7 +229,7 @@ public partial class StaticMeshComponent : BmSDK.Engine.MeshComponent, BmSDK.IGa
     }
 
     /// <summary>
-    /// BoolProperty: bOverrideLightMapResolution
+    /// Deprecated. Replaced by 'bOverrideLightMapRes'.
     /// </summary>
     public unsafe bool bOverrideLightMapResolution
     {
@@ -267,7 +238,7 @@ public partial class StaticMeshComponent : BmSDK.Engine.MeshComponent, BmSDK.IGa
     }
 
     /// <summary>
-    /// BoolProperty: bOverrideLightMapRes
+    /// Whether to override the lightmap resolution defined in the static mesh.
     /// </summary>
     public unsafe bool bOverrideLightMapRes
     {
@@ -276,7 +247,7 @@ public partial class StaticMeshComponent : BmSDK.Engine.MeshComponent, BmSDK.IGa
     }
 
     /// <summary>
-    /// BoolProperty: bForceStaticDecals
+    /// if True then decals will always use the fast path and will be treated as static wrt this mesh
     /// </summary>
     public unsafe bool bForceStaticDecals
     {
@@ -285,7 +256,7 @@ public partial class StaticMeshComponent : BmSDK.Engine.MeshComponent, BmSDK.IGa
     }
 
     /// <summary>
-    /// BoolProperty: bCanHighlightSelectedSections
+    /// Whether or not we can highlight selected sections - this should really only be done in the editor
     /// </summary>
     public unsafe bool bCanHighlightSelectedSections
     {
@@ -294,7 +265,7 @@ public partial class StaticMeshComponent : BmSDK.Engine.MeshComponent, BmSDK.IGa
     }
 
     /// <summary>
-    /// BoolProperty: bNeverBecomeDynamic
+    /// Never become dynamic, even if my mesh has bCanBecomeDynamic=true
     /// </summary>
     public unsafe bool bNeverBecomeDynamic
     {
@@ -302,9 +273,6 @@ public partial class StaticMeshComponent : BmSDK.Engine.MeshComponent, BmSDK.IGa
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 428); var newMask = value ? (currentMask | 64) : (currentMask & ~64); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 428); }
     }
 
-    /// <summary>
-    /// ArrayProperty: IrrelevantLights
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.GameObject.FGuid> IrrelevantLights
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.GameObject.FGuid>>(Ptr + 432); }
@@ -312,13 +280,13 @@ public partial class StaticMeshComponent : BmSDK.Engine.MeshComponent, BmSDK.IGa
     }
 
     /// <summary>
-    /// StructProperty: LODData
+    /// Static mesh LOD data. Contains static lighting data along with instanced mesh vertex colors.
     /// </summary>
     public unsafe ref BmSDK.Engine.StaticMeshComponent.FStaticMeshComponentLODInfo LODData
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.StaticMeshComponent.FStaticMeshComponentLODInfo>(Ptr + 444);
 
     /// <summary>
-    /// IntProperty: VertexPositionVersionNumber
+    /// Incremented any time the position of vertices from the source mesh change, used to determine if an update from the source static mesh is required
     /// </summary>
     public unsafe int VertexPositionVersionNumber
     {

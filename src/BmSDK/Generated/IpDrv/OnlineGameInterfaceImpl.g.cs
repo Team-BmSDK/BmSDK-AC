@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.IpDrv;
 
 /// <summary>
-/// Class: OnlineGameInterfaceImpl<br/>
-/// (size = 420)
-/// (flags = 134217878)
+/// Class that implements a cross platform version of the game interface
 /// </summary>
 public partial class OnlineGameInterfaceImpl : BmSDK.GameObject, BmSDK.Engine.OnlineGameInterface, BmSDK.IGameObject
 {
@@ -80,8 +75,14 @@ public partial class OnlineGameInterfaceImpl : BmSDK.GameObject, BmSDK.Engine.On
 
     private static BmSDK.FName __name_OnQosStatusChanged;
     /// <summary>
-    /// Function: OnQosStatusChanged
+    /// Delegate fired when QoS status has changed for a given search
     /// </summary>
+    /// <param name="NumComplete">
+    /// the number completed thus far
+    /// </param>
+    /// <param name="NumTotal">
+    /// the number of QoS requests total
+    /// </param>
     public unsafe virtual void OnQosStatusChanged(int NumComplete, int NumTotal)
     {
         if (__name_OnQosStatusChanged.Index == 0) __name_OnQosStatusChanged = new("OnQosStatusChanged");
@@ -95,8 +96,14 @@ public partial class OnlineGameInterfaceImpl : BmSDK.GameObject, BmSDK.Engine.On
 
     private static BmSDK.FName __name_OnJoinMigratedOnlineGameComplete;
     /// <summary>
-    /// Function: OnJoinMigratedOnlineGameComplete
+    /// Delegate fired when the joing process for a migrated online game has completed
     /// </summary>
+    /// <param name="SessionName">
+    /// the name of the session this callback is for
+    /// </param>
+    /// <param name="bWasSuccessful">
+    /// true if the async action completed without error, false if there was an error
+    /// </param>
     public unsafe virtual void OnJoinMigratedOnlineGameComplete(BmSDK.FName SessionName, bool bWasSuccessful)
     {
         if (__name_OnJoinMigratedOnlineGameComplete.Index == 0) __name_OnJoinMigratedOnlineGameComplete = new("OnJoinMigratedOnlineGameComplete");
@@ -110,8 +117,14 @@ public partial class OnlineGameInterfaceImpl : BmSDK.GameObject, BmSDK.Engine.On
 
     private static BmSDK.FName __name_OnMigrateOnlineGameComplete;
     /// <summary>
-    /// Function: OnMigrateOnlineGameComplete
+    /// Delegate fired when a create request has completed
     /// </summary>
+    /// <param name="SessionName">
+    /// the name of the session this callback is for
+    /// </param>
+    /// <param name="bWasSuccessful">
+    /// true if the async action completed without error, false if there was an error
+    /// </param>
     public unsafe virtual void OnMigrateOnlineGameComplete(BmSDK.FName SessionName, bool bWasSuccessful)
     {
         if (__name_OnMigrateOnlineGameComplete.Index == 0) __name_OnMigrateOnlineGameComplete = new("OnMigrateOnlineGameComplete");
@@ -125,8 +138,14 @@ public partial class OnlineGameInterfaceImpl : BmSDK.GameObject, BmSDK.Engine.On
 
     private static BmSDK.FName __name_OnRecalculateSkillRatingComplete;
     /// <summary>
-    /// Function: OnRecalculateSkillRatingComplete
+    /// Delegate fired when a skill rating request has completed
     /// </summary>
+    /// <param name="SessionName">
+    /// the name of the session this callback is for
+    /// </param>
+    /// <param name="bWasSuccessful">
+    /// true if the async action completed without error, false if there was an error
+    /// </param>
     public unsafe virtual void OnRecalculateSkillRatingComplete(BmSDK.FName SessionName, bool bWasSuccessful)
     {
         if (__name_OnRecalculateSkillRatingComplete.Index == 0) __name_OnRecalculateSkillRatingComplete = new("OnRecalculateSkillRatingComplete");
@@ -140,8 +159,17 @@ public partial class OnlineGameInterfaceImpl : BmSDK.GameObject, BmSDK.Engine.On
 
     private static BmSDK.FName __name_AcceptGameInvite;
     /// <summary>
-    /// Function: AcceptGameInvite
+    /// Tells the online subsystem to accept the game invite that is currently pending
     /// </summary>
+    /// <param name="LocalUserNum">
+    /// the local user accepting the invite
+    /// </param>
+    /// <param name="SessionName">
+    /// the name of the session this invite is to be known as
+    /// </param>
+    /// <returns>
+    /// true if the game invite was able to be accepted, false otherwise
+    /// </returns>
     public unsafe virtual bool AcceptGameInvite(byte LocalUserNum, BmSDK.FName SessionName)
     {
         if (__name_AcceptGameInvite.Index == 0) __name_AcceptGameInvite = new("AcceptGameInvite");
@@ -155,8 +183,14 @@ public partial class OnlineGameInterfaceImpl : BmSDK.GameObject, BmSDK.Engine.On
 
     private static BmSDK.FName __name_ClearGameInviteAcceptedDelegate;
     /// <summary>
-    /// Function: ClearGameInviteAcceptedDelegate
+    /// Removes the specified delegate from the notification list
     /// </summary>
+    /// <param name="LocalUserNum">
+    /// the user to request notification for
+    /// </param>
+    /// <param name="GameInviteAcceptedDelegate">
+    /// the delegate to use for notifications
+    /// </param>
     public unsafe virtual void ClearGameInviteAcceptedDelegate(byte LocalUserNum, System.IntPtr GameInviteAcceptedDelegate)
     {
         if (__name_ClearGameInviteAcceptedDelegate.Index == 0) __name_ClearGameInviteAcceptedDelegate = new("ClearGameInviteAcceptedDelegate");
@@ -170,8 +204,14 @@ public partial class OnlineGameInterfaceImpl : BmSDK.GameObject, BmSDK.Engine.On
 
     private static BmSDK.FName __name_AddGameInviteAcceptedDelegate;
     /// <summary>
-    /// Function: AddGameInviteAcceptedDelegate
+    /// Sets the delegate used to notify the gameplay code when a game invite has been accepted
     /// </summary>
+    /// <param name="LocalUserNum">
+    /// the user to request notification for
+    /// </param>
+    /// <param name="GameInviteAcceptedDelegate">
+    /// the delegate to use for notifications
+    /// </param>
     public unsafe virtual void AddGameInviteAcceptedDelegate(byte LocalUserNum, System.IntPtr GameInviteAcceptedDelegate)
     {
         if (__name_AddGameInviteAcceptedDelegate.Index == 0) __name_AddGameInviteAcceptedDelegate = new("AddGameInviteAcceptedDelegate");
@@ -185,8 +225,11 @@ public partial class OnlineGameInterfaceImpl : BmSDK.GameObject, BmSDK.Engine.On
 
     private static BmSDK.FName __name_OnGameInviteAccepted;
     /// <summary>
-    /// Function: OnGameInviteAccepted
+    /// Called when a user accepts a game invitation. Allows the gameplay code a chance to clean up any existing state before accepting the invite. The invite must be accepted by calling AcceptGameInvite() on the OnlineGameInterface after clean up has completed
     /// </summary>
+    /// <param name="InviteResult">
+    /// the search/settings for the game we're joining via invite
+    /// </param>
     public unsafe virtual void OnGameInviteAccepted(out BmSDK.Engine.OnlineGameSearch.FOnlineGameSearchResult InviteResult)
     {
         if (__name_OnGameInviteAccepted.Index == 0) __name_OnGameInviteAccepted = new("OnGameInviteAccepted");
@@ -199,8 +242,11 @@ public partial class OnlineGameInterfaceImpl : BmSDK.GameObject, BmSDK.Engine.On
 
     private static BmSDK.FName __name_ClearArbitrationRegistrationCompleteDelegate;
     /// <summary>
-    /// Function: ClearArbitrationRegistrationCompleteDelegate
+    /// Removes the specified delegate from the notification list
     /// </summary>
+    /// <param name="ArbitrationRegistrationCompleteDelegate">
+    /// the delegate to use for notifications
+    /// </param>
     public unsafe virtual void ClearArbitrationRegistrationCompleteDelegate(System.IntPtr ArbitrationRegistrationCompleteDelegate)
     {
         if (__name_ClearArbitrationRegistrationCompleteDelegate.Index == 0) __name_ClearArbitrationRegistrationCompleteDelegate = new("ClearArbitrationRegistrationCompleteDelegate");
@@ -213,8 +259,11 @@ public partial class OnlineGameInterfaceImpl : BmSDK.GameObject, BmSDK.Engine.On
 
     private static BmSDK.FName __name_AddArbitrationRegistrationCompleteDelegate;
     /// <summary>
-    /// Function: AddArbitrationRegistrationCompleteDelegate
+    /// Sets the notification callback to use when arbitration registration has completed
     /// </summary>
+    /// <param name="ArbitrationRegistrationCompleteDelegate">
+    /// the delegate to use for notifications
+    /// </param>
     public unsafe virtual void AddArbitrationRegistrationCompleteDelegate(System.IntPtr ArbitrationRegistrationCompleteDelegate)
     {
         if (__name_AddArbitrationRegistrationCompleteDelegate.Index == 0) __name_AddArbitrationRegistrationCompleteDelegate = new("AddArbitrationRegistrationCompleteDelegate");
@@ -227,8 +276,14 @@ public partial class OnlineGameInterfaceImpl : BmSDK.GameObject, BmSDK.Engine.On
 
     private static BmSDK.FName __name_OnArbitrationRegistrationComplete;
     /// <summary>
-    /// Function: OnArbitrationRegistrationComplete
+    /// Delegate fired when the online game has completed registration for arbitration
     /// </summary>
+    /// <param name="SessionName">
+    /// the name of the session the that had arbitration pending
+    /// </param>
+    /// <param name="bWasSuccessful">
+    /// true if the async action completed without error, false if there was an error
+    /// </param>
     public unsafe virtual void OnArbitrationRegistrationComplete(BmSDK.FName SessionName, bool bWasSuccessful)
     {
         if (__name_OnArbitrationRegistrationComplete.Index == 0) __name_OnArbitrationRegistrationComplete = new("OnArbitrationRegistrationComplete");
@@ -242,8 +297,11 @@ public partial class OnlineGameInterfaceImpl : BmSDK.GameObject, BmSDK.Engine.On
 
     private static BmSDK.FName __name_RegisterForArbitration;
     /// <summary>
-    /// Function: RegisterForArbitration
+    /// Tells the game to register with the underlying arbitration server if available
     /// </summary>
+    /// <param name="SessionName">
+    /// the name of the session to register for arbitration with
+    /// </param>
     public unsafe virtual bool RegisterForArbitration(BmSDK.FName SessionName)
     {
         if (__name_RegisterForArbitration.Index == 0) __name_RegisterForArbitration = new("RegisterForArbitration");
@@ -256,8 +314,11 @@ public partial class OnlineGameInterfaceImpl : BmSDK.GameObject, BmSDK.Engine.On
 
     private static BmSDK.Function __fn_ClearEndOnlineGameCompleteDelegate;
     /// <summary>
-    /// Function: ClearEndOnlineGameCompleteDelegate
+    /// Removes the delegate from the notify list
     /// </summary>
+    /// <param name="EndOnlineGameCompleteDelegate">
+    /// the delegate to use for notifications
+    /// </param>
     public unsafe virtual void ClearEndOnlineGameCompleteDelegate(System.IntPtr EndOnlineGameCompleteDelegate)
     {
         if (__fn_ClearEndOnlineGameCompleteDelegate?.IsValid != true) __fn_ClearEndOnlineGameCompleteDelegate = this.FindFunction("ClearEndOnlineGameCompleteDelegate", true);
@@ -270,8 +331,11 @@ public partial class OnlineGameInterfaceImpl : BmSDK.GameObject, BmSDK.Engine.On
 
     private static BmSDK.Function __fn_AddEndOnlineGameCompleteDelegate;
     /// <summary>
-    /// Function: AddEndOnlineGameCompleteDelegate
+    /// Sets the delegate used to notify the gameplay code that the online game has transitioned to the ending state.
     /// </summary>
+    /// <param name="EndOnlineGameCompleteDelegate">
+    /// the delegate to use for notifications
+    /// </param>
     public unsafe virtual void AddEndOnlineGameCompleteDelegate(System.IntPtr EndOnlineGameCompleteDelegate)
     {
         if (__fn_AddEndOnlineGameCompleteDelegate?.IsValid != true) __fn_AddEndOnlineGameCompleteDelegate = this.FindFunction("AddEndOnlineGameCompleteDelegate", true);
@@ -284,8 +348,14 @@ public partial class OnlineGameInterfaceImpl : BmSDK.GameObject, BmSDK.Engine.On
 
     private static BmSDK.FName __name_OnEndOnlineGameComplete;
     /// <summary>
-    /// Function: OnEndOnlineGameComplete
+    /// Delegate fired when the online game has transitioned to the ending game state
     /// </summary>
+    /// <param name="SessionName">
+    /// the name of the session the that was ended
+    /// </param>
+    /// <param name="bWasSuccessful">
+    /// true if the async action completed without error, false if there was an error
+    /// </param>
     public unsafe virtual void OnEndOnlineGameComplete(BmSDK.FName SessionName, bool bWasSuccessful)
     {
         if (__name_OnEndOnlineGameComplete.Index == 0) __name_OnEndOnlineGameComplete = new("OnEndOnlineGameComplete");
@@ -299,8 +369,14 @@ public partial class OnlineGameInterfaceImpl : BmSDK.GameObject, BmSDK.Engine.On
 
     private static BmSDK.Function __fn_EndOnlineGame;
     /// <summary>
-    /// Function: EndOnlineGame
+    /// Marks an online game as having been ended
     /// </summary>
+    /// <param name="SessionName">
+    /// the name of the session the to end
+    /// </param>
+    /// <returns>
+    /// true if the call succeeds, false otherwise
+    /// </returns>
     public unsafe virtual bool EndOnlineGame(BmSDK.FName SessionName)
     {
         if (__fn_EndOnlineGame?.IsValid != true) __fn_EndOnlineGame = this.FindFunction("EndOnlineGame", true);
@@ -320,8 +396,11 @@ public partial class OnlineGameInterfaceImpl : BmSDK.GameObject, BmSDK.Engine.On
 
     private static BmSDK.Function __fn_ClearStartOnlineGameCompleteDelegate;
     /// <summary>
-    /// Function: ClearStartOnlineGameCompleteDelegate
+    /// Removes the delegate from the notify list
     /// </summary>
+    /// <param name="StartOnlineGameCompleteDelegate">
+    /// the delegate to use for notifications
+    /// </param>
     public unsafe virtual void ClearStartOnlineGameCompleteDelegate(System.IntPtr StartOnlineGameCompleteDelegate)
     {
         if (__fn_ClearStartOnlineGameCompleteDelegate?.IsValid != true) __fn_ClearStartOnlineGameCompleteDelegate = this.FindFunction("ClearStartOnlineGameCompleteDelegate", true);
@@ -334,8 +413,11 @@ public partial class OnlineGameInterfaceImpl : BmSDK.GameObject, BmSDK.Engine.On
 
     private static BmSDK.Function __fn_AddStartOnlineGameCompleteDelegate;
     /// <summary>
-    /// Function: AddStartOnlineGameCompleteDelegate
+    /// Sets the delegate used to notify the gameplay code that the online game has transitioned to the started state.
     /// </summary>
+    /// <param name="StartOnlineGameCompleteDelegate">
+    /// the delegate to use for notifications
+    /// </param>
     public unsafe virtual void AddStartOnlineGameCompleteDelegate(System.IntPtr StartOnlineGameCompleteDelegate)
     {
         if (__fn_AddStartOnlineGameCompleteDelegate?.IsValid != true) __fn_AddStartOnlineGameCompleteDelegate = this.FindFunction("AddStartOnlineGameCompleteDelegate", true);
@@ -348,8 +430,14 @@ public partial class OnlineGameInterfaceImpl : BmSDK.GameObject, BmSDK.Engine.On
 
     private static BmSDK.FName __name_OnStartOnlineGameComplete;
     /// <summary>
-    /// Function: OnStartOnlineGameComplete
+    /// Delegate fired when the online game has transitioned to the started state
     /// </summary>
+    /// <param name="SessionName">
+    /// the name of the session the that has transitioned to started
+    /// </param>
+    /// <param name="bWasSuccessful">
+    /// true if the async action completed without error, false if there was an error
+    /// </param>
     public unsafe virtual void OnStartOnlineGameComplete(BmSDK.FName SessionName, bool bWasSuccessful)
     {
         if (__name_OnStartOnlineGameComplete.Index == 0) __name_OnStartOnlineGameComplete = new("OnStartOnlineGameComplete");
@@ -363,8 +451,14 @@ public partial class OnlineGameInterfaceImpl : BmSDK.GameObject, BmSDK.Engine.On
 
     private static BmSDK.Function __fn_StartOnlineGame;
     /// <summary>
-    /// Function: StartOnlineGame
+    /// Marks an online game as in progress (as opposed to being in lobby or pending)
     /// </summary>
+    /// <param name="SessionName">
+    /// the name of the session that is being started
+    /// </param>
+    /// <returns>
+    /// true if the call succeeds, false otherwise
+    /// </returns>
     public unsafe virtual bool StartOnlineGame(BmSDK.FName SessionName)
     {
         if (__fn_StartOnlineGame?.IsValid != true) __fn_StartOnlineGame = this.FindFunction("StartOnlineGame", true);
@@ -384,8 +478,17 @@ public partial class OnlineGameInterfaceImpl : BmSDK.GameObject, BmSDK.Engine.On
 
     private static BmSDK.FName __name_OnUnregisterPlayerComplete;
     /// <summary>
-    /// Function: OnUnregisterPlayerComplete
+    /// Delegate fired when the unregistration process has completed
     /// </summary>
+    /// <param name="SessionName">
+    /// the name of the session the player left
+    /// </param>
+    /// <param name="PlayerID">
+    /// the player that was unregistered from the online service
+    /// </param>
+    /// <param name="bWasSuccessful">
+    /// true if the async action completed without error, false if there was an error
+    /// </param>
     public unsafe virtual void OnUnregisterPlayerComplete(BmSDK.FName SessionName, BmSDK.Engine.OnlineSubsystem.FUniqueNetId PlayerID, bool bWasSuccessful)
     {
         if (__name_OnUnregisterPlayerComplete.Index == 0) __name_OnUnregisterPlayerComplete = new("OnUnregisterPlayerComplete");
@@ -400,8 +503,17 @@ public partial class OnlineGameInterfaceImpl : BmSDK.GameObject, BmSDK.Engine.On
 
     private static BmSDK.FName __name_UnregisterPlayer;
     /// <summary>
-    /// Function: UnregisterPlayer
+    /// Unregisters a player with the online service as being part of the online game
     /// </summary>
+    /// <param name="SessionName">
+    /// the name of the session the player is leaving
+    /// </param>
+    /// <param name="PlayerID">
+    /// the player to unregister with the online service
+    /// </param>
+    /// <returns>
+    /// true if the call succeeds, false otherwise
+    /// </returns>
     public unsafe virtual bool UnregisterPlayer(BmSDK.FName SessionName, BmSDK.Engine.OnlineSubsystem.FUniqueNetId PlayerID)
     {
         if (__name_UnregisterPlayer.Index == 0) __name_UnregisterPlayer = new("UnregisterPlayer");
@@ -415,8 +527,17 @@ public partial class OnlineGameInterfaceImpl : BmSDK.GameObject, BmSDK.Engine.On
 
     private static BmSDK.FName __name_OnRegisterPlayerComplete;
     /// <summary>
-    /// Function: OnRegisterPlayerComplete
+    /// Delegate fired when the registration process has completed
     /// </summary>
+    /// <param name="SessionName">
+    /// the name of the session the player joined or not
+    /// </param>
+    /// <param name="PlayerID">
+    /// the player that was unregistered from the online service
+    /// </param>
+    /// <param name="bWasSuccessful">
+    /// true if the async action completed without error, false if there was an error
+    /// </param>
     public unsafe virtual void OnRegisterPlayerComplete(BmSDK.FName SessionName, BmSDK.Engine.OnlineSubsystem.FUniqueNetId PlayerID, bool bWasSuccessful)
     {
         if (__name_OnRegisterPlayerComplete.Index == 0) __name_OnRegisterPlayerComplete = new("OnRegisterPlayerComplete");
@@ -431,8 +552,17 @@ public partial class OnlineGameInterfaceImpl : BmSDK.GameObject, BmSDK.Engine.On
 
     private static BmSDK.FName __name_RegisterPlayer;
     /// <summary>
-    /// Function: RegisterPlayer
+    /// Registers a player with the online service as being part of the online game
     /// </summary>
+    /// <param name="SessionName">
+    /// the name of the session the player is joining
+    /// </param>
+    /// <param name="bWasInvited">
+    /// whether the player was invited to the game or searched for it
+    /// </param>
+    /// <returns>
+    /// true if the call succeeds, false otherwise
+    /// </returns>
     public unsafe virtual bool RegisterPlayer(BmSDK.FName SessionName, BmSDK.Engine.OnlineSubsystem.FUniqueNetId PlayerID, bool bWasInvited)
     {
         if (__name_RegisterPlayer.Index == 0) __name_RegisterPlayer = new("RegisterPlayer");
@@ -447,8 +577,17 @@ public partial class OnlineGameInterfaceImpl : BmSDK.GameObject, BmSDK.Engine.On
 
     private static BmSDK.Function __fn_GetResolvedConnectString;
     /// <summary>
-    /// Function: GetResolvedConnectString
+    /// Returns the platform specific connection information for joining the match. Call this function from the delegate of join completion
     /// </summary>
+    /// <param name="SessionName">
+    /// the name of the session to fetch the connection information for
+    /// </param>
+    /// <param name="ConnectInfo">
+    /// the out var containing the platform specific connection information
+    /// </param>
+    /// <returns>
+    /// true if the call was successful, false otherwise
+    /// </returns>
     public unsafe virtual bool GetResolvedConnectString(BmSDK.FName SessionName, out BmSDK.FString ConnectInfo)
     {
         if (__fn_GetResolvedConnectString?.IsValid != true) __fn_GetResolvedConnectString = this.FindFunction("GetResolvedConnectString", true);
@@ -469,8 +608,11 @@ public partial class OnlineGameInterfaceImpl : BmSDK.GameObject, BmSDK.Engine.On
 
     private static BmSDK.Function __fn_ClearJoinOnlineGameCompleteDelegate;
     /// <summary>
-    /// Function: ClearJoinOnlineGameCompleteDelegate
+    /// Removes the delegate from the notify list
     /// </summary>
+    /// <param name="JoinOnlineGameCompleteDelegate">
+    /// the delegate to use for notifications
+    /// </param>
     public unsafe virtual void ClearJoinOnlineGameCompleteDelegate(System.IntPtr JoinOnlineGameCompleteDelegate)
     {
         if (__fn_ClearJoinOnlineGameCompleteDelegate?.IsValid != true) __fn_ClearJoinOnlineGameCompleteDelegate = this.FindFunction("ClearJoinOnlineGameCompleteDelegate", true);
@@ -483,8 +625,11 @@ public partial class OnlineGameInterfaceImpl : BmSDK.GameObject, BmSDK.Engine.On
 
     private static BmSDK.Function __fn_AddJoinOnlineGameCompleteDelegate;
     /// <summary>
-    /// Function: AddJoinOnlineGameCompleteDelegate
+    /// Sets the delegate used to notify the gameplay code that the join request they kicked off has completed
     /// </summary>
+    /// <param name="JoinOnlineGameCompleteDelegate">
+    /// the delegate to use for notifications
+    /// </param>
     public unsafe virtual void AddJoinOnlineGameCompleteDelegate(System.IntPtr JoinOnlineGameCompleteDelegate)
     {
         if (__fn_AddJoinOnlineGameCompleteDelegate?.IsValid != true) __fn_AddJoinOnlineGameCompleteDelegate = this.FindFunction("AddJoinOnlineGameCompleteDelegate", true);
@@ -497,8 +642,14 @@ public partial class OnlineGameInterfaceImpl : BmSDK.GameObject, BmSDK.Engine.On
 
     private static BmSDK.FName __name_OnJoinOnlineGameComplete;
     /// <summary>
-    /// Function: OnJoinOnlineGameComplete
+    /// Delegate fired when the joing process for an online game has completed
     /// </summary>
+    /// <param name="SessionName">
+    /// the name of the session this callback is for
+    /// </param>
+    /// <param name="bWasSuccessful">
+    /// true if the async action completed without error, false if there was an error
+    /// </param>
     public unsafe virtual void OnJoinOnlineGameComplete(BmSDK.FName SessionName, bool bWasSuccessful)
     {
         if (__name_OnJoinOnlineGameComplete.Index == 0) __name_OnJoinOnlineGameComplete = new("OnJoinOnlineGameComplete");
@@ -512,8 +663,20 @@ public partial class OnlineGameInterfaceImpl : BmSDK.GameObject, BmSDK.Engine.On
 
     private static BmSDK.Function __fn_JoinOnlineGame;
     /// <summary>
-    /// Function: JoinOnlineGame
+    /// Joins the game specified
     /// </summary>
+    /// <param name="PlayerNum">
+    /// the index of the player searching for a match
+    /// </param>
+    /// <param name="SessionName">
+    /// the name of the session to join
+    /// </param>
+    /// <param name="DesiredGame">
+    /// the desired game to join
+    /// </param>
+    /// <returns>
+    /// true if the call completed successfully, false otherwise
+    /// </returns>
     public unsafe virtual bool JoinOnlineGame(byte PlayerNum, BmSDK.FName SessionName, out BmSDK.Engine.OnlineGameSearch.FOnlineGameSearchResult DesiredGame)
     {
         if (__fn_JoinOnlineGame?.IsValid != true) __fn_JoinOnlineGame = this.FindFunction("JoinOnlineGame", true);
@@ -535,8 +698,14 @@ public partial class OnlineGameInterfaceImpl : BmSDK.GameObject, BmSDK.Engine.On
 
     private static BmSDK.Function __fn_FreeSearchResults;
     /// <summary>
-    /// Function: FreeSearchResults
+    /// Cleans up any platform specific allocated data contained in the search results
     /// </summary>
+    /// <param name="Search">
+    /// the object to free search results for
+    /// </param>
+    /// <returns>
+    /// true if successful, false otherwise
+    /// </returns>
     public unsafe virtual bool FreeSearchResults(BmSDK.Engine.OnlineGameSearch Search)
     {
         if (__fn_FreeSearchResults?.IsValid != true) __fn_FreeSearchResults = this.FindFunction("FreeSearchResults", true);
@@ -556,8 +725,11 @@ public partial class OnlineGameInterfaceImpl : BmSDK.GameObject, BmSDK.Engine.On
 
     private static BmSDK.FName __name_OnCancelFindOnlineGamesComplete;
     /// <summary>
-    /// Function: OnCancelFindOnlineGamesComplete
+    /// Delegate fired when the cancellation of a search for an online game has completed
     /// </summary>
+    /// <param name="bWasSuccessful">
+    /// true if the async action completed without error, false if there was an error
+    /// </param>
     public unsafe virtual void OnCancelFindOnlineGamesComplete(bool bWasSuccessful)
     {
         if (__name_OnCancelFindOnlineGamesComplete.Index == 0) __name_OnCancelFindOnlineGamesComplete = new("OnCancelFindOnlineGamesComplete");
@@ -570,8 +742,11 @@ public partial class OnlineGameInterfaceImpl : BmSDK.GameObject, BmSDK.Engine.On
 
     private static BmSDK.Function __fn_AddFindOnlineGamesCompleteDelegate;
     /// <summary>
-    /// Function: AddFindOnlineGamesCompleteDelegate
+    /// Adds the delegate used to notify the gameplay code that the search they kicked off has completed
     /// </summary>
+    /// <param name="FindOnlineGamesCompleteDelegate">
+    /// the delegate to use for notifications
+    /// </param>
     public unsafe virtual void AddFindOnlineGamesCompleteDelegate(System.IntPtr FindOnlineGamesCompleteDelegate)
     {
         if (__fn_AddFindOnlineGamesCompleteDelegate?.IsValid != true) __fn_AddFindOnlineGamesCompleteDelegate = this.FindFunction("AddFindOnlineGamesCompleteDelegate", true);
@@ -584,8 +759,17 @@ public partial class OnlineGameInterfaceImpl : BmSDK.GameObject, BmSDK.Engine.On
 
     private static BmSDK.Function __fn_FindOnlineGames;
     /// <summary>
-    /// Function: FindOnlineGames
+    /// Searches for games matching the settings specified
     /// </summary>
+    /// <param name="SearchingPlayerNum">
+    /// the index of the player searching for a match
+    /// </param>
+    /// <param name="SearchSettings">
+    /// the desired settings that the returned sessions will have
+    /// </param>
+    /// <returns>
+    /// true if successful searching for sessions, false otherwise
+    /// </returns>
     public unsafe virtual bool FindOnlineGames(byte SearchingPlayerNum, BmSDK.Engine.OnlineGameSearch SearchSettings)
     {
         if (__fn_FindOnlineGames?.IsValid != true) __fn_FindOnlineGames = this.FindFunction("FindOnlineGames", true);
@@ -606,8 +790,11 @@ public partial class OnlineGameInterfaceImpl : BmSDK.GameObject, BmSDK.Engine.On
 
     private static BmSDK.Function __fn_ClearDestroyOnlineGameCompleteDelegate;
     /// <summary>
-    /// Function: ClearDestroyOnlineGameCompleteDelegate
+    /// Removes the delegate from the notification list
     /// </summary>
+    /// <param name="DestroyOnlineGameCompleteDelegate">
+    /// the delegate to use for notifications
+    /// </param>
     public unsafe virtual void ClearDestroyOnlineGameCompleteDelegate(System.IntPtr DestroyOnlineGameCompleteDelegate)
     {
         if (__fn_ClearDestroyOnlineGameCompleteDelegate?.IsValid != true) __fn_ClearDestroyOnlineGameCompleteDelegate = this.FindFunction("ClearDestroyOnlineGameCompleteDelegate", true);
@@ -620,8 +807,11 @@ public partial class OnlineGameInterfaceImpl : BmSDK.GameObject, BmSDK.Engine.On
 
     private static BmSDK.Function __fn_AddDestroyOnlineGameCompleteDelegate;
     /// <summary>
-    /// Function: AddDestroyOnlineGameCompleteDelegate
+    /// Sets the delegate used to notify the gameplay code that the online game they destroyed has completed the destruction process
     /// </summary>
+    /// <param name="DestroyOnlineGameCompleteDelegate">
+    /// the delegate to use for notifications
+    /// </param>
     public unsafe virtual void AddDestroyOnlineGameCompleteDelegate(System.IntPtr DestroyOnlineGameCompleteDelegate)
     {
         if (__fn_AddDestroyOnlineGameCompleteDelegate?.IsValid != true) __fn_AddDestroyOnlineGameCompleteDelegate = this.FindFunction("AddDestroyOnlineGameCompleteDelegate", true);
@@ -634,8 +824,14 @@ public partial class OnlineGameInterfaceImpl : BmSDK.GameObject, BmSDK.Engine.On
 
     private static BmSDK.FName __name_OnDestroyOnlineGameComplete;
     /// <summary>
-    /// Function: OnDestroyOnlineGameComplete
+    /// Delegate fired when a destroying an online game has completed
     /// </summary>
+    /// <param name="SessionName">
+    /// the name of the session this callback is for
+    /// </param>
+    /// <param name="bWasSuccessful">
+    /// true if the async action completed without error, false if there was an error
+    /// </param>
     public unsafe virtual void OnDestroyOnlineGameComplete(BmSDK.FName SessionName, bool bWasSuccessful)
     {
         if (__name_OnDestroyOnlineGameComplete.Index == 0) __name_OnDestroyOnlineGameComplete = new("OnDestroyOnlineGameComplete");
@@ -649,8 +845,15 @@ public partial class OnlineGameInterfaceImpl : BmSDK.GameObject, BmSDK.Engine.On
 
     private static BmSDK.Function __fn_DestroyOnlineGame;
     /// <summary>
-    /// Function: DestroyOnlineGame
+    /// Destroys the current online game
+    /// <br/>NOTE: online game de-registration is an async process and does not complete until the OnDestroyOnlineGameComplete delegate is called.
     /// </summary>
+    /// <param name="SessionName">
+    /// the name of the session to delete
+    /// </param>
+    /// <returns>
+    /// true if successful destroying the session, false otherwsie
+    /// </returns>
     public unsafe virtual bool DestroyOnlineGame(BmSDK.FName SessionName)
     {
         if (__fn_DestroyOnlineGame?.IsValid != true) __fn_DestroyOnlineGame = this.FindFunction("DestroyOnlineGame", true);
@@ -670,8 +873,14 @@ public partial class OnlineGameInterfaceImpl : BmSDK.GameObject, BmSDK.Engine.On
 
     private static BmSDK.FName __name_OnUpdateOnlineGameComplete;
     /// <summary>
-    /// Function: OnUpdateOnlineGameComplete
+    /// Delegate fired when a update request has completed
     /// </summary>
+    /// <param name="SessionName">
+    /// the name of the session this callback is for
+    /// </param>
+    /// <param name="bWasSuccessful">
+    /// true if the async action completed without error, false if there was an error
+    /// </param>
     public unsafe virtual void OnUpdateOnlineGameComplete(BmSDK.FName SessionName, bool bWasSuccessful)
     {
         if (__name_OnUpdateOnlineGameComplete.Index == 0) __name_OnUpdateOnlineGameComplete = new("OnUpdateOnlineGameComplete");
@@ -685,8 +894,11 @@ public partial class OnlineGameInterfaceImpl : BmSDK.GameObject, BmSDK.Engine.On
 
     private static BmSDK.Function __fn_ClearCreateOnlineGameCompleteDelegate;
     /// <summary>
-    /// Function: ClearCreateOnlineGameCompleteDelegate
+    /// Sets the delegate used to notify the gameplay code that the online game they created has completed the creation process
     /// </summary>
+    /// <param name="CreateOnlineGameCompleteDelegate">
+    /// the delegate to use for notifications
+    /// </param>
     public unsafe virtual void ClearCreateOnlineGameCompleteDelegate(System.IntPtr CreateOnlineGameCompleteDelegate)
     {
         if (__fn_ClearCreateOnlineGameCompleteDelegate?.IsValid != true) __fn_ClearCreateOnlineGameCompleteDelegate = this.FindFunction("ClearCreateOnlineGameCompleteDelegate", true);
@@ -699,8 +911,11 @@ public partial class OnlineGameInterfaceImpl : BmSDK.GameObject, BmSDK.Engine.On
 
     private static BmSDK.Function __fn_AddCreateOnlineGameCompleteDelegate;
     /// <summary>
-    /// Function: AddCreateOnlineGameCompleteDelegate
+    /// Sets the delegate used to notify the gameplay code that the online game they created has completed the creation process
     /// </summary>
+    /// <param name="CreateOnlineGameCompleteDelegate">
+    /// the delegate to use for notifications
+    /// </param>
     public unsafe virtual void AddCreateOnlineGameCompleteDelegate(System.IntPtr CreateOnlineGameCompleteDelegate)
     {
         if (__fn_AddCreateOnlineGameCompleteDelegate?.IsValid != true) __fn_AddCreateOnlineGameCompleteDelegate = this.FindFunction("AddCreateOnlineGameCompleteDelegate", true);
@@ -713,8 +928,14 @@ public partial class OnlineGameInterfaceImpl : BmSDK.GameObject, BmSDK.Engine.On
 
     private static BmSDK.FName __name_OnCreateOnlineGameComplete;
     /// <summary>
-    /// Function: OnCreateOnlineGameComplete
+    /// Delegate fired when a create request has completed
     /// </summary>
+    /// <param name="SessionName">
+    /// the name of the session this callback is for
+    /// </param>
+    /// <param name="bWasSuccessful">
+    /// true if the async action completed without error, false if there was an error
+    /// </param>
     public unsafe virtual void OnCreateOnlineGameComplete(BmSDK.FName SessionName, bool bWasSuccessful)
     {
         if (__name_OnCreateOnlineGameComplete.Index == 0) __name_OnCreateOnlineGameComplete = new("OnCreateOnlineGameComplete");
@@ -728,8 +949,21 @@ public partial class OnlineGameInterfaceImpl : BmSDK.GameObject, BmSDK.Engine.On
 
     private static BmSDK.Function __fn_CreateOnlineGame;
     /// <summary>
-    /// Function: CreateOnlineGame
+    /// Creates an online game based upon the settings object specified.
+    /// <br/>NOTE: online game registration is an async process and does not complete until the OnCreateOnlineGameComplete delegate is called.
     /// </summary>
+    /// <param name="HostingPlayerNum">
+    /// the index of the player hosting the match
+    /// </param>
+    /// <param name="SessionName">
+    /// the name to use for this session so that multiple sessions can exist at the same time
+    /// </param>
+    /// <param name="NewGameSettings">
+    /// the settings to use for the new game session
+    /// </param>
+    /// <returns>
+    /// true if successful creating the session, false otherwise
+    /// </returns>
     public unsafe virtual bool CreateOnlineGame(byte HostingPlayerNum, BmSDK.FName SessionName, BmSDK.Engine.OnlineGameSettings NewGameSettings)
     {
         if (__fn_CreateOnlineGame?.IsValid != true) __fn_CreateOnlineGame = this.FindFunction("CreateOnlineGame", true);
@@ -751,7 +985,7 @@ public partial class OnlineGameInterfaceImpl : BmSDK.GameObject, BmSDK.Engine.On
 
     private static BmSDK.Function __fn_GetGameSearch;
     /// <summary>
-    /// Function: GetGameSearch
+    /// Returns the currently set game search object
     /// </summary>
     public unsafe virtual BmSDK.Engine.OnlineGameSearch GetGameSearch()
     {
@@ -764,8 +998,14 @@ public partial class OnlineGameInterfaceImpl : BmSDK.GameObject, BmSDK.Engine.On
 
     private static BmSDK.Function __fn_GetGameSettings;
     /// <summary>
-    /// Function: GetGameSettings
+    /// Returns the game settings object for the session with a matching name
     /// </summary>
+    /// <param name="SessionName">
+    /// the name of the session to return
+    /// </param>
+    /// <returns>
+    /// the game settings for this session name
+    /// </returns>
     public unsafe virtual BmSDK.Engine.OnlineGameSettings GetGameSettings(BmSDK.FName SessionName)
     {
         if (__fn_GetGameSettings?.IsValid != true) __fn_GetGameSettings = this.FindFunction("GetGameSettings", true);
@@ -778,8 +1018,11 @@ public partial class OnlineGameInterfaceImpl : BmSDK.GameObject, BmSDK.Engine.On
 
     private static BmSDK.FName __name_OnFindOnlineGamesComplete;
     /// <summary>
-    /// Function: OnFindOnlineGamesComplete
+    /// Delegate fired when the search for an online game has completed
     /// </summary>
+    /// <param name="bWasSuccessful">
+    /// true if the async action completed without error, false if there was an error
+    /// </param>
     public unsafe virtual void OnFindOnlineGamesComplete(bool bWasSuccessful)
     {
         if (__name_OnFindOnlineGamesComplete.Index == 0) __name_OnFindOnlineGamesComplete = new("OnFindOnlineGamesComplete");
@@ -791,7 +1034,7 @@ public partial class OnlineGameInterfaceImpl : BmSDK.GameObject, BmSDK.Engine.On
     }
 
     /// <summary>
-    /// ObjectProperty: OwningSubsystem
+    /// The owning subsystem that this object is providing an implementation for
     /// </summary>
     public unsafe BmSDK.IpDrv.OnlineSubsystemCommonImpl OwningSubsystem
     {
@@ -800,7 +1043,7 @@ public partial class OnlineGameInterfaceImpl : BmSDK.GameObject, BmSDK.Engine.On
     }
 
     /// <summary>
-    /// ObjectProperty: GameSettings
+    /// The current game settings object in use
     /// </summary>
     public unsafe BmSDK.Engine.OnlineGameSettings GameSettings
     {
@@ -809,7 +1052,7 @@ public partial class OnlineGameInterfaceImpl : BmSDK.GameObject, BmSDK.Engine.On
     }
 
     /// <summary>
-    /// ObjectProperty: GameSearch
+    /// The current game search object in use
     /// </summary>
     public unsafe BmSDK.Engine.OnlineGameSearch GameSearch
     {
@@ -817,9 +1060,6 @@ public partial class OnlineGameInterfaceImpl : BmSDK.GameObject, BmSDK.Engine.On
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 52); }
     }
 
-    /// <summary>
-    /// ByteProperty: CurrentGameState
-    /// </summary>
     public unsafe BmSDK.Engine.OnlineSubsystem.EOnlineGameState CurrentGameState
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.OnlineSubsystem.EOnlineGameState>(Ptr + 56); }
@@ -827,7 +1067,7 @@ public partial class OnlineGameInterfaceImpl : BmSDK.GameObject, BmSDK.Engine.On
     }
 
     /// <summary>
-    /// ByteProperty: LanBeaconState
+    /// The current state the lan beacon is in
     /// </summary>
     public unsafe BmSDK.Engine.OnlineSubsystem.ELanBeaconState LanBeaconState
     {
@@ -836,12 +1076,12 @@ public partial class OnlineGameInterfaceImpl : BmSDK.GameObject, BmSDK.Engine.On
     }
 
     /// <summary>
-    /// InlineArray{ByteProperty}: LanNonce
+    /// Used by a client to uniquely identify itself during lan match discovery
     /// </summary>
     public InlineArray<byte> LanNonce => new(8, Ptr + 58, 1, this);
 
     /// <summary>
-    /// ByteProperty: LanNonce
+    /// Used by a client to uniquely identify itself during lan match discovery
     /// </summary>
     public unsafe byte LanNonce_0
     {
@@ -849,7 +1089,7 @@ public partial class OnlineGameInterfaceImpl : BmSDK.GameObject, BmSDK.Engine.On
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 58); }
     }
     /// <summary>
-    /// ByteProperty: LanNonce
+    /// Used by a client to uniquely identify itself during lan match discovery
     /// </summary>
     public unsafe byte LanNonce_1
     {
@@ -857,7 +1097,7 @@ public partial class OnlineGameInterfaceImpl : BmSDK.GameObject, BmSDK.Engine.On
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 59); }
     }
     /// <summary>
-    /// ByteProperty: LanNonce
+    /// Used by a client to uniquely identify itself during lan match discovery
     /// </summary>
     public unsafe byte LanNonce_2
     {
@@ -865,7 +1105,7 @@ public partial class OnlineGameInterfaceImpl : BmSDK.GameObject, BmSDK.Engine.On
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 60); }
     }
     /// <summary>
-    /// ByteProperty: LanNonce
+    /// Used by a client to uniquely identify itself during lan match discovery
     /// </summary>
     public unsafe byte LanNonce_3
     {
@@ -873,7 +1113,7 @@ public partial class OnlineGameInterfaceImpl : BmSDK.GameObject, BmSDK.Engine.On
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 61); }
     }
     /// <summary>
-    /// ByteProperty: LanNonce
+    /// Used by a client to uniquely identify itself during lan match discovery
     /// </summary>
     public unsafe byte LanNonce_4
     {
@@ -881,7 +1121,7 @@ public partial class OnlineGameInterfaceImpl : BmSDK.GameObject, BmSDK.Engine.On
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 62); }
     }
     /// <summary>
-    /// ByteProperty: LanNonce
+    /// Used by a client to uniquely identify itself during lan match discovery
     /// </summary>
     public unsafe byte LanNonce_5
     {
@@ -889,7 +1129,7 @@ public partial class OnlineGameInterfaceImpl : BmSDK.GameObject, BmSDK.Engine.On
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 63); }
     }
     /// <summary>
-    /// ByteProperty: LanNonce
+    /// Used by a client to uniquely identify itself during lan match discovery
     /// </summary>
     public unsafe byte LanNonce_6
     {
@@ -897,7 +1137,7 @@ public partial class OnlineGameInterfaceImpl : BmSDK.GameObject, BmSDK.Engine.On
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 64); }
     }
     /// <summary>
-    /// ByteProperty: LanNonce
+    /// Used by a client to uniquely identify itself during lan match discovery
     /// </summary>
     public unsafe byte LanNonce_7
     {
@@ -906,7 +1146,7 @@ public partial class OnlineGameInterfaceImpl : BmSDK.GameObject, BmSDK.Engine.On
     }
 
     /// <summary>
-    /// ArrayProperty: CreateOnlineGameCompleteDelegates
+    /// Array of delegates to multicast with for game creation notification
     /// </summary>
     public unsafe BmSDK.TArray<System.IntPtr> CreateOnlineGameCompleteDelegates
     {
@@ -915,7 +1155,7 @@ public partial class OnlineGameInterfaceImpl : BmSDK.GameObject, BmSDK.Engine.On
     }
 
     /// <summary>
-    /// ArrayProperty: UpdateOnlineGameCompleteDelegates
+    /// Array of delegates to multicast with for game update notification
     /// </summary>
     public unsafe BmSDK.TArray<System.IntPtr> UpdateOnlineGameCompleteDelegates
     {
@@ -924,7 +1164,7 @@ public partial class OnlineGameInterfaceImpl : BmSDK.GameObject, BmSDK.Engine.On
     }
 
     /// <summary>
-    /// ArrayProperty: DestroyOnlineGameCompleteDelegates
+    /// Array of delegates to multicast with for game destruction notification
     /// </summary>
     public unsafe BmSDK.TArray<System.IntPtr> DestroyOnlineGameCompleteDelegates
     {
@@ -933,7 +1173,7 @@ public partial class OnlineGameInterfaceImpl : BmSDK.GameObject, BmSDK.Engine.On
     }
 
     /// <summary>
-    /// ArrayProperty: JoinOnlineGameCompleteDelegates
+    /// Array of delegates to multicast with for game join notification
     /// </summary>
     public unsafe BmSDK.TArray<System.IntPtr> JoinOnlineGameCompleteDelegates
     {
@@ -942,7 +1182,7 @@ public partial class OnlineGameInterfaceImpl : BmSDK.GameObject, BmSDK.Engine.On
     }
 
     /// <summary>
-    /// ArrayProperty: MigrateOnlineGameCompleteDelegates
+    /// Array of delegates to multicast with for game migration notification
     /// </summary>
     public unsafe BmSDK.TArray<System.IntPtr> MigrateOnlineGameCompleteDelegates
     {
@@ -951,7 +1191,7 @@ public partial class OnlineGameInterfaceImpl : BmSDK.GameObject, BmSDK.Engine.On
     }
 
     /// <summary>
-    /// ArrayProperty: JoinMigratedOnlineGameCompleteDelegates
+    /// Array of delegates to multicast with for migrated game join notification
     /// </summary>
     public unsafe BmSDK.TArray<System.IntPtr> JoinMigratedOnlineGameCompleteDelegates
     {
@@ -960,7 +1200,7 @@ public partial class OnlineGameInterfaceImpl : BmSDK.GameObject, BmSDK.Engine.On
     }
 
     /// <summary>
-    /// ArrayProperty: RecalculateSkillRatingCompleteDelegates
+    /// Array of delegates to multicast with for skill rating update notification
     /// </summary>
     public unsafe BmSDK.TArray<System.IntPtr> RecalculateSkillRatingCompleteDelegates
     {
@@ -969,7 +1209,7 @@ public partial class OnlineGameInterfaceImpl : BmSDK.GameObject, BmSDK.Engine.On
     }
 
     /// <summary>
-    /// ArrayProperty: StartOnlineGameCompleteDelegates
+    /// Array of delegates to multicast with for game starting notification
     /// </summary>
     public unsafe BmSDK.TArray<System.IntPtr> StartOnlineGameCompleteDelegates
     {
@@ -978,7 +1218,7 @@ public partial class OnlineGameInterfaceImpl : BmSDK.GameObject, BmSDK.Engine.On
     }
 
     /// <summary>
-    /// ArrayProperty: EndOnlineGameCompleteDelegates
+    /// Array of delegates to multicast with for game ending notification
     /// </summary>
     public unsafe BmSDK.TArray<System.IntPtr> EndOnlineGameCompleteDelegates
     {
@@ -987,7 +1227,7 @@ public partial class OnlineGameInterfaceImpl : BmSDK.GameObject, BmSDK.Engine.On
     }
 
     /// <summary>
-    /// ArrayProperty: FindOnlineGamesCompleteDelegates
+    /// Array of delegates to multicast with for game search notification
     /// </summary>
     public unsafe BmSDK.TArray<System.IntPtr> FindOnlineGamesCompleteDelegates
     {
@@ -996,7 +1236,7 @@ public partial class OnlineGameInterfaceImpl : BmSDK.GameObject, BmSDK.Engine.On
     }
 
     /// <summary>
-    /// ArrayProperty: CancelFindOnlineGamesCompleteDelegates
+    /// Array of delegates to multicast with for game search notification
     /// </summary>
     public unsafe BmSDK.TArray<System.IntPtr> CancelFindOnlineGamesCompleteDelegates
     {
@@ -1005,7 +1245,7 @@ public partial class OnlineGameInterfaceImpl : BmSDK.GameObject, BmSDK.Engine.On
     }
 
     /// <summary>
-    /// IntProperty: LanAnnouncePort
+    /// Port to listen on for LAN queries/responses
     /// </summary>
     public unsafe int LanAnnouncePort
     {
@@ -1014,7 +1254,7 @@ public partial class OnlineGameInterfaceImpl : BmSDK.GameObject, BmSDK.Engine.On
     }
 
     /// <summary>
-    /// IntProperty: LanGameUniqueId
+    /// Unique id to keep UE3 games from seeing each others' lan packets
     /// </summary>
     public unsafe int LanGameUniqueId
     {
@@ -1023,7 +1263,7 @@ public partial class OnlineGameInterfaceImpl : BmSDK.GameObject, BmSDK.Engine.On
     }
 
     /// <summary>
-    /// IntProperty: LanPacketPlatformMask
+    /// Mask containing which platforms can cross communicate
     /// </summary>
     public unsafe int LanPacketPlatformMask
     {
@@ -1032,7 +1272,7 @@ public partial class OnlineGameInterfaceImpl : BmSDK.GameObject, BmSDK.Engine.On
     }
 
     /// <summary>
-    /// FloatProperty: LanQueryTimeLeft
+    /// The amount of time before the lan query is considered done
     /// </summary>
     public unsafe float LanQueryTimeLeft
     {
@@ -1041,7 +1281,7 @@ public partial class OnlineGameInterfaceImpl : BmSDK.GameObject, BmSDK.Engine.On
     }
 
     /// <summary>
-    /// FloatProperty: LanQueryTimeout
+    /// The amount of time to wait before timing out a lan query request
     /// </summary>
     public unsafe float LanQueryTimeout
     {
@@ -1050,7 +1290,7 @@ public partial class OnlineGameInterfaceImpl : BmSDK.GameObject, BmSDK.Engine.On
     }
 
     /// <summary>
-    /// StructProperty: LanBeacon
+    /// LAN announcement socket used to send/receive discovery packets
     /// </summary>
     public unsafe System.IntPtr LanBeacon
     {
@@ -1059,7 +1299,7 @@ public partial class OnlineGameInterfaceImpl : BmSDK.GameObject, BmSDK.Engine.On
     }
 
     /// <summary>
-    /// StructProperty: SessionInfo
+    /// The session information used to connect to a host
     /// </summary>
     public unsafe System.IntPtr SessionInfo
     {
@@ -1067,144 +1307,96 @@ public partial class OnlineGameInterfaceImpl : BmSDK.GameObject, BmSDK.Engine.On
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 224); }
     }
 
-    /// <summary>
-    /// DelegateProperty: __OnFindOnlineGamesComplete__Delegate
-    /// </summary>
     public unsafe System.IntPtr __OnFindOnlineGamesComplete__Delegate
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<System.IntPtr>(Ptr + 228); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 228); }
     }
 
-    /// <summary>
-    /// DelegateProperty: __OnCreateOnlineGameComplete__Delegate
-    /// </summary>
     public unsafe System.IntPtr __OnCreateOnlineGameComplete__Delegate
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<System.IntPtr>(Ptr + 240); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 240); }
     }
 
-    /// <summary>
-    /// DelegateProperty: __OnUpdateOnlineGameComplete__Delegate
-    /// </summary>
     public unsafe System.IntPtr __OnUpdateOnlineGameComplete__Delegate
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<System.IntPtr>(Ptr + 252); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 252); }
     }
 
-    /// <summary>
-    /// DelegateProperty: __OnDestroyOnlineGameComplete__Delegate
-    /// </summary>
     public unsafe System.IntPtr __OnDestroyOnlineGameComplete__Delegate
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<System.IntPtr>(Ptr + 264); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 264); }
     }
 
-    /// <summary>
-    /// DelegateProperty: __OnCancelFindOnlineGamesComplete__Delegate
-    /// </summary>
     public unsafe System.IntPtr __OnCancelFindOnlineGamesComplete__Delegate
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<System.IntPtr>(Ptr + 276); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 276); }
     }
 
-    /// <summary>
-    /// DelegateProperty: __OnJoinOnlineGameComplete__Delegate
-    /// </summary>
     public unsafe System.IntPtr __OnJoinOnlineGameComplete__Delegate
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<System.IntPtr>(Ptr + 288); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 288); }
     }
 
-    /// <summary>
-    /// DelegateProperty: __OnRegisterPlayerComplete__Delegate
-    /// </summary>
     public unsafe System.IntPtr __OnRegisterPlayerComplete__Delegate
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<System.IntPtr>(Ptr + 300); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 300); }
     }
 
-    /// <summary>
-    /// DelegateProperty: __OnUnregisterPlayerComplete__Delegate
-    /// </summary>
     public unsafe System.IntPtr __OnUnregisterPlayerComplete__Delegate
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<System.IntPtr>(Ptr + 312); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 312); }
     }
 
-    /// <summary>
-    /// DelegateProperty: __OnStartOnlineGameComplete__Delegate
-    /// </summary>
     public unsafe System.IntPtr __OnStartOnlineGameComplete__Delegate
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<System.IntPtr>(Ptr + 324); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 324); }
     }
 
-    /// <summary>
-    /// DelegateProperty: __OnEndOnlineGameComplete__Delegate
-    /// </summary>
     public unsafe System.IntPtr __OnEndOnlineGameComplete__Delegate
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<System.IntPtr>(Ptr + 336); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 336); }
     }
 
-    /// <summary>
-    /// DelegateProperty: __OnArbitrationRegistrationComplete__Delegate
-    /// </summary>
     public unsafe System.IntPtr __OnArbitrationRegistrationComplete__Delegate
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<System.IntPtr>(Ptr + 348); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 348); }
     }
 
-    /// <summary>
-    /// DelegateProperty: __OnGameInviteAccepted__Delegate
-    /// </summary>
     public unsafe System.IntPtr __OnGameInviteAccepted__Delegate
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<System.IntPtr>(Ptr + 360); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 360); }
     }
 
-    /// <summary>
-    /// DelegateProperty: __OnRecalculateSkillRatingComplete__Delegate
-    /// </summary>
     public unsafe System.IntPtr __OnRecalculateSkillRatingComplete__Delegate
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<System.IntPtr>(Ptr + 372); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 372); }
     }
 
-    /// <summary>
-    /// DelegateProperty: __OnMigrateOnlineGameComplete__Delegate
-    /// </summary>
     public unsafe System.IntPtr __OnMigrateOnlineGameComplete__Delegate
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<System.IntPtr>(Ptr + 384); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 384); }
     }
 
-    /// <summary>
-    /// DelegateProperty: __OnJoinMigratedOnlineGameComplete__Delegate
-    /// </summary>
     public unsafe System.IntPtr __OnJoinMigratedOnlineGameComplete__Delegate
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<System.IntPtr>(Ptr + 396); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 396); }
     }
 
-    /// <summary>
-    /// DelegateProperty: __OnQosStatusChanged__Delegate
-    /// </summary>
     public unsafe System.IntPtr __OnQosStatusChanged__Delegate
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<System.IntPtr>(Ptr + 408); }

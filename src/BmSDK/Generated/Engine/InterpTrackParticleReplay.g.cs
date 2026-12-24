@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: InterpTrackParticleReplay<br/>
-/// (size = 132)
-/// (flags = 134226066)
-/// </summary>
 public partial class InterpTrackParticleReplay : BmSDK.Engine.InterpTrack, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,7 +71,7 @@ public partial class InterpTrackParticleReplay : BmSDK.Engine.InterpTrack, BmSDK
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// ArrayProperty: TrackKeys
+    /// Array of keys
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.InterpTrackParticleReplay.FParticleReplayTrackKey> TrackKeys
     {
@@ -88,7 +80,7 @@ public partial class InterpTrackParticleReplay : BmSDK.Engine.InterpTrack, BmSDK
     }
 
     /// <summary>
-    /// BoolProperty: bIsCapturingReplay
+    /// True in the editor if track should be used to capture replay frames instead of play them back
     /// </summary>
     public unsafe bool bIsCapturingReplay
     {
@@ -97,7 +89,7 @@ public partial class InterpTrackParticleReplay : BmSDK.Engine.InterpTrack, BmSDK
     }
 
     /// <summary>
-    /// FloatProperty: FixedTimeStep
+    /// Current replay fixed time quantum between frames (one over frame rate)
     /// </summary>
     public unsafe float FixedTimeStep
     {
@@ -106,13 +98,13 @@ public partial class InterpTrackParticleReplay : BmSDK.Engine.InterpTrack, BmSDK
     }
 
     /// <summary>
-    /// Struct: FParticleReplayTrackKey
+    /// Data for a single key in this track
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 12)]
     public partial record struct FParticleReplayTrackKey
     {
         /// <summary>
-        /// FloatProperty: Time
+        /// Position along timeline
         /// </summary>
         public unsafe float Time
         {
@@ -121,7 +113,7 @@ public partial class InterpTrackParticleReplay : BmSDK.Engine.InterpTrack, BmSDK
         }
 
         /// <summary>
-        /// FloatProperty: Duration
+        /// Time length this clip should be captured/played for
         /// </summary>
         public unsafe float Duration
         {
@@ -130,7 +122,7 @@ public partial class InterpTrackParticleReplay : BmSDK.Engine.InterpTrack, BmSDK
         }
 
         /// <summary>
-        /// IntProperty: ClipIDNumber
+        /// Replay clip ID number that identifies the clip we should capture to or playback from
         /// </summary>
         public unsafe int ClipIDNumber
         {

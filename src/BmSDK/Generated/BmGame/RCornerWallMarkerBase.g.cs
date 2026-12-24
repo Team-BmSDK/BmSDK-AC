@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RCornerWallMarkerBase<br/>
-/// (size = 480)
-/// (flags = 142606482)
-/// </summary>
 public partial class RCornerWallMarkerBase : BmSDK.Engine.Actor, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RCornerWallMarkerBase : BmSDK.Engine.Actor, BmSDK.IGameObje
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_OnToggle;
-    /// <summary>
-    /// Function: OnToggle
-    /// </summary>
     public unsafe virtual void OnToggle(BmSDK.Engine.SeqAct_Toggle Action)
     {
         if (__fn_OnToggle?.IsValid != true) __fn_OnToggle = this.FindFunction("OnToggle", true);
@@ -92,9 +81,6 @@ public partial class RCornerWallMarkerBase : BmSDK.Engine.Actor, BmSDK.IGameObje
         return;
     }
 
-    /// <summary>
-    /// Enum: BatmanCoverCorners
-    /// </summary>
     public enum BatmanCoverCorners : byte
     {
         BCC_LeftCorner = 0,
@@ -104,9 +90,6 @@ public partial class RCornerWallMarkerBase : BmSDK.Engine.Actor, BmSDK.IGameObje
         BCC_MAX = 4,
     }
 
-    /// <summary>
-    /// Enum: CornerState
-    /// </summary>
     public enum CornerState : byte
     {
         CS_TwoWay = 0,
@@ -115,102 +98,66 @@ public partial class RCornerWallMarkerBase : BmSDK.Engine.Actor, BmSDK.IGameObje
         CS_MAX = 3,
     }
 
-    /// <summary>
-    /// ComponentProperty: SpriteComponentDisabled
-    /// </summary>
     public unsafe BmSDK.Engine.SpriteComponent SpriteComponentDisabled
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.SpriteComponent>(Ptr + 428); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 428); }
     }
 
-    /// <summary>
-    /// ComponentProperty: SpriteComponentBatman
-    /// </summary>
     public unsafe BmSDK.Engine.SpriteComponent SpriteComponentBatman
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.SpriteComponent>(Ptr + 432); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 432); }
     }
 
-    /// <summary>
-    /// ComponentProperty: ArrowComponent
-    /// </summary>
     public unsafe BmSDK.Engine.ArrowComponent ArrowComponent
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.ArrowComponent>(Ptr + 436); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 436); }
     }
 
-    /// <summary>
-    /// BoolProperty: bUsable
-    /// </summary>
     public unsafe bool bUsable
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 440) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 440); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 440); }
     }
 
-    /// <summary>
-    /// BoolProperty: BatmanCanUse
-    /// </summary>
     public unsafe bool BatmanCanUse
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 440) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 440); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 440); }
     }
 
-    /// <summary>
-    /// BoolProperty: bHasBeenUsedForCornerAttack
-    /// </summary>
     public unsafe bool bHasBeenUsedForCornerAttack
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 440) & 4) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 440); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 440); }
     }
 
-    /// <summary>
-    /// StructProperty: WallPos
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 WallPos
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 444);
 
-    /// <summary>
-    /// ObjectProperty: OwningCorner
-    /// </summary>
     public unsafe BmSDK.BmGame.RCornerPointBase OwningCorner
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RCornerPointBase>(Ptr + 456); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 456); }
     }
 
-    /// <summary>
-    /// ByteProperty: CurrentState
-    /// </summary>
     public unsafe BmSDK.BmGame.RCornerWallMarkerBase.CornerState CurrentState
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RCornerWallMarkerBase.CornerState>(Ptr + 460); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 460); }
     }
 
-    /// <summary>
-    /// ByteProperty: BatmanCornerType
-    /// </summary>
     public unsafe BmSDK.BmGame.RCornerWallMarkerBase.BatmanCoverCorners BatmanCornerType
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RCornerWallMarkerBase.BatmanCoverCorners>(Ptr + 461); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 461); }
     }
 
-    /// <summary>
-    /// StructProperty: BatmanCoverPosition
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 BatmanCoverPosition
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 464);
 
-    /// <summary>
-    /// FloatProperty: BatmanLROffset
-    /// </summary>
     public unsafe float BatmanLROffset
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 476); }

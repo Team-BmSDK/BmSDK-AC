@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RNavMeshPath_AvoidBlockedEdges<br/>
-/// (size = 68)
-/// (flags = 134217874)
-/// </summary>
 public partial class RNavMeshPath_AvoidBlockedEdges : BmSDK.Engine.NavMeshPathConstraint, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RNavMeshPath_AvoidBlockedEdges : BmSDK.Engine.NavMeshPathCo
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_Recycle;
-    /// <summary>
-    /// Function: Recycle
-    /// </summary>
     public unsafe override void Recycle()
     {
         if (__name_Recycle.Index == 0) __name_Recycle = new("Recycle");
@@ -92,9 +81,6 @@ public partial class RNavMeshPath_AvoidBlockedEdges : BmSDK.Engine.NavMeshPathCo
     }
 
     private static BmSDK.Function __fn_AvoidEdgesInHandle;
-    /// <summary>
-    /// Function: AvoidEdgesInHandle
-    /// </summary>
     public unsafe static bool AvoidEdgesInHandle(BmSDK.BmGame.RNavigationHandle NewNavHandle)
     {
         if (__fn_AvoidEdgesInHandle?.IsValid != true) __fn_AvoidEdgesInHandle = StaticClass().DefaultObject.FindFunction("AvoidEdgesInHandle", true);
@@ -105,9 +91,6 @@ public partial class RNavMeshPath_AvoidBlockedEdges : BmSDK.Engine.NavMeshPathCo
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 4);
     }
 
-    /// <summary>
-    /// ObjectProperty: NavHandle
-    /// </summary>
     public unsafe BmSDK.BmGame.RNavigationHandle NavHandle
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RNavigationHandle>(Ptr + 64); }

@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: ParticleModuleTypeDataPhysX<br/>
-/// (size = 76)
-/// (flags = 134230162)
+/// PhysX Emitter Source.
 /// </summary>
 public partial class ParticleModuleTypeDataPhysX : BmSDK.Engine.ParticleModuleTypeDataBase, BmSDK.IGameObject
 {
@@ -79,13 +74,13 @@ public partial class ParticleModuleTypeDataPhysX : BmSDK.Engine.ParticleModuleTy
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// Struct: FPhysXEmitterVerticalLodProperties
+    /// Configuration parameters for LOD behaviour
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 16)]
     public partial record struct FPhysXEmitterVerticalLodProperties
     {
         /// <summary>
-        /// FloatProperty: WeightForFifo
+        /// Priority for removing old particles from this emitter. Relative low values give other emitters precedence for giving up old particles.
         /// </summary>
         public unsafe float WeightForFifo
         {
@@ -94,7 +89,7 @@ public partial class ParticleModuleTypeDataPhysX : BmSDK.Engine.ParticleModuleTy
         }
 
         /// <summary>
-        /// FloatProperty: WeightForSpawnLod
+        /// Priority for spawn time particle culling and lifetime reduction. Relative low values give other emitters precedence for dropping particles and reducing lifetimes at spawn time.
         /// </summary>
         public unsafe float WeightForSpawnLod
         {
@@ -103,7 +98,11 @@ public partial class ParticleModuleTypeDataPhysX : BmSDK.Engine.ParticleModuleTy
         }
 
         /// <summary>
-        /// FloatProperty: SpawnLodRateVsLifeBias
+        /// Bias for spawn time LOD. Range: [0,1]
+        /// <list type="bullet">
+        /// <item>1.0: spawn volume reduction by culling spawned particles.</item>
+        /// <item>0.0: spawn volume reduction by lowering particle lifetimes.</item>
+        /// </list>
         /// </summary>
         public unsafe float SpawnLodRateVsLifeBias
         {
@@ -112,7 +111,7 @@ public partial class ParticleModuleTypeDataPhysX : BmSDK.Engine.ParticleModuleTy
         }
 
         /// <summary>
-        /// FloatProperty: RelativeFadeoutTime
+        /// Defines the fraction of the particle lifetime that is used for early fading out. This setting should correspond with the time span which is used to fade out particles, reducing size or opacity. Range: [0,1]
         /// </summary>
         public unsafe float RelativeFadeoutTime
         {
@@ -122,7 +121,7 @@ public partial class ParticleModuleTypeDataPhysX : BmSDK.Engine.ParticleModuleTy
     }
 
     /// <summary>
-    /// ObjectProperty: PhysXParSys
+    /// Actual wrapper for NxFluid PhsyX SDK object
     /// </summary>
     public unsafe BmSDK.Engine.PhysXParticleSystem PhysXParSys
     {
@@ -130,9 +129,6 @@ public partial class ParticleModuleTypeDataPhysX : BmSDK.Engine.ParticleModuleTy
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 56); }
     }
 
-    /// <summary>
-    /// StructProperty: VerticalLod
-    /// </summary>
     public unsafe ref BmSDK.Engine.ParticleModuleTypeDataPhysX.FPhysXEmitterVerticalLodProperties VerticalLod
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.ParticleModuleTypeDataPhysX.FPhysXEmitterVerticalLodProperties>(Ptr + 60);
 }

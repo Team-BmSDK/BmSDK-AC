@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RDummyTarget_Spawnable<br/>
-/// (size = 428)
-/// (flags = 8389138)
-/// </summary>
 public partial class RDummyTarget_Spawnable : BmSDK.BmGame.RDummyTarget, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RSeqAct_ShowLevelIntroText<br/>
-/// (size = 252)
-/// (flags = 134226066)
-/// </summary>
 public partial class RSeqAct_ShowLevelIntroText : BmSDK.Engine.SeqAct_Latent, BmSDK.BmGame.RHUDInterface, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RSeqAct_ShowLevelIntroText : BmSDK.Engine.SeqAct_Latent, Bm
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_GetObjClassVersion;
-    /// <summary>
-    /// Function: GetObjClassVersion
-    /// </summary>
     public unsafe static int GetObjClassVersion()
     {
         if (__fn_GetObjClassVersion?.IsValid != true) __fn_GetObjClassVersion = StaticClass().DefaultObject.FindFunction("GetObjClassVersion", true);
@@ -92,9 +81,6 @@ public partial class RSeqAct_ShowLevelIntroText : BmSDK.Engine.SeqAct_Latent, Bm
     }
 
     private static BmSDK.Function __fn_ShutdownHUD;
-    /// <summary>
-    /// Function: ShutdownHUD
-    /// </summary>
     public unsafe virtual void ShutdownHUD()
     {
         if (__fn_ShutdownHUD?.IsValid != true) __fn_ShutdownHUD = this.FindFunction("ShutdownHUD", true);
@@ -105,9 +91,6 @@ public partial class RSeqAct_ShowLevelIntroText : BmSDK.Engine.SeqAct_Latent, Bm
     }
 
     private static BmSDK.Function __fn_TickHUD;
-    /// <summary>
-    /// Function: TickHUD
-    /// </summary>
     public unsafe virtual bool TickHUD(float DeltaTime)
     {
         if (__fn_TickHUD?.IsValid != true) __fn_TickHUD = this.FindFunction("TickHUD", true);
@@ -119,9 +102,6 @@ public partial class RSeqAct_ShowLevelIntroText : BmSDK.Engine.SeqAct_Latent, Bm
     }
 
     private static BmSDK.Function __fn_InitHUD;
-    /// <summary>
-    /// Function: InitHUD
-    /// </summary>
     public unsafe virtual void InitHUD()
     {
         if (__fn_InitHUD?.IsValid != true) __fn_InitHUD = this.FindFunction("InitHUD", true);
@@ -132,9 +112,6 @@ public partial class RSeqAct_ShowLevelIntroText : BmSDK.Engine.SeqAct_Latent, Bm
     }
 
     private static BmSDK.Function __fn_GetCurrentCharacter;
-    /// <summary>
-    /// Function: GetCurrentCharacter
-    /// </summary>
     public unsafe virtual BmSDK.FString GetCurrentCharacter()
     {
         if (__fn_GetCurrentCharacter?.IsValid != true) __fn_GetCurrentCharacter = this.FindFunction("GetCurrentCharacter", true);
@@ -145,9 +122,6 @@ public partial class RSeqAct_ShowLevelIntroText : BmSDK.Engine.SeqAct_Latent, Bm
     }
 
     private static BmSDK.Function __fn_DrawHUD;
-    /// <summary>
-    /// Function: DrawHUD
-    /// </summary>
     public unsafe virtual void DrawHUD(BmSDK.Engine.Canvas Canvas)
     {
         if (__fn_DrawHUD?.IsValid != true) __fn_DrawHUD = this.FindFunction("DrawHUD", true);
@@ -159,9 +133,6 @@ public partial class RSeqAct_ShowLevelIntroText : BmSDK.Engine.SeqAct_Latent, Bm
     }
 
     private static BmSDK.FName __name_BlockLevelName;
-    /// <summary>
-    /// Function: BlockLevelName
-    /// </summary>
     public unsafe virtual bool BlockLevelName()
     {
         if (__name_BlockLevelName.Index == 0) __name_BlockLevelName = new("BlockLevelName");
@@ -171,63 +142,42 @@ public partial class RSeqAct_ShowLevelIntroText : BmSDK.Engine.SeqAct_Latent, Bm
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
-    /// <summary>
-    /// ArrayProperty: Lines
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.FString> Lines
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.FString>>(Ptr + 220); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 220); }
     }
 
-    /// <summary>
-    /// FloatProperty: CurrentChar
-    /// </summary>
     public unsafe float CurrentChar
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 232); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 232); }
     }
 
-    /// <summary>
-    /// FloatProperty: TotalChars
-    /// </summary>
     public unsafe float TotalChars
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 236); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 236); }
     }
 
-    /// <summary>
-    /// FloatProperty: TimeOut
-    /// </summary>
     public unsafe float TimeOut
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 240); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 240); }
     }
 
-    /// <summary>
-    /// BoolProperty: bSeqActive
-    /// </summary>
     public unsafe bool bSeqActive
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 244) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 244); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 244); }
     }
 
-    /// <summary>
-    /// BoolProperty: bDoneLocalisation
-    /// </summary>
     public unsafe bool bDoneLocalisation
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 244) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 244); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 244); }
     }
 
-    /// <summary>
-    /// FloatProperty: HoldTextOnScreenTime
-    /// </summary>
     public unsafe float HoldTextOnScreenTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 248); }

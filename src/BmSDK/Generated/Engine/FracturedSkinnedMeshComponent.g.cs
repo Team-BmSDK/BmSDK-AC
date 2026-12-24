@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: FracturedSkinnedMeshComponent<br/>
-/// (size = 584)
-/// (flags = 2290094226)
+/// Uses skinning to draw detached parts with as few sections as possible.
 /// </summary>
 public partial class FracturedSkinnedMeshComponent : BmSDK.Engine.FracturedBaseComponent, BmSDK.IGameObject
 {
@@ -79,7 +74,7 @@ public partial class FracturedSkinnedMeshComponent : BmSDK.Engine.FracturedBaseC
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// StructProperty: ComponentSkinResources
+    /// Render resources used by this component, and whose release progress is tracked by the FRenderCommandFence in FracturedBaseComponent.
     /// </summary>
     public unsafe System.IntPtr ComponentSkinResources
     {
@@ -88,7 +83,7 @@ public partial class FracturedSkinnedMeshComponent : BmSDK.Engine.FracturedBaseC
     }
 
     /// <summary>
-    /// ArrayProperty: FragmentTransforms
+    /// A transform for each fragment, used to skin vertices from each fragment into position while minimizing draw calls.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.GameObject.FMatrix> FragmentTransforms
     {
@@ -97,7 +92,7 @@ public partial class FracturedSkinnedMeshComponent : BmSDK.Engine.FracturedBaseC
     }
 
     /// <summary>
-    /// ArrayProperty: DependentComponents
+    /// An array of components whose visibility information will be used.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.FracturedStaticMeshComponent> DependentComponents
     {
@@ -106,7 +101,7 @@ public partial class FracturedSkinnedMeshComponent : BmSDK.Engine.FracturedBaseC
     }
 
     /// <summary>
-    /// BoolProperty: bBecameVisible
+    /// TRUE when at least one fragment is unhidden after visibility is reset.
     /// </summary>
     public unsafe bool bBecameVisible
     {
@@ -115,7 +110,7 @@ public partial class FracturedSkinnedMeshComponent : BmSDK.Engine.FracturedBaseC
     }
 
     /// <summary>
-    /// BoolProperty: bFragmentTransformsChanged
+    /// TRUE if fragment transforms have changed and the GPU should be refreshed
     /// </summary>
     public unsafe bool bFragmentTransformsChanged
     {
@@ -123,95 +118,59 @@ public partial class FracturedSkinnedMeshComponent : BmSDK.Engine.FracturedBaseC
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 540); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 540); }
     }
 
-    /// <summary>
-    /// BoolProperty: XRaySet
-    /// </summary>
     public unsafe bool XRaySet
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 540) & 4) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 540); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 540); }
     }
 
-    /// <summary>
-    /// InlineArray{ObjectProperty}: OldMaterial
-    /// </summary>
     public InlineArray<BmSDK.Engine.MaterialInterface> OldMaterial => new(10, Ptr + 544, 4, this);
 
-    /// <summary>
-    /// ObjectProperty: OldMaterial
-    /// </summary>
     public unsafe BmSDK.Engine.MaterialInterface OldMaterial_0
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.MaterialInterface>(Ptr + 544); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 544); }
     }
-    /// <summary>
-    /// ObjectProperty: OldMaterial
-    /// </summary>
     public unsafe BmSDK.Engine.MaterialInterface OldMaterial_1
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.MaterialInterface>(Ptr + 548); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 548); }
     }
-    /// <summary>
-    /// ObjectProperty: OldMaterial
-    /// </summary>
     public unsafe BmSDK.Engine.MaterialInterface OldMaterial_2
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.MaterialInterface>(Ptr + 552); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 552); }
     }
-    /// <summary>
-    /// ObjectProperty: OldMaterial
-    /// </summary>
     public unsafe BmSDK.Engine.MaterialInterface OldMaterial_3
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.MaterialInterface>(Ptr + 556); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 556); }
     }
-    /// <summary>
-    /// ObjectProperty: OldMaterial
-    /// </summary>
     public unsafe BmSDK.Engine.MaterialInterface OldMaterial_4
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.MaterialInterface>(Ptr + 560); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 560); }
     }
-    /// <summary>
-    /// ObjectProperty: OldMaterial
-    /// </summary>
     public unsafe BmSDK.Engine.MaterialInterface OldMaterial_5
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.MaterialInterface>(Ptr + 564); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 564); }
     }
-    /// <summary>
-    /// ObjectProperty: OldMaterial
-    /// </summary>
     public unsafe BmSDK.Engine.MaterialInterface OldMaterial_6
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.MaterialInterface>(Ptr + 568); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 568); }
     }
-    /// <summary>
-    /// ObjectProperty: OldMaterial
-    /// </summary>
     public unsafe BmSDK.Engine.MaterialInterface OldMaterial_7
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.MaterialInterface>(Ptr + 572); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 572); }
     }
-    /// <summary>
-    /// ObjectProperty: OldMaterial
-    /// </summary>
     public unsafe BmSDK.Engine.MaterialInterface OldMaterial_8
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.MaterialInterface>(Ptr + 576); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 576); }
     }
-    /// <summary>
-    /// ObjectProperty: OldMaterial
-    /// </summary>
     public unsafe BmSDK.Engine.MaterialInterface OldMaterial_9
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.MaterialInterface>(Ptr + 580); }

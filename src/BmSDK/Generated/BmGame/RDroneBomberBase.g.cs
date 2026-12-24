@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RDroneBomberBase<br/>
-/// (size = 556)
-/// (flags = 142606994)
-/// </summary>
 public partial class RDroneBomberBase : BmSDK.Engine.InterpActor, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RDroneBomberBase : BmSDK.Engine.InterpActor, BmSDK.IGameObj
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_DropBomb;
-    /// <summary>
-    /// Function: DropBomb
-    /// </summary>
     public unsafe virtual void DropBomb(bool LODBomb)
     {
         if (__name_DropBomb.Index == 0) __name_DropBomb = new("DropBomb");
@@ -92,117 +81,78 @@ public partial class RDroneBomberBase : BmSDK.Engine.InterpActor, BmSDK.IGameObj
         return;
     }
 
-    /// <summary>
-    /// BoolProperty: bombingEnabled
-    /// </summary>
     public unsafe bool bombingEnabled
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 528) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 528); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 528); }
     }
 
-    /// <summary>
-    /// BoolProperty: dbgInPrimaryRange
-    /// </summary>
     public unsafe bool dbgInPrimaryRange
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 528) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 528); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 528); }
     }
 
-    /// <summary>
-    /// BoolProperty: dbgInSecondaryRange
-    /// </summary>
     public unsafe bool dbgInSecondaryRange
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 528) & 4) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 528); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 528); }
     }
 
-    /// <summary>
-    /// BoolProperty: dbgBlockedByVolume
-    /// </summary>
     public unsafe bool dbgBlockedByVolume
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 528) & 8) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 528); var newMask = value ? (currentMask | 8) : (currentMask & ~8); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 528); }
     }
 
-    /// <summary>
-    /// BoolProperty: bGotSequenceAction
-    /// </summary>
     public unsafe bool bGotSequenceAction
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 528) & 16) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 528); var newMask = value ? (currentMask | 16) : (currentMask & ~16); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 528); }
     }
 
-    /// <summary>
-    /// BoolProperty: globalBombingEnabled
-    /// </summary>
     public unsafe bool globalBombingEnabled
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 528) & 32) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 528); var newMask = value ? (currentMask | 32) : (currentMask & ~32); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 528); }
     }
 
-    /// <summary>
-    /// BoolProperty: bDrawDebug
-    /// </summary>
     public unsafe bool bDrawDebug
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 528) & 64) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 528); var newMask = value ? (currentMask | 64) : (currentMask & ~64); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 528); }
     }
 
-    /// <summary>
-    /// FloatProperty: lastLaunchTime
-    /// </summary>
     public unsafe float lastLaunchTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 532); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 532); }
     }
 
-    /// <summary>
-    /// FloatProperty: timeToNextBomb
-    /// </summary>
     public unsafe float timeToNextBomb
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 536); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 536); }
     }
 
-    /// <summary>
-    /// FloatProperty: distToBMSq
-    /// </summary>
     public unsafe float distToBMSq
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 540); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 540); }
     }
 
-    /// <summary>
-    /// FloatProperty: timeBetweenBombDrops
-    /// </summary>
     public unsafe float timeBetweenBombDrops
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 544); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 544); }
     }
 
-    /// <summary>
-    /// FloatProperty: droneBombDropRangeSq
-    /// </summary>
     public unsafe float droneBombDropRangeSq
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 548); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 548); }
     }
 
-    /// <summary>
-    /// FloatProperty: droneBombDropSecondaryRangeSq
-    /// </summary>
     public unsafe float droneBombDropSecondaryRangeSq
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 552); }

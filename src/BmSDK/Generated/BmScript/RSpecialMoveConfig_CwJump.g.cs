@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RSpecialMoveConfig_CwJump<br/>
-/// (size = 392)
-/// (flags = 4114)
-/// </summary>
 public partial class RSpecialMoveConfig_CwJump : BmSDK.BmGame.RSpecialMoveConfig_RunningRelativeAnimMove, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RSpecialMoveConfig_CwJump : BmSDK.BmGame.RSpecialMoveConfig
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_CheckFreeJumpSpace;
-    /// <summary>
-    /// Function: CheckFreeJumpSpace
-    /// </summary>
     public unsafe virtual bool CheckFreeJumpSpace(BmSDK.BmGame.RPawnPlayer Player, BmSDK.BmGame.RPawnPlayer.FEnvironmentSpecialMoveLocator Loc)
     {
         if (__fn_CheckFreeJumpSpace?.IsValid != true) __fn_CheckFreeJumpSpace = this.FindFunction("CheckFreeJumpSpace", true);
@@ -94,9 +83,6 @@ public partial class RSpecialMoveConfig_CwJump : BmSDK.BmGame.RSpecialMoveConfig
     }
 
     private static BmSDK.Function __fn_UpdateLocator;
-    /// <summary>
-    /// Function: UpdateLocator
-    /// </summary>
     public unsafe virtual void UpdateLocator(out BmSDK.BmGame.RPawnPlayer.FEnvironmentSpecialMoveLocator Loc, BmSDK.BmGame.RPawnPlayer Player)
     {
         if (__fn_UpdateLocator?.IsValid != true) __fn_UpdateLocator = this.FindFunction("UpdateLocator", true);
@@ -109,9 +95,6 @@ public partial class RSpecialMoveConfig_CwJump : BmSDK.BmGame.RSpecialMoveConfig
     }
 
     private static BmSDK.Function __fn_GetAnimSet;
-    /// <summary>
-    /// Function: GetAnimSet
-    /// </summary>
     public unsafe virtual BmSDK.Engine.AnimSet GetAnimSet(BmSDK.BmGame.RPawnPlayer Player)
     {
         if (__fn_GetAnimSet?.IsValid != true) __fn_GetAnimSet = this.FindFunction("GetAnimSet", true);
@@ -123,9 +106,6 @@ public partial class RSpecialMoveConfig_CwJump : BmSDK.BmGame.RSpecialMoveConfig
     }
 
     private static BmSDK.FName __name_GetFreeRotation;
-    /// <summary>
-    /// Function: GetFreeRotation
-    /// </summary>
     public unsafe override BmSDK.Rotator GetFreeRotation(BmSDK.BmGame.RPlayerController Controller, BmSDK.BmGame.RPawnPlayer.FEnvironmentSpecialMoveLocator Loc)
     {
         if (__name_GetFreeRotation.Index == 0) __name_GetFreeRotation = new("GetFreeRotation");
@@ -137,63 +117,42 @@ public partial class RSpecialMoveConfig_CwJump : BmSDK.BmGame.RSpecialMoveConfig
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Rotator>(paramsPtr + 116);
     }
 
-    /// <summary>
-    /// BoolProperty: bAlignWithFeature
-    /// </summary>
     public unsafe bool bAlignWithFeature
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 372) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 372); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 372); }
     }
 
-    /// <summary>
-    /// BoolProperty: bDisableCapeGlide
-    /// </summary>
     public unsafe bool bDisableCapeGlide
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 372) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 372); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 372); }
     }
 
-    /// <summary>
-    /// BoolProperty: bAllowModifyJumpDirection
-    /// </summary>
     public unsafe bool bAllowModifyJumpDirection
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 372) & 4) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 372); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 372); }
     }
 
-    /// <summary>
-    /// BoolProperty: bAllowLongPounceIn
-    /// </summary>
     public unsafe bool bAllowLongPounceIn
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 372) & 8) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 372); var newMask = value ? (currentMask | 8) : (currentMask & ~8); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 372); }
     }
 
-    /// <summary>
-    /// NameProperty: StandToLaunchPounceAnim
-    /// </summary>
     public unsafe BmSDK.FName StandToLaunchPounceAnim
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 376); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 376); }
     }
 
-    /// <summary>
-    /// FloatProperty: JumpOffSpeed
-    /// </summary>
     public unsafe float JumpOffSpeed
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 384); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 384); }
     }
 
-    /// <summary>
-    /// FloatProperty: JumpOffAngle
-    /// </summary>
     public unsafe float JumpOffAngle
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 388); }

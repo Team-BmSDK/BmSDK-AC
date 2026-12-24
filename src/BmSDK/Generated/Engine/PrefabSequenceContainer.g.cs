@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: PrefabSequenceContainer<br/>
-/// (size = 272)
-/// (flags = 134217874)
+/// Special sequence class which acts as a container for any sequences of PrefabInstance actors.
 /// </summary>
 public partial class PrefabSequenceContainer : BmSDK.Engine.Sequence, BmSDK.IGameObject
 {

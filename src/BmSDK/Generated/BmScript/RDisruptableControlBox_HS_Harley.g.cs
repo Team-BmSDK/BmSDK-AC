@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RDisruptableControlBox_HS_Harley<br/>
-/// (size = 740)
-/// (flags = 8389138)
-/// </summary>
 public partial class RDisruptableControlBox_HS_Harley : BmSDK.BmScript.RDisruptableControlBox_HS, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

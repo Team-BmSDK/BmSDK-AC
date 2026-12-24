@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RAEC_ConvergeMine<br/>
-/// (size = 484)
-/// (flags = 8388626)
-/// </summary>
 public partial class RAEC_ConvergeMine : BmSDK.BmGame.RAlertEventCoordinatorBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RAEC_ConvergeMine : BmSDK.BmGame.RAlertEventCoordinatorBase
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_ThugSeenTarget;
-    /// <summary>
-    /// Function: ThugSeenTarget
-    /// </summary>
     public unsafe virtual void ThugSeenTarget()
     {
         if (__fn_ThugSeenTarget?.IsValid != true) __fn_ThugSeenTarget = this.FindFunction("ThugSeenTarget", true);
@@ -92,9 +81,6 @@ public partial class RAEC_ConvergeMine : BmSDK.BmGame.RAlertEventCoordinatorBase
     }
 
     private static BmSDK.Function __fn_StartConvergeNavRequests;
-    /// <summary>
-    /// Function: StartConvergeNavRequests
-    /// </summary>
     public unsafe virtual void StartConvergeNavRequests()
     {
         if (__fn_StartConvergeNavRequests?.IsValid != true) __fn_StartConvergeNavRequests = this.FindFunction("StartConvergeNavRequests", true);
@@ -105,9 +91,6 @@ public partial class RAEC_ConvergeMine : BmSDK.BmGame.RAlertEventCoordinatorBase
     }
 
     private static BmSDK.Function __fn_SetMineLocation;
-    /// <summary>
-    /// Function: SetMineLocation
-    /// </summary>
     public unsafe virtual void SetMineLocation(System.Numerics.Vector3 NewTargetLoc)
     {
         if (__fn_SetMineLocation?.IsValid != true) __fn_SetMineLocation = this.FindFunction("SetMineLocation", true);
@@ -119,9 +102,6 @@ public partial class RAEC_ConvergeMine : BmSDK.BmGame.RAlertEventCoordinatorBase
     }
 
     private static BmSDK.Function __fn_ClearConvergeNavReqs;
-    /// <summary>
-    /// Function: ClearConvergeNavReqs
-    /// </summary>
     public unsafe virtual void ClearConvergeNavReqs()
     {
         if (__fn_ClearConvergeNavReqs?.IsValid != true) __fn_ClearConvergeNavReqs = this.FindFunction("ClearConvergeNavReqs", true);
@@ -132,9 +112,6 @@ public partial class RAEC_ConvergeMine : BmSDK.BmGame.RAlertEventCoordinatorBase
     }
 
     private static BmSDK.FName __name_RemoveChild;
-    /// <summary>
-    /// Function: RemoveChild
-    /// </summary>
     public unsafe override void RemoveChild(BmSDK.BmGame.RAlertEventCoordinatorBase RemAEC)
     {
         if (__name_RemoveChild.Index == 0) __name_RemoveChild = new("RemoveChild");
@@ -146,9 +123,6 @@ public partial class RAEC_ConvergeMine : BmSDK.BmGame.RAlertEventCoordinatorBase
     }
 
     private static BmSDK.FName __name_PreStreamOut;
-    /// <summary>
-    /// Function: PreStreamOut
-    /// </summary>
     public unsafe override void PreStreamOut()
     {
         if (__name_PreStreamOut.Index == 0) __name_PreStreamOut = new("PreStreamOut");
@@ -159,9 +133,6 @@ public partial class RAEC_ConvergeMine : BmSDK.BmGame.RAlertEventCoordinatorBase
     }
 
     private static BmSDK.FName __name_PostBeginPlay;
-    /// <summary>
-    /// Function: PostBeginPlay
-    /// </summary>
     public unsafe override void PostBeginPlay()
     {
         if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
@@ -171,33 +142,21 @@ public partial class RAEC_ConvergeMine : BmSDK.BmGame.RAlertEventCoordinatorBase
         return;
     }
 
-    /// <summary>
-    /// IntProperty: NervousInvestigateCap
-    /// </summary>
     public unsafe int NervousInvestigateCap
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 452); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 452); }
     }
 
-    /// <summary>
-    /// StructProperty: TargetLoc
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 TargetLoc
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 456);
 
-    /// <summary>
-    /// ArrayProperty: ConvergeNavReq
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.BmGame.RNavigationHandle> ConvergeNavReq
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RNavigationHandle>>(Ptr + 468); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 468); }
     }
 
-    /// <summary>
-    /// IntProperty: NumAssigned
-    /// </summary>
     public unsafe int NumAssigned
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 480); }

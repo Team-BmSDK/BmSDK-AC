@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RSeqAct_SteelWorksCrateController<br/>
-/// (size = 344)
-/// (flags = 8210)
-/// </summary>
 public partial class RSeqAct_SteelWorksCrateController : BmSDK.Engine.SeqAct_Latent, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RSeqAct_SteelWorksCrateController : BmSDK.Engine.SeqAct_Lat
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_GetObjClassVersion;
-    /// <summary>
-    /// Function: GetObjClassVersion
-    /// </summary>
     public unsafe static int GetObjClassVersion()
     {
         if (__fn_GetObjClassVersion?.IsValid != true) __fn_GetObjClassVersion = StaticClass().DefaultObject.FindFunction("GetObjClassVersion", true);
@@ -92,9 +81,6 @@ public partial class RSeqAct_SteelWorksCrateController : BmSDK.Engine.SeqAct_Lat
     }
 
     private static BmSDK.FName __name_Update;
-    /// <summary>
-    /// Function: Update
-    /// </summary>
     public unsafe override bool Update(float DeltaTime)
     {
         if (__name_Update.Index == 0) __name_Update = new("Update");
@@ -106,9 +92,6 @@ public partial class RSeqAct_SteelWorksCrateController : BmSDK.Engine.SeqAct_Lat
     }
 
     private static BmSDK.Function __fn_UpdatePositions;
-    /// <summary>
-    /// Function: UpdatePositions
-    /// </summary>
     public unsafe virtual void UpdatePositions(float DeltaTime)
     {
         if (__fn_UpdatePositions?.IsValid != true) __fn_UpdatePositions = this.FindFunction("UpdatePositions", true);
@@ -120,9 +103,6 @@ public partial class RSeqAct_SteelWorksCrateController : BmSDK.Engine.SeqAct_Lat
     }
 
     private static BmSDK.Function __fn_BatmanInDangerArea;
-    /// <summary>
-    /// Function: BatmanInDangerArea
-    /// </summary>
     public unsafe virtual bool BatmanInDangerArea()
     {
         if (__fn_BatmanInDangerArea?.IsValid != true) __fn_BatmanInDangerArea = this.FindFunction("BatmanInDangerArea", true);
@@ -133,9 +113,6 @@ public partial class RSeqAct_SteelWorksCrateController : BmSDK.Engine.SeqAct_Lat
     }
 
     private static BmSDK.Function __fn_SetInitialLocations;
-    /// <summary>
-    /// Function: SetInitialLocations
-    /// </summary>
     public unsafe virtual void SetInitialLocations()
     {
         if (__fn_SetInitialLocations?.IsValid != true) __fn_SetInitialLocations = this.FindFunction("SetInitialLocations", true);
@@ -145,207 +122,138 @@ public partial class RSeqAct_SteelWorksCrateController : BmSDK.Engine.SeqAct_Lat
         return;
     }
 
-    /// <summary>
-    /// ArrayProperty: Crates
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.InterpActor> Crates
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.InterpActor>>(Ptr + 220); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 220); }
     }
 
-    /// <summary>
-    /// ArrayProperty: BatmanInWayVolumes
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.Volume> BatmanInWayVolumes
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.Volume>>(Ptr + 232); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 232); }
     }
 
-    /// <summary>
-    /// ArrayProperty: PhysicsVolumes
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.PhysicsVolume> PhysicsVolumes
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.PhysicsVolume>>(Ptr + 244); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 244); }
     }
 
-    /// <summary>
-    /// ArrayProperty: PhysicsVolumesDefaults
-    /// </summary>
     public unsafe BmSDK.TArray<System.Numerics.Vector3> PhysicsVolumesDefaults
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<System.Numerics.Vector3>>(Ptr + 256); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 256); }
     }
 
-    /// <summary>
-    /// FloatProperty: DefaultPhysicsVolumeStr
-    /// </summary>
     public unsafe float DefaultPhysicsVolumeStr
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 268); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 268); }
     }
 
-    /// <summary>
-    /// FloatProperty: SpecificStopPointTime
-    /// </summary>
     public unsafe float SpecificStopPointTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 272); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 272); }
     }
 
-    /// <summary>
-    /// ObjectProperty: Matinee
-    /// </summary>
     public unsafe BmSDK.Engine.SeqAct_Interp Matinee
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.SeqAct_Interp>(Ptr + 276); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 276); }
     }
 
-    /// <summary>
-    /// FloatProperty: MatineeLength
-    /// </summary>
     public unsafe float MatineeLength
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 280); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 280); }
     }
 
-    /// <summary>
-    /// ObjectProperty: MatActor
-    /// </summary>
     public unsafe BmSDK.Engine.InterpActor MatActor
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.InterpActor>(Ptr + 284); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 284); }
     }
 
-    /// <summary>
-    /// BoolProperty: bRunning
-    /// </summary>
     public unsafe bool bRunning
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 288) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 288); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 288); }
     }
 
-    /// <summary>
-    /// BoolProperty: bMoving
-    /// </summary>
     public unsafe bool bMoving
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 288) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 288); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 288); }
     }
 
-    /// <summary>
-    /// BoolProperty: bStopRequest
-    /// </summary>
     public unsafe bool bStopRequest
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 288) & 4) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 288); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 288); }
     }
 
-    /// <summary>
-    /// FloatProperty: StartTimeForNewBlocks
-    /// </summary>
     public unsafe float StartTimeForNewBlocks
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 292); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 292); }
     }
 
-    /// <summary>
-    /// FloatProperty: TimePerMovement
-    /// </summary>
     public unsafe float TimePerMovement
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 296); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 296); }
     }
 
-    /// <summary>
-    /// FloatProperty: TimeTillNextStop
-    /// </summary>
     public unsafe float TimeTillNextStop
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 300); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 300); }
     }
 
-    /// <summary>
-    /// FloatProperty: TimePerStop
-    /// </summary>
     public unsafe float TimePerStop
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 304); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 304); }
     }
 
-    /// <summary>
-    /// FloatProperty: TimeTillNextStart
-    /// </summary>
     public unsafe float TimeTillNextStart
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 308); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 308); }
     }
 
-    /// <summary>
-    /// ArrayProperty: BlockTimes
-    /// </summary>
     public unsafe BmSDK.TArray<float> BlockTimes
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<float>>(Ptr + 312); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 312); }
     }
 
-    /// <summary>
-    /// FloatProperty: SpeedUpTime
-    /// </summary>
     public unsafe float SpeedUpTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 324); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 324); }
     }
 
-    /// <summary>
-    /// FloatProperty: CurrSpeedUpChangeTime
-    /// </summary>
     public unsafe float CurrSpeedUpChangeTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 328); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 328); }
     }
 
-    /// <summary>
-    /// FloatProperty: CurrSpeedDownChangeTime
-    /// </summary>
     public unsafe float CurrSpeedDownChangeTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 332); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 332); }
     }
 
-    /// <summary>
-    /// FloatProperty: SlowDownTime
-    /// </summary>
     public unsafe float SlowDownTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 336); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 336); }
     }
 
-    /// <summary>
-    /// FloatProperty: SavedTime
-    /// </summary>
     public unsafe float SavedTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 340); }

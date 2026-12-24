@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: StaticMeshComponentFactory<br/>
-/// (size = 68)
-/// (flags = 134230162)
-/// </summary>
 public partial class StaticMeshComponentFactory : BmSDK.Engine.MeshComponentFactory, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,9 +70,6 @@ public partial class StaticMeshComponentFactory : BmSDK.Engine.MeshComponentFact
         where TComponent : class, Framework.IScriptComponent<StaticMeshComponentFactory>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// ObjectProperty: StaticMesh
-    /// </summary>
     public unsafe BmSDK.Engine.StaticMesh StaticMesh
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.StaticMesh>(Ptr + 64); }

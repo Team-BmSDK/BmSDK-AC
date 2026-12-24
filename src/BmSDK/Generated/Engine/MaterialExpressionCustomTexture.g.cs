@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: MaterialExpressionCustomTexture<br/>
-/// (size = 96)
-/// (flags = 134226066)
-/// </summary>
 public partial class MaterialExpressionCustomTexture : BmSDK.Engine.MaterialExpression, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,9 +70,6 @@ public partial class MaterialExpressionCustomTexture : BmSDK.Engine.MaterialExpr
         where TComponent : class, Framework.IScriptComponent<MaterialExpressionCustomTexture>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// ObjectProperty: Texture
-    /// </summary>
     public unsafe BmSDK.Engine.Texture Texture
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Texture>(Ptr + 92); }

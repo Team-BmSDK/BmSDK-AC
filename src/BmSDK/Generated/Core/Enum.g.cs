@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK;
 
 /// <summary>
-/// Class: Enum<br/>
-/// (size = 60)
-/// (flags = 268435584)
+/// An enumeration, a list of names usable by UnrealScript.
 /// </summary>
 public partial class Enum : BmSDK.Field, BmSDK.IGameObject
 {

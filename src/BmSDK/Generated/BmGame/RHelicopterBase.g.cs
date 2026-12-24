@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// ABSTRACT Class: RHelicopterBase<br/>
-/// (size = 1584)
-/// (flags = 142607031)
-/// </summary>
 public partial class RHelicopterBase : BmSDK.Engine.Pawn, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -74,9 +66,6 @@ public partial class RHelicopterBase : BmSDK.Engine.Pawn, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_DrawDebugGraphics;
-    /// <summary>
-    /// Function: DrawDebugGraphics
-    /// </summary>
     public unsafe virtual void DrawDebugGraphics()
     {
         if (__name_DrawDebugGraphics.Index == 0) __name_DrawDebugGraphics = new("DrawDebugGraphics");
@@ -87,9 +76,6 @@ public partial class RHelicopterBase : BmSDK.Engine.Pawn, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_ForceLowQualityLight;
-    /// <summary>
-    /// Function: ForceLowQualityLight
-    /// </summary>
     public unsafe virtual void ForceLowQualityLight()
     {
         if (__name_ForceLowQualityLight.Index == 0) __name_ForceLowQualityLight = new("ForceLowQualityLight");
@@ -100,9 +86,6 @@ public partial class RHelicopterBase : BmSDK.Engine.Pawn, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_ForceHighQualityLight;
-    /// <summary>
-    /// Function: ForceHighQualityLight
-    /// </summary>
     public unsafe virtual void ForceHighQualityLight()
     {
         if (__name_ForceHighQualityLight.Index == 0) __name_ForceHighQualityLight = new("ForceHighQualityLight");
@@ -113,9 +96,6 @@ public partial class RHelicopterBase : BmSDK.Engine.Pawn, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_IsTargetatble;
-    /// <summary>
-    /// Function: IsTargetatble
-    /// </summary>
     public unsafe virtual bool IsTargetatble()
     {
         if (__name_IsTargetatble.Index == 0) __name_IsTargetatble = new("IsTargetatble");
@@ -126,9 +106,6 @@ public partial class RHelicopterBase : BmSDK.Engine.Pawn, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_FireHelicopterScannedEvent;
-    /// <summary>
-    /// Function: FireHelicopterScannedEvent
-    /// </summary>
     public unsafe virtual void FireHelicopterScannedEvent(BmSDK.BmGame.RPlayerController _RPC, bool IsControlHelicopter)
     {
         if (__name_FireHelicopterScannedEvent.Index == 0) __name_FireHelicopterScannedEvent = new("FireHelicopterScannedEvent");
@@ -141,9 +118,6 @@ public partial class RHelicopterBase : BmSDK.Engine.Pawn, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_SetGrapplePointEnabled;
-    /// <summary>
-    /// Function: SetGrapplePointEnabled
-    /// </summary>
     public unsafe virtual void SetGrapplePointEnabled(bool make_enabled)
     {
         if (__name_SetGrapplePointEnabled.Index == 0) __name_SetGrapplePointEnabled = new("SetGrapplePointEnabled");
@@ -155,9 +129,6 @@ public partial class RHelicopterBase : BmSDK.Engine.Pawn, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_SetControlChopper;
-    /// <summary>
-    /// Function: SetControlChopper
-    /// </summary>
     public unsafe virtual void SetControlChopper()
     {
         if (__name_SetControlChopper.Index == 0) __name_SetControlChopper = new("SetControlChopper");
@@ -168,9 +139,6 @@ public partial class RHelicopterBase : BmSDK.Engine.Pawn, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_StartDownloadHud;
-    /// <summary>
-    /// Function: StartDownloadHud
-    /// </summary>
     public unsafe virtual void StartDownloadHud()
     {
         if (__name_StartDownloadHud.Index == 0) __name_StartDownloadHud = new("StartDownloadHud");
@@ -181,9 +149,6 @@ public partial class RHelicopterBase : BmSDK.Engine.Pawn, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_ReleaseHelicopterPanel;
-    /// <summary>
-    /// Function: ReleaseHelicopterPanel
-    /// </summary>
     public unsafe virtual void ReleaseHelicopterPanel()
     {
         if (__name_ReleaseHelicopterPanel.Index == 0) __name_ReleaseHelicopterPanel = new("ReleaseHelicopterPanel");
@@ -194,9 +159,6 @@ public partial class RHelicopterBase : BmSDK.Engine.Pawn, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_OpenHelicopterPanel;
-    /// <summary>
-    /// Function: OpenHelicopterPanel
-    /// </summary>
     public unsafe virtual void OpenHelicopterPanel()
     {
         if (__name_OpenHelicopterPanel.Index == 0) __name_OpenHelicopterPanel = new("OpenHelicopterPanel");
@@ -207,9 +169,6 @@ public partial class RHelicopterBase : BmSDK.Engine.Pawn, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_SetScanned;
-    /// <summary>
-    /// Function: SetScanned
-    /// </summary>
     public unsafe virtual void SetScanned()
     {
         if (__name_SetScanned.Index == 0) __name_SetScanned = new("SetScanned");
@@ -220,9 +179,6 @@ public partial class RHelicopterBase : BmSDK.Engine.Pawn, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_SetOverrideSpeed;
-    /// <summary>
-    /// Function: SetOverrideSpeed
-    /// </summary>
     public unsafe virtual void SetOverrideSpeed(float _override_speed)
     {
         if (__name_SetOverrideSpeed.Index == 0) __name_SetOverrideSpeed = new("SetOverrideSpeed");
@@ -234,9 +190,6 @@ public partial class RHelicopterBase : BmSDK.Engine.Pawn, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_HasBeenScanned;
-    /// <summary>
-    /// Function: HasBeenScanned
-    /// </summary>
     public unsafe virtual bool HasBeenScanned()
     {
         if (__name_HasBeenScanned.Index == 0) __name_HasBeenScanned = new("HasBeenScanned");
@@ -247,9 +200,6 @@ public partial class RHelicopterBase : BmSDK.Engine.Pawn, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_WatchPlayer;
-    /// <summary>
-    /// Function: WatchPlayer
-    /// </summary>
     public unsafe virtual void WatchPlayer()
     {
         if (__name_WatchPlayer.Index == 0) __name_WatchPlayer = new("WatchPlayer");
@@ -260,9 +210,6 @@ public partial class RHelicopterBase : BmSDK.Engine.Pawn, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_HitByJammerGadgetCharge;
-    /// <summary>
-    /// Function: HitByJammerGadgetCharge
-    /// </summary>
     public unsafe virtual void HitByJammerGadgetCharge()
     {
         if (__name_HitByJammerGadgetCharge.Index == 0) __name_HitByJammerGadgetCharge = new("HitByJammerGadgetCharge");
@@ -273,9 +220,6 @@ public partial class RHelicopterBase : BmSDK.Engine.Pawn, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_RecoveredFromREC;
-    /// <summary>
-    /// Function: RecoveredFromREC
-    /// </summary>
     public unsafe virtual void RecoveredFromREC()
     {
         if (__name_RecoveredFromREC.Index == 0) __name_RecoveredFromREC = new("RecoveredFromREC");
@@ -286,9 +230,6 @@ public partial class RHelicopterBase : BmSDK.Engine.Pawn, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_HitByREC;
-    /// <summary>
-    /// Function: HitByREC
-    /// </summary>
     public unsafe virtual void HitByREC(System.Numerics.Vector3 HitLocation, System.Numerics.Vector3 AttackerLocation)
     {
         if (__name_HitByREC.Index == 0) __name_HitByREC = new("HitByREC");
@@ -301,9 +242,6 @@ public partial class RHelicopterBase : BmSDK.Engine.Pawn, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_ChangePath;
-    /// <summary>
-    /// Function: ChangePath
-    /// </summary>
     public unsafe virtual void ChangePath(BmSDK.BmGame.RPatrolPoint NewStartPoint, bool bTeleport)
     {
         if (__name_ChangePath.Index == 0) __name_ChangePath = new("ChangePath");
@@ -316,9 +254,6 @@ public partial class RHelicopterBase : BmSDK.Engine.Pawn, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_Destroyed;
-    /// <summary>
-    /// Function: Destroyed
-    /// </summary>
     public unsafe override void Destroyed()
     {
         if (__name_Destroyed.Index == 0) __name_Destroyed = new("Destroyed");
@@ -329,9 +264,6 @@ public partial class RHelicopterBase : BmSDK.Engine.Pawn, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_PreStreamOut;
-    /// <summary>
-    /// Function: PreStreamOut
-    /// </summary>
     public unsafe override void PreStreamOut()
     {
         if (__name_PreStreamOut.Index == 0) __name_PreStreamOut = new("PreStreamOut");
@@ -342,9 +274,6 @@ public partial class RHelicopterBase : BmSDK.Engine.Pawn, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_PostBeginPlay;
-    /// <summary>
-    /// Function: PostBeginPlay
-    /// </summary>
     public unsafe override void PostBeginPlay()
     {
         if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
@@ -355,9 +284,6 @@ public partial class RHelicopterBase : BmSDK.Engine.Pawn, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_SetAggressionLevels;
-    /// <summary>
-    /// Function: SetAggressionLevels
-    /// </summary>
     public unsafe virtual void SetAggressionLevels(bool ChaingunEnabled, bool MissilesEnabled)
     {
         if (__name_SetAggressionLevels.Index == 0) __name_SetAggressionLevels = new("SetAggressionLevels");
@@ -370,9 +296,6 @@ public partial class RHelicopterBase : BmSDK.Engine.Pawn, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_HelicopterDismounted;
-    /// <summary>
-    /// Function: HelicopterDismounted
-    /// </summary>
     public unsafe virtual void HelicopterDismounted()
     {
         if (__name_HelicopterDismounted.Index == 0) __name_HelicopterDismounted = new("HelicopterDismounted");
@@ -383,9 +306,6 @@ public partial class RHelicopterBase : BmSDK.Engine.Pawn, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_IsAttackEnabled;
-    /// <summary>
-    /// Function: IsAttackEnabled
-    /// </summary>
     public unsafe virtual bool IsAttackEnabled()
     {
         if (__name_IsAttackEnabled.Index == 0) __name_IsAttackEnabled = new("IsAttackEnabled");
@@ -396,9 +316,6 @@ public partial class RHelicopterBase : BmSDK.Engine.Pawn, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_HelicopterBoarded;
-    /// <summary>
-    /// Function: HelicopterBoarded
-    /// </summary>
     public unsafe virtual void HelicopterBoarded()
     {
         if (__name_HelicopterBoarded.Index == 0) __name_HelicopterBoarded = new("HelicopterBoarded");
@@ -409,9 +326,6 @@ public partial class RHelicopterBase : BmSDK.Engine.Pawn, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_CanBeJammed;
-    /// <summary>
-    /// Function: CanBeJammed
-    /// </summary>
     public unsafe virtual bool CanBeJammed()
     {
         if (__name_CanBeJammed.Index == 0) __name_CanBeJammed = new("CanBeJammed");
@@ -422,9 +336,6 @@ public partial class RHelicopterBase : BmSDK.Engine.Pawn, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_GetDifficultyParameters;
-    /// <summary>
-    /// Function: GetDifficultyParameters
-    /// </summary>
     public unsafe virtual BmSDK.BmGame.RHelicopterBase.FHelicopterDifficultyParameters GetDifficultyParameters(int DifficultyLevel)
     {
         if (__fn_GetDifficultyParameters?.IsValid != true) __fn_GetDifficultyParameters = this.FindFunction("GetDifficultyParameters", true);
@@ -436,9 +347,6 @@ public partial class RHelicopterBase : BmSDK.Engine.Pawn, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_IsPlayerInvisible;
-    /// <summary>
-    /// Function: IsPlayerInvisible
-    /// </summary>
     public unsafe virtual bool IsPlayerInvisible()
     {
         if (__fn_IsPlayerInvisible?.IsValid != true) __fn_IsPlayerInvisible = this.FindFunction("IsPlayerInvisible", true);
@@ -449,9 +357,6 @@ public partial class RHelicopterBase : BmSDK.Engine.Pawn, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_SetFlightControlEnabled;
-    /// <summary>
-    /// Function: SetFlightControlEnabled
-    /// </summary>
     public unsafe virtual void SetFlightControlEnabled(bool is_enabled)
     {
         if (__fn_SetFlightControlEnabled?.IsValid != true) __fn_SetFlightControlEnabled = this.FindFunction("SetFlightControlEnabled", true);
@@ -463,9 +368,6 @@ public partial class RHelicopterBase : BmSDK.Engine.Pawn, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_RandomWindGust;
-    /// <summary>
-    /// Function: RandomWindGust
-    /// </summary>
     public unsafe virtual void RandomWindGust()
     {
         if (__fn_RandomWindGust?.IsValid != true) __fn_RandomWindGust = this.FindFunction("RandomWindGust", true);
@@ -483,9 +385,6 @@ public partial class RHelicopterBase : BmSDK.Engine.Pawn, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_AdvanceTowardsVirtualLocation;
-    /// <summary>
-    /// Function: AdvanceTowardsVirtualLocation
-    /// </summary>
     public unsafe virtual void AdvanceTowardsVirtualLocation(float DeltaTime)
     {
         if (__fn_AdvanceTowardsVirtualLocation?.IsValid != true) __fn_AdvanceTowardsVirtualLocation = this.FindFunction("AdvanceTowardsVirtualLocation", true);
@@ -504,9 +403,6 @@ public partial class RHelicopterBase : BmSDK.Engine.Pawn, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_SetVirtualLocation;
-    /// <summary>
-    /// Function: SetVirtualLocation
-    /// </summary>
     public unsafe virtual void SetVirtualLocation(System.Numerics.Vector3 NewVirtualLocation, float DeltaTime = default)
     {
         if (__fn_SetVirtualLocation?.IsValid != true) __fn_SetVirtualLocation = this.FindFunction("SetVirtualLocation", true);
@@ -526,9 +422,6 @@ public partial class RHelicopterBase : BmSDK.Engine.Pawn, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_UpdateRotation;
-    /// <summary>
-    /// Function: UpdateRotation
-    /// </summary>
     public unsafe virtual void UpdateRotation(System.Numerics.Vector3 TargetLocation, float DeltaTime)
     {
         if (__fn_UpdateRotation?.IsValid != true) __fn_UpdateRotation = this.FindFunction("UpdateRotation", true);
@@ -548,9 +441,6 @@ public partial class RHelicopterBase : BmSDK.Engine.Pawn, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_MoveTowardPath;
-    /// <summary>
-    /// Function: MoveTowardPath
-    /// </summary>
     public unsafe virtual bool MoveTowardPath(System.Numerics.Vector3 TargetLocation, System.Numerics.Vector3 NextTargetLocation, float DeltaTime, float MaxVelocity = default)
     {
         if (__fn_MoveTowardPath?.IsValid != true) __fn_MoveTowardPath = this.FindFunction("MoveTowardPath", true);
@@ -572,9 +462,6 @@ public partial class RHelicopterBase : BmSDK.Engine.Pawn, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_MoveToward;
-    /// <summary>
-    /// Function: MoveToward
-    /// </summary>
     public unsafe virtual bool MoveToward(System.Numerics.Vector3 TargetLocation, float DeltaTime, float MaxVelocity = default, bool SlowdownOnApproach = default)
     {
         if (__fn_MoveToward?.IsValid != true) __fn_MoveToward = this.FindFunction("MoveToward", true);
@@ -596,9 +483,6 @@ public partial class RHelicopterBase : BmSDK.Engine.Pawn, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_FindPathToLocation;
-    /// <summary>
-    /// Function: FindPathToLocation
-    /// </summary>
     public unsafe virtual bool FindPathToLocation(System.Numerics.Vector3 StartingLocation, System.Numerics.Vector3 TargetLocation, bool FindPointAbove = default)
     {
         if (__fn_FindPathToLocation?.IsValid != true) __fn_FindPathToLocation = this.FindFunction("FindPathToLocation", true);
@@ -619,9 +503,6 @@ public partial class RHelicopterBase : BmSDK.Engine.Pawn, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_TickNative;
-    /// <summary>
-    /// Function: TickNative
-    /// </summary>
     public unsafe virtual void TickNative(float DeltaTime)
     {
         if (__fn_TickNative?.IsValid != true) __fn_TickNative = this.FindFunction("TickNative", true);
@@ -639,24 +520,15 @@ public partial class RHelicopterBase : BmSDK.Engine.Pawn, BmSDK.IGameObject
         return;
     }
 
-    /// <summary>
-    /// Struct: FHelicopterDifficultyParameters
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 8)]
     public partial record struct FHelicopterDifficultyParameters
     {
-        /// <summary>
-        /// FloatProperty: ChaingunDamage
-        /// </summary>
         public unsafe float ChaingunDamage
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: RocketDamage
-        /// </summary>
         public unsafe float RocketDamage
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 4); }; }
@@ -664,921 +536,600 @@ public partial class RHelicopterBase : BmSDK.Engine.Pawn, BmSDK.IGameObject
         }
     }
 
-    /// <summary>
-    /// ArrayProperty: RouteCache
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.NavigationPoint> RouteCache
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.NavigationPoint>>(Ptr + 1092); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1092); }
     }
 
-    /// <summary>
-    /// FloatProperty: RouteLifeTime
-    /// </summary>
     public unsafe float RouteLifeTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 1104); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1104); }
     }
 
-    /// <summary>
-    /// FloatProperty: LinearAcceleration
-    /// </summary>
     public unsafe float LinearAcceleration
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 1108); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1108); }
     }
 
-    /// <summary>
-    /// FloatProperty: TurningSpeed
-    /// </summary>
     public unsafe float TurningSpeed
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 1112); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1112); }
     }
 
-    /// <summary>
-    /// FloatProperty: maxPatrolVelocity
-    /// </summary>
     public unsafe float maxPatrolVelocity
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 1116); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1116); }
     }
 
-    /// <summary>
-    /// FloatProperty: maxChaseVelocity
-    /// </summary>
     public unsafe float maxChaseVelocity
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 1120); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1120); }
     }
 
-    /// <summary>
-    /// FloatProperty: LinearVelocity
-    /// </summary>
     public unsafe float LinearVelocity
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 1124); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1124); }
     }
 
-    /// <summary>
-    /// FloatProperty: SlowDownDistance
-    /// </summary>
     public unsafe float SlowDownDistance
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 1128); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1128); }
     }
 
-    /// <summary>
-    /// FloatProperty: TurningDistance
-    /// </summary>
     public unsafe float TurningDistance
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 1132); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1132); }
     }
 
-    /// <summary>
-    /// FloatProperty: TurningDistanceRemaining
-    /// </summary>
     public unsafe float TurningDistanceRemaining
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 1136); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1136); }
     }
 
-    /// <summary>
-    /// BoolProperty: bHasBegunTurning
-    /// </summary>
     public unsafe bool bHasBegunTurning
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1140) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1140); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 1140); }
     }
 
-    /// <summary>
-    /// BoolProperty: bForcePursuitSpeed
-    /// </summary>
     public unsafe bool bForcePursuitSpeed
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1140) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1140); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 1140); }
     }
 
-    /// <summary>
-    /// BoolProperty: bHoldPositionUntilBoarded
-    /// </summary>
     public unsafe bool bHoldPositionUntilBoarded
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1140) & 4) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1140); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 1140); }
     }
 
-    /// <summary>
-    /// BoolProperty: bIsControlHelicopter
-    /// </summary>
     public unsafe bool bIsControlHelicopter
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1140) & 8) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1140); var newMask = value ? (currentMask | 8) : (currentMask & ~8); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 1140); }
     }
 
-    /// <summary>
-    /// BoolProperty: bInLowDetail
-    /// </summary>
     public unsafe bool bInLowDetail
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1140) & 16) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1140); var newMask = value ? (currentMask | 16) : (currentMask & ~16); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 1140); }
     }
 
-    /// <summary>
-    /// BoolProperty: bHasVisualContact
-    /// </summary>
     public unsafe bool bHasVisualContact
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1140) & 32) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1140); var newMask = value ? (currentMask | 32) : (currentMask & ~32); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 1140); }
     }
 
-    /// <summary>
-    /// BoolProperty: bLineOfSightToBatman
-    /// </summary>
     public unsafe bool bLineOfSightToBatman
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1140) & 64) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1140); var newMask = value ? (currentMask | 64) : (currentMask & ~64); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 1140); }
     }
 
-    /// <summary>
-    /// BoolProperty: bBatmanInSearchLight
-    /// </summary>
     public unsafe bool bBatmanInSearchLight
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1140) & 128) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1140); var newMask = value ? (currentMask | 128) : (currentMask & ~128); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 1140); }
     }
 
-    /// <summary>
-    /// BoolProperty: bActivelyAvoidBatman
-    /// </summary>
     public unsafe bool bActivelyAvoidBatman
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1140) & 256) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1140); var newMask = value ? (currentMask | 256) : (currentMask & ~256); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 1140); }
     }
 
-    /// <summary>
-    /// BoolProperty: bBatmanOnBoard
-    /// </summary>
     public unsafe bool bBatmanOnBoard
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1140) & 512) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1140); var newMask = value ? (currentMask | 512) : (currentMask & ~512); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 1140); }
     }
 
-    /// <summary>
-    /// BoolProperty: bSubjectToFlightControl
-    /// </summary>
     public unsafe bool bSubjectToFlightControl
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1140) & 1024) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1140); var newMask = value ? (currentMask | 1024) : (currentMask & ~1024); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 1140); }
     }
 
-    /// <summary>
-    /// BoolProperty: playerCanBeSeenByHelicopter
-    /// </summary>
     public unsafe bool playerCanBeSeenByHelicopter
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1140) & 2048) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1140); var newMask = value ? (currentMask | 2048) : (currentMask & ~2048); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 1140); }
     }
 
-    /// <summary>
-    /// BoolProperty: bAlertedToBatmansPosition
-    /// </summary>
     public unsafe bool bAlertedToBatmansPosition
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1140) & 4096) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1140); var newMask = value ? (currentMask | 4096) : (currentMask & ~4096); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 1140); }
     }
 
-    /// <summary>
-    /// BoolProperty: HasLostSightOfBatman
-    /// </summary>
     public unsafe bool HasLostSightOfBatman
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1140) & 8192) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1140); var newMask = value ? (currentMask | 8192) : (currentMask & ~8192); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 1140); }
     }
 
-    /// <summary>
-    /// BoolProperty: bIsAggro
-    /// </summary>
     public unsafe bool bIsAggro
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1140) & 16384) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1140); var newMask = value ? (currentMask | 16384) : (currentMask & ~16384); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 1140); }
     }
 
-    /// <summary>
-    /// BoolProperty: new_lineofsight
-    /// </summary>
     public unsafe bool new_lineofsight
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1140) & 32768) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1140); var newMask = value ? (currentMask | 32768) : (currentMask & ~32768); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 1140); }
     }
 
-    /// <summary>
-    /// BoolProperty: bBlocksRECHits
-    /// </summary>
     public unsafe bool bBlocksRECHits
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1140) & 65536) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1140); var newMask = value ? (currentMask | 65536) : (currentMask & ~65536); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 1140); }
     }
 
-    /// <summary>
-    /// StructProperty: PrevPointLocation
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 PrevPointLocation
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 1144);
 
-    /// <summary>
-    /// StructProperty: ActualVelocity
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 ActualVelocity
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 1156);
 
-    /// <summary>
-    /// StructProperty: ActualAcceleration
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 ActualAcceleration
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 1168);
 
-    /// <summary>
-    /// FloatProperty: ActualRotationalVelocity
-    /// </summary>
     public unsafe float ActualRotationalVelocity
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 1180); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1180); }
     }
 
-    /// <summary>
-    /// StructProperty: VirtualLocation
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 VirtualLocation
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 1184);
 
-    /// <summary>
-    /// StructProperty: VirtualRotation
-    /// </summary>
     public unsafe ref BmSDK.Rotator VirtualRotation
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Rotator>(Ptr + 1196);
 
-    /// <summary>
-    /// ObjectProperty: LookAtTarget
-    /// </summary>
     public unsafe BmSDK.Engine.Actor LookAtTarget
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Actor>(Ptr + 1208); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1208); }
     }
 
-    /// <summary>
-    /// FloatProperty: RubberBandingPeriod
-    /// </summary>
     public unsafe float RubberBandingPeriod
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 1212); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1212); }
     }
 
-    /// <summary>
-    /// FloatProperty: RubberBandingMaxAcceleration
-    /// </summary>
     public unsafe float RubberBandingMaxAcceleration
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 1216); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1216); }
     }
 
-    /// <summary>
-    /// FloatProperty: RubberBandingJerkPeriod
-    /// </summary>
     public unsafe float RubberBandingJerkPeriod
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 1220); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1220); }
     }
 
-    /// <summary>
-    /// FloatProperty: CurrentMaxSpeed
-    /// </summary>
     public unsafe float CurrentMaxSpeed
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 1224); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1224); }
     }
 
-    /// <summary>
-    /// FloatProperty: MaximumPitchForwardDegrees
-    /// </summary>
     public unsafe float MaximumPitchForwardDegrees
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 1228); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1228); }
     }
 
-    /// <summary>
-    /// FloatProperty: MaximumBankSidewaysDegrees
-    /// </summary>
     public unsafe float MaximumBankSidewaysDegrees
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 1232); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1232); }
     }
 
-    /// <summary>
-    /// FloatProperty: MaximumBankFromTurnDegrees
-    /// </summary>
     public unsafe float MaximumBankFromTurnDegrees
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 1236); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1236); }
     }
 
-    /// <summary>
-    /// FloatProperty: RotationalVelocityMaxDegrees
-    /// </summary>
     public unsafe float RotationalVelocityMaxDegrees
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 1240); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1240); }
     }
 
-    /// <summary>
-    /// FloatProperty: RotationalAccelerationDegrees
-    /// </summary>
     public unsafe float RotationalAccelerationDegrees
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 1244); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1244); }
     }
 
-    /// <summary>
-    /// StructProperty: GustNormalStart
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 GustNormalStart
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 1248);
 
-    /// <summary>
-    /// StructProperty: GustNormalFinish
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 GustNormalFinish
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 1260);
 
-    /// <summary>
-    /// FloatProperty: GustMagnitude
-    /// </summary>
     public unsafe float GustMagnitude
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 1272); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1272); }
     }
 
-    /// <summary>
-    /// FloatProperty: GustTimer
-    /// </summary>
     public unsafe float GustTimer
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 1276); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1276); }
     }
 
-    /// <summary>
-    /// FloatProperty: GustDuration
-    /// </summary>
     public unsafe float GustDuration
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 1280); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1280); }
     }
 
-    /// <summary>
-    /// FloatProperty: GustCalmPeriodDuration
-    /// </summary>
     public unsafe float GustCalmPeriodDuration
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 1284); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1284); }
     }
 
-    /// <summary>
-    /// StructProperty: CurrentGustVector
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 CurrentGustVector
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 1288);
 
-    /// <summary>
-    /// FloatProperty: RotationBankingMagnitude
-    /// </summary>
     public unsafe float RotationBankingMagnitude
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 1300); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1300); }
     }
 
-    /// <summary>
-    /// FloatProperty: WobbleTime
-    /// </summary>
     public unsafe float WobbleTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 1304); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1304); }
     }
 
-    /// <summary>
-    /// FloatProperty: RecImpactTimestamp
-    /// </summary>
     public unsafe float RecImpactTimestamp
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 1308); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1308); }
     }
 
-    /// <summary>
-    /// FloatProperty: RecImpactImmunityPeriod
-    /// </summary>
     public unsafe float RecImpactImmunityPeriod
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 1312); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1312); }
     }
 
-    /// <summary>
-    /// FloatProperty: RecImpactDisorientPeriod
-    /// </summary>
     public unsafe float RecImpactDisorientPeriod
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 1316); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1316); }
     }
 
-    /// <summary>
-    /// StructProperty: WobbleVelocity
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 WobbleVelocity
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 1320);
 
-    /// <summary>
-    /// FloatProperty: GustStrengthBase
-    /// </summary>
     public unsafe float GustStrengthBase
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 1332); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1332); }
     }
 
-    /// <summary>
-    /// FloatProperty: GustStrengthRange
-    /// </summary>
     public unsafe float GustStrengthRange
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 1336); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1336); }
     }
 
-    /// <summary>
-    /// FloatProperty: GustDurationMin
-    /// </summary>
     public unsafe float GustDurationMin
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 1340); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1340); }
     }
 
-    /// <summary>
-    /// FloatProperty: GustDurationRange
-    /// </summary>
     public unsafe float GustDurationRange
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 1344); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1344); }
     }
 
-    /// <summary>
-    /// FloatProperty: GustCalmPeriod
-    /// </summary>
     public unsafe float GustCalmPeriod
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 1348); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1348); }
     }
 
-    /// <summary>
-    /// FloatProperty: BobUpAndDownVelocity
-    /// </summary>
     public unsafe float BobUpAndDownVelocity
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 1352); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1352); }
     }
 
-    /// <summary>
-    /// FloatProperty: searchLightDetectionRadius
-    /// </summary>
     public unsafe float searchLightDetectionRadius
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 1356); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1356); }
     }
 
-    /// <summary>
-    /// FloatProperty: searchLightRadius
-    /// </summary>
     public unsafe float searchLightRadius
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 1360); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1360); }
     }
 
-    /// <summary>
-    /// FloatProperty: trackingLightRadius
-    /// </summary>
     public unsafe float trackingLightRadius
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 1364); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1364); }
     }
 
-    /// <summary>
-    /// FloatProperty: searchLightRangeCM
-    /// </summary>
     public unsafe float searchLightRangeCM
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 1368); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1368); }
     }
 
-    /// <summary>
-    /// FloatProperty: searchSweepPeriod
-    /// </summary>
     public unsafe float searchSweepPeriod
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 1372); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1372); }
     }
 
-    /// <summary>
-    /// FloatProperty: searchSweepDegrees
-    /// </summary>
     public unsafe float searchSweepDegrees
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 1376); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1376); }
     }
 
-    /// <summary>
-    /// FloatProperty: VisionRangeExtended
-    /// </summary>
     public unsafe float VisionRangeExtended
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 1380); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1380); }
     }
 
-    /// <summary>
-    /// FloatProperty: searchLightTrackingRate_Idle
-    /// </summary>
     public unsafe float searchLightTrackingRate_Idle
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 1384); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1384); }
     }
 
-    /// <summary>
-    /// FloatProperty: searchLightTrackingRate_Alert
-    /// </summary>
     public unsafe float searchLightTrackingRate_Alert
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 1388); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1388); }
     }
 
-    /// <summary>
-    /// FloatProperty: searchLightGiveUpTime
-    /// </summary>
     public unsafe float searchLightGiveUpTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 1392); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1392); }
     }
 
-    /// <summary>
-    /// ComponentProperty: SpotLightComponent
-    /// </summary>
     public unsafe BmSDK.Engine.SpotLightComponent SpotLightComponent
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.SpotLightComponent>(Ptr + 1396); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1396); }
     }
 
-    /// <summary>
-    /// ComponentProperty: SearchLightMesh
-    /// </summary>
     public unsafe BmSDK.Engine.StaticMeshComponent SearchLightMesh
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.StaticMeshComponent>(Ptr + 1400); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1400); }
     }
 
-    /// <summary>
-    /// ComponentProperty: LensFlareFX
-    /// </summary>
     public unsafe BmSDK.Engine.LensFlareComponent LensFlareFX
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.LensFlareComponent>(Ptr + 1404); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1404); }
     }
 
-    /// <summary>
-    /// StructProperty: lightTargetOrientation
-    /// </summary>
     public unsafe ref BmSDK.Rotator lightTargetOrientation
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Rotator>(Ptr + 1408);
 
-    /// <summary>
-    /// FloatProperty: fControlVolumeTimer
-    /// </summary>
     public unsafe float fControlVolumeTimer
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 1420); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1420); }
     }
 
-    /// <summary>
-    /// FloatProperty: fControlWindDampingFactor
-    /// </summary>
     public unsafe float fControlWindDampingFactor
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 1424); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1424); }
     }
 
-    /// <summary>
-    /// FloatProperty: fControlWindDampingInitial
-    /// </summary>
     public unsafe float fControlWindDampingInitial
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 1428); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1428); }
     }
 
-    /// <summary>
-    /// FloatProperty: fControlWindDampingFinal
-    /// </summary>
     public unsafe float fControlWindDampingFinal
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 1432); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1432); }
     }
 
-    /// <summary>
-    /// FloatProperty: fControlRubberBandingFactor
-    /// </summary>
     public unsafe float fControlRubberBandingFactor
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 1436); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1436); }
     }
 
-    /// <summary>
-    /// FloatProperty: fControlRubberBandingInitial
-    /// </summary>
     public unsafe float fControlRubberBandingInitial
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 1440); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1440); }
     }
 
-    /// <summary>
-    /// FloatProperty: fControlRubberBandingFinal
-    /// </summary>
     public unsafe float fControlRubberBandingFinal
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 1444); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1444); }
     }
 
-    /// <summary>
-    /// FloatProperty: fControlOverrideSpeed
-    /// </summary>
     public unsafe float fControlOverrideSpeed
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 1448); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1448); }
     }
 
-    /// <summary>
-    /// StructProperty: LightFloorPos
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 LightFloorPos
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 1452);
 
-    /// <summary>
-    /// StructProperty: lightPos
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 lightPos
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 1464);
 
-    /// <summary>
-    /// ObjectProperty: PlayerPawn
-    /// </summary>
     public unsafe BmSDK.BmGame.RPawnPlayer PlayerPawn
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPawnPlayer>(Ptr + 1476); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1476); }
     }
 
-    /// <summary>
-    /// FloatProperty: HoldPositionDistance
-    /// </summary>
     public unsafe float HoldPositionDistance
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 1480); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1480); }
     }
 
-    /// <summary>
-    /// FloatProperty: HoldPositionDistanceBeginElevation
-    /// </summary>
     public unsafe float HoldPositionDistanceBeginElevation
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 1484); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1484); }
     }
 
-    /// <summary>
-    /// FloatProperty: HoldPositionElevation
-    /// </summary>
     public unsafe float HoldPositionElevation
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 1488); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1488); }
     }
 
-    /// <summary>
-    /// StructProperty: lightOrientation
-    /// </summary>
     public unsafe ref BmSDK.Rotator lightOrientation
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Rotator>(Ptr + 1492);
 
-    /// <summary>
-    /// ArrayProperty: HelicopterDifficultyLevels
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.BmGame.RHelicopterBase.FHelicopterDifficultyParameters> HelicopterDifficultyLevels
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RHelicopterBase.FHelicopterDifficultyParameters>>(Ptr + 1504); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1504); }
     }
 
-    /// <summary>
-    /// FloatProperty: TimeSinceVisualContactLost
-    /// </summary>
     public unsafe float TimeSinceVisualContactLost
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 1516); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1516); }
     }
 
-    /// <summary>
-    /// IntProperty: framesBetweenDustFXUpdates_Active
-    /// </summary>
     public unsafe int framesBetweenDustFXUpdates_Active
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1520); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1520); }
     }
 
-    /// <summary>
-    /// IntProperty: framesBetweenDustFXUpdates_Inactive
-    /// </summary>
     public unsafe int framesBetweenDustFXUpdates_Inactive
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1524); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1524); }
     }
 
-    /// <summary>
-    /// IntProperty: framesBetweenSearchLightTraces
-    /// </summary>
     public unsafe int framesBetweenSearchLightTraces
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1528); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1528); }
     }
 
-    /// <summary>
-    /// IntProperty: framesBetweenCrowScares
-    /// </summary>
     public unsafe int framesBetweenCrowScares
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1532); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1532); }
     }
 
-    /// <summary>
-    /// IntProperty: framesBetweenWindGustUpdates
-    /// </summary>
     public unsafe int framesBetweenWindGustUpdates
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1536); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1536); }
     }
 
-    /// <summary>
-    /// IntProperty: framesTillDustFXUpdate
-    /// </summary>
     public unsafe int framesTillDustFXUpdate
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1540); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1540); }
     }
 
-    /// <summary>
-    /// IntProperty: framesTillSearchLightTrace
-    /// </summary>
     public unsafe int framesTillSearchLightTrace
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1544); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1544); }
     }
 
-    /// <summary>
-    /// IntProperty: framesTillCrowScare
-    /// </summary>
     public unsafe int framesTillCrowScare
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1548); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1548); }
     }
 
-    /// <summary>
-    /// IntProperty: framesTillWindGustUpdate
-    /// </summary>
     public unsafe int framesTillWindGustUpdate
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1552); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1552); }
     }
 
-    /// <summary>
-    /// FloatProperty: windGustDeltaTime
-    /// </summary>
     public unsafe float windGustDeltaTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 1556); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1556); }
     }
 
-    /// <summary>
-    /// ObjectProperty: RPC
-    /// </summary>
     public unsafe BmSDK.BmGame.RPlayerController RPC
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPlayerController>(Ptr + 1560); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1560); }
     }
 
-    /// <summary>
-    /// StructProperty: BMLoc
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 BMLoc
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 1564);
 
-    /// <summary>
-    /// FloatProperty: LastSpottedTime
-    /// </summary>
     public unsafe float LastSpottedTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 1576); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1576); }
     }
 
-    /// <summary>
-    /// ComponentProperty: PlayerBlocker
-    /// </summary>
     public unsafe BmSDK.Engine.CylinderComponent PlayerBlocker
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.CylinderComponent>(Ptr + 1580); }

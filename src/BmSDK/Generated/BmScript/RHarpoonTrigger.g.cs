@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RHarpoonTrigger<br/>
-/// (size = 476)
-/// (flags = 8389138)
-/// </summary>
 public partial class RHarpoonTrigger : BmSDK.BmGame.RHarpoonTriggerBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RHarpoonTrigger : BmSDK.BmGame.RHarpoonTriggerBase, BmSDK.I
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_CanBasePawn;
-    /// <summary>
-    /// Function: CanBasePawn
-    /// </summary>
     public unsafe override bool CanBasePawn(BmSDK.Engine.Pawn P)
     {
         if (__name_CanBasePawn.Index == 0) __name_CanBasePawn = new("CanBasePawn");
@@ -93,9 +82,6 @@ public partial class RHarpoonTrigger : BmSDK.BmGame.RHarpoonTriggerBase, BmSDK.I
     }
 
     private static BmSDK.FName __name_OnSleepRBPhysics;
-    /// <summary>
-    /// Function: OnSleepRBPhysics
-    /// </summary>
     public unsafe override void OnSleepRBPhysics()
     {
         if (__name_OnSleepRBPhysics.Index == 0) __name_OnSleepRBPhysics = new("OnSleepRBPhysics");
@@ -106,9 +92,6 @@ public partial class RHarpoonTrigger : BmSDK.BmGame.RHarpoonTriggerBase, BmSDK.I
     }
 
     private static BmSDK.Function __fn_StopPhysics;
-    /// <summary>
-    /// Function: StopPhysics
-    /// </summary>
     public unsafe virtual void StopPhysics()
     {
         if (__fn_StopPhysics?.IsValid != true) __fn_StopPhysics = this.FindFunction("StopPhysics", true);
@@ -119,9 +102,6 @@ public partial class RHarpoonTrigger : BmSDK.BmGame.RHarpoonTriggerBase, BmSDK.I
     }
 
     private static BmSDK.FName __name_GoPhysics;
-    /// <summary>
-    /// Function: GoPhysics
-    /// </summary>
     public unsafe override void GoPhysics()
     {
         if (__name_GoPhysics.Index == 0) __name_GoPhysics = new("GoPhysics");
@@ -131,18 +111,12 @@ public partial class RHarpoonTrigger : BmSDK.BmGame.RHarpoonTriggerBase, BmSDK.I
         return;
     }
 
-    /// <summary>
-    /// ComponentProperty: InteractComponent
-    /// </summary>
     public unsafe BmSDK.Engine.RInteractionComponent InteractComponent
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.RInteractionComponent>(Ptr + 468); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 468); }
     }
 
-    /// <summary>
-    /// ComponentProperty: CylComp
-    /// </summary>
     public unsafe BmSDK.Engine.CylinderComponent CylComp
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.CylinderComponent>(Ptr + 472); }

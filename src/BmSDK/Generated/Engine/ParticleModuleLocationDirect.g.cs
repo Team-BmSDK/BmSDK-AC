@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: ParticleModuleLocationDirect<br/>
-/// (size = 168)
-/// (flags = 142610578)
+/// Sets the location of particles directly.
 /// </summary>
 public partial class ParticleModuleLocationDirect : BmSDK.Engine.ParticleModuleLocationBase, BmSDK.IGameObject
 {
@@ -79,25 +74,27 @@ public partial class ParticleModuleLocationDirect : BmSDK.Engine.ParticleModuleL
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// StructProperty: Location
+    /// The location of the particle at a give time. Retrieved using the particle RelativeTime.
+    /// <br/>IMPORTANT: the particle location is set to this value, thereby over-writing any previous module impacts.
     /// </summary>
     public unsafe ref BmSDK.DistributionVector.FRawDistributionVector Location
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.DistributionVector.FRawDistributionVector>(Ptr + 56);
 
     /// <summary>
-    /// StructProperty: LocationOffset
+    /// An offset to apply to the position retrieved from the Location calculation. The offset is retrieved using the EmitterTime.
+    /// <br/>The offset will remain constant over the life of the particle.
     /// </summary>
     public unsafe ref BmSDK.DistributionVector.FRawDistributionVector LocationOffset
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.DistributionVector.FRawDistributionVector>(Ptr + 84);
 
     /// <summary>
-    /// StructProperty: ScaleFactor
+    /// Scales the velocity of the object at a given point in the time-line.
     /// </summary>
     public unsafe ref BmSDK.DistributionVector.FRawDistributionVector ScaleFactor
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.DistributionVector.FRawDistributionVector>(Ptr + 112);
 
     /// <summary>
-    /// StructProperty: Direction
+    /// Currently unused.
     /// </summary>
     public unsafe ref BmSDK.DistributionVector.FRawDistributionVector Direction
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.DistributionVector.FRawDistributionVector>(Ptr + 140);

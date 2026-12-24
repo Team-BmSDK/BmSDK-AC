@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RMagicGunStartle<br/>
-/// (size = 968)
-/// (flags = 8388658)
-/// </summary>
 public partial class RMagicGunStartle : BmSDK.BmGame.RInventoryGadget, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RMagicGunStartle : BmSDK.BmGame.RInventoryGadget, BmSDK.IGa
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_DrawHUD;
-    /// <summary>
-    /// Function: DrawHUD
-    /// </summary>
     public unsafe override void DrawHUD(BmSDK.Engine.HUD H)
     {
         if (__name_DrawHUD.Index == 0) __name_DrawHUD = new("DrawHUD");
@@ -93,9 +82,6 @@ public partial class RMagicGunStartle : BmSDK.BmGame.RInventoryGadget, BmSDK.IGa
     }
 
     private static BmSDK.FName __name_ButtonPressed;
-    /// <summary>
-    /// Function: ButtonPressed
-    /// </summary>
     public unsafe override void ButtonPressed()
     {
         if (__name_ButtonPressed.Index == 0) __name_ButtonPressed = new("ButtonPressed");
@@ -106,9 +92,6 @@ public partial class RMagicGunStartle : BmSDK.BmGame.RInventoryGadget, BmSDK.IGa
     }
 
     private static BmSDK.FName __name_GetName;
-    /// <summary>
-    /// Function: GetName
-    /// </summary>
     public unsafe override BmSDK.FString GetName()
     {
         if (__name_GetName.Index == 0) __name_GetName = new("GetName");

@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: NavMeshPath_MinDistBetweenSpecsOfType<br/>
-/// (size = 81)
-/// (flags = 134217874)
+/// penalizes specs of a certain class if they are within a set distance of another mantle in the predecessor chain
 /// </summary>
 public partial class NavMeshPath_MinDistBetweenSpecsOfType : BmSDK.Engine.NavMeshPathConstraint, BmSDK.IGameObject
 {
@@ -79,9 +74,6 @@ public partial class NavMeshPath_MinDistBetweenSpecsOfType : BmSDK.Engine.NavMes
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_Recycle;
-    /// <summary>
-    /// Function: Recycle
-    /// </summary>
     public unsafe override void Recycle()
     {
         if (__name_Recycle.Index == 0) __name_Recycle = new("Recycle");
@@ -92,7 +84,7 @@ public partial class NavMeshPath_MinDistBetweenSpecsOfType : BmSDK.Engine.NavMes
     }
 
     /// <summary>
-    /// FloatProperty: MinDistBetweenEdgeTypes
+    /// min dist between edges of the specified type type
     /// </summary>
     public unsafe float MinDistBetweenEdgeTypes
     {
@@ -101,13 +93,13 @@ public partial class NavMeshPath_MinDistBetweenSpecsOfType : BmSDK.Engine.NavMes
     }
 
     /// <summary>
-    /// StructProperty: InitLocation
+    /// can be used to indicate we last mantled at this location in previous path and we shouldn't take mantles within mindistbetweenmantles of that location
     /// </summary>
     public unsafe ref System.Numerics.Vector3 InitLocation
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 68);
 
     /// <summary>
-    /// ByteProperty: EdgeType
+    /// the type of edge we want to enforce minimum distance between
     /// </summary>
     public unsafe BmSDK.Engine.Pylon.ENavMeshEdgeType EdgeType
     {

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RAnimNotify_TouchWire<br/>
-/// (size = 52)
-/// (flags = 134230162)
-/// </summary>
 public partial class RAnimNotify_TouchWire : BmSDK.Engine.AnimNotify, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,9 +70,6 @@ public partial class RAnimNotify_TouchWire : BmSDK.Engine.AnimNotify, BmSDK.IGam
         where TComponent : class, Framework.IScriptComponent<RAnimNotify_TouchWire>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// Enum: LimbOnOrOff
-    /// </summary>
     public enum LimbOnOrOff : byte
     {
         LIMB_On = 0,
@@ -88,27 +77,18 @@ public partial class RAnimNotify_TouchWire : BmSDK.Engine.AnimNotify, BmSDK.IGam
         LIMB_MAX = 2,
     }
 
-    /// <summary>
-    /// ByteProperty: LimbType
-    /// </summary>
     public unsafe BmSDK.BmGame.RPawnPlayer.OverheadRopeControlPointType LimbType
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPawnPlayer.OverheadRopeControlPointType>(Ptr + 44); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 44); }
     }
 
-    /// <summary>
-    /// ByteProperty: OnOrOff
-    /// </summary>
     public unsafe BmSDK.BmGame.RAnimNotify_TouchWire.LimbOnOrOff OnOrOff
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RAnimNotify_TouchWire.LimbOnOrOff>(Ptr + 45); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 45); }
     }
 
-    /// <summary>
-    /// BoolProperty: CanBeLastLimbToComeOff
-    /// </summary>
     public unsafe bool CanBeLastLimbToComeOff
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 48) & 1) != 0; }

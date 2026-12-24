@@ -1,12 +1,8 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: InterpFilter<br/>
-/// (size = 56)
-/// (flags = 134217874)
+/// Filter class for filtering matinee groups.
+/// <br/>By default no groups are filtered.
 /// </summary>
 public partial class InterpFilter : BmSDK.GameObject, BmSDK.IGameObject
 {
@@ -79,7 +75,7 @@ public partial class InterpFilter : BmSDK.GameObject, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// StrProperty: Caption
+    /// Caption for this filter.
     /// </summary>
     public unsafe BmSDK.FString Caption
     {

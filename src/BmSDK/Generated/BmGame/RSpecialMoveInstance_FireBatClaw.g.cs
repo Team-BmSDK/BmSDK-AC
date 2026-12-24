@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RSpecialMoveInstance_FireBatClaw<br/>
-/// (size = 580)
-/// (flags = 8388626)
-/// </summary>
 public partial class RSpecialMoveInstance_FireBatClaw : BmSDK.BmGame.RSpecialMoveInstance, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RSpecialMoveInstance_FireBatClaw : BmSDK.BmGame.RSpecialMov
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_CalcFireDirection;
-    /// <summary>
-    /// Function: CalcFireDirection
-    /// </summary>
     public unsafe virtual void CalcFireDirection()
     {
         if (__fn_CalcFireDirection?.IsValid != true) __fn_CalcFireDirection = this.FindFunction("CalcFireDirection", true);
@@ -92,9 +81,6 @@ public partial class RSpecialMoveInstance_FireBatClaw : BmSDK.BmGame.RSpecialMov
     }
 
     private static BmSDK.FName __name_CanDoCombat;
-    /// <summary>
-    /// Function: CanDoCombat
-    /// </summary>
     public unsafe override bool CanDoCombat(bool CheckForEvade = default)
     {
         if (__name_CanDoCombat.Index == 0) __name_CanDoCombat = new("CanDoCombat");
@@ -106,9 +92,6 @@ public partial class RSpecialMoveInstance_FireBatClaw : BmSDK.BmGame.RSpecialMov
     }
 
     private static BmSDK.Function __fn_NextSpecialMove;
-    /// <summary>
-    /// Function: NextSpecialMove
-    /// </summary>
     public unsafe virtual void NextSpecialMove()
     {
         if (__fn_NextSpecialMove?.IsValid != true) __fn_NextSpecialMove = this.FindFunction("NextSpecialMove", true);
@@ -119,9 +102,6 @@ public partial class RSpecialMoveInstance_FireBatClaw : BmSDK.BmGame.RSpecialMov
     }
 
     private static BmSDK.Function __fn_ProjectileHit;
-    /// <summary>
-    /// Function: ProjectileHit
-    /// </summary>
     public unsafe virtual void ProjectileHit()
     {
         if (__fn_ProjectileHit?.IsValid != true) __fn_ProjectileHit = this.FindFunction("ProjectileHit", true);
@@ -132,9 +112,6 @@ public partial class RSpecialMoveInstance_FireBatClaw : BmSDK.BmGame.RSpecialMov
     }
 
     private static BmSDK.Function __fn_FireBatclaw;
-    /// <summary>
-    /// Function: FireBatclaw
-    /// </summary>
     public unsafe virtual void FireBatclaw()
     {
         if (__fn_FireBatclaw?.IsValid != true) __fn_FireBatclaw = this.FindFunction("FireBatclaw", true);
@@ -145,9 +122,6 @@ public partial class RSpecialMoveInstance_FireBatClaw : BmSDK.BmGame.RSpecialMov
     }
 
     private static BmSDK.FName __name_CancelSpecialMove;
-    /// <summary>
-    /// Function: CancelSpecialMove
-    /// </summary>
     public unsafe override void CancelSpecialMove(BmSDK.BmGame.RSpecialMoveConfig NextSpecialMove)
     {
         if (__name_CancelSpecialMove.Index == 0) __name_CancelSpecialMove = new("CancelSpecialMove");
@@ -159,9 +133,6 @@ public partial class RSpecialMoveInstance_FireBatClaw : BmSDK.BmGame.RSpecialMov
     }
 
     private static BmSDK.FName __name_UpdateSpecialMove;
-    /// <summary>
-    /// Function: UpdateSpecialMove
-    /// </summary>
     public unsafe override bool UpdateSpecialMove(float DeltaTime)
     {
         if (__name_UpdateSpecialMove.Index == 0) __name_UpdateSpecialMove = new("UpdateSpecialMove");
@@ -173,9 +144,6 @@ public partial class RSpecialMoveInstance_FireBatClaw : BmSDK.BmGame.RSpecialMov
     }
 
     private static BmSDK.FName __name_TriggerSpecialMove;
-    /// <summary>
-    /// Function: TriggerSpecialMove
-    /// </summary>
     public unsafe override void TriggerSpecialMove(BmSDK.BmGame.RPawnPlayer.FEnvironmentSpecialMoveLocator MoveLocation)
     {
         if (__name_TriggerSpecialMove.Index == 0) __name_TriggerSpecialMove = new("TriggerSpecialMove");
@@ -186,9 +154,6 @@ public partial class RSpecialMoveInstance_FireBatClaw : BmSDK.BmGame.RSpecialMov
         return;
     }
 
-    /// <summary>
-    /// FloatProperty: FallingTimer
-    /// </summary>
     public unsafe float FallingTimer
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 576); }

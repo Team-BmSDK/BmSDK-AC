@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: PhysicsAssetInstance<br/>
-/// (size = 168)
-/// (flags = 136315026)
-/// </summary>
 public partial class PhysicsAssetInstance : BmSDK.GameObject, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -80,7 +72,7 @@ public partial class PhysicsAssetInstance : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_SetFullAnimWeightBonesFixed;
     /// <summary>
-    /// Function: SetFullAnimWeightBonesFixed
+    /// Allows you to fix/unfix bodies where bAlwaysFullAnimWeight is set to TRUE in the BodySetup.
     /// </summary>
     public unsafe virtual void SetFullAnimWeightBonesFixed(bool bNewFixed, BmSDK.Engine.SkeletalMeshComponent SkelMesh)
     {
@@ -101,9 +93,6 @@ public partial class PhysicsAssetInstance : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_SetGroupBodiesFixed;
-    /// <summary>
-    /// Function: SetGroupBodiesFixed
-    /// </summary>
     public unsafe virtual void SetGroupBodiesFixed(bool bNewFixed, BmSDK.FName GroupName, BmSDK.Engine.SkeletalMeshComponent SkelMesh, bool bSetOtherBodiesToComplement = default)
     {
         if (__fn_SetGroupBodiesFixed?.IsValid != true) __fn_SetGroupBodiesFixed = this.FindFunction("SetGroupBodiesFixed", true);
@@ -126,7 +115,7 @@ public partial class PhysicsAssetInstance : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_SetNamedBodiesFixed;
     /// <summary>
-    /// Function: SetNamedBodiesFixed
+    /// Fix or unfix a list of bodies, by name
     /// </summary>
     public unsafe virtual void SetNamedBodiesFixed(bool bNewFixed, BmSDK.TArray<BmSDK.FName> BoneNames, BmSDK.Engine.SkeletalMeshComponent SkelMesh, bool bSetOtherBodiesToComplement = default, bool bSkipFullAnimWeightBodies = default)
     {
@@ -151,7 +140,7 @@ public partial class PhysicsAssetInstance : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_SetAllBodiesFixed;
     /// <summary>
-    /// Function: SetAllBodiesFixed
+    /// Fix or unfix all bodies
     /// </summary>
     public unsafe virtual void SetAllBodiesFixed(bool bNewFixed)
     {
@@ -171,7 +160,7 @@ public partial class PhysicsAssetInstance : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: Owner
+    /// Actor that owns this PhysicsAsset instance. Filled in by InitInstance, so we don't need to save it.
     /// </summary>
     public unsafe BmSDK.Engine.Actor Owner
     {
@@ -180,7 +169,7 @@ public partial class PhysicsAssetInstance : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// IntProperty: RootBodyIndex
+    /// Index of the 'Root Body', or top body in the asset heirarchy. Used by PHYS_RigidBody to get new location for Actor. Filled in by InitInstance, so we don't need to save it.
     /// </summary>
     public unsafe int RootBodyIndex
     {
@@ -189,7 +178,7 @@ public partial class PhysicsAssetInstance : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: Bodies
+    /// Array of RB_BodyInstance objects, storing per-instance state about about each body.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.RB_BodyInstance> Bodies
     {
@@ -198,7 +187,7 @@ public partial class PhysicsAssetInstance : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: Constraints
+    /// Array of RB_ConstraintInstance structs, storing per-instance state about each constraint.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.RB_ConstraintInstance> Constraints
     {
@@ -207,13 +196,13 @@ public partial class PhysicsAssetInstance : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StructProperty: CollisionDisableTable
+    /// Table indicating which pairs of bodies have collision disabled between them. Used internally.
     /// </summary>
     public unsafe ref BmSDK.GameObject.FMap_Mirror CollisionDisableTable
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FMap_Mirror>(Ptr + 76);
 
     /// <summary>
-    /// FloatProperty: LinearSpringScale
+    /// Scaling factor to LinearDriveSpring in all RB_ConstraintInstances within this instance.
     /// </summary>
     public unsafe float LinearSpringScale
     {
@@ -222,7 +211,7 @@ public partial class PhysicsAssetInstance : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: LinearDampingScale
+    /// Scaling factor to LinearDriveDamping in all RB_ConstraintInstances within this instance.
     /// </summary>
     public unsafe float LinearDampingScale
     {
@@ -231,7 +220,7 @@ public partial class PhysicsAssetInstance : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: LinearForceLimitScale
+    /// Scaling factor to LinearDriveForceLimit in all RB_ConstraintInstances within this instance.
     /// </summary>
     public unsafe float LinearForceLimitScale
     {
@@ -240,7 +229,7 @@ public partial class PhysicsAssetInstance : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: AngularSpringScale
+    /// Scaling factor to AngularDriveSpring in all RB_ConstraintInstances within this instance.
     /// </summary>
     public unsafe float AngularSpringScale
     {
@@ -249,7 +238,7 @@ public partial class PhysicsAssetInstance : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: AngularDampingScale
+    /// Scaling factor to AngularDriveDamping in all RB_ConstraintInstances within this instance.
     /// </summary>
     public unsafe float AngularDampingScale
     {
@@ -258,7 +247,7 @@ public partial class PhysicsAssetInstance : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: AngularForceLimitScale
+    /// Scaling factor to AngularDriveForceLimit in all RB_ConstraintInstances within this instance.
     /// </summary>
     public unsafe float AngularForceLimitScale
     {
@@ -267,7 +256,7 @@ public partial class PhysicsAssetInstance : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bInitBodies
+    /// Allows initialization of bodies to be deferred
     /// </summary>
     public unsafe bool bInitBodies
     {
@@ -275,18 +264,12 @@ public partial class PhysicsAssetInstance : BmSDK.GameObject, BmSDK.IGameObject
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 160); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 160); }
     }
 
-    /// <summary>
-    /// FloatProperty: CachedDampingRampupProportion
-    /// </summary>
     public unsafe float CachedDampingRampupProportion
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 164); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 164); }
     }
 
-    /// <summary>
-    /// Enum: EBoneSpringUsagePriority
-    /// </summary>
     public enum EBoneSpringUsagePriority : byte
     {
         BONESPRINGUSAGEPRIORITY_None = 0,

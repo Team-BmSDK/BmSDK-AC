@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: ApexDestructibleActor<br/>
-/// (size = 508)
-/// (flags = 142606998)
+/// This class defines a single instance of a destructible asset
 /// </summary>
 public partial class ApexDestructibleActor : BmSDK.Engine.Actor, BmSDK.IGameObject
 {
@@ -79,9 +74,6 @@ public partial class ApexDestructibleActor : BmSDK.Engine.Actor, BmSDK.IGameObje
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_OverrideAkComponentDefaults;
-    /// <summary>
-    /// Function: OverrideAkComponentDefaults
-    /// </summary>
     public unsafe override void OverrideAkComponentDefaults(BmSDK.Engine.AkComponent akComp)
     {
         if (__name_OverrideAkComponentDefaults.Index == 0) __name_OverrideAkComponentDefaults = new("OverrideAkComponentDefaults");
@@ -101,7 +93,7 @@ public partial class ApexDestructibleActor : BmSDK.Engine.Actor, BmSDK.IGameObje
 
     private static BmSDK.FName __name_TakeRadiusDamage;
     /// <summary>
-    /// Function: TakeRadiusDamage
+    /// Declares the radius damage script function
     /// </summary>
     public unsafe override void TakeRadiusDamage(BmSDK.Engine.Controller InstigatedBy, float BaseDamage, float DamageRadius, BmSDK.Class DamageType, float Momentum, System.Numerics.Vector3 HurtOrigin, bool bFullDamage, BmSDK.Engine.Actor DamageCauser, float DamageFalloffExponent = default)
     {
@@ -130,7 +122,7 @@ public partial class ApexDestructibleActor : BmSDK.Engine.Actor, BmSDK.IGameObje
 
     private static BmSDK.FName __name_TakeDamage;
     /// <summary>
-    /// Function: TakeDamage
+    /// Declares the TakeDamage script function
     /// </summary>
     public unsafe override void TakeDamage(int Damage, BmSDK.Engine.Controller EventInstigator, System.Numerics.Vector3 HitLocation, System.Numerics.Vector3 Momentum, BmSDK.Class DamageType, BmSDK.Engine.Actor.FTraceHitInfo HitInfo = default, BmSDK.Engine.Actor DamageCauser = default)
     {
@@ -156,9 +148,6 @@ public partial class ApexDestructibleActor : BmSDK.Engine.Actor, BmSDK.IGameObje
     }
 
     private static BmSDK.FName __name_PostBeginPlay;
-    /// <summary>
-    /// Function: PostBeginPlay
-    /// </summary>
     public unsafe override void PostBeginPlay()
     {
         if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
@@ -170,7 +159,7 @@ public partial class ApexDestructibleActor : BmSDK.Engine.Actor, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_CacheFractureEffects;
     /// <summary>
-    /// Function: CacheFractureEffects
+    /// Initialize FractureSounds and FractureParticleEffects
     /// </summary>
     public unsafe virtual void CacheFractureEffects()
     {
@@ -189,9 +178,6 @@ public partial class ApexDestructibleActor : BmSDK.Engine.Actor, BmSDK.IGameObje
     }
 
     private static BmSDK.Function __fn_SpawnFractureEmitter;
-    /// <summary>
-    /// Function: SpawnFractureEmitter
-    /// </summary>
     public unsafe virtual BmSDK.Engine.ParticleSystemComponent SpawnFractureEmitter(BmSDK.Engine.ParticleSystem EmitterTemplate, System.Numerics.Vector3 SpawnLocation, System.Numerics.Vector3 SpawnDirection)
     {
         if (__fn_SpawnFractureEmitter?.IsValid != true) __fn_SpawnFractureEmitter = this.FindFunction("SpawnFractureEmitter", true);
@@ -205,7 +191,7 @@ public partial class ApexDestructibleActor : BmSDK.Engine.Actor, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// ComponentProperty: LightEnvironment
+    /// Expose LightEnvironment to the user
     /// </summary>
     public unsafe BmSDK.Engine.DynamicLightEnvironmentComponent LightEnvironment
     {
@@ -214,7 +200,7 @@ public partial class ApexDestructibleActor : BmSDK.Engine.Actor, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// BoolProperty: bFractureMaterialOverride
+    /// If set, use this actor's fracture materials instead of the asset's fracture materials.
     /// </summary>
     public unsafe bool bFractureMaterialOverride
     {
@@ -223,7 +209,7 @@ public partial class ApexDestructibleActor : BmSDK.Engine.Actor, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// ArrayProperty: FractureMaterials
+    /// Fracture effects for each fracture level. Used only if Fracture Material Override is set.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.FractureMaterial> FractureMaterials
     {
@@ -232,7 +218,7 @@ public partial class ApexDestructibleActor : BmSDK.Engine.Actor, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// ComponentProperty: StaticDestructibleComponent
+    /// The destructible static component.
     /// </summary>
     public unsafe BmSDK.Engine.ApexStaticDestructibleComponent StaticDestructibleComponent
     {
@@ -240,36 +226,24 @@ public partial class ApexDestructibleActor : BmSDK.Engine.Actor, BmSDK.IGameObje
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 448); }
     }
 
-    /// <summary>
-    /// ComponentProperty: DustRenderVolume
-    /// </summary>
     public unsafe BmSDK.Engine.ApexRenderVolumeComponent DustRenderVolume
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.ApexRenderVolumeComponent>(Ptr + 452); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 452); }
     }
 
-    /// <summary>
-    /// ComponentProperty: CrumbleRenderVolume
-    /// </summary>
     public unsafe BmSDK.Engine.ApexRenderVolumeComponent CrumbleRenderVolume
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.ApexRenderVolumeComponent>(Ptr + 456); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 456); }
     }
 
-    /// <summary>
-    /// ObjectProperty: CrumbleAsset
-    /// </summary>
     public unsafe BmSDK.Engine.ApexGenericAsset CrumbleAsset
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.ApexGenericAsset>(Ptr + 460); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 460); }
     }
 
-    /// <summary>
-    /// ObjectProperty: DustAsset
-    /// </summary>
     public unsafe BmSDK.Engine.ApexGenericAsset DustAsset
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.ApexGenericAsset>(Ptr + 464); }
@@ -277,7 +251,7 @@ public partial class ApexDestructibleActor : BmSDK.Engine.Actor, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// ArrayProperty: VisibilityFactors
+    /// Defines an array that designates which of the destructible chunks are visible
     /// </summary>
     public unsafe BmSDK.TArray<byte> VisibilityFactors
     {
@@ -285,45 +259,30 @@ public partial class ApexDestructibleActor : BmSDK.Engine.Actor, BmSDK.IGameObje
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 468); }
     }
 
-    /// <summary>
-    /// StructProperty: CachedFractureMaterials
-    /// </summary>
     public unsafe System.IntPtr CachedFractureMaterials
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<System.IntPtr>(Ptr + 480); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 480); }
     }
 
-    /// <summary>
-    /// ObjectProperty: CachedFractureShardSound
-    /// </summary>
     public unsafe BmSDK.Engine.AkEvent CachedFractureShardSound
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AkEvent>(Ptr + 484); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 484); }
     }
 
-    /// <summary>
-    /// ObjectProperty: CachedFractureDamageSound
-    /// </summary>
     public unsafe BmSDK.Engine.AkEvent CachedFractureDamageSound
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AkEvent>(Ptr + 488); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 488); }
     }
 
-    /// <summary>
-    /// StrProperty: DamageParamsObjectName
-    /// </summary>
     public unsafe BmSDK.FString DamageParamsObjectName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 492); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 492); }
     }
 
-    /// <summary>
-    /// ObjectProperty: DamageParams
-    /// </summary>
     public unsafe BmSDK.Engine.ApexDestructibleDamageParameters DamageParams
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.ApexDestructibleDamageParameters>(Ptr + 504); }

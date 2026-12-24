@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: FracturedSMActorSpawnable<br/>
-/// (size = 580)
-/// (flags = 8389138)
-/// </summary>
 public partial class FracturedSMActorSpawnable : BmSDK.Engine.FracturedStaticMeshActor, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

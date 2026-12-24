@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RBreakablePickupPenguinBase<br/>
-/// (size = 532)
-/// (flags = 142606994)
-/// </summary>
 public partial class RBreakablePickupPenguinBase : BmSDK.BmGame.RSkeletalMeshActor, BmSDK.BmGame.RSecretInterface, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBreakablePickupPenguinBase : BmSDK.BmGame.RSkeletalMeshAct
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_UseSecretLocation;
-    /// <summary>
-    /// Function: UseSecretLocation
-    /// </summary>
     public unsafe virtual bool UseSecretLocation()
     {
         if (__fn_UseSecretLocation?.IsValid != true) __fn_UseSecretLocation = this.FindFunction("UseSecretLocation", true);
@@ -92,9 +81,6 @@ public partial class RBreakablePickupPenguinBase : BmSDK.BmGame.RSkeletalMeshAct
     }
 
     private static BmSDK.Function __fn_GetSecretLocationY;
-    /// <summary>
-    /// Function: GetSecretLocationY
-    /// </summary>
     public unsafe virtual int GetSecretLocationY()
     {
         if (__fn_GetSecretLocationY?.IsValid != true) __fn_GetSecretLocationY = this.FindFunction("GetSecretLocationY", true);
@@ -105,9 +91,6 @@ public partial class RBreakablePickupPenguinBase : BmSDK.BmGame.RSkeletalMeshAct
     }
 
     private static BmSDK.Function __fn_GetSecretLocationX;
-    /// <summary>
-    /// Function: GetSecretLocationX
-    /// </summary>
     public unsafe virtual int GetSecretLocationX()
     {
         if (__fn_GetSecretLocationX?.IsValid != true) __fn_GetSecretLocationX = this.FindFunction("GetSecretLocationX", true);
@@ -118,9 +101,6 @@ public partial class RBreakablePickupPenguinBase : BmSDK.BmGame.RSkeletalMeshAct
     }
 
     private static BmSDK.FName __name_GetSecretZone;
-    /// <summary>
-    /// Function: GetSecretZone
-    /// </summary>
     public unsafe virtual byte GetSecretZone()
     {
         if (__name_GetSecretZone.Index == 0) __name_GetSecretZone = new("GetSecretZone");
@@ -131,9 +111,6 @@ public partial class RBreakablePickupPenguinBase : BmSDK.BmGame.RSkeletalMeshAct
     }
 
     private static BmSDK.FName __name_GetSecretPickupIndex;
-    /// <summary>
-    /// Function: GetSecretPickupIndex
-    /// </summary>
     public unsafe virtual int GetSecretPickupIndex()
     {
         if (__name_GetSecretPickupIndex.Index == 0) __name_GetSecretPickupIndex = new("GetSecretPickupIndex");
@@ -144,9 +121,6 @@ public partial class RBreakablePickupPenguinBase : BmSDK.BmGame.RSkeletalMeshAct
     }
 
     private static BmSDK.FName __name_GetSecretSubType;
-    /// <summary>
-    /// Function: GetSecretSubType
-    /// </summary>
     public unsafe virtual BmSDK.FString GetSecretSubType()
     {
         if (__name_GetSecretSubType.Index == 0) __name_GetSecretSubType = new("GetSecretSubType");
@@ -157,9 +131,6 @@ public partial class RBreakablePickupPenguinBase : BmSDK.BmGame.RSkeletalMeshAct
     }
 
     private static BmSDK.FName __name_GetSecretName;
-    /// <summary>
-    /// Function: GetSecretName
-    /// </summary>
     public unsafe virtual BmSDK.FString GetSecretName()
     {
         if (__name_GetSecretName.Index == 0) __name_GetSecretName = new("GetSecretName");
@@ -170,9 +141,6 @@ public partial class RBreakablePickupPenguinBase : BmSDK.BmGame.RSkeletalMeshAct
     }
 
     private static BmSDK.FName __name_IsValidSecret;
-    /// <summary>
-    /// Function: IsValidSecret
-    /// </summary>
     public unsafe virtual bool IsValidSecret()
     {
         if (__name_IsValidSecret.Index == 0) __name_IsValidSecret = new("IsValidSecret");
@@ -182,9 +150,6 @@ public partial class RBreakablePickupPenguinBase : BmSDK.BmGame.RSkeletalMeshAct
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
-    /// <summary>
-    /// StructProperty: VfTable_IRSecretInterface
-    /// </summary>
     public unsafe System.IntPtr VfTable_IRSecretInterface
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<System.IntPtr>(Ptr + 528); }

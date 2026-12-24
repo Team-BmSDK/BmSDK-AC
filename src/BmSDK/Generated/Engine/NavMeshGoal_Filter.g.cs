@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// ABSTRACT Class: NavMeshGoal_Filter<br/>
-/// (size = 56)
-/// (flags = 134217875)
+/// this is a helper base class which is for filters that are meant to be used in conjunction with NavMshGoal_GenericFilterContainer these goals should only answer this question "is this a valid final goal or not?" and do nothing else.
 /// </summary>
 public partial class NavMeshGoal_Filter : BmSDK.GameObject, BmSDK.IGameObject
 {
@@ -73,9 +68,6 @@ public partial class NavMeshGoal_Filter : BmSDK.GameObject, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<NavMeshGoal_Filter>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// BoolProperty: bShowDebug
-    /// </summary>
     public unsafe bool bShowDebug
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 44) & 1) != 0; }
@@ -83,7 +75,7 @@ public partial class NavMeshGoal_Filter : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// IntProperty: NumNodesThrownOut
+    /// Debug var to keep track of how many nodes this goal evaluator has nixed
     /// </summary>
     public unsafe int NumNodesThrownOut
     {
@@ -92,7 +84,7 @@ public partial class NavMeshGoal_Filter : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// IntProperty: NumNodesProcessed
+    /// Debug var to keep track of how many nodes this goal evaluator has processed
     /// </summary>
     public unsafe int NumNodesProcessed
     {

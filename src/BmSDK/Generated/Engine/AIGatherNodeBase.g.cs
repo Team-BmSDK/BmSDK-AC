@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: AIGatherNodeBase<br/>
-/// (size = 92)
-/// (flags = 134217874)
-/// </summary>
 public partial class AIGatherNodeBase : BmSDK.Engine.K2NodeBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,18 +70,12 @@ public partial class AIGatherNodeBase : BmSDK.Engine.K2NodeBase, BmSDK.IGameObje
         where TComponent : class, Framework.IScriptComponent<AIGatherNodeBase>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// FloatProperty: LastUpdateTime
-    /// </summary>
     public unsafe float LastUpdateTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 76); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 76); }
     }
 
-    /// <summary>
-    /// StrProperty: NodeName
-    /// </summary>
     public unsafe BmSDK.FString NodeName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 80); }

@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// ABSTRACT Class: SeqAct_LevelStreamingBase<br/>
-/// (size = 224)
-/// (flags = 134226067)
+/// Base Kismet action exposing loading and unloading of levels.
 /// </summary>
 public partial class SeqAct_LevelStreamingBase : BmSDK.Engine.SeqAct_Latent, BmSDK.IGameObject
 {
@@ -74,7 +69,7 @@ public partial class SeqAct_LevelStreamingBase : BmSDK.Engine.SeqAct_Latent, BmS
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// BoolProperty: bMakeVisibleAfterLoad
+    /// Whether to make the level immediately visible after it finishes loading
     /// </summary>
     public unsafe bool bMakeVisibleAfterLoad
     {
@@ -83,7 +78,7 @@ public partial class SeqAct_LevelStreamingBase : BmSDK.Engine.SeqAct_Latent, BmS
     }
 
     /// <summary>
-    /// BoolProperty: bShouldBlockOnLoad
+    /// Whether we want to force a blocking load
     /// </summary>
     public unsafe bool bShouldBlockOnLoad
     {
@@ -91,9 +86,6 @@ public partial class SeqAct_LevelStreamingBase : BmSDK.Engine.SeqAct_Latent, BmS
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 220); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 220); }
     }
 
-    /// <summary>
-    /// BoolProperty: bRegisterLevelIfMissing
-    /// </summary>
     public unsafe bool bRegisterLevelIfMissing
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 220) & 4) != 0; }

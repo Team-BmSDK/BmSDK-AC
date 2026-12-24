@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: SphericalHarmonicLightComponent<br/>
-/// (size = 564)
-/// (flags = 144707730)
-/// </summary>
 public partial class SphericalHarmonicLightComponent : BmSDK.Engine.LightComponent, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,13 +71,14 @@ public partial class SphericalHarmonicLightComponent : BmSDK.Engine.LightCompone
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// StructProperty: WorldSpaceIncidentLighting
+    /// Colored SH coefficients for the light intensity, parameterized by the world-space incident angle.
     /// </summary>
     public unsafe ref BmSDK.GameObject.FSHVectorRGB WorldSpaceIncidentLighting
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FSHVectorRGB>(Ptr + 416);
 
     /// <summary>
-    /// BoolProperty: bRenderBeforeModShadows
+    /// If TRUE, the SH light can be combined into the base pass as an optimization.
+    /// <br/>If FALSE, the SH light will be rendered after modulated shadows.
     /// </summary>
     public unsafe bool bRenderBeforeModShadows
     {

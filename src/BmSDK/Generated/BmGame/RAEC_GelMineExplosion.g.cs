@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RAEC_GelMineExplosion<br/>
-/// (size = 456)
-/// (flags = 8388626)
-/// </summary>
 public partial class RAEC_GelMineExplosion : BmSDK.BmGame.RAlertEventCoordinatorBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RAEC_GelMineExplosion : BmSDK.BmGame.RAlertEventCoordinator
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_GetNumCurrentlyStartled;
-    /// <summary>
-    /// Function: GetNumCurrentlyStartled
-    /// </summary>
     public unsafe virtual int GetNumCurrentlyStartled()
     {
         if (__fn_GetNumCurrentlyStartled?.IsValid != true) __fn_GetNumCurrentlyStartled = this.FindFunction("GetNumCurrentlyStartled", true);
@@ -92,9 +81,6 @@ public partial class RAEC_GelMineExplosion : BmSDK.BmGame.RAlertEventCoordinator
     }
 
     private static BmSDK.Function __fn_GlanceEnd;
-    /// <summary>
-    /// Function: GlanceEnd
-    /// </summary>
     public unsafe virtual void GlanceEnd()
     {
         if (__fn_GlanceEnd?.IsValid != true) __fn_GlanceEnd = this.FindFunction("GlanceEnd", true);
@@ -105,9 +91,6 @@ public partial class RAEC_GelMineExplosion : BmSDK.BmGame.RAlertEventCoordinator
     }
 
     private static BmSDK.Function __fn_TriggerReaction;
-    /// <summary>
-    /// Function: TriggerReaction
-    /// </summary>
     public unsafe virtual void TriggerReaction(System.Numerics.Vector3 ReactionCentre)
     {
         if (__fn_TriggerReaction?.IsValid != true) __fn_TriggerReaction = this.FindFunction("TriggerReaction", true);
@@ -119,9 +102,6 @@ public partial class RAEC_GelMineExplosion : BmSDK.BmGame.RAlertEventCoordinator
     }
 
     private static BmSDK.FName __name_RemoveChild;
-    /// <summary>
-    /// Function: RemoveChild
-    /// </summary>
     public unsafe override void RemoveChild(BmSDK.BmGame.RAlertEventCoordinatorBase RemAEC)
     {
         if (__name_RemoveChild.Index == 0) __name_RemoveChild = new("RemoveChild");
@@ -132,9 +112,6 @@ public partial class RAEC_GelMineExplosion : BmSDK.BmGame.RAlertEventCoordinator
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: ChildPauseGroup
-    /// </summary>
     public unsafe BmSDK.BmGame.RAEC_GroupPauseAndLook ChildPauseGroup
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RAEC_GroupPauseAndLook>(Ptr + 452); }

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: SeqAct_ForceFeedback<br/>
-/// (size = 212)
-/// (flags = 8210)
-/// </summary>
 public partial class SeqAct_ForceFeedback : BmSDK.Engine.SequenceAction, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,9 +70,6 @@ public partial class SeqAct_ForceFeedback : BmSDK.Engine.SequenceAction, BmSDK.I
         where TComponent : class, Framework.IScriptComponent<SeqAct_ForceFeedback>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// ObjectProperty: FFWaveform
-    /// </summary>
     public unsafe BmSDK.Engine.ForceFeedbackWaveform FFWaveform
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.ForceFeedbackWaveform>(Ptr + 204); }
@@ -88,7 +77,7 @@ public partial class SeqAct_ForceFeedback : BmSDK.Engine.SequenceAction, BmSDK.I
     }
 
     /// <summary>
-    /// ClassProperty: PredefinedWaveForm
+    /// A predefined WaveForm, only works with start, stopping a predefined doesn't do anything, can't use for looping
     /// </summary>
     public unsafe BmSDK.Class PredefinedWaveForm
     {

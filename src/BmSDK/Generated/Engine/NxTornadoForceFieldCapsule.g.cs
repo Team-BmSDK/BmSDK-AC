@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: NxTornadoForceFieldCapsule<br/>
-/// (size = 540)
-/// (flags = 142606994)
-/// </summary>
 public partial class NxTornadoForceFieldCapsule : BmSDK.Engine.NxTornadoForceField, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,7 +71,7 @@ public partial class NxTornadoForceFieldCapsule : BmSDK.Engine.NxTornadoForceFie
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// ComponentProperty: RenderComponent
+    /// Used to preview the radius of the force.
     /// </summary>
     public unsafe BmSDK.Engine.DrawCapsuleComponent RenderComponent
     {

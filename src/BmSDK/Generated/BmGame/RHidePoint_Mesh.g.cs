@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RHidePoint_Mesh<br/>
-/// (size = 964)
-/// (flags = 2290090642)
-/// </summary>
 public partial class RHidePoint_Mesh : BmSDK.BmGame.RHidePoint, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RHidePoint_Mesh : BmSDK.BmGame.RHidePoint, BmSDK.IGameObjec
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_WillSmashIfShot;
-    /// <summary>
-    /// Function: WillSmashIfShot
-    /// </summary>
     public unsafe override bool WillSmashIfShot()
     {
         if (__name_WillSmashIfShot.Index == 0) __name_WillSmashIfShot = new("WillSmashIfShot");
@@ -92,9 +81,6 @@ public partial class RHidePoint_Mesh : BmSDK.BmGame.RHidePoint, BmSDK.IGameObjec
     }
 
     private static BmSDK.Function __fn_ScanDone;
-    /// <summary>
-    /// Function: ScanDone
-    /// </summary>
     public unsafe virtual void ScanDone()
     {
         if (__fn_ScanDone?.IsValid != true) __fn_ScanDone = this.FindFunction("ScanDone", true);
@@ -105,9 +91,6 @@ public partial class RHidePoint_Mesh : BmSDK.BmGame.RHidePoint, BmSDK.IGameObjec
     }
 
     private static BmSDK.FName __name_TriggerScanFX;
-    /// <summary>
-    /// Function: TriggerScanFX
-    /// </summary>
     public unsafe override void TriggerScanFX(BmSDK.Engine.ParticleSystem ScanFX)
     {
         if (__name_TriggerScanFX.Index == 0) __name_TriggerScanFX = new("TriggerScanFX");
@@ -119,9 +102,6 @@ public partial class RHidePoint_Mesh : BmSDK.BmGame.RHidePoint, BmSDK.IGameObjec
     }
 
     private static BmSDK.Function __fn_PlayerWalkedOn;
-    /// <summary>
-    /// Function: PlayerWalkedOn
-    /// </summary>
     public unsafe virtual void PlayerWalkedOn(BmSDK.BmGame.RPawnPlayer Player)
     {
         if (__fn_PlayerWalkedOn?.IsValid != true) __fn_PlayerWalkedOn = this.FindFunction("PlayerWalkedOn", true);
@@ -133,9 +113,6 @@ public partial class RHidePoint_Mesh : BmSDK.BmGame.RHidePoint, BmSDK.IGameObjec
     }
 
     private static BmSDK.FName __name_PostBeginPlay;
-    /// <summary>
-    /// Function: PostBeginPlay
-    /// </summary>
     public unsafe override void PostBeginPlay()
     {
         if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
@@ -146,9 +123,6 @@ public partial class RHidePoint_Mesh : BmSDK.BmGame.RHidePoint, BmSDK.IGameObjec
     }
 
     private static BmSDK.Function __fn_SmashDueToGunDamage;
-    /// <summary>
-    /// Function: SmashDueToGunDamage
-    /// </summary>
     public unsafe virtual void SmashDueToGunDamage()
     {
         if (__fn_SmashDueToGunDamage?.IsValid != true) __fn_SmashDueToGunDamage = this.FindFunction("SmashDueToGunDamage", true);
@@ -159,9 +133,6 @@ public partial class RHidePoint_Mesh : BmSDK.BmGame.RHidePoint, BmSDK.IGameObjec
     }
 
     private static BmSDK.Function __fn_PartSmashDueToGunDamage;
-    /// <summary>
-    /// Function: PartSmashDueToGunDamage
-    /// </summary>
     public unsafe virtual void PartSmashDueToGunDamage()
     {
         if (__fn_PartSmashDueToGunDamage?.IsValid != true) __fn_PartSmashDueToGunDamage = this.FindFunction("PartSmashDueToGunDamage", true);
@@ -172,9 +143,6 @@ public partial class RHidePoint_Mesh : BmSDK.BmGame.RHidePoint, BmSDK.IGameObjec
     }
 
     private static BmSDK.FName __name_TakeGunDamage;
-    /// <summary>
-    /// Function: TakeGunDamage
-    /// </summary>
     public unsafe override void TakeGunDamage(float DamageAmount, BmSDK.BmGame.RBMPawnAI AttackingPawn)
     {
         if (__name_TakeGunDamage.Index == 0) __name_TakeGunDamage = new("TakeGunDamage");
@@ -186,54 +154,36 @@ public partial class RHidePoint_Mesh : BmSDK.BmGame.RHidePoint, BmSDK.IGameObjec
         return;
     }
 
-    /// <summary>
-    /// BoolProperty: bCanStepOnOffGargoyle
-    /// </summary>
     public unsafe bool bCanStepOnOffGargoyle
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 940) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 940); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 940); }
     }
 
-    /// <summary>
-    /// ObjectProperty: WalkOnGargoyleMove
-    /// </summary>
     public unsafe BmSDK.BmGame.RSpecialMoveConfig WalkOnGargoyleMove
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RSpecialMoveConfig>(Ptr + 944); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 944); }
     }
 
-    /// <summary>
-    /// ObjectProperty: WalkOffGargoyleMove
-    /// </summary>
     public unsafe BmSDK.BmGame.RSpecialMoveConfig WalkOffGargoyleMove
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RSpecialMoveConfig>(Ptr + 948); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 948); }
     }
 
-    /// <summary>
-    /// ComponentProperty: ScanFXComponent
-    /// </summary>
     public unsafe BmSDK.Engine.ParticleSystemComponent ScanFXComponent
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.ParticleSystemComponent>(Ptr + 952); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 952); }
     }
 
-    /// <summary>
-    /// ComponentProperty: XrayScanComponent
-    /// </summary>
     public unsafe BmSDK.Engine.StaticMeshComponent XrayScanComponent
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.StaticMeshComponent>(Ptr + 956); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 956); }
     }
 
-    /// <summary>
-    /// ComponentProperty: WalkOnDetector
-    /// </summary>
     public unsafe BmSDK.Engine.CylinderComponent WalkOnDetector
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.CylinderComponent>(Ptr + 960); }

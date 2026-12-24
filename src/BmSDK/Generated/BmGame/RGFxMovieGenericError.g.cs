@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RGFxMovieGenericError<br/>
-/// (size = 512)
-/// (flags = 18)
-/// </summary>
 public partial class RGFxMovieGenericError : BmSDK.BmGame.RGFxMovie, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RGFxMovieGenericError : BmSDK.BmGame.RGFxMovie, BmSDK.IGame
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_PressedB;
-    /// <summary>
-    /// Function: PressedB
-    /// </summary>
     public unsafe virtual void PressedB()
     {
         if (__fn_PressedB?.IsValid != true) __fn_PressedB = this.FindFunction("PressedB", true);
@@ -92,9 +81,6 @@ public partial class RGFxMovieGenericError : BmSDK.BmGame.RGFxMovie, BmSDK.IGame
     }
 
     private static BmSDK.Function __fn_PressedA;
-    /// <summary>
-    /// Function: PressedA
-    /// </summary>
     public unsafe virtual void PressedA()
     {
         if (__fn_PressedA?.IsValid != true) __fn_PressedA = this.FindFunction("PressedA", true);
@@ -105,9 +91,6 @@ public partial class RGFxMovieGenericError : BmSDK.BmGame.RGFxMovie, BmSDK.IGame
     }
 
     private static BmSDK.Function __fn_ExitThePlayer;
-    /// <summary>
-    /// Function: ExitThePlayer
-    /// </summary>
     public unsafe virtual void ExitThePlayer(BmSDK.FString ToHere, bool bPS3Only = default)
     {
         if (__fn_ExitThePlayer?.IsValid != true) __fn_ExitThePlayer = this.FindFunction("ExitThePlayer", true);
@@ -120,9 +103,6 @@ public partial class RGFxMovieGenericError : BmSDK.BmGame.RGFxMovie, BmSDK.IGame
     }
 
     private static BmSDK.Function __fn_SetData;
-    /// <summary>
-    /// Function: SetData
-    /// </summary>
     public unsafe virtual void SetData(BmSDK.BmGame.RGFxMovieGenericError.GE_Type typeID, BmSDK.FString Message, BmSDK.FString PromptA, BmSDK.FString PromptB = default)
     {
         if (__fn_SetData?.IsValid != true) __fn_SetData = this.FindFunction("SetData", true);
@@ -137,9 +117,6 @@ public partial class RGFxMovieGenericError : BmSDK.BmGame.RGFxMovie, BmSDK.IGame
     }
 
     private static BmSDK.Function __fn_RestoreFocus;
-    /// <summary>
-    /// Function: RestoreFocus
-    /// </summary>
     public unsafe virtual void RestoreFocus()
     {
         if (__fn_RestoreFocus?.IsValid != true) __fn_RestoreFocus = this.FindFunction("RestoreFocus", true);
@@ -150,9 +127,6 @@ public partial class RGFxMovieGenericError : BmSDK.BmGame.RGFxMovie, BmSDK.IGame
     }
 
     private static BmSDK.FName __name_Init;
-    /// <summary>
-    /// Function: Init
-    /// </summary>
     public unsafe override void Init(BmSDK.Engine.LocalPlayer LocPlay = default)
     {
         if (__name_Init.Index == 0) __name_Init = new("Init");
@@ -163,27 +137,18 @@ public partial class RGFxMovieGenericError : BmSDK.BmGame.RGFxMovie, BmSDK.IGame
         return;
     }
 
-    /// <summary>
-    /// ByteProperty: CurrentType
-    /// </summary>
     public unsafe BmSDK.BmGame.RGFxMovieGenericError.GE_Type CurrentType
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RGFxMovieGenericError.GE_Type>(Ptr + 496); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 496); }
     }
 
-    /// <summary>
-    /// StrProperty: LastFocusMovie
-    /// </summary>
     public unsafe BmSDK.FString LastFocusMovie
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 500); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 500); }
     }
 
-    /// <summary>
-    /// Enum: GE_Type
-    /// </summary>
     public enum GE_Type : byte
     {
         GE_StorageDeviceLost = 0,

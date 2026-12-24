@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RNightwingSticksBounceCamera<br/>
-/// (size = 1388)
-/// (flags = 10486290)
-/// </summary>
 public partial class RNightwingSticksBounceCamera : BmSDK.BmGame.RBatarangCamera, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RNightwingSticksBounceCamera : BmSDK.BmGame.RBatarangCamera
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_GetTrackingPositionAndRotation;
-    /// <summary>
-    /// Function: GetTrackingPositionAndRotation
-    /// </summary>
     public unsafe override void GetTrackingPositionAndRotation(out System.Numerics.Vector3 Out_Position, out BmSDK.Rotator out_Rotation)
     {
         if (__name_GetTrackingPositionAndRotation.Index == 0) __name_GetTrackingPositionAndRotation = new("GetTrackingPositionAndRotation");
@@ -93,18 +82,12 @@ public partial class RNightwingSticksBounceCamera : BmSDK.BmGame.RBatarangCamera
         return;
     }
 
-    /// <summary>
-    /// IntProperty: NumUpdates
-    /// </summary>
     public unsafe int NumUpdates
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1372); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1372); }
     }
 
-    /// <summary>
-    /// StructProperty: PrevRotation
-    /// </summary>
     public unsafe ref BmSDK.Rotator PrevRotation
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Rotator>(Ptr + 1376);
 }

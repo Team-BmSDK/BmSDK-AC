@@ -1,12 +1,13 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: ParticleModuleUberLTISIVCL<br/>
-/// (size = 236)
-/// (flags = 142618770)
+/// Uber-module replacing the following classes:
+/// <list type="bullet">
+/// <item>LT - Lifetime</item>
+/// <item>IS - Initial Size</item>
+/// <item>IV - Initial Velocity</item>
+/// <item>CL - Color over Life</item>
+/// </list>
 /// </summary>
 public partial class ParticleModuleUberLTISIVCL : BmSDK.Engine.ParticleModuleUberBase, BmSDK.IGameObject
 {
@@ -79,37 +80,37 @@ public partial class ParticleModuleUberLTISIVCL : BmSDK.Engine.ParticleModuleUbe
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// StructProperty: Lifetime
+    /// Gives the lifetime of the particles
     /// </summary>
     public unsafe ref BmSDK.DistributionFloat.FRawDistributionFloat Lifetime
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.DistributionFloat.FRawDistributionFloat>(Ptr + 68);
 
     /// <summary>
-    /// StructProperty: StartSize
+    /// Size - Gives the size of the particles
     /// </summary>
     public unsafe ref BmSDK.DistributionVector.FRawDistributionVector StartSize
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.DistributionVector.FRawDistributionVector>(Ptr + 96);
 
     /// <summary>
-    /// StructProperty: StartVelocity
+    /// StartVelociy - Gives the start velocity of the particles
     /// </summary>
     public unsafe ref BmSDK.DistributionVector.FRawDistributionVector StartVelocity
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.DistributionVector.FRawDistributionVector>(Ptr + 124);
 
     /// <summary>
-    /// StructProperty: StartVelocityRadial
+    /// StartRadialVelociy - Gives the start radial velocity of the particles
     /// </summary>
     public unsafe ref BmSDK.DistributionFloat.FRawDistributionFloat StartVelocityRadial
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.DistributionFloat.FRawDistributionFloat>(Ptr + 152);
 
     /// <summary>
-    /// StructProperty: ColorOverLife
+    /// Gives the color to apply to the particles
     /// </summary>
     public unsafe ref BmSDK.DistributionVector.FRawDistributionVector ColorOverLife
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.DistributionVector.FRawDistributionVector>(Ptr + 180);
 
     /// <summary>
-    /// StructProperty: AlphaOverLife
+    /// Gives the alpha to apply to the particles
     /// </summary>
     public unsafe ref BmSDK.DistributionFloat.FRawDistributionFloat AlphaOverLife
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.DistributionFloat.FRawDistributionFloat>(Ptr + 208);

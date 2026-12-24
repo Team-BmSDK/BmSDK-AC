@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// ABSTRACT Class: ParticleEmitter<br/>
-/// (size = 104)
-/// (flags = 136319123)
+/// The base class for any particle emitter objects.
 /// </summary>
 public partial class ParticleEmitter : BmSDK.GameObject, BmSDK.IGameObject
 {
@@ -73,9 +68,6 @@ public partial class ParticleEmitter : BmSDK.GameObject, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<ParticleEmitter>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// Enum: EEmitterRenderMode
-    /// </summary>
     public enum EEmitterRenderMode : byte
     {
         ERM_Normal = 0,
@@ -85,9 +77,6 @@ public partial class ParticleEmitter : BmSDK.GameObject, BmSDK.IGameObject
         ERM_MAX = 4,
     }
 
-    /// <summary>
-    /// Enum: EParticleSubUVInterpMethod
-    /// </summary>
     public enum EParticleSubUVInterpMethod : byte
     {
         PSUVIM_None = 0,
@@ -98,14 +87,11 @@ public partial class ParticleEmitter : BmSDK.GameObject, BmSDK.IGameObject
         PSUVIM_MAX = 5,
     }
 
-    /// <summary>
-    /// Struct: FParticleBurst
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 12)]
     public partial record struct FParticleBurst
     {
         /// <summary>
-        /// IntProperty: Count
+        /// The number of particles to burst
         /// </summary>
         public unsafe int Count
         {
@@ -114,7 +100,7 @@ public partial class ParticleEmitter : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// IntProperty: CountLow
+        /// If &gt;= 0, use as a range [CountLow..Count]
         /// </summary>
         public unsafe int CountLow
         {
@@ -123,7 +109,7 @@ public partial class ParticleEmitter : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// FloatProperty: Time
+        /// The time at which to burst them (0..1: emitter lifetime)
         /// </summary>
         public unsafe float Time
         {
@@ -132,9 +118,6 @@ public partial class ParticleEmitter : BmSDK.GameObject, BmSDK.IGameObject
         }
     }
 
-    /// <summary>
-    /// Enum: EParticleBurstMethod
-    /// </summary>
     public enum EParticleBurstMethod : byte
     {
         EPBM_Instant = 0,
@@ -143,7 +126,7 @@ public partial class ParticleEmitter : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// NameProperty: EmitterName
+    /// The name of the emitter.
     /// </summary>
     public unsafe BmSDK.FName EmitterName
     {
@@ -151,18 +134,12 @@ public partial class ParticleEmitter : BmSDK.GameObject, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 44); }
     }
 
-    /// <summary>
-    /// FloatProperty: NearScaleDistance
-    /// </summary>
     public unsafe float NearScaleDistance
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 52); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 52); }
     }
 
-    /// <summary>
-    /// IntProperty: SubUVDataOffset
-    /// </summary>
     public unsafe int SubUVDataOffset
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 56); }
@@ -170,7 +147,13 @@ public partial class ParticleEmitter : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ByteProperty: EmitterRenderMode
+    /// How to render the emitter particles. Can be one of the following:
+    /// <list type="bullet">
+    /// <item>ERM_Normal - As the intended sprite/mesh</item>
+    /// <item>ERM_Point - As a 2x2 pixel block with no scaling and the color set in EmitterEditorColor</item>
+    /// <item>ERM_Cross - As a cross of lines, scaled to the size of the particle in EmitterEditorColor</item>
+    /// <item>ERM_None - Do not render</item>
+    /// </list>
     /// </summary>
     public unsafe BmSDK.Engine.ParticleEmitter.EEmitterRenderMode EmitterRenderMode
     {
@@ -178,9 +161,6 @@ public partial class ParticleEmitter : BmSDK.GameObject, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 60); }
     }
 
-    /// <summary>
-    /// ByteProperty: SharedEmitterInstanceCount
-    /// </summary>
     public unsafe byte SharedEmitterInstanceCount
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<byte>(Ptr + 61); }
@@ -188,23 +168,17 @@ public partial class ParticleEmitter : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StructProperty: EmitterEditorColor
+    /// The color of the emitter in the curve editor and debug rendering modes.
     /// </summary>
     public unsafe ref BmSDK.GameObject.FColor EmitterEditorColor
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FColor>(Ptr + 64);
 
-    /// <summary>
-    /// ArrayProperty: LODLevels
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.ParticleLODLevel> LODLevels
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.ParticleLODLevel>>(Ptr + 68); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 68); }
     }
 
-    /// <summary>
-    /// BoolProperty: ConvertedModules
-    /// </summary>
     public unsafe bool ConvertedModules
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 80) & 1) != 0; }
@@ -212,7 +186,7 @@ public partial class ParticleEmitter : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bCollapsed
+    /// This value indicates the emitter should be drawn 'collapsed' in Cascade
     /// </summary>
     public unsafe bool bCollapsed
     {
@@ -221,7 +195,7 @@ public partial class ParticleEmitter : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bIsSoloing
+    /// If TRUE, then show only this emitter in the editor
     /// </summary>
     public unsafe bool bIsSoloing
     {
@@ -230,7 +204,7 @@ public partial class ParticleEmitter : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bCookedOut
+    /// If TRUE, then this emitter was 'cooked out' by the cooker. This means it was completely disabled, but to preserve any indexing schemes, it is left in place.
     /// </summary>
     public unsafe bool bCookedOut
     {
@@ -238,9 +212,6 @@ public partial class ParticleEmitter : BmSDK.GameObject, BmSDK.IGameObject
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 80); var newMask = value ? (currentMask | 8) : (currentMask & ~8); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 80); }
     }
 
-    /// <summary>
-    /// IntProperty: PeakActiveParticles
-    /// </summary>
     public unsafe int PeakActiveParticles
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 84); }
@@ -248,7 +219,7 @@ public partial class ParticleEmitter : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// IntProperty: InitialAllocationCount
+    /// Initial allocation count - overrides calculated peak count if &gt; 0
     /// </summary>
     public unsafe int InitialAllocationCount
     {
@@ -256,9 +227,6 @@ public partial class ParticleEmitter : BmSDK.GameObject, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 88); }
     }
 
-    /// <summary>
-    /// ArrayProperty: SharedEmitterInstances
-    /// </summary>
     public unsafe BmSDK.TArray<System.IntPtr> SharedEmitterInstances
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<System.IntPtr>>(Ptr + 92); }

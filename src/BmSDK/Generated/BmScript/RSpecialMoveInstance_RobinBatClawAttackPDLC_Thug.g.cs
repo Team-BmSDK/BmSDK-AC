@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RSpecialMoveInstance_RobinBatClawAttackPDLC_Thug<br/>
-/// (size = 640)
-/// (flags = 8388626)
-/// </summary>
 public partial class RSpecialMoveInstance_RobinBatClawAttackPDLC_Thug : BmSDK.BmScript.RSpecialMoveInstance_RobinBatClawAttack, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RSpecialMoveInstance_RobinBatClawAttackPDLC_Thug : BmSDK.Bm
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_TakeDownVillain;
-    /// <summary>
-    /// Function: TakeDownVillain
-    /// </summary>
     public unsafe override void TakeDownVillain()
     {
         if (__name_TakeDownVillain.Index == 0) __name_TakeDownVillain = new("TakeDownVillain");
@@ -92,9 +81,6 @@ public partial class RSpecialMoveInstance_RobinBatClawAttackPDLC_Thug : BmSDK.Bm
     }
 
     private static BmSDK.FName __name_FinishSpecialMove;
-    /// <summary>
-    /// Function: FinishSpecialMove
-    /// </summary>
     public unsafe override void FinishSpecialMove()
     {
         if (__name_FinishSpecialMove.Index == 0) __name_FinishSpecialMove = new("FinishSpecialMove");
@@ -105,9 +91,6 @@ public partial class RSpecialMoveInstance_RobinBatClawAttackPDLC_Thug : BmSDK.Bm
     }
 
     private static BmSDK.FName __name_CancelSpecialMove;
-    /// <summary>
-    /// Function: CancelSpecialMove
-    /// </summary>
     public unsafe override void CancelSpecialMove(BmSDK.BmGame.RSpecialMoveConfig NextSpecialMove)
     {
         if (__name_CancelSpecialMove.Index == 0) __name_CancelSpecialMove = new("CancelSpecialMove");
@@ -119,9 +102,6 @@ public partial class RSpecialMoveInstance_RobinBatClawAttackPDLC_Thug : BmSDK.Bm
     }
 
     private static BmSDK.FName __name_TriggerSpecialMove;
-    /// <summary>
-    /// Function: TriggerSpecialMove
-    /// </summary>
     public unsafe override void TriggerSpecialMove(BmSDK.BmGame.RPawnPlayer.FEnvironmentSpecialMoveLocator Loc)
     {
         if (__name_TriggerSpecialMove.Index == 0) __name_TriggerSpecialMove = new("TriggerSpecialMove");
@@ -132,18 +112,12 @@ public partial class RSpecialMoveInstance_RobinBatClawAttackPDLC_Thug : BmSDK.Bm
         return;
     }
 
-    /// <summary>
-    /// BoolProperty: bFirstStuck
-    /// </summary>
     public unsafe bool bFirstStuck
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 636) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 636); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 636); }
     }
 
-    /// <summary>
-    /// BoolProperty: bDebugLineChecks
-    /// </summary>
     public unsafe bool bDebugLineChecks
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 636) & 2) != 0; }

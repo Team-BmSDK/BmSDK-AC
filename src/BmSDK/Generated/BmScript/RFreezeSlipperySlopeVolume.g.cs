@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RFreezeSlipperySlopeVolume<br/>
-/// (size = 480)
-/// (flags = 8389138)
-/// </summary>
 public partial class RFreezeSlipperySlopeVolume : BmSDK.Engine.Volume, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RFreezeSlipperySlopeVolume : BmSDK.Engine.Volume, BmSDK.IGa
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_UnTouch;
-    /// <summary>
-    /// Function: UnTouch
-    /// </summary>
     public unsafe override void UnTouch(BmSDK.Engine.Actor Other)
     {
         if (__name_UnTouch.Index == 0) __name_UnTouch = new("UnTouch");
@@ -93,9 +82,6 @@ public partial class RFreezeSlipperySlopeVolume : BmSDK.Engine.Volume, BmSDK.IGa
     }
 
     private static BmSDK.FName __name_Touch;
-    /// <summary>
-    /// Function: Touch
-    /// </summary>
     public unsafe override void Touch(BmSDK.Engine.Actor Other, BmSDK.Engine.PrimitiveComponent OtherComp, System.Numerics.Vector3 HitLocation, System.Numerics.Vector3 HitNormal)
     {
         if (__name_Touch.Index == 0) __name_Touch = new("Touch");
@@ -109,18 +95,12 @@ public partial class RFreezeSlipperySlopeVolume : BmSDK.Engine.Volume, BmSDK.IGa
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: HighEndOfSlope
-    /// </summary>
     public unsafe BmSDK.Engine.Actor HighEndOfSlope
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Actor>(Ptr + 472); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 472); }
     }
 
-    /// <summary>
-    /// ObjectProperty: LowEndOfSlope
-    /// </summary>
     public unsafe BmSDK.Engine.Actor LowEndOfSlope
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Actor>(Ptr + 476); }

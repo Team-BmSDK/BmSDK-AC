@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RLevelTransitionDoorBunkerNativeBase<br/>
-/// (size = 544)
-/// (flags = 142606482)
-/// </summary>
 public partial class RLevelTransitionDoorBunkerNativeBase : BmSDK.BmGame.RLevelTransition, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RLevelTransitionDoorBunkerNativeBase : BmSDK.BmGame.RLevelT
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_IsLookingAt;
-    /// <summary>
-    /// Function: IsLookingAt
-    /// </summary>
     public unsafe virtual bool IsLookingAt(System.Numerics.Vector3 PlayerPos, BmSDK.Rotator CamRot)
     {
         if (__fn_IsLookingAt?.IsValid != true) __fn_IsLookingAt = this.FindFunction("IsLookingAt", true);
@@ -94,9 +83,6 @@ public partial class RLevelTransitionDoorBunkerNativeBase : BmSDK.BmGame.RLevelT
     }
 
     private static BmSDK.Function __fn_AllowedToOpenIfNotAlreadyOpen;
-    /// <summary>
-    /// Function: AllowedToOpenIfNotAlreadyOpen
-    /// </summary>
     public unsafe virtual bool AllowedToOpenIfNotAlreadyOpen(BmSDK.BmGame.RPlayerController PC)
     {
         if (__fn_AllowedToOpenIfNotAlreadyOpen?.IsValid != true) __fn_AllowedToOpenIfNotAlreadyOpen = this.FindFunction("AllowedToOpenIfNotAlreadyOpen", true);
@@ -108,9 +94,6 @@ public partial class RLevelTransitionDoorBunkerNativeBase : BmSDK.BmGame.RLevelT
     }
 
     private static BmSDK.FName __name_PassedThroughDoor;
-    /// <summary>
-    /// Function: PassedThroughDoor
-    /// </summary>
     public unsafe virtual void PassedThroughDoor(BmSDK.BmGame.RPlayerController PC)
     {
         if (__name_PassedThroughDoor.Index == 0) __name_PassedThroughDoor = new("PassedThroughDoor");
@@ -122,9 +105,6 @@ public partial class RLevelTransitionDoorBunkerNativeBase : BmSDK.BmGame.RLevelT
     }
 
     private static BmSDK.FName __name_FinishedClosingDoor;
-    /// <summary>
-    /// Function: FinishedClosingDoor
-    /// </summary>
     public unsafe virtual void FinishedClosingDoor()
     {
         if (__name_FinishedClosingDoor.Index == 0) __name_FinishedClosingDoor = new("FinishedClosingDoor");
@@ -135,9 +115,6 @@ public partial class RLevelTransitionDoorBunkerNativeBase : BmSDK.BmGame.RLevelT
     }
 
     private static BmSDK.FName __name_AttemptToCloseDoor;
-    /// <summary>
-    /// Function: AttemptToCloseDoor
-    /// </summary>
     public unsafe virtual bool AttemptToCloseDoor(bool Instantly = default)
     {
         if (__name_AttemptToCloseDoor.Index == 0) __name_AttemptToCloseDoor = new("AttemptToCloseDoor");
@@ -149,9 +126,6 @@ public partial class RLevelTransitionDoorBunkerNativeBase : BmSDK.BmGame.RLevelT
     }
 
     private static BmSDK.FName __name_AttemptToOpenDoor;
-    /// <summary>
-    /// Function: AttemptToOpenDoor
-    /// </summary>
     public unsafe virtual void AttemptToOpenDoor(BmSDK.BmGame.RPlayerController PC)
     {
         if (__name_AttemptToOpenDoor.Index == 0) __name_AttemptToOpenDoor = new("AttemptToOpenDoor");
@@ -163,9 +137,6 @@ public partial class RLevelTransitionDoorBunkerNativeBase : BmSDK.BmGame.RLevelT
     }
 
     private static BmSDK.Function __fn_IsInActivationRange;
-    /// <summary>
-    /// Function: IsInActivationRange
-    /// </summary>
     public unsafe virtual bool IsInActivationRange(BmSDK.BmGame.RPlayerController PC)
     {
         if (__fn_IsInActivationRange?.IsValid != true) __fn_IsInActivationRange = this.FindFunction("IsInActivationRange", true);
@@ -183,126 +154,84 @@ public partial class RLevelTransitionDoorBunkerNativeBase : BmSDK.BmGame.RLevelT
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 4);
     }
 
-    /// <summary>
-    /// ComponentProperty: Mesh
-    /// </summary>
     public unsafe BmSDK.Engine.SkeletalMeshComponent Mesh
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.SkeletalMeshComponent>(Ptr + 520); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 520); }
     }
 
-    /// <summary>
-    /// ComponentProperty: LightEnv
-    /// </summary>
     public unsafe BmSDK.Engine.DynamicLightEnvironmentComponent LightEnv
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.DynamicLightEnvironmentComponent>(Ptr + 524); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 524); }
     }
 
-    /// <summary>
-    /// BoolProperty: DoorLocked
-    /// </summary>
     public unsafe bool DoorLocked
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 528) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 528); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 528); }
     }
 
-    /// <summary>
-    /// BoolProperty: StartedOtherLevel
-    /// </summary>
     public unsafe bool StartedOtherLevel
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 528) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 528); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 528); }
     }
 
-    /// <summary>
-    /// BoolProperty: StartedLevelHere
-    /// </summary>
     public unsafe bool StartedLevelHere
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 528) & 4) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 528); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 528); }
     }
 
-    /// <summary>
-    /// BoolProperty: ForceOpen
-    /// </summary>
     public unsafe bool ForceOpen
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 528) & 8) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 528); var newMask = value ? (currentMask | 8) : (currentMask & ~8); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 528); }
     }
 
-    /// <summary>
-    /// BoolProperty: ForceUnloadWhenClosed
-    /// </summary>
     public unsafe bool ForceUnloadWhenClosed
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 528) & 16) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 528); var newMask = value ? (currentMask | 16) : (currentMask & ~16); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 528); }
     }
 
-    /// <summary>
-    /// BoolProperty: bUnlockAutomatedLevelStreaming
-    /// </summary>
     public unsafe bool bUnlockAutomatedLevelStreaming
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 528) & 32) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 528); var newMask = value ? (currentMask | 32) : (currentMask & ~32); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 528); }
     }
 
-    /// <summary>
-    /// BoolProperty: bDontOpenYet
-    /// </summary>
     public unsafe bool bDontOpenYet
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 528) & 64) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 528); var newMask = value ? (currentMask | 64) : (currentMask & ~64); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 528); }
     }
 
-    /// <summary>
-    /// BoolProperty: bInTriggerArea
-    /// </summary>
     public unsafe bool bInTriggerArea
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 528) & 128) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 528); var newMask = value ? (currentMask | 128) : (currentMask & ~128); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 528); }
     }
 
-    /// <summary>
-    /// BoolProperty: bClosing
-    /// </summary>
     public unsafe bool bClosing
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 528) & 256) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 528); var newMask = value ? (currentMask | 256) : (currentMask & ~256); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 528); }
     }
 
-    /// <summary>
-    /// ObjectProperty: LockedSound
-    /// </summary>
     public unsafe BmSDK.Engine.AkEvent LockedSound
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AkEvent>(Ptr + 532); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 532); }
     }
 
-    /// <summary>
-    /// FloatProperty: PlayerOpenRange
-    /// </summary>
     public unsafe float PlayerOpenRange
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 536); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 536); }
     }
 
-    /// <summary>
-    /// ObjectProperty: VillainBlocker
-    /// </summary>
     public unsafe BmSDK.BmGame.RBunkerDoorVillainBlocker VillainBlocker
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RBunkerDoorVillainBlocker>(Ptr + 540); }

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RBMScout<br/>
-/// (size = 1236)
-/// (flags = 142606526)
-/// </summary>
 public partial class RBMScout : BmSDK.Engine.Scout, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

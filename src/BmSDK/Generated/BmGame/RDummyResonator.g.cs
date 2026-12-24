@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RDummyResonator<br/>
-/// (size = 1204)
-/// (flags = 8388658)
-/// </summary>
 public partial class RDummyResonator : BmSDK.BmGame.RResonatorTuner, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

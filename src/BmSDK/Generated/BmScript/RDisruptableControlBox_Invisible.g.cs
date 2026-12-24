@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RDisruptableControlBox_Invisible<br/>
-/// (size = 740)
-/// (flags = 8389138)
-/// </summary>
 public partial class RDisruptableControlBox_Invisible : BmSDK.BmScript.RDisruptableControlBox, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RDisruptableControlBox_Invisible : BmSDK.BmScript.RDisrupta
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_ChangeState;
-    /// <summary>
-    /// Function: ChangeState
-    /// </summary>
     public unsafe override void ChangeState()
     {
         if (__name_ChangeState.Index == 0) __name_ChangeState = new("ChangeState");
@@ -92,9 +81,6 @@ public partial class RDisruptableControlBox_Invisible : BmSDK.BmScript.RDisrupta
     }
 
     private static BmSDK.FName __name_PostBeginPlay;
-    /// <summary>
-    /// Function: PostBeginPlay
-    /// </summary>
     public unsafe override void PostBeginPlay()
     {
         if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");

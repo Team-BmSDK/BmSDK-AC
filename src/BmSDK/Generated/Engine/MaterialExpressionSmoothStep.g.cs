@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: MaterialExpressionSmoothStep<br/>
-/// (size = 176)
-/// (flags = 134226066)
-/// </summary>
 public partial class MaterialExpressionSmoothStep : BmSDK.Engine.MaterialExpression, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,21 +70,12 @@ public partial class MaterialExpressionSmoothStep : BmSDK.Engine.MaterialExpress
         where TComponent : class, Framework.IScriptComponent<MaterialExpressionSmoothStep>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// StructProperty: Input
-    /// </summary>
     public unsafe ref BmSDK.Engine.MaterialExpression.FExpressionInput Input
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.MaterialExpression.FExpressionInput>(Ptr + 92);
 
-    /// <summary>
-    /// StructProperty: Min
-    /// </summary>
     public unsafe ref BmSDK.Engine.MaterialExpression.FExpressionInput Min
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.MaterialExpression.FExpressionInput>(Ptr + 120);
 
-    /// <summary>
-    /// StructProperty: Max
-    /// </summary>
     public unsafe ref BmSDK.Engine.MaterialExpression.FExpressionInput Max
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.MaterialExpression.FExpressionInput>(Ptr + 148);
 }

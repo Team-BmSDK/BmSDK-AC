@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// ABSTRACT Class: RPawnVillainLunaticBase<br/>
-/// (size = 3568)
-/// (flags = 10485815)
-/// </summary>
 public partial class RPawnVillainLunaticBase : BmSDK.BmGame.RPawnVillainCombat, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -74,9 +66,6 @@ public partial class RPawnVillainLunaticBase : BmSDK.BmGame.RPawnVillainCombat, 
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_PairedAnimsSuccessfullyLoaded;
-    /// <summary>
-    /// Function: PairedAnimsSuccessfullyLoaded
-    /// </summary>
     public unsafe override void PairedAnimsSuccessfullyLoaded()
     {
         if (__name_PairedAnimsSuccessfullyLoaded.Index == 0) __name_PairedAnimsSuccessfullyLoaded = new("PairedAnimsSuccessfullyLoaded");
@@ -87,9 +76,6 @@ public partial class RPawnVillainLunaticBase : BmSDK.BmGame.RPawnVillainCombat, 
     }
 
     private static BmSDK.Function __fn_CreateRagdollWeaponConfigLoony;
-    /// <summary>
-    /// Function: CreateRagdollWeaponConfigLoony
-    /// </summary>
     public unsafe static BmSDK.BmGame.RWeaponConfig CreateRagdollWeaponConfigLoony(BmSDK.GameObject NewOwner, BmSDK.Engine.AnimSet AnimSet1, BmSDK.Engine.AnimSet AnimSet2)
     {
         if (__fn_CreateRagdollWeaponConfigLoony?.IsValid != true) __fn_CreateRagdollWeaponConfigLoony = StaticClass().DefaultObject.FindFunction("CreateRagdollWeaponConfigLoony", true);
@@ -103,9 +89,6 @@ public partial class RPawnVillainLunaticBase : BmSDK.BmGame.RPawnVillainCombat, 
     }
 
     private static BmSDK.Function __fn_CreateCombatWeaponConfigLoony;
-    /// <summary>
-    /// Function: CreateCombatWeaponConfigLoony
-    /// </summary>
     public unsafe static BmSDK.BmGame.RWeaponConfig CreateCombatWeaponConfigLoony(BmSDK.GameObject NewOwner, BmSDK.Engine.AnimSet Anims1)
     {
         if (__fn_CreateCombatWeaponConfigLoony?.IsValid != true) __fn_CreateCombatWeaponConfigLoony = StaticClass().DefaultObject.FindFunction("CreateCombatWeaponConfigLoony", true);
@@ -118,9 +101,6 @@ public partial class RPawnVillainLunaticBase : BmSDK.BmGame.RPawnVillainCombat, 
     }
 
     private static BmSDK.FName __name_GroupAttackHit;
-    /// <summary>
-    /// Function: GroupAttackHit
-    /// </summary>
     public unsafe override BmSDK.BmGame.RPawnCombat.DamageResult GroupAttackHit()
     {
         if (__name_GroupAttackHit.Index == 0) __name_GroupAttackHit = new("GroupAttackHit");
@@ -131,9 +111,6 @@ public partial class RPawnVillainLunaticBase : BmSDK.BmGame.RPawnVillainCombat, 
     }
 
     private static BmSDK.FName __name_GetSmokeBombReactionClass;
-    /// <summary>
-    /// Function: GetSmokeBombReactionClass
-    /// </summary>
     public unsafe override BmSDK.Class GetSmokeBombReactionClass()
     {
         if (__name_GetSmokeBombReactionClass.Index == 0) __name_GetSmokeBombReactionClass = new("GetSmokeBombReactionClass");
@@ -144,9 +121,6 @@ public partial class RPawnVillainLunaticBase : BmSDK.BmGame.RPawnVillainCombat, 
     }
 
     private static BmSDK.Function __fn_PlayAdditiveBatarangReaction;
-    /// <summary>
-    /// Function: PlayAdditiveBatarangReaction
-    /// </summary>
     public unsafe virtual void PlayAdditiveBatarangReaction()
     {
         if (__fn_PlayAdditiveBatarangReaction?.IsValid != true) __fn_PlayAdditiveBatarangReaction = this.FindFunction("PlayAdditiveBatarangReaction", true);
@@ -157,9 +131,6 @@ public partial class RPawnVillainLunaticBase : BmSDK.BmGame.RPawnVillainCombat, 
     }
 
     private static BmSDK.FName __name_PlayHitReaction;
-    /// <summary>
-    /// Function: PlayHitReaction
-    /// </summary>
     public unsafe override void PlayHitReaction(BmSDK.BmGame.RPawnCombat.FDamageInfo DmgInfo)
     {
         if (__name_PlayHitReaction.Index == 0) __name_PlayHitReaction = new("PlayHitReaction");
@@ -171,9 +142,6 @@ public partial class RPawnVillainLunaticBase : BmSDK.BmGame.RPawnVillainCombat, 
     }
 
     private static BmSDK.FName __name_ShouldGoRagdoll;
-    /// <summary>
-    /// Function: ShouldGoRagdoll
-    /// </summary>
     public unsafe override bool ShouldGoRagdoll(BmSDK.Class dmgType, float DamageAmount)
     {
         if (__name_ShouldGoRagdoll.Index == 0) __name_ShouldGoRagdoll = new("ShouldGoRagdoll");
@@ -186,9 +154,6 @@ public partial class RPawnVillainLunaticBase : BmSDK.BmGame.RPawnVillainCombat, 
     }
 
     private static BmSDK.FName __name_CanDodgeAttack;
-    /// <summary>
-    /// Function: CanDodgeAttack
-    /// </summary>
     public unsafe override bool CanDodgeAttack(BmSDK.BmGame.RPawnCombat Attacker, BmSDK.Class dmgType, bool bFar)
     {
         if (__name_CanDodgeAttack.Index == 0) __name_CanDodgeAttack = new("CanDodgeAttack");
@@ -202,9 +167,6 @@ public partial class RPawnVillainLunaticBase : BmSDK.BmGame.RPawnVillainCombat, 
     }
 
     private static BmSDK.FName __name_CanPlayBark;
-    /// <summary>
-    /// Function: CanPlayBark
-    /// </summary>
     public unsafe override bool CanPlayBark()
     {
         if (__name_CanPlayBark.Index == 0) __name_CanPlayBark = new("CanPlayBark");
@@ -214,9 +176,6 @@ public partial class RPawnVillainLunaticBase : BmSDK.BmGame.RPawnVillainCombat, 
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
-    /// <summary>
-    /// ObjectProperty: LunaticPairedAnimset
-    /// </summary>
     public unsafe BmSDK.Engine.AnimSet LunaticPairedAnimset
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AnimSet>(Ptr + 3564); }

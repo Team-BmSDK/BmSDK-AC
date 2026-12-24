@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: SceneCapturePortalComponent<br/>
-/// (size = 152)
-/// (flags = 134217874)
+/// Captures the scene as if viewed through a portal to a 2D texture render target.
 /// </summary>
 public partial class SceneCapturePortalComponent : BmSDK.Engine.SceneCaptureComponent, BmSDK.IGameObject
 {
@@ -79,7 +74,7 @@ public partial class SceneCapturePortalComponent : BmSDK.Engine.SceneCaptureComp
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// ObjectProperty: TextureTarget
+    /// render target resource to set as target for capture
     /// </summary>
     public unsafe BmSDK.Engine.TextureRenderTarget2D TextureTarget
     {
@@ -88,7 +83,7 @@ public partial class SceneCapturePortalComponent : BmSDK.Engine.SceneCaptureComp
     }
 
     /// <summary>
-    /// FloatProperty: ScaleFOV
+    /// scale field of view so that there can be some overdraw
     /// </summary>
     public unsafe float ScaleFOV
     {
@@ -97,7 +92,7 @@ public partial class SceneCapturePortalComponent : BmSDK.Engine.SceneCaptureComp
     }
 
     /// <summary>
-    /// ObjectProperty: ViewDestination
+    /// actor at the target view location for this portal (this will be the point where the scene is captured from)
     /// </summary>
     public unsafe BmSDK.Engine.Actor ViewDestination
     {

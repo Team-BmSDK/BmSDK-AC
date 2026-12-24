@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: MaterialExpressionMeshEmitterDynamicParameter<br/>
-/// (size = 108)
-/// (flags = 134226066)
-/// </summary>
 public partial class MaterialExpressionMeshEmitterDynamicParameter : BmSDK.Engine.MaterialExpressionDynamicParameter, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

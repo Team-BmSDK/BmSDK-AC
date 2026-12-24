@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: DistributionVectorParticleParameter<br/>
-/// (size = 144)
-/// (flags = 142618770)
-/// </summary>
 public partial class DistributionVectorParticleParameter : BmSDK.Engine.DistributionVectorParameterBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

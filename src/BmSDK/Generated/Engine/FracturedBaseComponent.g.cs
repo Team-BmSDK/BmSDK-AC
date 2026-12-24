@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// ABSTRACT Class: FracturedBaseComponent<br/>
-/// (size = 512)
-/// (flags = 2290094227)
+/// Declaration of the base fractured component which handles rendering with a dynamic index buffer.
 /// </summary>
 public partial class FracturedBaseComponent : BmSDK.Engine.StaticMeshComponent, BmSDK.IGameObject
 {
@@ -75,7 +70,7 @@ public partial class FracturedBaseComponent : BmSDK.Engine.StaticMeshComponent, 
 
     private static BmSDK.Function __fn_GetNumVisibleFragments;
     /// <summary>
-    /// Function: GetNumVisibleFragments
+    /// Get the number of chunks that are currently visible.
     /// </summary>
     public unsafe virtual int GetNumVisibleFragments()
     {
@@ -95,7 +90,7 @@ public partial class FracturedBaseComponent : BmSDK.Engine.StaticMeshComponent, 
 
     private static BmSDK.Function __fn_GetNumFragments;
     /// <summary>
-    /// Function: GetNumFragments
+    /// Get the number of chunks in the assigned fractured mesh.
     /// </summary>
     public unsafe virtual int GetNumFragments()
     {
@@ -115,7 +110,7 @@ public partial class FracturedBaseComponent : BmSDK.Engine.StaticMeshComponent, 
 
     private static BmSDK.Function __fn_IsFragmentVisible;
     /// <summary>
-    /// Function: IsFragmentVisible
+    /// Returns whether the specified fragment is currently visible or not.
     /// </summary>
     public unsafe virtual bool IsFragmentVisible(int FragmentIndex)
     {
@@ -136,7 +131,7 @@ public partial class FracturedBaseComponent : BmSDK.Engine.StaticMeshComponent, 
 
     private static BmSDK.Function __fn_GetVisibleFragments;
     /// <summary>
-    /// Function: GetVisibleFragments
+    /// Returns array of currently visible fragments.
     /// </summary>
     public unsafe virtual BmSDK.TArray<byte> GetVisibleFragments()
     {
@@ -156,8 +151,14 @@ public partial class FracturedBaseComponent : BmSDK.Engine.StaticMeshComponent, 
 
     private static BmSDK.FName __name_SetStaticMesh;
     /// <summary>
-    /// Function: SetStaticMesh
+    /// Change the StaticMesh used by this instance, and resets VisibleFragments to all be visible if NewMesh is valid.
     /// </summary>
+    /// <param name="NewMesh">
+    /// StaticMesh to set. If this is not also a UFracturedStaticMesh, assignment will fail.
+    /// </param>
+    /// <returns>
+    /// bool - TRUE if assignment succeeded.
+    /// </returns>
     public unsafe override bool SetStaticMesh(BmSDK.Engine.StaticMesh NewMesh, bool bForce = default)
     {
         if (__name_SetStaticMesh.Index == 0) __name_SetStaticMesh = new("SetStaticMesh");
@@ -176,9 +177,6 @@ public partial class FracturedBaseComponent : BmSDK.Engine.StaticMeshComponent, 
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 8);
     }
 
-    /// <summary>
-    /// Enum: ESimpleCollisionUsageType
-    /// </summary>
     public enum ESimpleCollisionUsageType : byte
     {
         SCUT_Inherit = 0,
@@ -188,7 +186,7 @@ public partial class FracturedBaseComponent : BmSDK.Engine.StaticMeshComponent, 
     }
 
     /// <summary>
-    /// StructProperty: ComponentBaseResources
+    /// This component's index buffer, used for rendering when bUseDynamicIndexBuffer is true.
     /// </summary>
     public unsafe System.IntPtr ComponentBaseResources
     {
@@ -197,13 +195,13 @@ public partial class FracturedBaseComponent : BmSDK.Engine.StaticMeshComponent, 
     }
 
     /// <summary>
-    /// StructProperty: ReleaseResourcesFence
+    /// A fence used to track when the rendering thread has released the component's resources.
     /// </summary>
     public unsafe ref BmSDK.GameObject.FRenderCommandFence_Mirror ReleaseResourcesFence
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FRenderCommandFence_Mirror>(Ptr + 480);
 
     /// <summary>
-    /// ArrayProperty: VisibleFragments
+    /// Stores non-zero for each fragment that is visible, and 0 otherwise.
     /// </summary>
     public unsafe BmSDK.TArray<byte> VisibleFragments
     {
@@ -212,7 +210,7 @@ public partial class FracturedBaseComponent : BmSDK.Engine.StaticMeshComponent, 
     }
 
     /// <summary>
-    /// BoolProperty: bVisibilityHasChanged
+    /// If true, VisibleFragments has changed since the last attach and the dynamic index buffer needs to be updated.
     /// </summary>
     public unsafe bool bVisibilityHasChanged
     {
@@ -221,7 +219,7 @@ public partial class FracturedBaseComponent : BmSDK.Engine.StaticMeshComponent, 
     }
 
     /// <summary>
-    /// BoolProperty: bVisibilityReset
+    /// True if VisibleFragments was reset to bInitialVisibilityValue since the last component attach.
     /// </summary>
     public unsafe bool bVisibilityReset
     {
@@ -230,7 +228,7 @@ public partial class FracturedBaseComponent : BmSDK.Engine.StaticMeshComponent, 
     }
 
     /// <summary>
-    /// BoolProperty: bInitialVisibilityValue
+    /// Initial visibility value for this component.
     /// </summary>
     public unsafe bool bInitialVisibilityValue
     {
@@ -239,7 +237,8 @@ public partial class FracturedBaseComponent : BmSDK.Engine.StaticMeshComponent, 
     }
 
     /// <summary>
-    /// BoolProperty: bUseDynamicIndexBuffer
+    /// If true, each element will be rendered with one draw call by using a dynamic index buffer that is repacked when visibility changes.
+    /// <br/>If false, each element will be rendered with n draw calls, where n is the number of consecutive index ranges, and there will be no memory overhead.
     /// </summary>
     public unsafe bool bUseDynamicIndexBuffer
     {
@@ -248,7 +247,8 @@ public partial class FracturedBaseComponent : BmSDK.Engine.StaticMeshComponent, 
     }
 
     /// <summary>
-    /// BoolProperty: bUseDynamicIBWithHiddenFragments
+    /// If true, bUseDynamicIndexBuffer will be enabled when at least one fragment is hidden, otherwise it will be disabled.
+    /// <br/>If false, bUseDynamicIndexBuffer will not be overridden.
     /// </summary>
     public unsafe bool bUseDynamicIBWithHiddenFragments
     {
@@ -257,7 +257,7 @@ public partial class FracturedBaseComponent : BmSDK.Engine.StaticMeshComponent, 
     }
 
     /// <summary>
-    /// IntProperty: NumResourceIndices
+    /// Number of indices in the resource's index buffer the last time the component index buffer was built. Used to detect when the resource's index buffer has changed and the component's index buffer should be rebuilt.
     /// </summary>
     public unsafe int NumResourceIndices
     {
@@ -265,18 +265,12 @@ public partial class FracturedBaseComponent : BmSDK.Engine.StaticMeshComponent, 
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 500); }
     }
 
-    /// <summary>
-    /// ByteProperty: BoxCollisionType
-    /// </summary>
     public unsafe BmSDK.Engine.FracturedBaseComponent.ESimpleCollisionUsageType BoxCollisionType
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.FracturedBaseComponent.ESimpleCollisionUsageType>(Ptr + 504); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 504); }
     }
 
-    /// <summary>
-    /// ByteProperty: LineCollisionType
-    /// </summary>
     public unsafe BmSDK.Engine.FracturedBaseComponent.ESimpleCollisionUsageType LineCollisionType
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.FracturedBaseComponent.ESimpleCollisionUsageType>(Ptr + 505); }
@@ -284,7 +278,7 @@ public partial class FracturedBaseComponent : BmSDK.Engine.StaticMeshComponent, 
     }
 
     /// <summary>
-    /// IntProperty: bResetStaticMesh
+    /// TRUE whenever the static mesh is being reset during Reattach
     /// </summary>
     public unsafe int bResetStaticMesh
     {

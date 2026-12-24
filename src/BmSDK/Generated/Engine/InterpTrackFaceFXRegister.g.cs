@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: InterpTrackFaceFXRegister<br/>
-/// (size = 196)
-/// (flags = 134226066)
-/// </summary>
 public partial class InterpTrackFaceFXRegister : BmSDK.Engine.InterpTrackFloatBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,9 +70,6 @@ public partial class InterpTrackFaceFXRegister : BmSDK.Engine.InterpTrackFloatBa
         where TComponent : class, Framework.IScriptComponent<InterpTrackFaceFXRegister>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// StrProperty: Register
-    /// </summary>
     public unsafe BmSDK.FString Register
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 184); }

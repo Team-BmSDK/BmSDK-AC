@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: DMC_Base<br/>
-/// (size = 440)
-/// (flags = 142606994)
-/// </summary>
 public partial class DMC_Base : BmSDK.Engine.Actor, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class DMC_Base : BmSDK.Engine.Actor, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_TakeDamage;
-    /// <summary>
-    /// Function: TakeDamage
-    /// </summary>
     public unsafe override void TakeDamage(int DamageAmount, BmSDK.Engine.Controller EventInstigator, System.Numerics.Vector3 HitLocation, System.Numerics.Vector3 Momentum, BmSDK.Class DamageType, BmSDK.Engine.Actor.FTraceHitInfo HitInfo = default, BmSDK.Engine.Actor DamageCauser = default)
     {
         if (__name_TakeDamage.Index == 0) __name_TakeDamage = new("TakeDamage");
@@ -99,9 +88,6 @@ public partial class DMC_Base : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_DMCTakeDamage;
-    /// <summary>
-    /// Function: DMCTakeDamage
-    /// </summary>
     public unsafe virtual void DMCTakeDamage(int DamageAmount, System.Numerics.Vector3 HitLocation, System.Numerics.Vector3 Momentum)
     {
         if (__name_DMCTakeDamage.Index == 0) __name_DMCTakeDamage = new("DMCTakeDamage");
@@ -115,9 +101,6 @@ public partial class DMC_Base : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_DMCCreate;
-    /// <summary>
-    /// Function: DMCCreate
-    /// </summary>
     public unsafe virtual void DMCCreate()
     {
         if (__name_DMCCreate.Index == 0) __name_DMCCreate = new("DMCCreate");
@@ -127,9 +110,6 @@ public partial class DMC_Base : BmSDK.Engine.Actor, BmSDK.IGameObject
         return;
     }
 
-    /// <summary>
-    /// ArrayProperty: CreatedComponents
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.ActorComponent> CreatedComponents
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.ActorComponent>>(Ptr + 428); }

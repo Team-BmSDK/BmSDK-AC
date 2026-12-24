@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RGFxMovieCampaignProgress<br/>
-/// (size = 496)
-/// (flags = 18)
-/// </summary>
 public partial class RGFxMovieCampaignProgress : BmSDK.BmGame.RGFxMovie, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RGFxMovieCampaignProgress : BmSDK.BmGame.RGFxMovie, BmSDK.I
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_SetCampaignComplete;
-    /// <summary>
-    /// Function: SetCampaignComplete
-    /// </summary>
     public unsafe virtual void SetCampaignComplete(bool CampaignComplete, int TotalMedals, int MaxMedals, int PreviousBest)
     {
         if (__fn_SetCampaignComplete?.IsValid != true) __fn_SetCampaignComplete = this.FindFunction("SetCampaignComplete", true);
@@ -96,9 +85,6 @@ public partial class RGFxMovieCampaignProgress : BmSDK.BmGame.RGFxMovie, BmSDK.I
     }
 
     private static BmSDK.Function __fn_CampaignCompleteAuto;
-    /// <summary>
-    /// Function: CampaignCompleteAuto
-    /// </summary>
     public unsafe virtual void CampaignCompleteAuto(bool CurrentRoundComplete)
     {
         if (__fn_CampaignCompleteAuto?.IsValid != true) __fn_CampaignCompleteAuto = this.FindFunction("CampaignCompleteAuto", true);
@@ -110,9 +96,6 @@ public partial class RGFxMovieCampaignProgress : BmSDK.BmGame.RGFxMovie, BmSDK.I
     }
 
     private static BmSDK.Function __fn_GetTotalMedals;
-    /// <summary>
-    /// Function: GetTotalMedals
-    /// </summary>
     public unsafe virtual int GetTotalMedals(BmSDK.BmGame.RChallengeManager ChalMan)
     {
         if (__fn_GetTotalMedals?.IsValid != true) __fn_GetTotalMedals = this.FindFunction("GetTotalMedals", true);
@@ -124,9 +107,6 @@ public partial class RGFxMovieCampaignProgress : BmSDK.BmGame.RGFxMovie, BmSDK.I
     }
 
     private static BmSDK.Function __fn_FreeRetry;
-    /// <summary>
-    /// Function: FreeRetry
-    /// </summary>
     public unsafe virtual void FreeRetry()
     {
         if (__fn_FreeRetry?.IsValid != true) __fn_FreeRetry = this.FindFunction("FreeRetry", true);
@@ -137,9 +117,6 @@ public partial class RGFxMovieCampaignProgress : BmSDK.BmGame.RGFxMovie, BmSDK.I
     }
 
     private static BmSDK.Function __fn_SpendRetry;
-    /// <summary>
-    /// Function: SpendRetry
-    /// </summary>
     public unsafe virtual void SpendRetry()
     {
         if (__fn_SpendRetry?.IsValid != true) __fn_SpendRetry = this.FindFunction("SpendRetry", true);
@@ -150,9 +127,6 @@ public partial class RGFxMovieCampaignProgress : BmSDK.BmGame.RGFxMovie, BmSDK.I
     }
 
     private static BmSDK.Function __fn_BankPlusMedals;
-    /// <summary>
-    /// Function: BankPlusMedals
-    /// </summary>
     public unsafe virtual void BankPlusMedals()
     {
         if (__fn_BankPlusMedals?.IsValid != true) __fn_BankPlusMedals = this.FindFunction("BankPlusMedals", true);
@@ -163,9 +137,6 @@ public partial class RGFxMovieCampaignProgress : BmSDK.BmGame.RGFxMovie, BmSDK.I
     }
 
     private static BmSDK.Function __fn_SetPlusMedalCount;
-    /// <summary>
-    /// Function: SetPlusMedalCount
-    /// </summary>
     public unsafe virtual void SetPlusMedalCount(int new_count)
     {
         if (__fn_SetPlusMedalCount?.IsValid != true) __fn_SetPlusMedalCount = this.FindFunction("SetPlusMedalCount", true);
@@ -177,9 +148,6 @@ public partial class RGFxMovieCampaignProgress : BmSDK.BmGame.RGFxMovie, BmSDK.I
     }
 
     private static BmSDK.Function __fn_SetRoundInfo;
-    /// <summary>
-    /// Function: SetRoundInfo
-    /// </summary>
     public unsafe virtual void SetRoundInfo(int round_index, int map_index, int medals_earned)
     {
         if (__fn_SetRoundInfo?.IsValid != true) __fn_SetRoundInfo = this.FindFunction("SetRoundInfo", true);
@@ -193,9 +161,6 @@ public partial class RGFxMovieCampaignProgress : BmSDK.BmGame.RGFxMovie, BmSDK.I
     }
 
     private static BmSDK.Function __fn_SetCampaignInfo;
-    /// <summary>
-    /// Function: SetCampaignInfo
-    /// </summary>
     public unsafe virtual void SetCampaignInfo(int curr_round, int total_retries)
     {
         if (__fn_SetCampaignInfo?.IsValid != true) __fn_SetCampaignInfo = this.FindFunction("SetCampaignInfo", true);
@@ -208,9 +173,6 @@ public partial class RGFxMovieCampaignProgress : BmSDK.BmGame.RGFxMovie, BmSDK.I
     }
 
     private static BmSDK.Function __fn_GetRoundMedals;
-    /// <summary>
-    /// Function: GetRoundMedals
-    /// </summary>
     public unsafe virtual int GetRoundMedals(int round_index)
     {
         if (__fn_GetRoundMedals?.IsValid != true) __fn_GetRoundMedals = this.FindFunction("GetRoundMedals", true);
@@ -222,9 +184,6 @@ public partial class RGFxMovieCampaignProgress : BmSDK.BmGame.RGFxMovie, BmSDK.I
     }
 
     private static BmSDK.Function __fn_RequestCampaignInfo;
-    /// <summary>
-    /// Function: RequestCampaignInfo
-    /// </summary>
     public unsafe virtual void RequestCampaignInfo()
     {
         if (__fn_RequestCampaignInfo?.IsValid != true) __fn_RequestCampaignInfo = this.FindFunction("RequestCampaignInfo", true);
@@ -235,9 +194,6 @@ public partial class RGFxMovieCampaignProgress : BmSDK.BmGame.RGFxMovie, BmSDK.I
     }
 
     private static BmSDK.Function __fn_OnCloseHUD;
-    /// <summary>
-    /// Function: OnCloseHUD
-    /// </summary>
     public unsafe virtual void OnCloseHUD()
     {
         if (__fn_OnCloseHUD?.IsValid != true) __fn_OnCloseHUD = this.FindFunction("OnCloseHUD", true);
@@ -248,9 +204,6 @@ public partial class RGFxMovieCampaignProgress : BmSDK.BmGame.RGFxMovie, BmSDK.I
     }
 
     private static BmSDK.Function __fn_CloseScreen;
-    /// <summary>
-    /// Function: CloseScreen
-    /// </summary>
     public unsafe virtual void CloseScreen()
     {
         if (__fn_CloseScreen?.IsValid != true) __fn_CloseScreen = this.FindFunction("CloseScreen", true);
@@ -261,9 +214,6 @@ public partial class RGFxMovieCampaignProgress : BmSDK.BmGame.RGFxMovie, BmSDK.I
     }
 
     private static BmSDK.Function __fn_Hide;
-    /// <summary>
-    /// Function: Hide
-    /// </summary>
     public unsafe virtual void Hide()
     {
         if (__fn_Hide?.IsValid != true) __fn_Hide = this.FindFunction("Hide", true);
@@ -274,9 +224,6 @@ public partial class RGFxMovieCampaignProgress : BmSDK.BmGame.RGFxMovie, BmSDK.I
     }
 
     private static BmSDK.Function __fn_show;
-    /// <summary>
-    /// Function: show
-    /// </summary>
     public unsafe virtual void show(int Mode)
     {
         if (__fn_show?.IsValid != true) __fn_show = this.FindFunction("show", true);
@@ -288,9 +235,6 @@ public partial class RGFxMovieCampaignProgress : BmSDK.BmGame.RGFxMovie, BmSDK.I
     }
 
     private static BmSDK.Function __fn_HideItem;
-    /// <summary>
-    /// Function: HideItem
-    /// </summary>
     public unsafe virtual void HideItem(BmSDK.FString ItemName)
     {
         if (__fn_HideItem?.IsValid != true) __fn_HideItem = this.FindFunction("HideItem", true);
@@ -302,9 +246,6 @@ public partial class RGFxMovieCampaignProgress : BmSDK.BmGame.RGFxMovie, BmSDK.I
     }
 
     private static BmSDK.Function __fn_ShowItem;
-    /// <summary>
-    /// Function: ShowItem
-    /// </summary>
     public unsafe virtual void ShowItem(BmSDK.FString ItemName)
     {
         if (__fn_ShowItem?.IsValid != true) __fn_ShowItem = this.FindFunction("ShowItem", true);
@@ -316,9 +257,6 @@ public partial class RGFxMovieCampaignProgress : BmSDK.BmGame.RGFxMovie, BmSDK.I
     }
 
     private static BmSDK.Function __fn_KismetControlsInOut;
-    /// <summary>
-    /// Function: KismetControlsInOut
-    /// </summary>
     public unsafe virtual void KismetControlsInOut(bool bTrue)
     {
         if (__fn_KismetControlsInOut?.IsValid != true) __fn_KismetControlsInOut = this.FindFunction("KismetControlsInOut", true);
@@ -330,9 +268,6 @@ public partial class RGFxMovieCampaignProgress : BmSDK.BmGame.RGFxMovie, BmSDK.I
     }
 
     private static BmSDK.FName __name_Init;
-    /// <summary>
-    /// Function: Init
-    /// </summary>
     public unsafe override void Init(BmSDK.Engine.LocalPlayer LocPlay = default)
     {
         if (__name_Init.Index == 0) __name_Init = new("Init");

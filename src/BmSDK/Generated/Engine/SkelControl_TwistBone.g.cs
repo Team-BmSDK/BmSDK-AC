@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: SkelControl_TwistBone<br/>
-/// (size = 184)
-/// (flags = 142606482)
+/// Simple controller for Twist/Roll bones.
 /// </summary>
 public partial class SkelControl_TwistBone : BmSDK.Engine.SkelControlBase, BmSDK.IGameObject
 {
@@ -79,7 +74,7 @@ public partial class SkelControl_TwistBone : BmSDK.Engine.SkelControlBase, BmSDK
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// NameProperty: SourceBoneName
+    /// Name of source bone to use. For a forearm twist, that would be the hand bone name.
     /// </summary>
     public unsafe BmSDK.FName SourceBoneName
     {
@@ -88,7 +83,7 @@ public partial class SkelControl_TwistBone : BmSDK.Engine.SkelControlBase, BmSDK
     }
 
     /// <summary>
-    /// FloatProperty: TwistAngleScale
+    /// How much to scale down the roll angle
     /// </summary>
     public unsafe float TwistAngleScale
     {

@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: UIManager<br/>
-/// (size = 44)
-/// (flags = 134217874)
+/// Class that manages the UI for the game Replaces UISceneClient
 /// </summary>
 public partial class UIManager : BmSDK.GameObject, BmSDK.IGameObject
 {
@@ -80,8 +75,14 @@ public partial class UIManager : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.FName __name_NotifyPlayerRemoved;
     /// <summary>
-    /// Function: NotifyPlayerRemoved
+    /// Called when a player has been removed from the list of active players (i.e. split-screen players)
     /// </summary>
+    /// <param name="PlayerIndex">
+    /// the index [into the GamePlayers array] where the player was located
+    /// </param>
+    /// <param name="RemovedPlayer">
+    /// the player that was removed
+    /// </param>
     public unsafe virtual void NotifyPlayerRemoved(int PlayerIndex, BmSDK.Engine.LocalPlayer RemovedPlayer)
     {
         if (__name_NotifyPlayerRemoved.Index == 0) __name_NotifyPlayerRemoved = new("NotifyPlayerRemoved");
@@ -95,8 +96,14 @@ public partial class UIManager : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.FName __name_NotifyPlayerAdded;
     /// <summary>
-    /// Function: NotifyPlayerAdded
+    /// Called when a new player has been added to the list of active players (i.e. split-screen join)
     /// </summary>
+    /// <param name="PlayerIndex">
+    /// the index [into the GamePlayers array] where the player was inserted
+    /// </param>
+    /// <param name="AddedPlayer">
+    /// the player that was added
+    /// </param>
     public unsafe virtual void NotifyPlayerAdded(int PlayerIndex, BmSDK.Engine.LocalPlayer AddedPlayer)
     {
         if (__name_NotifyPlayerAdded.Index == 0) __name_NotifyPlayerAdded = new("NotifyPlayerAdded");
@@ -110,8 +117,14 @@ public partial class UIManager : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_PauseGame;
     /// <summary>
-    /// Function: PauseGame
+    /// Wrapper for pausing the game.
     /// </summary>
+    /// <param name="bDesiredPauseState">
+    /// TRUE indicates that the game should be paused.
+    /// </param>
+    /// <param name="PlayerIndex">
+    /// the index [into Engine GamePlayers array] for the player that should be used for pausing the game; can affect whether the game is actually paused or not (i.e. if the player is an admin in a multi-player match, for example).
+    /// </param>
     public unsafe virtual void PauseGame(bool bDesiredPauseState, int PlayerIndex = default)
     {
         if (__fn_PauseGame?.IsValid != true) __fn_PauseGame = this.FindFunction("PauseGame", true);
@@ -125,7 +138,8 @@ public partial class UIManager : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_CanUnpauseInternalUI;
     /// <summary>
-    /// Function: CanUnpauseInternalUI
+    /// Callback which allows the UI to prevent unpausing if scenes which require pausing are still active.
+    /// <br/>See: PlayerController.SetPause
     /// </summary>
     public unsafe virtual bool CanUnpauseInternalUI()
     {

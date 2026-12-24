@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RAnimNotify_IK_Offset_Off<br/>
-/// (size = 52)
-/// (flags = 134230162)
-/// </summary>
 public partial class RAnimNotify_IK_Offset_Off : BmSDK.BmGame.RAnimNotify_IK, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,9 +70,6 @@ public partial class RAnimNotify_IK_Offset_Off : BmSDK.BmGame.RAnimNotify_IK, Bm
         where TComponent : class, Framework.IScriptComponent<RAnimNotify_IK_Offset_Off>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// FloatProperty: BlendOutDuration
-    /// </summary>
     public unsafe float BlendOutDuration
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 48); }

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RCombatMove_VillainSmokeBombReaction_Stun<br/>
-/// (size = 792)
-/// (flags = 8388626)
-/// </summary>
 public partial class RCombatMove_VillainSmokeBombReaction_Stun : BmSDK.BmGame.RCombatMove_VillainSmokeBombReaction, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RCombatMove_VillainSmokeBombReaction_Stun : BmSDK.BmGame.RC
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_SetCounterInfo;
-    /// <summary>
-    /// Function: SetCounterInfo
-    /// </summary>
     public unsafe override void SetCounterInfo(bool bMirrored)
     {
         if (__name_SetCounterInfo.Index == 0) __name_SetCounterInfo = new("SetCounterInfo");
@@ -93,9 +82,6 @@ public partial class RCombatMove_VillainSmokeBombReaction_Stun : BmSDK.BmGame.RC
     }
 
     private static BmSDK.FName __name_CombatAnimHitStart;
-    /// <summary>
-    /// Function: CombatAnimHitStart
-    /// </summary>
     public unsafe override void CombatAnimHitStart()
     {
         if (__name_CombatAnimHitStart.Index == 0) __name_CombatAnimHitStart = new("CombatAnimHitStart");
@@ -106,9 +92,6 @@ public partial class RCombatMove_VillainSmokeBombReaction_Stun : BmSDK.BmGame.RC
     }
 
     private static BmSDK.FName __name_ShouldMirror;
-    /// <summary>
-    /// Function: ShouldMirror
-    /// </summary>
     public unsafe override bool ShouldMirror()
     {
         if (__name_ShouldMirror.Index == 0) __name_ShouldMirror = new("ShouldMirror");

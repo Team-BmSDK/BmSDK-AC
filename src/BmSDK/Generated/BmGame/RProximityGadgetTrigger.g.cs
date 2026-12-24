@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RProximityGadgetTrigger<br/>
-/// (size = 448)
-/// (flags = 8388626)
-/// </summary>
 public partial class RProximityGadgetTrigger : BmSDK.BmGame.RThugTrap, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RProximityGadgetTrigger : BmSDK.BmGame.RThugTrap, BmSDK.IGa
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_SetCylinderSize;
-    /// <summary>
-    /// Function: SetCylinderSize
-    /// </summary>
     public unsafe virtual void SetCylinderSize(float Radius = default, float Height = default)
     {
         if (__fn_SetCylinderSize?.IsValid != true) __fn_SetCylinderSize = this.FindFunction("SetCylinderSize", true);
@@ -94,9 +83,6 @@ public partial class RProximityGadgetTrigger : BmSDK.BmGame.RThugTrap, BmSDK.IGa
     }
 
     private static BmSDK.Function __fn_CheckExplode;
-    /// <summary>
-    /// Function: CheckExplode
-    /// </summary>
     public unsafe virtual void CheckExplode(BmSDK.BmGame.RPawnVillain VillainTouched)
     {
         if (__fn_CheckExplode?.IsValid != true) __fn_CheckExplode = this.FindFunction("CheckExplode", true);
@@ -108,9 +94,6 @@ public partial class RProximityGadgetTrigger : BmSDK.BmGame.RThugTrap, BmSDK.IGa
     }
 
     private static BmSDK.FName __name_Touch;
-    /// <summary>
-    /// Function: Touch
-    /// </summary>
     public unsafe override void Touch(BmSDK.Engine.Actor Other, BmSDK.Engine.PrimitiveComponent OtherComp, System.Numerics.Vector3 HitLocation, System.Numerics.Vector3 HitNormal)
     {
         if (__name_Touch.Index == 0) __name_Touch = new("Touch");
@@ -124,18 +107,12 @@ public partial class RProximityGadgetTrigger : BmSDK.BmGame.RThugTrap, BmSDK.IGa
         return;
     }
 
-    /// <summary>
-    /// ComponentProperty: CylinderComp
-    /// </summary>
     public unsafe BmSDK.Engine.CylinderComponent CylinderComp
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.CylinderComponent>(Ptr + 440); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 440); }
     }
 
-    /// <summary>
-    /// ObjectProperty: MyProjectile
-    /// </summary>
     public unsafe BmSDK.BmGame.RGadgetProjectileBase MyProjectile
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RGadgetProjectileBase>(Ptr + 444); }

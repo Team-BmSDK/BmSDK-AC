@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// ABSTRACT Class: RAnimUtil_AnimOutput<br/>
-/// (size = 44)
-/// (flags = 134217875)
-/// </summary>
 public partial class RAnimUtil_AnimOutput : BmSDK.GameObject, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -73,24 +65,15 @@ public partial class RAnimUtil_AnimOutput : BmSDK.GameObject, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<RAnimUtil_AnimOutput>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// Struct: FAnimOutput
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 2976)]
     public partial record struct FAnimOutput
     {
-        /// <summary>
-        /// StructProperty: Anims
-        /// </summary>
         public unsafe BmSDK.BmGame.RAnimUtil_AnimOutput.FFinalAnimArrays Anims
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RAnimUtil_AnimOutput.FFinalAnimArrays>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// StructProperty: MirroredAnims
-        /// </summary>
         public unsafe BmSDK.BmGame.RAnimUtil_AnimOutput.FFinalAnimArrays MirroredAnims
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RAnimUtil_AnimOutput.FFinalAnimArrays>(Ptr + 1488); }; }
@@ -98,33 +81,21 @@ public partial class RAnimUtil_AnimOutput : BmSDK.GameObject, BmSDK.IGameObject
         }
     }
 
-    /// <summary>
-    /// Struct: FFinalAnimArrays
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 1488)]
     public partial record struct FFinalAnimArrays
     {
-        /// <summary>
-        /// StructProperty: FullBody
-        /// </summary>
         public unsafe BmSDK.BmGame.RAnimUtil_AnimOutput.FFinalAnimArray FullBody
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RAnimUtil_AnimOutput.FFinalAnimArray>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// StructProperty: LowerBody
-        /// </summary>
         public unsafe BmSDK.BmGame.RAnimUtil_AnimOutput.FFinalAnimArray LowerBody
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RAnimUtil_AnimOutput.FFinalAnimArray>(Ptr + 496); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 496); }; }
         }
 
-        /// <summary>
-        /// StructProperty: UpperBody
-        /// </summary>
         public unsafe BmSDK.BmGame.RAnimUtil_AnimOutput.FFinalAnimArray UpperBody
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RAnimUtil_AnimOutput.FFinalAnimArray>(Ptr + 992); }; }
@@ -132,96 +103,60 @@ public partial class RAnimUtil_AnimOutput : BmSDK.GameObject, BmSDK.IGameObject
         }
     }
 
-    /// <summary>
-    /// Struct: FFinalAnimArray
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 496)]
     public partial record struct FFinalAnimArray
     {
-        /// <summary>
-        /// IntProperty: Num
-        /// </summary>
         public unsafe int Num
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// StructProperty: Data
-        /// </summary>
         public unsafe BmSDK.BmGame.RAnimUtil_AnimOutput.FFinalAnim Data_0
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RAnimUtil_AnimOutput.FFinalAnim>(Ptr + 16); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 16); }; }
         }
-        /// <summary>
-        /// StructProperty: Data
-        /// </summary>
         public unsafe BmSDK.BmGame.RAnimUtil_AnimOutput.FFinalAnim Data_1
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RAnimUtil_AnimOutput.FFinalAnim>(Ptr + 64); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 64); }; }
         }
-        /// <summary>
-        /// StructProperty: Data
-        /// </summary>
         public unsafe BmSDK.BmGame.RAnimUtil_AnimOutput.FFinalAnim Data_2
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RAnimUtil_AnimOutput.FFinalAnim>(Ptr + 112); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 112); }; }
         }
-        /// <summary>
-        /// StructProperty: Data
-        /// </summary>
         public unsafe BmSDK.BmGame.RAnimUtil_AnimOutput.FFinalAnim Data_3
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RAnimUtil_AnimOutput.FFinalAnim>(Ptr + 160); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 160); }; }
         }
-        /// <summary>
-        /// StructProperty: Data
-        /// </summary>
         public unsafe BmSDK.BmGame.RAnimUtil_AnimOutput.FFinalAnim Data_4
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RAnimUtil_AnimOutput.FFinalAnim>(Ptr + 208); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 208); }; }
         }
-        /// <summary>
-        /// StructProperty: Data
-        /// </summary>
         public unsafe BmSDK.BmGame.RAnimUtil_AnimOutput.FFinalAnim Data_5
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RAnimUtil_AnimOutput.FFinalAnim>(Ptr + 256); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 256); }; }
         }
-        /// <summary>
-        /// StructProperty: Data
-        /// </summary>
         public unsafe BmSDK.BmGame.RAnimUtil_AnimOutput.FFinalAnim Data_6
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RAnimUtil_AnimOutput.FFinalAnim>(Ptr + 304); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 304); }; }
         }
-        /// <summary>
-        /// StructProperty: Data
-        /// </summary>
         public unsafe BmSDK.BmGame.RAnimUtil_AnimOutput.FFinalAnim Data_7
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RAnimUtil_AnimOutput.FFinalAnim>(Ptr + 352); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 352); }; }
         }
-        /// <summary>
-        /// StructProperty: Data
-        /// </summary>
         public unsafe BmSDK.BmGame.RAnimUtil_AnimOutput.FFinalAnim Data_8
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RAnimUtil_AnimOutput.FFinalAnim>(Ptr + 400); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 400); }; }
         }
-        /// <summary>
-        /// StructProperty: Data
-        /// </summary>
         public unsafe BmSDK.BmGame.RAnimUtil_AnimOutput.FFinalAnim Data_9
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RAnimUtil_AnimOutput.FFinalAnim>(Ptr + 448); }; }
@@ -229,51 +164,33 @@ public partial class RAnimUtil_AnimOutput : BmSDK.GameObject, BmSDK.IGameObject
         }
     }
 
-    /// <summary>
-    /// Struct: FFinalAnim
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 48)]
     public partial record struct FFinalAnim
     {
-        /// <summary>
-        /// StructProperty: MotionAtom
-        /// </summary>
         public unsafe BmSDK.GameObject.FBoneAtom MotionAtom
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.GameObject.FBoneAtom>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// ObjectProperty: Sequence
-        /// </summary>
         public unsafe BmSDK.Engine.AnimSequence Sequence
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AnimSequence>(Ptr + 32); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 32); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: Time
-        /// </summary>
         public unsafe float Time
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 36); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 36); }; }
         }
 
-        /// <summary>
-        /// StructProperty: Weight
-        /// </summary>
         public unsafe BmSDK.BmGame.RAnimConfig.FWeight Weight
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RAnimConfig.FWeight>(Ptr + 40); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 40); }; }
         }
 
-        /// <summary>
-        /// ObjectProperty: PerAnimAimingConfig
-        /// </summary>
         public unsafe BmSDK.BmGame.RAimingConfig PerAnimAimingConfig
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RAimingConfig>(Ptr + 44); }; }

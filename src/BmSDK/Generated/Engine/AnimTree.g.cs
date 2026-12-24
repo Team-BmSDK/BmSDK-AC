@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: AnimTree<br/>
-/// (size = 472)
-/// (flags = 144703634)
-/// </summary>
 public partial class AnimTree : BmSDK.Engine.AnimNodeBlendBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,23 +71,17 @@ public partial class AnimTree : BmSDK.Engine.AnimNodeBlendBase, BmSDK.IGameObjec
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// Struct: FPreviewAnimSetsStruct
+    /// AnimSets used when previewing this AnimTree in the AnimTreeEditor.
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 20)]
     public partial record struct FPreviewAnimSetsStruct
     {
-        /// <summary>
-        /// NameProperty: DisplayName
-        /// </summary>
         public unsafe BmSDK.FName DisplayName
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// ArrayProperty: PreviewAnimSets
-        /// </summary>
         public unsafe BmSDK.TArray<BmSDK.Engine.AnimSet> PreviewAnimSets
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.AnimSet>>(Ptr + 8); }; }
@@ -104,13 +90,13 @@ public partial class AnimTree : BmSDK.Engine.AnimNodeBlendBase, BmSDK.IGameObjec
     }
 
     /// <summary>
-    /// Struct: FPreviewSocketStruct
+    /// previewing of socket
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 24)]
     public partial record struct FPreviewSocketStruct
     {
         /// <summary>
-        /// NameProperty: DisplayName
+        /// Preview Name for quick selection
         /// </summary>
         public unsafe BmSDK.FName DisplayName
         {
@@ -119,7 +105,7 @@ public partial class AnimTree : BmSDK.Engine.AnimNodeBlendBase, BmSDK.IGameObjec
         }
 
         /// <summary>
-        /// NameProperty: SocketName
+        /// Name of socket to use
         /// </summary>
         public unsafe BmSDK.FName SocketName
         {
@@ -128,7 +114,7 @@ public partial class AnimTree : BmSDK.Engine.AnimNodeBlendBase, BmSDK.IGameObjec
         }
 
         /// <summary>
-        /// ObjectProperty: PreviewSkelMesh
+        /// Attached preview skeletal mesh
         /// </summary>
         public unsafe BmSDK.Engine.SkeletalMesh PreviewSkelMesh
         {
@@ -137,7 +123,7 @@ public partial class AnimTree : BmSDK.Engine.AnimNodeBlendBase, BmSDK.IGameObjec
         }
 
         /// <summary>
-        /// ObjectProperty: PreviewStaticMesh
+        /// Attached preview staticmesh
         /// </summary>
         public unsafe BmSDK.Engine.StaticMesh PreviewStaticMesh
         {
@@ -147,13 +133,13 @@ public partial class AnimTree : BmSDK.Engine.AnimNodeBlendBase, BmSDK.IGameObjec
     }
 
     /// <summary>
-    /// Struct: FPreviewSkelMeshStruct
+    /// Structure to hold a preview mesh, and a name for quick selection from within the editor
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 36)]
     public partial record struct FPreviewSkelMeshStruct
     {
         /// <summary>
-        /// NameProperty: DisplayName
+        /// Display name in combo box
         /// </summary>
         public unsafe BmSDK.FName DisplayName
         {
@@ -162,7 +148,7 @@ public partial class AnimTree : BmSDK.Engine.AnimNodeBlendBase, BmSDK.IGameObjec
         }
 
         /// <summary>
-        /// ObjectProperty: PreviewSkelMesh
+        /// Preview Skeletal Mesh
         /// </summary>
         public unsafe BmSDK.Engine.SkeletalMesh PreviewSkelMesh
         {
@@ -171,7 +157,7 @@ public partial class AnimTree : BmSDK.Engine.AnimNodeBlendBase, BmSDK.IGameObjec
         }
 
         /// <summary>
-        /// ArrayProperty: PreviewMorphSets
+        /// MorphTargetSets used when previewing this AnimTree in the AnimTreeEditor.
         /// </summary>
         public unsafe BmSDK.TArray<BmSDK.Engine.MorphTargetSet> PreviewMorphSets
         {
@@ -179,25 +165,16 @@ public partial class AnimTree : BmSDK.Engine.AnimNodeBlendBase, BmSDK.IGameObjec
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 12); }; }
         }
 
-        /// <summary>
-        /// ObjectProperty: PreviewExtraSkelMeshes
-        /// </summary>
         public unsafe BmSDK.Engine.SkeletalMesh PreviewExtraSkelMeshes_0
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.SkeletalMesh>(Ptr + 24); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 24); }; }
         }
-        /// <summary>
-        /// ObjectProperty: PreviewExtraSkelMeshes
-        /// </summary>
         public unsafe BmSDK.Engine.SkeletalMesh PreviewExtraSkelMeshes_1
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.SkeletalMesh>(Ptr + 28); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 28); }; }
         }
-        /// <summary>
-        /// ObjectProperty: PreviewExtraSkelMeshes
-        /// </summary>
         public unsafe BmSDK.Engine.SkeletalMesh PreviewExtraSkelMeshes_2
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.SkeletalMesh>(Ptr + 32); }; }
@@ -205,14 +182,11 @@ public partial class AnimTree : BmSDK.Engine.AnimNodeBlendBase, BmSDK.IGameObjec
         }
     }
 
-    /// <summary>
-    /// Struct: FSkelControlListHead
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 16)]
     public partial record struct FSkelControlListHead
     {
         /// <summary>
-        /// NameProperty: BoneName
+        /// Name of bone that this list of SkelControls will be executed after.
         /// </summary>
         public unsafe BmSDK.FName BoneName
         {
@@ -221,7 +195,7 @@ public partial class AnimTree : BmSDK.Engine.AnimNodeBlendBase, BmSDK.IGameObjec
         }
 
         /// <summary>
-        /// ObjectProperty: ControlHead
+        /// First Control in the linked list of SkelControls to execute.
         /// </summary>
         public unsafe BmSDK.Engine.SkelControlBase ControlHead
         {
@@ -230,7 +204,7 @@ public partial class AnimTree : BmSDK.Engine.AnimNodeBlendBase, BmSDK.IGameObjec
         }
 
         /// <summary>
-        /// IntProperty: DrawY
+        /// For editor use.
         /// </summary>
         public unsafe int DrawY
         {
@@ -240,7 +214,7 @@ public partial class AnimTree : BmSDK.Engine.AnimNodeBlendBase, BmSDK.IGameObjec
     }
 
     /// <summary>
-    /// ArrayProperty: AnimGroups
+    /// List of animations groups
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.AnimTree.FAnimGroup> AnimGroups
     {
@@ -249,7 +223,8 @@ public partial class AnimTree : BmSDK.Engine.AnimNodeBlendBase, BmSDK.IGameObjec
     }
 
     /// <summary>
-    /// ArrayProperty: PrioritizedSkelBranches
+    /// Skeleton Branches that should be composed first.
+    /// <br/>This is to solve Controllers relying on bones to be updated before them.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.FName> PrioritizedSkelBranches
     {
@@ -257,18 +232,12 @@ public partial class AnimTree : BmSDK.Engine.AnimNodeBlendBase, BmSDK.IGameObjec
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 240); }
     }
 
-    /// <summary>
-    /// ArrayProperty: ComposePrePassBoneNames
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.FName> ComposePrePassBoneNames
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.FName>>(Ptr + 252); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 252); }
     }
 
-    /// <summary>
-    /// ArrayProperty: ComposePostPassBoneNames
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.FName> ComposePostPassBoneNames
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.FName>>(Ptr + 264); }
@@ -276,7 +245,7 @@ public partial class AnimTree : BmSDK.Engine.AnimNodeBlendBase, BmSDK.IGameObjec
     }
 
     /// <summary>
-    /// ArrayProperty: RootMorphNodes
+    /// Root of tree of MorphNodes.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.MorphNodeBase> RootMorphNodes
     {
@@ -285,7 +254,7 @@ public partial class AnimTree : BmSDK.Engine.AnimNodeBlendBase, BmSDK.IGameObjec
     }
 
     /// <summary>
-    /// ArrayProperty: SkelControlLists
+    /// Array of lists of SkelControls. Each list is executed after the bone specified using BoneName is updated with animation data.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.AnimTree.FSkelControlListHead> SkelControlLists
     {
@@ -294,7 +263,7 @@ public partial class AnimTree : BmSDK.Engine.AnimNodeBlendBase, BmSDK.IGameObjec
     }
 
     /// <summary>
-    /// ArrayProperty: SavedPose
+    /// Array for storing pose when bUseSavedPose is TRUE
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.GameObject.FBoneAtom> SavedPose
     {
@@ -303,7 +272,7 @@ public partial class AnimTree : BmSDK.Engine.AnimNodeBlendBase, BmSDK.IGameObjec
     }
 
     /// <summary>
-    /// BoolProperty: bUseSavedPose
+    /// If TRUE, AnimTree will always just return cached pose, rather than evaluating entire anim tree.
     /// </summary>
     public unsafe bool bUseSavedPose
     {
@@ -312,7 +281,7 @@ public partial class AnimTree : BmSDK.Engine.AnimNodeBlendBase, BmSDK.IGameObjec
     }
 
     /// <summary>
-    /// BoolProperty: bBeingEdited
+    /// Used to avoid editing the same AnimTree in multiple AnimTreeEditors at the same time.
     /// </summary>
     public unsafe bool bBeingEdited
     {
@@ -320,9 +289,6 @@ public partial class AnimTree : BmSDK.Engine.AnimNodeBlendBase, BmSDK.IGameObjec
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 312); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 312); }
     }
 
-    /// <summary>
-    /// BoolProperty: PreviewUseComposeSkeletonLite
-    /// </summary>
     public unsafe bool PreviewUseComposeSkeletonLite
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 312) & 4) != 0; }
@@ -330,7 +296,7 @@ public partial class AnimTree : BmSDK.Engine.AnimNodeBlendBase, BmSDK.IGameObjec
     }
 
     /// <summary>
-    /// BoolProperty: bParentNodeArrayBuilt
+    /// Keep track if ParentNodeArray has been built. Needs to happen in editor. Otherwise, we have to build it at runtime.
     /// </summary>
     public unsafe bool bParentNodeArrayBuilt
     {
@@ -339,7 +305,7 @@ public partial class AnimTree : BmSDK.Engine.AnimNodeBlendBase, BmSDK.IGameObjec
     }
 
     /// <summary>
-    /// BoolProperty: bRebuildAnimTickArray
+    /// was going to make this transient, but because of cooking problem, changing this to non-transient. Once tree is converted, it will be saved
     /// </summary>
     public unsafe bool bRebuildAnimTickArray
     {
@@ -348,7 +314,7 @@ public partial class AnimTree : BmSDK.Engine.AnimNodeBlendBase, BmSDK.IGameObjec
     }
 
     /// <summary>
-    /// IntProperty: MorphConnDrawY
+    /// Y position of MorphNode input on AnimTree.
     /// </summary>
     public unsafe int MorphConnDrawY
     {
@@ -357,7 +323,7 @@ public partial class AnimTree : BmSDK.Engine.AnimNodeBlendBase, BmSDK.IGameObjec
     }
 
     /// <summary>
-    /// FloatProperty: PreviewPlayRate
+    /// Play rate used when previewing animations
     /// </summary>
     public unsafe float PreviewPlayRate
     {
@@ -365,54 +331,36 @@ public partial class AnimTree : BmSDK.Engine.AnimNodeBlendBase, BmSDK.IGameObjec
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 320); }
     }
 
-    /// <summary>
-    /// ObjectProperty: PreviewSkelMesh
-    /// </summary>
     public unsafe BmSDK.Engine.SkeletalMesh PreviewSkelMesh
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.SkeletalMesh>(Ptr + 324); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 324); }
     }
 
-    /// <summary>
-    /// ObjectProperty: SocketSkelMesh
-    /// </summary>
     public unsafe BmSDK.Engine.SkeletalMesh SocketSkelMesh
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.SkeletalMesh>(Ptr + 328); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 328); }
     }
 
-    /// <summary>
-    /// ObjectProperty: SocketStaticMesh
-    /// </summary>
     public unsafe BmSDK.Engine.StaticMesh SocketStaticMesh
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.StaticMesh>(Ptr + 332); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 332); }
     }
 
-    /// <summary>
-    /// NameProperty: SocketName
-    /// </summary>
     public unsafe BmSDK.FName SocketName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 336); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 336); }
     }
 
-    /// <summary>
-    /// ArrayProperty: PreviewAnimSets
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.AnimSet> PreviewAnimSets
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.AnimSet>>(Ptr + 344); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 344); }
     }
 
-    /// <summary>
-    /// ArrayProperty: PreviewMorphSets
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.MorphTargetSet> PreviewMorphSets
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.MorphTargetSet>>(Ptr + 356); }
@@ -420,7 +368,7 @@ public partial class AnimTree : BmSDK.Engine.AnimNodeBlendBase, BmSDK.IGameObjec
     }
 
     /// <summary>
-    /// ArrayProperty: PreviewMeshList
+    /// SkeletalMesh used when previewing this AnimTree in the AnimTreeEditor.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.AnimTree.FPreviewSkelMeshStruct> PreviewMeshList
     {
@@ -428,45 +376,30 @@ public partial class AnimTree : BmSDK.Engine.AnimNodeBlendBase, BmSDK.IGameObjec
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 368); }
     }
 
-    /// <summary>
-    /// IntProperty: PreviewMeshIndex
-    /// </summary>
     public unsafe int PreviewMeshIndex
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 380); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 380); }
     }
 
-    /// <summary>
-    /// ArrayProperty: PreviewSocketList
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.AnimTree.FPreviewSocketStruct> PreviewSocketList
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.AnimTree.FPreviewSocketStruct>>(Ptr + 384); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 384); }
     }
 
-    /// <summary>
-    /// IntProperty: PreviewSocketIndex
-    /// </summary>
     public unsafe int PreviewSocketIndex
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 396); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 396); }
     }
 
-    /// <summary>
-    /// ArrayProperty: PreviewAnimSetList
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.AnimTree.FPreviewAnimSetsStruct> PreviewAnimSetList
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.AnimTree.FPreviewAnimSetsStruct>>(Ptr + 400); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 400); }
     }
 
-    /// <summary>
-    /// IntProperty: PreviewAnimSetListIndex
-    /// </summary>
     public unsafe int PreviewAnimSetListIndex
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 412); }
@@ -474,7 +407,7 @@ public partial class AnimTree : BmSDK.Engine.AnimNodeBlendBase, BmSDK.IGameObjec
     }
 
     /// <summary>
-    /// IntProperty: PreviewAnimSetIndex
+    /// Preview AnimSet Index in the list - used to assign/preview for AnimSequenceNode
     /// </summary>
     public unsafe int PreviewAnimSetIndex
     {
@@ -483,25 +416,25 @@ public partial class AnimTree : BmSDK.Engine.AnimNodeBlendBase, BmSDK.IGameObjec
     }
 
     /// <summary>
-    /// StructProperty: PreviewCamPos
+    /// Saved position of camera used for previewing skeletal mesh in AnimTreeEditor.
     /// </summary>
     public unsafe ref System.Numerics.Vector3 PreviewCamPos
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 420);
 
     /// <summary>
-    /// StructProperty: PreviewCamRot
+    /// Saved orientation of camera used for previewing skeletal mesh in AnimTreeEditor.
     /// </summary>
     public unsafe ref BmSDK.Rotator PreviewCamRot
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Rotator>(Ptr + 432);
 
     /// <summary>
-    /// StructProperty: PreviewFloorPos
+    /// Saved position of floor mesh used for in AnimTreeEditor preview window.
     /// </summary>
     public unsafe ref System.Numerics.Vector3 PreviewFloorPos
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 444);
 
     /// <summary>
-    /// IntProperty: PreviewFloorYaw
+    /// Saved yaw rotation of floor mesh used for in AnimTreeEditor preview window.
     /// </summary>
     public unsafe int PreviewFloorYaw
     {
@@ -510,7 +443,7 @@ public partial class AnimTree : BmSDK.Engine.AnimNodeBlendBase, BmSDK.IGameObjec
     }
 
     /// <summary>
-    /// ArrayProperty: AnimTickArray
+    /// Copy of the AnimTickArray, to be serialized, and not rebuilt at run time.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.AnimNode> AnimTickArray
     {
@@ -519,13 +452,13 @@ public partial class AnimTree : BmSDK.Engine.AnimNodeBlendBase, BmSDK.IGameObjec
     }
 
     /// <summary>
-    /// Struct: FAnimGroup
+    /// Definition of a group of AnimNodeSequences
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 36)]
     public partial record struct FAnimGroup
     {
         /// <summary>
-        /// ArrayProperty: SeqNodes
+        /// Cached array of AnimNodeSequence nodes to update.
         /// </summary>
         public unsafe BmSDK.TArray<BmSDK.Engine.AnimNodeSequence> SeqNodes
         {
@@ -534,7 +467,7 @@ public partial class AnimTree : BmSDK.Engine.AnimNodeBlendBase, BmSDK.IGameObjec
         }
 
         /// <summary>
-        /// ObjectProperty: SynchMaster
+        /// Master node for synchronization. (Highest weight of the group)
         /// </summary>
         public unsafe BmSDK.Engine.AnimNodeSequence SynchMaster
         {
@@ -543,7 +476,7 @@ public partial class AnimTree : BmSDK.Engine.AnimNodeBlendBase, BmSDK.IGameObjec
         }
 
         /// <summary>
-        /// ObjectProperty: NotifyMaster
+        /// Master node for notifications. (Highest weight of the group)
         /// </summary>
         public unsafe BmSDK.Engine.AnimNodeSequence NotifyMaster
         {
@@ -552,7 +485,7 @@ public partial class AnimTree : BmSDK.Engine.AnimNodeBlendBase, BmSDK.IGameObjec
         }
 
         /// <summary>
-        /// NameProperty: GroupName
+        /// Name of group.
         /// </summary>
         public unsafe BmSDK.FName GroupName
         {
@@ -561,7 +494,7 @@ public partial class AnimTree : BmSDK.Engine.AnimNodeBlendBase, BmSDK.IGameObjec
         }
 
         /// <summary>
-        /// FloatProperty: RateScale
+        /// Rate Scale
         /// </summary>
         public unsafe float RateScale
         {
@@ -570,7 +503,7 @@ public partial class AnimTree : BmSDK.Engine.AnimNodeBlendBase, BmSDK.IGameObjec
         }
 
         /// <summary>
-        /// FloatProperty: SynchPctPosition
+        /// Tracked Synch Position
         /// </summary>
         public unsafe float SynchPctPosition
         {

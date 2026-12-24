@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RMapPlacementMarker<br/>
-/// (size = 448)
-/// (flags = 142606994)
-/// </summary>
 public partial class RMapPlacementMarker : BmSDK.Engine.Actor, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,45 +70,30 @@ public partial class RMapPlacementMarker : BmSDK.Engine.Actor, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<RMapPlacementMarker>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// ByteProperty: MarkerType
-    /// </summary>
     public unsafe BmSDK.BmGame.RMapPlacementMarker.MapMarkerType MarkerType
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RMapPlacementMarker.MapMarkerType>(Ptr + 428); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 428); }
     }
 
-    /// <summary>
-    /// ByteProperty: Zone
-    /// </summary>
     public unsafe BmSDK.BmGame.RPersistentData.ERiddlerLocationName Zone
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPersistentData.ERiddlerLocationName>(Ptr + 429); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 429); }
     }
 
-    /// <summary>
-    /// IntProperty: Index
-    /// </summary>
     public unsafe int Index
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 432); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 432); }
     }
 
-    /// <summary>
-    /// StrProperty: StringName
-    /// </summary>
     public unsafe BmSDK.FString StringName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 436); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 436); }
     }
 
-    /// <summary>
-    /// Enum: MapMarkerType
-    /// </summary>
     public enum MapMarkerType : byte
     {
         MMT_Objective = 0,

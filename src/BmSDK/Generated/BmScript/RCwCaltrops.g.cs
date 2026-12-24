@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RCwCaltrops<br/>
-/// (size = 1404)
-/// (flags = 8388658)
-/// </summary>
 public partial class RCwCaltrops : BmSDK.BmGame.RProjectileGadgetBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RCwCaltrops : BmSDK.BmGame.RProjectileGadgetBase, BmSDK.IGa
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_GetGadgetCamera;
-    /// <summary>
-    /// Function: GetGadgetCamera
-    /// </summary>
     public unsafe override BmSDK.FName GetGadgetCamera(bool InSoftCover = default, BmSDK.BmGame.RInventoryGadget.CoverCornerType CornerType = default)
     {
         if (__name_GetGadgetCamera.Index == 0) __name_GetGadgetCamera = new("GetGadgetCamera");
@@ -94,9 +83,6 @@ public partial class RCwCaltrops : BmSDK.BmGame.RProjectileGadgetBase, BmSDK.IGa
     }
 
     private static BmSDK.FName __name_GetPrimedPose;
-    /// <summary>
-    /// Function: GetPrimedPose
-    /// </summary>
     public unsafe override BmSDK.FName GetPrimedPose(out BmSDK.BmGame.RInventoryGadget.PlayerWantsToCrouch StanceIsCrouched, out BmSDK.BmGame.RAnimUtil.EMirrorChoice MirroredNess, bool InSoftCover, BmSDK.BmGame.RInventoryGadget.CoverCornerType CornerType, out BmSDK.FName OutCapeState)
     {
         if (__name_GetPrimedPose.Index == 0) __name_GetPrimedPose = new("GetPrimedPose");
@@ -112,9 +98,6 @@ public partial class RCwCaltrops : BmSDK.BmGame.RProjectileGadgetBase, BmSDK.IGa
     }
 
     private static BmSDK.FName __name_CanThrowGadget;
-    /// <summary>
-    /// Function: CanThrowGadget
-    /// </summary>
     public unsafe override bool CanThrowGadget()
     {
         if (__name_CanThrowGadget.Index == 0) __name_CanThrowGadget = new("CanThrowGadget");
@@ -125,9 +108,6 @@ public partial class RCwCaltrops : BmSDK.BmGame.RProjectileGadgetBase, BmSDK.IGa
     }
 
     private static BmSDK.FName __name_GetName;
-    /// <summary>
-    /// Function: GetName
-    /// </summary>
     public unsafe override BmSDK.FString GetName()
     {
         if (__name_GetName.Index == 0) __name_GetName = new("GetName");
@@ -138,9 +118,6 @@ public partial class RCwCaltrops : BmSDK.BmGame.RProjectileGadgetBase, BmSDK.IGa
     }
 
     private static BmSDK.FName __name_OnRoomChange;
-    /// <summary>
-    /// Function: OnRoomChange
-    /// </summary>
     public unsafe override void OnRoomChange()
     {
         if (__name_OnRoomChange.Index == 0) __name_OnRoomChange = new("OnRoomChange");
@@ -151,9 +128,6 @@ public partial class RCwCaltrops : BmSDK.BmGame.RProjectileGadgetBase, BmSDK.IGa
     }
 
     private static BmSDK.Function __fn_RemoveTrap;
-    /// <summary>
-    /// Function: RemoveTrap
-    /// </summary>
     public unsafe virtual void RemoveTrap(BmSDK.BmScript.RCwCaltropsTrap OldTrap)
     {
         if (__fn_RemoveTrap?.IsValid != true) __fn_RemoveTrap = this.FindFunction("RemoveTrap", true);
@@ -165,9 +139,6 @@ public partial class RCwCaltrops : BmSDK.BmGame.RProjectileGadgetBase, BmSDK.IGa
     }
 
     private static BmSDK.Function __fn_AddTrap;
-    /// <summary>
-    /// Function: AddTrap
-    /// </summary>
     public unsafe virtual void AddTrap(BmSDK.BmScript.RCwCaltropsTrap NewTrap)
     {
         if (__fn_AddTrap?.IsValid != true) __fn_AddTrap = this.FindFunction("AddTrap", true);
@@ -178,129 +149,84 @@ public partial class RCwCaltrops : BmSDK.BmGame.RProjectileGadgetBase, BmSDK.IGa
         return;
     }
 
-    /// <summary>
-    /// StructProperty: TrapStirOffset
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 TrapStirOffset
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 1324);
 
-    /// <summary>
-    /// FloatProperty: TrapStirInnerVelocity
-    /// </summary>
     public unsafe float TrapStirInnerVelocity
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 1336); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1336); }
     }
 
-    /// <summary>
-    /// FloatProperty: TrapStirOuterVelocity
-    /// </summary>
     public unsafe float TrapStirOuterVelocity
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 1340); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1340); }
     }
 
-    /// <summary>
-    /// FloatProperty: TrapStirRadius
-    /// </summary>
     public unsafe float TrapStirRadius
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 1344); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1344); }
     }
 
-    /// <summary>
-    /// FloatProperty: StirActivationPause
-    /// </summary>
     public unsafe float StirActivationPause
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 1348); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1348); }
     }
 
-    /// <summary>
-    /// StructProperty: TrapSwipeOffset
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 TrapSwipeOffset
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 1352);
 
-    /// <summary>
-    /// FloatProperty: TrapSwipeInnerVelocity
-    /// </summary>
     public unsafe float TrapSwipeInnerVelocity
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 1364); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1364); }
     }
 
-    /// <summary>
-    /// FloatProperty: TrapSwipeOuterVelocity
-    /// </summary>
     public unsafe float TrapSwipeOuterVelocity
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 1368); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1368); }
     }
 
-    /// <summary>
-    /// FloatProperty: TrapSwipeRadius
-    /// </summary>
     public unsafe float TrapSwipeRadius
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 1372); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1372); }
     }
 
-    /// <summary>
-    /// FloatProperty: SwipeActivationPause
-    /// </summary>
     public unsafe float SwipeActivationPause
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 1376); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1376); }
     }
 
-    /// <summary>
-    /// BoolProperty: bShowStirImpulse
-    /// </summary>
     public unsafe bool bShowStirImpulse
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1380) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1380); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 1380); }
     }
 
-    /// <summary>
-    /// BoolProperty: bDebugVisibilityChecks
-    /// </summary>
     public unsafe bool bDebugVisibilityChecks
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1380) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1380); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 1380); }
     }
 
-    /// <summary>
-    /// IntProperty: CaltropsTrapReactionWalkingIndex
-    /// </summary>
     public unsafe int CaltropsTrapReactionWalkingIndex
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1384); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1384); }
     }
 
-    /// <summary>
-    /// IntProperty: CaltropsTrapReactionRunningIndex
-    /// </summary>
     public unsafe int CaltropsTrapReactionRunningIndex
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1388); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1388); }
     }
 
-    /// <summary>
-    /// ArrayProperty: CaltropsTraps
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.BmScript.RCwCaltropsTrap> CaltropsTraps
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmScript.RCwCaltropsTrap>>(Ptr + 1392); }

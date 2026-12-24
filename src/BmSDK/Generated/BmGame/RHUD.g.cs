@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RHUD<br/>
-/// (size = 1128)
-/// (flags = 8388638)
-/// </summary>
 public partial class RHUD : BmSDK.BmGame.RHUDBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RHUD : BmSDK.BmGame.RHUDBase, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_ShouldDrawHUD;
-    /// <summary>
-    /// Function: ShouldDrawHUD
-    /// </summary>
     public unsafe override bool ShouldDrawHUD()
     {
         if (__name_ShouldDrawHUD.Index == 0) __name_ShouldDrawHUD = new("ShouldDrawHUD");
@@ -92,9 +81,6 @@ public partial class RHUD : BmSDK.BmGame.RHUDBase, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_SavedGame;
-    /// <summary>
-    /// Function: SavedGame
-    /// </summary>
     public unsafe virtual void SavedGame(BmSDK.FString Filename)
     {
         if (__fn_SavedGame?.IsValid != true) __fn_SavedGame = this.FindFunction("SavedGame", true);
@@ -106,9 +92,6 @@ public partial class RHUD : BmSDK.BmGame.RHUDBase, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_DrawHUD;
-    /// <summary>
-    /// Function: DrawHUD
-    /// </summary>
     public unsafe override void DrawHUD()
     {
         if (__name_DrawHUD.Index == 0) __name_DrawHUD = new("DrawHUD");
@@ -119,9 +102,6 @@ public partial class RHUD : BmSDK.BmGame.RHUDBase, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_DrawDroneBombDebug;
-    /// <summary>
-    /// Function: DrawDroneBombDebug
-    /// </summary>
     public unsafe virtual void DrawDroneBombDebug(BmSDK.Engine.Canvas C)
     {
         if (__fn_DrawDroneBombDebug?.IsValid != true) __fn_DrawDroneBombDebug = this.FindFunction("DrawDroneBombDebug", true);
@@ -133,9 +113,6 @@ public partial class RHUD : BmSDK.BmGame.RHUDBase, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_DrawRouterDebug;
-    /// <summary>
-    /// Function: DrawRouterDebug
-    /// </summary>
     public unsafe virtual void DrawRouterDebug(BmSDK.Engine.Canvas C)
     {
         if (__fn_DrawRouterDebug?.IsValid != true) __fn_DrawRouterDebug = this.FindFunction("DrawRouterDebug", true);
@@ -147,9 +124,6 @@ public partial class RHUD : BmSDK.BmGame.RHUDBase, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_DrawThoughts;
-    /// <summary>
-    /// Function: DrawThoughts
-    /// </summary>
     public unsafe virtual void DrawThoughts()
     {
         if (__fn_DrawThoughts?.IsValid != true) __fn_DrawThoughts = this.FindFunction("DrawThoughts", true);
@@ -160,9 +134,6 @@ public partial class RHUD : BmSDK.BmGame.RHUDBase, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_DrawThoughtList;
-    /// <summary>
-    /// Function: DrawThoughtList
-    /// </summary>
     public unsafe virtual void DrawThoughtList(out BmSDK.TArray<BmSDK.Engine.Actor.FThought> ThoughtList, System.Numerics.Vector3 WorldPos)
     {
         if (__fn_DrawThoughtList?.IsValid != true) __fn_DrawThoughtList = this.FindFunction("DrawThoughtList", true);
@@ -175,9 +146,6 @@ public partial class RHUD : BmSDK.BmGame.RHUDBase, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_DrawShadowedText;
-    /// <summary>
-    /// Function: DrawShadowedText
-    /// </summary>
     public unsafe virtual void DrawShadowedText(float tx, float ty, BmSDK.FString Text)
     {
         if (__fn_DrawShadowedText?.IsValid != true) __fn_DrawShadowedText = this.FindFunction("DrawShadowedText", true);
@@ -191,9 +159,6 @@ public partial class RHUD : BmSDK.BmGame.RHUDBase, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_RemoveOverlay;
-    /// <summary>
-    /// Function: RemoveOverlay
-    /// </summary>
     public unsafe virtual void RemoveOverlay(BmSDK.BmGame.RHUDInterface hInterface)
     {
         if (__fn_RemoveOverlay?.IsValid != true) __fn_RemoveOverlay = this.FindFunction("RemoveOverlay", true);
@@ -205,9 +170,6 @@ public partial class RHUD : BmSDK.BmGame.RHUDBase, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_SetNewOverlay;
-    /// <summary>
-    /// Function: SetNewOverlay
-    /// </summary>
     public unsafe virtual void SetNewOverlay(BmSDK.BmGame.RHUD.ECinematicPriorities Priority, BmSDK.BmGame.RHUDInterface hInterface)
     {
         if (__fn_SetNewOverlay?.IsValid != true) __fn_SetNewOverlay = this.FindFunction("SetNewOverlay", true);
@@ -220,9 +182,6 @@ public partial class RHUD : BmSDK.BmGame.RHUDBase, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_BlockLevelName;
-    /// <summary>
-    /// Function: BlockLevelName
-    /// </summary>
     public unsafe virtual bool BlockLevelName()
     {
         if (__name_BlockLevelName.Index == 0) __name_BlockLevelName = new("BlockLevelName");
@@ -233,9 +192,6 @@ public partial class RHUD : BmSDK.BmGame.RHUDBase, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_DrawCinematicOverlay;
-    /// <summary>
-    /// Function: DrawCinematicOverlay
-    /// </summary>
     public unsafe virtual void DrawCinematicOverlay()
     {
         if (__fn_DrawCinematicOverlay?.IsValid != true) __fn_DrawCinematicOverlay = this.FindFunction("DrawCinematicOverlay", true);
@@ -246,9 +202,6 @@ public partial class RHUD : BmSDK.BmGame.RHUDBase, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_ShowLoadingPrompt;
-    /// <summary>
-    /// Function: ShowLoadingPrompt
-    /// </summary>
     public unsafe virtual void ShowLoadingPrompt()
     {
         if (__fn_ShowLoadingPrompt?.IsValid != true) __fn_ShowLoadingPrompt = this.FindFunction("ShowLoadingPrompt", true);
@@ -259,9 +212,6 @@ public partial class RHUD : BmSDK.BmGame.RHUDBase, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_ClearSkipPrompt;
-    /// <summary>
-    /// Function: ClearSkipPrompt
-    /// </summary>
     public unsafe virtual void ClearSkipPrompt()
     {
         if (__fn_ClearSkipPrompt?.IsValid != true) __fn_ClearSkipPrompt = this.FindFunction("ClearSkipPrompt", true);
@@ -272,9 +222,6 @@ public partial class RHUD : BmSDK.BmGame.RHUDBase, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_ShowSkipPrompt;
-    /// <summary>
-    /// Function: ShowSkipPrompt
-    /// </summary>
     public unsafe virtual void ShowSkipPrompt()
     {
         if (__fn_ShowSkipPrompt?.IsValid != true) __fn_ShowSkipPrompt = this.FindFunction("ShowSkipPrompt", true);
@@ -285,9 +232,6 @@ public partial class RHUD : BmSDK.BmGame.RHUDBase, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_IsShowingSkipPrompt;
-    /// <summary>
-    /// Function: IsShowingSkipPrompt
-    /// </summary>
     public unsafe virtual bool IsShowingSkipPrompt()
     {
         if (__fn_IsShowingSkipPrompt?.IsValid != true) __fn_IsShowingSkipPrompt = this.FindFunction("IsShowingSkipPrompt", true);
@@ -298,9 +242,6 @@ public partial class RHUD : BmSDK.BmGame.RHUDBase, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_PostRender;
-    /// <summary>
-    /// Function: PostRender
-    /// </summary>
     public unsafe override void PostRender()
     {
         if (__name_PostRender.Index == 0) __name_PostRender = new("PostRender");
@@ -310,72 +251,48 @@ public partial class RHUD : BmSDK.BmGame.RHUDBase, BmSDK.IGameObject
         return;
     }
 
-    /// <summary>
-    /// ArrayProperty: CinematicOverlay
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.BmGame.RHUDInterface> CinematicOverlay
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RHUDInterface>>(Ptr + 1084); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1084); }
     }
 
-    /// <summary>
-    /// StrProperty: SavedGameName
-    /// </summary>
     public unsafe BmSDK.FString SavedGameName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 1096); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1096); }
     }
 
-    /// <summary>
-    /// FloatProperty: SavedGameTime
-    /// </summary>
     public unsafe float SavedGameTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 1108); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1108); }
     }
 
-    /// <summary>
-    /// FloatProperty: ShowSkipPromptTime
-    /// </summary>
     public unsafe float ShowSkipPromptTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 1112); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1112); }
     }
 
-    /// <summary>
-    /// FloatProperty: ShowLoadingPromptTime
-    /// </summary>
     public unsafe float ShowLoadingPromptTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 1116); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1116); }
     }
 
-    /// <summary>
-    /// FloatProperty: CinematicPromptFadeTime
-    /// </summary>
     public unsafe float CinematicPromptFadeTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 1120); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1120); }
     }
 
-    /// <summary>
-    /// FloatProperty: CinematicPromptShowTime
-    /// </summary>
     public unsafe float CinematicPromptShowTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 1124); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1124); }
     }
 
-    /// <summary>
-    /// Enum: ECinematicPriorities
-    /// </summary>
     public enum ECinematicPriorities : byte
     {
         CP_Front = 0,

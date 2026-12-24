@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RSaveGameManager<br/>
-/// (size = 64)
-/// (flags = 134217878)
-/// </summary>
 public partial class RSaveGameManager : BmSDK.GameObject, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RSaveGameManager : BmSDK.GameObject, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_DecompressSavedGame;
-    /// <summary>
-    /// Function: DecompressSavedGame
-    /// </summary>
     public unsafe virtual void DecompressSavedGame()
     {
         if (__fn_DecompressSavedGame?.IsValid != true) __fn_DecompressSavedGame = this.FindFunction("DecompressSavedGame", true);
@@ -99,9 +88,6 @@ public partial class RSaveGameManager : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_LoadPDataBuffer;
-    /// <summary>
-    /// Function: LoadPDataBuffer
-    /// </summary>
     public unsafe virtual void LoadPDataBuffer(int AsSlotX)
     {
         if (__fn_LoadPDataBuffer?.IsValid != true) __fn_LoadPDataBuffer = this.FindFunction("LoadPDataBuffer", true);
@@ -120,9 +106,6 @@ public partial class RSaveGameManager : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_SavePDataBuffer;
-    /// <summary>
-    /// Function: SavePDataBuffer
-    /// </summary>
     public unsafe virtual void SavePDataBuffer(int AsSlotX)
     {
         if (__fn_SavePDataBuffer?.IsValid != true) __fn_SavePDataBuffer = this.FindFunction("SavePDataBuffer", true);
@@ -141,9 +124,6 @@ public partial class RSaveGameManager : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_SetActiveStorySlotID;
-    /// <summary>
-    /// Function: SetActiveStorySlotID
-    /// </summary>
     public unsafe virtual void SetActiveStorySlotID(BmSDK.BmGame.RSaveGameManager.StorySlots SlotID)
     {
         if (__fn_SetActiveStorySlotID?.IsValid != true) __fn_SetActiveStorySlotID = this.FindFunction("SetActiveStorySlotID", true);
@@ -162,9 +142,6 @@ public partial class RSaveGameManager : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_GetActiveStorySlotID;
-    /// <summary>
-    /// Function: GetActiveStorySlotID
-    /// </summary>
     public unsafe virtual BmSDK.BmGame.RSaveGameManager.StorySlots GetActiveStorySlotID()
     {
         if (__fn_GetActiveStorySlotID?.IsValid != true) __fn_GetActiveStorySlotID = this.FindFunction("GetActiveStorySlotID", true);
@@ -182,9 +159,6 @@ public partial class RSaveGameManager : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_SetIfSaveDataValidForSlot;
-    /// <summary>
-    /// Function: SetIfSaveDataValidForSlot
-    /// </summary>
     public unsafe virtual void SetIfSaveDataValidForSlot()
     {
         if (__fn_SetIfSaveDataValidForSlot?.IsValid != true) __fn_SetIfSaveDataValidForSlot = this.FindFunction("SetIfSaveDataValidForSlot", true);
@@ -202,9 +176,6 @@ public partial class RSaveGameManager : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_JoinSaveBuffers;
-    /// <summary>
-    /// Function: JoinSaveBuffers
-    /// </summary>
     public unsafe virtual void JoinSaveBuffers()
     {
         if (__fn_JoinSaveBuffers?.IsValid != true) __fn_JoinSaveBuffers = this.FindFunction("JoinSaveBuffers", true);
@@ -222,9 +193,6 @@ public partial class RSaveGameManager : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_LoadSavedGameInfo;
-    /// <summary>
-    /// Function: LoadSavedGameInfo
-    /// </summary>
     public unsafe virtual void LoadSavedGameInfo(BmSDK.BmGame.RPlayerController RPC, out BmSDK.TArray<BmSDK.BmGame.RSaveGameManager.FRSaveGameSummaryInfo> SaveGames, out BmSDK.TArray<BmSDK.BmGame.RSaveGameManager.FRSaveGameSummaryInfo> StartPoints)
     {
         if (__fn_LoadSavedGameInfo?.IsValid != true) __fn_LoadSavedGameInfo = this.FindFunction("LoadSavedGameInfo", true);
@@ -245,9 +213,6 @@ public partial class RSaveGameManager : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_Initialise;
-    /// <summary>
-    /// Function: Initialise
-    /// </summary>
     public unsafe virtual void Initialise()
     {
         if (__fn_Initialise?.IsValid != true) __fn_Initialise = this.FindFunction("Initialise", true);
@@ -264,24 +229,15 @@ public partial class RSaveGameManager : BmSDK.GameObject, BmSDK.IGameObject
         return;
     }
 
-    /// <summary>
-    /// Struct: FRSaveGameSummaryInfo
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 24)]
     public partial record struct FRSaveGameSummaryInfo
     {
-        /// <summary>
-        /// StrProperty: SaveName
-        /// </summary>
         public unsafe BmSDK.FString SaveName
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// StrProperty: Description
-        /// </summary>
         public unsafe BmSDK.FString Description
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 12); }; }
@@ -289,69 +245,45 @@ public partial class RSaveGameManager : BmSDK.GameObject, BmSDK.IGameObject
         }
     }
 
-    /// <summary>
-    /// ArrayProperty: LocationIDRemaps
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.BmGame.RSaveGameManager.FLocationIDRemap> LocationIDRemaps
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RSaveGameManager.FLocationIDRemap>>(Ptr + 44); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 44); }
     }
 
-    /// <summary>
-    /// FloatProperty: LastSavedTime
-    /// </summary>
     public unsafe float LastSavedTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 56); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 56); }
     }
 
-    /// <summary>
-    /// BoolProperty: bSavedSinceLastFrontentGameTransition
-    /// </summary>
     public unsafe bool bSavedSinceLastFrontentGameTransition
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 60) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 60); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 60); }
     }
 
-    /// <summary>
-    /// BoolProperty: bIsLoading
-    /// </summary>
     public unsafe bool bIsLoading
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 60) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 60); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 60); }
     }
 
-    /// <summary>
-    /// Struct: FLocationIDRemap
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 36)]
     public partial record struct FLocationIDRemap
     {
-        /// <summary>
-        /// StrProperty: MapName
-        /// </summary>
         public unsafe BmSDK.FString MapName
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// StrProperty: MapRoom
-        /// </summary>
         public unsafe BmSDK.FString MapRoom
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 12); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 12); }; }
         }
 
-        /// <summary>
-        /// StrProperty: Location
-        /// </summary>
         public unsafe BmSDK.FString Location
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 24); }; }
@@ -359,9 +291,6 @@ public partial class RSaveGameManager : BmSDK.GameObject, BmSDK.IGameObject
         }
     }
 
-    /// <summary>
-    /// Enum: StorySlots
-    /// </summary>
     public enum StorySlots : byte
     {
         StorySlot_Story = 0,

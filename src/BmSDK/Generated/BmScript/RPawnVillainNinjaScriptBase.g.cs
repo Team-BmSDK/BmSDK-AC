@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// ABSTRACT Class: RPawnVillainNinjaScriptBase<br/>
-/// (size = 3612)
-/// (flags = 10485815)
-/// </summary>
 public partial class RPawnVillainNinjaScriptBase : BmSDK.BmGame.RPawnVillainNinjaBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -74,9 +66,6 @@ public partial class RPawnVillainNinjaScriptBase : BmSDK.BmGame.RPawnVillainNinj
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_IsAwareOfPlayer;
-    /// <summary>
-    /// Function: IsAwareOfPlayer
-    /// </summary>
     public unsafe override bool IsAwareOfPlayer(BmSDK.BmGame.RPawnPlayer PlayerPawn, BmSDK.Class dmgType = default)
     {
         if (__name_IsAwareOfPlayer.Index == 0) __name_IsAwareOfPlayer = new("IsAwareOfPlayer");
@@ -89,9 +78,6 @@ public partial class RPawnVillainNinjaScriptBase : BmSDK.BmGame.RPawnVillainNinj
     }
 
     private static BmSDK.Function __fn_CanDodgeREC;
-    /// <summary>
-    /// Function: CanDodgeREC
-    /// </summary>
     public unsafe virtual bool CanDodgeREC()
     {
         if (__fn_CanDodgeREC?.IsValid != true) __fn_CanDodgeREC = this.FindFunction("CanDodgeREC", true);
@@ -102,9 +88,6 @@ public partial class RPawnVillainNinjaScriptBase : BmSDK.BmGame.RPawnVillainNinj
     }
 
     private static BmSDK.FName __name_SetInXrayMode;
-    /// <summary>
-    /// Function: SetInXrayMode
-    /// </summary>
     public unsafe override void SetInXrayMode(bool show, bool bForceOff)
     {
         if (__name_SetInXrayMode.Index == 0) __name_SetInXrayMode = new("SetInXrayMode");
@@ -117,9 +100,6 @@ public partial class RPawnVillainNinjaScriptBase : BmSDK.BmGame.RPawnVillainNinj
     }
 
     private static BmSDK.FName __name_OverrideCanDodgeProjectile;
-    /// <summary>
-    /// Function: OverrideCanDodgeProjectile
-    /// </summary>
     public unsafe override bool OverrideCanDodgeProjectile(System.Numerics.Vector3 ThrownFromPos, int CheckBatarangID)
     {
         if (__name_OverrideCanDodgeProjectile.Index == 0) __name_OverrideCanDodgeProjectile = new("OverrideCanDodgeProjectile");
@@ -132,9 +112,6 @@ public partial class RPawnVillainNinjaScriptBase : BmSDK.BmGame.RPawnVillainNinj
     }
 
     private static BmSDK.FName __name_StartGlideKickFX;
-    /// <summary>
-    /// Function: StartGlideKickFX
-    /// </summary>
     public unsafe override void StartGlideKickFX(BmSDK.Engine.ParticleSystem OverrideFX, BmSDK.BmGame.RPlayerController PC)
     {
         if (__name_StartGlideKickFX.Index == 0) __name_StartGlideKickFX = new("StartGlideKickFX");
@@ -147,9 +124,6 @@ public partial class RPawnVillainNinjaScriptBase : BmSDK.BmGame.RPawnVillainNinj
     }
 
     private static BmSDK.FName __name_RemoveCounterIcon;
-    /// <summary>
-    /// Function: RemoveCounterIcon
-    /// </summary>
     public unsafe override void RemoveCounterIcon()
     {
         if (__name_RemoveCounterIcon.Index == 0) __name_RemoveCounterIcon = new("RemoveCounterIcon");
@@ -160,9 +134,6 @@ public partial class RPawnVillainNinjaScriptBase : BmSDK.BmGame.RPawnVillainNinj
     }
 
     private static BmSDK.FName __name_StopAttackingFX;
-    /// <summary>
-    /// Function: StopAttackingFX
-    /// </summary>
     public unsafe override void StopAttackingFX(bool bSuccessfulCounter = default)
     {
         if (__name_StopAttackingFX.Index == 0) __name_StopAttackingFX = new("StopAttackingFX");
@@ -174,9 +145,6 @@ public partial class RPawnVillainNinjaScriptBase : BmSDK.BmGame.RPawnVillainNinj
     }
 
     private static BmSDK.FName __name_StartAttackingFX;
-    /// <summary>
-    /// Function: StartAttackingFX
-    /// </summary>
     public unsafe override void StartAttackingFX(int CTypeInt, BmSDK.BmGame.RPlayerController PC = default)
     {
         if (__name_StartAttackingFX.Index == 0) __name_StartAttackingFX = new("StartAttackingFX");
@@ -189,9 +157,6 @@ public partial class RPawnVillainNinjaScriptBase : BmSDK.BmGame.RPawnVillainNinj
     }
 
     private static BmSDK.FName __name_ForceDisarm;
-    /// <summary>
-    /// Function: ForceDisarm
-    /// </summary>
     public unsafe override void ForceDisarm()
     {
         if (__name_ForceDisarm.Index == 0) __name_ForceDisarm = new("ForceDisarm");
@@ -202,9 +167,6 @@ public partial class RPawnVillainNinjaScriptBase : BmSDK.BmGame.RPawnVillainNinj
     }
 
     private static BmSDK.FName __name_Disarm;
-    /// <summary>
-    /// Function: Disarm
-    /// </summary>
     public unsafe override void Disarm()
     {
         if (__name_Disarm.Index == 0) __name_Disarm = new("Disarm");
@@ -215,9 +177,6 @@ public partial class RPawnVillainNinjaScriptBase : BmSDK.BmGame.RPawnVillainNinj
     }
 
     private static BmSDK.Function __fn_GetCombatAimingConfig;
-    /// <summary>
-    /// Function: GetCombatAimingConfig
-    /// </summary>
     public unsafe virtual BmSDK.BmGame.RAimingConfig GetCombatAimingConfig()
     {
         if (__fn_GetCombatAimingConfig?.IsValid != true) __fn_GetCombatAimingConfig = this.FindFunction("GetCombatAimingConfig", true);
@@ -228,9 +187,6 @@ public partial class RPawnVillainNinjaScriptBase : BmSDK.BmGame.RPawnVillainNinj
     }
 
     private static BmSDK.Function __fn_CreateCombatWeaponConfig;
-    /// <summary>
-    /// Function: CreateCombatWeaponConfig
-    /// </summary>
     public unsafe virtual BmSDK.BmGame.RWeaponConfig CreateCombatWeaponConfig(BmSDK.GameObject NewOwner, BmSDK.Engine.AnimSet AnimSet1, BmSDK.Engine.AnimSet AnimSet2, BmSDK.Engine.AnimSet AnimSet3, BmSDK.Engine.AnimSet AnimSet4 = default)
     {
         if (__fn_CreateCombatWeaponConfig?.IsValid != true) __fn_CreateCombatWeaponConfig = this.FindFunction("CreateCombatWeaponConfig", true);
@@ -246,9 +202,6 @@ public partial class RPawnVillainNinjaScriptBase : BmSDK.BmGame.RPawnVillainNinj
     }
 
     private static BmSDK.FName __name_CreateRagdollWeaponConfig;
-    /// <summary>
-    /// Function: CreateRagdollWeaponConfig
-    /// </summary>
     public unsafe override BmSDK.BmGame.RWeaponConfig CreateRagdollWeaponConfig(BmSDK.GameObject NewOwner, BmSDK.Engine.AnimSet AnimSet1, BmSDK.Engine.AnimSet AnimSet2, BmSDK.Engine.AnimSet AnimSet3 = default)
     {
         if (__name_CreateRagdollWeaponConfig.Index == 0) __name_CreateRagdollWeaponConfig = new("CreateRagdollWeaponConfig");
@@ -263,9 +216,6 @@ public partial class RPawnVillainNinjaScriptBase : BmSDK.BmGame.RPawnVillainNinj
     }
 
     private static BmSDK.FName __name_ModifyDamageAmount;
-    /// <summary>
-    /// Function: ModifyDamageAmount
-    /// </summary>
     public unsafe override void ModifyDamageAmount(BmSDK.Class dmgType, out float DmgAmount)
     {
         if (__name_ModifyDamageAmount.Index == 0) __name_ModifyDamageAmount = new("ModifyDamageAmount");
@@ -278,9 +228,6 @@ public partial class RPawnVillainNinjaScriptBase : BmSDK.BmGame.RPawnVillainNinj
     }
 
     private static BmSDK.FName __name_GetRECHitReactionAnimName;
-    /// <summary>
-    /// Function: GetRECHitReactionAnimName
-    /// </summary>
     public unsafe override BmSDK.FName GetRECHitReactionAnimName()
     {
         if (__name_GetRECHitReactionAnimName.Index == 0) __name_GetRECHitReactionAnimName = new("GetRECHitReactionAnimName");
@@ -291,9 +238,6 @@ public partial class RPawnVillainNinjaScriptBase : BmSDK.BmGame.RPawnVillainNinj
     }
 
     private static BmSDK.FName __name_GetRECHitReactionAnimset;
-    /// <summary>
-    /// Function: GetRECHitReactionAnimset
-    /// </summary>
     public unsafe override BmSDK.Engine.AnimSet GetRECHitReactionAnimset()
     {
         if (__name_GetRECHitReactionAnimset.Index == 0) __name_GetRECHitReactionAnimset = new("GetRECHitReactionAnimset");
@@ -304,9 +248,6 @@ public partial class RPawnVillainNinjaScriptBase : BmSDK.BmGame.RPawnVillainNinj
     }
 
     private static BmSDK.FName __name_RECFiredAtPawn;
-    /// <summary>
-    /// Function: RECFiredAtPawn
-    /// </summary>
     public unsafe override bool RECFiredAtPawn(BmSDK.BmGame.RPawnPlayer PlayerPawn)
     {
         if (__name_RECFiredAtPawn.Index == 0) __name_RECFiredAtPawn = new("RECFiredAtPawn");
@@ -318,9 +259,6 @@ public partial class RPawnVillainNinjaScriptBase : BmSDK.BmGame.RPawnVillainNinj
     }
 
     private static BmSDK.FName __name_OverrideHarpoonHit;
-    /// <summary>
-    /// Function: OverrideHarpoonHit
-    /// </summary>
     public unsafe override bool OverrideHarpoonHit(BmSDK.BmGame.RPawnPlayer PlayerPawn)
     {
         if (__name_OverrideHarpoonHit.Index == 0) __name_OverrideHarpoonHit = new("OverrideHarpoonHit");
@@ -332,9 +270,6 @@ public partial class RPawnVillainNinjaScriptBase : BmSDK.BmGame.RPawnVillainNinj
     }
 
     private static BmSDK.FName __name_DodgeStrike;
-    /// <summary>
-    /// Function: DodgeStrike
-    /// </summary>
     public unsafe override void DodgeStrike(BmSDK.BmGame.RPawnCombat Attacker, BmSDK.Class dmgType, bool bFar)
     {
         if (__name_DodgeStrike.Index == 0) __name_DodgeStrike = new("DodgeStrike");
@@ -348,9 +283,6 @@ public partial class RPawnVillainNinjaScriptBase : BmSDK.BmGame.RPawnVillainNinj
     }
 
     private static BmSDK.FName __name_CanDodgeAttack;
-    /// <summary>
-    /// Function: CanDodgeAttack
-    /// </summary>
     public unsafe override bool CanDodgeAttack(BmSDK.BmGame.RPawnCombat Attacker, BmSDK.Class dmgType, bool bFar)
     {
         if (__name_CanDodgeAttack.Index == 0) __name_CanDodgeAttack = new("CanDodgeAttack");
@@ -364,9 +296,6 @@ public partial class RPawnVillainNinjaScriptBase : BmSDK.BmGame.RPawnVillainNinj
     }
 
     private static BmSDK.Function __fn_GetDodgeChance;
-    /// <summary>
-    /// Function: GetDodgeChance
-    /// </summary>
     public unsafe virtual float GetDodgeChance()
     {
         if (__fn_GetDodgeChance?.IsValid != true) __fn_GetDodgeChance = this.FindFunction("GetDodgeChance", true);
@@ -377,9 +306,6 @@ public partial class RPawnVillainNinjaScriptBase : BmSDK.BmGame.RPawnVillainNinj
     }
 
     private static BmSDK.FName __name_GetSmokeBombReactionClass;
-    /// <summary>
-    /// Function: GetSmokeBombReactionClass
-    /// </summary>
     public unsafe override BmSDK.Class GetSmokeBombReactionClass()
     {
         if (__name_GetSmokeBombReactionClass.Index == 0) __name_GetSmokeBombReactionClass = new("GetSmokeBombReactionClass");
@@ -390,9 +316,6 @@ public partial class RPawnVillainNinjaScriptBase : BmSDK.BmGame.RPawnVillainNinj
     }
 
     private static BmSDK.FName __name_GetForceGetUpTime;
-    /// <summary>
-    /// Function: GetForceGetUpTime
-    /// </summary>
     public unsafe override float GetForceGetUpTime()
     {
         if (__name_GetForceGetUpTime.Index == 0) __name_GetForceGetUpTime = new("GetForceGetUpTime");
@@ -403,9 +326,6 @@ public partial class RPawnVillainNinjaScriptBase : BmSDK.BmGame.RPawnVillainNinj
     }
 
     private static BmSDK.FName __name_GetBlockBreakerStunTime;
-    /// <summary>
-    /// Function: GetBlockBreakerStunTime
-    /// </summary>
     public unsafe override float GetBlockBreakerStunTime()
     {
         if (__name_GetBlockBreakerStunTime.Index == 0) __name_GetBlockBreakerStunTime = new("GetBlockBreakerStunTime");
@@ -415,27 +335,18 @@ public partial class RPawnVillainNinjaScriptBase : BmSDK.BmGame.RPawnVillainNinj
         return BmSDK.Framework.MarshalUtil.ToManaged<float>(paramsPtr + 0);
     }
 
-    /// <summary>
-    /// ObjectProperty: AttackHeadFx
-    /// </summary>
     public unsafe BmSDK.Engine.ParticleSystem AttackHeadFx
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.ParticleSystem>(Ptr + 3600); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 3600); }
     }
 
-    /// <summary>
-    /// ObjectProperty: AttackEvadeHeadFx
-    /// </summary>
     public unsafe BmSDK.Engine.ParticleSystem AttackEvadeHeadFx
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.ParticleSystem>(Ptr + 3604); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 3604); }
     }
 
-    /// <summary>
-    /// ObjectProperty: AttackXrayHeadFx
-    /// </summary>
     public unsafe BmSDK.Engine.ParticleSystem AttackXrayHeadFx
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.ParticleSystem>(Ptr + 3608); }

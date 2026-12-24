@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RDmgType_TurretDLC<br/>
-/// (size = 124)
-/// (flags = 18)
-/// </summary>
 public partial class RDmgType_TurretDLC : BmSDK.BmGame.RDmgType_Ranged, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

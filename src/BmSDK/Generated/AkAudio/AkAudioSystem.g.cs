@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.AkAudio;
 
-/// <summary>
-/// Class: AkAudioSystem<br/>
-/// (size = 48)
-/// (flags = 268435596)
-/// </summary>
 public partial class AkAudioSystem : BmSDK.Subsystem, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

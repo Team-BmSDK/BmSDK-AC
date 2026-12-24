@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: DataStoreClient<br/>
-/// (size = 108)
-/// (flags = 134217878)
+/// Creates and manages all globally accessible persistent data stores.
 /// </summary>
 public partial class DataStoreClient : BmSDK.Engine.UIRoot, BmSDK.IGameObject
 {
@@ -80,7 +75,7 @@ public partial class DataStoreClient : BmSDK.Engine.UIRoot, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_NotifyGameSessionEnded;
     /// <summary>
-    /// Function: NotifyGameSessionEnded
+    /// Called when the current map is being unloaded. Cleans up any references which would prevent garbage collection.
     /// </summary>
     public unsafe virtual void NotifyGameSessionEnded()
     {
@@ -93,8 +88,14 @@ public partial class DataStoreClient : BmSDK.Engine.UIRoot, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_FindDataStoreClass;
     /// <summary>
-    /// Function: FindDataStoreClass
+    /// Searches the data store client's data store class arrays for a child of the specified meta class.
     /// </summary>
+    /// <param name="RequiredMetaClass">
+    /// the data store base class to search for.
+    /// </param>
+    /// <returns>
+    /// a pointer to a child class of RequiredMetaClass that was specified in the ini.
+    /// </returns>
     public unsafe virtual BmSDK.Class FindDataStoreClass(BmSDK.Class RequiredMetaClass)
     {
         if (__fn_FindDataStoreClass?.IsValid != true) __fn_FindDataStoreClass = this.FindFunction("FindDataStoreClass", true);
@@ -107,7 +108,7 @@ public partial class DataStoreClient : BmSDK.Engine.UIRoot, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_GetPlayerDataStoreClasses;
     /// <summary>
-    /// Function: GetPlayerDataStoreClasses
+    /// Accessor for grabbing the list of player data store classes.
     /// </summary>
     public unsafe virtual void GetPlayerDataStoreClasses(out BmSDK.TArray<BmSDK.Class> out_DataStoreClasses)
     {
@@ -121,8 +122,14 @@ public partial class DataStoreClient : BmSDK.Engine.UIRoot, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_UnregisterDataStore;
     /// <summary>
-    /// Function: UnregisterDataStore
+    /// Removes a data store from the GlobalDataStores array.
     /// </summary>
+    /// <param name="DataStore">
+    /// the data store to remove
+    /// </param>
+    /// <returns>
+    /// TRUE if the data store was successfully removed, or if the data store wasn't in the list.
+    /// </returns>
     public unsafe virtual bool UnregisterDataStore(BmSDK.Engine.UIDataStore DataStore)
     {
         if (__fn_UnregisterDataStore?.IsValid != true) __fn_UnregisterDataStore = this.FindFunction("UnregisterDataStore", true);
@@ -142,8 +149,17 @@ public partial class DataStoreClient : BmSDK.Engine.UIRoot, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_RegisterDataStore;
     /// <summary>
-    /// Function: RegisterDataStore
+    /// Adds a new data store to the GlobalDataStores array.
     /// </summary>
+    /// <param name="DataStore">
+    /// the data store to add
+    /// </param>
+    /// <param name="PlayerOwner">
+    /// if specified, the data store will be added to the list of PlayerDataStores, rather than the list of global data stores
+    /// </param>
+    /// <returns>
+    /// TRUE if the data store was successfully added, or if the data store was already in the list.
+    /// </returns>
     public unsafe virtual bool RegisterDataStore(BmSDK.Engine.UIDataStore DataStore, BmSDK.Engine.LocalPlayer PlayerOwner = default)
     {
         if (__fn_RegisterDataStore?.IsValid != true) __fn_RegisterDataStore = this.FindFunction("RegisterDataStore", true);
@@ -164,8 +180,14 @@ public partial class DataStoreClient : BmSDK.Engine.UIRoot, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_CreateDataStore;
     /// <summary>
-    /// Function: CreateDataStore
+    /// Creates and initializes an instance of the data store class specified.
     /// </summary>
+    /// <param name="DataStoreClass">
+    /// the data store class to create an instance of. DataStoreClass should be a child class of UUIDataStore
+    /// </param>
+    /// <returns>
+    /// a pointer to an instance of the data store class specified.
+    /// </returns>
     public unsafe virtual BmSDK.Engine.UIDataStore CreateDataStore(BmSDK.Class DataStoreClass)
     {
         if (__fn_CreateDataStore?.IsValid != true) __fn_CreateDataStore = this.FindFunction("CreateDataStore", true);
@@ -185,8 +207,17 @@ public partial class DataStoreClient : BmSDK.Engine.UIRoot, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_FindDataStore;
     /// <summary>
-    /// Function: FindDataStore
+    /// Finds the data store indicated by DataStoreTag and returns a pointer to it.
     /// </summary>
+    /// <param name="DataStoreTag">
+    /// A name corresponding to the 'Tag' property of a data store
+    /// </param>
+    /// <param name="PlayerOwner">
+    /// used for resolving the correct data stores in split-screen games.
+    /// </param>
+    /// <returns>
+    /// a pointer to the data store that has a Tag corresponding to DataStoreTag, or NULL if no data were found with that tag.
+    /// </returns>
     public unsafe virtual BmSDK.Engine.UIDataStore FindDataStore(BmSDK.FName DataStoreTag, BmSDK.Engine.LocalPlayer PlayerOwner = default)
     {
         if (__fn_FindDataStore?.IsValid != true) __fn_FindDataStore = this.FindFunction("FindDataStore", true);
@@ -206,7 +237,7 @@ public partial class DataStoreClient : BmSDK.Engine.UIRoot, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: GlobalDataStoreClasses
+    /// List of global data store class names to create when the data store client is created.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.FString> GlobalDataStoreClasses
     {
@@ -215,7 +246,7 @@ public partial class DataStoreClient : BmSDK.Engine.UIRoot, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: GlobalDataStores
+    /// The list of global persistent data stores.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.UIDataStore> GlobalDataStores
     {
@@ -224,7 +255,7 @@ public partial class DataStoreClient : BmSDK.Engine.UIRoot, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: PlayerDataStoreClassNames
+    /// List of data store class names that should be loaded at initialization time, but not created. Instances of these data stores will be created as they are needed (i.e. PlayerOwner, etc.)
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.FString> PlayerDataStoreClassNames
     {
@@ -233,7 +264,7 @@ public partial class DataStoreClient : BmSDK.Engine.UIRoot, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: PlayerDataStoreClasses
+    /// Stores the list of dynamic player data store classes that were loaded from PlayerDataStoreClassNames.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Class> PlayerDataStoreClasses
     {
@@ -242,7 +273,7 @@ public partial class DataStoreClient : BmSDK.Engine.UIRoot, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: PlayerDataStores
+    /// the list of dynamic data stores that are created per-player.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.DataStoreClient.FPlayerDataStoreGroup> PlayerDataStores
     {
@@ -251,13 +282,13 @@ public partial class DataStoreClient : BmSDK.Engine.UIRoot, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FPlayerDataStoreGroup
+    /// Represents a collection of data stores that are linked to a specific player.
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 16)]
     public partial record struct FPlayerDataStoreGroup
     {
         /// <summary>
-        /// ObjectProperty: PlayerOwner
+        /// the player that this group is associated with.
         /// </summary>
         public unsafe BmSDK.Engine.LocalPlayer PlayerOwner
         {
@@ -266,7 +297,7 @@ public partial class DataStoreClient : BmSDK.Engine.UIRoot, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// ArrayProperty: DataStores
+        /// the list of data stores registered for this player.
         /// </summary>
         public unsafe BmSDK.TArray<BmSDK.Engine.UIDataStore> DataStores
         {

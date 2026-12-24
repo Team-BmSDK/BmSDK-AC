@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: LightMapTexture2D<br/>
-/// (size = 332)
-/// (flags = 268435584)
+/// A 2D texture containing lightmap coefficients.
 /// </summary>
 public partial class LightMapTexture2D : BmSDK.Engine.Texture2D, BmSDK.IGameObject
 {

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RSpecialMoveConfig_HarpoonDragBoat<br/>
-/// (size = 364)
-/// (flags = 4114)
-/// </summary>
 public partial class RSpecialMoveConfig_HarpoonDragBoat : BmSDK.BmGame.RSpecialMoveConfig_HarpoonDragObject, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,18 +70,12 @@ public partial class RSpecialMoveConfig_HarpoonDragBoat : BmSDK.BmGame.RSpecialM
         where TComponent : class, Framework.IScriptComponent<RSpecialMoveConfig_HarpoonDragBoat>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// FloatProperty: ImpulseMultiplier
-    /// </summary>
     public unsafe float ImpulseMultiplier
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 356); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 356); }
     }
 
-    /// <summary>
-    /// FloatProperty: PullSpeedFactor
-    /// </summary>
     public unsafe float PullSpeedFactor
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 360); }

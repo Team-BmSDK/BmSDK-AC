@@ -1,12 +1,11 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: NavMeshGoal_ClosestActorInList<br/>
-/// (size = 140)
-/// (flags = 134217874)
+/// Given a list of actors we're interested in, will find the closest one to us (closest path distance) accomplished by seeding the working set with start nodes for all the actors
+/// <para/>
+/// Usage:
+/// <br/>needs to go last in the GoalList as this does DetermineFinalGoal
+/// <br/>need to pass in a out_DestActor to the call to FindPath() as that will have the specific actor (the returned GoalPoint is is the center of the poly (which could have N goals on it)
 /// </summary>
 public partial class NavMeshGoal_ClosestActorInList : BmSDK.Engine.NavMeshPathGoalEvaluator, BmSDK.IGameObject
 {
@@ -79,9 +78,6 @@ public partial class NavMeshGoal_ClosestActorInList : BmSDK.Engine.NavMeshPathGo
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_RecycleInternal;
-    /// <summary>
-    /// Function: RecycleInternal
-    /// </summary>
     public unsafe virtual void RecycleInternal()
     {
         if (__fn_RecycleInternal?.IsValid != true) __fn_RecycleInternal = this.FindFunction("RecycleInternal", true);
@@ -99,9 +95,6 @@ public partial class NavMeshGoal_ClosestActorInList : BmSDK.Engine.NavMeshPathGo
     }
 
     private static BmSDK.FName __name_Recycle;
-    /// <summary>
-    /// Function: Recycle
-    /// </summary>
     public unsafe override void Recycle()
     {
         if (__name_Recycle.Index == 0) __name_Recycle = new("Recycle");
@@ -111,9 +104,6 @@ public partial class NavMeshGoal_ClosestActorInList : BmSDK.Engine.NavMeshPathGo
         return;
     }
 
-    /// <summary>
-    /// ArrayProperty: GoalList
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.NavMeshPathGoalEvaluator.FBiasedGoalActor> GoalList
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.NavMeshPathGoalEvaluator.FBiasedGoalActor>>(Ptr + 64); }
@@ -121,13 +111,13 @@ public partial class NavMeshGoal_ClosestActorInList : BmSDK.Engine.NavMeshPathGo
     }
 
     /// <summary>
-    /// StructProperty: PolyToGoalActorMap
+    /// cached map of which polys match to which actors
     /// </summary>
     public unsafe ref BmSDK.GameObject.FMultiMap_Mirror PolyToGoalActorMap
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FMultiMap_Mirror>(Ptr + 76);
 
     /// <summary>
-    /// StructProperty: CachedAnchorPoly
+    /// Cached ref to the anchor poly we're trying to path back to
     /// </summary>
     public unsafe System.IntPtr CachedAnchorPoly
     {

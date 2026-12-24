@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RCinematic_SpotLightMovable<br/>
-/// (size = 444)
-/// (flags = 8389138)
-/// </summary>
 public partial class RCinematic_SpotLightMovable : BmSDK.Engine.SpotLightMovable, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

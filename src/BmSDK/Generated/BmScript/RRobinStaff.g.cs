@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RRobinStaff<br/>
-/// (size = 992)
-/// (flags = 8388658)
-/// </summary>
 public partial class RRobinStaff : BmSDK.BmGame.RStaffBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RRobinStaff : BmSDK.BmGame.RStaffBase, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_GetHelpPrompt;
-    /// <summary>
-    /// Function: GetHelpPrompt
-    /// </summary>
     public unsafe override void GetHelpPrompt(BmSDK.BmGame.RHUDPrompt HelpPrompt, bool bKismetHelpOn)
     {
         if (__name_GetHelpPrompt.Index == 0) __name_GetHelpPrompt = new("GetHelpPrompt");
@@ -94,9 +83,6 @@ public partial class RRobinStaff : BmSDK.BmGame.RStaffBase, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_FireGadgetCombat;
-    /// <summary>
-    /// Function: FireGadgetCombat
-    /// </summary>
     public unsafe override bool FireGadgetCombat()
     {
         if (__name_FireGadgetCombat.Index == 0) __name_FireGadgetCombat = new("FireGadgetCombat");
@@ -107,9 +93,6 @@ public partial class RRobinStaff : BmSDK.BmGame.RStaffBase, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_Tick;
-    /// <summary>
-    /// Function: Tick
-    /// </summary>
     public unsafe override void Tick(float DeltaTime)
     {
         if (__name_Tick.Index == 0) __name_Tick = new("Tick");
@@ -121,9 +104,6 @@ public partial class RRobinStaff : BmSDK.BmGame.RStaffBase, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_UpdateLaunch;
-    /// <summary>
-    /// Function: UpdateLaunch
-    /// </summary>
     public unsafe virtual void UpdateLaunch()
     {
         if (__fn_UpdateLaunch?.IsValid != true) __fn_UpdateLaunch = this.FindFunction("UpdateLaunch", true);
@@ -134,9 +114,6 @@ public partial class RRobinStaff : BmSDK.BmGame.RStaffBase, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_DrawAimingHUD;
-    /// <summary>
-    /// Function: DrawAimingHUD
-    /// </summary>
     public unsafe virtual void DrawAimingHUD(BmSDK.Engine.HUD H)
     {
         if (__fn_DrawAimingHUD?.IsValid != true) __fn_DrawAimingHUD = this.FindFunction("DrawAimingHUD", true);
@@ -148,9 +125,6 @@ public partial class RRobinStaff : BmSDK.BmGame.RStaffBase, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_IsFiring;
-    /// <summary>
-    /// Function: IsFiring
-    /// </summary>
     public unsafe override bool IsFiring()
     {
         if (__name_IsFiring.Index == 0) __name_IsFiring = new("IsFiring");
@@ -161,9 +135,6 @@ public partial class RRobinStaff : BmSDK.BmGame.RStaffBase, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_AttachToBelt;
-    /// <summary>
-    /// Function: AttachToBelt
-    /// </summary>
     public unsafe override void AttachToBelt()
     {
         if (__name_AttachToBelt.Index == 0) __name_AttachToBelt = new("AttachToBelt");
@@ -174,9 +145,6 @@ public partial class RRobinStaff : BmSDK.BmGame.RStaffBase, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_PostBeginPlay;
-    /// <summary>
-    /// Function: PostBeginPlay
-    /// </summary>
     public unsafe override void PostBeginPlay()
     {
         if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
@@ -187,9 +155,6 @@ public partial class RRobinStaff : BmSDK.BmGame.RStaffBase, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_CanPlayerMove;
-    /// <summary>
-    /// Function: CanPlayerMove
-    /// </summary>
     public unsafe override bool CanPlayerMove()
     {
         if (__name_CanPlayerMove.Index == 0) __name_CanPlayerMove = new("CanPlayerMove");
@@ -199,33 +164,21 @@ public partial class RRobinStaff : BmSDK.BmGame.RStaffBase, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
-    /// <summary>
-    /// BoolProperty: CanLaunch
-    /// </summary>
     public unsafe bool CanLaunch
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 968) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 968); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 968); }
     }
 
-    /// <summary>
-    /// StructProperty: LaunchVel
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 LaunchVel
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 972);
 
-    /// <summary>
-    /// FloatProperty: LaunchGravity
-    /// </summary>
     public unsafe float LaunchGravity
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 984); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 984); }
     }
 
-    /// <summary>
-    /// FloatProperty: LaunchSpeed
-    /// </summary>
     public unsafe float LaunchSpeed
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 988); }

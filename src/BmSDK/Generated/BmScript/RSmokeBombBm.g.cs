@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RSmokeBombBm<br/>
-/// (size = 1340)
-/// (flags = 8388658)
-/// </summary>
 public partial class RSmokeBombBm : BmSDK.BmGame.RSmokeBomb, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

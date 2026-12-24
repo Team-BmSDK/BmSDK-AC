@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: SeqAct_ParticleEventGenerator<br/>
-/// (size = 276)
-/// (flags = 134226066)
-/// </summary>
 public partial class SeqAct_ParticleEventGenerator : BmSDK.Engine.SequenceAction, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -80,8 +72,11 @@ public partial class SeqAct_ParticleEventGenerator : BmSDK.Engine.SequenceAction
 
     private static BmSDK.Function __fn_GetObjClassVersion;
     /// <summary>
-    /// Function: GetObjClassVersion
+    /// Return the version number for this class. Child classes should increment this method by calling Super then adding a individual class version to the result. When a class is first created, the number should be 0; each time one of the link arrays is modified (VariableLinks, OutputLinks, InputLinks, etc.), the number that is added to the result of Super.GetObjClassVersion() should be incremented by 1.
     /// </summary>
+    /// <returns>
+    /// the version number for this specific class.
+    /// </returns>
     public unsafe static int GetObjClassVersion()
     {
         if (__fn_GetObjClassVersion?.IsValid != true) __fn_GetObjClassVersion = StaticClass().DefaultObject.FindFunction("GetObjClassVersion", true);
@@ -92,7 +87,7 @@ public partial class SeqAct_ParticleEventGenerator : BmSDK.Engine.SequenceAction
     }
 
     /// <summary>
-    /// BoolProperty: bEnabled
+    /// Is this event generator enabled?
     /// </summary>
     public unsafe bool bEnabled
     {
@@ -101,7 +96,7 @@ public partial class SeqAct_ParticleEventGenerator : BmSDK.Engine.SequenceAction
     }
 
     /// <summary>
-    /// BoolProperty: bUseEmitterLocation
+    /// If TRUE, use the Emitter target position as the Location.
     /// </summary>
     public unsafe bool bUseEmitterLocation
     {
@@ -110,7 +105,7 @@ public partial class SeqAct_ParticleEventGenerator : BmSDK.Engine.SequenceAction
     }
 
     /// <summary>
-    /// ObjectProperty: Instigator
+    /// Player that trigger the event (Controller or Pawn)
     /// </summary>
     public unsafe BmSDK.Engine.Actor Instigator
     {
@@ -119,7 +114,7 @@ public partial class SeqAct_ParticleEventGenerator : BmSDK.Engine.SequenceAction
     }
 
     /// <summary>
-    /// ArrayProperty: EventNames
+    /// Name of the event to generate.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.FString> EventNames
     {
@@ -128,7 +123,7 @@ public partial class SeqAct_ParticleEventGenerator : BmSDK.Engine.SequenceAction
     }
 
     /// <summary>
-    /// FloatProperty: EventTime
+    /// The 'time' the event occured.
     /// </summary>
     public unsafe float EventTime
     {
@@ -137,25 +132,25 @@ public partial class SeqAct_ParticleEventGenerator : BmSDK.Engine.SequenceAction
     }
 
     /// <summary>
-    /// StructProperty: EventLocation
+    /// The location of the event.
     /// </summary>
     public unsafe ref System.Numerics.Vector3 EventLocation
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 228);
 
     /// <summary>
-    /// StructProperty: EventDirection
+    /// The direction of the event.
     /// </summary>
     public unsafe ref System.Numerics.Vector3 EventDirection
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 240);
 
     /// <summary>
-    /// StructProperty: EventVelocity
+    /// The velocity of the event.
     /// </summary>
     public unsafe ref System.Numerics.Vector3 EventVelocity
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 252);
 
     /// <summary>
-    /// StructProperty: EventNormal
+    /// The (hit) normal of the event.
     /// </summary>
     public unsafe ref System.Numerics.Vector3 EventNormal
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 264);

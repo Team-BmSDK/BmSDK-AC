@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: KActorSpawnable<br/>
-/// (size = 700)
-/// (flags = 142606482)
+/// Version of KActor that can be dynamically spawned and destroyed during gameplay
 /// </summary>
 public partial class KActorSpawnable : BmSDK.Engine.KActor, BmSDK.IGameObject
 {
@@ -80,7 +75,7 @@ public partial class KActorSpawnable : BmSDK.Engine.KActor, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_ResetComponents;
     /// <summary>
-    /// Function: ResetComponents
+    /// Used when the actor is pulled from a cache for use.
     /// </summary>
     public unsafe virtual void ResetComponents()
     {
@@ -100,7 +95,7 @@ public partial class KActorSpawnable : BmSDK.Engine.KActor, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_RecycleInternal;
     /// <summary>
-    /// Function: RecycleInternal
+    /// This will reset the KActorSpawnable to its default state. This is useful for pooling.
     /// </summary>
     public unsafe virtual void RecycleInternal()
     {
@@ -113,7 +108,7 @@ public partial class KActorSpawnable : BmSDK.Engine.KActor, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_Recycle;
     /// <summary>
-    /// Function: Recycle
+    /// This will reset the KActorSpawnable to its default state either first scaling to zero or by just hiding the object.
     /// </summary>
     public unsafe virtual void Recycle()
     {
@@ -125,9 +120,6 @@ public partial class KActorSpawnable : BmSDK.Engine.KActor, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_Initialize;
-    /// <summary>
-    /// Function: Initialize
-    /// </summary>
     public unsafe virtual void Initialize()
     {
         if (__fn_Initialize?.IsValid != true) __fn_Initialize = this.FindFunction("Initialize", true);
@@ -138,7 +130,7 @@ public partial class KActorSpawnable : BmSDK.Engine.KActor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bRecycleScaleToZero
+    /// If this is true then the KActor will scale to zero before hiding self
     /// </summary>
     public unsafe bool bRecycleScaleToZero
     {
@@ -147,7 +139,7 @@ public partial class KActorSpawnable : BmSDK.Engine.KActor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bScalingToZero
+    /// Whether or not we are scaling to zero (in C++ TickSpecial())
     /// </summary>
     public unsafe bool bScalingToZero
     {

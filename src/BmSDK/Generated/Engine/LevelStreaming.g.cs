@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// ABSTRACT Class: LevelStreaming<br/>
-/// (size = 164)
-/// (flags = 134221971)
+/// Abstract base class of container object encapsulating data required for streaming and providing interface for when a level should be streamed in and out of memory.
 /// </summary>
 public partial class LevelStreaming : BmSDK.GameObject, BmSDK.IGameObject
 {
@@ -73,9 +68,6 @@ public partial class LevelStreaming : BmSDK.GameObject, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<LevelStreaming>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// Enum: ENavMeshGroup
-    /// </summary>
     public enum ENavMeshGroup : byte
     {
         NavMeshGroup_All = 0,
@@ -116,9 +108,6 @@ public partial class LevelStreaming : BmSDK.GameObject, BmSDK.IGameObject
         NavMeshGroup_MAX = 35,
     }
 
-    /// <summary>
-    /// Enum: ELightingGroup
-    /// </summary>
     public enum ELightingGroup : byte
     {
         LightingGroup_All = 0,
@@ -136,7 +125,7 @@ public partial class LevelStreaming : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// NameProperty: PackageName
+    /// Name of the level package name used for loading.
     /// </summary>
     public unsafe BmSDK.FName PackageName
     {
@@ -144,9 +133,6 @@ public partial class LevelStreaming : BmSDK.GameObject, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 44); }
     }
 
-    /// <summary>
-    /// StrProperty: PackageNameAsString
-    /// </summary>
     public unsafe BmSDK.FString PackageNameAsString
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 52); }
@@ -154,7 +140,7 @@ public partial class LevelStreaming : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: LoadedLevel
+    /// Pointer to Level object if currently loaded/ streamed in.
     /// </summary>
     public unsafe BmSDK.Engine.Level LoadedLevel
     {
@@ -163,19 +149,19 @@ public partial class LevelStreaming : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StructProperty: Offset
+    /// Offset applied to actors after loading.
     /// </summary>
     public unsafe ref System.Numerics.Vector3 Offset
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 68);
 
     /// <summary>
-    /// StructProperty: OldOffset
+    /// Current/ old offset required for changing the offset at runtime, e.g. in the Editor.
     /// </summary>
     public unsafe ref System.Numerics.Vector3 OldOffset
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 80);
 
     /// <summary>
-    /// BoolProperty: bIsVisible
+    /// Whether the level is currently visible/ associated with the world
     /// </summary>
     public unsafe bool bIsVisible
     {
@@ -183,9 +169,6 @@ public partial class LevelStreaming : BmSDK.GameObject, BmSDK.IGameObject
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 92); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 92); }
     }
 
-    /// <summary>
-    /// BoolProperty: bIsLevelHidden
-    /// </summary>
     public unsafe bool bIsLevelHidden
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 92) & 2) != 0; }
@@ -193,7 +176,7 @@ public partial class LevelStreaming : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bHasLoadRequestPending
+    /// Whether we currently have a load request pending.
     /// </summary>
     public unsafe bool bHasLoadRequestPending
     {
@@ -202,7 +185,7 @@ public partial class LevelStreaming : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bHasUnloadRequestPending
+    /// Whether we currently have an unload request pending.
     /// </summary>
     public unsafe bool bHasUnloadRequestPending
     {
@@ -211,7 +194,7 @@ public partial class LevelStreaming : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bShouldBeVisibleInEditor
+    /// Whether this level should be visible in the Editor
     /// </summary>
     public unsafe bool bShouldBeVisibleInEditor
     {
@@ -220,7 +203,7 @@ public partial class LevelStreaming : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bBoundingBoxVisible
+    /// Whether this level's bounding box should be visible in the Editor.
     /// </summary>
     public unsafe bool bBoundingBoxVisible
     {
@@ -229,7 +212,7 @@ public partial class LevelStreaming : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bLocked
+    /// Whether this level is locked; that is, its actors are read-only.
     /// </summary>
     public unsafe bool bLocked
     {
@@ -238,7 +221,7 @@ public partial class LevelStreaming : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bIsFullyStatic
+    /// Whether this level is fully static - if it is, then assumptions can be made about it, ie it doesn't need to be reloaded since nothing could have changed
     /// </summary>
     public unsafe bool bIsFullyStatic
     {
@@ -246,9 +229,6 @@ public partial class LevelStreaming : BmSDK.GameObject, BmSDK.IGameObject
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 92); var newMask = value ? (currentMask | 128) : (currentMask & ~128); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 92); }
     }
 
-    /// <summary>
-    /// BoolProperty: bTransferToNextPersistentMap
-    /// </summary>
     public unsafe bool bTransferToNextPersistentMap
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 92) & 256) != 0; }
@@ -256,7 +236,7 @@ public partial class LevelStreaming : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bShouldBeLoaded
+    /// Whether the level should be loaded
     /// </summary>
     public unsafe bool bShouldBeLoaded
     {
@@ -265,7 +245,7 @@ public partial class LevelStreaming : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bShouldBeVisible
+    /// Whether the level should be visible if it is loaded
     /// </summary>
     public unsafe bool bShouldBeVisible
     {
@@ -273,9 +253,6 @@ public partial class LevelStreaming : BmSDK.GameObject, BmSDK.IGameObject
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 92); var newMask = value ? (currentMask | 1024) : (currentMask & ~1024); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 92); }
     }
 
-    /// <summary>
-    /// BoolProperty: bShouldBeLevelHidden
-    /// </summary>
     public unsafe bool bShouldBeLevelHidden
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 92) & 2048) != 0; }
@@ -283,7 +260,7 @@ public partial class LevelStreaming : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bShouldBlockOnLoad
+    /// Whether we want to force a blocking load
     /// </summary>
     public unsafe bool bShouldBlockOnLoad
     {
@@ -291,36 +268,24 @@ public partial class LevelStreaming : BmSDK.GameObject, BmSDK.IGameObject
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 92); var newMask = value ? (currentMask | 4096) : (currentMask & ~4096); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 92); }
     }
 
-    /// <summary>
-    /// BoolProperty: bShouldBeVisibleInLevelBrowser
-    /// </summary>
     public unsafe bool bShouldBeVisibleInLevelBrowser
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 92) & 8192) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 92); var newMask = value ? (currentMask | 8192) : (currentMask & ~8192); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 92); }
     }
 
-    /// <summary>
-    /// BoolProperty: bExpandedInLevelBrowser
-    /// </summary>
     public unsafe bool bExpandedInLevelBrowser
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 92) & 16384) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 92); var newMask = value ? (currentMask | 16384) : (currentMask & ~16384); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 92); }
     }
 
-    /// <summary>
-    /// BoolProperty: bIsParent
-    /// </summary>
     public unsafe bool bIsParent
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 92) & 32768) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 92); var newMask = value ? (currentMask | 32768) : (currentMask & ~32768); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 92); }
     }
 
-    /// <summary>
-    /// BoolProperty: bIsChild
-    /// </summary>
     public unsafe bool bIsChild
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 92) & 65536) != 0; }
@@ -328,7 +293,7 @@ public partial class LevelStreaming : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bDrawOnLevelStatusMap
+    /// If TRUE, will be drawn on the 'level streaming status' map (STAT LEVELMAP console command)
     /// </summary>
     public unsafe bool bDrawOnLevelStatusMap
     {
@@ -337,7 +302,7 @@ public partial class LevelStreaming : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bIsRequestingUnloadAndRemoval
+    /// Whether this level streaming object's level should be unloaded and the object be removed from the level list.
     /// </summary>
     public unsafe bool bIsRequestingUnloadAndRemoval
     {
@@ -345,45 +310,30 @@ public partial class LevelStreaming : BmSDK.GameObject, BmSDK.IGameObject
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 92); var newMask = value ? (currentMask | 262144) : (currentMask & ~262144); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 92); }
     }
 
-    /// <summary>
-    /// BoolProperty: bExcludeFromPathBuilding
-    /// </summary>
     public unsafe bool bExcludeFromPathBuilding
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 92) & 524288) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 92); var newMask = value ? (currentMask | 524288) : (currentMask & ~524288); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 92); }
     }
 
-    /// <summary>
-    /// BoolProperty: bExcludeFromPathBuilding_Old_bShouldBeVisibleInEditor
-    /// </summary>
     public unsafe bool bExcludeFromPathBuilding_Old_bShouldBeVisibleInEditor
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 92) & 1048576) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 92); var newMask = value ? (currentMask | 1048576) : (currentMask & ~1048576); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 92); }
     }
 
-    /// <summary>
-    /// BoolProperty: ForceShadowVolumes
-    /// </summary>
     public unsafe bool ForceShadowVolumes
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 92) & 2097152) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 92); var newMask = value ? (currentMask | 2097152) : (currentMask & ~2097152); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 92); }
     }
 
-    /// <summary>
-    /// BoolProperty: bHighPriorityLoadRequest
-    /// </summary>
     public unsafe bool bHighPriorityLoadRequest
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 92) & 4194304) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 92); var newMask = value ? (currentMask | 4194304) : (currentMask & ~4194304); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 92); }
     }
 
-    /// <summary>
-    /// BoolProperty: bIsChapterLevel
-    /// </summary>
     public unsafe bool bIsChapterLevel
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 92) & 8388608) != 0; }
@@ -391,13 +341,13 @@ public partial class LevelStreaming : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StructProperty: DrawColor
+    /// The level's color; used to make the level easily identifiable in the level browser, for actor level visulization, etc.
     /// </summary>
     public unsafe ref BmSDK.GameObject.FColor DrawColor
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FColor>(Ptr + 96);
 
     /// <summary>
-    /// ArrayProperty: EditorStreamingVolumes
+    /// The level streaming volumes bound to this level.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.LevelStreamingVolume> EditorStreamingVolumes
     {
@@ -406,7 +356,7 @@ public partial class LevelStreaming : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: MinTimeBetweenVolumeUnloadRequests
+    /// Cooldown time in seconds between volume-based unload requests. Used in preventing spurious unload requests.
     /// </summary>
     public unsafe float MinTimeBetweenVolumeUnloadRequests
     {
@@ -415,7 +365,7 @@ public partial class LevelStreaming : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: LastVolumeUnloadRequestTime
+    /// Time of last volume unload request. Used in preventing spurious unload requests.
     /// </summary>
     public unsafe float LastVolumeUnloadRequestTime
     {
@@ -423,27 +373,18 @@ public partial class LevelStreaming : BmSDK.GameObject, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 116); }
     }
 
-    /// <summary>
-    /// StrProperty: PersonResponsible
-    /// </summary>
     public unsafe BmSDK.FString PersonResponsible
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 120); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 120); }
     }
 
-    /// <summary>
-    /// ByteProperty: LightingGroup
-    /// </summary>
     public unsafe BmSDK.Engine.LevelStreaming.ELightingGroup LightingGroup
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.LevelStreaming.ELightingGroup>(Ptr + 132); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 132); }
     }
 
-    /// <summary>
-    /// ByteProperty: NavMeshGroup
-    /// </summary>
     public unsafe BmSDK.Engine.LevelStreaming.ENavMeshGroup NavMeshGroup
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.LevelStreaming.ENavMeshGroup>(Ptr + 133); }
@@ -451,7 +392,7 @@ public partial class LevelStreaming : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: Keywords
+    /// List of keywords to filter on in the level browser
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.FString> Keywords
     {
@@ -460,7 +401,7 @@ public partial class LevelStreaming : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: EditorGridVolume
+    /// The grid volume bound to this level, if any
     /// </summary>
     public unsafe BmSDK.Engine.LevelGridVolume EditorGridVolume
     {
@@ -469,12 +410,12 @@ public partial class LevelStreaming : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// InlineArray{IntProperty}: GridPosition
+    /// Row, column and depth of this streaming level in a streaming grid network
     /// </summary>
     public InlineArray<int> GridPosition => new(3, Ptr + 152, 4, this);
 
     /// <summary>
-    /// IntProperty: GridPosition
+    /// Row, column and depth of this streaming level in a streaming grid network
     /// </summary>
     public unsafe int GridPosition_0
     {
@@ -482,7 +423,7 @@ public partial class LevelStreaming : BmSDK.GameObject, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 152); }
     }
     /// <summary>
-    /// IntProperty: GridPosition
+    /// Row, column and depth of this streaming level in a streaming grid network
     /// </summary>
     public unsafe int GridPosition_1
     {
@@ -490,7 +431,7 @@ public partial class LevelStreaming : BmSDK.GameObject, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 156); }
     }
     /// <summary>
-    /// IntProperty: GridPosition
+    /// Row, column and depth of this streaming level in a streaming grid network
     /// </summary>
     public unsafe int GridPosition_2
     {

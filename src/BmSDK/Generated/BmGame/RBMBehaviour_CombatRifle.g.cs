@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RBMBehaviour_CombatRifle<br/>
-/// (size = 764)
-/// (flags = 134226066)
-/// </summary>
 public partial class RBMBehaviour_CombatRifle : BmSDK.BmGame.RBMBehaviour_CombatAI, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBMBehaviour_CombatRifle : BmSDK.BmGame.RBMBehaviour_Combat
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_GetWaitForCombatMovementForce;
-    /// <summary>
-    /// Function: GetWaitForCombatMovementForce
-    /// </summary>
     public unsafe override System.Numerics.Vector3 GetWaitForCombatMovementForce()
     {
         if (__name_GetWaitForCombatMovementForce.Index == 0) __name_GetWaitForCombatMovementForce = new("GetWaitForCombatMovementForce");
@@ -92,9 +81,6 @@ public partial class RBMBehaviour_CombatRifle : BmSDK.BmGame.RBMBehaviour_Combat
     }
 
     private static BmSDK.FName __name_IsCurrentCombatantWhileTaunting;
-    /// <summary>
-    /// Function: IsCurrentCombatantWhileTaunting
-    /// </summary>
     public unsafe override bool IsCurrentCombatantWhileTaunting()
     {
         if (__name_IsCurrentCombatantWhileTaunting.Index == 0) __name_IsCurrentCombatantWhileTaunting = new("IsCurrentCombatantWhileTaunting");
@@ -105,9 +91,6 @@ public partial class RBMBehaviour_CombatRifle : BmSDK.BmGame.RBMBehaviour_Combat
     }
 
     private static BmSDK.FName __name_GetAttackPriority;
-    /// <summary>
-    /// Function: GetAttackPriority
-    /// </summary>
     public unsafe override int GetAttackPriority(bool bForceAttack)
     {
         if (__name_GetAttackPriority.Index == 0) __name_GetAttackPriority = new("GetAttackPriority");
@@ -119,9 +102,6 @@ public partial class RBMBehaviour_CombatRifle : BmSDK.BmGame.RBMBehaviour_Combat
     }
 
     private static BmSDK.FName __name_OnActivate;
-    /// <summary>
-    /// Function: OnActivate
-    /// </summary>
     public unsafe override void OnActivate()
     {
         if (__name_OnActivate.Index == 0) __name_OnActivate = new("OnActivate");
@@ -132,9 +112,6 @@ public partial class RBMBehaviour_CombatRifle : BmSDK.BmGame.RBMBehaviour_Combat
     }
 
     private static BmSDK.FName __name_ShouldUseEnvironment;
-    /// <summary>
-    /// Function: ShouldUseEnvironment
-    /// </summary>
     public unsafe override bool ShouldUseEnvironment(float DeltaTime, bool bForceCheck)
     {
         if (__name_ShouldUseEnvironment.Index == 0) __name_ShouldUseEnvironment = new("ShouldUseEnvironment");
@@ -147,9 +124,6 @@ public partial class RBMBehaviour_CombatRifle : BmSDK.BmGame.RBMBehaviour_Combat
     }
 
     private static BmSDK.FName __name_CanDodgeProjectile;
-    /// <summary>
-    /// Function: CanDodgeProjectile
-    /// </summary>
     public unsafe override bool CanDodgeProjectile(System.Numerics.Vector3 ThrownFromPos, int CheckBatarangID)
     {
         if (__name_CanDodgeProjectile.Index == 0) __name_CanDodgeProjectile = new("CanDodgeProjectile");

@@ -1,12 +1,11 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: AnimNodeSynch<br/>
-/// (size = 240)
-/// (flags = 144703634)
+/// Animation Node used to synch childs.
+/// <br/>Would be typically used to synch several walk/run/crouch cycles together.
+/// <para/>
+/// This node works by using the most relevant node in the final blend as the master node, to update all the others (slaves).
+/// <br/>This requires all cycles to be relatively synched (i.e. left foot is down on all cycles at 0.25% of the animation, regarless of its length).
 /// </summary>
 public partial class AnimNodeSynch : BmSDK.Engine.AnimNodeBlendBase, BmSDK.IGameObject
 {
@@ -79,7 +78,7 @@ public partial class AnimNodeSynch : BmSDK.Engine.AnimNodeBlendBase, BmSDK.IGame
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// ArrayProperty: Groups
+    /// List of groups to synchronize
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.AnimNodeSynch.FSynchGroup> Groups
     {
@@ -88,13 +87,13 @@ public partial class AnimNodeSynch : BmSDK.Engine.AnimNodeBlendBase, BmSDK.IGame
     }
 
     /// <summary>
-    /// Struct: FSynchGroup
+    /// definition of a group of AnimNodeSequence to synchronize together
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 32)]
     public partial record struct FSynchGroup
     {
         /// <summary>
-        /// ArrayProperty: SeqNodes
+        /// Cached array of anim node sequence nodes to synchronize
         /// </summary>
         public unsafe BmSDK.TArray<BmSDK.Engine.AnimNodeSequence> SeqNodes
         {
@@ -103,7 +102,7 @@ public partial class AnimNodeSynch : BmSDK.Engine.AnimNodeBlendBase, BmSDK.IGame
         }
 
         /// <summary>
-        /// ObjectProperty: MasterNode
+        /// Last master node used, do not search for a new one, if this one has a full weight...
         /// </summary>
         public unsafe BmSDK.Engine.AnimNodeSequence MasterNode
         {
@@ -112,7 +111,7 @@ public partial class AnimNodeSynch : BmSDK.Engine.AnimNodeBlendBase, BmSDK.IGame
         }
 
         /// <summary>
-        /// NameProperty: GroupName
+        /// Name of group.
         /// </summary>
         public unsafe BmSDK.FName GroupName
         {
@@ -121,7 +120,7 @@ public partial class AnimNodeSynch : BmSDK.Engine.AnimNodeBlendBase, BmSDK.IGame
         }
 
         /// <summary>
-        /// BoolProperty: bFireSlaveNotifies
+        /// If FALSE, do not trigger slave nodes notifies.
         /// </summary>
         public unsafe bool bFireSlaveNotifies
         {
@@ -130,7 +129,7 @@ public partial class AnimNodeSynch : BmSDK.Engine.AnimNodeBlendBase, BmSDK.IGame
         }
 
         /// <summary>
-        /// FloatProperty: RateScale
+        /// Rate Scale
         /// </summary>
         public unsafe float RateScale
         {

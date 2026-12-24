@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: SpeechRecognition<br/>
-/// (size = 180)
-/// (flags = 134226066)
-/// </summary>
 public partial class SpeechRecognition : BmSDK.GameObject, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,7 +71,7 @@ public partial class SpeechRecognition : BmSDK.GameObject, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// StrProperty: Language
+    /// Language to recognise data in
     /// </summary>
     public unsafe BmSDK.FString Language
     {
@@ -88,7 +80,7 @@ public partial class SpeechRecognition : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: ConfidenceThreshhold
+    /// Threshhold below which the recognised word will be ignored
     /// </summary>
     public unsafe float ConfidenceThreshhold
     {
@@ -97,7 +89,7 @@ public partial class SpeechRecognition : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: Vocabularies
+    /// Array of vocabularies that can be swapped in and out
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.SpeechRecognition.FRecogVocabulary> Vocabularies
     {
@@ -106,7 +98,7 @@ public partial class SpeechRecognition : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: VoiceData
+    /// Cached neural net data
     /// </summary>
     public unsafe BmSDK.TArray<byte> VoiceData
     {
@@ -115,7 +107,7 @@ public partial class SpeechRecognition : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: WorkingVoiceData
+    /// Working copy of neural net data
     /// </summary>
     public unsafe BmSDK.TArray<byte> WorkingVoiceData
     {
@@ -124,7 +116,7 @@ public partial class SpeechRecognition : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: UserData
+    /// Cached user data
     /// </summary>
     public unsafe BmSDK.TArray<byte> UserData
     {
@@ -133,33 +125,33 @@ public partial class SpeechRecognition : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// InlineArray{StructProperty}: InstanceData
+    /// Cached user data - max users
     /// </summary>
     public InlineArray<BmSDK.Engine.SpeechRecognition.FRecogUserData> InstanceData => new(4, Ptr + 108, 16, this);
 
     /// <summary>
-    /// StructProperty: InstanceData
+    /// Cached user data - max users
     /// </summary>
     public unsafe ref BmSDK.Engine.SpeechRecognition.FRecogUserData InstanceData_0
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.SpeechRecognition.FRecogUserData>(Ptr + 108);
     /// <summary>
-    /// StructProperty: InstanceData
+    /// Cached user data - max users
     /// </summary>
     public unsafe ref BmSDK.Engine.SpeechRecognition.FRecogUserData InstanceData_1
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.SpeechRecognition.FRecogUserData>(Ptr + 124);
     /// <summary>
-    /// StructProperty: InstanceData
+    /// Cached user data - max users
     /// </summary>
     public unsafe ref BmSDK.Engine.SpeechRecognition.FRecogUserData InstanceData_2
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.SpeechRecognition.FRecogUserData>(Ptr + 140);
     /// <summary>
-    /// StructProperty: InstanceData
+    /// Cached user data - max users
     /// </summary>
     public unsafe ref BmSDK.Engine.SpeechRecognition.FRecogUserData InstanceData_3
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.SpeechRecognition.FRecogUserData>(Ptr + 156);
 
     /// <summary>
-    /// BoolProperty: bDirty
+    /// Whether this object has been altered
     /// </summary>
     public unsafe bool bDirty
     {
@@ -168,7 +160,7 @@ public partial class SpeechRecognition : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bInitialised
+    /// Whether the object was successfully initialised or not
     /// </summary>
     public unsafe bool bInitialised
     {
@@ -177,7 +169,7 @@ public partial class SpeechRecognition : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StructProperty: FnxVoiceData
+    /// Cached pointers to Fonix data
     /// </summary>
     public unsafe System.IntPtr FnxVoiceData
     {
@@ -185,14 +177,11 @@ public partial class SpeechRecognition : BmSDK.GameObject, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 176); }
     }
 
-    /// <summary>
-    /// Struct: FRecogUserData
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 16)]
     public partial record struct FRecogUserData
     {
         /// <summary>
-        /// IntProperty: ActiveVocabularies
+        /// Bitfield of active vocabularies
         /// </summary>
         public unsafe int ActiveVocabularies
         {
@@ -201,7 +190,7 @@ public partial class SpeechRecognition : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// ArrayProperty: UserData
+        /// Workspace for recognition data
         /// </summary>
         public unsafe BmSDK.TArray<byte> UserData
         {
@@ -210,14 +199,11 @@ public partial class SpeechRecognition : BmSDK.GameObject, BmSDK.IGameObject
         }
     }
 
-    /// <summary>
-    /// Struct: FRecogVocabulary
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 72)]
     public partial record struct FRecogVocabulary
     {
         /// <summary>
-        /// ArrayProperty: WhoDictionary
+        /// Arrays of words that can be recognised - note that words need an ID unique among the contents of all three arrays
         /// </summary>
         public unsafe BmSDK.TArray<BmSDK.Engine.SpeechRecognition.FRecognisableWord> WhoDictionary
         {
@@ -225,18 +211,12 @@ public partial class SpeechRecognition : BmSDK.GameObject, BmSDK.IGameObject
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// ArrayProperty: WhatDictionary
-        /// </summary>
         public unsafe BmSDK.TArray<BmSDK.Engine.SpeechRecognition.FRecognisableWord> WhatDictionary
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.SpeechRecognition.FRecognisableWord>>(Ptr + 12); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 12); }; }
         }
 
-        /// <summary>
-        /// ArrayProperty: WhereDictionary
-        /// </summary>
         public unsafe BmSDK.TArray<BmSDK.Engine.SpeechRecognition.FRecognisableWord> WhereDictionary
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.SpeechRecognition.FRecognisableWord>>(Ptr + 24); }; }
@@ -244,7 +224,7 @@ public partial class SpeechRecognition : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// StrProperty: VocabName
+        /// Name of vocab file
         /// </summary>
         public unsafe BmSDK.FString VocabName
         {
@@ -253,7 +233,7 @@ public partial class SpeechRecognition : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// ArrayProperty: VocabData
+        /// Cached processed vocabulary data
         /// </summary>
         public unsafe BmSDK.TArray<byte> VocabData
         {
@@ -262,7 +242,7 @@ public partial class SpeechRecognition : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// ArrayProperty: WorkingVocabData
+        /// Working copy of vocab data
         /// </summary>
         public unsafe BmSDK.TArray<byte> WorkingVocabData
         {
@@ -271,15 +251,9 @@ public partial class SpeechRecognition : BmSDK.GameObject, BmSDK.IGameObject
         }
     }
 
-    /// <summary>
-    /// Struct: FRecognisableWord
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 28)]
     public partial record struct FRecognisableWord
     {
-        /// <summary>
-        /// IntProperty: Id
-        /// </summary>
         public unsafe int Id
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); }; }
@@ -287,7 +261,7 @@ public partial class SpeechRecognition : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// StrProperty: ReferenceWord
+        /// This is the reference word, which is returned upon recognition. e.g. "Loque". Does not need to be unique.
         /// </summary>
         public unsafe BmSDK.FString ReferenceWord
         {
@@ -296,7 +270,7 @@ public partial class SpeechRecognition : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// StrProperty: PhoneticWord
+        /// This is the word string that is passed into the recognition. e.g. "Loke"
         /// </summary>
         public unsafe BmSDK.FString PhoneticWord
         {

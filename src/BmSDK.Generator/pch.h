@@ -17,6 +17,10 @@ using namespace std;
 #include <filesystem>
 namespace fs = std::filesystem;
 
+// Has to come before UObject.h, whose packing would change the layout of json
+#include <nlohmann/json.hpp>
+using nlohmann::json;
+
 // FIELD() macro. Used to declare a field with a specific offset.
 #define FIELD(TYPE, NAME)                                                                          \
 public:                                                                                            \

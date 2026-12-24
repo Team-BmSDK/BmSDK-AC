@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: ParticleModuleAttractorParticle<br/>
-/// (size = 132)
-/// (flags = 142610578)
-/// </summary>
 public partial class ParticleModuleAttractorParticle : BmSDK.Engine.ParticleModuleAttractorBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,9 +70,6 @@ public partial class ParticleModuleAttractorParticle : BmSDK.Engine.ParticleModu
         where TComponent : class, Framework.IScriptComponent<ParticleModuleAttractorParticle>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// Enum: EAttractorParticleSelectionMethod
-    /// </summary>
     public enum EAttractorParticleSelectionMethod : byte
     {
         EAPSM_Random = 0,
@@ -89,7 +78,7 @@ public partial class ParticleModuleAttractorParticle : BmSDK.Engine.ParticleModu
     }
 
     /// <summary>
-    /// NameProperty: EmitterName
+    /// The source emitter for attractors
     /// </summary>
     public unsafe BmSDK.FName EmitterName
     {
@@ -98,13 +87,13 @@ public partial class ParticleModuleAttractorParticle : BmSDK.Engine.ParticleModu
     }
 
     /// <summary>
-    /// StructProperty: Range
+    /// The radial range of the attraction around the source particle. Particle-life relative.
     /// </summary>
     public unsafe ref BmSDK.DistributionFloat.FRawDistributionFloat Range
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.DistributionFloat.FRawDistributionFloat>(Ptr + 64);
 
     /// <summary>
-    /// BoolProperty: bStrengthByDistance
+    /// The strength curve is a function of distance or of time.
     /// </summary>
     public unsafe bool bStrengthByDistance
     {
@@ -113,7 +102,7 @@ public partial class ParticleModuleAttractorParticle : BmSDK.Engine.ParticleModu
     }
 
     /// <summary>
-    /// BoolProperty: bAffectBaseVelocity
+    /// If TRUE, the velocity adjustment will be applied to the base velocity.
     /// </summary>
     public unsafe bool bAffectBaseVelocity
     {
@@ -122,7 +111,7 @@ public partial class ParticleModuleAttractorParticle : BmSDK.Engine.ParticleModu
     }
 
     /// <summary>
-    /// BoolProperty: bRenewSource
+    /// Whether the particle should grab a new particle if it's source expires.
     /// </summary>
     public unsafe bool bRenewSource
     {
@@ -131,7 +120,7 @@ public partial class ParticleModuleAttractorParticle : BmSDK.Engine.ParticleModu
     }
 
     /// <summary>
-    /// BoolProperty: bInheritSourceVel
+    /// Whether the particle should inherit the source veloctiy if it expires.
     /// </summary>
     public unsafe bool bInheritSourceVel
     {
@@ -140,13 +129,17 @@ public partial class ParticleModuleAttractorParticle : BmSDK.Engine.ParticleModu
     }
 
     /// <summary>
-    /// StructProperty: Strength
+    /// The strength of the attraction (negative values repel). Particle-life relative if StrengthByDistance is false.
     /// </summary>
     public unsafe ref BmSDK.DistributionFloat.FRawDistributionFloat Strength
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.DistributionFloat.FRawDistributionFloat>(Ptr + 96);
 
     /// <summary>
-    /// ByteProperty: SelectionMethod
+    /// The method to use when selecting an attractor target particle from the emitter. One of the following:
+    /// <list type="bullet">
+    /// <item>Random - Randomly select a particle from the source emitter.</item>
+    /// <item>Sequential - Select a particle using a sequential order.</item>
+    /// </list>
     /// </summary>
     public unsafe BmSDK.Engine.ParticleModuleAttractorParticle.EAttractorParticleSelectionMethod SelectionMethod
     {
@@ -154,9 +147,6 @@ public partial class ParticleModuleAttractorParticle : BmSDK.Engine.ParticleModu
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 124); }
     }
 
-    /// <summary>
-    /// IntProperty: LastSelIndex
-    /// </summary>
     public unsafe int LastSelIndex
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 128); }

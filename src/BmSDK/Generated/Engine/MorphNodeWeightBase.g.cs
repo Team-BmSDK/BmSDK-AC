@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// ABSTRACT Class: MorphNodeWeightBase<br/>
-/// (size = 104)
-/// (flags = 142606483)
-/// </summary>
 public partial class MorphNodeWeightBase : BmSDK.Engine.MorphNodeBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -74,7 +66,7 @@ public partial class MorphNodeWeightBase : BmSDK.Engine.MorphNodeBase, BmSDK.IGa
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// ArrayProperty: NodeConns
+    /// Array of connectors to which you can connect other MorphNodes.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.MorphNodeWeightBase.FMorphNodeConn> NodeConns
     {
@@ -82,14 +74,11 @@ public partial class MorphNodeWeightBase : BmSDK.Engine.MorphNodeBase, BmSDK.IGa
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 92); }
     }
 
-    /// <summary>
-    /// Struct: FMorphNodeConn
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 24)]
     public partial record struct FMorphNodeConn
     {
         /// <summary>
-        /// ArrayProperty: ChildNodes
+        /// Array of nodes attached to this connector.
         /// </summary>
         public unsafe BmSDK.TArray<BmSDK.Engine.MorphNodeBase> ChildNodes
         {
@@ -98,7 +87,7 @@ public partial class MorphNodeWeightBase : BmSDK.Engine.MorphNodeBase, BmSDK.IGa
         }
 
         /// <summary>
-        /// NameProperty: ConnName
+        /// Name of this connector.
         /// </summary>
         public unsafe BmSDK.FName ConnName
         {
@@ -107,7 +96,7 @@ public partial class MorphNodeWeightBase : BmSDK.Engine.MorphNodeBase, BmSDK.IGa
         }
 
         /// <summary>
-        /// IntProperty: DrawY
+        /// Used in editor to draw line to this connector.
         /// </summary>
         public unsafe int DrawY
         {

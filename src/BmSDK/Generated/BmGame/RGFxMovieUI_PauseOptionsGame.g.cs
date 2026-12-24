@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RGFxMovieUI_PauseOptionsGame<br/>
-/// (size = 708)
-/// (flags = 18)
-/// </summary>
 public partial class RGFxMovieUI_PauseOptionsGame : BmSDK.BmGame.RGFxMovieUI_PauseBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RGFxMovieUI_PauseOptionsGame : BmSDK.BmGame.RGFxMovieUI_Pau
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_OnLostFocus;
-    /// <summary>
-    /// Function: OnLostFocus
-    /// </summary>
     public unsafe override void OnLostFocus(int Id)
     {
         if (__name_OnLostFocus.Index == 0) __name_OnLostFocus = new("OnLostFocus");
@@ -93,9 +82,6 @@ public partial class RGFxMovieUI_PauseOptionsGame : BmSDK.BmGame.RGFxMovieUI_Pau
     }
 
     private static BmSDK.FName __name_OnFocus;
-    /// <summary>
-    /// Function: OnFocus
-    /// </summary>
     public unsafe override void OnFocus(int Id)
     {
         if (__name_OnFocus.Index == 0) __name_OnFocus = new("OnFocus");
@@ -107,9 +93,6 @@ public partial class RGFxMovieUI_PauseOptionsGame : BmSDK.BmGame.RGFxMovieUI_Pau
     }
 
     private static BmSDK.FName __name_CloseScreen;
-    /// <summary>
-    /// Function: CloseScreen
-    /// </summary>
     public unsafe override void CloseScreen()
     {
         if (__name_CloseScreen.Index == 0) __name_CloseScreen = new("CloseScreen");
@@ -120,9 +103,6 @@ public partial class RGFxMovieUI_PauseOptionsGame : BmSDK.BmGame.RGFxMovieUI_Pau
     }
 
     private static BmSDK.FName __name_PopupRequester_Callback;
-    /// <summary>
-    /// Function: PopupRequester_Callback
-    /// </summary>
     public unsafe override void PopupRequester_Callback(BmSDK.BmGame.RGFxMoviePopupRequester ThePopUpMsg, int ButtonId)
     {
         if (__name_PopupRequester_Callback.Index == 0) __name_PopupRequester_Callback = new("PopupRequester_Callback");
@@ -135,9 +115,6 @@ public partial class RGFxMovieUI_PauseOptionsGame : BmSDK.BmGame.RGFxMovieUI_Pau
     }
 
     private static BmSDK.FName __name_OnClicked;
-    /// <summary>
-    /// Function: OnClicked
-    /// </summary>
     public unsafe override void OnClicked(int Id)
     {
         if (__name_OnClicked.Index == 0) __name_OnClicked = new("OnClicked");
@@ -149,9 +126,6 @@ public partial class RGFxMovieUI_PauseOptionsGame : BmSDK.BmGame.RGFxMovieUI_Pau
     }
 
     private static BmSDK.Function __fn_GetActiveXboxSaveDevice;
-    /// <summary>
-    /// Function: GetActiveXboxSaveDevice
-    /// </summary>
     public unsafe virtual BmSDK.FString GetActiveXboxSaveDevice()
     {
         if (__fn_GetActiveXboxSaveDevice?.IsValid != true) __fn_GetActiveXboxSaveDevice = this.FindFunction("GetActiveXboxSaveDevice", true);
@@ -162,9 +136,6 @@ public partial class RGFxMovieUI_PauseOptionsGame : BmSDK.BmGame.RGFxMovieUI_Pau
     }
 
     private static BmSDK.FName __name_SetupScreenPrompts;
-    /// <summary>
-    /// Function: SetupScreenPrompts
-    /// </summary>
     public unsafe override void SetupScreenPrompts()
     {
         if (__name_SetupScreenPrompts.Index == 0) __name_SetupScreenPrompts = new("SetupScreenPrompts");
@@ -175,9 +146,6 @@ public partial class RGFxMovieUI_PauseOptionsGame : BmSDK.BmGame.RGFxMovieUI_Pau
     }
 
     private static BmSDK.Function __fn_RemapMenuItem;
-    /// <summary>
-    /// Function: RemapMenuItem
-    /// </summary>
     public unsafe virtual BmSDK.BmGame.RGFxMovieUI_PauseOptionsGame.GOPMenuItem RemapMenuItem(int Index)
     {
         if (__fn_RemapMenuItem?.IsValid != true) __fn_RemapMenuItem = this.FindFunction("RemapMenuItem", true);
@@ -189,9 +157,6 @@ public partial class RGFxMovieUI_PauseOptionsGame : BmSDK.BmGame.RGFxMovieUI_Pau
     }
 
     private static BmSDK.FName __name_Init;
-    /// <summary>
-    /// Function: Init
-    /// </summary>
     public unsafe override void Init(BmSDK.Engine.LocalPlayer LocPlay = default)
     {
         if (__name_Init.Index == 0) __name_Init = new("Init");
@@ -202,36 +167,24 @@ public partial class RGFxMovieUI_PauseOptionsGame : BmSDK.BmGame.RGFxMovieUI_Pau
         return;
     }
 
-    /// <summary>
-    /// ArrayProperty: Items_PC
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.BmGame.RGFxMovieUI_PauseOptionsGame.GOPMenuItem> Items_PC
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RGFxMovieUI_PauseOptionsGame.GOPMenuItem>>(Ptr + 672); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 672); }
     }
 
-    /// <summary>
-    /// ArrayProperty: Items_PS3
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.BmGame.RGFxMovieUI_PauseOptionsGame.GOPMenuItem> Items_PS3
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RGFxMovieUI_PauseOptionsGame.GOPMenuItem>>(Ptr + 684); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 684); }
     }
 
-    /// <summary>
-    /// ArrayProperty: Items_Xbox
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.BmGame.RGFxMovieUI_PauseOptionsGame.GOPMenuItem> Items_Xbox
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RGFxMovieUI_PauseOptionsGame.GOPMenuItem>>(Ptr + 696); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 696); }
     }
 
-    /// <summary>
-    /// Enum: GOPMenuItem
-    /// </summary>
     public enum GOPMenuItem : byte
     {
         GOPMI_None = 0,

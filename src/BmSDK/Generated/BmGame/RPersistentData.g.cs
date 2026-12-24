@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RPersistentData<br/>
-/// (size = 1400)
-/// (flags = 134217874)
-/// </summary>
 public partial class RPersistentData : BmSDK.GameObject, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RPersistentData : BmSDK.GameObject, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_GetSideStoryCharacterProgressStatus;
-    /// <summary>
-    /// Function: GetSideStoryCharacterProgressStatus
-    /// </summary>
     public unsafe virtual int GetSideStoryCharacterProgressStatus(BmSDK.BmGame.RPersistentData.EProgressCharacter Who)
     {
         if (__name_GetSideStoryCharacterProgressStatus.Index == 0) __name_GetSideStoryCharacterProgressStatus = new("GetSideStoryCharacterProgressStatus");
@@ -93,9 +82,6 @@ public partial class RPersistentData : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_SetSideStoryCharacterProgressStatus;
-    /// <summary>
-    /// Function: SetSideStoryCharacterProgressStatus
-    /// </summary>
     public unsafe virtual void SetSideStoryCharacterProgressStatus(BmSDK.BmGame.RPersistentData.EProgressCharacter Who, int Value)
     {
         if (__name_SetSideStoryCharacterProgressStatus.Index == 0) __name_SetSideStoryCharacterProgressStatus = new("SetSideStoryCharacterProgressStatus");
@@ -108,9 +94,6 @@ public partial class RPersistentData : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_IncreaseCatwomanJewellery;
-    /// <summary>
-    /// Function: IncreaseCatwomanJewellery
-    /// </summary>
     public unsafe virtual bool IncreaseCatwomanJewellery(BmSDK.BmGame.RPlayerController RPC, int JewelleryValue)
     {
         if (__fn_IncreaseCatwomanJewellery?.IsValid != true) __fn_IncreaseCatwomanJewellery = this.FindFunction("IncreaseCatwomanJewellery", true);
@@ -123,9 +106,6 @@ public partial class RPersistentData : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_FinishedCatwomanJewellery;
-    /// <summary>
-    /// Function: FinishedCatwomanJewellery
-    /// </summary>
     public unsafe virtual bool FinishedCatwomanJewellery()
     {
         if (__fn_FinishedCatwomanJewellery?.IsValid != true) __fn_FinishedCatwomanJewellery = this.FindFunction("FinishedCatwomanJewellery", true);
@@ -136,9 +116,6 @@ public partial class RPersistentData : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_ShowRaftCancelTutorial;
-    /// <summary>
-    /// Function: ShowRaftCancelTutorial
-    /// </summary>
     public unsafe virtual bool ShowRaftCancelTutorial()
     {
         if (__fn_ShowRaftCancelTutorial?.IsValid != true) __fn_ShowRaftCancelTutorial = this.FindFunction("ShowRaftCancelTutorial", true);
@@ -149,9 +126,6 @@ public partial class RPersistentData : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_IncrementRaftCancelTutorial;
-    /// <summary>
-    /// Function: IncrementRaftCancelTutorial
-    /// </summary>
     public unsafe virtual void IncrementRaftCancelTutorial()
     {
         if (__fn_IncrementRaftCancelTutorial?.IsValid != true) __fn_IncrementRaftCancelTutorial = this.FindFunction("IncrementRaftCancelTutorial", true);
@@ -162,9 +136,6 @@ public partial class RPersistentData : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_StartRaftCancelTutorial;
-    /// <summary>
-    /// Function: StartRaftCancelTutorial
-    /// </summary>
     public unsafe virtual void StartRaftCancelTutorial()
     {
         if (__fn_StartRaftCancelTutorial?.IsValid != true) __fn_StartRaftCancelTutorial = this.FindFunction("StartRaftCancelTutorial", true);
@@ -175,9 +146,6 @@ public partial class RPersistentData : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_StartGrappleBoostTutorial;
-    /// <summary>
-    /// Function: StartGrappleBoostTutorial
-    /// </summary>
     public unsafe virtual void StartGrappleBoostTutorial()
     {
         if (__fn_StartGrappleBoostTutorial?.IsValid != true) __fn_StartGrappleBoostTutorial = this.FindFunction("StartGrappleBoostTutorial", true);
@@ -188,9 +156,6 @@ public partial class RPersistentData : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_IncrementGrappleBoostTutorial;
-    /// <summary>
-    /// Function: IncrementGrappleBoostTutorial
-    /// </summary>
     public unsafe virtual void IncrementGrappleBoostTutorial()
     {
         if (__fn_IncrementGrappleBoostTutorial?.IsValid != true) __fn_IncrementGrappleBoostTutorial = this.FindFunction("IncrementGrappleBoostTutorial", true);
@@ -201,9 +166,6 @@ public partial class RPersistentData : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_ShowGrappleBoostTutorial;
-    /// <summary>
-    /// Function: ShowGrappleBoostTutorial
-    /// </summary>
     public unsafe virtual bool ShowGrappleBoostTutorial()
     {
         if (__fn_ShowGrappleBoostTutorial?.IsValid != true) __fn_ShowGrappleBoostTutorial = this.FindFunction("ShowGrappleBoostTutorial", true);
@@ -214,9 +176,6 @@ public partial class RPersistentData : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_StartStealthMoveTutorial;
-    /// <summary>
-    /// Function: StartStealthMoveTutorial
-    /// </summary>
     public unsafe virtual void StartStealthMoveTutorial()
     {
         if (__fn_StartStealthMoveTutorial?.IsValid != true) __fn_StartStealthMoveTutorial = this.FindFunction("StartStealthMoveTutorial", true);
@@ -227,9 +186,6 @@ public partial class RPersistentData : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_IncrementStealthMoveTutorialTimer;
-    /// <summary>
-    /// Function: IncrementStealthMoveTutorialTimer
-    /// </summary>
     public unsafe virtual void IncrementStealthMoveTutorialTimer(float DeltaTime)
     {
         if (__fn_IncrementStealthMoveTutorialTimer?.IsValid != true) __fn_IncrementStealthMoveTutorialTimer = this.FindFunction("IncrementStealthMoveTutorialTimer", true);
@@ -241,9 +197,6 @@ public partial class RPersistentData : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_ShowStealthMoveTutorial;
-    /// <summary>
-    /// Function: ShowStealthMoveTutorial
-    /// </summary>
     public unsafe virtual bool ShowStealthMoveTutorial()
     {
         if (__fn_ShowStealthMoveTutorial?.IsValid != true) __fn_ShowStealthMoveTutorial = this.FindFunction("ShowStealthMoveTutorial", true);
@@ -254,9 +207,6 @@ public partial class RPersistentData : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_StartGrapplingTutorial;
-    /// <summary>
-    /// Function: StartGrapplingTutorial
-    /// </summary>
     public unsafe virtual void StartGrapplingTutorial()
     {
         if (__fn_StartGrapplingTutorial?.IsValid != true) __fn_StartGrapplingTutorial = this.FindFunction("StartGrapplingTutorial", true);
@@ -267,9 +217,6 @@ public partial class RPersistentData : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_IncrementGrappleTutorial;
-    /// <summary>
-    /// Function: IncrementGrappleTutorial
-    /// </summary>
     public unsafe virtual void IncrementGrappleTutorial()
     {
         if (__fn_IncrementGrappleTutorial?.IsValid != true) __fn_IncrementGrappleTutorial = this.FindFunction("IncrementGrappleTutorial", true);
@@ -280,9 +227,6 @@ public partial class RPersistentData : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_ShowGrappleTutorial;
-    /// <summary>
-    /// Function: ShowGrappleTutorial
-    /// </summary>
     public unsafe virtual bool ShowGrappleTutorial()
     {
         if (__fn_ShowGrappleTutorial?.IsValid != true) __fn_ShowGrappleTutorial = this.FindFunction("ShowGrappleTutorial", true);
@@ -293,9 +237,6 @@ public partial class RPersistentData : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_StartGlideBoostTutorial;
-    /// <summary>
-    /// Function: StartGlideBoostTutorial
-    /// </summary>
     public unsafe virtual void StartGlideBoostTutorial()
     {
         if (__fn_StartGlideBoostTutorial?.IsValid != true) __fn_StartGlideBoostTutorial = this.FindFunction("StartGlideBoostTutorial", true);
@@ -306,9 +247,6 @@ public partial class RPersistentData : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_StartGlidingTutorial;
-    /// <summary>
-    /// Function: StartGlidingTutorial
-    /// </summary>
     public unsafe virtual void StartGlidingTutorial()
     {
         if (__fn_StartGlidingTutorial?.IsValid != true) __fn_StartGlidingTutorial = this.FindFunction("StartGlidingTutorial", true);
@@ -319,9 +257,6 @@ public partial class RPersistentData : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_ShowAnyGlideTutorials;
-    /// <summary>
-    /// Function: ShowAnyGlideTutorials
-    /// </summary>
     public unsafe virtual bool ShowAnyGlideTutorials()
     {
         if (__fn_ShowAnyGlideTutorials?.IsValid != true) __fn_ShowAnyGlideTutorials = this.FindFunction("ShowAnyGlideTutorials", true);
@@ -332,9 +267,6 @@ public partial class RPersistentData : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_IncrementPullUpFromDivePrompt;
-    /// <summary>
-    /// Function: IncrementPullUpFromDivePrompt
-    /// </summary>
     public unsafe virtual void IncrementPullUpFromDivePrompt()
     {
         if (__fn_IncrementPullUpFromDivePrompt?.IsValid != true) __fn_IncrementPullUpFromDivePrompt = this.FindFunction("IncrementPullUpFromDivePrompt", true);
@@ -345,9 +277,6 @@ public partial class RPersistentData : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_ShowPullUpFromDivePrompt;
-    /// <summary>
-    /// Function: ShowPullUpFromDivePrompt
-    /// </summary>
     public unsafe virtual bool ShowPullUpFromDivePrompt()
     {
         if (__fn_ShowPullUpFromDivePrompt?.IsValid != true) __fn_ShowPullUpFromDivePrompt = this.FindFunction("ShowPullUpFromDivePrompt", true);
@@ -358,9 +287,6 @@ public partial class RPersistentData : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_IncrementGlideDivePrompt;
-    /// <summary>
-    /// Function: IncrementGlideDivePrompt
-    /// </summary>
     public unsafe virtual void IncrementGlideDivePrompt()
     {
         if (__fn_IncrementGlideDivePrompt?.IsValid != true) __fn_IncrementGlideDivePrompt = this.FindFunction("IncrementGlideDivePrompt", true);
@@ -371,9 +297,6 @@ public partial class RPersistentData : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_IncrementGlideSteerPromptUD;
-    /// <summary>
-    /// Function: IncrementGlideSteerPromptUD
-    /// </summary>
     public unsafe virtual void IncrementGlideSteerPromptUD()
     {
         if (__fn_IncrementGlideSteerPromptUD?.IsValid != true) __fn_IncrementGlideSteerPromptUD = this.FindFunction("IncrementGlideSteerPromptUD", true);
@@ -384,9 +307,6 @@ public partial class RPersistentData : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_ShowGlideSteerPromptUD;
-    /// <summary>
-    /// Function: ShowGlideSteerPromptUD
-    /// </summary>
     public unsafe virtual bool ShowGlideSteerPromptUD()
     {
         if (__fn_ShowGlideSteerPromptUD?.IsValid != true) __fn_ShowGlideSteerPromptUD = this.FindFunction("ShowGlideSteerPromptUD", true);
@@ -397,9 +317,6 @@ public partial class RPersistentData : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_IncrementGlideSteerPromptLR;
-    /// <summary>
-    /// Function: IncrementGlideSteerPromptLR
-    /// </summary>
     public unsafe virtual void IncrementGlideSteerPromptLR()
     {
         if (__fn_IncrementGlideSteerPromptLR?.IsValid != true) __fn_IncrementGlideSteerPromptLR = this.FindFunction("IncrementGlideSteerPromptLR", true);
@@ -410,9 +327,6 @@ public partial class RPersistentData : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_IncrementGlideTimer;
-    /// <summary>
-    /// Function: IncrementGlideTimer
-    /// </summary>
     public unsafe virtual void IncrementGlideTimer(float DeltaTime)
     {
         if (__fn_IncrementGlideTimer?.IsValid != true) __fn_IncrementGlideTimer = this.FindFunction("IncrementGlideTimer", true);
@@ -424,9 +338,6 @@ public partial class RPersistentData : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_ShowGlidePrompt;
-    /// <summary>
-    /// Function: ShowGlidePrompt
-    /// </summary>
     public unsafe virtual bool ShowGlidePrompt()
     {
         if (__fn_ShowGlidePrompt?.IsValid != true) __fn_ShowGlidePrompt = this.FindFunction("ShowGlidePrompt", true);
@@ -437,9 +348,6 @@ public partial class RPersistentData : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_ClearMapObjectivePanList;
-    /// <summary>
-    /// Function: ClearMapObjectivePanList
-    /// </summary>
     public unsafe virtual void ClearMapObjectivePanList()
     {
         if (__fn_ClearMapObjectivePanList?.IsValid != true) __fn_ClearMapObjectivePanList = this.FindFunction("ClearMapObjectivePanList", true);
@@ -450,9 +358,6 @@ public partial class RPersistentData : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_RemoveDynamicMapItemsByChapter;
-    /// <summary>
-    /// Function: RemoveDynamicMapItemsByChapter
-    /// </summary>
     public unsafe virtual void RemoveDynamicMapItemsByChapter(BmSDK.FString ChapterPrefix)
     {
         if (__fn_RemoveDynamicMapItemsByChapter?.IsValid != true) __fn_RemoveDynamicMapItemsByChapter = this.FindFunction("RemoveDynamicMapItemsByChapter", true);
@@ -464,9 +369,6 @@ public partial class RPersistentData : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_RemoveDynamicMapItem;
-    /// <summary>
-    /// Function: RemoveDynamicMapItem
-    /// </summary>
     public unsafe virtual void RemoveDynamicMapItem(BmSDK.FString ItemName)
     {
         if (__fn_RemoveDynamicMapItem?.IsValid != true) __fn_RemoveDynamicMapItem = this.FindFunction("RemoveDynamicMapItem", true);
@@ -478,9 +380,6 @@ public partial class RPersistentData : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_AddDynamicMapItem;
-    /// <summary>
-    /// Function: AddDynamicMapItem
-    /// </summary>
     public unsafe virtual void AddDynamicMapItem(BmSDK.FString ItemName, BmSDK.FString ItemType, BmSDK.FString PMap, int X, int Y)
     {
         if (__fn_AddDynamicMapItem?.IsValid != true) __fn_AddDynamicMapItem = this.FindFunction("AddDynamicMapItem", true);
@@ -496,9 +395,6 @@ public partial class RPersistentData : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_RemoveTrail;
-    /// <summary>
-    /// Function: RemoveTrail
-    /// </summary>
     public unsafe virtual void RemoveTrail(BmSDK.FString TrailName)
     {
         if (__fn_RemoveTrail?.IsValid != true) __fn_RemoveTrail = this.FindFunction("RemoveTrail", true);
@@ -510,9 +406,6 @@ public partial class RPersistentData : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_AddTrailItem;
-    /// <summary>
-    /// Function: AddTrailItem
-    /// </summary>
     public unsafe virtual void AddTrailItem(BmSDK.FString TrailName, BmSDK.FString PMap, int X, int Y)
     {
         if (__fn_AddTrailItem?.IsValid != true) __fn_AddTrailItem = this.FindFunction("AddTrailItem", true);
@@ -527,9 +420,6 @@ public partial class RPersistentData : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_RemapCharacter_Progress2Bio;
-    /// <summary>
-    /// Function: RemapCharacter_Progress2Bio
-    /// </summary>
     public unsafe virtual BmSDK.BmGame.RPersistentData.EBioCharacter RemapCharacter_Progress2Bio(BmSDK.BmGame.RPersistentData.EProgressCharacter inProgress)
     {
         if (__fn_RemapCharacter_Progress2Bio?.IsValid != true) __fn_RemapCharacter_Progress2Bio = this.FindFunction("RemapCharacter_Progress2Bio", true);
@@ -541,9 +431,6 @@ public partial class RPersistentData : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_SetObjectiveLocation;
-    /// <summary>
-    /// Function: SetObjectiveLocation
-    /// </summary>
     public unsafe virtual void SetObjectiveLocation(System.Numerics.Vector3 the_location)
     {
         if (__fn_SetObjectiveLocation?.IsValid != true) __fn_SetObjectiveLocation = this.FindFunction("SetObjectiveLocation", true);
@@ -555,9 +442,6 @@ public partial class RPersistentData : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_IsObjectiveTrackingActive;
-    /// <summary>
-    /// Function: IsObjectiveTrackingActive
-    /// </summary>
     public unsafe virtual bool IsObjectiveTrackingActive()
     {
         if (__fn_IsObjectiveTrackingActive?.IsValid != true) __fn_IsObjectiveTrackingActive = this.FindFunction("IsObjectiveTrackingActive", true);
@@ -568,9 +452,6 @@ public partial class RPersistentData : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_SetObjectiveTrackingActive;
-    /// <summary>
-    /// Function: SetObjectiveTrackingActive
-    /// </summary>
     public unsafe virtual void SetObjectiveTrackingActive(bool is_active)
     {
         if (__fn_SetObjectiveTrackingActive?.IsValid != true) __fn_SetObjectiveTrackingActive = this.FindFunction("SetObjectiveTrackingActive", true);
@@ -582,9 +463,6 @@ public partial class RPersistentData : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_CreateRadioStation;
-    /// <summary>
-    /// Function: CreateRadioStation
-    /// </summary>
     public unsafe virtual int CreateRadioStation(BmSDK.FString StationName)
     {
         if (__fn_CreateRadioStation?.IsValid != true) __fn_CreateRadioStation = this.FindFunction("CreateRadioStation", true);
@@ -596,9 +474,6 @@ public partial class RPersistentData : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_SetRadioStationFlag;
-    /// <summary>
-    /// Function: SetRadioStationFlag
-    /// </summary>
     public unsafe virtual void SetRadioStationFlag(int station_index, byte attribute_flag, bool value_truefalse)
     {
         if (__fn_SetRadioStationFlag?.IsValid != true) __fn_SetRadioStationFlag = this.FindFunction("SetRadioStationFlag", true);
@@ -612,9 +487,6 @@ public partial class RPersistentData : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_CheckRadioStationFlag;
-    /// <summary>
-    /// Function: CheckRadioStationFlag
-    /// </summary>
     public unsafe virtual bool CheckRadioStationFlag(int station_index, byte attribute_flag)
     {
         if (__fn_CheckRadioStationFlag?.IsValid != true) __fn_CheckRadioStationFlag = this.FindFunction("CheckRadioStationFlag", true);
@@ -627,9 +499,6 @@ public partial class RPersistentData : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_GetRadioStationIndex;
-    /// <summary>
-    /// Function: GetRadioStationIndex
-    /// </summary>
     public unsafe virtual int GetRadioStationIndex(BmSDK.FString StationName)
     {
         if (__fn_GetRadioStationIndex?.IsValid != true) __fn_GetRadioStationIndex = this.FindFunction("GetRadioStationIndex", true);
@@ -641,9 +510,6 @@ public partial class RPersistentData : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_UpdateButtonBashDDA;
-    /// <summary>
-    /// Function: UpdateButtonBashDDA
-    /// </summary>
     public unsafe virtual void UpdateButtonBashDDA(out float TimeAtMinSpeed, out float TimeAtMaxSpeed)
     {
         if (__fn_UpdateButtonBashDDA?.IsValid != true) __fn_UpdateButtonBashDDA = this.FindFunction("UpdateButtonBashDDA", true);
@@ -656,9 +522,6 @@ public partial class RPersistentData : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_SixaxisTeethPrompt;
-    /// <summary>
-    /// Function: SixaxisTeethPrompt
-    /// </summary>
     public unsafe virtual bool SixaxisTeethPrompt()
     {
         if (__fn_SixaxisTeethPrompt?.IsValid != true) __fn_SixaxisTeethPrompt = this.FindFunction("SixaxisTeethPrompt", true);
@@ -669,9 +532,6 @@ public partial class RPersistentData : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_SixaxisTeethPerformed;
-    /// <summary>
-    /// Function: SixaxisTeethPerformed
-    /// </summary>
     public unsafe virtual void SixaxisTeethPerformed()
     {
         if (__fn_SixaxisTeethPerformed?.IsValid != true) __fn_SixaxisTeethPerformed = this.FindFunction("SixaxisTeethPerformed", true);
@@ -682,9 +542,6 @@ public partial class RPersistentData : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_SixaxisBatarangPrompt;
-    /// <summary>
-    /// Function: SixaxisBatarangPrompt
-    /// </summary>
     public unsafe virtual bool SixaxisBatarangPrompt()
     {
         if (__fn_SixaxisBatarangPrompt?.IsValid != true) __fn_SixaxisBatarangPrompt = this.FindFunction("SixaxisBatarangPrompt", true);
@@ -695,9 +552,6 @@ public partial class RPersistentData : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_SixaxisBatarangPerformed;
-    /// <summary>
-    /// Function: SixaxisBatarangPerformed
-    /// </summary>
     public unsafe virtual void SixaxisBatarangPerformed()
     {
         if (__fn_SixaxisBatarangPerformed?.IsValid != true) __fn_SixaxisBatarangPerformed = this.FindFunction("SixaxisBatarangPerformed", true);
@@ -708,9 +562,6 @@ public partial class RPersistentData : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_SixaxisGlidePrompt;
-    /// <summary>
-    /// Function: SixaxisGlidePrompt
-    /// </summary>
     public unsafe virtual bool SixaxisGlidePrompt()
     {
         if (__fn_SixaxisGlidePrompt?.IsValid != true) __fn_SixaxisGlidePrompt = this.FindFunction("SixaxisGlidePrompt", true);
@@ -721,9 +572,6 @@ public partial class RPersistentData : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_SixaxisGlidePerformed;
-    /// <summary>
-    /// Function: SixaxisGlidePerformed
-    /// </summary>
     public unsafe virtual void SixaxisGlidePerformed()
     {
         if (__fn_SixaxisGlidePerformed?.IsValid != true) __fn_SixaxisGlidePerformed = this.FindFunction("SixaxisGlidePerformed", true);
@@ -734,9 +582,6 @@ public partial class RPersistentData : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_HangModeDropPrompt;
-    /// <summary>
-    /// Function: HangModeDropPrompt
-    /// </summary>
     public unsafe virtual bool HangModeDropPrompt()
     {
         if (__fn_HangModeDropPrompt?.IsValid != true) __fn_HangModeDropPrompt = this.FindFunction("HangModeDropPrompt", true);
@@ -747,9 +592,6 @@ public partial class RPersistentData : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_HangModeDropPerformed;
-    /// <summary>
-    /// Function: HangModeDropPerformed
-    /// </summary>
     public unsafe virtual void HangModeDropPerformed()
     {
         if (__fn_HangModeDropPerformed?.IsValid != true) __fn_HangModeDropPerformed = this.FindFunction("HangModeDropPerformed", true);
@@ -760,9 +602,6 @@ public partial class RPersistentData : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_DropOffGrapplePerformed;
-    /// <summary>
-    /// Function: DropOffGrapplePerformed
-    /// </summary>
     public unsafe virtual void DropOffGrapplePerformed()
     {
         if (__fn_DropOffGrapplePerformed?.IsValid != true) __fn_DropOffGrapplePerformed = this.FindFunction("DropOffGrapplePerformed", true);
@@ -773,9 +612,6 @@ public partial class RPersistentData : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_GlideOffWallPrompt;
-    /// <summary>
-    /// Function: GlideOffWallPrompt
-    /// </summary>
     public unsafe virtual bool GlideOffWallPrompt()
     {
         if (__fn_GlideOffWallPrompt?.IsValid != true) __fn_GlideOffWallPrompt = this.FindFunction("GlideOffWallPrompt", true);
@@ -786,9 +622,6 @@ public partial class RPersistentData : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_GlideOffWallPerformed;
-    /// <summary>
-    /// Function: GlideOffWallPerformed
-    /// </summary>
     public unsafe virtual void GlideOffWallPerformed()
     {
         if (__fn_GlideOffWallPerformed?.IsValid != true) __fn_GlideOffWallPerformed = this.FindFunction("GlideOffWallPerformed", true);
@@ -799,9 +632,6 @@ public partial class RPersistentData : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_LineLaunchDropPrompt;
-    /// <summary>
-    /// Function: LineLaunchDropPrompt
-    /// </summary>
     public unsafe virtual bool LineLaunchDropPrompt()
     {
         if (__fn_LineLaunchDropPrompt?.IsValid != true) __fn_LineLaunchDropPrompt = this.FindFunction("LineLaunchDropPrompt", true);
@@ -812,9 +642,6 @@ public partial class RPersistentData : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_LineLaunchDropPerformed;
-    /// <summary>
-    /// Function: LineLaunchDropPerformed
-    /// </summary>
     public unsafe virtual void LineLaunchDropPerformed()
     {
         if (__fn_LineLaunchDropPerformed?.IsValid != true) __fn_LineLaunchDropPerformed = this.FindFunction("LineLaunchDropPerformed", true);
@@ -825,9 +652,6 @@ public partial class RPersistentData : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_ClearAutomaticCombatTutorials;
-    /// <summary>
-    /// Function: ClearAutomaticCombatTutorials
-    /// </summary>
     public unsafe virtual void ClearAutomaticCombatTutorials()
     {
         if (__fn_ClearAutomaticCombatTutorials?.IsValid != true) __fn_ClearAutomaticCombatTutorials = this.FindFunction("ClearAutomaticCombatTutorials", true);
@@ -838,9 +662,6 @@ public partial class RPersistentData : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_TutorialActionAchieved;
-    /// <summary>
-    /// Function: TutorialActionAchieved
-    /// </summary>
     public unsafe virtual void TutorialActionAchieved(BmSDK.BmGame.RPersistentData.ETutorialType NewTut)
     {
         if (__fn_TutorialActionAchieved?.IsValid != true) __fn_TutorialActionAchieved = this.FindFunction("TutorialActionAchieved", true);
@@ -852,9 +673,6 @@ public partial class RPersistentData : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_GetNumActivationsForAction;
-    /// <summary>
-    /// Function: GetNumActivationsForAction
-    /// </summary>
     public unsafe virtual int GetNumActivationsForAction(BmSDK.BmGame.RPersistentData.ETutorialType NewTut)
     {
         if (__fn_GetNumActivationsForAction?.IsValid != true) __fn_GetNumActivationsForAction = this.FindFunction("GetNumActivationsForAction", true);
@@ -866,9 +684,6 @@ public partial class RPersistentData : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_ShouldShowTutorial;
-    /// <summary>
-    /// Function: ShouldShowTutorial
-    /// </summary>
     public unsafe virtual int ShouldShowTutorial(BmSDK.BmGame.RPersistentData.ETutorialType NewTut)
     {
         if (__fn_ShouldShowTutorial?.IsValid != true) __fn_ShouldShowTutorial = this.FindFunction("ShouldShowTutorial", true);
@@ -887,9 +702,6 @@ public partial class RPersistentData : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_ResetTutorialProgress;
-    /// <summary>
-    /// Function: ResetTutorialProgress
-    /// </summary>
     public unsafe virtual void ResetTutorialProgress(BmSDK.BmGame.RPersistentData.ETutorialType NewTut)
     {
         if (__fn_ResetTutorialProgress?.IsValid != true) __fn_ResetTutorialProgress = this.FindFunction("ResetTutorialProgress", true);
@@ -901,9 +713,6 @@ public partial class RPersistentData : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_DesignDeactivateTutorial;
-    /// <summary>
-    /// Function: DesignDeactivateTutorial
-    /// </summary>
     public unsafe virtual void DesignDeactivateTutorial(BmSDK.BmGame.RPersistentData.ETutorialType NewTut)
     {
         if (__fn_DesignDeactivateTutorial?.IsValid != true) __fn_DesignDeactivateTutorial = this.FindFunction("DesignDeactivateTutorial", true);
@@ -915,9 +724,6 @@ public partial class RPersistentData : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_DesignActivateTutorial;
-    /// <summary>
-    /// Function: DesignActivateTutorial
-    /// </summary>
     public unsafe virtual void DesignActivateTutorial(BmSDK.BmGame.RPersistentData.ETutorialType NewTut)
     {
         if (__fn_DesignActivateTutorial?.IsValid != true) __fn_DesignActivateTutorial = this.FindFunction("DesignActivateTutorial", true);
@@ -929,9 +735,6 @@ public partial class RPersistentData : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_PlayerStopTutorial;
-    /// <summary>
-    /// Function: PlayerStopTutorial
-    /// </summary>
     public unsafe virtual void PlayerStopTutorial(BmSDK.BmGame.RPersistentData.ETutorialType NewTut)
     {
         if (__fn_PlayerStopTutorial?.IsValid != true) __fn_PlayerStopTutorial = this.FindFunction("PlayerStopTutorial", true);
@@ -943,9 +746,6 @@ public partial class RPersistentData : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_PlayerStartTutorial;
-    /// <summary>
-    /// Function: PlayerStartTutorial
-    /// </summary>
     public unsafe virtual void PlayerStartTutorial(BmSDK.BmGame.RPersistentData.ETutorialType NewTut)
     {
         if (__fn_PlayerStartTutorial?.IsValid != true) __fn_PlayerStartTutorial = this.FindFunction("PlayerStartTutorial", true);
@@ -957,9 +757,6 @@ public partial class RPersistentData : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_IsTutorialPlayerActive;
-    /// <summary>
-    /// Function: IsTutorialPlayerActive
-    /// </summary>
     public unsafe virtual bool IsTutorialPlayerActive(BmSDK.BmGame.RPersistentData.ETutorialType NewTut)
     {
         if (__fn_IsTutorialPlayerActive?.IsValid != true) __fn_IsTutorialPlayerActive = this.FindFunction("IsTutorialPlayerActive", true);
@@ -971,9 +768,6 @@ public partial class RPersistentData : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_AutoDeactivateTutorial;
-    /// <summary>
-    /// Function: AutoDeactivateTutorial
-    /// </summary>
     public unsafe virtual void AutoDeactivateTutorial(BmSDK.BmGame.RPersistentData.ETutorialType NewTut)
     {
         if (__fn_AutoDeactivateTutorial?.IsValid != true) __fn_AutoDeactivateTutorial = this.FindFunction("AutoDeactivateTutorial", true);
@@ -985,9 +779,6 @@ public partial class RPersistentData : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_AutoActivateTutorial;
-    /// <summary>
-    /// Function: AutoActivateTutorial
-    /// </summary>
     public unsafe virtual void AutoActivateTutorial(BmSDK.BmGame.RPersistentData.ETutorialType NewTut)
     {
         if (__fn_AutoActivateTutorial?.IsValid != true) __fn_AutoActivateTutorial = this.FindFunction("AutoActivateTutorial", true);
@@ -999,9 +790,6 @@ public partial class RPersistentData : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_PadStr;
-    /// <summary>
-    /// Function: PadStr
-    /// </summary>
     public unsafe virtual BmSDK.FString PadStr(BmSDK.FString InStr, int DesiredLen)
     {
         if (__fn_PadStr?.IsValid != true) __fn_PadStr = this.FindFunction("PadStr", true);
@@ -1014,9 +802,6 @@ public partial class RPersistentData : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_Dump;
-    /// <summary>
-    /// Function: Dump
-    /// </summary>
     public unsafe virtual void Dump()
     {
         if (__fn_Dump?.IsValid != true) __fn_Dump = this.FindFunction("Dump", true);
@@ -1027,9 +812,6 @@ public partial class RPersistentData : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_ToTimeStr;
-    /// <summary>
-    /// Function: ToTimeStr
-    /// </summary>
     public unsafe virtual BmSDK.FString ToTimeStr(float inTime)
     {
         if (__fn_ToTimeStr?.IsValid != true) __fn_ToTimeStr = this.FindFunction("ToTimeStr", true);
@@ -1041,9 +823,6 @@ public partial class RPersistentData : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_ClearActiveMapTrail;
-    /// <summary>
-    /// Function: ClearActiveMapTrail
-    /// </summary>
     public unsafe virtual void ClearActiveMapTrail()
     {
         if (__fn_ClearActiveMapTrail?.IsValid != true) __fn_ClearActiveMapTrail = this.FindFunction("ClearActiveMapTrail", true);
@@ -1054,9 +833,6 @@ public partial class RPersistentData : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_GetPersistentLevelIndexByName;
-    /// <summary>
-    /// Function: GetPersistentLevelIndexByName
-    /// </summary>
     public unsafe virtual int GetPersistentLevelIndexByName(BmSDK.FName MapName)
     {
         if (__fn_GetPersistentLevelIndexByName?.IsValid != true) __fn_GetPersistentLevelIndexByName = this.FindFunction("GetPersistentLevelIndexByName", true);
@@ -1068,9 +844,6 @@ public partial class RPersistentData : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_IncreaseCharacterTapesCollected;
-    /// <summary>
-    /// Function: IncreaseCharacterTapesCollected
-    /// </summary>
     public unsafe virtual int IncreaseCharacterTapesCollected(BmSDK.BmGame.RPersistentData.ETapeCharacter CharacterName, BmSDK.BmGame.RPersistentData.ERiddlerLocationName Zone)
     {
         if (__fn_IncreaseCharacterTapesCollected?.IsValid != true) __fn_IncreaseCharacterTapesCollected = this.FindFunction("IncreaseCharacterTapesCollected", true);
@@ -1083,9 +856,6 @@ public partial class RPersistentData : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_SetPlayableCharacter;
-    /// <summary>
-    /// Function: SetPlayableCharacter
-    /// </summary>
     public unsafe virtual void SetPlayableCharacter(BmSDK.FName NewCharacterName)
     {
         if (__fn_SetPlayableCharacter?.IsValid != true) __fn_SetPlayableCharacter = this.FindFunction("SetPlayableCharacter", true);
@@ -1103,60 +873,39 @@ public partial class RPersistentData : BmSDK.GameObject, BmSDK.IGameObject
         return;
     }
 
-    /// <summary>
-    /// Struct: FTutorialInfoNew
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 16)]
     public partial record struct FTutorialInfoNew
     {
-        /// <summary>
-        /// ByteProperty: bPlayerActivated
-        /// </summary>
         public unsafe byte bPlayerActivated
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<byte>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// ByteProperty: bAutoActivated
-        /// </summary>
         public unsafe byte bAutoActivated
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<byte>(Ptr + 1); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1); }; }
         }
 
-        /// <summary>
-        /// ByteProperty: bDesignActivated
-        /// </summary>
         public unsafe byte bDesignActivated
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<byte>(Ptr + 2); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 2); }; }
         }
 
-        /// <summary>
-        /// IntProperty: ActionsRequired
-        /// </summary>
         public unsafe int ActionsRequired
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 4); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 4); }; }
         }
 
-        /// <summary>
-        /// IntProperty: TotalAchieved
-        /// </summary>
         public unsafe int TotalAchieved
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 8); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 8); }; }
         }
 
-        /// <summary>
-        /// IntProperty: Progress
-        /// </summary>
         public unsafe int Progress
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 12); }; }
@@ -1164,51 +913,33 @@ public partial class RPersistentData : BmSDK.GameObject, BmSDK.IGameObject
         }
     }
 
-    /// <summary>
-    /// Struct: FTutorialInfo
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 16)]
     public partial record struct FTutorialInfo
     {
-        /// <summary>
-        /// ByteProperty: bPlayerActivated
-        /// </summary>
         public unsafe byte bPlayerActivated
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<byte>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// ByteProperty: bAutoActivated
-        /// </summary>
         public unsafe byte bAutoActivated
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<byte>(Ptr + 1); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1); }; }
         }
 
-        /// <summary>
-        /// IntProperty: ActionsRequired
-        /// </summary>
         public unsafe int ActionsRequired
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 4); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 4); }; }
         }
 
-        /// <summary>
-        /// IntProperty: TotalAchieved
-        /// </summary>
         public unsafe int TotalAchieved
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 8); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 8); }; }
         }
 
-        /// <summary>
-        /// IntProperty: Progress
-        /// </summary>
         public unsafe int Progress
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 12); }; }
@@ -1216,9 +947,6 @@ public partial class RPersistentData : BmSDK.GameObject, BmSDK.IGameObject
         }
     }
 
-    /// <summary>
-    /// Enum: ETutorialType
-    /// </summary>
     public enum ETutorialType : byte
     {
         TUT_None = 0,
@@ -1250,2069 +978,1355 @@ public partial class RPersistentData : BmSDK.GameObject, BmSDK.IGameObject
         TUT_MAX = 26,
     }
 
-    /// <summary>
-    /// IntProperty: Version
-    /// </summary>
     public unsafe int Version
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 44); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 44); }
     }
 
-    /// <summary>
-    /// IntProperty: SaveCount
-    /// </summary>
     public unsafe int SaveCount
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 48); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 48); }
     }
 
-    /// <summary>
-    /// StructProperty: PlayerLocation
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 PlayerLocation
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 52);
 
-    /// <summary>
-    /// StructProperty: PlayerRotation
-    /// </summary>
     public unsafe ref BmSDK.Rotator PlayerRotation
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Rotator>(Ptr + 64);
 
-    /// <summary>
-    /// StructProperty: LastDoorData
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 LastDoorData
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 76);
 
-    /// <summary>
-    /// IntProperty: LastDoorRotation
-    /// </summary>
     public unsafe int LastDoorRotation
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 88); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 88); }
     }
 
-    /// <summary>
-    /// StrProperty: LastDoorRoom
-    /// </summary>
     public unsafe BmSDK.FString LastDoorRoom
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 92); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 92); }
     }
 
-    /// <summary>
-    /// ArrayProperty: LevelsLoaded
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.FString> LevelsLoaded
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.FString>>(Ptr + 104); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 104); }
     }
 
-    /// <summary>
-    /// ArrayProperty: LevelsLoadedNotVisible
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.FString> LevelsLoadedNotVisible
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.FString>>(Ptr + 116); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 116); }
     }
 
-    /// <summary>
-    /// ArrayProperty: SeekFreePackagesToLoad
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.FString> SeekFreePackagesToLoad
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.FString>>(Ptr + 128); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 128); }
     }
 
-    /// <summary>
-    /// StrProperty: PersistentLevel
-    /// </summary>
     public unsafe BmSDK.FString PersistentLevel
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 140); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 140); }
     }
 
-    /// <summary>
-    /// StrProperty: CurrentLevel
-    /// </summary>
     public unsafe BmSDK.FString CurrentLevel
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 152); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 152); }
     }
 
-    /// <summary>
-    /// StrProperty: NextLevel
-    /// </summary>
     public unsafe BmSDK.FString NextLevel
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 164); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 164); }
     }
 
-    /// <summary>
-    /// ArrayProperty: StreamingLevels
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.FString> StreamingLevels
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.FString>>(Ptr + 176); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 176); }
     }
 
-    /// <summary>
-    /// ArrayProperty: StreamingLevelsLODs
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.FString> StreamingLevelsLODs
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.FString>>(Ptr + 188); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 188); }
     }
 
-    /// <summary>
-    /// ArrayProperty: FlagNames
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.FString> FlagNames
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.FString>>(Ptr + 200); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 200); }
     }
 
-    /// <summary>
-    /// IntProperty: StoryDLCImageId
-    /// </summary>
     public unsafe int StoryDLCImageId
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 212); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 212); }
     }
 
-    /// <summary>
-    /// IntProperty: SaveGameChapter
-    /// </summary>
     public unsafe int SaveGameChapter
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 216); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 216); }
     }
 
-    /// <summary>
-    /// IntProperty: SaveGameIndex
-    /// </summary>
     public unsafe int SaveGameIndex
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 220); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 220); }
     }
 
-    /// <summary>
-    /// ByteProperty: IsSaveGameStartPoint
-    /// </summary>
     public unsafe byte IsSaveGameStartPoint
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<byte>(Ptr + 224); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 224); }
     }
 
-    /// <summary>
-    /// ByteProperty: StorySynopsisState
-    /// </summary>
     public unsafe byte StorySynopsisState
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<byte>(Ptr + 225); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 225); }
     }
 
-    /// <summary>
-    /// ByteProperty: DetectiveModeJammed
-    /// </summary>
     public unsafe byte DetectiveModeJammed
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<byte>(Ptr + 226); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 226); }
     }
 
-    /// <summary>
-    /// ByteProperty: ARTraining_RaceWins
-    /// </summary>
     public unsafe byte ARTraining_RaceWins
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<byte>(Ptr + 227); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 227); }
     }
 
-    /// <summary>
-    /// ByteProperty: BruceWayneLegChainsBroken
-    /// </summary>
     public unsafe byte BruceWayneLegChainsBroken
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<byte>(Ptr + 228); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 228); }
     }
 
-    /// <summary>
-    /// ByteProperty: HelpPrompt_GlideTutorialStage
-    /// </summary>
     public unsafe byte HelpPrompt_GlideTutorialStage
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<byte>(Ptr + 229); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 229); }
     }
 
-    /// <summary>
-    /// ByteProperty: CurrentChapter
-    /// </summary>
     public unsafe byte CurrentChapter
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<byte>(Ptr + 230); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 230); }
     }
 
-    /// <summary>
-    /// ByteProperty: CurrentSubChapter
-    /// </summary>
     public unsafe byte CurrentSubChapter
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<byte>(Ptr + 231); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 231); }
     }
 
-    /// <summary>
-    /// InlineArray{ByteProperty}: CurrentSideChapter
-    /// </summary>
     public InlineArray<byte> CurrentSideChapter => new(26, Ptr + 232, 1, this);
 
-    /// <summary>
-    /// ByteProperty: CurrentSideChapter
-    /// </summary>
     public unsafe byte CurrentSideChapter_0
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<byte>(Ptr + 232); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 232); }
     }
-    /// <summary>
-    /// ByteProperty: CurrentSideChapter
-    /// </summary>
     public unsafe byte CurrentSideChapter_1
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<byte>(Ptr + 233); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 233); }
     }
-    /// <summary>
-    /// ByteProperty: CurrentSideChapter
-    /// </summary>
     public unsafe byte CurrentSideChapter_2
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<byte>(Ptr + 234); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 234); }
     }
-    /// <summary>
-    /// ByteProperty: CurrentSideChapter
-    /// </summary>
     public unsafe byte CurrentSideChapter_3
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<byte>(Ptr + 235); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 235); }
     }
-    /// <summary>
-    /// ByteProperty: CurrentSideChapter
-    /// </summary>
     public unsafe byte CurrentSideChapter_4
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<byte>(Ptr + 236); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 236); }
     }
-    /// <summary>
-    /// ByteProperty: CurrentSideChapter
-    /// </summary>
     public unsafe byte CurrentSideChapter_5
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<byte>(Ptr + 237); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 237); }
     }
-    /// <summary>
-    /// ByteProperty: CurrentSideChapter
-    /// </summary>
     public unsafe byte CurrentSideChapter_6
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<byte>(Ptr + 238); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 238); }
     }
-    /// <summary>
-    /// ByteProperty: CurrentSideChapter
-    /// </summary>
     public unsafe byte CurrentSideChapter_7
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<byte>(Ptr + 239); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 239); }
     }
-    /// <summary>
-    /// ByteProperty: CurrentSideChapter
-    /// </summary>
     public unsafe byte CurrentSideChapter_8
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<byte>(Ptr + 240); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 240); }
     }
-    /// <summary>
-    /// ByteProperty: CurrentSideChapter
-    /// </summary>
     public unsafe byte CurrentSideChapter_9
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<byte>(Ptr + 241); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 241); }
     }
-    /// <summary>
-    /// ByteProperty: CurrentSideChapter
-    /// </summary>
     public unsafe byte CurrentSideChapter_10
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<byte>(Ptr + 242); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 242); }
     }
-    /// <summary>
-    /// ByteProperty: CurrentSideChapter
-    /// </summary>
     public unsafe byte CurrentSideChapter_11
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<byte>(Ptr + 243); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 243); }
     }
-    /// <summary>
-    /// ByteProperty: CurrentSideChapter
-    /// </summary>
     public unsafe byte CurrentSideChapter_12
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<byte>(Ptr + 244); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 244); }
     }
-    /// <summary>
-    /// ByteProperty: CurrentSideChapter
-    /// </summary>
     public unsafe byte CurrentSideChapter_13
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<byte>(Ptr + 245); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 245); }
     }
-    /// <summary>
-    /// ByteProperty: CurrentSideChapter
-    /// </summary>
     public unsafe byte CurrentSideChapter_14
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<byte>(Ptr + 246); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 246); }
     }
-    /// <summary>
-    /// ByteProperty: CurrentSideChapter
-    /// </summary>
     public unsafe byte CurrentSideChapter_15
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<byte>(Ptr + 247); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 247); }
     }
-    /// <summary>
-    /// ByteProperty: CurrentSideChapter
-    /// </summary>
     public unsafe byte CurrentSideChapter_16
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<byte>(Ptr + 248); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 248); }
     }
-    /// <summary>
-    /// ByteProperty: CurrentSideChapter
-    /// </summary>
     public unsafe byte CurrentSideChapter_17
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<byte>(Ptr + 249); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 249); }
     }
-    /// <summary>
-    /// ByteProperty: CurrentSideChapter
-    /// </summary>
     public unsafe byte CurrentSideChapter_18
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<byte>(Ptr + 250); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 250); }
     }
-    /// <summary>
-    /// ByteProperty: CurrentSideChapter
-    /// </summary>
     public unsafe byte CurrentSideChapter_19
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<byte>(Ptr + 251); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 251); }
     }
-    /// <summary>
-    /// ByteProperty: CurrentSideChapter
-    /// </summary>
     public unsafe byte CurrentSideChapter_20
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<byte>(Ptr + 252); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 252); }
     }
-    /// <summary>
-    /// ByteProperty: CurrentSideChapter
-    /// </summary>
     public unsafe byte CurrentSideChapter_21
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<byte>(Ptr + 253); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 253); }
     }
-    /// <summary>
-    /// ByteProperty: CurrentSideChapter
-    /// </summary>
     public unsafe byte CurrentSideChapter_22
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<byte>(Ptr + 254); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 254); }
     }
-    /// <summary>
-    /// ByteProperty: CurrentSideChapter
-    /// </summary>
     public unsafe byte CurrentSideChapter_23
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<byte>(Ptr + 255); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 255); }
     }
-    /// <summary>
-    /// ByteProperty: CurrentSideChapter
-    /// </summary>
     public unsafe byte CurrentSideChapter_24
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<byte>(Ptr + 256); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 256); }
     }
-    /// <summary>
-    /// ByteProperty: CurrentSideChapter
-    /// </summary>
     public unsafe byte CurrentSideChapter_25
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<byte>(Ptr + 257); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 257); }
     }
 
-    /// <summary>
-    /// InlineArray{ByteProperty}: CurrentSideSubChapter
-    /// </summary>
     public InlineArray<byte> CurrentSideSubChapter => new(26, Ptr + 258, 1, this);
 
-    /// <summary>
-    /// ByteProperty: CurrentSideSubChapter
-    /// </summary>
     public unsafe byte CurrentSideSubChapter_0
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<byte>(Ptr + 258); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 258); }
     }
-    /// <summary>
-    /// ByteProperty: CurrentSideSubChapter
-    /// </summary>
     public unsafe byte CurrentSideSubChapter_1
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<byte>(Ptr + 259); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 259); }
     }
-    /// <summary>
-    /// ByteProperty: CurrentSideSubChapter
-    /// </summary>
     public unsafe byte CurrentSideSubChapter_2
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<byte>(Ptr + 260); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 260); }
     }
-    /// <summary>
-    /// ByteProperty: CurrentSideSubChapter
-    /// </summary>
     public unsafe byte CurrentSideSubChapter_3
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<byte>(Ptr + 261); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 261); }
     }
-    /// <summary>
-    /// ByteProperty: CurrentSideSubChapter
-    /// </summary>
     public unsafe byte CurrentSideSubChapter_4
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<byte>(Ptr + 262); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 262); }
     }
-    /// <summary>
-    /// ByteProperty: CurrentSideSubChapter
-    /// </summary>
     public unsafe byte CurrentSideSubChapter_5
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<byte>(Ptr + 263); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 263); }
     }
-    /// <summary>
-    /// ByteProperty: CurrentSideSubChapter
-    /// </summary>
     public unsafe byte CurrentSideSubChapter_6
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<byte>(Ptr + 264); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 264); }
     }
-    /// <summary>
-    /// ByteProperty: CurrentSideSubChapter
-    /// </summary>
     public unsafe byte CurrentSideSubChapter_7
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<byte>(Ptr + 265); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 265); }
     }
-    /// <summary>
-    /// ByteProperty: CurrentSideSubChapter
-    /// </summary>
     public unsafe byte CurrentSideSubChapter_8
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<byte>(Ptr + 266); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 266); }
     }
-    /// <summary>
-    /// ByteProperty: CurrentSideSubChapter
-    /// </summary>
     public unsafe byte CurrentSideSubChapter_9
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<byte>(Ptr + 267); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 267); }
     }
-    /// <summary>
-    /// ByteProperty: CurrentSideSubChapter
-    /// </summary>
     public unsafe byte CurrentSideSubChapter_10
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<byte>(Ptr + 268); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 268); }
     }
-    /// <summary>
-    /// ByteProperty: CurrentSideSubChapter
-    /// </summary>
     public unsafe byte CurrentSideSubChapter_11
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<byte>(Ptr + 269); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 269); }
     }
-    /// <summary>
-    /// ByteProperty: CurrentSideSubChapter
-    /// </summary>
     public unsafe byte CurrentSideSubChapter_12
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<byte>(Ptr + 270); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 270); }
     }
-    /// <summary>
-    /// ByteProperty: CurrentSideSubChapter
-    /// </summary>
     public unsafe byte CurrentSideSubChapter_13
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<byte>(Ptr + 271); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 271); }
     }
-    /// <summary>
-    /// ByteProperty: CurrentSideSubChapter
-    /// </summary>
     public unsafe byte CurrentSideSubChapter_14
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<byte>(Ptr + 272); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 272); }
     }
-    /// <summary>
-    /// ByteProperty: CurrentSideSubChapter
-    /// </summary>
     public unsafe byte CurrentSideSubChapter_15
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<byte>(Ptr + 273); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 273); }
     }
-    /// <summary>
-    /// ByteProperty: CurrentSideSubChapter
-    /// </summary>
     public unsafe byte CurrentSideSubChapter_16
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<byte>(Ptr + 274); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 274); }
     }
-    /// <summary>
-    /// ByteProperty: CurrentSideSubChapter
-    /// </summary>
     public unsafe byte CurrentSideSubChapter_17
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<byte>(Ptr + 275); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 275); }
     }
-    /// <summary>
-    /// ByteProperty: CurrentSideSubChapter
-    /// </summary>
     public unsafe byte CurrentSideSubChapter_18
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<byte>(Ptr + 276); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 276); }
     }
-    /// <summary>
-    /// ByteProperty: CurrentSideSubChapter
-    /// </summary>
     public unsafe byte CurrentSideSubChapter_19
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<byte>(Ptr + 277); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 277); }
     }
-    /// <summary>
-    /// ByteProperty: CurrentSideSubChapter
-    /// </summary>
     public unsafe byte CurrentSideSubChapter_20
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<byte>(Ptr + 278); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 278); }
     }
-    /// <summary>
-    /// ByteProperty: CurrentSideSubChapter
-    /// </summary>
     public unsafe byte CurrentSideSubChapter_21
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<byte>(Ptr + 279); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 279); }
     }
-    /// <summary>
-    /// ByteProperty: CurrentSideSubChapter
-    /// </summary>
     public unsafe byte CurrentSideSubChapter_22
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<byte>(Ptr + 280); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 280); }
     }
-    /// <summary>
-    /// ByteProperty: CurrentSideSubChapter
-    /// </summary>
     public unsafe byte CurrentSideSubChapter_23
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<byte>(Ptr + 281); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 281); }
     }
-    /// <summary>
-    /// ByteProperty: CurrentSideSubChapter
-    /// </summary>
     public unsafe byte CurrentSideSubChapter_24
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<byte>(Ptr + 282); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 282); }
     }
-    /// <summary>
-    /// ByteProperty: CurrentSideSubChapter
-    /// </summary>
     public unsafe byte CurrentSideSubChapter_25
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<byte>(Ptr + 283); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 283); }
     }
 
-    /// <summary>
-    /// ByteProperty: ProgressLastStatusUpdated
-    /// </summary>
     public unsafe BmSDK.BmGame.RPersistentData.EProgressCharacter ProgressLastStatusUpdated
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPersistentData.EProgressCharacter>(Ptr + 284); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 284); }
     }
 
-    /// <summary>
-    /// ByteProperty: Map_CriminalDBIndex
-    /// </summary>
     public unsafe BmSDK.BmGame.RPersistentData.EProgressCharacter Map_CriminalDBIndex
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPersistentData.EProgressCharacter>(Ptr + 285); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 285); }
     }
 
-    /// <summary>
-    /// ByteProperty: Bio_LocIndex
-    /// </summary>
     public unsafe byte Bio_LocIndex
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<byte>(Ptr + 286); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 286); }
     }
 
-    /// <summary>
-    /// ByteProperty: Bio_PageIndex
-    /// </summary>
     public unsafe byte Bio_PageIndex
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<byte>(Ptr + 287); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 287); }
     }
 
-    /// <summary>
-    /// ByteProperty: Bio_TapeIndex
-    /// </summary>
     public unsafe byte Bio_TapeIndex
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<byte>(Ptr + 288); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 288); }
     }
 
-    /// <summary>
-    /// ByteProperty: Progress_Index
-    /// </summary>
     public unsafe BmSDK.BmGame.RPersistentData.EProgressCharacter Progress_Index
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPersistentData.EProgressCharacter>(Ptr + 289); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 289); }
     }
 
-    /// <summary>
-    /// ByteProperty: Upgrade_CategoryIndex
-    /// </summary>
     public unsafe byte Upgrade_CategoryIndex
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<byte>(Ptr + 290); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 290); }
     }
 
-    /// <summary>
-    /// ByteProperty: Upgrade_ItemIndex
-    /// </summary>
     public unsafe byte Upgrade_ItemIndex
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<byte>(Ptr + 291); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 291); }
     }
 
-    /// <summary>
-    /// ByteProperty: Riddler_LocIndex
-    /// </summary>
     public unsafe byte Riddler_LocIndex
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<byte>(Ptr + 292); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 292); }
     }
 
-    /// <summary>
-    /// ByteProperty: Riddler_IndexX
-    /// </summary>
     public unsafe byte Riddler_IndexX
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<byte>(Ptr + 293); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 293); }
     }
 
-    /// <summary>
-    /// ByteProperty: Riddler_IndexY
-    /// </summary>
     public unsafe byte Riddler_IndexY
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<byte>(Ptr + 294); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 294); }
     }
 
-    /// <summary>
-    /// ByteProperty: Enygma_IndexLeft
-    /// </summary>
     public unsafe byte Enygma_IndexLeft
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<byte>(Ptr + 295); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 295); }
     }
 
-    /// <summary>
-    /// ByteProperty: Enygma_IndexRight
-    /// </summary>
     public unsafe byte Enygma_IndexRight
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<byte>(Ptr + 296); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 296); }
     }
 
-    /// <summary>
-    /// ByteProperty: ChallengeUnlockIndex
-    /// </summary>
     public unsafe byte ChallengeUnlockIndex
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<byte>(Ptr + 297); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 297); }
     }
 
-    /// <summary>
-    /// ByteProperty: bObjectiveTrackerActive
-    /// </summary>
     public unsafe byte bObjectiveTrackerActive
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<byte>(Ptr + 298); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 298); }
     }
 
-    /// <summary>
-    /// ByteProperty: CustomWaypoint_Type
-    /// </summary>
     public unsafe BmSDK.BmGame.RPersistentData.ECustomWayPointType CustomWaypoint_Type
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPersistentData.ECustomWayPointType>(Ptr + 299); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 299); }
     }
 
-    /// <summary>
-    /// ByteProperty: CustomWaypoint_Character
-    /// </summary>
     public unsafe BmSDK.BmGame.RPersistentData.EProgressCharacter CustomWaypoint_Character
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPersistentData.EProgressCharacter>(Ptr + 300); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 300); }
     }
 
-    /// <summary>
-    /// ByteProperty: CustomWaypoint_NotReached
-    /// </summary>
     public unsafe byte CustomWaypoint_NotReached
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<byte>(Ptr + 301); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 301); }
     }
 
-    /// <summary>
-    /// ByteProperty: PoisonLevel
-    /// </summary>
     public unsafe byte PoisonLevel
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<byte>(Ptr + 302); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 302); }
     }
 
-    /// <summary>
-    /// ByteProperty: CheckForRiddlerUnlocks
-    /// </summary>
     public unsafe byte CheckForRiddlerUnlocks
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<byte>(Ptr + 303); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 303); }
     }
 
-    /// <summary>
-    /// ByteProperty: Zsasz_DoneRace0Taunt
-    /// </summary>
     public unsafe byte Zsasz_DoneRace0Taunt
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<byte>(Ptr + 304); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 304); }
     }
 
-    /// <summary>
-    /// ByteProperty: Zsasz_NewRingingPhone
-    /// </summary>
     public unsafe byte Zsasz_NewRingingPhone
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<byte>(Ptr + 305); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 305); }
     }
 
-    /// <summary>
-    /// ByteProperty: Zsasz_DoneRace1Intro
-    /// </summary>
     public unsafe byte Zsasz_DoneRace1Intro
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<byte>(Ptr + 306); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 306); }
     }
 
-    /// <summary>
-    /// ByteProperty: ExplainedBatarangRules
-    /// </summary>
     public unsafe byte ExplainedBatarangRules
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<byte>(Ptr + 307); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 307); }
     }
 
-    /// <summary>
-    /// ByteProperty: bPlayedFreezeBlastHint
-    /// </summary>
     public unsafe byte bPlayedFreezeBlastHint
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<byte>(Ptr + 308); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 308); }
     }
 
-    /// <summary>
-    /// ByteProperty: GrundyQuickGelHappened
-    /// </summary>
     public unsafe byte GrundyQuickGelHappened
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<byte>(Ptr + 309); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 309); }
     }
 
-    /// <summary>
-    /// ByteProperty: GrundyQuickDetonateHappened
-    /// </summary>
     public unsafe byte GrundyQuickDetonateHappened
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<byte>(Ptr + 310); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 310); }
     }
 
-    /// <summary>
-    /// ByteProperty: bFakeZsaszPhoneForMap
-    /// </summary>
     public unsafe byte bFakeZsaszPhoneForMap
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<byte>(Ptr + 311); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 311); }
     }
 
-    /// <summary>
-    /// StrProperty: Description
-    /// </summary>
     public unsafe BmSDK.FString Description
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 312); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 312); }
     }
 
-    /// <summary>
-    /// StrProperty: SideObjective
-    /// </summary>
     public unsafe BmSDK.FString SideObjective
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 324); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 324); }
     }
 
-    /// <summary>
-    /// StrProperty: PrimaryObjective
-    /// </summary>
     public unsafe BmSDK.FString PrimaryObjective
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 336); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 336); }
     }
 
-    /// <summary>
-    /// ArrayProperty: ObjectivesIncomplete
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.FString> ObjectivesIncomplete
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.FString>>(Ptr + 348); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 348); }
     }
 
-    /// <summary>
-    /// ArrayProperty: ObjectivesMapObj
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.FString> ObjectivesMapObj
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.FString>>(Ptr + 360); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 360); }
     }
 
-    /// <summary>
-    /// ArrayProperty: ObjectivesNewMapObj
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.FString> ObjectivesNewMapObj
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.FString>>(Ptr + 372); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 372); }
     }
 
-    /// <summary>
-    /// IntProperty: ShowRiddlerFlag
-    /// </summary>
     public unsafe int ShowRiddlerFlag
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 384); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 384); }
     }
 
-    /// <summary>
-    /// IntProperty: ShowBioFlag
-    /// </summary>
     public unsafe int ShowBioFlag
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 388); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 388); }
     }
 
-    /// <summary>
-    /// NameProperty: CurrentGadgetName
-    /// </summary>
     public unsafe BmSDK.FName CurrentGadgetName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 392); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 392); }
     }
 
-    /// <summary>
-    /// StrProperty: LastScannedLocMap
-    /// </summary>
     public unsafe BmSDK.FString LastScannedLocMap
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 400); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 400); }
     }
 
-    /// <summary>
-    /// StructProperty: LastScannedLoc
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 LastScannedLoc
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 412);
 
-    /// <summary>
-    /// StrProperty: LastAmbientSoundCue
-    /// </summary>
     public unsafe BmSDK.FString LastAmbientSoundCue
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 424); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 424); }
     }
 
-    /// <summary>
-    /// StrProperty: LastRoomMixBin
-    /// </summary>
     public unsafe BmSDK.FString LastRoomMixBin
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 436); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 436); }
     }
 
-    /// <summary>
-    /// IntProperty: PlayerHealth
-    /// </summary>
     public unsafe int PlayerHealth
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 448); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 448); }
     }
 
-    /// <summary>
-    /// IntProperty: BallisticArmour
-    /// </summary>
     public unsafe int BallisticArmour
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 452); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 452); }
     }
 
-    /// <summary>
-    /// IntProperty: MeleeArmour
-    /// </summary>
     public unsafe int MeleeArmour
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 456); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 456); }
     }
 
-    /// <summary>
-    /// IntProperty: CWBallisticArmour
-    /// </summary>
     public unsafe int CWBallisticArmour
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 460); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 460); }
     }
 
-    /// <summary>
-    /// IntProperty: CWMeleeArmour
-    /// </summary>
     public unsafe int CWMeleeArmour
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 464); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 464); }
     }
 
-    /// <summary>
-    /// FloatProperty: ButtonBashDDA
-    /// </summary>
     public unsafe float ButtonBashDDA
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 468); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 468); }
     }
 
-    /// <summary>
-    /// IntProperty: HelpPromptCount_Strike
-    /// </summary>
     public unsafe int HelpPromptCount_Strike
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 472); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 472); }
     }
 
-    /// <summary>
-    /// IntProperty: HelpPromptCount_Counter
-    /// </summary>
     public unsafe int HelpPromptCount_Counter
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 476); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 476); }
     }
 
-    /// <summary>
-    /// IntProperty: HelpPromptCount_Throw
-    /// </summary>
     public unsafe int HelpPromptCount_Throw
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 480); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 480); }
     }
 
-    /// <summary>
-    /// IntProperty: HelpPromptCount_Takedown
-    /// </summary>
     public unsafe int HelpPromptCount_Takedown
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 484); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 484); }
     }
 
-    /// <summary>
-    /// IntProperty: HelpPromptCount_GroundTakedown
-    /// </summary>
     public unsafe int HelpPromptCount_GroundTakedown
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 488); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 488); }
     }
 
-    /// <summary>
-    /// IntProperty: HelpPromptCount_LunaticGroundTakedown
-    /// </summary>
     public unsafe int HelpPromptCount_LunaticGroundTakedown
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 492); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 492); }
     }
 
-    /// <summary>
-    /// IntProperty: HelpPromptCount_PredatorGroundTakedown
-    /// </summary>
     public unsafe int HelpPromptCount_PredatorGroundTakedown
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 496); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 496); }
     }
 
-    /// <summary>
-    /// IntProperty: HelpPromptCount_ComboBatarang
-    /// </summary>
     public unsafe int HelpPromptCount_ComboBatarang
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 500); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 500); }
     }
 
-    /// <summary>
-    /// IntProperty: HelpPromptCount_LineLauncherDrop
-    /// </summary>
     public unsafe int HelpPromptCount_LineLauncherDrop
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 504); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 504); }
     }
 
-    /// <summary>
-    /// IntProperty: HelpPromptCount_HangModeDrop
-    /// </summary>
     public unsafe int HelpPromptCount_HangModeDrop
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 508); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 508); }
     }
 
-    /// <summary>
-    /// IntProperty: HelpPromptCount_DropOffGrapple
-    /// </summary>
     public unsafe int HelpPromptCount_DropOffGrapple
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 512); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 512); }
     }
 
-    /// <summary>
-    /// IntProperty: HelpPromptCount_GlideOffWall
-    /// </summary>
     public unsafe int HelpPromptCount_GlideOffWall
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 516); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 516); }
     }
 
-    /// <summary>
-    /// IntProperty: HelpPromptCount_SixaxisGlide
-    /// </summary>
     public unsafe int HelpPromptCount_SixaxisGlide
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 520); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 520); }
     }
 
-    /// <summary>
-    /// IntProperty: HelpPromptCount_SixaxisBatarang
-    /// </summary>
     public unsafe int HelpPromptCount_SixaxisBatarang
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 524); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 524); }
     }
 
-    /// <summary>
-    /// IntProperty: HelpPromptCount_SixaxisTeeth
-    /// </summary>
     public unsafe int HelpPromptCount_SixaxisTeeth
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 528); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 528); }
     }
 
-    /// <summary>
-    /// FloatProperty: HelpPrompt_TimeGliding
-    /// </summary>
     public unsafe float HelpPrompt_TimeGliding
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 532); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 532); }
     }
 
-    /// <summary>
-    /// IntProperty: HelpPromptCount_GlideSteerLR
-    /// </summary>
     public unsafe int HelpPromptCount_GlideSteerLR
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 536); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 536); }
     }
 
-    /// <summary>
-    /// IntProperty: HelpPromptCount_GlideSteerUD
-    /// </summary>
     public unsafe int HelpPromptCount_GlideSteerUD
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 540); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 540); }
     }
 
-    /// <summary>
-    /// IntProperty: HelpPromptCount_PullUpFromDive
-    /// </summary>
     public unsafe int HelpPromptCount_PullUpFromDive
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 544); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 544); }
     }
 
-    /// <summary>
-    /// IntProperty: HelpPromptCount_Dive
-    /// </summary>
     public unsafe int HelpPromptCount_Dive
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 548); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 548); }
     }
 
-    /// <summary>
-    /// IntProperty: HelpPromptCount_GrappleInOW
-    /// </summary>
     public unsafe int HelpPromptCount_GrappleInOW
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 552); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 552); }
     }
 
-    /// <summary>
-    /// IntProperty: HelpPromptCount_SlideUnderBarrier
-    /// </summary>
     public unsafe int HelpPromptCount_SlideUnderBarrier
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 556); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 556); }
     }
 
-    /// <summary>
-    /// IntProperty: HelpPromptCount_GrappleBoost
-    /// </summary>
     public unsafe int HelpPromptCount_GrappleBoost
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 560); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 560); }
     }
 
-    /// <summary>
-    /// IntProperty: HelpPromptCount_RaftCancel
-    /// </summary>
     public unsafe int HelpPromptCount_RaftCancel
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 564); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 564); }
     }
 
-    /// <summary>
-    /// FloatProperty: HelpPromptTimer_SteathMove
-    /// </summary>
     public unsafe float HelpPromptTimer_SteathMove
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 568); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 568); }
     }
 
-    /// <summary>
-    /// IntProperty: NumTimesEscapeHelpDisplayed
-    /// </summary>
     public unsafe int NumTimesEscapeHelpDisplayed
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 572); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 572); }
     }
 
-    /// <summary>
-    /// IntProperty: NumTimesGrateHelpDisplayed
-    /// </summary>
     public unsafe int NumTimesGrateHelpDisplayed
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 576); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 576); }
     }
 
-    /// <summary>
-    /// IntProperty: NumTimesGroundTakedownHelpDisplayed
-    /// </summary>
     public unsafe int NumTimesGroundTakedownHelpDisplayed
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 580); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 580); }
     }
 
-    /// <summary>
-    /// FloatProperty: TotalTimePlayed
-    /// </summary>
     public unsafe float TotalTimePlayed
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 584); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 584); }
     }
 
-    /// <summary>
-    /// IntProperty: StoryPercentage
-    /// </summary>
     public unsafe int StoryPercentage
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 588); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 588); }
     }
 
-    /// <summary>
-    /// IntProperty: UpgradesIndex
-    /// </summary>
     public unsafe int UpgradesIndex
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 592); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 592); }
     }
 
-    /// <summary>
-    /// ArrayProperty: InterrogationIndexes
-    /// </summary>
     public unsafe BmSDK.TArray<int> InterrogationIndexes
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<int>>(Ptr + 596); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 596); }
     }
 
-    /// <summary>
-    /// ArrayProperty: MapTapeCharactersToBioCharacters
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.BmGame.RPersistentData.EBioCharacter> MapTapeCharactersToBioCharacters
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RPersistentData.EBioCharacter>>(Ptr + 608); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 608); }
     }
 
-    /// <summary>
-    /// ArrayProperty: MapBioToProgressCharacters
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.BmGame.RPersistentData.EProgressCharacter> MapBioToProgressCharacters
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RPersistentData.EProgressCharacter>>(Ptr + 620); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 620); }
     }
 
-    /// <summary>
-    /// IntProperty: RadioStationIndexMostRecentlyFound
-    /// </summary>
     public unsafe int RadioStationIndexMostRecentlyFound
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 632); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 632); }
     }
 
-    /// <summary>
-    /// ArrayProperty: RadioStationNames
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.FString> RadioStationNames
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.FString>>(Ptr + 636); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 636); }
     }
 
-    /// <summary>
-    /// ArrayProperty: RadioStationCurrentSequences
-    /// </summary>
     public unsafe BmSDK.TArray<byte> RadioStationCurrentSequences
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<byte>>(Ptr + 648); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 648); }
     }
 
-    /// <summary>
-    /// ArrayProperty: RadioStationBitFields
-    /// </summary>
     public unsafe BmSDK.TArray<byte> RadioStationBitFields
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<byte>>(Ptr + 660); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 660); }
     }
 
-    /// <summary>
-    /// ArrayProperty: RadioStationTransmissionStrengths
-    /// </summary>
     public unsafe BmSDK.TArray<int> RadioStationTransmissionStrengths
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<int>>(Ptr + 672); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 672); }
     }
 
-    /// <summary>
-    /// ArrayProperty: RadioStationFrequenciesX
-    /// </summary>
     public unsafe BmSDK.TArray<float> RadioStationFrequenciesX
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<float>>(Ptr + 684); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 684); }
     }
 
-    /// <summary>
-    /// ArrayProperty: RadioStationFrequenciesY
-    /// </summary>
     public unsafe BmSDK.TArray<float> RadioStationFrequenciesY
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<float>>(Ptr + 696); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 696); }
     }
 
-    /// <summary>
-    /// ArrayProperty: RadioStationDetailsTransmitter
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.FString> RadioStationDetailsTransmitter
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.FString>>(Ptr + 708); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 708); }
     }
 
-    /// <summary>
-    /// ArrayProperty: RadioStationDetailsEncryptionType
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.FString> RadioStationDetailsEncryptionType
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.FString>>(Ptr + 720); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 720); }
     }
 
-    /// <summary>
-    /// ArrayProperty: RadioStationDetailsEncryptionStrength
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.FString> RadioStationDetailsEncryptionStrength
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.FString>>(Ptr + 732); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 732); }
     }
 
-    /// <summary>
-    /// ArrayProperty: RadioStationAudioStateBaseParent
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.FString> RadioStationAudioStateBaseParent
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.FString>>(Ptr + 744); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 744); }
     }
 
-    /// <summary>
-    /// ArrayProperty: RadioStationAudioStateBase
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.FString> RadioStationAudioStateBase
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.FString>>(Ptr + 756); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 756); }
     }
 
-    /// <summary>
-    /// ArrayProperty: RadioStationAudioStateCurrentSequenceParent
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.FString> RadioStationAudioStateCurrentSequenceParent
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.FString>>(Ptr + 768); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 768); }
     }
 
-    /// <summary>
-    /// ArrayProperty: RadioStationAudioStateCurrentSequence
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.FString> RadioStationAudioStateCurrentSequence
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.FString>>(Ptr + 780); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 780); }
     }
 
-    /// <summary>
-    /// ArrayProperty: RadioStationOneShotOverride
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.FString> RadioStationOneShotOverride
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.FString>>(Ptr + 792); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 792); }
     }
 
-    /// <summary>
-    /// ArrayProperty: ProgressCharacterLocation
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.FString> ProgressCharacterLocation
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.FString>>(Ptr + 804); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 804); }
     }
 
-    /// <summary>
-    /// ArrayProperty: ProgressCharacterStatus
-    /// </summary>
     public unsafe BmSDK.TArray<int> ProgressCharacterStatus
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<int>>(Ptr + 816); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 816); }
     }
 
-    /// <summary>
-    /// ArrayProperty: ProgressCharacterSynopsisTextId
-    /// </summary>
     public unsafe BmSDK.TArray<int> ProgressCharacterSynopsisTextId
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<int>>(Ptr + 828); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 828); }
     }
 
-    /// <summary>
-    /// ArrayProperty: ProgressCharacterProgressTextId
-    /// </summary>
     public unsafe BmSDK.TArray<int> ProgressCharacterProgressTextId
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<int>>(Ptr + 840); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 840); }
     }
 
-    /// <summary>
-    /// ArrayProperty: ProgressCharacterPercentage
-    /// </summary>
     public unsafe BmSDK.TArray<int> ProgressCharacterPercentage
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<int>>(Ptr + 852); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 852); }
     }
 
-    /// <summary>
-    /// ArrayProperty: ProgressCharacterIdentityUnknown
-    /// </summary>
     public unsafe BmSDK.TArray<int> ProgressCharacterIdentityUnknown
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<int>>(Ptr + 864); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 864); }
     }
 
-    /// <summary>
-    /// ArrayProperty: ProgressCharacterLocked
-    /// </summary>
     public unsafe BmSDK.TArray<int> ProgressCharacterLocked
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<int>>(Ptr + 876); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 876); }
     }
 
-    /// <summary>
-    /// ArrayProperty: Bio_LocIndexs
-    /// </summary>
     public unsafe BmSDK.TArray<int> Bio_LocIndexs
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<int>>(Ptr + 888); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 888); }
     }
 
-    /// <summary>
-    /// FloatProperty: Enygma_CooldownTimer
-    /// </summary>
     public unsafe float Enygma_CooldownTimer
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 900); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 900); }
     }
 
-    /// <summary>
-    /// StructProperty: vObjectiveLocation
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 vObjectiveLocation
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 904);
 
-    /// <summary>
-    /// ArrayProperty: CustomWaypoint
-    /// </summary>
     public unsafe BmSDK.TArray<float> CustomWaypoint
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<float>>(Ptr + 916); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 916); }
     }
 
-    /// <summary>
-    /// StrProperty: CustomWaypointName
-    /// </summary>
     public unsafe BmSDK.FString CustomWaypointName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 928); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 928); }
     }
 
-    /// <summary>
-    /// StrProperty: CustomWaypointTypeName
-    /// </summary>
     public unsafe BmSDK.FString CustomWaypointTypeName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 940); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 940); }
     }
 
-    /// <summary>
-    /// StrProperty: RealWaypointName
-    /// </summary>
     public unsafe BmSDK.FString RealWaypointName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 952); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 952); }
     }
 
-    /// <summary>
-    /// StrProperty: CustomWaypoint_VisibleFlag
-    /// </summary>
     public unsafe BmSDK.FString CustomWaypoint_VisibleFlag
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 964); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 964); }
     }
 
-    /// <summary>
-    /// StrProperty: CustomWaypoint_DoneFlag
-    /// </summary>
     public unsafe BmSDK.FString CustomWaypoint_DoneFlag
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 976); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 976); }
     }
 
-    /// <summary>
-    /// ArrayProperty: CustomWaypoint_StatesVisible
-    /// </summary>
     public unsafe BmSDK.TArray<byte> CustomWaypoint_StatesVisible
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<byte>>(Ptr + 988); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 988); }
     }
 
-    /// <summary>
-    /// FloatProperty: FacePoisonLevel
-    /// </summary>
     public unsafe float FacePoisonLevel
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 1000); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1000); }
     }
 
-    /// <summary>
-    /// NameProperty: PlayableCharacter
-    /// </summary>
     public unsafe BmSDK.FName PlayableCharacter
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 1004); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1004); }
     }
 
-    /// <summary>
-    /// IntProperty: Zsasz_RingingPhoneIndex
-    /// </summary>
     public unsafe int Zsasz_RingingPhoneIndex
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1012); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1012); }
     }
 
-    /// <summary>
-    /// IntProperty: Zsasz_NumRacesUnlocked
-    /// </summary>
     public unsafe int Zsasz_NumRacesUnlocked
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1016); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1016); }
     }
 
-    /// <summary>
-    /// ArrayProperty: Zsasz_RaceCompleted
-    /// </summary>
     public unsafe BmSDK.TArray<byte> Zsasz_RaceCompleted
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<byte>>(Ptr + 1020); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1020); }
     }
 
-    /// <summary>
-    /// ArrayProperty: BullyEncounters_Active
-    /// </summary>
     public unsafe BmSDK.TArray<byte> BullyEncounters_Active
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<byte>>(Ptr + 1032); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1032); }
     }
 
-    /// <summary>
-    /// ArrayProperty: BullyEncounters_Completed
-    /// </summary>
     public unsafe BmSDK.TArray<byte> BullyEncounters_Completed
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<byte>>(Ptr + 1044); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1044); }
     }
 
-    /// <summary>
-    /// ArrayProperty: BullyEncounters_JackRyder_Active
-    /// </summary>
     public unsafe BmSDK.TArray<byte> BullyEncounters_JackRyder_Active
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<byte>>(Ptr + 1056); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1056); }
     }
 
-    /// <summary>
-    /// ArrayProperty: BullyEncounters_JackRyder_Completed
-    /// </summary>
     public unsafe BmSDK.TArray<byte> BullyEncounters_JackRyder_Completed
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<byte>>(Ptr + 1068); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1068); }
     }
 
-    /// <summary>
-    /// ArrayProperty: EvidenceTrails_Name
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.FString> EvidenceTrails_Name
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.FString>>(Ptr + 1080); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1080); }
     }
 
-    /// <summary>
-    /// ArrayProperty: EvidenceTrails_Map
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.FString> EvidenceTrails_Map
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.FString>>(Ptr + 1092); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1092); }
     }
 
-    /// <summary>
-    /// ArrayProperty: EvidenceTrails_X
-    /// </summary>
     public unsafe BmSDK.TArray<int> EvidenceTrails_X
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<int>>(Ptr + 1104); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1104); }
     }
 
-    /// <summary>
-    /// ArrayProperty: EvidenceTrails_Y
-    /// </summary>
     public unsafe BmSDK.TArray<int> EvidenceTrails_Y
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<int>>(Ptr + 1116); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1116); }
     }
 
-    /// <summary>
-    /// ArrayProperty: DynamicIcons_Name
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.FString> DynamicIcons_Name
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.FString>>(Ptr + 1128); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1128); }
     }
 
-    /// <summary>
-    /// ArrayProperty: DynamicIcons_Type
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.FString> DynamicIcons_Type
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.FString>>(Ptr + 1140); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1140); }
     }
 
-    /// <summary>
-    /// ArrayProperty: DynamicIcons_Map
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.FString> DynamicIcons_Map
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.FString>>(Ptr + 1152); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1152); }
     }
 
-    /// <summary>
-    /// ArrayProperty: DynamicIcons_X
-    /// </summary>
     public unsafe BmSDK.TArray<int> DynamicIcons_X
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<int>>(Ptr + 1164); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1164); }
     }
 
-    /// <summary>
-    /// ArrayProperty: DynamicIcons_Y
-    /// </summary>
     public unsafe BmSDK.TArray<int> DynamicIcons_Y
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<int>>(Ptr + 1176); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1176); }
     }
 
-    /// <summary>
-    /// ArrayProperty: Music_Names
-    /// </summary>
     public unsafe BmSDK.TArray<int> Music_Names
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<int>>(Ptr + 1188); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1188); }
     }
 
-    /// <summary>
-    /// ArrayProperty: Music_States
-    /// </summary>
     public unsafe BmSDK.TArray<int> Music_States
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<int>>(Ptr + 1200); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1200); }
     }
 
-    /// <summary>
-    /// ArrayProperty: Music_ParamNames
-    /// </summary>
     public unsafe BmSDK.TArray<int> Music_ParamNames
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<int>>(Ptr + 1212); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1212); }
     }
 
-    /// <summary>
-    /// ArrayProperty: Music_ParamValues
-    /// </summary>
     public unsafe BmSDK.TArray<float> Music_ParamValues
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<float>>(Ptr + 1224); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1224); }
     }
 
-    /// <summary>
-    /// IntProperty: RiddlerResonatorAfterCh3Count
-    /// </summary>
     public unsafe int RiddlerResonatorAfterCh3Count
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1236); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1236); }
     }
 
-    /// <summary>
-    /// IntProperty: RiddlerResonatorBeforeCh3Count
-    /// </summary>
     public unsafe int RiddlerResonatorBeforeCh3Count
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1240); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1240); }
     }
 
-    /// <summary>
-    /// IntProperty: NumVanillaGlidesAfterDiveTutorial
-    /// </summary>
     public unsafe int NumVanillaGlidesAfterDiveTutorial
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1244); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1244); }
     }
 
-    /// <summary>
-    /// IntProperty: FakeZsaszPhoneForMapIndex
-    /// </summary>
     public unsafe int FakeZsaszPhoneForMapIndex
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1248); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1248); }
     }
 
-    /// <summary>
-    /// IntProperty: NumJewelleryFound
-    /// </summary>
     public unsafe int NumJewelleryFound
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1252); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1252); }
     }
 
-    /// <summary>
-    /// ArrayProperty: TutInfoOld
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.BmGame.RPersistentData.FTutorialInfo> TutInfoOld
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RPersistentData.FTutorialInfo>>(Ptr + 1256); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1256); }
     }
 
-    /// <summary>
-    /// ArrayProperty: TutInfo
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.BmGame.RPersistentData.FTutorialInfoNew> TutInfo
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RPersistentData.FTutorialInfoNew>>(Ptr + 1268); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1268); }
     }
 
-    /// <summary>
-    /// ArrayProperty: AutomaticCombatTutorials
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.BmGame.RPersistentData.ETutorialType> AutomaticCombatTutorials
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RPersistentData.ETutorialType>>(Ptr + 1280); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1280); }
     }
 
-    /// <summary>
-    /// IntProperty: NumKnockoutSmashInstructions
-    /// </summary>
     public unsafe int NumKnockoutSmashInstructions
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1292); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1292); }
     }
 
-    /// <summary>
-    /// IntProperty: NumGrappleBoostFailHints
-    /// </summary>
     public unsafe int NumGrappleBoostFailHints
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1296); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1296); }
     }
 
-    /// <summary>
-    /// ArrayProperty: informantPriorities__OW_A
-    /// </summary>
     public unsafe BmSDK.TArray<int> informantPriorities__OW_A
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<int>>(Ptr + 1300); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1300); }
     }
 
-    /// <summary>
-    /// ArrayProperty: informantPriorities__OW_C
-    /// </summary>
     public unsafe BmSDK.TArray<int> informantPriorities__OW_C
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<int>>(Ptr + 1312); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1312); }
     }
 
-    /// <summary>
-    /// ArrayProperty: informantPriorities__OW_E
-    /// </summary>
     public unsafe BmSDK.TArray<int> informantPriorities__OW_E
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<int>>(Ptr + 1324); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1324); }
     }
 
-    /// <summary>
-    /// ArrayProperty: informantMaintainPriority__OW_A
-    /// </summary>
     public unsafe BmSDK.TArray<int> informantMaintainPriority__OW_A
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<int>>(Ptr + 1336); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1336); }
     }
 
-    /// <summary>
-    /// ArrayProperty: informantMaintainPriority__OW_C
-    /// </summary>
     public unsafe BmSDK.TArray<int> informantMaintainPriority__OW_C
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<int>>(Ptr + 1348); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1348); }
     }
 
-    /// <summary>
-    /// ArrayProperty: informantMaintainPriority__OW_E
-    /// </summary>
     public unsafe BmSDK.TArray<int> informantMaintainPriority__OW_E
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<int>>(Ptr + 1360); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1360); }
     }
 
-    /// <summary>
-    /// IntProperty: ForensicsFilterTally
-    /// </summary>
     public unsafe int ForensicsFilterTally
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1372); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1372); }
     }
 
-    /// <summary>
-    /// IntProperty: lastChapterSeenByInformantManager
-    /// </summary>
     public unsafe int lastChapterSeenByInformantManager
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1376); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1376); }
     }
 
-    /// <summary>
-    /// IntProperty: numMaggotsBataranged
-    /// </summary>
     public unsafe int numMaggotsBataranged
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1380); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1380); }
     }
 
-    /// <summary>
-    /// IntProperty: CWEpisodeReplayState
-    /// </summary>
     public unsafe int CWEpisodeReplayState
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1384); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1384); }
     }
 
-    /// <summary>
-    /// ArrayProperty: PersistentLevelNames
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.FName> PersistentLevelNames
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.FName>>(Ptr + 1388); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1388); }
     }
 
-    /// <summary>
-    /// Enum: EBatmanChallenge
-    /// </summary>
     public enum EBatmanChallenge : byte
     {
         EBatChal_None = 0,
@@ -3364,9 +2378,6 @@ public partial class RPersistentData : BmSDK.GameObject, BmSDK.IGameObject
         EBatChal_MAX = 46,
     }
 
-    /// <summary>
-    /// Enum: ERiddlerLocationName
-    /// </summary>
     public enum ERiddlerLocationName : byte
     {
         RiddlerLoc_OWA = 0,
@@ -3381,9 +2392,6 @@ public partial class RPersistentData : BmSDK.GameObject, BmSDK.IGameObject
         RiddlerLoc_MAX = 9,
     }
 
-    /// <summary>
-    /// Enum: EPMapNames
-    /// </summary>
     public enum EPMapNames : byte
     {
         PMAP_None = 0,
@@ -3397,9 +2405,6 @@ public partial class RPersistentData : BmSDK.GameObject, BmSDK.IGameObject
         PMAP_MAX = 8,
     }
 
-    /// <summary>
-    /// Enum: ECharacterViewer
-    /// </summary>
     public enum ECharacterViewer : byte
     {
         EViewer_None = 0,
@@ -3478,9 +2483,6 @@ public partial class RPersistentData : BmSDK.GameObject, BmSDK.IGameObject
         EViewer_MAX = 73,
     }
 
-    /// <summary>
-    /// Enum: EProgressLocations
-    /// </summary>
     public enum EProgressLocations : byte
     {
         EPL_Unknown = 0,
@@ -3507,9 +2509,6 @@ public partial class RPersistentData : BmSDK.GameObject, BmSDK.IGameObject
         EPL_MAX = 21,
     }
 
-    /// <summary>
-    /// Enum: ECustomWayPointType
-    /// </summary>
     public enum ECustomWayPointType : byte
     {
         CustomWayType_Proximity = 0,
@@ -3519,9 +2518,6 @@ public partial class RPersistentData : BmSDK.GameObject, BmSDK.IGameObject
         CustomWayType_MAX = 4,
     }
 
-    /// <summary>
-    /// Enum: EProgressCharacter
-    /// </summary>
     public enum EProgressCharacter : byte
     {
         ProgressCharacter_Azrael = 0,
@@ -3539,9 +2535,6 @@ public partial class RPersistentData : BmSDK.GameObject, BmSDK.IGameObject
         ProgressCharacter_MAX = 12,
     }
 
-    /// <summary>
-    /// Enum: EConceptArt
-    /// </summary>
     public enum EConceptArt : byte
     {
         ConceptArt_None = 0,
@@ -3628,9 +2621,6 @@ public partial class RPersistentData : BmSDK.GameObject, BmSDK.IGameObject
         ConceptArt_MAX = 81,
     }
 
-    /// <summary>
-    /// Enum: EBioCharacter
-    /// </summary>
     public enum EBioCharacter : byte
     {
         BioCharacter_Batman = 0,
@@ -3668,9 +2658,6 @@ public partial class RPersistentData : BmSDK.GameObject, BmSDK.IGameObject
         BioCharacter_MAX = 32,
     }
 
-    /// <summary>
-    /// Enum: ETapeCharacter
-    /// </summary>
     public enum ETapeCharacter : byte
     {
         Tape_None = 0,
@@ -3687,9 +2674,6 @@ public partial class RPersistentData : BmSDK.GameObject, BmSDK.IGameObject
         Tape_MAX = 11,
     }
 
-    /// <summary>
-    /// Enum: ECM_MedalType
-    /// </summary>
     public enum ECM_MedalType : byte
     {
         ECM_Medal_None = 0,
@@ -3699,9 +2683,6 @@ public partial class RPersistentData : BmSDK.GameObject, BmSDK.IGameObject
         ECM_Medal_MAX = 4,
     }
 
-    /// <summary>
-    /// Enum: PDVersion
-    /// </summary>
     public enum PDVersion : byte
     {
         PDVer_Initial = 0,

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RSeqActGFxPictureInPictureMovieControl<br/>
-/// (size = 256)
-/// (flags = 8210)
-/// </summary>
 public partial class RSeqActGFxPictureInPictureMovieControl : BmSDK.BmScript.RSeqAct_FlashTextureMovieControl, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RSeqActGFxPictureInPictureMovieControl : BmSDK.BmScript.RSe
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_GetObjClassVersion;
-    /// <summary>
-    /// Function: GetObjClassVersion
-    /// </summary>
     public unsafe static int GetObjClassVersion()
     {
         if (__fn_GetObjClassVersion?.IsValid != true) __fn_GetObjClassVersion = StaticClass().DefaultObject.FindFunction("GetObjClassVersion", true);
@@ -92,9 +81,6 @@ public partial class RSeqActGFxPictureInPictureMovieControl : BmSDK.BmScript.RSe
     }
 
     private static BmSDK.FName __name_Activated;
-    /// <summary>
-    /// Function: Activated
-    /// </summary>
     public unsafe override void Activated()
     {
         if (__name_Activated.Index == 0) __name_Activated = new("Activated");
@@ -104,9 +90,6 @@ public partial class RSeqActGFxPictureInPictureMovieControl : BmSDK.BmScript.RSe
         return;
     }
 
-    /// <summary>
-    /// IntProperty: FullScreenLoopDuration
-    /// </summary>
     public unsafe int FullScreenLoopDuration
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 252); }

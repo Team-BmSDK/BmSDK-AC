@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK;
 
 /// <summary>
-/// Class: NameProperty<br/>
-/// (size = 88)
-/// (flags = 268435584)
+/// Describes a name variable pointing into the global name table.
 /// </summary>
 public partial class NameProperty : BmSDK.Property, BmSDK.IGameObject
 {

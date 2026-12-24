@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RShieldRas_StatueHard<br/>
-/// (size = 488)
-/// (flags = 8388626)
-/// </summary>
 public partial class RShieldRas_StatueHard : BmSDK.BmScript.RShieldRas_StatueEasy, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RShieldRas_StatueHard : BmSDK.BmScript.RShieldRas_StatueEas
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_SetYawOffsets;
-    /// <summary>
-    /// Function: SetYawOffsets
-    /// </summary>
     public unsafe override void SetYawOffsets()
     {
         if (__name_SetYawOffsets.Index == 0) __name_SetYawOffsets = new("SetYawOffsets");

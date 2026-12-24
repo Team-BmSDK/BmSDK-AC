@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: RPhysicalMaterialTexture<br/>
-/// (size = 84)
-/// (flags = 134217874)
-/// </summary>
 public partial class RPhysicalMaterialTexture : BmSDK.GameObject, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,78 +70,51 @@ public partial class RPhysicalMaterialTexture : BmSDK.GameObject, BmSDK.IGameObj
         where TComponent : class, Framework.IScriptComponent<RPhysicalMaterialTexture>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// ObjectProperty: SourceTexture
-    /// </summary>
     public unsafe BmSDK.Engine.Texture2D SourceTexture
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Texture2D>(Ptr + 44); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 44); }
     }
 
-    /// <summary>
-    /// IntProperty: SizeX
-    /// </summary>
     public unsafe int SizeX
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 48); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 48); }
     }
 
-    /// <summary>
-    /// IntProperty: SizeY
-    /// </summary>
     public unsafe int SizeY
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 52); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 52); }
     }
 
-    /// <summary>
-    /// ByteProperty: Encoding
-    /// </summary>
     public unsafe BmSDK.Engine.RPhysicalMaterialTexture.ERPMT_Encoding Encoding
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.RPhysicalMaterialTexture.ERPMT_Encoding>(Ptr + 56); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 56); }
     }
 
-    /// <summary>
-    /// ArrayProperty: Texture
-    /// </summary>
     public unsafe BmSDK.TArray<int> Texture
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<int>>(Ptr + 60); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 60); }
     }
 
-    /// <summary>
-    /// ArrayProperty: ColourPhysicalMaterialMap
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.RPhysicalMaterialTexture.FRColourPhysicalMaterialPair> ColourPhysicalMaterialMap
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.RPhysicalMaterialTexture.FRColourPhysicalMaterialPair>>(Ptr + 72); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 72); }
     }
 
-    /// <summary>
-    /// Struct: FRColourPhysicalMaterialPair
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 8)]
     public partial record struct FRColourPhysicalMaterialPair
     {
-        /// <summary>
-        /// StructProperty: Colour
-        /// </summary>
         public unsafe BmSDK.GameObject.FColor Colour
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.GameObject.FColor>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// ObjectProperty: PhysMaterial
-        /// </summary>
         public unsafe BmSDK.Engine.PhysicalMaterial PhysMaterial
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.PhysicalMaterial>(Ptr + 4); }; }
@@ -157,9 +122,6 @@ public partial class RPhysicalMaterialTexture : BmSDK.GameObject, BmSDK.IGameObj
         }
     }
 
-    /// <summary>
-    /// Enum: ERPMT_Encoding
-    /// </summary>
     public enum ERPMT_Encoding : byte
     {
         ERPMT_None = 0,

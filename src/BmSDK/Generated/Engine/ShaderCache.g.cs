@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: ShaderCache<br/>
-/// (size = 116)
-/// (flags = 268435584)
+/// A collection of persistent shaders and material shader maps.
 /// </summary>
 public partial class ShaderCache : BmSDK.GameObject, BmSDK.IGameObject
 {

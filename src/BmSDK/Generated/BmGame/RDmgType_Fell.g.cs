@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// ABSTRACT Class: RDmgType_Fell<br/>
-/// (size = 120)
-/// (flags = 19)
-/// </summary>
 public partial class RDmgType_Fell : BmSDK.BmGame.RDamageType, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

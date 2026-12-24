@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RBarkFlagBase<br/>
-/// (size = 56)
-/// (flags = 134217874)
-/// </summary>
 public partial class RBarkFlagBase : BmSDK.GameObject, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBarkFlagBase : BmSDK.GameObject, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_DumpToLog;
-    /// <summary>
-    /// Function: DumpToLog
-    /// </summary>
     public unsafe virtual void DumpToLog()
     {
         if (__fn_DumpToLog?.IsValid != true) __fn_DumpToLog = this.FindFunction("DumpToLog", true);
@@ -92,9 +81,6 @@ public partial class RBarkFlagBase : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_ClearAllOfType;
-    /// <summary>
-    /// Function: ClearAllOfType
-    /// </summary>
     public unsafe virtual void ClearAllOfType(BmSDK.FString PurgeType)
     {
         if (__fn_ClearAllOfType?.IsValid != true) __fn_ClearAllOfType = this.FindFunction("ClearAllOfType", true);
@@ -106,9 +92,6 @@ public partial class RBarkFlagBase : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_HasTheseFlags;
-    /// <summary>
-    /// Function: HasTheseFlags
-    /// </summary>
     public unsafe virtual bool HasTheseFlags(BmSDK.BmGame.RBarkFlagBase OtherBase)
     {
         if (__fn_HasTheseFlags?.IsValid != true) __fn_HasTheseFlags = this.FindFunction("HasTheseFlags", true);
@@ -127,9 +110,6 @@ public partial class RBarkFlagBase : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_GetValueForType;
-    /// <summary>
-    /// Function: GetValueForType
-    /// </summary>
     public unsafe virtual BmSDK.FString GetValueForType(BmSDK.FString TestType, int TestIndex = default)
     {
         if (__fn_GetValueForType?.IsValid != true) __fn_GetValueForType = this.FindFunction("GetValueForType", true);
@@ -149,9 +129,6 @@ public partial class RBarkFlagBase : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_AddFlagStruct;
-    /// <summary>
-    /// Function: AddFlagStruct
-    /// </summary>
     public unsafe virtual void AddFlagStruct(BmSDK.BmGame.RBarkFlagBase.FBarkFlag NewFlag)
     {
         if (__fn_AddFlagStruct?.IsValid != true) __fn_AddFlagStruct = this.FindFunction("AddFlagStruct", true);
@@ -163,9 +140,6 @@ public partial class RBarkFlagBase : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_AddFlag;
-    /// <summary>
-    /// Function: AddFlag
-    /// </summary>
     public unsafe virtual void AddFlag(BmSDK.FString Type, BmSDK.FString Value)
     {
         if (__fn_AddFlag?.IsValid != true) __fn_AddFlag = this.FindFunction("AddFlag", true);
@@ -177,33 +151,21 @@ public partial class RBarkFlagBase : BmSDK.GameObject, BmSDK.IGameObject
         return;
     }
 
-    /// <summary>
-    /// ArrayProperty: FlagList
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.BmGame.RBarkFlagBase.FBarkFlag> FlagList
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RBarkFlagBase.FBarkFlag>>(Ptr + 44); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 44); }
     }
 
-    /// <summary>
-    /// Struct: FBarkFlag
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 24)]
     public partial record struct FBarkFlag
     {
-        /// <summary>
-        /// StrProperty: FlagType
-        /// </summary>
         public unsafe BmSDK.FString FlagType
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// ArrayProperty: FlagValue
-        /// </summary>
         public unsafe BmSDK.TArray<BmSDK.FString> FlagValue
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.FString>>(Ptr + 12); }; }

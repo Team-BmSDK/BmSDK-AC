@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RAEC_Parent<br/>
-/// (size = 468)
-/// (flags = 8388626)
-/// </summary>
 public partial class RAEC_Parent : BmSDK.BmGame.RAlertEventCoordinatorBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RAEC_Parent : BmSDK.BmGame.RAlertEventCoordinatorBase, BmSD
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_AssignToEvent;
-    /// <summary>
-    /// Function: AssignToEvent
-    /// </summary>
     public unsafe override void AssignToEvent(BmSDK.BmGame.RBMAIController Con)
     {
         if (__name_AssignToEvent.Index == 0) __name_AssignToEvent = new("AssignToEvent");
@@ -93,9 +82,6 @@ public partial class RAEC_Parent : BmSDK.BmGame.RAlertEventCoordinatorBase, BmSD
     }
 
     private static BmSDK.Function __fn_SetNewFearLevel;
-    /// <summary>
-    /// Function: SetNewFearLevel
-    /// </summary>
     public unsafe virtual void SetNewFearLevel(BmSDK.BmGame.RBMRoomAIState.VillainFearLevel NewFearLevel)
     {
         if (__fn_SetNewFearLevel?.IsValid != true) __fn_SetNewFearLevel = this.FindFunction("SetNewFearLevel", true);
@@ -107,9 +93,6 @@ public partial class RAEC_Parent : BmSDK.BmGame.RAlertEventCoordinatorBase, BmSD
     }
 
     private static BmSDK.Function __fn_SetRoom;
-    /// <summary>
-    /// Function: SetRoom
-    /// </summary>
     public unsafe virtual void SetRoom(BmSDK.BmGame.RBMRoomAIState NewRoomState)
     {
         if (__fn_SetRoom?.IsValid != true) __fn_SetRoom = this.FindFunction("SetRoom", true);
@@ -120,36 +103,24 @@ public partial class RAEC_Parent : BmSDK.BmGame.RAlertEventCoordinatorBase, BmSD
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: SearchCoordinator
-    /// </summary>
     public unsafe BmSDK.BmGame.RAEC_SearchBase SearchCoordinator
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RAEC_SearchBase>(Ptr + 452); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 452); }
     }
 
-    /// <summary>
-    /// ObjectProperty: AttackCoordinator
-    /// </summary>
     public unsafe BmSDK.BmGame.RAEC_Attack_Base AttackCoordinator
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RAEC_Attack_Base>(Ptr + 456); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 456); }
     }
 
-    /// <summary>
-    /// ObjectProperty: BatarangReactionCoordinator
-    /// </summary>
     public unsafe BmSDK.BmGame.RAEC_BatarangReaction BatarangReactionCoordinator
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RAEC_BatarangReaction>(Ptr + 460); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 460); }
     }
 
-    /// <summary>
-    /// ObjectProperty: DisarmedCoordinator
-    /// </summary>
     public unsafe BmSDK.BmGame.RAEC_Disarmed DisarmedCoordinator
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RAEC_Disarmed>(Ptr + 464); }

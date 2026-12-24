@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: GameReplicationInfo<br/>
-/// (size = 508)
-/// (flags = 142608534)
+/// Every GameInfo creates a GameReplicationInfo, which is always relevant, to replicate important game data to clients (as the GameInfo is not replicated).
 /// </summary>
 public partial class GameReplicationInfo : BmSDK.Engine.ReplicationInfo, BmSDK.IGameObject
 {
@@ -79,9 +74,6 @@ public partial class GameReplicationInfo : BmSDK.Engine.ReplicationInfo, BmSDK.I
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_SetFadeInstantly;
-    /// <summary>
-    /// Function: SetFadeInstantly
-    /// </summary>
     public unsafe virtual void SetFadeInstantly(float FadePerc, bool bFadeAudio, bool InFadeDuringMovieCapture = default)
     {
         if (__name_SetFadeInstantly.Index == 0) __name_SetFadeInstantly = new("SetFadeInstantly");
@@ -96,7 +88,7 @@ public partial class GameReplicationInfo : BmSDK.Engine.ReplicationInfo, BmSDK.I
 
     private static BmSDK.Function __fn_ShouldShowGore;
     /// <summary>
-    /// Function: ShouldShowGore
+    /// Should players show gore?
     /// </summary>
     public unsafe virtual bool ShouldShowGore()
     {
@@ -109,7 +101,9 @@ public partial class GameReplicationInfo : BmSDK.Engine.ReplicationInfo, BmSDK.I
 
     private static BmSDK.Function __fn_EndGame;
     /// <summary>
-    /// Function: EndGame
+    /// Called on the server when the match is over
+    /// <para/>
+    /// Network - Server and Client (Via ReplicatedEvent)
     /// </summary>
     public unsafe virtual void EndGame()
     {
@@ -122,7 +116,9 @@ public partial class GameReplicationInfo : BmSDK.Engine.ReplicationInfo, BmSDK.I
 
     private static BmSDK.Function __fn_StartMatch;
     /// <summary>
-    /// Function: StartMatch
+    /// Called on the server when the match has begin
+    /// <para/>
+    /// Network - Server and Client (Via ReplicatedEvent)
     /// </summary>
     public unsafe virtual void StartMatch()
     {
@@ -135,8 +131,14 @@ public partial class GameReplicationInfo : BmSDK.Engine.ReplicationInfo, BmSDK.I
 
     private static BmSDK.Function __fn_SetTeam;
     /// <summary>
-    /// Function: SetTeam
+    /// Assigns the specified TeamInfo to the location specified.
     /// </summary>
+    /// <param name="Index">
+    /// location in the Teams array to place the new TeamInfo.
+    /// </param>
+    /// <param name="TI">
+    /// the TeamInfo to assign
+    /// </param>
     public unsafe virtual void SetTeam(int Index, BmSDK.Engine.TeamInfo TI)
     {
         if (__fn_SetTeam?.IsValid != true) __fn_SetTeam = this.FindFunction("SetTeam", true);
@@ -149,9 +151,6 @@ public partial class GameReplicationInfo : BmSDK.Engine.ReplicationInfo, BmSDK.I
     }
 
     private static BmSDK.Function __fn_RemovePRI;
-    /// <summary>
-    /// Function: RemovePRI
-    /// </summary>
     public unsafe virtual void RemovePRI(BmSDK.Engine.PlayerReplicationInfo PRI)
     {
         if (__fn_RemovePRI?.IsValid != true) __fn_RemovePRI = this.FindFunction("RemovePRI", true);
@@ -163,9 +162,6 @@ public partial class GameReplicationInfo : BmSDK.Engine.ReplicationInfo, BmSDK.I
     }
 
     private static BmSDK.Function __fn_AddPRI;
-    /// <summary>
-    /// Function: AddPRI
-    /// </summary>
     public unsafe virtual void AddPRI(BmSDK.Engine.PlayerReplicationInfo PRI)
     {
         if (__fn_AddPRI?.IsValid != true) __fn_AddPRI = this.FindFunction("AddPRI", true);
@@ -177,9 +173,6 @@ public partial class GameReplicationInfo : BmSDK.Engine.ReplicationInfo, BmSDK.I
     }
 
     private static BmSDK.FName __name_Timer;
-    /// <summary>
-    /// Function: Timer
-    /// </summary>
     public unsafe override void Timer()
     {
         if (__name_Timer.Index == 0) __name_Timer = new("Timer");
@@ -191,7 +184,7 @@ public partial class GameReplicationInfo : BmSDK.Engine.ReplicationInfo, BmSDK.I
 
     private static BmSDK.FName __name_Reset;
     /// <summary>
-    /// Function: Reset
+    /// reset actor to initial state - used when restarting level without reloading.
     /// </summary>
     public unsafe override void Reset()
     {
@@ -204,7 +197,7 @@ public partial class GameReplicationInfo : BmSDK.Engine.ReplicationInfo, BmSDK.I
 
     private static BmSDK.Function __fn_ReceivedGameClass;
     /// <summary>
-    /// Function: ReceivedGameClass
+    /// Called when the GameClass property is set (at startup for the server, after the variable has been replicated on clients)
     /// </summary>
     public unsafe virtual void ReceivedGameClass()
     {
@@ -216,9 +209,6 @@ public partial class GameReplicationInfo : BmSDK.Engine.ReplicationInfo, BmSDK.I
     }
 
     private static BmSDK.FName __name_ReplicatedEvent;
-    /// <summary>
-    /// Function: ReplicatedEvent
-    /// </summary>
     public unsafe override void ReplicatedEvent(BmSDK.FName VarName)
     {
         if (__name_ReplicatedEvent.Index == 0) __name_ReplicatedEvent = new("ReplicatedEvent");
@@ -230,9 +220,6 @@ public partial class GameReplicationInfo : BmSDK.Engine.ReplicationInfo, BmSDK.I
     }
 
     private static BmSDK.FName __name_PostBeginPlay;
-    /// <summary>
-    /// Function: PostBeginPlay
-    /// </summary>
     public unsafe override void PostBeginPlay()
     {
         if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
@@ -243,7 +230,7 @@ public partial class GameReplicationInfo : BmSDK.Engine.ReplicationInfo, BmSDK.I
     }
 
     /// <summary>
-    /// ClassProperty: GameClass
+    /// Class of the server's gameinfo, assigned by GameInfo.
     /// </summary>
     public unsafe BmSDK.Class GameClass
     {
@@ -252,7 +239,7 @@ public partial class GameReplicationInfo : BmSDK.Engine.ReplicationInfo, BmSDK.I
     }
 
     /// <summary>
-    /// BoolProperty: bStopCountDown
+    /// If true, stop RemainingTime countdown
     /// </summary>
     public unsafe bool bStopCountDown
     {
@@ -261,7 +248,7 @@ public partial class GameReplicationInfo : BmSDK.Engine.ReplicationInfo, BmSDK.I
     }
 
     /// <summary>
-    /// BoolProperty: bMatchHasBegun
+    /// Match is in progress (replicated)
     /// </summary>
     public unsafe bool bMatchHasBegun
     {
@@ -270,7 +257,7 @@ public partial class GameReplicationInfo : BmSDK.Engine.ReplicationInfo, BmSDK.I
     }
 
     /// <summary>
-    /// BoolProperty: bMatchIsOver
+    /// Match is over (replicated)
     /// </summary>
     public unsafe bool bMatchIsOver
     {
@@ -278,18 +265,12 @@ public partial class GameReplicationInfo : BmSDK.Engine.ReplicationInfo, BmSDK.I
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 432); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 432); }
     }
 
-    /// <summary>
-    /// BoolProperty: Debug_Draw_Physics_Sounds
-    /// </summary>
     public unsafe bool Debug_Draw_Physics_Sounds
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 432) & 8) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 432); var newMask = value ? (currentMask | 8) : (currentMask & ~8); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 432); }
     }
 
-    /// <summary>
-    /// BoolProperty: Debug_Disable_All_Ragdoll_Calming_Measures
-    /// </summary>
     public unsafe bool Debug_Disable_All_Ragdoll_Calming_Measures
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 432) & 16) != 0; }
@@ -297,7 +278,7 @@ public partial class GameReplicationInfo : BmSDK.Engine.ReplicationInfo, BmSDK.I
     }
 
     /// <summary>
-    /// IntProperty: RemainingTime
+    /// Used for counting down time in time limited games
     /// </summary>
     public unsafe int RemainingTime
     {
@@ -306,7 +287,7 @@ public partial class GameReplicationInfo : BmSDK.Engine.ReplicationInfo, BmSDK.I
     }
 
     /// <summary>
-    /// IntProperty: ElapsedTime
+    /// Used for counting down time in time limited games
     /// </summary>
     public unsafe int ElapsedTime
     {
@@ -315,7 +296,7 @@ public partial class GameReplicationInfo : BmSDK.Engine.ReplicationInfo, BmSDK.I
     }
 
     /// <summary>
-    /// IntProperty: RemainingMinute
+    /// Used for counting down time in time limited games
     /// </summary>
     public unsafe int RemainingMinute
     {
@@ -324,7 +305,7 @@ public partial class GameReplicationInfo : BmSDK.Engine.ReplicationInfo, BmSDK.I
     }
 
     /// <summary>
-    /// IntProperty: GoalScore
+    /// Replicates scoring goal for this match
     /// </summary>
     public unsafe int GoalScore
     {
@@ -333,7 +314,7 @@ public partial class GameReplicationInfo : BmSDK.Engine.ReplicationInfo, BmSDK.I
     }
 
     /// <summary>
-    /// IntProperty: TimeLimit
+    /// Replicates time limit for this match
     /// </summary>
     public unsafe int TimeLimit
     {
@@ -342,7 +323,7 @@ public partial class GameReplicationInfo : BmSDK.Engine.ReplicationInfo, BmSDK.I
     }
 
     /// <summary>
-    /// ArrayProperty: Teams
+    /// Replicated list of teams participating in this match
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.TeamInfo> Teams
     {
@@ -351,7 +332,7 @@ public partial class GameReplicationInfo : BmSDK.Engine.ReplicationInfo, BmSDK.I
     }
 
     /// <summary>
-    /// StrProperty: ServerName
+    /// Name of the server, i.e.: Bob's Server.
     /// </summary>
     public unsafe BmSDK.FString ServerName
     {
@@ -360,7 +341,7 @@ public partial class GameReplicationInfo : BmSDK.Engine.ReplicationInfo, BmSDK.I
     }
 
     /// <summary>
-    /// ObjectProperty: Winner
+    /// Match winner. Set by gameinfo when game ends
     /// </summary>
     public unsafe BmSDK.Engine.Actor Winner
     {
@@ -369,7 +350,7 @@ public partial class GameReplicationInfo : BmSDK.Engine.ReplicationInfo, BmSDK.I
     }
 
     /// <summary>
-    /// ArrayProperty: PRIArray
+    /// Array of all PlayerReplicationInfos, maintained on both server and clients (PRIs are always relevant)
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.PlayerReplicationInfo> PRIArray
     {
@@ -378,7 +359,7 @@ public partial class GameReplicationInfo : BmSDK.Engine.ReplicationInfo, BmSDK.I
     }
 
     /// <summary>
-    /// ArrayProperty: InactivePRIArray
+    /// This list mirrors the GameInfo's list of inactive PRI objects
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.PlayerReplicationInfo> InactivePRIArray
     {

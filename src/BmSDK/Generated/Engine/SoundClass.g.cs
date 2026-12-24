@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: SoundClass<br/>
-/// (size = 156)
-/// (flags = 134217874)
-/// </summary>
 public partial class SoundClass : BmSDK.GameObject, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,13 +71,13 @@ public partial class SoundClass : BmSDK.GameObject, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// StructProperty: Properties
+    /// Configurable properties like volume and priority.
     /// </summary>
     public unsafe ref BmSDK.Engine.SoundClass.FSoundClassProperties Properties
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.SoundClass.FSoundClassProperties>(Ptr + 44);
 
     /// <summary>
-    /// ArrayProperty: ChildClassNames
+    /// Array of names of child sound classes. Empty for leaf classes.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.FName> ChildClassNames
     {
@@ -94,7 +86,7 @@ public partial class SoundClass : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bIsChild
+    /// Whether this class is referenced by another class
     /// </summary>
     public unsafe bool bIsChild
     {
@@ -103,7 +95,7 @@ public partial class SoundClass : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// IntProperty: MenuID
+    /// ID used in menus in the editor
     /// </summary>
     public unsafe int MenuID
     {
@@ -112,7 +104,7 @@ public partial class SoundClass : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// MapProperty: EditorData
+    /// Editor data for all sound classes; only used in the master sound class
     /// </summary>
     public unsafe BmSDK.TMap<object, object> /* TODO */ EditorData
     {
@@ -121,13 +113,13 @@ public partial class SoundClass : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FSoundClassProperties
+    /// Structure containing configurable properties of a sound class.
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 32)]
     public partial record struct FSoundClassProperties
     {
         /// <summary>
-        /// FloatProperty: Volume
+        /// Volume multiplier.
         /// </summary>
         public unsafe float Volume
         {
@@ -136,7 +128,7 @@ public partial class SoundClass : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// FloatProperty: Pitch
+        /// Pitch multiplier.
         /// </summary>
         public unsafe float Pitch
         {
@@ -145,7 +137,7 @@ public partial class SoundClass : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// FloatProperty: StereoBleed
+        /// The amount of stereo sounds to bleed to the rear speakers
         /// </summary>
         public unsafe float StereoBleed
         {
@@ -154,7 +146,7 @@ public partial class SoundClass : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// FloatProperty: LFEBleed
+        /// The amount of a sound to bleed to the LFE channel
         /// </summary>
         public unsafe float LFEBleed
         {
@@ -163,7 +155,7 @@ public partial class SoundClass : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// FloatProperty: VoiceCenterChannelVolume
+        /// Voice center channel volume - Not a multiplier (no propagation)
         /// </summary>
         public unsafe float VoiceCenterChannelVolume
         {
@@ -172,7 +164,7 @@ public partial class SoundClass : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// FloatProperty: RadioFilterVolume
+        /// Volume of the radio filter effect
         /// </summary>
         public unsafe float RadioFilterVolume
         {
@@ -181,7 +173,7 @@ public partial class SoundClass : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// FloatProperty: RadioFilterVolumeThreshold
+        /// Volume at which the radio filter kicks in
         /// </summary>
         public unsafe float RadioFilterVolumeThreshold
         {
@@ -190,7 +182,7 @@ public partial class SoundClass : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bApplyEffects
+        /// Sound mode voice - whether to apply audio effects
         /// </summary>
         public unsafe bool bApplyEffects
         {
@@ -199,7 +191,7 @@ public partial class SoundClass : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bAlwaysPlay
+        /// Whether to artificially prioritise the component to play
         /// </summary>
         public unsafe bool bAlwaysPlay
         {
@@ -208,7 +200,7 @@ public partial class SoundClass : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bIsUISound
+        /// Whether or not this sound plays when the game is paused in the UI
         /// </summary>
         public unsafe bool bIsUISound
         {
@@ -217,7 +209,7 @@ public partial class SoundClass : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bIsMusic
+        /// Whether or not this is music (propagates only if parent is TRUE)
         /// </summary>
         public unsafe bool bIsMusic
         {
@@ -226,7 +218,7 @@ public partial class SoundClass : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bReverb
+        /// Whether or not this sound class has reverb applied
         /// </summary>
         public unsafe bool bReverb
         {
@@ -235,7 +227,7 @@ public partial class SoundClass : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bCenterChannelOnly
+        /// Whether or not this sound class forces sounds to the center channel
         /// </summary>
         public unsafe bool bCenterChannelOnly
         {
@@ -244,24 +236,15 @@ public partial class SoundClass : BmSDK.GameObject, BmSDK.IGameObject
         }
     }
 
-    /// <summary>
-    /// Struct: FSoundClassEditorData
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 8)]
     public partial record struct FSoundClassEditorData
     {
-        /// <summary>
-        /// IntProperty: NodePosX
-        /// </summary>
         public unsafe int NodePosX
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// IntProperty: NodePosY
-        /// </summary>
         public unsafe int NodePosY
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 4); }; }

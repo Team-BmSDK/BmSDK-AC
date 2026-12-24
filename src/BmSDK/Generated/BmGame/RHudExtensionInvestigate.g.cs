@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RHudExtensionInvestigate<br/>
-/// (size = 268)
-/// (flags = 18)
-/// </summary>
 public partial class RHudExtensionInvestigate : BmSDK.BmGame.RHudExtension, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RHudExtensionInvestigate : BmSDK.BmGame.RHudExtension, BmSD
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_ScanComplete;
-    /// <summary>
-    /// Function: ScanComplete
-    /// </summary>
     public unsafe virtual void ScanComplete()
     {
         if (__fn_ScanComplete?.IsValid != true) __fn_ScanComplete = this.FindFunction("ScanComplete", true);
@@ -92,9 +81,6 @@ public partial class RHudExtensionInvestigate : BmSDK.BmGame.RHudExtension, BmSD
     }
 
     private static BmSDK.Function __fn_HideGadgetHUD;
-    /// <summary>
-    /// Function: HideGadgetHUD
-    /// </summary>
     public unsafe virtual void HideGadgetHUD(bool bHide)
     {
         if (__fn_HideGadgetHUD?.IsValid != true) __fn_HideGadgetHUD = this.FindFunction("HideGadgetHUD", true);
@@ -106,9 +92,6 @@ public partial class RHudExtensionInvestigate : BmSDK.BmGame.RHudExtension, BmSD
     }
 
     private static BmSDK.Function __fn_SetPrompt;
-    /// <summary>
-    /// Function: SetPrompt
-    /// </summary>
     public unsafe virtual void SetPrompt(BmSDK.BmGame.RHudExtensionInvestigate.ScannerPrompt ScanID)
     {
         if (__fn_SetPrompt?.IsValid != true) __fn_SetPrompt = this.FindFunction("SetPrompt", true);
@@ -120,9 +103,6 @@ public partial class RHudExtensionInvestigate : BmSDK.BmGame.RHudExtension, BmSD
     }
 
     private static BmSDK.Function __fn_SetEvidenceDetail;
-    /// <summary>
-    /// Function: SetEvidenceDetail
-    /// </summary>
     public unsafe virtual void SetEvidenceDetail(BmSDK.FString _CurrentEvidenceDetailString)
     {
         if (__fn_SetEvidenceDetail?.IsValid != true) __fn_SetEvidenceDetail = this.FindFunction("SetEvidenceDetail", true);
@@ -134,9 +114,6 @@ public partial class RHudExtensionInvestigate : BmSDK.BmGame.RHudExtension, BmSD
     }
 
     private static BmSDK.Function __fn_SetContentsType;
-    /// <summary>
-    /// Function: SetContentsType
-    /// </summary>
     public unsafe virtual void SetContentsType(BmSDK.FString contents_type)
     {
         if (__fn_SetContentsType?.IsValid != true) __fn_SetContentsType = this.FindFunction("SetContentsType", true);
@@ -148,9 +125,6 @@ public partial class RHudExtensionInvestigate : BmSDK.BmGame.RHudExtension, BmSD
     }
 
     private static BmSDK.Function __fn_SetContentsVisible;
-    /// <summary>
-    /// Function: SetContentsVisible
-    /// </summary>
     public unsafe virtual void SetContentsVisible(bool bVisible)
     {
         if (__fn_SetContentsVisible?.IsValid != true) __fn_SetContentsVisible = this.FindFunction("SetContentsVisible", true);
@@ -162,9 +136,6 @@ public partial class RHudExtensionInvestigate : BmSDK.BmGame.RHudExtension, BmSD
     }
 
     private static BmSDK.Function __fn_MarkGrundyDrumBeat;
-    /// <summary>
-    /// Function: MarkGrundyDrumBeat
-    /// </summary>
     public unsafe virtual void MarkGrundyDrumBeat()
     {
         if (__fn_MarkGrundyDrumBeat?.IsValid != true) __fn_MarkGrundyDrumBeat = this.FindFunction("MarkGrundyDrumBeat", true);
@@ -175,9 +146,6 @@ public partial class RHudExtensionInvestigate : BmSDK.BmGame.RHudExtension, BmSD
     }
 
     private static BmSDK.Function __fn_SetScannerVisible;
-    /// <summary>
-    /// Function: SetScannerVisible
-    /// </summary>
     public unsafe virtual void SetScannerVisible(bool bVisible)
     {
         if (__fn_SetScannerVisible?.IsValid != true) __fn_SetScannerVisible = this.FindFunction("SetScannerVisible", true);
@@ -189,9 +157,6 @@ public partial class RHudExtensionInvestigate : BmSDK.BmGame.RHudExtension, BmSD
     }
 
     private static BmSDK.Function __fn_StopScanning;
-    /// <summary>
-    /// Function: StopScanning
-    /// </summary>
     public unsafe virtual void StopScanning()
     {
         if (__fn_StopScanning?.IsValid != true) __fn_StopScanning = this.FindFunction("StopScanning", true);
@@ -202,9 +167,6 @@ public partial class RHudExtensionInvestigate : BmSDK.BmGame.RHudExtension, BmSD
     }
 
     private static BmSDK.Function __fn_StartScanning;
-    /// <summary>
-    /// Function: StartScanning
-    /// </summary>
     public unsafe virtual void StartScanning()
     {
         if (__fn_StartScanning?.IsValid != true) __fn_StartScanning = this.FindFunction("StartScanning", true);
@@ -215,9 +177,6 @@ public partial class RHudExtensionInvestigate : BmSDK.BmGame.RHudExtension, BmSD
     }
 
     private static BmSDK.Function __fn_SetSmokePercentageInternal;
-    /// <summary>
-    /// Function: SetSmokePercentageInternal
-    /// </summary>
     public unsafe virtual void SetSmokePercentageInternal(int SmokePercentage)
     {
         if (__fn_SetSmokePercentageInternal?.IsValid != true) __fn_SetSmokePercentageInternal = this.FindFunction("SetSmokePercentageInternal", true);
@@ -229,9 +188,6 @@ public partial class RHudExtensionInvestigate : BmSDK.BmGame.RHudExtension, BmSD
     }
 
     private static BmSDK.Function __fn_SetSmokePercentage;
-    /// <summary>
-    /// Function: SetSmokePercentage
-    /// </summary>
     public unsafe virtual void SetSmokePercentage(int SmokePercentage)
     {
         if (__fn_SetSmokePercentage?.IsValid != true) __fn_SetSmokePercentage = this.FindFunction("SetSmokePercentage", true);
@@ -243,9 +199,6 @@ public partial class RHudExtensionInvestigate : BmSDK.BmGame.RHudExtension, BmSD
     }
 
     private static BmSDK.Function __fn_SetScannerCursor;
-    /// <summary>
-    /// Function: SetScannerCursor
-    /// </summary>
     public unsafe virtual void SetScannerCursor(float X, float Y, BmSDK.FString EvidenceName, bool bNewItem, bool bScanned, bool bUnscannable, int NotFullyVisible, BmSDK.FString MessageTitle, BmSDK.FString Message)
     {
         if (__fn_SetScannerCursor?.IsValid != true) __fn_SetScannerCursor = this.FindFunction("SetScannerCursor", true);
@@ -265,9 +218,6 @@ public partial class RHudExtensionInvestigate : BmSDK.BmGame.RHudExtension, BmSD
     }
 
     private static BmSDK.Function __fn_SetScannerCursorNone;
-    /// <summary>
-    /// Function: SetScannerCursorNone
-    /// </summary>
     public unsafe virtual void SetScannerCursorNone()
     {
         if (__fn_SetScannerCursorNone?.IsValid != true) __fn_SetScannerCursorNone = this.FindFunction("SetScannerCursorNone", true);
@@ -278,9 +228,6 @@ public partial class RHudExtensionInvestigate : BmSDK.BmGame.RHudExtension, BmSD
     }
 
     private static BmSDK.Function __fn_SetNPCCountString;
-    /// <summary>
-    /// Function: SetNPCCountString
-    /// </summary>
     public unsafe virtual void SetNPCCountString(int Total, BmSDK.FString Str)
     {
         if (__fn_SetNPCCountString?.IsValid != true) __fn_SetNPCCountString = this.FindFunction("SetNPCCountString", true);
@@ -293,9 +240,6 @@ public partial class RHudExtensionInvestigate : BmSDK.BmGame.RHudExtension, BmSD
     }
 
     private static BmSDK.Function __fn_SetNPCInfoCursor;
-    /// <summary>
-    /// Function: SetNPCInfoCursor
-    /// </summary>
     public unsafe virtual void SetNPCInfoCursor(float X, float Y, BmSDK.FString actorName, int NpcType, int HeartBeatType, int WeaponType, bool bIsArmoured)
     {
         if (__fn_SetNPCInfoCursor?.IsValid != true) __fn_SetNPCInfoCursor = this.FindFunction("SetNPCInfoCursor", true);
@@ -313,9 +257,6 @@ public partial class RHudExtensionInvestigate : BmSDK.BmGame.RHudExtension, BmSD
     }
 
     private static BmSDK.Function __fn_SetNPCInfoCursorNone;
-    /// <summary>
-    /// Function: SetNPCInfoCursorNone
-    /// </summary>
     public unsafe virtual void SetNPCInfoCursorNone()
     {
         if (__fn_SetNPCInfoCursorNone?.IsValid != true) __fn_SetNPCInfoCursorNone = this.FindFunction("SetNPCInfoCursorNone", true);
@@ -326,9 +267,6 @@ public partial class RHudExtensionInvestigate : BmSDK.BmGame.RHudExtension, BmSD
     }
 
     private static BmSDK.Function __fn_SetInfoCursor;
-    /// <summary>
-    /// Function: SetInfoCursor
-    /// </summary>
     public unsafe virtual void SetInfoCursor(float X, float Y, BmSDK.FString actorName, BmSDK.FString Title, BmSDK.FString Message, bool bWarningColour)
     {
         if (__fn_SetInfoCursor?.IsValid != true) __fn_SetInfoCursor = this.FindFunction("SetInfoCursor", true);
@@ -345,9 +283,6 @@ public partial class RHudExtensionInvestigate : BmSDK.BmGame.RHudExtension, BmSD
     }
 
     private static BmSDK.Function __fn_SetInfoCursorNone;
-    /// <summary>
-    /// Function: SetInfoCursorNone
-    /// </summary>
     public unsafe virtual void SetInfoCursorNone()
     {
         if (__fn_SetInfoCursorNone?.IsValid != true) __fn_SetInfoCursorNone = this.FindFunction("SetInfoCursorNone", true);
@@ -358,9 +293,6 @@ public partial class RHudExtensionInvestigate : BmSDK.BmGame.RHudExtension, BmSD
     }
 
     private static BmSDK.Function __fn_SetEvidenceCursor;
-    /// <summary>
-    /// Function: SetEvidenceCursor
-    /// </summary>
     public unsafe virtual void SetEvidenceCursor(float X, float Y, BmSDK.FString EvidenceName, BmSDK.FString actorName, bool bScanned, bool bShowLine)
     {
         if (__fn_SetEvidenceCursor?.IsValid != true) __fn_SetEvidenceCursor = this.FindFunction("SetEvidenceCursor", true);
@@ -377,9 +309,6 @@ public partial class RHudExtensionInvestigate : BmSDK.BmGame.RHudExtension, BmSD
     }
 
     private static BmSDK.Function __fn_SetEvidenceCursorNone;
-    /// <summary>
-    /// Function: SetEvidenceCursorNone
-    /// </summary>
     public unsafe virtual void SetEvidenceCursorNone()
     {
         if (__fn_SetEvidenceCursorNone?.IsValid != true) __fn_SetEvidenceCursorNone = this.FindFunction("SetEvidenceCursorNone", true);
@@ -390,9 +319,6 @@ public partial class RHudExtensionInvestigate : BmSDK.BmGame.RHudExtension, BmSD
     }
 
     private static BmSDK.Function __fn_CloseCurrentCursor;
-    /// <summary>
-    /// Function: CloseCurrentCursor
-    /// </summary>
     public unsafe virtual void CloseCurrentCursor()
     {
         if (__fn_CloseCurrentCursor?.IsValid != true) __fn_CloseCurrentCursor = this.FindFunction("CloseCurrentCursor", true);
@@ -403,9 +329,6 @@ public partial class RHudExtensionInvestigate : BmSDK.BmGame.RHudExtension, BmSD
     }
 
     private static BmSDK.Function __fn_CloseCurrentCursorUnless;
-    /// <summary>
-    /// Function: CloseCurrentCursorUnless
-    /// </summary>
     public unsafe virtual void CloseCurrentCursorUnless(BmSDK.BmGame.RHudExtensionInvestigate.EvidenceDisplayType type_exception)
     {
         if (__fn_CloseCurrentCursorUnless?.IsValid != true) __fn_CloseCurrentCursorUnless = this.FindFunction("CloseCurrentCursorUnless", true);
@@ -417,9 +340,6 @@ public partial class RHudExtensionInvestigate : BmSDK.BmGame.RHudExtension, BmSD
     }
 
     private static BmSDK.Function __fn_SwitchToMode;
-    /// <summary>
-    /// Function: SwitchToMode
-    /// </summary>
     public unsafe virtual void SwitchToMode(int Mode, bool bInDesiredMode, BmSDK.FString TrailName)
     {
         if (__fn_SwitchToMode?.IsValid != true) __fn_SwitchToMode = this.FindFunction("SwitchToMode", true);
@@ -433,9 +353,6 @@ public partial class RHudExtensionInvestigate : BmSDK.BmGame.RHudExtension, BmSD
     }
 
     private static BmSDK.Function __fn_UpdateNPCCounts;
-    /// <summary>
-    /// Function: UpdateNPCCounts
-    /// </summary>
     public unsafe virtual void UpdateNPCCounts(int Armed, int UnArmed)
     {
         if (__fn_UpdateNPCCounts?.IsValid != true) __fn_UpdateNPCCounts = this.FindFunction("UpdateNPCCounts", true);
@@ -448,9 +365,6 @@ public partial class RHudExtensionInvestigate : BmSDK.BmGame.RHudExtension, BmSD
     }
 
     private static BmSDK.FName __name_SetScreenDepth;
-    /// <summary>
-    /// Function: SetScreenDepth
-    /// </summary>
     public unsafe virtual void SetScreenDepth(float inDepth)
     {
         if (__name_SetScreenDepth.Index == 0) __name_SetScreenDepth = new("SetScreenDepth");
@@ -462,9 +376,6 @@ public partial class RHudExtensionInvestigate : BmSDK.BmGame.RHudExtension, BmSD
     }
 
     private static BmSDK.FName __name_Close;
-    /// <summary>
-    /// Function: Close
-    /// </summary>
     public unsafe override void Close()
     {
         if (__name_Close.Index == 0) __name_Close = new("Close");
@@ -475,9 +386,6 @@ public partial class RHudExtensionInvestigate : BmSDK.BmGame.RHudExtension, BmSD
     }
 
     private static BmSDK.FName __name_Init;
-    /// <summary>
-    /// Function: Init
-    /// </summary>
     public unsafe override bool Init(BmSDK.BmGame.RPlayerController _RPC, BmSDK.FString _ExtensionName, BmSDK.FString _ExtensionPath)
     {
         if (__name_Init.Index == 0) __name_Init = new("Init");
@@ -490,162 +398,108 @@ public partial class RHudExtensionInvestigate : BmSDK.BmGame.RHudExtension, BmSD
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 28);
     }
 
-    /// <summary>
-    /// ByteProperty: CurrentDisplayType
-    /// </summary>
     public unsafe BmSDK.BmGame.RHudExtensionInvestigate.EvidenceDisplayType CurrentDisplayType
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RHudExtensionInvestigate.EvidenceDisplayType>(Ptr + 132); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 132); }
     }
 
-    /// <summary>
-    /// ByteProperty: CurrentScannerPromptVal
-    /// </summary>
     public unsafe BmSDK.BmGame.RHudExtensionInvestigate.ScannerPrompt CurrentScannerPromptVal
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RHudExtensionInvestigate.ScannerPrompt>(Ptr + 133); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 133); }
     }
 
-    /// <summary>
-    /// ObjectProperty: ScannerEventSFX
-    /// </summary>
     public unsafe BmSDK.Engine.AkEvent ScannerEventSFX
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AkEvent>(Ptr + 136); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 136); }
     }
 
-    /// <summary>
-    /// ObjectProperty: ScanModeEventSFX
-    /// </summary>
     public unsafe BmSDK.Engine.AkEvent ScanModeEventSFX
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AkEvent>(Ptr + 140); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 140); }
     }
 
-    /// <summary>
-    /// IntProperty: NPC_Armed
-    /// </summary>
     public unsafe int NPC_Armed
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 144); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 144); }
     }
 
-    /// <summary>
-    /// IntProperty: NPC_UnArmed
-    /// </summary>
     public unsafe int NPC_UnArmed
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 148); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 148); }
     }
 
-    /// <summary>
-    /// StrProperty: DisplayedContentsTypeString
-    /// </summary>
     public unsafe BmSDK.FString DisplayedContentsTypeString
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 152); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 152); }
     }
 
-    /// <summary>
-    /// StrProperty: CurrentEvidenceDetailString
-    /// </summary>
     public unsafe BmSDK.FString CurrentEvidenceDetailString
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 164); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 164); }
     }
 
-    /// <summary>
-    /// StrProperty: LoadedContentsTypeString
-    /// </summary>
     public unsafe BmSDK.FString LoadedContentsTypeString
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 176); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 176); }
     }
 
-    /// <summary>
-    /// ObjectProperty: MovieInfo
-    /// </summary>
     public unsafe BmSDK.GFxUI.SwfMovie MovieInfo
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.GFxUI.SwfMovie>(Ptr + 188); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 188); }
     }
 
-    /// <summary>
-    /// StrProperty: CachedFunction_SetEvidenceCursor
-    /// </summary>
     public unsafe BmSDK.FString CachedFunction_SetEvidenceCursor
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 192); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 192); }
     }
 
-    /// <summary>
-    /// StrProperty: CachedFunction_SetInfoCursor
-    /// </summary>
     public unsafe BmSDK.FString CachedFunction_SetInfoCursor
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 204); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 204); }
     }
 
-    /// <summary>
-    /// StrProperty: CachedFunction_SetNPCInfoCursor
-    /// </summary>
     public unsafe BmSDK.FString CachedFunction_SetNPCInfoCursor
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 216); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 216); }
     }
 
-    /// <summary>
-    /// StrProperty: CachedFunction_SetScannerCursor
-    /// </summary>
     public unsafe BmSDK.FString CachedFunction_SetScannerCursor
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 228); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 228); }
     }
 
-    /// <summary>
-    /// StrProperty: CachedFunction_SetSmokePercentage
-    /// </summary>
     public unsafe BmSDK.FString CachedFunction_SetSmokePercentage
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 240); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 240); }
     }
 
-    /// <summary>
-    /// StrProperty: CachedVariable_MasterDepth
-    /// </summary>
     public unsafe BmSDK.FString CachedVariable_MasterDepth
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 252); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 252); }
     }
 
-    /// <summary>
-    /// FloatProperty: CurrentRendererDepth
-    /// </summary>
     public unsafe float CurrentRendererDepth
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 264); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 264); }
     }
 
-    /// <summary>
-    /// Enum: EvidenceDisplayType
-    /// </summary>
     public enum EvidenceDisplayType : byte
     {
         EEDT_None = 0,
@@ -655,9 +509,6 @@ public partial class RHudExtensionInvestigate : BmSDK.BmGame.RHudExtension, BmSD
         EEDT_MAX = 4,
     }
 
-    /// <summary>
-    /// Enum: ENPCType
-    /// </summary>
     public enum ENPCType : byte
     {
         ENPCType_None = 0,
@@ -681,9 +532,6 @@ public partial class RHudExtensionInvestigate : BmSDK.BmGame.RHudExtension, BmSD
         ENPCType_MAX = 18,
     }
 
-    /// <summary>
-    /// Enum: EHeartBeatType
-    /// </summary>
     public enum EHeartBeatType : byte
     {
         EHeartBeatType_Fine = 0,
@@ -707,9 +555,6 @@ public partial class RHudExtensionInvestigate : BmSDK.BmGame.RHudExtension, BmSD
         EHeartBeatType_MAX = 18,
     }
 
-    /// <summary>
-    /// Enum: ScannerPrompt
-    /// </summary>
     public enum ScannerPrompt : byte
     {
         ScannerPrompt_None = 0,

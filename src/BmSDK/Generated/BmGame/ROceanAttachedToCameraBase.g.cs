@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: ROceanAttachedToCameraBase<br/>
-/// (size = 436)
-/// (flags = 142606482)
-/// </summary>
 public partial class ROceanAttachedToCameraBase : BmSDK.Engine.Actor, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class ROceanAttachedToCameraBase : BmSDK.Engine.Actor, BmSDK.IGam
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_StopPlayerOceanEffect;
-    /// <summary>
-    /// Function: StopPlayerOceanEffect
-    /// </summary>
     public unsafe virtual void StopPlayerOceanEffect()
     {
         if (__fn_StopPlayerOceanEffect?.IsValid != true) __fn_StopPlayerOceanEffect = this.FindFunction("StopPlayerOceanEffect", true);
@@ -98,18 +87,12 @@ public partial class ROceanAttachedToCameraBase : BmSDK.Engine.Actor, BmSDK.IGam
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: PC
-    /// </summary>
     public unsafe BmSDK.BmGame.RPlayerController PC
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPlayerController>(Ptr + 428); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 428); }
     }
 
-    /// <summary>
-    /// ComponentProperty: OceanComponent
-    /// </summary>
     public unsafe BmSDK.Engine.ROceanComponent OceanComponent
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.ROceanComponent>(Ptr + 432); }

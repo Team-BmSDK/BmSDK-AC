@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RCharacter_Ras<br/>
-/// (size = 492)
-/// (flags = 18)
-/// </summary>
 public partial class RCharacter_Ras : BmSDK.BmScript.RCharacter_Ninja, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

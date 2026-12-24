@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: AnimNodeScalePlayRate<br/>
-/// (size = 232)
-/// (flags = 144703634)
-/// </summary>
 public partial class AnimNodeScalePlayRate : BmSDK.Engine.AnimNodeBlendBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,9 +70,6 @@ public partial class AnimNodeScalePlayRate : BmSDK.Engine.AnimNodeBlendBase, BmS
         where TComponent : class, Framework.IScriptComponent<AnimNodeScalePlayRate>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// FloatProperty: ScaleByValue
-    /// </summary>
     public unsafe float ScaleByValue
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 228); }

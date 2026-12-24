@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: MaterialExpressionConstantBiasScale<br/>
-/// (size = 128)
-/// (flags = 134217874)
-/// </summary>
 public partial class MaterialExpressionConstantBiasScale : BmSDK.Engine.MaterialExpression, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,24 +70,15 @@ public partial class MaterialExpressionConstantBiasScale : BmSDK.Engine.Material
         where TComponent : class, Framework.IScriptComponent<MaterialExpressionConstantBiasScale>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// StructProperty: Input
-    /// </summary>
     public unsafe ref BmSDK.Engine.MaterialExpression.FExpressionInput Input
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.MaterialExpression.FExpressionInput>(Ptr + 92);
 
-    /// <summary>
-    /// FloatProperty: Bias
-    /// </summary>
     public unsafe float Bias
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 120); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 120); }
     }
 
-    /// <summary>
-    /// FloatProperty: Scale
-    /// </summary>
     public unsafe float Scale
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 124); }

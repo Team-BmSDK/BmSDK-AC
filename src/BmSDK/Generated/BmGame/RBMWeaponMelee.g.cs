@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RBMWeaponMelee<br/>
-/// (size = 960)
-/// (flags = 209715378)
-/// </summary>
 public partial class RBMWeaponMelee : BmSDK.BmGame.RBMWeapon, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

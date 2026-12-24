@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: AnimMetaData_SkelControl<br/>
-/// (size = 68)
-/// (flags = 134230162)
-/// </summary>
 public partial class AnimMetaData_SkelControl : BmSDK.Engine.AnimMetaData, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,7 +71,7 @@ public partial class AnimMetaData_SkelControl : BmSDK.Engine.AnimMetaData, BmSDK
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// ArrayProperty: SkelControlNameList
+    /// List of Bone Controllers Names to control.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.FName> SkelControlNameList
     {
@@ -88,7 +80,7 @@ public partial class AnimMetaData_SkelControl : BmSDK.Engine.AnimMetaData, BmSDK
     }
 
     /// <summary>
-    /// BoolProperty: bFullControlOverController
+    /// If TRUE, then it requires bControlledByAnimMetadata to be set as well on the BoneController. It will then affect AnimMetadataWeight instead of ControlStrength. And BoneController will only be turned on if there is such metadata present in the animation. FALSE will set directly the BoneController's ControlStrength when that metadata is present.
     /// </summary>
     public unsafe bool bFullControlOverController
     {
@@ -97,7 +89,7 @@ public partial class AnimMetaData_SkelControl : BmSDK.Engine.AnimMetaData, BmSDK
     }
 
     /// <summary>
-    /// NameProperty: SkelControlName
+    /// deprecated.
     /// </summary>
     public unsafe BmSDK.FName SkelControlName
     {

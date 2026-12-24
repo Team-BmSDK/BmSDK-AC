@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: PathConstraint<br/>
-/// (size = 52)
-/// (flags = 134217874)
-/// </summary>
 public partial class PathConstraint : BmSDK.GameObject, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -80,7 +72,7 @@ public partial class PathConstraint : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.FName __name_Recycle;
     /// <summary>
-    /// Function: Recycle
+    /// called when this object is about to be re-used from the cache
     /// </summary>
     public unsafe virtual void Recycle()
     {
@@ -92,7 +84,7 @@ public partial class PathConstraint : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// IntProperty: CacheIdx
+    /// index into the constraint cache for this class' pool
     /// </summary>
     public unsafe int CacheIdx
     {
@@ -101,7 +93,7 @@ public partial class PathConstraint : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: NextConstraint
+    /// Next constraint in the list
     /// </summary>
     public unsafe BmSDK.Engine.PathConstraint NextConstraint
     {

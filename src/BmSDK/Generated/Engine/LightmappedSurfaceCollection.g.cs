@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: LightmappedSurfaceCollection<br/>
-/// (size = 60)
-/// (flags = 134221970)
+/// Collection of surfaces in a single static lighting mapping.
 /// </summary>
 public partial class LightmappedSurfaceCollection : BmSDK.GameObject, BmSDK.IGameObject
 {
@@ -79,7 +74,7 @@ public partial class LightmappedSurfaceCollection : BmSDK.GameObject, BmSDK.IGam
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// ObjectProperty: SourceModel
+    /// The UModel these surfaces come from.
     /// </summary>
     public unsafe BmSDK.Engine.Model SourceModel
     {
@@ -88,7 +83,7 @@ public partial class LightmappedSurfaceCollection : BmSDK.GameObject, BmSDK.IGam
     }
 
     /// <summary>
-    /// ArrayProperty: Surfaces
+    /// An array of the surface indices grouped into a single static lighting mapping.
     /// </summary>
     public unsafe BmSDK.TArray<int> Surfaces
     {

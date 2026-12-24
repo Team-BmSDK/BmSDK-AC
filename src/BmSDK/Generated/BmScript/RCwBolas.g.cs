@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RCwBolas<br/>
-/// (size = 1300)
-/// (flags = 8388658)
-/// </summary>
 public partial class RCwBolas : BmSDK.BmGame.RBatarang, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RCwBolas : BmSDK.BmGame.RBatarang, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_GetName;
-    /// <summary>
-    /// Function: GetName
-    /// </summary>
     public unsafe override BmSDK.FString GetName()
     {
         if (__name_GetName.Index == 0) __name_GetName = new("GetName");
@@ -92,9 +81,6 @@ public partial class RCwBolas : BmSDK.BmGame.RBatarang, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_SetInXrayMode;
-    /// <summary>
-    /// Function: SetInXrayMode
-    /// </summary>
     public unsafe override void SetInXrayMode(bool On, bool bForceOff)
     {
         if (__name_SetInXrayMode.Index == 0) __name_SetInXrayMode = new("SetInXrayMode");
@@ -107,9 +93,6 @@ public partial class RCwBolas : BmSDK.BmGame.RBatarang, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_AttachToHand;
-    /// <summary>
-    /// Function: AttachToHand
-    /// </summary>
     public unsafe override void AttachToHand(BmSDK.FName CustomBone = default)
     {
         if (__name_AttachToHand.Index == 0) __name_AttachToHand = new("AttachToHand");
@@ -121,9 +104,6 @@ public partial class RCwBolas : BmSDK.BmGame.RBatarang, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_AttachToBelt;
-    /// <summary>
-    /// Function: AttachToBelt
-    /// </summary>
     public unsafe override void AttachToBelt()
     {
         if (__name_AttachToBelt.Index == 0) __name_AttachToBelt = new("AttachToBelt");
@@ -134,9 +114,6 @@ public partial class RCwBolas : BmSDK.BmGame.RBatarang, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_GetGadgetCamera;
-    /// <summary>
-    /// Function: GetGadgetCamera
-    /// </summary>
     public unsafe override BmSDK.FName GetGadgetCamera(bool InSoftCover = default, BmSDK.BmGame.RInventoryGadget.CoverCornerType CornerType = default)
     {
         if (__name_GetGadgetCamera.Index == 0) __name_GetGadgetCamera = new("GetGadgetCamera");
@@ -149,9 +126,6 @@ public partial class RCwBolas : BmSDK.BmGame.RBatarang, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_GetThrowFinishPose;
-    /// <summary>
-    /// Function: GetThrowFinishPose
-    /// </summary>
     public unsafe override BmSDK.FName GetThrowFinishPose(out BmSDK.BmGame.RInventoryGadget.PlayerWantsToCrouch StanceIsCrouched, out BmSDK.BmGame.RAnimUtil.EMirrorChoice MirroredNess)
     {
         if (__name_GetThrowFinishPose.Index == 0) __name_GetThrowFinishPose = new("GetThrowFinishPose");
@@ -164,9 +138,6 @@ public partial class RCwBolas : BmSDK.BmGame.RBatarang, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_GetPrimedPose;
-    /// <summary>
-    /// Function: GetPrimedPose
-    /// </summary>
     public unsafe override BmSDK.FName GetPrimedPose(out BmSDK.BmGame.RInventoryGadget.PlayerWantsToCrouch StanceIsCrouched, out BmSDK.BmGame.RAnimUtil.EMirrorChoice MirroredNess, bool InSoftCover, BmSDK.BmGame.RInventoryGadget.CoverCornerType CornerType, out BmSDK.FName OutCapeState)
     {
         if (__name_GetPrimedPose.Index == 0) __name_GetPrimedPose = new("GetPrimedPose");
@@ -182,9 +153,6 @@ public partial class RCwBolas : BmSDK.BmGame.RBatarang, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_PostBeginPlay;
-    /// <summary>
-    /// Function: PostBeginPlay
-    /// </summary>
     public unsafe override void PostBeginPlay()
     {
         if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
@@ -194,18 +162,12 @@ public partial class RCwBolas : BmSDK.BmGame.RBatarang, BmSDK.IGameObject
         return;
     }
 
-    /// <summary>
-    /// ComponentProperty: HandleMesh
-    /// </summary>
     public unsafe BmSDK.Engine.SkeletalMeshComponent HandleMesh
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.SkeletalMeshComponent>(Ptr + 1292); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1292); }
     }
 
-    /// <summary>
-    /// ComponentProperty: XrayMaskHandleMesh
-    /// </summary>
     public unsafe BmSDK.Engine.SkeletalMeshComponent XrayMaskHandleMesh
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.SkeletalMeshComponent>(Ptr + 1296); }

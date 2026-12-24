@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: LevelStreamingVolume<br/>
-/// (size = 496)
-/// (flags = 142606482)
+/// Used to affect level streaming in the game and level visibility in the editor.
 /// </summary>
 public partial class LevelStreamingVolume : BmSDK.Engine.Volume, BmSDK.IGameObject
 {
@@ -80,7 +75,7 @@ public partial class LevelStreamingVolume : BmSDK.Engine.Volume, BmSDK.IGameObje
 
     private static BmSDK.FName __name_OnToggle;
     /// <summary>
-    /// Function: OnToggle
+    /// Kismet support for toggling bDisabled.
     /// </summary>
     public unsafe override void OnToggle(BmSDK.Engine.SeqAct_Toggle Action)
     {
@@ -93,7 +88,7 @@ public partial class LevelStreamingVolume : BmSDK.Engine.Volume, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// Enum: EStreamingVolumeUsage
+    /// Enum for different usage cases of level streaming volumes.
     /// </summary>
     public enum EStreamingVolumeUsage : byte
     {
@@ -106,7 +101,7 @@ public partial class LevelStreamingVolume : BmSDK.Engine.Volume, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// ArrayProperty: StreamingLevels
+    /// Levels affected by this level streaming volume.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.LevelStreaming> StreamingLevels
     {
@@ -115,7 +110,7 @@ public partial class LevelStreamingVolume : BmSDK.Engine.Volume, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// BoolProperty: bEditorPreVisOnly
+    /// If TRUE, this streaming volume should only be used for editor streaming level previs.
     /// </summary>
     public unsafe bool bEditorPreVisOnly
     {
@@ -124,7 +119,7 @@ public partial class LevelStreamingVolume : BmSDK.Engine.Volume, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// BoolProperty: bDisabled
+    /// If TRUE, this streaming volume is ignored by the streaming volume code. Used to either disable a level streaming volume without disassociating it from the level, or to toggle the control of a level's streaming between Kismet and volume streaming.
     /// </summary>
     public unsafe bool bDisabled
     {
@@ -133,7 +128,7 @@ public partial class LevelStreamingVolume : BmSDK.Engine.Volume, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// BoolProperty: bTestDistanceToVolume
+    /// If TRUE, level will stream when closer than TestVolumeDistance to the volume.
     /// </summary>
     public unsafe bool bTestDistanceToVolume
     {
@@ -142,7 +137,7 @@ public partial class LevelStreamingVolume : BmSDK.Engine.Volume, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// ByteProperty: StreamingUsage
+    /// Determines what this volume is used for, e.g. whether to control loading, loading and visibility or just visibilty (blocking on load)
     /// </summary>
     public unsafe BmSDK.Engine.LevelStreamingVolume.EStreamingVolumeUsage StreamingUsage
     {
@@ -150,9 +145,6 @@ public partial class LevelStreamingVolume : BmSDK.Engine.Volume, BmSDK.IGameObje
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 488); }
     }
 
-    /// <summary>
-    /// ByteProperty: Usage
-    /// </summary>
     public unsafe BmSDK.Engine.LevelStreamingVolume.EStreamingVolumeUsage Usage
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.LevelStreamingVolume.EStreamingVolumeUsage>(Ptr + 489); }
@@ -160,7 +152,7 @@ public partial class LevelStreamingVolume : BmSDK.Engine.Volume, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// FloatProperty: TestVolumeDistance
+    /// If bTestDistanceToVolume is TRUE, level will stream in if closer than this to volume.
     /// </summary>
     public unsafe float TestVolumeDistance
     {
@@ -168,15 +160,9 @@ public partial class LevelStreamingVolume : BmSDK.Engine.Volume, BmSDK.IGameObje
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 492); }
     }
 
-    /// <summary>
-    /// Struct: FCheckpointRecord
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 4)]
     public partial record struct FCheckpointRecord
     {
-        /// <summary>
-        /// BoolProperty: bDisabled
-        /// </summary>
         public unsafe bool bDisabled
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 1) != 0; }; }

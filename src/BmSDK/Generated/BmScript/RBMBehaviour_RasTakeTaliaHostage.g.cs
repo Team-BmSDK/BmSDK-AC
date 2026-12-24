@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RBMBehaviour_RasTakeTaliaHostage<br/>
-/// (size = 460)
-/// (flags = 8396818)
-/// </summary>
 public partial class RBMBehaviour_RasTakeTaliaHostage : BmSDK.BmGame.RBMBehaviour, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBMBehaviour_RasTakeTaliaHostage : BmSDK.BmGame.RBMBehaviou
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_OnDeactivate;
-    /// <summary>
-    /// Function: OnDeactivate
-    /// </summary>
     public unsafe override void OnDeactivate()
     {
         if (__name_OnDeactivate.Index == 0) __name_OnDeactivate = new("OnDeactivate");
@@ -92,9 +81,6 @@ public partial class RBMBehaviour_RasTakeTaliaHostage : BmSDK.BmGame.RBMBehaviou
     }
 
     private static BmSDK.Function __fn_DrawBat;
-    /// <summary>
-    /// Function: DrawBat
-    /// </summary>
     public unsafe virtual void DrawBat()
     {
         if (__fn_DrawBat?.IsValid != true) __fn_DrawBat = this.FindFunction("DrawBat", true);
@@ -105,9 +91,6 @@ public partial class RBMBehaviour_RasTakeTaliaHostage : BmSDK.BmGame.RBMBehaviou
     }
 
     private static BmSDK.Function __fn_BringInCinematicBatarang;
-    /// <summary>
-    /// Function: BringInCinematicBatarang
-    /// </summary>
     public unsafe virtual void BringInCinematicBatarang()
     {
         if (__fn_BringInCinematicBatarang?.IsValid != true) __fn_BringInCinematicBatarang = this.FindFunction("BringInCinematicBatarang", true);
@@ -118,9 +101,6 @@ public partial class RBMBehaviour_RasTakeTaliaHostage : BmSDK.BmGame.RBMBehaviou
     }
 
     private static BmSDK.Function __fn_PlayCameraAnim;
-    /// <summary>
-    /// Function: PlayCameraAnim
-    /// </summary>
     public unsafe virtual void PlayCameraAnim(BmSDK.BmGame.RPlayerController PC, System.Numerics.Vector3 CamRootLocation, BmSDK.Rotator CamRootRotation, BmSDK.FName AnimName, BmSDK.Engine.AnimSet TheAnimSet)
     {
         if (__fn_PlayCameraAnim?.IsValid != true) __fn_PlayCameraAnim = this.FindFunction("PlayCameraAnim", true);
@@ -136,9 +116,6 @@ public partial class RBMBehaviour_RasTakeTaliaHostage : BmSDK.BmGame.RBMBehaviou
     }
 
     private static BmSDK.Function __fn_DestroyThrownBatarang;
-    /// <summary>
-    /// Function: DestroyThrownBatarang
-    /// </summary>
     public unsafe virtual void DestroyThrownBatarang()
     {
         if (__fn_DestroyThrownBatarang?.IsValid != true) __fn_DestroyThrownBatarang = this.FindFunction("DestroyThrownBatarang", true);
@@ -149,9 +126,6 @@ public partial class RBMBehaviour_RasTakeTaliaHostage : BmSDK.BmGame.RBMBehaviou
     }
 
     private static BmSDK.Function __fn_BatarangHit;
-    /// <summary>
-    /// Function: BatarangHit
-    /// </summary>
     public unsafe virtual void BatarangHit()
     {
         if (__fn_BatarangHit?.IsValid != true) __fn_BatarangHit = this.FindFunction("BatarangHit", true);
@@ -162,9 +136,6 @@ public partial class RBMBehaviour_RasTakeTaliaHostage : BmSDK.BmGame.RBMBehaviou
     }
 
     private static BmSDK.Function __fn_DestroyCinematicBatarang;
-    /// <summary>
-    /// Function: DestroyCinematicBatarang
-    /// </summary>
     public unsafe virtual void DestroyCinematicBatarang()
     {
         if (__fn_DestroyCinematicBatarang?.IsValid != true) __fn_DestroyCinematicBatarang = this.FindFunction("DestroyCinematicBatarang", true);
@@ -175,9 +146,6 @@ public partial class RBMBehaviour_RasTakeTaliaHostage : BmSDK.BmGame.RBMBehaviou
     }
 
     private static BmSDK.Function __fn_DestroyDagger;
-    /// <summary>
-    /// Function: DestroyDagger
-    /// </summary>
     public unsafe virtual void DestroyDagger()
     {
         if (__fn_DestroyDagger?.IsValid != true) __fn_DestroyDagger = this.FindFunction("DestroyDagger", true);
@@ -188,9 +156,6 @@ public partial class RBMBehaviour_RasTakeTaliaHostage : BmSDK.BmGame.RBMBehaviou
     }
 
     private static BmSDK.Function __fn_InTheFace;
-    /// <summary>
-    /// Function: InTheFace
-    /// </summary>
     public unsafe virtual void InTheFace()
     {
         if (__fn_InTheFace?.IsValid != true) __fn_InTheFace = this.FindFunction("InTheFace", true);
@@ -201,9 +166,6 @@ public partial class RBMBehaviour_RasTakeTaliaHostage : BmSDK.BmGame.RBMBehaviou
     }
 
     private static BmSDK.Function __fn_FinalSlowmo;
-    /// <summary>
-    /// Function: FinalSlowmo
-    /// </summary>
     public unsafe virtual void FinalSlowmo()
     {
         if (__fn_FinalSlowmo?.IsValid != true) __fn_FinalSlowmo = this.FindFunction("FinalSlowmo", true);
@@ -214,9 +176,6 @@ public partial class RBMBehaviour_RasTakeTaliaHostage : BmSDK.BmGame.RBMBehaviou
     }
 
     private static BmSDK.Function __fn_NormalSpeed;
-    /// <summary>
-    /// Function: NormalSpeed
-    /// </summary>
     public unsafe virtual void NormalSpeed()
     {
         if (__fn_NormalSpeed?.IsValid != true) __fn_NormalSpeed = this.FindFunction("NormalSpeed", true);
@@ -227,9 +186,6 @@ public partial class RBMBehaviour_RasTakeTaliaHostage : BmSDK.BmGame.RBMBehaviou
     }
 
     private static BmSDK.Function __fn_SlowMo;
-    /// <summary>
-    /// Function: SlowMo
-    /// </summary>
     public unsafe virtual void SlowMo()
     {
         if (__fn_SlowMo?.IsValid != true) __fn_SlowMo = this.FindFunction("SlowMo", true);
@@ -240,9 +196,6 @@ public partial class RBMBehaviour_RasTakeTaliaHostage : BmSDK.BmGame.RBMBehaviou
     }
 
     private static BmSDK.Function __fn_SpawnDagger;
-    /// <summary>
-    /// Function: SpawnDagger
-    /// </summary>
     public unsafe virtual void SpawnDagger()
     {
         if (__fn_SpawnDagger?.IsValid != true) __fn_SpawnDagger = this.FindFunction("SpawnDagger", true);
@@ -253,9 +206,6 @@ public partial class RBMBehaviour_RasTakeTaliaHostage : BmSDK.BmGame.RBMBehaviou
     }
 
     private static BmSDK.Function __fn_SpeechStart;
-    /// <summary>
-    /// Function: SpeechStart
-    /// </summary>
     public unsafe virtual void SpeechStart()
     {
         if (__fn_SpeechStart?.IsValid != true) __fn_SpeechStart = this.FindFunction("SpeechStart", true);
@@ -266,9 +216,6 @@ public partial class RBMBehaviour_RasTakeTaliaHostage : BmSDK.BmGame.RBMBehaviou
     }
 
     private static BmSDK.Function __fn_Killed;
-    /// <summary>
-    /// Function: Killed
-    /// </summary>
     public unsafe virtual void Killed()
     {
         if (__fn_Killed?.IsValid != true) __fn_Killed = this.FindFunction("Killed", true);
@@ -278,120 +225,78 @@ public partial class RBMBehaviour_RasTakeTaliaHostage : BmSDK.BmGame.RBMBehaviou
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: Talia
-    /// </summary>
     public unsafe BmSDK.BmGame.RPawnFriendly Talia
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPawnFriendly>(Ptr + 396); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 396); }
     }
 
-    /// <summary>
-    /// ObjectProperty: Ras
-    /// </summary>
     public unsafe BmSDK.BmScript.RPawnBossRas Ras
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmScript.RPawnBossRas>(Ptr + 400); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 400); }
     }
 
-    /// <summary>
-    /// StructProperty: RasAnimID
-    /// </summary>
     public unsafe ref BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId RasAnimID
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId>(Ptr + 404);
 
-    /// <summary>
-    /// StructProperty: TranslationVelocity
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 TranslationVelocity
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 408);
 
-    /// <summary>
-    /// FloatProperty: YawVelocity
-    /// </summary>
     public unsafe float YawVelocity
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 420); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 420); }
     }
 
-    /// <summary>
-    /// FloatProperty: DriftSpeed
-    /// </summary>
     public unsafe float DriftSpeed
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 424); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 424); }
     }
 
-    /// <summary>
-    /// FloatProperty: LastFollow
-    /// </summary>
     public unsafe float LastFollow
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 428); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 428); }
     }
 
-    /// <summary>
-    /// FloatProperty: DistanceToMaintain
-    /// </summary>
     public unsafe float DistanceToMaintain
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 432); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 432); }
     }
 
-    /// <summary>
-    /// FloatProperty: PauseTime
-    /// </summary>
     public unsafe float PauseTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 436); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 436); }
     }
 
-    /// <summary>
-    /// FloatProperty: TimeTillTaunt
-    /// </summary>
     public unsafe float TimeTillTaunt
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 440); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 440); }
     }
 
-    /// <summary>
-    /// ObjectProperty: Dagger
-    /// </summary>
     public unsafe BmSDK.BmScript.RBMWeaponRasDagger Dagger
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmScript.RBMWeaponRasDagger>(Ptr + 444); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 444); }
     }
 
-    /// <summary>
-    /// ObjectProperty: DummyBackarang
-    /// </summary>
     public unsafe BmSDK.BmScript.RBMCombatThrownObject_CinematicBatarang DummyBackarang
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmScript.RBMCombatThrownObject_CinematicBatarang>(Ptr + 448); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 448); }
     }
 
-    /// <summary>
-    /// ComponentProperty: BackarangTrail
-    /// </summary>
     public unsafe BmSDK.Engine.ParticleSystemComponent BackarangTrail
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.ParticleSystemComponent>(Ptr + 452); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 452); }
     }
 
-    /// <summary>
-    /// ObjectProperty: BackarangTemplate
-    /// </summary>
     public unsafe BmSDK.Engine.ParticleSystem BackarangTemplate
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.ParticleSystem>(Ptr + 456); }

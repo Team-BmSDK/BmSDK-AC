@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RBMBehaviour_HarleyDodgeProjectile_PDLC<br/>
-/// (size = 456)
-/// (flags = 8210)
-/// </summary>
 public partial class RBMBehaviour_HarleyDodgeProjectile_PDLC : BmSDK.BmScript.RBMBehaviour_HarleyDodgeProjectile, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,33 +70,21 @@ public partial class RBMBehaviour_HarleyDodgeProjectile_PDLC : BmSDK.BmScript.RB
         where TComponent : class, Framework.IScriptComponent<RBMBehaviour_HarleyDodgeProjectile_PDLC>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// BoolProperty: bFinishedTransIn
-    /// </summary>
     public unsafe bool bFinishedTransIn
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 428) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 428); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 428); }
     }
 
-    /// <summary>
-    /// BoolProperty: bInTransOut
-    /// </summary>
     public unsafe bool bInTransOut
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 428) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 428); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 428); }
     }
 
-    /// <summary>
-    /// StructProperty: StartLoc
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 StartLoc
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 432);
 
-    /// <summary>
-    /// StructProperty: StartRot
-    /// </summary>
     public unsafe ref BmSDK.Rotator StartRot
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Rotator>(Ptr + 444);
 }

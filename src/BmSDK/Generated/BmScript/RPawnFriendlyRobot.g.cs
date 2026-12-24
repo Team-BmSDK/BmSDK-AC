@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RPawnFriendlyRobot<br/>
-/// (size = 2808)
-/// (flags = 10485814)
-/// </summary>
 public partial class RPawnFriendlyRobot : BmSDK.BmGame.RPawnFriendlyRobotBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RPawnFriendlyRobot : BmSDK.BmGame.RPawnFriendlyRobotBase, B
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_SetBrainElectricityActive;
-    /// <summary>
-    /// Function: SetBrainElectricityActive
-    /// </summary>
     public unsafe virtual void SetBrainElectricityActive(bool make_active)
     {
         if (__fn_SetBrainElectricityActive?.IsValid != true) __fn_SetBrainElectricityActive = this.FindFunction("SetBrainElectricityActive", true);
@@ -93,9 +82,6 @@ public partial class RPawnFriendlyRobot : BmSDK.BmGame.RPawnFriendlyRobotBase, B
     }
 
     private static BmSDK.Function __fn_ExplodeFx;
-    /// <summary>
-    /// Function: ExplodeFx
-    /// </summary>
     public unsafe virtual void ExplodeFx()
     {
         if (__fn_ExplodeFx?.IsValid != true) __fn_ExplodeFx = this.FindFunction("ExplodeFx", true);
@@ -106,9 +92,6 @@ public partial class RPawnFriendlyRobot : BmSDK.BmGame.RPawnFriendlyRobotBase, B
     }
 
     private static BmSDK.FName __name_ScanComplete;
-    /// <summary>
-    /// Function: ScanComplete
-    /// </summary>
     public unsafe override void ScanComplete()
     {
         if (__name_ScanComplete.Index == 0) __name_ScanComplete = new("ScanComplete");
@@ -119,9 +102,6 @@ public partial class RPawnFriendlyRobot : BmSDK.BmGame.RPawnFriendlyRobotBase, B
     }
 
     private static BmSDK.Function __fn_SetInDisabledState;
-    /// <summary>
-    /// Function: SetInDisabledState
-    /// </summary>
     public unsafe virtual void SetInDisabledState()
     {
         if (__fn_SetInDisabledState?.IsValid != true) __fn_SetInDisabledState = this.FindFunction("SetInDisabledState", true);
@@ -132,9 +112,6 @@ public partial class RPawnFriendlyRobot : BmSDK.BmGame.RPawnFriendlyRobotBase, B
     }
 
     private static BmSDK.FName __name_ScanningBegins;
-    /// <summary>
-    /// Function: ScanningBegins
-    /// </summary>
     public unsafe override void ScanningBegins()
     {
         if (__name_ScanningBegins.Index == 0) __name_ScanningBegins = new("ScanningBegins");
@@ -145,9 +122,6 @@ public partial class RPawnFriendlyRobot : BmSDK.BmGame.RPawnFriendlyRobotBase, B
     }
 
     private static BmSDK.FName __name_SetInXrayMode;
-    /// <summary>
-    /// Function: SetInXrayMode
-    /// </summary>
     public unsafe override void SetInXrayMode(bool show, bool bForceOff)
     {
         if (__name_SetInXrayMode.Index == 0) __name_SetInXrayMode = new("SetInXrayMode");
@@ -160,9 +134,6 @@ public partial class RPawnFriendlyRobot : BmSDK.BmGame.RPawnFriendlyRobotBase, B
     }
 
     private static BmSDK.FName __name_InitDisabledRobot;
-    /// <summary>
-    /// Function: InitDisabledRobot
-    /// </summary>
     public unsafe override void InitDisabledRobot()
     {
         if (__name_InitDisabledRobot.Index == 0) __name_InitDisabledRobot = new("InitDisabledRobot");
@@ -173,9 +144,6 @@ public partial class RPawnFriendlyRobot : BmSDK.BmGame.RPawnFriendlyRobotBase, B
     }
 
     private static BmSDK.FName __name_InitRobot;
-    /// <summary>
-    /// Function: InitRobot
-    /// </summary>
     public unsafe override void InitRobot()
     {
         if (__name_InitRobot.Index == 0) __name_InitRobot = new("InitRobot");
@@ -186,9 +154,6 @@ public partial class RPawnFriendlyRobot : BmSDK.BmGame.RPawnFriendlyRobotBase, B
     }
 
     private static BmSDK.FName __name_PostBeginPlay;
-    /// <summary>
-    /// Function: PostBeginPlay
-    /// </summary>
     public unsafe override void PostBeginPlay()
     {
         if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
@@ -198,45 +163,30 @@ public partial class RPawnFriendlyRobot : BmSDK.BmGame.RPawnFriendlyRobotBase, B
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: EyeMaterialConstant
-    /// </summary>
     public unsafe BmSDK.Engine.MaterialInstanceConstant EyeMaterialConstant
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.MaterialInstanceConstant>(Ptr + 2788); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 2788); }
     }
 
-    /// <summary>
-    /// ComponentProperty: BrainElectricityFX
-    /// </summary>
     public unsafe BmSDK.Engine.ParticleSystemComponent BrainElectricityFX
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.ParticleSystemComponent>(Ptr + 2792); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 2792); }
     }
 
-    /// <summary>
-    /// BoolProperty: bBrainElectricityActive
-    /// </summary>
     public unsafe bool bBrainElectricityActive
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 2796) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 2796); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 2796); }
     }
 
-    /// <summary>
-    /// ObjectProperty: ExplosionFX
-    /// </summary>
     public unsafe BmSDK.Engine.ParticleSystem ExplosionFX
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.ParticleSystem>(Ptr + 2800); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 2800); }
     }
 
-    /// <summary>
-    /// ObjectProperty: ExplosionSound
-    /// </summary>
     public unsafe BmSDK.Engine.AkEvent ExplosionSound
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AkEvent>(Ptr + 2804); }

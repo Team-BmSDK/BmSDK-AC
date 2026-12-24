@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: AkHash<br/>
-/// (size = 48)
-/// (flags = 134217874)
-/// </summary>
 public partial class AkHash : BmSDK.GameObject, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class AkHash : BmSDK.GameObject, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_GetOriginalNameString;
-    /// <summary>
-    /// Function: GetOriginalNameString
-    /// </summary>
     public unsafe virtual BmSDK.FString GetOriginalNameString()
     {
         if (__fn_GetOriginalNameString?.IsValid != true) __fn_GetOriginalNameString = this.FindFunction("GetOriginalNameString", true);
@@ -98,9 +87,6 @@ public partial class AkHash : BmSDK.GameObject, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(paramsPtr + 0);
     }
 
-    /// <summary>
-    /// IntProperty: HashValue
-    /// </summary>
     public unsafe int HashValue
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 44); }

@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK;
 
 /// <summary>
-/// Class: State<br/>
-/// (size = 180)
-/// (flags = 268435584)
+/// An UnrealScript state.
 /// </summary>
 public partial class State : BmSDK.Struct, BmSDK.IGameObject
 {

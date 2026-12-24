@@ -1,12 +1,23 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK;
 
 /// <summary>
-/// ABSTRACT Class: Commandlet<br/>
-/// (size = 108)
-/// (flags = 134217915)
+/// UnrealScript Commandlet (command-line applet) class.
+/// <para/>
+/// Commandlets are executed from the ucc.exe command line utility, using the following syntax:
+/// <para/>
+/// yourgame.exe package_name.commandlet_class_name [parm=value]...
+/// <para/>
+/// for example:
+/// <para/>
+/// yourgame.exe Core.HelloWorldCommandlet
+/// <br/>yourgame.exe UnrealEd.MakeCommandlet
+/// <para/>
+/// As a convenience, if a user tries to run a commandlet and the exact name he types isn't found, then ucc.exe appends the text "commandlet" onto the name and tries again. Therefore, the following shortcuts perform identically to the above:
+/// <para/>
+/// yourgame.exe Core.HelloWorld
+/// <br/>yourgame.exe UnrealEd.Make
+/// <para/>
+/// Commandlets are executed in a "raw" UnrealScript environment, in which the game isn't loaded, the client code isn't loaded, no levels are loaded, and no actors exist.
 /// </summary>
 public partial class Commandlet : BmSDK.GameObject, BmSDK.IGameObject
 {
@@ -75,8 +86,11 @@ public partial class Commandlet : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.FName __name_Main;
     /// <summary>
-    /// Function: Main
+    /// Entry point for your commandlet
     /// </summary>
+    /// <param name="Params">
+    /// the string containing the parameters for the commandlet
+    /// </param>
     public unsafe virtual int Main(BmSDK.FString Params)
     {
         if (__name_Main.Index == 0) __name_Main = new("Main");
@@ -88,7 +102,7 @@ public partial class Commandlet : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StrProperty: HelpDescription
+    /// Description of the commandlet's purpose
     /// </summary>
     public unsafe BmSDK.FString HelpDescription
     {
@@ -97,7 +111,7 @@ public partial class Commandlet : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StrProperty: HelpUsage
+    /// Usage template to show for "ucc help"
     /// </summary>
     public unsafe BmSDK.FString HelpUsage
     {
@@ -106,7 +120,7 @@ public partial class Commandlet : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StrProperty: HelpWebLink
+    /// Hyperlink for more info
     /// </summary>
     public unsafe BmSDK.FString HelpWebLink
     {
@@ -115,7 +129,7 @@ public partial class Commandlet : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: HelpParamNames
+    /// The name of the parameter the commandlet takes
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.FString> HelpParamNames
     {
@@ -124,7 +138,7 @@ public partial class Commandlet : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: HelpParamDescriptions
+    /// The description of the parameter
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.FString> HelpParamDescriptions
     {
@@ -133,7 +147,7 @@ public partial class Commandlet : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: IsServer
+    /// Whether to load objects required in server, client, and editor context. If IsEditor is set to false, then a UGameEngine (or whatever the value of Engine.Engine.GameEngine is) will be created for the commandlet instead of a UEditorEngine (or Engine.Engine.EditorEngine), unless the commandlet overrides the CreateCustomEngine method.
     /// </summary>
     public unsafe bool IsServer
     {
@@ -142,7 +156,7 @@ public partial class Commandlet : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: IsClient
+    /// Whether to load objects required in server, client, and editor context. If IsEditor is set to false, then a UGameEngine (or whatever the value of Engine.Engine.GameEngine is) will be created for the commandlet instead of a UEditorEngine (or Engine.Engine.EditorEngine), unless the commandlet overrides the CreateCustomEngine method.
     /// </summary>
     public unsafe bool IsClient
     {
@@ -151,7 +165,7 @@ public partial class Commandlet : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: IsEditor
+    /// Whether to load objects required in server, client, and editor context. If IsEditor is set to false, then a UGameEngine (or whatever the value of Engine.Engine.GameEngine is) will be created for the commandlet instead of a UEditorEngine (or Engine.Engine.EditorEngine), unless the commandlet overrides the CreateCustomEngine method.
     /// </summary>
     public unsafe bool IsEditor
     {
@@ -160,7 +174,7 @@ public partial class Commandlet : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: LogToConsole
+    /// Whether to redirect standard log to the console
     /// </summary>
     public unsafe bool LogToConsole
     {
@@ -169,7 +183,7 @@ public partial class Commandlet : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: ShowErrorCount
+    /// Whether to show standard error and warning count on exit
     /// </summary>
     public unsafe bool ShowErrorCount
     {

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RGFxMovieUI_PauseOptionsControls<br/>
-/// (size = 676)
-/// (flags = 18)
-/// </summary>
 public partial class RGFxMovieUI_PauseOptionsControls : BmSDK.BmGame.RGFxMovieUI_PauseBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RGFxMovieUI_PauseOptionsControls : BmSDK.BmGame.RGFxMovieUI
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_OnClicked;
-    /// <summary>
-    /// Function: OnClicked
-    /// </summary>
     public unsafe override void OnClicked(int Id)
     {
         if (__name_OnClicked.Index == 0) __name_OnClicked = new("OnClicked");
@@ -93,9 +82,6 @@ public partial class RGFxMovieUI_PauseOptionsControls : BmSDK.BmGame.RGFxMovieUI
     }
 
     private static BmSDK.Function __fn_IsControllerImageLoaded;
-    /// <summary>
-    /// Function: IsControllerImageLoaded
-    /// </summary>
     public unsafe virtual bool IsControllerImageLoaded()
     {
         if (__fn_IsControllerImageLoaded?.IsValid != true) __fn_IsControllerImageLoaded = this.FindFunction("IsControllerImageLoaded", true);
@@ -106,9 +92,6 @@ public partial class RGFxMovieUI_PauseOptionsControls : BmSDK.BmGame.RGFxMovieUI
     }
 
     private static BmSDK.FName __name_ControllerImageLoaded_CB;
-    /// <summary>
-    /// Function: ControllerImageLoaded_CB
-    /// </summary>
     public unsafe override void ControllerImageLoaded_CB()
     {
         if (__name_ControllerImageLoaded_CB.Index == 0) __name_ControllerImageLoaded_CB = new("ControllerImageLoaded_CB");
@@ -119,9 +102,6 @@ public partial class RGFxMovieUI_PauseOptionsControls : BmSDK.BmGame.RGFxMovieUI
     }
 
     private static BmSDK.FName __name_CloseScreen;
-    /// <summary>
-    /// Function: CloseScreen
-    /// </summary>
     public unsafe override void CloseScreen()
     {
         if (__name_CloseScreen.Index == 0) __name_CloseScreen = new("CloseScreen");
@@ -132,9 +112,6 @@ public partial class RGFxMovieUI_PauseOptionsControls : BmSDK.BmGame.RGFxMovieUI
     }
 
     private static BmSDK.FName __name_Init;
-    /// <summary>
-    /// Function: Init
-    /// </summary>
     public unsafe override void Init(BmSDK.Engine.LocalPlayer LocPlay = default)
     {
         if (__name_Init.Index == 0) __name_Init = new("Init");
@@ -145,9 +122,6 @@ public partial class RGFxMovieUI_PauseOptionsControls : BmSDK.BmGame.RGFxMovieUI
         return;
     }
 
-    /// <summary>
-    /// BoolProperty: bLoadedControllerImage
-    /// </summary>
     public unsafe bool bLoadedControllerImage
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 672) & 1) != 0; }

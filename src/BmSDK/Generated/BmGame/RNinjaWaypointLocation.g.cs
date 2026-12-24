@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RNinjaWaypointLocation<br/>
-/// (size = 472)
-/// (flags = 8389138)
-/// </summary>
 public partial class RNinjaWaypointLocation : BmSDK.BmGame.RDummyTarget, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RNinjaWaypointLocation : BmSDK.BmGame.RDummyTarget, BmSDK.I
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_WaypointReached;
-    /// <summary>
-    /// Function: WaypointReached
-    /// </summary>
     public unsafe virtual void WaypointReached()
     {
         if (__fn_WaypointReached?.IsValid != true) __fn_WaypointReached = this.FindFunction("WaypointReached", true);
@@ -91,78 +80,51 @@ public partial class RNinjaWaypointLocation : BmSDK.BmGame.RDummyTarget, BmSDK.I
         return;
     }
 
-    /// <summary>
-    /// IntProperty: iIndex
-    /// </summary>
     public unsafe int iIndex
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 428); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 428); }
     }
 
-    /// <summary>
-    /// FloatProperty: fDistanceAlongPath
-    /// </summary>
     public unsafe float fDistanceAlongPath
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 432); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 432); }
     }
 
-    /// <summary>
-    /// FloatProperty: fDistanceToNextWaypoint
-    /// </summary>
     public unsafe float fDistanceToNextWaypoint
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 436); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 436); }
     }
 
-    /// <summary>
-    /// StructProperty: vNormalToNextWaypoint
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 vNormalToNextWaypoint
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 440);
 
-    /// <summary>
-    /// FloatProperty: OverrideMinDistanceFromBatman
-    /// </summary>
     public unsafe float OverrideMinDistanceFromBatman
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 452); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 452); }
     }
 
-    /// <summary>
-    /// FloatProperty: OverrideMaxDistanceFromBatman
-    /// </summary>
     public unsafe float OverrideMaxDistanceFromBatman
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 456); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 456); }
     }
 
-    /// <summary>
-    /// FloatProperty: OverrideWalkingSpeed
-    /// </summary>
     public unsafe float OverrideWalkingSpeed
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 460); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 460); }
     }
 
-    /// <summary>
-    /// FloatProperty: OverrideSprintingSpeed
-    /// </summary>
     public unsafe float OverrideSprintingSpeed
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 464); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 464); }
     }
 
-    /// <summary>
-    /// FloatProperty: WaitAtThisWaypointUntilBatmanThisClose
-    /// </summary>
     public unsafe float WaitAtThisWaypointUntilBatmanThisClose
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 468); }

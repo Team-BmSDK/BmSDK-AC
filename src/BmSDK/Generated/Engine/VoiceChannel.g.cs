@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: VoiceChannel<br/>
-/// (size = 100)
-/// (flags = 268435592)
+/// This channel is responsible for passing voice data as part of our network data
 /// </summary>
 public partial class VoiceChannel : BmSDK.Engine.Channel, BmSDK.IGameObject
 {

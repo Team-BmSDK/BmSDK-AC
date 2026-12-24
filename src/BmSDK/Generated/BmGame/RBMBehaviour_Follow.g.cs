@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RBMBehaviour_Follow<br/>
-/// (size = 421)
-/// (flags = 8210)
-/// </summary>
 public partial class RBMBehaviour_Follow : BmSDK.BmGame.RBMBehaviour, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBMBehaviour_Follow : BmSDK.BmGame.RBMBehaviour, BmSDK.IGam
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_SetPathToFollowActor;
-    /// <summary>
-    /// Function: SetPathToFollowActor
-    /// </summary>
     public unsafe virtual void SetPathToFollowActor()
     {
         if (__fn_SetPathToFollowActor?.IsValid != true) __fn_SetPathToFollowActor = this.FindFunction("SetPathToFollowActor", true);
@@ -92,9 +81,6 @@ public partial class RBMBehaviour_Follow : BmSDK.BmGame.RBMBehaviour, BmSDK.IGam
     }
 
     private static BmSDK.Function __fn_PathToFollowActorFailed;
-    /// <summary>
-    /// Function: PathToFollowActorFailed
-    /// </summary>
     public unsafe virtual void PathToFollowActorFailed(BmSDK.BmGame.RNavigationHandle NavH)
     {
         if (__fn_PathToFollowActorFailed?.IsValid != true) __fn_PathToFollowActorFailed = this.FindFunction("PathToFollowActorFailed", true);
@@ -106,9 +92,6 @@ public partial class RBMBehaviour_Follow : BmSDK.BmGame.RBMBehaviour, BmSDK.IGam
     }
 
     private static BmSDK.Function __fn_SetMoveToSpeed;
-    /// <summary>
-    /// Function: SetMoveToSpeed
-    /// </summary>
     public unsafe virtual void SetMoveToSpeed()
     {
         if (__fn_SetMoveToSpeed?.IsValid != true) __fn_SetMoveToSpeed = this.FindFunction("SetMoveToSpeed", true);
@@ -119,9 +102,6 @@ public partial class RBMBehaviour_Follow : BmSDK.BmGame.RBMBehaviour, BmSDK.IGam
     }
 
     private static BmSDK.FName __name_OnEndInterrupt;
-    /// <summary>
-    /// Function: OnEndInterrupt
-    /// </summary>
     public unsafe override void OnEndInterrupt()
     {
         if (__name_OnEndInterrupt.Index == 0) __name_OnEndInterrupt = new("OnEndInterrupt");
@@ -132,9 +112,6 @@ public partial class RBMBehaviour_Follow : BmSDK.BmGame.RBMBehaviour, BmSDK.IGam
     }
 
     private static BmSDK.Function __fn_InRange;
-    /// <summary>
-    /// Function: InRange
-    /// </summary>
     public unsafe virtual bool InRange()
     {
         if (__fn_InRange?.IsValid != true) __fn_InRange = this.FindFunction("InRange", true);
@@ -145,9 +122,6 @@ public partial class RBMBehaviour_Follow : BmSDK.BmGame.RBMBehaviour, BmSDK.IGam
     }
 
     private static BmSDK.Function __fn_ReleaseNavHandle;
-    /// <summary>
-    /// Function: ReleaseNavHandle
-    /// </summary>
     public unsafe virtual void ReleaseNavHandle()
     {
         if (__fn_ReleaseNavHandle?.IsValid != true) __fn_ReleaseNavHandle = this.FindFunction("ReleaseNavHandle", true);
@@ -158,9 +132,6 @@ public partial class RBMBehaviour_Follow : BmSDK.BmGame.RBMBehaviour, BmSDK.IGam
     }
 
     private static BmSDK.FName __name_OnDeactivate;
-    /// <summary>
-    /// Function: OnDeactivate
-    /// </summary>
     public unsafe override void OnDeactivate()
     {
         if (__name_OnDeactivate.Index == 0) __name_OnDeactivate = new("OnDeactivate");
@@ -171,9 +142,6 @@ public partial class RBMBehaviour_Follow : BmSDK.BmGame.RBMBehaviour, BmSDK.IGam
     }
 
     private static BmSDK.FName __name_OnActivate;
-    /// <summary>
-    /// Function: OnActivate
-    /// </summary>
     public unsafe override void OnActivate()
     {
         if (__name_OnActivate.Index == 0) __name_OnActivate = new("OnActivate");
@@ -183,9 +151,6 @@ public partial class RBMBehaviour_Follow : BmSDK.BmGame.RBMBehaviour, BmSDK.IGam
         return;
     }
 
-    /// <summary>
-    /// Enum: MoveSpeed
-    /// </summary>
     public enum MoveSpeed : byte
     {
         MOVESPEED_Walk = 0,
@@ -194,72 +159,48 @@ public partial class RBMBehaviour_Follow : BmSDK.BmGame.RBMBehaviour, BmSDK.IGam
         MOVESPEED_MAX = 3,
     }
 
-    /// <summary>
-    /// FloatProperty: FollowDist
-    /// </summary>
     public unsafe float FollowDist
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 396); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 396); }
     }
 
-    /// <summary>
-    /// ObjectProperty: FollowActor
-    /// </summary>
     public unsafe BmSDK.Engine.Actor FollowActor
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Actor>(Ptr + 400); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 400); }
     }
 
-    /// <summary>
-    /// BoolProperty: bFaceFollowActor
-    /// </summary>
     public unsafe bool bFaceFollowActor
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 404) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 404); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 404); }
     }
 
-    /// <summary>
-    /// BoolProperty: bNeverAvoid
-    /// </summary>
     public unsafe bool bNeverAvoid
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 404) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 404); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 404); }
     }
 
-    /// <summary>
-    /// FloatProperty: FollowDistSq
-    /// </summary>
     public unsafe float FollowDistSq
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 408); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 408); }
     }
 
-    /// <summary>
-    /// FloatProperty: NotInRangeTimer
-    /// </summary>
     public unsafe float NotInRangeTimer
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 412); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 412); }
     }
 
-    /// <summary>
-    /// ObjectProperty: NavHandle
-    /// </summary>
     public unsafe BmSDK.BmGame.RNavigationHandle NavHandle
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RNavigationHandle>(Ptr + 416); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 416); }
     }
 
-    /// <summary>
-    /// ByteProperty: Speed
-    /// </summary>
     public unsafe BmSDK.BmGame.RBMBehaviour_Follow.MoveSpeed Speed
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RBMBehaviour_Follow.MoveSpeed>(Ptr + 420); }

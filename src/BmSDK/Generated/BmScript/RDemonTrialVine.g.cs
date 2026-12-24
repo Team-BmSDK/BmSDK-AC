@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RDemonTrialVine<br/>
-/// (size = 540)
-/// (flags = 8389138)
-/// </summary>
 public partial class RDemonTrialVine : BmSDK.BmGame.RSkeletalMeshActor, BmSDK.BmGame.RBatarangableInterface, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RDemonTrialVine : BmSDK.BmGame.RSkeletalMeshActor, BmSDK.Bm
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_Touch;
-    /// <summary>
-    /// Function: Touch
-    /// </summary>
     public unsafe override void Touch(BmSDK.Engine.Actor Other, BmSDK.Engine.PrimitiveComponent OtherComp, System.Numerics.Vector3 HitLocation, System.Numerics.Vector3 HitNormal)
     {
         if (__name_Touch.Index == 0) __name_Touch = new("Touch");
@@ -96,9 +85,6 @@ public partial class RDemonTrialVine : BmSDK.BmGame.RSkeletalMeshActor, BmSDK.Bm
     }
 
     private static BmSDK.FName __name_Bump;
-    /// <summary>
-    /// Function: Bump
-    /// </summary>
     public unsafe override void Bump(BmSDK.Engine.Actor Other, BmSDK.Engine.PrimitiveComponent OtherComp, System.Numerics.Vector3 HitNormal)
     {
         if (__name_Bump.Index == 0) __name_Bump = new("Bump");
@@ -112,9 +98,6 @@ public partial class RDemonTrialVine : BmSDK.BmGame.RSkeletalMeshActor, BmSDK.Bm
     }
 
     private static BmSDK.FName __name_Tick;
-    /// <summary>
-    /// Function: Tick
-    /// </summary>
     public unsafe override void Tick(float DeltaTime)
     {
         if (__name_Tick.Index == 0) __name_Tick = new("Tick");
@@ -126,9 +109,6 @@ public partial class RDemonTrialVine : BmSDK.BmGame.RSkeletalMeshActor, BmSDK.Bm
     }
 
     private static BmSDK.FName __name_TakeDamage;
-    /// <summary>
-    /// Function: TakeDamage
-    /// </summary>
     public unsafe override void TakeDamage(int Damage, BmSDK.Engine.Controller InstigatedBy, System.Numerics.Vector3 HitLocation, System.Numerics.Vector3 Momentum, BmSDK.Class DamageType, BmSDK.Engine.Actor.FTraceHitInfo HitInfo = default, BmSDK.Engine.Actor DamageCauser = default)
     {
         if (__name_TakeDamage.Index == 0) __name_TakeDamage = new("TakeDamage");
@@ -146,9 +126,6 @@ public partial class RDemonTrialVine : BmSDK.BmGame.RSkeletalMeshActor, BmSDK.Bm
     }
 
     private static BmSDK.Function __fn_Hit;
-    /// <summary>
-    /// Function: Hit
-    /// </summary>
     public unsafe virtual void Hit()
     {
         if (__fn_Hit?.IsValid != true) __fn_Hit = this.FindFunction("Hit", true);
@@ -159,9 +136,6 @@ public partial class RDemonTrialVine : BmSDK.BmGame.RSkeletalMeshActor, BmSDK.Bm
     }
 
     private static BmSDK.Function __fn_Grow;
-    /// <summary>
-    /// Function: Grow
-    /// </summary>
     public unsafe virtual void Grow()
     {
         if (__fn_Grow?.IsValid != true) __fn_Grow = this.FindFunction("Grow", true);
@@ -172,9 +146,6 @@ public partial class RDemonTrialVine : BmSDK.BmGame.RSkeletalMeshActor, BmSDK.Bm
     }
 
     private static BmSDK.FName __name_PostBeginPlay;
-    /// <summary>
-    /// Function: PostBeginPlay
-    /// </summary>
     public unsafe override void PostBeginPlay()
     {
         if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
@@ -185,9 +156,6 @@ public partial class RDemonTrialVine : BmSDK.BmGame.RSkeletalMeshActor, BmSDK.Bm
     }
 
     private static BmSDK.Function __fn_BlendToIdle;
-    /// <summary>
-    /// Function: BlendToIdle
-    /// </summary>
     public unsafe virtual void BlendToIdle()
     {
         if (__fn_BlendToIdle?.IsValid != true) __fn_BlendToIdle = this.FindFunction("BlendToIdle", true);
@@ -198,9 +166,6 @@ public partial class RDemonTrialVine : BmSDK.BmGame.RSkeletalMeshActor, BmSDK.Bm
     }
 
     private static BmSDK.Function __fn_IsBatarangable;
-    /// <summary>
-    /// Function: IsBatarangable
-    /// </summary>
     public unsafe virtual bool IsBatarangable()
     {
         if (__fn_IsBatarangable?.IsValid != true) __fn_IsBatarangable = this.FindFunction("IsBatarangable", true);
@@ -211,9 +176,6 @@ public partial class RDemonTrialVine : BmSDK.BmGame.RSkeletalMeshActor, BmSDK.Bm
     }
 
     private static BmSDK.Function __fn_GetBatarangSpeedBoost;
-    /// <summary>
-    /// Function: GetBatarangSpeedBoost
-    /// </summary>
     public unsafe virtual float GetBatarangSpeedBoost()
     {
         if (__fn_GetBatarangSpeedBoost?.IsValid != true) __fn_GetBatarangSpeedBoost = this.FindFunction("GetBatarangSpeedBoost", true);
@@ -224,9 +186,6 @@ public partial class RDemonTrialVine : BmSDK.BmGame.RSkeletalMeshActor, BmSDK.Bm
     }
 
     private static BmSDK.Function __fn_ForceHitAtEndOfFlight;
-    /// <summary>
-    /// Function: ForceHitAtEndOfFlight
-    /// </summary>
     public unsafe virtual bool ForceHitAtEndOfFlight()
     {
         if (__fn_ForceHitAtEndOfFlight?.IsValid != true) __fn_ForceHitAtEndOfFlight = this.FindFunction("ForceHitAtEndOfFlight", true);
@@ -237,9 +196,6 @@ public partial class RDemonTrialVine : BmSDK.BmGame.RSkeletalMeshActor, BmSDK.Bm
     }
 
     private static BmSDK.Function __fn_GetBatarangPriority;
-    /// <summary>
-    /// Function: GetBatarangPriority
-    /// </summary>
     public unsafe virtual float GetBatarangPriority()
     {
         if (__fn_GetBatarangPriority?.IsValid != true) __fn_GetBatarangPriority = this.FindFunction("GetBatarangPriority", true);
@@ -250,9 +206,6 @@ public partial class RDemonTrialVine : BmSDK.BmGame.RSkeletalMeshActor, BmSDK.Bm
     }
 
     private static BmSDK.Function __fn_GetBatarangTargetPosition;
-    /// <summary>
-    /// Function: GetBatarangTargetPosition
-    /// </summary>
     public unsafe virtual System.Numerics.Vector3 GetBatarangTargetPosition(System.Numerics.Vector3 AimLocation, System.Numerics.Vector3 AimDirection, bool bDuringTargetPhase = default)
     {
         if (__fn_GetBatarangTargetPosition?.IsValid != true) __fn_GetBatarangTargetPosition = this.FindFunction("GetBatarangTargetPosition", true);
@@ -265,63 +218,42 @@ public partial class RDemonTrialVine : BmSDK.BmGame.RSkeletalMeshActor, BmSDK.Bm
         return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 28);
     }
 
-    /// <summary>
-    /// ComponentProperty: WeakSpot
-    /// </summary>
     public unsafe BmSDK.Engine.StaticMeshComponent WeakSpot
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.StaticMeshComponent>(Ptr + 528); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 528); }
     }
 
-    /// <summary>
-    /// BoolProperty: bDestroyed
-    /// </summary>
     public unsafe bool bDestroyed
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 532) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 532); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 532); }
     }
 
-    /// <summary>
-    /// BoolProperty: bActive
-    /// </summary>
     public unsafe bool bActive
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 532) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 532); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 532); }
     }
 
-    /// <summary>
-    /// BoolProperty: bHasWeakSpot
-    /// </summary>
     public unsafe bool bHasWeakSpot
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 532) & 4) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 532); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 532); }
     }
 
-    /// <summary>
-    /// BoolProperty: bCanSlideUnder
-    /// </summary>
     public unsafe bool bCanSlideUnder
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 532) & 8) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 532); var newMask = value ? (currentMask | 8) : (currentMask & ~8); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 532); }
     }
 
-    /// <summary>
-    /// BoolProperty: bCanDiveOver
-    /// </summary>
     public unsafe bool bCanDiveOver
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 532) & 16) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 532); var newMask = value ? (currentMask | 16) : (currentMask & ~16); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 532); }
     }
 
-    /// <summary>
-    /// FloatProperty: TimeTillBlendToIdle
-    /// </summary>
     public unsafe float TimeTillBlendToIdle
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 536); }

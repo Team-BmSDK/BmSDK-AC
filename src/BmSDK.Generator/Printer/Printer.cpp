@@ -2,40 +2,52 @@
 #include "Printer.h"
 #include "Framework/ClassInfo.h"
 
+#include <regex>
+#include <sstream>
+
 int Printer::IndentLevel = 0;
 
-void Printer::PrintFile(const ClassInfo& _class, ostream& out)
+/// Finds an entry of the API reference, or an empty one. UnrealScript names are case-insensitive.
+static const json& FindDocs(const json& docs, const string& name)
 {
-    // Print preprocessor directives
-    Printer::Indent(out) << "#pragma warning disable CS0108" << endl;
-    Printer::Indent(out) << "#pragma warning disable CS1591" << endl;
-    out << endl;
+    static const json empty = json::object();
 
+    for (auto it = docs.begin(); it != docs.end(); ++it)
+    {
+        if (_stricmp(it.key().c_str(), name.c_str()) == 0)
+        {
+            return *it;
+        }
+    }
+
+    return empty;
+}
+
+void Printer::PrintFile(const ClassInfo& _class, const json& docs, ostream& out)
+{
     // Print namespace declaration
     Printer::Indent(out) << "namespace " << _class.PackageNameManaged << ";" << endl;
     out << endl;
+
+    auto& classDocs = FindDocs(FindDocs(docs, _class.PackageName), _class.Name);
 
     // Print type
     if (_class.IsInterface)
     {
         // Print interface declaration
-        Printer::PrintInterface(_class, out);
+        Printer::PrintInterface(_class, classDocs, out);
     }
     else
     {
         // Print class declaration
-        Printer::PrintClass(_class, out);
+        Printer::PrintClass(_class, classDocs, out);
     }
 }
 
-void Printer::PrintInterface(const ClassInfo& _class, ostream& out)
+void Printer::PrintInterface(const ClassInfo& _class, const json& docs, ostream& out)
 {
     // Print interface comment
-    Printer::Indent(out) << "/// <summary>" << endl;
-    Printer::Indent(out) << "/// Interface: " << _class.ManagedName << "<br/>" << endl;
-    Printer::Indent(out) << "/// (size = " << _class.PropertiesSize << ")" << endl;
-    Printer::Indent(out) << "/// (flags = " << _class.Flags << ")" << endl;
-    Printer::Indent(out) << "/// </summary>" << endl;
+    Printer::PrintSummary(docs, out);
 
     // Print interface declaration
     Printer::Indent(out) << "public partial interface " << _class.ManagedName;
@@ -56,7 +68,7 @@ void Printer::PrintInterface(const ClassInfo& _class, ostream& out)
             auto member = _class.Members[i];
             if (!dynamic_cast<PropertyInfo*>(member))
             {
-                Printer::PrintMember(member, true, out);
+                Printer::PrintMember(member, docs, true, out);
 
                 if (i < _class.Members.size() - 1)
                 {
@@ -69,19 +81,10 @@ void Printer::PrintInterface(const ClassInfo& _class, ostream& out)
     Printer::Indent(out) << "}" << endl;
 }
 
-void Printer::PrintClass(const ClassInfo& _class, ostream& out)
+void Printer::PrintClass(const ClassInfo& _class, const json& docs, ostream& out)
 {
     // Print class comment
-    Printer::Indent(out) << "/// <summary>" << endl;
-    Printer::Indent(out) << "/// ";
-    if (_class.IsAbstract)
-    {
-        out << "ABSTRACT ";
-    }
-    Printer::Indent(out) << "Class: " << _class.ManagedName << "<br/>" << endl;
-    Printer::Indent(out) << "/// (size = " << _class.PropertiesSize << ")" << endl;
-    Printer::Indent(out) << "/// (flags = " << _class.Flags << ")" << endl;
-    Printer::Indent(out) << "/// </summary>" << endl;
+    Printer::PrintSummary(docs, out);
 
     // Print class declaration
     Printer::Indent(out) << "public partial class " << _class.ManagedName << " : ";
@@ -212,7 +215,7 @@ void Printer::PrintClass(const ClassInfo& _class, ostream& out)
                 break;
             }
 
-            Printer::PrintMember(_class.Members[i], false, out);
+            Printer::PrintMember(_class.Members[i], docs, false, out);
 
             if (i < _class.Members.size() - 1)
             {
@@ -274,12 +277,10 @@ void Printer::PrintScHelper(string returnType, string helper, bool generic, bool
 
 }
 
-void Printer::PrintStruct(const StructInfo& _struct, ostream& out)
+void Printer::PrintStruct(const StructInfo& _struct, const json& docs, ostream& out)
 {
     // Print struct comment
-    Printer::Indent(out) << "/// <summary>" << endl;
-    Printer::Indent(out) << "/// Struct: " << _struct.ManagedName << endl;
-    Printer::Indent(out) << "/// </summary>" << endl;
+    Printer::PrintSummary(docs, out);
 
     // Print struct declaration
     Printer::Indent(out) << "[StructLayout(LayoutKind.Explicit, Size = " << _struct.Stride
@@ -292,7 +293,7 @@ void Printer::PrintStruct(const StructInfo& _struct, ostream& out)
     {
         for (auto i = 0u; i < _struct.Members.size(); i++)
         {
-            Printer::PrintMember(_struct.Members[i], false, out);
+            Printer::PrintMember(_struct.Members[i], docs, false, out);
 
             if (i < _struct.Members.size() - 1)
             {
@@ -304,12 +305,10 @@ void Printer::PrintStruct(const StructInfo& _struct, ostream& out)
     Printer::Indent(out) << "}" << endl;
 }
 
-void Printer::PrintEnum(const EnumInfo& _enum, ostream& out)
+void Printer::PrintEnum(const EnumInfo& _enum, const json& docs, ostream& out)
 {
     // Print prop comment
-    Printer::Indent(out) << "/// <summary>" << endl;
-    Printer::Indent(out) << "/// Enum: " << _enum.Name << endl;
-    Printer::Indent(out) << "/// </summary>" << endl;
+    Printer::PrintSummary(docs, out);
 
     // Print prop declaration
     Printer::Indent(out) << "public enum " << _enum.ManagedName << " : byte" << endl;
@@ -318,8 +317,10 @@ void Printer::PrintEnum(const EnumInfo& _enum, ostream& out)
     Printer::Indent(out) << "{" << endl;
     Printer::PushIndent();
     {
+        auto& valueDocs = FindDocs(docs, "values");
         for (auto i = 0u; i < _enum.Names.size(); i++)
         {
+            Printer::PrintSummary(FindDocs(valueDocs, _enum.Names.at(i)), out);
             Printer::Indent(out) << _enum.Names.at(i) << " = " << i << "," << endl;
         }
     }
@@ -327,14 +328,11 @@ void Printer::PrintEnum(const EnumInfo& _enum, ostream& out)
     Printer::Indent(out) << "}" << endl;
 }
 
-void Printer::PrintProperty(const PropertyInfo& prop, ostream& out)
+void Printer::PrintProperty(const PropertyInfo& prop, const json& docs, ostream& out)
 {
     if (!prop.IsInStruct && prop.ArrayDim > 1)
     {
-        Printer::Indent(out) << "/// <summary>" << endl;
-        Printer::Indent(out) << "/// InlineArray{" << prop.ClassName << "}: " << prop.Name << endl;
-        Printer::Indent(out) << "/// </summary>" << endl;
-
+        Printer::PrintSummary(docs, out);
         Printer::Indent(out) << "public InlineArray<" << prop.TypeName << "> "
             << prop.ManagedName << " => new(" << prop.ArrayDim
             << ", Ptr + " << prop.Offset << ", " << prop.ElementSize << ", this);"
@@ -347,9 +345,7 @@ void Printer::PrintProperty(const PropertyInfo& prop, ostream& out)
         auto propNameManaged = prop.ManagedName;
 
         // Print prop comment
-        Printer::Indent(out) << "/// <summary>" << endl;
-        Printer::Indent(out) << "/// " << prop.ClassName << ": " << prop.Name << endl;
-        Printer::Indent(out) << "/// </summary>" << endl;
+        Printer::PrintSummary(docs, out);
 
         if (prop.ArrayDim > 1)
         {
@@ -459,7 +455,7 @@ static bool UsesCachedFunction(const FunctionInfo& func)
     return func.IsStatic || func.IsFinal;
 }
 
-void Printer::PrintFunction(const FunctionInfo& func, bool isInInterface, ostream& out)
+void Printer::PrintFunction(const FunctionInfo& func, const json& docs, bool isInInterface, ostream& out)
 {
     if (!isInInterface)
     {
@@ -474,9 +470,19 @@ void Printer::PrintFunction(const FunctionInfo& func, bool isInInterface, ostrea
     }
 
     // Print func comment
-    Printer::Indent(out) << "/// <summary>" << endl;
-    Printer::Indent(out) << "/// Function: " << func.Name << endl;
-    Printer::Indent(out) << "/// </summary>" << endl;
+    Printer::PrintSummary(docs, out);
+    auto& paramDocs = FindDocs(docs, "params");
+    for (auto& param : func.Params)
+    {
+        if (auto& text = FindDocs(paramDocs, param.Name); text.is_string())
+        {
+            Printer::PrintDocElement("param", " name=\"" + param.ManagedName + "\"", text, out);
+        }
+    }
+    if (func.HasReturnParam && docs.contains("returns"))
+    {
+        Printer::PrintDocElement("returns", "", docs["returns"], out);
+    }
 
     // Print func declaration
     Printer::Indent(out) << "public unsafe ";
@@ -629,24 +635,75 @@ void Printer::PrintFunction(const FunctionInfo& func, bool isInInterface, ostrea
     Printer::Indent(out) << "}" << endl;
 }
 
-void Printer::PrintMember(const MemberInfo* member, bool isInInterface, ostream& out)
+void Printer::PrintMember(const MemberInfo* member, const json& parentDocs, bool isInInterface, ostream& out)
 {
     if (auto prop = dynamic_cast<const PropertyInfo*>(member))
     {
-        Printer::PrintProperty(*prop, out);
+        Printer::PrintProperty(*prop, FindDocs(FindDocs(parentDocs, "properties"), prop->Name), out);
     }
     else if (auto _struct = dynamic_cast<const StructInfo*>(member))
     {
-        Printer::PrintStruct(*_struct, out);
+        Printer::PrintStruct(*_struct, FindDocs(FindDocs(parentDocs, "structs"), _struct->Name), out);
     }
     else if (auto _enum = dynamic_cast<const EnumInfo*>(member))
     {
-        Printer::PrintEnum(*_enum, out);
+        Printer::PrintEnum(*_enum, FindDocs(FindDocs(parentDocs, "enums"), _enum->Name), out);
     }
     else if (auto func = dynamic_cast<const FunctionInfo*>(member))
     {
-        Printer::PrintFunction(*func, isInInterface, out);
+        Printer::PrintFunction(
+            *func, FindDocs(FindDocs(parentDocs, "functions"), func->Name), isInInterface, out);
     }
+}
+
+/// Prints nothing for undocumented members, so that overrides show the docs of the base member.
+void Printer::PrintSummary(const json& docs, ostream& out)
+{
+    if (docs.contains("comment"))
+    {
+        Printer::PrintDocElement("summary", "", docs["comment"], out);
+    }
+}
+
+void Printer::PrintDocElement(string tag, string attributes, string text, ostream& out)
+{
+    text = regex_replace(text, regex("&"), "&amp;");
+    text = regex_replace(text, regex("<"), "&lt;");
+    text = regex_replace(text, regex(">"), "&gt;");
+
+    Printer::Indent(out) << "/// <" << tag << attributes << ">" << endl;
+    istringstream lines(text);
+    auto isInList = false;
+    auto needsBreak = false;
+    for (string line; getline(lines, line);)
+    {
+        auto isItem = line.starts_with("- ");
+        if (isItem != isInList)
+        {
+            Printer::Indent(out) << (isItem ? "/// <list type=\"bullet\">" : "/// </list>") << endl;
+            isInList = isItem;
+        }
+
+        if (isItem)
+        {
+            line = "<item>" + line.substr(2) + "</item>";
+        }
+        else if (line.empty())
+        {
+            line = "<para/>";
+        }
+        else if (needsBreak)
+        {
+            line = "<br/>" + line;
+        }
+        needsBreak = !isItem && line != "<para/>";
+        Printer::Indent(out) << "/// " << line << endl;
+    }
+    if (isInList)
+    {
+        Printer::Indent(out) << "/// </list>" << endl;
+    }
+    Printer::Indent(out) << "/// </" << tag << ">" << endl;
 }
 
 void Printer::PrintStaticInit(const vector<ClassInfo>& classes, ostream& out)

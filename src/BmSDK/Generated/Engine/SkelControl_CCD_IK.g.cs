@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: SkelControl_CCD_IK<br/>
-/// (size = 288)
-/// (flags = 142606482)
+/// CCD IK or "Cyclic-Coordinate Descent Inverse kinematics"
 /// </summary>
 public partial class SkelControl_CCD_IK : BmSDK.Engine.SkelControlBase, BmSDK.IGameObject
 {
@@ -79,13 +74,13 @@ public partial class SkelControl_CCD_IK : BmSDK.Engine.SkelControlBase, BmSDK.IG
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// StructProperty: EffectorLocation
+    /// Where you want the controlled bone to be. Will be placed as close as possible within the constraints of the limb.
     /// </summary>
     public unsafe ref System.Numerics.Vector3 EffectorLocation
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 172);
 
     /// <summary>
-    /// ByteProperty: EffectorLocationSpace
+    /// Reference frame that the DesiredLocation is defined in.
     /// </summary>
     public unsafe BmSDK.Engine.SkelControlBase.EBoneControlSpace EffectorLocationSpace
     {
@@ -94,7 +89,7 @@ public partial class SkelControl_CCD_IK : BmSDK.Engine.SkelControlBase, BmSDK.IG
     }
 
     /// <summary>
-    /// NameProperty: EffectorSpaceBoneName
+    /// Name of bone used if DesiredLocationSpace is BCS_OtherBoneSpace.
     /// </summary>
     public unsafe BmSDK.FName EffectorSpaceBoneName
     {
@@ -103,13 +98,13 @@ public partial class SkelControl_CCD_IK : BmSDK.Engine.SkelControlBase, BmSDK.IG
     }
 
     /// <summary>
-    /// StructProperty: EffectorTranslationFromBone
+    /// Translation from bone
     /// </summary>
     public unsafe ref System.Numerics.Vector3 EffectorTranslationFromBone
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 196);
 
     /// <summary>
-    /// IntProperty: NumBones
+    /// Number of bones above the active one in the hierarchy to modify and apply CCD IK.
     /// </summary>
     public unsafe int NumBones
     {
@@ -118,7 +113,7 @@ public partial class SkelControl_CCD_IK : BmSDK.Engine.SkelControlBase, BmSDK.IG
     }
 
     /// <summary>
-    /// IntProperty: MaxPerBoneIterations
+    /// Loop MaxPerBoneIterations per bone in the chain.
     /// </summary>
     public unsafe int MaxPerBoneIterations
     {
@@ -127,7 +122,7 @@ public partial class SkelControl_CCD_IK : BmSDK.Engine.SkelControlBase, BmSDK.IG
     }
 
     /// <summary>
-    /// IntProperty: IterationsCount
+    /// Iterations count for last render. Read only.
     /// </summary>
     public unsafe int IterationsCount
     {
@@ -136,7 +131,7 @@ public partial class SkelControl_CCD_IK : BmSDK.Engine.SkelControlBase, BmSDK.IG
     }
 
     /// <summary>
-    /// FloatProperty: Precision
+    /// Error tolerance to consider IK Target reached, in squared units.
     /// </summary>
     public unsafe float Precision
     {
@@ -145,7 +140,7 @@ public partial class SkelControl_CCD_IK : BmSDK.Engine.SkelControlBase, BmSDK.IG
     }
 
     /// <summary>
-    /// BoolProperty: bStartFromTail
+    /// By default CCD starts at end of chain and goes backwards. If TRUE, do the opposite.
     /// </summary>
     public unsafe bool bStartFromTail
     {
@@ -154,7 +149,7 @@ public partial class SkelControl_CCD_IK : BmSDK.Engine.SkelControlBase, BmSDK.IG
     }
 
     /// <summary>
-    /// BoolProperty: bNoTurnOptimization
+    /// if TRUE, skip update when turn is negligible.
     /// </summary>
     public unsafe bool bNoTurnOptimization
     {
@@ -162,9 +157,6 @@ public partial class SkelControl_CCD_IK : BmSDK.Engine.SkelControlBase, BmSDK.IG
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 224); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 224); }
     }
 
-    /// <summary>
-    /// BoolProperty: ComponentOffsetEnabled
-    /// </summary>
     public unsafe bool ComponentOffsetEnabled
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 224) & 4) != 0; }
@@ -172,7 +164,7 @@ public partial class SkelControl_CCD_IK : BmSDK.Engine.SkelControlBase, BmSDK.IG
     }
 
     /// <summary>
-    /// ArrayProperty: AngleConstraint
+    /// Joint Angle Constraint
     /// </summary>
     public unsafe BmSDK.TArray<float> AngleConstraint
     {
@@ -181,7 +173,7 @@ public partial class SkelControl_CCD_IK : BmSDK.Engine.SkelControlBase, BmSDK.IG
     }
 
     /// <summary>
-    /// FloatProperty: MaxAngleSteps
+    /// Max Angle Steps
     /// </summary>
     public unsafe float MaxAngleSteps
     {
@@ -189,18 +181,12 @@ public partial class SkelControl_CCD_IK : BmSDK.Engine.SkelControlBase, BmSDK.IG
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 240); }
     }
 
-    /// <summary>
-    /// IntProperty: IgnoreNumBones
-    /// </summary>
     public unsafe int IgnoreNumBones
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 244); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 244); }
     }
 
-    /// <summary>
-    /// StructProperty: ComponentOffset
-    /// </summary>
     public unsafe ref BmSDK.GameObject.FBoneAtom ComponentOffset
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FBoneAtom>(Ptr + 256);
 }

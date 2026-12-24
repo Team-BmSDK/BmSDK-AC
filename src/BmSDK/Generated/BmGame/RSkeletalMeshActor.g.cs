@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RSkeletalMeshActor<br/>
-/// (size = 528)
-/// (flags = 142606994)
-/// </summary>
 public partial class RSkeletalMeshActor : BmSDK.Engine.SkeletalMeshActor, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RSkeletalMeshActor : BmSDK.Engine.SkeletalMeshActor, BmSDK.
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_InternalSetMorphWeight;
-    /// <summary>
-    /// Function: InternalSetMorphWeight
-    /// </summary>
     public unsafe virtual void InternalSetMorphWeight(BmSDK.FName MorphNodeName, float MorphWeight)
     {
         if (__fn_InternalSetMorphWeight?.IsValid != true) __fn_InternalSetMorphWeight = this.FindFunction("InternalSetMorphWeight", true);
@@ -101,9 +90,6 @@ public partial class RSkeletalMeshActor : BmSDK.Engine.SkeletalMeshActor, BmSDK.
     }
 
     private static BmSDK.FName __name_MAT_FinishAnimControl;
-    /// <summary>
-    /// Function: MAT_FinishAnimControl
-    /// </summary>
     public unsafe override void MAT_FinishAnimControl(BmSDK.Engine.InterpGroup InInterpGroup)
     {
         if (__name_MAT_FinishAnimControl.Index == 0) __name_MAT_FinishAnimControl = new("MAT_FinishAnimControl");
@@ -122,9 +108,6 @@ public partial class RSkeletalMeshActor : BmSDK.Engine.SkeletalMeshActor, BmSDK.
     }
 
     private static BmSDK.FName __name_MAT_SetAnimPosition;
-    /// <summary>
-    /// Function: MAT_SetAnimPosition
-    /// </summary>
     public unsafe virtual void MAT_SetAnimPosition(BmSDK.FName SlotName, int ChannelIndex, BmSDK.FName InAnimSeqName, float InPosition, bool bFireNotifies, bool bLooping, bool bEnableRootMotion)
     {
         if (__name_MAT_SetAnimPosition.Index == 0) __name_MAT_SetAnimPosition = new("MAT_SetAnimPosition");
@@ -149,9 +132,6 @@ public partial class RSkeletalMeshActor : BmSDK.Engine.SkeletalMeshActor, BmSDK.
     }
 
     private static BmSDK.FName __name_MAT_BeginAnimControl;
-    /// <summary>
-    /// Function: MAT_BeginAnimControl
-    /// </summary>
     public unsafe override void MAT_BeginAnimControl(BmSDK.Engine.InterpGroup InInterpGroup)
     {
         if (__name_MAT_BeginAnimControl.Index == 0) __name_MAT_BeginAnimControl = new("MAT_BeginAnimControl");
@@ -170,9 +150,6 @@ public partial class RSkeletalMeshActor : BmSDK.Engine.SkeletalMeshActor, BmSDK.
     }
 
     private static BmSDK.FName __name_IsActorPlayingFaceFXAnim;
-    /// <summary>
-    /// Function: IsActorPlayingFaceFXAnim
-    /// </summary>
     public unsafe override bool IsActorPlayingFaceFXAnim()
     {
         if (__name_IsActorPlayingFaceFXAnim.Index == 0) __name_IsActorPlayingFaceFXAnim = new("IsActorPlayingFaceFXAnim");
@@ -183,9 +160,6 @@ public partial class RSkeletalMeshActor : BmSDK.Engine.SkeletalMeshActor, BmSDK.
     }
 
     private static BmSDK.FName __name_GetActorFaceFXAsset;
-    /// <summary>
-    /// Function: GetActorFaceFXAsset
-    /// </summary>
     public unsafe override BmSDK.Engine.FaceFXAsset GetActorFaceFXAsset()
     {
         if (__name_GetActorFaceFXAsset.Index == 0) __name_GetActorFaceFXAsset = new("GetActorFaceFXAsset");
@@ -196,9 +170,6 @@ public partial class RSkeletalMeshActor : BmSDK.Engine.SkeletalMeshActor, BmSDK.
     }
 
     private static BmSDK.FName __name_OnPlayFaceFXAnim;
-    /// <summary>
-    /// Function: OnPlayFaceFXAnim
-    /// </summary>
     public unsafe override void OnPlayFaceFXAnim(BmSDK.Engine.SeqAct_PlayFaceFXAnim inAction)
     {
         if (__name_OnPlayFaceFXAnim.Index == 0) __name_OnPlayFaceFXAnim = new("OnPlayFaceFXAnim");
@@ -210,9 +181,6 @@ public partial class RSkeletalMeshActor : BmSDK.Engine.SkeletalMeshActor, BmSDK.
     }
 
     private static BmSDK.FName __name_StopActorFaceFXAnim;
-    /// <summary>
-    /// Function: StopActorFaceFXAnim
-    /// </summary>
     public unsafe override void StopActorFaceFXAnim()
     {
         if (__name_StopActorFaceFXAnim.Index == 0) __name_StopActorFaceFXAnim = new("StopActorFaceFXAnim");
@@ -223,9 +191,6 @@ public partial class RSkeletalMeshActor : BmSDK.Engine.SkeletalMeshActor, BmSDK.
     }
 
     private static BmSDK.FName __name_PlayActorFaceFXAnim;
-    /// <summary>
-    /// Function: PlayActorFaceFXAnim
-    /// </summary>
     public unsafe override bool PlayActorFaceFXAnim(BmSDK.Engine.FaceFXAnimSet AnimSet, BmSDK.FString GroupName, BmSDK.FString SeqName, BmSDK.Engine.RDialogueEvent DialogueEvent)
     {
         if (__name_PlayActorFaceFXAnim.Index == 0) __name_PlayActorFaceFXAnim = new("PlayActorFaceFXAnim");
@@ -240,9 +205,6 @@ public partial class RSkeletalMeshActor : BmSDK.Engine.SkeletalMeshActor, BmSDK.
     }
 
     private static BmSDK.FName __name_MatineeSetFaceFXRegister;
-    /// <summary>
-    /// Function: MatineeSetFaceFXRegister
-    /// </summary>
     public unsafe override void MatineeSetFaceFXRegister(BmSDK.FString RegisterName, float Value, BmSDK.Engine.RSkeletalMeshComponent_Export.EFaceFXRegisterOwner RegisterOwner)
     {
         if (__name_MatineeSetFaceFXRegister.Index == 0) __name_MatineeSetFaceFXRegister = new("MatineeSetFaceFXRegister");
@@ -256,9 +218,6 @@ public partial class RSkeletalMeshActor : BmSDK.Engine.SkeletalMeshActor, BmSDK.
     }
 
     private static BmSDK.FName __name_SetMorphWeight;
-    /// <summary>
-    /// Function: SetMorphWeight
-    /// </summary>
     public unsafe override void SetMorphWeight(BmSDK.FName MorphNodeName, float MorphWeight)
     {
         if (__name_SetMorphWeight.Index == 0) __name_SetMorphWeight = new("SetMorphWeight");
@@ -271,9 +230,6 @@ public partial class RSkeletalMeshActor : BmSDK.Engine.SkeletalMeshActor, BmSDK.
     }
 
     private static BmSDK.FName __name_FinishAnimControl;
-    /// <summary>
-    /// Function: FinishAnimControl
-    /// </summary>
     public unsafe override void FinishAnimControl(BmSDK.Engine.InterpGroup InInterpGroup)
     {
         if (__name_FinishAnimControl.Index == 0) __name_FinishAnimControl = new("FinishAnimControl");
@@ -285,9 +241,6 @@ public partial class RSkeletalMeshActor : BmSDK.Engine.SkeletalMeshActor, BmSDK.
     }
 
     private static BmSDK.FName __name_MatineeAnimTeleport;
-    /// <summary>
-    /// Function: MatineeAnimTeleport
-    /// </summary>
     public unsafe override void MatineeAnimTeleport()
     {
         if (__name_MatineeAnimTeleport.Index == 0) __name_MatineeAnimTeleport = new("MatineeAnimTeleport");
@@ -298,9 +251,6 @@ public partial class RSkeletalMeshActor : BmSDK.Engine.SkeletalMeshActor, BmSDK.
     }
 
     private static BmSDK.FName __name_SetAnimPosition;
-    /// <summary>
-    /// Function: SetAnimPosition
-    /// </summary>
     public unsafe override void SetAnimPosition(BmSDK.FName SlotName, int ChannelIndex, BmSDK.FName InAnimSeqName, float InPosition, bool bFireNotifies, bool bLooping, bool bEnableRootMotion)
     {
         if (__name_SetAnimPosition.Index == 0) __name_SetAnimPosition = new("SetAnimPosition");
@@ -318,9 +268,6 @@ public partial class RSkeletalMeshActor : BmSDK.Engine.SkeletalMeshActor, BmSDK.
     }
 
     private static BmSDK.FName __name_BeginAnimControl;
-    /// <summary>
-    /// Function: BeginAnimControl
-    /// </summary>
     public unsafe override void BeginAnimControl(BmSDK.Engine.InterpGroup InInterpGroup)
     {
         if (__name_BeginAnimControl.Index == 0) __name_BeginAnimControl = new("BeginAnimControl");
@@ -332,9 +279,6 @@ public partial class RSkeletalMeshActor : BmSDK.Engine.SkeletalMeshActor, BmSDK.
     }
 
     private static BmSDK.FName __name_EndMatineeControl;
-    /// <summary>
-    /// Function: EndMatineeControl
-    /// </summary>
     public unsafe override void EndMatineeControl(BmSDK.Engine.InterpGroup InInterpGroup)
     {
         if (__name_EndMatineeControl.Index == 0) __name_EndMatineeControl = new("EndMatineeControl");
@@ -346,9 +290,6 @@ public partial class RSkeletalMeshActor : BmSDK.Engine.SkeletalMeshActor, BmSDK.
     }
 
     private static BmSDK.FName __name_BeginMatineeControl;
-    /// <summary>
-    /// Function: BeginMatineeControl
-    /// </summary>
     public unsafe override void BeginMatineeControl(BmSDK.Engine.InterpGroup InInterpGroup)
     {
         if (__name_BeginMatineeControl.Index == 0) __name_BeginMatineeControl = new("BeginMatineeControl");
@@ -360,9 +301,6 @@ public partial class RSkeletalMeshActor : BmSDK.Engine.SkeletalMeshActor, BmSDK.
     }
 
     private static BmSDK.FName __name_Teleport;
-    /// <summary>
-    /// Function: Teleport
-    /// </summary>
     public unsafe virtual void Teleport()
     {
         if (__name_Teleport.Index == 0) __name_Teleport = new("Teleport");
@@ -380,9 +318,6 @@ public partial class RSkeletalMeshActor : BmSDK.Engine.SkeletalMeshActor, BmSDK.
     }
 
     private static BmSDK.Function __fn_InternalInitAnimTree;
-    /// <summary>
-    /// Function: InternalInitAnimTree
-    /// </summary>
     public unsafe virtual void InternalInitAnimTree()
     {
         if (__fn_InternalInitAnimTree?.IsValid != true) __fn_InternalInitAnimTree = this.FindFunction("InternalInitAnimTree", true);
@@ -400,9 +335,6 @@ public partial class RSkeletalMeshActor : BmSDK.Engine.SkeletalMeshActor, BmSDK.
     }
 
     private static BmSDK.FName __name_PostBeginPlay;
-    /// <summary>
-    /// Function: PostBeginPlay
-    /// </summary>
     public unsafe override void PostBeginPlay()
     {
         if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
@@ -412,54 +344,36 @@ public partial class RSkeletalMeshActor : BmSDK.Engine.SkeletalMeshActor, BmSDK.
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: SequenceNode
-    /// </summary>
     public unsafe BmSDK.Engine.AnimNodeSequence SequenceNode
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AnimNodeSequence>(Ptr + 496); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 496); }
     }
 
-    /// <summary>
-    /// ArrayProperty: SlotNodes
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.AnimNodeSlot> SlotNodes
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.AnimNodeSlot>>(Ptr + 500); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 500); }
     }
 
-    /// <summary>
-    /// IntProperty: AnimControlReferenceCount
-    /// </summary>
     public unsafe int AnimControlReferenceCount
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 512); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 512); }
     }
 
-    /// <summary>
-    /// IntProperty: MatineeControlReferenceCount
-    /// </summary>
     public unsafe int MatineeControlReferenceCount
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 516); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 516); }
     }
 
-    /// <summary>
-    /// ObjectProperty: LastMove_MoveTrack
-    /// </summary>
     public unsafe BmSDK.Engine.InterpTrackMove LastMove_MoveTrack
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.InterpTrackMove>(Ptr + 520); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 520); }
     }
 
-    /// <summary>
-    /// FloatProperty: LastMove_CurTime
-    /// </summary>
     public unsafe float LastMove_CurTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 524); }

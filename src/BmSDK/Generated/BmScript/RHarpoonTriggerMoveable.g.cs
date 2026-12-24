@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RHarpoonTriggerMoveable<br/>
-/// (size = 480)
-/// (flags = 8389138)
-/// </summary>
 public partial class RHarpoonTriggerMoveable : BmSDK.BmScript.RHarpoonTrigger, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RHarpoonTriggerMoveable : BmSDK.BmScript.RHarpoonTrigger, B
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_GoPhysics;
-    /// <summary>
-    /// Function: GoPhysics
-    /// </summary>
     public unsafe override void GoPhysics()
     {
         if (__name_GoPhysics.Index == 0) __name_GoPhysics = new("GoPhysics");
@@ -92,9 +81,6 @@ public partial class RHarpoonTriggerMoveable : BmSDK.BmScript.RHarpoonTrigger, B
     }
 
     private static BmSDK.FName __name_OnDestroy;
-    /// <summary>
-    /// Function: OnDestroy
-    /// </summary>
     public unsafe override void OnDestroy(BmSDK.Engine.SeqAct_Destroy Action)
     {
         if (__name_OnDestroy.Index == 0) __name_OnDestroy = new("OnDestroy");
@@ -105,9 +91,6 @@ public partial class RHarpoonTriggerMoveable : BmSDK.BmScript.RHarpoonTrigger, B
         return;
     }
 
-    /// <summary>
-    /// BoolProperty: bDontGoPhysics
-    /// </summary>
     public unsafe bool bDontGoPhysics
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 476) & 1) != 0; }

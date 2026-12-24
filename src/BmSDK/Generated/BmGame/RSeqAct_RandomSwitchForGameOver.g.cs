@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RSeqAct_RandomSwitchForGameOver<br/>
-/// (size = 229)
-/// (flags = 134226066)
-/// </summary>
 public partial class RSeqAct_RandomSwitchForGameOver : BmSDK.Engine.SeqAct_Switch, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RSeqAct_RandomSwitchForGameOver : BmSDK.Engine.SeqAct_Switc
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_CopyOutState;
-    /// <summary>
-    /// Function: CopyOutState
-    /// </summary>
     public unsafe virtual void CopyOutState()
     {
         if (__fn_CopyOutState?.IsValid != true) __fn_CopyOutState = this.FindFunction("CopyOutState", true);
@@ -92,9 +81,6 @@ public partial class RSeqAct_RandomSwitchForGameOver : BmSDK.Engine.SeqAct_Switc
     }
 
     private static BmSDK.Function __fn_CopyInState;
-    /// <summary>
-    /// Function: CopyInState
-    /// </summary>
     public unsafe virtual void CopyInState()
     {
         if (__fn_CopyInState?.IsValid != true) __fn_CopyInState = this.FindFunction("CopyInState", true);
@@ -104,9 +90,6 @@ public partial class RSeqAct_RandomSwitchForGameOver : BmSDK.Engine.SeqAct_Switc
         return;
     }
 
-    /// <summary>
-    /// ByteProperty: Type
-    /// </summary>
     public unsafe BmSDK.BmGame.RPersistentOptions.ERandomSwitchStateType Type
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPersistentOptions.ERandomSwitchStateType>(Ptr + 228); }

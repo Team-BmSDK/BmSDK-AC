@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: SeqCond_SwitchClass<br/>
-/// (size = 192)
-/// (flags = 134218386)
-/// </summary>
 public partial class SeqCond_SwitchClass : BmSDK.Engine.SeqCond_SwitchBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -80,7 +72,7 @@ public partial class SeqCond_SwitchClass : BmSDK.Engine.SeqCond_SwitchBase, BmSD
 
     private static BmSDK.FName __name_RemoveValueEntry;
     /// <summary>
-    /// Function: RemoveValueEntry
+    /// Remove an element from this switch's value array at the specified index.
     /// </summary>
     public unsafe override void RemoveValueEntry(int RemoveIndex)
     {
@@ -94,7 +86,7 @@ public partial class SeqCond_SwitchClass : BmSDK.Engine.SeqCond_SwitchBase, BmSD
 
     private static BmSDK.FName __name_InsertValueEntry;
     /// <summary>
-    /// Function: InsertValueEntry
+    /// Insert an empty element into this switch's value array at the specified index.
     /// </summary>
     public unsafe override void InsertValueEntry(int InsertIndex)
     {
@@ -108,7 +100,7 @@ public partial class SeqCond_SwitchClass : BmSDK.Engine.SeqCond_SwitchBase, BmSD
 
     private static BmSDK.FName __name_IsFallThruEnabled;
     /// <summary>
-    /// Function: IsFallThruEnabled
+    /// Returns whether fall through is enabled for the specified case value.
     /// </summary>
     public unsafe override bool IsFallThruEnabled(int ValueIndex)
     {
@@ -122,7 +114,7 @@ public partial class SeqCond_SwitchClass : BmSDK.Engine.SeqCond_SwitchBase, BmSD
 
     private static BmSDK.FName __name_VerifyDefaultCaseValue;
     /// <summary>
-    /// Function: VerifyDefaultCaseValue
+    /// Ensures that the last item in the value array represents the "default" item. Child classes should override this method to ensure that their value array stays synchronized with the OutputLinks array.
     /// </summary>
     public unsafe override void VerifyDefaultCaseValue()
     {
@@ -133,9 +125,6 @@ public partial class SeqCond_SwitchClass : BmSDK.Engine.SeqCond_SwitchBase, BmSD
         return;
     }
 
-    /// <summary>
-    /// ArrayProperty: ClassArray
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.SeqCond_SwitchClass.FSwitchClassInfo> ClassArray
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.SeqCond_SwitchClass.FSwitchClassInfo>>(Ptr + 180); }
@@ -143,23 +132,17 @@ public partial class SeqCond_SwitchClass : BmSDK.Engine.SeqCond_SwitchBase, BmSD
     }
 
     /// <summary>
-    /// Struct: FSwitchClassInfo
+    /// Stores class name to compare for each output link and whether it should fall through to next node
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 12)]
     public partial record struct FSwitchClassInfo
     {
-        /// <summary>
-        /// NameProperty: ClassName
-        /// </summary>
         public unsafe BmSDK.FName ClassName
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// ByteProperty: bFallThru
-        /// </summary>
         public unsafe byte bFallThru
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<byte>(Ptr + 8); }; }

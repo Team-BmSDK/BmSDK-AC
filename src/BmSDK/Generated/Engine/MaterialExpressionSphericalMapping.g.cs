@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: MaterialExpressionSphericalMapping<br/>
-/// (size = 93)
-/// (flags = 134226066)
-/// </summary>
 public partial class MaterialExpressionSphericalMapping : BmSDK.Engine.MaterialExpression, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,18 +70,12 @@ public partial class MaterialExpressionSphericalMapping : BmSDK.Engine.MaterialE
         where TComponent : class, Framework.IScriptComponent<MaterialExpressionSphericalMapping>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// ByteProperty: SphericalMappingType
-    /// </summary>
     public unsafe BmSDK.Engine.MaterialExpressionSphericalMapping.ESphericalMappingType SphericalMappingType
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.MaterialExpressionSphericalMapping.ESphericalMappingType>(Ptr + 92); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 92); }
     }
 
-    /// <summary>
-    /// Enum: ESphericalMappingType
-    /// </summary>
     public enum ESphericalMappingType : byte
     {
         SPHERICALMAPPING_Correct = 0,

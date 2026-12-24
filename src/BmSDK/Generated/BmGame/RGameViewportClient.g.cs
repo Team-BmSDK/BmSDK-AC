@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RGameViewportClient<br/>
-/// (size = 280)
-/// (flags = 62)
-/// </summary>
 public partial class RGameViewportClient : BmSDK.Engine.GameViewportClient, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

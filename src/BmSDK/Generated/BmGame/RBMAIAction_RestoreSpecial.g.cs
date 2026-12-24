@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// ABSTRACT Class: RBMAIAction_RestoreSpecial<br/>
-/// (size = 589)
-/// (flags = 8388627)
-/// </summary>
 public partial class RBMAIAction_RestoreSpecial : BmSDK.BmGame.RBMAIAction, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -74,9 +66,6 @@ public partial class RBMAIAction_RestoreSpecial : BmSDK.BmGame.RBMAIAction, BmSD
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_ActionTick;
-    /// <summary>
-    /// Function: ActionTick
-    /// </summary>
     public unsafe override BmSDK.BmGame.RBMAIAction.ActionTickResult ActionTick(float DeltaTime)
     {
         if (__name_ActionTick.Index == 0) __name_ActionTick = new("ActionTick");
@@ -88,9 +77,6 @@ public partial class RBMAIAction_RestoreSpecial : BmSDK.BmGame.RBMAIAction, BmSD
     }
 
     private static BmSDK.FName __name_RestoreFinished;
-    /// <summary>
-    /// Function: RestoreFinished
-    /// </summary>
     public unsafe virtual void RestoreFinished()
     {
         if (__name_RestoreFinished.Index == 0) __name_RestoreFinished = new("RestoreFinished");
@@ -101,9 +87,6 @@ public partial class RBMAIAction_RestoreSpecial : BmSDK.BmGame.RBMAIAction, BmSD
     }
 
     private static BmSDK.Function __fn_StartOutAnim;
-    /// <summary>
-    /// Function: StartOutAnim
-    /// </summary>
     public unsafe virtual void StartOutAnim()
     {
         if (__fn_StartOutAnim?.IsValid != true) __fn_StartOutAnim = this.FindFunction("StartOutAnim", true);
@@ -114,9 +97,6 @@ public partial class RBMAIAction_RestoreSpecial : BmSDK.BmGame.RBMAIAction, BmSD
     }
 
     private static BmSDK.Function __fn_StartInAnim;
-    /// <summary>
-    /// Function: StartInAnim
-    /// </summary>
     public unsafe virtual void StartInAnim()
     {
         if (__fn_StartInAnim?.IsValid != true) __fn_StartInAnim = this.FindFunction("StartInAnim", true);
@@ -126,42 +106,27 @@ public partial class RBMAIAction_RestoreSpecial : BmSDK.BmGame.RBMAIAction, BmSD
         return;
     }
 
-    /// <summary>
-    /// NameProperty: RestoreStance
-    /// </summary>
     public unsafe BmSDK.FName RestoreStance
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 572); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 572); }
     }
 
-    /// <summary>
-    /// StructProperty: RestoreAnimID
-    /// </summary>
     public unsafe ref BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId RestoreAnimID
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId>(Ptr + 580);
 
-    /// <summary>
-    /// BoolProperty: bStartedInTrans
-    /// </summary>
     public unsafe bool bStartedInTrans
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 584) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 584); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 584); }
     }
 
-    /// <summary>
-    /// BoolProperty: bStartedOutTrans
-    /// </summary>
     public unsafe bool bStartedOutTrans
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 584) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 584); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 584); }
     }
 
-    /// <summary>
-    /// ByteProperty: FixBark
-    /// </summary>
     public unsafe BmSDK.BmGame.RBMAIController.BarkType FixBark
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RBMAIController.BarkType>(Ptr + 588); }

@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK;
 
 /// <summary>
-/// Class: MapProperty<br/>
-/// (size = 96)
-/// (flags = 268435584)
+/// Describes a dynamic map.
 /// </summary>
 public partial class MapProperty : BmSDK.Property, BmSDK.IGameObject
 {

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// ABSTRACT Class: ParticleModule<br/>
-/// (size = 56)
-/// (flags = 134221971)
-/// </summary>
 public partial class ParticleModule : BmSDK.GameObject, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -73,14 +65,11 @@ public partial class ParticleModule : BmSDK.GameObject, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<ParticleModule>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// Struct: FParticleRandomSeedInfo
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 24)]
     public partial record struct FParticleRandomSeedInfo
     {
         /// <summary>
-        /// NameProperty: ParameterName
+        /// The name to expose to the placed instances for setting this seed
         /// </summary>
         public unsafe BmSDK.FName ParameterName
         {
@@ -89,7 +78,7 @@ public partial class ParticleModule : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bGetSeedFromInstance
+        /// If TRUE, the module will attempt to get the seed from the owner instance. If that fails, it will fall back to getting it from the RandomSeeds array.
         /// </summary>
         public unsafe bool bGetSeedFromInstance
         {
@@ -98,7 +87,7 @@ public partial class ParticleModule : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bInstanceSeedIsIndex
+        /// If TRUE, the seed value retrieved from teh instance will be an index into the array of seeds.
         /// </summary>
         public unsafe bool bInstanceSeedIsIndex
         {
@@ -107,7 +96,7 @@ public partial class ParticleModule : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bResetSeedOnEmitterLooping
+        /// If TRUE, then reset the seed upon the emitter looping. For looping environmental effects this should likely be set to FALSE to avoid a repeating pattern.
         /// </summary>
         public unsafe bool bResetSeedOnEmitterLooping
         {
@@ -116,7 +105,7 @@ public partial class ParticleModule : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// ArrayProperty: RandomSeeds
+        /// The random seed values to utilize for the module. More than 1 means the instance will randomly select one.
         /// </summary>
         public unsafe BmSDK.TArray<int> RandomSeeds
         {
@@ -126,48 +115,69 @@ public partial class ParticleModule : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Enum: EParticleSourceSelectionMethod
+    /// Particle Selection Method, for any emitters that utilize particles as the source points.
     /// </summary>
     public enum EParticleSourceSelectionMethod : byte
     {
+        /// <summary>
+        /// Random - select a particle at random
+        /// </summary>
         EPSSM_Random = 0,
+        /// <summary>
+        /// Sequential - select a particle in order
+        /// </summary>
         EPSSM_Sequential = 1,
         EPSSM_MAX = 2,
     }
 
     /// <summary>
-    /// Enum: EModuleType
+    /// ModuleType
+    /// <br/>Indicates the kind of emitter the module can be applied to. ie, EPMT_Beam - only applies to beam emitters.
+    /// <para/>
+    /// The TypeData field is present to speed up finding the TypeData module.
     /// </summary>
     public enum EModuleType : byte
     {
+        /// <summary>
+        /// General - all emitter types can use it
+        /// </summary>
         EPMT_General = 0,
+        /// <summary>
+        /// TypeData - TypeData modules
+        /// </summary>
         EPMT_TypeData = 1,
+        /// <summary>
+        /// Beam - only applied to beam emitters
+        /// </summary>
         EPMT_Beam = 2,
+        /// <summary>
+        /// Trail - only applied to trail emitters
+        /// </summary>
         EPMT_Trail = 3,
+        /// <summary>
+        /// Spawn - all emitter types REQUIRE it
+        /// </summary>
         EPMT_Spawn = 4,
+        /// <summary>
+        /// Required - all emitter types REQUIRE it
+        /// </summary>
         EPMT_Required = 5,
+        /// <summary>
+        /// Event - event related modules
+        /// </summary>
         EPMT_Event = 6,
         EPMT_MAX = 7,
     }
 
-    /// <summary>
-    /// Struct: FParticleCurvePair
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 16)]
     public partial record struct FParticleCurvePair
     {
-        /// <summary>
-        /// StrProperty: CurveName
-        /// </summary>
         public unsafe BmSDK.FString CurveName
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// ObjectProperty: CurveObject
-        /// </summary>
         public unsafe BmSDK.GameObject CurveObject
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.GameObject>(Ptr + 12); }; }
@@ -176,7 +186,7 @@ public partial class ParticleModule : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bSpawnModule
+    /// If TRUE, the module performs operations on particles during Spawning
     /// </summary>
     public unsafe bool bSpawnModule
     {
@@ -185,7 +195,7 @@ public partial class ParticleModule : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bUpdateModule
+    /// If TRUE, the module performs operations on particles during Updating
     /// </summary>
     public unsafe bool bUpdateModule
     {
@@ -194,7 +204,7 @@ public partial class ParticleModule : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bFinalUpdateModule
+    /// If TRUE, the module performs operations on particles during final update
     /// </summary>
     public unsafe bool bFinalUpdateModule
     {
@@ -203,7 +213,7 @@ public partial class ParticleModule : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bCurvesAsColor
+    /// If TRUE, the module displays vector curves as colors
     /// </summary>
     public unsafe bool bCurvesAsColor
     {
@@ -212,7 +222,7 @@ public partial class ParticleModule : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: b3DDrawMode
+    /// If TRUE, the module should render its 3D visualization helper
     /// </summary>
     public unsafe bool b3DDrawMode
     {
@@ -221,7 +231,7 @@ public partial class ParticleModule : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bSupported3DDrawMode
+    /// If TRUE, the module supports rendering a 3D visualization helper
     /// </summary>
     public unsafe bool bSupported3DDrawMode
     {
@@ -230,7 +240,7 @@ public partial class ParticleModule : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bEnabled
+    /// If TRUE, the module is enabled
     /// </summary>
     public unsafe bool bEnabled
     {
@@ -239,7 +249,7 @@ public partial class ParticleModule : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bEditable
+    /// If TRUE, the module has had editing enabled on it
     /// </summary>
     public unsafe bool bEditable
     {
@@ -248,7 +258,7 @@ public partial class ParticleModule : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: LODDuplicate
+    /// If TRUE, this flag indicates that auto-generation for LOD will result in an exact duplicate of the module, regardless of the percentage. If FALSE, it will result in a module with different settings.
     /// </summary>
     public unsafe bool LODDuplicate
     {
@@ -257,7 +267,7 @@ public partial class ParticleModule : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bSupportsRandomSeed
+    /// If TRUE, the module supports RandomSeed setting
     /// </summary>
     public unsafe bool bSupportsRandomSeed
     {
@@ -266,7 +276,7 @@ public partial class ParticleModule : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bRequiresLoopingNotification
+    /// If TRUE, the module should be told when looping
     /// </summary>
     public unsafe bool bRequiresLoopingNotification
     {
@@ -275,7 +285,9 @@ public partial class ParticleModule : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ByteProperty: LODValidity
+    /// The LOD levels this module is present in. Bit-flags are used to indicate validity for a given LOD level. For example, if
+    /// <br/>((1 &lt;&lt; Level) &amp; LODValidity) != 0
+    /// <br/>then the module is used in that LOD.
     /// </summary>
     public unsafe byte LODValidity
     {
@@ -284,7 +296,7 @@ public partial class ParticleModule : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StructProperty: ModuleEditorColor
+    /// The color to draw the modules curves in the curve editor. If bCurvesAsColor is TRUE, it overrides this value.
     /// </summary>
     public unsafe ref BmSDK.GameObject.FColor ModuleEditorColor
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FColor>(Ptr + 52);

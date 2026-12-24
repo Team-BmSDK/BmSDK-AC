@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RSpecialMoveConfig_FireBatClawDummyDLC<br/>
-/// (size = 508)
-/// (flags = 4114)
-/// </summary>
 public partial class RSpecialMoveConfig_FireBatClawDummyDLC : BmSDK.BmGame.RSpecialMoveConfig_FireBatClaw, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

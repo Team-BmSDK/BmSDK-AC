@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// ABSTRACT Class: SceneCaptureActor<br/>
-/// (size = 436)
-/// (flags = 142606483)
+/// Base class for actors that want to capture the scene using a scene capture component
 /// </summary>
 public partial class SceneCaptureActor : BmSDK.Engine.Actor, BmSDK.IGameObject
 {
@@ -75,7 +70,7 @@ public partial class SceneCaptureActor : BmSDK.Engine.Actor, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_OnToggle;
     /// <summary>
-    /// Function: OnToggle
+    /// Toggling enables or disables the scene capture.
     /// </summary>
     public unsafe virtual void OnToggle(BmSDK.Engine.SeqAct_Toggle Action)
     {
@@ -88,7 +83,7 @@ public partial class SceneCaptureActor : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ComponentProperty: SceneCapture
+    /// component that renders the scene to a texture
     /// </summary>
     public unsafe BmSDK.Engine.SceneCaptureComponent SceneCapture
     {
@@ -96,9 +91,6 @@ public partial class SceneCaptureActor : BmSDK.Engine.Actor, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 428); }
     }
 
-    /// <summary>
-    /// BoolProperty: bKeepUpdatingInGame
-    /// </summary>
     public unsafe bool bKeepUpdatingInGame
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 432) & 1) != 0; }

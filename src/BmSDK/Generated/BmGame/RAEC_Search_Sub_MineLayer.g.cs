@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RAEC_Search_Sub_MineLayer<br/>
-/// (size = 576)
-/// (flags = 8388626)
-/// </summary>
 public partial class RAEC_Search_Sub_MineLayer : BmSDK.BmGame.RAEC_Search_Sub, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RAEC_Search_Sub_MineLayer : BmSDK.BmGame.RAEC_Search_Sub, B
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_AtUltimateDest;
-    /// <summary>
-    /// Function: AtUltimateDest
-    /// </summary>
     public unsafe override void AtUltimateDest()
     {
         if (__name_AtUltimateDest.Index == 0) __name_AtUltimateDest = new("AtUltimateDest");
@@ -92,9 +81,6 @@ public partial class RAEC_Search_Sub_MineLayer : BmSDK.BmGame.RAEC_Search_Sub, B
     }
 
     private static BmSDK.Function __fn_SetNextMinePoint;
-    /// <summary>
-    /// Function: SetNextMinePoint
-    /// </summary>
     public unsafe virtual bool SetNextMinePoint()
     {
         if (__fn_SetNextMinePoint?.IsValid != true) __fn_SetNextMinePoint = this.FindFunction("SetNextMinePoint", true);
@@ -104,9 +90,6 @@ public partial class RAEC_Search_Sub_MineLayer : BmSDK.BmGame.RAEC_Search_Sub, B
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
-    /// <summary>
-    /// ObjectProperty: TargetMinePoint
-    /// </summary>
     public unsafe BmSDK.BmGame.RThugMineablePointBase TargetMinePoint
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RThugMineablePointBase>(Ptr + 572); }

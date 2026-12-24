@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: K2Input_Exec<br/>
-/// (size = 68)
-/// (flags = 134217874)
-/// </summary>
 public partial class K2Input_Exec : BmSDK.Engine.K2Input, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

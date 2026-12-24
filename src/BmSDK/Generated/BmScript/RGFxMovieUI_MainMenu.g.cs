@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RGFxMovieUI_MainMenu<br/>
-/// (size = 688)
-/// (flags = 18)
-/// </summary>
 public partial class RGFxMovieUI_MainMenu : BmSDK.BmGame.RGFxMovieUI, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RGFxMovieUI_MainMenu : BmSDK.BmGame.RGFxMovieUI, BmSDK.IGam
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_CheckInfoTicker;
-    /// <summary>
-    /// Function: CheckInfoTicker
-    /// </summary>
     public unsafe virtual BmSDK.FString CheckInfoTicker()
     {
         if (__fn_CheckInfoTicker?.IsValid != true) __fn_CheckInfoTicker = this.FindFunction("CheckInfoTicker", true);
@@ -92,9 +81,6 @@ public partial class RGFxMovieUI_MainMenu : BmSDK.BmGame.RGFxMovieUI, BmSDK.IGam
     }
 
     private static BmSDK.Function __fn_FetchCurrentProfileData;
-    /// <summary>
-    /// Function: FetchCurrentProfileData
-    /// </summary>
     public unsafe virtual int FetchCurrentProfileData(BmSDK.FString TargetPathFull)
     {
         if (__fn_FetchCurrentProfileData?.IsValid != true) __fn_FetchCurrentProfileData = this.FindFunction("FetchCurrentProfileData", true);
@@ -106,9 +92,6 @@ public partial class RGFxMovieUI_MainMenu : BmSDK.BmGame.RGFxMovieUI, BmSDK.IGam
     }
 
     private static BmSDK.Function __fn_GetCurrentPercentage;
-    /// <summary>
-    /// Function: GetCurrentPercentage
-    /// </summary>
     public unsafe virtual BmSDK.FString GetCurrentPercentage()
     {
         if (__fn_GetCurrentPercentage?.IsValid != true) __fn_GetCurrentPercentage = this.FindFunction("GetCurrentPercentage", true);
@@ -119,9 +102,6 @@ public partial class RGFxMovieUI_MainMenu : BmSDK.BmGame.RGFxMovieUI, BmSDK.IGam
     }
 
     private static BmSDK.Function __fn_FetchNickname;
-    /// <summary>
-    /// Function: FetchNickname
-    /// </summary>
     public unsafe virtual BmSDK.FString FetchNickname()
     {
         if (__fn_FetchNickname?.IsValid != true) __fn_FetchNickname = this.FindFunction("FetchNickname", true);
@@ -132,9 +112,6 @@ public partial class RGFxMovieUI_MainMenu : BmSDK.BmGame.RGFxMovieUI, BmSDK.IGam
     }
 
     private static BmSDK.FName __name_GetGridButtonContext;
-    /// <summary>
-    /// Function: GetGridButtonContext
-    /// </summary>
     public unsafe override BmSDK.FString GetGridButtonContext(int ButtonId)
     {
         if (__name_GetGridButtonContext.Index == 0) __name_GetGridButtonContext = new("GetGridButtonContext");
@@ -146,9 +123,6 @@ public partial class RGFxMovieUI_MainMenu : BmSDK.BmGame.RGFxMovieUI, BmSDK.IGam
     }
 
     private static BmSDK.FName __name_OnTick;
-    /// <summary>
-    /// Function: OnTick
-    /// </summary>
     public unsafe override void OnTick()
     {
         if (__name_OnTick.Index == 0) __name_OnTick = new("OnTick");
@@ -159,9 +133,6 @@ public partial class RGFxMovieUI_MainMenu : BmSDK.BmGame.RGFxMovieUI, BmSDK.IGam
     }
 
     private static BmSDK.FName __name_OnFadeCompleted_Callback;
-    /// <summary>
-    /// Function: OnFadeCompleted_Callback
-    /// </summary>
     public unsafe override void OnFadeCompleted_Callback()
     {
         if (__name_OnFadeCompleted_Callback.Index == 0) __name_OnFadeCompleted_Callback = new("OnFadeCompleted_Callback");
@@ -172,9 +143,6 @@ public partial class RGFxMovieUI_MainMenu : BmSDK.BmGame.RGFxMovieUI, BmSDK.IGam
     }
 
     private static BmSDK.Function __fn_PS3SignIn;
-    /// <summary>
-    /// Function: PS3SignIn
-    /// </summary>
     public unsafe virtual void PS3SignIn()
     {
         if (__fn_PS3SignIn?.IsValid != true) __fn_PS3SignIn = this.FindFunction("PS3SignIn", true);
@@ -185,9 +153,6 @@ public partial class RGFxMovieUI_MainMenu : BmSDK.BmGame.RGFxMovieUI, BmSDK.IGam
     }
 
     private static BmSDK.FName __name_PopupRequester_Callback;
-    /// <summary>
-    /// Function: PopupRequester_Callback
-    /// </summary>
     public unsafe override void PopupRequester_Callback(BmSDK.BmGame.RGFxMoviePopupRequester ThePopUpMsg, int ButtonId)
     {
         if (__name_PopupRequester_Callback.Index == 0) __name_PopupRequester_Callback = new("PopupRequester_Callback");
@@ -200,9 +165,6 @@ public partial class RGFxMovieUI_MainMenu : BmSDK.BmGame.RGFxMovieUI, BmSDK.IGam
     }
 
     private static BmSDK.Function __fn_FadeTrigger;
-    /// <summary>
-    /// Function: FadeTrigger
-    /// </summary>
     public unsafe virtual void FadeTrigger(int Mode)
     {
         if (__fn_FadeTrigger?.IsValid != true) __fn_FadeTrigger = this.FindFunction("FadeTrigger", true);
@@ -214,9 +176,6 @@ public partial class RGFxMovieUI_MainMenu : BmSDK.BmGame.RGFxMovieUI, BmSDK.IGam
     }
 
     private static BmSDK.FName __name_ControllerImageLoaded_CB;
-    /// <summary>
-    /// Function: ControllerImageLoaded_CB
-    /// </summary>
     public unsafe override void ControllerImageLoaded_CB()
     {
         if (__name_ControllerImageLoaded_CB.Index == 0) __name_ControllerImageLoaded_CB = new("ControllerImageLoaded_CB");
@@ -227,9 +186,6 @@ public partial class RGFxMovieUI_MainMenu : BmSDK.BmGame.RGFxMovieUI, BmSDK.IGam
     }
 
     private static BmSDK.FName __name_OnClicked;
-    /// <summary>
-    /// Function: OnClicked
-    /// </summary>
     public unsafe override void OnClicked(int inID)
     {
         if (__name_OnClicked.Index == 0) __name_OnClicked = new("OnClicked");
@@ -241,9 +197,6 @@ public partial class RGFxMovieUI_MainMenu : BmSDK.BmGame.RGFxMovieUI, BmSDK.IGam
     }
 
     private static BmSDK.Function __fn_CatwomanRequiredToPlay;
-    /// <summary>
-    /// Function: CatwomanRequiredToPlay
-    /// </summary>
     public unsafe virtual void CatwomanRequiredToPlay()
     {
         if (__fn_CatwomanRequiredToPlay?.IsValid != true) __fn_CatwomanRequiredToPlay = this.FindFunction("CatwomanRequiredToPlay", true);
@@ -254,9 +207,6 @@ public partial class RGFxMovieUI_MainMenu : BmSDK.BmGame.RGFxMovieUI, BmSDK.IGam
     }
 
     private static BmSDK.Function __fn_IsStoryActive;
-    /// <summary>
-    /// Function: IsStoryActive
-    /// </summary>
     public unsafe virtual bool IsStoryActive()
     {
         if (__fn_IsStoryActive?.IsValid != true) __fn_IsStoryActive = this.FindFunction("IsStoryActive", true);
@@ -267,9 +217,6 @@ public partial class RGFxMovieUI_MainMenu : BmSDK.BmGame.RGFxMovieUI, BmSDK.IGam
     }
 
     private static BmSDK.Function __fn_GotoRiddler;
-    /// <summary>
-    /// Function: GotoRiddler
-    /// </summary>
     public unsafe virtual void GotoRiddler()
     {
         if (__fn_GotoRiddler?.IsValid != true) __fn_GotoRiddler = this.FindFunction("GotoRiddler", true);
@@ -280,9 +227,6 @@ public partial class RGFxMovieUI_MainMenu : BmSDK.BmGame.RGFxMovieUI, BmSDK.IGam
     }
 
     private static BmSDK.FName __name_OnClosed;
-    /// <summary>
-    /// Function: OnClosed
-    /// </summary>
     public unsafe override void OnClosed()
     {
         if (__name_OnClosed.Index == 0) __name_OnClosed = new("OnClosed");
@@ -293,9 +237,6 @@ public partial class RGFxMovieUI_MainMenu : BmSDK.BmGame.RGFxMovieUI, BmSDK.IGam
     }
 
     private static BmSDK.Function __fn_OpenMarketPlace;
-    /// <summary>
-    /// Function: OpenMarketPlace
-    /// </summary>
     public unsafe virtual void OpenMarketPlace()
     {
         if (__fn_OpenMarketPlace?.IsValid != true) __fn_OpenMarketPlace = this.FindFunction("OpenMarketPlace", true);
@@ -306,9 +247,6 @@ public partial class RGFxMovieUI_MainMenu : BmSDK.BmGame.RGFxMovieUI, BmSDK.IGam
     }
 
     private static BmSDK.Function __fn_OnY;
-    /// <summary>
-    /// Function: OnY
-    /// </summary>
     public unsafe virtual void OnY()
     {
         if (__fn_OnY?.IsValid != true) __fn_OnY = this.FindFunction("OnY", true);
@@ -319,9 +257,6 @@ public partial class RGFxMovieUI_MainMenu : BmSDK.BmGame.RGFxMovieUI, BmSDK.IGam
     }
 
     private static BmSDK.Function __fn_OpenDebugLevelSelect;
-    /// <summary>
-    /// Function: OpenDebugLevelSelect
-    /// </summary>
     public unsafe virtual void OpenDebugLevelSelect()
     {
         if (__fn_OpenDebugLevelSelect?.IsValid != true) __fn_OpenDebugLevelSelect = this.FindFunction("OpenDebugLevelSelect", true);
@@ -332,9 +267,6 @@ public partial class RGFxMovieUI_MainMenu : BmSDK.BmGame.RGFxMovieUI, BmSDK.IGam
     }
 
     private static BmSDK.Function __fn_UpdateDLCPrompt;
-    /// <summary>
-    /// Function: UpdateDLCPrompt
-    /// </summary>
     public unsafe virtual void UpdateDLCPrompt()
     {
         if (__fn_UpdateDLCPrompt?.IsValid != true) __fn_UpdateDLCPrompt = this.FindFunction("UpdateDLCPrompt", true);
@@ -345,9 +277,6 @@ public partial class RGFxMovieUI_MainMenu : BmSDK.BmGame.RGFxMovieUI, BmSDK.IGam
     }
 
     private static BmSDK.FName __name_Init;
-    /// <summary>
-    /// Function: Init
-    /// </summary>
     public unsafe override void Init(BmSDK.Engine.LocalPlayer LocPlay = default)
     {
         if (__name_Init.Index == 0) __name_Init = new("Init");
@@ -359,9 +288,6 @@ public partial class RGFxMovieUI_MainMenu : BmSDK.BmGame.RGFxMovieUI, BmSDK.IGam
     }
 
     private static BmSDK.Function __fn_IsStoryDLCNew;
-    /// <summary>
-    /// Function: IsStoryDLCNew
-    /// </summary>
     public unsafe virtual bool IsStoryDLCNew()
     {
         if (__fn_IsStoryDLCNew?.IsValid != true) __fn_IsStoryDLCNew = this.FindFunction("IsStoryDLCNew", true);
@@ -372,9 +298,6 @@ public partial class RGFxMovieUI_MainMenu : BmSDK.BmGame.RGFxMovieUI, BmSDK.IGam
     }
 
     private static BmSDK.Function __fn_IsJustStory;
-    /// <summary>
-    /// Function: IsJustStory
-    /// </summary>
     public unsafe virtual bool IsJustStory(int Id)
     {
         if (__fn_IsJustStory?.IsValid != true) __fn_IsJustStory = this.FindFunction("IsJustStory", true);
@@ -386,9 +309,6 @@ public partial class RGFxMovieUI_MainMenu : BmSDK.BmGame.RGFxMovieUI, BmSDK.IGam
     }
 
     private static BmSDK.Function __fn_IsStoryDLCUnlocked;
-    /// <summary>
-    /// Function: IsStoryDLCUnlocked
-    /// </summary>
     public unsafe virtual bool IsStoryDLCUnlocked()
     {
         if (__fn_IsStoryDLCUnlocked?.IsValid != true) __fn_IsStoryDLCUnlocked = this.FindFunction("IsStoryDLCUnlocked", true);
@@ -399,9 +319,6 @@ public partial class RGFxMovieUI_MainMenu : BmSDK.BmGame.RGFxMovieUI, BmSDK.IGam
     }
 
     private static BmSDK.Function __fn_IsNewChallenge;
-    /// <summary>
-    /// Function: IsNewChallenge
-    /// </summary>
     public unsafe virtual bool IsNewChallenge()
     {
         if (__fn_IsNewChallenge?.IsValid != true) __fn_IsNewChallenge = this.FindFunction("IsNewChallenge", true);
@@ -412,9 +329,6 @@ public partial class RGFxMovieUI_MainMenu : BmSDK.BmGame.RGFxMovieUI, BmSDK.IGam
     }
 
     private static BmSDK.Function __fn_IsChallengeLocked;
-    /// <summary>
-    /// Function: IsChallengeLocked
-    /// </summary>
     public unsafe virtual bool IsChallengeLocked()
     {
         if (__fn_IsChallengeLocked?.IsValid != true) __fn_IsChallengeLocked = this.FindFunction("IsChallengeLocked", true);
@@ -425,9 +339,6 @@ public partial class RGFxMovieUI_MainMenu : BmSDK.BmGame.RGFxMovieUI, BmSDK.IGam
     }
 
     private static BmSDK.Function __fn_IsNewGallery;
-    /// <summary>
-    /// Function: IsNewGallery
-    /// </summary>
     public unsafe virtual bool IsNewGallery()
     {
         if (__fn_IsNewGallery?.IsValid != true) __fn_IsNewGallery = this.FindFunction("IsNewGallery", true);
@@ -438,9 +349,6 @@ public partial class RGFxMovieUI_MainMenu : BmSDK.BmGame.RGFxMovieUI, BmSDK.IGam
     }
 
     private static BmSDK.Function __fn_IsGalleryUnlocked;
-    /// <summary>
-    /// Function: IsGalleryUnlocked
-    /// </summary>
     public unsafe virtual bool IsGalleryUnlocked()
     {
         if (__fn_IsGalleryUnlocked?.IsValid != true) __fn_IsGalleryUnlocked = this.FindFunction("IsGalleryUnlocked", true);
@@ -451,9 +359,6 @@ public partial class RGFxMovieUI_MainMenu : BmSDK.BmGame.RGFxMovieUI, BmSDK.IGam
     }
 
     private static BmSDK.Function __fn_IsNewCatwomanEpisode;
-    /// <summary>
-    /// Function: IsNewCatwomanEpisode
-    /// </summary>
     public unsafe virtual bool IsNewCatwomanEpisode()
     {
         if (__fn_IsNewCatwomanEpisode?.IsValid != true) __fn_IsNewCatwomanEpisode = this.FindFunction("IsNewCatwomanEpisode", true);
@@ -464,9 +369,6 @@ public partial class RGFxMovieUI_MainMenu : BmSDK.BmGame.RGFxMovieUI, BmSDK.IGam
     }
 
     private static BmSDK.Function __fn_IsNewCharacterViewer;
-    /// <summary>
-    /// Function: IsNewCharacterViewer
-    /// </summary>
     public unsafe virtual bool IsNewCharacterViewer()
     {
         if (__fn_IsNewCharacterViewer?.IsValid != true) __fn_IsNewCharacterViewer = this.FindFunction("IsNewCharacterViewer", true);
@@ -477,9 +379,6 @@ public partial class RGFxMovieUI_MainMenu : BmSDK.BmGame.RGFxMovieUI, BmSDK.IGam
     }
 
     private static BmSDK.Function __fn_IsCharacterViewerUnlocked;
-    /// <summary>
-    /// Function: IsCharacterViewerUnlocked
-    /// </summary>
     public unsafe virtual bool IsCharacterViewerUnlocked()
     {
         if (__fn_IsCharacterViewerUnlocked?.IsValid != true) __fn_IsCharacterViewerUnlocked = this.FindFunction("IsCharacterViewerUnlocked", true);
@@ -490,9 +389,6 @@ public partial class RGFxMovieUI_MainMenu : BmSDK.BmGame.RGFxMovieUI, BmSDK.IGam
     }
 
     private static BmSDK.FName __name_OnBack;
-    /// <summary>
-    /// Function: OnBack
-    /// </summary>
     public unsafe override void OnBack()
     {
         if (__name_OnBack.Index == 0) __name_OnBack = new("OnBack");
@@ -503,9 +399,6 @@ public partial class RGFxMovieUI_MainMenu : BmSDK.BmGame.RGFxMovieUI, BmSDK.IGam
     }
 
     private static BmSDK.FName __name_TransitionForwards;
-    /// <summary>
-    /// Function: TransitionForwards
-    /// </summary>
     public unsafe override void TransitionForwards(BmSDK.FString EventName, bool bClose)
     {
         if (__name_TransitionForwards.Index == 0) __name_TransitionForwards = new("TransitionForwards");
@@ -517,126 +410,84 @@ public partial class RGFxMovieUI_MainMenu : BmSDK.BmGame.RGFxMovieUI, BmSDK.IGam
         return;
     }
 
-    /// <summary>
-    /// IntProperty: FadeMode
-    /// </summary>
     public unsafe int FadeMode
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 660); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 660); }
     }
 
-    /// <summary>
-    /// ByteProperty: PopupType
-    /// </summary>
     public unsafe BmSDK.BmScript.RGFxMovieUI_MainMenu.MMPopTypes PopupType
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmScript.RGFxMovieUI_MainMenu.MMPopTypes>(Ptr + 664); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 664); }
     }
 
-    /// <summary>
-    /// ByteProperty: HeadedTo
-    /// </summary>
     public unsafe BmSDK.BmScript.RGFxMovieUI_MainMenu.MMHeadedTo HeadedTo
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmScript.RGFxMovieUI_MainMenu.MMHeadedTo>(Ptr + 665); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 665); }
     }
 
-    /// <summary>
-    /// BoolProperty: bPS3BeginSignIn
-    /// </summary>
     public unsafe bool bPS3BeginSignIn
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 668) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 668); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 668); }
     }
 
-    /// <summary>
-    /// BoolProperty: bPS3LoggingIn
-    /// </summary>
     public unsafe bool bPS3LoggingIn
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 668) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 668); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 668); }
     }
 
-    /// <summary>
-    /// BoolProperty: bChallengesNew
-    /// </summary>
     public unsafe bool bChallengesNew
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 668) & 4) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 668); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 668); }
     }
 
-    /// <summary>
-    /// BoolProperty: bDLCStoriesNew
-    /// </summary>
     public unsafe bool bDLCStoriesNew
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 668) & 8) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 668); var newMask = value ? (currentMask | 8) : (currentMask & ~8); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 668); }
     }
 
-    /// <summary>
-    /// BoolProperty: bIsSaveInProgress
-    /// </summary>
     public unsafe bool bIsSaveInProgress
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 668) & 16) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 668); var newMask = value ? (currentMask | 16) : (currentMask & ~16); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 668); }
     }
 
-    /// <summary>
-    /// BoolProperty: bShouldResetInputWhenReturnFromGuide
-    /// </summary>
     public unsafe bool bShouldResetInputWhenReturnFromGuide
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 668) & 32) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 668); var newMask = value ? (currentMask | 32) : (currentMask & ~32); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 668); }
     }
 
-    /// <summary>
-    /// ObjectProperty: CMan
-    /// </summary>
     public unsafe BmSDK.BmGame.RChallengeManager CMan
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RChallengeManager>(Ptr + 672); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 672); }
     }
 
-    /// <summary>
-    /// IntProperty: UnlockedChallengeCount
-    /// </summary>
     public unsafe int UnlockedChallengeCount
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 676); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 676); }
     }
 
-    /// <summary>
-    /// IntProperty: DLCStoryCount
-    /// </summary>
     public unsafe int DLCStoryCount
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 680); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 680); }
     }
 
-    /// <summary>
-    /// ObjectProperty: ActivePopup
-    /// </summary>
     public unsafe BmSDK.BmGame.RGFxMoviePopupRequester ActivePopup
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RGFxMoviePopupRequester>(Ptr + 684); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 684); }
     }
 
-    /// <summary>
-    /// Enum: MMHeadedTo
-    /// </summary>
     public enum MMHeadedTo : byte
     {
         MMHeadedNowhere = 0,
@@ -645,9 +496,6 @@ public partial class RGFxMovieUI_MainMenu : BmSDK.BmGame.RGFxMovieUI, BmSDK.IGam
         MMHeadedTo_MAX = 3,
     }
 
-    /// <summary>
-    /// Enum: MMPopTypes
-    /// </summary>
     public enum MMPopTypes : byte
     {
         MMPopType_None = 0,
@@ -667,9 +515,6 @@ public partial class RGFxMovieUI_MainMenu : BmSDK.BmGame.RGFxMovieUI, BmSDK.IGam
         MMPopType_MAX = 14,
     }
 
-    /// <summary>
-    /// Enum: MainMenuItems
-    /// </summary>
     public enum MainMenuItems : byte
     {
         MMI_None = 0,

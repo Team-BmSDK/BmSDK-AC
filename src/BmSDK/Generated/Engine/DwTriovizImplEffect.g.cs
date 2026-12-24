@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: DwTriovizImplEffect<br/>
-/// (size = 84)
-/// (flags = 268435584)
+/// This class is a UObject class, and it will be put into an auto-generated header file, without any #if DWTRIOVIZSDK wrapper, so we must have it around for all builds/platforms
 /// </summary>
 public partial class DwTriovizImplEffect : BmSDK.Engine.PostProcessEffect, BmSDK.IGameObject
 {

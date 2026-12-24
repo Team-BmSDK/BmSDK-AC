@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: AudioComponent<br/>
-/// (size = 488)
-/// (flags = 12690)
-/// </summary>
 public partial class AudioComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class AudioComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_OnAudioMarker;
-    /// <summary>
-    /// Function: OnAudioMarker
-    /// </summary>
     public unsafe virtual void OnAudioMarker(BmSDK.Engine.AudioComponent AC, BmSDK.FString MarkerName)
     {
         if (__name_OnAudioMarker.Index == 0) __name_OnAudioMarker = new("OnAudioMarker");
@@ -95,7 +84,7 @@ public partial class AudioComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
 
     private static BmSDK.FName __name_OnAudioFinished;
     /// <summary>
-    /// Function: OnAudioFinished
+    /// called when we finish playing audio, either because it played to completion or because a Stop() call turned it off early
     /// </summary>
     public unsafe virtual void OnAudioFinished(BmSDK.Engine.AudioComponent AC)
     {
@@ -108,9 +97,6 @@ public partial class AudioComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
     }
 
     private static BmSDK.Function __fn_SetFloatParameter;
-    /// <summary>
-    /// Function: SetFloatParameter
-    /// </summary>
     public unsafe virtual void SetFloatParameter(BmSDK.FName InName, float InFloat)
     {
         if (__fn_SetFloatParameter?.IsValid != true) __fn_SetFloatParameter = this.FindFunction("SetFloatParameter", true);
@@ -130,9 +116,9 @@ public partial class AudioComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
     }
 
     private static BmSDK.Function __fn_IsPlaying;
-    /// <summary>
-    /// Function: IsPlaying
-    /// </summary>
+    /// <returns>
+    /// TRUE if this component is currently playing a SoundCue.
+    /// </returns>
     public unsafe virtual bool IsPlaying()
     {
         if (__fn_IsPlaying?.IsValid != true) __fn_IsPlaying = this.FindFunction("IsPlaying", true);
@@ -150,9 +136,6 @@ public partial class AudioComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
     }
 
     private static BmSDK.Function __fn_KeyOff;
-    /// <summary>
-    /// Function: KeyOff
-    /// </summary>
     public unsafe virtual void KeyOff()
     {
         if (__fn_KeyOff?.IsValid != true) __fn_KeyOff = this.FindFunction("KeyOff", true);
@@ -171,7 +154,7 @@ public partial class AudioComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
 
     private static BmSDK.Function __fn_Stop;
     /// <summary>
-    /// Function: Stop
+    /// Stop an audio component playing its sound cue, issue any delegates if needed
     /// </summary>
     public unsafe virtual void Stop()
     {
@@ -191,7 +174,7 @@ public partial class AudioComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
 
     private static BmSDK.Function __fn_Play;
     /// <summary>
-    /// Function: Play
+    /// Start a sound cue playing on an audio component
     /// </summary>
     public unsafe virtual void Play()
     {
@@ -210,59 +193,41 @@ public partial class AudioComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
     }
 
     /// <summary>
-    /// Struct: FAudioComponentParam
+    /// Struct used for storing one per-instance named paramter for this AudioComponent. Certain nodes in the SoundCue may reference parameters by name so they can be adjusted per-instance.
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 28)]
     public partial record struct FAudioComponentParam
     {
-        /// <summary>
-        /// NameProperty: ParamName
-        /// </summary>
         public unsafe BmSDK.FName ParamName
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: FloatParam
-        /// </summary>
         public unsafe float FloatParam
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 8); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 8); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: SeekSpeed
-        /// </summary>
         public unsafe float SeekSpeed
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 12); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 12); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: Velocity
-        /// </summary>
         public unsafe float Velocity
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 16); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 16); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: bSetValue
-        /// </summary>
         public unsafe bool bSetValue
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 20) & 1) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 20); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 20); }; }
         }
 
-        /// <summary>
-        /// ObjectProperty: WaveParam
-        /// </summary>
         public unsafe BmSDK.Engine.SoundNodeWave WaveParam
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.SoundNodeWave>(Ptr + 24); }; }
@@ -270,9 +235,6 @@ public partial class AudioComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
         }
     }
 
-    /// <summary>
-    /// ObjectProperty: SoundCue
-    /// </summary>
     public unsafe BmSDK.Engine.SoundCue SoundCue
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.SoundCue>(Ptr + 72); }
@@ -280,7 +242,7 @@ public partial class AudioComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
     }
 
     /// <summary>
-    /// ObjectProperty: CueFirstNode
+    /// This is just a pointer to the root node in SoundCue.
     /// </summary>
     public unsafe BmSDK.Engine.SoundNode CueFirstNode
     {
@@ -289,7 +251,7 @@ public partial class AudioComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
     }
 
     /// <summary>
-    /// ArrayProperty: InstanceParameters
+    /// Array of per-instance parameters for this AudioComponent.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.AudioComponent.FAudioComponentParam> InstanceParameters
     {
@@ -298,7 +260,7 @@ public partial class AudioComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
     }
 
     /// <summary>
-    /// BoolProperty: bUseOwnerLocation
+    /// Spatialise to the owner's coordinates
     /// </summary>
     public unsafe bool bUseOwnerLocation
     {
@@ -307,7 +269,7 @@ public partial class AudioComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
     }
 
     /// <summary>
-    /// BoolProperty: bAutoPlay
+    /// Auto start this component on creation
     /// </summary>
     public unsafe bool bAutoPlay
     {
@@ -316,7 +278,7 @@ public partial class AudioComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
     }
 
     /// <summary>
-    /// BoolProperty: bAutoDestroy
+    /// Auto destroy this component on completion
     /// </summary>
     public unsafe bool bAutoDestroy
     {
@@ -325,7 +287,7 @@ public partial class AudioComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
     }
 
     /// <summary>
-    /// BoolProperty: bStopWhenOwnerDestroyed
+    /// Stop sound when owner is destroyed
     /// </summary>
     public unsafe bool bStopWhenOwnerDestroyed
     {
@@ -334,7 +296,7 @@ public partial class AudioComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
     }
 
     /// <summary>
-    /// BoolProperty: bShouldRemainActiveIfDropped
+    /// Whether the wave instances should remain active if they're dropped by the prioritization code. Useful for e.g. vehicle sounds that shouldn't cut out.
     /// </summary>
     public unsafe bool bShouldRemainActiveIfDropped
     {
@@ -343,7 +305,7 @@ public partial class AudioComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
     }
 
     /// <summary>
-    /// BoolProperty: bWasOccluded
+    /// whether we were occluded the last time we checked
     /// </summary>
     public unsafe bool bWasOccluded
     {
@@ -352,7 +314,7 @@ public partial class AudioComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
     }
 
     /// <summary>
-    /// BoolProperty: bSuppressSubtitles
+    /// If true, subtitles in the sound data will be ignored.
     /// </summary>
     public unsafe bool bSuppressSubtitles
     {
@@ -361,7 +323,7 @@ public partial class AudioComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
     }
 
     /// <summary>
-    /// BoolProperty: bWasPlaying
+    /// Set to true when the component has resources that need cleanup
     /// </summary>
     public unsafe bool bWasPlaying
     {
@@ -370,7 +332,7 @@ public partial class AudioComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
     }
 
     /// <summary>
-    /// BoolProperty: bAllowSpatialization
+    /// Is this audio component allowed to be spatialized?
     /// </summary>
     public unsafe bool bAllowSpatialization
     {
@@ -379,7 +341,7 @@ public partial class AudioComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
     }
 
     /// <summary>
-    /// BoolProperty: bFinished
+    /// Whether the current component has finished playing
     /// </summary>
     public unsafe bool bFinished
     {
@@ -388,7 +350,7 @@ public partial class AudioComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
     }
 
     /// <summary>
-    /// BoolProperty: bPreviewComponent
+    /// Whether this audio component is previewing a sound
     /// </summary>
     public unsafe bool bPreviewComponent
     {
@@ -397,7 +359,7 @@ public partial class AudioComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
     }
 
     /// <summary>
-    /// BoolProperty: bIgnoreForFlushing
+    /// If TRUE, this sound will not be stopped when flushing the audio device.
     /// </summary>
     public unsafe bool bIgnoreForFlushing
     {
@@ -406,7 +368,7 @@ public partial class AudioComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
     }
 
     /// <summary>
-    /// FloatProperty: StereoBleed
+    /// The amount of stereo sounds to bleed to the rear speakers
     /// </summary>
     public unsafe float StereoBleed
     {
@@ -415,7 +377,7 @@ public partial class AudioComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
     }
 
     /// <summary>
-    /// FloatProperty: LFEBleed
+    /// The amount of a sound to bleed to the LFE channel
     /// </summary>
     public unsafe float LFEBleed
     {
@@ -424,7 +386,7 @@ public partial class AudioComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
     }
 
     /// <summary>
-    /// BoolProperty: bEQFilterApplied
+    /// Whether audio effects are applied
     /// </summary>
     public unsafe bool bEQFilterApplied
     {
@@ -433,7 +395,7 @@ public partial class AudioComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
     }
 
     /// <summary>
-    /// BoolProperty: bAlwaysPlay
+    /// Whether to artificially prioritise the component to play
     /// </summary>
     public unsafe bool bAlwaysPlay
     {
@@ -442,7 +404,7 @@ public partial class AudioComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
     }
 
     /// <summary>
-    /// BoolProperty: bIsUISound
+    /// Whether or not this sound plays when the game is paused in the UI
     /// </summary>
     public unsafe bool bIsUISound
     {
@@ -451,7 +413,7 @@ public partial class AudioComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
     }
 
     /// <summary>
-    /// BoolProperty: bIsMusic
+    /// Whether or not this audio component is a music clip
     /// </summary>
     public unsafe bool bIsMusic
     {
@@ -460,7 +422,7 @@ public partial class AudioComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
     }
 
     /// <summary>
-    /// BoolProperty: bReverb
+    /// Whether or not the audio component should be excluded from reverb EQ processing
     /// </summary>
     public unsafe bool bReverb
     {
@@ -469,7 +431,7 @@ public partial class AudioComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
     }
 
     /// <summary>
-    /// BoolProperty: bCenterChannelOnly
+    /// Whether or not this sound class forces sounds to the center channel
     /// </summary>
     public unsafe bool bCenterChannelOnly
     {
@@ -477,54 +439,36 @@ public partial class AudioComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 104); var newMask = value ? (currentMask | 32) : (currentMask & ~32); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 104); }
     }
 
-    /// <summary>
-    /// BoolProperty: bIsPaused
-    /// </summary>
     public unsafe bool bIsPaused
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 104) & 64) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 104); var newMask = value ? (currentMask | 64) : (currentMask & ~64); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 104); }
     }
 
-    /// <summary>
-    /// BoolProperty: bForcePauseUpdate
-    /// </summary>
     public unsafe bool bForcePauseUpdate
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 104) & 128) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 104); var newMask = value ? (currentMask | 128) : (currentMask & ~128); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 104); }
     }
 
-    /// <summary>
-    /// BoolProperty: bPlaying
-    /// </summary>
     public unsafe bool bPlaying
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 104) & 256) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 104); var newMask = value ? (currentMask | 256) : (currentMask & ~256); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 104); }
     }
 
-    /// <summary>
-    /// FloatProperty: SubPriDistance
-    /// </summary>
     public unsafe float SubPriDistance
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 108); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 108); }
     }
 
-    /// <summary>
-    /// ArrayProperty: WaveInstances
-    /// </summary>
     public unsafe BmSDK.TArray<System.IntPtr> WaveInstances
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<System.IntPtr>>(Ptr + 112); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 112); }
     }
 
-    /// <summary>
-    /// ArrayProperty: SoundNodeData
-    /// </summary>
     public unsafe BmSDK.TArray<byte> SoundNodeData
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<byte>>(Ptr + 124); }
@@ -532,7 +476,7 @@ public partial class AudioComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
     }
 
     /// <summary>
-    /// MapProperty: SoundNodeOffsetMap
+    /// We explicitly disregard SoundNodeOffsetMap/WaveMap/ResetWaveMap for GC as all references are already handled elsewhere and we can't NULL references anyways.
     /// </summary>
     public unsafe BmSDK.TMap<object, object> /* TODO */ SoundNodeOffsetMap
     {
@@ -540,59 +484,38 @@ public partial class AudioComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 136); }
     }
 
-    /// <summary>
-    /// StructProperty: SoundNodeResetWaveMap
-    /// </summary>
     public unsafe ref BmSDK.GameObject.FMultiMap_Mirror SoundNodeResetWaveMap
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FMultiMap_Mirror>(Ptr + 196);
 
-    /// <summary>
-    /// StructProperty: SoundNodeFMODMap
-    /// </summary>
     public unsafe ref BmSDK.GameObject.FMultiMap_Mirror SoundNodeFMODMap
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FMultiMap_Mirror>(Ptr + 256);
 
-    /// <summary>
-    /// StructProperty: Listener
-    /// </summary>
     public unsafe System.IntPtr Listener
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<System.IntPtr>(Ptr + 316); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 316); }
     }
 
-    /// <summary>
-    /// FloatProperty: PlaybackTime
-    /// </summary>
     public unsafe float PlaybackTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 320); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 320); }
     }
 
-    /// <summary>
-    /// ObjectProperty: PortalVolume
-    /// </summary>
     public unsafe BmSDK.Engine.PortalVolume PortalVolume
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.PortalVolume>(Ptr + 324); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 324); }
     }
 
-    /// <summary>
-    /// StructProperty: Location
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 Location
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 328);
 
-    /// <summary>
-    /// StructProperty: ComponentLocation
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 ComponentLocation
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 340);
 
     /// <summary>
-    /// ObjectProperty: LastOwner
+    /// Remember the last owner so we can remove it from the actor's component array even if it's already been detached
     /// </summary>
     public unsafe BmSDK.Engine.Actor LastOwner
     {
@@ -601,7 +524,7 @@ public partial class AudioComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
     }
 
     /// <summary>
-    /// FloatProperty: SubtitlePriority
+    /// Used by the subtitle manager to prioritize subtitles wave instances spawned by this component.
     /// </summary>
     public unsafe float SubtitlePriority
     {
@@ -609,123 +532,81 @@ public partial class AudioComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 356); }
     }
 
-    /// <summary>
-    /// ObjectProperty: CurrentNotifyBufferFinishedHook
-    /// </summary>
     public unsafe BmSDK.Engine.SoundNode CurrentNotifyBufferFinishedHook
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.SoundNode>(Ptr + 360); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 360); }
     }
 
-    /// <summary>
-    /// StructProperty: CurrentLocation
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 CurrentLocation
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 364);
 
-    /// <summary>
-    /// FloatProperty: CurrentVolume
-    /// </summary>
     public unsafe float CurrentVolume
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 376); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 376); }
     }
 
-    /// <summary>
-    /// FloatProperty: CurrentPitch
-    /// </summary>
     public unsafe float CurrentPitch
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 380); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 380); }
     }
 
-    /// <summary>
-    /// IntProperty: CurrentUseSpatialization
-    /// </summary>
     public unsafe int CurrentUseSpatialization
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 384); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 384); }
     }
 
-    /// <summary>
-    /// IntProperty: CurrentNotifyOnLoop
-    /// </summary>
     public unsafe int CurrentNotifyOnLoop
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 388); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 388); }
     }
 
-    /// <summary>
-    /// FloatProperty: CurrentVolumeMultiplier
-    /// </summary>
     public unsafe float CurrentVolumeMultiplier
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 392); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 392); }
     }
 
-    /// <summary>
-    /// FloatProperty: CurrentPitchMultiplier
-    /// </summary>
     public unsafe float CurrentPitchMultiplier
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 396); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 396); }
     }
 
-    /// <summary>
-    /// FloatProperty: CurrentHighFrequencyGainMultiplier
-    /// </summary>
     public unsafe float CurrentHighFrequencyGainMultiplier
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 400); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 400); }
     }
 
-    /// <summary>
-    /// StructProperty: LastUpdateTime
-    /// </summary>
     public unsafe double LastUpdateTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<double>(Ptr + 404); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 404); }
     }
 
-    /// <summary>
-    /// FloatProperty: SourceInteriorVolume
-    /// </summary>
     public unsafe float SourceInteriorVolume
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 412); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 412); }
     }
 
-    /// <summary>
-    /// FloatProperty: SourceInteriorLPF
-    /// </summary>
     public unsafe float SourceInteriorLPF
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 416); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 416); }
     }
 
-    /// <summary>
-    /// FloatProperty: CurrentInteriorVolume
-    /// </summary>
     public unsafe float CurrentInteriorVolume
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 420); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 420); }
     }
 
-    /// <summary>
-    /// FloatProperty: CurrentInteriorLPF
-    /// </summary>
     public unsafe float CurrentInteriorLPF
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 424); }
@@ -733,50 +614,35 @@ public partial class AudioComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
     }
 
     /// <summary>
-    /// StructProperty: LastLocation
+    /// location last time playback was updated
     /// </summary>
     public unsafe ref System.Numerics.Vector3 LastLocation
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 428);
 
-    /// <summary>
-    /// FloatProperty: VolumeMultiplier
-    /// </summary>
     public unsafe float VolumeMultiplier
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 440); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 440); }
     }
 
-    /// <summary>
-    /// FloatProperty: PitchMultiplier
-    /// </summary>
     public unsafe float PitchMultiplier
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 444); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 444); }
     }
 
-    /// <summary>
-    /// FloatProperty: HighFrequencyGainMultiplier
-    /// </summary>
     public unsafe float HighFrequencyGainMultiplier
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 448); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 448); }
     }
 
-    /// <summary>
-    /// BoolProperty: bIgnorePitch
-    /// </summary>
     public unsafe bool bIgnorePitch
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 452) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 452); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 452); }
     }
 
-    /// <summary>
-    /// BoolProperty: bEmoteCue
-    /// </summary>
     public unsafe bool bEmoteCue
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 452) & 2) != 0; }
@@ -784,7 +650,7 @@ public partial class AudioComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
     }
 
     /// <summary>
-    /// FloatProperty: OcclusionCheckInterval
+    /// while playing, this component will check for occlusion from its closest listener every this many seconds and call OcclusionChanged() if the status changes
     /// </summary>
     public unsafe float OcclusionCheckInterval
     {
@@ -793,7 +659,7 @@ public partial class AudioComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
     }
 
     /// <summary>
-    /// FloatProperty: LastOcclusionCheckTime
+    /// last time we checked for occlusion
     /// </summary>
     public unsafe float LastOcclusionCheckTime
     {
@@ -801,18 +667,12 @@ public partial class AudioComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 460); }
     }
 
-    /// <summary>
-    /// DelegateProperty: __OnAudioFinished__Delegate
-    /// </summary>
     public unsafe System.IntPtr __OnAudioFinished__Delegate
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<System.IntPtr>(Ptr + 464); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 464); }
     }
 
-    /// <summary>
-    /// DelegateProperty: __OnAudioMarker__Delegate
-    /// </summary>
     public unsafe System.IntPtr __OnAudioMarker__Delegate
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<System.IntPtr>(Ptr + 476); }

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: DOFBloomMotionBlurEffect<br/>
-/// (size = 180)
-/// (flags = 134217874)
-/// </summary>
 public partial class DOFBloomMotionBlurEffect : BmSDK.Engine.DOFAndBloomEffect, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,7 +71,7 @@ public partial class DOFBloomMotionBlurEffect : BmSDK.Engine.DOFAndBloomEffect, 
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// FloatProperty: MaxVelocity
+    /// Maximum blur velocity amount. This is a clamp on the amount of blur.
     /// </summary>
     public unsafe float MaxVelocity
     {
@@ -88,7 +80,7 @@ public partial class DOFBloomMotionBlurEffect : BmSDK.Engine.DOFAndBloomEffect, 
     }
 
     /// <summary>
-    /// FloatProperty: MotionBlurAmount
+    /// This is a scale that could be considered as the "sensitivity" of the blur.
     /// </summary>
     public unsafe float MotionBlurAmount
     {
@@ -97,7 +89,7 @@ public partial class DOFBloomMotionBlurEffect : BmSDK.Engine.DOFAndBloomEffect, 
     }
 
     /// <summary>
-    /// BoolProperty: FullMotionBlur
+    /// Whether everything (static/dynamic objects) should motion blur or not. If disabled, only moving objects may blur.
     /// </summary>
     public unsafe bool FullMotionBlur
     {
@@ -106,7 +98,7 @@ public partial class DOFBloomMotionBlurEffect : BmSDK.Engine.DOFAndBloomEffect, 
     }
 
     /// <summary>
-    /// FloatProperty: CameraRotationThreshold
+    /// Threshhold for when to turn off motion blur when the camera rotates swiftly during a single frame (in degrees).
     /// </summary>
     public unsafe float CameraRotationThreshold
     {
@@ -115,7 +107,7 @@ public partial class DOFBloomMotionBlurEffect : BmSDK.Engine.DOFAndBloomEffect, 
     }
 
     /// <summary>
-    /// FloatProperty: CameraTranslationThreshold
+    /// Threshhold for when to turn off motion blur when the camera translates swiftly during a single frame (in world units).
     /// </summary>
     public unsafe float CameraTranslationThreshold
     {

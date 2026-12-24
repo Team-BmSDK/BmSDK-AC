@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RGameSearchCoop<br/>
-/// (size = 220)
-/// (flags = 50)
-/// </summary>
 public partial class RGameSearchCoop : BmSDK.Engine.OnlineGameSearch, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: ForceFeedbackWaveform<br/>
-/// (size = 68)
-/// (flags = 134221970)
+/// This class manages the waveform data for a forcefeedback device, specifically for the xbox gamepads.
 /// </summary>
 public partial class ForceFeedbackWaveform : BmSDK.GameObject, BmSDK.IGameObject
 {
@@ -79,7 +74,7 @@ public partial class ForceFeedbackWaveform : BmSDK.GameObject, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// BoolProperty: bIsLooping
+    /// Whether this waveform should be looping or not
     /// </summary>
     public unsafe bool bIsLooping
     {
@@ -88,7 +83,7 @@ public partial class ForceFeedbackWaveform : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: Samples
+    /// The list of samples that make up this waveform
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.ForceFeedbackWaveform.FWaveformSample> Samples
     {
@@ -97,7 +92,7 @@ public partial class ForceFeedbackWaveform : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: WaveformFalloffStartDistance
+    /// The distance at which the waveform starts to falloff in strength
     /// </summary>
     public unsafe float WaveformFalloffStartDistance
     {
@@ -106,7 +101,7 @@ public partial class ForceFeedbackWaveform : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: MaxWaveformDistance
+    /// The distance at which the waveform is no longer felt
     /// </summary>
     public unsafe float MaxWaveformDistance
     {
@@ -115,13 +110,13 @@ public partial class ForceFeedbackWaveform : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FWaveformSample
+    /// Holds a single sample's information
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 8)]
     public partial record struct FWaveformSample
     {
         /// <summary>
-        /// ByteProperty: LeftAmplitude
+        /// Use a byte with a range of 0 to 100 to represent the percentage of "on". This cuts the data needed to store the waveforms in half.
         /// </summary>
         public unsafe byte LeftAmplitude
         {
@@ -129,9 +124,6 @@ public partial class ForceFeedbackWaveform : BmSDK.GameObject, BmSDK.IGameObject
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// ByteProperty: RightAmplitude
-        /// </summary>
         public unsafe byte RightAmplitude
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<byte>(Ptr + 1); }; }
@@ -139,7 +131,7 @@ public partial class ForceFeedbackWaveform : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// ByteProperty: LeftFunction
+        /// For function generated samples, the type of function
         /// </summary>
         public unsafe BmSDK.Engine.ForceFeedbackWaveform.EWaveformFunction LeftFunction
         {
@@ -147,9 +139,6 @@ public partial class ForceFeedbackWaveform : BmSDK.GameObject, BmSDK.IGameObject
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 2); }; }
         }
 
-        /// <summary>
-        /// ByteProperty: RightFunction
-        /// </summary>
         public unsafe BmSDK.Engine.ForceFeedbackWaveform.EWaveformFunction RightFunction
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.ForceFeedbackWaveform.EWaveformFunction>(Ptr + 3); }; }
@@ -157,7 +146,7 @@ public partial class ForceFeedbackWaveform : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// FloatProperty: Duration
+        /// The amount of time this sample plays
         /// </summary>
         public unsafe float Duration
         {
@@ -167,7 +156,7 @@ public partial class ForceFeedbackWaveform : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Enum: EWaveformFunction
+    /// The type of function that generates the waveform sample
     /// </summary>
     public enum EWaveformFunction : byte
     {

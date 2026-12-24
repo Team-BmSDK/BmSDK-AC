@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RBMWeaponCrowdMonsterSale<br/>
-/// (size = 960)
-/// (flags = 8388658)
-/// </summary>
 public partial class RBMWeaponCrowdMonsterSale : BmSDK.BmScript.RBMWeaponCrowdPipe, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

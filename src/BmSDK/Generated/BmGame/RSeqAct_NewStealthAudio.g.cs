@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RSeqAct_NewStealthAudio<br/>
-/// (size = 288)
-/// (flags = 134226066)
-/// </summary>
 public partial class RSeqAct_NewStealthAudio : BmSDK.Engine.SeqAct_Latent, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RSeqAct_NewStealthAudio : BmSDK.Engine.SeqAct_Latent, BmSDK
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_GetObjClassVersion;
-    /// <summary>
-    /// Function: GetObjClassVersion
-    /// </summary>
     public unsafe static int GetObjClassVersion()
     {
         if (__fn_GetObjClassVersion?.IsValid != true) __fn_GetObjClassVersion = StaticClass().DefaultObject.FindFunction("GetObjClassVersion", true);
@@ -92,9 +81,6 @@ public partial class RSeqAct_NewStealthAudio : BmSDK.Engine.SeqAct_Latent, BmSDK
     }
 
     private static BmSDK.Function __fn_UpdateStealthValue;
-    /// <summary>
-    /// Function: UpdateStealthValue
-    /// </summary>
     public unsafe virtual void UpdateStealthValue(float DeltaTime)
     {
         if (__fn_UpdateStealthValue?.IsValid != true) __fn_UpdateStealthValue = this.FindFunction("UpdateStealthValue", true);
@@ -106,9 +92,6 @@ public partial class RSeqAct_NewStealthAudio : BmSDK.Engine.SeqAct_Latent, BmSDK
     }
 
     private static BmSDK.Function __fn_InitializeSetting;
-    /// <summary>
-    /// Function: InitializeSetting
-    /// </summary>
     public unsafe virtual void InitializeSetting()
     {
         if (__fn_InitializeSetting?.IsValid != true) __fn_InitializeSetting = this.FindFunction("InitializeSetting", true);
@@ -119,9 +102,6 @@ public partial class RSeqAct_NewStealthAudio : BmSDK.Engine.SeqAct_Latent, BmSDK
     }
 
     private static BmSDK.FName __name_Update;
-    /// <summary>
-    /// Function: Update
-    /// </summary>
     public unsafe override bool Update(float DeltaTime)
     {
         if (__name_Update.Index == 0) __name_Update = new("Update");
@@ -133,9 +113,6 @@ public partial class RSeqAct_NewStealthAudio : BmSDK.Engine.SeqAct_Latent, BmSDK
     }
 
     private static BmSDK.Function __fn_LogToScreen;
-    /// <summary>
-    /// Function: LogToScreen
-    /// </summary>
     public unsafe virtual void LogToScreen(BmSDK.FString String)
     {
         if (__fn_LogToScreen?.IsValid != true) __fn_LogToScreen = this.FindFunction("LogToScreen", true);
@@ -154,9 +131,6 @@ public partial class RSeqAct_NewStealthAudio : BmSDK.Engine.SeqAct_Latent, BmSDK
     }
 
     private static BmSDK.Function __fn_StartMusic;
-    /// <summary>
-    /// Function: StartMusic
-    /// </summary>
     public unsafe virtual void StartMusic()
     {
         if (__fn_StartMusic?.IsValid != true) __fn_StartMusic = this.FindFunction("StartMusic", true);
@@ -174,9 +148,6 @@ public partial class RSeqAct_NewStealthAudio : BmSDK.Engine.SeqAct_Latent, BmSDK
     }
 
     private static BmSDK.Function __fn_SetMusicState;
-    /// <summary>
-    /// Function: SetMusicState
-    /// </summary>
     public unsafe virtual void SetMusicState(BmSDK.Engine.AkStateName StateToSet)
     {
         if (__fn_SetMusicState?.IsValid != true) __fn_SetMusicState = this.FindFunction("SetMusicState", true);
@@ -195,9 +166,6 @@ public partial class RSeqAct_NewStealthAudio : BmSDK.Engine.SeqAct_Latent, BmSDK
     }
 
     private static BmSDK.Function __fn_SetStealthParam;
-    /// <summary>
-    /// Function: SetStealthParam
-    /// </summary>
     public unsafe virtual void SetStealthParam(float SetValue, float timeToInterp)
     {
         if (__fn_SetStealthParam?.IsValid != true) __fn_SetStealthParam = this.FindFunction("SetStealthParam", true);
@@ -216,207 +184,138 @@ public partial class RSeqAct_NewStealthAudio : BmSDK.Engine.SeqAct_Latent, BmSDK
         return;
     }
 
-    /// <summary>
-    /// IntProperty: MaximumToSetParameterTo
-    /// </summary>
     public unsafe int MaximumToSetParameterTo
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 220); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 220); }
     }
 
-    /// <summary>
-    /// IntProperty: StartingParameterValue
-    /// </summary>
     public unsafe int StartingParameterValue
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 224); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 224); }
     }
 
-    /// <summary>
-    /// FloatProperty: TimeBeforeStartDecreasing
-    /// </summary>
     public unsafe float TimeBeforeStartDecreasing
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 228); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 228); }
     }
 
-    /// <summary>
-    /// IntProperty: MimimumValueToFallToAfterEnemiesKilled
-    /// </summary>
     public unsafe int MimimumValueToFallToAfterEnemiesKilled
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 232); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 232); }
     }
 
-    /// <summary>
-    /// ObjectProperty: StealthParam
-    /// </summary>
     public unsafe BmSDK.Engine.AkParameterName StealthParam
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AkParameterName>(Ptr + 236); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 236); }
     }
 
-    /// <summary>
-    /// ObjectProperty: SuccessState
-    /// </summary>
     public unsafe BmSDK.Engine.AkStateName SuccessState
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AkStateName>(Ptr + 240); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 240); }
     }
 
-    /// <summary>
-    /// ObjectProperty: FailState
-    /// </summary>
     public unsafe BmSDK.Engine.AkStateName FailState
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AkStateName>(Ptr + 244); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 244); }
     }
 
-    /// <summary>
-    /// ObjectProperty: SPDefaultState
-    /// </summary>
     public unsafe BmSDK.Engine.AkStateName SPDefaultState
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AkStateName>(Ptr + 248); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 248); }
     }
 
-    /// <summary>
-    /// FloatProperty: TimeToInterpolateBetweenValues
-    /// </summary>
     public unsafe float TimeToInterpolateBetweenValues
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 252); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 252); }
     }
 
-    /// <summary>
-    /// BoolProperty: DebugOutput
-    /// </summary>
     public unsafe bool DebugOutput
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 256) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 256); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 256); }
     }
 
-    /// <summary>
-    /// BoolProperty: bSetDefault
-    /// </summary>
     public unsafe bool bSetDefault
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 256) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 256); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 256); }
     }
 
-    /// <summary>
-    /// BoolProperty: bPlaying
-    /// </summary>
     public unsafe bool bPlaying
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 256) & 4) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 256); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 256); }
     }
 
-    /// <summary>
-    /// BoolProperty: bDropDown
-    /// </summary>
     public unsafe bool bDropDown
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 256) & 8) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 256); var newMask = value ? (currentMask | 8) : (currentMask & ~8); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 256); }
     }
 
-    /// <summary>
-    /// BoolProperty: bNewKnockout
-    /// </summary>
     public unsafe bool bNewKnockout
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 256) & 16) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 256); var newMask = value ? (currentMask | 16) : (currentMask & ~16); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 256); }
     }
 
-    /// <summary>
-    /// BoolProperty: bPlayerBeingShotAt
-    /// </summary>
     public unsafe bool bPlayerBeingShotAt
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 256) & 32) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 256); var newMask = value ? (currentMask | 32) : (currentMask & ~32); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 256); }
     }
 
-    /// <summary>
-    /// BoolProperty: bOldPlayerBeingShotAt
-    /// </summary>
     public unsafe bool bOldPlayerBeingShotAt
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 256) & 64) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 256); var newMask = value ? (currentMask | 64) : (currentMask & ~64); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 256); }
     }
 
-    /// <summary>
-    /// FloatProperty: DebugOutputUpdateTime
-    /// </summary>
     public unsafe float DebugOutputUpdateTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 260); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 260); }
     }
 
-    /// <summary>
-    /// FloatProperty: DebugOutputTimer
-    /// </summary>
     public unsafe float DebugOutputTimer
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 264); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 264); }
     }
 
-    /// <summary>
-    /// ObjectProperty: RPC
-    /// </summary>
     public unsafe BmSDK.BmGame.RPlayerController RPC
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPlayerController>(Ptr + 268); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 268); }
     }
 
-    /// <summary>
-    /// FloatProperty: TimeSinceLastTakeDown
-    /// </summary>
     public unsafe float TimeSinceLastTakeDown
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 272); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 272); }
     }
 
-    /// <summary>
-    /// IntProperty: NumberOfPawnsKnockedOut
-    /// </summary>
     public unsafe int NumberOfPawnsKnockedOut
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 276); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 276); }
     }
 
-    /// <summary>
-    /// FloatProperty: CurrentSilentPredatorValue
-    /// </summary>
     public unsafe float CurrentSilentPredatorValue
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 280); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 280); }
     }
 
-    /// <summary>
-    /// FloatProperty: OldCurrentSilentPredatorValue
-    /// </summary>
     public unsafe float OldCurrentSilentPredatorValue
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 284); }

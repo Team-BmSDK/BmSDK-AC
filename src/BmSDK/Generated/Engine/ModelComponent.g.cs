@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: ModelComponent<br/>
-/// (size = 440)
-/// (flags = 2155872658)
+/// Represents all the nodes in a single BSP zone.
 /// </summary>
 public partial class ModelComponent : BmSDK.Engine.PrimitiveComponent, BmSDK.IGameObject
 {
@@ -79,7 +74,7 @@ public partial class ModelComponent : BmSDK.Engine.PrimitiveComponent, BmSDK.IGa
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// ObjectProperty: Model
+    /// These mirror the C++ side properties. I'm making a class here so ModelComponent will get the defaultprops from the PrimitiveComponent base class
     /// </summary>
     public unsafe BmSDK.GameObject Model
     {
@@ -88,7 +83,7 @@ public partial class ModelComponent : BmSDK.Engine.PrimitiveComponent, BmSDK.IGa
     }
 
     /// <summary>
-    /// IntProperty: ZoneIndex
+    /// The index of the zone in Model which this component represents.
     /// </summary>
     public unsafe int ZoneIndex
     {
@@ -97,7 +92,7 @@ public partial class ModelComponent : BmSDK.Engine.PrimitiveComponent, BmSDK.IGa
     }
 
     /// <summary>
-    /// IntProperty: ComponentIndex
+    /// (note that this is a WORD in C++, but alignment will make everything line up okay)
     /// </summary>
     public unsafe int ComponentIndex
     {
@@ -106,7 +101,7 @@ public partial class ModelComponent : BmSDK.Engine.PrimitiveComponent, BmSDK.IGa
     }
 
     /// <summary>
-    /// ArrayProperty: Nodes
+    /// The nodes which this component renders.
     /// </summary>
     public unsafe BmSDK.TArray<System.IntPtr> Nodes
     {
@@ -115,7 +110,7 @@ public partial class ModelComponent : BmSDK.Engine.PrimitiveComponent, BmSDK.IGa
     }
 
     /// <summary>
-    /// ArrayProperty: Elements
+    /// The elements used to render the nodes.
     /// </summary>
     public unsafe BmSDK.TArray<System.IntPtr> Elements
     {

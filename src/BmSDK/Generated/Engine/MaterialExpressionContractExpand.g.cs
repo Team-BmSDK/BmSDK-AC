@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: MaterialExpressionContractExpand<br/>
-/// (size = 121)
-/// (flags = 134226066)
-/// </summary>
 public partial class MaterialExpressionContractExpand : BmSDK.Engine.MaterialExpression, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,9 +70,6 @@ public partial class MaterialExpressionContractExpand : BmSDK.Engine.MaterialExp
         where TComponent : class, Framework.IScriptComponent<MaterialExpressionContractExpand>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// Enum: EContractOrExpandInput
-    /// </summary>
     public enum EContractOrExpandInput : byte
     {
         Contract_Input = 0,
@@ -88,15 +77,9 @@ public partial class MaterialExpressionContractExpand : BmSDK.Engine.MaterialExp
         EContractOrExpandInput_MAX = 2,
     }
 
-    /// <summary>
-    /// StructProperty: Input
-    /// </summary>
     public unsafe ref BmSDK.Engine.MaterialExpression.FExpressionInput Input
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.MaterialExpression.FExpressionInput>(Ptr + 92);
 
-    /// <summary>
-    /// ByteProperty: ContractOrExpandInput
-    /// </summary>
     public unsafe BmSDK.Engine.MaterialExpressionContractExpand.EContractOrExpandInput ContractOrExpandInput
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.MaterialExpressionContractExpand.EContractOrExpandInput>(Ptr + 120); }

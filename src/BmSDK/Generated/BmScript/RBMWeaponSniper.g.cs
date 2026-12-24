@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RBMWeaponSniper<br/>
-/// (size = 1120)
-/// (flags = 8388658)
-/// </summary>
 public partial class RBMWeaponSniper : BmSDK.BmGame.RBMWeaponSniperBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBMWeaponSniper : BmSDK.BmGame.RBMWeaponSniperBase, BmSDK.I
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_SetupWeaponAudio;
-    /// <summary>
-    /// Function: SetupWeaponAudio
-    /// </summary>
     public unsafe override void SetupWeaponAudio()
     {
         if (__name_SetupWeaponAudio.Index == 0) __name_SetupWeaponAudio = new("SetupWeaponAudio");
@@ -92,9 +81,6 @@ public partial class RBMWeaponSniper : BmSDK.BmGame.RBMWeaponSniperBase, BmSDK.I
     }
 
     private static BmSDK.FName __name_Tick;
-    /// <summary>
-    /// Function: Tick
-    /// </summary>
     public unsafe override void Tick(float DeltaTime)
     {
         if (__name_Tick.Index == 0) __name_Tick = new("Tick");
@@ -106,9 +92,6 @@ public partial class RBMWeaponSniper : BmSDK.BmGame.RBMWeaponSniperBase, BmSDK.I
     }
 
     private static BmSDK.FName __name_StartWeaponFireAudio;
-    /// <summary>
-    /// Function: StartWeaponFireAudio
-    /// </summary>
     public unsafe override void StartWeaponFireAudio(bool Burst)
     {
         if (__name_StartWeaponFireAudio.Index == 0) __name_StartWeaponFireAudio = new("StartWeaponFireAudio");
@@ -120,9 +103,6 @@ public partial class RBMWeaponSniper : BmSDK.BmGame.RBMWeaponSniperBase, BmSDK.I
     }
 
     private static BmSDK.FName __name_GetLookFromLocation;
-    /// <summary>
-    /// Function: GetLookFromLocation
-    /// </summary>
     public unsafe override System.Numerics.Vector3 GetLookFromLocation()
     {
         if (__name_GetLookFromLocation.Index == 0) __name_GetLookFromLocation = new("GetLookFromLocation");
@@ -133,9 +113,6 @@ public partial class RBMWeaponSniper : BmSDK.BmGame.RBMWeaponSniperBase, BmSDK.I
     }
 
     private static BmSDK.FName __name_TurnOffVisibleSight;
-    /// <summary>
-    /// Function: TurnOffVisibleSight
-    /// </summary>
     public unsafe virtual void TurnOffVisibleSight()
     {
         if (__name_TurnOffVisibleSight.Index == 0) __name_TurnOffVisibleSight = new("TurnOffVisibleSight");
@@ -146,9 +123,6 @@ public partial class RBMWeaponSniper : BmSDK.BmGame.RBMWeaponSniperBase, BmSDK.I
     }
 
     private static BmSDK.FName __name_TurnOnVisibleSight;
-    /// <summary>
-    /// Function: TurnOnVisibleSight
-    /// </summary>
     public unsafe virtual void TurnOnVisibleSight()
     {
         if (__name_TurnOnVisibleSight.Index == 0) __name_TurnOnVisibleSight = new("TurnOnVisibleSight");
@@ -159,9 +133,6 @@ public partial class RBMWeaponSniper : BmSDK.BmGame.RBMWeaponSniperBase, BmSDK.I
     }
 
     private static BmSDK.FName __name_Drop;
-    /// <summary>
-    /// Function: Drop
-    /// </summary>
     public unsafe override BmSDK.BmGame.RBMCombatThrownObject Drop()
     {
         if (__name_Drop.Index == 0) __name_Drop = new("Drop");
@@ -172,9 +143,6 @@ public partial class RBMWeaponSniper : BmSDK.BmGame.RBMWeaponSniperBase, BmSDK.I
     }
 
     private static BmSDK.FName __name_AttachWeapon;
-    /// <summary>
-    /// Function: AttachWeapon
-    /// </summary>
     public unsafe override void AttachWeapon()
     {
         if (__name_AttachWeapon.Index == 0) __name_AttachWeapon = new("AttachWeapon");
@@ -185,9 +153,6 @@ public partial class RBMWeaponSniper : BmSDK.BmGame.RBMWeaponSniperBase, BmSDK.I
     }
 
     private static BmSDK.Function __fn_CanBeUsedByFriendly;
-    /// <summary>
-    /// Function: CanBeUsedByFriendly
-    /// </summary>
     public unsafe static bool CanBeUsedByFriendly()
     {
         if (__fn_CanBeUsedByFriendly?.IsValid != true) __fn_CanBeUsedByFriendly = StaticClass().DefaultObject.FindFunction("CanBeUsedByFriendly", true);
@@ -198,9 +163,6 @@ public partial class RBMWeaponSniper : BmSDK.BmGame.RBMWeaponSniperBase, BmSDK.I
     }
 
     private static BmSDK.FName __name_CreateWeaponConfig;
-    /// <summary>
-    /// Function: CreateWeaponConfig
-    /// </summary>
     public unsafe override BmSDK.BmGame.RWeaponConfig CreateWeaponConfig(BmSDK.GameObject NewOwner)
     {
         if (__name_CreateWeaponConfig.Index == 0) __name_CreateWeaponConfig = new("CreateWeaponConfig");
@@ -212,9 +174,6 @@ public partial class RBMWeaponSniper : BmSDK.BmGame.RBMWeaponSniperBase, BmSDK.I
     }
 
     private static BmSDK.Function __fn_CreateBasicGunWeaponConfig;
-    /// <summary>
-    /// Function: CreateBasicGunWeaponConfig
-    /// </summary>
     public unsafe virtual BmSDK.BmGame.RWeaponConfig CreateBasicGunWeaponConfig(BmSDK.GameObject NewOwner, BmSDK.Engine.AnimSet AnimSet1, BmSDK.Engine.AnimSet AnimSet2, BmSDK.Engine.AnimSet AnimSet3 = default)
     {
         if (__fn_CreateBasicGunWeaponConfig?.IsValid != true) __fn_CreateBasicGunWeaponConfig = this.FindFunction("CreateBasicGunWeaponConfig", true);
@@ -229,9 +188,6 @@ public partial class RBMWeaponSniper : BmSDK.BmGame.RBMWeaponSniperBase, BmSDK.I
     }
 
     private static BmSDK.FName __name_GetRECHitReactionAnimset;
-    /// <summary>
-    /// Function: GetRECHitReactionAnimset
-    /// </summary>
     public unsafe override BmSDK.Engine.AnimSet GetRECHitReactionAnimset()
     {
         if (__name_GetRECHitReactionAnimset.Index == 0) __name_GetRECHitReactionAnimset = new("GetRECHitReactionAnimset");
@@ -241,36 +197,24 @@ public partial class RBMWeaponSniper : BmSDK.BmGame.RBMWeaponSniperBase, BmSDK.I
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AnimSet>(paramsPtr + 0);
     }
 
-    /// <summary>
-    /// ComponentProperty: LaserSight
-    /// </summary>
     public unsafe BmSDK.Engine.ParticleSystemComponent LaserSight
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.ParticleSystemComponent>(Ptr + 1104); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1104); }
     }
 
-    /// <summary>
-    /// ComponentProperty: LaserSound
-    /// </summary>
     public unsafe BmSDK.Engine.AkComponent LaserSound
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AkComponent>(Ptr + 1108); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1108); }
     }
 
-    /// <summary>
-    /// BoolProperty: bShowVisibleLaserSight
-    /// </summary>
     public unsafe bool bShowVisibleLaserSight
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1112) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1112); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 1112); }
     }
 
-    /// <summary>
-    /// FloatProperty: VisibleTime
-    /// </summary>
     public unsafe float VisibleTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 1116); }

@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: PlayerManagerInteraction<br/>
-/// (size = 96)
-/// (flags = 134217882)
+/// Responsible for routing input events from the GameViewportClient to the appropriate player.
 /// </summary>
 public partial class PlayerManagerInteraction : BmSDK.Engine.Interaction, BmSDK.IGameObject
 {

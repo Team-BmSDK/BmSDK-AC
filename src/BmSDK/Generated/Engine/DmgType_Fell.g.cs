@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// ABSTRACT Class: DmgType_Fell<br/>
-/// (size = 84)
-/// (flags = 19)
-/// </summary>
 public partial class DmgType_Fell : BmSDK.Engine.DamageType, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

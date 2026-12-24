@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// ABSTRACT Class: UIDataStore_Remote<br/>
-/// (size = 108)
-/// (flags = 134217883)
+/// Provides the UI with access to data received from remote machines across a network. One usage of this type of data store would be for a server browser, where game and player data about internet game sessions is retrieved from the master server.
 /// </summary>
 public partial class UIDataStore_Remote : BmSDK.Engine.UIDataStore, BmSDK.IGameObject
 {

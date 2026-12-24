@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RBatarangProjectile_MultiTarget<br/>
-/// (size = 800)
-/// (flags = 8388626)
-/// </summary>
 public partial class RBatarangProjectile_MultiTarget : BmSDK.BmScript.RBatarangProjectileBm, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBatarangProjectile_MultiTarget : BmSDK.BmScript.RBatarangP
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_VillainHit;
-    /// <summary>
-    /// Function: VillainHit
-    /// </summary>
     public unsafe override void VillainHit(BmSDK.BmGame.RPawnVillain Target)
     {
         if (__name_VillainHit.Index == 0) __name_VillainHit = new("VillainHit");
@@ -93,9 +82,6 @@ public partial class RBatarangProjectile_MultiTarget : BmSDK.BmScript.RBatarangP
     }
 
     private static BmSDK.FName __name_StartSpinSound;
-    /// <summary>
-    /// Function: StartSpinSound
-    /// </summary>
     public unsafe override void StartSpinSound()
     {
         if (__name_StartSpinSound.Index == 0) __name_StartSpinSound = new("StartSpinSound");

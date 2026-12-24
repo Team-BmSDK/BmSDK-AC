@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RBMWeaponStunStickNoLight<br/>
-/// (size = 1020)
-/// (flags = 8388658)
-/// </summary>
 public partial class RBMWeaponStunStickNoLight : BmSDK.BmScript.RBMWeaponStunStick, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBMWeaponStunStickNoLight : BmSDK.BmScript.RBMWeaponStunSti
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_TurnOff;
-    /// <summary>
-    /// Function: TurnOff
-    /// </summary>
     public unsafe override void TurnOff()
     {
         if (__name_TurnOff.Index == 0) __name_TurnOff = new("TurnOff");
@@ -92,9 +81,6 @@ public partial class RBMWeaponStunStickNoLight : BmSDK.BmScript.RBMWeaponStunSti
     }
 
     private static BmSDK.FName __name_TurnOn;
-    /// <summary>
-    /// Function: TurnOn
-    /// </summary>
     public unsafe override void TurnOn()
     {
         if (__name_TurnOn.Index == 0) __name_TurnOn = new("TurnOn");

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RRbStealthTakeDownStage_GlassWallAttackDLC<br/>
-/// (size = 1224)
-/// (flags = 8388626)
-/// </summary>
 public partial class RRbStealthTakeDownStage_GlassWallAttackDLC : BmSDK.BmScript.RRbStealthTakeDownStage_GlassWallAttack, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RRbStealthTakeDownStage_GlassWallAttackDLC : BmSDK.BmScript
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_HandleBreakWallPDLC;
-    /// <summary>
-    /// Function: HandleBreakWallPDLC
-    /// </summary>
     public unsafe virtual void HandleBreakWallPDLC(BmSDK.Engine.FracturedStaticMeshActor FractureWindow, System.Numerics.Vector3 Loc, System.Numerics.Vector3 Direction)
     {
         if (__name_HandleBreakWallPDLC.Index == 0) __name_HandleBreakWallPDLC = new("HandleBreakWallPDLC");
@@ -95,9 +84,6 @@ public partial class RRbStealthTakeDownStage_GlassWallAttackDLC : BmSDK.BmScript
     }
 
     private static BmSDK.FName __name_BreakWallPDLC;
-    /// <summary>
-    /// Function: BreakWallPDLC
-    /// </summary>
     public unsafe virtual void BreakWallPDLC()
     {
         if (__name_BreakWallPDLC.Index == 0) __name_BreakWallPDLC = new("BreakWallPDLC");
@@ -108,9 +94,6 @@ public partial class RRbStealthTakeDownStage_GlassWallAttackDLC : BmSDK.BmScript
     }
 
     private static BmSDK.FName __name_GetStageAnim;
-    /// <summary>
-    /// Function: GetStageAnim
-    /// </summary>
     public unsafe override int GetStageAnim()
     {
         if (__name_GetStageAnim.Index == 0) __name_GetStageAnim = new("GetStageAnim");

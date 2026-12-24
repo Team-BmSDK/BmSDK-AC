@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: MaterialExpressionParameter<br/>
-/// (size = 104)
-/// (flags = 134226066)
-/// </summary>
 public partial class MaterialExpressionParameter : BmSDK.Engine.MaterialExpression, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,7 +71,7 @@ public partial class MaterialExpressionParameter : BmSDK.Engine.MaterialExpressi
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// NameProperty: ParameterName
+    /// The name of the parameter
     /// </summary>
     public unsafe BmSDK.FName ParameterName
     {
@@ -88,7 +80,7 @@ public partial class MaterialExpressionParameter : BmSDK.Engine.MaterialExpressi
     }
 
     /// <summary>
-    /// StructProperty: ExpressionGUID
+    /// GUID that should be unique within the material, this is used for parameter renaming.
     /// </summary>
     public unsafe ref BmSDK.GameObject.FGuid ExpressionGUID
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FGuid>(Ptr + 100);

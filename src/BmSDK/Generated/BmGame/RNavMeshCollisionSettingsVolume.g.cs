@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RNavMeshCollisionSettingsVolume<br/>
-/// (size = 485)
-/// (flags = 142606994)
-/// </summary>
 public partial class RNavMeshCollisionSettingsVolume : BmSDK.Engine.Volume, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,9 +70,6 @@ public partial class RNavMeshCollisionSettingsVolume : BmSDK.Engine.Volume, BmSD
         where TComponent : class, Framework.IScriptComponent<RNavMeshCollisionSettingsVolume>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// Enum: ENavMeshCollisionSettings
-    /// </summary>
     public enum ENavMeshCollisionSettings : byte
     {
         ENavColl_None = 0,
@@ -89,18 +78,12 @@ public partial class RNavMeshCollisionSettingsVolume : BmSDK.Engine.Volume, BmSD
         ENavColl_MAX = 3,
     }
 
-    /// <summary>
-    /// ArrayProperty: PolyRefList
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.Pylon.FPolyReference> PolyRefList
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.Pylon.FPolyReference>>(Ptr + 472); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 472); }
     }
 
-    /// <summary>
-    /// ByteProperty: CollisionSettings
-    /// </summary>
     public unsafe BmSDK.BmGame.RNavMeshCollisionSettingsVolume.ENavMeshCollisionSettings CollisionSettings
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RNavMeshCollisionSettingsVolume.ENavMeshCollisionSettings>(Ptr + 484); }

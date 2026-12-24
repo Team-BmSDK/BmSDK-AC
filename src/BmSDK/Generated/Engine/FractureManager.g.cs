@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: FractureManager<br/>
-/// (size = 492)
-/// (flags = 142606482)
-/// </summary>
 public partial class FractureManager : BmSDK.Engine.Actor, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -80,7 +72,7 @@ public partial class FractureManager : BmSDK.Engine.Actor, BmSDK.IGameObject
 
     private static BmSDK.FName __name_Tick;
     /// <summary>
-    /// Function: Tick
+    /// Called every frame to update the object
     /// </summary>
     public unsafe override void Tick(float DeltaTime)
     {
@@ -94,7 +86,7 @@ public partial class FractureManager : BmSDK.Engine.Actor, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_ReturnPartActor;
     /// <summary>
-    /// Function: ReturnPartActor
+    /// Return a part to the pool.
     /// </summary>
     public unsafe virtual void ReturnPartActor(BmSDK.Engine.FracturedStaticMeshPart Part)
     {
@@ -108,7 +100,7 @@ public partial class FractureManager : BmSDK.Engine.Actor, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_SpawnPartActor;
     /// <summary>
-    /// Function: SpawnPartActor
+    /// Function to actually spawn a FSMP. Allows game-specific pooling/capping of actors.
     /// </summary>
     public unsafe virtual BmSDK.Engine.FracturedStaticMeshPart SpawnPartActor(BmSDK.Engine.FracturedStaticMeshActor Parent, System.Numerics.Vector3 SpawnLocation, BmSDK.Rotator SpawnRotation)
     {
@@ -124,7 +116,7 @@ public partial class FractureManager : BmSDK.Engine.Actor, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_GetFSMPart;
     /// <summary>
-    /// Function: GetFSMPart
+    /// Grab a FSMP from the free pool, or forcibly recycle a suitable one from the world.
     /// </summary>
     public unsafe virtual BmSDK.Engine.FracturedStaticMeshPart GetFSMPart(BmSDK.Engine.FracturedStaticMeshActor Parent, System.Numerics.Vector3 SpawnLocation, BmSDK.Rotator SpawnRotation)
     {
@@ -147,7 +139,7 @@ public partial class FractureManager : BmSDK.Engine.Actor, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_ResetPoolVisibility;
     /// <summary>
-    /// Function: ResetPoolVisibility
+    /// Recycles any active parts
     /// </summary>
     public unsafe virtual void ResetPoolVisibility()
     {
@@ -166,9 +158,6 @@ public partial class FractureManager : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_CreateFSMParts;
-    /// <summary>
-    /// Function: CreateFSMParts
-    /// </summary>
     public unsafe virtual void CreateFSMParts()
     {
         if (__fn_CreateFSMParts?.IsValid != true) __fn_CreateFSMParts = this.FindFunction("CreateFSMParts", true);
@@ -186,9 +175,6 @@ public partial class FractureManager : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_CleanUpFSMParts;
-    /// <summary>
-    /// Function: CleanUpFSMParts
-    /// </summary>
     public unsafe virtual void CleanUpFSMParts()
     {
         if (__fn_CleanUpFSMParts?.IsValid != true) __fn_CleanUpFSMParts = this.FindFunction("CleanUpFSMParts", true);
@@ -199,9 +185,6 @@ public partial class FractureManager : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_Destroyed;
-    /// <summary>
-    /// Function: Destroyed
-    /// </summary>
     public unsafe override void Destroyed()
     {
         if (__name_Destroyed.Index == 0) __name_Destroyed = new("Destroyed");
@@ -212,9 +195,6 @@ public partial class FractureManager : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_PreBeginPlay;
-    /// <summary>
-    /// Function: PreBeginPlay
-    /// </summary>
     public unsafe override void PreBeginPlay()
     {
         if (__name_PreBeginPlay.Index == 0) __name_PreBeginPlay = new("PreBeginPlay");
@@ -226,7 +206,7 @@ public partial class FractureManager : BmSDK.Engine.Actor, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_GetFSMFractureCullDistanceScale;
     /// <summary>
-    /// Function: GetFSMFractureCullDistanceScale
+    /// Returns a distance scale for whether a fractured static mesh should actually fracture when damaged
     /// </summary>
     public unsafe virtual float GetFSMFractureCullDistanceScale()
     {
@@ -246,7 +226,7 @@ public partial class FractureManager : BmSDK.Engine.Actor, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_GetFSMDirectSpawnChanceScale;
     /// <summary>
-    /// Function: GetFSMDirectSpawnChanceScale
+    /// Returns a scalar to the percentage chance of a fractured static mesh spawning a rigid body after taking direct damage
     /// </summary>
     public unsafe virtual float GetFSMDirectSpawnChanceScale()
     {
@@ -266,7 +246,7 @@ public partial class FractureManager : BmSDK.Engine.Actor, BmSDK.IGameObject
 
     private static BmSDK.FName __name_SpawnChunkDestroyEffect;
     /// <summary>
-    /// Function: SpawnChunkDestroyEffect
+    /// Function use to spawn particle effect when a chunk is destroyed.
     /// </summary>
     public unsafe virtual void SpawnChunkDestroyEffect(BmSDK.Engine.ParticleSystem Effect, BmSDK.GameObject.FBox ChunkBox, System.Numerics.Vector3 ChunkDir, float Scale)
     {
@@ -282,7 +262,7 @@ public partial class FractureManager : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// IntProperty: FSMPartPoolSize
+    /// Number of FSM parts in the pool
     /// </summary>
     public unsafe int FSMPartPoolSize
     {
@@ -291,7 +271,7 @@ public partial class FractureManager : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bEnableAntiVibration
+    /// If TRUE, look for vibrating FSM parts and kill them
     /// </summary>
     public unsafe bool bEnableAntiVibration
     {
@@ -299,9 +279,6 @@ public partial class FractureManager : BmSDK.Engine.Actor, BmSDK.IGameObject
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 432); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 432); }
     }
 
-    /// <summary>
-    /// BoolProperty: bEnableAntiLinearVibration
-    /// </summary>
     public unsafe bool bEnableAntiLinearVibration
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 432) & 2) != 0; }
@@ -309,7 +286,7 @@ public partial class FractureManager : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bEnableSpawnChunkEffectForRadialDamage
+    /// If TRUE, spawn effect for chunks falling off when doing radial damage (ie removing many chunks at once)
     /// </summary>
     public unsafe bool bEnableSpawnChunkEffectForRadialDamage
     {
@@ -318,7 +295,7 @@ public partial class FractureManager : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: DestroyVibrationLevel
+    /// How much vibration (defined as changes in angular velocity direction) must occur before part is killed.
     /// </summary>
     public unsafe float DestroyVibrationLevel
     {
@@ -327,7 +304,7 @@ public partial class FractureManager : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: DestroyMinAngVel
+    /// Min angular velocity of part to be killed by vibration detection code.
     /// </summary>
     public unsafe float DestroyMinAngVel
     {
@@ -335,45 +312,30 @@ public partial class FractureManager : BmSDK.Engine.Actor, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 440); }
     }
 
-    /// <summary>
-    /// FloatProperty: DestroyLinearVibrationLevel
-    /// </summary>
     public unsafe float DestroyLinearVibrationLevel
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 444); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 444); }
     }
 
-    /// <summary>
-    /// FloatProperty: DestroyMinLinearVel
-    /// </summary>
     public unsafe float DestroyMinLinearVel
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 448); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 448); }
     }
 
-    /// <summary>
-    /// FloatProperty: ExplosionVelScale
-    /// </summary>
     public unsafe float ExplosionVelScale
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 452); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 452); }
     }
 
-    /// <summary>
-    /// ArrayProperty: PartPool
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.FracturedStaticMeshPart> PartPool
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.FracturedStaticMeshPart>>(Ptr + 456); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 456); }
     }
 
-    /// <summary>
-    /// ArrayProperty: FreeParts
-    /// </summary>
     public unsafe BmSDK.TArray<int> FreeParts
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<int>>(Ptr + 468); }
@@ -381,7 +343,7 @@ public partial class FractureManager : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: ActorsWithDeferredPartsToSpawn
+    /// List of actors that have fracture parts that have been deferred to spawn on upcoming frames
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.FracturedStaticMeshActor> ActorsWithDeferredPartsToSpawn
     {

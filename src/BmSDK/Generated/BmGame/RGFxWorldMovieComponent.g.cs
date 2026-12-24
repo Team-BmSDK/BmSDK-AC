@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RGFxWorldMovieComponent<br/>
-/// (size = 408)
-/// (flags = 2290090130)
-/// </summary>
 public partial class RGFxWorldMovieComponent : BmSDK.Engine.PrimitiveComponent, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,9 +70,6 @@ public partial class RGFxWorldMovieComponent : BmSDK.Engine.PrimitiveComponent, 
         where TComponent : class, Framework.IScriptComponent<RGFxWorldMovieComponent>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// ObjectProperty: ScaleformObject
-    /// </summary>
     public unsafe BmSDK.GFxUI.GFxMoviePlayer ScaleformObject
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.GFxUI.GFxMoviePlayer>(Ptr + 404); }

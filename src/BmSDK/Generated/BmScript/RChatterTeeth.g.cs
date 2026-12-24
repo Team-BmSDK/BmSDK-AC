@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RChatterTeeth<br/>
-/// (size = 556)
-/// (flags = 8389138)
-/// </summary>
 public partial class RChatterTeeth : BmSDK.BmGame.RChatteringTeeth, BmSDK.BmGame.RBatarangableInterface, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RChatterTeeth : BmSDK.BmGame.RChatteringTeeth, BmSDK.BmGame
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_DestroyTeeth;
-    /// <summary>
-    /// Function: DestroyTeeth
-    /// </summary>
     public unsafe override void DestroyTeeth()
     {
         if (__name_DestroyTeeth.Index == 0) __name_DestroyTeeth = new("DestroyTeeth");
@@ -92,9 +81,6 @@ public partial class RChatterTeeth : BmSDK.BmGame.RChatteringTeeth, BmSDK.BmGame
     }
 
     private static BmSDK.Function __fn_GetPickedUpName;
-    /// <summary>
-    /// Function: GetPickedUpName
-    /// </summary>
     public unsafe virtual BmSDK.FString GetPickedUpName()
     {
         if (__fn_GetPickedUpName?.IsValid != true) __fn_GetPickedUpName = this.FindFunction("GetPickedUpName", true);
@@ -105,9 +91,6 @@ public partial class RChatterTeeth : BmSDK.BmGame.RChatteringTeeth, BmSDK.BmGame
     }
 
     private static BmSDK.Function __fn_GetMapVisibleName;
-    /// <summary>
-    /// Function: GetMapVisibleName
-    /// </summary>
     public unsafe virtual BmSDK.FString GetMapVisibleName()
     {
         if (__fn_GetMapVisibleName?.IsValid != true) __fn_GetMapVisibleName = this.FindFunction("GetMapVisibleName", true);
@@ -118,9 +101,6 @@ public partial class RChatterTeeth : BmSDK.BmGame.RChatteringTeeth, BmSDK.BmGame
     }
 
     private static BmSDK.Function __fn_GetLevelName;
-    /// <summary>
-    /// Function: GetLevelName
-    /// </summary>
     public unsafe virtual BmSDK.FString GetLevelName()
     {
         if (__fn_GetLevelName?.IsValid != true) __fn_GetLevelName = this.FindFunction("GetLevelName", true);
@@ -131,9 +111,6 @@ public partial class RChatterTeeth : BmSDK.BmGame.RChatteringTeeth, BmSDK.BmGame
     }
 
     private static BmSDK.Function __fn_PlaySmashSound;
-    /// <summary>
-    /// Function: PlaySmashSound
-    /// </summary>
     public unsafe virtual void PlaySmashSound()
     {
         if (__fn_PlaySmashSound?.IsValid != true) __fn_PlaySmashSound = this.FindFunction("PlaySmashSound", true);
@@ -144,9 +121,6 @@ public partial class RChatterTeeth : BmSDK.BmGame.RChatteringTeeth, BmSDK.BmGame
     }
 
     private static BmSDK.FName __name_TakeDamage;
-    /// <summary>
-    /// Function: TakeDamage
-    /// </summary>
     public unsafe override void TakeDamage(int DamageAmount, BmSDK.Engine.Controller EventInstigator, System.Numerics.Vector3 HitLocation, System.Numerics.Vector3 Momentum, BmSDK.Class DamageType, BmSDK.Engine.Actor.FTraceHitInfo HitInfo = default, BmSDK.Engine.Actor DamageCauser = default)
     {
         if (__name_TakeDamage.Index == 0) __name_TakeDamage = new("TakeDamage");
@@ -164,9 +138,6 @@ public partial class RChatterTeeth : BmSDK.BmGame.RChatteringTeeth, BmSDK.BmGame
     }
 
     private static BmSDK.FName __name_PostBeginPlay;
-    /// <summary>
-    /// Function: PostBeginPlay
-    /// </summary>
     public unsafe override void PostBeginPlay()
     {
         if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
@@ -177,9 +148,6 @@ public partial class RChatterTeeth : BmSDK.BmGame.RChatteringTeeth, BmSDK.BmGame
     }
 
     private static BmSDK.FName __name_OnToggleHidden;
-    /// <summary>
-    /// Function: OnToggleHidden
-    /// </summary>
     public unsafe override void OnToggleHidden(BmSDK.Engine.SeqAct_ToggleHidden Action)
     {
         if (__name_OnToggleHidden.Index == 0) __name_OnToggleHidden = new("OnToggleHidden");
@@ -191,9 +159,6 @@ public partial class RChatterTeeth : BmSDK.BmGame.RChatteringTeeth, BmSDK.BmGame
     }
 
     private static BmSDK.Function __fn_GetBatarangTargetPosition;
-    /// <summary>
-    /// Function: GetBatarangTargetPosition
-    /// </summary>
     public unsafe virtual System.Numerics.Vector3 GetBatarangTargetPosition(System.Numerics.Vector3 AimLocation, System.Numerics.Vector3 AimDirection, bool bDuringTargetPhase = default)
     {
         if (__fn_GetBatarangTargetPosition?.IsValid != true) __fn_GetBatarangTargetPosition = this.FindFunction("GetBatarangTargetPosition", true);
@@ -207,9 +172,6 @@ public partial class RChatterTeeth : BmSDK.BmGame.RChatteringTeeth, BmSDK.BmGame
     }
 
     private static BmSDK.FName __name_OnDestroy;
-    /// <summary>
-    /// Function: OnDestroy
-    /// </summary>
     public unsafe override void OnDestroy(BmSDK.Engine.SeqAct_Destroy Action)
     {
         if (__name_OnDestroy.Index == 0) __name_OnDestroy = new("OnDestroy");
@@ -221,9 +183,6 @@ public partial class RChatterTeeth : BmSDK.BmGame.RChatteringTeeth, BmSDK.BmGame
     }
 
     private static BmSDK.Function __fn_StopTeethSound;
-    /// <summary>
-    /// Function: StopTeethSound
-    /// </summary>
     public unsafe virtual void StopTeethSound()
     {
         if (__fn_StopTeethSound?.IsValid != true) __fn_StopTeethSound = this.FindFunction("StopTeethSound", true);
@@ -234,9 +193,6 @@ public partial class RChatterTeeth : BmSDK.BmGame.RChatteringTeeth, BmSDK.BmGame
     }
 
     private static BmSDK.Function __fn_StartTeethSound;
-    /// <summary>
-    /// Function: StartTeethSound
-    /// </summary>
     public unsafe virtual void StartTeethSound()
     {
         if (__fn_StartTeethSound?.IsValid != true) __fn_StartTeethSound = this.FindFunction("StartTeethSound", true);
@@ -247,9 +203,6 @@ public partial class RChatterTeeth : BmSDK.BmGame.RChatteringTeeth, BmSDK.BmGame
     }
 
     private static BmSDK.Function __fn_GetBatarangSpeedBoost;
-    /// <summary>
-    /// Function: GetBatarangSpeedBoost
-    /// </summary>
     public unsafe virtual float GetBatarangSpeedBoost()
     {
         if (__fn_GetBatarangSpeedBoost?.IsValid != true) __fn_GetBatarangSpeedBoost = this.FindFunction("GetBatarangSpeedBoost", true);
@@ -260,9 +213,6 @@ public partial class RChatterTeeth : BmSDK.BmGame.RChatteringTeeth, BmSDK.BmGame
     }
 
     private static BmSDK.Function __fn_ForceHitAtEndOfFlight;
-    /// <summary>
-    /// Function: ForceHitAtEndOfFlight
-    /// </summary>
     public unsafe virtual bool ForceHitAtEndOfFlight()
     {
         if (__fn_ForceHitAtEndOfFlight?.IsValid != true) __fn_ForceHitAtEndOfFlight = this.FindFunction("ForceHitAtEndOfFlight", true);
@@ -273,9 +223,6 @@ public partial class RChatterTeeth : BmSDK.BmGame.RChatteringTeeth, BmSDK.BmGame
     }
 
     private static BmSDK.Function __fn_GetBatarangPriority;
-    /// <summary>
-    /// Function: GetBatarangPriority
-    /// </summary>
     public unsafe virtual float GetBatarangPriority()
     {
         if (__fn_GetBatarangPriority?.IsValid != true) __fn_GetBatarangPriority = this.FindFunction("GetBatarangPriority", true);
@@ -286,9 +233,6 @@ public partial class RChatterTeeth : BmSDK.BmGame.RChatteringTeeth, BmSDK.BmGame
     }
 
     private static BmSDK.FName __name_IsBatarangable;
-    /// <summary>
-    /// Function: IsBatarangable
-    /// </summary>
     public unsafe virtual bool IsBatarangable()
     {
         if (__name_IsBatarangable.Index == 0) __name_IsBatarangable = new("IsBatarangable");
@@ -298,36 +242,24 @@ public partial class RChatterTeeth : BmSDK.BmGame.RChatteringTeeth, BmSDK.BmGame
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
-    /// <summary>
-    /// ObjectProperty: ChatterAnimSet
-    /// </summary>
     public unsafe BmSDK.Engine.AnimSet ChatterAnimSet
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AnimSet>(Ptr + 536); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 536); }
     }
 
-    /// <summary>
-    /// NameProperty: Name_TeethParam
-    /// </summary>
     public unsafe BmSDK.FName Name_TeethParam
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 540); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 540); }
     }
 
-    /// <summary>
-    /// ComponentProperty: LightEnvironment
-    /// </summary>
     public unsafe BmSDK.Engine.DynamicLightEnvironmentComponent LightEnvironment
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.DynamicLightEnvironmentComponent>(Ptr + 548); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 548); }
     }
 
-    /// <summary>
-    /// ComponentProperty: InteractionComponent
-    /// </summary>
     public unsafe BmSDK.Engine.RInteractionComponent InteractionComponent
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.RInteractionComponent>(Ptr + 552); }

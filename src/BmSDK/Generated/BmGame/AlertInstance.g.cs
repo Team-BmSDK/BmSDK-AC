@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: AlertInstance<br/>
-/// (size = 84)
-/// (flags = 134217874)
-/// </summary>
 public partial class AlertInstance : BmSDK.GameObject, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class AlertInstance : BmSDK.GameObject, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_UpdateTypeIfBetter;
-    /// <summary>
-    /// Function: UpdateTypeIfBetter
-    /// </summary>
     public unsafe virtual bool UpdateTypeIfBetter(BmSDK.BmGame.AlertInstance.InterruptType NewType)
     {
         if (__fn_UpdateTypeIfBetter?.IsValid != true) __fn_UpdateTypeIfBetter = this.FindFunction("UpdateTypeIfBetter", true);
@@ -93,9 +82,6 @@ public partial class AlertInstance : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_GetPriority;
-    /// <summary>
-    /// Function: GetPriority
-    /// </summary>
     public unsafe virtual int GetPriority()
     {
         if (__fn_GetPriority?.IsValid != true) __fn_GetPriority = this.FindFunction("GetPriority", true);
@@ -106,9 +92,6 @@ public partial class AlertInstance : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_GetInterruptPriority;
-    /// <summary>
-    /// Function: GetInterruptPriority
-    /// </summary>
     public unsafe static int GetInterruptPriority(BmSDK.BmGame.AlertInstance.InterruptType TestType)
     {
         if (__fn_GetInterruptPriority?.IsValid != true) __fn_GetInterruptPriority = StaticClass().DefaultObject.FindFunction("GetInterruptPriority", true);
@@ -120,9 +103,6 @@ public partial class AlertInstance : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_UpdateAlert;
-    /// <summary>
-    /// Function: UpdateAlert
-    /// </summary>
     public unsafe virtual void UpdateAlert(System.Numerics.Vector3 NewLocation, BmSDK.BmGame.AlertInstance.InterruptType NewType, float BackDateTime = default)
     {
         if (__fn_UpdateAlert?.IsValid != true) __fn_UpdateAlert = this.FindFunction("UpdateAlert", true);
@@ -136,9 +116,6 @@ public partial class AlertInstance : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_GetAlertLocation;
-    /// <summary>
-    /// Function: GetAlertLocation
-    /// </summary>
     public unsafe virtual System.Numerics.Vector3 GetAlertLocation()
     {
         if (__fn_GetAlertLocation?.IsValid != true) __fn_GetAlertLocation = this.FindFunction("GetAlertLocation", true);
@@ -148,96 +125,63 @@ public partial class AlertInstance : BmSDK.GameObject, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 0);
     }
 
-    /// <summary>
-    /// ObjectProperty: AlertInstigator
-    /// </summary>
     public unsafe BmSDK.Engine.Actor AlertInstigator
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Actor>(Ptr + 44); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 44); }
     }
 
-    /// <summary>
-    /// StructProperty: AlertLocation
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 AlertLocation
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 48);
 
-    /// <summary>
-    /// ByteProperty: Type
-    /// </summary>
     public unsafe BmSDK.BmGame.AlertInstance.InterruptType Type
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.AlertInstance.InterruptType>(Ptr + 60); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 60); }
     }
 
-    /// <summary>
-    /// ByteProperty: StoredVisibility
-    /// </summary>
     public unsafe BmSDK.BmGame.AlertInstance.VisibilityCategory StoredVisibility
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.AlertInstance.VisibilityCategory>(Ptr + 61); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 61); }
     }
 
-    /// <summary>
-    /// FloatProperty: TimeSinceAlert
-    /// </summary>
     public unsafe float TimeSinceAlert
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 64); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 64); }
     }
 
-    /// <summary>
-    /// FloatProperty: TimeSinceSeen
-    /// </summary>
     public unsafe float TimeSinceSeen
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 68); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 68); }
     }
 
-    /// <summary>
-    /// FloatProperty: SightLevel
-    /// </summary>
     public unsafe float SightLevel
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 72); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 72); }
     }
 
-    /// <summary>
-    /// BoolProperty: bVisible
-    /// </summary>
     public unsafe bool bVisible
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 76) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 76); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 76); }
     }
 
-    /// <summary>
-    /// BoolProperty: bGlanceable
-    /// </summary>
     public unsafe bool bGlanceable
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 76) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 76); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 76); }
     }
 
-    /// <summary>
-    /// FloatProperty: TryGlanceTimer
-    /// </summary>
     public unsafe float TryGlanceTimer
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 80); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 80); }
     }
 
-    /// <summary>
-    /// Enum: VisibilityCategory
-    /// </summary>
     public enum VisibilityCategory : byte
     {
         VISCat_None = 0,
@@ -248,9 +192,6 @@ public partial class AlertInstance : BmSDK.GameObject, BmSDK.IGameObject
         VISCat_MAX = 5,
     }
 
-    /// <summary>
-    /// Enum: InterruptType
-    /// </summary>
     public enum InterruptType : byte
     {
         IN_Blank = 0,

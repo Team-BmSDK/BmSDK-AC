@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: InterpTrackInstVisibility<br/>
-/// (size = 56)
-/// (flags = 134217874)
-/// </summary>
 public partial class InterpTrackInstVisibility : BmSDK.Engine.InterpTrackInst, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,9 +70,6 @@ public partial class InterpTrackInstVisibility : BmSDK.Engine.InterpTrackInst, B
         where TComponent : class, Framework.IScriptComponent<InterpTrackInstVisibility>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// ByteProperty: Action
-    /// </summary>
     public unsafe BmSDK.Engine.InterpTrackVisibility.EVisibilityTrackAction Action
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.InterpTrackVisibility.EVisibilityTrackAction>(Ptr + 44); }
@@ -88,7 +77,8 @@ public partial class InterpTrackInstVisibility : BmSDK.Engine.InterpTrackInst, B
     }
 
     /// <summary>
-    /// FloatProperty: LastUpdatePosition
+    /// Position we were in last time we evaluated.
+    /// <br/>During UpdateTrack, events between this time and the current time will be processed.
     /// </summary>
     public unsafe float LastUpdatePosition
     {
@@ -96,9 +86,6 @@ public partial class InterpTrackInstVisibility : BmSDK.Engine.InterpTrackInst, B
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 48); }
     }
 
-    /// <summary>
-    /// BoolProperty: SavedActorHidden
-    /// </summary>
     public unsafe bool SavedActorHidden
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 52) & 1) != 0; }

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// ABSTRACT Class: MeshComponent<br/>
-/// (size = 416)
-/// (flags = 2155872659)
-/// </summary>
 public partial class MeshComponent : BmSDK.Engine.PrimitiveComponent, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -75,8 +67,11 @@ public partial class MeshComponent : BmSDK.Engine.PrimitiveComponent, BmSDK.IGam
 
     private static BmSDK.Function __fn_CreateAndSetMaterialInstanceConstant;
     /// <summary>
-    /// Function: CreateAndSetMaterialInstanceConstant
+    /// Creates a material instance for the specified element index. The parent of the instance is set to the material being replaced.
     /// </summary>
+    /// <param name="ElementIndex">
+    /// The index of the skin to replace the material for.
+    /// </param>
     public unsafe virtual BmSDK.Engine.MaterialInstanceConstant CreateAndSetMaterialInstanceConstant(int ElementIndex)
     {
         if (__fn_CreateAndSetMaterialInstanceConstant?.IsValid != true) __fn_CreateAndSetMaterialInstanceConstant = this.FindFunction("CreateAndSetMaterialInstanceConstant", true);
@@ -88,9 +83,6 @@ public partial class MeshComponent : BmSDK.Engine.PrimitiveComponent, BmSDK.IGam
     }
 
     private static BmSDK.Function __fn_CastTemporaryMaterial;
-    /// <summary>
-    /// Function: CastTemporaryMaterial
-    /// </summary>
     public unsafe virtual BmSDK.Engine.MaterialInstanceConstant CastTemporaryMaterial(BmSDK.Engine.MaterialInterface Material)
     {
         if (__fn_CastTemporaryMaterial?.IsValid != true) __fn_CastTemporaryMaterial = this.FindFunction("CastTemporaryMaterial", true);
@@ -109,9 +101,9 @@ public partial class MeshComponent : BmSDK.Engine.PrimitiveComponent, BmSDK.IGam
     }
 
     private static BmSDK.Function __fn_GetNumElements;
-    /// <summary>
-    /// Function: GetNumElements
-    /// </summary>
+    /// <returns>
+    /// The total number of elements in the mesh.
+    /// </returns>
     public unsafe virtual int GetNumElements()
     {
         if (__fn_GetNumElements?.IsValid != true) __fn_GetNumElements = this.FindFunction("GetNumElements", true);
@@ -130,8 +122,11 @@ public partial class MeshComponent : BmSDK.Engine.PrimitiveComponent, BmSDK.IGam
 
     private static BmSDK.Function __fn_SetMaterial;
     /// <summary>
-    /// Function: SetMaterial
+    /// Changes the material applied to an element of the mesh.
     /// </summary>
+    /// <param name="ElementIndex">
+    /// The element to access the material of.
+    /// </param>
     public unsafe virtual void SetMaterial(int ElementIndex, BmSDK.Engine.MaterialInterface Material)
     {
         if (__fn_SetMaterial?.IsValid != true) __fn_SetMaterial = this.FindFunction("SetMaterial", true);
@@ -151,9 +146,12 @@ public partial class MeshComponent : BmSDK.Engine.PrimitiveComponent, BmSDK.IGam
     }
 
     private static BmSDK.Function __fn_GetMaterial;
-    /// <summary>
-    /// Function: GetMaterial
-    /// </summary>
+    /// <param name="ElementIndex">
+    /// The element to access the material of.
+    /// </param>
+    /// <returns>
+    /// the material used by the indexed element of this mesh.
+    /// </returns>
     public unsafe virtual BmSDK.Engine.MaterialInterface GetMaterial(int ElementIndex)
     {
         if (__fn_GetMaterial?.IsValid != true) __fn_GetMaterial = this.FindFunction("GetMaterial", true);
@@ -172,7 +170,7 @@ public partial class MeshComponent : BmSDK.Engine.PrimitiveComponent, BmSDK.IGam
     }
 
     /// <summary>
-    /// ArrayProperty: Materials
+    /// Per-Component material overrides. These must NOT be set directly or a race condition can occur between GC and the rendering thread.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.MaterialInterface> Materials
     {

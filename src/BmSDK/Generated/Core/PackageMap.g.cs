@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK;
 
 /// <summary>
-/// Class: PackageMap<br/>
-/// (size = 176)
-/// (flags = 268435592)
+/// Maps objects and names to and from indices for network communication.
 /// </summary>
 public partial class PackageMap : BmSDK.GameObject, BmSDK.IGameObject
 {

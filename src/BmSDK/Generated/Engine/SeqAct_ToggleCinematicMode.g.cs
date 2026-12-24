@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: SeqAct_ToggleCinematicMode<br/>
-/// (size = 208)
-/// (flags = 8210)
-/// </summary>
 public partial class SeqAct_ToggleCinematicMode : BmSDK.Engine.SequenceAction, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -80,7 +72,7 @@ public partial class SeqAct_ToggleCinematicMode : BmSDK.Engine.SequenceAction, B
 
     private static BmSDK.FName __name_Activated;
     /// <summary>
-    /// Function: Activated
+    /// Delete objects we don't want to keep around during cinematics
     /// </summary>
     public unsafe override void Activated()
     {
@@ -91,27 +83,18 @@ public partial class SeqAct_ToggleCinematicMode : BmSDK.Engine.SequenceAction, B
         return;
     }
 
-    /// <summary>
-    /// BoolProperty: bDisableMovement
-    /// </summary>
     public unsafe bool bDisableMovement
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 204) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 204); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 204); }
     }
 
-    /// <summary>
-    /// BoolProperty: bDisableTurning
-    /// </summary>
     public unsafe bool bDisableTurning
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 204) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 204); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 204); }
     }
 
-    /// <summary>
-    /// BoolProperty: bHidePlayer
-    /// </summary>
     public unsafe bool bHidePlayer
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 204) & 4) != 0; }
@@ -119,7 +102,7 @@ public partial class SeqAct_ToggleCinematicMode : BmSDK.Engine.SequenceAction, B
     }
 
     /// <summary>
-    /// BoolProperty: bDisableInput
+    /// Don't allow input
     /// </summary>
     public unsafe bool bDisableInput
     {
@@ -128,7 +111,7 @@ public partial class SeqAct_ToggleCinematicMode : BmSDK.Engine.SequenceAction, B
     }
 
     /// <summary>
-    /// BoolProperty: bHideHUD
+    /// Whether to hide the HUD during cinematics or not
     /// </summary>
     public unsafe bool bHideHUD
     {
@@ -137,7 +120,7 @@ public partial class SeqAct_ToggleCinematicMode : BmSDK.Engine.SequenceAction, B
     }
 
     /// <summary>
-    /// BoolProperty: bDeadBodies
+    /// Destroy dead GearPawns
     /// </summary>
     public unsafe bool bDeadBodies
     {
@@ -146,7 +129,7 @@ public partial class SeqAct_ToggleCinematicMode : BmSDK.Engine.SequenceAction, B
     }
 
     /// <summary>
-    /// BoolProperty: bDroppedPickups
+    /// Destroy dropped weapons and pickups
     /// </summary>
     public unsafe bool bDroppedPickups
     {

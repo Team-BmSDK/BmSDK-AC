@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RCombatMove_BatmanAttack<br/>
-/// (size = 492)
-/// (flags = 142606482)
-/// </summary>
 public partial class RCombatMove_BatmanAttack : BmSDK.BmGame.RCombatMove, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RCombatMove_BatmanAttack : BmSDK.BmGame.RCombatMove, BmSDK.
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_StopFaceFX;
-    /// <summary>
-    /// Function: StopFaceFX
-    /// </summary>
     public unsafe virtual void StopFaceFX()
     {
         if (__fn_StopFaceFX?.IsValid != true) __fn_StopFaceFX = this.FindFunction("StopFaceFX", true);
@@ -92,9 +81,6 @@ public partial class RCombatMove_BatmanAttack : BmSDK.BmGame.RCombatMove, BmSDK.
     }
 
     private static BmSDK.Function __fn_StartFaceFX;
-    /// <summary>
-    /// Function: StartFaceFX
-    /// </summary>
     public unsafe virtual void StartFaceFX(float StrainAmount)
     {
         if (__fn_StartFaceFX?.IsValid != true) __fn_StartFaceFX = this.FindFunction("StartFaceFX", true);
@@ -106,9 +92,6 @@ public partial class RCombatMove_BatmanAttack : BmSDK.BmGame.RCombatMove, BmSDK.
     }
 
     private static BmSDK.FName __name_DoesCameraMaintainLos;
-    /// <summary>
-    /// Function: DoesCameraMaintainLos
-    /// </summary>
     public unsafe virtual bool DoesCameraMaintainLos(BmSDK.BmGame.RInGameCinematicCam CinematicCamera)
     {
         if (__name_DoesCameraMaintainLos.Index == 0) __name_DoesCameraMaintainLos = new("DoesCameraMaintainLos");
@@ -120,9 +103,6 @@ public partial class RCombatMove_BatmanAttack : BmSDK.BmGame.RCombatMove, BmSDK.
     }
 
     private static BmSDK.Function __fn_GetCameraCheckTarget;
-    /// <summary>
-    /// Function: GetCameraCheckTarget
-    /// </summary>
     public unsafe virtual System.Numerics.Vector3 GetCameraCheckTarget()
     {
         if (__fn_GetCameraCheckTarget?.IsValid != true) __fn_GetCameraCheckTarget = this.FindFunction("GetCameraCheckTarget", true);
@@ -133,9 +113,6 @@ public partial class RCombatMove_BatmanAttack : BmSDK.BmGame.RCombatMove, BmSDK.
     }
 
     private static BmSDK.Function __fn_PlayCameraAnim;
-    /// <summary>
-    /// Function: PlayCameraAnim
-    /// </summary>
     public unsafe virtual bool PlayCameraAnim(System.Numerics.Vector3 CamRootLocation, BmSDK.Rotator CamRootRotation, BmSDK.FName AnimName, BmSDK.Engine.AnimSet TheAnimSet, bool bCamMirrored, float FOV = default, bool bHardCut = default, float BlendInTime = default)
     {
         if (__fn_PlayCameraAnim?.IsValid != true) __fn_PlayCameraAnim = this.FindFunction("PlayCameraAnim", true);
@@ -154,9 +131,6 @@ public partial class RCombatMove_BatmanAttack : BmSDK.BmGame.RCombatMove, BmSDK.
     }
 
     private static BmSDK.FName __name_TurnOffRelativeTransition;
-    /// <summary>
-    /// Function: TurnOffRelativeTransition
-    /// </summary>
     public unsafe virtual void TurnOffRelativeTransition(BmSDK.BmGame.RPawnCombat TransitionPawn, BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId TestID)
     {
         if (__name_TurnOffRelativeTransition.Index == 0) __name_TurnOffRelativeTransition = new("TurnOffRelativeTransition");
@@ -169,9 +143,6 @@ public partial class RCombatMove_BatmanAttack : BmSDK.BmGame.RCombatMove, BmSDK.
     }
 
     private static BmSDK.Function __fn_RemoveHelmet;
-    /// <summary>
-    /// Function: RemoveHelmet
-    /// </summary>
     public unsafe virtual void RemoveHelmet()
     {
         if (__fn_RemoveHelmet?.IsValid != true) __fn_RemoveHelmet = this.FindFunction("RemoveHelmet", true);
@@ -182,9 +153,6 @@ public partial class RCombatMove_BatmanAttack : BmSDK.BmGame.RCombatMove, BmSDK.
     }
 
     private static BmSDK.FName __name_GetOverrideTarget;
-    /// <summary>
-    /// Function: GetOverrideTarget
-    /// </summary>
     public unsafe virtual BmSDK.BmGame.RPawnCombat GetOverrideTarget()
     {
         if (__name_GetOverrideTarget.Index == 0) __name_GetOverrideTarget = new("GetOverrideTarget");
@@ -195,9 +163,6 @@ public partial class RCombatMove_BatmanAttack : BmSDK.BmGame.RCombatMove, BmSDK.
     }
 
     private static BmSDK.FName __name_OverridenBySpecialMove;
-    /// <summary>
-    /// Function: OverridenBySpecialMove
-    /// </summary>
     public unsafe virtual void OverridenBySpecialMove(BmSDK.BmGame.RPawnVillain SpecialMoveTarget = default)
     {
         if (__name_OverridenBySpecialMove.Index == 0) __name_OverridenBySpecialMove = new("OverridenBySpecialMove");
@@ -209,9 +174,6 @@ public partial class RCombatMove_BatmanAttack : BmSDK.BmGame.RCombatMove, BmSDK.
     }
 
     private static BmSDK.FName __name_CanSpawnSuperStrike;
-    /// <summary>
-    /// Function: CanSpawnSuperStrike
-    /// </summary>
     public unsafe override bool CanSpawnSuperStrike()
     {
         if (__name_CanSpawnSuperStrike.Index == 0) __name_CanSpawnSuperStrike = new("CanSpawnSuperStrike");
@@ -222,9 +184,6 @@ public partial class RCombatMove_BatmanAttack : BmSDK.BmGame.RCombatMove, BmSDK.
     }
 
     private static BmSDK.FName __name_TriggerStrikeAttempted;
-    /// <summary>
-    /// Function: TriggerStrikeAttempted
-    /// </summary>
     public unsafe override void TriggerStrikeAttempted(bool bStun = default)
     {
         if (__name_TriggerStrikeAttempted.Index == 0) __name_TriggerStrikeAttempted = new("TriggerStrikeAttempted");
@@ -236,9 +195,6 @@ public partial class RCombatMove_BatmanAttack : BmSDK.BmGame.RCombatMove, BmSDK.
     }
 
     private static BmSDK.FName __name_CanBeOverridenByQuickGadget;
-    /// <summary>
-    /// Function: CanBeOverridenByQuickGadget
-    /// </summary>
     public unsafe virtual bool CanBeOverridenByQuickGadget(BmSDK.BmGame.RPawnPlayer.EQuickGadgetType QGType)
     {
         if (__name_CanBeOverridenByQuickGadget.Index == 0) __name_CanBeOverridenByQuickGadget = new("CanBeOverridenByQuickGadget");
@@ -250,9 +206,6 @@ public partial class RCombatMove_BatmanAttack : BmSDK.BmGame.RCombatMove, BmSDK.
     }
 
     private static BmSDK.FName __name_CanPerformSecondaryGroupMove;
-    /// <summary>
-    /// Function: CanPerformSecondaryGroupMove
-    /// </summary>
     public unsafe virtual bool CanPerformSecondaryGroupMove()
     {
         if (__name_CanPerformSecondaryGroupMove.Index == 0) __name_CanPerformSecondaryGroupMove = new("CanPerformSecondaryGroupMove");
@@ -263,9 +216,6 @@ public partial class RCombatMove_BatmanAttack : BmSDK.BmGame.RCombatMove, BmSDK.
     }
 
     private static BmSDK.FName __name_CanPerformPrimaryGroupMove;
-    /// <summary>
-    /// Function: CanPerformPrimaryGroupMove
-    /// </summary>
     public unsafe virtual bool CanPerformPrimaryGroupMove()
     {
         if (__name_CanPerformPrimaryGroupMove.Index == 0) __name_CanPerformPrimaryGroupMove = new("CanPerformPrimaryGroupMove");
@@ -276,9 +226,6 @@ public partial class RCombatMove_BatmanAttack : BmSDK.BmGame.RCombatMove, BmSDK.
     }
 
     private static BmSDK.FName __name_CanPerformNextComboMove;
-    /// <summary>
-    /// Function: CanPerformNextComboMove
-    /// </summary>
     public unsafe override bool CanPerformNextComboMove(bool bSpecialMove = default, bool bStrike = default)
     {
         if (__name_CanPerformNextComboMove.Index == 0) __name_CanPerformNextComboMove = new("CanPerformNextComboMove");
@@ -291,9 +238,6 @@ public partial class RCombatMove_BatmanAttack : BmSDK.BmGame.RCombatMove, BmSDK.
     }
 
     private static BmSDK.FName __name_CanPerformWeaponDestroy;
-    /// <summary>
-    /// Function: CanPerformWeaponDestroy
-    /// </summary>
     public unsafe virtual bool CanPerformWeaponDestroy()
     {
         if (__name_CanPerformWeaponDestroy.Index == 0) __name_CanPerformWeaponDestroy = new("CanPerformWeaponDestroy");
@@ -304,9 +248,6 @@ public partial class RCombatMove_BatmanAttack : BmSDK.BmGame.RCombatMove, BmSDK.
     }
 
     private static BmSDK.FName __name_CanPerformFloorTakedown;
-    /// <summary>
-    /// Function: CanPerformFloorTakedown
-    /// </summary>
     public unsafe virtual bool CanPerformFloorTakedown()
     {
         if (__name_CanPerformFloorTakedown.Index == 0) __name_CanPerformFloorTakedown = new("CanPerformFloorTakedown");
@@ -317,9 +258,6 @@ public partial class RCombatMove_BatmanAttack : BmSDK.BmGame.RCombatMove, BmSDK.
     }
 
     private static BmSDK.FName __name_CanPerformTakedownWithStun;
-    /// <summary>
-    /// Function: CanPerformTakedownWithStun
-    /// </summary>
     public unsafe virtual bool CanPerformTakedownWithStun()
     {
         if (__name_CanPerformTakedownWithStun.Index == 0) __name_CanPerformTakedownWithStun = new("CanPerformTakedownWithStun");
@@ -330,9 +268,6 @@ public partial class RCombatMove_BatmanAttack : BmSDK.BmGame.RCombatMove, BmSDK.
     }
 
     private static BmSDK.FName __name_CanPerformTakedownWithCounter;
-    /// <summary>
-    /// Function: CanPerformTakedownWithCounter
-    /// </summary>
     public unsafe virtual bool CanPerformTakedownWithCounter()
     {
         if (__name_CanPerformTakedownWithCounter.Index == 0) __name_CanPerformTakedownWithCounter = new("CanPerformTakedownWithCounter");
@@ -343,9 +278,6 @@ public partial class RCombatMove_BatmanAttack : BmSDK.BmGame.RCombatMove, BmSDK.
     }
 
     private static BmSDK.FName __name_AllowNextStrike;
-    /// <summary>
-    /// Function: AllowNextStrike
-    /// </summary>
     public unsafe virtual void AllowNextStrike()
     {
         if (__name_AllowNextStrike.Index == 0) __name_AllowNextStrike = new("AllowNextStrike");
@@ -356,9 +288,6 @@ public partial class RCombatMove_BatmanAttack : BmSDK.BmGame.RCombatMove, BmSDK.
     }
 
     private static BmSDK.FName __name_AllowMovementExit;
-    /// <summary>
-    /// Function: AllowMovementExit
-    /// </summary>
     public unsafe virtual void AllowMovementExit()
     {
         if (__name_AllowMovementExit.Index == 0) __name_AllowMovementExit = new("AllowMovementExit");
@@ -369,9 +298,6 @@ public partial class RCombatMove_BatmanAttack : BmSDK.BmGame.RCombatMove, BmSDK.
     }
 
     private static BmSDK.FName __name_DoCameraAssistance;
-    /// <summary>
-    /// Function: DoCameraAssistance
-    /// </summary>
     public unsafe virtual bool DoCameraAssistance(float delayTime = default, bool bCheckTarget = default, System.Numerics.Vector3 LocationOffset = default, BmSDK.BmGame.RGameInfo.CameraLookAtSpeed LookAtSpeed = default, BmSDK.Engine.Actor ForceTarget = default)
     {
         if (__name_DoCameraAssistance.Index == 0) __name_DoCameraAssistance = new("DoCameraAssistance");
@@ -387,9 +313,6 @@ public partial class RCombatMove_BatmanAttack : BmSDK.BmGame.RCombatMove, BmSDK.
     }
 
     private static BmSDK.FName __name_ExitMove;
-    /// <summary>
-    /// Function: ExitMove
-    /// </summary>
     public unsafe override void ExitMove()
     {
         if (__name_ExitMove.Index == 0) __name_ExitMove = new("ExitMove");
@@ -400,9 +323,6 @@ public partial class RCombatMove_BatmanAttack : BmSDK.BmGame.RCombatMove, BmSDK.
     }
 
     private static BmSDK.FName __name_ExitMoveForPawn;
-    /// <summary>
-    /// Function: ExitMoveForPawn
-    /// </summary>
     public unsafe override void ExitMoveForPawn(BmSDK.BmGame.RPawnCombat PawnToExit)
     {
         if (__name_ExitMoveForPawn.Index == 0) __name_ExitMoveForPawn = new("ExitMoveForPawn");
@@ -414,9 +334,6 @@ public partial class RCombatMove_BatmanAttack : BmSDK.BmGame.RCombatMove, BmSDK.
     }
 
     private static BmSDK.FName __name_GetHitReactionLocation;
-    /// <summary>
-    /// Function: GetHitReactionLocation
-    /// </summary>
     public unsafe virtual System.Numerics.Vector3 GetHitReactionLocation()
     {
         if (__name_GetHitReactionLocation.Index == 0) __name_GetHitReactionLocation = new("GetHitReactionLocation");
@@ -427,9 +344,6 @@ public partial class RCombatMove_BatmanAttack : BmSDK.BmGame.RCombatMove, BmSDK.
     }
 
     private static BmSDK.FName __name_GetHitReactionDirection;
-    /// <summary>
-    /// Function: GetHitReactionDirection
-    /// </summary>
     public unsafe virtual System.Numerics.Vector3 GetHitReactionDirection(BmSDK.BmGame.RPawnVillain HitPawn)
     {
         if (__name_GetHitReactionDirection.Index == 0) __name_GetHitReactionDirection = new("GetHitReactionDirection");
@@ -441,9 +355,6 @@ public partial class RCombatMove_BatmanAttack : BmSDK.BmGame.RCombatMove, BmSDK.
     }
 
     private static BmSDK.FName __name_InitialiseSimulated;
-    /// <summary>
-    /// Function: InitialiseSimulated
-    /// </summary>
     public unsafe virtual void InitialiseSimulated()
     {
         if (__name_InitialiseSimulated.Index == 0) __name_InitialiseSimulated = new("InitialiseSimulated");
@@ -454,9 +365,6 @@ public partial class RCombatMove_BatmanAttack : BmSDK.BmGame.RCombatMove, BmSDK.
     }
 
     private static BmSDK.FName __name_Initialise;
-    /// <summary>
-    /// Function: Initialise
-    /// </summary>
     public unsafe override void Initialise()
     {
         if (__name_Initialise.Index == 0) __name_Initialise = new("Initialise");
@@ -467,9 +375,6 @@ public partial class RCombatMove_BatmanAttack : BmSDK.BmGame.RCombatMove, BmSDK.
     }
 
     private static BmSDK.FName __name_Reset;
-    /// <summary>
-    /// Function: Reset
-    /// </summary>
     public unsafe override void Reset()
     {
         if (__name_Reset.Index == 0) __name_Reset = new("Reset");
@@ -480,9 +385,6 @@ public partial class RCombatMove_BatmanAttack : BmSDK.BmGame.RCombatMove, BmSDK.
     }
 
     private static BmSDK.Function __fn_GetCameraAnimName;
-    /// <summary>
-    /// Function: GetCameraAnimName
-    /// </summary>
     public unsafe virtual BmSDK.Engine.AnimSet GetCameraAnimName(BmSDK.TArray<BmSDK.Engine.AnimSet> CameraAnimsets, BmSDK.FName movename)
     {
         if (__fn_GetCameraAnimName?.IsValid != true) __fn_GetCameraAnimName = this.FindFunction("GetCameraAnimName", true);
@@ -501,144 +403,96 @@ public partial class RCombatMove_BatmanAttack : BmSDK.BmGame.RCombatMove, BmSDK.
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AnimSet>(paramsPtr + 20);
     }
 
-    /// <summary>
-    /// ObjectProperty: Batman
-    /// </summary>
     public unsafe BmSDK.BmGame.RPawnPlayerCombat Batman
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPawnPlayerCombat>(Ptr + 464); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 464); }
     }
 
-    /// <summary>
-    /// ObjectProperty: BatmanController
-    /// </summary>
     public unsafe BmSDK.BmGame.RPlayerControllerCombat BatmanController
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPlayerControllerCombat>(Ptr + 468); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 468); }
     }
 
-    /// <summary>
-    /// ObjectProperty: Target
-    /// </summary>
     public unsafe BmSDK.BmGame.RPawnVillain Target
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPawnVillain>(Ptr + 472); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 472); }
     }
 
-    /// <summary>
-    /// ObjectProperty: PlayerCam
-    /// </summary>
     public unsafe BmSDK.BmGame.R3rdPersonCamera PlayerCam
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.R3rdPersonCamera>(Ptr + 476); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 476); }
     }
 
-    /// <summary>
-    /// FloatProperty: MoveTimer
-    /// </summary>
     public unsafe float MoveTimer
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 480); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 480); }
     }
 
-    /// <summary>
-    /// FloatProperty: TimeInitiatedByPlayer
-    /// </summary>
     public unsafe float TimeInitiatedByPlayer
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 484); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 484); }
     }
 
-    /// <summary>
-    /// BoolProperty: bCanStartNextStrike
-    /// </summary>
     public unsafe bool bCanStartNextStrike
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 488) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 488); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 488); }
     }
 
-    /// <summary>
-    /// BoolProperty: bCanExitViaMovement
-    /// </summary>
     public unsafe bool bCanExitViaMovement
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 488) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 488); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 488); }
     }
 
-    /// <summary>
-    /// BoolProperty: bHitPerfectStrike
-    /// </summary>
     public unsafe bool bHitPerfectStrike
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 488) & 4) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 488); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 488); }
     }
 
-    /// <summary>
-    /// BoolProperty: bIsSuperStrike
-    /// </summary>
     public unsafe bool bIsSuperStrike
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 488) & 8) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 488); var newMask = value ? (currentMask | 8) : (currentMask & ~8); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 488); }
     }
 
-    /// <summary>
-    /// BoolProperty: bIncCombatPower
-    /// </summary>
     public unsafe bool bIncCombatPower
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 488) & 16) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 488); var newMask = value ? (currentMask | 16) : (currentMask & ~16); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 488); }
     }
 
-    /// <summary>
-    /// BoolProperty: bOverridenBySpecialMove
-    /// </summary>
     public unsafe bool bOverridenBySpecialMove
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 488) & 32) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 488); var newMask = value ? (currentMask | 32) : (currentMask & ~32); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 488); }
     }
 
-    /// <summary>
-    /// BoolProperty: bIsJoker
-    /// </summary>
     public unsafe bool bIsJoker
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 488) & 64) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 488); var newMask = value ? (currentMask | 64) : (currentMask & ~64); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 488); }
     }
 
-    /// <summary>
-    /// BoolProperty: bRootMotionOverridesFallingXY
-    /// </summary>
     public unsafe bool bRootMotionOverridesFallingXY
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 488) & 128) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 488); var newMask = value ? (currentMask | 128) : (currentMask & ~128); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 488); }
     }
 
-    /// <summary>
-    /// BoolProperty: bIsControlledLocally
-    /// </summary>
     public unsafe bool bIsControlledLocally
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 488) & 256) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 488); var newMask = value ? (currentMask | 256) : (currentMask & ~256); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 488); }
     }
 
-    /// <summary>
-    /// BoolProperty: bInitiatedOnServer
-    /// </summary>
     public unsafe bool bInitiatedOnServer
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 488) & 512) != 0; }

@@ -1,12 +1,9 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK;
 
 /// <summary>
-/// ABSTRACT Class: Subsystem<br/>
-/// (size = 48)
-/// (flags = 134217883)
+/// The base class all subsystems. Subsystems usually correspond to large C++ classes. The benefit of defining a C++ class as a subsystem is that you can make some of its variables script-accessible, and you can make some of its properties automatically saveable as part of the configuration.
+/// <para/>
+/// This is a built-in Unreal class and it shouldn't be modified.
 /// </summary>
 public partial class Subsystem : BmSDK.GameObject, BmSDK.IGameObject
 {
@@ -73,9 +70,6 @@ public partial class Subsystem : BmSDK.GameObject, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<Subsystem>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// StructProperty: VfTable_FExec
-    /// </summary>
     public unsafe System.IntPtr VfTable_FExec
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<System.IntPtr>(Ptr + 44); }

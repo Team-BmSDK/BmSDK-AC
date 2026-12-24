@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RExplosiveGooMineRb<br/>
-/// (size = 676)
-/// (flags = 10486290)
-/// </summary>
 public partial class RExplosiveGooMineRb : BmSDK.BmScript.RExplosiveGooMineBm, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RExplosiveGooMineRb : BmSDK.BmScript.RExplosiveGooMineBm, B
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_TickAudio;
-    /// <summary>
-    /// Function: TickAudio
-    /// </summary>
     public unsafe override void TickAudio(float DeltaTime)
     {
         if (__name_TickAudio.Index == 0) __name_TickAudio = new("TickAudio");
@@ -93,9 +82,6 @@ public partial class RExplosiveGooMineRb : BmSDK.BmScript.RExplosiveGooMineBm, B
     }
 
     private static BmSDK.FName __name_PlayExplosionSound;
-    /// <summary>
-    /// Function: PlayExplosionSound
-    /// </summary>
     public unsafe override void PlayExplosionSound()
     {
         if (__name_PlayExplosionSound.Index == 0) __name_PlayExplosionSound = new("PlayExplosionSound");

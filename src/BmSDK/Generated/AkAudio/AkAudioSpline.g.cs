@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.AkAudio;
 
-/// <summary>
-/// Class: AkAudioSpline<br/>
-/// (size = 568)
-/// (flags = 142606994)
-/// </summary>
 public partial class AkAudioSpline : BmSDK.Engine.SplineActor, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,84 +70,54 @@ public partial class AkAudioSpline : BmSDK.Engine.SplineActor, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<AkAudioSpline>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// ComponentProperty: SplineAudioComponent
-    /// </summary>
     public unsafe BmSDK.Engine.AkComponent SplineAudioComponent
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AkComponent>(Ptr + 508); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 508); }
     }
 
-    /// <summary>
-    /// ByteProperty: SplineAudioFollowListener
-    /// </summary>
     public unsafe BmSDK.Engine.AkWwise.EListenerID SplineAudioFollowListener
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AkWwise.EListenerID>(Ptr + 512); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 512); }
     }
 
-    /// <summary>
-    /// FloatProperty: SplineAudioSmoothing
-    /// </summary>
     public unsafe float SplineAudioSmoothing
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 516); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 516); }
     }
 
-    /// <summary>
-    /// ObjectProperty: SplineAudioParameter
-    /// </summary>
     public unsafe BmSDK.Engine.AkParameterName SplineAudioParameter
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AkParameterName>(Ptr + 520); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 520); }
     }
 
-    /// <summary>
-    /// FloatProperty: SplineAudioNodeValue
-    /// </summary>
     public unsafe float SplineAudioNodeValue
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 524); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 524); }
     }
 
-    /// <summary>
-    /// BoolProperty: AudioSplineVisited
-    /// </summary>
     public unsafe bool AudioSplineVisited
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 528) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 528); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 528); }
     }
 
-    /// <summary>
-    /// StructProperty: AudioSplineSoundPosition
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 AudioSplineSoundPosition
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 532);
 
-    /// <summary>
-    /// StructProperty: AudioSplineSmoothingBuffer
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 AudioSplineSmoothingBuffer
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 544);
 
-    /// <summary>
-    /// StructProperty: AudioSplineLastUpdateTime
-    /// </summary>
     public unsafe double AudioSplineLastUpdateTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<double>(Ptr + 556); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 556); }
     }
 
-    /// <summary>
-    /// FloatProperty: AudioSplineNodeValueBuffer
-    /// </summary>
     public unsafe float AudioSplineNodeValueBuffer
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 564); }

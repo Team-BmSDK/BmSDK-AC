@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK;
 
 /// <summary>
-/// ABSTRACT Class: Property<br/>
-/// (size = 88)
-/// (flags = 268435585)
+/// An UnrealScript variable.
 /// </summary>
 public partial class Property : BmSDK.Field, BmSDK.IGameObject
 {

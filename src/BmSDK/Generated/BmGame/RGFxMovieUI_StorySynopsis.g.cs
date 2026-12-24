@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RGFxMovieUI_StorySynopsis<br/>
-/// (size = 708)
-/// (flags = 134217874)
-/// </summary>
 public partial class RGFxMovieUI_StorySynopsis : BmSDK.BmGame.RGFxMovieUI, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RGFxMovieUI_StorySynopsis : BmSDK.BmGame.RGFxMovieUI, BmSDK
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_LoadedSynopsisPackageCB;
-    /// <summary>
-    /// Function: LoadedSynopsisPackageCB
-    /// </summary>
     public unsafe virtual void LoadedSynopsisPackageCB(int ItemId, BmSDK.Engine.Texture2D LoadedTexture)
     {
         if (__fn_LoadedSynopsisPackageCB?.IsValid != true) __fn_LoadedSynopsisPackageCB = this.FindFunction("LoadedSynopsisPackageCB", true);
@@ -94,9 +83,6 @@ public partial class RGFxMovieUI_StorySynopsis : BmSDK.BmGame.RGFxMovieUI, BmSDK
     }
 
     private static BmSDK.Function __fn_LoadNext;
-    /// <summary>
-    /// Function: LoadNext
-    /// </summary>
     public unsafe virtual void LoadNext()
     {
         if (__fn_LoadNext?.IsValid != true) __fn_LoadNext = this.FindFunction("LoadNext", true);
@@ -107,9 +93,6 @@ public partial class RGFxMovieUI_StorySynopsis : BmSDK.BmGame.RGFxMovieUI, BmSDK
     }
 
     private static BmSDK.Function __fn_LoadSynopsisPackageSF;
-    /// <summary>
-    /// Function: LoadSynopsisPackageSF
-    /// </summary>
     public unsafe virtual void LoadSynopsisPackageSF(BmSDK.FString PackageName)
     {
         if (__fn_LoadSynopsisPackageSF?.IsValid != true) __fn_LoadSynopsisPackageSF = this.FindFunction("LoadSynopsisPackageSF", true);
@@ -128,9 +111,6 @@ public partial class RGFxMovieUI_StorySynopsis : BmSDK.BmGame.RGFxMovieUI, BmSDK
     }
 
     private static BmSDK.Function __fn_CancelSynopsisPackagesSF;
-    /// <summary>
-    /// Function: CancelSynopsisPackagesSF
-    /// </summary>
     public unsafe virtual void CancelSynopsisPackagesSF()
     {
         if (__fn_CancelSynopsisPackagesSF?.IsValid != true) __fn_CancelSynopsisPackagesSF = this.FindFunction("CancelSynopsisPackagesSF", true);
@@ -148,9 +128,6 @@ public partial class RGFxMovieUI_StorySynopsis : BmSDK.BmGame.RGFxMovieUI, BmSDK
     }
 
     private static BmSDK.Function __fn_UpdateTextures;
-    /// <summary>
-    /// Function: UpdateTextures
-    /// </summary>
     public unsafe virtual void UpdateTextures(int MyIndex)
     {
         if (__fn_UpdateTextures?.IsValid != true) __fn_UpdateTextures = this.FindFunction("UpdateTextures", true);
@@ -162,9 +139,6 @@ public partial class RGFxMovieUI_StorySynopsis : BmSDK.BmGame.RGFxMovieUI, BmSDK
     }
 
     private static BmSDK.Function __fn_UpdateBaseOnIndex;
-    /// <summary>
-    /// Function: UpdateBaseOnIndex
-    /// </summary>
     public unsafe virtual void UpdateBaseOnIndex(int MyIndex)
     {
         if (__fn_UpdateBaseOnIndex?.IsValid != true) __fn_UpdateBaseOnIndex = this.FindFunction("UpdateBaseOnIndex", true);
@@ -176,9 +150,6 @@ public partial class RGFxMovieUI_StorySynopsis : BmSDK.BmGame.RGFxMovieUI, BmSDK
     }
 
     private static BmSDK.Function __fn_LoadInitialTexturePkgs;
-    /// <summary>
-    /// Function: LoadInitialTexturePkgs
-    /// </summary>
     public unsafe virtual void LoadInitialTexturePkgs(int InIndex)
     {
         if (__fn_LoadInitialTexturePkgs?.IsValid != true) __fn_LoadInitialTexturePkgs = this.FindFunction("LoadInitialTexturePkgs", true);
@@ -190,9 +161,6 @@ public partial class RGFxMovieUI_StorySynopsis : BmSDK.BmGame.RGFxMovieUI, BmSDK
     }
 
     private static BmSDK.FName __name_OnFocusLost;
-    /// <summary>
-    /// Function: OnFocusLost
-    /// </summary>
     public unsafe override void OnFocusLost(int LocalPlayerIndex)
     {
         if (__name_OnFocusLost.Index == 0) __name_OnFocusLost = new("OnFocusLost");
@@ -204,9 +172,6 @@ public partial class RGFxMovieUI_StorySynopsis : BmSDK.BmGame.RGFxMovieUI, BmSDK
     }
 
     private static BmSDK.FName __name_OnClosed;
-    /// <summary>
-    /// Function: OnClosed
-    /// </summary>
     public unsafe override void OnClosed()
     {
         if (__name_OnClosed.Index == 0) __name_OnClosed = new("OnClosed");
@@ -217,9 +182,6 @@ public partial class RGFxMovieUI_StorySynopsis : BmSDK.BmGame.RGFxMovieUI, BmSDK
     }
 
     private static BmSDK.FName __name_OnBackCustom;
-    /// <summary>
-    /// Function: OnBackCustom
-    /// </summary>
     public unsafe override void OnBackCustom()
     {
         if (__name_OnBackCustom.Index == 0) __name_OnBackCustom = new("OnBackCustom");
@@ -230,9 +192,6 @@ public partial class RGFxMovieUI_StorySynopsis : BmSDK.BmGame.RGFxMovieUI, BmSDK
     }
 
     private static BmSDK.FName __name_OnBack;
-    /// <summary>
-    /// Function: OnBack
-    /// </summary>
     public unsafe override void OnBack()
     {
         if (__name_OnBack.Index == 0) __name_OnBack = new("OnBack");
@@ -243,9 +202,6 @@ public partial class RGFxMovieUI_StorySynopsis : BmSDK.BmGame.RGFxMovieUI, BmSDK
     }
 
     private static BmSDK.FName __name_Init;
-    /// <summary>
-    /// Function: Init
-    /// </summary>
     public unsafe override void Init(BmSDK.Engine.LocalPlayer LocPlay = default)
     {
         if (__name_Init.Index == 0) __name_Init = new("Init");
@@ -256,54 +212,36 @@ public partial class RGFxMovieUI_StorySynopsis : BmSDK.BmGame.RGFxMovieUI, BmSDK
         return;
     }
 
-    /// <summary>
-    /// IntProperty: UserIndex
-    /// </summary>
     public unsafe int UserIndex
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 660); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 660); }
     }
 
-    /// <summary>
-    /// IntProperty: MaxLimit
-    /// </summary>
     public unsafe int MaxLimit
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 664); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 664); }
     }
 
-    /// <summary>
-    /// IntProperty: PlusMinus
-    /// </summary>
     public unsafe int PlusMinus
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 668); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 668); }
     }
 
-    /// <summary>
-    /// ArrayProperty: PkgsToLoad
-    /// </summary>
     public unsafe BmSDK.TArray<int> PkgsToLoad
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<int>>(Ptr + 672); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 672); }
     }
 
-    /// <summary>
-    /// ArrayProperty: SF_Refs
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.FString> SF_Refs
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.FString>>(Ptr + 684); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 684); }
     }
 
-    /// <summary>
-    /// ArrayProperty: TextureRefs
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.Texture2D> TextureRefs
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.Texture2D>>(Ptr + 696); }

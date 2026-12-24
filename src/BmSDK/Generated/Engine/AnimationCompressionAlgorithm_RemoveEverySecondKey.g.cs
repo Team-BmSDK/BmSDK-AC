@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: AnimationCompressionAlgorithm_RemoveEverySecondKey<br/>
-/// (size = 72)
-/// (flags = 134217874)
+/// Keyframe reduction algorithm that simply removes every second key.
 /// </summary>
 public partial class AnimationCompressionAlgorithm_RemoveEverySecondKey : BmSDK.Engine.AnimationCompressionAlgorithm, BmSDK.IGameObject
 {
@@ -79,7 +74,7 @@ public partial class AnimationCompressionAlgorithm_RemoveEverySecondKey : BmSDK.
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// IntProperty: MinKeys
+    /// Animations with fewer than MinKeys will not lose any keys.
     /// </summary>
     public unsafe int MinKeys
     {
@@ -88,7 +83,8 @@ public partial class AnimationCompressionAlgorithm_RemoveEverySecondKey : BmSDK.
     }
 
     /// <summary>
-    /// BoolProperty: bStartAtSecondKey
+    /// If bStartAtSecondKey is TRUE, remove keys 1,3,5,etc.
+    /// <br/>If bStartAtSecondKey is FALSE, remove keys 0,2,4,etc.
     /// </summary>
     public unsafe bool bStartAtSecondKey
     {

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RVariableFogVolume<br/>
-/// (size = 908)
-/// (flags = 8389138)
-/// </summary>
 public partial class RVariableFogVolume : BmSDK.Engine.PostProcessVolume, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RVariableFogVolume : BmSDK.Engine.PostProcessVolume, BmSDK.
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_SetProportion;
-    /// <summary>
-    /// Function: SetProportion
-    /// </summary>
     public unsafe virtual void SetProportion(float new_proportion)
     {
         if (__fn_SetProportion?.IsValid != true) __fn_SetProportion = this.FindFunction("SetProportion", true);
@@ -93,9 +82,6 @@ public partial class RVariableFogVolume : BmSDK.Engine.PostProcessVolume, BmSDK.
     }
 
     private static BmSDK.FName __name_PostBeginPlay;
-    /// <summary>
-    /// Function: PostBeginPlay
-    /// </summary>
     public unsafe override void PostBeginPlay()
     {
         if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
@@ -105,54 +91,36 @@ public partial class RVariableFogVolume : BmSDK.Engine.PostProcessVolume, BmSDK.
         return;
     }
 
-    /// <summary>
-    /// FloatProperty: AtmosD1_DensityBegin
-    /// </summary>
     public unsafe float AtmosD1_DensityBegin
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 884); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 884); }
     }
 
-    /// <summary>
-    /// FloatProperty: AtmosD1_DensityEnd
-    /// </summary>
     public unsafe float AtmosD1_DensityEnd
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 888); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 888); }
     }
 
-    /// <summary>
-    /// FloatProperty: AtmosH1_DensityBegin
-    /// </summary>
     public unsafe float AtmosH1_DensityBegin
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 892); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 892); }
     }
 
-    /// <summary>
-    /// FloatProperty: AtmosH1_DensityEnd
-    /// </summary>
     public unsafe float AtmosH1_DensityEnd
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 896); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 896); }
     }
 
-    /// <summary>
-    /// FloatProperty: CurrentProportion
-    /// </summary>
     public unsafe float CurrentProportion
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 900); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 900); }
     }
 
-    /// <summary>
-    /// FloatProperty: DefaultProportion
-    /// </summary>
     public unsafe float DefaultProportion
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 904); }

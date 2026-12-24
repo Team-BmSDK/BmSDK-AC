@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK;
 
 /// <summary>
-/// Class: Package<br/>
-/// (size = 148)
-/// (flags = 268435584)
+/// A package.
 /// </summary>
 public partial class Package : BmSDK.GameObject, BmSDK.IGameObject
 {

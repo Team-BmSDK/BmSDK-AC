@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RSeqEvent_BreakablePropDamage<br/>
-/// (size = 236)
-/// (flags = 18)
-/// </summary>
 public partial class RSeqEvent_BreakablePropDamage : BmSDK.Engine.SequenceEvent, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RSeqEvent_BreakablePropDamage : BmSDK.Engine.SequenceEvent,
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_GetObjClassVersion;
-    /// <summary>
-    /// Function: GetObjClassVersion
-    /// </summary>
     public unsafe static int GetObjClassVersion()
     {
         if (__fn_GetObjClassVersion?.IsValid != true) __fn_GetObjClassVersion = StaticClass().DefaultObject.FindFunction("GetObjClassVersion", true);
@@ -92,9 +81,6 @@ public partial class RSeqEvent_BreakablePropDamage : BmSDK.Engine.SequenceEvent,
     }
 
     private static BmSDK.Function __fn_HandleDamage;
-    /// <summary>
-    /// Function: HandleDamage
-    /// </summary>
     public unsafe virtual void HandleDamage(BmSDK.Engine.Actor InOriginator, BmSDK.Engine.Actor InInstigator, int DmgStage)
     {
         if (__fn_HandleDamage?.IsValid != true) __fn_HandleDamage = this.FindFunction("HandleDamage", true);
@@ -108,9 +94,6 @@ public partial class RSeqEvent_BreakablePropDamage : BmSDK.Engine.SequenceEvent,
     }
 
     private static BmSDK.Function __fn_IsValidDamageStage;
-    /// <summary>
-    /// Function: IsValidDamageStage
-    /// </summary>
     public unsafe virtual bool IsValidDamageStage(int DmgStage)
     {
         if (__fn_IsValidDamageStage?.IsValid != true) __fn_IsValidDamageStage = this.FindFunction("IsValidDamageStage", true);
@@ -121,18 +104,12 @@ public partial class RSeqEvent_BreakablePropDamage : BmSDK.Engine.SequenceEvent,
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 4);
     }
 
-    /// <summary>
-    /// IntProperty: DamageStage
-    /// </summary>
     public unsafe int DamageStage
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 228); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 228); }
     }
 
-    /// <summary>
-    /// BoolProperty: bActivateOnAnyLaterStage
-    /// </summary>
     public unsafe bool bActivateOnAnyLaterStage
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 232) & 1) != 0; }

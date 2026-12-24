@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: EmitterSpawnable<br/>
-/// (size = 444)
-/// (flags = 8388626)
-/// </summary>
 public partial class EmitterSpawnable : BmSDK.Engine.Emitter, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class EmitterSpawnable : BmSDK.Engine.Emitter, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_ReplicatedEvent;
-    /// <summary>
-    /// Function: ReplicatedEvent
-    /// </summary>
     public unsafe override void ReplicatedEvent(BmSDK.FName VarName)
     {
         if (__name_ReplicatedEvent.Index == 0) __name_ReplicatedEvent = new("ReplicatedEvent");
@@ -93,9 +82,6 @@ public partial class EmitterSpawnable : BmSDK.Engine.Emitter, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_SetTemplate;
-    /// <summary>
-    /// Function: SetTemplate
-    /// </summary>
     public unsafe override void SetTemplate(BmSDK.Engine.ParticleSystem NewTemplate, bool bDestroyOnFinish = default)
     {
         if (__name_SetTemplate.Index == 0) __name_SetTemplate = new("SetTemplate");
@@ -107,9 +93,6 @@ public partial class EmitterSpawnable : BmSDK.Engine.Emitter, BmSDK.IGameObject
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: ParticleTemplate
-    /// </summary>
     public unsafe BmSDK.Engine.ParticleSystem ParticleTemplate
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.ParticleSystem>(Ptr + 440); }

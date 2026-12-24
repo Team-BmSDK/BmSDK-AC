@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: ParticleModuleSizeMultiplyLife<br/>
-/// (size = 88)
-/// (flags = 142610578)
-/// </summary>
 public partial class ParticleModuleSizeMultiplyLife : BmSDK.Engine.ParticleModuleSizeBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,13 +71,15 @@ public partial class ParticleModuleSizeMultiplyLife : BmSDK.Engine.ParticleModul
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// StructProperty: LifeMultiplier
+    /// The scale factor for the size that should be used for a particle.
+    /// <br/>The value is retrieved using the RelativeTime of the particle during its update.
     /// </summary>
     public unsafe ref BmSDK.DistributionVector.FRawDistributionVector LifeMultiplier
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.DistributionVector.FRawDistributionVector>(Ptr + 56);
 
     /// <summary>
-    /// BoolProperty: MultiplyX
+    /// If true, the X-component of the scale factor will be applied to the particle size X-component.
+    /// <br/>If false, the X-component is left unaltered.
     /// </summary>
     public unsafe bool MultiplyX
     {
@@ -94,7 +88,8 @@ public partial class ParticleModuleSizeMultiplyLife : BmSDK.Engine.ParticleModul
     }
 
     /// <summary>
-    /// BoolProperty: MultiplyY
+    /// If true, the Y-component of the scale factor will be applied to the particle size Y-component.
+    /// <br/>If false, the Y-component is left unaltered.
     /// </summary>
     public unsafe bool MultiplyY
     {
@@ -103,7 +98,8 @@ public partial class ParticleModuleSizeMultiplyLife : BmSDK.Engine.ParticleModul
     }
 
     /// <summary>
-    /// BoolProperty: MultiplyZ
+    /// If true, the Z-component of the scale factor will be applied to the particle size Z-component.
+    /// <br/>If false, the Z-component is left unaltered.
     /// </summary>
     public unsafe bool MultiplyZ
     {

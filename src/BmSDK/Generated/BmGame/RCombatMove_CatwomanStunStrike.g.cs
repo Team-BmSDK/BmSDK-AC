@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RCombatMove_CatwomanStunStrike<br/>
-/// (size = 1080)
-/// (flags = 8388626)
-/// </summary>
 public partial class RCombatMove_CatwomanStunStrike : BmSDK.BmGame.RCombatMove_BatmanStunStrike, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RCombatMove_CatwomanStunStrike : BmSDK.BmGame.RCombatMove_B
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_SetDamageInfo;
-    /// <summary>
-    /// Function: SetDamageInfo
-    /// </summary>
     public unsafe override BmSDK.BmGame.RPawnCombat.FDamageInfo SetDamageInfo(BmSDK.BmGame.RPawnCombat DamageReceiver, float DmgAmount)
     {
         if (__name_SetDamageInfo.Index == 0) __name_SetDamageInfo = new("SetDamageInfo");
@@ -94,9 +83,6 @@ public partial class RCombatMove_CatwomanStunStrike : BmSDK.BmGame.RCombatMove_B
     }
 
     private static BmSDK.FName __name_UpdateStunning;
-    /// <summary>
-    /// Function: UpdateStunning
-    /// </summary>
     public unsafe override void UpdateStunning(float DeltaTime)
     {
         if (__name_UpdateStunning.Index == 0) __name_UpdateStunning = new("UpdateStunning");
@@ -108,9 +94,6 @@ public partial class RCombatMove_CatwomanStunStrike : BmSDK.BmGame.RCombatMove_B
     }
 
     private static BmSDK.Function __fn_SecondStrikeContact;
-    /// <summary>
-    /// Function: SecondStrikeContact
-    /// </summary>
     public unsafe virtual void SecondStrikeContact()
     {
         if (__fn_SecondStrikeContact?.IsValid != true) __fn_SecondStrikeContact = this.FindFunction("SecondStrikeContact", true);
@@ -121,9 +104,6 @@ public partial class RCombatMove_CatwomanStunStrike : BmSDK.BmGame.RCombatMove_B
     }
 
     private static BmSDK.FName __name_StrikeContact;
-    /// <summary>
-    /// Function: StrikeContact
-    /// </summary>
     public unsafe override void StrikeContact(bool bPreStrike)
     {
         if (__name_StrikeContact.Index == 0) __name_StrikeContact = new("StrikeContact");
@@ -134,9 +114,6 @@ public partial class RCombatMove_CatwomanStunStrike : BmSDK.BmGame.RCombatMove_B
         return;
     }
 
-    /// <summary>
-    /// BoolProperty: bSecondStrike
-    /// </summary>
     public unsafe bool bSecondStrike
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1076) & 1) != 0; }

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: InterpTrackToggle<br/>
-/// (size = 128)
-/// (flags = 134226066)
-/// </summary>
 public partial class InterpTrackToggle : BmSDK.Engine.InterpTrack, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,7 +71,7 @@ public partial class InterpTrackToggle : BmSDK.Engine.InterpTrack, BmSDK.IGameOb
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// ArrayProperty: ToggleTrack
+    /// Array of events to fire off.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.InterpTrackToggle.FToggleTrackKey> ToggleTrack
     {
@@ -88,7 +80,8 @@ public partial class InterpTrackToggle : BmSDK.Engine.InterpTrack, BmSDK.IGameOb
     }
 
     /// <summary>
-    /// BoolProperty: bActivateSystemEachUpdate
+    /// If true, the track will call ActivateSystem on the emitter each update (the old 'incorrect' behavior).
+    /// <br/>If false (the default), the System will only be activated if it was previously inactive.
     /// </summary>
     public unsafe bool bActivateSystemEachUpdate
     {
@@ -97,7 +90,7 @@ public partial class InterpTrackToggle : BmSDK.Engine.InterpTrack, BmSDK.IGameOb
     }
 
     /// <summary>
-    /// BoolProperty: bActivateWithJustAttachedFlag
+    /// If true, the track will activate the system w/ the 'Just Attached' flag.
     /// </summary>
     public unsafe bool bActivateWithJustAttachedFlag
     {
@@ -106,7 +99,7 @@ public partial class InterpTrackToggle : BmSDK.Engine.InterpTrack, BmSDK.IGameOb
     }
 
     /// <summary>
-    /// BoolProperty: bFireEventsWhenForwards
+    /// If events should be fired when passed playing the sequence forwards.
     /// </summary>
     public unsafe bool bFireEventsWhenForwards
     {
@@ -115,7 +108,7 @@ public partial class InterpTrackToggle : BmSDK.Engine.InterpTrack, BmSDK.IGameOb
     }
 
     /// <summary>
-    /// BoolProperty: bFireEventsWhenBackwards
+    /// If events should be fired when passed playing the sequence backwards.
     /// </summary>
     public unsafe bool bFireEventsWhenBackwards
     {
@@ -124,7 +117,7 @@ public partial class InterpTrackToggle : BmSDK.Engine.InterpTrack, BmSDK.IGameOb
     }
 
     /// <summary>
-    /// BoolProperty: bFireEventsWhenJumpingForwards
+    /// If true, events on this track are fired even when jumping forwads through a sequence - for example, skipping a cinematic.
     /// </summary>
     public unsafe bool bFireEventsWhenJumpingForwards
     {
@@ -133,23 +126,17 @@ public partial class InterpTrackToggle : BmSDK.Engine.InterpTrack, BmSDK.IGameOb
     }
 
     /// <summary>
-    /// Struct: FToggleTrackKey
+    /// Information for one toggle in the track.
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 8)]
     public partial record struct FToggleTrackKey
     {
-        /// <summary>
-        /// FloatProperty: Time
-        /// </summary>
         public unsafe float Time
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// ByteProperty: ToggleAction
-        /// </summary>
         public unsafe BmSDK.Engine.InterpTrackToggle.ETrackToggleAction ToggleAction
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.InterpTrackToggle.ETrackToggleAction>(Ptr + 4); }; }
@@ -158,7 +145,7 @@ public partial class InterpTrackToggle : BmSDK.Engine.InterpTrack, BmSDK.IGameOb
     }
 
     /// <summary>
-    /// Enum: ETrackToggleAction
+    /// Enumeration indicating toggle action
     /// </summary>
     public enum ETrackToggleAction : byte
     {

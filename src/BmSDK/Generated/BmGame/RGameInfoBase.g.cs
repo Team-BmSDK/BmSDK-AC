@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RGameInfoBase<br/>
-/// (size = 892)
-/// (flags = 142606518)
-/// </summary>
 public partial class RGameInfoBase : BmSDK.Engine.GameInfo, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RGameInfoBase : BmSDK.Engine.GameInfo, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_ResetGameSpeed;
-    /// <summary>
-    /// Function: ResetGameSpeed
-    /// </summary>
     public unsafe virtual void ResetGameSpeed()
     {
         if (__fn_ResetGameSpeed?.IsValid != true) __fn_ResetGameSpeed = this.FindFunction("ResetGameSpeed", true);
@@ -92,9 +81,6 @@ public partial class RGameInfoBase : BmSDK.Engine.GameInfo, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_ChangeGameSpeedOverTime;
-    /// <summary>
-    /// Function: ChangeGameSpeedOverTime
-    /// </summary>
     public unsafe virtual void ChangeGameSpeedOverTime(float NewDesiredGameSpeed, float TransitionDuration = default, float Duration = default)
     {
         if (__fn_ChangeGameSpeedOverTime?.IsValid != true) __fn_ChangeGameSpeedOverTime = this.FindFunction("ChangeGameSpeedOverTime", true);
@@ -108,9 +94,6 @@ public partial class RGameInfoBase : BmSDK.Engine.GameInfo, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_Tick;
-    /// <summary>
-    /// Function: Tick
-    /// </summary>
     public unsafe override void Tick(float DeltaTime)
     {
         if (__name_Tick.Index == 0) __name_Tick = new("Tick");
@@ -122,9 +105,6 @@ public partial class RGameInfoBase : BmSDK.Engine.GameInfo, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_TriggerEvent;
-    /// <summary>
-    /// Function: TriggerEvent
-    /// </summary>
     public unsafe virtual void TriggerEvent(BmSDK.Class EventClass, BmSDK.Engine.Actor InOriginator, BmSDK.Engine.Actor InInstigator, int ActivateIndex = default)
     {
         if (__fn_TriggerEvent?.IsValid != true) __fn_TriggerEvent = this.FindFunction("TriggerEvent", true);
@@ -139,9 +119,6 @@ public partial class RGameInfoBase : BmSDK.Engine.GameInfo, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_IsEventOwnedByActor;
-    /// <summary>
-    /// Function: IsEventOwnedByActor
-    /// </summary>
     public unsafe virtual bool IsEventOwnedByActor(BmSDK.Engine.SequenceEvent Event)
     {
         if (__fn_IsEventOwnedByActor?.IsValid != true) __fn_IsEventOwnedByActor = this.FindFunction("IsEventOwnedByActor", true);
@@ -153,9 +130,6 @@ public partial class RGameInfoBase : BmSDK.Engine.GameInfo, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_ReduceDamage;
-    /// <summary>
-    /// Function: ReduceDamage
-    /// </summary>
     public unsafe override void ReduceDamage(out int Damage, BmSDK.Engine.Pawn injured, BmSDK.Engine.Controller InstigatedBy, System.Numerics.Vector3 HitLocation, out System.Numerics.Vector3 Momentum, BmSDK.Class DamageType, BmSDK.Engine.Actor DamageCauser)
     {
         if (__name_ReduceDamage.Index == 0) __name_ReduceDamage = new("ReduceDamage");
@@ -173,9 +147,6 @@ public partial class RGameInfoBase : BmSDK.Engine.GameInfo, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_PreBeginPlay;
-    /// <summary>
-    /// Function: PreBeginPlay
-    /// </summary>
     public unsafe override void PreBeginPlay()
     {
         if (__name_PreBeginPlay.Index == 0) __name_PreBeginPlay = new("PreBeginPlay");
@@ -186,9 +157,6 @@ public partial class RGameInfoBase : BmSDK.Engine.GameInfo, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_SetDebugGameSpeed;
-    /// <summary>
-    /// Function: SetDebugGameSpeed
-    /// </summary>
     public unsafe virtual void SetDebugGameSpeed(float T)
     {
         if (__fn_SetDebugGameSpeed?.IsValid != true) __fn_SetDebugGameSpeed = this.FindFunction("SetDebugGameSpeed", true);
@@ -200,9 +168,6 @@ public partial class RGameInfoBase : BmSDK.Engine.GameInfo, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_SetGameSpeed;
-    /// <summary>
-    /// Function: SetGameSpeed
-    /// </summary>
     public unsafe override void SetGameSpeed(float T)
     {
         if (__name_SetGameSpeed.Index == 0) __name_SetGameSpeed = new("SetGameSpeed");
@@ -214,9 +179,6 @@ public partial class RGameInfoBase : BmSDK.Engine.GameInfo, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_DestroyChallengeManager;
-    /// <summary>
-    /// Function: DestroyChallengeManager
-    /// </summary>
     public unsafe virtual void DestroyChallengeManager()
     {
         if (__fn_DestroyChallengeManager?.IsValid != true) __fn_DestroyChallengeManager = this.FindFunction("DestroyChallengeManager", true);
@@ -234,9 +196,6 @@ public partial class RGameInfoBase : BmSDK.Engine.GameInfo, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_OpenChallengeManager;
-    /// <summary>
-    /// Function: OpenChallengeManager
-    /// </summary>
     public unsafe virtual void OpenChallengeManager()
     {
         if (__fn_OpenChallengeManager?.IsValid != true) __fn_OpenChallengeManager = this.FindFunction("OpenChallengeManager", true);
@@ -254,9 +213,6 @@ public partial class RGameInfoBase : BmSDK.Engine.GameInfo, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_GetURLOption;
-    /// <summary>
-    /// Function: GetURLOption
-    /// </summary>
     public unsafe virtual bool GetURLOption(BmSDK.FString Option, out BmSDK.FString Value, BmSDK.FString DefaultValue = default)
     {
         if (__fn_GetURLOption?.IsValid != true) __fn_GetURLOption = this.FindFunction("GetURLOption", true);
@@ -277,9 +233,6 @@ public partial class RGameInfoBase : BmSDK.Engine.GameInfo, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_CacheLevelList;
-    /// <summary>
-    /// Function: CacheLevelList
-    /// </summary>
     public unsafe virtual void CacheLevelList()
     {
         if (__fn_CacheLevelList?.IsValid != true) __fn_CacheLevelList = this.FindFunction("CacheLevelList", true);
@@ -297,9 +250,6 @@ public partial class RGameInfoBase : BmSDK.Engine.GameInfo, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_GetSubChapterNumber;
-    /// <summary>
-    /// Function: GetSubChapterNumber
-    /// </summary>
     public unsafe virtual int GetSubChapterNumber()
     {
         if (__fn_GetSubChapterNumber?.IsValid != true) __fn_GetSubChapterNumber = this.FindFunction("GetSubChapterNumber", true);
@@ -317,9 +267,6 @@ public partial class RGameInfoBase : BmSDK.Engine.GameInfo, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_GetChapterNumber;
-    /// <summary>
-    /// Function: GetChapterNumber
-    /// </summary>
     public unsafe virtual int GetChapterNumber()
     {
         if (__name_GetChapterNumber.Index == 0) __name_GetChapterNumber = new("GetChapterNumber");
@@ -337,9 +284,6 @@ public partial class RGameInfoBase : BmSDK.Engine.GameInfo, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_GetFreeMB;
-    /// <summary>
-    /// Function: GetFreeMB
-    /// </summary>
     public unsafe virtual int GetFreeMB(bool bFreeGPU = default)
     {
         if (__fn_GetFreeMB?.IsValid != true) __fn_GetFreeMB = this.FindFunction("GetFreeMB", true);
@@ -358,9 +302,6 @@ public partial class RGameInfoBase : BmSDK.Engine.GameInfo, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_ActivateRemoteEvent;
-    /// <summary>
-    /// Function: ActivateRemoteEvent
-    /// </summary>
     public unsafe virtual void ActivateRemoteEvent(BmSDK.FName EventName)
     {
         if (__fn_ActivateRemoteEvent?.IsValid != true) __fn_ActivateRemoteEvent = this.FindFunction("ActivateRemoteEvent", true);
@@ -378,24 +319,15 @@ public partial class RGameInfoBase : BmSDK.Engine.GameInfo, BmSDK.IGameObject
         return;
     }
 
-    /// <summary>
-    /// Struct: FAlwaysLoadedUnloadInfo
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 24)]
     public partial record struct FAlwaysLoadedUnloadInfo
     {
-        /// <summary>
-        /// StrProperty: CurrentLevel
-        /// </summary>
         public unsafe BmSDK.FString CurrentLevel
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// ArrayProperty: LevelsToUnload
-        /// </summary>
         public unsafe BmSDK.TArray<BmSDK.FString> LevelsToUnload
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.FString>>(Ptr + 12); }; }
@@ -403,24 +335,15 @@ public partial class RGameInfoBase : BmSDK.Engine.GameInfo, BmSDK.IGameObject
         }
     }
 
-    /// <summary>
-    /// Struct: FFarLODUnloadInfo
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 24)]
     public partial record struct FFarLODUnloadInfo
     {
-        /// <summary>
-        /// StrProperty: CurrentArea
-        /// </summary>
         public unsafe BmSDK.FString CurrentArea
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// ArrayProperty: FarLODsToUnload
-        /// </summary>
         public unsafe BmSDK.TArray<BmSDK.FString> FarLODsToUnload
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.FString>>(Ptr + 12); }; }
@@ -428,99 +351,66 @@ public partial class RGameInfoBase : BmSDK.Engine.GameInfo, BmSDK.IGameObject
         }
     }
 
-    /// <summary>
-    /// FloatProperty: DesiredGameSpeed
-    /// </summary>
     public unsafe float DesiredGameSpeed
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 816); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 816); }
     }
 
-    /// <summary>
-    /// FloatProperty: GameSpeedTransitionTime
-    /// </summary>
     public unsafe float GameSpeedTransitionTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 820); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 820); }
     }
 
-    /// <summary>
-    /// FloatProperty: DebugGameSpeed
-    /// </summary>
     public unsafe float DebugGameSpeed
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 824); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 824); }
     }
 
-    /// <summary>
-    /// ArrayProperty: LevelList
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.FString> LevelList
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.FString>>(Ptr + 828); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 828); }
     }
 
-    /// <summary>
-    /// ObjectProperty: PersistentData
-    /// </summary>
     public unsafe BmSDK.BmGame.RPersistentData PersistentData
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPersistentData>(Ptr + 840); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 840); }
     }
 
-    /// <summary>
-    /// ObjectProperty: PersistentShared
-    /// </summary>
     public unsafe BmSDK.BmGame.RPersistentShared PersistentShared
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPersistentShared>(Ptr + 844); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 844); }
     }
 
-    /// <summary>
-    /// ObjectProperty: ChallengeManager
-    /// </summary>
     public unsafe BmSDK.BmGame.RChallengeManager ChallengeManager
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RChallengeManager>(Ptr + 848); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 848); }
     }
 
-    /// <summary>
-    /// ArrayProperty: CatwomanLevelTagsToNotLoad
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.FString> CatwomanLevelTagsToNotLoad
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.FString>>(Ptr + 852); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 852); }
     }
 
-    /// <summary>
-    /// BoolProperty: bLockGameSpeed
-    /// </summary>
     public unsafe bool bLockGameSpeed
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 864) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 864); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 864); }
     }
 
-    /// <summary>
-    /// ArrayProperty: FarLODUnloadList
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.BmGame.RGameInfoBase.FFarLODUnloadInfo> FarLODUnloadList
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RGameInfoBase.FFarLODUnloadInfo>>(Ptr + 868); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 868); }
     }
 
-    /// <summary>
-    /// ArrayProperty: AlwaysLoadedUnloadList
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.BmGame.RGameInfoBase.FAlwaysLoadedUnloadInfo> AlwaysLoadedUnloadList
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RGameInfoBase.FAlwaysLoadedUnloadInfo>>(Ptr + 880); }

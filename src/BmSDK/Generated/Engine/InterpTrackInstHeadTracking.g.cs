@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: InterpTrackInstHeadTracking<br/>
-/// (size = 128)
-/// (flags = 142606482)
-/// </summary>
 public partial class InterpTrackInstHeadTracking : BmSDK.Engine.InterpTrackInst, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,60 +70,39 @@ public partial class InterpTrackInstHeadTracking : BmSDK.Engine.InterpTrackInst,
         where TComponent : class, Framework.IScriptComponent<InterpTrackInstHeadTracking>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// Struct: FActorToLookAt
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 24)]
     public partial record struct FActorToLookAt
     {
-        /// <summary>
-        /// ObjectProperty: Actor
-        /// </summary>
         public unsafe BmSDK.Engine.Actor Actor
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Actor>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: Rating
-        /// </summary>
         public unsafe float Rating
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 4); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 4); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: EnteredTime
-        /// </summary>
         public unsafe float EnteredTime
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 8); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 8); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: LastKnownDistance
-        /// </summary>
         public unsafe float LastKnownDistance
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 12); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 12); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: StartTimeBeingLookedAt
-        /// </summary>
         public unsafe float StartTimeBeingLookedAt
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 16); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 16); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: CurrentlyBeingLookedAt
-        /// </summary>
         public unsafe bool CurrentlyBeingLookedAt
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 20) & 1) != 0; }; }
@@ -139,9 +110,6 @@ public partial class InterpTrackInstHeadTracking : BmSDK.Engine.InterpTrackInst,
         }
     }
 
-    /// <summary>
-    /// ByteProperty: Action
-    /// </summary>
     public unsafe BmSDK.Engine.InterpTrackHeadTracking.EHeadTrackingAction Action
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.InterpTrackHeadTracking.EHeadTrackingAction>(Ptr + 44); }
@@ -149,7 +117,7 @@ public partial class InterpTrackInstHeadTracking : BmSDK.Engine.InterpTrackInst,
     }
 
     /// <summary>
-    /// MapProperty: CurrentActorMap
+    /// Array of actor information
     /// </summary>
     public unsafe BmSDK.TMap<object, object> /* TODO */ CurrentActorMap
     {
@@ -158,7 +126,7 @@ public partial class InterpTrackInstHeadTracking : BmSDK.Engine.InterpTrackInst,
     }
 
     /// <summary>
-    /// ComponentProperty: Mesh
+    /// SkeletalMeshComponent who owns this
     /// </summary>
     public unsafe BmSDK.Engine.SkeletalMeshComponent Mesh
     {
@@ -167,7 +135,7 @@ public partial class InterpTrackInstHeadTracking : BmSDK.Engine.InterpTrackInst,
     }
 
     /// <summary>
-    /// ArrayProperty: TrackControls
+    /// Look at control
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.SkelControlLookAt> TrackControls
     {
@@ -176,7 +144,8 @@ public partial class InterpTrackInstHeadTracking : BmSDK.Engine.InterpTrackInst,
     }
 
     /// <summary>
-    /// FloatProperty: LastUpdatePosition
+    /// Position we were in last time we evaluated.
+    /// <br/>During UpdateTrack, events between this time and the current time will be processed.
     /// </summary>
     public unsafe float LastUpdatePosition
     {

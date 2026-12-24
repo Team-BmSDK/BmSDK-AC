@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RExplosionPostProcess<br/>
-/// (size = 88)
-/// (flags = 18)
-/// </summary>
 public partial class RExplosionPostProcess : BmSDK.GameObject, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RExplosionPostProcess : BmSDK.GameObject, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_Deactivate;
-    /// <summary>
-    /// Function: Deactivate
-    /// </summary>
     public unsafe virtual void Deactivate()
     {
         if (__fn_Deactivate?.IsValid != true) __fn_Deactivate = this.FindFunction("Deactivate", true);
@@ -92,9 +81,6 @@ public partial class RExplosionPostProcess : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_DrawUpdate;
-    /// <summary>
-    /// Function: DrawUpdate
-    /// </summary>
     public unsafe virtual void DrawUpdate(BmSDK.Engine.HUD H)
     {
         if (__fn_DrawUpdate?.IsValid != true) __fn_DrawUpdate = this.FindFunction("DrawUpdate", true);
@@ -106,9 +92,6 @@ public partial class RExplosionPostProcess : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_Update;
-    /// <summary>
-    /// Function: Update
-    /// </summary>
     public unsafe virtual void Update(float DeltaTime)
     {
         if (__fn_Update?.IsValid != true) __fn_Update = this.FindFunction("Update", true);
@@ -119,78 +102,51 @@ public partial class RExplosionPostProcess : BmSDK.GameObject, BmSDK.IGameObject
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: MaterialToInstance
-    /// </summary>
     public unsafe BmSDK.Engine.MaterialInstance MaterialToInstance
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.MaterialInstance>(Ptr + 44); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 44); }
     }
 
-    /// <summary>
-    /// ObjectProperty: Material
-    /// </summary>
     public unsafe BmSDK.Engine.MaterialInstanceConstant Material
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.MaterialInstanceConstant>(Ptr + 48); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 48); }
     }
 
-    /// <summary>
-    /// ObjectProperty: Effect
-    /// </summary>
     public unsafe BmSDK.Engine.MaterialEffect Effect
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.MaterialEffect>(Ptr + 52); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 52); }
     }
 
-    /// <summary>
-    /// FloatProperty: TimeRunning
-    /// </summary>
     public unsafe float TimeRunning
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 56); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 56); }
     }
 
-    /// <summary>
-    /// NameProperty: ParamName
-    /// </summary>
     public unsafe BmSDK.FName ParamName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 60); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 60); }
     }
 
-    /// <summary>
-    /// BoolProperty: bVisible
-    /// </summary>
     public unsafe bool bVisible
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 68) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 68); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 68); }
     }
 
-    /// <summary>
-    /// BoolProperty: bFinished
-    /// </summary>
     public unsafe bool bFinished
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 68) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 68); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 68); }
     }
 
-    /// <summary>
-    /// StructProperty: Offset
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 Offset
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 72);
 
-    /// <summary>
-    /// ObjectProperty: Spawner
-    /// </summary>
     public unsafe BmSDK.Engine.Actor Spawner
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Actor>(Ptr + 84); }
