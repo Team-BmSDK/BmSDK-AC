@@ -1,7 +1,6 @@
 namespace BmSDK.Engine;
 
 /// <summary>
-/// d
 /// Games should create placeable subclasses of WaterVolume for use in game levels.
 /// </summary>
 public partial class WaterVolume : BmSDK.Engine.PhysicsVolume, BmSDK.IGameObject

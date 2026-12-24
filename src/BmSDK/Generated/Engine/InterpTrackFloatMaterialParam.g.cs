@@ -71,8 +71,7 @@ public partial class InterpTrackFloatMaterialParam : BmSDK.Engine.InterpTrackFlo
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// materials whose parameters we want to change and the references to those materials
-    /// that need to be given MICs in the same level, compiled at save time
+    /// materials whose parameters we want to change and the references to those materials that need to be given MICs in the same level, compiled at save time
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.EngineTypes.FMaterialReferenceList> Materials
     {
@@ -97,7 +96,7 @@ public partial class InterpTrackFloatMaterialParam : BmSDK.Engine.InterpTrackFlo
 
     /// <summary>
     /// Compatibility: indicates we need to gather material references on first use
-    /// (can't do in PostLoad() because Actors initialize components array in their own PostLoad() which might not have been called yet)
+    /// <br/>(can't do in PostLoad() because Actors initialize components array in their own PostLoad() which might not have been called yet)
     /// </summary>
     public unsafe bool bNeedsMaterialRefsUpdate
     {

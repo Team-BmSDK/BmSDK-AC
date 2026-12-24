@@ -665,94 +665,43 @@ void Printer::PrintSummary(const json& docs, ostream& out)
     }
 }
 
-static string EscapeXml(const string& text)
-{
-    auto escaped = regex_replace(text, regex("&"), "&amp;");
-    escaped = regex_replace(escaped, regex("<"), "&lt;");
-    return regex_replace(escaped, regex(">"), "&gt;");
-}
-
-/// Returns a different number for each way of writing a list item, or -1 for normal text.
-static int GetListStyle(const string& line)
-{
-    static const regex styles[] = {
-        regex(R"(-\s*[A-Za-z(])"),                  // - text
-        regex(R"((-?[\d.f]+|[<>] ?\d+) ?[=:])"),    // 0.5 = text
-        regex(R"((?!(note|see|warning|example|usage|network)\b)[a-z]\w*( \d+)? ?([:=]|--? ) ?\S)", regex::icase), // Name: text
-    };
-
-    for (auto i = 0; i < size(styles); i++)
-    {
-        if (regex_search(line, styles[i], regex_constants::match_continuous))
-        {
-            return i;
-        }
-    }
-
-    return -1;
-}
-
-/// Finds the list at the end of a paragraph. Returns `end` if there is none or if it's unclear where its items end.
-static size_t FindListStart(const vector<string>& lines, size_t begin, size_t end)
-{
-    auto style = GetListStyle(lines[end - 1]);
-    auto start = end;
-    while (start > begin && GetListStyle(lines[start - 1]) == style)
-    {
-        start--;
-    }
-
-    for (auto i = begin; i < start; i++)
-    {
-        if (GetListStyle(lines[i]) == style)
-        {
-            return end;
-        }
-    }
-
-    return style >= 0 && end - start > 1 ? start : end;
-}
-
 void Printer::PrintDocElement(string tag, string attributes, string text, ostream& out)
 {
-    // XML joins lines, which is right for wrapped text but not for these
-    static const regex newLineStart(R"(-|\d+[.)]\s|[\d.f]+\s?[=:]|(note|see|warning):)", regex::icase);
-
-    vector<string> lines;
-    istringstream stream(text);
-    for (string line; getline(stream, line);)
-    {
-        lines.push_back(line);
-    }
+    text = regex_replace(text, regex("&"), "&amp;");
+    text = regex_replace(text, regex("<"), "&lt;");
+    text = regex_replace(text, regex(">"), "&gt;");
 
     Printer::Indent(out) << "/// <" << tag << attributes << ">" << endl;
-    for (size_t begin = 0; begin < lines.size();)
+    istringstream lines(text);
+    auto isInList = false;
+    auto needsBreak = false;
+    for (string line; getline(lines, line);)
     {
-        size_t end = find(lines.begin() + begin, lines.end(), "") - lines.begin();
-        auto listStart = end > begin ? FindListStart(lines, begin, end) : end;
-
-        for (auto i = begin; i < listStart; i++)
+        auto isItem = line.starts_with("- ");
+        if (isItem != isInList)
         {
-            auto needsBreak = i > begin && regex_search(lines[i], newLineStart, regex_constants::match_continuous);
-            Printer::Indent(out) << "/// " << (needsBreak ? "<br/>" : "") << EscapeXml(lines[i]) << endl;
+            Printer::Indent(out) << (isItem ? "/// <list type=\"bullet\">" : "/// </list>") << endl;
+            isInList = isItem;
         }
 
-        if (listStart < end)
+        if (isItem)
         {
-            Printer::Indent(out) << "/// <list type=\"bullet\">" << endl;
-            for (auto i = listStart; i < end; i++)
-            {
-                auto item = regex_replace(lines[i], regex(R"(^-\s*)"), "");
-                Printer::Indent(out) << "/// <item>" << EscapeXml(item) << "</item>" << endl;
-            }
-            Printer::Indent(out) << "/// </list>" << endl;
+            line = "<item>" + line.substr(2) + "</item>";
         }
-
-        if (end < lines.size())
+        else if (line.empty())
         {
-            Printer::Indent(out) << "/// <para/>" << endl;
+            line = "<para/>";
         }
-        begin = end + 1;
+        else if (needsBreak)
+        {
+            line = "<br/>" + line;
+        }
+        needsBreak = !isItem && line != "<para/>";
+        Printer::Indent(out) << "/// " << line << endl;
+    }
+    if (isInList)
+    {
+        Printer::Indent(out) << "/// </list>" << endl;
     }
     Printer::Indent(out) << "/// </" << tag << ">" << endl;
 }

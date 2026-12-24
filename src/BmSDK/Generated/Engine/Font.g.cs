@@ -1,10 +1,7 @@
 namespace BmSDK.Engine;
 
 /// <summary>
-/// A font object, containing information about a set of glyphs.
-/// The glyph bitmaps are stored in the contained textures, while
-/// the font database only contains the coordinates of the individual
-/// glyph.
+/// A font object, containing information about a set of glyphs. The glyph bitmaps are stored in the contained textures, while the font database only contains the coordinates of the individual glyph.
 /// </summary>
 public partial class Font : BmSDK.GameObject, BmSDK.IGameObject
 {
@@ -115,8 +112,7 @@ public partial class Font : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// List of characters in the font. For a MultiFont, this will include all characters in all sub-fonts! Thus,
-    /// the number of characters in this array isn't necessary the number of characters available in the font
+    /// List of characters in the font. For a MultiFont, this will include all characters in all sub-fonts! Thus, the number of characters in this array isn't necessary the number of characters available in the font
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.Font.FFontCharacter> Characters
     {
@@ -143,8 +139,7 @@ public partial class Font : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// True if font is 'remapped'. That is, the character array is not a direct mapping to unicode values. Instead,
-    /// all characters are indexed indirectly through the CharRemap array
+    /// True if font is 'remapped'. That is, the character array is not a direct mapping to unicode values. Instead, all characters are indexed indirectly through the CharRemap array
     /// </summary>
     public unsafe int IsRemapped
     {
@@ -195,8 +190,7 @@ public partial class Font : BmSDK.GameObject, BmSDK.IGameObject
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.FontImportOptions.FFontImportOptionsData>(Ptr + 152);
 
     /// <summary>
-    /// Number of characters in the font, not including multiple instances of the same character (for multi-fonts).
-    /// This is cached at load-time or creation time, and is never serialized.
+    /// Number of characters in the font, not including multiple instances of the same character (for multi-fonts). This is cached at load-time or creation time, and is never serialized.
     /// </summary>
     public unsafe int NumCharacters
     {
@@ -205,9 +199,7 @@ public partial class Font : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// The maximum height of a character in this font. For multi-fonts, this array will contain a maximum
-    /// character height for each multi-font, otherwise the array will contain only a single element. This is
-    /// cached at load-time or creation time, and is never serialized.
+    /// The maximum height of a character in this font. For multi-fonts, this array will contain a maximum character height for each multi-font, otherwise the array will contain only a single element. This is cached at load-time or creation time, and is never serialized.
     /// </summary>
     public unsafe BmSDK.TArray<int> MaxCharHeight
     {

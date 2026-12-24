@@ -72,7 +72,7 @@ public partial class ParticleModuleSizeScaleByTime : BmSDK.Engine.ParticleModule
 
     /// <summary>
     /// The amount the size should be scaled before being used as the size of the particle.
-    /// The value is retrieved using the ABSOLUTE lifetime of the particle during its update.
+    /// <br/>The value is retrieved using the ABSOLUTE lifetime of the particle during its update.
     /// </summary>
     public unsafe ref BmSDK.DistributionVector.FRawDistributionVector SizeScaleByTime
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.DistributionVector.FRawDistributionVector>(Ptr + 56);

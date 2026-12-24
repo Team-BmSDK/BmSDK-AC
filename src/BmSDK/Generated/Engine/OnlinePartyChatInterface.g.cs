@@ -1,9 +1,7 @@
 namespace BmSDK.Engine;
 
 /// <summary>
-/// This interface provides extended player functionality not supported by
-/// all platforms. The OnlineSubsystem will return NULL when requesting this
-/// interface on a platform where it is not supporeted.
+/// This interface provides extended player functionality not supported by all platforms. The OnlineSubsystem will return NULL when requesting this interface on a platform where it is not supporeted.
 /// </summary>
 public partial interface OnlinePartyChatInterface : BmSDK.Interface
 {

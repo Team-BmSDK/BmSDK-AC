@@ -1,8 +1,7 @@
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Base one of these on an Actor using PHYS_RigidBody and it will apply a force down the negative-X direction
-/// ie. point X in the direction you want the thrust in.
+/// Base one of these on an Actor using PHYS_RigidBody and it will apply a force down the negative-X direction ie. point X in the direction you want the thrust in.
 /// </summary>
 public partial class RB_Thruster : BmSDK.Engine.RigidBodyBase, BmSDK.IGameObject
 {

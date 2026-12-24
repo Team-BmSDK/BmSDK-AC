@@ -1,8 +1,7 @@
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Keyframe reduction algorithm that removes keys which are linear interpolations of surrounding keys, as
-/// well as choosing the best bitwise compression for each track independently.
+/// Keyframe reduction algorithm that removes keys which are linear interpolations of surrounding keys, as well as choosing the best bitwise compression for each track independently.
 /// </summary>
 public partial class AnimationCompressionAlgorithm_PerTrackCompression : BmSDK.Engine.AnimationCompressionAlgorithm_RemoveLinearKeys, BmSDK.IGameObject
 {
@@ -147,8 +146,7 @@ public partial class AnimationCompressionAlgorithm_PerTrackCompression : BmSDK.E
     }
 
     /// <summary>
-    /// If true, the adaptive error system will determine how much error to allow for each track, based on the
-    /// error introduced in end effectors due to errors in the track.
+    /// If true, the adaptive error system will determine how much error to allow for each track, based on the error introduced in end effectors due to errors in the track.
     /// </summary>
     public unsafe bool bUseAdaptiveError2
     {
@@ -185,8 +183,7 @@ public partial class AnimationCompressionAlgorithm_PerTrackCompression : BmSDK.E
 
     /// <summary>
     /// Reduces the error tolerance the further up the tree that a key occurs
-    /// EffectiveErrorTolerance = Max(BaseErrorTolerance / Power(ParentingDivisor, Max(Height+Bias,0) * ParentingDivisorExponent), ZeroingThreshold)
-    /// Only has an effect bUseAdaptiveError is TRUE
+    /// <br/>EffectiveErrorTolerance = Max(BaseErrorTolerance / Power(ParentingDivisor, Max(Height+Bias,0) * ParentingDivisorExponent), ZeroingThreshold) Only has an effect bUseAdaptiveError is TRUE
     /// </summary>
     public unsafe float ParentingDivisor
     {
@@ -196,8 +193,7 @@ public partial class AnimationCompressionAlgorithm_PerTrackCompression : BmSDK.E
 
     /// <summary>
     /// Reduces the error tolerance the further up the tree that a key occurs
-    /// EffectiveErrorTolerance = Max(BaseErrorTolerance / Power(ParentingDivisor, Max(Height+Bias,0) * ParentingDivisorExponent), ZeroingThreshold)
-    /// Only has an effect bUseAdaptiveError is TRUE
+    /// <br/>EffectiveErrorTolerance = Max(BaseErrorTolerance / Power(ParentingDivisor, Max(Height+Bias,0) * ParentingDivisorExponent), ZeroingThreshold) Only has an effect bUseAdaptiveError is TRUE
     /// </summary>
     public unsafe float ParentingDivisorExponent
     {
@@ -206,8 +202,7 @@ public partial class AnimationCompressionAlgorithm_PerTrackCompression : BmSDK.E
     }
 
     /// <summary>
-    /// This ratio determines how much error in end effector rotation can come from a given track's rotation error or translation error.
-    /// If 1, all of it must come from rotation error, if 0.5, half can come from each, and if 0.0, all must come from translation error.
+    /// This ratio determines how much error in end effector rotation can come from a given track's rotation error or translation error. If 1, all of it must come from rotation error, if 0.5, half can come from each, and if 0.0, all must come from translation error.
     /// </summary>
     public unsafe float RotationErrorSourceRatio
     {
@@ -216,8 +211,7 @@ public partial class AnimationCompressionAlgorithm_PerTrackCompression : BmSDK.E
     }
 
     /// <summary>
-    /// This ratio determines how much error in end effector translation can come from a given track's rotation error or translation error.
-    /// If 1, all of it must come from rotation error, if 0.5, half can come from each, and if 0.0, all must come from translation error.
+    /// This ratio determines how much error in end effector translation can come from a given track's rotation error or translation error. If 1, all of it must come from rotation error, if 0.5, half can come from each, and if 0.0, all must come from translation error.
     /// </summary>
     public unsafe float TranslationErrorSourceRatio
     {

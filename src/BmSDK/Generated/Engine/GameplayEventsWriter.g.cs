@@ -182,7 +182,7 @@ public partial class GameplayEventsWriter : BmSDK.Engine.GameplayEvents, BmSDK.I
     private static BmSDK.Function __fn_EndLogging;
     /// <summary>
     /// Mark the end of a logging session
-    /// closes file, stops polling, etc
+    /// <br/>closes file, stops polling, etc
     /// </summary>
     public unsafe virtual void EndLogging()
     {

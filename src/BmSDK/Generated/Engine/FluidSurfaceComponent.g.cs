@@ -1,8 +1,7 @@
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Utility component for drawing an interactive body of fluid.
-/// Origin is at the component location.
+/// Utility component for drawing an interactive body of fluid. Origin is at the component location.
 /// </summary>
 public partial class FluidSurfaceComponent : BmSDK.Engine.PrimitiveComponent, BmSDK.IGameObject
 {

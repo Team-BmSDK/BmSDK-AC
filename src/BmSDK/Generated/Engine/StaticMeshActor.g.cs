@@ -1,9 +1,7 @@
 namespace BmSDK.Engine;
 
 /// <summary>
-/// An actor that is drawn using a static mesh(a mesh that never changes, and
-/// can be cached in video memory, resulting in a speed boost).
-/// Note that PostBeginPlay() and SetInitialState() are never called for StaticMeshActors
+/// An actor that is drawn using a static mesh(a mesh that never changes, and can be cached in video memory, resulting in a speed boost). Note that PostBeginPlay() and SetInitialState() are never called for StaticMeshActors
 /// </summary>
 public partial class StaticMeshActor : BmSDK.Engine.StaticMeshActorBase, BmSDK.IGameObject
 {

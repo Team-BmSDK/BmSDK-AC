@@ -71,8 +71,7 @@ public partial class CullDistanceVolume : BmSDK.Engine.Volume, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// Array of size and cull distance pairs. The code will calculate the sphere diameter of a primitive's BB and look for a best
-    /// fit in this array to determine which cull distance to use.
+    /// Array of size and cull distance pairs. The code will calculate the sphere diameter of a primitive's BB and look for a best fit in this array to determine which cull distance to use.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.CullDistanceVolume.FCullDistanceSizePair> CullDistances
     {

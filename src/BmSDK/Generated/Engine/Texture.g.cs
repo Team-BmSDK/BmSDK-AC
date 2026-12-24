@@ -658,12 +658,12 @@ public partial class Texture : BmSDK.Engine.Surface, BmSDK.IGameObject
 
     /// <summary>
     /// Warning: if this is changed
-    /// update BaseEngine.ini SystemSettings
-    /// update BaseCompat.ini AppCompatBucket 1 2 3
-    /// update Game's DefaultEngine.ini SystemSettings
-    /// update Game's BaseCompat.ini AppCompatBucket 1 2 3
-    /// update Texture.uc TextureGroupContainer
-    /// order and actual name can never change (order is important!)
+    /// <br/>update BaseEngine.ini SystemSettings
+    /// <br/>update BaseCompat.ini AppCompatBucket 1 2 3
+    /// <br/>update Game's DefaultEngine.ini SystemSettings
+    /// <br/>update Game's BaseCompat.ini AppCompatBucket 1 2 3
+    /// <br/>update Texture.uc TextureGroupContainer
+    /// <br/>order and actual name can never change (order is important!)
     /// <para/>
     /// TEXTUREGROUP_Cinematic: should be used for Cinematics which will be baked out and want to have the highest settings
     /// </summary>

@@ -1,8 +1,7 @@
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Base class for all string data stores. String data stores provide the game with access to strings in various forms,
-/// such as localized strings, input key button names, or lists of strings for use by the online subsystem.
+/// Base class for all string data stores. String data stores provide the game with access to strings in various forms, such as localized strings, input key button names, or lists of strings for use by the online subsystem.
 /// </summary>
 public partial class UIDataStore_StringBase : BmSDK.Engine.UIDataStore, BmSDK.IGameObject
 {

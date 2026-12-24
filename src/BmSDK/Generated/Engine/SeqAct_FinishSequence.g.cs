@@ -1,8 +1,7 @@
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Upon activation this action triggers the associated output link
-/// of the owning Sequence.
+/// Upon activation this action triggers the associated output link of the owning Sequence.
 /// </summary>
 public partial class SeqAct_FinishSequence : BmSDK.Engine.SequenceAction, BmSDK.IGameObject
 {

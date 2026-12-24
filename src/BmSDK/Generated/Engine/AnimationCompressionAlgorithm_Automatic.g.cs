@@ -1,8 +1,7 @@
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Animation compression algorithm that is just a shell for trying the range of other compression schemes and pikcing the
-/// smallest result within a configurable error threshold.
+/// Animation compression algorithm that is just a shell for trying the range of other compression schemes and pikcing the smallest result within a configurable error threshold.
 /// </summary>
 public partial class AnimationCompressionAlgorithm_Automatic : BmSDK.Engine.AnimationCompressionAlgorithm, BmSDK.IGameObject
 {

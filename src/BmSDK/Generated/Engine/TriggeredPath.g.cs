@@ -1,10 +1,7 @@
 namespace BmSDK.Engine;
 
 /// <summary>
-/// a path that opens and closes via some trigger, usually Kismet controlled
-/// this differs from triggering a normal NavigationPoint in that the AI
-/// considers these to always be traversible, but may need to do something before using them,
-/// whereas normal NavigationPoints are considered off limits when Kismet toggles them off
+/// a path that opens and closes via some trigger, usually Kismet controlled this differs from triggering a normal NavigationPoint in that the AI considers these to always be traversible, but may need to do something before using them, whereas normal NavigationPoints are considered off limits when Kismet toggles them off
 /// </summary>
 public partial class TriggeredPath : BmSDK.Engine.NavigationPoint, BmSDK.IGameObject
 {

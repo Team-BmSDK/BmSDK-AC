@@ -1,8 +1,7 @@
 namespace BmSDK.Engine;
 
 /// <summary>
-/// This is a movable trigger volume. It can be moved by matinee, being based on
-/// dynamic objects, etc.
+/// This is a movable trigger volume. It can be moved by matinee, being based on dynamic objects, etc.
 /// </summary>
 public partial class DynamicTriggerVolume : BmSDK.Engine.TriggerVolume, BmSDK.IGameObject
 {

@@ -211,8 +211,7 @@ public partial class RB_ConstraintInstance : BmSDK.GameObject, BmSDK.IGameObject
 
     /// <summary>
     /// Actor that owns this constraint instance.
-    /// Could be a ConstraintActor, or an actor using a PhysicsAsset containing this constraint.
-    /// Due to the way the ConstraintInstance pooling works, this MUST BE FIRST PROPERTY OF THE CLASS.
+    /// <br/>Could be a ConstraintActor, or an actor using a PhysicsAsset containing this constraint. Due to the way the ConstraintInstance pooling works, this MUST BE FIRST PROPERTY OF THE CLASS.
     /// </summary>
     public unsafe BmSDK.Engine.Actor Owner
     {
@@ -230,8 +229,7 @@ public partial class RB_ConstraintInstance : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Indicates position of this constraint within the array in an PhysicsAssetInstance.
-    /// Will correspond to RB_ConstraintSetup position in PhysicsAsset.
+    /// Indicates position of this constraint within the array in an PhysicsAssetInstance. Will correspond to RB_ConstraintSetup position in PhysicsAsset.
     /// </summary>
     public unsafe int ConstraintIndex
     {
@@ -393,8 +391,7 @@ public partial class RB_ConstraintInstance : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// If bMakeKinForBody1 is true, this is the kinematic body that is made for Body1.
-    /// Due to the way the ConstraintInstance pooling works, this MUST BE LAST PROPERTY OF THE CLASS.
+    /// If bMakeKinForBody1 is true, this is the kinematic body that is made for Body1. Due to the way the ConstraintInstance pooling works, this MUST BE LAST PROPERTY OF THE CLASS.
     /// </summary>
     public unsafe System.IntPtr DummyKinActor
     {

@@ -1,8 +1,7 @@
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Captures the reflection of the current view to a
-/// 2D texture render target.
+/// Captures the reflection of the current view to a 2D texture render target.
 /// </summary>
 public partial class SceneCaptureReflectComponent : BmSDK.Engine.SceneCaptureComponent, BmSDK.IGameObject
 {

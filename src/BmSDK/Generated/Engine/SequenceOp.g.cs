@@ -1,8 +1,7 @@
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Base class of any sequence object that can be executed, such
-/// as SequenceAction, SequenceCondtion, etc.
+/// Base class of any sequence object that can be executed, such as SequenceAction, SequenceCondtion, etc.
 /// </summary>
 public partial class SequenceOp : BmSDK.Engine.SequenceObject, BmSDK.IGameObject
 {
@@ -226,8 +225,7 @@ public partial class SequenceOp : BmSDK.Engine.SequenceObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_GetObjectVars;
     /// <summary>
-    /// Returns all the objects linked via SeqVar_Object, optionally specifying the
-    /// link to filter by.
+    /// Returns all the objects linked via SeqVar_Object, optionally specifying the link to filter by.
     /// </summary>
     public unsafe virtual void GetObjectVars(out BmSDK.TArray<BmSDK.GameObject> ObjVars, BmSDK.FString inDesc = default)
     {
@@ -267,8 +265,7 @@ public partial class SequenceOp : BmSDK.Engine.SequenceObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Represents an event linked to the operation, similar to a variable link. Necessary
-    /// only since SequenceEvent does not derive from SequenceVariable.
+    /// Represents an event linked to the operation, similar to a variable link. Necessary only since SequenceEvent does not derive from SequenceVariable.
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 40)]
     public partial record struct FSeqEventLink
@@ -341,8 +338,7 @@ public partial class SequenceOp : BmSDK.Engine.SequenceObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Represents a variable linked to the operation for manipulation upon
-    /// activation.
+    /// Represents a variable linked to the operation for manipulation upon activation.
     /// <para/>
     /// NOTE: if you are adding vars to this you will need recreate var links on existing kismet actions to get non default values propagated
     /// </summary>
@@ -440,10 +436,7 @@ public partial class SequenceOp : BmSDK.Engine.SequenceObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// Determines if this variable ONLY allowed to be written to by this SeqAct. (e.g. never grab data from it) This is needed to stop
-        /// USequence::ExecuteActiveOps from immediately reading from a var and overwriting any member var data. Then the SeqAct
-        /// will more than likely use PopulateLinkedVariableValues() in UpdateOp to push data to the vars which other kismet actions
-        /// can read from.
+        /// Determines if this variable ONLY allowed to be written to by this SeqAct. (e.g. never grab data from it) This is needed to stop USequence::ExecuteActiveOps from immediately reading from a var and overwriting any member var data. Then the SeqAct will more than likely use PopulateLinkedVariableValues() in UpdateOp to push data to the vars which other kismet actions can read from.
         /// </summary>
         public unsafe bool bSequenceNeverReadsOnlyWritesToThisVar
         {
@@ -522,8 +515,7 @@ public partial class SequenceOp : BmSDK.Engine.SequenceObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Actual output link for a SequenceOp, containing connection
-    /// information to multiple InputLinks in other SequenceOps.
+    /// Actual output link for a SequenceOp, containing connection information to multiple InputLinks in other SequenceOps.
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 44)]
     public partial record struct FSeqOpOutputLink
@@ -577,8 +569,7 @@ public partial class SequenceOp : BmSDK.Engine.SequenceObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// Indicates whether this link is pending activation. If true, the SequenceOps attached to this
-        /// link will be activated the next time the sequence is ticked
+        /// Indicates whether this link is pending activation. If true, the SequenceOps attached to this link will be activated the next time the sequence is ticked
         /// </summary>
         public unsafe bool bHasImpulse
         {
@@ -642,8 +633,7 @@ public partial class SequenceOp : BmSDK.Engine.SequenceObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Individual output link entry, for linking an output link
-    /// to an input link on another operation.
+    /// Individual output link entry, for linking an output link to an input link on another operation.
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 8)]
     public partial record struct FSeqOpOutputInputLink
@@ -668,8 +658,7 @@ public partial class SequenceOp : BmSDK.Engine.SequenceObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Represents an input link for a SequenceOp, that is
-    /// connected via another SequenceOp's output link.
+    /// Represents an input link for a SequenceOp, that is connected via another SequenceOp's output link.
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 36)]
     public partial record struct FSeqOpInputLink

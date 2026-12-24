@@ -149,7 +149,7 @@ public partial class RB_BodyInstance : BmSDK.GameObject, BmSDK.IGameObject
 
     /// <summary>
     /// PrimitiveComponent containing this body.
-    /// Due to the way the BodyInstance pooling works, this MUST BE FIRST PROPERTY OF THE CLASS.
+    /// <br/>Due to the way the BodyInstance pooling works, this MUST BE FIRST PROPERTY OF THE CLASS.
     /// </summary>
     public unsafe BmSDK.Engine.PrimitiveComponent OwnerComponent
     {
@@ -179,8 +179,7 @@ public partial class RB_BodyInstance : BmSDK.GameObject, BmSDK.IGameObject
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 56);
 
     /// <summary>
-    /// Previous frame Velocity of this BodyInstance. Only updated if this is the root body of the CollisionComponent of an Actor in PHYS_RigidBody
-    /// used for collision events since by the time the event is sent, Velocity would have been updated with the post-collision velocity
+    /// Previous frame Velocity of this BodyInstance. Only updated if this is the root body of the CollisionComponent of an Actor in PHYS_RigidBody used for collision events since by the time the event is sent, Velocity would have been updated with the post-collision velocity
     /// </summary>
     public unsafe ref System.Numerics.Vector3 PreviousVelocity
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 68);
@@ -264,8 +263,7 @@ public partial class RB_BodyInstance : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// This will teleport the whole PhysicsAssetInstance if this spring gets too long, to reduce to error to zero.
-    /// Note - having this set on more than one body in a PhysicsAssetInstance will have unpredictable results.
+    /// This will teleport the whole PhysicsAssetInstance if this spring gets too long, to reduce to error to zero. Note - having this set on more than one body in a PhysicsAssetInstance will have unpredictable results.
     /// </summary>
     public unsafe bool bTeleportOnOverextension
     {
@@ -274,8 +272,7 @@ public partial class RB_BodyInstance : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// When using bone springs, connect them to a kinematic body and animate that, rather than animating the attachment location on the 'world'.
-    /// This adds some overhead, but tracks rapidly moving targets better.
+    /// When using bone springs, connect them to a kinematic body and animate that, rather than animating the attachment location on the 'world'. This adds some overhead, but tracks rapidly moving targets better.
     /// </summary>
     public unsafe bool bUseKinActorForBoneSpring
     {
@@ -285,8 +282,7 @@ public partial class RB_BodyInstance : BmSDK.GameObject, BmSDK.IGameObject
 
     /// <summary>
     /// When using bone springs, connect them to the physics body of the Base's CollisionComponent.
-    /// When using this option, SetBoneSpringTarget must be given a matrix for this bone relative to the other bone,
-    /// rather than relative to the world.
+    /// <br/>When using this option, SetBoneSpringTarget must be given a matrix for this bone relative to the other bone, rather than relative to the world.
     /// </summary>
     public unsafe bool bMakeSpringToBaseCollisionComponent
     {
@@ -295,8 +291,7 @@ public partial class RB_BodyInstance : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// This body should only collide with other bodies with their components marked bConsiderPawnForRBCollision.
-    /// Useful for flappy bits you do not want to collide with the world.
+    /// This body should only collide with other bodies with their components marked bConsiderPawnForRBCollision. Useful for flappy bits you do not want to collide with the world.
     /// </summary>
     public unsafe bool bOnlyCollideWithPawns
     {
@@ -341,10 +336,7 @@ public partial class RB_BodyInstance : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// An override to say whether this body has been forced (by gameplay code) to be unfixed or not. This
-    /// allows for the existing functionality and not having to change all of the existing code for setting
-    /// fixed/unfixed on body instances. Useful for chopping off limbs and having Pawn go to ragdoll and back and still
-    /// be able to play animations.
+    /// An override to say whether this body has been forced (by gameplay code) to be unfixed or not. This allows for the existing functionality and not having to change all of the existing code for setting fixed/unfixed on body instances. Useful for chopping off limbs and having Pawn go to ragdoll and back and still be able to play animations.
     /// </summary>
     public unsafe bool bForceUnfixed
     {
@@ -354,9 +346,7 @@ public partial class RB_BodyInstance : BmSDK.GameObject, BmSDK.IGameObject
 
     /// <summary>
     /// If this is true that all of the "updatetransform" data should come from the physics and not the anim data.
-    /// <br/>NOTE: If an animation is played on the bones and there is no actual BodyInstance (e.g. ragdolls usually have finger
-    /// and those indiv finger bones do not have a body instance on them) then the animation will still play as there is no
-    /// body instance which is being checked for this override.
+    /// <br/>NOTE: If an animation is played on the bones and there is no actual BodyInstance (e.g. ragdolls usually have finger and those indiv finger bones do not have a body instance on them) then the animation will still play as there is no body instance which is being checked for this override.
     /// </summary>
     public unsafe bool bInstanceAlwaysFullAnimWeight
     {
@@ -416,8 +406,7 @@ public partial class RB_BodyInstance : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// The force applied to the body to address custom gravity for the actor is multiplied CustomGravityFactor, allowing bodies to individually control how
-    /// custom gravity settings affectthem
+    /// The force applied to the body to address custom gravity for the actor is multiplied CustomGravityFactor, allowing bodies to individually control how custom gravity settings affectthem
     /// </summary>
     public unsafe float CustomGravityFactor
     {
@@ -435,8 +424,7 @@ public partial class RB_BodyInstance : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Allows you to override the PhysicalMaterial to use for this body.
-    /// Due to the way the BodyInstance pooling works, this MUST BE LAST PROPERTY OF THE CLASS.
+    /// Allows you to override the PhysicalMaterial to use for this body. Due to the way the BodyInstance pooling works, this MUST BE LAST PROPERTY OF THE CLASS.
     /// </summary>
     public unsafe BmSDK.Engine.PhysicalMaterial PhysMaterialOverride
     {
@@ -445,10 +433,8 @@ public partial class RB_BodyInstance : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Used for force-based collision filtering. Note: this is NOT an additional filter on top of normal
-    /// pairwise filtering. It is essentially a new kind of reporting. It can be used in conjuction
-    /// with pairwise reporting, however.
-    /// To disable this feature, set the threshold to a negative number.
+    /// Used for force-based collision filtering. Note: this is NOT an additional filter on top of normal pairwise filtering. It is essentially a new kind of reporting. It can be used in conjuction with pairwise reporting, however.
+    /// <br/>To disable this feature, set the threshold to a negative number.
     /// </summary>
     public unsafe float ContactReportForceThreshold
     {

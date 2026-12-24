@@ -210,9 +210,10 @@ public partial class CoverLink : BmSDK.Engine.NavigationPoint, BmSDK.IGameObject
 
         /// <summary>
         /// ExposedCover Packed Properties
-        /// CoverRefIdx (Bits 0 - 15) - Index into Levels CoverIndexPairs array
-        /// ExposedScale (Bits 16 - 23) - Scale of how dangerous this exposure is
-        /// (0,255] -- ~0 = not very dangerous, 255 = extremely dangerous
+        /// <list type="bullet">
+        /// <item>CoverRefIdx (Bits 0 - 15) - Index into Levels CoverIndexPairs array</item>
+        /// <item>ExposedScale (Bits 16 - 23) - Scale of how dangerous this exposure is (0,255] -- ~0 = not very dangerous, 255 = extremely dangerous</item>
+        /// </list>
         /// </summary>
         public unsafe BmSDK.TArray<int> ExposedCoverPackedProperties
         {
@@ -221,9 +222,7 @@ public partial class CoverLink : BmSDK.Engine.NavigationPoint, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// Link/slot info about where swat turn evade can move to
-        /// Packs left/right index into Level CoverIndexPair
-        /// left turn target into bits 0-15, right turn target into 16-31
+        /// Link/slot info about where swat turn evade can move to Packs left/right index into Level CoverIndexPair left turn target into bits 0-15, right turn target into 16-31
         /// </summary>
         public unsafe int TurnTargetPackedProperties
         {
@@ -241,8 +240,7 @@ public partial class CoverLink : BmSDK.Engine.NavigationPoint, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// List of cover slots that should be claimed when this slot is claimed
-        /// because they are overlapping
+        /// List of cover slots that should be claimed when this slot is claimed because they are overlapping
         /// </summary>
         public unsafe BmSDK.TArray<BmSDK.Engine.CoverLink.FCoverInfo> OverlapClaimsList
         {
@@ -463,8 +461,7 @@ public partial class CoverLink : BmSDK.Engine.NavigationPoint, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Contains information about other cover nodes this node is exposed to
-    /// (ie flanked by)
+    /// Contains information about other cover nodes this node is exposed to (ie flanked by)
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 16)]
     public partial record struct FExposedLink
@@ -479,8 +476,7 @@ public partial class CoverLink : BmSDK.Engine.NavigationPoint, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// Scale of how dangerous this exposure is
-        /// (0,255] -- ~0 = not very dangerous, 255 = extremely dangerous
+        /// Scale of how dangerous this exposure is (0,255] -- ~0 = not very dangerous, 255 = extremely dangerous
         /// </summary>
         public unsafe byte ExposedScale
         {
@@ -512,8 +508,7 @@ public partial class CoverLink : BmSDK.Engine.NavigationPoint, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Contains information about what other cover nodes this node is
-    /// capable of firing on.
+    /// Contains information about what other cover nodes this node is capable of firing on.
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 20)]
     public partial record struct FFireLink
@@ -529,8 +524,10 @@ public partial class CoverLink : BmSDK.Engine.NavigationPoint, BmSDK.IGameObject
 
         /// <summary>
         /// Packed properties
-        /// CoverRefIdx (Bits 0 - 15) - Index into Levels CoverIndexPairs array
-        /// DynamicLinkInfoIndex (Bits 16 - 31) - Index into this CoverLinks DynamicLinkInfos array
+        /// <list type="bullet">
+        /// <item>CoverRefIdx (Bits 0 - 15) - Index into Levels CoverIndexPairs array</item>
+        /// <item>DynamicLinkInfoIndex (Bits 16 - 31) - Index into this CoverLinks DynamicLinkInfos array</item>
+        /// </list>
         /// </summary>
         public unsafe int PackedProperties_CoverPairRefAndDynamicInfo
         {
@@ -660,8 +657,7 @@ public partial class CoverLink : BmSDK.Engine.NavigationPoint, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Represents the current action this pawn is performing at the
-    /// current cover node.
+    /// Represents the current action this pawn is performing at the current cover node.
     /// </summary>
     public enum ECoverAction : byte
     {
@@ -817,8 +813,7 @@ public partial class CoverLink : BmSDK.Engine.NavigationPoint, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Global flag: Whether coverlinks should create slot markers for navigation
-    /// Should be FALSE if using navigation mesh, where cover navigation info will be built into the mesh
+    /// Global flag: Whether coverlinks should create slot markers for navigation Should be FALSE if using navigation mesh, where cover navigation info will be built into the mesh
     /// </summary>
     public unsafe bool GLOBAL_bUseSlotMarkers
     {
@@ -938,8 +933,7 @@ public partial class CoverLink : BmSDK.Engine.NavigationPoint, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// How far auto adjust code traces forward from lean fire point
-    /// to determine if the lean has a valid fire line
+    /// How far auto adjust code traces forward from lean fire point to determine if the lean has a valid fire line
     /// </summary>
     public unsafe float LeanTraceDist
     {

@@ -72,8 +72,7 @@ public partial class ParticleModuleSpawnPerUnit : BmSDK.Engine.ParticleModuleSpa
 
     /// <summary>
     /// The scalar to apply to the distance traveled.
-    /// The value from SpawnPerUnit is divided by this value to give the actual
-    /// number of particles per unit.
+    /// <br/>The value from SpawnPerUnit is divided by this value to give the actual number of particles per unit.
     /// </summary>
     public unsafe float UnitScalar
     {
@@ -83,15 +82,13 @@ public partial class ParticleModuleSpawnPerUnit : BmSDK.Engine.ParticleModuleSpa
 
     /// <summary>
     /// The amount to spawn per meter distribution.
-    /// The value is retrieved using the EmitterTime.
+    /// <br/>The value is retrieved using the EmitterTime.
     /// </summary>
     public unsafe ref BmSDK.DistributionFloat.FRawDistributionFloat SpawnPerUnit
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.DistributionFloat.FRawDistributionFloat>(Ptr + 64);
 
     /// <summary>
-    /// If TRUE, process the default spawn rate when not moving...
-    /// When not moving, skip the default spawn rate.
-    /// If FALSE, return the bProcessSpawnRate setting.
+    /// If TRUE, process the default spawn rate when not moving... When not moving, skip the default spawn rate. If FALSE, return the bProcessSpawnRate setting.
     /// </summary>
     public unsafe bool bIgnoreSpawnRateWhenMoving
     {
@@ -127,8 +124,7 @@ public partial class ParticleModuleSpawnPerUnit : BmSDK.Engine.ParticleModuleSpa
     }
 
     /// <summary>
-    /// The tolerance for moving vs. not moving w.r.t. the bIgnoreSpawnRateWhenMoving flag.
-    /// Ie, if (DistanceMoved &lt; (UnitScalar x MovementTolerance)) then consider it not moving.
+    /// The tolerance for moving vs. not moving w.r.t. the bIgnoreSpawnRateWhenMoving flag. Ie, if (DistanceMoved &lt; (UnitScalar x MovementTolerance)) then consider it not moving.
     /// </summary>
     public unsafe float MovementTolerance
     {

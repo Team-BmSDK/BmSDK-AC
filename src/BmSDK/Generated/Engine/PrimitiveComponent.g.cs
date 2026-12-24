@@ -596,8 +596,7 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
     private static BmSDK.Function __fn_SetPhysMaterialOverride;
     /// <summary>
     /// Changes the current PhysMaterialOverride for this component.
-    /// Note that if physics is already running on this component, this will _not_ alter its mass/inertia etc, it will only change its
-    /// surface properties like friction and the damping.
+    /// <br/>Note that if physics is already running on this component, this will _not_ alter its mass/inertia etc, it will only change its surface properties like friction and the damping.
     /// </summary>
     public unsafe virtual void SetPhysMaterialOverride(BmSDK.Engine.PhysicalMaterial NewPhysMaterial)
     {
@@ -619,8 +618,7 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
     private static BmSDK.Function __fn_InitRBPhys;
     /// <summary>
     /// initializes rigid body physics for this component
-    /// this is done automatically for PrimitiveComponents attached via Actor defaults,
-    /// but if a component is attached at runtime you may need to call this function to set it up
+    /// <br/>this is done automatically for PrimitiveComponents attached via Actor defaults, but if a component is attached at runtime you may need to call this function to set it up
     /// <br/>Note: this function does nothing if not attached or bDisableAllRigidBody is set
     /// </summary>
     public unsafe virtual void InitRBPhys()
@@ -733,8 +731,7 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
     private static BmSDK.Function __fn_RigidBodyIsAwake;
     /// <summary>
     /// Returns if the body is currently awake and simulating.
-    /// If a SkeletalMeshComponent, and no BoneName is specified, will pick a random bone -
-    /// so does not make much sense if not all bones are jointed together.
+    /// <br/>If a SkeletalMeshComponent, and no BoneName is specified, will pick a random bone - so does not make much sense if not all bones are jointed together.
     /// </summary>
     public unsafe virtual bool RigidBodyIsAwake(BmSDK.FName BoneName = default)
     {
@@ -777,7 +774,7 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
     private static BmSDK.Function __fn_WakeRigidBody;
     /// <summary>
     /// Ensure simulation is running for this component.
-    /// If a SkeletalMeshComponent and no BoneName is specified, will wake all bones in the PhysicsAsset.
+    /// <br/>If a SkeletalMeshComponent and no BoneName is specified, will wake all bones in the PhysicsAsset.
     /// </summary>
     public unsafe virtual void WakeRigidBody(BmSDK.FName BoneName = default)
     {
@@ -804,9 +801,7 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
     /// new rotation of the body
     /// </param>
     /// <param name="BoneName">
-    /// (SkeletalMeshComponent only) if specified, the bone to change rotation of
-    /// if not specified for a SkeletalMeshComponent, all bodies are moved by the delta
-    /// between the desired rotation and that of the root body.
+    /// (SkeletalMeshComponent only) if specified, the bone to change rotation of if not specified for a SkeletalMeshComponent, all bodies are moved by the delta between the desired rotation and that of the root body.
     /// </param>
     public unsafe virtual void SetRBRotation(BmSDK.Rotator NewRot, BmSDK.FName BoneName = default)
     {
@@ -828,16 +823,13 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
 
     private static BmSDK.Function __fn_SetRBPosition;
     /// <summary>
-    /// Called if you want to move the physics of a component which has dynamics running (ie actor is in PHYS_RigidBody).
-    /// Be careful calling this when this is jointed to something else, or when it does not fit in the destination (no checking is done).
+    /// Called if you want to move the physics of a component which has dynamics running (ie actor is in PHYS_RigidBody). Be careful calling this when this is jointed to something else, or when it does not fit in the destination (no checking is done).
     /// </summary>
     /// <param name="NewPos">
     /// new position of the body
     /// </param>
     /// <param name="BoneName">
-    /// (SkeletalMeshComponent only) if specified, the bone to change position of
-    /// if not specified for a SkeletalMeshComponent, all bodies are moved by the delta
-    /// between the desired location and that of the root body.
+    /// (SkeletalMeshComponent only) if specified, the bone to change position of if not specified for a SkeletalMeshComponent, all bodies are moved by the delta between the desired location and that of the root body.
     /// </param>
     public unsafe virtual void SetRBPosition(System.Numerics.Vector3 NewPos, BmSDK.FName BoneName = default)
     {
@@ -859,9 +851,7 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
 
     private static BmSDK.Function __fn_SetRBAngularVelocity;
     /// <summary>
-    /// Set the angular velocity of the rigid body physics of this PrimitiveComponent. If no rigid-body physics is active, will do nothing.
-    /// In the case of a SkeletalMeshComponent will affect all bones - and will apply the linear velocity necessary to get all bones to rotate around the root.
-    /// This should be used cautiously - it may be better to use AddForce or AddImpulse.
+    /// Set the angular velocity of the rigid body physics of this PrimitiveComponent. If no rigid-body physics is active, will do nothing. In the case of a SkeletalMeshComponent will affect all bones - and will apply the linear velocity necessary to get all bones to rotate around the root. This should be used cautiously - it may be better to use AddForce or AddImpulse.
     /// </summary>
     /// <param name="NewAngVel">
     /// New angular velocity to apply to physics.
@@ -923,9 +913,8 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
 
     private static BmSDK.Function __fn_SetRBLinearVelocity;
     /// <summary>
-    /// Set the linear velocity of the rigid body physics of this PrimitiveComponent. If no rigid-body physics is active, will do nothing.
-    /// In the case of a SkeletalMeshComponent will affect all bones.
-    /// This should be used cautiously - it may be better to use AddForce or AddImpulse.
+    /// Set the linear velocity of the rigid body physics of this PrimitiveComponent. If no rigid-body physics is active, will do nothing. In the case of a SkeletalMeshComponent will affect all bones.
+    /// <br/>This should be used cautiously - it may be better to use AddForce or AddImpulse.
     /// </summary>
     /// <param name="NewVel">
     /// New linear velocity to apply to physics.
@@ -1006,8 +995,7 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
 
     private static BmSDK.Function __fn_AddRadialImpulse;
     /// <summary>
-    /// Add an impulse to this component, radiating out from the specified position.
-    /// In the case of a skeletal mesh, may affect each bone of the mesh.
+    /// Add an impulse to this component, radiating out from the specified position. In the case of a skeletal mesh, may affect each bone of the mesh.
     /// </summary>
     /// <param name="Origin">
     /// Point of origin for the radial impulse blast
@@ -1160,8 +1148,7 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
     }
 
     /// <summary>
-    /// Container for indicating a set of collision channel that this object will collide with.
-    /// Mirrored manually in UnPhysPublic.h
+    /// Container for indicating a set of collision channel that this object will collide with. Mirrored manually in UnPhysPublic.h
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 4)]
     public partial record struct FRBCollisionChannelContainer
@@ -1419,12 +1406,8 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
     }
 
     /// <summary>
-    /// The index for the primitive component in the MotionBlurInfo array of the scene.
-    /// Render-thread usage only.
-    /// This assumes that there is only one scene that requires motion blur, as there is only
-    /// a single index... If the application requires a primitive component to exist in multiple
-    /// scenes and have motion blur in each of them, this can be changed into a mapping of the
-    /// scene pointer to the index. (Associated functions would have to be updated as well...)
+    /// The index for the primitive component in the MotionBlurInfo array of the scene. Render-thread usage only.
+    /// <br/>This assumes that there is only one scene that requires motion blur, as there is only a single index... If the application requires a primitive component to exist in multiple scenes and have motion blur in each of them, this can be changed into a mapping of the scene pointer to the index. (Associated functions would have to be updated as well...)
     /// </summary>
     public unsafe int MotionBlurInfoIndex
     {
@@ -1481,9 +1464,8 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
     }
 
     /// <summary>
-    /// The distance at which the renderer will switch from parent (low LOD) to children (high LOD).
-    /// This is basically the same as MinDrawDistance, except that the low LOD will draw even up close, if there are no children.
-    /// This is needed so the high lod meshes can be in a streamable sublevel, and if streamed out, the low LOD will draw up close.
+    /// The distance at which the renderer will switch from parent (low LOD) to children (high LOD). This is basically the same as MinDrawDistance, except that the low LOD will draw even up close, if there are no children.
+    /// <br/>This is needed so the high lod meshes can be in a streamable sublevel, and if streamed out, the low LOD will draw up close.
     /// </summary>
     public unsafe float MassiveLODDistance
     {
@@ -1498,8 +1480,7 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
     }
 
     /// <summary>
-    /// Max draw distance exposed to LDs. The real max draw distance is the min (disregarding 0) of this and volumes affecting this object.
-    /// This is renamed to LDMaxDrawDistance in c++
+    /// Max draw distance exposed to LDs. The real max draw distance is the min (disregarding 0) of this and volumes affecting this object. This is renamed to LDMaxDrawDistance in c++
     /// </summary>
     public unsafe float MaxDrawDistance
     {
@@ -1509,7 +1490,7 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
 
     /// <summary>
     /// The distance to cull this primitive at.
-    /// A CachedMaxDrawDistance of 0 indicates that the primitive should not be culled by distance.
+    /// <br/>A CachedMaxDrawDistance of 0 indicates that the primitive should not be culled by distance.
     /// </summary>
     public unsafe float CachedMaxDrawDistance
     {
@@ -1575,10 +1556,7 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 344);
 
     /// <summary>
-    /// The value of WorldInfo-&gt;TimeSeconds for the frame when this actor was last rendered. This is written
-    /// from the render thread, which is up to a frame behind the game thread, so you should allow this time to
-    /// be at least a frame behind the game thread's world time before you consider the actor non-visible.
-    /// There's an equivalent variable in PrimitiveComponent.
+    /// The value of WorldInfo-&gt;TimeSeconds for the frame when this actor was last rendered. This is written from the render thread, which is up to a frame behind the game thread, so you should allow this time to be at least a frame behind the game thread's world time before you consider the actor non-visible. There's an equivalent variable in PrimitiveComponent.
     /// </summary>
     public unsafe float LastRenderTime
     {
@@ -1587,8 +1565,7 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
     }
 
     /// <summary>
-    /// if &gt; 0, the script RigidBodyCollision() event will be called on our Owner when a physics collision involving
-    /// this PrimitiveComponent occurs and the relative velocity is greater than or equal to this
+    /// if &gt; 0, the script RigidBodyCollision() event will be called on our Owner when a physics collision involving this PrimitiveComponent occurs and the relative velocity is greater than or equal to this
     /// </summary>
     public unsafe float ScriptRigidBodyCollisionThreshold
     {
@@ -1754,8 +1731,7 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
 
     /// <summary>
     /// Whether to render the primitive in the depth only pass.
-    /// Setting this to FALSE will cause artifacts with dominant light shadows and potentially large performance loss,
-    /// So it should be TRUE on all lit objects, setting it to FALSE is mostly only useful for debugging.
+    /// <br/>Setting this to FALSE will cause artifacts with dominant light shadows and potentially large performance loss, So it should be TRUE on all lit objects, setting it to FALSE is mostly only useful for debugging.
     /// </summary>
     public unsafe bool bUseAsOccluder
     {
@@ -1896,8 +1872,7 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
     }
 
     /// <summary>
-    /// If true, the primitive will only shadow itself and will not cast a shadow on other primitives.
-    /// This can be used as an optimization when the shadow on other primitives won't be noticeable.
+    /// If true, the primitive will only shadow itself and will not cast a shadow on other primitives. This can be used as an optimization when the shadow on other primitives won't be noticeable.
     /// </summary>
     public unsafe bool bSelfShadowOnly
     {
@@ -1907,7 +1882,7 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
 
     /// <summary>
     /// Optimization for objects which don't need to receive dominant light shadows.
-    /// This is useful for objects which eat up a lot of GPU time and are heavily texture bound yet never receive noticeable shadows from dominant lights like trees.
+    /// <br/>This is useful for objects which eat up a lot of GPU time and are heavily texture bound yet never receive noticeable shadows from dominant lights like trees.
     /// </summary>
     public unsafe bool bAcceptsDynamicDominantLightShadows
     {
@@ -1918,8 +1893,7 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
     /// <summary>
     /// If TRUE, the primitive will cast shadows even if bHidden is TRUE.
     /// <para/>
-    /// Controls whether the primitive should cast shadows when hidden.
-    /// This flag is only used if CastShadow is TRUE.
+    /// Controls whether the primitive should cast shadows when hidden. This flag is only used if CastShadow is TRUE.
     /// </summary>
     public unsafe bool bCastHiddenShadow
     {
@@ -1959,9 +1933,7 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
     }
 
     /// <summary>
-    /// If TRUE, dynamically lit translucency on this primitive will render in one pass,
-    /// Which is cheaper and ensures correct blending but approximates lighting using one directional light and all other lights in an unshadowed SH environment.
-    /// If FALSE, dynamically lit translucency will render in multiple passes which uses more shader instructions and results in incorrect blending.
+    /// If TRUE, dynamically lit translucency on this primitive will render in one pass, Which is cheaper and ensures correct blending but approximates lighting using one directional light and all other lights in an unshadowed SH environment. If FALSE, dynamically lit translucency will render in multiple passes which uses more shader instructions and results in incorrect blending.
     /// </summary>
     public unsafe bool bUseOnePassLightingOnTranslucency
     {
@@ -2009,8 +1981,7 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
     }
 
     /// <summary>
-    /// TRUE if ShadowParent was set through SetShadowParent,
-    /// FALSE if ShadowParent is set automatically based on Owner-&gt;bShadowParented.
+    /// TRUE if ShadowParent was set through SetShadowParent, FALSE if ShadowParent is set automatically based on Owner-&gt;bShadowParented.
     /// </summary>
     public unsafe bool bHasExplicitShadowParent
     {
@@ -2175,8 +2146,7 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
     }
 
     /// <summary>
-    /// Place into a NxCompartment that will run in parallel with the primary scene's physics with potentially different simulation parameters.
-    /// If double buffering is enabled in the WorldInfo then physics will run in parallel with the entire game for this component.
+    /// Place into a NxCompartment that will run in parallel with the primary scene's physics with potentially different simulation parameters. If double buffering is enabled in the WorldInfo then physics will run in parallel with the entire game for this component.
     /// </summary>
     public unsafe bool bUseCompartment
     {
@@ -2252,11 +2222,10 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
 
     /// <summary>
     /// Translucent objects with a lower sort priority draw behind objects with a higher priority.
-    /// Translucent objects with the same priority are rendered from back-to-front based on their bounds origin.
+    /// <br/>Translucent objects with the same priority are rendered from back-to-front based on their bounds origin.
     /// <para/>
     /// Ignored if the object is not translucent. The default priority is zero.
-    /// <br/>Warning: This should never be set to a non-default value unless you know what you are doing, as it will prevent the renderer from sorting correctly.
-    /// It is especially problematic on dynamic gameplay effects.
+    /// <br/>Warning: This should never be set to a non-default value unless you know what you are doing, as it will prevent the renderer from sorting correctly. It is especially problematic on dynamic gameplay effects.
     /// </summary>
     public unsafe int TranslucencySortPriority
     {
@@ -2304,8 +2273,7 @@ public partial class PrimitiveComponent : BmSDK.Engine.ActorComponent, BmSDK.IGa
     }
 
     /// <summary>
-    /// Used for creating one-way physics interactions (via constraints or contacts)
-    /// Groups with lower RBDominanceGroup push around higher values in a 'one way' fashion. Must be &lt;32.
+    /// Used for creating one-way physics interactions (via constraints or contacts) Groups with lower RBDominanceGroup push around higher values in a 'one way' fashion. Must be &lt;32.
     /// </summary>
     public unsafe byte RBDominanceGroup
     {

@@ -125,9 +125,8 @@ public partial class ParticleModuleTrailSource : BmSDK.Engine.ParticleModuleTrai
     }
 
     /// <summary>
-    /// The number of source offsets that can be expected to be found on the instance.
-    /// These must be named
-    /// TrailSourceOffset#
+    /// The number of source offsets that can be expected to be found on the instance. These must be named
+    /// <br/>TrailSourceOffset#
     /// </summary>
     public unsafe int SourceOffsetCount
     {
@@ -137,7 +136,7 @@ public partial class ParticleModuleTrailSource : BmSDK.Engine.ParticleModuleTrai
 
     /// <summary>
     /// Default offsets from the source(s).
-    /// If there are &lt; SourceOffsetCount slots, the grabbing of values will simply wrap.
+    /// <br/>If there are &lt; SourceOffsetCount slots, the grabbing of values will simply wrap.
     /// </summary>
     public unsafe BmSDK.TArray<System.Numerics.Vector3> SourceOffsetDefaults
     {
@@ -149,17 +148,16 @@ public partial class ParticleModuleTrailSource : BmSDK.Engine.ParticleModuleTrai
     {
         /// <summary>
         /// Default - use the emitter position.
-        /// This is the fallback for when other modes can't be resolved.
+        /// <br/>This is the fallback for when other modes can't be resolved.
         /// </summary>
         PET2SRCM_Default = 0,
         /// <summary>
-        /// Particle - use the particles from a given emitter in the system.
-        /// The name of the emitter should be set in SourceName.
+        /// Particle - use the particles from a given emitter in the system. The name of the emitter should be set in SourceName.
         /// </summary>
         PET2SRCM_Particle = 1,
         /// <summary>
         /// Actor - use the actor as the source.
-        /// The name of the actor should be set in SourceName.
+        /// <br/>The name of the actor should be set in SourceName.
         /// </summary>
         PET2SRCM_Actor = 2,
         PET2SRCM_MAX = 3,

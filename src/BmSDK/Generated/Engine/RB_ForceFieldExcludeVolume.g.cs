@@ -74,8 +74,7 @@ public partial class RB_ForceFieldExcludeVolume : BmSDK.Engine.Volume, BmSDK.IGa
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// Used to identify which force fields this excluder applies to, ie if the channel ID matches then the excluder
-    /// excludes this force field
+    /// Used to identify which force fields this excluder applies to, ie if the channel ID matches then the excluder excludes this force field
     /// </summary>
     public unsafe int ForceFieldChannel
     {

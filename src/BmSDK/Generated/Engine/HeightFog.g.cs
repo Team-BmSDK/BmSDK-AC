@@ -72,8 +72,7 @@ public partial class HeightFog : BmSDK.Engine.Info, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_OnToggle;
     /// <summary>
-    /// Scripted support for toggling height fog, checks which
-    /// operation to perform by looking at the action input.
+    /// Scripted support for toggling height fog, checks which operation to perform by looking at the action input.
     /// <para/>
     /// <list type="bullet">
     /// <item>Input 1: turn on</item>

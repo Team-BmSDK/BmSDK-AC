@@ -216,20 +216,14 @@ public partial class MaterialInstance : BmSDK.Engine.MaterialInterface, BmSDK.IG
     }
 
     /// <summary>
-    /// The set of static parameters that this instance will be compiled with.
-    /// This is indexed by EMaterialShaderPlatform.
-    /// Only the first entry is ever used now that SM2 is no longer supported,
-    /// But the member is kept as an array to make adding future material platforms easier.
-    /// The second entry is to work around the script compile error from having an array with one element.
+    /// The set of static parameters that this instance will be compiled with. This is indexed by EMaterialShaderPlatform.
+    /// <br/>Only the first entry is ever used now that SM2 is no longer supported, But the member is kept as an array to make adding future material platforms easier. The second entry is to work around the script compile error from having an array with one element.
     /// </summary>
     public InlineArray<System.IntPtr> StaticParameters => new(2, Ptr + 120, 4, this);
 
     /// <summary>
-    /// The set of static parameters that this instance will be compiled with.
-    /// This is indexed by EMaterialShaderPlatform.
-    /// Only the first entry is ever used now that SM2 is no longer supported,
-    /// But the member is kept as an array to make adding future material platforms easier.
-    /// The second entry is to work around the script compile error from having an array with one element.
+    /// The set of static parameters that this instance will be compiled with. This is indexed by EMaterialShaderPlatform.
+    /// <br/>Only the first entry is ever used now that SM2 is no longer supported, But the member is kept as an array to make adding future material platforms easier. The second entry is to work around the script compile error from having an array with one element.
     /// </summary>
     public unsafe System.IntPtr StaticParameters_0
     {
@@ -237,11 +231,8 @@ public partial class MaterialInstance : BmSDK.Engine.MaterialInterface, BmSDK.IG
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 120); }
     }
     /// <summary>
-    /// The set of static parameters that this instance will be compiled with.
-    /// This is indexed by EMaterialShaderPlatform.
-    /// Only the first entry is ever used now that SM2 is no longer supported,
-    /// But the member is kept as an array to make adding future material platforms easier.
-    /// The second entry is to work around the script compile error from having an array with one element.
+    /// The set of static parameters that this instance will be compiled with. This is indexed by EMaterialShaderPlatform.
+    /// <br/>Only the first entry is ever used now that SM2 is no longer supported, But the member is kept as an array to make adding future material platforms easier. The second entry is to work around the script compile error from having an array with one element.
     /// </summary>
     public unsafe System.IntPtr StaticParameters_1
     {
@@ -251,19 +242,15 @@ public partial class MaterialInstance : BmSDK.Engine.MaterialInterface, BmSDK.IG
 
     /// <summary>
     /// The material resources for this instance.
-    /// This is indexed by EMaterialShaderPlatform.
-    /// Only the first entry is ever used now that SM2 is no longer supported,
-    /// But the member is kept as an array to make adding future material platforms easier.
-    /// The second entry is to work around the script compile error from having an array with one element.
+    /// <br/>This is indexed by EMaterialShaderPlatform.
+    /// <br/>Only the first entry is ever used now that SM2 is no longer supported, But the member is kept as an array to make adding future material platforms easier. The second entry is to work around the script compile error from having an array with one element.
     /// </summary>
     public InlineArray<System.IntPtr> StaticPermutationResources => new(2, Ptr + 128, 4, this);
 
     /// <summary>
     /// The material resources for this instance.
-    /// This is indexed by EMaterialShaderPlatform.
-    /// Only the first entry is ever used now that SM2 is no longer supported,
-    /// But the member is kept as an array to make adding future material platforms easier.
-    /// The second entry is to work around the script compile error from having an array with one element.
+    /// <br/>This is indexed by EMaterialShaderPlatform.
+    /// <br/>Only the first entry is ever used now that SM2 is no longer supported, But the member is kept as an array to make adding future material platforms easier. The second entry is to work around the script compile error from having an array with one element.
     /// </summary>
     public unsafe System.IntPtr StaticPermutationResources_0
     {
@@ -272,10 +259,8 @@ public partial class MaterialInstance : BmSDK.Engine.MaterialInterface, BmSDK.IG
     }
     /// <summary>
     /// The material resources for this instance.
-    /// This is indexed by EMaterialShaderPlatform.
-    /// Only the first entry is ever used now that SM2 is no longer supported,
-    /// But the member is kept as an array to make adding future material platforms easier.
-    /// The second entry is to work around the script compile error from having an array with one element.
+    /// <br/>This is indexed by EMaterialShaderPlatform.
+    /// <br/>Only the first entry is ever used now that SM2 is no longer supported, But the member is kept as an array to make adding future material platforms easier. The second entry is to work around the script compile error from having an array with one element.
     /// </summary>
     public unsafe System.IntPtr StaticPermutationResources_1
     {

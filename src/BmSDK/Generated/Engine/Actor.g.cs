@@ -2,8 +2,8 @@ namespace BmSDK.Engine;
 
 /// <summary>
 /// The base class of all actors.
-/// Actor is the base class of all gameplay objects.
-/// A large number of properties, behaviors and interfaces are implemented in Actor, including:
+/// <br/>Actor is the base class of all gameplay objects.
+/// <br/>A large number of properties, behaviors and interfaces are implemented in Actor, including:
 /// <para/>
 /// <list type="bullet">
 /// <item>Display</item>
@@ -416,10 +416,8 @@ public partial class Actor : BmSDK.StateObject, BmSDK.IGameObject
 
     private static BmSDK.FName __name_ReplicationEnded;
     /// <summary>
-    /// called ONLY for bNoDelete Actors on the client when the server was replicating data on this Actor,
-    /// but no longer considers it relevant (i.e. the actor channel was destroyed)
-    /// for !bNoDelete Actors this results in destruction, so cleanup code can be done there, but bNoDelete Actors
-    /// just keep going with whatever data was last received, so this is their chance to perform any cleanup
+    /// called ONLY for bNoDelete Actors on the client when the server was replicating data on this Actor, but no longer considers it relevant (i.e. the actor channel was destroyed)
+    /// <br/>for !bNoDelete Actors this results in destruction, so cleanup code can be done there, but bNoDelete Actors just keep going with whatever data was last received, so this is their chance to perform any cleanup
     /// </summary>
     public unsafe virtual void ReplicationEnded()
     {
@@ -455,8 +453,7 @@ public partial class Actor : BmSDK.StateObject, BmSDK.IGameObject
 
     private static BmSDK.FName __name_PostDemoRewind;
     /// <summary>
-    /// called on all dynamic or net relevant actors after rewinding a demo
-    /// primarily used to propagate properties to components, since components are ignored for rewinding
+    /// called on all dynamic or net relevant actors after rewinding a demo primarily used to propagate properties to components, since components are ignored for rewinding
     /// </summary>
     public unsafe virtual void PostDemoRewind()
     {
@@ -484,7 +481,7 @@ public partial class Actor : BmSDK.StateObject, BmSDK.IGameObject
     private static BmSDK.FName __name_CreateForceField;
     /// <summary>
     /// Called by AnimNotify_CreateForceField
-    /// Looks for a socket name first then bone name
+    /// <br/>Looks for a socket name first then bone name
     /// </summary>
     /// <param name="AnimNotifyData">
     /// The AnimNotify_ForceField which will have all of the various params on it
@@ -505,7 +502,7 @@ public partial class Actor : BmSDK.StateObject, BmSDK.IGameObject
     private static BmSDK.FName __name_PlayParticleEffect;
     /// <summary>
     /// Called by AnimNotify_PlayParticleEffect
-    /// Looks for a socket name first then bone name
+    /// <br/>Looks for a socket name first then bone name
     /// </summary>
     /// <param name="AnimNotifyData">
     /// The AnimNotify_PlayParticleEffect which will have all of the various params on it
@@ -560,8 +557,7 @@ public partial class Actor : BmSDK.StateObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_GetPackageGuid;
     /// <summary>
-    /// Looks up the GUID of a package on disk. The package must NOT be in the autodownload cache.
-    /// This may require loading the header of the package in question and is therefore slow.
+    /// Looks up the GUID of a package on disk. The package must NOT be in the autodownload cache. This may require loading the header of the package in question and is therefore slow.
     /// </summary>
     public unsafe static BmSDK.GameObject.FGuid GetPackageGuid(BmSDK.FName PackageName)
     {
@@ -624,8 +620,7 @@ public partial class Actor : BmSDK.StateObject, BmSDK.IGameObject
 
     private static BmSDK.FName __name_PostInitAnimTree;
     /// <summary>
-    /// called after initializing the AnimTree for the given SkeletalMeshComponent that has this Actor as its Owner
-    /// this is a good place to cache references to skeletal controllers, etc that the Actor modifies
+    /// called after initializing the AnimTree for the given SkeletalMeshComponent that has this Actor as its Owner this is a good place to cache references to skeletal controllers, etc that the Actor modifies
     /// </summary>
     public unsafe virtual void PostInitAnimTree(BmSDK.Engine.SkeletalMeshComponent SkelComp)
     {
@@ -639,9 +634,7 @@ public partial class Actor : BmSDK.StateObject, BmSDK.IGameObject
 
     private static BmSDK.FName __name_RootMotionExtracted;
     /// <summary>
-    /// Notification called after root motion has been extracted, and before it's been used.
-    /// This notification can be used to alter extracted root motion before it is forwarded to physics.
-    /// It is only called when bRootMotionExtractedNotify is TRUE on the SkeletalMeshComponent.
+    /// Notification called after root motion has been extracted, and before it's been used. This notification can be used to alter extracted root motion before it is forwarded to physics. It is only called when bRootMotionExtractedNotify is TRUE on the SkeletalMeshComponent.
     /// <br/>Note: It is fairly slow in Script, so enable only when really needed.
     /// </summary>
     public unsafe virtual void RootMotionExtracted(BmSDK.Engine.SkeletalMeshComponent SkelComp, out BmSDK.GameObject.FBoneAtom ExtractedRootMotionDelta)
@@ -658,10 +651,9 @@ public partial class Actor : BmSDK.StateObject, BmSDK.IGameObject
     private static BmSDK.FName __name_RootMotionModeChanged;
     /// <summary>
     /// Notification that root motion mode changed.
-    /// Called only from SkelMeshComponents that have bRootMotionModeChangeNotify set.
-    /// This is useful for synchronizing movements.
-    /// For intance, when using RMM_Translate, and the event is called, we know that root motion will kick in on next frame.
-    /// It is possible to kill in-game physics, and then use root motion seemlessly.
+    /// <br/>Called only from SkelMeshComponents that have bRootMotionModeChangeNotify set.
+    /// <br/>This is useful for synchronizing movements.
+    /// <br/>For intance, when using RMM_Translate, and the event is called, we know that root motion will kick in on next frame. It is possible to kill in-game physics, and then use root motion seemlessly.
     /// </summary>
     public unsafe virtual void RootMotionModeChanged(BmSDK.Engine.SkeletalMeshComponent SkelComp)
     {
@@ -709,8 +701,7 @@ public partial class Actor : BmSDK.StateObject, BmSDK.IGameObject
     /// information on the collision itslef, including contact points
     /// </param>
     /// <param name="ContactIndex">
-    /// the element in each ContactInfos' ContactVelocity and PhysMaterial arrays that corresponds
-    /// to this Actor/HitComponent
+    /// the element in each ContactInfos' ContactVelocity and PhysMaterial arrays that corresponds to this Actor/HitComponent
     /// </param>
     public unsafe virtual void RigidBodyCollision(BmSDK.Engine.PrimitiveComponent HitComponent, BmSDK.Engine.PrimitiveComponent OtherComponent, out BmSDK.Engine.Actor.FCollisionImpactData RigidCollisionData, int ContactIndex, float Speed, int Index0, int Index1)
     {
@@ -730,8 +721,7 @@ public partial class Actor : BmSDK.StateObject, BmSDK.IGameObject
 
     private static BmSDK.FName __name_InterpolationChanged;
     /// <summary>
-    /// called when a SeqAct_Interp action affecting this Actor received an event that changed its properties
-    /// (paused, reversed direction, etc)
+    /// called when a SeqAct_Interp action affecting this Actor received an event that changed its properties (paused, reversed direction, etc)
     /// <br/>Note: this function is called on clients for actors that are interpolated clientside via MatineeActor
     /// </summary>
     /// <param name="InterpAction">
@@ -786,8 +776,7 @@ public partial class Actor : BmSDK.StateObject, BmSDK.IGameObject
 
     private static BmSDK.FName __name_SpawnedByKismet;
     /// <summary>
-    /// called when this Actor was spawned by a Kismet actor factory (SeqAct_ActorFactory)
-    /// after all other spawn events (PostBeginPlay(), etc) have been called
+    /// called when this Actor was spawned by a Kismet actor factory (SeqAct_ActorFactory) after all other spawn events (PostBeginPlay(), etc) have been called
     /// </summary>
     public unsafe virtual void SpawnedByKismet()
     {
@@ -934,10 +923,8 @@ public partial class Actor : BmSDK.StateObject, BmSDK.IGameObject
     private static BmSDK.FName __name_GetActorEyesViewPoint;
     /// <summary>
     /// returns the point of view of the actor.
-    /// note that this doesn't mean the camera, but the 'eyes' of the actor.
-    /// For example, for a Pawn, this would define the eye height location,
-    /// and view rotation (which is different from the pawn rotation which has a zeroed pitch component).
-    /// A camera first person view will typically use this view point. Most traces (weapon, AI) will be done from this view point.
+    /// <br/>note that this doesn't mean the camera, but the 'eyes' of the actor.
+    /// <br/>For example, for a Pawn, this would define the eye height location, and view rotation (which is different from the pawn rotation which has a zeroed pitch component). A camera first person view will typically use this view point. Most traces (weapon, AI) will be done from this view point.
     /// </summary>
     /// <param name="out_Location">
     /// location of view point
@@ -971,8 +958,7 @@ public partial class Actor : BmSDK.StateObject, BmSDK.IGameObject
 
     private static BmSDK.FName __name_CanActorPlayFaceFXAnim;
     /// <summary>
-    /// Returns FALSE if Actor can play facefx
-    /// Implement in sub-class.
+    /// Returns FALSE if Actor can play facefx Implement in sub-class.
     /// </summary>
     public unsafe virtual bool CanActorPlayFaceFXAnim()
     {
@@ -985,8 +971,7 @@ public partial class Actor : BmSDK.StateObject, BmSDK.IGameObject
 
     private static BmSDK.FName __name_IsActorPlayingFaceFXAnim;
     /// <summary>
-    /// Returns TRUE if Actor is playing a FaceFX anim.
-    /// Implement in sub-class.
+    /// Returns TRUE if Actor is playing a FaceFX anim. Implement in sub-class.
     /// </summary>
     public unsafe virtual bool IsActorPlayingFaceFXAnim()
     {
@@ -1056,7 +1041,7 @@ public partial class Actor : BmSDK.StateObject, BmSDK.IGameObject
     private static BmSDK.FName __name_PlayActorFaceFXAnim;
     /// <summary>
     /// Play FaceFX animations on this Actor.
-    /// Returns TRUE if succeeded, if failed, a log warning will be issued.
+    /// <br/>Returns TRUE if succeeded, if failed, a log warning will be issued.
     /// </summary>
     public unsafe virtual bool PlayActorFaceFXAnim(BmSDK.Engine.FaceFXAnimSet AnimSet, BmSDK.FString GroupName, BmSDK.FString SeqName, BmSDK.Engine.RDialogueEvent DialogueEvent)
     {
@@ -1164,8 +1149,7 @@ public partial class Actor : BmSDK.StateObject, BmSDK.IGameObject
 
     private static BmSDK.FName __name_OnAnimPlay;
     /// <summary>
-    /// Event called when a PlayAnim is called AnimNodeSequence in the animation tree of one of this Actor's SkeletalMeshComponents.
-    /// bCauseActorAnimPlay must be set 'true' on the AnimNodeSequence for this event to get generated.
+    /// Event called when a PlayAnim is called AnimNodeSequence in the animation tree of one of this Actor's SkeletalMeshComponents. bCauseActorAnimPlay must be set 'true' on the AnimNodeSequence for this event to get generated.
     /// </summary>
     /// <param name="SeqNode">
     /// Node had PlayAnim called. You can get to the SkeletalMeshComponent by looking at SeqNode-&gt;SkelComponent
@@ -1182,9 +1166,8 @@ public partial class Actor : BmSDK.StateObject, BmSDK.IGameObject
 
     private static BmSDK.FName __name_OnAnimEnd;
     /// <summary>
-    /// Event called when an AnimNodeSequence (in the animation tree of one of this Actor's SkeletalMeshComponents) reaches the end and stops.
-    /// Will not get called if bLooping is 'true' on the AnimNodeSequence.
-    /// bCauseActorAnimEnd must be set 'true' on the AnimNodeSequence for this event to get generated.
+    /// Event called when an AnimNodeSequence (in the animation tree of one of this Actor's SkeletalMeshComponents) reaches the end and stops. Will not get called if bLooping is 'true' on the AnimNodeSequence.
+    /// <br/>bCauseActorAnimEnd must be set 'true' on the AnimNodeSequence for this event to get generated.
     /// </summary>
     /// <param name="SeqNode">
     /// Node that finished playing. You can get to the SkeletalMeshComponent by looking at SeqNode-&gt;SkelComponent
@@ -1277,8 +1260,7 @@ public partial class Actor : BmSDK.StateObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_OnSetBlockRigidBody;
     /// <summary>
-    /// Handler for the SeqAct_SetBlockRigidBody action. Allows level designer to toggle the rigid-body blocking
-    /// flag on an Actor, and will handle updating the physics engine etc.
+    /// Handler for the SeqAct_SetBlockRigidBody action. Allows level designer to toggle the rigid-body blocking flag on an Actor, and will handle updating the physics engine etc.
     /// </summary>
     public unsafe virtual void OnSetBlockRigidBody(BmSDK.Engine.SeqAct_SetBlockRigidBody Action)
     {
@@ -1306,9 +1288,7 @@ public partial class Actor : BmSDK.StateObject, BmSDK.IGameObject
 
     private static BmSDK.FName __name_OnTeleport;
     /// <summary>
-    /// Called upon receiving a SeqAct_Teleport action. Grabs
-    /// the first destination available and attempts to teleport
-    /// this actor.
+    /// Called upon receiving a SeqAct_Teleport action. Grabs the first destination available and attempts to teleport this actor.
     /// </summary>
     /// <param name="Action">
     /// teleport action that was activated
@@ -1391,8 +1371,7 @@ public partial class Actor : BmSDK.StateObject, BmSDK.IGameObject
 
     private static BmSDK.FName __name_OnDestroy;
     /// <summary>
-    /// If this actor is not already scheduled for destruction,
-    /// destroy it now.
+    /// If this actor is not already scheduled for destruction, destroy it now.
     /// </summary>
     public unsafe virtual void OnDestroy(BmSDK.Engine.SeqAct_Destroy Action)
     {
@@ -1434,8 +1413,7 @@ public partial class Actor : BmSDK.StateObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_ActivateEventClass;
     /// <summary>
-    /// Iterates through the given list of events and looks for all
-    /// matching events, activating them as found.
+    /// Iterates through the given list of events and looks for all matching events, activating them as found.
     /// </summary>
     /// <returns>
     /// true if an event was found and activated
@@ -1487,8 +1465,7 @@ public partial class Actor : BmSDK.StateObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_TriggerEventClass;
     /// <summary>
-    /// Convenience function for triggering events in the GeneratedEvents list
-    /// If you need more options (activating multiple outputs, etc), call ActivateEventClass() directly
+    /// Convenience function for triggering events in the GeneratedEvents list If you need more options (activating multiple outputs, etc), call ActivateEventClass() directly
     /// </summary>
     public unsafe virtual bool TriggerEventClass(BmSDK.Class InEventClass, BmSDK.Engine.Actor InInstigator, int ActivateIndex, bool bTest, out BmSDK.TArray<BmSDK.Engine.SequenceEvent> ActivatedEvents)
     {
@@ -1567,8 +1544,7 @@ public partial class Actor : BmSDK.StateObject, BmSDK.IGameObject
 
     private static BmSDK.FName __name_ModifyHearSoundComponent;
     /// <summary>
-    /// called when a sound is going to be played on this Actor via PlayerController::ClientHearSound()
-    /// gives it a chance to modify the component that will be used (add parameter values, etc)
+    /// called when a sound is going to be played on this Actor via PlayerController::ClientHearSound() gives it a chance to modify the component that will be used (add parameter values, etc)
     /// </summary>
     public unsafe virtual void ModifyHearSoundComponent(BmSDK.Engine.AudioComponent AC)
     {
@@ -1605,8 +1581,7 @@ public partial class Actor : BmSDK.StateObject, BmSDK.IGameObject
 
     private static BmSDK.FName __name_DisplayDebug;
     /// <summary>
-    /// list important Actor variables on canvas. HUD will call DisplayDebug() on the current ViewTarget when
-    /// the ShowDebug exec is used
+    /// list important Actor variables on canvas. HUD will call DisplayDebug() on the current ViewTarget when the ShowDebug exec is used
     /// <para/>
     /// <list type="bullet">
     /// <item>Input: out_YL - Height of the current font</item>
@@ -1682,8 +1657,7 @@ public partial class Actor : BmSDK.StateObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_GetItemName;
     /// <summary>
-    /// Returns the string representation of the name of an object without the package
-    /// prefixes.
+    /// Returns the string representation of the name of an object without the package prefixes.
     /// </summary>
     public unsafe virtual BmSDK.FString GetItemName(BmSDK.FString FullName)
     {
@@ -1799,8 +1773,7 @@ public partial class Actor : BmSDK.StateObject, BmSDK.IGameObject
     private static BmSDK.Function __fn_CheckHitInfo;
     /// <summary>
     /// Make sure we pass along a valid HitInfo struct for damage.
-    /// The main reason behind this is that SkeletalMeshes do require a BoneName to receive and process an impulse...
-    /// So if we don't have access to it (through touch() or for any non trace damage results), we need to perform an extra trace call().
+    /// <br/>The main reason behind this is that SkeletalMeshes do require a BoneName to receive and process an impulse... So if we don't have access to it (through touch() or for any non trace damage results), we need to perform an extra trace call().
     /// </summary>
     /// <param name="HitInfo">
     /// initial structure to check
@@ -1830,9 +1803,8 @@ public partial class Actor : BmSDK.StateObject, BmSDK.IGameObject
     private static BmSDK.FName __name_TakeRadiusDamage;
     /// <summary>
     /// Take Radius Damage
-    /// by default scales damage based on distance from HurtOrigin to Actor's location.
-    /// This can be overridden by the actor receiving the damage for special conditions (see KAsset.uc).
-    /// This then calls TakeDamage() to go through the same damage pipeline.
+    /// <br/>by default scales damage based on distance from HurtOrigin to Actor's location. This can be overridden by the actor receiving the damage for special conditions (see KAsset.uc).
+    /// <br/>This then calls TakeDamage() to go through the same damage pipeline.
     /// </summary>
     /// <param name="InstigatedBy">
     /// instigator of the damage
@@ -2106,8 +2078,7 @@ public partial class Actor : BmSDK.StateObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_GetDestination;
     /// <summary>
-    /// returns the position the AI should move toward to reach this actor
-    /// accounts for AI using path lanes, cutting corners, and other special adjustments
+    /// returns the position the AI should move toward to reach this actor accounts for AI using path lanes, cutting corners, and other special adjustments
     /// </summary>
     public unsafe virtual System.Numerics.Vector3 GetDestination(BmSDK.Engine.Controller C)
     {
@@ -2128,8 +2099,7 @@ public partial class Actor : BmSDK.StateObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_PlayerCanSeeMe;
     /// <summary>
-    /// PlayerCanSeeMe returns true if any player (server) or the local player (standalone
-    /// or client) has a line of sight to actor's location.
+    /// PlayerCanSeeMe returns true if any player (server) or the local player (standalone or client) has a line of sight to actor's location.
     /// </summary>
     /// <param name="bForceLOSCheck">
     /// (opt) - If set, force a line of sight check instead of relying on the occlusion checks
@@ -2153,9 +2123,7 @@ public partial class Actor : BmSDK.StateObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_MakeNoise;
     /// <summary>
-    /// Inform other creatures that you've made a noise
-    /// they might hear (they are sent a HearNoise message)
-    /// Senders of MakeNoise should have an instigator if they are not pawns.
+    /// Inform other creatures that you've made a noise they might hear (they are sent a HearNoise message) Senders of MakeNoise should have an instigator if they are not pawns.
     /// </summary>
     public unsafe virtual void MakeNoise(float Loudness, BmSDK.FName NoiseType = default)
     {
@@ -2222,7 +2190,7 @@ public partial class Actor : BmSDK.StateObject, BmSDK.IGameObject
     private static BmSDK.Function __fn_CreateAudioComponent;
     /// <summary>
     /// Create an audio component.
-    /// may fail and return None if sound is disabled, there are too many sounds playing, or if the Location is out of range of all listeners
+    /// <br/>may fail and return None if sound is disabled, there are too many sounds playing, or if the Location is out of range of all listeners
     /// </summary>
     public unsafe virtual BmSDK.Engine.AudioComponent CreateAudioComponent(BmSDK.Engine.SoundCue InSoundCue, bool bPlay = default, bool bStopWhenOwnerDestroyed = default, bool bUseLocation = default, System.Numerics.Vector3 SourceLocation = default, bool bAttachToSelf = default)
     {
@@ -2248,9 +2216,7 @@ public partial class Actor : BmSDK.StateObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_GetTimerCount;
     /// <summary>
-    /// Gets the current count for the specified timer, defaults
-    /// to 'Timer' if no function is specified. Returns -1.f
-    /// if the timer is not currently active.
+    /// Gets the current count for the specified timer, defaults to 'Timer' if no function is specified. Returns -1.f if the timer is not currently active.
     /// </summary>
     /// <param name="inTimerFunc">
     /// the name of the timer to remove or the default one if not specified
@@ -2275,8 +2241,7 @@ public partial class Actor : BmSDK.StateObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_IsTimerActive;
     /// <summary>
-    /// Returns true if the specified timer is active, defaults
-    /// to 'Timer' if no function is specified.
+    /// Returns true if the specified timer is active, defaults to 'Timer' if no function is specified.
     /// </summary>
     /// <param name="inTimerFunc">
     /// the name of the timer to remove or the default one if not specified
@@ -2322,8 +2287,7 @@ public partial class Actor : BmSDK.StateObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_ClearTimer;
     /// <summary>
-    /// Clears a previously set timer, identical to calling
-    /// SetTimer() with a &lt;= 0.f rate.
+    /// Clears a previously set timer, identical to calling SetTimer() with a &lt;= 0.f rate.
     /// </summary>
     /// <param name="inTimerFunc">
     /// the name of the timer to remove or the default one if not specified
@@ -2348,10 +2312,7 @@ public partial class Actor : BmSDK.StateObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_SetTimer;
     /// <summary>
-    /// Sets a timer to call the given function at a set
-    /// interval. Defaults to calling the 'Timer' event if
-    /// no function is specified. If InRate is set to
-    /// 0.f it will effectively disable the previous timer.
+    /// Sets a timer to call the given function at a set interval. Defaults to calling the 'Timer' event if no function is specified. If InRate is set to 0.f it will effectively disable the previous timer.
     /// <para/>
     /// NOTE: Functions with parameters are not supported!
     /// </summary>
@@ -2399,8 +2360,7 @@ public partial class Actor : BmSDK.StateObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_Destroy;
     /// <summary>
-    /// Destroy this actor. Returns true if destroyed, false if indestructible.
-    /// Destruction is latent. It occurs at the end of the tick.
+    /// Destroy this actor. Returns true if destroyed, false if indestructible. Destruction is latent. It occurs at the end of the tick.
     /// </summary>
     public unsafe virtual bool Destroy()
     {
@@ -2420,15 +2380,9 @@ public partial class Actor : BmSDK.StateObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_Spawn;
     /// <summary>
-    /// Spawn an actor. Returns an actor of the specified class, not
-    /// of class Actor (this is hardcoded in the compiler). Returns None
-    /// if the actor could not be spawned (if that happens, there will be a log warning indicating why)
-    /// Defaults to spawning at the spawner's location.
+    /// Spawn an actor. Returns an actor of the specified class, not of class Actor (this is hardcoded in the compiler). Returns None if the actor could not be spawned (if that happens, there will be a log warning indicating why) Defaults to spawning at the spawner's location.
     /// <para/>
-    /// Note: ActorTemplate is sent for replicated actors and therefore its properties will also be applied
-    /// at initial creation on the client. However, because of this, ActorTemplate must be a static resource
-    /// (an actor archetype, default object, or a bStatic/bNoDelete actor in a level package)
-    /// or the spawned Actor cannot be replicated
+    /// Note: ActorTemplate is sent for replicated actors and therefore its properties will also be applied at initial creation on the client. However, because of this, ActorTemplate must be a static resource (an actor archetype, default object, or a bStatic/bNoDelete actor in a level package) or the spawned Actor cannot be replicated
     /// </summary>
     public unsafe virtual BmSDK.Engine.Actor Spawn(BmSDK.Class SpawnClass, BmSDK.Engine.Actor SpawnOwner = default, BmSDK.FName SpawnTag = default, System.Numerics.Vector3 SpawnLocation = default, BmSDK.Rotator SpawnRotation = default, BmSDK.Engine.Actor ActorTemplate = default, bool bNoCollisionFail = default)
     {
@@ -2569,9 +2523,7 @@ public partial class Actor : BmSDK.StateObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_Trace;
     /// <summary>
-    /// Trace a line and see what it collides with first.
-    /// Takes this actor's collision properties into account.
-    /// Returns first hit actor, Level if hit level, or None if hit nothing.
+    /// Trace a line and see what it collides with first. Takes this actor's collision properties into account. Returns first hit actor, Level if hit level, or None if hit nothing.
     /// </summary>
     public unsafe virtual BmSDK.Engine.Actor Trace(out System.Numerics.Vector3 HitLocation, out System.Numerics.Vector3 HitNormal, System.Numerics.Vector3 TraceEnd, System.Numerics.Vector3 TraceStart, bool bTraceActors, System.Numerics.Vector3 Extent, out BmSDK.Engine.Actor.FTraceHitInfo HitInfo, int ExtraTraceFlags)
     {
@@ -2641,9 +2593,7 @@ public partial class Actor : BmSDK.StateObject, BmSDK.IGameObject
 
     private static BmSDK.FName __name_UsedBy;
     /// <summary>
-    /// Called when being activated by the specified pawn. Default
-    /// implementation searches for any SeqEvent_Used and activates
-    /// them.
+    /// Called when being activated by the specified pawn. Default implementation searches for any SeqEvent_Used and activates them.
     /// </summary>
     /// <returns>
     /// true to indicate this actor was activated
@@ -2771,8 +2721,7 @@ public partial class Actor : BmSDK.StateObject, BmSDK.IGameObject
 
     private static BmSDK.FName __name_EncroachingOn;
     /// <summary>
-    /// called when this Actor is encroaching on Other and we couldn't find an appropriate place to push Other to
-    /// <br/>Warning: do not abort moves of PHYS_RigidBody actors as that will cause the Unreal location and physics engine location to mismatch
+    /// called when this Actor is encroaching on Other and we couldn't find an appropriate place to push Other to Warning: do not abort moves of PHYS_RigidBody actors as that will cause the Unreal location and physics engine location to mismatch
     /// </summary>
     /// <returns>
     /// true to abort the move, false to allow it
@@ -3006,10 +2955,7 @@ public partial class Actor : BmSDK.StateObject, BmSDK.IGameObject
 
     private static BmSDK.FName __name_SetTickIsDisabled;
     /// <summary>
-    /// turns on or off this Actor's desire to be ticked (bTickIsDisabled)
-    /// because this is implemented as a separate tickable list, calls to this function
-    /// to disable ticking will not take effect until the end of the current list to avoid shuffling
-    /// elements around while they are being iterated over
+    /// turns on or off this Actor's desire to be ticked (bTickIsDisabled) because this is implemented as a separate tickable list, calls to this function to disable ticking will not take effect until the end of the current list to avoid shuffling elements around while they are being iterated over
     /// </summary>
     public unsafe virtual void SetTickIsDisabled(bool bInDisabled)
     {
@@ -3398,12 +3344,9 @@ public partial class Actor : BmSDK.StateObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_SetForcedInitialReplicatedProperty;
     /// <summary>
-    /// adds/removes a property from a list of properties that will always be replicated when this Actor is bNetInitial, even if the code thinks
-    /// the client has the same value the server already does
-    /// This is a workaround to the problem where an LD places an Actor in the level, changes a replicated variable away from the defaults,
-    /// then at runtime the variable is changed back to the default but it doesn't replicate because initial replication is based on class defaults
-    /// Only has an effect when called on bStatic or bNoDelete Actors
-    /// Only properties already in the owning class's replication block may be specified
+    /// adds/removes a property from a list of properties that will always be replicated when this Actor is bNetInitial, even if the code thinks the client has the same value the server already does
+    /// <br/>This is a workaround to the problem where an LD places an Actor in the level, changes a replicated variable away from the defaults, then at runtime the variable is changed back to the default but it doesn't replicate because initial replication is based on class defaults Only has an effect when called on bStatic or bNoDelete Actors
+    /// <br/>Only properties already in the owning class's replication block may be specified
     /// </summary>
     /// <param name="PropToReplicate">
     /// the property to add or remove to the list
@@ -4505,7 +4448,7 @@ public partial class Actor : BmSDK.StateObject, BmSDK.IGameObject
 
     /// <summary>
     /// Priority Parameters
-    /// Actor's current physics mode.
+    /// <br/>Actor's current physics mode.
     /// </summary>
     public enum EPhysics : byte
     {
@@ -4603,7 +4546,7 @@ public partial class Actor : BmSDK.StateObject, BmSDK.IGameObject
 
     /// <summary>
     /// Priority Parameters
-    /// Actor's current physics mode.
+    /// <br/>Actor's current physics mode.
     /// </summary>
     public unsafe BmSDK.Engine.Actor.EPhysics Physics
     {
@@ -4633,8 +4576,7 @@ public partial class Actor : BmSDK.StateObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// used when collision is changed via Kismet "Change Collision" action to set component flags on the CollisionComponent
-    /// will not modify replicated Actor flags regardless of setting
+    /// used when collision is changed via Kismet "Change Collision" action to set component flags on the CollisionComponent will not modify replicated Actor flags regardless of setting
     /// </summary>
     public unsafe BmSDK.Engine.Actor.ECollisionType ReplicatedCollisionType
     {
@@ -4739,8 +4681,7 @@ public partial class Actor : BmSDK.StateObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// if set, this Actor and all of its components are not ticked. Modify via SetTickIsDisabled()
-    /// this flag has no effect on bStatic Actors
+    /// if set, this Actor and all of its components are not ticked. Modify via SetTickIsDisabled() this flag has no effect on bStatic Actors
     /// </summary>
     public unsafe bool bTickIsDisabled
     {
@@ -4791,8 +4732,7 @@ public partial class Actor : BmSDK.StateObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// whether encroachers can push this Actor (only relevant if bIgnoreEncroachers is false and not an encroacher ourselves)
-    /// if false, the encroacher gets EncroachingOn() called immediately instead of trying to safely move this actor first
+    /// whether encroachers can push this Actor (only relevant if bIgnoreEncroachers is false and not an encroacher ourselves) if false, the encroacher gets EncroachingOn() called immediately instead of trying to safely move this actor first
     /// </summary>
     public unsafe bool bPushedByEncroachers
     {
@@ -4828,8 +4768,7 @@ public partial class Actor : BmSDK.StateObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// If true (and is an encroacher) will do the encroachment check inside MoveActor even if there is no movement.
-    /// This is useful for objects that may change bounding box but not actually move.
+    /// If true (and is an encroacher) will do the encroachment check inside MoveActor even if there is no movement. This is useful for objects that may change bounding box but not actually move.
     /// </summary>
     public unsafe bool bAlwaysEncroachCheck
     {
@@ -4838,8 +4777,7 @@ public partial class Actor : BmSDK.StateObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// whether this Actor may return an alternate location from GetTargetLocation() when bRequestAlternateLoc is true
-    /// (used as an early out when tracing to those locations, etc)
+    /// whether this Actor may return an alternate location from GetTargetLocation() when bRequestAlternateLoc is true (used as an early out when tracing to those locations, etc)
     /// </summary>
     public unsafe bool bHasAlternateTargetLocation
     {
@@ -4935,8 +4873,7 @@ public partial class Actor : BmSDK.StateObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// if true, this actor is no longer replicated to new clients, and
-    /// is "torn off" (becomes a ROLE_Authority) on clients to which it was being replicated.
+    /// if true, this actor is no longer replicated to new clients, and is "torn off" (becomes a ROLE_Authority) on clients to which it was being replicated.
     /// </summary>
     public unsafe bool bTearOff
     {
@@ -4945,8 +4882,7 @@ public partial class Actor : BmSDK.StateObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// if true, only replicate actor if bNetDirty is true - useful if no C++ changed attributes (such as physics)
-    /// bOnlyDirtyReplication only used with bAlwaysRelevant actors
+    /// if true, only replicate actor if bNetDirty is true - useful if no C++ changed attributes (such as physics) bOnlyDirtyReplication only used with bAlwaysRelevant actors
     /// </summary>
     public unsafe bool bOnlyDirtyReplication
     {
@@ -5018,8 +4954,7 @@ public partial class Actor : BmSDK.StateObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// whether we already exchanged Role/RemoteRole on the client, as removing then readding a streaming level
-    /// causes all initialization to be performed again even though the actor may not have actually been reloaded
+    /// whether we already exchanged Role/RemoteRole on the client, as removing then readding a streaming level causes all initialization to be performed again even though the actor may not have actually been reloaded
     /// </summary>
     public unsafe bool bExchangedRoles
     {
@@ -5082,9 +5017,7 @@ public partial class Actor : BmSDK.StateObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Uses 'hard' attachment code. bBlockActor must also be false.
-    /// This actor cannot then move relative to base (setlocation etc.).
-    /// Dont set while currently based on something!
+    /// Uses 'hard' attachment code. bBlockActor must also be false. This actor cannot then move relative to base (setlocation etc.). Dont set while currently based on something!
     /// </summary>
     public unsafe bool bHardAttach
     {
@@ -5195,8 +5128,7 @@ public partial class Actor : BmSDK.StateObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// set when actor is about to be deleted (since endstate and other functions called
-    /// during deletion process before bDeleteMe is set).
+    /// set when actor is about to be deleted (since endstate and other functions called during deletion process before bDeleteMe is set).
     /// </summary>
     public unsafe bool bPendingDelete
     {
@@ -5232,8 +5164,7 @@ public partial class Actor : BmSDK.StateObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// mirrored copy of CollisionComponent's BlockRigidBody for the Actor property window for LDs (so it's next to CollisionType)
-    /// purely for editing convenience and not used at all by the physics code
+    /// mirrored copy of CollisionComponent's BlockRigidBody for the Actor property window for LDs (so it's next to CollisionType) purely for editing convenience and not used at all by the physics code
     /// </summary>
     public unsafe bool BlockRigidBody
     {
@@ -5329,9 +5260,8 @@ public partial class Actor : BmSDK.StateObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// For encroachers, don't do the overlap check when they move. You will not get touch events for this actor moving, but it is much faster.
-    /// So if you want touch events from volumes or triggers you need to set this to be FALSE.
-    /// This is an optimisation for large numbers of PHYS_RigidBody actors for example.
+    /// For encroachers, don't do the overlap check when they move. You will not get touch events for this actor moving, but it is much faster. So if you want touch events from volumes or triggers you need to set this to be FALSE.
+    /// <br/>This is an optimisation for large numbers of PHYS_RigidBody actors for example.
     /// </summary>
     public unsafe bool bNoEncroachCheck
     {
@@ -5688,10 +5618,7 @@ public partial class Actor : BmSDK.StateObject, BmSDK.IGameObject
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.Actor.FBlockingVolumeTypesContainer>(Ptr + 200);
 
     /// <summary>
-    /// The value of WorldInfo-&gt;TimeSeconds for the frame when this actor was last rendered. This is written
-    /// from the render thread, which is up to a frame behind the game thread, so you should allow this time to
-    /// be at least a frame behind the game thread's world time before you consider the actor non-visible.
-    /// There's an equivalent variable in PrimitiveComponent.
+    /// The value of WorldInfo-&gt;TimeSeconds for the frame when this actor was last rendered. This is written from the render thread, which is up to a frame behind the game thread, so you should allow this time to be at least a frame behind the game thread's world time before you consider the actor non-visible. There's an equivalent variable in PrimitiveComponent.
     /// </summary>
     public unsafe float LastRenderTime
     {

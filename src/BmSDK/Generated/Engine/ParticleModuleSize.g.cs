@@ -72,8 +72,7 @@ public partial class ParticleModuleSize : BmSDK.Engine.ParticleModuleSizeBase, B
 
     /// <summary>
     /// The initial size that should be used for a particle.
-    /// The value is retrieved using the EmitterTime during the spawn of a particle.
-    /// It is added to the Size and BaseSize fields of the spawning particle.
+    /// <br/>The value is retrieved using the EmitterTime during the spawn of a particle. It is added to the Size and BaseSize fields of the spawning particle.
     /// </summary>
     public unsafe ref BmSDK.DistributionVector.FRawDistributionVector StartSize
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.DistributionVector.FRawDistributionVector>(Ptr + 56);

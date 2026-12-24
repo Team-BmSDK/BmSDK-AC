@@ -1,18 +1,7 @@
 namespace BmSDK.Engine;
 
 /// <summary>
-/// The GameInfo defines the game being played: the game rules, scoring, what actors
-/// are allowed to exist in this game type, and who may enter the game. While the
-/// GameInfo class is the public interface, much of this functionality is delegated
-/// to several classes to allow easy modification of specific game components. These
-/// classes include GameInfo, AccessControl, Mutator, and BroadcastHandler.
-/// A GameInfo actor is instantiated when the level is initialized for gameplay (in
-/// C++ UGameEngine::LoadMap() ). The class of this GameInfo actor is determined by
-/// (in order) either the URL ?game=xxx, or the
-/// DefaultGame entry in the game's .ini file (in the Engine.Engine section), unless
-/// its a network game in which case the DefaultServerGame entry is used.
-/// The GameType used can be overridden in the GameInfo script event SetGameType(), called
-/// on the game class picked by the above process.
+/// The GameInfo defines the game being played: the game rules, scoring, what actors are allowed to exist in this game type, and who may enter the game. While the GameInfo class is the public interface, much of this functionality is delegated to several classes to allow easy modification of specific game components. These classes include GameInfo, AccessControl, Mutator, and BroadcastHandler. A GameInfo actor is instantiated when the level is initialized for gameplay (in C++ UGameEngine::LoadMap() ). The class of this GameInfo actor is determined by (in order) either the URL ?game=xxx, or the DefaultGame entry in the game's .ini file (in the Engine.Engine section), unless its a network game in which case the DefaultServerGame entry is used. The GameType used can be overridden in the GameInfo script event SetGameType(), called on the game class picked by the above process.
 /// </summary>
 public partial class GameInfo : BmSDK.Engine.Info, BmSDK.IGameObject
 {
@@ -86,8 +75,7 @@ public partial class GameInfo : BmSDK.Engine.Info, BmSDK.IGameObject
 
     private static BmSDK.FName __name_OnEngineHasLoaded;
     /// <summary>
-    /// Notifies the game code that the engine has finished loading. This
-    /// function will only be called one time only.
+    /// Notifies the game code that the engine has finished loading. This function will only be called one time only.
     /// </summary>
     public unsafe virtual void OnEngineHasLoaded()
     {
@@ -322,8 +310,7 @@ public partial class GameInfo : BmSDK.Engine.Info, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_UpdateGameSettingsCounts;
     /// <summary>
-    /// Updates the online subsystem's information for player counts so that
-    /// LAN matches can show the correct player counts
+    /// Updates the online subsystem's information for player counts so that LAN matches can show the correct player counts
     /// </summary>
     public unsafe virtual void UpdateGameSettingsCounts()
     {
@@ -347,8 +334,7 @@ public partial class GameInfo : BmSDK.Engine.Info, BmSDK.IGameObject
 
     private static BmSDK.FName __name_HandleSeamlessTravelPlayer;
     /// <summary>
-    /// handles reinitializing players that remained through a seamless level transition
-    /// called from C++ for players that finished loading after the server
+    /// handles reinitializing players that remained through a seamless level transition called from C++ for players that finished loading after the server
     /// </summary>
     /// <param name="C">
     /// the Controller to handle
@@ -365,8 +351,7 @@ public partial class GameInfo : BmSDK.Engine.Info, BmSDK.IGameObject
 
     private static BmSDK.FName __name_UpdateGameSettings;
     /// <summary>
-    /// Used to update any changes in game settings that need to be published to
-    /// players that are searching for games
+    /// Used to update any changes in game settings that need to be published to players that are searching for games
     /// </summary>
     public unsafe virtual void UpdateGameSettings()
     {
@@ -379,8 +364,7 @@ public partial class GameInfo : BmSDK.Engine.Info, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_PostSeamlessTravel;
     /// <summary>
-    /// called after a seamless level transition has been completed on the *new* GameInfo
-    /// used to reinitialize players already in the game as they won't have *Login() called on them
+    /// called after a seamless level transition has been completed on the *new* GameInfo used to reinitialize players already in the game as they won't have *Login() called on them
     /// </summary>
     public unsafe virtual void PostSeamlessTravel()
     {
@@ -393,9 +377,8 @@ public partial class GameInfo : BmSDK.Engine.Info, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_SwapPlayerControllers;
     /// <summary>
-    /// used to swap a viewport/connection's PlayerControllers when seamless travelling and the new gametype's
-    /// controller class is different than the previous
-    /// includes network handling
+    /// used to swap a viewport/connection's PlayerControllers when seamless travelling and the new gametype's controller class is different than the previous
+    /// <br/>includes network handling
     /// </summary>
     /// <param name="OldPC">
     /// the old PC that should be discarded
@@ -423,12 +406,9 @@ public partial class GameInfo : BmSDK.Engine.Info, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_GetSeamlessTravelActorList;
     /// <summary>
-    /// called on server during seamless level transitions to get the list of Actors that should be moved into the new level
-    /// PlayerControllers, Role &lt; ROLE_Authority Actors, and any non-Actors that are inside an Actor that is in the list
-    /// (i.e. Object.Outer == Actor in the list)
-    /// are all autmoatically moved regardless of whether they're included here
-    /// only dynamic (!bStatic and !bNoDelete) actors in the PersistentLevel may be moved (this includes all actors spawned during gameplay)
-    /// this is called for both parts of the transition because actors might change while in the middle (e.g. players might join or leave the game)
+    /// called on server during seamless level transitions to get the list of Actors that should be moved into the new level PlayerControllers, Role &lt; ROLE_Authority Actors, and any non-Actors that are inside an Actor that is in the list (i.e. Object.Outer == Actor in the list)
+    /// <br/>are all autmoatically moved regardless of whether they're included here
+    /// <br/>only dynamic (!bStatic and !bNoDelete) actors in the PersistentLevel may be moved (this includes all actors spawned during gameplay) this is called for both parts of the transition because actors might change while in the middle (e.g. players might join or leave the game)
     /// <br/>See: also PlayerController::GetSeamlessTravelActorList() (the function that's called on clients)
     /// </summary>
     /// <param name="bToEntry">
@@ -781,9 +761,7 @@ public partial class GameInfo : BmSDK.Engine.Info, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_WriteOnlinePlayerScores;
     /// <summary>
-    /// If the match is arbitrated, tells all clients to write out their copies
-    /// of the player scores. If not arbitrated, it only has the first local player
-    /// write the scores.
+    /// If the match is arbitrated, tells all clients to write out their copies of the player scores. If not arbitrated, it only has the first local player write the scores.
     /// </summary>
     public unsafe virtual void WriteOnlinePlayerScores()
     {
@@ -934,9 +912,7 @@ public partial class GameInfo : BmSDK.Engine.Info, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_PickupQuery;
     /// <summary>
-    /// Called when pawn has a chance to pick Item up (i.e. when
-    /// the pawn touches a weapon pickup). Should return true if
-    /// he wants to pick it up, false if he does not want it.
+    /// Called when pawn has a chance to pick Item up (i.e. when the pawn touches a weapon pickup). Should return true if he wants to pick it up, false if he does not want it.
     /// </summary>
     /// <param name="Other">
     /// the Pawn that wants the item
@@ -978,8 +954,7 @@ public partial class GameInfo : BmSDK.Engine.Info, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_CheckRelevance;
     /// <summary>
-    /// returns true if actor is relevant to this game and should not be destroyed. Called in Actor.PreBeginPlay(), intended to allow
-    /// mutators to remove or replace actors being spawned
+    /// returns true if actor is relevant to this game and should not be destroyed. Called in Actor.PreBeginPlay(), intended to allow mutators to remove or replace actors being spawned
     /// </summary>
     public unsafe virtual bool CheckRelevance(BmSDK.Engine.Actor Other)
     {
@@ -1013,8 +988,7 @@ public partial class GameInfo : BmSDK.Engine.Info, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_CanSpectate;
     /// <summary>
-    /// Return whether Viewer is allowed to spectate from the
-    /// point of view of ViewTarget.
+    /// Return whether Viewer is allowed to spectate from the point of view of ViewTarget.
     /// </summary>
     public unsafe virtual bool CanSpectate(BmSDK.Engine.PlayerController Viewer, BmSDK.Engine.PlayerReplicationInfo ViewTarget)
     {
@@ -1093,8 +1067,7 @@ public partial class GameInfo : BmSDK.Engine.Info, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_SetPlayerDefaults;
     /// <summary>
-    /// first make sure pawn properties are back to default, then give mutators an opportunity
-    /// to modify them
+    /// first make sure pawn properties are back to default, then give mutators an opportunity to modify them
     /// </summary>
     public unsafe virtual void SetPlayerDefaults(BmSDK.Engine.Pawn PlayerPawn)
     {
@@ -1108,8 +1081,7 @@ public partial class GameInfo : BmSDK.Engine.Info, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_Mutate;
     /// <summary>
-    /// Pass an input string to the mutator list. Used by PlayerController.Mutate(), intended to allow
-    /// mutators to have input exec functions (by binding mutate xxx to keys)
+    /// Pass an input string to the mutator list. Used by PlayerController.Mutate(), intended to allow mutators to have input exec functions (by binding mutate xxx to keys)
     /// </summary>
     public unsafe virtual void Mutate(BmSDK.FString MutateString, BmSDK.Engine.PlayerController Sender)
     {
@@ -1192,8 +1164,7 @@ public partial class GameInfo : BmSDK.Engine.Info, BmSDK.IGameObject
 
     private static BmSDK.FName __name_PostLogin;
     /// <summary>
-    /// Called after a successful login. This is the first place
-    /// it is safe to call replicated functions on the PlayerController.
+    /// Called after a successful login. This is the first place it is safe to call replicated functions on the PlayerController.
     /// </summary>
     public unsafe virtual void PostLogin(BmSDK.Engine.PlayerController NewPlayer)
     {
@@ -1207,8 +1178,7 @@ public partial class GameInfo : BmSDK.Engine.Info, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_GenericPlayerInitialization;
     /// <summary>
-    /// handles all player initialization that is shared between the travel methods
-    /// (i.e. called from both PostLogin() and HandleSeamlessTravelPlayer())
+    /// handles all player initialization that is shared between the travel methods (i.e. called from both PostLogin() and HandleSeamlessTravelPlayer())
     /// </summary>
     public unsafe virtual void GenericPlayerInitialization(BmSDK.Engine.Controller C)
     {
@@ -1321,8 +1291,7 @@ public partial class GameInfo : BmSDK.Engine.Info, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_StartOnlineGame;
     /// <summary>
-    /// Tells the online system to start the game and waits for the callback. Tells
-    /// each connected client to mark their session as in progress
+    /// Tells the online system to start the game and waits for the callback. Tells each connected client to mark their session as in progress
     /// </summary>
     public unsafe virtual void StartOnlineGame()
     {
@@ -1349,9 +1318,8 @@ public partial class GameInfo : BmSDK.Engine.Info, BmSDK.IGameObject
     private static BmSDK.Function __fn_Login;
     /// <summary>
     /// Log a player in.
-    /// Fails login if you set the Error string.
-    /// PreLogin is called before Login, but significant game time may pass before
-    /// Login is called, especially if content is downloaded.
+    /// <br/>Fails login if you set the Error string.
+    /// <br/>PreLogin is called before Login, but significant game time may pass before Login is called, especially if content is downloaded.
     /// <br/>NOTE: If the AccessControl utilizes PauseLogin, UniqueID should be fully authenticated here
     /// </summary>
     public unsafe virtual BmSDK.Engine.PlayerController Login(BmSDK.FString Portal, BmSDK.FString Options, BmSDK.Engine.OnlineSubsystem.FUniqueNetId UniqueId, out BmSDK.FString ErrorMessage)
@@ -1493,9 +1461,7 @@ public partial class GameInfo : BmSDK.Engine.Info, BmSDK.IGameObject
     private static BmSDK.Function __fn_InitGame;
     /// <summary>
     /// Initialize the game.
-    /// The GameInfo's InitGame() function is called before any other scripts (including
-    /// PreBeginPlay() ), and is used by the GameInfo to initialize parameters and spawn
-    /// its helper classes.
+    /// <br/>The GameInfo's InitGame() function is called before any other scripts (including PreBeginPlay() ), and is used by the GameInfo to initialize parameters and spawn its helper classes.
     /// <br/>Warning: this is called before actors' PreBeginPlay.
     /// </summary>
     public unsafe virtual void InitGame(BmSDK.FString Options, out BmSDK.FString ErrorMessage)
@@ -1511,8 +1477,7 @@ public partial class GameInfo : BmSDK.Engine.Info, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_SetGameType;
     /// <returns>
-    /// the class of GameInfo to spawn for the game on the specified map and the specified options
-    /// this function should include any fallbacks in case the desired class can't be found
+    /// the class of GameInfo to spawn for the game on the specified map and the specified options this function should include any fallbacks in case the desired class can't be found
     /// </returns>
     public unsafe static BmSDK.Class SetGameType(BmSDK.FString MapName, BmSDK.FString Options, BmSDK.FString Portal)
     {
@@ -1528,9 +1493,7 @@ public partial class GameInfo : BmSDK.Engine.Info, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_GetDefaultGameClassPath;
     /// <returns>
-    /// the full path to the optimal GameInfo class to use for the specified map and options
-    /// this is used for preloading cooked packages, etc. and therefore doesn't need to include any fallbacks
-    /// as SetGameType() will be called later to actually find/load the desired class
+    /// the full path to the optimal GameInfo class to use for the specified map and options this is used for preloading cooked packages, etc. and therefore doesn't need to include any fallbacks as SetGameType() will be called later to actually find/load the desired class
     /// </returns>
     public unsafe static BmSDK.FString GetDefaultGameClassPath(BmSDK.FString MapName, BmSDK.FString Options, BmSDK.FString Portal)
     {
@@ -1658,11 +1621,9 @@ public partial class GameInfo : BmSDK.Engine.Info, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_ForceClearUnpauseDelegates;
     /// <summary>
-    /// Forcibly removes an object's CanUnpause delegates from the list of pausers. If any of the object's CanUnpause delegate
-    /// handlers were in the list, triggers a call to ClearPause().
+    /// Forcibly removes an object's CanUnpause delegates from the list of pausers. If any of the object's CanUnpause delegate handlers were in the list, triggers a call to ClearPause().
     /// <para/>
-    /// Called when the player controller is being destroyed to prevent the game from being stuck in a paused state when a PC that
-    /// paused the game is destroyed before the game is unpaused.
+    /// Called when the player controller is being destroyed to prevent the game from being stuck in a paused state when a PC that paused the game is destroyed before the game is unpaused.
     /// </summary>
     public unsafe virtual void ForceClearUnpauseDelegates(BmSDK.Engine.Actor PauseActor)
     {
@@ -1683,10 +1644,7 @@ public partial class GameInfo : BmSDK.Engine.Info, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_ClearPause;
     /// <summary>
-    /// Checks the list of delegates to determine if the pausing can be cleared. If
-    /// the delegate says it's ok to unpause, that delegate is removed from the list
-    /// and the rest are checked. The game is considered unpaused when the list is
-    /// empty.
+    /// Checks the list of delegates to determine if the pausing can be cleared. If the delegate says it's ok to unpause, that delegate is removed from the list and the rest are checked. The game is considered unpaused when the list is empty.
     /// </summary>
     public unsafe virtual void ClearPause()
     {
@@ -1699,9 +1657,7 @@ public partial class GameInfo : BmSDK.Engine.Info, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_SetPause;
     /// <summary>
-    /// Adds the delegate to the list if the player controller has the right to pause
-    /// the game. The delegate is called to see if it is ok to unpause the game, e.g.
-    /// the reason the game was paused has been cleared.
+    /// Adds the delegate to the list if the player controller has the right to pause the game. The delegate is called to see if it is ok to unpause the game, e.g. the reason the game was paused has been cleared.
     /// </summary>
     /// <param name="PC">
     /// the player controller to check for admin privs
@@ -1722,8 +1678,7 @@ public partial class GameInfo : BmSDK.Engine.Info, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_CanUnpause;
     /// <summary>
-    /// Default delegate that provides an implementation for those that don't have
-    /// special needs other than a toggle
+    /// Default delegate that provides an implementation for those that don't have special needs other than a toggle
     /// </summary>
     public unsafe virtual bool CanUnpause()
     {
@@ -1772,13 +1727,13 @@ public partial class GameInfo : BmSDK.Engine.Info, BmSDK.IGameObject
     private static BmSDK.Function __fn_KickIdler;
     /// <summary>
     /// KickIdler() called if
-    /// if ( (Pawn != None) || (PlayerReplicationInfo.bOnlySpectator &amp;&amp; (ViewTarget != self))
-    /// || (WorldInfo.Pauser != None) || WorldInfo.Game.bWaitingToStartMatch || WorldInfo.Game.bGameEnded )
-    /// {
-    /// LastActiveTime = WorldInfo.TimeSeconds;
-    /// }
-    /// else if ( (WorldInfo.Game.MaxIdleTime &gt; 0) &amp;&amp; (WorldInfo.TimeSeconds - LastActiveTime &gt; WorldInfo.Game.MaxIdleTime) )
-    /// KickIdler(self);
+    /// <br/>if ( (Pawn != None) || (PlayerReplicationInfo.bOnlySpectator &amp;&amp; (ViewTarget != self))
+    /// <br/>|| (WorldInfo.Pauser != None) || WorldInfo.Game.bWaitingToStartMatch || WorldInfo.Game.bGameEnded )
+    /// <br/>{
+    /// <br/>LastActiveTime = WorldInfo.TimeSeconds;
+    /// <br/>}
+    /// <br/>else if ( (WorldInfo.Game.MaxIdleTime &gt; 0) &amp;&amp; (WorldInfo.TimeSeconds - LastActiveTime &gt; WorldInfo.Game.MaxIdleTime) )
+    /// <br/>KickIdler(self);
     /// </summary>
     public unsafe virtual void KickIdler(BmSDK.Engine.PlayerController PC)
     {
@@ -1852,8 +1807,7 @@ public partial class GameInfo : BmSDK.Engine.Info, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_ShouldReset;
     /// <returns>
-    /// true if ActorToReset should have Reset() called on it while restarting the game, false if the GameInfo will manually reset it
-    /// or if the actor does not need to be reset
+    /// true if ActorToReset should have Reset() called on it while restarting the game, false if the GameInfo will manually reset it or if the actor does not need to be reset
     /// </returns>
     public unsafe virtual bool ShouldReset(BmSDK.Engine.Actor ActorToReset)
     {
@@ -1882,7 +1836,7 @@ public partial class GameInfo : BmSDK.Engine.Info, BmSDK.IGameObject
     private static BmSDK.FName __name_DisplayDebug;
     /// <summary>
     /// Use 'ShowGameDebug' console command to show this debug info
-    /// Useful to show general debug info not tied to a particular actor physically in the level.
+    /// <br/>Useful to show general debug info not tied to a particular actor physically in the level.
     /// </summary>
     public unsafe override void DisplayDebug(BmSDK.Engine.HUD HUD, out float out_YL, out float out_YPos)
     {
@@ -1918,7 +1872,7 @@ public partial class GameInfo : BmSDK.Engine.Info, BmSDK.IGameObject
 
     /// <summary>
     /// GameTypePrefix helper structure.
-    /// Used to find valid gametypes for a map via its prefix.
+    /// <br/>Used to find valid gametypes for a map via its prefix.
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 52)]
     public partial record struct FGameTypePrefix
@@ -2241,8 +2195,7 @@ public partial class GameInfo : BmSDK.Engine.Info, BmSDK.IGameObject
     /// <summary>
     /// List of player controllers we're awaiting handshakes with
     /// <para/>
-    /// NOTE: Any PC in this list that does not complete the handshake within
-    /// ArbitrationHandshakeTimeout will be kicked from the match
+    /// NOTE: Any PC in this list that does not complete the handshake within ArbitrationHandshakeTimeout will be kicked from the match
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.PlayerController> PendingArbitrationPCs
     {
@@ -2251,8 +2204,7 @@ public partial class GameInfo : BmSDK.Engine.Info, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Holds the list of players that passed handshaking and require finalization
-    /// of arbitration data written to the online subsystem
+    /// Holds the list of players that passed handshaking and require finalization of arbitration data written to the online subsystem
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.PlayerController> ArbitrationPCs
     {

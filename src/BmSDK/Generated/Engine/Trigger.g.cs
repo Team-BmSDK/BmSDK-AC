@@ -1,8 +1,7 @@
 namespace BmSDK.Engine;
 
 /// <summary>
-/// An actor used to generate collision events (touch/untouch), and
-/// interactions events (ue) as inputs into the scripting system.
+/// An actor used to generate collision events (touch/untouch), and interactions events (ue) as inputs into the scripting system.
 /// </summary>
 public partial class Trigger : BmSDK.Engine.Actor, BmSDK.IGameObject
 {

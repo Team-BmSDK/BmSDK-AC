@@ -1,9 +1,7 @@
 namespace BmSDK.IpDrv;
 
 /// <summary>
-/// Allows a client to register and resolve the address for a host that it wants to connect to.
-/// The platform specific implementation for this resolver will handle the specifics of generating
-/// a secure key to allow for a connection.
+/// Allows a client to register and resolve the address for a host that it wants to connect to. The platform specific implementation for this resolver will handle the specifics of generating a secure key to allow for a connection.
 /// </summary>
 public partial class ClientBeaconAddressResolver : BmSDK.GameObject, BmSDK.IGameObject
 {

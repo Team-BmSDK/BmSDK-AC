@@ -96,7 +96,7 @@ public partial class MaterialExpressionDepthBiasedAlpha : BmSDK.Engine.MaterialE
 
     /// <summary>
     /// The depth bias input
-    /// This can be a constant, texture sample, etc.
+    /// <br/>This can be a constant, texture sample, etc.
     /// <para/>
     /// NOTE: No bias expression indicates a bias of 1.0f.
     /// </summary>

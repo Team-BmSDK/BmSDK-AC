@@ -1,8 +1,7 @@
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Component that encapsulates navigation behavior. Attach this to your actor of choice to
-/// enable that actor to pathfind
+/// Component that encapsulates navigation behavior. Attach this to your actor of choice to enable that actor to pathfind
 /// </summary>
 public partial class NavigationHandle : BmSDK.GameObject, BmSDK.IGameObject
 {
@@ -76,8 +75,7 @@ public partial class NavigationHandle : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_PopulatePathfindingParamCache;
     /// <summary>
-    /// This will attempt to grab an interface_navigationhandle from outer, and have that interface populate
-    /// our cached pathing params.
+    /// This will attempt to grab an interface_navigationhandle from outer, and have that interface populate our cached pathing params.
     /// </summary>
     /// <returns>
     /// TRUE if cache population was succesful
@@ -311,12 +309,7 @@ public partial class NavigationHandle : BmSDK.GameObject, BmSDK.IGameObject
     private static BmSDK.FName __name_FindPath;
     /// <summary>
     /// this will set up a path search, and ultimately call GeneratePath to do the A* path search
-    /// <br/>Note: it's up to your constraints to determine what it is you're doing.. if you're trying to
-    /// path to a particular point you probably want to add a NavmeshGoal_At goal evaluator
-    /// and supply it with the position you're pathing toward so the goal evaluator can stop the path search
-    /// once the destination is found. You also need a path constraint to provide a heuristic for the search,
-    /// which typically is going to consist of at least a NavMeshPath_Toward which will weight based on
-    /// euclidian distance to the goal.
+    /// <br/>Note: it's up to your constraints to determine what it is you're doing.. if you're trying to path to a particular point you probably want to add a NavmeshGoal_At goal evaluator and supply it with the position you're pathing toward so the goal evaluator can stop the path search once the destination is found. You also need a path constraint to provide a heuristic for the search, which typically is going to consist of at least a NavMeshPath_Toward which will weight based on euclidian distance to the goal.
     /// </summary>
     /// <param name="out_DestActor">
     /// output variable which goal evaluators can use to supply the 'found' actor at path finish
@@ -375,16 +368,13 @@ public partial class NavigationHandle : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.FName __name_GetNextMoveLocation;
     /// <summary>
-    /// will return the actual point that we should move to right now to walk along our path
-    /// this will usually be a point along our current edge, but sometimes will
-    /// be something else in special situations (e.g. right on top of the edge)
+    /// will return the actual point that we should move to right now to walk along our path this will usually be a point along our current edge, but sometimes will be something else in special situations (e.g. right on top of the edge)
     /// </summary>
     /// <param name="out_MoveDest">
     /// output movement destination we have determined
     /// </param>
     /// <param name="ArrivalDistance">
-    /// this tells getnextmovelocation how close to a point we have to be before MoveTo() returns
-    /// necessary so we can compesnate for early arrivals in some situations
+    /// this tells getnextmovelocation how close to a point we have to be before MoveTo() returns necessary so we can compesnate for early arrivals in some situations
     /// </param>
     public unsafe virtual bool GetNextMoveLocation(out System.Numerics.Vector3 out_MoveDest, float ArrivalDistance)
     {
@@ -428,8 +418,7 @@ public partial class NavigationHandle : BmSDK.GameObject, BmSDK.IGameObject
     private static BmSDK.FName __name_PathCache_Empty;
     /// <summary>
     /// Path Cache Operations
-    /// Allows operations on nodes in the route while modifying route (ie before emptying the cache)
-    /// Should override in subclasses as needed
+    /// <br/>Allows operations on nodes in the route while modifying route (ie before emptying the cache) Should override in subclasses as needed
     /// </summary>
     public unsafe virtual bool PathCache_Empty()
     {
@@ -461,8 +450,7 @@ public partial class NavigationHandle : BmSDK.GameObject, BmSDK.IGameObject
     private static BmSDK.FName __name_CreatePathConstraint;
     /// <summary>
     /// Path shaping creation functions...
-    /// these functions by default will just new the class, but this offers a handy
-    /// interface to override for to do things like pool the constraints
+    /// <br/>these functions by default will just new the class, but this offers a handy interface to override for to do things like pool the constraints
     /// </summary>
     public unsafe virtual BmSDK.Engine.NavMeshPathConstraint CreatePathConstraint(BmSDK.Class ConstraintClass)
     {
@@ -513,7 +501,7 @@ public partial class NavigationHandle : BmSDK.GameObject, BmSDK.IGameObject
     private static BmSDK.FName __name_ClearConstraints;
     /// <summary>
     /// Path constraint operations
-    /// Allows the user to push a list of constraints which affect pathing heuristics, as well as determine when the path traversal is finished
+    /// <br/>Allows the user to push a list of constraints which affect pathing heuristics, as well as determine when the path traversal is finished
     /// </summary>
     public unsafe virtual void ClearConstraints()
     {
@@ -532,8 +520,7 @@ public partial class NavigationHandle : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// this struct is where all the non-volatile pathing params are cached at the beginning of a path search.
-    /// Populated from Interface_NavigationHandle::SetupPathfindingParams()
+    /// this struct is where all the non-volatile pathing params are cached at the beginning of a path search. Populated from Interface_NavigationHandle::SetupPathfindingParams()
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 52)]
     public partial record struct FNavMeshPathParams
@@ -587,8 +574,7 @@ public partial class NavigationHandle : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// Note: this will use the LARGEST of the X/Y dimensions. Pathfinding extents must be symmetrical, so if the extent is not,
-        /// it will be made to be symmetric. (for long train-like objects path with the extent of the leader, and the rest will follow)
+        /// Note: this will use the LARGEST of the X/Y dimensions. Pathfinding extents must be symmetrical, so if the extent is not, it will be made to be symmetric. (for long train-like objects path with the extent of the leader, and the rest will follow)
         /// <br/>See: FNavMeshEdgeBase::Supports()
         /// </summary>
         public unsafe System.Numerics.Vector3 SearchExtent
@@ -693,8 +679,7 @@ public partial class NavigationHandle : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// struct containing the pathcache aray. Used so that
-    /// pathcaches can easily be stored and copied around in script
+    /// struct containing the pathcache aray. Used so that pathcaches can easily be stored and copied around in script
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 12)]
     public partial record struct FPathStore
@@ -738,9 +723,7 @@ public partial class NavigationHandle : BmSDK.GameObject, BmSDK.IGameObject
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.NavigationHandle.FPathStore>(Ptr + 52);
 
     /// <summary>
-    /// This points to the BestUnfinishedPathPoint. Which will usually be set by some EvaluateGoal or DetermineFinalGoal function/
-    /// In some cases it is not possible to get a full path, but having the best unfinished path is good enough (e.g. ai on top
-    /// of a crevice, or on a navmesh island disconnected from everyone else)
+    /// This points to the BestUnfinishedPathPoint. Which will usually be set by some EvaluateGoal or DetermineFinalGoal function/ In some cases it is not possible to get a full path, but having the best unfinished path is good enough (e.g. ai on top of a crevice, or on a navmesh island disconnected from everyone else)
     /// </summary>
     public unsafe System.IntPtr BestUnfinishedPathPoint
     {
@@ -791,8 +774,7 @@ public partial class NavigationHandle : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// when this bool is TRUE, statistics about which constraints are doing what will be printed following
-    /// path searches
+    /// when this bool is TRUE, statistics about which constraints are doing what will be printed following path searches
     /// </summary>
     public unsafe bool bDebugConstraintsAndGoalEvals
     {
@@ -801,12 +783,8 @@ public partial class NavigationHandle : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// when true TONS of information will be printed to the log, as well as a bunch of stuff drawn to the screen.
-    /// debug lines will be drawn indicating the progress of the path traversal, and whenever a log message is printed related
-    /// to an edge on the navmesh a number will be printed to the screen above it indexing into the log messages to tell you
-    /// what that message is.
-    /// RED lines indicate expansion was stopped at that step, other colors will change depending on the expansion generation
-    /// (e.g. all edges traversed in the first step will be of the same color, second step a different color etc..
+    /// when true TONS of information will be printed to the log, as well as a bunch of stuff drawn to the screen. debug lines will be drawn indicating the progress of the path traversal, and whenever a log message is printed related to an edge on the navmesh a number will be printed to the screen above it indexing into the log messages to tell you what that message is.
+    /// <br/>RED lines indicate expansion was stopped at that step, other colors will change depending on the expansion generation (e.g. all edges traversed in the first step will be of the same color, second step a different color etc..
     /// </summary>
     public unsafe bool bUltraVerbosePathDebugging
     {
@@ -849,9 +827,8 @@ public partial class NavigationHandle : BmSDK.GameObject, BmSDK.IGameObject
 
     /// <summary>
     /// Relevant error code set by FindPath when a path search fails.
-    /// Allows decision on how to resolve a failed search by providing more information on the failure cause .
-    /// Only valid if FindPath returns FALSE. Safe to ignore otherwise.
-    /// This value is not updated until the next search fails.
+    /// <br/>Allows decision on how to resolve a failed search by providing more information on the failure cause . Only valid if FindPath returns FALSE. Safe to ignore otherwise.
+    /// <br/>This value is not updated until the next search fails.
     /// </summary>
     public unsafe BmSDK.Engine.EngineTypes.EPathFindingError LastPathError
     {

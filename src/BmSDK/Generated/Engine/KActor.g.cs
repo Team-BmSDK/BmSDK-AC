@@ -82,9 +82,7 @@ public partial class KActor : BmSDK.Engine.DynamicSMActor, BmSDK.IGameObject
 
     private static BmSDK.FName __name_OnTeleport;
     /// <summary>
-    /// Called upon receiving a SeqAct_Teleport action. Grabs
-    /// the first destination available and attempts to teleport
-    /// this actor.
+    /// Called upon receiving a SeqAct_Teleport action. Grabs the first destination available and attempts to teleport this actor.
     /// </summary>
     /// <param name="inAction">
     /// teleport action that was activated
@@ -327,8 +325,7 @@ public partial class KActor : BmSDK.Engine.DynamicSMActor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// whether we need to replicate RBState - used to avoid it for bNoDelete KActors that haven't moved or been awakened yet
-    /// as in that case the client should already have the same data
+    /// whether we need to replicate RBState - used to avoid it for bNoDelete KActors that haven't moved or been awakened yet as in that case the client should already have the same data
     /// </summary>
     public unsafe bool bNeedsRBStateReplication
     {
@@ -337,9 +334,7 @@ public partial class KActor : BmSDK.Engine.DynamicSMActor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Set TRUE to disable collisions with Pawn rigid bodies on clients. Set this to true if using optimizations that
-    /// could cause the server to miss or ignore contacts that the client might dtect with this KActor, which could cause
-    /// vibration, rubberbanding, and general visual badness.
+    /// Set TRUE to disable collisions with Pawn rigid bodies on clients. Set this to true if using optimizations that could cause the server to miss or ignore contacts that the client might dtect with this KActor, which could cause vibration, rubberbanding, and general visual badness.
     /// </summary>
     public unsafe bool bDisableClientSidePawnInteractions
     {

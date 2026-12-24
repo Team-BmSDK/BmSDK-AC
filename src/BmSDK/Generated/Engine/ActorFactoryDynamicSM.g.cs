@@ -75,9 +75,8 @@ public partial class ActorFactoryDynamicSM : BmSDK.Engine.ActorFactory, BmSDK.IG
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 96);
 
     /// <summary>
-    /// For encroachers, don't do the overlap check when they move. You will not get touch events for this actor moving, but it is much faster.
-    /// So if you want touch events from volumes or triggers you need to set this to be FALSE.
-    /// This is an optimisation for large numbers of PHYS_RigidBody actors for example.
+    /// For encroachers, don't do the overlap check when they move. You will not get touch events for this actor moving, but it is much faster. So if you want touch events from volumes or triggers you need to set this to be FALSE.
+    /// <br/>This is an optimisation for large numbers of PHYS_RigidBody actors for example.
     /// <br/>See: Actor.uc bNoEncroachCheck
     /// </summary>
     public unsafe bool bNoEncroachCheck

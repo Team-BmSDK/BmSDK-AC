@@ -80,10 +80,7 @@ public partial class AnimMetaData_SkelControl : BmSDK.Engine.AnimMetaData, BmSDK
     }
 
     /// <summary>
-    /// If TRUE, then it requires bControlledByAnimMetadata to be set as well on the BoneController.
-    /// It will then affect AnimMetadataWeight instead of ControlStrength.
-    /// And BoneController will only be turned on if there is such metadata present in the animation.
-    /// FALSE will set directly the BoneController's ControlStrength when that metadata is present.
+    /// If TRUE, then it requires bControlledByAnimMetadata to be set as well on the BoneController. It will then affect AnimMetadataWeight instead of ControlStrength. And BoneController will only be turned on if there is such metadata present in the animation. FALSE will set directly the BoneController's ControlStrength when that metadata is present.
     /// </summary>
     public unsafe bool bFullControlOverController
     {

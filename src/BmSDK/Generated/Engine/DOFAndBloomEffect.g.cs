@@ -99,8 +99,7 @@ public partial class DOFAndBloomEffect : BmSDK.Engine.DOFEffect, BmSDK.IGameObje
 
     /// <summary>
     /// Scene color luminance must be less than this to receive bloom.
-    /// This behaves like Photoshop's screen blend mode and prevents over-saturation from adding bloom to already bright areas.
-    /// The default value of 1 means that a pixel with a luminance of 1 won't receive any bloom, but a pixel with a luminance of .5 will receive half bloom.
+    /// <br/>This behaves like Photoshop's screen blend mode and prevents over-saturation from adding bloom to already bright areas. The default value of 1 means that a pixel with a luminance of 1 won't receive any bloom, but a pixel with a luminance of .5 will receive half bloom.
     /// </summary>
     public unsafe float BloomScreenBlendThreshold
     {

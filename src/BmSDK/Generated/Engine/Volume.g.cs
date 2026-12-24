@@ -2,9 +2,7 @@ namespace BmSDK.Engine;
 
 /// <summary>
 /// a bounding volume
-/// touch() and untouch() notifications to the volume as actors enter or leave it
-/// enteredvolume() and leftvolume() notifications when center of actor enters the volume
-/// pawns with bIsPlayer==true cause playerenteredvolume notifications instead of actorenteredvolume()
+/// <br/>touch() and untouch() notifications to the volume as actors enter or leave it enteredvolume() and leftvolume() notifications when center of actor enters the volume pawns with bIsPlayer==true cause playerenteredvolume notifications instead of actorenteredvolume()
 /// </summary>
 public partial class Volume : BmSDK.Engine.Brush, BmSDK.IGameObject
 {

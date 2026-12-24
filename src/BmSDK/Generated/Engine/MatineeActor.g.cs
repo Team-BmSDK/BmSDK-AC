@@ -75,9 +75,7 @@ public partial class MatineeActor : BmSDK.Engine.Actor, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_CheckPriorityRefresh;
     /// <summary>
-    /// check if we should perform a network positional update of this matinee
-    /// to make sure it's in sync even if it hasn't had significant changes
-    /// because it's really important (e.g. a player is standing on it or being controlled by it)
+    /// check if we should perform a network positional update of this matinee to make sure it's in sync even if it hasn't had significant changes because it's really important (e.g. a player is standing on it or being controlled by it)
     /// </summary>
     public unsafe virtual void CheckPriorityRefresh()
     {
@@ -123,8 +121,7 @@ public partial class MatineeActor : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// the SeqAct_Interp associated with this actor (this is set in C++ by the action that spawns this actor)
-    /// on the client, the MatineeActor will tick this SeqAct_Interp and notify the actors it should be affecting
+    /// the SeqAct_Interp associated with this actor (this is set in C++ by the action that spawns this actor) on the client, the MatineeActor will tick this SeqAct_Interp and notify the actors it should be affecting
     /// </summary>
     public unsafe BmSDK.Engine.SeqAct_Interp InterpAction
     {

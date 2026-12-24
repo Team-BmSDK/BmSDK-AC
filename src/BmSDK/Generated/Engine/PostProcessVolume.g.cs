@@ -88,8 +88,7 @@ public partial class PostProcessVolume : BmSDK.Engine.Volume, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Priority of this volume. In the case of overlapping volumes the one with the highest priority
-    /// is chosen. The order is undefined if two or more overlapping volumes have the same priority.
+    /// Priority of this volume. In the case of overlapping volumes the one with the highest priority is chosen. The order is undefined if two or more overlapping volumes have the same priority.
     /// </summary>
     public unsafe float Priority
     {

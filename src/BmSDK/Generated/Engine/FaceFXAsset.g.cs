@@ -71,8 +71,7 @@ public partial class FaceFXAsset : BmSDK.GameObject, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// Default skeletal mesh to use when previewing this FaceFXAsset etc.
-    /// Is the one that was used as the basis for creating this Asset.
+    /// Default skeletal mesh to use when previewing this FaceFXAsset etc. Is the one that was used as the basis for creating this Asset.
     /// </summary>
     public unsafe BmSDK.Engine.SkeletalMesh DefaultSkelMesh
     {
@@ -90,8 +89,7 @@ public partial class FaceFXAsset : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Internal use. Raw bytes of the FaceFX Actor for this asset.
-    /// This only stays loaded in the editor.
+    /// Internal use. Raw bytes of the FaceFX Actor for this asset. This only stays loaded in the editor.
     /// </summary>
     public unsafe BmSDK.TArray<byte> RawFaceFXActorBytes
     {
@@ -100,8 +98,7 @@ public partial class FaceFXAsset : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Internal use. Raw bytes of the FaceFX Studio session for this asset.
-    /// This only stays loaded in the editor.
+    /// Internal use. Raw bytes of the FaceFX Studio session for this asset. This only stays loaded in the editor.
     /// </summary>
     public unsafe BmSDK.TArray<byte> RawFaceFXSessionBytes
     {
@@ -110,8 +107,7 @@ public partial class FaceFXAsset : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// MorphTargetSets used when previewing this FaceFXAsset in FaceFX Studio.
-    /// Note that these are only valid in the editor.
+    /// MorphTargetSets used when previewing this FaceFXAsset in FaceFX Studio. Note that these are only valid in the editor.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.MorphTargetSet> PreviewMorphSets
     {
@@ -121,7 +117,7 @@ public partial class FaceFXAsset : BmSDK.GameObject, BmSDK.IGameObject
 
     /// <summary>
     /// Array of currently mounted FaceFXAnimSets.
-    /// We only track this if GIsEditor!
+    /// <br/>We only track this if GIsEditor!
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.FaceFXAnimSet> MountedFaceFXAnimSets
     {

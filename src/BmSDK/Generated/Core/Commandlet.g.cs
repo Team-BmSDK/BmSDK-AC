@@ -3,27 +3,21 @@ namespace BmSDK;
 /// <summary>
 /// UnrealScript Commandlet (command-line applet) class.
 /// <para/>
-/// Commandlets are executed from the ucc.exe command line utility, using the
-/// following syntax:
+/// Commandlets are executed from the ucc.exe command line utility, using the following syntax:
 /// <para/>
 /// yourgame.exe package_name.commandlet_class_name [parm=value]...
 /// <para/>
 /// for example:
 /// <para/>
 /// yourgame.exe Core.HelloWorldCommandlet
-/// yourgame.exe UnrealEd.MakeCommandlet
+/// <br/>yourgame.exe UnrealEd.MakeCommandlet
 /// <para/>
-/// As a convenience, if a user tries to run a commandlet and the exact
-/// name he types isn't found, then ucc.exe appends the text "commandlet"
-/// onto the name and tries again. Therefore, the following shortcuts
-/// perform identically to the above:
+/// As a convenience, if a user tries to run a commandlet and the exact name he types isn't found, then ucc.exe appends the text "commandlet" onto the name and tries again. Therefore, the following shortcuts perform identically to the above:
 /// <para/>
 /// yourgame.exe Core.HelloWorld
-/// yourgame.exe UnrealEd.Make
+/// <br/>yourgame.exe UnrealEd.Make
 /// <para/>
-/// Commandlets are executed in a "raw" UnrealScript environment, in which
-/// the game isn't loaded, the client code isn't loaded, no levels are
-/// loaded, and no actors exist.
+/// Commandlets are executed in a "raw" UnrealScript environment, in which the game isn't loaded, the client code isn't loaded, no levels are loaded, and no actors exist.
 /// </summary>
 public partial class Commandlet : BmSDK.GameObject, BmSDK.IGameObject
 {
@@ -153,9 +147,7 @@ public partial class Commandlet : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Whether to load objects required in server, client, and editor context. If IsEditor is set to false, then a
-    /// UGameEngine (or whatever the value of Engine.Engine.GameEngine is) will be created for the commandlet instead
-    /// of a UEditorEngine (or Engine.Engine.EditorEngine), unless the commandlet overrides the CreateCustomEngine method.
+    /// Whether to load objects required in server, client, and editor context. If IsEditor is set to false, then a UGameEngine (or whatever the value of Engine.Engine.GameEngine is) will be created for the commandlet instead of a UEditorEngine (or Engine.Engine.EditorEngine), unless the commandlet overrides the CreateCustomEngine method.
     /// </summary>
     public unsafe bool IsServer
     {
@@ -164,9 +156,7 @@ public partial class Commandlet : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Whether to load objects required in server, client, and editor context. If IsEditor is set to false, then a
-    /// UGameEngine (or whatever the value of Engine.Engine.GameEngine is) will be created for the commandlet instead
-    /// of a UEditorEngine (or Engine.Engine.EditorEngine), unless the commandlet overrides the CreateCustomEngine method.
+    /// Whether to load objects required in server, client, and editor context. If IsEditor is set to false, then a UGameEngine (or whatever the value of Engine.Engine.GameEngine is) will be created for the commandlet instead of a UEditorEngine (or Engine.Engine.EditorEngine), unless the commandlet overrides the CreateCustomEngine method.
     /// </summary>
     public unsafe bool IsClient
     {
@@ -175,9 +165,7 @@ public partial class Commandlet : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Whether to load objects required in server, client, and editor context. If IsEditor is set to false, then a
-    /// UGameEngine (or whatever the value of Engine.Engine.GameEngine is) will be created for the commandlet instead
-    /// of a UEditorEngine (or Engine.Engine.EditorEngine), unless the commandlet overrides the CreateCustomEngine method.
+    /// Whether to load objects required in server, client, and editor context. If IsEditor is set to false, then a UGameEngine (or whatever the value of Engine.Engine.GameEngine is) will be created for the commandlet instead of a UEditorEngine (or Engine.Engine.EditorEngine), unless the commandlet overrides the CreateCustomEngine method.
     /// </summary>
     public unsafe bool IsEditor
     {

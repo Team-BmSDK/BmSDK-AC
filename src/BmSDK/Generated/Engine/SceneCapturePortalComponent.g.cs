@@ -1,8 +1,7 @@
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Captures the scene as if viewed through a portal to a
-/// 2D texture render target.
+/// Captures the scene as if viewed through a portal to a 2D texture render target.
 /// </summary>
 public partial class SceneCapturePortalComponent : BmSDK.Engine.SceneCaptureComponent, BmSDK.IGameObject
 {
@@ -93,8 +92,7 @@ public partial class SceneCapturePortalComponent : BmSDK.Engine.SceneCaptureComp
     }
 
     /// <summary>
-    /// actor at the target view location for this portal
-    /// (this will be the point where the scene is captured from)
+    /// actor at the target view location for this portal (this will be the point where the scene is captured from)
     /// </summary>
     public unsafe BmSDK.Engine.Actor ViewDestination
     {

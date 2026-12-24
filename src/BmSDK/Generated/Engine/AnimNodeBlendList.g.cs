@@ -110,10 +110,7 @@ public partial class AnimNodeBlendList : BmSDK.Engine.AnimNodeBlendBase, BmSDK.I
     }
 
     /// <summary>
-    /// If TRUE (Default), then when the node becomes relevant, the Active Child will be forced to full weight.
-    /// This is a general optimization, as multiple nodes tend to change state at the same time, this will
-    /// reduce the maximum number of blends and animation decompression done at the same time.
-    /// Setting it to FALSE, will let the node interpolate animation normally.
+    /// If TRUE (Default), then when the node becomes relevant, the Active Child will be forced to full weight. This is a general optimization, as multiple nodes tend to change state at the same time, this will reduce the maximum number of blends and animation decompression done at the same time. Setting it to FALSE, will let the node interpolate animation normally.
     /// </summary>
     public unsafe bool bForceChildFullWeightWhenBecomingRelevant
     {
@@ -122,9 +119,7 @@ public partial class AnimNodeBlendList : BmSDK.Engine.AnimNodeBlendBase, BmSDK.I
     }
 
     /// <summary>
-    /// if TRUE, do not blend when the Skeletal Mesh is not visible.
-    /// Optimization to save on blending time when meshes are not rendered.
-    /// Instant switch instead.
+    /// if TRUE, do not blend when the Skeletal Mesh is not visible. Optimization to save on blending time when meshes are not rendered. Instant switch instead.
     /// </summary>
     public unsafe bool bSkipBlendWhenNotRendered
     {

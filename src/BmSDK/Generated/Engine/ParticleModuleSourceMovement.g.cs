@@ -72,7 +72,7 @@ public partial class ParticleModuleSourceMovement : BmSDK.Engine.ParticleModuleL
 
     /// <summary>
     /// The scale factor to apply to the source movement before adding to the particle location.
-    /// The value is looked up using the particles RELATIVE time [0..1].
+    /// <br/>The value is looked up using the particles RELATIVE time [0..1].
     /// </summary>
     public unsafe ref BmSDK.DistributionVector.FRawDistributionVector SourceMovementScale
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.DistributionVector.FRawDistributionVector>(Ptr + 56);

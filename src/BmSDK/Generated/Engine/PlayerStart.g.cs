@@ -75,8 +75,7 @@ public partial class PlayerStart : BmSDK.Engine.NavigationPoint, BmSDK.IGameObje
 
     private static BmSDK.FName __name_OnToggle;
     /// <summary>
-    /// Scripted support for toggling a playerstart, checks which
-    /// operation to perform by looking at the action input.
+    /// Scripted support for toggling a playerstart, checks which operation to perform by looking at the action input.
     /// <para/>
     /// <list type="bullet">
     /// <item>Input 1: turn on</item>

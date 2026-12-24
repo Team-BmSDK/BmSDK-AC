@@ -1,9 +1,7 @@
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Simple action that records the amount of time elapsed
-/// between activating the first link "Start" and the second
-/// link "Stop".
+/// Simple action that records the amount of time elapsed between activating the first link "Start" and the second link "Stop".
 /// </summary>
 public partial class SeqAct_Timer : BmSDK.Engine.SequenceAction, BmSDK.IGameObject
 {

@@ -96,14 +96,14 @@ public partial class MaterialExpressionDepthBiasedBlend : BmSDK.Engine.MaterialE
 
     /// <summary>
     /// The source alpha input
-    /// NOT REQUIRED
+    /// <br/>NOT REQUIRED
     /// </summary>
     public unsafe ref BmSDK.Engine.MaterialExpression.FExpressionInput Alpha
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.MaterialExpression.FExpressionInput>(Ptr + 128);
 
     /// <summary>
     /// The depth bias input
-    /// This can be a constant, texture sample, etc.
+    /// <br/>This can be a constant, texture sample, etc.
     /// <para/>
     /// NOTE: No bias expression indicates a bias of 1.0f.
     /// </summary>

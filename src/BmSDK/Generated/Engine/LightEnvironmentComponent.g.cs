@@ -1,8 +1,7 @@
 namespace BmSDK.Engine;
 
 /// <summary>
-/// This is used by the scene management to isolate lights and primitives.
-/// For lighting and actor or component use a DynamicLightEnvironmentComponent.
+/// This is used by the scene management to isolate lights and primitives. For lighting and actor or component use a DynamicLightEnvironmentComponent.
 /// </summary>
 public partial class LightEnvironmentComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameObject
 {
@@ -137,8 +136,7 @@ public partial class LightEnvironmentComponent : BmSDK.Engine.ActorComponent, Bm
     }
 
     /// <summary>
-    /// Whether lit translucency using this light environment is allowed to receive dynamic shadows from the static environment.
-    /// When FALSE, cheaper on/off shadowing will be applied based on the distance to the dominant shadow transition.
+    /// Whether lit translucency using this light environment is allowed to receive dynamic shadows from the static environment. When FALSE, cheaper on/off shadowing will be applied based on the distance to the dominant shadow transition.
     /// </summary>
     public unsafe bool bAllowDynamicShadowsOnTranslucency
     {

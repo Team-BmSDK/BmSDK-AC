@@ -119,8 +119,7 @@ public partial class SceneCapture2DHitMaskComponent : BmSDK.Engine.SceneCaptureC
     }
 
     /// <summary>
-    /// Fading start time after hit - in second - by default 10 seconds
-    /// Infinite if less than zero
+    /// Fading start time after hit - in second - by default 10 seconds Infinite if less than zero
     /// </summary>
     public unsafe float FadingStartTimeSinceHit
     {

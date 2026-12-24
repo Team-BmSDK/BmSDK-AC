@@ -1,8 +1,7 @@
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Object that encapsulates parameters for defining a camera shake.
-/// a code-driven (oscillating) screen shake.
+/// Object that encapsulates parameters for defining a camera shake. a code-driven (oscillating) screen shake.
 /// </summary>
 public partial class CameraShake : BmSDK.GameObject, BmSDK.IGameObject
 {
@@ -166,8 +165,7 @@ public partial class CameraShake : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// TRUE to only allow a single instance of this shake to play at any given time.
-    /// Subsequents attempts to play this shake will simply restart the timer.
+    /// TRUE to only allow a single instance of this shake to play at any given time. Subsequents attempts to play this shake will simply restart the timer.
     /// </summary>
     public unsafe bool bSingleInstance
     {
@@ -177,7 +175,7 @@ public partial class CameraShake : BmSDK.GameObject, BmSDK.IGameObject
 
     /// <summary>
     /// If TRUE, play a random snippet of the animation of length Duration. Implies bLoop and bRandomStartTime = TRUE for the CameraAnim.
-    /// If FALSE, play the full anim once, non-looped.
+    /// <br/>If FALSE, play the full anim once, non-looped.
     /// </summary>
     public unsafe bool bRandomAnimSegment
     {

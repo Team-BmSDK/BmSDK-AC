@@ -81,7 +81,7 @@ public partial class InterpGroupInst : BmSDK.GameObject, BmSDK.IGameObject
 
     /// <summary>
     /// Actor that this Group instance is acting upon.
-    /// NB: that this may be set to NULL at any time as a result of the Actor being destroyed.
+    /// <br/>NB: that this may be set to NULL at any time as a result of the Actor being destroyed.
     /// </summary>
     public unsafe BmSDK.Engine.Actor GroupActor
     {

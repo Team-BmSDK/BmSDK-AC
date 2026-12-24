@@ -119,9 +119,7 @@ public partial class LevelStreamingVolume : BmSDK.Engine.Volume, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// If TRUE, this streaming volume is ignored by the streaming volume code. Used to either
-    /// disable a level streaming volume without disassociating it from the level, or to toggle
-    /// the control of a level's streaming between Kismet and volume streaming.
+    /// If TRUE, this streaming volume is ignored by the streaming volume code. Used to either disable a level streaming volume without disassociating it from the level, or to toggle the control of a level's streaming between Kismet and volume streaming.
     /// </summary>
     public unsafe bool bDisabled
     {

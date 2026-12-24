@@ -2,8 +2,7 @@ namespace BmSDK.Engine;
 
 /// <summary>
 /// this class manages a pool of ParticleSystemComponents
-/// it is meant to be used for single shot effects spawned during gameplay
-/// to reduce object overhead that would otherwise be caused by spawning dozens of Emitters
+/// <br/>it is meant to be used for single shot effects spawned during gameplay to reduce object overhead that would otherwise be caused by spawning dozens of Emitters
 /// </summary>
 public partial class EmitterPool : BmSDK.Engine.Actor, BmSDK.IGameObject
 {
@@ -78,8 +77,7 @@ public partial class EmitterPool : BmSDK.Engine.Actor, BmSDK.IGameObject
     private static BmSDK.Function __fn_SpawnEmitter;
     /// <summary>
     /// plays the specified effect at the given location and rotation, taking a component from the pool or creating as necessary
-    /// <br/>Note: the component is returned so the caller can perform any additional modifications (parameters, etc),
-    /// but it shouldn't keep the reference around as the component will be returned to the pool as soon as the effect is complete
+    /// <br/>Note: the component is returned so the caller can perform any additional modifications (parameters, etc), but it shouldn't keep the reference around as the component will be returned to the pool as soon as the effect is complete
     /// </summary>
     /// <param name="EmitterTemplate">
     /// particle system to create
@@ -116,8 +114,8 @@ public partial class EmitterPool : BmSDK.Engine.Actor, BmSDK.IGameObject
     private static BmSDK.Function __fn_GetPooledComponent;
     /// <summary>
     /// internal - helper for spawning functions
-    /// gets a component from the appropriate pool array (checks PerEmitterPools)
-    /// includes creating a new one if necessary as well as taking one from the active list if the max number active has been exceeded
+    /// <br/>gets a component from the appropriate pool array (checks PerEmitterPools)
+    /// <br/>includes creating a new one if necessary as well as taking one from the active list if the max number active has been exceeded
     /// </summary>
     /// <returns>
     /// the ParticleSystemComponent to use
@@ -163,8 +161,7 @@ public partial class EmitterPool : BmSDK.Engine.Actor, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_OnParticleSystemFinished;
     /// <summary>
-    /// set to each pool component's finished delegate to return it to the pool
-    /// for custom lifetime PSCs, must be called manually when done with the component
+    /// set to each pool component's finished delegate to return it to the pool for custom lifetime PSCs, must be called manually when done with the component
     /// </summary>
     public unsafe virtual void OnParticleSystemFinished(BmSDK.Engine.ParticleSystemComponent PSC)
     {
@@ -286,9 +283,7 @@ public partial class EmitterPool : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// The ideal number of StaticMeshComponents and MaterialInstanceConstants.
-    /// If their counts are greater than this for more than ReductionTime, then
-    /// they will be chopped down to their respective settings.
+    /// The ideal number of StaticMeshComponents and MaterialInstanceConstants. If their counts are greater than this for more than ReductionTime, then they will be chopped down to their respective settings.
     /// </summary>
     public unsafe int IdealStaticMeshComponents
     {

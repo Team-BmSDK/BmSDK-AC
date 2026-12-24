@@ -42,8 +42,7 @@ public partial interface OnlineAccountInterface : BmSDK.Interface
     public unsafe bool RenameLocalAccount(BmSDK.FString NewUserName, BmSDK.FString OldUserName, BmSDK.FString Password = default);
 
     /// <summary>
-    /// Creates a non-networked account on the local system. Password is only used
-    /// when supplied. Otherwise the account is not secured.
+    /// Creates a non-networked account on the local system. Password is only used when supplied. Otherwise the account is not secured.
     /// </summary>
     /// <param name="UserName">
     /// the unique nickname of the account

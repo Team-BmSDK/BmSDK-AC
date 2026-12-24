@@ -92,9 +92,7 @@ public partial class ParticleModuleTypeDataAnimTrail : BmSDK.Engine.ParticleModu
     }
 
     /// <summary>
-    /// If true, when the system is deactivated, mark trails as dead.
-    /// This means they will still render, but will not have more particles
-    /// added to them, even if the system re-activates...
+    /// If true, when the system is deactivated, mark trails as dead. This means they will still render, but will not have more particles added to them, even if the system re-activates...
     /// </summary>
     public unsafe bool bDeadTrailsOnDeactivate
     {
@@ -166,8 +164,7 @@ public partial class ParticleModuleTypeDataAnimTrail : BmSDK.Engine.ParticleModu
     }
 
     /// <summary>
-    /// The (estimated) covered distance to tile the 2nd UV set at.
-    /// If 0.0, a second UV set will not be passed in.
+    /// The (estimated) covered distance to tile the 2nd UV set at. If 0.0, a second UV set will not be passed in.
     /// </summary>
     public unsafe float TilingDistance
     {
@@ -177,7 +174,7 @@ public partial class ParticleModuleTypeDataAnimTrail : BmSDK.Engine.ParticleModu
 
     /// <summary>
     /// The distance step size for tessellation.
-    /// # Tessellation Points = Trunc((Distance Between Spawned Particles) / DistanceTessellationStepSize))
+    /// <br/># Tessellation Points = Trunc((Distance Between Spawned Particles) / DistanceTessellationStepSize))
     /// </summary>
     public unsafe float DistanceTessellationStepSize
     {
@@ -187,8 +184,8 @@ public partial class ParticleModuleTypeDataAnimTrail : BmSDK.Engine.ParticleModu
 
     /// <summary>
     /// The tangent scalar for tessellation.
-    /// Angles between tangent A and B are mapped to [0.0f .. 1.0f]
-    /// This is then multiplied by TangentTessellationScalar to give the number of points to tessellate
+    /// <br/>Angles between tangent A and B are mapped to [0.0f .. 1.0f]
+    /// <br/>This is then multiplied by TangentTessellationScalar to give the number of points to tessellate
     /// </summary>
     public unsafe float TangentTessellationScalar
     {

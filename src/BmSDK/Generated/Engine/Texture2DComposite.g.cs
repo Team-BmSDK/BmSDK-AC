@@ -80,8 +80,7 @@ public partial class Texture2DComposite : BmSDK.Engine.Texture, BmSDK.IGameObjec
     }
 
     /// <summary>
-    /// Optional max texture size clamp for the composite texture. A value of 0 is ignored and
-    /// defaults to deriving the texture size using texture LOD bias settings from the source textures
+    /// Optional max texture size clamp for the composite texture. A value of 0 is ignored and defaults to deriving the texture size using texture LOD bias settings from the source textures
     /// </summary>
     public unsafe int MaxTextureSize
     {

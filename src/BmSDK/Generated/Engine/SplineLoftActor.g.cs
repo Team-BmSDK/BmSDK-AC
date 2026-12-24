@@ -139,7 +139,7 @@ public partial class SplineLoftActor : BmSDK.Engine.SplineActor, BmSDK.IGameObje
 
     /// <summary>
     /// Mesh to deform along spline
-    /// This must be set to have a visual mesh viewable in the world
+    /// <br/>This must be set to have a visual mesh viewable in the world
     /// </summary>
     public unsafe BmSDK.Engine.StaticMesh DeformMesh
     {

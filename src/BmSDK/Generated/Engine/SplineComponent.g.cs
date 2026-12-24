@@ -77,8 +77,7 @@ public partial class SplineComponent : BmSDK.Engine.PrimitiveComponent, BmSDK.IG
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FInterpCurveVector>(Ptr + 404);
 
     /// <summary>
-    /// This is how curvy this spline is. 1.0f is straight and anything below that is curvy!
-    /// We are doing a simplistic calculate of: vsize(points) / Length Of Spline
+    /// This is how curvy this spline is. 1.0f is straight and anything below that is curvy! We are doing a simplistic calculate of: vsize(points) / Length Of Spline
     /// </summary>
     public unsafe float SplineCurviness
     {

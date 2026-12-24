@@ -1,8 +1,7 @@
 namespace BmSDK.Engine;
 
 /// <summary>
-/// This class is responsible for mapping properties in an OnlineGameSettings
-/// object to something that the UI system can consume.
+/// This class is responsible for mapping properties in an OnlineGameSettings object to something that the UI system can consume.
 /// </summary>
 public partial class UIDataProvider_OnlineProfileSettings : BmSDK.Engine.UIDataProvider_OnlinePlayerStorage, BmSDK.IGameObject
 {

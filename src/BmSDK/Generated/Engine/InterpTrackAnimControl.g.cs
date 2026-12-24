@@ -151,7 +151,7 @@ public partial class InterpTrackAnimControl : BmSDK.Engine.InterpTrackFloatBase,
 
     /// <summary>
     /// Name of slot to use when playing animation. Passed to Actor.
-    /// When multiple tracks use the same slot name, they are each given a different ChannelIndex when SetAnimPosition is called.
+    /// <br/>When multiple tracks use the same slot name, they are each given a different ChannelIndex when SetAnimPosition is called.
     /// </summary>
     public unsafe BmSDK.FName SlotName
     {

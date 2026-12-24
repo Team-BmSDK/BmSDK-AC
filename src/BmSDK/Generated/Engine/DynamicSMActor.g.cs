@@ -1,8 +1,7 @@
 namespace BmSDK.Engine;
 
 /// <summary>
-/// A non-static version of StaticMeshActor. This class is abstract, but used as a
-/// base class for things like KActor and InterpActor.
+/// A non-static version of StaticMeshActor. This class is abstract, but used as a base class for things like KActor and InterpActor.
 /// </summary>
 public partial class DynamicSMActor : BmSDK.Engine.Actor, BmSDK.IGameObject
 {
@@ -72,7 +71,7 @@ public partial class DynamicSMActor : BmSDK.Engine.Actor, BmSDK.IGameObject
     private static BmSDK.Function __fn_SetLightEnvironmentToNotBeDynamic;
     /// <summary>
     /// This will turn "off" the light environment so it will no longer update.
-    /// This is useful for having a Timer call this once something has come to a stop and doesn't need 100% correct lighting.
+    /// <br/>This is useful for having a Timer call this once something has come to a stop and doesn't need 100% correct lighting.
     /// </summary>
     public unsafe virtual void SetLightEnvironmentToNotBeDynamic()
     {

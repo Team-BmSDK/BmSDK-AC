@@ -2,8 +2,8 @@ namespace BmSDK.Engine;
 
 /// <summary>
 /// a bounding volume
-/// used to block certain classes of actors
-/// primary use is to provide collision for non-zero extent traces around static meshes
+/// <br/>used to block certain classes of actors
+/// <br/>primary use is to provide collision for non-zero extent traces around static meshes
 /// </summary>
 public partial class BlockingVolume : BmSDK.Engine.Volume, BmSDK.IGameObject
 {

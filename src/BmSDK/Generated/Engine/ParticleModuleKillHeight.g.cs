@@ -87,7 +87,7 @@ public partial class ParticleModuleKillHeight : BmSDK.Engine.ParticleModuleKillB
 
     /// <summary>
     /// If TRUE, the plane should be considered a floor - ie kill anything BELOW it.
-    /// If FALSE, if is a ceiling - ie kill anything ABOVE it.
+    /// <br/>If FALSE, if is a ceiling - ie kill anything ABOVE it.
     /// </summary>
     public unsafe bool bFloor
     {

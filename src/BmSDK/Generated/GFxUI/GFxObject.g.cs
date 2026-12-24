@@ -75,8 +75,7 @@ public partial class GFxObject : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.FName __name_WidgetUnloaded;
     /// <summary>
-    /// Callback when a child widget with enableInitCallback set to TRUE is unloaded within the path bound to this widget via GFxMoviePlayer::SetWidgetPathBinding().
-    /// Returns TRUE if the widget was handled, FALSE if not.
+    /// Callback when a child widget with enableInitCallback set to TRUE is unloaded within the path bound to this widget via GFxMoviePlayer::SetWidgetPathBinding(). Returns TRUE if the widget was handled, FALSE if not.
     /// </summary>
     public unsafe virtual bool WidgetUnloaded(BmSDK.FName WidgetName, BmSDK.FName WidgetPath, BmSDK.GFxUI.GFxObject Widget)
     {
@@ -92,8 +91,7 @@ public partial class GFxObject : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.FName __name_WidgetInitialized;
     /// <summary>
-    /// Callback when a child widget is initialized within the path bound to this widget via GFxMoviePlayer::SetWidgetPathBinding(). Allows for GFxObject subclasses that encapsulate
-    /// functionality to handle their own initialization for child widgets, instead of the GFxMoviePlayer. Returns TRUE if the widget was handled, FALSE if not.
+    /// Callback when a child widget is initialized within the path bound to this widget via GFxMoviePlayer::SetWidgetPathBinding(). Allows for GFxObject subclasses that encapsulate functionality to handle their own initialization for child widgets, instead of the GFxMoviePlayer. Returns TRUE if the widget was handled, FALSE if not.
     /// </summary>
     public unsafe virtual bool WidgetInitialized(BmSDK.FName WidgetName, BmSDK.FName WidgetPath, BmSDK.GFxUI.GFxObject Widget)
     {

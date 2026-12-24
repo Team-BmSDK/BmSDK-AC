@@ -1,8 +1,7 @@
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Event triggered by AI when an actor along a route is reached.
-/// Firing the event at the proper time should be handled by game code.
+/// Event triggered by AI when an actor along a route is reached. Firing the event at the proper time should be handled by game code.
 /// </summary>
 public partial class SeqEvent_AIReachedRouteActor : BmSDK.Engine.SequenceEvent, BmSDK.IGameObject
 {

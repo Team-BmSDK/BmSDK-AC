@@ -72,17 +72,19 @@ public partial class ParticleModuleOrientationAxisLock : BmSDK.Engine.ParticleMo
 
     /// <summary>
     /// The lock axis flag setting.
-    /// Can be one of the following:
-    /// EPAL_NONE No locking to an axis.
-    /// EPAL_X Lock the sprite facing towards +X.
-    /// EPAL_Y Lock the sprite facing towards +Y.
-    /// EPAL_Z Lock the sprite facing towards +Z.
-    /// EPAL_NEGATIVE_X Lock the sprite facing towards -X.
-    /// EPAL_NEGATIVE_Y Lock the sprite facing towards -Y.
-    /// EPAL_NEGATIVE_Z Lock the sprite facing towards -Z.
-    /// EPAL_ROTATE_X Lock the sprite rotation on the X-axis.
-    /// EPAL_ROTATE_Y Lock the sprite rotation on the Y-axis.
-    /// EPAL_ROTATE_Z Lock the sprite rotation on the Z-axis.
+    /// <br/>Can be one of the following:
+    /// <list type="bullet">
+    /// <item>EPAL_NONE No locking to an axis.</item>
+    /// <item>EPAL_X Lock the sprite facing towards +X.</item>
+    /// <item>EPAL_Y Lock the sprite facing towards +Y.</item>
+    /// <item>EPAL_Z Lock the sprite facing towards +Z.</item>
+    /// <item>EPAL_NEGATIVE_X Lock the sprite facing towards -X.</item>
+    /// <item>EPAL_NEGATIVE_Y Lock the sprite facing towards -Y.</item>
+    /// <item>EPAL_NEGATIVE_Z Lock the sprite facing towards -Z.</item>
+    /// <item>EPAL_ROTATE_X Lock the sprite rotation on the X-axis.</item>
+    /// <item>EPAL_ROTATE_Y Lock the sprite rotation on the Y-axis.</item>
+    /// <item>EPAL_ROTATE_Z Lock the sprite rotation on the Z-axis.</item>
+    /// </list>
     /// </summary>
     public unsafe BmSDK.Engine.ParticleModuleOrientationAxisLock.EParticleAxisLock LockAxisFlags
     {

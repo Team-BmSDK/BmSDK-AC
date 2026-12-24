@@ -71,8 +71,7 @@ public partial class FaceFXAnimSet : BmSDK.GameObject, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// Default FaceFXAsset to use when editing this FaceFXAnimSet etc.
-    /// Is the one that was used as the basis for creating this AnimSet.
+    /// Default FaceFXAsset to use when editing this FaceFXAnimSet etc. Is the one that was used as the basis for creating this AnimSet.
     /// </summary>
     public unsafe BmSDK.Engine.FaceFXAsset DefaultFaceFXAsset
     {
@@ -90,8 +89,7 @@ public partial class FaceFXAnimSet : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Internal use. Raw bytes of the FaceFX AnimSet.
-    /// This only stays loaded in the editor.
+    /// Internal use. Raw bytes of the FaceFX AnimSet. This only stays loaded in the editor.
     /// </summary>
     public unsafe BmSDK.TArray<byte> RawFaceFXAnimSetBytes
     {
@@ -100,8 +98,7 @@ public partial class FaceFXAnimSet : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Internal use. Raw bytes of the FaceFX Studio mini session for this AnimSet.
-    /// This only stays loaded in the editor.
+    /// Internal use. Raw bytes of the FaceFX Studio mini session for this AnimSet. This only stays loaded in the editor.
     /// </summary>
     public unsafe BmSDK.TArray<byte> RawFaceFXMiniSessionBytes
     {

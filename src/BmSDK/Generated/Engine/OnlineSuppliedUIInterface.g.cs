@@ -6,8 +6,7 @@ namespace BmSDK.Engine;
 public partial interface OnlineSuppliedUIInterface : BmSDK.Interface
 {
     /// <summary>
-    /// Shows the platform supplied matchmaking UI. This will eventually either the JoinOnlineGameComplete
-    /// or CreateOnlineGameComplete delegates, depending on if it's server or client
+    /// Shows the platform supplied matchmaking UI. This will eventually either the JoinOnlineGameComplete or CreateOnlineGameComplete delegates, depending on if it's server or client
     /// </summary>
     /// <param name="SearchingPlayerNum">
     /// the index of the player searching for a match
@@ -46,8 +45,7 @@ public partial interface OnlineSuppliedUIInterface : BmSDK.Interface
     /// the array of unique ids to show stats for
     /// </param>
     /// <param name="StatsRead">
-    /// holds the definitions of the tables to show the data for
-    /// (note that no results will be filled out)
+    /// holds the definitions of the tables to show the data for (note that no results will be filled out)
     /// </param>
     /// <returns>
     /// TRUE if the call is successful, FALSE otherwise

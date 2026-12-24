@@ -2,12 +2,7 @@ namespace BmSDK.Engine;
 
 /// <summary>
 /// Useful for flying or swimming
-/// Defines "reachable" area by growing collision cylinder from initial
-/// radius/height specified by LD, until an obstruction is reached.
-/// VolumePathNodes can reach any NavigationPath within their volume, as
-/// well as other VolumePathNodes with overlapping cylinders.
-/// NavigationPoints directly below the volumepathnode cylinder will also
-/// be tested for connectivity during path building.
+/// <br/>Defines "reachable" area by growing collision cylinder from initial radius/height specified by LD, until an obstruction is reached. VolumePathNodes can reach any NavigationPath within their volume, as well as other VolumePathNodes with overlapping cylinders. NavigationPoints directly below the volumepathnode cylinder will also be tested for connectivity during path building.
 /// </summary>
 public partial class VolumePathNode : BmSDK.Engine.PathNode, BmSDK.IGameObject
 {
@@ -80,9 +75,8 @@ public partial class VolumePathNode : BmSDK.Engine.PathNode, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// when path building, the cylinder starts at this size and does traces/point checks to refine
-    /// to a size that isn't embedded in world geometry
-    /// can be modified by LDs to adjust building behavior
+    /// when path building, the cylinder starts at this size and does traces/point checks to refine to a size that isn't embedded in world geometry
+    /// <br/>can be modified by LDs to adjust building behavior
     /// </summary>
     public unsafe float StartingRadius
     {
@@ -91,9 +85,8 @@ public partial class VolumePathNode : BmSDK.Engine.PathNode, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// when path building, the cylinder starts at this size and does traces/point checks to refine
-    /// to a size that isn't embedded in world geometry
-    /// can be modified by LDs to adjust building behavior
+    /// when path building, the cylinder starts at this size and does traces/point checks to refine to a size that isn't embedded in world geometry
+    /// <br/>can be modified by LDs to adjust building behavior
     /// </summary>
     public unsafe float StartingHeight
     {

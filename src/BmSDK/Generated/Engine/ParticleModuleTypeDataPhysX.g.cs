@@ -80,9 +80,7 @@ public partial class ParticleModuleTypeDataPhysX : BmSDK.Engine.ParticleModuleTy
     public partial record struct FPhysXEmitterVerticalLodProperties
     {
         /// <summary>
-        /// Priority for removing old particles from this emitter.
-        /// Relative low values give other emitters precedence for giving
-        /// up old particles.
+        /// Priority for removing old particles from this emitter. Relative low values give other emitters precedence for giving up old particles.
         /// </summary>
         public unsafe float WeightForFifo
         {
@@ -91,9 +89,7 @@ public partial class ParticleModuleTypeDataPhysX : BmSDK.Engine.ParticleModuleTy
         }
 
         /// <summary>
-        /// Priority for spawn time particle culling and lifetime reduction.
-        /// Relative low values give other emitters precedence for dropping
-        /// particles and reducing lifetimes at spawn time.
+        /// Priority for spawn time particle culling and lifetime reduction. Relative low values give other emitters precedence for dropping particles and reducing lifetimes at spawn time.
         /// </summary>
         public unsafe float WeightForSpawnLod
         {
@@ -115,10 +111,7 @@ public partial class ParticleModuleTypeDataPhysX : BmSDK.Engine.ParticleModuleTy
         }
 
         /// <summary>
-        /// Defines the fraction of the particle lifetime that is used for
-        /// early fading out. This setting should correspond with
-        /// the time span which is used to fade out particles, reducing
-        /// size or opacity. Range: [0,1]
+        /// Defines the fraction of the particle lifetime that is used for early fading out. This setting should correspond with the time span which is used to fade out particles, reducing size or opacity. Range: [0,1]
         /// </summary>
         public unsafe float RelativeFadeoutTime
         {

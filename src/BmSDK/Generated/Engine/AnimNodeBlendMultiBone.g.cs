@@ -80,9 +80,7 @@ public partial class AnimNodeBlendMultiBone : BmSDK.Engine.AnimNodeBlendBase, Bm
     }
 
     /// <summary>
-    /// Indices of bones required from Source (at LOD 0), if Target's weight is 1.0.
-    /// Bones are only in this array if their per-bone weight is &lt;1.0 (or they have a child in the array).
-    /// Indices should be strictly increasing.
+    /// Indices of bones required from Source (at LOD 0), if Target's weight is 1.0. Bones are only in this array if their per-bone weight is &lt;1.0 (or they have a child in the array). Indices should be strictly increasing.
     /// </summary>
     public unsafe BmSDK.TArray<byte> SourceRequiredBones
     {
@@ -139,9 +137,7 @@ public partial class AnimNodeBlendMultiBone : BmSDK.Engine.AnimNodeBlendBase, Bm
         }
 
         /// <summary>
-        /// Indices of bones required from Target (at LOD 0), if Target's weight is &gt;0.0.
-        /// Bones are only in this array if their per-bone weight is &gt;0.0 (or they have a child in the array).
-        /// Indices should be strictly increasing.
+        /// Indices of bones required from Target (at LOD 0), if Target's weight is &gt;0.0. Bones are only in this array if their per-bone weight is &gt;0.0 (or they have a child in the array). Indices should be strictly increasing.
         /// </summary>
         public unsafe BmSDK.TArray<byte> TargetRequiredBones
         {

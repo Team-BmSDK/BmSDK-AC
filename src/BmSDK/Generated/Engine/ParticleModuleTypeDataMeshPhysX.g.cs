@@ -74,8 +74,7 @@ public partial class ParticleModuleTypeDataMeshPhysX : BmSDK.Engine.ParticleModu
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// Methods for simulating the rotation of small differently
-    /// shaped objects using particles.
+    /// Methods for simulating the rotation of small differently shaped objects using particles.
     /// </summary>
     public enum EPhysXMeshRotationMethod : byte
     {

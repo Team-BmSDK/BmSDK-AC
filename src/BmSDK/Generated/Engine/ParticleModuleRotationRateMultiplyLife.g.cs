@@ -72,7 +72,7 @@ public partial class ParticleModuleRotationRateMultiplyLife : BmSDK.Engine.Parti
 
     /// <summary>
     /// The scale factor that should be applied to the rotation rate.
-    /// The value is retrieved using the RelativeTime of the particle.
+    /// <br/>The value is retrieved using the RelativeTime of the particle.
     /// </summary>
     public unsafe ref BmSDK.DistributionFloat.FRawDistributionFloat LifeMultiplier
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.DistributionFloat.FRawDistributionFloat>(Ptr + 56);

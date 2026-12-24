@@ -81,7 +81,7 @@ public partial class InterpTrackToggle : BmSDK.Engine.InterpTrack, BmSDK.IGameOb
 
     /// <summary>
     /// If true, the track will call ActivateSystem on the emitter each update (the old 'incorrect' behavior).
-    /// If false (the default), the System will only be activated if it was previously inactive.
+    /// <br/>If false (the default), the System will only be activated if it was previously inactive.
     /// </summary>
     public unsafe bool bActivateSystemEachUpdate
     {

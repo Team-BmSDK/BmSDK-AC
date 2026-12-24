@@ -1,9 +1,7 @@
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Actual interpolation data, containing keyframe tracks, event tracks etc.
-/// This does not contain any Actor references or state, so can safely be stored in
-/// packages, shared between multiple Actors/SeqAct_Interps etc.
+/// Actual interpolation data, containing keyframe tracks, event tracks etc. This does not contain any Actor references or state, so can safely be stored in packages, shared between multiple Actors/SeqAct_Interps etc.
 /// </summary>
 public partial class InterpData : BmSDK.Engine.SequenceVariable, BmSDK.IGameObject
 {

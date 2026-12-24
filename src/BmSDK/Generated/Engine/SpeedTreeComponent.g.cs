@@ -327,8 +327,7 @@ public partial class SpeedTreeComponent : BmSDK.Engine.PrimitiveComponent, BmSDK
     public enum ESpeedTreeMeshType : byte
     {
         /// <summary>
-        /// Have to use a min that is one less than the real min,
-        /// Since we can't assign enums to other enums in UnrealScript
+        /// Have to use a min that is one less than the real min, Since we can't assign enums to other enums in UnrealScript
         /// </summary>
         STMT_MinMinusOne = 0,
         STMT_Branches1 = 1,

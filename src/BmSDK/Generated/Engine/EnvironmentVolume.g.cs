@@ -1,8 +1,7 @@
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Used to define certain gameplay areas, and has optional support for interacting with the NavMesh
-/// (To block some types of enemies from pathing through it).
+/// Used to define certain gameplay areas, and has optional support for interacting with the NavMesh (To block some types of enemies from pathing through it).
 /// </summary>
 public partial class EnvironmentVolume : BmSDK.Engine.Volume, BmSDK.Engine.Interface_NavMeshPathObstacle, BmSDK.Engine.Interface_NavMeshPathObject, BmSDK.IGameObject
 {
@@ -128,8 +127,7 @@ public partial class EnvironmentVolume : BmSDK.Engine.Volume, BmSDK.Engine.Inter
     }
 
     /// <summary>
-    /// Keep track is NavMesh is split by this volume to affect AI pathing.
-    /// Change this through SetSplitNavMesh()
+    /// Keep track is NavMesh is split by this volume to affect AI pathing. Change this through SetSplitNavMesh()
     /// </summary>
     public unsafe bool bSplitNavMesh
     {

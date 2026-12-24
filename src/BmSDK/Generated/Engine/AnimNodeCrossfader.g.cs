@@ -1,9 +1,7 @@
 namespace BmSDK.Engine;
 
 /// <summary>
-/// This single node allows to crossfade between 2 animations through script control.
-/// A typical usage scenario would be to blend between 2 player idle animations.
-/// This blend requires 2 AnimNodeSequence as childs, you cannot connect 2 blends nor any other node types.
+/// This single node allows to crossfade between 2 animations through script control. A typical usage scenario would be to blend between 2 player idle animations. This blend requires 2 AnimNodeSequence as childs, you cannot connect 2 blends nor any other node types.
 /// </summary>
 public partial class AnimNodeCrossfader : BmSDK.Engine.AnimNodeBlend, BmSDK.IGameObject
 {

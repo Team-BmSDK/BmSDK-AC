@@ -183,8 +183,7 @@ public partial class DataStoreClient : BmSDK.Engine.UIRoot, BmSDK.IGameObject
     /// Creates and initializes an instance of the data store class specified.
     /// </summary>
     /// <param name="DataStoreClass">
-    /// the data store class to create an instance of. DataStoreClass should be a child class
-    /// of UUIDataStore
+    /// the data store class to create an instance of. DataStoreClass should be a child class of UUIDataStore
     /// </param>
     /// <returns>
     /// a pointer to an instance of the data store class specified.
@@ -217,8 +216,7 @@ public partial class DataStoreClient : BmSDK.Engine.UIRoot, BmSDK.IGameObject
     /// used for resolving the correct data stores in split-screen games.
     /// </param>
     /// <returns>
-    /// a pointer to the data store that has a Tag corresponding to DataStoreTag, or NULL if no data
-    /// were found with that tag.
+    /// a pointer to the data store that has a Tag corresponding to DataStoreTag, or NULL if no data were found with that tag.
     /// </returns>
     public unsafe virtual BmSDK.Engine.UIDataStore FindDataStore(BmSDK.FName DataStoreTag, BmSDK.Engine.LocalPlayer PlayerOwner = default)
     {
@@ -257,8 +255,7 @@ public partial class DataStoreClient : BmSDK.Engine.UIRoot, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// List of data store class names that should be loaded at initialization time, but not created. Instances of these data
-    /// stores will be created as they are needed (i.e. PlayerOwner, etc.)
+    /// List of data store class names that should be loaded at initialization time, but not created. Instances of these data stores will be created as they are needed (i.e. PlayerOwner, etc.)
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.FString> PlayerDataStoreClassNames
     {

@@ -1,8 +1,7 @@
 namespace BmSDK.Engine;
 
 /// <summary>
-/// This is a movable blocking volume. It can be moved by matinee, being based on
-/// dynamic objects, etc.
+/// This is a movable blocking volume. It can be moved by matinee, being based on dynamic objects, etc.
 /// </summary>
 public partial class DynamicBlockingVolume : BmSDK.Engine.BlockingVolume, BmSDK.IGameObject
 {

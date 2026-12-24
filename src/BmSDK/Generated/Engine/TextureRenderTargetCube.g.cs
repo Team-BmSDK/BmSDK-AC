@@ -1,8 +1,7 @@
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Cube render target texture resource. This can be used as a target
-/// for rendering as well as rendered as a regular cube texture resource.
+/// Cube render target texture resource. This can be used as a target for rendering as well as rendered as a regular cube texture resource.
 /// </summary>
 public partial class TextureRenderTargetCube : BmSDK.Engine.TextureRenderTarget, BmSDK.IGameObject
 {

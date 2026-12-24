@@ -344,8 +344,7 @@ public partial class Settings : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Structure used to hold non-localized string data. Properties can be
-    /// arbitrary types.
+    /// Structure used to hold non-localized string data. Properties can be arbitrary types.
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 20)]
     public partial record struct FSettingsProperty
@@ -454,13 +453,11 @@ public partial class Settings : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Structure used to represent a string setting that has a restricted and
-    /// localized set of value strings. For instance:
+    /// Structure used to represent a string setting that has a restricted and localized set of value strings. For instance:
     /// <para/>
     /// GameType (id) Values = (0) Death Match, (1) Team Death Match, etc.
     /// <para/>
-    /// This allows strings to be transmitted using only 8 bytes and each string
-    /// is correct for the destination language irrespective of sender's language
+    /// This allows strings to be transmitted using only 8 bytes and each string is correct for the destination language irrespective of sender's language
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 12)]
     public partial record struct FLocalizedStringSetting

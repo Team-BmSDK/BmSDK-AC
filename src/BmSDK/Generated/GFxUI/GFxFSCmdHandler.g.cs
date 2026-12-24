@@ -1,8 +1,7 @@
 namespace BmSDK.GFxUI;
 
 /// <summary>
-/// GFxFSCmdHandler handles fscommand() calls from ActionScript, calling the
-/// FSCommand script event.
+/// GFxFSCmdHandler handles fscommand() calls from ActionScript, calling the FSCommand script event.
 /// </summary>
 public partial class GFxFSCmdHandler : BmSDK.GameObject, BmSDK.IGameObject
 {

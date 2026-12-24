@@ -2,7 +2,7 @@ namespace BmSDK.Engine;
 
 /// <summary>
 /// Filter class for filtering matinee groups.
-/// Used by the matinee editor to let users organize tracks/groups.
+/// <br/>Used by the matinee editor to let users organize tracks/groups.
 /// </summary>
 public partial class InterpFilter_Custom : BmSDK.Engine.InterpFilter, BmSDK.IGameObject
 {

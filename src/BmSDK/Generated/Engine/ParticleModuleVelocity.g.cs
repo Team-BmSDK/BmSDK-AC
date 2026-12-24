@@ -71,16 +71,14 @@ public partial class ParticleModuleVelocity : BmSDK.Engine.ParticleModuleVelocit
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// The velocity to apply to a particle when it is spawned.
-    /// Value is retrieved using the EmitterTime of the emitter.
+    /// The velocity to apply to a particle when it is spawned. Value is retrieved using the EmitterTime of the emitter.
     /// </summary>
     public unsafe ref BmSDK.DistributionVector.FRawDistributionVector StartVelocity
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.DistributionVector.FRawDistributionVector>(Ptr + 60);
 
     /// <summary>
     /// The velocity to apply to a particle along its radial direction.
-    /// Direction is determined by subtracting the location of the emitter from the particle location at spawn.
-    /// Value is retrieved using the EmitterTime of the emitter.
+    /// <br/>Direction is determined by subtracting the location of the emitter from the particle location at spawn. Value is retrieved using the EmitterTime of the emitter.
     /// </summary>
     public unsafe ref BmSDK.DistributionFloat.FRawDistributionFloat StartVelocityRadial
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.DistributionFloat.FRawDistributionFloat>(Ptr + 88);

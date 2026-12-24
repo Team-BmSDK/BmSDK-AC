@@ -77,23 +77,17 @@ public partial class TextureFlipBook : BmSDK.Engine.Texture2D, BmSDK.IGameObject
     /// FlipBookMethod
     /// <para/>
     /// This defines the order by which the images should be 'flipped through'
-    /// TFBM_UL_ROW Start upper-left, go across to the the right, go to
-    /// the next row down left-most and repeat.
-    /// TFBM_UL_COL Start upper-left, go down to the bottom, pop to the
-    /// top of the next column to the right and repeat.
-    /// TFBM_UR_ROW Start upper-right, go across to the the left, go to
-    /// the next row down right-most and repeat.
-    /// TFBM_UR_COL Start upper-right, go down to the bottom, pop to the
-    /// top of the next column to the left and repeat.
-    /// TFBM_LL_ROW Start lower-left, go across to the the right, go to
-    /// the next row up left-most and repeat.
-    /// TFBM_LL_COL Start lower-left, go up to the top, pop to the
-    /// bottom of the next column to the right and repeat.
-    /// TFBM_LR_ROW Start lower-right, go across to the the left, go to
-    /// the next row up left-most and repeat.
-    /// TFBM_LR_COL Start lower-right, go up to the top, pop to the
-    /// bottom of the next column to the left and repeat.
-    /// TFBM_RANDOM Randomly select the next image
+    /// <list type="bullet">
+    /// <item>TFBM_UL_ROW Start upper-left, go across to the the right, go to the next row down left-most and repeat.</item>
+    /// <item>TFBM_UL_COL Start upper-left, go down to the bottom, pop to the top of the next column to the right and repeat.</item>
+    /// <item>TFBM_UR_ROW Start upper-right, go across to the the left, go to the next row down right-most and repeat.</item>
+    /// <item>TFBM_UR_COL Start upper-right, go down to the bottom, pop to the top of the next column to the left and repeat.</item>
+    /// <item>TFBM_LL_ROW Start lower-left, go across to the the right, go to the next row up left-most and repeat.</item>
+    /// <item>TFBM_LL_COL Start lower-left, go up to the top, pop to the bottom of the next column to the right and repeat.</item>
+    /// <item>TFBM_LR_ROW Start lower-right, go across to the the left, go to the next row up left-most and repeat.</item>
+    /// <item>TFBM_LR_COL Start lower-right, go up to the top, pop to the bottom of the next column to the left and repeat.</item>
+    /// <item>TFBM_RANDOM Randomly select the next image</item>
+    /// </list>
     /// </summary>
     public enum TextureFlipBookMethod : byte
     {

@@ -72,7 +72,7 @@ public partial class ParticleModuleMaterialByParameter : BmSDK.Engine.ParticleMo
 
     /// <summary>
     /// For Sprite and SubUV emitters only the first entry in these arrays will be valid.
-    /// For Mesh emitters the code will try to match the order of the materials to the ones in the mesh material arrays.
+    /// <br/>For Mesh emitters the code will try to match the order of the materials to the ones in the mesh material arrays.
     /// <para/>
     /// See: UParticleModuleMaterialByParameter::Update
     /// </summary>

@@ -71,19 +71,15 @@ public partial class ParticleModuleAcceleration : BmSDK.Engine.ParticleModuleAcc
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// The initial acceleration of the particle.
-    /// Value is obtained using the EmitterTime at particle spawn.
-    /// Each frame, the current and base velocity of the particle
-    /// is then updated using the formula
-    /// velocity += acceleration * DeltaTime
-    /// where DeltaTime is the time passed since the last frame.
+    /// The initial acceleration of the particle. Value is obtained using the EmitterTime at particle spawn. Each frame, the current and base velocity of the particle is then updated using the formula
+    /// <br/>velocity += acceleration * DeltaTime
+    /// <br/>where DeltaTime is the time passed since the last frame.
     /// </summary>
     public unsafe ref BmSDK.DistributionVector.FRawDistributionVector Acceleration
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.DistributionVector.FRawDistributionVector>(Ptr + 60);
 
     /// <summary>
-    /// If true, then apply the particle system components scale
-    /// to the acceleration value.
+    /// If true, then apply the particle system components scale to the acceleration value.
     /// </summary>
     public unsafe bool bApplyOwnerScale
     {

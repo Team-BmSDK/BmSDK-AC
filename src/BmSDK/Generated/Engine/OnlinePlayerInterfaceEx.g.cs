@@ -1,9 +1,7 @@
 namespace BmSDK.Engine;
 
 /// <summary>
-/// This interface provides extended player functionality not supported by
-/// all platforms. The OnlineSubsystem will return NULL when requesting this
-/// interface on a platform where it is not supporeted.
+/// This interface provides extended player functionality not supported by all platforms. The OnlineSubsystem will return NULL when requesting this interface on a platform where it is not supporeted.
 /// </summary>
 public partial interface OnlinePlayerInterfaceEx : BmSDK.Interface
 {
@@ -47,8 +45,7 @@ public partial interface OnlinePlayerInterfaceEx : BmSDK.Interface
     public unsafe void OnProfileDataChanged();
 
     /// <summary>
-    /// Checks the device id to determine if it is still valid (could be removed) and/or
-    /// if there is enough space on the specified device
+    /// Checks the device id to determine if it is still valid (could be removed) and/or if there is enough space on the specified device
     /// </summary>
     /// <param name="DeviceID">
     /// the device to check
@@ -85,8 +82,7 @@ public partial interface OnlinePlayerInterfaceEx : BmSDK.Interface
     public unsafe void ClearDeviceSelectionDoneDelegate(byte LocalUserNum, System.IntPtr DeviceDelegate);
 
     /// <summary>
-    /// Adds the delegate used to notify the gameplay code that the user has completed
-    /// their device selection
+    /// Adds the delegate used to notify the gameplay code that the user has completed their device selection
     /// </summary>
     /// <param name="DeviceDelegate">
     /// the delegate to use for notifications

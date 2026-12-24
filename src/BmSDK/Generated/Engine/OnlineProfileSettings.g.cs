@@ -1,8 +1,7 @@
 namespace BmSDK.Engine;
 
 /// <summary>
-/// This class holds the data used in reading/writing online profile settings.
-/// Online profile settings are stored by an external service.
+/// This class holds the data used in reading/writing online profile settings. Online profile settings are stored by an external service.
 /// </summary>
 public partial class OnlineProfileSettings : BmSDK.Engine.OnlinePlayerStorage, BmSDK.IGameObject
 {
@@ -95,8 +94,7 @@ public partial class OnlineProfileSettings : BmSDK.Engine.OnlinePlayerStorage, B
     }
 
     /// <summary>
-    /// Enum of player's voice through speakers preference stored by the online service
-    /// Used with Profile ID PSI_VoiceThruSpeakers
+    /// Enum of player's voice through speakers preference stored by the online service Used with Profile ID PSI_VoiceThruSpeakers
     /// </summary>
     public enum EProfileVoiceThruSpeakersOptions : byte
     {
@@ -107,8 +105,7 @@ public partial class OnlineProfileSettings : BmSDK.Engine.OnlinePlayerStorage, B
     }
 
     /// <summary>
-    /// Enum of player's vibration preferences stored by the online service
-    /// Used with Profile ID PSI_ControllerVibration
+    /// Enum of player's vibration preferences stored by the online service Used with Profile ID PSI_ControllerVibration
     /// </summary>
     public enum EProfileControllerVibrationToggleOptions : byte
     {
@@ -120,8 +117,7 @@ public partial class OnlineProfileSettings : BmSDK.Engine.OnlinePlayerStorage, B
     }
 
     /// <summary>
-    /// Enum of player's omnidirectional evade preferences stored by the online service
-    /// Used with Profile ID OmniDirEvade
+    /// Enum of player's omnidirectional evade preferences stored by the online service Used with Profile ID OmniDirEvade
     /// </summary>
     public enum EProfileOmniDirEvadeOptions : byte
     {
@@ -131,8 +127,7 @@ public partial class OnlineProfileSettings : BmSDK.Engine.OnlinePlayerStorage, B
     }
 
     /// <summary>
-    /// Enum of player's X axis invert preferences stored by the online service
-    /// Used with Profile ID PSI_YInversion
+    /// Enum of player's X axis invert preferences stored by the online service Used with Profile ID PSI_YInversion
     /// </summary>
     public enum EProfileXInversionOptions : byte
     {
@@ -142,8 +137,7 @@ public partial class OnlineProfileSettings : BmSDK.Engine.OnlinePlayerStorage, B
     }
 
     /// <summary>
-    /// Enum of player's Y axis invert preferences stored by the online service
-    /// Used with Profile ID PSI_YInversion
+    /// Enum of player's Y axis invert preferences stored by the online service Used with Profile ID PSI_YInversion
     /// </summary>
     public enum EProfileYInversionOptions : byte
     {
@@ -153,8 +147,7 @@ public partial class OnlineProfileSettings : BmSDK.Engine.OnlinePlayerStorage, B
     }
 
     /// <summary>
-    /// Enum of player's race gas control preferences stored by the online service
-    /// Used with Profile ID PSI_RaceAcceleratorControl
+    /// Enum of player's race gas control preferences stored by the online service Used with Profile ID PSI_RaceAcceleratorControl
     /// </summary>
     public enum EProfileRaceAcceleratorControlOptions : byte
     {
@@ -164,8 +157,7 @@ public partial class OnlineProfileSettings : BmSDK.Engine.OnlinePlayerStorage, B
     }
 
     /// <summary>
-    /// Enum of player's race brake control preferences stored by the online service
-    /// Used with Profile ID PSI_RaceCameraLocation
+    /// Enum of player's race brake control preferences stored by the online service Used with Profile ID PSI_RaceCameraLocation
     /// </summary>
     public enum EProfileRaceBrakeControlOptions : byte
     {
@@ -175,8 +167,7 @@ public partial class OnlineProfileSettings : BmSDK.Engine.OnlinePlayerStorage, B
     }
 
     /// <summary>
-    /// Enum of player's race camera preferences stored by the online service
-    /// Used with Profile ID PSI_RaceCameraLocation
+    /// Enum of player's race camera preferences stored by the online service Used with Profile ID PSI_RaceCameraLocation
     /// </summary>
     public enum EProfileRaceCameraLocationOptions : byte
     {
@@ -187,8 +178,7 @@ public partial class OnlineProfileSettings : BmSDK.Engine.OnlinePlayerStorage, B
     }
 
     /// <summary>
-    /// Enum of player's car transmission preferences stored by the online service
-    /// Used with Profile ID PSI_RaceTransmission
+    /// Enum of player's car transmission preferences stored by the online service Used with Profile ID PSI_RaceTransmission
     /// </summary>
     public enum EProfileRaceTransmissionOptions : byte
     {
@@ -198,8 +188,7 @@ public partial class OnlineProfileSettings : BmSDK.Engine.OnlinePlayerStorage, B
     }
 
     /// <summary>
-    /// Enum of movement stick preferences stored by the online service
-    /// Used with Profile ID PSI_MovementControl
+    /// Enum of movement stick preferences stored by the online service Used with Profile ID PSI_MovementControl
     /// </summary>
     public enum EProfileMovementControlOptions : byte
     {
@@ -209,8 +198,7 @@ public partial class OnlineProfileSettings : BmSDK.Engine.OnlinePlayerStorage, B
     }
 
     /// <summary>
-    /// Enum of auto center preferences stored by the online service
-    /// Used with Profile ID PSI_AutoCenter
+    /// Enum of auto center preferences stored by the online service Used with Profile ID PSI_AutoCenter
     /// </summary>
     public enum EProfileAutoCenterOptions : byte
     {
@@ -220,8 +208,7 @@ public partial class OnlineProfileSettings : BmSDK.Engine.OnlinePlayerStorage, B
     }
 
     /// <summary>
-    /// Enum of auto aim preferences stored by the online service
-    /// Used with Profile ID PSI_AutoAim
+    /// Enum of auto aim preferences stored by the online service Used with Profile ID PSI_AutoAim
     /// </summary>
     public enum EProfileAutoAimOptions : byte
     {
@@ -231,8 +218,7 @@ public partial class OnlineProfileSettings : BmSDK.Engine.OnlinePlayerStorage, B
     }
 
     /// <summary>
-    /// Enum of team color preferences stored by the online service
-    /// Used with Profile ID PSI_PreferredColor1 &amp; PSI_PreferredColor2
+    /// Enum of team color preferences stored by the online service Used with Profile ID PSI_PreferredColor1 &amp; PSI_PreferredColor2
     /// </summary>
     public enum EProfilePreferredColorOptions : byte
     {
@@ -252,8 +238,7 @@ public partial class OnlineProfileSettings : BmSDK.Engine.OnlinePlayerStorage, B
     }
 
     /// <summary>
-    /// Enum of controller sensitivity profile values stored by the online service
-    /// Used with Profile ID PSI_ControllerSensitivity
+    /// Enum of controller sensitivity profile values stored by the online service Used with Profile ID PSI_ControllerSensitivity
     /// </summary>
     public enum EProfileControllerSensitivityOptions : byte
     {
@@ -264,8 +249,7 @@ public partial class OnlineProfileSettings : BmSDK.Engine.OnlinePlayerStorage, B
     }
 
     /// <summary>
-    /// Enum of difficulty profile values stored by the online service
-    /// Used with Profile ID PSI_GameDifficulty
+    /// Enum of difficulty profile values stored by the online service Used with Profile ID PSI_GameDifficulty
     /// </summary>
     public enum EProfileDifficultyOptions : byte
     {
@@ -286,9 +270,7 @@ public partial class OnlineProfileSettings : BmSDK.Engine.OnlinePlayerStorage, B
     }
 
     /// <summary>
-    /// These are the settings to use when no setting has been specified yet for
-    /// a given id. These values should be used by subclasses to fill in per game
-    /// default settings
+    /// These are the settings to use when no setting has been specified yet for a given id. These values should be used by subclasses to fill in per game default settings
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.OnlinePlayerStorage.FOnlineProfileSetting> DefaultSettings
     {

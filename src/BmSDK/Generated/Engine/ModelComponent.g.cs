@@ -71,8 +71,7 @@ public partial class ModelComponent : BmSDK.Engine.PrimitiveComponent, BmSDK.IGa
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// These mirror the C++ side properties. I'm making a class here so
-    /// ModelComponent will get the defaultprops from the PrimitiveComponent base class
+    /// These mirror the C++ side properties. I'm making a class here so ModelComponent will get the defaultprops from the PrimitiveComponent base class
     /// </summary>
     public unsafe BmSDK.GameObject Model
     {

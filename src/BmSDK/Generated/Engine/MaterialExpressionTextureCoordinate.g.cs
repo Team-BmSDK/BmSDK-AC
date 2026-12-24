@@ -99,7 +99,7 @@ public partial class MaterialExpressionTextureCoordinate : BmSDK.Engine.Material
 
     /// <summary>
     /// Would like to unmirror U or V
-    /// <br/>- if the texture is mirrored and if you would like to undo mirroring for this texture sample, use this to unmirror
+    /// <br/>if the texture is mirrored and if you would like to undo mirroring for this texture sample, use this to unmirror
     /// </summary>
     public unsafe bool UnMirrorU
     {

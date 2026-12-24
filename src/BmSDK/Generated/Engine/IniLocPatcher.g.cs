@@ -1,8 +1,7 @@
 namespace BmSDK.Engine;
 
 /// <summary>
-/// This class reads a set of files from Live/NP servers and uses it to
-/// update the game.
+/// This class reads a set of files from Live/NP servers and uses it to update the game.
 /// </summary>
 public partial class IniLocPatcher : BmSDK.GameObject, BmSDK.IGameObject
 {
@@ -76,8 +75,7 @@ public partial class IniLocPatcher : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_ProcessIniLocFile;
     /// <summary>
-    /// Takes the data, merges with the INI/Loc system, and then reloads the config for the
-    /// affected objects
+    /// Takes the data, merges with the INI/Loc system, and then reloads the config for the affected objects
     /// </summary>
     /// <param name="Filename">
     /// the name of the file being merged

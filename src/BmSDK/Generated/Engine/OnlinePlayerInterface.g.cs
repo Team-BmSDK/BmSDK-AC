@@ -2,8 +2,7 @@ namespace BmSDK.Engine;
 
 /// <summary>
 /// This interface provides accessors to the platform specific player methods.
-/// <br/>NOTE: All players are referenced by their controller number, which is
-/// zero on the PC.
+/// <br/>NOTE: All players are referenced by their controller number, which is zero on the PC.
 /// </summary>
 public partial interface OnlinePlayerInterface : BmSDK.Interface
 {
@@ -186,14 +185,12 @@ public partial interface OnlinePlayerInterface : BmSDK.Interface
     /// whether the user cancelled the input or not
     /// </param>
     /// <returns>
-    /// the string entered by the user. Note the string will be empty if it
-    /// fails validation
+    /// the string entered by the user. Note the string will be empty if it fails validation
     /// </returns>
     public unsafe BmSDK.FString GetKeyboardInputResults(out byte bWasCanceled);
 
     /// <summary>
-    /// Clears the delegate used to notify the gameplay code that the user has completed
-    /// their keyboard input
+    /// Clears the delegate used to notify the gameplay code that the user has completed their keyboard input
     /// </summary>
     /// <param name="InputDelegate">
     /// the delegate to use for notifications
@@ -201,8 +198,7 @@ public partial interface OnlinePlayerInterface : BmSDK.Interface
     public unsafe void ClearKeyboardInputDoneDelegate(System.IntPtr InputDelegate);
 
     /// <summary>
-    /// Adds the delegate used to notify the gameplay code that the user has completed
-    /// their keyboard input
+    /// Adds the delegate used to notify the gameplay code that the user has completed their keyboard input
     /// </summary>
     /// <param name="InputDelegate">
     /// the delegate to use for notifications
@@ -247,8 +243,7 @@ public partial interface OnlinePlayerInterface : BmSDK.Interface
     public unsafe bool ShowKeyboardUI(byte LocalUserNum, BmSDK.FString TitleText, BmSDK.FString DescriptionText, bool bIsPassword = default, bool bShouldValidate = default, BmSDK.FString DefaultText = default, int MaxResultLength = default);
 
     /// <summary>
-    /// Sets the online status information to use for the specified player. Used to
-    /// tell other players what the player is doing (playing, menus, away, etc.)
+    /// Sets the online status information to use for the specified player. Used to tell other players what the player is doing (playing, menus, away, etc.)
     /// </summary>
     /// <param name="LocalUserNum">
     /// the controller number of the associated user
@@ -265,8 +260,7 @@ public partial interface OnlinePlayerInterface : BmSDK.Interface
     public unsafe void SetOnlineStatus(byte LocalUserNum, int StatusId, out BmSDK.TArray<BmSDK.Engine.Settings.FLocalizedStringSetting> LocalizedStringSettings, out BmSDK.TArray<BmSDK.Engine.Settings.FSettingsProperty> Properties);
 
     /// <summary>
-    /// Copies the list of friends for the player previously retrieved from the online
-    /// service. The list can be retrieved in whole or in part.
+    /// Copies the list of friends for the player previously retrieved from the online service. The list can be retrieved in whole or in part.
     /// </summary>
     /// <param name="LocalUserNum">
     /// the user to read the friends list of
@@ -316,8 +310,7 @@ public partial interface OnlinePlayerInterface : BmSDK.Interface
     public unsafe void OnReadFriendsComplete(bool bWasSuccessful);
 
     /// <summary>
-    /// Starts an async task that retrieves the list of friends for the player from the
-    /// online service. The list can be retrieved in whole or in part.
+    /// Starts an async task that retrieves the list of friends for the player from the online service. The list can be retrieved in whole or in part.
     /// </summary>
     /// <param name="LocalUserNum">
     /// the user to read the friends list of
@@ -367,8 +360,7 @@ public partial interface OnlinePlayerInterface : BmSDK.Interface
     public unsafe void OnReadPlayerStorageForNetIdComplete(BmSDK.Engine.OnlineSubsystem.FUniqueNetId NetId, bool bWasSuccessful);
 
     /// <summary>
-    /// Searches the existing set of delegates for the one specified and removes it
-    /// from the list
+    /// Searches the existing set of delegates for the one specified and removes it from the list
     /// </summary>
     /// <param name="LocalUserNum">
     /// which user to watch for read complete notifications
@@ -402,7 +394,7 @@ public partial interface OnlinePlayerInterface : BmSDK.Interface
 
     /// <summary>
     /// Reads the online player storage data for a given local user
-    /// If a valid storage device ID is specified then data is also read from that device and the newer version is kept.
+    /// <br/>If a valid storage device ID is specified then data is also read from that device and the newer version is kept.
     /// </summary>
     /// <param name="LocalUserNum">
     /// the user that we are reading the data for
@@ -441,8 +433,7 @@ public partial interface OnlinePlayerInterface : BmSDK.Interface
     public unsafe BmSDK.Engine.OnlineProfileSettings GetProfileSettings(byte LocalUserNum);
 
     /// <summary>
-    /// Searches the existing set of delegates for the one specified and removes it
-    /// from the list
+    /// Searches the existing set of delegates for the one specified and removes it from the list
     /// </summary>
     /// <param name="LocalUserNum">
     /// which user to watch for read complete notifications
@@ -576,8 +567,7 @@ public partial interface OnlinePlayerInterface : BmSDK.Interface
     public unsafe bool IsFriend(byte LocalUserNum, BmSDK.Engine.OnlineSubsystem.FUniqueNetId PlayerID);
 
     /// <summary>
-    /// Determines whether the player is allowed to have their online presence
-    /// information shown to remote clients
+    /// Determines whether the player is allowed to have their online presence information shown to remote clients
     /// </summary>
     /// <param name="LocalUserNum">
     /// the controller number of the associated user
@@ -711,8 +701,7 @@ public partial interface OnlinePlayerInterface : BmSDK.Interface
     public unsafe void OnLoginFailed(byte LocalUserNum, BmSDK.Engine.OnlineSubsystem.EOnlineServerConnectionStatus ErrorCode);
 
     /// <summary>
-    /// Displays the UI that prompts the user for their login credentials. Each
-    /// platform handles the authentication of the user's data.
+    /// Displays the UI that prompts the user for their login credentials. Each platform handles the authentication of the user's data.
     /// </summary>
     /// <param name="bShowOnlineOnly">
     /// whether to only display online enabled profiles or not

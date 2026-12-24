@@ -75,8 +75,7 @@ public partial class AnimNodeBlend : BmSDK.Engine.AnimNodeBlendBase, BmSDK.IGame
     /// Set desired balance of this blend.
     /// </summary>
     /// <param name="BlendTarget">
-    /// Target amount of weight to put on Children(1) (second child). Between 0.0 and 1.0.
-    /// 1.0 means take all animation from second child.
+    /// Target amount of weight to put on Children(1) (second child). Between 0.0 and 1.0. 1.0 means take all animation from second child.
     /// </param>
     /// <param name="BlendTime">
     /// How long to take to get to BlendTarget.
@@ -121,9 +120,7 @@ public partial class AnimNodeBlend : BmSDK.Engine.AnimNodeBlendBase, BmSDK.IGame
     }
 
     /// <summary>
-    /// if TRUE, do not blend when the Skeletal Mesh is not visible.
-    /// Optimization to save on blending time when meshes are not rendered.
-    /// Instant switch instead.
+    /// if TRUE, do not blend when the Skeletal Mesh is not visible. Optimization to save on blending time when meshes are not rendered. Instant switch instead.
     /// </summary>
     public unsafe bool bSkipBlendWhenNotRendered
     {

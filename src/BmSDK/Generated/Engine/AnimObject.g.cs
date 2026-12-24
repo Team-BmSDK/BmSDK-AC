@@ -111,8 +111,7 @@ public partial class AnimObject : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Editor category for this object. Determines which animtree submenu this object
-    /// should be placed in
+    /// Editor category for this object. Determines which animtree submenu this object should be placed in
     /// </summary>
     public unsafe BmSDK.FString CategoryDesc
     {

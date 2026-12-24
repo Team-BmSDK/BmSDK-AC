@@ -73,8 +73,7 @@ public partial class LocalPlayer : BmSDK.Engine.Player, BmSDK.IGameObject
     private static BmSDK.Function __fn_GetNickname;
     /// <summary>
     /// retrieves this player's name/tag from the online subsytem
-    /// if this function returns a non-empty string, the returned name will replace the "Name" URL parameter
-    /// passed around in the level loading and connection code, which normally comes from DefaultEngine.ini
+    /// <br/>if this function returns a non-empty string, the returned name will replace the "Name" URL parameter passed around in the level loading and connection code, which normally comes from DefaultEngine.ini
     /// </summary>
     public unsafe virtual BmSDK.FString GetNickname()
     {
@@ -120,8 +119,7 @@ public partial class LocalPlayer : BmSDK.Engine.Player, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_SetControllerId;
     /// <summary>
-    /// Changes the ControllerId for this player; if the specified ControllerId is already taken by another player, changes the ControllerId
-    /// for the other player to the ControllerId currently in use by this player.
+    /// Changes the ControllerId for this player; if the specified ControllerId is already taken by another player, changes the ControllerId for the other player to the ControllerId currently in use by this player.
     /// </summary>
     /// <param name="NewControllerId">
     /// the ControllerId to assign to this player.
@@ -139,7 +137,7 @@ public partial class LocalPlayer : BmSDK.Engine.Player, BmSDK.IGameObject
     private static BmSDK.Function __fn_ClearPostProcessSettingsOverride;
     /// <summary>
     /// Stop overriding post process settings.
-    /// Will only affect active overrides -- in-progress blendouts are unaffected.
+    /// <br/>Will only affect active overrides -- in-progress blendouts are unaffected.
     /// </summary>
     /// <param name="BlendOutTime">
     /// The amount of time you want to take to recover from the override you are clearing.
@@ -185,11 +183,8 @@ public partial class LocalPlayer : BmSDK.Engine.Player, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_SendSplitJoin;
     /// <summary>
-    /// sends a splitscreen join command to the server to allow a splitscreen player to connect to the game
-    /// the client must already be connected to a server for this function to work
-    /// <br/>Note: this happens automatically for all viewports that exist during the initial server connect
-    /// so it's only necessary to manually call this for viewports created after that
-    /// if the join fails (because the server was full, for example) all viewports on this client will be disconnected
+    /// sends a splitscreen join command to the server to allow a splitscreen player to connect to the game the client must already be connected to a server for this function to work
+    /// <br/>Note: this happens automatically for all viewports that exist during the initial server connect so it's only necessary to manually call this for viewports created after that if the join fails (because the server was full, for example) all viewports on this client will be disconnected
     /// </summary>
     public unsafe virtual void SendSplitJoin()
     {
@@ -482,8 +477,7 @@ public partial class LocalPlayer : BmSDK.Engine.Player, BmSDK.IGameObject
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.LocalPlayer.FCurrentPostProcessVolumeInfo>(Ptr + 560);
 
     /// <summary>
-    /// Stack of active overrides. Restricting this to 1 "active" and have all others be fading out, though
-    /// it should be fairly easy to extend to allow gameplay to maintain multiple actives at once.
+    /// Stack of active overrides. Restricting this to 1 "active" and have all others be fading out, though it should be fairly easy to extend to allow gameplay to maintain multiple actives at once.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.LocalPlayer.FPostProcessSettingsOverride> ActivePPOverrides
     {

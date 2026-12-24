@@ -2,14 +2,9 @@ namespace BmSDK.Engine;
 
 /// <summary>
 /// Base for classes which provide data to the UI subsystem.
-/// A data store is how the UI references data in the game. Data stores allow the UI to reference game data in a safe
-/// manner, since they encapsulate lifetime management. A data store can be either persistent, in which case it is
-/// attached directly to the UIInteraction object and is available to all widgets, or it can be temporary, in which case
-/// it is attached to the current scene and is only accessible to the widgets contained by that scene.
+/// <br/>A data store is how the UI references data in the game. Data stores allow the UI to reference game data in a safe manner, since they encapsulate lifetime management. A data store can be either persistent, in which case it is attached directly to the UIInteraction object and is available to all widgets, or it can be temporary, in which case it is attached to the current scene and is only accessible to the widgets contained by that scene.
 /// <para/>
-/// Persistent data stores might track information such as UI data for all gametypes or characters. Temporary data
-/// stores might track stuff like the name that was entered into some UI value widget. Data stores can provide static
-/// information, such as the names of all gametypes, or dynamic information, such as the name of the current gametype.
+/// Persistent data stores might track information such as UI data for all gametypes or characters. Temporary data stores might track stuff like the name that was entered into some UI value widget. Data stores can provide static information, such as the names of all gametypes, or dynamic information, such as the name of the current gametype.
 /// </summary>
 public partial class UIDataStore : BmSDK.Engine.UIDataProvider, BmSDK.IGameObject
 {
@@ -87,8 +82,7 @@ public partial class UIDataStore : BmSDK.Engine.UIDataProvider, BmSDK.IGameObjec
     /// for data stores which contain nested providers, the provider that contains the data which changed.
     /// </param>
     /// <param name="ArrayIndex">
-    /// for collection fields, indicates which element was changed. value of INDEX_NONE indicates not an array
-    /// or that the entire array was updated.
+    /// for collection fields, indicates which element was changed. value of INDEX_NONE indicates not an array or that the entire array was updated.
     /// </param>
     public unsafe virtual void RefreshSubscribers(BmSDK.FName PropertyTag = default, bool bInvalidateValues = default, BmSDK.Engine.UIDataProvider SourceProvider = default, int ArrayIndex = default)
     {
@@ -121,8 +115,7 @@ public partial class UIDataStore : BmSDK.Engine.UIDataProvider, BmSDK.IGameObjec
 
     private static BmSDK.Function __fn_SubscriberDetached;
     /// <summary>
-    /// Notification that a subscriber is no longer using any values from this data store. Removes the subscriber's RefreshSubscriberValue method
-    /// from this data store's list of refresh notifies so that the subscriber no longer refreshes its value when the data store's value changes.
+    /// Notification that a subscriber is no longer using any values from this data store. Removes the subscriber's RefreshSubscriberValue method from this data store's list of refresh notifies so that the subscriber no longer refreshes its value when the data store's value changes.
     /// </summary>
     /// <param name="Subscriber">
     /// the subscriber that detached from the data store.
@@ -139,8 +132,7 @@ public partial class UIDataStore : BmSDK.Engine.UIDataProvider, BmSDK.IGameObjec
 
     private static BmSDK.Function __fn_SubscriberAttached;
     /// <summary>
-    /// Notification that a subscriber is using a value from this data store. Adds the subscriber's RefreshSubscriberValue method
-    /// to this data store's list of refresh notifies so that the subscriber can refresh its value when the data store's value changes.
+    /// Notification that a subscriber is using a value from this data store. Adds the subscriber's RefreshSubscriberValue method to this data store's list of refresh notifies so that the subscriber can refresh its value when the data store's value changes.
     /// </summary>
     /// <param name="Subscriber">
     /// the subscriber that attached to the data store.
@@ -160,8 +152,7 @@ public partial class UIDataStore : BmSDK.Engine.UIDataProvider, BmSDK.IGameObjec
     /// Called when this data store is removed from the data store manager's list of active data stores.
     /// </summary>
     /// <param name="PlayerOwner">
-    /// the player that will be associated with this DataStore. Only relevant if this data store is
-    /// associated with a particular player; NULL if this is a global data store.
+    /// the player that will be associated with this DataStore. Only relevant if this data store is associated with a particular player; NULL if this is a global data store.
     /// </param>
     public unsafe virtual void Unregistered(BmSDK.Engine.LocalPlayer PlayerOwner)
     {
@@ -178,8 +169,7 @@ public partial class UIDataStore : BmSDK.Engine.UIDataProvider, BmSDK.IGameObjec
     /// Called when this data store is added to the data store manager's list of active data stores.
     /// </summary>
     /// <param name="PlayerOwner">
-    /// the player that will be associated with this DataStore. Only relevant if this data store is
-    /// associated with a particular player; NULL if this is a global data store.
+    /// the player that will be associated with this DataStore. Only relevant if this data store is associated with a particular player; NULL if this is a global data store.
     /// </param>
     public unsafe virtual void Registered(BmSDK.Engine.LocalPlayer PlayerOwner)
     {
@@ -193,8 +183,7 @@ public partial class UIDataStore : BmSDK.Engine.UIDataProvider, BmSDK.IGameObjec
 
     private static BmSDK.FName __name_OnDataStoreValueUpdated;
     /// <summary>
-    /// This delegate is called whenever the values exposed by this data store have been updated. Provides data stores with a way to
-    /// notify subscribers when they should refresh their values from this data store.
+    /// This delegate is called whenever the values exposed by this data store have been updated. Provides data stores with a way to notify subscribers when they should refresh their values from this data store.
     /// </summary>
     /// <param name="SourceDataStore">
     /// the data store that generated the refresh notification
@@ -209,8 +198,7 @@ public partial class UIDataStore : BmSDK.Engine.UIDataProvider, BmSDK.IGameObjec
     /// for data stores which contain nested providers, the provider that contains the data which changed.
     /// </param>
     /// <param name="ArrayIndex">
-    /// for collection fields, indicates which element was changed. value of INDEX_NONE indicates not an array
-    /// or that the entire array was updated.
+    /// for collection fields, indicates which element was changed. value of INDEX_NONE indicates not an array or that the entire array was updated.
     /// </param>
     public unsafe virtual void OnDataStoreValueUpdated(BmSDK.Engine.UIDataStore SourceDataStore, bool bValuesInvalidated, BmSDK.FName PropertyTag, BmSDK.Engine.UIDataProvider SourceProvider, int ArrayIndex)
     {

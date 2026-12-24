@@ -276,8 +276,7 @@ public partial class FracturedStaticMeshComponent : BmSDK.Engine.FracturedBaseCo
     }
 
     /// <summary>
-    /// If true, the only thing considered when calculating the bounds of this component are the graphics verts current visible.
-    /// Using this and having simplified collision will cause unpredictable results.
+    /// If true, the only thing considered when calculating the bounds of this component are the graphics verts current visible. Using this and having simplified collision will cause unpredictable results.
     /// </summary>
     public unsafe bool bUseVisibleVertsForBounds
     {
@@ -286,8 +285,7 @@ public partial class FracturedStaticMeshComponent : BmSDK.Engine.FracturedBaseCo
     }
 
     /// <summary>
-    /// Allows per-instance override of chunk support/destroyable flags.
-    /// Marks chunks at top of mesh as 'root' and 'non destroyable'.
+    /// Allows per-instance override of chunk support/destroyable flags. Marks chunks at top of mesh as 'root' and 'non destroyable'.
     /// </summary>
     public unsafe bool bTopFragmentsRootNonDestroyable
     {
@@ -296,8 +294,7 @@ public partial class FracturedStaticMeshComponent : BmSDK.Engine.FracturedBaseCo
     }
 
     /// <summary>
-    /// Allows per-instance override of chunk support/destroyable flags.
-    /// Marks chunks at bottom of mesh as 'root' and 'non destroyable'.
+    /// Allows per-instance override of chunk support/destroyable flags. Marks chunks at bottom of mesh as 'root' and 'non destroyable'.
     /// </summary>
     public unsafe bool bBottomFragmentsRootNonDestroyable
     {

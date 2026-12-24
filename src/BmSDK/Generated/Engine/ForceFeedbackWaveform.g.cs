@@ -1,8 +1,7 @@
 namespace BmSDK.Engine;
 
 /// <summary>
-/// This class manages the waveform data for a forcefeedback device,
-/// specifically for the xbox gamepads.
+/// This class manages the waveform data for a forcefeedback device, specifically for the xbox gamepads.
 /// </summary>
 public partial class ForceFeedbackWaveform : BmSDK.GameObject, BmSDK.IGameObject
 {
@@ -117,8 +116,7 @@ public partial class ForceFeedbackWaveform : BmSDK.GameObject, BmSDK.IGameObject
     public partial record struct FWaveformSample
     {
         /// <summary>
-        /// Use a byte with a range of 0 to 100 to represent the percentage of
-        /// "on". This cuts the data needed to store the waveforms in half.
+        /// Use a byte with a range of 0 to 100 to represent the percentage of "on". This cuts the data needed to store the waveforms in half.
         /// </summary>
         public unsafe byte LeftAmplitude
         {

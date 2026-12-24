@@ -117,8 +117,7 @@ public partial class ParticleSystemReplay : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// Original index into the particle systems list of particle emitter indices. This is currently
-        /// only needed for mesh emitters.
+        /// Original index into the particle systems list of particle emitter indices. This is currently only needed for mesh emitters.
         /// </summary>
         public unsafe int OriginalEmitterIndex
         {

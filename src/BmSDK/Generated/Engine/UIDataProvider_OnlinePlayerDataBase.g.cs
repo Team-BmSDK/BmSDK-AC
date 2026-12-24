@@ -1,8 +1,7 @@
 namespace BmSDK.Engine;
 
 /// <summary>
-/// This class is responsible for retrieving the friends list from the online
-/// subsystem and populating the UI with that data.
+/// This class is responsible for retrieving the friends list from the online subsystem and populating the UI with that data.
 /// </summary>
 public partial class UIDataProvider_OnlinePlayerDataBase : BmSDK.Engine.UIDataProvider, BmSDK.IGameObject
 {

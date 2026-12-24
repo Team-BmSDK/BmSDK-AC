@@ -73,7 +73,7 @@ public partial class SkeletalMeshActor : BmSDK.Engine.Actor, BmSDK.IGameObject
     private static BmSDK.FName __name_CreateForceField;
     /// <summary>
     /// Called by AnimNotify_ForceField
-    /// Looks for a socket name first then bone name
+    /// <br/>Looks for a socket name first then bone name
     /// </summary>
     /// <param name="AnimNotifyData">
     /// The AnimNotify_ForceField which will have all of the various params on it
@@ -108,7 +108,7 @@ public partial class SkeletalMeshActor : BmSDK.Engine.Actor, BmSDK.IGameObject
     private static BmSDK.FName __name_PlayParticleEffect;
     /// <summary>
     /// Called by AnimNotify_PlayParticleEffect
-    /// Looks for a socket name first then bone name
+    /// <br/>Looks for a socket name first then bone name
     /// </summary>
     /// <param name="AnimNotifyData">
     /// The AnimNotify_PlayParticleEffect which will have all of the various params on it
@@ -545,9 +545,7 @@ public partial class SkeletalMeshActor : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// mirror of bCollideActors used for backwards compatibility with change of default bCollideActors to FALSE
-    /// we save the value in previous package versions into this property instead and copy back
-    /// thus preserving the value of the property in old content regardless of whether they modified it
+    /// mirror of bCollideActors used for backwards compatibility with change of default bCollideActors to FALSE we save the value in previous package versions into this property instead and copy back thus preserving the value of the property in old content regardless of whether they modified it
     /// </summary>
     public unsafe bool bCollideActors_OldValue
     {

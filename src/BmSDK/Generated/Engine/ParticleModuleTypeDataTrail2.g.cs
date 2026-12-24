@@ -152,8 +152,7 @@ public partial class ParticleModuleTypeDataTrail2 : BmSDK.Engine.ParticleModuleT
     }
 
     /// <summary>
-    /// If true, clear the tangents (old bug behavior)
-    /// This is present to preserve existing content...
+    /// If true, clear the tangents (old bug behavior) This is present to preserve existing content...
     /// </summary>
     public unsafe bool bClearTangents
     {

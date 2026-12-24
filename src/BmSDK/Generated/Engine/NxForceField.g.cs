@@ -82,7 +82,7 @@ public partial class NxForceField : BmSDK.Engine.Actor, BmSDK.IGameObject
     private static BmSDK.FName __name_DoInitRBPhys;
     /// <summary>
     /// This is used to InitRBPhys for a dynamically spawned ForceField.
-    /// Used for starting RBPhsys on dyanmically spawned force fields. This will probably need to set some transient pointer to NULL
+    /// <br/>Used for starting RBPhsys on dyanmically spawned force fields. This will probably need to set some transient pointer to NULL
     /// </summary>
     public unsafe virtual void DoInitRBPhys()
     {

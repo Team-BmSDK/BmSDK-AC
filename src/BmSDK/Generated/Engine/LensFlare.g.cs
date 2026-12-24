@@ -140,16 +140,15 @@ public partial class LensFlare : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// The mapping of screen coverage percentage (the result returned by occlusion checks)
-    /// to the value passed into the materials for LensFlareOcclusion.
+    /// The mapping of screen coverage percentage (the result returned by occlusion checks) to the value passed into the materials for LensFlareOcclusion.
     /// </summary>
     public unsafe ref BmSDK.DistributionFloat.FRawDistributionFloat ScreenPercentageMap
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.DistributionFloat.FRawDistributionFloat>(Ptr + 404);
 
     /// <summary>
     /// If TRUE, use the given bounds.
-    /// If FALSE and a static mesh is set for the source, the static mesh bounds will be used.
-    /// If FALSE and no static mesh is set, it will use the default bounds (likely not a good thing).
+    /// <br/>If FALSE and a static mesh is set for the source, the static mesh bounds will be used.
+    /// <br/>If FALSE and no static mesh is set, it will use the default bounds (likely not a good thing).
     /// </summary>
     public unsafe bool bUseFixedRelativeBoundingBox
     {
@@ -323,9 +322,7 @@ public partial class LensFlare : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// Whether the element value look ups should use the radial distance
-        /// from the center to the edge of the screen or the ratio of the distance
-        /// from the source element.
+        /// Whether the element value look ups should use the radial distance from the center to the edge of the screen or the ratio of the distance from the source element.
         /// </summary>
         public unsafe bool bUseSourceDistance
         {
@@ -334,9 +331,7 @@ public partial class LensFlare : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// Whether the radial distance should be normalized to a unit value.
-        /// Without this, the radial distance will be 0..1 in the horizontal and vertical cases.
-        /// It will be 0..1.4 in the corners.
+        /// Whether the radial distance should be normalized to a unit value. Without this, the radial distance will be 0..1 in the horizontal and vertical cases. It will be 0..1.4 in the corners.
         /// </summary>
         public unsafe bool bNormalizeRadialDistance
         {

@@ -112,8 +112,7 @@ public partial class SeqCond_SwitchBase : BmSDK.Engine.SequenceCondition, BmSDK.
 
     private static BmSDK.FName __name_VerifyDefaultCaseValue;
     /// <summary>
-    /// Ensures that the last item in the value array represents the "default" item. Child classes should override this method to ensure that
-    /// their value array stays synchronized with the OutputLinks array.
+    /// Ensures that the last item in the value array represents the "default" item. Child classes should override this method to ensure that their value array stays synchronized with the OutputLinks array.
     /// </summary>
     public unsafe virtual void VerifyDefaultCaseValue()
     {

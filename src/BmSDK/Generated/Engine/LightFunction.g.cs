@@ -80,8 +80,7 @@ public partial class LightFunction : BmSDK.GameObject, BmSDK.IGameObject
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 48);
 
     /// <summary>
-    /// Brightness factor applied to the light when the light function is specified but disabled, for example in scene captures that use SceneCapView_LitNoShadows.
-    /// This should be set to the average brightness of the light function material's emissive input, which should be between 0 and 1.
+    /// Brightness factor applied to the light when the light function is specified but disabled, for example in scene captures that use SceneCapView_LitNoShadows. This should be set to the average brightness of the light function material's emissive input, which should be between 0 and 1.
     /// </summary>
     public unsafe float DisabledBrightness
     {

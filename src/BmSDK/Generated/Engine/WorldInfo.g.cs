@@ -92,9 +92,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_BeginHostMigration;
     /// <summary>
-    /// Try to start the process of host migration. This is called when server disconnect is detected.
-    /// If host migration can't be started then fall back to the normal disconnect process.
-    /// Also notify peers through peer net driver RPC that server connection has been lost.
+    /// Try to start the process of host migration. This is called when server disconnect is detected. If host migration can't be started then fall back to the normal disconnect process. Also notify peers through peer net driver RPC that server connection has been lost.
     /// </summary>
     /// <returns>
     /// TRUE if the host migration process was initiated successfully
@@ -157,8 +155,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_DoMemoryTracking;
     /// <summary>
-    /// This function will do what ever memory tracking we have enabled. Basically there are a myriad of memory tracking/leak detection
-    /// methods and this function abstracts all of that.
+    /// This function will do what ever memory tracking we have enabled. Basically there are a myriad of memory tracking/leak detection methods and this function abstracts all of that.
     /// </summary>
     public unsafe virtual void DoMemoryTracking()
     {
@@ -219,13 +216,8 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_SeamlessTravel;
     /// <summary>
-    /// seamlessly travels to the given URL by first loading the entry level in the background,
-    /// switching to it, and then loading the specified level. Does not disrupt network communication or disconnet clients.
-    /// You may need to implement GameInfo::GetSeamlessTravelActorList(), PlayerController::GetSeamlessTravelActorList(),
-    /// GameInfo::PostSeamlessTravel(), and/or GameInfo::HandleSeamlessTravelPlayer() to handle preserving any information
-    /// that should be maintained (player teams, etc)
-    /// This codepath is designed for worlds that use little or no level streaming and gametypes where the game state
-    /// is reset/reloaded when transitioning. (like UT)
+    /// seamlessly travels to the given URL by first loading the entry level in the background, switching to it, and then loading the specified level. Does not disrupt network communication or disconnet clients. You may need to implement GameInfo::GetSeamlessTravelActorList(), PlayerController::GetSeamlessTravelActorList(), GameInfo::PostSeamlessTravel(), and/or GameInfo::HandleSeamlessTravelPlayer() to handle preserving any information that should be maintained (player teams, etc)
+    /// <br/>This codepath is designed for worlds that use little or no level streaming and gametypes where the game state is reset/reloaded when transitioning. (like UT)
     /// </summary>
     /// <param name="URL">
     /// the URL to travel to; must be on the same server as the current URL
@@ -234,8 +226,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
     /// (opt) - if true, URL is absolute, otherwise relative
     /// </param>
     /// <param name="MapPackageGuid">
-    /// (opt) - the GUID of the map package to travel to - this is used to find the file when it has been autodownloaded,
-    /// so it is only needed for clients
+    /// (opt) - the GUID of the map package to travel to - this is used to find the file when it has been autodownloaded, so it is only needed for clients
     /// </param>
     public unsafe virtual void SeamlessTravel(BmSDK.FString URL, bool bAbsolute = default, BmSDK.GameObject.FGuid MapPackageGuid = default)
     {
@@ -259,9 +250,8 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
     private static BmSDK.Function __fn_CommitMapChange;
     /// <summary>
     /// actually performs the map transition prepared by PrepareMapChange()
-    /// it happens in the next tick to avoid GC issues
-    /// if a map change is being prepared but isn't ready yet, the transition code will block until it is
-    /// wait until IsMapChangeReady() returns true if this is undesired behavior
+    /// <br/>it happens in the next tick to avoid GC issues
+    /// <br/>if a map change is being prepared but isn't ready yet, the transition code will block until it is wait until IsMapChangeReady() returns true if this is undesired behavior
     /// </summary>
     public unsafe virtual void CommitMapChange()
     {
@@ -301,8 +291,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_IsMapChangeReady;
     /// <summary>
-    /// if there is a map change being prepared, returns whether that change is ready to be committed
-    /// (if no change is pending, always returns false)
+    /// if there is a map change being prepared, returns whether that change is ready to be committed (if no change is pending, always returns false)
     /// </summary>
     public unsafe virtual bool IsMapChangeReady()
     {
@@ -342,9 +331,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_PrepareMapChange;
     /// <summary>
-    /// asynchronously loads the given levels in preparation for a streaming map transition.
-    /// This codepath is designed for worlds that heavily use level streaming and gametypes where the game state should
-    /// be preserved through a transition.
+    /// asynchronously loads the given levels in preparation for a streaming map transition. This codepath is designed for worlds that heavily use level streaming and gametypes where the game state should be preserved through a transition.
     /// </summary>
     /// <param name="LevelNames">
     /// the names of the level packages to load. LevelNames[0] will be the new persistent (primary) level
@@ -461,8 +448,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_ServerTravel;
     /// <summary>
-    /// Jumps the server to new level. If bAbsolute is true and we are using seemless traveling, we
-    /// will do an absolute travel (URL will be flushed).
+    /// Jumps the server to new level. If bAbsolute is true and we are using seemless traveling, we will do an absolute travel (URL will be flushed).
     /// </summary>
     /// <param name="URL">
     /// the URL that we are traveling to
@@ -649,8 +635,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
 
     private static BmSDK.FName __name_GetGravityZ;
     /// <summary>
-    /// Returns the Z component of the current world gravity and initializes it to the default
-    /// gravity if called for the first time.
+    /// Returns the Z component of the current world gravity and initializes it to the default gravity if called for the first time.
     /// </summary>
     /// <returns>
     /// Z component of current world gravity.
@@ -684,8 +669,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_GetNavMeshPathGoalEvaluatorFromCache;
     /// <summary>
-    /// Will search for an existing free Evaluator from the cache, and return it if one is found
-    /// otherwise it will add a new instance to the cache and return that
+    /// Will search for an existing free Evaluator from the cache, and return it if one is found otherwise it will add a new instance to the cache and return that
     /// </summary>
     /// <param name="GoalEvalClass">
     /// the class of the evaluator to grab from the cache
@@ -713,8 +697,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_GetNavMeshPathConstraintFromCache;
     /// <summary>
-    /// Will search for an existing free constraint from the cache, and return it if one is found
-    /// otherwise it will add a new instance to the cache and return that
+    /// Will search for an existing free constraint from the cache, and return it if one is found otherwise it will add a new instance to the cache and return that
     /// </summary>
     /// <param name="ConstraintClass">
     /// the class of the constraint to grab from the cache
@@ -742,9 +725,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_ReleaseCachedConstraintsAndEvaluators;
     /// <summary>
-    /// will go through all the pools for each constraint/evaluator class that has been added so far and reset
-    /// the instance index to 0 (call this after the search is complete to indicate you're done
-    /// with the constraints from the pool)
+    /// will go through all the pools for each constraint/evaluator class that has been added so far and reset the instance index to 0 (call this after the search is complete to indicate you're done with the constraints from the pool)
     /// </summary>
     public unsafe virtual void ReleaseCachedConstraintsAndEvaluators()
     {
@@ -940,8 +921,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
     {
         /// <summary>
         /// Scale of the level relative to Gears of War 2 levels.
-        /// All scale-dependent Lightmass setting defaults have been tweaked to work well in Gears 2 levels,
-        /// Any levels with a different scale should use this scale to compensate.
+        /// <br/>All scale-dependent Lightmass setting defaults have been tweaked to work well in Gears 2 levels, Any levels with a different scale should use this scale to compensate.
         /// </summary>
         public unsafe float StaticLightingLevelScale
         {
@@ -950,10 +930,8 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// Number of times light is allowed to bounce off of surfaces, starting from the light source.
-        /// 0 is direct lighting only, 1 is one bounce, etc.
-        /// Bounce 1 takes the most time to calculate and contributes the most to visual quality, followed by bounce 2.
-        /// Successive bounces are nearly free, but have a much lower impact.
+        /// Number of times light is allowed to bounce off of surfaces, starting from the light source. 0 is direct lighting only, 1 is one bounce, etc.
+        /// <br/>Bounce 1 takes the most time to calculate and contributes the most to visual quality, followed by bounce 2. Successive bounces are nearly free, but have a much lower impact.
         /// </summary>
         public unsafe int NumIndirectLightingBounces
         {
@@ -963,7 +941,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
 
         /// <summary>
         /// Color that rays which miss the scene will pick up.
-        /// This is effectively a light surrounding the entire level that is shadowed, but doesn't emit indirect lighting.
+        /// <br/>This is effectively a light surrounding the entire level that is shadowed, but doesn't emit indirect lighting.
         /// </summary>
         public unsafe BmSDK.GameObject.FColor EnvironmentColor
         {
@@ -1009,9 +987,8 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
 
         /// <summary>
         /// Lerp factor that controls the influence of normal maps with directional lightmaps on indirect lighting.
-        /// A value of 0 gives a physically correct distribution of light, which may result in little normal influence in areas only lit by indirect lighting, but less lightmap compression artifacts.
-        /// A value of .8 results in 80% of the lighting being redistributed in the dominant incident lighting direction, which effectively increases the per-pixel normal's influence,
-        /// But causes more severe lightmap compression artifacts.
+        /// <br/>A value of 0 gives a physically correct distribution of light, which may result in little normal influence in areas only lit by indirect lighting, but less lightmap compression artifacts.
+        /// <br/>A value of .8 results in 80% of the lighting being redistributed in the dominant incident lighting direction, which effectively increases the per-pixel normal's influence, But causes more severe lightmap compression artifacts.
         /// </summary>
         public unsafe float IndirectNormalInfluenceBoost
         {
@@ -1295,9 +1272,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// Parameter for scaling spawn lod impact. 1.0: As much as possible lod through
-        /// emitter spawn rate/lifetime control. 0.0: Lod constraint handled only through
-        /// fifo control.
+        /// Parameter for scaling spawn lod impact. 1.0: As much as possible lod through emitter spawn rate/lifetime control. 0.0: Lod constraint handled only through fifo control.
         /// </summary>
         public unsafe float SpawnLodVsFifoBias
         {
@@ -1313,9 +1288,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
     public partial record struct FApexModuleDestructibleSettings
     {
         /// <summary>
-        /// The maximum number of active PhysX actors which represent dynamic groups of chunks (islands). If a
-        /// fracturing event would cause more islands to be created, then oldest islands are released and the chunks
-        /// they represent destroyed. If negative the INI setting will be used instead.
+        /// The maximum number of active PhysX actors which represent dynamic groups of chunks (islands). If a fracturing event would cause more islands to be created, then oldest islands are released and the chunks they represent destroyed. If negative the INI setting will be used instead.
         /// </summary>
         public unsafe int MaxChunkIslandCount
         {
@@ -1333,9 +1306,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// Every destructible asset defines a min and max lifetime, and maximum separation distance for its chunks.
-        /// Chunk islands are destroyed after this time or separation from their origins. This parameter sets the
-        /// lifetimes and max separations within their min-max ranges. The valid range is [0,1].
+        /// Every destructible asset defines a min and max lifetime, and maximum separation distance for its chunks. Chunk islands are destroyed after this time or separation from their origins. This parameter sets the lifetimes and max separations within their min-max ranges. The valid range is [0,1].
         /// </summary>
         public unsafe float MaxChunkSeparationLOD
         {
@@ -1422,7 +1393,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
 
         /// <summary>
         /// If true, substep sizes are fixed equal to TimeStep.
-        /// If false, substep sizes are varied to fit an integer number of times into the frame time.
+        /// <br/>If false, substep sizes are varied to fit an integer number of times into the frame time.
         /// </summary>
         public unsafe bool bFixedTimeStep
         {
@@ -1575,9 +1546,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// This is a bool on the level which is set when a light that needs to have lighting rebuilt
-    /// is moved. This is then checked in CheckMap for errors to let you know that this level should
-    /// have lighting rebuilt.
+    /// This is a bool on the level which is set when a light that needs to have lighting rebuilt is moved. This is then checked in CheckMap for errors to let you know that this level should have lighting rebuilt.
     /// </summary>
     public unsafe bool bMapNeedsLightingFullyRebuilt
     {
@@ -1601,8 +1570,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// This is a bool on the level which is set when the AI detects that paths are either not set up correctly
-    /// or need to be rebuilt. If set the HUD will display a warning message on the screen.
+    /// This is a bool on the level which is set when the AI detects that paths are either not set up correctly or need to be rebuilt. If set the HUD will display a warning message on the screen.
     /// </summary>
     public unsafe bool bMapHasPathingErrors
     {
@@ -1698,8 +1666,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Bool that indicates that 'console' input is desired. This flag is mis named as it is used for a lot of gameplay related things
-    /// (e.g. increasing collision size, changing vehicle turning behavior, modifying put down/up weapon speed, bot behavior)
+    /// Bool that indicates that 'console' input is desired. This flag is mis named as it is used for a lot of gameplay related things (e.g. increasing collision size, changing vehicle turning behavior, modifying put down/up weapon speed, bot behavior)
     /// <para/>
     /// currently set when you are running a console build (implicitly or explicitly via ?param on the commandline)
     /// </summary>
@@ -1788,8 +1755,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Whether to place visibility cells inside Precomputed Visibility Volumes and along camera tracks in this level.
-    /// Precomputing visibility reduces rendering thread time at the cost of some runtime memory and somewhat increased lighting build times.
+    /// Whether to place visibility cells inside Precomputed Visibility Volumes and along camera tracks in this level. Precomputing visibility reduces rendering thread time at the cost of some runtime memory and somewhat increased lighting build times.
     /// </summary>
     public unsafe bool bPrecomputeVisibility
     {
@@ -1798,9 +1764,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Whether to place visibility cells on shadow casting surfaces only, or everywhere inside Precomputed Visibility Volumes.
-    /// Placing cells everywhere in the volumes is useful for games where the camera is not restrained to an area around the ground,
-    /// But generates a lot more cells than just placing on surfaces, so build times and memory usage will increase.
+    /// Whether to place visibility cells on shadow casting surfaces only, or everywhere inside Precomputed Visibility Volumes. Placing cells everywhere in the volumes is useful for games where the camera is not restrained to an area around the ground, But generates a lot more cells than just placing on surfaces, so build times and memory usage will increase.
     /// </summary>
     public unsafe bool bPlaceCellsOnSurfaces
     {
@@ -1836,9 +1800,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Whether to force lightmaps and other precomputed lighting to not be created even when the engine thinks they are needed.
-    /// This is useful for improving iteration in levels with fully dynamic lighting and shadowing.
-    /// Note that any lighting and shadowing interactions that are usually precomputed will be lost if this is enabled.
+    /// Whether to force lightmaps and other precomputed lighting to not be created even when the engine thinks they are needed. This is useful for improving iteration in levels with fully dynamic lighting and shadowing. Note that any lighting and shadowing interactions that are usually precomputed will be lost if this is enabled.
     /// </summary>
     public unsafe bool bForceNoPrecomputedLighting
     {
@@ -2259,8 +2221,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// This is the array of string which will be called after a tick has occurred. This allows
-    /// functions which GC and/or delete objects to be executed from .uc land!
+    /// This is the array of string which will be called after a tick has occurred. This allows functions which GC and/or delete objects to be executed from .uc land!
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.FString> DeferredExecs
     {
@@ -2291,7 +2252,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
 
     /// <summary>
     /// Determines how aggressive precomputed visibility should be.
-    /// More aggressive settings cull more objects but also cause more visibility errors like popping.
+    /// <br/>More aggressive settings cull more objects but also cause more visibility errors like popping.
     /// </summary>
     public unsafe BmSDK.Engine.WorldInfo.EVisibilityAggressiveness VisibilityAggressiveness
     {
@@ -2423,8 +2384,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// valid only during replication - information about the player(s) being replicated to
-    /// (there could be more than one in the case of a splitscreen client)
+    /// valid only during replication - information about the player(s) being replicated to (there could be more than one in the case of a splitscreen client)
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.WorldInfo.FNetViewer> ReplicationViewers
     {
@@ -2460,9 +2420,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 1236);
 
     /// <summary>
-    /// This is the list of GameTypes which this map can support. This is used for SeekFree loading
-    /// code so the map has a reference to the game type it will be played with so it can cook
-    /// all of the specific assets
+    /// This is the list of GameTypes which this map can support. This is used for SeekFree loading code so the map has a reference to the game type it will be played with so it can cook all of the specific assets
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Class> GameTypesSupportedOnThisMap
     {
@@ -2481,9 +2439,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// list of objects referenced by Actors that will be destroyed by the client on load (because they have bStatic and bNoDelete == false)
-    /// this is so that they will persist in memory on the client in case the server needs to replicate them
-    /// (generated at editor time so that server and client memory usage is more consistent)
+    /// list of objects referenced by Actors that will be destroyed by the client on load (because they have bStatic and bNoDelete == false) this is so that they will persist in memory on the client in case the server needs to replicate them (generated at editor time so that server and client memory usage is more consistent)
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.GameObject> ClientDestroyedActorContent
     {
@@ -2742,7 +2698,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
 
     /// <summary>
     /// World space size of precomputed visibility cells in x and y.
-    /// Smaller sizes produce more effective occlusion culling at the cost of increased runtime memory usage and lighting build times.
+    /// <br/>Smaller sizes produce more effective occlusion culling at the cost of increased runtime memory usage and lighting build times.
     /// </summary>
     public unsafe int VisibilityCellSize
     {
@@ -2787,8 +2743,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Increases the contrast of light environment lighting on characters by scaling up the brightest directions and scaling down the rest by this factor.
-    /// Note that this setting only affects light environments completely in shadow from all dominant lights.
+    /// Increases the contrast of light environment lighting on characters by scaling up the brightest directions and scaling down the rest by this factor. Note that this setting only affects light environments completely in shadow from all dominant lights.
     /// </summary>
     public unsafe float CharacterLightingContrastFactor
     {
@@ -2798,8 +2753,8 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
 
     /// <summary>
     /// Panoramic environment texture for image reflections.
-    /// The texture should be laid out so that the horizon is along the bottom (v = 0) and straight up in world space is along the top (v = 1).
-    /// The u direction of the texture then corresponds to rotation around the Z world axis.
+    /// <br/>The texture should be laid out so that the horizon is along the bottom (v = 0) and straight up in world space is along the top (v = 1).
+    /// <br/>The u direction of the texture then corresponds to rotation around the Z world axis.
     /// </summary>
     public unsafe BmSDK.Engine.Texture2D ImageReflectionEnvironmentTexture
     {

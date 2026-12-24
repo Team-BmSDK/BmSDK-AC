@@ -72,7 +72,7 @@ public partial class ParticleModuleSubUVMovie : BmSDK.Engine.ParticleModuleSubUV
 
     /// <summary>
     /// If TRUE, use the emitter time to look up the frame rate.
-    /// If FALSE (default), use the particle relative time.
+    /// <br/>If FALSE (default), use the particle relative time.
     /// </summary>
     public unsafe bool bUseEmitterTime
     {
@@ -87,10 +87,9 @@ public partial class ParticleModuleSubUVMovie : BmSDK.Engine.ParticleModuleSubUV
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.DistributionFloat.FRawDistributionFloat>(Ptr + 88);
 
     /// <summary>
-    /// The starting image index for the SubUV (1 = the first frame).
-    /// Assumes order of Left-&gt;Right, Top-&gt;Bottom
-    /// If greater than the last frame, it will clamp to the last one.
-    /// If 0, then randomly selects a starting frame.
+    /// The starting image index for the SubUV (1 = the first frame). Assumes order of Left-&gt;Right, Top-&gt;Bottom
+    /// <br/>If greater than the last frame, it will clamp to the last one.
+    /// <br/>If 0, then randomly selects a starting frame.
     /// </summary>
     public unsafe int StartingFrame
     {

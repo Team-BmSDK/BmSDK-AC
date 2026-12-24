@@ -72,7 +72,7 @@ public partial class InterpTrackInstEvent : BmSDK.Engine.InterpTrackInst, BmSDK.
 
     /// <summary>
     /// Position we were in last time we evaluated Events.
-    /// During UpdateTrack, events between this time and the current time will be fired.
+    /// <br/>During UpdateTrack, events between this time and the current time will be fired.
     /// </summary>
     public unsafe float LastUpdatePosition
     {

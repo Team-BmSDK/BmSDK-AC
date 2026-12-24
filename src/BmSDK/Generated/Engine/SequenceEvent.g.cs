@@ -1,8 +1,7 @@
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Sequence event is a representation of any event that
-/// is used to instigate a sequence.
+/// Sequence event is a representation of any event that is used to instigate a sequence.
 /// </summary>
 public partial class SequenceEvent : BmSDK.Engine.SequenceOp, BmSDK.IGameObject
 {
@@ -97,9 +96,7 @@ public partial class SequenceEvent : BmSDK.Engine.SequenceOp, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_CheckActivate;
     /// <summary>
-    /// Checks if this event could be activated, and if bTest == false
-    /// then the event will be activated with the specified actor as the
-    /// instigator.
+    /// Checks if this event could be activated, and if bTest == false then the event will be activated with the specified actor as the instigator.
     /// </summary>
     /// <param name="InOriginator">
     /// actor to use as the originator
@@ -108,17 +105,13 @@ public partial class SequenceEvent : BmSDK.Engine.SequenceOp, BmSDK.IGameObject
     /// actor to use as the instigator
     /// </param>
     /// <param name="bTest">
-    /// if true, then the event will not actually be
-    /// activated, only tested for success
+    /// if true, then the event will not actually be activated, only tested for success
     /// </param>
     /// <param name="ActivateIndices">
-    /// array of indices of output links to activate
-    /// if the event is activated. If unspecified, the default
-    /// is to activate all of them.
+    /// array of indices of output links to activate if the event is activated. If unspecified, the default is to activate all of them.
     /// </param>
     /// <param name="bPushTop">
-    /// if true and the event is activated,
-    /// adds it to the top of the stack (meaning it will be executed first), rather than the bottom
+    /// if true and the event is activated, adds it to the top of the stack (meaning it will be executed first), rather than the bottom
     /// </param>
     /// <returns>
     /// true if this event can be activated, or was activate if !bTest
@@ -146,8 +139,7 @@ public partial class SequenceEvent : BmSDK.Engine.SequenceOp, BmSDK.IGameObject
 
     private static BmSDK.FName __name_RegisterEvent;
     /// <summary>
-    /// Called when the sequence that contains this event is initialized (@see USequence::InitializeSequence). For events
-    /// attached to actors, this will occur at level startup (@see USequence::BeginPlay())
+    /// Called when the sequence that contains this event is initialized (@see USequence::InitializeSequence). For events attached to actors, this will occur at level startup (@see USequence::BeginPlay())
     /// </summary>
     public unsafe virtual void RegisterEvent()
     {
@@ -177,8 +169,7 @@ public partial class SequenceEvent : BmSDK.Engine.SequenceOp, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Instigator of the event activation, or the actor that caused the event to be activated. Can vary depending
-    /// on the type of event.
+    /// Instigator of the event activation, or the actor that caused the event to be activated. Can vary depending on the type of event.
     /// </summary>
     public unsafe BmSDK.Engine.Actor Instigator
     {
@@ -250,10 +241,8 @@ public partial class SequenceEvent : BmSDK.Engine.SequenceOp, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// if true, this event (and therefore all linked actions) is triggered on the client instead of the server
-    /// use for events that don't affect gameplay
-    /// <br/>Note: direct references to level placed actors used by client side events/actions require that the actors have
-    /// bStatic or bNoDelete set; otherwise the reference will be NULL on the client
+    /// if true, this event (and therefore all linked actions) is triggered on the client instead of the server use for events that don't affect gameplay
+    /// <br/>Note: direct references to level placed actors used by client side events/actions require that the actors have bStatic or bNoDelete set; otherwise the reference will be NULL on the client
     /// </summary>
     public unsafe bool bClientSideOnly
     {

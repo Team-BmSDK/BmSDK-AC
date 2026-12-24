@@ -2,7 +2,7 @@ namespace BmSDK.Engine;
 
 /// <summary>
 /// This is a set of AnimSequences
-/// All sequence have the same number of tracks, and they relate to the same bone names.
+/// <br/>All sequence have the same number of tracks, and they relate to the same bone names.
 /// </summary>
 public partial class AnimSet : BmSDK.GameObject, BmSDK.IGameObject
 {
@@ -121,9 +121,8 @@ public partial class AnimSet : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Indicates that only the rotation should be taken from the animation sequence and the translation should come from the SkeletalMesh ref pose.
-    /// Note that the root bone always takes translation from the animation, even if this flag is set.
-    /// You can use the UseTranslationBoneNames array to specify other bones that should use translation with this flag set.
+    /// Indicates that only the rotation should be taken from the animation sequence and the translation should come from the SkeletalMesh ref pose. Note that the root bone always takes translation from the animation, even if this flag is set.
+    /// <br/>You can use the UseTranslationBoneNames array to specify other bones that should use translation with this flag set.
     /// </summary>
     public unsafe bool bAnimRotationOnly
     {
@@ -279,9 +278,7 @@ public partial class AnimSet : BmSDK.GameObject, BmSDK.IGameObject
     public partial record struct FAnimSetMeshLinkup
     {
         /// <summary>
-        /// Mapping table. Size must be same as size of SkelMesh reference skeleton.
-        /// No index should be more than the number of tracks in this AnimSet.
-        /// <br/>-1 indicates no track for this bone - will use reference pose instead.
+        /// Mapping table. Size must be same as size of SkelMesh reference skeleton. No index should be more than the number of tracks in this AnimSet. -1 indicates no track for this bone - will use reference pose instead.
         /// </summary>
         public unsafe BmSDK.TArray<int> BoneToTrackTable
         {

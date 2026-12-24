@@ -160,8 +160,7 @@ public partial class PhysicsAssetInstance : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Actor that owns this PhysicsAsset instance.
-    /// Filled in by InitInstance, so we don't need to save it.
+    /// Actor that owns this PhysicsAsset instance. Filled in by InitInstance, so we don't need to save it.
     /// </summary>
     public unsafe BmSDK.Engine.Actor Owner
     {
@@ -170,8 +169,7 @@ public partial class PhysicsAssetInstance : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Index of the 'Root Body', or top body in the asset heirarchy. Used by PHYS_RigidBody to get new location for Actor.
-    /// Filled in by InitInstance, so we don't need to save it.
+    /// Index of the 'Root Body', or top body in the asset heirarchy. Used by PHYS_RigidBody to get new location for Actor. Filled in by InitInstance, so we don't need to save it.
     /// </summary>
     public unsafe int RootBodyIndex
     {

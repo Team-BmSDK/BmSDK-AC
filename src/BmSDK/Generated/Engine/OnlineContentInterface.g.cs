@@ -1,8 +1,7 @@
 namespace BmSDK.Engine;
 
 /// <summary>
-/// This interface provides accessors to the platform specific content
-/// system (ie downloadable content, etc)
+/// This interface provides accessors to the platform specific content system (ie downloadable content, etc)
 /// </summary>
 public partial interface OnlineContentInterface : BmSDK.Interface
 {
@@ -72,8 +71,7 @@ public partial interface OnlineContentInterface : BmSDK.Interface
     public unsafe void OnQueryAvailableDownloadsComplete(bool bWasSuccessful);
 
     /// <summary>
-    /// Retrieve the list of content the given user has downloaded or otherwise retrieved
-    /// to the local console.
+    /// Retrieve the list of content the given user has downloaded or otherwise retrieved to the local console.
     /// </summary>
     /// <param name="LocalUserNum">
     /// The user to read the content list of
@@ -170,8 +168,7 @@ public partial interface OnlineContentInterface : BmSDK.Interface
     public unsafe void AddContentChangeDelegate(System.IntPtr ContentDelegate, byte LocalUserNum = default);
 
     /// <summary>
-    /// Delegate used in content change (add or deletion) notifications
-    /// for any user
+    /// Delegate used in content change (add or deletion) notifications for any user
     /// </summary>
     public unsafe void OnContentChange();
 }

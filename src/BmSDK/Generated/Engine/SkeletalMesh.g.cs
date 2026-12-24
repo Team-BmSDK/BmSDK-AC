@@ -544,8 +544,7 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// KDOP tree's used for storing rigid triangle information for a subset of bones.
-    /// Length of this array matches PerPolyCollisionBones
+    /// KDOP tree's used for storing rigid triangle information for a subset of bones. Length of this array matches PerPolyCollisionBones
     /// </summary>
     public unsafe BmSDK.TArray<int> PerPolyBoneKDOPs
     {
@@ -759,7 +758,7 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
 
     /// <summary>
     /// Mapping between each vertex in the simulation mesh and the graphics mesh.
-    /// This is ordered so that 'free' vertices are first, and then after NumFreeClothVerts they are 'fixed' to the skinned mesh.
+    /// <br/>This is ordered so that 'free' vertices are first, and then after NumFreeClothVerts they are 'fixed' to the skinned mesh.
     /// </summary>
     public unsafe BmSDK.TArray<int> ClothToGraphicsVertMap
     {
@@ -805,9 +804,8 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
 
     /// <summary>
     /// Mapping from index of rendered mesh to index of simulated mesh.
-    /// This mapping applies before ClothToGraphicsVertMap which can then operate normally
-    /// The reason for this mapping is to weld several vertices with the same position but different texture coordinates into one
-    /// simulated vertex which makes it possible to run closed meshes for cloth.
+    /// <br/>This mapping applies before ClothToGraphicsVertMap which can then operate normally
+    /// <br/>The reason for this mapping is to weld several vertices with the same position but different texture coordinates into one simulated vertex which makes it possible to run closed meshes for cloth.
     /// </summary>
     public unsafe BmSDK.TArray<int> ClothWeldingMap
     {
@@ -915,8 +913,7 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Controls strength of springs that stop the cloth from bending.
-    /// bEnableClothBendConstraints must be true to take affect.
+    /// Controls strength of springs that stop the cloth from bending. bEnableClothBendConstraints must be true to take affect.
     /// </summary>
     public unsafe float ClothBendStiffness
     {
@@ -926,7 +923,7 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
 
     /// <summary>
     /// This is multiplied by the size of triangles sharing a point to calculate the points mass.
-    /// This cannot be modified after the cloth has been created.
+    /// <br/>This cannot be modified after the cloth has been created.
     /// </summary>
     public unsafe float ClothDensity
     {
@@ -944,8 +941,7 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Controls how much damping force is applied to cloth particles.
-    /// bEnableClothDamping must be true to take affect.
+    /// Controls how much damping force is applied to cloth particles. bEnableClothDamping must be true to take affect.
     /// </summary>
     public unsafe float ClothDamping
     {
@@ -981,8 +977,7 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Controls the size of the grid cells a cloth is divided into when performing broadphase collision.
-    /// The cell size is relative to the AABB of the cloth.
+    /// Controls the size of the grid cells a cloth is divided into when performing broadphase collision. The cell size is relative to the AABB of the cloth.
     /// </summary>
     public unsafe float ClothRelativeGridSpacing
     {
@@ -1027,8 +1022,7 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Maximum linear velocity at which cloth can go to sleep.
-    /// If negative, the global default will be used.
+    /// Maximum linear velocity at which cloth can go to sleep. If negative, the global default will be used.
     /// </summary>
     public unsafe float ClothSleepLinearVelocity
     {
@@ -1046,8 +1040,7 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// If TRUE, limit the total amount of stretch that is allowed in the cloth, based on HardStretchLimitFactor.
-    /// Note that bLimitClothToAnimMesh must be TRUE for this to work.
+    /// If TRUE, limit the total amount of stretch that is allowed in the cloth, based on HardStretchLimitFactor. Note that bLimitClothToAnimMesh must be TRUE for this to work.
     /// </summary>
     public unsafe bool bHardStretchLimit
     {
@@ -1056,9 +1049,7 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Enable orthogonal bending resistance to minimize curvature or folding of the cloth.
-    /// This technique uses angular springs instead of distance springs as used in
-    /// 'bEnableClothBendConstraints'. This mode is slower but independent of stretching resistance.
+    /// Enable orthogonal bending resistance to minimize curvature or folding of the cloth. This technique uses angular springs instead of distance springs as used in 'bEnableClothBendConstraints'. This mode is slower but independent of stretching resistance.
     /// </summary>
     public unsafe bool bEnableClothOrthoBendConstraints
     {
@@ -1094,8 +1085,7 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Vertices with any weight to these bones are considered cloth with special behavoir, currently
-    /// they are attached to the physics asset with fixed or breakable attachments or tearlines.
+    /// Vertices with any weight to these bones are considered cloth with special behavoir, currently they are attached to the physics asset with fixed or breakable attachments or tearlines.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.SkeletalMesh.FClothSpecialBoneInfo> ClothSpecialBones
     {
@@ -1150,8 +1140,7 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Used to enable cloth tearing. Note, extra vertices/indices must be reserved using ClothTearReserve
-    /// Also cloth tearing is not available when welding is enabled.
+    /// Used to enable cloth tearing. Note, extra vertices/indices must be reserved using ClothTearReserve Also cloth tearing is not available when welding is enabled.
     /// </summary>
     public unsafe bool bEnableClothTearing
     {
@@ -1199,10 +1188,8 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 688);
 
     /// <summary>
-    /// Map which maps from a set of 3 triangle indices packet in a 64bit to the location in the index buffer,
-    /// Used to update indices for torn triangles.
-    /// <br/>Note: This structure is lazy initialized when a torn cloth mesh is created. (But could be precomputed
-    /// in BuildClothMapping() if serialization is handled correctly).
+    /// Map which maps from a set of 3 triangle indices packet in a 64bit to the location in the index buffer, Used to update indices for torn triangles.
+    /// <br/>Note: This structure is lazy initialized when a torn cloth mesh is created. (But could be precomputed in BuildClothMapping() if serialization is handled correctly).
     /// </summary>
     public unsafe ref BmSDK.GameObject.FMap_Mirror ClothTornTriMap
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FMap_Mirror>(Ptr + 700);
@@ -1292,8 +1279,7 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Vertices with any weight to these bones are considered softbody with special behavoir, currently
-    /// they are attached to the physics asset with fixed or breakable attachments.
+    /// Vertices with any weight to these bones are considered softbody with special behavoir, currently they are attached to the physics asset with fixed or breakable attachments.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.SkeletalMesh.FSoftBodySpecialBoneInfo> SoftBodySpecialBones
     {
@@ -1338,8 +1324,7 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Controls how much damping force is applied to soft-body particles.
-    /// bEnableSoftBodyDamping must be true to take affect.
+    /// Controls how much damping force is applied to soft-body particles. bEnableSoftBodyDamping must be true to take affect.
     /// </summary>
     public unsafe float SoftBodyDamping
     {
@@ -1366,8 +1351,7 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Controls the size of the grid cells a soft-body is divided into when performing broadphase collision.
-    /// The cell size is relative to the AABB of the soft-body.
+    /// Controls the size of the grid cells a soft-body is divided into when performing broadphase collision. The cell size is relative to the AABB of the soft-body.
     /// </summary>
     public unsafe float SoftBodyRelativeGridSpacing
     {
@@ -1376,8 +1360,7 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Maximum linear velocity at which a soft-body can go to sleep.
-    /// If negative, the global default will be used.
+    /// Maximum linear velocity at which a soft-body can go to sleep. If negative, the global default will be used.
     /// </summary>
     public unsafe float SoftBodySleepLinearVelocity
     {
@@ -1395,8 +1378,7 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Defines a factor for the impulse transfer from the soft body to attached rigid bodies.
-    /// bEnableSoftBodyTwoWayCollision must be true to take effect.
+    /// Defines a factor for the impulse transfer from the soft body to attached rigid bodies. bEnableSoftBodyTwoWayCollision must be true to take effect.
     /// </summary>
     public unsafe float SoftBodyAttachmentResponse
     {
@@ -1405,8 +1387,7 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Defines a factor for the impulse transfer from the soft body to colliding rigid bodies.
-    /// bEnableSoftBodyTwoWayCollision must be true to take effect.
+    /// Defines a factor for the impulse transfer from the soft body to colliding rigid bodies. bEnableSoftBodyTwoWayCollision must be true to take effect.
     /// </summary>
     public unsafe float SoftBodyCollisionResponse
     {
@@ -1415,8 +1396,7 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Controls how much the original graphics mesh is simplified before it is used
-    /// to seed to tetrahedron-mesh generator.
+    /// Controls how much the original graphics mesh is simplified before it is used to seed to tetrahedron-mesh generator.
     /// </summary>
     public unsafe float SoftBodyDetailLevel
     {
@@ -1434,8 +1414,7 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// If enabled, an iso-surface is generated around the original graphics-mesh before
-    /// the tetrahedron-mesh is created.
+    /// If enabled, an iso-surface is generated around the original graphics-mesh before the tetrahedron-mesh is created.
     /// </summary>
     public unsafe bool bSoftBodyIsoSurface
     {
@@ -1462,8 +1441,7 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Specifies the maximum distance a tetra-vertex is allowed to have from the
-    /// surface-mesh to still end up attached to a bone.
+    /// Specifies the maximum distance a tetra-vertex is allowed to have from the surface-mesh to still end up attached to a bone.
     /// </summary>
     public unsafe float SoftBodyAttachmentThreshold
     {
@@ -1526,8 +1504,7 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Allows artists to adjust the distance where textures using UV 0 are streamed in/out.
-    /// 1.0 is the default, whereas a higher value increases the streamed-in resolution.
+    /// Allows artists to adjust the distance where textures using UV 0 are streamed in/out. 1.0 is the default, whereas a higher value increases the streamed-in resolution.
     /// </summary>
     public unsafe float StreamingDistanceMultiplier
     {

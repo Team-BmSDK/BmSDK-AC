@@ -71,15 +71,14 @@ public partial class ParticleModuleVelocityOverLifetime : BmSDK.Engine.ParticleM
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// The scaling value applied to the velocity.
-    /// Value is retrieved using the RelativeTime of the particle.
+    /// The scaling value applied to the velocity. Value is retrieved using the RelativeTime of the particle.
     /// </summary>
     public unsafe ref BmSDK.DistributionVector.FRawDistributionVector VelOverLife
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.DistributionVector.FRawDistributionVector>(Ptr + 60);
 
     /// <summary>
     /// If true, the velocity will be SET to the value from the above dist.
-    /// If false, the velocity will be scaled by the above dist.
+    /// <br/>If false, the velocity will be scaled by the above dist.
     /// </summary>
     public unsafe bool Absolute
     {

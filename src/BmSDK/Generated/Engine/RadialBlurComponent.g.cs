@@ -227,8 +227,7 @@ public partial class RadialBlurComponent : BmSDK.Engine.ActorComponent, BmSDK.IG
     }
 
     /// <summary>
-    /// if TRUE then radial blur vectors are rendered to the velocity buffer
-    /// instead of being used to manually sampling scene color values
+    /// if TRUE then radial blur vectors are rendered to the velocity buffer instead of being used to manually sampling scene color values
     /// </summary>
     public unsafe bool bRenderAsVelocity
     {

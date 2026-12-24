@@ -1,8 +1,7 @@
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Base class for Camera Lens Effects. Needed so we can have AnimNotifies be able to show camera effects
-/// in a nice drop down
+/// Base class for Camera Lens Effects. Needed so we can have AnimNotifies be able to show camera effects in a nice drop down
 /// </summary>
 public partial class EmitterCameraLensEffectBase : BmSDK.Engine.Emitter, BmSDK.IGameObject
 {
@@ -180,8 +179,7 @@ public partial class EmitterCameraLensEffectBase : BmSDK.Engine.Emitter, BmSDK.I
     }
 
     /// <summary>
-    /// How far in front of the camera this emitter should live, assuming an FOV of 80 degrees.
-    /// Note that the actual distance will be automatically adjusted to account for the actual FOV.
+    /// How far in front of the camera this emitter should live, assuming an FOV of 80 degrees. Note that the actual distance will be automatically adjusted to account for the actual FOV.
     /// </summary>
     public unsafe float DistFromCamera
     {
@@ -199,8 +197,7 @@ public partial class EmitterCameraLensEffectBase : BmSDK.Engine.Emitter, BmSDK.I
     }
 
     /// <summary>
-    /// If an emitter class in this array is currently playing, do not play this effect.
-    /// Useful for preventing multiple similar or expensive camera effects from playing simultaneously.
+    /// If an emitter class in this array is currently playing, do not play this effect. Useful for preventing multiple similar or expensive camera effects from playing simultaneously.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Class> EmittersToTreatAsSame
     {

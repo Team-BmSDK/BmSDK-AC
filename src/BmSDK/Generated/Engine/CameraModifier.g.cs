@@ -72,8 +72,7 @@ public partial class CameraModifier : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.FName __name_ProcessViewRotation;
     /// <summary>
-    /// Allow this modifier a chance to change view rotation and deltarot
-    /// Default just returns ViewRotation unchanged
+    /// Allow this modifier a chance to change view rotation and deltarot Default just returns ViewRotation unchanged
     /// </summary>
     /// <returns>
     /// bool - TRUE if should stop looping modifiers to adjust rotation, FALSE otherwise
@@ -110,9 +109,7 @@ public partial class CameraModifier : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_AddCameraModifier;
     /// <summary>
-    /// Camera modifier evaluates itself vs the given camera's modifier list
-    /// and decides whether to add itself or not. Handles adding by priority and avoiding
-    /// adding the same modifier twice.
+    /// Camera modifier evaluates itself vs the given camera's modifier list and decides whether to add itself or not. Handles adding by priority and avoiding adding the same modifier twice.
     /// </summary>
     /// <param name="Camera">
     /// reference to camera actor we want add this modifier to

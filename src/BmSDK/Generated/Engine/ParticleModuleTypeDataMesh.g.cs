@@ -143,8 +143,7 @@ public partial class ParticleModuleTypeDataMesh : BmSDK.Engine.ParticleModuleTyp
     }
 
     /// <summary>
-    /// If TRUE, use the emitter material when rendering rather than the one applied
-    /// to the static mesh model.
+    /// If TRUE, use the emitter material when rendering rather than the one applied to the static mesh model.
     /// </summary>
     public unsafe bool bOverrideMaterial
     {
@@ -154,7 +153,7 @@ public partial class ParticleModuleTypeDataMesh : BmSDK.Engine.ParticleModuleTyp
 
     /// <summary>
     /// If TRUE, then point the X-axis of the mesh towards the camera.
-    /// When set, AxisLockOption as well as all other locked axis/screen alignment settings are ignored.
+    /// <br/>When set, AxisLockOption as well as all other locked axis/screen alignment settings are ignored.
     /// </summary>
     public unsafe bool bCameraFacing
     {
@@ -164,7 +163,7 @@ public partial class ParticleModuleTypeDataMesh : BmSDK.Engine.ParticleModuleTyp
 
     /// <summary>
     /// If TRUE, apply 'sprite' particle rotation about the orientation axis (direction mesh is pointing).
-    /// If FALSE, apply 'sprite' particle rotation about the camera facing axis.
+    /// <br/>If FALSE, apply 'sprite' particle rotation about the camera facing axis.
     /// </summary>
     public unsafe bool bApplyParticleRotationAsSpin
     {
@@ -174,15 +173,13 @@ public partial class ParticleModuleTypeDataMesh : BmSDK.Engine.ParticleModuleTyp
 
     /// <summary>
     /// The alignment to use on the meshes emitted.
-    /// The RequiredModule-&gt;ScreenAlignment MUST be set to PSA_TypeSpecific to use.
-    /// One of the following:
-    /// PSMA_MeshFaceCameraWithRoll
-    /// Face the camera allowing for rotation around the mesh-to-camera vector
-    /// (amount provided by the standard particle sprite rotation).
-    /// PSMA_MeshFaceCameraWithSpin
-    /// Face the camera allowing for the mesh to rotate about the tangential axis.
-    /// PSMA_MeshFaceCameraWithLockedAxis
-    /// Face the camera while maintaining the up vector as the locked direction.
+    /// <br/>The RequiredModule-&gt;ScreenAlignment MUST be set to PSA_TypeSpecific to use. One of the following:
+    /// <br/>PSMA_MeshFaceCameraWithRoll
+    /// <br/>Face the camera allowing for rotation around the mesh-to-camera vector (amount provided by the standard particle sprite rotation).
+    /// <br/>PSMA_MeshFaceCameraWithSpin
+    /// <br/>Face the camera allowing for the mesh to rotate about the tangential axis.
+    /// <br/>PSMA_MeshFaceCameraWithLockedAxis
+    /// <br/>Face the camera while maintaining the up vector as the locked direction.
     /// </summary>
     public unsafe BmSDK.Engine.ParticleModuleTypeDataMesh.EMeshScreenAlignment MeshAlignment
     {
@@ -213,11 +210,13 @@ public partial class ParticleModuleTypeDataMesh : BmSDK.Engine.ParticleModuleTyp
 
     /// <summary>
     /// The axis of the mesh to point up when camera facing the X-axis.
-    /// CameraFacing_NoneUP No attempt to face an axis up or down.
-    /// CameraFacing_ZUp Z-axis of the mesh should attempt to point up.
-    /// CameraFacing_NegativeZUp Z-axis of the mesh should attempt to point down.
-    /// CameraFacing_YUp Y-axis of the mesh should attempt to point up.
-    /// CameraFacing_NegativeYUp Y-axis of the mesh should attempt to point down.
+    /// <list type="bullet">
+    /// <item>CameraFacing_NoneUP No attempt to face an axis up or down.</item>
+    /// <item>CameraFacing_ZUp Z-axis of the mesh should attempt to point up.</item>
+    /// <item>CameraFacing_NegativeZUp Z-axis of the mesh should attempt to point down.</item>
+    /// <item>CameraFacing_YUp Y-axis of the mesh should attempt to point up.</item>
+    /// <item>CameraFacing_NegativeYUp Y-axis of the mesh should attempt to point down.</item>
+    /// </list>
     /// </summary>
     public unsafe BmSDK.Engine.ParticleModuleTypeDataMesh.EMeshCameraFacingUpAxis CameraFacingUpAxisOption
     {
@@ -227,23 +226,21 @@ public partial class ParticleModuleTypeDataMesh : BmSDK.Engine.ParticleModuleTyp
 
     /// <summary>
     /// The camera facing option to use:
-    /// All camera facing options without locked axis assume X-axis will be facing the camera.
-    /// XAxisFacing_NoUp - X-axis camera facing, no attempt to face an axis up or down.
-    /// XAxisFacing_ZUp - X-axis camera facing, Z-axis of the mesh should attempt to point up.
-    /// XAxisFacing_NegativeZUp - X-axis camera facing, Z-axis of the mesh should attempt to point down.
-    /// XAxisFacing_YUp - X-axis camera facing, Y-axis of the mesh should attempt to point up.
-    /// XAxisFacing_NegativeYUp - X-axis camera facing, Y-axis of the mesh should attempt to point down.
-    /// All axis-locked camera facing options assume the AxisLockOption is set. EPAL_NONE will be treated as EPAL_X.
-    /// LockedAxis_ZAxisFacing - X-axis locked on AxisLockOption axis, rotate Z-axis of the mesh to face towards camera.
-    /// LockedAxis_NegativeZAxisFacing - X-axis locked on AxisLockOption axis, rotate Z-axis of the mesh to face away from camera.
-    /// LockedAxis_YAxisFacing - X-axis locked on AxisLockOption axis, rotate Y-axis of the mesh to face towards camera.
-    /// LockedAxis_NegativeYAxisFacing - X-axis locked on AxisLockOption axis, rotate Y-axis of the mesh to face away from camera.
-    /// All velocity-aligned options do NOT require the ScreenAlignment be set to PSA_Velocity.
-    /// Doing so will result in additional work being performed... (it will orient the mesh twice).
-    /// VelocityAligned_ZAxisFacing - X-axis aligned to the velocity, rotate the Z-axis of the mesh to face towards camera.
-    /// VelocityAligned_NegativeZAxisFacing - X-axis aligned to the velocity, rotate the Z-axis of the mesh to face away from camera.
-    /// VelocityAligned_YAxisFacing - X-axis aligned to the velocity, rotate the Y-axis of the mesh to face towards camera.
-    /// VelocityAligned_NegativeYAxisFacing - X-axis aligned to the velocity, rotate the Y-axis of the mesh to face away from camera.
+    /// <br/>All camera facing options without locked axis assume X-axis will be facing the camera.
+    /// <br/>XAxisFacing_NoUp - X-axis camera facing, no attempt to face an axis up or down.
+    /// <br/>XAxisFacing_ZUp - X-axis camera facing, Z-axis of the mesh should attempt to point up.
+    /// <br/>XAxisFacing_NegativeZUp - X-axis camera facing, Z-axis of the mesh should attempt to point down.
+    /// <br/>XAxisFacing_YUp - X-axis camera facing, Y-axis of the mesh should attempt to point up.
+    /// <br/>XAxisFacing_NegativeYUp - X-axis camera facing, Y-axis of the mesh should attempt to point down. All axis-locked camera facing options assume the AxisLockOption is set. EPAL_NONE will be treated as EPAL_X.
+    /// <br/>LockedAxis_ZAxisFacing - X-axis locked on AxisLockOption axis, rotate Z-axis of the mesh to face towards camera.
+    /// <br/>LockedAxis_NegativeZAxisFacing - X-axis locked on AxisLockOption axis, rotate Z-axis of the mesh to face away from camera.
+    /// <br/>LockedAxis_YAxisFacing - X-axis locked on AxisLockOption axis, rotate Y-axis of the mesh to face towards camera.
+    /// <br/>LockedAxis_NegativeYAxisFacing - X-axis locked on AxisLockOption axis, rotate Y-axis of the mesh to face away from camera. All velocity-aligned options do NOT require the ScreenAlignment be set to PSA_Velocity.
+    /// <br/>Doing so will result in additional work being performed... (it will orient the mesh twice).
+    /// <br/>VelocityAligned_ZAxisFacing - X-axis aligned to the velocity, rotate the Z-axis of the mesh to face towards camera.
+    /// <br/>VelocityAligned_NegativeZAxisFacing - X-axis aligned to the velocity, rotate the Z-axis of the mesh to face away from camera.
+    /// <br/>VelocityAligned_YAxisFacing - X-axis aligned to the velocity, rotate the Y-axis of the mesh to face towards camera.
+    /// <br/>VelocityAligned_NegativeYAxisFacing - X-axis aligned to the velocity, rotate the Y-axis of the mesh to face away from camera.
     /// </summary>
     public unsafe BmSDK.Engine.ParticleModuleTypeDataMesh.EMeshCameraFacingOptions CameraFacingOption
     {

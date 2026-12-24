@@ -165,8 +165,7 @@ public partial class ParticleModuleTypeDataBeam2 : BmSDK.Engine.ParticleModuleTy
     }
 
     /// <summary>
-    /// The speed at which the beam should move from source to target when firing up.
-    /// '0' indicates instantaneous
+    /// The speed at which the beam should move from source to target when firing up. '0' indicates instantaneous
     /// </summary>
     public unsafe float Speed
     {
@@ -176,8 +175,8 @@ public partial class ParticleModuleTypeDataBeam2 : BmSDK.Engine.ParticleModuleTy
 
     /// <summary>
     /// Indicates whether the beam should be interpolated.
-    /// &lt;= 0 --&gt; no
-    /// &gt; 0 --&gt; yes (and is equal to the number of interpolation steps that should be taken.
+    /// <br/>&lt;= 0 --&gt; no
+    /// <br/>&gt; 0 --&gt; yes (and is equal to the number of interpolation steps that should be taken.
     /// </summary>
     public unsafe int InterpolationPoints
     {
@@ -221,10 +220,7 @@ public partial class ParticleModuleTypeDataBeam2 : BmSDK.Engine.ParticleModuleTy
     /// <summary>
     /// The approach to use for determining the Up vector(s) for the beam.
     /// <para/>
-    /// 0 indicates that the Up vector should be calculated at EVERY point in the beam.
-    /// 1 indicates a single Up vector should be determined at the start of the beam and used at every point.
-    /// N indicates an Up vector should be calculated every N points of the beam and interpolated between them.
-    /// [NOTE: This mode is currently unsupported.]
+    /// 0 indicates that the Up vector should be calculated at EVERY point in the beam. 1 indicates a single Up vector should be determined at the start of the beam and used at every point. N indicates an Up vector should be calculated every N points of the beam and interpolated between them. [NOTE: This mode is currently unsupported.]
     /// </summary>
     public unsafe int UpVectorStepSize
     {
@@ -233,8 +229,7 @@ public partial class ParticleModuleTypeDataBeam2 : BmSDK.Engine.ParticleModuleTy
     }
 
     /// <summary>
-    /// The name of the emitter to branch from (if mode is PEB2M_Branch)
-    /// MUST BE IN THE SAME PARTICLE SYSTEM!
+    /// The name of the emitter to branch from (if mode is PEB2M_Branch) MUST BE IN THE SAME PARTICLE SYSTEM!
     /// </summary>
     public unsafe BmSDK.FName BranchParentName
     {
@@ -243,8 +238,7 @@ public partial class ParticleModuleTypeDataBeam2 : BmSDK.Engine.ParticleModuleTy
     }
 
     /// <summary>
-    /// The distance along the X-axis to stretch the beam
-    /// Distance is only used if BeamMethod is PEB2M_Distance
+    /// The distance along the X-axis to stretch the beam Distance is only used if BeamMethod is PEB2M_Distance
     /// </summary>
     public unsafe ref BmSDK.DistributionFloat.FRawDistributionFloat Distance
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.DistributionFloat.FRawDistributionFloat>(Ptr + 100);
@@ -257,9 +251,7 @@ public partial class ParticleModuleTypeDataBeam2 : BmSDK.Engine.ParticleModuleTy
 
     /// <summary>
     /// Tapering scaling
-    /// This is intended to be either a constant, uniform or a ParticleParam.
-    /// If a curve is used, 0/1 mapping of source/target... which could be integrated into
-    /// the taper factor itself, and therefore makes no sense.
+    /// <br/>This is intended to be either a constant, uniform or a ParticleParam. If a curve is used, 0/1 mapping of source/target... which could be integrated into the taper factor itself, and therefore makes no sense.
     /// </summary>
     public unsafe ref BmSDK.DistributionFloat.FRawDistributionFloat TaperScale
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.DistributionFloat.FRawDistributionFloat>(Ptr + 156);

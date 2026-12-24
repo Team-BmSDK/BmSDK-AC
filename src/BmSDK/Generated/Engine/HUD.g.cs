@@ -373,7 +373,7 @@ public partial class HUD : BmSDK.Engine.Actor, BmSDK.IGameObject
     private static BmSDK.Function __fn_ShowDebug;
     /// <summary>
     /// Toggles displaying properties of player's current ViewTarget
-    /// DebugType input values supported by base engine include "AI", "physics", "weapon", "net", "camera", and "collision"
+    /// <br/>DebugType input values supported by base engine include "AI", "physics", "weapon", "net", "camera", and "collision"
     /// </summary>
     public unsafe virtual void ShowDebug(BmSDK.FName DebugType = default)
     {
@@ -884,8 +884,7 @@ public partial class HUD : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// array of strings specifying what debug info to display for viewtarget actor
-    /// base engine types include "AI", "physics", "weapon", "net", "camera", and "collision"
+    /// array of strings specifying what debug info to display for viewtarget actor base engine types include "AI", "physics", "weapon", "net", "camera", and "collision"
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.FName> DebugDisplay
     {

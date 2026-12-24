@@ -1,9 +1,7 @@
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Produces pickups when active and touched by valid toucher
-/// Combines functionality of old Pickup and InventorySpot classes
-/// Pickup class now just used for dropped/individual items
+/// Produces pickups when active and touched by valid toucher Combines functionality of old Pickup and InventorySpot classes Pickup class now just used for dropped/individual items
 /// </summary>
 public partial class PickupFactory : BmSDK.Engine.NavigationPoint, BmSDK.IGameObject
 {
@@ -377,8 +375,7 @@ public partial class PickupFactory : BmSDK.Engine.NavigationPoint, BmSDK.IGameOb
     }
 
     /// <summary>
-    /// when replacing a pickup factory with another (e.g. mutators), set this property on the original to point to the replacement
-    /// so that AI queries can be redirected to the right one
+    /// when replacing a pickup factory with another (e.g. mutators), set this property on the original to point to the replacement so that AI queries can be redirected to the right one
     /// </summary>
     public unsafe BmSDK.Engine.PickupFactory ReplacementFactory
     {
@@ -387,8 +384,7 @@ public partial class PickupFactory : BmSDK.Engine.NavigationPoint, BmSDK.IGameOb
     }
 
     /// <summary>
-    /// similarly, set this property on the replacement to point to the original so
-    /// that it can optimally anchor itself on the path network
+    /// similarly, set this property on the replacement to point to the original so that it can optimally anchor itself on the path network
     /// </summary>
     public unsafe BmSDK.Engine.PickupFactory OriginalFactory
     {

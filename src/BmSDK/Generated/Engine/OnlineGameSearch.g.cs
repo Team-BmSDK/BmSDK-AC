@@ -75,8 +75,7 @@ public partial class OnlineGameSearch : BmSDK.Engine.Settings, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_SortSearchResults;
     /// <summary>
-    /// Allows a search object to provide a customized sort routine to order the results in
-    /// a way that best fits the game type
+    /// Allows a search object to provide a customized sort routine to order the results in a way that best fits the game type
     /// </summary>
     public unsafe virtual void SortSearchResults()
     {
@@ -347,8 +346,7 @@ public partial class OnlineGameSearch : BmSDK.Engine.Settings, BmSDK.IGameObject
 
         /// <summary>
         /// Platform/online provider specific data
-        /// <br/>NOTE: It is imperative that the subsystem be called to clean this data
-        /// up or the PlatformData will leak memory!
+        /// <br/>NOTE: It is imperative that the subsystem be called to clean this data up or the PlatformData will leak memory!
         /// </summary>
         public unsafe System.IntPtr PlatformData
         {
@@ -448,8 +446,7 @@ public partial class OnlineGameSearch : BmSDK.Engine.Settings, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Used to sort games into buckets since a the difference in terms of feel for ping
-    /// in the same bucket is often not a useful comparison and skill is better
+    /// Used to sort games into buckets since a the difference in terms of feel for ping in the same bucket is often not a useful comparison and skill is better
     /// </summary>
     public unsafe int PingBucketSize
     {

@@ -1,8 +1,7 @@
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class that manages the UI for the game
-/// Replaces UISceneClient
+/// Class that manages the UI for the game Replaces UISceneClient
 /// </summary>
 public partial class UIManager : BmSDK.GameObject, BmSDK.IGameObject
 {
@@ -124,9 +123,7 @@ public partial class UIManager : BmSDK.GameObject, BmSDK.IGameObject
     /// TRUE indicates that the game should be paused.
     /// </param>
     /// <param name="PlayerIndex">
-    /// the index [into Engine GamePlayers array] for the player that should be used for pausing the game; can
-    /// affect whether the game is actually paused or not (i.e. if the player is an admin in a multi-player match,
-    /// for example).
+    /// the index [into Engine GamePlayers array] for the player that should be used for pausing the game; can affect whether the game is actually paused or not (i.e. if the player is an admin in a multi-player match, for example).
     /// </param>
     public unsafe virtual void PauseGame(bool bDesiredPauseState, int PlayerIndex = default)
     {

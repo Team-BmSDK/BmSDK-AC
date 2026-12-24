@@ -208,8 +208,7 @@ public partial class UIInteraction : BmSDK.Engine.Interaction, BmSDK.IGameObject
     /// the gamepad index of the player to search for
     /// </param>
     /// <returns>
-    /// the index [into the Engine.GamePlayers array] for the player that has the ControllerId specified, or INDEX_NONE
-    /// if no players have that ControllerId
+    /// the index [into the Engine.GamePlayers array] for the player that has the ControllerId specified, or INDEX_NONE if no players have that ControllerId
     /// </returns>
     public unsafe static int GetPlayerIndex(int ControllerId)
     {
@@ -255,8 +254,7 @@ public partial class UIInteraction : BmSDK.Engine.Interaction, BmSDK.IGameObject
     public partial record struct FUIAxisEmulationData
     {
         /// <summary>
-        /// The name of the axis input key that is currently being held. Used to determine which type of input event
-        /// to simulate (i.e. IE_Pressed, IE_Released, IE_Repeat)
+        /// The name of the axis input key that is currently being held. Used to determine which type of input event to simulate (i.e. IE_Pressed, IE_Released, IE_Repeat)
         /// </summary>
         public unsafe BmSDK.FName CurrentRepeatKey
         {
@@ -290,8 +288,7 @@ public partial class UIInteraction : BmSDK.Engine.Interaction, BmSDK.IGameObject
     public partial record struct FUIKeyRepeatData
     {
         /// <summary>
-        /// The name of the axis input key that is currently being held. Used to determine which type of input event
-        /// to simulate (i.e. IE_Pressed, IE_Released, IE_Repeat)
+        /// The name of the axis input key that is currently being held. Used to determine which type of input event to simulate (i.e. IE_Pressed, IE_Released, IE_Repeat)
         /// </summary>
         public unsafe BmSDK.FName CurrentRepeatKey
         {
@@ -373,8 +370,7 @@ public partial class UIInteraction : BmSDK.Engine.Interaction, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Manages all persistent global data stores. Created when UIInteraction is initialized using the value of
-    /// GEngine.DataStoreClientClass.
+    /// Manages all persistent global data stores. Created when UIInteraction is initialized using the value of GEngine.DataStoreClientClass.
     /// </summary>
     public unsafe BmSDK.Engine.DataStoreClient DataStoreManager
     {
@@ -383,8 +379,7 @@ public partial class UIInteraction : BmSDK.Engine.Interaction, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Indicates whether there are any active scenes capable of processing input. Set in UpdateInputProcessingStatus, based
-    /// on whether there are any active scenes which are capable of processing input.
+    /// Indicates whether there are any active scenes capable of processing input. Set in UpdateInputProcessingStatus, based on whether there are any active scenes which are capable of processing input.
     /// </summary>
     public unsafe bool bProcessInput
     {
@@ -438,8 +433,7 @@ public partial class UIInteraction : BmSDK.Engine.Interaction, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// The maximum number of pixels to allow between the current mouse position and the last click's mouse position for a double-click
-    /// event to be triggered
+    /// The maximum number of pixels to allow between the current mouse position and the last click's mouse position for a double-click event to be triggered
     /// </summary>
     public unsafe int DoubleClickPixelTolerance
     {
@@ -463,8 +457,7 @@ public partial class UIInteraction : BmSDK.Engine.Interaction, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Runtime mapping of the axis button-press emulation configurations. Built in UIInteraction::InitializeAxisInputEmulations() based
-    /// on the values retrieved from ConfiguredAxisEmulationDefinitions.
+    /// Runtime mapping of the axis button-press emulation configurations. Built in UIInteraction::InitializeAxisInputEmulations() based on the values retrieved from ConfiguredAxisEmulationDefinitions.
     /// </summary>
     public unsafe BmSDK.TMap<object, object> /* TODO */ AxisEmulationDefinitions
     {

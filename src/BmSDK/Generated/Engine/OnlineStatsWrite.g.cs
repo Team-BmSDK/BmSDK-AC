@@ -1,8 +1,7 @@
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Stats class that accumulates the stats data before submitting it to the
-/// online subsytem for storage.
+/// Stats class that accumulates the stats data before submitting it to the online subsytem for storage.
 /// </summary>
 public partial class OnlineStatsWrite : BmSDK.Engine.OnlineStats, BmSDK.IGameObject
 {
@@ -71,8 +70,7 @@ public partial class OnlineStatsWrite : BmSDK.Engine.OnlineStats, BmSDK.IGameObj
 
     private static BmSDK.Function __fn_SetIntStat;
     /// <summary>
-    /// Sets a stat of type SDT_Int to the value specified. Does nothing
-    /// if the stat is not of the right type.
+    /// Sets a stat of type SDT_Int to the value specified. Does nothing if the stat is not of the right type.
     /// </summary>
     /// <param name="StatId">
     /// the stat to change the value of

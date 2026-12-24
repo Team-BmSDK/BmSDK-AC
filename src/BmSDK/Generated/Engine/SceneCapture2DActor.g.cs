@@ -1,8 +1,7 @@
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Place this actor in the level to capture it to a render target texture.
-/// Uses a 2D scene capture component
+/// Place this actor in the level to capture it to a render target texture. Uses a 2D scene capture component
 /// </summary>
 public partial class SceneCapture2DActor : BmSDK.Engine.SceneCaptureActor, BmSDK.IGameObject
 {

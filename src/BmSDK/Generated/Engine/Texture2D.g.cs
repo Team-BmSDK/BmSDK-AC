@@ -71,8 +71,7 @@ public partial class Texture2D : BmSDK.Engine.Texture, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// Mirror helper structure for linked list of texture objects. The linked list should NOT be traversed by the
-    /// garbage collector, which is why Element is declared as a pointer.
+    /// Mirror helper structure for linked list of texture objects. The linked list should NOT be traversed by the garbage collector, which is why Element is declared as a pointer.
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 12)]
     public partial record struct FTextureLinkedListMirror
@@ -202,9 +201,7 @@ public partial class Texture2D : BmSDK.Engine.Texture, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Whether the texture has been loaded from a persistent archive. We keep track of this in order to not stream
-    /// textures that are being re-imported over as they will have a linker but won't have been serialized from disk
-    /// and are therefore not streamable.
+    /// Whether the texture has been loaded from a persistent archive. We keep track of this in order to not stream textures that are being re-imported over as they will have a linker but won't have been serialized from disk and are therefore not streamable.
     /// </summary>
     public unsafe bool bHasBeenLoadedFromPersistentArchive
     {
@@ -276,25 +273,25 @@ public partial class Texture2D : BmSDK.Engine.Texture, BmSDK.IGameObject
     /// Thread-safe counter indicating the texture streaming state. The definitions below are mirrored in UnTex.h.
     /// <para/>
     /// enum ETextureStreamingState
-    /// {
-    /// // The renderer hasn't created the resource yet.
-    /// TexState_InProgress_Initialization = -1,
-    /// // There are no pending requests/ all requests have been fulfilled.
-    /// TexState_ReadyFor_Requests = 0,
-    /// // Finalization has been kicked off and is in progress.
-    /// TexState_InProgress_Finalization = 1,
-    /// // Initial request has completed and finalization needs to be kicked off.
-    /// TexState_ReadyFor_Finalization = 2,
-    /// // We're currently loading in mip data.
-    /// TexState_InProgress_Loading = 3,
-    /// // ...
-    /// // States 3+N means we're currently loading in N mips
-    /// // ...
-    /// // Memory has been allocated and we're ready to start loading in mips.
-    /// TexState_ReadyFor_Loading = 100,
-    /// // We're currently allocating/preparing memory for the new mip count.
-    /// TexState_InProgress_Allocating = 101,
-    /// };
+    /// <br/>{
+    /// <br/>// The renderer hasn't created the resource yet.
+    /// <br/>TexState_InProgress_Initialization = -1,
+    /// <br/>// There are no pending requests/ all requests have been fulfilled.
+    /// <br/>TexState_ReadyFor_Requests = 0,
+    /// <br/>// Finalization has been kicked off and is in progress.
+    /// <br/>TexState_InProgress_Finalization = 1,
+    /// <br/>// Initial request has completed and finalization needs to be kicked off.
+    /// <br/>TexState_ReadyFor_Finalization = 2,
+    /// <br/>// We're currently loading in mip data.
+    /// <br/>TexState_InProgress_Loading = 3,
+    /// <br/>// ...
+    /// <br/>// States 3+N means we're currently loading in N mips
+    /// <br/>// ...
+    /// <br/>// Memory has been allocated and we're ready to start loading in mips.
+    /// <br/>TexState_ReadyFor_Loading = 100,
+    /// <br/>// We're currently allocating/preparing memory for the new mip count.
+    /// <br/>TexState_InProgress_Allocating = 101,
+    /// <br/>};
     /// </summary>
     public unsafe ref BmSDK.GameObject.FThreadSafeCounter PendingMipChangeRequestStatus
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FThreadSafeCounter>(Ptr + 280);
@@ -324,8 +321,7 @@ public partial class Texture2D : BmSDK.Engine.Texture, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Keep track of the first mip level stored in the packed miptail.
-    /// it's set to highest mip level if no there's no packed miptail
+    /// Keep track of the first mip level stored in the packed miptail. it's set to highest mip level if no there's no packed miptail
     /// </summary>
     public unsafe int MipTailBaseIdx
     {

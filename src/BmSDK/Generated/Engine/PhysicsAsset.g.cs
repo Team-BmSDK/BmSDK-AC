@@ -71,8 +71,7 @@ public partial class PhysicsAsset : BmSDK.GameObject, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// Default skeletal mesh to use when previewing this PhysicsAsset etc.
-    /// Is the one that was used as the basis for creating this Asset.
+    /// Default skeletal mesh to use when previewing this PhysicsAsset etc. Is the one that was used as the basis for creating this Asset.
     /// </summary>
     public unsafe BmSDK.Engine.SkeletalMesh DefaultSkelMesh
     {
@@ -93,8 +92,7 @@ public partial class PhysicsAsset : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Array of RB_BodySetup objects. Stores information about collision shape etc. for each body.
-    /// Does not include body position - those are taken from mesh.
+    /// Array of RB_BodySetup objects. Stores information about collision shape etc. for each body. Does not include body position - those are taken from mesh.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.RB_BodySetup> BodySetup
     {
@@ -125,7 +123,7 @@ public partial class PhysicsAsset : BmSDK.GameObject, BmSDK.IGameObject
 
     /// <summary>
     /// Array of RB_ConstraintSetup objects.
-    /// Stores information about a joint between two bodies, such as position relative to each body, joint limits etc.
+    /// <br/>Stores information about a joint between two bodies, such as position relative to each body, joint limits etc.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.RB_ConstraintSetup> ConstraintSetup
     {

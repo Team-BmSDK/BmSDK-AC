@@ -172,9 +172,7 @@ public partial class AnimNodeBlendBase : BmSDK.Engine.AnimNode, BmSDK.IGameObjec
         }
 
         /// <summary>
-        /// Whether this child's skeleton should be mirrored.
-        /// Do not use this lightly, mirroring is rather expensive.
-        /// So minimize the number of times mirroring is done in the tree.
+        /// Whether this child's skeleton should be mirrored. Do not use this lightly, mirroring is rather expensive. So minimize the number of times mirroring is done in the tree.
         /// </summary>
         public unsafe bool bMirrorSkeleton
         {

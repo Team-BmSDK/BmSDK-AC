@@ -81,7 +81,7 @@ public partial class MorphNodePose : BmSDK.Engine.MorphNodeBase, BmSDK.IGameObje
 
     /// <summary>
     /// Name of morph target to use for this pose node.
-    /// Actual MorphTarget is looked up by name in the MorphSets array in the SkeletalMeshComponent.
+    /// <br/>Actual MorphTarget is looked up by name in the MorphSets array in the SkeletalMeshComponent.
     /// </summary>
     public unsafe BmSDK.FName MorphName
     {

@@ -1,8 +1,7 @@
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Encapsulates a RB_RadialImpulseComponent to let a level designer place one in a level.
-/// When toggled from Kismet, will apply a kick to surrounding physics objects within blast radius.
+/// Encapsulates a RB_RadialImpulseComponent to let a level designer place one in a level. When toggled from Kismet, will apply a kick to surrounding physics objects within blast radius.
 /// <br/>See: AddRadialImpulse
 /// </summary>
 public partial class RB_RadialImpulseActor : BmSDK.Engine.RigidBodyBase, BmSDK.IGameObject

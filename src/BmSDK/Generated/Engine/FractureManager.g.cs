@@ -226,8 +226,7 @@ public partial class FractureManager : BmSDK.Engine.Actor, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_GetFSMDirectSpawnChanceScale;
     /// <summary>
-    /// Returns a scalar to the percentage chance of a fractured static mesh spawning a rigid body after
-    /// taking direct damage
+    /// Returns a scalar to the percentage chance of a fractured static mesh spawning a rigid body after taking direct damage
     /// </summary>
     public unsafe virtual float GetFSMDirectSpawnChanceScale()
     {

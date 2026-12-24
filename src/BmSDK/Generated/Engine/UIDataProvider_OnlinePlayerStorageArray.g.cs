@@ -110,8 +110,7 @@ public partial class UIDataProvider_OnlinePlayerStorageArray : BmSDK.Engine.UIDa
     }
 
     /// <summary>
-    /// string to use in list column headers for this setting; assigned from the ColumnHeaderText property for the corresponding
-    /// property or setting from the Settings object.
+    /// string to use in list column headers for this setting; assigned from the ColumnHeaderText property for the corresponding property or setting from the Settings object.
     /// </summary>
     public unsafe BmSDK.FString ColumnHeaderText
     {

@@ -71,8 +71,7 @@ public partial class ParticleSystem : BmSDK.GameObject, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// Temporary array for tracking 'solo' emitter mode.
-    /// Entry will be true if emitter was enabled
+    /// Temporary array for tracking 'solo' emitter mode. Entry will be true if emitter was enabled
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 12)]
     public partial record struct FLODSoloTrack
@@ -111,8 +110,7 @@ public partial class ParticleSystem : BmSDK.GameObject, BmSDK.IGameObject
     public partial record struct FParticleSystemLOD
     {
         /// <summary>
-        /// Boolean to indicate whether the particle system accepts lights or not.
-        /// This must not be changed in-game, it can only be changed safely in the editor through Cascade.
+        /// Boolean to indicate whether the particle system accepts lights or not. This must not be changed in-game, it can only be changed safely in the editor through Cascade.
         /// </summary>
         public unsafe bool bLit
         {
@@ -250,9 +248,7 @@ public partial class ParticleSystem : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Internal value that tracks the regenerate LOD levels preference.
-    /// If TRUE, when autoregenerating LOD levels in code, the low level will
-    /// be a duplicate of the high.
+    /// Internal value that tracks the regenerate LOD levels preference. If TRUE, when autoregenerating LOD levels in code, the low level will be a duplicate of the high.
     /// </summary>
     public unsafe bool bRegenerateLODDuplicate
     {
@@ -312,8 +308,7 @@ public partial class ParticleSystem : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// When TRUE, do NOT perform the spawning limiter check.
-    /// Intended for effects used in pre-rendered cinematics.
+    /// When TRUE, do NOT perform the spawning limiter check. Intended for effects used in pre-rendered cinematics.
     /// </summary>
     public unsafe bool bSkipSpawnCountCheck
     {
@@ -322,8 +317,7 @@ public partial class ParticleSystem : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// If TRUE, select the emitter delay from the range
-    /// [DelayLow..Delay]
+    /// If TRUE, select the emitter delay from the range [DelayLow..Delay]
     /// </summary>
     public unsafe bool bUseDelayRange
     {
@@ -375,16 +369,15 @@ public partial class ParticleSystem : BmSDK.GameObject, BmSDK.IGameObject
 
     /// <summary>
     /// The array of distances for each LOD level in the system.
-    /// Used when LODMethod is set to PARTICLESYSTEMLODMETHOD_Automatic.
+    /// <br/>Used when LODMethod is set to PARTICLESYSTEMLODMETHOD_Automatic.
     /// <para/>
     /// Example: System with 3 LOD levels
-    /// LODDistances(0) = 0.0
-    /// LODDistances(1) = 2500.0
-    /// LODDistances(2) = 5000.0
+    /// <br/>LODDistances(0) = 0.0
+    /// <br/>LODDistances(1) = 2500.0
+    /// <br/>LODDistances(2) = 5000.0
     /// <para/>
-    /// In this case, when the system is [ 0.0 .. 2499.9] from the camera, LOD level 0 will be used.
-    /// [2500.0 .. 4999.9] from the camera, LOD level 1 will be used.
-    /// [5000.0 .. INFINITY] from the camera, LOD level 2 will be used.
+    /// In this case, when the system is [ 0.0 .. 2499.9] from the camera, LOD level 0 will be used. [2500.0 .. 4999.9] from the camera, LOD level 1 will be used.
+    /// <br/>[5000.0 .. INFINITY] from the camera, LOD level 2 will be used.
     /// </summary>
     public unsafe BmSDK.TArray<float> LODDistances
     {
@@ -414,8 +407,7 @@ public partial class ParticleSystem : BmSDK.GameObject, BmSDK.IGameObject
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FBox>(Ptr + 136);
 
     /// <summary>
-    /// Number of seconds of emitter not being rendered that need to pass before it
-    /// no longer gets ticked/ becomes inactive.
+    /// Number of seconds of emitter not being rendered that need to pass before it no longer gets ticked/ becomes inactive.
     /// </summary>
     public unsafe float SecondsBeforeInactive
     {
@@ -512,7 +504,7 @@ public partial class ParticleSystem : BmSDK.GameObject, BmSDK.IGameObject
 
     /// <summary>
     /// ParticleSystemUpdateMode
-    /// Enumeration indicating the method by which the system should be updated
+    /// <br/>Enumeration indicating the method by which the system should be updated
     /// </summary>
     public enum EParticleSystemUpdateMode : byte
     {

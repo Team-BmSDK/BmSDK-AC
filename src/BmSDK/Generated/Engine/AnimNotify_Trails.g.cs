@@ -227,8 +227,7 @@ public partial class AnimNotify_Trails : BmSDK.Engine.AnimNotify, BmSDK.IGameObj
     }
 
     /// <summary>
-    /// The control point socket - controls the UV tiling as well as
-    /// tapering the two edges to this point.
+    /// The control point socket - controls the UV tiling as well as tapering the two edges to this point.
     /// </summary>
     public unsafe BmSDK.FName ControlPointSocketName
     {

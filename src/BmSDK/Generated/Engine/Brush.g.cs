@@ -156,8 +156,7 @@ public partial class Brush : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Stores selection information from geometry mode. This is the only information that we can't
-    /// regenerate by looking at the source brushes following an undo operation.
+    /// Stores selection information from geometry mode. This is the only information that we can't regenerate by looking at the source brushes following an undo operation.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.Brush.FGeomSelection> SavedSelections
     {

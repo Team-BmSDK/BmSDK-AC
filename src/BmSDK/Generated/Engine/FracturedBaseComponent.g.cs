@@ -238,7 +238,7 @@ public partial class FracturedBaseComponent : BmSDK.Engine.StaticMeshComponent, 
 
     /// <summary>
     /// If true, each element will be rendered with one draw call by using a dynamic index buffer that is repacked when visibility changes.
-    /// If false, each element will be rendered with n draw calls, where n is the number of consecutive index ranges, and there will be no memory overhead.
+    /// <br/>If false, each element will be rendered with n draw calls, where n is the number of consecutive index ranges, and there will be no memory overhead.
     /// </summary>
     public unsafe bool bUseDynamicIndexBuffer
     {
@@ -248,7 +248,7 @@ public partial class FracturedBaseComponent : BmSDK.Engine.StaticMeshComponent, 
 
     /// <summary>
     /// If true, bUseDynamicIndexBuffer will be enabled when at least one fragment is hidden, otherwise it will be disabled.
-    /// If false, bUseDynamicIndexBuffer will not be overridden.
+    /// <br/>If false, bUseDynamicIndexBuffer will not be overridden.
     /// </summary>
     public unsafe bool bUseDynamicIBWithHiddenFragments
     {
@@ -257,8 +257,7 @@ public partial class FracturedBaseComponent : BmSDK.Engine.StaticMeshComponent, 
     }
 
     /// <summary>
-    /// Number of indices in the resource's index buffer the last time the component index buffer was built.
-    /// Used to detect when the resource's index buffer has changed and the component's index buffer should be rebuilt.
+    /// Number of indices in the resource's index buffer the last time the component index buffer was built. Used to detect when the resource's index buffer has changed and the component's index buffer should be rebuilt.
     /// </summary>
     public unsafe int NumResourceIndices
     {

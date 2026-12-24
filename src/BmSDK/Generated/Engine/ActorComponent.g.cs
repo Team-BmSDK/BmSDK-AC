@@ -106,7 +106,7 @@ public partial class ActorComponent : BmSDK.Component, BmSDK.IGameObject
     private static BmSDK.Function __fn_ForceUpdate;
     /// <summary>
     /// force this component to be updated right now
-    /// component must be directly attached to its Owner (not attached to another component)
+    /// <br/>component must be directly attached to its Owner (not attached to another component)
     /// </summary>
     /// <param name="bTransformOnly">
     /// if true, only update transform, otherwise do a full reattachment
@@ -130,9 +130,8 @@ public partial class ActorComponent : BmSDK.Component, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_SetComponentRBFixed;
     /// <summary>
-    /// Sets whether or not the physics for this object should be 'fixed' (ie kinematic) or allowed to move with dynamics.
-    /// If bFixed is true, all bodies within this component will be fixed.
-    /// If bFixed is false, bodies will be set back to the default defined by their BodySetup.
+    /// Sets whether or not the physics for this object should be 'fixed' (ie kinematic) or allowed to move with dynamics. If bFixed is true, all bodies within this component will be fixed.
+    /// <br/>If bFixed is false, bodies will be set back to the default defined by their BodySetup.
     /// </summary>
     public unsafe virtual void SetComponentRBFixed(bool bFixed)
     {

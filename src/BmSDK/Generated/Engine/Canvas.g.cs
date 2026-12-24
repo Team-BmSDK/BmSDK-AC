@@ -474,8 +474,7 @@ public partial class Canvas : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// A value between 0.0 and 1.0, which represents how much the width/height should be scaled,
-        /// where 1.0 represents 100% scaling.
+        /// A value between 0.0 and 1.0, which represents how much the width/height should be scaled, where 1.0 represents 100% scaling.
         /// </summary>
         public unsafe System.Numerics.Vector2 Scaling
         {
@@ -775,8 +774,7 @@ public partial class Canvas : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// if bEnableGlow, outline glow outer radius (0 to 1, 0.5 is edge of character silhouette)
-        /// glow influence will be 0 at GlowOuterRadius.X and 1 at GlowOuterRadius.Y
+        /// if bEnableGlow, outline glow outer radius (0 to 1, 0.5 is edge of character silhouette) glow influence will be 0 at GlowOuterRadius.X and 1 at GlowOuterRadius.Y
         /// </summary>
         public unsafe System.Numerics.Vector2 GlowOuterRadius
         {
@@ -785,8 +783,7 @@ public partial class Canvas : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// if bEnableGlow, outline glow inner radius (0 to 1, 0.5 is edge of character silhouette)
-        /// glow influence will be 1 at GlowInnerRadius.X and 0 at GlowInnerRadius.Y
+        /// if bEnableGlow, outline glow inner radius (0 to 1, 0.5 is edge of character silhouette) glow influence will be 1 at GlowInnerRadius.X and 0 at GlowInnerRadius.Y
         /// </summary>
         public unsafe System.Numerics.Vector2 GlowInnerRadius
         {

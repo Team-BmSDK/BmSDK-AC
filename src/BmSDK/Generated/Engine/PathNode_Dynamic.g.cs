@@ -1,10 +1,7 @@
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Avoid warnings for pathnodes that are based on and should move with an interpactor platform
-/// When platform moves, this will cause path costs for ReachSpecs be invalid.
-/// Update in game specific way... Epic usually handles by forcing paths between static/moving networks
-/// and using bBlocked to allow movement across the networks at the correct time.
+/// Avoid warnings for pathnodes that are based on and should move with an interpactor platform When platform moves, this will cause path costs for ReachSpecs be invalid. Update in game specific way... Epic usually handles by forcing paths between static/moving networks and using bBlocked to allow movement across the networks at the correct time.
 /// </summary>
 public partial class PathNode_Dynamic : BmSDK.Engine.PathNode, BmSDK.IGameObject
 {

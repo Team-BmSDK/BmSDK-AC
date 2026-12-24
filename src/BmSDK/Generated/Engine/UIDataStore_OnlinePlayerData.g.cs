@@ -1,8 +1,7 @@
 namespace BmSDK.Engine;
 
 /// <summary>
-/// This class is responsible for retrieving the friends list from the online
-/// subsystem and populating the UI with that data.
+/// This class is responsible for retrieving the friends list from the online subsystem and populating the UI with that data.
 /// </summary>
 public partial class UIDataStore_OnlinePlayerData : BmSDK.Engine.UIDataStore_Remote, BmSDK.IGameObject
 {
@@ -82,8 +81,7 @@ public partial class UIDataStore_OnlinePlayerData : BmSDK.Engine.UIDataStore_Rem
     /// the controller ID for the player to retrieve the profile for.
     /// </param>
     /// <returns>
-    /// a player storage which was previously created and cached by the online subsystem for
-    /// the specified controller id.
+    /// a player storage which was previously created and cached by the online subsystem for the specified controller id.
     /// </returns>
     public unsafe virtual BmSDK.Engine.OnlinePlayerStorage GetCachedPlayerStorage(int ControllerId)
     {
@@ -103,8 +101,7 @@ public partial class UIDataStore_OnlinePlayerData : BmSDK.Engine.UIDataStore_Rem
     /// the controller ID for the player to retrieve the profile for.
     /// </param>
     /// <returns>
-    /// a player profile which was previously created and cached by the online subsystem for
-    /// the specified controller id.
+    /// a player profile which was previously created and cached by the online subsystem for the specified controller id.
     /// </returns>
     public unsafe virtual BmSDK.Engine.OnlineProfileSettings GetCachedPlayerProfile(int ControllerId)
     {

@@ -4,8 +4,8 @@ namespace BmSDK.Engine;
 /// Complete constraint definition used by rigid body physics.
 /// <para/>
 /// Defaults here will give you a ball and socket joint.
-/// Positions are in Physics scale.
-/// When adding stuff here, make sure to update URB_ConstraintSetup::CopyConstraintParamsFrom
+/// <br/>Positions are in Physics scale.
+/// <br/>When adding stuff here, make sure to update URB_ConstraintSetup::CopyConstraintParamsFrom
 /// </summary>
 public partial class RB_ConstraintSetup : BmSDK.GameObject, BmSDK.IGameObject
 {
@@ -78,8 +78,7 @@ public partial class RB_ConstraintSetup : BmSDK.GameObject, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// Struct specying one Linear Degree Of Freedom for this constraint.
-    /// Defaults to a ball-and-socket joint.
+    /// Struct specying one Linear Degree Of Freedom for this constraint. Defaults to a ball-and-socket joint.
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 8)]
     public partial record struct FLinearDOFSetup
@@ -94,8 +93,7 @@ public partial class RB_ConstraintSetup : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// 'Half-length' of limit gap. Can shift it by fiddling Pos1/2.
-        /// A size of 0.0 results in 'locking' the linear DOF.
+        /// 'Half-length' of limit gap. Can shift it by fiddling Pos1/2. A size of 0.0 results in 'locking' the linear DOF.
         /// </summary>
         public unsafe float LimitSize
         {
@@ -121,8 +119,7 @@ public partial class RB_ConstraintSetup : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Name of first bone (body) that this constraint is connecting.
-    /// This will be the 'child' bone in a PhysicsAsset.
+    /// Name of first bone (body) that this constraint is connecting. This will be the 'child' bone in a PhysicsAsset.
     /// </summary>
     public unsafe BmSDK.FName ConstraintBone1
     {
@@ -131,8 +128,7 @@ public partial class RB_ConstraintSetup : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Name of second bone (body) that this constraint is connecting.
-    /// This will be the 'parent' bone in a PhysicsAset.
+    /// Name of second bone (body) that this constraint is connecting. This will be the 'parent' bone in a PhysicsAset.
     /// </summary>
     public unsafe BmSDK.FName ConstraintBone2
     {
@@ -183,8 +179,7 @@ public partial class RB_ConstraintSetup : BmSDK.GameObject, BmSDK.IGameObject
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 152);
 
     /// <summary>
-    /// If distance error between bodies exceeds 0.1 units, or rotation error exceeds 10 degrees, body will be projected to fix this.
-    /// For example a chain spinning too fast will have its elements appear detached due to velocity, this will project all bodies so they still appear attached to each other.
+    /// If distance error between bodies exceeds 0.1 units, or rotation error exceeds 10 degrees, body will be projected to fix this. For example a chain spinning too fast will have its elements appear detached due to velocity, this will project all bodies so they still appear attached to each other.
     /// </summary>
     public unsafe bool bEnableProjection
     {

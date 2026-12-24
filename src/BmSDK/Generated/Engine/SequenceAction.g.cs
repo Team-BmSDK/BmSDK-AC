@@ -1,8 +1,7 @@
 namespace BmSDK.Engine;
 
 /// <summary>
-/// This is an op that by default performs a behavior on any targeted
-/// objects.
+/// This is an op that by default performs a behavior on any targeted objects.
 /// </summary>
 public partial class SequenceAction : BmSDK.Engine.SequenceOp, BmSDK.IGameObject
 {

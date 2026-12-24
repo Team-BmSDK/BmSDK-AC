@@ -1,11 +1,7 @@
 namespace BmSDK.Engine;
 
 /// <summary>
-/// A TranslatorTag is part of the system that translates text with embedded
-/// tags. E.g.: Press &lt;Controller:GBA_POI/&gt; to look at point of interest.
-/// In this example, 'Controller' is a tag, and we want it to process GBA_POI.
-/// The Controller TranslatorTag would look up the controls for the associated player
-/// and return a text representation of the control.
+/// A TranslatorTag is part of the system that translates text with embedded tags. E.g.: Press &lt;Controller:GBA_POI/&gt; to look at point of interest. In this example, 'Controller' is a tag, and we want it to process GBA_POI. The Controller TranslatorTag would look up the controls for the associated player and return a text representation of the control.
 /// <para/>
 /// See TranslationContext for more info.
 /// </summary>
@@ -81,7 +77,7 @@ public partial class TranslatorTag : BmSDK.GameObject, BmSDK.IGameObject
 
     /// <summary>
     /// The Tag that this Translator handles.
-    /// E.g. In the case of &lt;Controller:GBA_POI/&gt; the tag is 'Controller'.
+    /// <br/>E.g. In the case of &lt;Controller:GBA_POI/&gt; the tag is 'Controller'.
     /// </summary>
     public unsafe BmSDK.FName Tag
     {

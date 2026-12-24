@@ -2,7 +2,7 @@ namespace BmSDK.Engine;
 
 /// <summary>
 /// This class defines an Apex Generic Asset
-/// An Apex Generic asset is any APEX asset that is described purely as a data blob and does not have any factories associated with it.
+/// <br/>An Apex Generic asset is any APEX asset that is described purely as a data blob and does not have any factories associated with it.
 /// </summary>
 public partial class ApexGenericAsset : BmSDK.Engine.ApexAsset, BmSDK.IGameObject
 {

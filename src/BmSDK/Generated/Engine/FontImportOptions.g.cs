@@ -326,8 +326,7 @@ public partial class FontImportOptions : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// Scale factor determines how big to scale the font bitmap during import when generating distance field values
-        /// Note that higher values give better quality but importing will take much longer.
+        /// Scale factor determines how big to scale the font bitmap during import when generating distance field values Note that higher values give better quality but importing will take much longer.
         /// </summary>
         public unsafe int DistanceFieldScaleFactor
         {

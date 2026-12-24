@@ -1,8 +1,7 @@
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Place this actor in a level to capture the reflected/clipped scene
-/// to a texture target using a SceneCaptureReflectComponent
+/// Place this actor in a level to capture the reflected/clipped scene to a texture target using a SceneCaptureReflectComponent
 /// </summary>
 public partial class SceneCaptureReflectActor : BmSDK.Engine.SceneCaptureActor, BmSDK.IGameObject
 {

@@ -1,8 +1,7 @@
 namespace BmSDK.Engine;
 
 /// <summary>
-/// the default physics volume for areas of the level with
-/// no physics volume specified
+/// the default physics volume for areas of the level with no physics volume specified
 /// </summary>
 public partial class DefaultPhysicsVolume : BmSDK.Engine.PhysicsVolume, BmSDK.IGameObject
 {

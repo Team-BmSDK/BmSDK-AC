@@ -1,8 +1,7 @@
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Abstract base class of container object encapsulating data required for streaming and providing
-/// interface for when a level should be streamed in and out of memory.
+/// Abstract base class of container object encapsulating data required for streaming and providing interface for when a level should be streamed in and out of memory.
 /// </summary>
 public partial class LevelStreaming : BmSDK.GameObject, BmSDK.IGameObject
 {

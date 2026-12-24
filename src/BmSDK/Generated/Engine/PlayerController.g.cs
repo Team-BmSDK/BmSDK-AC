@@ -3,8 +3,7 @@ namespace BmSDK.Engine;
 /// <summary>
 /// PlayerControllers are used by human players to control pawns.
 /// <para/>
-/// This is a built-in Unreal class and it shouldn't be modified.
-/// for the change in Possess().
+/// This is a built-in Unreal class and it shouldn't be modified. for the change in Possess().
 /// </summary>
 public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObject
 {
@@ -78,8 +77,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_ReceivedGameClass;
     /// <summary>
-    /// This function will be called to notify the player controller that the world has received it's game class. In the case of a client
-    /// we need to initialize the Input System here.
+    /// This function will be called to notify the player controller that the world has received it's game class. In the case of a client we need to initialize the Input System here.
     /// </summary>
     /// <param name="GameClass">
     /// The Class of the game that was replicated
@@ -252,9 +250,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_BugIt;
     /// <summary>
-    /// This function is used to print out the BugIt location. It prints out copy and paste versions for both IMing someone to type in
-    /// and also a gameinfo ?options version so that you can append it to your launching url and be taken to the correct place.
-    /// Additionally, it will take a screen shot so reporting bugs is a one command action!
+    /// This function is used to print out the BugIt location. It prints out copy and paste versions for both IMing someone to type in and also a gameinfo ?options version so that you can append it to your launching url and be taken to the correct place. Additionally, it will take a screen shot so reporting bugs is a one command action!
     /// </summary>
     public unsafe virtual void BugIt(BmSDK.FString ScreenShotDescription = default)
     {
@@ -269,8 +265,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     private static BmSDK.Function __fn_BugItWorker;
     /// <summary>
     /// This will move the player and set their rotation to the passed in values.
-    /// This actually does the location / rotation setting. Additionally it will set you as ghost as the level may have
-    /// changed since the last time you were here. And the bug may actually be inside of something.
+    /// <br/>This actually does the location / rotation setting. Additionally it will set you as ghost as the level may have changed since the last time you were here. And the bug may actually be inside of something.
     /// </summary>
     public unsafe virtual void BugItWorker(System.Numerics.Vector3 TheLocation, BmSDK.Rotator TheRotation)
     {
@@ -285,8 +280,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_BugItGo;
     /// <summary>
-    /// This will move the player and set their rotation to the passed in values.
-    /// We have this version of the BugIt family as it is easier to type in just raw numbers in the console.
+    /// This will move the player and set their rotation to the passed in values. We have this version of the BugIt family as it is easier to type in just raw numbers in the console.
     /// </summary>
     public unsafe virtual void BugItGo(float X, float Y, float Z, int Pitch, int Yaw, int Roll)
     {
@@ -430,8 +424,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_ClientPrestreamTextures;
     /// <summary>
-    /// Forces the streaming system to disregard the normal logic for the specified duration and
-    /// instead always load all mip-levels for all textures used by the specified actor.
+    /// Forces the streaming system to disregard the normal logic for the specified duration and instead always load all mip-levels for all textures used by the specified actor.
     /// </summary>
     /// <param name="ForcedActor">
     /// The actor whose textures should be forced into memory.
@@ -460,8 +453,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_ClientSetForceMipLevelsToBeResident;
     /// <summary>
-    /// Forces the streaming system to disregard the normal logic for the specified duration and
-    /// instead always load all mip-levels for all textures used by the specified material.
+    /// Forces the streaming system to disregard the normal logic for the specified duration and instead always load all mip-levels for all textures used by the specified material.
     /// </summary>
     /// <param name="Material">
     /// The material whose textures should be forced into memory.
@@ -504,8 +496,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     /// the index [into the local player's GamePlayers array] for the player PRI to find
     /// </param>
     /// <returns>
-    /// the PRI associated with the player at the specified index, or None if the player is not a split-screen player or
-    /// the index was out of range.
+    /// the PRI associated with the player at the specified index, or None if the player is not a split-screen player or the index was out of range.
     /// </returns>
     public unsafe virtual BmSDK.Engine.PlayerReplicationInfo GetSplitscreenPlayerByIndex(int PlayerIndex = default)
     {
@@ -523,7 +514,6 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     /// </summary>
     /// <param name="out_SplitscreenPlayerIndex">
     /// receives the index [into the player's local GamePlayers array] for this player, if playing splitscreen.
-    /// .
     /// </param>
     /// <returns>
     /// TRUE if this player is playing splitscreen.
@@ -857,8 +847,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_ClientWriteOnlinePlayerScores;
     /// <summary>
-    /// Writes the scores for all active players. Override this in your
-    /// playercontroller class to provide custom scoring
+    /// Writes the scores for all active players. Override this in your playercontroller class to provide custom scoring
     /// </summary>
     /// <param name="LeaderboardId">
     /// the leaderboard the scores are being written to
@@ -927,8 +916,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_OnInviteJoinComplete;
     /// <summary>
-    /// Once the join completes, use the platform specific connection information
-    /// to connect to it
+    /// Once the join completes, use the platform specific connection information to connect to it
     /// </summary>
     /// <param name="SessionName">
     /// the name of the session that was joined
@@ -949,8 +937,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_ModifyClientURL;
     /// <summary>
-    /// Allows the game to modify the URL that clients will use to connect to a server (should be called
-    /// by pretty much anyone who calls GetResolvedConnectString())
+    /// Allows the game to modify the URL that clients will use to connect to a server (should be called by pretty much anyone who calls GetResolvedConnectString())
     /// </summary>
     public unsafe virtual BmSDK.FString ModifyClientURL(BmSDK.FString URL)
     {
@@ -964,8 +951,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_OnDestroyForInviteComplete;
     /// <summary>
-    /// Delegate called once the destroy of an online game before accepting an invite
-    /// is complete. From here, the game invite can be accepted
+    /// Delegate called once the destroy of an online game before accepting an invite is complete. From here, the game invite can be accepted
     /// </summary>
     /// <param name="SessionName">
     /// the name of the session being ended
@@ -986,8 +972,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_OnEndForInviteComplete;
     /// <summary>
-    /// Delegate called once the destroy of an online game before accepting an invite
-    /// is complete. From here, the game invite can be accepted
+    /// Delegate called once the destroy of an online game before accepting an invite is complete. From here, the game invite can be accepted
     /// </summary>
     /// <param name="SessionName">
     /// the name of the session being ended
@@ -1054,12 +1039,9 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_OnGameInviteAccepted;
     /// <summary>
-    /// Delegate called when the user accepts a game invite externally. This allows
-    /// the game code a chance to clean up before joining the game via
-    /// AcceptGameInvite() call.
+    /// Delegate called when the user accepts a game invite externally. This allows the game code a chance to clean up before joining the game via AcceptGameInvite() call.
     /// <para/>
-    /// NOTE: There must be space for all signed in players to join the game. All
-    /// players must also have permission to play online too.
+    /// NOTE: There must be space for all signed in players to join the game. All players must also have permission to play online too.
     /// </summary>
     /// <param name="InviteResult">
     /// the search/settings for the game we're to join
@@ -1093,8 +1075,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_OnArbitrationRegisterComplete;
     /// <summary>
-    /// Delegate that is notified when registration is complete. Forwards the call
-    /// to the server so that it can finalize processing
+    /// Delegate that is notified when registration is complete. Forwards the call to the server so that it can finalize processing
     /// </summary>
     /// <param name="SessionName">
     /// the name of the session this is for
@@ -1115,8 +1096,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_ClientRegisterForArbitration;
     /// <summary>
-    /// Tells the client to register with arbitration. The client must notify the
-    /// server once that is complete or it will be kicked from the match
+    /// Tells the client to register with arbitration. The client must notify the server once that is complete or it will be kicked from the match
     /// </summary>
     public unsafe virtual void ClientRegisterForArbitration()
     {
@@ -1197,9 +1177,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_ClientVoiceHandshakeComplete;
     /// <summary>
-    /// Tells the client that the server has all the information it needs and that it
-    /// is ok to start sending voice packets. The server will already send voice packets
-    /// when this function is called, since it is set server side and then forwarded
+    /// Tells the client that the server has all the information it needs and that it is ok to start sending voice packets. The server will already send voice packets when this function is called, since it is set server side and then forwarded
     /// <para/>
     /// NOTE: This is done as an RPC instead of variable replication because ordering matters
     /// </summary>
@@ -1214,8 +1192,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.FName __name_ClientSetOnlineStatus;
     /// <summary>
-    /// Looks at the current game state and uses that to set the
-    /// rich presence strings
+    /// Looks at the current game state and uses that to set the rich presence strings
     /// <para/>
     /// Licensees should override this in their player controller derived class
     /// </summary>
@@ -1230,9 +1207,8 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_SeamlessTravelFrom;
     /// <summary>
-    /// called when seamless travelling and the specified PC is being replaced by this one
-    /// copy over data that should persist
-    /// (not called if PlayerControllerClass is the same for the from and to gametypes)
+    /// called when seamless travelling and the specified PC is being replaced by this one copy over data that should persist
+    /// <br/>(not called if PlayerControllerClass is the same for the from and to gametypes)
     /// </summary>
     public unsafe virtual void SeamlessTravelFrom(BmSDK.Engine.PlayerController OldPC)
     {
@@ -1246,9 +1222,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.FName __name_SeamlessTravelTo;
     /// <summary>
-    /// called when seamless travelling and we are being replaced by the specified PC
-    /// clean up any persistent state (post process chains on LocalPlayers, for example)
-    /// (not called if PlayerControllerClass is the same for the from and to gametypes)
+    /// called when seamless travelling and we are being replaced by the specified PC clean up any persistent state (post process chains on LocalPlayers, for example) (not called if PlayerControllerClass is the same for the from and to gametypes)
     /// </summary>
     public unsafe virtual void SeamlessTravelTo(BmSDK.Engine.PlayerController NewPC)
     {
@@ -1262,12 +1236,9 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_GetSeamlessTravelActorList;
     /// <summary>
-    /// called on client during seamless level transitions to get the list of Actors that should be moved into the new level
-    /// PlayerControllers, Role &lt; ROLE_Authority Actors, and any non-Actors that are inside an Actor that is in the list
-    /// (i.e. Object.Outer == Actor in the list)
-    /// are all autmoatically moved regardless of whether they're included here
-    /// only dynamic (!bStatic and !bNoDelete) actors in the PersistentLevel may be moved (this includes all actors spawned during gameplay)
-    /// this is called for both parts of the transition because actors might change while in the middle (e.g. players might join or leave the game)
+    /// called on client during seamless level transitions to get the list of Actors that should be moved into the new level PlayerControllers, Role &lt; ROLE_Authority Actors, and any non-Actors that are inside an Actor that is in the list (i.e. Object.Outer == Actor in the list)
+    /// <br/>are all autmoatically moved regardless of whether they're included here
+    /// <br/>only dynamic (!bStatic and !bNoDelete) actors in the PersistentLevel may be moved (this includes all actors spawned during gameplay) this is called for both parts of the transition because actors might change while in the middle (e.g. players might join or leave the game)
     /// <br/>See: also GameInfo::GetSeamlessTravelActorList() (the function that's called on servers)
     /// </summary>
     /// <param name="bToEntry">
@@ -1330,8 +1301,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_ClientSetBlockOnAsyncLoading;
     /// <summary>
-    /// sets bRequestedBlockOnAsyncLoading which will later bring up a loading screen and then finish any async loading in progress
-    /// called automatically on all clients whenever something triggers it on the server
+    /// sets bRequestedBlockOnAsyncLoading which will later bring up a loading screen and then finish any async loading in progress called automatically on all clients whenever something triggers it on the server
     /// </summary>
     public unsafe virtual void ClientSetBlockOnAsyncLoading()
     {
@@ -1344,9 +1314,8 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_ClientFlushLevelStreaming;
     /// <summary>
-    /// tells the client to block until all pending level streaming actions are complete
-    /// happens at the end of the tick
-    /// primarily used to force update the client ASAP at join time
+    /// tells the client to block until all pending level streaming actions are complete happens at the end of the tick
+    /// <br/>primarily used to force update the client ASAP at join time
     /// </summary>
     public unsafe virtual void ClientFlushLevelStreaming()
     {
@@ -1405,8 +1374,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.FName __name_ClientPrepareMapChange;
     /// <summary>
-    /// asynchronously loads the given level in preparation for a streaming map transition.
-    /// the server sends one function per level name since dynamic arrays can't be replicated
+    /// asynchronously loads the given level in preparation for a streaming map transition. the server sends one function per level name since dynamic arrays can't be replicated
     /// </summary>
     /// <param name="bFirst">
     /// whether this is the first item in the list (so clear the list first)
@@ -1429,8 +1397,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     private static BmSDK.Function __fn_ServerUpdateLevelVisibility;
     /// <summary>
     /// called when the client adds/removes a streamed level
-    /// the server will only replicate references to Actors in visible levels so that it's impossible to send references to
-    /// Actors the client has not initialized
+    /// <br/>the server will only replicate references to Actors in visible levels so that it's impossible to send references to Actors the client has not initialized
     /// </summary>
     /// <param name="PackageName">
     /// the name of the package for the level whose status changed
@@ -1601,8 +1568,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.FName __name_SetCinematicMode;
     /// <summary>
-    /// Server/SP only function for changing whether the player is in cinematic mode. Updates values of various state variables, then replicates the call to the client
-    /// to sync the current cinematic mode.
+    /// Server/SP only function for changing whether the player is in cinematic mode. Updates values of various state variables, then replicates the call to the client to sync the current cinematic mode.
     /// </summary>
     /// <param name="bInCinematicMode">
     /// specify TRUE if the player is entering cinematic mode; FALSE if the player is leaving cinematic mode.
@@ -1654,8 +1620,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_IsForceFeedbackAllowed;
     /// <returns>
-    /// TRUE if starting a force feedback waveform is allowed; child classes should override this method to e.g. temporarily disable
-    /// force feedback
+    /// TRUE if starting a force feedback waveform is allowed; child classes should override this method to e.g. temporarily disable force feedback
     /// </returns>
     public unsafe virtual bool IsForceFeedbackAllowed()
     {
@@ -1668,8 +1633,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_ClientStopForceFeedbackWaveform;
     /// <summary>
-    /// Tells the client to stop any waveform that is playing. Note if the optional
-    /// parameter is passed in, then the waveform is only stopped if it matches
+    /// Tells the client to stop any waveform that is playing. Note if the optional parameter is passed in, then the waveform is only stopped if it matches
     /// </summary>
     /// <param name="FFWaveform">
     /// The forcefeedback waveform to stop
@@ -1735,8 +1699,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.FName __name_NotifyTakeHit;
     /// <summary>
-    /// Notification from pawn that it has received damage
-    /// via TakeDamage().
+    /// Notification from pawn that it has received damage via TakeDamage().
     /// </summary>
     public unsafe override void NotifyTakeHit(BmSDK.Engine.Controller InstigatedBy, System.Numerics.Vector3 HitLocation, int Damage, BmSDK.Class DamageType, System.Numerics.Vector3 Momentum)
     {
@@ -1833,8 +1796,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.FName __name_ServerCauseEvent;
     /// <summary>
-    /// Attempts to match the name passed in to a SeqEvent_Console
-    /// object and then activate it.
+    /// Attempts to match the name passed in to a SeqEvent_Console object and then activate it.
     /// </summary>
     /// <param name="EventName">
     /// name of the event to cause
@@ -1919,8 +1881,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.FName __name_DisplayDebug;
     /// <summary>
-    /// list important PlayerController variables on canvas. HUD will call DisplayDebug() on the current ViewTarget when
-    /// the ShowDebug exec is used
+    /// list important PlayerController variables on canvas. HUD will call DisplayDebug() on the current ViewTarget when the ShowDebug exec is used
     /// <para/>
     /// <list type="bullet">
     /// <item>Input: out_YL - Height of the current font</item>
@@ -1972,8 +1933,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_OnToggleInput;
     /// <summary>
-    /// Looks at the activated input from the SeqAct_ToggleInput
-    /// op and sets bPlayerInputEnabled accordingly.
+    /// Looks at the activated input from the SeqAct_ToggleInput op and sets bPlayerInputEnabled accordingly.
     /// </summary>
     public unsafe virtual void OnToggleInput(BmSDK.Engine.SeqAct_ToggleInput inAction)
     {
@@ -2059,7 +2019,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     private static BmSDK.Function __fn_CheckJumpOrDuck;
     /// <summary>
     /// Called by ProcessMove()
-    /// handle jump and duck buttons which are pressed
+    /// <br/>handle jump and duck buttons which are pressed
     /// </summary>
     public unsafe virtual void CheckJumpOrDuck()
     {
@@ -2089,8 +2049,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     private static BmSDK.FName __name_ProcessViewRotation;
     /// <summary>
     /// Processes the player's ViewRotation
-    /// adds delta rot (player input), applies any limits and post-processing
-    /// returns the final ViewRotation set on PlayerController
+    /// <br/>adds delta rot (player input), applies any limits and post-processing returns the final ViewRotation set on PlayerController
     /// </summary>
     /// <param name="DeltaTime">
     /// time since last frame
@@ -2138,8 +2097,8 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     private static BmSDK.FName __name_GetPlayerViewPoint;
     /// <summary>
     /// Returns Player's Point of View
-    /// For the AI this means the Pawn's 'Eyes' ViewPoint
-    /// For a Human player, this means the Camera's ViewPoint
+    /// <br/>For the AI this means the Pawn's 'Eyes' ViewPoint
+    /// <br/>For a Human player, this means the Camera's ViewPoint
     /// <para/>
     /// <list type="bullet">
     /// <item>Output: out_Location, view location of player</item>
@@ -2302,8 +2261,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     private static BmSDK.FName __name_GetAdjustedAimFor;
     /// <summary>
     /// Adjusts weapon aiming direction.
-    /// Gives controller a chance to modify the aiming of the pawn. For example aim error, auto aiming, adhesion, AI help...
-    /// Requested by weapon prior to firing.
+    /// <br/>Gives controller a chance to modify the aiming of the pawn. For example aim error, auto aiming, adhesion, AI help... Requested by weapon prior to firing.
     /// </summary>
     /// <param name="W">
     /// weapon about to fire
@@ -2396,8 +2354,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.FName __name_GameHasEnded;
     /// <summary>
-    /// Called from game info upon end of the game, used to
-    /// transition to proper state.
+    /// Called from game info upon end of the game, used to transition to proper state.
     /// </summary>
     public unsafe override void GameHasEnded(BmSDK.Engine.Actor EndGameFocus = default, bool bIsWinner = default)
     {
@@ -2433,9 +2390,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_ForceSingleNetUpdateFor;
     /// <summary>
-    /// forces a full replication check of the specified Actor on only the client that owns this PlayerController
-    /// (equivalent to setting bForceNetUpdate and bNetDirty to true, but only for that client)
-    /// this function has no effect if this PC is not a remote client or if the Actor is not relevant to that client
+    /// forces a full replication check of the specified Actor on only the client that owns this PlayerController (equivalent to setting bForceNetUpdate and bNetDirty to true, but only for that client) this function has no effect if this PC is not a remote client or if the Actor is not relevant to that client
     /// </summary>
     public unsafe virtual void ForceSingleNetUpdateFor(BmSDK.Engine.Actor Target)
     {
@@ -2634,10 +2589,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_TriggerInteracted;
     /// <summary>
-    /// Examines the nearby enviroment and generates a priority sorted
-    /// list of interactable actors, and then attempts to activate each
-    /// of them until either one was successfully activated, or no more
-    /// actors are available.
+    /// Examines the nearby enviroment and generates a priority sorted list of interactable actors, and then attempts to activate each of them until either one was successfully activated, or no more actors are available.
     /// </summary>
     public unsafe virtual bool TriggerInteracted()
     {
@@ -2676,8 +2628,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.FName __name_Use;
     /// <summary>
-    /// Entry point function for player interactions with the world,
-    /// re-directs to ServerUse.
+    /// Entry point function for player interactions with the world, re-directs to ServerUse.
     /// </summary>
     public unsafe virtual void Use()
     {
@@ -2690,27 +2641,22 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_GetTriggerUseList;
     /// <summary>
-    /// Looks at all nearby triggers, looking for any that can be
-    /// interacted with.
+    /// Looks at all nearby triggers, looking for any that can be interacted with.
     /// </summary>
     /// <param name="interactDistanceToCheck">
     /// distance to search for nearby triggers
     /// </param>
     /// <param name="crosshairDist">
-    /// distance from the crosshair that
-    /// triggers must be, else they will be filtered out
+    /// distance from the crosshair that triggers must be, else they will be filtered out
     /// </param>
     /// <param name="minDot">
-    /// minimum dot product between trigger and the
-    /// camera orientation needed to make the list
+    /// minimum dot product between trigger and the camera orientation needed to make the list
     /// </param>
     /// <param name="bUsuableOnly">
-    /// if true, event must return true from
-    /// SequenceEvent::CheckActivate()
+    /// if true, event must return true from SequenceEvent::CheckActivate()
     /// </param>
     /// <param name="out_useList">
-    /// the list of triggers found to be
-    /// usuable
+    /// the list of triggers found to be usuable
     /// </param>
     public unsafe virtual void GetTriggerUseList(float interactDistanceToCheck, float crosshairDist, float minDot, bool bUsuableOnly, out BmSDK.TArray<BmSDK.Engine.Trigger> out_useList)
     {
@@ -2778,7 +2724,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.FName __name_NextWeapon;
     /// <summary>
-    /// - switch to next inventory group weapon
+    /// switch to next inventory group weapon
     /// </summary>
     public unsafe virtual void NextWeapon()
     {
@@ -2791,7 +2737,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.FName __name_PrevWeapon;
     /// <summary>
-    /// - switch to previous inventory group weapon
+    /// switch to previous inventory group weapon
     /// </summary>
     public unsafe virtual void PrevWeapon()
     {
@@ -3169,8 +3115,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.FName __name_PreClientTravel;
     /// <summary>
-    /// Called when the local player is about to travel to a new map or IP address. Provides subclass with an opportunity
-    /// to perform cleanup or other tasks prior to the travel.
+    /// Called when the local player is about to travel to a new map or IP address. Provides subclass with an opportunity to perform cleanup or other tasks prior to the travel.
     /// </summary>
     public unsafe virtual void PreClientTravel(BmSDK.FString PendingURL, BmSDK.Engine.Actor.ETravelType TravelType, bool bIsSeamlessTravel)
     {
@@ -3273,11 +3218,9 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.FName __name_ClearOnlineDelegates;
     /// <summary>
-    /// Unregisters all delegates previously registered with the online subsystem. Called when the player controller is being
-    /// destroyed and/or replaced.
+    /// Unregisters all delegates previously registered with the online subsystem. Called when the player controller is being destroyed and/or replaced.
     /// <para/>
-    /// Note: in certain cases (i.e. when the channel is closed from the server's end), the player controller will no longer have
-    /// a reference its ULocalPlayer object. these delegates won't be cleared, but GC should clear the references for us.
+    /// Note: in certain cases (i.e. when the channel is closed from the server's end), the player controller will no longer have a reference its ULocalPlayer object. these delegates won't be cleared, but GC should clear the references for us.
     /// </summary>
     public unsafe virtual void ClearOnlineDelegates()
     {
@@ -3502,7 +3445,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     private static BmSDK.FName __name_CleanupPRI;
     /// <summary>
     /// Called from Destroyed(). Cleans up PlayerReplicationInfo.
-    /// PlayerControllers add their PRI to the gameinfo's InactivePRI list, so disconnected players can rejoin without losing their score.
+    /// <br/>PlayerControllers add their PRI to the gameinfo's InactivePRI list, so disconnected players can rejoin without losing their score.
     /// </summary>
     public unsafe override void CleanupPRI()
     {
@@ -3767,8 +3710,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_RegisterCustomPlayerDataStores;
     /// <summary>
-    /// Creates and initializes the "PlayerOwner" and "PlayerSettings" data stores. This function assumes that the PlayerReplicationInfo
-    /// for this player has not yet been created.
+    /// Creates and initializes the "PlayerOwner" and "PlayerSettings" data stores. This function assumes that the PlayerReplicationInfo for this player has not yet been created.
     /// </summary>
     public unsafe virtual void RegisterCustomPlayerDataStores()
     {
@@ -3807,8 +3749,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.FName __name_InitInputSystem;
     /// <summary>
-    /// Spawn the appropriate class of PlayerInput
-    /// Only called for playercontrollers that belong to local players
+    /// Spawn the appropriate class of PlayerInput Only called for playercontrollers that belong to local players
     /// </summary>
     public unsafe virtual void InitInputSystem()
     {
@@ -3821,8 +3762,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_PostControllerIdChange;
     /// <summary>
-    /// Notification that the ControllerId for this PC's LocalPlayer has been changed. Re-register all player data stores and any delegates that
-    /// require a ControllerId.
+    /// Notification that the ControllerId for this PC's LocalPlayer has been changed. Re-register all player data stores and any delegates that require a ControllerId.
     /// </summary>
     public unsafe virtual void PostControllerIdChange()
     {
@@ -3835,8 +3775,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_PreControllerIdChange;
     /// <summary>
-    /// Notification that the ControllerId for this PC LocalPlayer is about to change. Provides the PC a chance to cleanup anything that was
-    /// associated with the old ControllerId. When this method is called, LocalPlayer.ControllerId is still the old value.
+    /// Notification that the ControllerId for this PC LocalPlayer is about to change. Provides the PC a chance to cleanup anything that was associated with the old ControllerId. When this method is called, LocalPlayer.ControllerId is still the old value.
     /// </summary>
     public unsafe virtual void PreControllerIdChange()
     {
@@ -3882,8 +3821,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_SpawnDefaultHUD;
     /// <summary>
-    /// Spawn a HUD (make sure that PlayerController always has valid HUD, even if \
-    /// ClientSetHUD() hasn't been called\
+    /// Spawn a HUD (make sure that PlayerController always has valid HUD, even if \ ClientSetHUD() hasn't been called\
     /// </summary>
     public unsafe virtual void SpawnDefaultHUD()
     {
@@ -4001,8 +3939,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_OnControllerChanged;
     /// <summary>
-    /// Attempts to pause/unpause the game when a controller becomes
-    /// disconnected/connected
+    /// Attempts to pause/unpause the game when a controller becomes disconnected/connected
     /// </summary>
     /// <param name="ControllerId">
     /// the id of the controller that changed
@@ -4036,8 +3973,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
 
     private static BmSDK.FName __name_OnExternalUIChanged;
     /// <summary>
-    /// Attempts to pause/unpause the game when the UI opens/closes. Note: pausing
-    /// only happens in standalone mode
+    /// Attempts to pause/unpause the game when the UI opens/closes. Note: pausing only happens in standalone mode
     /// </summary>
     /// <param name="bIsOpening">
     /// whether the UI is opening or closing
@@ -4056,8 +3992,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     /// <summary>
     /// Tells the game info to forcibly remove this player's CanUnpause delegates from its list of Pausers.
     /// <para/>
-    /// Called when the player controller is being destroyed to prevent the game from being stuck in a paused state when a PC that
-    /// paused the game is destroyed before the game is unpaused.
+    /// Called when the player controller is being destroyed to prevent the game from being stuck in a paused state when a PC that paused the game is destroyed before the game is unpaused.
     /// </summary>
     public unsafe virtual void ForceClearUnpauseDelegates()
     {
@@ -4186,15 +4121,13 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     /// a string containing the mapname (or IP address) to travel to, along with option key/value pairs
     /// </param>
     /// <param name="TravelType">
-    /// specifies whether the client should append URL options used in previous travels; if TRUE is specified
-    /// for the bSeamlesss parameter, this value must be TRAVEL_Relative.
+    /// specifies whether the client should append URL options used in previous travels; if TRUE is specified for the bSeamlesss parameter, this value must be TRAVEL_Relative.
     /// </param>
     /// <param name="bSeamless">
     /// indicates whether to use seamless travel (requires TravelType of TRAVEL_Relative)
     /// </param>
     /// <param name="MapPackageGuid">
-    /// the GUID of the map package to travel to - this is used to find the file when it has been autodownloaded,
-    /// so it is only needed for clients
+    /// the GUID of the map package to travel to - this is used to find the file when it has been autodownloaded, so it is only needed for clients
     /// </param>
     public unsafe virtual void ClientTravel(BmSDK.FString URL, BmSDK.Engine.Actor.ETravelType TravelType, bool bSeamless = default, BmSDK.GameObject.FGuid MapPackageGuid = default)
     {
@@ -4349,9 +4282,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
         /// </summary>
         PMT_PeerHostMigrationFailure = 6,
         /// <summary>
-        /// Indicates that an unrecoverable error was encountered by an open network socket. In cases where the socket in question was
-        /// the endpoint for the connection to the server, a PMT_ConnectionFailure event will generally be fired as well, probably during
-        /// the next frame.
+        /// Indicates that an unrecoverable error was encountered by an open network socket. In cases where the socket in question was the endpoint for the connection to the server, a PMT_ConnectionFailure event will generally be fired as well, probably during the next frame.
         /// </summary>
         PMT_SocketFailure = 7,
         PMT_MAX = 8,
@@ -4464,9 +4395,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// Contains information to match a series of a inputs and call the given
-    /// function upon a match. Processed by PlayerInput, defined in the
-    /// PlayerController.
+    /// Contains information to match a series of a inputs and call the given function upon a match. Processed by PlayerInput, defined in the PlayerController.
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 60)]
     public partial record struct FInputMatchRequest
@@ -5039,9 +4968,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// index identifying players using the same base connection (splitscreen clients)
-    /// Used by netcode to match replicated PlayerControllers to the correct splitscreen viewport and child connection
-    /// replicated via special internal code, not through normal variable replication
+    /// index identifying players using the same base connection (splitscreen clients) Used by netcode to match replicated PlayerControllers to the correct splitscreen viewport and child connection replicated via special internal code, not through normal variable replication
     /// </summary>
     public unsafe byte NetPlayerIndex
     {
@@ -5497,9 +5424,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// this is set on the OLD PlayerController when performing a swap over a network connection
-    /// so we know what connection we're waiting on acknowledgement from to finish destroying this PC
-    /// (or when the connection is closed)
+    /// this is set on the OLD PlayerController when performing a swap over a network connection so we know what connection we're waiting on acknowledgement from to finish destroying this PC (or when the connection is closed)
     /// <br/>See: GameInfo::SwapPlayerControllers()
     /// </summary>
     public unsafe BmSDK.Engine.NetConnection PendingSwapConnection

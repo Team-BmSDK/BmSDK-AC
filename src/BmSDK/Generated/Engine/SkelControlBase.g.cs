@@ -2,7 +2,7 @@ namespace BmSDK.Engine;
 
 /// <summary>
 /// Abstract base class for a skeletal controller.
-/// A SkelControl is a module that can modify the position or orientation of a set of bones in a skeletal mesh in some programmtic way.
+/// <br/>A SkelControl is a module that can modify the position or orientation of a set of bones in a skeletal mesh in some programmtic way.
 /// </summary>
 public partial class SkelControlBase : BmSDK.Engine.AnimObject, BmSDK.IGameObject
 {
@@ -94,9 +94,7 @@ public partial class SkelControlBase : BmSDK.Engine.AnimObject, BmSDK.IGameObjec
     }
 
     /// <summary>
-    /// Used to control how much affect this SkelControl has.
-    /// 1.0 means fully active, 0.0 means have no affect.
-    /// Exactly how the control ramps up depends on the specific control type.
+    /// Used to control how much affect this SkelControl has. 1.0 means fully active, 0.0 means have no affect. Exactly how the control ramps up depends on the specific control type.
     /// </summary>
     public unsafe float ControlStrength
     {
@@ -266,8 +264,7 @@ public partial class SkelControlBase : BmSDK.Engine.AnimObject, BmSDK.IGameObjec
     }
 
     /// <summary>
-    /// Used to ensure we don't tick this SkelControl twice, if used in multiple different control chains.
-    /// Compared against the SkeletalMeshComponent TickTag.
+    /// Used to ensure we don't tick this SkelControl twice, if used in multiple different control chains. Compared against the SkeletalMeshComponent TickTag.
     /// </summary>
     public unsafe int ControlTickTag
     {

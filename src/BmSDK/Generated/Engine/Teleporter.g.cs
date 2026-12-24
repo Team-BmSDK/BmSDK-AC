@@ -1,8 +1,7 @@
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Teleports actors either between different teleporters within a level
-/// or to matching teleporters on other levels, or to general Internet URLs.
+/// Teleports actors either between different teleporters within a level or to matching teleporters on other levels, or to general Internet URLs.
 /// </summary>
 public partial class Teleporter : BmSDK.Engine.NavigationPoint, BmSDK.IGameObject
 {

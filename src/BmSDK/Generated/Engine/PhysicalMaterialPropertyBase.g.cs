@@ -1,22 +1,16 @@
 namespace BmSDK.Engine;
 
 /// <summary>
-/// This is the PhysicalMaterialPropertyBase which the PhysicalMaterial has.
-/// Individual games should derive their own MyGamPhysicalMaterialProperty.
+/// This is the PhysicalMaterialPropertyBase which the PhysicalMaterial has. Individual games should derive their own MyGamPhysicalMaterialProperty.
 /// <para/>
-/// Then inside that object you can either have a bunch of properties or have it
-/// point to your game specific objects.
+/// Then inside that object you can either have a bunch of properties or have it point to your game specific objects.
 /// <para/>
-/// (e.g. You have have impact sounds and impact effects for all of the weapons
-/// in your game. So you have an .uc object which contains the data needed per
-/// material type and then you have your MyGamePhysicalMaterialProperty point to
-/// that. )
+/// (e.g. You have have impact sounds and impact effects for all of the weapons in your game. So you have an .uc object which contains the data needed per material type and then you have your MyGamePhysicalMaterialProperty point to that. )
 /// <para/>
-/// class MyGamePhysicalMaterialProperty extends PhysicalMaterialPropertyBase
-/// editinlinenew;
+/// class MyGamePhysicalMaterialProperty extends PhysicalMaterialPropertyBase editinlinenew;
 /// <para/>
 /// var() editinline MyGameSpecificImpactEffects ImpactEffects;
-/// var() editinline MyGameSpecificImpactSounds ImpactSounds;
+/// <br/>var() editinline MyGameSpecificImpactSounds ImpactSounds;
 /// </summary>
 public partial class PhysicalMaterialPropertyBase : BmSDK.GameObject, BmSDK.IGameObject
 {

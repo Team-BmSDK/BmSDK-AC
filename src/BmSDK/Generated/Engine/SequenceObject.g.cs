@@ -70,10 +70,7 @@ public partial class SequenceObject : BmSDK.StateObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_GetObjClassVersion;
     /// <summary>
-    /// Return the version number for this class. Child classes should increment this method by calling Super then adding
-    /// a individual class version to the result. When a class is first created, the number should be 0; each time one of the
-    /// link arrays is modified (VariableLinks, OutputLinks, InputLinks, etc.), the number that is added to the result of
-    /// Super.GetObjClassVersion() should be incremented by 1.
+    /// Return the version number for this class. Child classes should increment this method by calling Super then adding a individual class version to the result. When a class is first created, the number should be 0; each time one of the link arrays is modified (VariableLinks, OutputLinks, InputLinks, etc.), the number that is added to the result of Super.GetObjClassVersion() should be incremented by 1.
     /// </summary>
     /// <returns>
     /// the version number for this specific class.
@@ -148,7 +145,7 @@ public partial class SequenceObject : BmSDK.StateObject, BmSDK.IGameObject
     /// </param>
     /// <param name="bWarning">
     /// true if this is a warning message.
-    /// Warning messages are also sent to the normal game log and appear onscreen if Engine's configurable bOnScreenKismetWarnings is true
+    /// <br/>Warning messages are also sent to the normal game log and appear onscreen if Engine's configurable bOnScreenKismetWarnings is true
     /// </param>
     public unsafe virtual void ScriptLog(BmSDK.FString LogText, bool bWarning = default)
     {
@@ -214,8 +211,7 @@ public partial class SequenceObject : BmSDK.StateObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Editor category for this object. Determines which kismet submenu this object
-    /// should be placed in
+    /// Editor category for this object. Determines which kismet submenu this object should be placed in
     /// </summary>
     public unsafe BmSDK.FString ObjCategory
     {

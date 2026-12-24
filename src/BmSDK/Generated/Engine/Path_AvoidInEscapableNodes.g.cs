@@ -1,10 +1,7 @@
 namespace BmSDK.Engine;
 
 /// <summary>
-/// - this constraint will throw out nodes which the pathing bot could get to, but not get away from. Normally this
-/// is not necessary as you're usually pathing somewhere so a node which you can't get out of is thrown out by A*, but if
-/// you're doing some sort of generic search (ie. for a node in range of something) you could end up with a node the bot can't
-/// escape from, thus causing him to be forever stuck.. this constraint will prevent that from happening
+/// this constraint will throw out nodes which the pathing bot could get to, but not get away from. Normally this is not necessary as you're usually pathing somewhere so a node which you can't get out of is thrown out by A*, but if you're doing some sort of generic search (ie. for a node in range of something) you could end up with a node the bot can't escape from, thus causing him to be forever stuck.. this constraint will prevent that from happening
 /// </summary>
 public partial class Path_AvoidInEscapableNodes : BmSDK.Engine.PathConstraint, BmSDK.IGameObject
 {

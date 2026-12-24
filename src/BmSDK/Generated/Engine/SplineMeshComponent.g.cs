@@ -93,7 +93,7 @@ public partial class SplineMeshComponent : BmSDK.Engine.StaticMeshComponent, BmS
 
     /// <summary>
     /// Structure that holds info about spline, passed to renderer to deform StaticMesh.
-    /// Also used by Lightmass, so be sure to update Lightmass::FSplineMeshParams and the static lighting code if this changes!
+    /// <br/>Also used by Lightmass, so be sure to update Lightmass::FSplineMeshParams and the static lighting code if this changes!
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 88)]
     public partial record struct FSplineMeshParams

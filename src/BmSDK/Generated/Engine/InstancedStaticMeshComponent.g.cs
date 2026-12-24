@@ -98,9 +98,7 @@ public partial class InstancedStaticMeshComponent : BmSDK.Engine.StaticMeshCompo
     }
 
     /// <summary>
-    /// A key for deciding which components are compatible when joining components together after a lighting build.
-    /// Will default to the staticmesh pointer when SetStaticMesh is called, so this must be set after calling
-    /// SetStaticMesh on the component
+    /// A key for deciding which components are compatible when joining components together after a lighting build. Will default to the staticmesh pointer when SetStaticMesh is called, so this must be set after calling SetStaticMesh on the component
     /// </summary>
     public unsafe int ComponentJoinKey
     {
@@ -118,9 +116,7 @@ public partial class InstancedStaticMeshComponent : BmSDK.Engine.StaticMeshCompo
     }
 
     /// <summary>
-    /// Value used to seed the random number stream that generates random numbers for each of this mesh's instances.
-    /// The random number is stored in a buffer accessible to materials through the PerInstanceRandom expression. If
-    /// this is set to zero (default), it will be populated automatically by the editor
+    /// Value used to seed the random number stream that generates random numbers for each of this mesh's instances. The random number is stored in a buffer accessible to materials through the PerInstanceRandom expression. If this is set to zero (default), it will be populated automatically by the editor
     /// </summary>
     public unsafe int InstancingRandomSeed
     {

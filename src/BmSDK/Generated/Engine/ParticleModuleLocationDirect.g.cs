@@ -75,15 +75,14 @@ public partial class ParticleModuleLocationDirect : BmSDK.Engine.ParticleModuleL
 
     /// <summary>
     /// The location of the particle at a give time. Retrieved using the particle RelativeTime.
-    /// IMPORTANT: the particle location is set to this value, thereby over-writing any previous module impacts.
+    /// <br/>IMPORTANT: the particle location is set to this value, thereby over-writing any previous module impacts.
     /// </summary>
     public unsafe ref BmSDK.DistributionVector.FRawDistributionVector Location
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.DistributionVector.FRawDistributionVector>(Ptr + 56);
 
     /// <summary>
-    /// An offset to apply to the position retrieved from the Location calculation.
-    /// The offset is retrieved using the EmitterTime.
-    /// The offset will remain constant over the life of the particle.
+    /// An offset to apply to the position retrieved from the Location calculation. The offset is retrieved using the EmitterTime.
+    /// <br/>The offset will remain constant over the life of the particle.
     /// </summary>
     public unsafe ref BmSDK.DistributionVector.FRawDistributionVector LocationOffset
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.DistributionVector.FRawDistributionVector>(Ptr + 84);

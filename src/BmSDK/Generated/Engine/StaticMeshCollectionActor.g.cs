@@ -1,10 +1,7 @@
 namespace BmSDK.Engine;
 
 /// <summary>
-/// This is a special type of actor used as the container for a large number of StaticMeshComponents on the console. This
-/// actor is created only during the console cooking process so cannot be placed by designers in the editor. It replaces
-/// multiple normal StaticMeshActors in content which has been cooked for the a console platform, becoming the owner for
-/// those StaticMeshActors' StaticMeshComponent.
+/// This is a special type of actor used as the container for a large number of StaticMeshComponents on the console. This actor is created only during the console cooking process so cannot be placed by designers in the editor. It replaces multiple normal StaticMeshActors in content which has been cooked for the a console platform, becoming the owner for those StaticMeshActors' StaticMeshComponent.
 /// </summary>
 public partial class StaticMeshCollectionActor : BmSDK.Engine.StaticMeshActorBase, BmSDK.IGameObject
 {
@@ -86,8 +83,7 @@ public partial class StaticMeshCollectionActor : BmSDK.Engine.StaticMeshActorBas
     }
 
     /// <summary>
-    /// The maximum number of StaticMeshComponents that can be attached to this actor. Once this number has been reached, a
-    /// new StaticMeshCollectionActor will be created.
+    /// The maximum number of StaticMeshComponents that can be attached to this actor. Once this number has been reached, a new StaticMeshCollectionActor will be created.
     /// </summary>
     public unsafe int MaxStaticMeshComponents
     {

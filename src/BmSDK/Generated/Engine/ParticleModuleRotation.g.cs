@@ -71,8 +71,7 @@ public partial class ParticleModuleRotation : BmSDK.Engine.ParticleModuleRotatio
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// Initial rotation of the particle (1 = 360 degrees).
-    /// The value is retrieved using the EmitterTime.
+    /// Initial rotation of the particle (1 = 360 degrees). The value is retrieved using the EmitterTime.
     /// </summary>
     public unsafe ref BmSDK.DistributionFloat.FRawDistributionFloat StartRotation
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.DistributionFloat.FRawDistributionFloat>(Ptr + 56);

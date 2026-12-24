@@ -1,9 +1,7 @@
 namespace BmSDK.Engine;
 
 /// <summary>
-/// A PostProcessEffect operates on an input render target and writes to an output target
-/// These effects can be chained together in a PostProcessChain
-/// Derive your own effects from this class
+/// A PostProcessEffect operates on an input render target and writes to an output target These effects can be chained together in a PostProcessChain Derive your own effects from this class
 /// </summary>
 public partial class PostProcessEffect : BmSDK.GameObject, BmSDK.IGameObject
 {

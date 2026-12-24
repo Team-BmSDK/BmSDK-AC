@@ -1,8 +1,7 @@
 namespace BmSDK.Engine;
 
 /// <summary>
-/// One animation sequence of keyframes. Contains a number of tracks of data.
-/// The Outer of AnimSequence is expected to be its AnimSet.
+/// One animation sequence of keyframes. Contains a number of tracks of data. The Outer of AnimSequence is expected to be its AnimSet.
 /// </summary>
 public partial class AnimSequence : BmSDK.GameObject, BmSDK.IGameObject
 {
@@ -401,10 +400,9 @@ public partial class AnimSequence : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// DEPRECATED VER_ADDED_ANIM_METADATA_FIXED_QUATERROR
-    /// This contains all skel control modifiers
-    /// The TimeModifier will be sorted by time
-    /// Initially it starts from what strength it was when animation started.
+    /// DEPRECATED VER_ADDED_ANIM_METADATA_FIXED_QUATERROR This contains all skel control modifiers
+    /// <br/>The TimeModifier will be sorted by time
+    /// <br/>Initially it starts from what strength it was when animation started.
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 20)]
     public partial record struct FSkelControlModifier
@@ -430,8 +428,7 @@ public partial class AnimSequence : BmSDK.GameObject, BmSDK.IGameObject
 
     /// <summary>
     /// This is to support Skel Control Strength from animation data
-    /// For example, if you'd like to scale bones via SkelControlSingleBone from animation data.
-    /// This looks up SkelControlName in the Anim tree and apply strength at the point where it's set up
+    /// <br/>For example, if you'd like to scale bones via SkelControlSingleBone from animation data. This looks up SkelControlName in the Anim tree and apply strength at the point where it's set up
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 8)]
     public partial record struct FTimeModifier
@@ -552,8 +549,7 @@ public partial class AnimSequence : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Do not attempt to override compression scheme when running CompressAnimations commandlet.
-    /// Some high frequency animations are too sensitive and shouldn't be changed.
+    /// Do not attempt to override compression scheme when running CompressAnimations commandlet. Some high frequency animations are too sensitive and shouldn't be changed.
     /// </summary>
     public unsafe bool bDoNotOverrideCompression
     {
@@ -604,9 +600,7 @@ public partial class AnimSequence : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Raw uncompressed keyframe data. RawAnimData is deprecated and moved to RawAnimationData
-    /// to switch to native serialization. Down the road it should be switched to use lazy loading
-    /// as the data is only used in the editor. It is used pervasively enough to be a separate change.
+    /// Raw uncompressed keyframe data. RawAnimData is deprecated and moved to RawAnimationData to switch to native serialization. Down the road it should be switched to use lazy loading as the data is only used in the editor. It is used pervasively enough to be a separate change.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.AnimSequence.FRawAnimSequenceTrack> RawAnimData
     {
@@ -630,8 +624,7 @@ public partial class AnimSequence : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// The compression scheme that was most recently used to compress this animation.
-    /// May be NULL.
+    /// The compression scheme that was most recently used to compress this animation. May be NULL.
     /// </summary>
     public unsafe BmSDK.Engine.AnimationCompressionAlgorithm CompressionScheme
     {
@@ -671,12 +664,12 @@ public partial class AnimSequence : BmSDK.GameObject, BmSDK.IGameObject
 
     /// <summary>
     /// An array of 4*NumTrack ints, arranged as follows:
-    /// [0] Trans0.Offset
-    /// [1] Trans0.NumKeys
-    /// [2] Rot0.Offset
-    /// [3] Rot0.NumKeys
-    /// [4] Trans1.Offset
-    /// . . .
+    /// <br/>[0] Trans0.Offset
+    /// <br/>[1] Trans0.NumKeys
+    /// <br/>[2] Rot0.Offset
+    /// <br/>[3] Rot0.NumKeys
+    /// <br/>[4] Trans1.Offset
+    /// <br/>. . .
     /// </summary>
     public unsafe BmSDK.TArray<int> CompressedTrackOffsets
     {
@@ -686,13 +679,11 @@ public partial class AnimSequence : BmSDK.GameObject, BmSDK.IGameObject
 
     /// <summary>
     /// ByteStream for compressed animation data.
-    /// All keys are currently stored at evenly-spaced intervals (ie no explicit key times).
+    /// <br/>All keys are currently stored at evenly-spaced intervals (ie no explicit key times).
     /// <para/>
     /// For a translation track of n keys, data is packed as n uncompressed float[3]:
     /// <para/>
-    /// For a rotation track of n&gt;1 keys, the first 24 bytes are reserved for compression info
-    /// (eg Fixed32 stores float Mins[3]; float Ranges[3]), followed by n elements of the compressed type.
-    /// For a rotation track of n=1 keys, the single key is packed as an FQuatFloat96NoW.
+    /// For a rotation track of n&gt;1 keys, the first 24 bytes are reserved for compression info (eg Fixed32 stores float Mins[3]; float Ranges[3]), followed by n elements of the compressed type. For a rotation track of n=1 keys, the single key is packed as an FQuatFloat96NoW.
     /// </summary>
     public unsafe BmSDK.TArray<byte> CompressedByteStream
     {
@@ -836,8 +827,7 @@ public partial class AnimSequence : BmSDK.GameObject, BmSDK.IGameObject
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 332);
 
     /// <summary>
-    /// The runtime interface to decode and byte swap the compressed animation
-    /// May be NULL. Set at runtime - does not exist in editor
+    /// The runtime interface to decode and byte swap the compressed animation May be NULL. Set at runtime - does not exist in editor
     /// </summary>
     public unsafe System.IntPtr TranslationCodec
     {
@@ -885,9 +875,7 @@ public partial class AnimSequence : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Raw keyframe data for one track. Each array will contain either NumFrames elements or 1 element.
-    /// One element is used as a simple compression scheme where if all keys are the same, they'll be
-    /// reduced to 1 key that is constant over the entire sequence.
+    /// Raw keyframe data for one track. Each array will contain either NumFrames elements or 1 element. One element is used as a simple compression scheme where if all keys are the same, they'll be reduced to 1 key that is constant over the entire sequence.
     /// <para/>
     /// Warning: manually mirrored in UnMiscDeclerations.h due to mixed native/ script serialization
     /// </summary>
@@ -920,8 +908,7 @@ public partial class AnimSequence : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Triggers an animation notify. Each AnimNotifyEvent contains an AnimNotify object
-    /// which has its Notify method called and passed to the animation.
+    /// Triggers an animation notify. Each AnimNotifyEvent contains an AnimNotify object which has its Notify method called and passed to the animation.
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 8)]
     public partial record struct FAnimNotifyEvent

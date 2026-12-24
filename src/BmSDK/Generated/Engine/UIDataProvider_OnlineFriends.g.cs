@@ -1,8 +1,7 @@
 namespace BmSDK.Engine;
 
 /// <summary>
-/// This class is responsible for retrieving the friends list from the online
-/// subsystem and populating the UI with that data.
+/// This class is responsible for retrieving the friends list from the online subsystem and populating the UI with that data.
 /// </summary>
 public partial class UIDataProvider_OnlineFriends : BmSDK.Engine.UIDataProvider_OnlinePlayerDataBase, BmSDK.Engine.UIListElementCellProvider, BmSDK.IGameObject
 {
@@ -76,8 +75,7 @@ public partial class UIDataProvider_OnlineFriends : BmSDK.Engine.UIDataProvider_
 
     private static BmSDK.Function __fn_OnLoginChange;
     /// <summary>
-    /// Executes a refetching of the friends data when the login for this player
-    /// changes
+    /// Executes a refetching of the friends data when the login for this player changes
     /// </summary>
     /// <param name="LocalUserNum">
     /// the player that logged in/out

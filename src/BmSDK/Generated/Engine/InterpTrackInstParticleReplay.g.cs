@@ -72,7 +72,7 @@ public partial class InterpTrackInstParticleReplay : BmSDK.Engine.InterpTrackIns
 
     /// <summary>
     /// Position we were in last time we evaluated.
-    /// During UpdateTrack, events between this time and the current time will be processed.
+    /// <br/>During UpdateTrack, events between this time and the current time will be processed.
     /// </summary>
     public unsafe float LastUpdatePosition
     {

@@ -1,8 +1,7 @@
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Activated when an actor touches another actor. Will be called on both actors, first on the actor that
-/// was originally touched, then on the actor that did the touching
+/// Activated when an actor touches another actor. Will be called on both actors, first on the actor that was originally touched, then on the actor that did the touching
 /// <para/>
 /// <list type="bullet">
 /// <item>Originator: the actor that owns this event</item>
@@ -81,10 +80,7 @@ public partial class SeqEvent_Touch : BmSDK.Engine.SequenceEvent, BmSDK.IGameObj
 
     private static BmSDK.Function __fn_GetObjClassVersion;
     /// <summary>
-    /// Return the version number for this class. Child classes should increment this method by calling Super then adding
-    /// a individual class version to the result. When a class is first created, the number should be 0; each time one of the
-    /// link arrays is modified (VariableLinks, OutputLinks, InputLinks, etc.), the number that is added to the result of
-    /// Super.GetObjClassVersion() should be incremented by 1.
+    /// Return the version number for this class. Child classes should increment this method by calling Super then adding a individual class version to the result. When a class is first created, the number should be 0; each time one of the link arrays is modified (VariableLinks, OutputLinks, InputLinks, etc.), the number that is added to the result of Super.GetObjClassVersion() should be incremented by 1.
     /// </summary>
     /// <returns>
     /// the version number for this specific class.
@@ -194,7 +190,7 @@ public partial class SeqEvent_Touch : BmSDK.Engine.SequenceEvent, BmSDK.IGameObj
 
     /// <summary>
     /// Use Instigator, not actual Actor.
-    /// For projectiles, it returns the instigator.
+    /// <br/>For projectiles, it returns the instigator.
     /// </summary>
     public unsafe bool bUseInstigator
     {

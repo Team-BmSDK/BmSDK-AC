@@ -108,8 +108,7 @@ public partial class ActorFactoryRigidBody : BmSDK.Engine.ActorFactoryDynamicSM,
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 120);
 
     /// <summary>
-    /// If valid, Velocity added to InitialVelocity when creating actor.
-    /// This is here in addition to InitialVelocity to maintain backwards compatibility.
+    /// If valid, Velocity added to InitialVelocity when creating actor. This is here in addition to InitialVelocity to maintain backwards compatibility.
     /// </summary>
     public unsafe BmSDK.DistributionVector AdditionalVelocity
     {

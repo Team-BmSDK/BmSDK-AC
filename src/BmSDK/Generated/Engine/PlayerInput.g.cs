@@ -1,8 +1,7 @@
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Object within playercontroller that manages player input.
-/// only spawned on client
+/// Object within playercontroller that manages player input. only spawned on client
 /// </summary>
 public partial class PlayerInput : BmSDK.Engine.Input, BmSDK.IGameObject
 {
@@ -119,8 +118,7 @@ public partial class PlayerInput : BmSDK.Engine.Input, BmSDK.IGameObject
     private static BmSDK.Function __fn_SmoothMouse;
     /// <summary>
     /// Smooth mouse movement, because mouse sampling doesn't match up with tick time.
-    /// <br/>Note: if we got sample event for zero mouse samples (so we
-    /// didn't have to guess whether a 0 was caused by no sample occuring during the tick (at high frame rates) or because the mouse actually stopped)
+    /// <br/>Note: if we got sample event for zero mouse samples (so we didn't have to guess whether a 0 was caused by no sample occuring during the tick (at high frame rates) or because the mouse actually stopped)
     /// </summary>
     /// <param name="aMouse">
     /// is the mouse axis movement received from DirectInput
@@ -182,9 +180,7 @@ public partial class PlayerInput : BmSDK.Engine.Input, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_ProcessInputMatching;
     /// <summary>
-    /// Iterates through all InputRequests on the PlayerController and
-    /// checks to see if a new input has been matched, or if the entire
-    /// match sequence should be reset.
+    /// Iterates through all InputRequests on the PlayerController and checks to see if a new input has been matched, or if the entire match sequence should be reset.
     /// </summary>
     /// <param name="DeltaTime">
     /// time since last tick

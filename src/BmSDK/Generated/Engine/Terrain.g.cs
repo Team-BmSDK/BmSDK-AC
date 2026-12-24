@@ -82,8 +82,7 @@ public partial class Terrain : BmSDK.Engine.Info, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_CalcLayerBounds;
     /// <summary>
-    /// for each layer, calculate the rectangle encompassing all the vertices affected by it and store the result in
-    /// the layer's MinX, MinY, MaxX, and MaxY properties
+    /// for each layer, calculate the rectangle encompassing all the vertices affected by it and store the result in the layer's MinX, MinY, MaxX, and MaxY properties
     /// </summary>
     public unsafe virtual void CalcLayerBounds()
     {
@@ -173,11 +172,8 @@ public partial class Terrain : BmSDK.Engine.Info, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// The index of the layer that supplies the normal map for the whole terrain.
-    /// If this is -1, the terrain will compile the normal property the old way
-    /// (all normal maps blended together).
-    /// If this is a valid index into the layer array, it will compile the normal
-    /// property only for the material(s) contained in said layer.
+    /// The index of the layer that supplies the normal map for the whole terrain. If this is -1, the terrain will compile the normal property the old way (all normal maps blended together).
+    /// <br/>If this is a valid index into the layer array, it will compile the normal property only for the material(s) contained in said layer.
     /// </summary>
     public unsafe int NormalMapLayer
     {
@@ -215,8 +211,7 @@ public partial class Terrain : BmSDK.Engine.Info, BmSDK.IGameObject
     /// <summary>
     /// Internal values used to setup components
     /// <para/>
-    /// The number of sections is the number of terrain components along the
-    /// X and Y of the 'grid'.
+    /// The number of sections is the number of terrain components along the X and Y of the 'grid'.
     /// </summary>
     public unsafe int NumSectionsX
     {
@@ -246,8 +241,7 @@ public partial class Terrain : BmSDK.Engine.Info, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// The maximum number of quads in a single row/column of a tessellated patch.
-    /// Must be a power of two, 1 &lt;= MaxTesselationLevel &lt;= 16
+    /// The maximum number of quads in a single row/column of a tessellated patch. Must be a power of two, 1 &lt;= MaxTesselationLevel &lt;= 16
     /// </summary>
     public unsafe int MaxTesselationLevel
     {
@@ -256,8 +250,7 @@ public partial class Terrain : BmSDK.Engine.Info, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// The minimum number of quads in a tessellated patch.
-    /// Must be a power of two, 1 &lt;= MaxTesselationLevel
+    /// The minimum number of quads in a tessellated patch. Must be a power of two, 1 &lt;= MaxTesselationLevel
     /// </summary>
     public unsafe int MinTessellationLevel
     {
@@ -266,9 +259,8 @@ public partial class Terrain : BmSDK.Engine.Info, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// The scale factor to apply to the distance used in determining the tessellation
-    /// level to utilize when rendering a patch.
-    /// TessellationLevel = SomeFunction((Patch distance to camera) * TesselationDistanceScale)
+    /// The scale factor to apply to the distance used in determining the tessellation level to utilize when rendering a patch.
+    /// <br/>TessellationLevel = SomeFunction((Patch distance to camera) * TesselationDistanceScale)
     /// </summary>
     public unsafe float TesselationDistanceScale
     {
@@ -277,9 +269,8 @@ public partial class Terrain : BmSDK.Engine.Info, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// The radius from the view origin that terrain tessellation checks should be performed.
-    /// If less than 0, the general setting from the engine configuration will be used.
-    /// If 0.0, every component will be checked for tessellation changes each frame.
+    /// The radius from the view origin that terrain tessellation checks should be performed. If less than 0, the general setting from the engine configuration will be used.
+    /// <br/>If 0.0, every component will be checked for tessellation changes each frame.
     /// </summary>
     public unsafe float TessellationCheckDistance
     {
@@ -298,32 +289,25 @@ public partial class Terrain : BmSDK.Engine.Info, BmSDK.IGameObject
 
     /// <summary>
     /// array of cached terrain materials
-    /// Only the first entry is ever used now that SM2 is no longer supported,
-    /// But the member is kept as an array to make adding future material platforms easier.
-    /// The second entry is to work around the script compile error from having an array with one element.
+    /// <br/>Only the first entry is ever used now that SM2 is no longer supported, But the member is kept as an array to make adding future material platforms easier. The second entry is to work around the script compile error from having an array with one element.
     /// </summary>
     public InlineArray<BmSDK.Engine.Terrain.FCachedTerrainMaterialArray> CachedTerrainMaterials => new(2, Ptr + 556, 12, this);
 
     /// <summary>
     /// array of cached terrain materials
-    /// Only the first entry is ever used now that SM2 is no longer supported,
-    /// But the member is kept as an array to make adding future material platforms easier.
-    /// The second entry is to work around the script compile error from having an array with one element.
+    /// <br/>Only the first entry is ever used now that SM2 is no longer supported, But the member is kept as an array to make adding future material platforms easier. The second entry is to work around the script compile error from having an array with one element.
     /// </summary>
     public unsafe ref BmSDK.Engine.Terrain.FCachedTerrainMaterialArray CachedTerrainMaterials_0
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.Terrain.FCachedTerrainMaterialArray>(Ptr + 556);
     /// <summary>
     /// array of cached terrain materials
-    /// Only the first entry is ever used now that SM2 is no longer supported,
-    /// But the member is kept as an array to make adding future material platforms easier.
-    /// The second entry is to work around the script compile error from having an array with one element.
+    /// <br/>Only the first entry is ever used now that SM2 is no longer supported, But the member is kept as an array to make adding future material platforms easier. The second entry is to work around the script compile error from having an array with one element.
     /// </summary>
     public unsafe ref BmSDK.Engine.Terrain.FCachedTerrainMaterialArray CachedTerrainMaterials_1
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.Terrain.FCachedTerrainMaterialArray>(Ptr + 568);
 
     /// <summary>
-    /// The number of vertices currently stored in a single row of height and alpha data.
-    /// Updated from NumPatchesX when Allocate is called(usually from PostEditChange).
+    /// The number of vertices currently stored in a single row of height and alpha data. Updated from NumPatchesX when Allocate is called(usually from PostEditChange).
     /// </summary>
     public unsafe int NumVerticesX
     {
@@ -332,8 +316,7 @@ public partial class Terrain : BmSDK.Engine.Info, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// The number of vertices currently stored in a single column of height and alpha data.
-    /// Updated from NumPatchesY when Allocate is called(usually from PostEditChange).
+    /// The number of vertices currently stored in a single column of height and alpha data. Updated from NumPatchesY when Allocate is called(usually from PostEditChange).
     /// </summary>
     public unsafe int NumVerticesY
     {
@@ -342,11 +325,8 @@ public partial class Terrain : BmSDK.Engine.Info, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// The number of patches in a single row of the terrain's patch grid.
-    /// PostEditChange clamps this to be &gt;= 1.
-    /// Note that if you make this and/or NumPatchesY smaller, it will destroy the height-map/alpha-map
-    /// data which is no longer used by the patches.If you make the dimensions larger, it simply fills
-    /// in the new height-map/alpha-map data with zero.
+    /// The number of patches in a single row of the terrain's patch grid. PostEditChange clamps this to be &gt;= 1.
+    /// <br/>Note that if you make this and/or NumPatchesY smaller, it will destroy the height-map/alpha-map data which is no longer used by the patches.If you make the dimensions larger, it simply fills in the new height-map/alpha-map data with zero.
     /// </summary>
     public unsafe int NumPatchesX
     {
@@ -355,8 +335,7 @@ public partial class Terrain : BmSDK.Engine.Info, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// The number of patches in a single column of the terrain's patch grid.
-    /// PostEditChange clamps this to be &gt;= 1.
+    /// The number of patches in a single column of the terrain's patch grid. PostEditChange clamps this to be &gt;= 1.
     /// </summary>
     public unsafe int NumPatchesY
     {
@@ -365,18 +344,12 @@ public partial class Terrain : BmSDK.Engine.Info, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// For rendering and collision, split the terrain into components with a maximum size of
-    /// (MaxComponentSize,MaxComponentSize) patches.
-    /// The terrain is split up into rectangular groups of patches called terrain components for rendering.
-    /// MaxComponentSize is the maximum number of patches in a single row/column of a terrain component.
-    /// Generally, all components will be MaxComponentSize patches square, but on terrains with a patch
-    /// resolution which isn't a multiple of MaxComponentSize, there will be some components along the edges
-    /// which are smaller.
+    /// For rendering and collision, split the terrain into components with a maximum size of (MaxComponentSize,MaxComponentSize) patches.
+    /// <br/>The terrain is split up into rectangular groups of patches called terrain components for rendering. MaxComponentSize is the maximum number of patches in a single row/column of a terrain component. Generally, all components will be MaxComponentSize patches square, but on terrains with a patch resolution which isn't a multiple of MaxComponentSize, there will be some components along the edges which are smaller.
     /// <para/>
-    /// This is limited by the MaxTesselationLevel, to prevent the vertex buffer for a fully tessellated
-    /// component from being &gt; 65536 vertices.
-    /// For a MaxTesselationLevel of 16, MaxComponentSize is limited to &lt;= 15.
-    /// For a MaxTesselationLevel of 8, MaxComponentSize is limited to &lt;= 31.
+    /// This is limited by the MaxTesselationLevel, to prevent the vertex buffer for a fully tessellated component from being &gt; 65536 vertices.
+    /// <br/>For a MaxTesselationLevel of 16, MaxComponentSize is limited to &lt;= 15.
+    /// <br/>For a MaxTesselationLevel of 8, MaxComponentSize is limited to &lt;= 31.
     /// <para/>
     /// PostEditChange clamps this to be &gt;= 1.
     /// </summary>
@@ -388,9 +361,7 @@ public partial class Terrain : BmSDK.Engine.Info, BmSDK.IGameObject
 
     /// <summary>
     /// The resolution to cache lighting at, in texels/patch.
-    /// A separate shadow-map is used for each terrain component, which is up to
-    /// (MaxComponentSize * StaticLightingResolution + 1) pixels on a side.
-    /// Must be a power of two, 1 &lt;= StaticLightingResolution &lt;= MaxTesselationLevel.
+    /// <br/>A separate shadow-map is used for each terrain component, which is up to (MaxComponentSize * StaticLightingResolution + 1) pixels on a side. Must be a power of two, 1 &lt;= StaticLightingResolution &lt;= MaxTesselationLevel.
     /// </summary>
     public unsafe int StaticLightingResolution
     {
@@ -399,10 +370,9 @@ public partial class Terrain : BmSDK.Engine.Info, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// If true, the light/shadow map size is no longer restricted...
-    /// The size of the light map will be (per component):
-    /// INT LightMapSizeX = Component-&gt;SectionSizeX * StaticLightingResolution + 1;
-    /// INT LightMapSizeY = Component-&gt;SectionSizeY * StaticLightingResolution + 1;
+    /// If true, the light/shadow map size is no longer restricted... The size of the light map will be (per component):
+    /// <br/>INT LightMapSizeX = Component-&gt;SectionSizeX * StaticLightingResolution + 1;
+    /// <br/>INT LightMapSizeY = Component-&gt;SectionSizeY * StaticLightingResolution + 1;
     /// <para/>
     /// So, the maximum size of a light/shadow map for a component will be:
     /// <list type="bullet">
@@ -410,8 +380,7 @@ public partial class Terrain : BmSDK.Engine.Info, BmSDK.IGameObject
     /// <item>MaxMapSizeY = MaxComponentSize * StaticLightingResolution + 1</item>
     /// </list>
     /// <para/>
-    /// Be careful with the setting of StaticLightingResolution when this mode is enabled.
-    /// It will be quite easy to run up a massive texture requirement on terrain!
+    /// Be careful with the setting of StaticLightingResolution when this mode is enabled. It will be quite easy to run up a massive texture requirement on terrain!
     /// </summary>
     public unsafe bool bIsOverridingLightResolution
     {
@@ -420,8 +389,7 @@ public partial class Terrain : BmSDK.Engine.Info, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// If true, the lightmap generation will be performed using the bilinear filtering
-    /// that all other lightmap generation in the engine uses.
+    /// If true, the lightmap generation will be performed using the bilinear filtering that all other lightmap generation in the engine uses.
     /// </summary>
     public unsafe bool bBilinearFilterLightmapGeneration
     {
@@ -441,8 +409,7 @@ public partial class Terrain : BmSDK.Engine.Info, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// If true, forces all static lights to use light-maps for direct lighting on the terrain, regardless of
-    /// the light's UseDirectLightMap property.
+    /// If true, forces all static lights to use light-maps for direct lighting on the terrain, regardless of the light's UseDirectLightMap property.
     /// <para/>
     /// Property is propagated to terrain components .
     /// </summary>
@@ -624,8 +591,7 @@ public partial class Terrain : BmSDK.Engine.Info, BmSDK.IGameObject
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FGuid>(Ptr + 668);
 
     /// <summary>
-    /// Terrain material resource - compiled terrain material used to render the terrain.
-    /// Full structure can be found in UnTerrain.h, FTerrainMaterialResource.
+    /// Terrain material resource - compiled terrain material used to render the terrain. Full structure can be found in UnTerrain.h, FTerrainMaterialResource.
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 0)]
     public partial record struct FTerrainMaterialResource
@@ -709,9 +675,7 @@ public partial class Terrain : BmSDK.Engine.Info, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// The amount to rotate the mesh to match the slope of the terrain
-        /// where it is being placed. If 1.0, the mesh will match the slope
-        /// exactly.
+        /// The amount to rotate the mesh to match the slope of the terrain where it is being placed. If 1.0, the mesh will match the slope exactly.
         /// </summary>
         public unsafe float SlopeRotationBlend
         {
@@ -729,8 +693,7 @@ public partial class Terrain : BmSDK.Engine.Info, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// INTERNAL: An array of instances of the decoration applied to the
-        /// terrain.
+        /// INTERNAL: An array of instances of the decoration applied to the terrain.
         /// </summary>
         public unsafe BmSDK.TArray<BmSDK.Engine.Terrain.FTerrainDecorationInstance> Instances
         {
@@ -740,8 +703,7 @@ public partial class Terrain : BmSDK.Engine.Info, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// A decoration instance applied to the terrain.
-    /// Used internally to apply DecoLayers.
+    /// A decoration instance applied to the terrain. Used internally to apply DecoLayers.
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 20)]
     public partial record struct FTerrainDecorationInstance
@@ -778,8 +740,7 @@ public partial class Terrain : BmSDK.Engine.Info, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// A mapping used to apply a layer to the terrain.
-    /// Full structure can be found in UnTerrain.h, FAlphaMap.
+    /// A mapping used to apply a layer to the terrain. Full structure can be found in UnTerrain.h, FAlphaMap.
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 0)]
     public partial record struct FAlphaMap
@@ -829,8 +790,7 @@ public partial class Terrain : BmSDK.Engine.Info, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// Whether the layer should be wireframe highlighted when rendered.
-        /// CURRENTLY NOT IMPLEMENTED
+        /// Whether the layer should be wireframe highlighted when rendered. CURRENTLY NOT IMPLEMENTED
         /// </summary>
         public unsafe bool WireframeHighlighted
         {
@@ -866,9 +826,7 @@ public partial class Terrain : BmSDK.Engine.Info, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// Rectangle encompassing all the vertices this layer affects.
-        /// TerrainLayerSetup::SetMaterial() uses this to avoid rebuilding
-        /// terrain that has not changed
+        /// Rectangle encompassing all the vertices this layer affects. TerrainLayerSetup::SetMaterial() uses this to avoid rebuilding terrain that has not changed
         /// </summary>
         public unsafe int MinX
         {
@@ -877,9 +835,7 @@ public partial class Terrain : BmSDK.Engine.Info, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// Rectangle encompassing all the vertices this layer affects.
-        /// TerrainLayerSetup::SetMaterial() uses this to avoid rebuilding
-        /// terrain that has not changed
+        /// Rectangle encompassing all the vertices this layer affects. TerrainLayerSetup::SetMaterial() uses this to avoid rebuilding terrain that has not changed
         /// </summary>
         public unsafe int MinY
         {
@@ -888,9 +844,7 @@ public partial class Terrain : BmSDK.Engine.Info, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// Rectangle encompassing all the vertices this layer affects.
-        /// TerrainLayerSetup::SetMaterial() uses this to avoid rebuilding
-        /// terrain that has not changed
+        /// Rectangle encompassing all the vertices this layer affects. TerrainLayerSetup::SetMaterial() uses this to avoid rebuilding terrain that has not changed
         /// </summary>
         public unsafe int MaxX
         {
@@ -899,9 +853,7 @@ public partial class Terrain : BmSDK.Engine.Info, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// Rectangle encompassing all the vertices this layer affects.
-        /// TerrainLayerSetup::SetMaterial() uses this to avoid rebuilding
-        /// terrain that has not changed
+        /// Rectangle encompassing all the vertices this layer affects. TerrainLayerSetup::SetMaterial() uses this to avoid rebuilding terrain that has not changed
         /// </summary>
         public unsafe int MaxY
         {
@@ -912,7 +864,7 @@ public partial class Terrain : BmSDK.Engine.Info, BmSDK.IGameObject
 
     /// <summary>
     /// A weighted material used on the terrain.
-    /// Full structure can be found in UnTerrain.h, FTerrainWeightedMaterial.
+    /// <br/>Full structure can be found in UnTerrain.h, FTerrainWeightedMaterial.
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 0)]
     public partial record struct FTerrainWeightedMaterial
@@ -921,8 +873,7 @@ public partial class Terrain : BmSDK.Engine.Info, BmSDK.IGameObject
 
     /// <summary>
     /// InfoData entries for each patch in the terrain.
-    /// This includes information such as whether the patch is visible or not (holes).
-    /// Full structure can be found in UnTerrain.h, FTerrainInfoData.
+    /// <br/>This includes information such as whether the patch is visible or not (holes). Full structure can be found in UnTerrain.h, FTerrainInfoData.
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 0)]
     public partial record struct FTerrainInfoData
@@ -930,8 +881,7 @@ public partial class Terrain : BmSDK.Engine.Info, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// A height data entry that is stored in an array for the terrain.
-    /// Full structure can be found in UnTerrain.h, FTerrainHeight.
+    /// A height data entry that is stored in an array for the terrain. Full structure can be found in UnTerrain.h, FTerrainHeight.
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 0)]
     public partial record struct FTerrainHeight

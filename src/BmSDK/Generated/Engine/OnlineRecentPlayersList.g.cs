@@ -1,10 +1,7 @@
 namespace BmSDK.Engine;
 
 /// <summary>
-/// This class holds a list of players met online that the players on this PC/console
-/// encountered. It does not persist the list. Both parties and individuals are tracked
-/// with the individuals containing all party members. Note that it only holds the
-/// unique ids of the players.
+/// This class holds a list of players met online that the players on this PC/console encountered. It does not persist the list. Both parties and individuals are tracked with the individuals containing all party members. Note that it only holds the unique ids of the players.
 /// </summary>
 public partial class OnlineRecentPlayersList : BmSDK.GameObject, BmSDK.IGameObject
 {

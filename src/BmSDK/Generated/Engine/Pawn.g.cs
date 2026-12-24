@@ -4,9 +4,7 @@ namespace BmSDK.Engine;
 /// Pawn, the base class of all actors that can be controlled by players or AI.
 /// <para/>
 /// Pawns are the physical representations of players and creatures in a level.
-/// Pawns have a mesh, collision, and physics. Pawns can take damage, make sounds,
-/// and hold weapons and other inventory. In short, they are responsible for all
-/// physical interaction between the player or AI and the world.
+/// <br/>Pawns have a mesh, collision, and physics. Pawns can take damage, make sounds, and hold weapons and other inventory. In short, they are responsible for all physical interaction between the player or AI and the world.
 /// </summary>
 public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, BmSDK.IGameObject
 {
@@ -321,8 +319,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
 
     private static BmSDK.Function __fn_GetCollisionHeight;
     /// <summary>
-    /// Returns the collision height of our cylinder
-    /// collision component.
+    /// Returns the collision height of our cylinder collision component.
     /// </summary>
     /// <returns>
     /// collision height of our pawn
@@ -338,8 +335,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
 
     private static BmSDK.Function __fn_GetCollisionRadius;
     /// <summary>
-    /// Returns the collision radius of our cylinder
-    /// collision component.
+    /// Returns the collision radius of our cylinder collision component.
     /// </summary>
     /// <returns>
     /// the collision radius of our pawn
@@ -389,7 +385,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     private static BmSDK.FName __name_PlayWeaponSwitch;
     /// <summary>
     /// Player just changed weapon. Called from InventoryManager::ChangedWeapon().
-    /// Network: Local Player and Server.
+    /// <br/>Network: Local Player and Server.
     /// </summary>
     /// <param name="OldWeapon">
     /// Old weapon held by Pawn.
@@ -465,8 +461,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
 
     private static BmSDK.Function __fn_CreateInventory;
     /// <summary>
-    /// Create Inventory Item, adds it to the Pawn's Inventory
-    /// And returns it for post processing.
+    /// Create Inventory Item, adds it to the Pawn's Inventory And returns it for post processing.
     /// </summary>
     public unsafe virtual BmSDK.Engine.Inventory CreateInventory(BmSDK.Class NewInvClass, bool bDoNotActivate = default)
     {
@@ -482,7 +477,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     private static BmSDK.FName __name_AddDefaultInventory;
     /// <summary>
     /// Add Pawn default Inventory.
-    /// Called from GameInfo.AddDefaultInventory()
+    /// <br/>Called from GameInfo.AddDefaultInventory()
     /// </summary>
     public unsafe virtual void AddDefaultInventory()
     {
@@ -496,7 +491,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     private static BmSDK.Function __fn_CanThrowWeapon;
     /// <summary>
     /// toss out a weapon
-    /// check before throwing
+    /// <br/>check before throwing
     /// </summary>
     public unsafe virtual bool CanThrowWeapon()
     {
@@ -569,8 +564,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
 
     private static BmSDK.FName __name_PlayDying;
     /// <summary>
-    /// PlayDying() is called on server/standalone game when killed
-    /// and also on net client when pawn gets bTearOff set to true (and bPlayedDeath is false)
+    /// PlayDying() is called on server/standalone game when killed and also on net client when pawn gets bTearOff set to true (and bPlayedDeath is false)
     /// </summary>
     public unsafe virtual void PlayDying(BmSDK.Class DamageType, System.Numerics.Vector3 HitLoc)
     {
@@ -690,7 +684,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     private static BmSDK.FName __name_TickSpecial;
     /// <summary>
     /// Called if bScriptTickSpecial is set
-    /// This tick function is called after physics has executed
+    /// <br/>This tick function is called after physics has executed
     /// </summary>
     public unsafe virtual void TickSpecial(float DeltaTime)
     {
@@ -911,8 +905,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
 
     private static BmSDK.FName __name_OnGiveInventory;
     /// <summary>
-    /// Iterates through the list of item classes specified in the action
-    /// and creates instances that are addeed to this Pawn's inventory.
+    /// Iterates through the list of item classes specified in the action and creates instances that are addeed to this Pawn's inventory.
     /// </summary>
     /// <param name="inAction">
     /// scripted action that was activated
@@ -929,9 +922,8 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
 
     private static BmSDK.Function __fn_OnAssignController;
     /// <summary>
-    /// Deletes the current controller if it exists and creates a new one
-    /// using the specified class.
-    /// Event called from Kismet.
+    /// Deletes the current controller if it exists and creates a new one using the specified class.
+    /// <br/>Event called from Kismet.
     /// </summary>
     /// <param name="inAction">
     /// scripted action that was activated
@@ -1074,8 +1066,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
 
     private static BmSDK.FName __name_JumpOffPawn;
     /// <summary>
-    /// Base change - if new base is pawn or decoration, damage based on relative mass and old velocity
-    /// Also, non-players will jump off pawns immediately
+    /// Base change - if new base is pawn or decoration, damage based on relative mass and old velocity Also, non-players will jump off pawns immediately
     /// </summary>
     public unsafe virtual void JumpOffPawn()
     {
@@ -1199,9 +1190,8 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
 
     private static BmSDK.FName __name_StartCrouch;
     /// <summary>
-    /// Event called from native code when Pawn starts crouching.
-    /// Called on non owned Pawns through bIsCrouched replication.
-    /// Network: ALL
+    /// Event called from native code when Pawn starts crouching. Called on non owned Pawns through bIsCrouched replication.
+    /// <br/>Network: ALL
     /// </summary>
     /// <param name="HeightAdjust">
     /// height difference in unreal units between default collision height, and actual crouched cylinder height.
@@ -1218,9 +1208,8 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
 
     private static BmSDK.FName __name_EndCrouch;
     /// <summary>
-    /// Event called from native code when Pawn stops crouching.
-    /// Called on non owned Pawns through bIsCrouched replication.
-    /// Network: ALL
+    /// Event called from native code when Pawn stops crouching. Called on non owned Pawns through bIsCrouched replication.
+    /// <br/>Network: ALL
     /// </summary>
     /// <param name="HeightAdjust">
     /// height difference in unreal units between default collision height, and actual crouched cylinder height.
@@ -1238,7 +1227,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     private static BmSDK.Function __fn_ShouldCrouch;
     /// <summary>
     /// Controller is requesting that pawn crouches.
-    /// This is not guaranteed as it depends if crouching collision cylinder can fit when Pawn is located.
+    /// <br/>This is not guaranteed as it depends if crouching collision cylinder can fit when Pawn is located.
     /// </summary>
     /// <param name="bCrouch">
     /// true if Pawn should crouch.
@@ -1323,8 +1312,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     private static BmSDK.Function __fn_GetAdjustedAimFor;
     /// <summary>
     /// Adjusts weapon aiming direction.
-    /// Gives Pawn a chance to modify its aiming. For example aim error, auto aiming, adhesion, AI help...
-    /// Requested by weapon prior to firing.
+    /// <br/>Gives Pawn a chance to modify its aiming. For example aim error, auto aiming, adhesion, AI help... Requested by weapon prior to firing.
     /// </summary>
     /// <param name="W">
     /// weapon about to fire
@@ -1445,10 +1433,8 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     private static BmSDK.FName __name_GetActorEyesViewPoint;
     /// <summary>
     /// returns the point of view of the actor.
-    /// note that this doesn't mean the camera, but the 'eyes' of the actor.
-    /// For example, for a Pawn, this would define the eye height location,
-    /// and view rotation (which is different from the pawn rotation which has a zeroed pitch component).
-    /// A camera first person view will typically use this view point. Most traces (weapon, AI) will be done from this view point.
+    /// <br/>note that this doesn't mean the camera, but the 'eyes' of the actor.
+    /// <br/>For example, for a Pawn, this would define the eye height location, and view rotation (which is different from the pawn rotation which has a zeroed pitch component). A camera first person view will typically use this view point. Most traces (weapon, AI) will be done from this view point.
     /// <para/>
     /// <list type="bullet">
     /// <item>Output: out_Location, location of view point</item>
@@ -1468,9 +1454,8 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
 
     private static BmSDK.Function __fn_ProcessViewRotation;
     /// <summary>
-    /// Called from PlayerController UpdateRotation() -&gt; ProcessViewRotation() to (pre)process player ViewRotation
-    /// adds delta rot (player input), applies any limits and post-processing
-    /// returns the final ViewRotation set on PlayerController
+    /// Called from PlayerController UpdateRotation() -&gt; ProcessViewRotation() to (pre)process player ViewRotation adds delta rot (player input), applies any limits and post-processing
+    /// <br/>returns the final ViewRotation set on PlayerController
     /// <para/>
     /// Input: out_DeltaRot, delta rotation to be applied on ViewRotation. Represents player's input.
     /// </summary>
@@ -1566,8 +1551,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
 
     private static BmSDK.Function __fn_SetWalking;
     /// <summary>
-    /// Called every frame from PlayerInput or PlayerController::MoveAutonomous()
-    /// Sets bIsWalking flag, which defines if the Pawn is walking or not (affects velocity)
+    /// Called every frame from PlayerInput or PlayerController::MoveAutonomous() Sets bIsWalking flag, which defines if the Pawn is walking or not (affects velocity)
     /// </summary>
     /// <param name="bNewIsWalking">
     /// new walking state.
@@ -1594,8 +1578,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
 
     private static BmSDK.Function __fn_GetDefaultCameraMode;
     /// <summary>
-    /// returns default camera mode when viewing this pawn.
-    /// Mainly called when controller possesses this pawn.
+    /// returns default camera mode when viewing this pawn. Mainly called when controller possesses this pawn.
     /// </summary>
     /// <returns>
     /// default camera view player should use when controlling this pawn.
@@ -1688,11 +1671,9 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
 
     private static BmSDK.Function __fn_WeaponStoppedFiring;
     /// <summary>
-    /// Called when a pawn's weapon has stopped firing and is responsibile for
-    /// delegating the destruction of all of the different effects.
+    /// Called when a pawn's weapon has stopped firing and is responsibile for delegating the destruction of all of the different effects.
     /// <para/>
-    /// bViaReplication denotes if this call in as the result of the
-    /// flashcount/flashlocation being replicated.
+    /// bViaReplication denotes if this call in as the result of the flashcount/flashlocation being replicated.
     /// <para/>
     /// Network: ALL
     /// </summary>
@@ -1709,12 +1690,9 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
 
     private static BmSDK.Function __fn_WeaponFired;
     /// <summary>
-    /// Called when a pawn's weapon has fired and is responsibile for
-    /// delegating the creation of all of the different effects.
+    /// Called when a pawn's weapon has fired and is responsibile for delegating the creation of all of the different effects.
     /// <para/>
-    /// bViaReplication denotes if this call in as the result of the
-    /// flashcount/flashlocation being replicated. It's used filter out
-    /// when to make the effects.
+    /// bViaReplication denotes if this call in as the result of the flashcount/flashlocation being replicated. It's used filter out when to make the effects.
     /// <para/>
     /// Network: ALL
     /// </summary>
@@ -1732,10 +1710,9 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
 
     private static BmSDK.Function __fn_FlashLocationUpdated;
     /// <summary>
-    /// Called when FlashLocation has been updated.
-    /// Trigger appropritate events based on FlashLocation's value.
-    /// == (0,0,0) means Weapon Stopped firing
-    /// != (0,0,0) means Weapon just fired
+    /// Called when FlashLocation has been updated. Trigger appropritate events based on FlashLocation's value.
+    /// <br/>== (0,0,0) means Weapon Stopped firing
+    /// <br/>!= (0,0,0) means Weapon just fired
     /// <para/>
     /// Network: ALL
     /// </summary>
@@ -1754,7 +1731,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     private static BmSDK.Function __fn_ClearFlashLocation;
     /// <summary>
     /// Reset flash location variable. and call stop firing.
-    /// Network: Server only
+    /// <br/>Network: Server only
     /// </summary>
     public unsafe virtual void ClearFlashLocation(BmSDK.Engine.Weapon InWeapon)
     {
@@ -1768,8 +1745,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
 
     private static BmSDK.Function __fn_SetFlashLocation;
     /// <summary>
-    /// This function sets up the Location of a hit to be replicated to all remote clients.
-    /// It is also responsible for fudging a shot at (0,0,0).
+    /// This function sets up the Location of a hit to be replicated to all remote clients. It is also responsible for fudging a shot at (0,0,0).
     /// <para/>
     /// Network: Server only (unless using client-side hit detection)
     /// </summary>
@@ -1787,8 +1763,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
 
     private static BmSDK.Function __fn_ClearFlashCount;
     /// <summary>
-    /// Clear flashCount variable. and call WeaponStoppedFiring event.
-    /// Call this on the server and local player.
+    /// Clear flashCount variable. and call WeaponStoppedFiring event. Call this on the server and local player.
     /// <para/>
     /// Network: Server or Local Player
     /// </summary>
@@ -1804,10 +1779,9 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
 
     private static BmSDK.Function __fn_FlashCountUpdated;
     /// <summary>
-    /// Called when FlashCount has been updated.
-    /// Trigger appropritate events based on FlashCount's value.
-    /// = 0 means Weapon Stopped firing
-    /// &gt; 0 means Weapon just fired
+    /// Called when FlashCount has been updated. Trigger appropritate events based on FlashCount's value.
+    /// <br/>= 0 means Weapon Stopped firing
+    /// <br/>&gt; 0 means Weapon just fired
     /// <para/>
     /// Network: ALL
     /// </summary>
@@ -1825,8 +1799,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
 
     private static BmSDK.Function __fn_IncrementFlashCount;
     /// <summary>
-    /// This function's responsibility is to signal clients that non-instant hit shot
-    /// has been fired. Call this on the server and local player.
+    /// This function's responsibility is to signal clients that non-instant hit shot has been fired. Call this on the server and local player.
     /// <para/>
     /// Network: Server and Local Player
     /// </summary>
@@ -1862,7 +1835,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     private static BmSDK.Function __fn_SetFiringMode;
     /// <summary>
     /// Set firing mode replication for remote clients trigger update notification.
-    /// Network: LocalPlayer and Server
+    /// <br/>Network: LocalPlayer and Server
     /// </summary>
     public unsafe virtual void SetFiringMode(BmSDK.Engine.Weapon InWeapon, byte InFiringMode)
     {
@@ -1892,8 +1865,8 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     private static BmSDK.FName __name_StopFire;
     /// <summary>
     /// Pawn stops firing!
-    /// i.e. player releases fire button, this may not stop weapon firing right away. (for example press button once for a burst fire)
-    /// Network: Local Player
+    /// <br/>i.e. player releases fire button, this may not stop weapon firing right away. (for example press button once for a burst fire)
+    /// <br/>Network: Local Player
     /// </summary>
     /// <param name="FireModeNum">
     /// fire mode number
@@ -1911,8 +1884,8 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     private static BmSDK.FName __name_StartFire;
     /// <summary>
     /// Pawn starts firing!
-    /// Called from PlayerController::StartFiring
-    /// Network: Local Player
+    /// <br/>Called from PlayerController::StartFiring
+    /// <br/>Network: Local Player
     /// </summary>
     /// <param name="FireModeNum">
     /// fire mode number
@@ -2118,9 +2091,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
 
     private static BmSDK.Function __fn_IsValidEnemyTargetFor;
     /// <summary>
-    /// returns if we are a valid enemy for PRI
-    /// checks things like whether we're alive, teammates, etc
-    /// works on clients and servers
+    /// returns if we are a valid enemy for PRI checks things like whether we're alive, teammates, etc works on clients and servers
     /// </summary>
     public unsafe virtual bool IsValidEnemyTargetFor(BmSDK.Engine.PlayerReplicationInfo PRI, bool bNoPRIisEnemy)
     {
@@ -2257,8 +2228,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
 
     private static BmSDK.FName __name_CanActorPlayFaceFXAnim;
     /// <summary>
-    /// Returns FALSE??? if Actor can play facefx
-    /// Implement in sub-class.
+    /// Returns FALSE??? if Actor can play facefx Implement in sub-class.
     /// </summary>
     public unsafe override bool CanActorPlayFaceFXAnim()
     {
@@ -2271,8 +2241,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
 
     private static BmSDK.FName __name_IsActorPlayingFaceFXAnim;
     /// <summary>
-    /// Returns TRUE if Actor is playing a FaceFX anim.
-    /// Implement in sub-class.
+    /// Returns TRUE if Actor is playing a FaceFX anim. Implement in sub-class.
     /// </summary>
     public unsafe override bool IsActorPlayingFaceFXAnim()
     {
@@ -2299,7 +2268,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     private static BmSDK.FName __name_PlayActorFaceFXAnim;
     /// <summary>
     /// Play FaceFX animations on this Actor.
-    /// Returns TRUE if succeeded, if failed, a log warning will be issued.
+    /// <br/>Returns TRUE if succeeded, if failed, a log warning will be issued.
     /// </summary>
     public unsafe override bool PlayActorFaceFXAnim(BmSDK.Engine.FaceFXAnimSet AnimSet, BmSDK.FString GroupName, BmSDK.FString SeqName, BmSDK.Engine.RDialogueEvent DialogueEvent)
     {
@@ -2631,8 +2600,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     private static BmSDK.Function __fn_CheckDesiredRotation;
     /// <summary>
     /// CheckDesiredRotation function
-    /// Check to see if DesiredRotation is met, and it need to be clear or not
-    /// This is called by physicsRotation to make sure it needs to be cleared
+    /// <br/>Check to see if DesiredRotation is met, and it need to be clear or not This is called by physicsRotation to make sure it needs to be cleared
     /// </summary>
     public unsafe virtual void CheckDesiredRotation()
     {
@@ -2653,8 +2621,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     private static BmSDK.Function __fn_ResetDesiredRotation;
     /// <summary>
     /// ResetDesiredRotation function
-    /// Clear RotationRate/Flag to go back to default behavior
-    /// Unless it's locked.
+    /// <br/>Clear RotationRate/Flag to go back to default behavior Unless it's locked.
     /// </summary>
     public unsafe virtual void ResetDesiredRotation()
     {
@@ -3174,7 +3141,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
 
     /// <summary>
     /// can hear sounds from line-of-sight sources (which are close enough to hear)
-    /// bLOSHearing=true is like UT/Unreal hearing
+    /// <br/>bLOSHearing=true is like UT/Unreal hearing
     /// </summary>
     public unsafe bool bLOSHearing
     {
@@ -3345,9 +3312,8 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     /// <summary>
-    /// Unlock DesiredRotation when Reached to the destination
-    /// This is used when bLockDesiredRotation=TRUE
-    /// This will set bLockDesiredRotation = FALSE when reached to DesiredRotation
+    /// Unlock DesiredRotation when Reached to the destination This is used when bLockDesiredRotation=TRUE
+    /// <br/>This will set bLockDesiredRotation = FALSE when reached to DesiredRotation
     /// </summary>
     public unsafe bool bUnlockWhenReached
     {
@@ -4185,8 +4151,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
 
     /// <summary>
     /// last FlashLocation that was an actual shot, i.e. not counting clears to (0,0,0)
-    /// this is used to make sure we set unique values to FlashLocation for consecutive shots even when there was a clear in between,
-    /// so that if a client missed the clear due to low net update rate, it still gets the new firing location
+    /// <br/>this is used to make sure we set unique values to FlashLocation for consecutive shots even when there was a clear in between, so that if a client missed the clear due to low net update rate, it still gets the new firing location
     /// </summary>
     public unsafe ref System.Numerics.Vector3 LastFiringFlashLocation
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 956);
@@ -4219,8 +4184,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     /// <summary>
-    /// Hack: count of times processLanded() was called but it failed without changing physics for some reason
-    /// so we can detect and avoid a rare case where Pawns get stuck in that state
+    /// Hack: count of times processLanded() was called but it failed without changing physics for some reason so we can detect and avoid a rare case where Pawns get stuck in that state
     /// </summary>
     public unsafe int FailedLandingCount
     {

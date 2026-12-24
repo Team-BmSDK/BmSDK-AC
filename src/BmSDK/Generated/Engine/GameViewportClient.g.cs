@@ -1,16 +1,10 @@
 namespace BmSDK.Engine;
 
 /// <summary>
-/// A game viewport (FViewport) is a high-level abstract interface for the
-/// platform specific rendering, audio, and input subsystems.
-/// GameViewportClient is the engine's interface to a game viewport.
-/// Exactly one GameViewportClient is created for each instance of the game. The
-/// only case (so far) where you might have a single instance of Engine, but
-/// multiple instances of the game (and thus multiple GameViewportClients) is when
-/// you have more than one PIE window running.
+/// A game viewport (FViewport) is a high-level abstract interface for the platform specific rendering, audio, and input subsystems. GameViewportClient is the engine's interface to a game viewport. Exactly one GameViewportClient is created for each instance of the game. The only case (so far) where you might have a single instance of Engine, but multiple instances of the game (and thus multiple GameViewportClients) is when you have more than one PIE window running.
 /// <para/>
 /// Responsibilities:
-/// propagating input events to the global interactions list
+/// <br/>propagating input events to the global interactions list
 /// </summary>
 public partial class GameViewportClient : BmSDK.GameObject, BmSDK.IGameObject
 {
@@ -291,8 +285,7 @@ public partial class GameViewportClient : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_PostRender;
     /// <summary>
-    /// Called after rendering the player views and HUDs to render menus, the console, etc.
-    /// This is the last rendering call in the render loop
+    /// Called after rendering the player views and HUDs to render menus, the console, etc. This is the last rendering call in the render loop
     /// </summary>
     /// <param name="Canvas">
     /// The canvas to use for rendering.
@@ -368,8 +361,7 @@ public partial class GameViewportClient : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_UpdateActiveSplitscreenType;
     /// <summary>
-    /// Sets the value of ActiveSplitscreenConfiguration based on the desired split-screen layout type, current number of players, and any other
-    /// factors that might affect the way the screen should be layed out.
+    /// Sets the value of ActiveSplitscreenConfiguration based on the desired split-screen layout type, current number of players, and any other factors that might affect the way the screen should be layed out.
     /// </summary>
     public unsafe virtual void UpdateActiveSplitscreenType()
     {
@@ -428,8 +420,7 @@ public partial class GameViewportClient : BmSDK.GameObject, BmSDK.IGameObject
     /// the interaction that should be inserted into the array
     /// </param>
     /// <returns>
-    /// the position in the GlobalInteractions array where the element was placed, or -1 if the element wasn't
-    /// added to the array for some reason
+    /// the position in the GlobalInteractions array where the element was placed, or -1 if the element wasn't added to the array for some reason
     /// </returns>
     public unsafe virtual int InsertInteraction(BmSDK.Engine.Interaction NewInteraction, int InIndex = default)
     {
@@ -444,8 +435,7 @@ public partial class GameViewportClient : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_CreateInitialPlayer;
     /// <summary>
-    /// Create the game's initial player at startup. First search for a player that is signed into the OnlineSubsystem; if none are found,
-    /// create a player with a ControllerId of 0.
+    /// Create the game's initial player at startup. First search for a player that is signed into the OnlineSubsystem; if none are found, create a player with a ControllerId of 0.
     /// </summary>
     /// <param name="OutError">
     /// receives the error string if an error occurs while creating the player.
@@ -660,8 +650,7 @@ public partial class GameViewportClient : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.FName __name_HandleInputChar;
     /// <summary>
-    /// Provides script-only child classes the opportunity to handle character input (typing) events received from the viewport.
-    /// This delegate is called before the character event is passed to the interactions array for processing.
+    /// Provides script-only child classes the opportunity to handle character input (typing) events received from the viewport. This delegate is called before the character event is passed to the interactions array for processing.
     /// </summary>
     /// <param name="ControllerId">
     /// the controller that generated this character input event
@@ -670,8 +659,7 @@ public partial class GameViewportClient : BmSDK.GameObject, BmSDK.IGameObject
     /// the character that was typed
     /// </param>
     /// <returns>
-    /// return TRUE to indicate that the input event was handled. if the return value is TRUE, this input event will not
-    /// be passed to the interactions array.
+    /// return TRUE to indicate that the input event was handled. if the return value is TRUE, this input event will not be passed to the interactions array.
     /// </returns>
     public unsafe virtual bool HandleInputChar(int ControllerId, BmSDK.FString Unicode)
     {
@@ -686,8 +674,7 @@ public partial class GameViewportClient : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.FName __name_HandleInputAxis;
     /// <summary>
-    /// Provides script-only child classes the opportunity to handle input axis events received from the viewport.
-    /// This delegate is called before the input axis event is passed to the interactions array for processing.
+    /// Provides script-only child classes the opportunity to handle input axis events received from the viewport. This delegate is called before the input axis event is passed to the interactions array for processing.
     /// </summary>
     /// <param name="ControllerId">
     /// the controller that generated this input axis event
@@ -705,8 +692,7 @@ public partial class GameViewportClient : BmSDK.GameObject, BmSDK.IGameObject
     /// input came from gamepad (ie xbox controller)
     /// </param>
     /// <returns>
-    /// return TRUE to indicate that the input event was handled. if the return value is TRUE, this input event will not
-    /// be passed to the interactions array.
+    /// return TRUE to indicate that the input event was handled. if the return value is TRUE, this input event will not be passed to the interactions array.
     /// </returns>
     public unsafe virtual bool HandleInputAxis(int ControllerId, BmSDK.FName Key, float Delta, float DeltaTime, bool bGamepad)
     {
@@ -724,8 +710,7 @@ public partial class GameViewportClient : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.FName __name_HandleInputKey;
     /// <summary>
-    /// Provides script-only child classes the opportunity to handle input key events received from the viewport.
-    /// This delegate is called before the input key event is passed to the interactions array for processing.
+    /// Provides script-only child classes the opportunity to handle input key events received from the viewport. This delegate is called before the input key event is passed to the interactions array for processing.
     /// </summary>
     /// <param name="ControllerId">
     /// the controller that generated this input key event
@@ -743,8 +728,7 @@ public partial class GameViewportClient : BmSDK.GameObject, BmSDK.IGameObject
     /// input came from gamepad (ie xbox controller)
     /// </param>
     /// <returns>
-    /// return TRUE to indicate that the input event was handled. if the return value is TRUE, this input event will not
-    /// be passed to the interactions array.
+    /// return TRUE to indicate that the input event was handled. if the return value is TRUE, this input event will not be passed to the interactions array.
     /// </returns>
     public unsafe virtual bool HandleInputKey(int ControllerId, BmSDK.FName Key, BmSDK.GameObject.EInputEvent EventType, float AmountDepressed, bool bGamepad = default)
     {
@@ -762,7 +746,7 @@ public partial class GameViewportClient : BmSDK.GameObject, BmSDK.IGameObject
 
     /// <summary>
     /// debug property display functionality
-    /// to interact with this, use "display", "displayall", "displayclear"
+    /// <br/>to interact with this, use "display", "displayall", "displayclear"
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 16)]
     public partial record struct FDebugDisplayProperty
@@ -1125,8 +1109,7 @@ public partial class GameViewportClient : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// The splitscreen type that is actually being used; takes into account the number of players and other factors (such as cinematic mode)
-    /// that could affect the splitscreen mode that is actually used.
+    /// The splitscreen type that is actually being used; takes into account the number of players and other factors (such as cinematic mode) that could affect the splitscreen mode that is actually used.
     /// </summary>
     public unsafe BmSDK.Engine.GameViewportClient.ESplitScreenType ActiveSplitscreenType
     {

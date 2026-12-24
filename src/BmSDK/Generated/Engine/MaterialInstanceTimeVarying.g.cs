@@ -4,11 +4,11 @@ namespace BmSDK.Engine;
 /// When adding new functionality to this you will (sadly) need to touch a number of places:
 /// <para/>
 /// MaterialInstanceTimeVarying.uc for the actual data that will be used in the game
-/// MaterialEditorInstanceTimeVarying.uc for the editor property dialog that will be used to edit the data you just added
+/// <br/>MaterialEditorInstanceTimeVarying.uc for the editor property dialog that will be used to edit the data you just added
 /// <para/>
 /// MaterialInstanceTimeVaryingHelpers.h void UMaterialEditorInstanceTimeVarying::CopyToSourceInstance()
-/// template&lt; typename MI_TYPE, typename ARRAY_TYPE &gt; (this copies
-/// void UpdateParameterValueOverTimeValues(
+/// <br/>template&lt; typename MI_TYPE, typename ARRAY_TYPE &gt; (this copies
+/// <br/>void UpdateParameterValueOverTimeValues(
 /// <para/>
 /// MaterialInstanceTimeVaryingEditor.cpp void UMaterialEditorInstanceTimeVarying::RegenerateArrays() (each of the different types when it sets each param (ughh!))
 /// <para/>
@@ -19,7 +19,7 @@ namespace BmSDK.Engine;
 /// MaterialInstance.h struct FTimeVaryingDataTypeBase
 /// <para/>
 /// BaseEditior.ini need to look at the [UnrealEd.CustomPropertyItemBindings] and add a new entry for any new types that you create
-/// (i.e. if you want a specialized PropertySheet view/editing)
+/// <br/>(i.e. if you want a specialized PropertySheet view/editing)
 /// </summary>
 public partial class MaterialInstanceTimeVarying : BmSDK.Engine.MaterialInstance, BmSDK.IGameObject
 {
@@ -154,8 +154,7 @@ public partial class MaterialInstanceTimeVarying : BmSDK.Engine.MaterialInstance
     /// <summary>
     /// For MITVs you can utilize both single Scalar values and InterpCurve values.
     /// <para/>
-    /// If there is any data in the InterpCurve, then the MITV will utilize that. Else it will utilize the Scalar value
-    /// of the same name.
+    /// If there is any data in the InterpCurve, then the MITV will utilize that. Else it will utilize the Scalar value of the same name.
     /// </summary>
     public unsafe override void SetScalarParameterValue(BmSDK.FName ParameterName, float Value)
     {

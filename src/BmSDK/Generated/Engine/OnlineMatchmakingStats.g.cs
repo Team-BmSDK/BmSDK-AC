@@ -1,8 +1,7 @@
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Holds the matchmaking stats when searching for sessions.
-/// These can be converted to XML and uploaded to MCP.
+/// Holds the matchmaking stats when searching for sessions. These can be converted to XML and uploaded to MCP.
 /// </summary>
 public partial class OnlineMatchmakingStats : BmSDK.GameObject, BmSDK.IGameObject
 {

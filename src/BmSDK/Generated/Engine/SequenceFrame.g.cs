@@ -1,8 +1,7 @@
 namespace BmSDK.Engine;
 
 /// <summary>
-/// This class is used for rendering a box around a group of kismet objects in the kismet editor, for organization
-/// and clarity. Corresponds to a "comment box" in the kismet editor.
+/// This class is used for rendering a box around a group of kismet objects in the kismet editor, for organization and clarity. Corresponds to a "comment box" in the kismet editor.
 /// </summary>
 public partial class SequenceFrame : BmSDK.Engine.SequenceObject, BmSDK.IGameObject
 {
@@ -142,7 +141,7 @@ public partial class SequenceFrame : BmSDK.Engine.SequenceObject, BmSDK.IGameObj
 
     /// <summary>
     /// If bDrawBox and bFilled, you can optionally specify a texture to fill the box with.
-    /// If both FillTexture and FillMaterial are specified, the FillMaterial will be used.
+    /// <br/>If both FillTexture and FillMaterial are specified, the FillMaterial will be used.
     /// </summary>
     public unsafe BmSDK.Engine.Texture2D FillTexture
     {
@@ -152,7 +151,7 @@ public partial class SequenceFrame : BmSDK.Engine.SequenceObject, BmSDK.IGameObj
 
     /// <summary>
     /// If bDrawBox and bFilled, you can optionally specify a material to fill the box with.
-    /// If both FillTexture and FillMaterial are specified, the FillMaterial will be used.
+    /// <br/>If both FillTexture and FillMaterial are specified, the FillMaterial will be used.
     /// </summary>
     public unsafe BmSDK.Engine.Material FillMaterial
     {

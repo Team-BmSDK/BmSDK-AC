@@ -212,8 +212,7 @@ public partial class TerrainComponent : BmSDK.Engine.PrimitiveComponent, BmSDK.I
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.TerrainComponent.FTerrainBVTree>(Ptr + 488);
 
     /// <summary>
-    /// This is a low poly version of the terrain vertices in world space. The
-    /// triangle data is created based upon Terrain-&gt;CollisionTesselationLevel
+    /// This is a low poly version of the terrain vertices in world space. The triangle data is created based upon Terrain-&gt;CollisionTesselationLevel
     /// </summary>
     public unsafe BmSDK.TArray<System.Numerics.Vector3> CollisionVertices
     {

@@ -71,8 +71,7 @@ public partial class ParticleModuleSubUVSelect : BmSDK.Engine.ParticleModuleSubU
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// The horizontal (X) and vertical (Y) index of the sub-image desired.
-    /// Value is retrieved using the RelativeTime of the particle.
+    /// The horizontal (X) and vertical (Y) index of the sub-image desired. Value is retrieved using the RelativeTime of the particle.
     /// </summary>
     public unsafe ref BmSDK.DistributionVector.FRawDistributionVector SubImageSelect
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.DistributionVector.FRawDistributionVector>(Ptr + 56);

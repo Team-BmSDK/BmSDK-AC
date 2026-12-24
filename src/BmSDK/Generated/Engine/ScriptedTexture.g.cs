@@ -72,10 +72,8 @@ public partial class ScriptedTexture : BmSDK.Engine.TextureRenderTarget2D, BmSDK
 
     private static BmSDK.FName __name_Render;
     /// <summary>
-    /// Called whenever bNeedsUpdate is true to update the texture. The texture is cleared to ClearColor prior to calling this function
-    /// (unless bSkipNextClear is set to true).
-    /// bNeedsUpdate is reset before calling this function, so you can set it to true here to get another update next tick.
-    /// bSkipNextClear is reset to false before calling this function, so set it to true here whenever you want the next clear to be skipped
+    /// Called whenever bNeedsUpdate is true to update the texture. The texture is cleared to ClearColor prior to calling this function (unless bSkipNextClear is set to true).
+    /// <br/>bNeedsUpdate is reset before calling this function, so you can set it to true here to get another update next tick. bSkipNextClear is reset to false before calling this function, so set it to true here whenever you want the next clear to be skipped
     /// </summary>
     public unsafe virtual void Render(BmSDK.Engine.Canvas C)
     {

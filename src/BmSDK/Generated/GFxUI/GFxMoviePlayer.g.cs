@@ -169,11 +169,9 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_SetWidgetPathBinding;
     /// <summary>
-    /// Sets a widget to handle WidgetInitialized() callbacks for a given widget path. Used when you want a specific widget within the movie to handle WidgetInitialized() calls
-    /// for its own children. The most derived path handler will be called for any given widget
+    /// Sets a widget to handle WidgetInitialized() callbacks for a given widget path. Used when you want a specific widget within the movie to handle WidgetInitialized() calls for its own children. The most derived path handler will be called for any given widget
     /// <para/>
-    /// Example: For WidgetInitialized() on the widget with the path _level0.a.b.c.d, if a path binding was set for _level0.a and _level0.a.b, the widget bound to path _level0.a.b
-    /// would receive the call
+    /// Example: For WidgetInitialized() on the widget with the path _level0.a.b.c.d, if a path binding was set for _level0.a and _level0.a.b, the widget bound to path _level0.a.b would receive the call
     /// <para/>
     /// Passing in None for WidgetToBind will remove a Widget from being bound to that path
     /// </summary>
@@ -316,8 +314,7 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
     /// <summary>
     /// ActionScript function call wrappers
     /// <para/>
-    /// These functions, when called from within a UnrealScript function, invoke an ActionScript function with the specified method name, with the parameters of the wrapping UnrealScript
-    /// function. This is the preferred method for calling ActionScript functions from UnrealScript, as it is faster than Invoke, with less overhead.
+    /// These functions, when called from within a UnrealScript function, invoke an ActionScript function with the specified method name, with the parameters of the wrapping UnrealScript function. This is the preferred method for calling ActionScript functions from UnrealScript, as it is faster than Invoke, with less overhead.
     /// <para/>
     /// Example: To call the following ActionScript function from UnrealScript -
     /// <para/>
@@ -326,9 +323,9 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
     /// Use the following UnrealScript code -
     /// <para/>
     /// function CallMyActionScriptFunction(string Param1, float Param2, GFxObject Param3)
-    /// {
-    /// ActionScriptVoid("_root.MyActionScriptFunction");
-    /// }
+    /// <br/>{
+    /// <br/>ActionScriptVoid("_root.MyActionScriptFunction");
+    /// <br/>}
     /// </summary>
     public unsafe virtual void ActionScriptVoid(BmSDK.FString Path)
     {
@@ -349,8 +346,7 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_Invoke;
     /// <summary>
-    /// Calls an ActionScript function on the movie, with the values from the args array as its parameters. This is slower than creating a wrapper function to call the ActionScript method
-    /// using one of the ActionScript*() methods below, but does not require a subclass to implement. Use this for one-off functions, or functions with variable length arguments
+    /// Calls an ActionScript function on the movie, with the values from the args array as its parameters. This is slower than creating a wrapper function to call the ActionScript method using one of the ActionScript*() methods below, but does not require a subclass to implement. Use this for one-off functions, or functions with variable length arguments
     /// </summary>
     public unsafe virtual BmSDK.GFxUI.GFxMoviePlayer.FASValue Invoke(BmSDK.FString method, BmSDK.TArray<BmSDK.GFxUI.GFxMoviePlayer.FASValue> args)
     {
@@ -374,15 +370,14 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
     /// <summary>
     /// Function property setters
     /// <para/>
-    /// Use this function to set function properties in ActionScript to UnrealScript delegates, using the delegate from the calling UnrealScript function.
-    /// This is a useful method for getting callbacks from ActionScript into UnrealScript.
+    /// Use this function to set function properties in ActionScript to UnrealScript delegates, using the delegate from the calling UnrealScript function. This is a useful method for getting callbacks from ActionScript into UnrealScript.
     /// <para/>
     /// Example:
-    /// // Sets OtherObject's "onClick" function object to the delegate specified in f
-    /// function SetOnEvent(GFxObject OtherObject, delegate&lt;OnEvent&gt; f)
-    /// {
-    /// ActionScriptSetFunction(OtherObject, "onClick");
-    /// }
+    /// <br/>// Sets OtherObject's "onClick" function object to the delegate specified in f
+    /// <br/>function SetOnEvent(GFxObject OtherObject, delegate&lt;OnEvent&gt; f)
+    /// <br/>{
+    /// <br/>ActionScriptSetFunction(OtherObject, "onClick");
+    /// <br/>}
     /// </summary>
     public unsafe virtual void ActionScriptSetFunction(BmSDK.GFxUI.GFxObject Object, BmSDK.FString Member)
     {
@@ -703,8 +698,7 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_GetVariableObject;
     /// <summary>
-    /// Returns a GFxObject for the specified path. If the type parameter is specified, the returned object will be of the specified class. Note the return value is
-    /// not coerced though, so if you specify a type, you must manually cast the result
+    /// Returns a GFxObject for the specified path. If the type parameter is specified, the returned object will be of the specified class. Note the return value is not coerced though, so if you specify a type, you must manually cast the result
     /// </summary>
     public unsafe virtual BmSDK.GFxUI.GFxObject GetVariableObject(BmSDK.FString Path, BmSDK.Class Type = default)
     {
@@ -782,8 +776,7 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
     /// <summary>
     /// Accessors for ActionScript / GFx Objects
     /// <para/>
-    /// If you know the type of the variable or object you're accessing, it is best to use one of the type specific accessor functions, as they are significantly faster.
-    /// Avoid using the slower ASValue functions if possible.
+    /// If you know the type of the variable or object you're accessing, it is best to use one of the type specific accessor functions, as they are significantly faster. Avoid using the slower ASValue functions if possible.
     /// </summary>
     public unsafe virtual BmSDK.GFxUI.GFxMoviePlayer.FASValue GetVariable(BmSDK.FString Path)
     {
@@ -1580,8 +1573,7 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Widget class binding: To associate a CLIK widget instance in a movie with a particular UnrealScript subclass of GFxObject, add the widget's Flash name here, and specify the class.
-    /// This will cause the GFxObject parameter of WidgetInitialized() to be created as the appropriate subclass.
+    /// Widget class binding: To associate a CLIK widget instance in a movie with a particular UnrealScript subclass of GFxObject, add the widget's Flash name here, and specify the class. This will cause the GFxObject parameter of WidgetInitialized() to be created as the appropriate subclass.
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 12)]
     public partial record struct FGFxWidgetBinding
@@ -1720,9 +1712,7 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Structure that binds a sound theme name to an actual UISoundTheme to handle sound events from objects in this movie. Sound events can be fired by
-    /// CLIK widgets or manually by the artist. Each event contains a theme name, and an event to play. This mapping binds the theme names specified
-    /// by the artist to a UISoundTheme asset, which then binds event names to various sound cues or actions.
+    /// Structure that binds a sound theme name to an actual UISoundTheme to handle sound events from objects in this movie. Sound events can be fired by CLIK widgets or manually by the artist. Each event contains a theme name, and an event to play. This mapping binds the theme names specified by the artist to a UISoundTheme asset, which then binds event names to various sound cues or actions.
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 12)]
     public partial record struct FSoundThemeBinding
@@ -1747,8 +1737,7 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Stores a mapping between a movie's image resource ("Linkage" identifier on an image resource in the movie) and an Unreal texture resource. This allows
-    /// runtime remapping of the images used by the movie. Any texture with a linkage identifier can be replaced at runtime using SetExternalTexture()
+    /// Stores a mapping between a movie's image resource ("Linkage" identifier on an image resource in the movie) and an Unreal texture resource. This allows runtime remapping of the images used by the movie. Any texture with a linkage identifier can be replaced at runtime using SetExternalTexture()
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 16)]
     public partial record struct FExternalTexture
@@ -1933,8 +1922,7 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// If TRUE, any input received from a LocalPlayer that is not the owner of this movieplayer will be discarded and not acted upon
-    /// This should be used in conjunction with bOnlyOwnerFocusable to make movieplayers that only respond to one player, but consume all input from the other players
+    /// If TRUE, any input received from a LocalPlayer that is not the owner of this movieplayer will be discarded and not acted upon This should be used in conjunction with bOnlyOwnerFocusable to make movieplayers that only respond to one player, but consume all input from the other players
     /// </summary>
     public unsafe bool bDiscardNonOwnerInput
     {
@@ -2084,8 +2072,7 @@ public partial class GFxMoviePlayer : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Stores bindings for forwarding WidgetInitialized() calls on to a specific GFxObject instance for widgets within a certain movie object path. Entries can be added / removed from
-    /// the widget binding mapping using SetWidgetPathBinding()
+    /// Stores bindings for forwarding WidgetInitialized() calls on to a specific GFxObject instance for widgets within a certain movie object path. Entries can be added / removed from the widget binding mapping using SetWidgetPathBinding()
     /// </summary>
     public unsafe BmSDK.TMap<object, object> /* TODO */ WidgetPathBindings
     {

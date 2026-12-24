@@ -207,9 +207,7 @@ public partial class Interaction : BmSDK.Engine.UIRoot, BmSDK.IGameObject
 
     private static BmSDK.FName __name_OnReceivedNativeInputChar;
     /// <summary>
-    /// Provides script-only child classes the opportunity to handle character input (typing) events received from the viewport.
-    /// This delegate is ONLY called when input is being routed natively from the GameViewportClient
-    /// (i.e. NOT when unrealscript calls the InputKey native unrealscript function on this Interaction).
+    /// Provides script-only child classes the opportunity to handle character input (typing) events received from the viewport. This delegate is ONLY called when input is being routed natively from the GameViewportClient (i.e. NOT when unrealscript calls the InputKey native unrealscript function on this Interaction).
     /// </summary>
     /// <param name="ControllerId">
     /// the controller that generated this character input event
@@ -218,8 +216,7 @@ public partial class Interaction : BmSDK.Engine.UIRoot, BmSDK.IGameObject
     /// the character that was typed
     /// </param>
     /// <returns>
-    /// return TRUE to indicate that the input event was handled. if the return value is TRUE, the input event will not
-    /// be processed by this Interaction's native code.
+    /// return TRUE to indicate that the input event was handled. if the return value is TRUE, the input event will not be processed by this Interaction's native code.
     /// </returns>
     public unsafe virtual bool OnReceivedNativeInputChar(int ControllerId, BmSDK.FString Unicode)
     {
@@ -234,9 +231,7 @@ public partial class Interaction : BmSDK.Engine.UIRoot, BmSDK.IGameObject
 
     private static BmSDK.FName __name_OnReceivedNativeInputAxis;
     /// <summary>
-    /// Provides script-only child classes the opportunity to handle input axis events received from the viewport.
-    /// This delegate is ONLY called when input is being routed natively from the GameViewportClient
-    /// (i.e. NOT when unrealscript calls the InputKey native unrealscript function on this Interaction).
+    /// Provides script-only child classes the opportunity to handle input axis events received from the viewport. This delegate is ONLY called when input is being routed natively from the GameViewportClient (i.e. NOT when unrealscript calls the InputKey native unrealscript function on this Interaction).
     /// </summary>
     /// <param name="ControllerId">
     /// the controller that generated this input axis event
@@ -254,8 +249,7 @@ public partial class Interaction : BmSDK.Engine.UIRoot, BmSDK.IGameObject
     /// input came from gamepad (ie xbox controller)
     /// </param>
     /// <returns>
-    /// return TRUE to indicate that the input event was handled. if the return value is TRUE, the input event will not
-    /// be processed by this Interaction's native code.
+    /// return TRUE to indicate that the input event was handled. if the return value is TRUE, the input event will not be processed by this Interaction's native code.
     /// </returns>
     public unsafe virtual bool OnReceivedNativeInputAxis(int ControllerId, BmSDK.FName Key, float Delta, float DeltaTime, bool bGamepad = default)
     {
@@ -297,9 +291,7 @@ public partial class Interaction : BmSDK.Engine.UIRoot, BmSDK.IGameObject
 
     private static BmSDK.FName __name_OnReceivedNativeInputKey;
     /// <summary>
-    /// Provides script-only child classes the opportunity to handle input key events received from the viewport.
-    /// This delegate is ONLY called when input is being routed natively from the GameViewportClient
-    /// (i.e. NOT when unrealscript calls the InputKey native unrealscript function on this Interaction).
+    /// Provides script-only child classes the opportunity to handle input key events received from the viewport. This delegate is ONLY called when input is being routed natively from the GameViewportClient (i.e. NOT when unrealscript calls the InputKey native unrealscript function on this Interaction).
     /// </summary>
     /// <param name="ControllerId">
     /// the controller that generated this input key event
@@ -317,8 +309,7 @@ public partial class Interaction : BmSDK.Engine.UIRoot, BmSDK.IGameObject
     /// input came from gamepad (ie xbox controller)
     /// </param>
     /// <returns>
-    /// return TRUE to indicate that the input event was handled. if the return value is TRUE, the input event will not
-    /// be processed by this Interaction's native code.
+    /// return TRUE to indicate that the input event was handled. if the return value is TRUE, the input event will not be processed by this Interaction's native code.
     /// </returns>
     public unsafe virtual bool OnReceivedNativeInputKey(int ControllerId, BmSDK.FName Key, BmSDK.GameObject.EInputEvent EventType, float AmountDepressed = default, bool bGamepad = default)
     {

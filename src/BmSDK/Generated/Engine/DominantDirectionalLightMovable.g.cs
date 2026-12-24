@@ -1,8 +1,7 @@
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Version of DominantDirectionalLight that can be rotated in game and doesn't generate precomputed lighting or shadowing.
-/// There can only be one dominant directional light in a given level.
+/// Version of DominantDirectionalLight that can be rotated in game and doesn't generate precomputed lighting or shadowing. There can only be one dominant directional light in a given level.
 /// </summary>
 public partial class DominantDirectionalLightMovable : BmSDK.Engine.DominantDirectionalLight, BmSDK.IGameObject
 {

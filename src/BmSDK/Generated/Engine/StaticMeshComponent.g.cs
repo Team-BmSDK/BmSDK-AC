@@ -220,9 +220,7 @@ public partial class StaticMeshComponent : BmSDK.Engine.MeshComponent, BmSDK.IGa
     }
 
     /// <summary>
-    /// Ignore this instance of this static mesh when calculating streaming information.
-    /// This can be useful when doing things like applying character textures to static geometry,
-    /// to avoid them using distance-based streaming.
+    /// Ignore this instance of this static mesh when calculating streaming information. This can be useful when doing things like applying character textures to static geometry, to avoid them using distance-based streaming.
     /// </summary>
     public unsafe bool bIgnoreInstanceForTextureStreaming
     {

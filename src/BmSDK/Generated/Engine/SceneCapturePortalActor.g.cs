@@ -1,8 +1,7 @@
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Place this actor in a level to capture the scene
-/// to a texture target using a SceneCapturePortalComponent
+/// Place this actor in a level to capture the scene to a texture target using a SceneCapturePortalComponent
 /// </summary>
 public partial class SceneCapturePortalActor : BmSDK.Engine.SceneCaptureReflectActor, BmSDK.IGameObject
 {

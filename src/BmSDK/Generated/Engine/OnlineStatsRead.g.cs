@@ -70,8 +70,7 @@ public partial class OnlineStatsRead : BmSDK.Engine.OnlineStats, BmSDK.IGameObje
 
     private static BmSDK.FName __name_OnReadComplete;
     /// <summary>
-    /// This event is called post read complete so that the stats object has a chance
-    /// synthesize new stats from returned data, e.g. ratios, averages, etc.
+    /// This event is called post read complete so that the stats object has a chance synthesize new stats from returned data, e.g. ratios, averages, etc.
     /// </summary>
     public unsafe virtual void OnReadComplete()
     {

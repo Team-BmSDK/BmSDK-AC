@@ -3,8 +3,7 @@ namespace BmSDK.Engine;
 /// <summary>
 /// Pickup items.
 /// <para/>
-/// PickupFactory should be used to place items in the level. This class is for dropped inventory, which should attach
-/// itself to this pickup, and set the appropriate mesh
+/// PickupFactory should be used to place items in the level. This class is for dropped inventory, which should attach itself to this pickup, and set the appropriate mesh
 /// </summary>
 public partial class DroppedPickup : BmSDK.Engine.Actor, BmSDK.IGameObject
 {
@@ -137,7 +136,7 @@ public partial class DroppedPickup : BmSDK.Engine.Actor, BmSDK.IGameObject
     private static BmSDK.Function __fn_SetPickupParticles;
     /// <summary>
     /// Set Pickup particles to use.
-    /// Replicated through InventoryClass to remote clients using Inventory.DroppedPickup component as default mesh.
+    /// <br/>Replicated through InventoryClass to remote clients using Inventory.DroppedPickup component as default mesh.
     /// </summary>
     public unsafe virtual void SetPickupParticles(BmSDK.Engine.ParticleSystemComponent PickupParticles)
     {
@@ -152,7 +151,7 @@ public partial class DroppedPickup : BmSDK.Engine.Actor, BmSDK.IGameObject
     private static BmSDK.Function __fn_SetPickupMesh;
     /// <summary>
     /// Set Pickup mesh to use.
-    /// Replicated through InventoryClass to remote clients using Inventory.DroppedPickup component as default mesh.
+    /// <br/>Replicated through InventoryClass to remote clients using Inventory.DroppedPickup component as default mesh.
     /// </summary>
     public unsafe virtual void SetPickupMesh(BmSDK.Engine.PrimitiveComponent PickupMesh)
     {

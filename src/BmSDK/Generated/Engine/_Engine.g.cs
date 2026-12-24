@@ -1079,8 +1079,7 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Flag for forcing terrain to be 'static' (MinTessellationLevel = MaxTesselationLevel)
-    /// Game time only...
+    /// Flag for forcing terrain to be 'static' (MinTessellationLevel = MaxTesselationLevel) Game time only...
     /// </summary>
     public unsafe bool bForceStaticTerrain
     {
@@ -1206,8 +1205,7 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// By default, each frame's initial scene color clear is disabled.
-    /// This flag can be toggled at runtime to enable clearing for development.
+    /// By default, each frame's initial scene color clear is disabled. This flag can be toggled at runtime to enable clearing for development.
     /// </summary>
     public unsafe bool bEnableColorClear
     {
@@ -1279,9 +1277,8 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// if set, cook game classes into standalone packages (as defined in [Cooker.MPGameContentCookStandalone]) and load the appropriate
-    /// one at game time depending on the gametype specified on the URL
-    /// (the game class should then not be referenced in the maps themselves)
+    /// if set, cook game classes into standalone packages (as defined in [Cooker.MPGameContentCookStandalone]) and load the appropriate one at game time depending on the gametype specified on the URL
+    /// <br/>(the game class should then not be referenced in the maps themselves)
     /// </summary>
     public unsafe bool bCookSeparateSharedMPGameContent
     {
@@ -1338,8 +1335,7 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Complexity limits for the various complexity viewmode combinations.
-    /// These limits are used to map instruction counts to ShaderComplexityColors.
+    /// Complexity limits for the various complexity viewmode combinations. These limits are used to map instruction counts to ShaderComplexityColors.
     /// </summary>
     public unsafe float MaxPixelShaderAdditiveComplexityCount
     {
@@ -1513,8 +1509,7 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// The radius from the view origin that terrain tessellation checks should be performed.
-    /// If 0.0, every component will be checked for tessellation changes each frame.
+    /// The radius from the view origin that terrain tessellation checks should be performed. If 0.0, every component will be checked for tessellation changes each frame.
     /// </summary>
     public unsafe float TerrainTessellationCheckDistance
     {
@@ -2105,8 +2100,7 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Time limit (in milliseconds) for a fluid simulation update, to avoid spiraling into a bad
-    /// feedback-loop with slower and slower framerate. This value is doubled in debug builds.
+    /// Time limit (in milliseconds) for a fluid simulation update, to avoid spiraling into a bad feedback-loop with slower and slower framerate. This value is doubled in debug builds.
     /// </summary>
     public unsafe float FluidSimulationTimeLimit
     {
@@ -2115,8 +2109,7 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// The maximum allowed size to a ParticleEmitterInstance::Resize call.
-    /// If larger, the function will return without resizing.
+    /// The maximum allowed size to a ParticleEmitterInstance::Resize call. If larger, the function will return without resizing.
     /// </summary>
     public unsafe int MaxParticleResize
     {
@@ -2188,8 +2181,7 @@ public partial class _Engine : BmSDK.Subsystem, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// The largest step-size allowed for lens flare occlusion results
-    /// before using the incremental step method.
+    /// The largest step-size allowed for lens flare occlusion results before using the incremental step method.
     /// </summary>
     public unsafe float MaxTrackedOcclusionIncrement
     {

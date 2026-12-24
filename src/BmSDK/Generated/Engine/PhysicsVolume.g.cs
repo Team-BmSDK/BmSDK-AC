@@ -1,8 +1,7 @@
 namespace BmSDK.Engine;
 
 /// <summary>
-/// a bounding volume which affects actor physics
-/// Each Actor is affected at any time by one PhysicsVolume
+/// a bounding volume which affects actor physics Each Actor is affected at any time by one PhysicsVolume
 /// </summary>
 public partial class PhysicsVolume : BmSDK.Engine.Volume, BmSDK.IGameObject
 {
@@ -105,8 +104,7 @@ public partial class PhysicsVolume : BmSDK.Engine.Volume, BmSDK.IGameObject
 
     private static BmSDK.FName __name_ModifyPlayer;
     /// <summary>
-    /// called from GameInfo::SetPlayerDefaults() on the Pawn's PhysicsVolume after the its default movement properties have been restored
-    /// allows the volume to reapply any movement modifiers on the Pawn
+    /// called from GameInfo::SetPlayerDefaults() on the Pawn's PhysicsVolume after the its default movement properties have been restored allows the volume to reapply any movement modifiers on the Pawn
     /// </summary>
     public unsafe virtual void ModifyPlayer(BmSDK.Engine.Pawn PlayerPawn)
     {
@@ -146,7 +144,7 @@ public partial class PhysicsVolume : BmSDK.Engine.Volume, BmSDK.IGameObject
     private static BmSDK.Function __fn_TimerPop;
     /// <summary>
     /// damage touched actors if pain causing.
-    /// since PhysicsVolume is static, this function is actually called by a volumetimer
+    /// <br/>since PhysicsVolume is static, this function is actually called by a volumetimer
     /// </summary>
     public unsafe virtual void TimerPop(BmSDK.Engine.VolumeTimer T)
     {
@@ -294,9 +292,7 @@ public partial class PhysicsVolume : BmSDK.Engine.Volume, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// This property is a bit like gravity, though it can be used to apply force in any
-    /// direction using the three axes. Objects within the volume will be accelerated
-    /// up to the designated velocity while taking friction values into effect
+    /// This property is a bit like gravity, though it can be used to apply force in any direction using the three axes. Objects within the volume will be accelerated up to the designated velocity while taking friction values into effect
     /// </summary>
     public unsafe ref System.Numerics.Vector3 ZoneVelocity
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 472);

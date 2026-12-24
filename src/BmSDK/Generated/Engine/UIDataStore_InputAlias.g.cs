@@ -1,10 +1,7 @@
 namespace BmSDK.Engine;
 
 /// <summary>
-/// This datastore provides aliases for input keys. These aliases allow gameplay code to be decoupled from actual input key
-/// names (which can change based on platform or language) by storing the association between a gameplay concept or event
-/// (such as "Jump") with the name of the input key which should trigger that event (such as LeftMouseButton) in a way that
-/// can be easily customized for different platforms and/or languages, without the need to touch gameplay code.
+/// This datastore provides aliases for input keys. These aliases allow gameplay code to be decoupled from actual input key names (which can change based on platform or language) by storing the association between a gameplay concept or event (such as "Jump") with the name of the input key which should trigger that event (such as LeftMouseButton) in a way that can be easily customized for different platforms and/or languages, without the need to touch gameplay code.
 /// </summary>
 public partial class UIDataStore_InputAlias : BmSDK.Engine.UIDataStore_StringBase, BmSDK.IGameObject
 {
@@ -86,9 +83,7 @@ public partial class UIDataStore_InputAlias : BmSDK.Engine.UIDataStore_StringBas
     }
 
     /// <summary>
-    /// Mapping of input alias name =&gt; index into the InputAliases array for the UIDataStoreInputAlias associated with that
-    /// input alias. Provides a way to quickly access the input key data for an input alias without linear searching.
-    /// Generated when the data store is registered.
+    /// Mapping of input alias name =&gt; index into the InputAliases array for the UIDataStoreInputAlias associated with that input alias. Provides a way to quickly access the input key data for an input alias without linear searching. Generated when the data store is registered.
     /// </summary>
     public unsafe BmSDK.TMap<object, object> /* TODO */ InputAliasLookupMap
     {
@@ -153,10 +148,7 @@ public partial class UIDataStore_InputAlias : BmSDK.Engine.UIDataStore_StringBas
         }
 
         /// <summary>
-        /// A string containing data store markup for this key's graph from an icon font. Can refer to the button icon
-        /// directly (such as &lt;Fonts:GamepadKeyFont&gt;X&lt;Fonts:/&gt;), or cases where the button itself might be different in another
-        /// language (e.g. Circle and Square are swapped on PS3 in Japan) can refer to a localized string containing the button
-        /// markup (i.e. &lt;Strings:UILocFile.ButtonIcons.CircleButton&gt;).
+        /// A string containing data store markup for this key's graph from an icon font. Can refer to the button icon directly (such as &lt;Fonts:GamepadKeyFont&gt;X&lt;Fonts:/&gt;), or cases where the button itself might be different in another language (e.g. Circle and Square are swapped on PS3 in Japan) can refer to a localized string containing the button markup (i.e. &lt;Strings:UILocFile.ButtonIcons.CircleButton&gt;).
         /// </summary>
         public unsafe BmSDK.FString ButtonFontMarkupString
         {

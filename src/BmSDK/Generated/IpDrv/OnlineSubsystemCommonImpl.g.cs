@@ -100,8 +100,7 @@ public partial class OnlineSubsystemCommonImpl : BmSDK.Engine.OnlineSubsystem, B
     }
 
     /// <summary>
-    /// Holds the pointer to the platform specific FVoiceInterface implementation
-    /// used for voice communication
+    /// Holds the pointer to the platform specific FVoiceInterface implementation used for voice communication
     /// </summary>
     public unsafe System.IntPtr VoiceEngine
     {

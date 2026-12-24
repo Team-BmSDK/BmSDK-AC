@@ -2,11 +2,7 @@ namespace BmSDK.Engine;
 
 /// <summary>
 /// Mutators allow modifications to gameplay while keeping the game rules intact.
-/// Mutators are given the opportunity to modify player login parameters with
-/// ModifyLogin(), to modify player pawn properties with ModifyPlayer(), or to modify, remove,
-/// or replace all other actors when they are spawned with CheckRelevance(), which
-/// is called from the PreBeginPlay() function of all actors except those (Decals,
-/// Effects and Projectiles for performance reasons) which have bGameRelevant==true.
+/// <br/>Mutators are given the opportunity to modify player login parameters with ModifyLogin(), to modify player pawn properties with ModifyPlayer(), or to modify, remove, or replace all other actors when they are spawned with CheckRelevance(), which is called from the PreBeginPlay() function of all actors except those (Decals, Effects and Projectiles for performance reasons) which have bGameRelevant==true.
 /// </summary>
 public partial class Mutator : BmSDK.Engine.Info, BmSDK.IGameObject
 {
@@ -131,8 +127,7 @@ public partial class Mutator : BmSDK.Engine.Info, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_OverridePickupQuery;
     /// <summary>
-    /// when pawn wants to pickup something, mutators are given a chance to modify it. If this function
-    /// returns true, bAllowPickup will determine if the object can be picked up.
+    /// when pawn wants to pickup something, mutators are given a chance to modify it. If this function returns true, bAllowPickup will determine if the object can be picked up.
     /// </summary>
     /// <param name="Other">
     /// the Pawn that wants the item
@@ -192,8 +187,7 @@ public partial class Mutator : BmSDK.Engine.Info, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_FindPlayerStart;
     /// <summary>
-    /// Override GameInfo FindPlayerStart() - called by GameInfo.FindPlayerStart()
-    /// if a NavigationPoint is returned, it will be used as the playerstart
+    /// Override GameInfo FindPlayerStart() - called by GameInfo.FindPlayerStart() if a NavigationPoint is returned, it will be used as the playerstart
     /// </summary>
     public unsafe virtual BmSDK.Engine.NavigationPoint FindPlayerStart(BmSDK.Engine.Controller Player, byte InTeam = default, BmSDK.FString IncomingName = default)
     {
@@ -209,12 +203,9 @@ public partial class Mutator : BmSDK.Engine.Info, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_GetSeamlessTravelActorList;
     /// <summary>
-    /// called on the server during seamless level transitions to get the list of Actors that should be moved into the new level
-    /// PlayerControllers, Role &lt; ROLE_Authority Actors, and any non-Actors that are inside an Actor that is in the list
-    /// (i.e. Object.Outer == Actor in the list)
-    /// are all automatically moved regardless of whether they're included here
-    /// only dynamic (!bStatic and !bNoDelete) actors in the PersistentLevel may be moved (this includes all actors spawned during gameplay)
-    /// this is called for both parts of the transition because actors might change while in the middle (e.g. players might join or leave the game)
+    /// called on the server during seamless level transitions to get the list of Actors that should be moved into the new level PlayerControllers, Role &lt; ROLE_Authority Actors, and any non-Actors that are inside an Actor that is in the list (i.e. Object.Outer == Actor in the list)
+    /// <br/>are all automatically moved regardless of whether they're included here
+    /// <br/>only dynamic (!bStatic and !bNoDelete) actors in the PersistentLevel may be moved (this includes all actors spawned during gameplay) this is called for both parts of the transition because actors might change while in the middle (e.g. players might join or leave the game)
     /// </summary>
     /// <param name="bToEntry">
     /// true if we are going from old level -&gt; entry, false if we are going from entry -&gt; new level
@@ -235,8 +226,7 @@ public partial class Mutator : BmSDK.Engine.Info, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_InitMutator;
     /// <summary>
-    /// This function can be used to parse the command line parameters when a server
-    /// starts up
+    /// This function can be used to parse the command line parameters when a server starts up
     /// </summary>
     public unsafe virtual void InitMutator(BmSDK.FString Options, out BmSDK.FString ErrorMessage)
     {
@@ -380,7 +370,7 @@ public partial class Mutator : BmSDK.Engine.Info, BmSDK.IGameObject
     private static BmSDK.Function __fn_ModifyPlayer;
     /// <summary>
     /// called by GameInfo.RestartPlayer()
-    /// change the players jumpz, etc. here
+    /// <br/>change the players jumpz, etc. here
     /// </summary>
     public unsafe virtual void ModifyPlayer(BmSDK.Engine.Pawn Other)
     {
@@ -444,8 +434,7 @@ public partial class Mutator : BmSDK.Engine.Info, BmSDK.IGameObject
 
     private static BmSDK.FName __name_PreBeginPlay;
     /// <summary>
-    /// Make sure mutator is allowed in this session.
-    /// Don't call Actor.PreBeginPlay() for Mutator.
+    /// Make sure mutator is allowed in this session. Don't call Actor.PreBeginPlay() for Mutator.
     /// </summary>
     public unsafe override void PreBeginPlay()
     {

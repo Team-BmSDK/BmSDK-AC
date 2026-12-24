@@ -1,10 +1,7 @@
 namespace BmSDK.Engine;
 
 /// <summary>
-/// A PlayerReplicationInfo is created for every player on a server (or in a standalone game).
-/// Players are PlayerControllers, or other Controllers with bIsPlayer=true
-/// PlayerReplicationInfos are replicated to all clients, and contain network game relevant information about the player,
-/// such as playername, score, etc.
+/// A PlayerReplicationInfo is created for every player on a server (or in a standalone game). Players are PlayerControllers, or other Controllers with bIsPlayer=true PlayerReplicationInfos are replicated to all clients, and contain network game relevant information about the player, such as playername, score, etc.
 /// </summary>
 public partial class PlayerReplicationInfo : BmSDK.Engine.ReplicationInfo, BmSDK.IGameObject
 {
@@ -78,8 +75,7 @@ public partial class PlayerReplicationInfo : BmSDK.Engine.ReplicationInfo, BmSDK
 
     private static BmSDK.Function __fn_UnregisterPlayerFromSession;
     /// <summary>
-    /// The base implementation unregisters the player with the online session so that
-    /// session counts are updated.
+    /// The base implementation unregisters the player with the online session so that session counts are updated.
     /// </summary>
     public unsafe virtual void UnregisterPlayerFromSession()
     {
@@ -92,8 +88,7 @@ public partial class PlayerReplicationInfo : BmSDK.Engine.ReplicationInfo, BmSDK
 
     private static BmSDK.Function __fn_RegisterPlayerWithSession;
     /// <summary>
-    /// The base implementation registers the player with the online session so that
-    /// recent players list and session counts are updated.
+    /// The base implementation registers the player with the online session so that recent players list and session counts are updated.
     /// </summary>
     public unsafe virtual void RegisterPlayerWithSession()
     {
@@ -290,8 +285,7 @@ public partial class PlayerReplicationInfo : BmSDK.Engine.ReplicationInfo, BmSDK
 
     private static BmSDK.Function __fn_ShouldBroadCastWelcomeMessage;
     /// <summary>
-    /// Returns true if should broadcast player welcome/left messages.
-    /// Current conditions: must be a human player a network game
+    /// Returns true if should broadcast player welcome/left messages. Current conditions: must be a human player a network game
     /// </summary>
     public unsafe virtual bool ShouldBroadCastWelcomeMessage(bool bExiting = default)
     {
@@ -330,8 +324,7 @@ public partial class PlayerReplicationInfo : BmSDK.Engine.ReplicationInfo, BmSDK
 
     private static BmSDK.Function __fn_ClientInitialize;
     /// <summary>
-    /// Called by Controller when its PlayerReplicationInfo is initially replicated.
-    /// Now that
+    /// Called by Controller when its PlayerReplicationInfo is initially replicated. Now that
     /// </summary>
     public unsafe virtual void ClientInitialize(BmSDK.Engine.Controller C)
     {
@@ -538,9 +531,7 @@ public partial class PlayerReplicationInfo : BmSDK.Engine.ReplicationInfo, BmSDK
     }
 
     /// <summary>
-    /// indicates this is a PRI from the previous level of a seamless travel,
-    /// waiting for the player to finish the transition before creating a new one
-    /// this is used to avoid preserving the PRI in the InactivePRIArray if the player leaves
+    /// indicates this is a PRI from the previous level of a seamless travel, waiting for the player to finish the transition before creating a new one this is used to avoid preserving the PRI in the InactivePRIArray if the player leaves
     /// </summary>
     public unsafe bool bFromPreviousLevel
     {
@@ -610,8 +601,7 @@ public partial class PlayerReplicationInfo : BmSDK.Engine.ReplicationInfo, BmSDK
 
     /// <summary>
     /// The id used by the network to uniquely identify a player.
-    /// <br/>NOTE: this property should *never* be exposed to the player as it's transient
-    /// and opaque in meaning (ie it might mean date/time followed by something else)
+    /// <br/>NOTE: this property should *never* be exposed to the player as it's transient and opaque in meaning (ie it might mean date/time followed by something else)
     /// </summary>
     public unsafe ref BmSDK.Engine.OnlineSubsystem.FUniqueNetId UniqueId
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.OnlineSubsystem.FUniqueNetId>(Ptr + 532);

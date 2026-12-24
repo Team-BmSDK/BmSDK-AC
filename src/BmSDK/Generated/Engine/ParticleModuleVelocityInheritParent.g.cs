@@ -71,8 +71,7 @@ public partial class ParticleModuleVelocityInheritParent : BmSDK.Engine.Particle
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// The scale to apply tot he parent velocity prior to adding it to the particle velocity during spawn.
-    /// Value is retrieved using the EmitterTime of the emitter.
+    /// The scale to apply tot he parent velocity prior to adding it to the particle velocity during spawn. Value is retrieved using the EmitterTime of the emitter.
     /// </summary>
     public unsafe ref BmSDK.DistributionVector.FRawDistributionVector Scale
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.DistributionVector.FRawDistributionVector>(Ptr + 60);

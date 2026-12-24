@@ -1,9 +1,7 @@
 namespace BmSDK.Engine;
 
 /// <summary>
-/// This interface deals with the online games. It creates, destroys, performs
-/// searches for online games. This interface is overloaded to provide custom
-/// matchmaking services
+/// This interface deals with the online games. It creates, destroys, performs searches for online games. This interface is overloaded to provide custom matchmaking services
 /// </summary>
 public partial interface OnlineGameInterface : BmSDK.Interface
 {
@@ -74,10 +72,7 @@ public partial interface OnlineGameInterface : BmSDK.Interface
     public unsafe void AddGameInviteAcceptedDelegate(byte LocalUserNum, System.IntPtr GameInviteAcceptedDelegate);
 
     /// <summary>
-    /// Called when a user accepts a game invitation. Allows the gameplay code a chance
-    /// to clean up any existing state before accepting the invite. The invite must be
-    /// accepted by calling AcceptGameInvite() on the OnlineGameInterface after clean up
-    /// has completed
+    /// Called when a user accepts a game invitation. Allows the gameplay code a chance to clean up any existing state before accepting the invite. The invite must be accepted by calling AcceptGameInvite() on the OnlineGameInterface after clean up has completed
     /// </summary>
     /// <param name="InviteResult">
     /// the search/settings for the game we're joining via invite
@@ -128,8 +123,7 @@ public partial interface OnlineGameInterface : BmSDK.Interface
     public unsafe void ClearEndOnlineGameCompleteDelegate(System.IntPtr EndOnlineGameCompleteDelegate);
 
     /// <summary>
-    /// Sets the delegate used to notify the gameplay code that the online game has
-    /// transitioned to the ending state.
+    /// Sets the delegate used to notify the gameplay code that the online game has transitioned to the ending state.
     /// </summary>
     /// <param name="EndOnlineGameCompleteDelegate">
     /// the delegate to use for notifications
@@ -167,8 +161,7 @@ public partial interface OnlineGameInterface : BmSDK.Interface
     public unsafe void ClearStartOnlineGameCompleteDelegate(System.IntPtr StartOnlineGameCompleteDelegate);
 
     /// <summary>
-    /// Sets the delegate used to notify the gameplay code that the online game has
-    /// transitioned to the started state.
+    /// Sets the delegate used to notify the gameplay code that the online game has transitioned to the started state.
     /// </summary>
     /// <param name="StartOnlineGameCompleteDelegate">
     /// the delegate to use for notifications
@@ -254,8 +247,7 @@ public partial interface OnlineGameInterface : BmSDK.Interface
     public unsafe bool RegisterPlayer(BmSDK.FName SessionName, BmSDK.Engine.OnlineSubsystem.FUniqueNetId PlayerID, bool bWasInvited);
 
     /// <summary>
-    /// Returns the platform specific connection information for joining the match.
-    /// Call this function from the delegate of join completion
+    /// Returns the platform specific connection information for joining the match. Call this function from the delegate of join completion
     /// </summary>
     /// <param name="SessionName">
     /// the name of the session to fetch the connection information for
@@ -277,8 +269,7 @@ public partial interface OnlineGameInterface : BmSDK.Interface
     public unsafe void ClearJoinOnlineGameCompleteDelegate(System.IntPtr JoinOnlineGameCompleteDelegate);
 
     /// <summary>
-    /// Sets the delegate used to notify the gameplay code that the join request they
-    /// kicked off has completed
+    /// Sets the delegate used to notify the gameplay code that the join request they kicked off has completed
     /// </summary>
     /// <param name="JoinOnlineGameCompleteDelegate">
     /// the delegate to use for notifications
@@ -349,8 +340,7 @@ public partial interface OnlineGameInterface : BmSDK.Interface
     public unsafe void OnCancelFindOnlineGamesComplete(bool bWasSuccessful);
 
     /// <summary>
-    /// Adds the delegate used to notify the gameplay code that the search they
-    /// kicked off has completed
+    /// Adds the delegate used to notify the gameplay code that the search they kicked off has completed
     /// </summary>
     /// <param name="FindOnlineGamesCompleteDelegate">
     /// the delegate to use for notifications
@@ -388,8 +378,7 @@ public partial interface OnlineGameInterface : BmSDK.Interface
     public unsafe void ClearDestroyOnlineGameCompleteDelegate(System.IntPtr DestroyOnlineGameCompleteDelegate);
 
     /// <summary>
-    /// Sets the delegate used to notify the gameplay code that the online game they
-    /// destroyed has completed the destruction process
+    /// Sets the delegate used to notify the gameplay code that the online game they destroyed has completed the destruction process
     /// </summary>
     /// <param name="DestroyOnlineGameCompleteDelegate">
     /// the delegate to use for notifications
@@ -409,8 +398,7 @@ public partial interface OnlineGameInterface : BmSDK.Interface
 
     /// <summary>
     /// Destroys the current online game
-    /// <br/>NOTE: online game de-registration is an async process and does not complete
-    /// until the OnDestroyOnlineGameComplete delegate is called.
+    /// <br/>NOTE: online game de-registration is an async process and does not complete until the OnDestroyOnlineGameComplete delegate is called.
     /// </summary>
     /// <param name="SessionName">
     /// the name of the session to delete
@@ -451,8 +439,7 @@ public partial interface OnlineGameInterface : BmSDK.Interface
     public unsafe void ClearCreateOnlineGameCompleteDelegate(System.IntPtr CreateOnlineGameCompleteDelegate);
 
     /// <summary>
-    /// Sets the delegate used to notify the gameplay code that the online game they
-    /// created has completed the creation process
+    /// Sets the delegate used to notify the gameplay code that the online game they created has completed the creation process
     /// </summary>
     /// <param name="CreateOnlineGameCompleteDelegate">
     /// the delegate to use for notifications
@@ -472,8 +459,7 @@ public partial interface OnlineGameInterface : BmSDK.Interface
 
     /// <summary>
     /// Creates an online game based upon the settings object specified.
-    /// <br/>NOTE: online game registration is an async process and does not complete
-    /// until the OnCreateOnlineGameComplete delegate is called.
+    /// <br/>NOTE: online game registration is an async process and does not complete until the OnCreateOnlineGameComplete delegate is called.
     /// </summary>
     /// <param name="HostingPlayerNum">
     /// the index of the player hosting the match

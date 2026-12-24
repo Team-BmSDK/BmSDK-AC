@@ -71,15 +71,14 @@ public partial class ParticleModuleSubUVDirect : BmSDK.Engine.ParticleModuleSubU
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// The upper-left corner of the texture coordinates desired.
-    /// Value is retrieved using RelativeTime of the particle.
+    /// The upper-left corner of the texture coordinates desired. Value is retrieved using RelativeTime of the particle.
     /// </summary>
     public unsafe ref BmSDK.DistributionVector.FRawDistributionVector SubUVPosition
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.DistributionVector.FRawDistributionVector>(Ptr + 56);
 
     /// <summary>
     /// The size of the texture sample desired.
-    /// Value is retrieved using RelativeTime of the particle.
+    /// <br/>Value is retrieved using RelativeTime of the particle.
     /// </summary>
     public unsafe ref BmSDK.DistributionVector.FRawDistributionVector SubUVSize
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.DistributionVector.FRawDistributionVector>(Ptr + 84);

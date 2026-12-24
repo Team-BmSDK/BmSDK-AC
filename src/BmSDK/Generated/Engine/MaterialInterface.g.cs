@@ -67,8 +67,7 @@ public partial class MaterialInterface : BmSDK.Engine.Surface, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_SetForceMipLevelsToBeResident;
     /// <summary>
-    /// Forces the streaming system to disregard the normal logic for the specified duration and
-    /// instead always load all mip-levels for all textures used by this material.
+    /// Forces the streaming system to disregard the normal logic for the specified duration and instead always load all mip-levels for all textures used by this material.
     /// </summary>
     /// <param name="OverrideForceMiplevelsToBeResident">
     /// Whether to use (TRUE) or ignore (FALSE) the bForceMiplevelsToBeResidentValue parameter.
@@ -200,8 +199,7 @@ public partial class MaterialInterface : BmSDK.Engine.Surface, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// Scales the resolution that this material's attributes were exported at.
-        /// This is useful for increasing material resolution when details are needed.
+        /// Scales the resolution that this material's attributes were exported at. This is useful for increasing material resolution when details are needed.
         /// </summary>
         public unsafe float ExportResolutionScale
         {

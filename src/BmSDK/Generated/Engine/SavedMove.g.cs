@@ -1,8 +1,7 @@
 namespace BmSDK.Engine;
 
 /// <summary>
-/// SavedMove is used during network play to buffer recent client moves,
-/// for use when the server modifies the clients actual position, etc.
+/// SavedMove is used during network play to buffer recent client moves, for use when the server modifies the clients actual position, etc.
 /// </summary>
 public partial class SavedMove : BmSDK.GameObject, BmSDK.IGameObject
 {

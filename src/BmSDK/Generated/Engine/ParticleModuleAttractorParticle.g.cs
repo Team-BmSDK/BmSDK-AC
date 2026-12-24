@@ -87,8 +87,7 @@ public partial class ParticleModuleAttractorParticle : BmSDK.Engine.ParticleModu
     }
 
     /// <summary>
-    /// The radial range of the attraction around the source particle.
-    /// Particle-life relative.
+    /// The radial range of the attraction around the source particle. Particle-life relative.
     /// </summary>
     public unsafe ref BmSDK.DistributionFloat.FRawDistributionFloat Range
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.DistributionFloat.FRawDistributionFloat>(Ptr + 64);
@@ -130,15 +129,13 @@ public partial class ParticleModuleAttractorParticle : BmSDK.Engine.ParticleModu
     }
 
     /// <summary>
-    /// The strength of the attraction (negative values repel).
-    /// Particle-life relative if StrengthByDistance is false.
+    /// The strength of the attraction (negative values repel). Particle-life relative if StrengthByDistance is false.
     /// </summary>
     public unsafe ref BmSDK.DistributionFloat.FRawDistributionFloat Strength
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.DistributionFloat.FRawDistributionFloat>(Ptr + 96);
 
     /// <summary>
-    /// The method to use when selecting an attractor target particle from the emitter.
-    /// One of the following:
+    /// The method to use when selecting an attractor target particle from the emitter. One of the following:
     /// <list type="bullet">
     /// <item>Random - Randomly select a particle from the source emitter.</item>
     /// <item>Sequential - Select a particle using a sequential order.</item>

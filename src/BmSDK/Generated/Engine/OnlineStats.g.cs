@@ -1,8 +1,7 @@
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Base class for stats read and write objects. Contains common structures
-/// and methods used by both read and write objects.
+/// Base class for stats read and write objects. Contains common structures and methods used by both read and write objects.
 /// </summary>
 public partial class OnlineStats : BmSDK.GameObject, BmSDK.IGameObject
 {

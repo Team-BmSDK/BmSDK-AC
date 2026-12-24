@@ -2,7 +2,7 @@ namespace BmSDK.Engine;
 
 /// <summary>
 /// Filter class for filtering matinee groups.
-/// Used by the matinee editor to filter groups to specific classes of attached actors.
+/// <br/>Used by the matinee editor to filter groups to specific classes of attached actors.
 /// </summary>
 public partial class InterpFilter_Classes : BmSDK.Engine.InterpFilter, BmSDK.IGameObject
 {
@@ -84,8 +84,7 @@ public partial class InterpFilter_Classes : BmSDK.Engine.InterpFilter, BmSDK.IGa
     }
 
     /// <summary>
-    /// List of allowed track classes. If empty, then all track classes will be included. Only groups that
-    /// contain at least one of these types of tracks will be displayed.
+    /// List of allowed track classes. If empty, then all track classes will be included. Only groups that contain at least one of these types of tracks will be displayed.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Class> TrackClasses
     {

@@ -104,8 +104,7 @@ public partial class AnimNode : BmSDK.Engine.AnimObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_FindAnimNode;
     /// <summary>
-    /// Find an Animation Node in the Animation Tree whose NodeName matches InNodeName.
-    /// Will search this node and all below it.
+    /// Find an Animation Node in the Animation Tree whose NodeName matches InNodeName. Will search this node and all below it.
     /// <br/>Warning: The search is O(n^2), so for large AnimTrees, cache result.
     /// </summary>
     public unsafe virtual BmSDK.Engine.AnimNode FindAnimNode(BmSDK.FName InNodeName)

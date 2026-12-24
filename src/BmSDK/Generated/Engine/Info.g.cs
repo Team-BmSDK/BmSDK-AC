@@ -1,8 +1,7 @@
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Info, the root of all information holding classes.
-/// Doesn't have any movement / collision related code.
+/// Info, the root of all information holding classes. Doesn't have any movement / collision related code.
 /// </summary>
 public partial class Info : BmSDK.Engine.Actor, BmSDK.IGameObject
 {

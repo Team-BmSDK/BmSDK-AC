@@ -134,8 +134,7 @@ public partial class _Console : BmSDK.Engine.Interaction, BmSDK.IGameObject
 
     private static BmSDK.FName __name_InputChar;
     /// <summary>
-    /// Process a character input event (typing) routed through unrealscript from another object. This method is assigned as the value for the
-    /// OnRecievedNativeInputKey delegate so that native input events are routed to this unrealscript function.
+    /// Process a character input event (typing) routed through unrealscript from another object. This method is assigned as the value for the OnRecievedNativeInputKey delegate so that native input events are routed to this unrealscript function.
     /// </summary>
     /// <param name="ControllerId">
     /// the controller that generated this character input event
@@ -159,8 +158,7 @@ public partial class _Console : BmSDK.Engine.Interaction, BmSDK.IGameObject
 
     private static BmSDK.FName __name_InputKey;
     /// <summary>
-    /// Process an input key event routed through unrealscript from another object. This method is assigned as the value for the
-    /// OnRecievedNativeInputKey delegate so that native input events are routed to this unrealscript function.
+    /// Process an input key event routed through unrealscript from another object. This method is assigned as the value for the OnRecievedNativeInputKey delegate so that native input events are routed to this unrealscript function.
     /// </summary>
     /// <param name="ControllerId">
     /// the controller that generated this input key event
@@ -201,8 +199,7 @@ public partial class _Console : BmSDK.Engine.Interaction, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_OutputText;
     /// <summary>
-    /// Prints a (potentially multi-line) string of text to the console.
-    /// The text is split into separate lines and passed to OutputTextLine.
+    /// Prints a (potentially multi-line) string of text to the console. The text is split into separate lines and passed to OutputTextLine.
     /// </summary>
     /// <param name="Text">
     /// Text to display on the console.
@@ -612,8 +609,7 @@ public partial class _Console : BmSDK.Engine.Interaction, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Indicates that InputChar events should be captured to prevent them from being passed on to other interactions. Reset
-    /// when the another keydown event is received.
+    /// Indicates that InputChar events should be captured to prevent them from being passed on to other interactions. Reset when the another keydown event is received.
     /// </summary>
     public unsafe bool bCaptureKeyInput
     {

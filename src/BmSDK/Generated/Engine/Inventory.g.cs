@@ -2,10 +2,7 @@ namespace BmSDK.Engine;
 
 /// <summary>
 /// Inventory is the parent class of all actors that can be carried by other actors.
-/// Inventory items are placed in the holding actor's inventory chain, a linked list
-/// of inventory actors. Each inventory class knows what pickup can spawn it (its
-/// PickupClass). When tossed out (using the DropFrom() function), inventory items
-/// spawn a DroppedPickup actor to hold them.
+/// <br/>Inventory items are placed in the holding actor's inventory chain, a linked list of inventory actors. Each inventory class knows what pickup can spawn it (its PickupClass). When tossed out (using the DropFrom() function), inventory items spawn a DroppedPickup actor to hold them.
 /// </summary>
 public partial class Inventory : BmSDK.Engine.Actor, BmSDK.IGameObject
 {
@@ -108,8 +105,7 @@ public partial class Inventory : BmSDK.Engine.Actor, BmSDK.IGameObject
 
     private static BmSDK.FName __name_DenyPickupQuery;
     /// <summary>
-    /// Function which lets existing items in a pawn's inventory
-    /// prevent the pawn from picking something up.
+    /// Function which lets existing items in a pawn's inventory prevent the pawn from picking something up.
     /// </summary>
     /// <param name="ItemClass">
     /// Class of Inventory our Owner is trying to pick up
@@ -134,7 +130,7 @@ public partial class Inventory : BmSDK.Engine.Actor, BmSDK.IGameObject
     private static BmSDK.FName __name_ItemRemovedFromInvManager;
     /// <summary>
     /// Event called when Item is removed from Inventory Manager.
-    /// Network: Authority
+    /// <br/>Network: Authority
     /// </summary>
     public unsafe virtual void ItemRemovedFromInvManager()
     {
@@ -147,8 +143,7 @@ public partial class Inventory : BmSDK.Engine.Actor, BmSDK.IGameObject
 
     private static BmSDK.FName __name_ClientGivenTo;
     /// <summary>
-    /// This Inventory Item has just been given to this Pawn
-    /// (owning client only)
+    /// This Inventory Item has just been given to this Pawn (owning client only)
     /// </summary>
     /// <param name="bDoNotActivate">
     /// If true, this item will not try to activate
@@ -166,8 +161,7 @@ public partial class Inventory : BmSDK.Engine.Actor, BmSDK.IGameObject
 
     private static BmSDK.FName __name_GivenTo;
     /// <summary>
-    /// This Inventory Item has just been given to this Pawn
-    /// (server only)
+    /// This Inventory Item has just been given to this Pawn (server only)
     /// </summary>
     /// <param name="thisPawn">
     /// new Inventory owner
@@ -202,8 +196,7 @@ public partial class Inventory : BmSDK.Engine.Actor, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_GiveTo;
     /// <summary>
-    /// Give this Inventory Item to this Pawn.
-    /// InvManager.AddInventory implements the correct behavior.
+    /// Give this Inventory Item to this Pawn. InvManager.AddInventory implements the correct behavior.
     /// </summary>
     public unsafe virtual void GiveTo(BmSDK.Engine.Pawn Other)
     {

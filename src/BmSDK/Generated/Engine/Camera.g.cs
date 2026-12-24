@@ -98,7 +98,7 @@ public partial class Camera : BmSDK.Engine.Actor, BmSDK.IGameObject
     private static BmSDK.Function __fn_StopAllCameraAnimsByType;
     /// <summary>
     /// Stop playing all instances of the indicated CameraAnim.
-    /// bImmediate: TRUE to stop it right now, FALSE to blend it out over BlendOutTime.
+    /// <br/>bImmediate: TRUE to stop it right now, FALSE to blend it out over BlendOutTime.
     /// </summary>
     public unsafe virtual void StopAllCameraAnimsByType(BmSDK.Engine.CameraAnim Anim, bool bImmediate = default)
     {
@@ -284,8 +284,7 @@ public partial class Camera : BmSDK.Engine.Actor, BmSDK.IGameObject
 
     private static BmSDK.FName __name_DisplayDebug;
     /// <summary>
-    /// list important Camera variables on canvas. HUD will call DisplayDebug() on the current ViewTarget when
-    /// the ShowDebug exec is used
+    /// list important Camera variables on canvas. HUD will call DisplayDebug() on the current ViewTarget when the ShowDebug exec is used
     /// <para/>
     /// <list type="bullet">
     /// <item>Input: out_YL - Height of the current font</item>
@@ -455,7 +454,7 @@ public partial class Camera : BmSDK.Engine.Actor, BmSDK.IGameObject
     private static BmSDK.Function __fn_GetCameraViewPoint;
     /// <summary>
     /// Master function to retrieve Camera's actual view point.
-    /// do not call this directly, call PlayerController::GetPlayerViewPoint() instead.
+    /// <br/>do not call this directly, call PlayerController::GetPlayerViewPoint() instead.
     /// </summary>
     /// <param name="OutCamLoc">
     /// Camera Location
@@ -477,7 +476,7 @@ public partial class Camera : BmSDK.Engine.Actor, BmSDK.IGameObject
     private static BmSDK.Function __fn_SetFOV;
     /// <summary>
     /// Lock FOV to a specific value.
-    /// A value of 0 to beyond 170 will unlock the FOV setting.
+    /// <br/>A value of 0 to beyond 170 will unlock the FOV setting.
     /// </summary>
     public unsafe virtual void SetFOV(float NewFOV)
     {
@@ -632,8 +631,7 @@ public partial class Camera : BmSDK.Engine.Actor, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// If TRUE, lock outgoing viewtarget to last frame's camera position for the remainder of the blend.
-        /// This is useful if you plan to teleport the viewtarget, but want to keep the camera motion smooth.
+        /// If TRUE, lock outgoing viewtarget to last frame's camera position for the remainder of the blend. This is useful if you plan to teleport the viewtarget, but want to keep the camera motion smooth.
         /// </summary>
         public unsafe bool bLockOutgoing
         {
@@ -687,7 +685,7 @@ public partial class Camera : BmSDK.Engine.Actor, BmSDK.IGameObject
 
     /// <summary>
     /// View Target definition
-    /// A View Target is responsible for providing the Camera with an ideal Point of View (POV)
+    /// <br/>A View Target is responsible for providing the Camera with an ideal Point of View (POV)
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 44)]
     public partial record struct FTViewTarget

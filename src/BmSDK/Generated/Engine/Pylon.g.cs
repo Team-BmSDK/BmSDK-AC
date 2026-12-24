@@ -117,8 +117,7 @@ public partial class Pylon : BmSDK.Engine.NavigationPoint, BmSDK.Engine.EditorLi
 
     private static BmSDK.Function __fn_OnPylonStatusChange;
     /// <summary>
-    /// called whenever this pylon is turned on or off.. will do necessary work
-    /// in area to make sure the state of the mesh is up to date
+    /// called whenever this pylon is turned on or off.. will do necessary work in area to make sure the state of the mesh is up to date
     /// </summary>
     public unsafe virtual void OnPylonStatusChange()
     {
@@ -382,8 +381,7 @@ public partial class Pylon : BmSDK.Engine.NavigationPoint, BmSDK.Engine.EditorLi
     }
 
     /// <summary>
-    /// indicates that this pylon's CostFor function needs to be called when considering edges owned by it
-    /// False by default in order to avoid unnecessary vfunc calls
+    /// indicates that this pylon's CostFor function needs to be called when considering edges owned by it False by default in order to avoid unnecessary vfunc calls
     /// </summary>
     public unsafe bool bNeedsCostCheck
     {
@@ -506,8 +504,7 @@ public partial class Pylon : BmSDK.Engine.NavigationPoint, BmSDK.Engine.EditorLi
     }
 
     /// <summary>
-    /// Imposter pylon - this is another pylon which at some point will replace this one due to a gameplay event or some such. Meshbuild of this
-    /// pylon will ignore collisions with the imposter pylon (e.g. build through it)
+    /// Imposter pylon - this is another pylon which at some point will replace this one due to a gameplay event or some such. Meshbuild of this pylon will ignore collisions with the imposter pylon (e.g. build through it)
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.Pylon> ImposterPylons
     {

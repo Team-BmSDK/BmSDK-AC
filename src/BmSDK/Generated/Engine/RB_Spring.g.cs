@@ -188,8 +188,7 @@ public partial class RB_Spring : BmSDK.Engine.ActorComponent, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Allows scaling of spring force over time. Time is zeroed when SetComponents is called,
-    /// and this curve is a scaling of SpringMaxForce over time from then (in seconds).
+    /// Allows scaling of spring force over time. Time is zeroed when SetComponents is called, and this curve is a scaling of SpringMaxForce over time from then (in seconds).
     /// </summary>
     public unsafe ref BmSDK.GameObject.FInterpCurveFloat SpringMaxForceTimeScale
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FInterpCurveFloat>(Ptr + 128);

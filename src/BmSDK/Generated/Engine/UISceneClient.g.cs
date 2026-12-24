@@ -1,8 +1,7 @@
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Serves as the interface between a UIScene and scene owners. Provides scenes with all
-/// data necessary for operation and routes rendering to the scenes.
+/// Serves as the interface between a UIScene and scene owners. Provides scenes with all data necessary for operation and routes rendering to the scenes.
 /// </summary>
 public partial class UISceneClient : BmSDK.Engine.UIRoot, BmSDK.IGameObject
 {
@@ -87,8 +86,7 @@ public partial class UISceneClient : BmSDK.Engine.UIRoot, BmSDK.IGameObject
     /// Returns true if there is an unhidden fullscreen UI active
     /// </summary>
     /// <param name="Flags">
-    /// a bitmask of values which alter the result of this method; the bits are derived from the ESceneFilterTypes
-    /// enum (which is native-only); script callers must pass these values literally
+    /// a bitmask of values which alter the result of this method; the bits are derived from the ESceneFilterTypes enum (which is native-only); script callers must pass these values literally
     /// </param>
     /// <returns>
     /// TRUE if the UI is currently active

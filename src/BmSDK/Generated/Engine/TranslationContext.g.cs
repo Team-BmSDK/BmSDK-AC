@@ -1,11 +1,7 @@
 namespace BmSDK.Engine;
 
 /// <summary>
-/// A TranslationContext is part of the system for managing translation tags in localization text.
-/// This system handles text with special tags. E.g.: Press &lt;Controller:GBA_POI/&gt; to look at point of interest.
-/// A TranslationContext provides information that cannot be deduced from the text alone.
-/// In the example above player1 and player2 might have different buttons mapped to the POI action;
-/// a per-player context helps translate &lt;StringAliasBindings:GBA_POI/&gt; based on the player's controller setup.
+/// A TranslationContext is part of the system for managing translation tags in localization text. This system handles text with special tags. E.g.: Press &lt;Controller:GBA_POI/&gt; to look at point of interest. A TranslationContext provides information that cannot be deduced from the text alone. In the example above player1 and player2 might have different buttons mapped to the POI action; a per-player context helps translate &lt;StringAliasBindings:GBA_POI/&gt; based on the player's controller setup.
 /// </summary>
 public partial class TranslationContext : BmSDK.GameObject, BmSDK.IGameObject
 {

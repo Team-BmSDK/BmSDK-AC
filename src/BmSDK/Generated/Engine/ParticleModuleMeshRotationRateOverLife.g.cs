@@ -72,14 +72,13 @@ public partial class ParticleModuleMeshRotationRateOverLife : BmSDK.Engine.Parti
 
     /// <summary>
     /// The rotation rate desired.
-    /// The value is retrieved using the RelativeTime of the particle.
+    /// <br/>The value is retrieved using the RelativeTime of the particle.
     /// </summary>
     public unsafe ref BmSDK.DistributionVector.FRawDistributionVector RotRate
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.DistributionVector.FRawDistributionVector>(Ptr + 56);
 
     /// <summary>
-    /// If TRUE, scale the current rotation rate by the value retrieved.
-    /// Otherwise, set the rotation rate to the value retrieved.
+    /// If TRUE, scale the current rotation rate by the value retrieved. Otherwise, set the rotation rate to the value retrieved.
     /// </summary>
     public unsafe bool bScaleRotRate
     {

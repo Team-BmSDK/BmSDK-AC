@@ -1,9 +1,7 @@
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Removes trivial frames -- frames of tracks when position or orientation is constant
-/// over the entire animation -- from the raw animation data. If both position and rotation
-/// go down to a single frame, the time is stripped out as well.
+/// Removes trivial frames -- frames of tracks when position or orientation is constant over the entire animation -- from the raw animation data. If both position and rotation go down to a single frame, the time is stripped out as well.
 /// </summary>
 public partial class AnimationCompressionAlgorithm_RemoveTrivialKeys : BmSDK.Engine.AnimationCompressionAlgorithm, BmSDK.IGameObject
 {

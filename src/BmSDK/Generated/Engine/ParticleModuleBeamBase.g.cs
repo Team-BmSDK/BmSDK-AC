@@ -99,12 +99,12 @@ public partial class ParticleModuleBeamBase : BmSDK.Engine.ParticleModule, BmSDK
     {
         /// <summary>
         /// Default - use the distribution.
-        /// This is the fallback for when other modes can't be resolved.
+        /// <br/>This is the fallback for when other modes can't be resolved.
         /// </summary>
         PEB2STM_Default = 0,
         /// <summary>
         /// UserSet - use the user set value.
-        /// Primarily intended for weapon effects.
+        /// <br/>Primarily intended for weapon effects.
         /// </summary>
         PEB2STM_UserSet = 1,
         /// <summary>
@@ -112,13 +112,11 @@ public partial class ParticleModuleBeamBase : BmSDK.Engine.ParticleModule, BmSDK
         /// </summary>
         PEB2STM_Emitter = 2,
         /// <summary>
-        /// Particle - use the particles from a given emitter in the system.
-        /// The name of the emitter should be set in &lt;Source/Target&gt;Name.
+        /// Particle - use the particles from a given emitter in the system. The name of the emitter should be set in &lt;Source/Target&gt;Name.
         /// </summary>
         PEB2STM_Particle = 3,
         /// <summary>
-        /// Actor - use the actor as the source/target.
-        /// The name of the actor should be set in &lt;Source/Target&gt;Name.
+        /// Actor - use the actor as the source/target. The name of the actor should be set in &lt;Source/Target&gt;Name.
         /// </summary>
         PEB2STM_Actor = 4,
         PEB2STM_ActorBox = 5,

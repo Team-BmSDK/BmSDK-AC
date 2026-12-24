@@ -72,8 +72,7 @@ public partial class CameraActor : BmSDK.Engine.Actor, BmSDK.IGameObject
 
     private static BmSDK.FName __name_DisplayDebug;
     /// <summary>
-    /// list important CameraActor variables on canvas. HUD will call DisplayDebug() on the current ViewTarget when
-    /// the ShowDebug exec is used
+    /// list important CameraActor variables on canvas. HUD will call DisplayDebug() on the current ViewTarget when the ShowDebug exec is used
     /// <para/>
     /// <list type="bullet">
     /// <item>Input: out_YL - Height of the current font</item>
@@ -98,7 +97,7 @@ public partial class CameraActor : BmSDK.Engine.Actor, BmSDK.IGameObject
     private static BmSDK.FName __name_GetCameraView;
     /// <summary>
     /// Returns camera's Point of View.
-    /// Called by Camera.uc class. Subclass and postprocess to add any effects.
+    /// <br/>Called by Camera.uc class. Subclass and postprocess to add any effects.
     /// </summary>
     public unsafe virtual void GetCameraView(float DeltaTime, out BmSDK.GameObject.FTPOV OutPOV)
     {

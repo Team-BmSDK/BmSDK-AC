@@ -1,8 +1,7 @@
 namespace BmSDK.Engine;
 
 /// <summary>
-/// This will hold all of our enums and types and such that we need to
-/// use in multiple files where the enum can'y be mapped to a specific file.
+/// This will hold all of our enums and types and such that we need to use in multiple files where the enum can'y be mapped to a specific file.
 /// </summary>
 public partial class EngineTypes : BmSDK.GameObject, BmSDK.IGameObject
 {
@@ -149,7 +148,7 @@ public partial class EngineTypes : BmSDK.GameObject, BmSDK.IGameObject
     {
         /// <summary>
         /// If TRUE, Swarm will distribute jobs.
-        /// If FALSE, only the local machine will execute the jobs.
+        /// <br/>If FALSE, only the local machine will execute the jobs.
         /// </summary>
         public unsafe bool bDistributionEnabled
         {
@@ -159,7 +158,7 @@ public partial class EngineTypes : BmSDK.GameObject, BmSDK.IGameObject
 
         /// <summary>
         /// If TRUE, Swarm will force content to re-export rather than using the cached version.
-        /// If FALSE, Swarm will attempt to use the cached version.
+        /// <br/>If FALSE, Swarm will attempt to use the cached version.
         /// </summary>
         public unsafe bool bForceContentExport
         {
@@ -182,7 +181,7 @@ public partial class EngineTypes : BmSDK.GameObject, BmSDK.IGameObject
     {
         /// <summary>
         /// If FALSE, UnrealLightmass.exe is launched automatically (default)
-        /// If TRUE, it must be launched manually (e.g. through a debugger) with the -debug command line parameter.
+        /// <br/>If TRUE, it must be launched manually (e.g. through a debugger) with the -debug command line parameter.
         /// </summary>
         public unsafe bool bDebugMode
         {
@@ -227,8 +226,7 @@ public partial class EngineTypes : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// If TRUE, Lightmass will import mappings immediately as they complete.
-        /// It will not process them, however.
+        /// If TRUE, Lightmass will import mappings immediately as they complete. It will not process them, however.
         /// </summary>
         public unsafe bool bUseImmediateImport
         {
@@ -265,8 +263,7 @@ public partial class EngineTypes : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// If TRUE, Lightmass will write out BMPs for each generated material property
-        /// sample to &lt;GAME&gt;\ScreenShots\Materials.
+        /// If TRUE, Lightmass will write out BMPs for each generated material property sample to &lt;GAME&gt;\ScreenShots\Materials.
         /// </summary>
         public unsafe bool bDebugMaterials
         {
@@ -284,8 +281,7 @@ public partial class EngineTypes : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// If TRUE, will fill padding of mappings with a color rather than the sampled edges.
-        /// Means nothing if bPadMappings is not enabled...
+        /// If TRUE, will fill padding of mappings with a color rather than the sampled edges. Means nothing if bPadMappings is not enabled...
         /// </summary>
         public unsafe bool bDebugPaddings
         {
@@ -294,8 +290,7 @@ public partial class EngineTypes : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// If TRUE, only the mapping containing a debug texel will be calculated, all others
-        /// will be set to white
+        /// If TRUE, only the mapping containing a debug texel will be calculated, all others will be set to white
         /// </summary>
         public unsafe bool bOnlyCalcDebugTexelMappings
         {
@@ -322,8 +317,7 @@ public partial class EngineTypes : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// If TRUE, Lightmass will overwrite lightmap data with a shade of red relating to
-        /// how long it took to calculate the mapping (Red = Time / ExecutionTimeDivisor)
+        /// If TRUE, Lightmass will overwrite lightmap data with a shade of red relating to how long it took to calculate the mapping (Red = Time / ExecutionTimeDivisor)
         /// </summary>
         public unsafe bool bColorByExecutionTime
         {
@@ -391,8 +385,7 @@ public partial class EngineTypes : BmSDK.GameObject, BmSDK.IGameObject
 
         /// <summary>
         /// Direct lighting influence radius.
-        /// The default is 0, which means the influence radius should be automatically generated based on the emissive light brightness.
-        /// Values greater than 0 override the automatic method.
+        /// <br/>The default is 0, which means the influence radius should be automatically generated based on the emissive light brightness. Values greater than 0 override the automatic method.
         /// </summary>
         public unsafe float EmissiveLightExplicitInfluenceRadius
         {
@@ -820,8 +813,7 @@ public partial class EngineTypes : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// Subtitle cues. If empty, use SoundNodeWave's SpokenText as the subtitle. Will often be empty,
-        /// as the contents of the subtitle is commonly identical to what is spoken.
+        /// Subtitle cues. If empty, use SoundNodeWave's SpokenText as the subtitle. Will often be empty, as the contents of the subtitle is commonly identical to what is spoken.
         /// </summary>
         public unsafe BmSDK.TArray<BmSDK.Engine.EngineTypes.FSubtitleCue> Subtitles
         {

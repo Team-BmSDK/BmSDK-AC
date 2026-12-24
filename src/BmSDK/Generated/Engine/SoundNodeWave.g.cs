@@ -356,8 +356,7 @@ public partial class SoundNodeWave : BmSDK.Engine.SoundNode, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Subtitle cues. If empty, use SpokenText as the subtitle. Will often be empty,
-    /// as the contents of the subtitle is commonly identical to what is spoken.
+    /// Subtitle cues. If empty, use SpokenText as the subtitle. Will often be empty, as the contents of the subtitle is commonly identical to what is spoken.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.EngineTypes.FSubtitleCue> Subtitles
     {
@@ -382,7 +381,7 @@ public partial class SoundNodeWave : BmSDK.Engine.SoundNode, BmSDK.IGameObject
 
     /// <summary>
     /// The array of the subtitles for each language. Generated at cook time.
-    /// The index for a specific language extenstion can be retrieved via the Localization_GetLanguageExtensionIndex function in UnMisc.cpp.
+    /// <br/>The index for a specific language extenstion can be retrieved via the Localization_GetLanguageExtensionIndex function in UnMisc.cpp.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.EngineTypes.FLocalizedSubtitle> LocalizedSubtitles
     {

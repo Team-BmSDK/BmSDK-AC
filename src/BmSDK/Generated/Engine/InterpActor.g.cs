@@ -301,8 +301,7 @@ public partial class InterpActor : BmSDK.Engine.DynamicSMActor, BmSDK.IGameObjec
     }
 
     /// <summary>
-    /// This is used for having the Actor ShadowParent all of the components that are "SetBased" onto it. This allows LDs to
-    /// take InterpActors in the level and then SetBase a ton of other meshes to them and not incur multiple shadow casters.
+    /// This is used for having the Actor ShadowParent all of the components that are "SetBased" onto it. This allows LDs to take InterpActors in the level and then SetBase a ton of other meshes to them and not incur multiple shadow casters.
     /// </summary>
     public unsafe bool bShouldShadowParentAllAttachedActors
     {

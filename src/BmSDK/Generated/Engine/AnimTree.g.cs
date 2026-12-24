@@ -224,7 +224,7 @@ public partial class AnimTree : BmSDK.Engine.AnimNodeBlendBase, BmSDK.IGameObjec
 
     /// <summary>
     /// Skeleton Branches that should be composed first.
-    /// This is to solve Controllers relying on bones to be updated before them.
+    /// <br/>This is to solve Controllers relying on bones to be updated before them.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.FName> PrioritizedSkelBranches
     {

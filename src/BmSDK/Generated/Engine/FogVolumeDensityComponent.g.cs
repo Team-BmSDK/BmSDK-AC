@@ -115,7 +115,7 @@ public partial class FogVolumeDensityComponent : BmSDK.Engine.ActorComponent, Bm
 
     /// <summary>
     /// Controls whether the fog volume affects intersecting translucency.
-    /// If FALSE, the fog volume will sort normally with translucency and not fog intersecting translucent objects.
+    /// <br/>If FALSE, the fog volume will sort normally with translucency and not fog intersecting translucent objects.
     /// </summary>
     public unsafe bool bAffectsTranslucency
     {
@@ -134,14 +134,14 @@ public partial class FogVolumeDensityComponent : BmSDK.Engine.ActorComponent, Bm
 
     /// <summary>
     /// Sets the 'EmissiveColor' Vector Parameter of FogMaterial.
-    /// This will have no effect if FogMaterial has been overridden with a material that does not have a 'EmissiveColor' parameter.
+    /// <br/>This will have no effect if FogMaterial has been overridden with a material that does not have a 'EmissiveColor' parameter.
     /// </summary>
     public unsafe ref BmSDK.GameObject.FLinearColor SimpleLightColor
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FLinearColor>(Ptr + 84);
 
     /// <summary>
     /// Color used to approximate fog material color on transparency.
-    /// Important: Set this color to match the overall color of the fog material, otherwise transparency will not be fogged correctly.
+    /// <br/>Important: Set this color to match the overall color of the fog material, otherwise transparency will not be fogged correctly.
     /// </summary>
     public unsafe ref BmSDK.GameObject.FLinearColor ApproxFogLightColor
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FLinearColor>(Ptr + 100);
@@ -156,8 +156,7 @@ public partial class FogVolumeDensityComponent : BmSDK.Engine.ActorComponent, Bm
     }
 
     /// <summary>
-    /// Optional array of actors that will define the shape of the fog volume.
-    /// These actors will not be moved along with the fog volume, and they can be selected directly.
+    /// Optional array of actors that will define the shape of the fog volume. These actors will not be moved along with the fog volume, and they can be selected directly.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.Actor> FogVolumeActors
     {

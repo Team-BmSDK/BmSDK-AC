@@ -102,7 +102,7 @@ public partial class AnimNodeAimOffset : BmSDK.Engine.AnimNodeBlendBase, BmSDK.I
 
         /// <summary>
         /// Array of AimComponents.
-        /// Represents the selected bones and their transformations.
+        /// <br/>Represents the selected bones and their transformations.
         /// </summary>
         public unsafe BmSDK.TArray<BmSDK.Engine.AnimNodeAimOffset.FAimComponent> AimComponents
         {
@@ -111,8 +111,7 @@ public partial class AnimNodeAimOffset : BmSDK.Engine.AnimNodeBlendBase, BmSDK.I
         }
 
         /// <summary>
-        /// Names of animations to use when automatically generating offsets based animations for each direction.
-        /// Animations are not actually used in-game - just for editor.
+        /// Names of animations to use when automatically generating offsets based animations for each direction. Animations are not actually used in-game - just for editor.
         /// </summary>
         public unsafe BmSDK.FName AnimName_LU
         {
@@ -254,8 +253,7 @@ public partial class AnimNodeAimOffset : BmSDK.Engine.AnimNodeBlendBase, BmSDK.I
     }
 
     /// <summary>
-    /// Pointer to AimOffset node in package (AnimTreeTemplate), to avoid duplicating profile data.
-    /// Always NULL in AimOffset Editor (in ATE).
+    /// Pointer to AimOffset node in package (AnimTreeTemplate), to avoid duplicating profile data. Always NULL in AimOffset Editor (in ATE).
     /// </summary>
     public unsafe BmSDK.Engine.AnimNodeAimOffset TemplateNode
     {
@@ -274,7 +272,7 @@ public partial class AnimNodeAimOffset : BmSDK.Engine.AnimNodeBlendBase, BmSDK.I
 
     /// <summary>
     /// Index of currently active Profile.
-    /// Use the SetActiveProfileByName or SetActiveProfileByIndex function to change.
+    /// <br/>Use the SetActiveProfileByName or SetActiveProfileByIndex function to change.
     /// </summary>
     public unsafe int CurrentProfileIndex
     {
@@ -409,8 +407,8 @@ public partial class AnimNodeAimOffset : BmSDK.Engine.AnimNodeBlendBase, BmSDK.I
     /// Left Center Right
     /// <para/>
     /// LU CU RU Up
-    /// LC CC RC Center
-    /// LD CD RD Down
+    /// <br/>LC CC RC Center
+    /// <br/>LD CD RD Down
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 32)]
     public partial record struct FAimTransform

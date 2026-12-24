@@ -373,9 +373,7 @@ public partial class InterpTrackMove : BmSDK.Engine.InterpTrack, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// Array of group names to retrieve position and rotation data from instead of using the datastored in the keyframe.
-    /// A value of NAME_None means to use the PosTrack and EulerTrack data for the keyframe.
-    /// There needs to be the same amount of elements in this array as there are keyframes.
+    /// Array of group names to retrieve position and rotation data from instead of using the datastored in the keyframe. A value of NAME_None means to use the PosTrack and EulerTrack data for the keyframe. There needs to be the same amount of elements in this array as there are keyframes.
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 12)]
     public partial record struct FInterpLookupPoint
@@ -437,7 +435,7 @@ public partial class InterpTrackMove : BmSDK.Engine.InterpTrack, BmSDK.IGameObje
 
     /// <summary>
     /// Use a Quaternion linear interpolation between keys.
-    /// This is robust and will find the 'shortest' distance between keys, but does not support ease in/out.
+    /// <br/>This is robust and will find the 'shortest' distance between keys, but does not support ease in/out.
     /// </summary>
     public unsafe bool bUseQuatInterpolation
     {

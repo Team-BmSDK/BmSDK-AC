@@ -1,8 +1,7 @@
 namespace BmSDK.Engine;
 
 /// <summary>
-/// -this is a helper base class which is for filters that are meant to be used in conjunction with NavMshGoal_GenericFilterContainer
-/// these goals should only answer this question "is this a valid final goal or not?" and do nothing else.
+/// this is a helper base class which is for filters that are meant to be used in conjunction with NavMshGoal_GenericFilterContainer these goals should only answer this question "is this a valid final goal or not?" and do nothing else.
 /// </summary>
 public partial class NavMeshGoal_Filter : BmSDK.GameObject, BmSDK.IGameObject
 {

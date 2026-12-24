@@ -78,7 +78,7 @@ public partial class SphericalHarmonicLightComponent : BmSDK.Engine.LightCompone
 
     /// <summary>
     /// If TRUE, the SH light can be combined into the base pass as an optimization.
-    /// If FALSE, the SH light will be rendered after modulated shadows.
+    /// <br/>If FALSE, the SH light will be rendered after modulated shadows.
     /// </summary>
     public unsafe bool bRenderBeforeModShadows
     {

@@ -1,11 +1,7 @@
 namespace BmSDK.Engine;
 
 /// <summary>
-/// This class holds a set of online interfaces that game code uses to talk
-/// with the platform layer's services. The set of services are implemented
-/// as interface pointers so that we can mix &amp; match services at run time.
-/// This also allows licensees the ability to use part of our base services
-/// and provide custom implmentations of others.
+/// This class holds a set of online interfaces that game code uses to talk with the platform layer's services. The set of services are implemented as interface pointers so that we can mix &amp; match services at run time. This also allows licensees the ability to use part of our base services and provide custom implmentations of others.
 /// </summary>
 public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
 {
@@ -393,8 +389,7 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.FName __name_Exit;
     /// <summary>
-    /// Called from the engine shutdown code to allow the subsystem to release any
-    /// resources that may have been allocated
+    /// Called from the engine shutdown code to allow the subsystem to release any resources that may have been allocated
     /// </summary>
     public unsafe virtual void Exit()
     {
@@ -1161,8 +1156,7 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct holding information used when writing scoring information that is used
-    /// to determine a player's skill rating
+    /// Struct holding information used when writing scoring information that is used to determine a player's skill rating
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 16)]
     public partial record struct FOnlinePlayerScore

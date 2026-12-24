@@ -1,8 +1,7 @@
 namespace BmSDK.Engine;
 
 /// <summary>
-/// An ObjectVolume will replace the normal object references with anything contained within
-/// the assigned volume at runtime, allowing designers to quickly reference large areas.
+/// An ObjectVolume will replace the normal object references with anything contained within the assigned volume at runtime, allowing designers to quickly reference large areas.
 /// </summary>
 public partial class SeqVar_ObjectVolume : BmSDK.Engine.SeqVar_Object, BmSDK.IGameObject
 {

@@ -74,8 +74,7 @@ public partial class SaveGameSummary : BmSDK.GameObject, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// Name of level this savegame is saved against. The level must be already in memory
-    /// before the savegame can be applied.
+    /// Name of level this savegame is saved against. The level must be already in memory before the savegame can be applied.
     /// </summary>
     public unsafe BmSDK.FName BaseLevel
     {

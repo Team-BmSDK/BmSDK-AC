@@ -72,7 +72,7 @@ public partial class ParticleModuleSizeScale : BmSDK.Engine.ParticleModuleSizeBa
 
     /// <summary>
     /// The amount the BaseSize should be scaled before being used as the size of the particle.
-    /// The value is retrieved using the RelativeTime of the particle during its update.
+    /// <br/>The value is retrieved using the RelativeTime of the particle during its update.
     /// <br/>NOTE: this module overrides any size adjustments made prior to this module in that frame.
     /// </summary>
     public unsafe ref BmSDK.DistributionVector.FRawDistributionVector SizeScale

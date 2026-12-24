@@ -321,9 +321,7 @@ public partial class FracturedStaticMeshActor : BmSDK.Engine.Actor, BmSDK.IGameO
 
     private static BmSDK.Function __fn_FractureEffectIsRelevant;
     /// <summary>
-    /// Specialized to handle explicit effect instigators. Also, handles None instigators -- these are special
-    /// weapons (eg dummyfire) and are always relevant. Also, for fractured static meshes we only spawn effects if
-    /// the mesh itself has been rendered recently.
+    /// Specialized to handle explicit effect instigators. Also, handles None instigators -- these are special weapons (eg dummyfire) and are always relevant. Also, for fractured static meshes we only spawn effects if the mesh itself has been rendered recently.
     /// </summary>
     public unsafe virtual bool FractureEffectIsRelevant(bool bForceDedicated, BmSDK.Engine.Pawn EffectInstigator, out byte bWantPhysChunksAndParticles)
     {
@@ -386,8 +384,7 @@ public partial class FracturedStaticMeshActor : BmSDK.Engine.Actor, BmSDK.IGameO
 
     private static BmSDK.Function __fn_BreakOffIsolatedIslands;
     /// <summary>
-    /// Find all groups of chunks which are not connected to 'root' parts, and spawn them as new physics objects.
-    /// Updates FragmentVis with new chunks that get hidden by the process.
+    /// Find all groups of chunks which are not connected to 'root' parts, and spawn them as new physics objects. Updates FragmentVis with new chunks that get hidden by the process.
     /// </summary>
     public unsafe virtual void BreakOffIsolatedIslands(out BmSDK.TArray<byte> FragmentVis, BmSDK.TArray<int> IgnoreFrags, System.Numerics.Vector3 ChunkDir, BmSDK.TArray<BmSDK.Engine.FracturedStaticMeshPart> DisableCollWithPart, bool bWantPhysChunks, bool bAllowDamagedEventFiring = default)
     {

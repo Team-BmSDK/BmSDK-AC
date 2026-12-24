@@ -2,7 +2,7 @@ namespace BmSDK.Engine;
 
 /// <summary>
 /// Utility object for moving actors around.
-/// Note - it really doesn't care which actor its a component of - you can use it to pick its owner up or anything else.
+/// <br/>Note - it really doesn't care which actor its a component of - you can use it to pick its owner up or anything else.
 /// </summary>
 public partial class RB_Handle : BmSDK.Engine.ActorComponent, BmSDK.IGameObject
 {

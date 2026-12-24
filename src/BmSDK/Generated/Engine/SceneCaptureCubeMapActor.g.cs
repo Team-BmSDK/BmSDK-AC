@@ -1,8 +1,7 @@
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Place this actor in the level iot capture it to a cube map render target texture.
-/// Uses a Cube map scene capture component
+/// Place this actor in the level iot capture it to a cube map render target texture. Uses a Cube map scene capture component
 /// </summary>
 public partial class SceneCaptureCubeMapActor : BmSDK.Engine.SceneCaptureActor, BmSDK.IGameObject
 {

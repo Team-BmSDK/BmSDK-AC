@@ -1,8 +1,7 @@
 namespace BmSDK.Engine;
 
 /// <summary>
-/// NavigationPoints are organized into a network to provide AIControllers
-/// the capability of determining paths to arbitrary destinations in a level
+/// NavigationPoints are organized into a network to provide AIControllers the capability of determining paths to arbitrary destinations in a level
 /// </summary>
 public partial class NavigationPoint : BmSDK.Engine.Actor, BmSDK.IGameObject
 {
@@ -113,8 +112,7 @@ public partial class NavigationPoint : BmSDK.Engine.Actor, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_ProceedWithMove;
     /// <summary>
-    /// Called by Controller to see if move is now possible when a mover reports to the waiting
-    /// pawn that it has completed its move
+    /// Called by Controller to see if move is now possible when a mover reports to the waiting pawn that it has completed its move
     /// </summary>
     public unsafe virtual bool ProceedWithMove(BmSDK.Engine.Pawn Other)
     {
@@ -128,8 +126,7 @@ public partial class NavigationPoint : BmSDK.Engine.Actor, BmSDK.IGameObject
 
     private static BmSDK.FName __name_SuggestMovePreparation;
     /// <summary>
-    /// Optionally tell Pawn any special instructions to prepare for moving to this goal
-    /// (called by Pawn.PrepareForMove() if this node's bSpecialMove==true
+    /// Optionally tell Pawn any special instructions to prepare for moving to this goal (called by Pawn.PrepareForMove() if this node's bSpecialMove==true
     /// </summary>
     public unsafe virtual bool SuggestMovePreparation(BmSDK.Engine.Pawn Other)
     {

@@ -168,8 +168,7 @@ public partial class SceneCaptureComponent : BmSDK.Engine.ActorComponent, BmSDK.
     }
 
     /// <summary>
-    /// if true, skip the depth prepass when rendering the scene capture.
-    /// The prepass CPU cost is not worth the GPU savings when the scene capture is small.
+    /// if true, skip the depth prepass when rendering the scene capture. The prepass CPU cost is not worth the GPU savings when the scene capture is small.
     /// </summary>
     public unsafe bool bSkipRenderingDepthPrepass
     {
@@ -215,8 +214,7 @@ public partial class SceneCaptureComponent : BmSDK.Engine.ActorComponent, BmSDK.
 
     /// <summary>
     /// rate to capture the scene,
-    /// TimeBetweenCaptures = Max( 1/FrameRate, DeltaTime),
-    /// if the FrameRate is 0 then the scene is captured only once
+    /// <br/>TimeBetweenCaptures = Max( 1/FrameRate, DeltaTime), if the FrameRate is 0 then the scene is captured only once
     /// </summary>
     public unsafe float FrameRate
     {
@@ -243,8 +241,7 @@ public partial class SceneCaptureComponent : BmSDK.Engine.ActorComponent, BmSDK.
     }
 
     /// <summary>
-    /// if &gt; 0, sets a maximum render distance override. Can be used to cull distant objects from a reflection if
-    /// the reflecting plane is in an enclosed area like a hallway or room
+    /// if &gt; 0, sets a maximum render distance override. Can be used to cull distant objects from a reflection if the reflecting plane is in an enclosed area like a hallway or room
     /// </summary>
     public unsafe float MaxViewDistanceOverride
     {
@@ -254,7 +251,7 @@ public partial class SceneCaptureComponent : BmSDK.Engine.ActorComponent, BmSDK.
 
     /// <summary>
     /// if &gt; 0, skip streaming texture updates for the scene capture if the Owner is further than this many units away from the viewer.
-    /// if == 0, then view information for this scene capture is not used by texture streaming manager for updates.
+    /// <br/>if == 0, then view information for this scene capture is not used by texture streaming manager for updates.
     /// </summary>
     public unsafe float MaxStreamingUpdateDist
     {

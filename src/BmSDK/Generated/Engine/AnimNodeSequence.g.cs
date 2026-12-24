@@ -217,9 +217,8 @@ public partial class AnimNodeSequence : BmSDK.Engine.AnimNode, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// This will actually call MoveActor to move the Actor owning this SkeletalMeshComponent.
-    /// You can specify the behaviour for each axis (mesh space).
-    /// Doing this for multiple skeletal meshes on the same Actor does not make much sense!
+    /// This will actually call MoveActor to move the Actor owning this SkeletalMeshComponent. You can specify the behaviour for each axis (mesh space).
+    /// <br/>Doing this for multiple skeletal meshes on the same Actor does not make much sense!
     /// </summary>
     public enum ERootBoneAxis : byte
     {
@@ -338,8 +337,7 @@ public partial class AnimNodeSequence : BmSDK.Engine.AnimNode, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Flag that indicates if Notifies are currently being executed.
-    /// Allows you to avoid doing dangerous things to this Node while this is going on.
+    /// Flag that indicates if Notifies are currently being executed. Allows you to avoid doing dangerous things to this Node while this is going on.
     /// </summary>
     public unsafe bool bIsIssuingNotifies
     {
@@ -357,8 +355,7 @@ public partial class AnimNodeSequence : BmSDK.Engine.AnimNode, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// TRUE by default. This node can be synchronized with others, when part of a SynchGroup.
-    /// Set to FALSE if node shouldn't be synchronized, but still part of notification group.
+    /// TRUE by default. This node can be synchronized with others, when part of a SynchGroup. Set to FALSE if node shouldn't be synchronized, but still part of notification group.
     /// </summary>
     public unsafe bool bSynchronize
     {
@@ -404,7 +401,7 @@ public partial class AnimNodeSequence : BmSDK.Engine.AnimNode, BmSDK.IGameObject
 
     /// <summary>
     /// EDITOR ONLY
-    /// Add Ref Pose to Additive Animation, so it can be viewed fully into the AnimSetViewer.
+    /// <br/>Add Ref Pose to Additive Animation, so it can be viewed fully into the AnimSetViewer.
     /// </summary>
     public unsafe bool bEditorOnlyAddRefPoseToAdditiveAnimation
     {
@@ -449,8 +446,7 @@ public partial class AnimNodeSequence : BmSDK.Engine.AnimNode, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Total weight that this node must be at in the final blend for notifies to be executed.
-    /// This is ignored when the node is part of a group.
+    /// Total weight that this node must be at in the final blend for notifies to be executed. This is ignored when the node is part of a group.
     /// </summary>
     public unsafe float NotifyWeightThreshold
     {

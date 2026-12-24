@@ -164,8 +164,7 @@ public partial class SkelControlLimb : BmSDK.Engine.SkelControlBase, BmSDK.IGame
     }
 
     /// <summary>
-    /// If true, modify the relative rotation between the end 'effector' bone and its parent bone. If false,
-    /// the rotation of the end bone will not be modified by this controller.
+    /// If true, modify the relative rotation between the end 'effector' bone and its parent bone. If false, the rotation of the end bone will not be modified by this controller.
     /// </summary>
     public unsafe bool bMaintainEffectorRelRot
     {
@@ -193,10 +192,8 @@ public partial class SkelControlLimb : BmSDK.Engine.SkelControlBase, BmSDK.IGame
 
     /// <summary>
     /// Stretching limits.
-    /// X represents the relative length of the limb at which it will start stretching.
-    /// Y represents the maximum stretch factor allowed.
-    /// For example (X=0.5,Y=2.f) will mean that the limb is allowed to stretch up to twice its length.
-    /// And it will start stretching when shoulder to effector distance is half of the full arm length.
+    /// <br/>X represents the relative length of the limb at which it will start stretching. Y represents the maximum stretch factor allowed.
+    /// <br/>For example (X=0.5,Y=2.f) will mean that the limb is allowed to stretch up to twice its length. And it will start stretching when shoulder to effector distance is half of the full arm length.
     /// </summary>
     public unsafe ref System.Numerics.Vector2 StretchLimits
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector2>(Ptr + 220);

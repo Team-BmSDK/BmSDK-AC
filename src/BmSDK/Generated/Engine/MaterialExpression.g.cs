@@ -147,12 +147,8 @@ public partial class MaterialExpression : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// If TRUE, this expression is used when generating the StaticParameterSet.
-    /// It is important to set this correctly if the cooker is using the CleanupMaterials functionality.
-    /// If it is not set correctly, the cleanup code will remove the expression and the StaticParameterSet
-    /// will mismatch when verifying the shader map.
-    /// The ClearInputExpression function should also be implement on expressions that set this as it
-    /// will be called by the CleanupMaterials function to remove unrequired expressions.
+    /// If TRUE, this expression is used when generating the StaticParameterSet. It is important to set this correctly if the cooker is using the CleanupMaterials functionality. If it is not set correctly, the cleanup code will remove the expression and the StaticParameterSet will mismatch when verifying the shader map.
+    /// <br/>The ClearInputExpression function should also be implement on expressions that set this as it will be called by the CleanupMaterials function to remove unrequired expressions.
     /// </summary>
     public unsafe bool bUsedByStaticParameterSet
     {

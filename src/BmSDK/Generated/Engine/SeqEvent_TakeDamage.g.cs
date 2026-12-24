@@ -1,8 +1,7 @@
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Activated when a certain amount of damage is taken. Allows the designer to define how much and
-/// which types of damage should be be required (or ignored).
+/// Activated when a certain amount of damage is taken. Allows the designer to define how much and which types of damage should be be required (or ignored).
 /// <list type="bullet">
 /// <item>Originator: the actor that was damaged</item>
 /// <item>Instigator: the actor that did the damaging</item>
@@ -90,10 +89,7 @@ public partial class SeqEvent_TakeDamage : BmSDK.Engine.SequenceEvent, BmSDK.IGa
 
     private static BmSDK.Function __fn_GetObjClassVersion;
     /// <summary>
-    /// Return the version number for this class. Child classes should increment this method by calling Super then adding
-    /// a individual class version to the result. When a class is first created, the number should be 0; each time one of the
-    /// link arrays is modified (VariableLinks, OutputLinks, InputLinks, etc.), the number that is added to the result of
-    /// Super.GetObjClassVersion() should be incremented by 1.
+    /// Return the version number for this class. Child classes should increment this method by calling Super then adding a individual class version to the result. When a class is first created, the number should be 0; each time one of the link arrays is modified (VariableLinks, OutputLinks, InputLinks, etc.), the number that is added to the result of Super.GetObjClassVersion() should be incremented by 1.
     /// </summary>
     /// <returns>
     /// the version number for this specific class.
@@ -139,8 +135,7 @@ public partial class SeqEvent_TakeDamage : BmSDK.Engine.SequenceEvent, BmSDK.IGa
     /// <summary>
     /// Searches DamageTypes[] for the specified damage type.
     /// <para/>
-    /// Default case is to return true for no damage types listed. This makes workflow a lot faster as you do not need to
-    /// add a damage type each time you use this event.
+    /// Default case is to return true for no damage types listed. This makes workflow a lot faster as you do not need to add a damage type each time you use this event.
     /// </summary>
     public unsafe virtual bool IsValidDamageType(BmSDK.Class inDamageType)
     {

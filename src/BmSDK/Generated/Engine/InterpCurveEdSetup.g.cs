@@ -124,7 +124,7 @@ public partial class InterpCurveEdSetup : BmSDK.GameObject, BmSDK.IGameObject
 
     /// <summary>
     /// Information about a particule curve being viewed.
-    /// Property could be an FInterpCurve, a DistributionFloat or a DistributionVector
+    /// <br/>Property could be an FInterpCurve, a DistributionFloat or a DistributionVector
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 44)]
     public partial record struct FCurveEdEntry

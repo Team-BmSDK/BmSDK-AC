@@ -3,6 +3,7 @@
 Usage: python extract_api_reference.py <UE3 dir>/Development/Src
 
 The result maps package -> class -> {comment, properties, functions, structs, enums}.
+In the docs, every line break is intended, blank lines separate paragraphs and list items start with "- ".
 """
 
 import json
@@ -38,7 +39,7 @@ TOKEN = re.compile(
     |\n|[{};,]|[^\S\n]+|[^\s{};,/"']+|.""",
     re.S | re.M | re.X,
 )
-BOILERPLATE = re.compile(r"copyright|^epic =|^class declaration$|^end standby cheat vars$", re.I)
+BOILERPLATE = re.compile(r"copyright|^epic =|^class declaration$|^end standby cheat vars$|^the$", re.I)
 # Epic's own function docs start with a banner too
 EPIC_DOC = re.compile(r"/\*+\s*epic =", re.I)
 LICENSE = re.compile(r".*Licensees may use this file.*ANY PURPOSE\.?", re.S)
@@ -53,6 +54,29 @@ TAGS = {
     **dict.fromkeys(["todo", "fixme", "debug", "name"], "drop"),
 }
 
+# The ways of writing a list item: "- text", "0.5 = text" and "Name: text" or "ENUM_Value text"
+LIST_STYLES = [
+    re.compile(r"-\s*[A-Za-z(]"),
+    re.compile(r"(?:-?[\d.f]+|[<>] ?\d+) ?[=:]"),
+    re.compile(
+        r"(?!(?:note|see|warning|example|usage|network)\b)[a-z]\w*"
+        r"(?:(?: \d+| \([^)]*\))? ?(?::(?!:)|=|--? ) ?|_\w+ )\S",
+        re.I,
+    ),
+]
+# Lines that never continue the previous one: code, numbered items, enum values and notes
+OWN_LINE = re.compile(
+    r"[{}]|//|\[\d+\]|[|=!<>]|\d+[.)]\s|[a-z]+_\w+,?$|[\w.]+\(.*\);$"
+    r"|(?:note|see|warning|example|usage|network):",
+    re.I,
+)
+OPEN_END = re.compile(
+    r"(?:\b(?:a|and|be|between|during|for|from|not|of|or|since|that|the|to|upon|we)|e\.g\.|i\.e\.)$"
+)
+CONTINUATION = re.compile(r"[Aa]nd\b|[Ww]hich\b|(?:from|that)\b|\S+\.$")
+# In comments without capitals or full stops, these can also start a sentence
+MAYBE_CONTINUATION = re.compile(r"(?:if(?! \()|in|to)\b")
+
 
 def comment_lines(raw):
     if raw.startswith("/*"):
@@ -61,6 +85,8 @@ def comment_lines(raw):
     else:
         lines = [re.sub(r"^\s*//+[!<*]*|\*+/\s*$", "", line) for line in raw.split("\n")]
     lines = [re.sub(r"\s+", " ", line).strip() for line in lines]
+    # Typos and HTML paragraphs
+    lines = [re.sub(r"^(?:[\w.]|<p>)$", "", line) for line in lines]
     lines = [
         line
         for line in lines
@@ -73,6 +99,58 @@ def comment_lines(raw):
     if all(line.startswith("//") for line in lines if line):
         lines = [line.lstrip("/ ") for line in lines]
     return lines
+
+
+def list_style(line):
+    return next((style for style in LIST_STYLES if style.match(line)), None)
+
+
+def is_wrapped(paragraph, previous, line, width):
+    """Checks if a line only continues the previous one, instead of being on its own line on purpose.
+
+    `paragraph` is the first line of their paragraph and `width` the length of the longest line.
+    """
+    if OPEN_END.search(previous):
+        return True
+    if list_style(line) or OWN_LINE.match(line) or previous.endswith((":", "{", "}")):
+        return False
+    if previous.endswith(",") and line[0].islower():
+        return True
+    if not re.search(r"[.!?]\W*$", previous) and (
+        CONTINUATION.match(line) or not paragraph[0].islower() and MAYBE_CONTINUATION.match(line)
+    ):
+        return True
+
+    # Epic didn't wrap all lines at the same width, so the next word must have fit easily
+    word = line.split()[0]
+    fits = len(previous) + 1 + len(word) <= max(width, 60) * 0.75
+    return not fits and previous.split()[0] != word
+
+
+def reflow(text):
+    """Joins wrapped lines and marks lists at the end of a paragraph."""
+    width = max(map(len, text.split("\n")))
+    paragraphs = []
+    for paragraph in text.split("\n\n"):
+        source = paragraph.split("\n")
+        lines = source[:1]
+        for previous, line in pairwise(source):
+            if is_wrapped(source[0], previous, line, width):
+                lines[-1] += " " + line
+            else:
+                lines.append(line)
+
+        styles = [list_style(line) for line in lines]
+        start = len(lines)
+        while start and styles[-1] and styles[start - 1] == styles[-1]:
+            start -= 1
+        # The same style further up means that other text interrupts the list
+        is_list = len(lines) - start > 1 and styles[-1] not in styles[:start]
+        lines = [re.sub(r"^-\s*(?=[A-Za-z(])", "", line) for line in lines]
+        if is_list:
+            lines[start:] = ["- " + line for line in lines[start:]]
+        paragraphs.append("\n".join(lines))
+    return "\n\n".join(paragraphs)
 
 
 def make_doc(raw, name, params=()):
@@ -108,7 +186,7 @@ def make_doc(raw, name, params=()):
 
     def text(lines):
         joined = re.sub(r"\n{3,}", "\n\n", "\n".join(lines)).strip()
-        return joined if re.search(r"[A-Za-z]{2}", joined) else ""
+        return reflow(joined) if re.search(r"[A-Za-z]{2}", joined) else ""
 
     doc = {
         "comment": text(description),
@@ -301,7 +379,8 @@ def read_source(path):
 
 def self_check():
     result = parse(
-        """/** Copyright Epic */
+        """/**d
+ * Copyright Epic */
 //=========================
 // Test: The <b>class</b>.
 //=========================
@@ -360,7 +439,7 @@ struct Base
 native(12) final `{no_calls} function bool Run(optional array<int> foo[2] = 3, int Bar);
 `endif
 state S { /** In a state */ function Hidden() {} }
-/** After */
+/** - After */
 event Last() { /* body */ }
 /* epic ==========
  * ::Banner
@@ -381,6 +460,18 @@ function Slashes();
  * // Comment
  * Run(); */
 function Example();
+/**
+ * Sets the mode. The mode is applied to the actor and
+ * all of its children.
+ * Returns None
+ * if there is no actor.
+ *
+ * Can be one of the following:
+ * M_One - The first mode, which is used by default for actors
+ * without children
+ * M_Two - The second
+ */
+function Wrapped();
 """
     )
     inherit_struct_docs({"Package": {"Test": result}})
@@ -390,7 +481,7 @@ function Example();
             "EMode": {"values": {"M_One": {"comment": "First"}, "M_Two": {"comment": "Second"}}}
         },
         "properties": {
-            "Trailing": {"comment": "Starts\nand ends"},
+            "Trailing": {"comment": "Starts and ends"},
             "List": {"comment": "Above"},
         },
         "structs": {
@@ -414,6 +505,13 @@ function Example();
             "Last": {"comment": "After"},
             "Slashes": {"comment": "in a block"},
             "Example": {"comment": "Usage:\n// Comment\nRun();"},
+            "Wrapped": {
+                "comment": "Sets the mode. The mode is applied to the actor and all of its children.\n"
+                "Returns None if there is no actor.\n\n"
+                "Can be one of the following:\n"
+                "- M_One - The first mode, which is used by default for actors without children\n"
+                "- M_Two - The second"
+            },
             "Banner": {"comment": "Real docs."},
             "Both": {
                 "comment": "Draws. @see x\n\nSLOW!",

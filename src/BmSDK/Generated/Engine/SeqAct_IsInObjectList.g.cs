@@ -1,12 +1,9 @@
 namespace BmSDK.Engine;
 
 /// <summary>
-/// A IsInObjectList Action is used to test whether an object is in the referenced
-/// object list or not.
+/// A IsInObjectList Action is used to test whether an object is in the referenced object list or not.
 /// <para/>
-/// The default is to check for all objects in the list. If the CheckForAllObjects is
-/// unchecked then if ANY of the objects attached to Object(s)ToTest are found, then we will
-/// set "In List" to hot
+/// The default is to check for all objects in the list. If the CheckForAllObjects is unchecked then if ANY of the objects attached to Object(s)ToTest are found, then we will set "In List" to hot
 /// </summary>
 public partial class SeqAct_IsInObjectList : BmSDK.Engine.SequenceAction, BmSDK.IGameObject
 {

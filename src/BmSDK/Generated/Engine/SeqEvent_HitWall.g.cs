@@ -2,7 +2,7 @@ namespace BmSDK.Engine;
 
 /// <summary>
 /// Activated when an actor hits a wall
-/// Originator: the actor that owns this event
+/// <br/>Originator: the actor that owns this event
 /// </summary>
 public partial class SeqEvent_HitWall : BmSDK.Engine.SequenceEvent, BmSDK.IGameObject
 {

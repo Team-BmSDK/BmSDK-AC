@@ -67,8 +67,7 @@ public partial class FogVolumeDensityInfo : BmSDK.Engine.Info, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_OnToggle;
     /// <summary>
-    /// Scripted support for toggling height fog, checks which
-    /// operation to perform by looking at the action input.
+    /// Scripted support for toggling height fog, checks which operation to perform by looking at the action input.
     /// <para/>
     /// <list type="bullet">
     /// <item>Input 1: turn on</item>
@@ -127,8 +126,7 @@ public partial class FogVolumeDensityInfo : BmSDK.Engine.Info, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// The automatic mesh component, which sizes with this fog volume actor. This mesh component gets rendered with FogMaterial.
-    /// It is optional, and individual actors can be specified using the FogVolumeActors array instead.
+    /// The automatic mesh component, which sizes with this fog volume actor. This mesh component gets rendered with FogMaterial. It is optional, and individual actors can be specified using the FogVolumeActors array instead.
     /// </summary>
     public unsafe BmSDK.Engine.StaticMeshComponent AutomaticMeshComponent
     {

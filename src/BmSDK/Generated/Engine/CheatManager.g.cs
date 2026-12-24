@@ -1,8 +1,7 @@
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Object within playercontroller that manages "cheat" commands
-/// only spawned in single player mode
+/// Object within playercontroller that manages "cheat" commands only spawned in single player mode
 /// </summary>
 public partial class CheatManager : BmSDK.GameObject, BmSDK.IGameObject
 {
@@ -164,8 +163,7 @@ public partial class CheatManager : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_VerifyNavMeshObjects;
     /// <summary>
-    /// debug command, verifies that all path objects and path obstacls are valid
-    /// (E.G.) that they haven't been deleted, but left registered
+    /// debug command, verifies that all path objects and path obstacls are valid (E.G.) that they haven't been deleted, but left registered
     /// </summary>
     public unsafe virtual void VerifyNavMeshObjects()
     {
@@ -185,8 +183,7 @@ public partial class CheatManager : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_LogParticleActivateSystemCalls;
     /// <summary>
-    /// This will have all ActivateSystem function calls emit a warnf so you can see that name of
-    /// the particlesystem being played.
+    /// This will have all ActivateSystem function calls emit a warnf so you can see that name of the particlesystem being played.
     /// </summary>
     public unsafe virtual void LogParticleActivateSystemCalls(bool bShouldLog)
     {
@@ -207,8 +204,7 @@ public partial class CheatManager : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_LogPlaySoundCalls;
     /// <summary>
-    /// This will have all PlaySound function calls emit a warnf so you can see that name of
-    /// the soundcue being played.
+    /// This will have all PlaySound function calls emit a warnf so you can see that name of the soundcue being played.
     /// </summary>
     public unsafe virtual void LogPlaySoundCalls(bool bShouldLog)
     {
@@ -520,8 +516,7 @@ public partial class CheatManager : BmSDK.GameObject, BmSDK.IGameObject
     private static BmSDK.Function __fn_GiveWeapon;
     /// <summary>
     /// Give a specified weapon to the Pawn.
-    /// If weapon is not carried by player, then it is created.
-    /// Weapon given is returned as the function's return parmater.
+    /// <br/>If weapon is not carried by player, then it is created. Weapon given is returned as the function's return parmater.
     /// </summary>
     public unsafe virtual BmSDK.Engine.Weapon GiveWeapon(BmSDK.FString WeaponClassStr)
     {

@@ -125,8 +125,7 @@ public partial class InteractiveFoliageActor : BmSDK.Engine.StaticMeshActor, BmS
     }
 
     /// <summary>
-    /// Position of the last actor to enter the collision cylinder.
-    /// This currently does not handle multiple actors affecting the foliage simultaneously.
+    /// Position of the last actor to enter the collision cylinder. This currently does not handle multiple actors affecting the foliage simultaneously.
     /// </summary>
     public unsafe ref System.Numerics.Vector3 TouchingActorEntryPosition
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 444);
@@ -171,8 +170,7 @@ public partial class InteractiveFoliageActor : BmSDK.Engine.StaticMeshActor, BmS
     }
 
     /// <summary>
-    /// Same as FoliageStiffness, but the strength of this force increases with the square of the distance to the spring's center.
-    /// This force is used to prevent the spring from extending past a certain point due to touch and damage forces.
+    /// Same as FoliageStiffness, but the strength of this force increases with the square of the distance to the spring's center. This force is used to prevent the spring from extending past a certain point due to touch and damage forces.
     /// </summary>
     public unsafe float FoliageStiffnessQuadratic
     {
@@ -181,8 +179,7 @@ public partial class InteractiveFoliageActor : BmSDK.Engine.StaticMeshActor, BmS
     }
 
     /// <summary>
-    /// Determines the amount of energy lost by the spring as it oscillates.
-    /// This force is similar to air friction.
+    /// Determines the amount of energy lost by the spring as it oscillates. This force is similar to air friction.
     /// </summary>
     public unsafe float FoliageDamping
     {

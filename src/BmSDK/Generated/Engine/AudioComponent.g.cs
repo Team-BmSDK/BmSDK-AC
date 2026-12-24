@@ -187,8 +187,7 @@ public partial class AudioComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
     }
 
     /// <summary>
-    /// Struct used for storing one per-instance named paramter for this AudioComponent.
-    /// Certain nodes in the SoundCue may reference parameters by name so they can be adjusted per-instance.
+    /// Struct used for storing one per-instance named paramter for this AudioComponent. Certain nodes in the SoundCue may reference parameters by name so they can be adjusted per-instance.
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 28)]
     public partial record struct FAudioComponentParam
@@ -471,8 +470,7 @@ public partial class AudioComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
     }
 
     /// <summary>
-    /// We explicitly disregard SoundNodeOffsetMap/WaveMap/ResetWaveMap for GC as all references are already
-    /// handled elsewhere and we can't NULL references anyways.
+    /// We explicitly disregard SoundNodeOffsetMap/WaveMap/ResetWaveMap for GC as all references are already handled elsewhere and we can't NULL references anyways.
     /// </summary>
     public unsafe BmSDK.TMap<object, object> /* TODO */ SoundNodeOffsetMap
     {

@@ -2,9 +2,7 @@ namespace BmSDK.Engine;
 
 /// <summary>
 /// this goal will throw out polygons which can't fully fit the entity searching
-/// this is useful for open-ended path searches (e.g. find any poly outside of a radius) because
-/// an edge may support the entity allowing the traversal to enter a polygon, but the entity might not necessarily fully
-/// fit inside the polygon, even though he could move through it
+/// <br/>this is useful for open-ended path searches (e.g. find any poly outside of a radius) because an edge may support the entity allowing the traversal to enter a polygon, but the entity might not necessarily fully fit inside the polygon, even though he could move through it
 /// </summary>
 public partial class NavMeshGoal_PolyEncompassesAI : BmSDK.Engine.NavMeshPathGoalEvaluator, BmSDK.IGameObject
 {

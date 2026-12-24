@@ -1,8 +1,7 @@
 namespace BmSDK.Engine;
 
 /// <summary>
-/// This interface deals with uploading, finding, and downloading of in game
-/// created binary data (screenshots, demo recordings, ghosts, etc.)
+/// This interface deals with uploading, finding, and downloading of in game created binary data (screenshots, demo recordings, ghosts, etc.)
 /// </summary>
 public partial interface OnlineCommunityContentInterface : BmSDK.Interface
 {
@@ -51,8 +50,7 @@ public partial interface OnlineCommunityContentInterface : BmSDK.Interface
     public unsafe void OnGetContentPayloadComplete(bool bWasSuccessful, BmSDK.Engine.OnlineSubsystem.FCommunityContentFile FileDownloaded, out BmSDK.TArray<byte> Payload);
 
     /// <summary>
-    /// Copies the contents of the payload into the specified array for the specified file owned
-    /// by the specified player
+    /// Copies the contents of the payload into the specified array for the specified file owned by the specified player
     /// </summary>
     /// <param name="PlayerNum">
     /// the controller number associated with the player
@@ -192,8 +190,7 @@ public partial interface OnlineCommunityContentInterface : BmSDK.Interface
     public unsafe void OnReadFriendsContentListComplete(bool bWasSuccessful);
 
     /// <summary>
-    /// Starts the async task that reads the list of content that this person can download. The resulting
-    /// data includes the information for that file (meta data and rating/download information)
+    /// Starts the async task that reads the list of content that this person can download. The resulting data includes the information for that file (meta data and rating/download information)
     /// </summary>
     /// <param name="PlayerNum">
     /// the controller number associated with the player
@@ -251,8 +248,7 @@ public partial interface OnlineCommunityContentInterface : BmSDK.Interface
     public unsafe void OnReadContentListComplete(bool bWasSuccessful);
 
     /// <summary>
-    /// Starts the async task that reads the list of content that this person can download. The resulting
-    /// data includes the information for that file (meta data and rating/download information)
+    /// Starts the async task that reads the list of content that this person can download. The resulting data includes the information for that file (meta data and rating/download information)
     /// </summary>
     /// <param name="PlayerNum">
     /// the controller number associated with the player

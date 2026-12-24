@@ -2,7 +2,7 @@ namespace BmSDK.Engine;
 
 /// <summary>
 /// Filter class for filtering matinee groups.
-/// By default no groups are filtered.
+/// <br/>By default no groups are filtered.
 /// </summary>
 public partial class InterpFilter : BmSDK.GameObject, BmSDK.IGameObject
 {

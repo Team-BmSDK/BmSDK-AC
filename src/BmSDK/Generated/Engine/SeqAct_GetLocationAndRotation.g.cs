@@ -72,10 +72,7 @@ public partial class SeqAct_GetLocationAndRotation : BmSDK.Engine.SequenceAction
 
     private static BmSDK.Function __fn_GetObjClassVersion;
     /// <summary>
-    /// Return the version number for this class. Child classes should increment this method by calling Super then adding
-    /// a individual class version to the result. When a class is first created, the number should be 0; each time one of the
-    /// link arrays is modified (VariableLinks, OutputLinks, InputLinks, etc.), the number that is added to the result of
-    /// Super.GetObjClassVersion() should be incremented by 1.
+    /// Return the version number for this class. Child classes should increment this method by calling Super then adding a individual class version to the result. When a class is first created, the number should be 0; each time one of the link arrays is modified (VariableLinks, OutputLinks, InputLinks, etc.), the number that is added to the result of Super.GetObjClassVersion() should be incremented by 1.
     /// </summary>
     /// <returns>
     /// the version number for this specific class.
@@ -108,8 +105,7 @@ public partial class SeqAct_GetLocationAndRotation : BmSDK.Engine.SequenceAction
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 228);
 
     /// <summary>
-    /// OPTIONAL: Name of a socket or bone to get the world-space location and rotation of (if this actor contains a skeletal mesh)
-    /// If left empty or there is no skeletal mesh, this action will still get the actor location and rotation
+    /// OPTIONAL: Name of a socket or bone to get the world-space location and rotation of (if this actor contains a skeletal mesh) If left empty or there is no skeletal mesh, this action will still get the actor location and rotation
     /// </summary>
     public unsafe BmSDK.FName SocketOrBoneName
     {

@@ -72,14 +72,14 @@ public partial class ParticleModuleRotationOverLifetime : BmSDK.Engine.ParticleM
 
     /// <summary>
     /// The rotation of the particle (1.0 = 360 degrees).
-    /// The value is retrieved using the RelativeTime of the particle.
+    /// <br/>The value is retrieved using the RelativeTime of the particle.
     /// </summary>
     public unsafe ref BmSDK.DistributionFloat.FRawDistributionFloat RotationOverLife
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.DistributionFloat.FRawDistributionFloat>(Ptr + 56);
 
     /// <summary>
     /// If TRUE, the particle rotation is multiplied by the value retrieved from RotationOverLife.
-    /// If FALSE, the particle rotation is incremented by the value retrieved from RotationOverLife.
+    /// <br/>If FALSE, the particle rotation is incremented by the value retrieved from RotationOverLife.
     /// </summary>
     public unsafe bool Scale
     {

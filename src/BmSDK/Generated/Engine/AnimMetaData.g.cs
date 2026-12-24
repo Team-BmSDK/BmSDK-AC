@@ -2,8 +2,7 @@ namespace BmSDK.Engine;
 
 /// <summary>
 /// Definition of AnimMetaData class
-/// <br/>Warning: those are not instanced per AnimNodeSequence, they are solely attached to an AnimSequence.
-/// Therefore they can be affecting multiple nodes at the same time!
+/// <br/>Warning: those are not instanced per AnimNodeSequence, they are solely attached to an AnimSequence. Therefore they can be affecting multiple nodes at the same time!
 /// </summary>
 public partial class AnimMetaData : BmSDK.GameObject, BmSDK.IGameObject
 {

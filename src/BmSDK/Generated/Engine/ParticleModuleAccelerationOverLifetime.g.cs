@@ -71,12 +71,9 @@ public partial class ParticleModuleAccelerationOverLifetime : BmSDK.Engine.Parti
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// The acceleration of the particle over its lifetime.
-    /// Value is obtained using the RelativeTime of the partice.
-    /// The current and base velocity values of the particle
-    /// are then updated using the formula
-    /// velocity += acceleration* DeltaTime
-    /// where DeltaTime is the time passed since the last frame.
+    /// The acceleration of the particle over its lifetime. Value is obtained using the RelativeTime of the partice. The current and base velocity values of the particle are then updated using the formula
+    /// <br/>velocity += acceleration* DeltaTime
+    /// <br/>where DeltaTime is the time passed since the last frame.
     /// </summary>
     public unsafe ref BmSDK.DistributionVector.FRawDistributionVector AccelOverLife
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.DistributionVector.FRawDistributionVector>(Ptr + 60);

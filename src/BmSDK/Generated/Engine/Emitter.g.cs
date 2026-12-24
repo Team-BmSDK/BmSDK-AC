@@ -125,7 +125,7 @@ public partial class Emitter : BmSDK.Engine.Actor, BmSDK.IGameObject
     private static BmSDK.FName __name_OnParticleEventGenerator;
     /// <summary>
     /// Handling ParticleEventGenerator event from Kismet.
-    /// <br/>- Does nothing... just here to stop Kismet from complaining
+    /// <br/>Does nothing... just here to stop Kismet from complaining
     /// </summary>
     public unsafe virtual void OnParticleEventGenerator(BmSDK.Engine.SeqAct_ParticleEventGenerator Action)
     {

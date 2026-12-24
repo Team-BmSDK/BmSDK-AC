@@ -2,7 +2,7 @@ namespace BmSDK;
 
 /// <summary>
 /// The base class all objects.
-/// This is a built-in Unreal class and it shouldn't be modified by mod authors
+/// <br/>This is a built-in Unreal class and it shouldn't be modified by mod authors
 /// </summary>
 public partial class GameObject : BmSDK.IGameObject
 {
@@ -101,8 +101,7 @@ public partial class GameObject : BmSDK.IGameObject
 
     private static BmSDK.Function __fn_IsPendingKill;
     /// <summary>
-    /// Returns whether the object is pending kill and about to have references to it NULLed by
-    /// the garbage collector.
+    /// Returns whether the object is pending kill and about to have references to it NULLed by the garbage collector.
     /// </summary>
     /// <returns>
     /// TRUE if object is pending kill, FALSE otherwise
@@ -206,8 +205,7 @@ public partial class GameObject : BmSDK.IGameObject
 
     private static BmSDK.Function __fn_PointDistToLine;
     /// <summary>
-    /// Calculates the distance of a given Point in world space to a given line,
-    /// defined by the vector couple (Origin, Direction).
+    /// Calculates the distance of a given Point in world space to a given line, defined by the vector couple (Origin, Direction).
     /// </summary>
     /// <param name="Point">
     /// point to check distance to Axis
@@ -246,8 +244,7 @@ public partial class GameObject : BmSDK.IGameObject
 
     private static BmSDK.Function __fn_StaticSaveConfig;
     /// <summary>
-    /// Saves the default values for all configurable properties in this object's class to the .ini file. The values for any global config
-    /// properties will be propagated to all child classes.
+    /// Saves the default values for all configurable properties in this object's class to the .ini file. The values for any global config properties will be propagated to all child classes.
     /// </summary>
     public unsafe static void StaticSaveConfig()
     {
@@ -267,8 +264,7 @@ public partial class GameObject : BmSDK.IGameObject
 
     private static BmSDK.Function __fn_SaveConfig;
     /// <summary>
-    /// Saves the current value for all configurable properties in this object to the .ini file. The values for any global config
-    /// properties will be propagated to all child classes.
+    /// Saves the current value for all configurable properties in this object to the .ini file. The values for any global config properties will be propagated to all child classes.
     /// </summary>
     public unsafe virtual void SaveConfig()
     {
@@ -387,8 +383,7 @@ public partial class GameObject : BmSDK.IGameObject
 
     private static BmSDK.Function __fn_GetFuncName;
     /// <summary>
-    /// Returns the current calling function's name, useful for
-    /// debugging.
+    /// Returns the current calling function's name, useful for debugging.
     /// </summary>
     public unsafe static BmSDK.FName GetFuncName()
     {
@@ -408,8 +403,7 @@ public partial class GameObject : BmSDK.IGameObject
 
     private static BmSDK.Function __fn_ScriptTrace;
     /// <summary>
-    /// Dumps the current script function stack to the log file, useful
-    /// for debugging.
+    /// Dumps the current script function stack to the log file, useful for debugging.
     /// </summary>
     public unsafe static void ScriptTrace()
     {
@@ -925,8 +919,7 @@ public partial class GameObject : BmSDK.IGameObject
     /// Determine if a class is a child of another class.
     /// </summary>
     /// <returns>
-    /// TRUE if TestClass == ParentClass, or if TestClass is a child of ParentClass; FALSE otherwise, or if either
-    /// the value for either parameter is 'None'.
+    /// TRUE if TestClass == ParentClass, or if TestClass is a child of ParentClass; FALSE otherwise, or if either the value for either parameter is 'None'.
     /// </returns>
     public unsafe static bool ClassIsChildOf(BmSDK.Class TestClass, BmSDK.Class ParentClass)
     {
@@ -1234,9 +1227,7 @@ public partial class GameObject : BmSDK.IGameObject
 
     private static BmSDK.Function __fn_RInterpTo;
     /// <summary>
-    /// Tries to reach Target based on distance from Current position,
-    /// giving a nice smooth feeling when tracking a position.
-    /// (Doesn't work well when target teleports)
+    /// Tries to reach Target based on distance from Current position, giving a nice smooth feeling when tracking a position. (Doesn't work well when target teleports)
     /// </summary>
     /// <param name="Current">
     /// Actual position
@@ -1398,9 +1389,7 @@ public partial class GameObject : BmSDK.IGameObject
 
     private static BmSDK.Function __fn_VInterpTo;
     /// <summary>
-    /// Tries to reach Target based on distance from Current position,
-    /// giving a nice smooth feeling when tracking a location.
-    /// (Doesn't work well when target teleports)
+    /// Tries to reach Target based on distance from Current position, giving a nice smooth feeling when tracking a location. (Doesn't work well when target teleports)
     /// </summary>
     /// <param name="Current">
     /// Actual location
@@ -1633,9 +1622,7 @@ public partial class GameObject : BmSDK.IGameObject
 
     private static BmSDK.Function __fn_FInterpTo;
     /// <summary>
-    /// Tries to reach Target based on distance from Current position,
-    /// giving a nice smooth feeling when tracking a position.
-    /// (Doesn't work well when target teleports)
+    /// Tries to reach Target based on distance from Current position, giving a nice smooth feeling when tracking a position. (Doesn't work well when target teleports)
     /// </summary>
     /// <param name="Current">
     /// Actual position
@@ -1674,8 +1661,7 @@ public partial class GameObject : BmSDK.IGameObject
 
     private static BmSDK.Function __fn_FPctByRange;
     /// <summary>
-    /// Returns the relative percentage position Value is in the range [Min,Max].
-    /// Examples:
+    /// Returns the relative percentage position Value is in the range [Min,Max]. Examples:
     /// <list type="bullet">
     /// <item>GetRangeValueByPct( 2, 4, 2 ) == 0</item>
     /// <item>GetRangeValueByPct( 2, 4, 4 ) == 1</item>
@@ -2220,9 +2206,7 @@ public partial class GameObject : BmSDK.IGameObject
     }
 
     /// <summary>
-    /// These are the types of PerfMem RunResults you the system understands and can achieve. They are stored in the table as we
-    /// will get "valid" numbers but we ran OOM. We want to list the numbers in the OOM case because there is probably something that
-    /// jumped up to cause the OOM (e.g. vertex lighting).
+    /// These are the types of PerfMem RunResults you the system understands and can achieve. They are stored in the table as we will get "valid" numbers but we ran OOM. We want to list the numbers in the OOM case because there is probably something that jumped up to cause the OOM (e.g. vertex lighting).
     /// </summary>
     public enum EAutomatedRunResult : byte
     {

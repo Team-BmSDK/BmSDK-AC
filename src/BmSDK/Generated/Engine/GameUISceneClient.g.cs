@@ -130,9 +130,7 @@ public partial class GameUISceneClient : BmSDK.Engine.UISceneClient, BmSDK.IGame
 
     private static BmSDK.FName __name_NotifyClientTravel;
     /// <summary>
-    /// Called when the local player is about to travel to a new URL. This callback should be used to perform any preparation
-    /// tasks, such as updating status text and such. All cleanup should be done from NotifyGameSessionEnded, as that function
-    /// will be called in some cases where NotifyClientTravel is not.
+    /// Called when the local player is about to travel to a new URL. This callback should be used to perform any preparation tasks, such as updating status text and such. All cleanup should be done from NotifyGameSessionEnded, as that function will be called in some cases where NotifyClientTravel is not.
     /// </summary>
     /// <param name="TravellingPlayer">
     /// the player that received the call to ClientTravel
@@ -167,9 +165,7 @@ public partial class GameUISceneClient : BmSDK.Engine.UISceneClient, BmSDK.IGame
     /// TRUE indicates that the game should be paused.
     /// </param>
     /// <param name="PlayerIndex">
-    /// the index [into Engine GamePlayers array] for the player that should be used for pausing the game; can
-    /// affect whether the game is actually paused or not (i.e. if the player is an admin in a multi-player match,
-    /// for example).
+    /// the index [into Engine GamePlayers array] for the player that should be used for pausing the game; can affect whether the game is actually paused or not (i.e. if the player is an admin in a multi-player match, for example).
     /// </param>
     public unsafe virtual void PauseGame(bool bDesiredPauseState, int PlayerIndex = default)
     {
@@ -242,22 +238,19 @@ public partial class GameUISceneClient : BmSDK.Engine.UISceneClient, BmSDK.IGame
     }
 
     /// <summary>
-    /// The location of the mouse the last time a key press was received. Used to determine when to simulate a double-click
-    /// event.
+    /// The location of the mouse the last time a key press was received. Used to determine when to simulate a double-click event.
     /// </summary>
     public unsafe ref BmSDK.GameObject.FIntPoint DoubleClickStartPosition
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FIntPoint>(Ptr + 228);
 
     /// <summary>
-    /// map of controllerID to list of keys which were pressed when the UI began processing input
-    /// used to ignore the initial "release" key event from keys which were already pressed when the UI began processing input.
+    /// map of controllerID to list of keys which were pressed when the UI began processing input used to ignore the initial "release" key event from keys which were already pressed when the UI began processing input.
     /// </summary>
     public unsafe ref BmSDK.GameObject.FMap_Mirror InitialPressedKeys
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FMap_Mirror>(Ptr + 236);
 
     /// <summary>
-    /// Indicates that the input processing status of the UI has potentially changed; causes UpdateInputProcessingStatus to be called
-    /// in the next Tick().
+    /// Indicates that the input processing status of the UI has potentially changed; causes UpdateInputProcessingStatus to be called in the next Tick().
     /// </summary>
     public unsafe bool bUpdateInputProcessingStatus
     {
@@ -266,8 +259,7 @@ public partial class GameUISceneClient : BmSDK.Engine.UISceneClient, BmSDK.IGame
     }
 
     /// <summary>
-    /// Indicates that the viewport size being used by one or more scenes is out of date; triggers a call to NotifyViewportResized during the
-    /// next tick.
+    /// Indicates that the viewport size being used by one or more scenes is out of date; triggers a call to NotifyViewportResized during the next tick.
     /// </summary>
     public unsafe bool bUpdateSceneViewportSizes
     {
@@ -294,8 +286,7 @@ public partial class GameUISceneClient : BmSDK.Engine.UISceneClient, BmSDK.IGame
     }
 
     /// <summary>
-    /// Controls whether the UI system should prevent the game from recieving input whenever it's active. For games with
-    /// interactive menus that remain on-screen during gameplay, you'll want to change this value to FALSE.
+    /// Controls whether the UI system should prevent the game from recieving input whenever it's active. For games with interactive menus that remain on-screen during gameplay, you'll want to change this value to FALSE.
     /// </summary>
     public unsafe bool bCaptureUnprocessedInput
     {

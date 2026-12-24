@@ -3,8 +3,7 @@ namespace BmSDK.Engine;
 /// <summary>
 /// AIController, the base class of AI.
 /// <para/>
-/// Controllers are non-physical actors that can be attached to a pawn to control
-/// its actions. AIControllers implement the artificial intelligence for the pawns they control.
+/// Controllers are non-physical actors that can be attached to a pawn to control its actions. AIControllers implement the artificial intelligence for the pawns they control.
 /// </summary>
 public partial class AIController : BmSDK.Engine.Controller, BmSDK.IGameObject
 {
@@ -125,8 +124,7 @@ public partial class AIController : BmSDK.Engine.Controller, BmSDK.IGameObject
 
     private static BmSDK.FName __name_DisplayDebug;
     /// <summary>
-    /// list important AIController variables on canvas. HUD will call DisplayDebug() on the current ViewTarget when
-    /// the ShowDebug exec is used
+    /// list important AIController variables on canvas. HUD will call DisplayDebug() on the current ViewTarget when the ShowDebug exec is used
     /// <para/>
     /// <list type="bullet">
     /// <item>Input: out_YL - Height of the current font</item>
@@ -172,8 +170,7 @@ public partial class AIController : BmSDK.Engine.Controller, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// auto-adjust around corners, with no hitwall notification for controller or pawn
-    /// if wall is hit during a MoveTo() or MoveToward() latent execution.
+    /// auto-adjust around corners, with no hitwall notification for controller or pawn if wall is hit during a MoveTo() or MoveToward() latent execution.
     /// </summary>
     public unsafe bool bAdjustFromWalls
     {

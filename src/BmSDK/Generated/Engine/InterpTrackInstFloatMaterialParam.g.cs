@@ -86,8 +86,7 @@ public partial class InterpTrackInstFloatMaterialParam : BmSDK.Engine.InterpTrac
     }
 
     /// <summary>
-    /// list of MICs we are using and optionally also the original value of the parameter we're editing
-    /// array size should match owner track's Materials array
+    /// list of MICs we are using and optionally also the original value of the parameter we're editing array size should match owner track's Materials array
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 24)]
     public partial record struct FFloatMaterialParamMICData

@@ -175,7 +175,7 @@ public partial class SkeletalMeshComponent : BmSDK.Engine.MeshComponent, BmSDK.I
     private static BmSDK.Function __fn_PlayParticleEffect;
     /// <summary>
     /// Called by AnimNotify_PlayParticleEffect
-    /// Looks for a socket name first then bone name
+    /// <br/>Looks for a socket name first then bone name
     /// </summary>
     /// <param name="AnimNotifyData">
     /// The AnimNotify_PlayParticleEffect which will have all of the various params on it
@@ -193,7 +193,7 @@ public partial class SkeletalMeshComponent : BmSDK.Engine.MeshComponent, BmSDK.I
     private static BmSDK.Function __fn_CreateForceField;
     /// <summary>
     /// Called by AnimNotify_ForceField
-    /// Looks for a socket name first then bone name
+    /// <br/>Looks for a socket name first then bone name
     /// </summary>
     /// <param name="AnimNotifyData">
     /// The AnimNotify_ForceField which will have all of the various params on it
@@ -214,7 +214,7 @@ public partial class SkeletalMeshComponent : BmSDK.Engine.MeshComponent, BmSDK.I
     private static BmSDK.Function __fn_StopAnim;
     /// <summary>
     /// simple generic case animation stopper
-    /// requires that the one and only animation node in the AnimTree is an AnimNodeSequence
+    /// <br/>requires that the one and only animation node in the AnimTree is an AnimNodeSequence
     /// </summary>
     public unsafe virtual void StopAnim()
     {
@@ -228,7 +228,7 @@ public partial class SkeletalMeshComponent : BmSDK.Engine.MeshComponent, BmSDK.I
     private static BmSDK.Function __fn_PlayAnim;
     /// <summary>
     /// simple generic case animation player
-    /// requires that the one and only animation node in the AnimTree is an AnimNodeSequence
+    /// <br/>requires that the one and only animation node in the AnimTree is an AnimNodeSequence
     /// </summary>
     /// <param name="AnimName">
     /// name of the animation to play
@@ -318,8 +318,7 @@ public partial class SkeletalMeshComponent : BmSDK.Engine.MeshComponent, BmSDK.I
 
     private static BmSDK.Function __fn_UnHideBoneByName;
     /// <summary>
-    /// UnHide the specified bone with name. Currently this just enforces a scale of 0 for the hidden bones.
-    /// Compoared to HideBone By Index - This keeps track of list of bones and update when LOD changes
+    /// UnHide the specified bone with name. Currently this just enforces a scale of 0 for the hidden bones. Compoared to HideBone By Index - This keeps track of list of bones and update when LOD changes
     /// </summary>
     /// <param name="BoneName">
     /// Name of bone to unhide
@@ -343,8 +342,7 @@ public partial class SkeletalMeshComponent : BmSDK.Engine.MeshComponent, BmSDK.I
 
     private static BmSDK.Function __fn_HideBoneByName;
     /// <summary>
-    /// Hides the specified bone with name. Currently this just enforces a scale of 0 for the hidden bones.
-    /// Compoared to HideBone By Index - This keeps track of list of bones and update when LOD changes
+    /// Hides the specified bone with name. Currently this just enforces a scale of 0 for the hidden bones. Compoared to HideBone By Index - This keeps track of list of bones and update when LOD changes
     /// </summary>
     /// <param name="BoneName">
     /// Name of bone to hide
@@ -458,8 +456,8 @@ public partial class SkeletalMeshComponent : BmSDK.Engine.MeshComponent, BmSDK.I
     private static BmSDK.Function __fn_PlayFaceFXAnim;
     /// <summary>
     /// Play the specified FaceFX animation.
-    /// Returns TRUE if successful.
-    /// If animation couldn't be found, a log warning will be issued.
+    /// <br/>Returns TRUE if successful.
+    /// <br/>If animation couldn't be found, a log warning will be issued.
     /// </summary>
     public unsafe virtual bool PlayFaceFXAnim(BmSDK.Engine.FaceFXAnimSet FaceFXAnimSetRef, BmSDK.FString AnimName, BmSDK.FString GroupName, BmSDK.Engine.RDialogueEvent DialogueEvent)
     {
@@ -483,8 +481,7 @@ public partial class SkeletalMeshComponent : BmSDK.Engine.MeshComponent, BmSDK.I
 
     private static BmSDK.Function __fn_UpdateAnimations;
     /// <summary>
-    /// Force AnimTree to recache all animations.
-    /// Call this when the AnimSets array has been changed.
+    /// Force AnimTree to recache all animations. Call this when the AnimSets array has been changed.
     /// </summary>
     public unsafe virtual void UpdateAnimations()
     {
@@ -547,8 +544,7 @@ public partial class SkeletalMeshComponent : BmSDK.Engine.MeshComponent, BmSDK.I
 
     private static BmSDK.Function __fn_SetHasPhysicsAssetInstance;
     /// <summary>
-    /// Set value of bHasPhysicsAssetInstance flag.
-    /// Will create/destroy PhysicsAssetInstance as desired.
+    /// Set value of bHasPhysicsAssetInstance flag. Will create/destroy PhysicsAssetInstance as desired.
     /// </summary>
     public unsafe virtual void SetHasPhysicsAssetInstance(bool bAllowInstance)
     {
@@ -845,7 +841,7 @@ public partial class SkeletalMeshComponent : BmSDK.Engine.MeshComponent, BmSDK.I
     private static BmSDK.Function __fn_FindAnimSequence;
     /// <summary>
     /// Find a named AnimSequence from the AnimSets array in the SkeletalMeshComponent.
-    /// This searches array from end to start, so specific sequence can be replaced by putting a set containing a sequence with the same name later in the array.
+    /// <br/>This searches array from end to start, so specific sequence can be replaced by putting a set containing a sequence with the same name later in the array.
     /// </summary>
     /// <param name="AnimSeqName">
     /// Name of AnimSequence to look for.
@@ -1093,7 +1089,7 @@ public partial class SkeletalMeshComponent : BmSDK.Engine.MeshComponent, BmSDK.I
     private static BmSDK.Function __fn_GetSocketByName;
     /// <summary>
     /// Returns SkeletalMeshSocket of named socket on the skeletal mesh component.
-    /// Returns None if not found.
+    /// <br/>Returns None if not found.
     /// </summary>
     public unsafe virtual BmSDK.Engine.SkeletalMeshSocket GetSocketByName(BmSDK.FName InSocketName)
     {
@@ -1114,8 +1110,7 @@ public partial class SkeletalMeshComponent : BmSDK.Engine.MeshComponent, BmSDK.I
 
     private static BmSDK.Function __fn_GetSocketWorldLocationAndRotation;
     /// <summary>
-    /// Find the current world space location and rotation of a named socket on the skeletal mesh component.
-    /// If the socket is not found, then it returns false and does not change the OutLocation/OutRotation variables.
+    /// Find the current world space location and rotation of a named socket on the skeletal mesh component. If the socket is not found, then it returns false and does not change the OutLocation/OutRotation variables.
     /// <para/>
     /// 0 == World, 1 == Local (Component)
     /// </summary>
@@ -1338,13 +1333,11 @@ public partial class SkeletalMeshComponent : BmSDK.Engine.MeshComponent, BmSDK.I
     public enum EFaceFXBlendMode : byte
     {
         /// <summary>
-        /// Face FX overwrites relevant bones on skeletal mesh.
-        /// Default.
+        /// Face FX overwrites relevant bones on skeletal mesh. Default.
         /// </summary>
         FXBM_Overwrite = 0,
         /// <summary>
-        /// Face FX transforms are relative to ref skeleton and added
-        /// in parent bone space.
+        /// Face FX transforms are relative to ref skeleton and added in parent bone space.
         /// </summary>
         FXBM_Additive = 1,
         FXBM_MAX = 2,
@@ -1409,8 +1402,7 @@ public partial class SkeletalMeshComponent : BmSDK.Engine.MeshComponent, BmSDK.I
     }
 
     /// <summary>
-    /// Set of bones which will be used to find vertices to switch to using instanced influence weights
-    /// instead of the default skeletal mesh weighting.
+    /// Set of bones which will be used to find vertices to switch to using instanced influence weights instead of the default skeletal mesh weighting.
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 16)]
     public partial record struct FBonePair
@@ -1551,7 +1543,7 @@ public partial class SkeletalMeshComponent : BmSDK.Engine.MeshComponent, BmSDK.I
 
     /// <summary>
     /// This should point to the AnimTree in a content package.
-    /// BeginPlay on this SkeletalMeshComponent will instance (copy) the tree and assign the instance to the Animations pointer.
+    /// <br/>BeginPlay on this SkeletalMeshComponent will instance (copy) the tree and assign the instance to the Animations pointer.
     /// </summary>
     public unsafe BmSDK.Engine.AnimTree AnimTreeTemplate
     {
@@ -1560,8 +1552,7 @@ public partial class SkeletalMeshComponent : BmSDK.Engine.MeshComponent, BmSDK.I
     }
 
     /// <summary>
-    /// This is the unique instance of the AnimTree used by this SkeletalMeshComponent.
-    /// THIS SHOULD NEVER POINT TO AN ANIMTREE IN A CONTENT PACKAGE.
+    /// This is the unique instance of the AnimTree used by this SkeletalMeshComponent. THIS SHOULD NEVER POINT TO AN ANIMTREE IN A CONTENT PACKAGE.
     /// </summary>
     public unsafe BmSDK.Engine.AnimNode Animations
     {
@@ -1615,8 +1606,7 @@ public partial class SkeletalMeshComponent : BmSDK.Engine.MeshComponent, BmSDK.I
     }
 
     /// <summary>
-    /// Physics and collision information used for this SkeletalMesh, set up in PhAT.
-    /// This is used for per-bone hit detection, accurate bounding box calculation and ragdoll physics for example.
+    /// Physics and collision information used for this SkeletalMesh, set up in PhAT. This is used for per-bone hit detection, accurate bounding box calculation and ragdoll physics for example.
     /// </summary>
     public unsafe BmSDK.Engine.PhysicsAsset PhysicsAsset
     {
@@ -1626,7 +1616,7 @@ public partial class SkeletalMeshComponent : BmSDK.Engine.MeshComponent, BmSDK.I
 
     /// <summary>
     /// Any instanced physics engine information for this SkeletalMeshComponent.
-    /// This is only required when you want to run physics or you want physical interaction with this skeletal mesh.
+    /// <br/>This is only required when you want to run physics or you want physical interaction with this skeletal mesh.
     /// </summary>
     public unsafe BmSDK.Engine.PhysicsAssetInstance PhysicsAssetInstance
     {
@@ -1738,9 +1728,8 @@ public partial class SkeletalMeshComponent : BmSDK.Engine.MeshComponent, BmSDK.I
 
     /// <summary>
     /// When updated at low frequency, rate of update.
-    /// For example if set to 3, animations will be updated once every three frames.
-    /// if games runs at 30 FPS, that's 10 FPS.
-    /// Not recommended to change during gameplay.
+    /// <br/>For example if set to 3, animations will be updated once every three frames. if games runs at 30 FPS, that's 10 FPS.
+    /// <br/>Not recommended to change during gameplay.
     /// </summary>
     public unsafe int LowUpdateFrameRate
     {
@@ -1767,9 +1756,7 @@ public partial class SkeletalMeshComponent : BmSDK.Engine.MeshComponent, BmSDK.I
     }
 
     /// <summary>
-    /// If set, this SkeletalMeshComponent will not use its Animations pointer to do its own animation blending, but will
-    /// use the SpaceBases array in the ParentAnimComponent. This is used when constructing a character using multiple skeletal meshes sharing the same
-    /// skeleton within the same Actor.
+    /// If set, this SkeletalMeshComponent will not use its Animations pointer to do its own animation blending, but will use the SpaceBases array in the ParentAnimComponent. This is used when constructing a character using multiple skeletal meshes sharing the same skeleton within the same Actor.
     /// </summary>
     public unsafe BmSDK.Engine.SkeletalMeshComponent ParentAnimComponent
     {
@@ -1790,8 +1777,7 @@ public partial class SkeletalMeshComponent : BmSDK.Engine.MeshComponent, BmSDK.I
     }
 
     /// <summary>
-    /// Mapping between bone indices in this component and the parent one. Each element is the index of the bone in the ParentAnimComponent.
-    /// Size should be the same as SkeletalMesh.RefSkeleton size (ie number of bones in this skeleton).
+    /// Mapping between bone indices in this component and the parent one. Each element is the index of the bone in the ParentAnimComponent. Size should be the same as SkeletalMesh.RefSkeleton size (ie number of bones in this skeleton).
     /// </summary>
     public unsafe BmSDK.TArray<int> ParentBoneMap
     {
@@ -1800,9 +1786,7 @@ public partial class SkeletalMeshComponent : BmSDK.Engine.MeshComponent, BmSDK.I
     }
 
     /// <summary>
-    /// The set of AnimSets that will be looked in to find a particular sequence, specified by name in an AnimNodeSequence.
-    /// Array is search from last to first element, so you can replace a particular sequence but putting a set containing the new version later in the array.
-    /// You will need to call SetAnim again on nodes that may be affected by any changes you make to this array.
+    /// The set of AnimSets that will be looked in to find a particular sequence, specified by name in an AnimNodeSequence. Array is search from last to first element, so you can replace a particular sequence but putting a set containing the new version later in the array. You will need to call SetAnim again on nodes that may be affected by any changes you make to this array.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.AnimSet> AnimSets
     {
@@ -1811,8 +1795,7 @@ public partial class SkeletalMeshComponent : BmSDK.Engine.MeshComponent, BmSDK.I
     }
 
     /// <summary>
-    /// Temporary array of AnimSets that are used as a backup target when the engine needs to temporarily modify the
-    /// actor's animation set list. (e.g. Matinee playback)
+    /// Temporary array of AnimSets that are used as a backup target when the engine needs to temporarily modify the actor's animation set list. (e.g. Matinee playback)
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.AnimSet> TemporarySavedAnimSets
     {
@@ -1821,8 +1804,7 @@ public partial class SkeletalMeshComponent : BmSDK.Engine.MeshComponent, BmSDK.I
     }
 
     /// <summary>
-    /// Array of MorphTargetSets that will be looked in to find a particular MorphTarget, specified by name.
-    /// It is searched in the same way as the AnimSets array above.
+    /// Array of MorphTargetSets that will be looked in to find a particular MorphTarget, specified by name. It is searched in the same way as the AnimSets array above.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.MorphTargetSet> MorphSets
     {
@@ -1888,8 +1870,7 @@ public partial class SkeletalMeshComponent : BmSDK.Engine.MeshComponent, BmSDK.I
     }
 
     /// <summary>
-    /// This is the min LOD that this component will use. (e.g. if set to 2 then only 2+ LOD Models will be used.) This is useful to set on
-    /// meshes which are known to be a certain distance away and still want to have better LODs when zoomed in on them.
+    /// This is the min LOD that this component will use. (e.g. if set to 2 then only 2+ LOD Models will be used.) This is useful to set on meshes which are known to be a certain distance away and still want to have better LODs when zoomed in on them.
     /// </summary>
     public unsafe int MinLodModel
     {
@@ -2024,8 +2005,7 @@ public partial class SkeletalMeshComponent : BmSDK.Engine.MeshComponent, BmSDK.I
     }
 
     /// <summary>
-    /// Only instance Root Bone rigid body for physics. Mostly used by Vehicles.
-    /// Other Rigid Bodies are ignored for physics, but still considered for traces.
+    /// Only instance Root Bone rigid body for physics. Mostly used by Vehicles. Other Rigid Bodies are ignored for physics, but still considered for traces.
     /// </summary>
     public unsafe int bUseSingleBodyPhysics
     {
@@ -2040,9 +2020,7 @@ public partial class SkeletalMeshComponent : BmSDK.Engine.MeshComponent, BmSDK.I
     }
 
     /// <summary>
-    /// If non-zero, skeletal mesh component will not update kinematic bones and bone springs when distance factor is greater than this (or has not been rendered for a while).
-    /// This also turns off BlockRigidBody, so you do not get collisions with 'left behind' ragdoll setups. Items will fall through
-    /// the world if you move too far away from them and they are in RigigBody.
+    /// If non-zero, skeletal mesh component will not update kinematic bones and bone springs when distance factor is greater than this (or has not been rendered for a while). This also turns off BlockRigidBody, so you do not get collisions with 'left behind' ragdoll setups. Items will fall through the world if you move too far away from them and they are in RigigBody.
     /// </summary>
     public unsafe float MinDistFactorForKinematicUpdate
     {
@@ -2060,10 +2038,7 @@ public partial class SkeletalMeshComponent : BmSDK.Engine.MeshComponent, BmSDK.I
     }
 
     /// <summary>
-    /// When true, if owned by a PHYS_RigidBody Actor, skip all update (bones and bounds) when physics are asleep. This is a very top level
-    /// optimization flag for things we know are just physics (e.g. Kassets). Lots of things have physics on them that are asleep while the
-    /// actor moves around the level and then are woken up. Setting this flag to true will stop those actors from having any updates which is not
-    /// what we want in the general case.
+    /// When true, if owned by a PHYS_RigidBody Actor, skip all update (bones and bounds) when physics are asleep. This is a very top level optimization flag for things we know are just physics (e.g. Kassets). Lots of things have physics on them that are asleep while the actor moves around the level and then are woken up. Setting this flag to true will stop those actors from having any updates which is not what we want in the general case.
     /// </summary>
     public unsafe bool bSkipAllUpdateWhenPhysicsAsleep
     {
@@ -2130,10 +2105,9 @@ public partial class SkeletalMeshComponent : BmSDK.Engine.MeshComponent, BmSDK.I
 
     /// <summary>
     /// if TRUE, notify owning actor of root motion mode changes.
-    /// This calls the Actor.RootMotionModeChanged() event.
-    /// This is useful for synchronizing movements.
-    /// For intance, when using RMM_Translate, and the event is called, we know that root motion will kick in on next frame.
-    /// It is possible to kill in-game physics, and then use root motion seemlessly.
+    /// <br/>This calls the Actor.RootMotionModeChanged() event.
+    /// <br/>This is useful for synchronizing movements.
+    /// <br/>For intance, when using RMM_Translate, and the event is called, we know that root motion will kick in on next frame. It is possible to kill in-game physics, and then use root motion seemlessly.
     /// </summary>
     public unsafe bool bRootMotionModeChangeNotify
     {
@@ -2142,9 +2116,8 @@ public partial class SkeletalMeshComponent : BmSDK.Engine.MeshComponent, BmSDK.I
     }
 
     /// <summary>
-    /// if TRUE, the event RootMotionExtracted() will be called on this owning actor,
-    /// after root motion has been extracted, and before it's been used.
-    /// This notification can be used to alter extracted root motion before it is forwarded to physics.
+    /// if TRUE, the event RootMotionExtracted() will be called on this owning actor, after root motion has been extracted, and before it's been used.
+    /// <br/>This notification can be used to alter extracted root motion before it is forwarded to physics.
     /// </summary>
     public unsafe bool bRootMotionExtractedNotify
     {
@@ -2229,8 +2202,7 @@ public partial class SkeletalMeshComponent : BmSDK.Engine.MeshComponent, BmSDK.I
     }
 
     /// <summary>
-    /// If we should pass joint position to joints each frame, so that they can be used by motorized joints to drive the
-    /// ragdoll based on the animation.
+    /// If we should pass joint position to joints each frame, so that they can be used by motorized joints to drive the ragdoll based on the animation.
     /// </summary>
     public unsafe bool bUpdateJointsFromAnimation
     {
@@ -2257,8 +2229,7 @@ public partial class SkeletalMeshComponent : BmSDK.Engine.MeshComponent, BmSDK.I
     }
 
     /// <summary>
-    /// If true, attachments will be updated twice a frame - once in Tick and again when UpdateTransform is called.
-    /// This can resolve some 'frame behind' issues if an attachment need to be in the correct location for it's Tick, but at a cost.
+    /// If true, attachments will be updated twice a frame - once in Tick and again when UpdateTransform is called. This can resolve some 'frame behind' issues if an attachment need to be in the correct location for it's Tick, but at a cost.
     /// </summary>
     public unsafe bool bForceUpdateAttachmentsInTick
     {
@@ -2276,8 +2247,7 @@ public partial class SkeletalMeshComponent : BmSDK.Engine.MeshComponent, BmSDK.I
     }
 
     /// <summary>
-    /// If true, when this skeletal mesh overlaps a physics volume, each body of it will be tested against the volume, so only limbs
-    /// actually in the volume will be affected. Useful when gibbing bodies.
+    /// If true, when this skeletal mesh overlaps a physics volume, each body of it will be tested against the volume, so only limbs actually in the volume will be affected. Useful when gibbing bodies.
     /// </summary>
     public unsafe bool bPerBoneVolumeEffects
     {
@@ -2669,7 +2639,7 @@ public partial class SkeletalMeshComponent : BmSDK.Engine.MeshComponent, BmSDK.I
 
     /// <summary>
     /// If bClothBaseVelClamp is TRUE, amount of variance from base's velocity the cloth is allowed.
-    /// If bClothBaseVelInterp is TRUE, how fast cloth verts are pushed towards base velocity (0..1)
+    /// <br/>If bClothBaseVelInterp is TRUE, how fast cloth verts are pushed towards base velocity (0..1)
     /// </summary>
     public unsafe ref System.Numerics.Vector3 ClothBaseVelClampRange
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 1076);
@@ -2777,8 +2747,7 @@ public partial class SkeletalMeshComponent : BmSDK.Engine.MeshComponent, BmSDK.I
     }
 
     /// <summary>
-    /// Cloth parent indices contain the index of the original vertex when a vertex is created during tearing.
-    /// If it is an original vertex then the parent index is the same as the vertex index.
+    /// Cloth parent indices contain the index of the original vertex when a vertex is created during tearing. If it is an original vertex then the parent index is the same as the vertex index.
     /// </summary>
     public unsafe BmSDK.TArray<int> ClothMeshParentData
     {
@@ -3217,8 +3186,7 @@ public partial class SkeletalMeshComponent : BmSDK.Engine.MeshComponent, BmSDK.I
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.RSkeletalMeshComponent_Export.FBreathingFixer>(Ptr + 1688);
 
     /// <summary>
-    /// Editor only. Used for visualizing drawing order in Animset Viewer. If &lt; 1.0,
-    /// only the specified fraction of triangles will be rendered
+    /// Editor only. Used for visualizing drawing order in Animset Viewer. If &lt; 1.0, only the specified fraction of triangles will be rendered
     /// </summary>
     public unsafe float ProgressiveDrawingFraction
     {
@@ -3227,8 +3195,7 @@ public partial class SkeletalMeshComponent : BmSDK.Engine.MeshComponent, BmSDK.I
     }
 
     /// <summary>
-    /// Editor only. Used for manually selecting the alternate indices for
-    /// TRISORT_CustomLeftRight sections.
+    /// Editor only. Used for manually selecting the alternate indices for TRISORT_CustomLeftRight sections.
     /// </summary>
     public unsafe byte CustomSortAlternateIndexMode
     {

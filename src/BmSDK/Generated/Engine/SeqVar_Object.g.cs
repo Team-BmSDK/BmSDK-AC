@@ -86,8 +86,7 @@ public partial class SeqVar_Object : BmSDK.Engine.SequenceVariable, BmSDK.IGameO
 
     private static BmSDK.FName __name_GetObjectValue;
     /// <summary>
-    /// returns the object this variable is currently pointing to
-    /// if this variable represents a list of objects, only returns the first one
+    /// returns the object this variable is currently pointing to if this variable represents a list of objects, only returns the first one
     /// </summary>
     public unsafe virtual BmSDK.GameObject GetObjectValue()
     {

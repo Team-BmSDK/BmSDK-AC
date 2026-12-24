@@ -142,7 +142,7 @@ public partial class ParticleModuleParameterDynamic : BmSDK.Engine.ParticleModul
 
     /// <summary>
     /// EmitterDynamicParameterValue
-    /// Enumeration indicating the way a dynamic parameter should be set.
+    /// <br/>Enumeration indicating the way a dynamic parameter should be set.
     /// </summary>
     public enum EEmitterDynamicParameterValue : byte
     {

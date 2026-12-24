@@ -67,7 +67,7 @@ public partial class ParticleModuleOrbitBase : BmSDK.Engine.ParticleModule, BmSD
 
     /// <summary>
     /// If TRUE, distribution values will be retrieved using the EmitterTime.
-    /// If FALSE (default), they will be retrieved using the Particle.RelativeTime.
+    /// <br/>If FALSE (default), they will be retrieved using the Particle.RelativeTime.
     /// </summary>
     public unsafe bool bUseEmitterTime
     {

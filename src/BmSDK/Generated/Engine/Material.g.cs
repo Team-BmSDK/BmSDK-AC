@@ -214,8 +214,7 @@ public partial class Material : BmSDK.Engine.MaterialInterface, BmSDK.IGameObjec
     }
 
     /// <summary>
-    /// Allows the material to disable depth tests, which is only meaningful with translucent blend modes.
-    /// Disabling depth tests will make rendering significantly slower since no occluded pixels can get zculled.
+    /// Allows the material to disable depth tests, which is only meaningful with translucent blend modes. Disabling depth tests will make rendering significantly slower since no occluded pixels can get zculled.
     /// </summary>
     public unsafe bool bDisableDepthTest
     {
@@ -233,8 +232,7 @@ public partial class Material : BmSDK.Engine.MaterialInterface, BmSDK.IGameObjec
     }
 
     /// <summary>
-    /// Whether the material should receive dynamic dominant light shadows from static objects when the material is being lit by a light environment.
-    /// This is useful for character hair.
+    /// Whether the material should receive dynamic dominant light shadows from static objects when the material is being lit by a light environment. This is useful for character hair.
     /// </summary>
     public unsafe bool bTranslucencyReceiveDominantShadowsFromStatic
     {
@@ -243,8 +241,7 @@ public partial class Material : BmSDK.Engine.MaterialInterface, BmSDK.IGameObjec
     }
 
     /// <summary>
-    /// Whether the material should inherit the dynamic shadows that dominant lights are casting on opaque and masked materials behind this material.
-    /// This is useful for ground meshes using a translucent blend mode and depth biased alpha to hide seams.
+    /// Whether the material should inherit the dynamic shadows that dominant lights are casting on opaque and masked materials behind this material. This is useful for ground meshes using a translucent blend mode and depth biased alpha to hide seams.
     /// </summary>
     public unsafe bool bTranslucencyInheritDominantShadowsFromOpaque
     {
@@ -262,9 +259,8 @@ public partial class Material : BmSDK.Engine.MaterialInterface, BmSDK.IGameObjec
     }
 
     /// <summary>
-    /// Whether the material should use one-layer distortion, which can be cheaper than normal distortion for some primitive types (mainly fluid surfaces).
-    /// One layer distortion won't handle overlapping one layer distortion primitives correctly.
-    /// This causes an extra scene color resolve for the first primitive that uses one layer distortion and so should only be used in very specific circumstances.
+    /// Whether the material should use one-layer distortion, which can be cheaper than normal distortion for some primitive types (mainly fluid surfaces). One layer distortion won't handle overlapping one layer distortion primitives correctly.
+    /// <br/>This causes an extra scene color resolve for the first primitive that uses one layer distortion and so should only be used in very specific circumstances.
     /// </summary>
     public unsafe bool bUseOneLayerDistortion
     {
@@ -370,9 +366,7 @@ public partial class Material : BmSDK.Engine.MaterialInterface, BmSDK.IGameObjec
 
     /// <summary>
     /// This is a special usage flag that allows a material to be assignable to any primitive type.
-    /// This is useful for materials used by code to implement certain viewmodes, for example the default material or lighting only material.
-    /// The cost is that nearly 20x more shaders will be compiled for the material than the average material, which will greatly increase shader compile time and memory usage.
-    /// This flag should only be set when absolutely necessary, and is purposefully not exposed to the UI to prevent abuse.
+    /// <br/>This is useful for materials used by code to implement certain viewmodes, for example the default material or lighting only material. The cost is that nearly 20x more shaders will be compiled for the material than the average material, which will greatly increase shader compile time and memory usage. This flag should only be set when absolutely necessary, and is purposefully not exposed to the UI to prevent abuse.
     /// </summary>
     public unsafe bool bUsedAsSpecialEngineMaterial
     {
@@ -382,7 +376,7 @@ public partial class Material : BmSDK.Engine.MaterialInterface, BmSDK.IGameObjec
 
     /// <summary>
     /// Indicates that the material and its instances can be assigned to skeletal meshes.
-    /// This will result in the shaders required to support skeletal meshes being compiled which will increase shader compile time and memory usage.
+    /// <br/>This will result in the shaders required to support skeletal meshes being compiled which will increase shader compile time and memory usage.
     /// </summary>
     public unsafe bool bUsedWithSkeletalMesh
     {
@@ -451,8 +445,7 @@ public partial class Material : BmSDK.Engine.MaterialInterface, BmSDK.IGameObjec
     }
 
     /// <summary>
-    /// Gamma corrects the output of the base pass using the current render target's gamma value.
-    /// This must be set on materials used with UIScenes to get correct results.
+    /// Gamma corrects the output of the base pass using the current render target's gamma value. This must be set on materials used with UIScenes to get correct results.
     /// </summary>
     public unsafe bool bUsedWithGammaCorrection
     {
@@ -563,8 +556,7 @@ public partial class Material : BmSDK.Engine.MaterialInterface, BmSDK.IGameObjec
     }
 
     /// <summary>
-    /// Replaces analytical phong specular highlights on this material with an image based reflection,
-    /// Specified by the ImageReflection actors placed in the world. Only works in D3D11.
+    /// Replaces analytical phong specular highlights on this material with an image based reflection, Specified by the ImageReflection actors placed in the world. Only works in D3D11.
     /// </summary>
     public unsafe bool bUseImageBasedReflections
     {
@@ -697,16 +689,15 @@ public partial class Material : BmSDK.Engine.MaterialInterface, BmSDK.IGameObjec
 
     /// <summary>
     /// Use a custom light transfer equation to be factored with light color, attenuation and shadowing.
-    /// This is currently only used for Movable, Toggleable and Dominant light contribution.
-    /// LightVector can be used in this material input and will be set to the tangent space light direction of the current light being rendered.
+    /// <br/>This is currently only used for Movable, Toggleable and Dominant light contribution.
+    /// <br/>LightVector can be used in this material input and will be set to the tangent space light direction of the current light being rendered.
     /// </summary>
     public unsafe ref BmSDK.Engine.Material.FColorMaterialInput CustomLighting
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.Material.FColorMaterialInput>(Ptr + 472);
 
     /// <summary>
-    /// Use a custom diffuse factor for attenuation with lights that only support a diffuse term.
-    /// This should only be the diffuse color coefficient, and must not depend on LightVector.
-    /// This is currently used with skylights, SH lights, materials exported to lightmass and directional lightmap contribution.
+    /// Use a custom diffuse factor for attenuation with lights that only support a diffuse term. This should only be the diffuse color coefficient, and must not depend on LightVector.
+    /// <br/>This is currently used with skylights, SH lights, materials exported to lightmass and directional lightmap contribution.
     /// </summary>
     public unsafe ref BmSDK.Engine.Material.FColorMaterialInput CustomSkylightDiffuse
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.Material.FColorMaterialInput>(Ptr + 508);
@@ -806,13 +797,13 @@ public partial class Material : BmSDK.Engine.MaterialInterface, BmSDK.IGameObjec
 
     /// <summary>
     /// indexed by EMaterialShaderQuality
-    /// Set of compiled materials at all of the MaterialShaderQuality levels
+    /// <br/>Set of compiled materials at all of the MaterialShaderQuality levels
     /// </summary>
     public InlineArray<System.IntPtr> MaterialResources => new(2, Ptr + 1256, 4, this);
 
     /// <summary>
     /// indexed by EMaterialShaderQuality
-    /// Set of compiled materials at all of the MaterialShaderQuality levels
+    /// <br/>Set of compiled materials at all of the MaterialShaderQuality levels
     /// </summary>
     public unsafe System.IntPtr MaterialResources_0
     {
@@ -821,7 +812,7 @@ public partial class Material : BmSDK.Engine.MaterialInterface, BmSDK.IGameObjec
     }
     /// <summary>
     /// indexed by EMaterialShaderQuality
-    /// Set of compiled materials at all of the MaterialShaderQuality levels
+    /// <br/>Set of compiled materials at all of the MaterialShaderQuality levels
     /// </summary>
     public unsafe System.IntPtr MaterialResources_1
     {

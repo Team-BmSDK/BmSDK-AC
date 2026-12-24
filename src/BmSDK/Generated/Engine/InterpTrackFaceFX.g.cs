@@ -87,9 +87,7 @@ public partial class InterpTrackFaceFX : BmSDK.Engine.InterpTrack, BmSDK.IGameOb
     public partial record struct FFaceFXSoundCueKey
     {
         /// <summary>
-        /// Sound cue associated with this key's FaceFX sequence. Currently this is maintained automatically by
-        /// the editor and saved out when the map is saved to disk. The game requires the sound cue reference
-        /// in order to play FaceFX animations with audio.
+        /// Sound cue associated with this key's FaceFX sequence. Currently this is maintained automatically by the editor and saved out when the map is saved to disk. The game requires the sound cue reference in order to play FaceFX animations with audio.
         /// </summary>
         public unsafe BmSDK.Engine.SoundCue FaceFXSoundCue
         {

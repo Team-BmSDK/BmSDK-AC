@@ -103,11 +103,12 @@ public partial class ParticleModuleLocationPrimitiveCylinder : BmSDK.Engine.Part
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.DistributionFloat.FRawDistributionFloat>(Ptr + 148);
 
     /// <summary>
-    /// Determines particle particle system axis that should represent the height of the cylinder.
-    /// Can be one of the following:
-    /// PMLPC_HEIGHTAXIS_X Orient the height along the particle system X-axis.
-    /// PMLPC_HEIGHTAXIS_Y Orient the height along the particle system Y-axis.
-    /// PMLPC_HEIGHTAXIS_Z Orient the height along the particle system Z-axis.
+    /// Determines particle particle system axis that should represent the height of the cylinder. Can be one of the following:
+    /// <list type="bullet">
+    /// <item>PMLPC_HEIGHTAXIS_X Orient the height along the particle system X-axis.</item>
+    /// <item>PMLPC_HEIGHTAXIS_Y Orient the height along the particle system Y-axis.</item>
+    /// <item>PMLPC_HEIGHTAXIS_Z Orient the height along the particle system Z-axis.</item>
+    /// </list>
     /// </summary>
     public unsafe BmSDK.Engine.ParticleModuleLocationPrimitiveCylinder.CylinderHeightAxis HeightAxis
     {

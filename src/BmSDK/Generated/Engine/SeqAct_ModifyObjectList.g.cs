@@ -1,13 +1,9 @@
 namespace BmSDK.Engine;
 
 /// <summary>
-/// A ModifyObjectList Action is used to manipulate an ObjectListVar or a set
-/// of ObjectListVars.
+/// A ModifyObjectList Action is used to manipulate an ObjectListVar or a set of ObjectListVars.
 /// <para/>
-/// Basically, a ModifyObjectList Action should be thought of as the operations
-/// that can be done to a set of ObjectLists. You have the Action point to a set of
-/// ObjectLists and then you use the normal kismet firing of events to
-/// cause the Action to affect the Lists.
+/// Basically, a ModifyObjectList Action should be thought of as the operations that can be done to a set of ObjectLists. You have the Action point to a set of ObjectLists and then you use the normal kismet firing of events to cause the Action to affect the Lists.
 /// <para/>
 /// The action provides a number of actions:
 /// <para/>

@@ -300,15 +300,13 @@ public partial class LightComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FOctreeElementId>(Ptr + 208);
 
     /// <summary>
-    /// GUID used to associate a light component with precomputed shadowing information across levels.
-    /// The GUID changes whenever the light position changes.
+    /// GUID used to associate a light component with precomputed shadowing information across levels. The GUID changes whenever the light position changes.
     /// </summary>
     public unsafe ref BmSDK.GameObject.FGuid LightGuid
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FGuid>(Ptr + 216);
 
     /// <summary>
-    /// GUID used to associate a light component with precomputed shadowing information across levels.
-    /// The GUID changes whenever any of the lighting relevant properties changes.
+    /// GUID used to associate a light component with precomputed shadowing information across levels. The GUID changes whenever any of the lighting relevant properties changes.
     /// </summary>
     public unsafe ref BmSDK.GameObject.FGuid LightmapGuid
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FGuid>(Ptr + 220);
@@ -324,7 +322,7 @@ public partial class LightComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
 
     /// <summary>
     /// The light function to be applied to this light.
-    /// Note that only non-lightmapped lights (UseDirectLightMap=False) can have a light function.
+    /// <br/>Note that only non-lightmapped lights (UseDirectLightMap=False) can have a light function.
     /// </summary>
     public unsafe BmSDK.Engine.LightFunction Function
     {
@@ -396,9 +394,7 @@ public partial class LightComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
     }
 
     /// <summary>
-    /// If enabled and the light casts modulated shadows, this will cause self-shadowing of shadows rendered from this light to use normal shadow blending.
-    /// This is useful to get better quality self shadowing while still having a shadow on the lightmapped environment.
-    /// When enabled it incurs most of the rendering overhead of both approaches combined.
+    /// If enabled and the light casts modulated shadows, this will cause self-shadowing of shadows rendered from this light to use normal shadow blending. This is useful to get better quality self shadowing while still having a shadow on the lightmapped environment. When enabled it incurs most of the rendering overhead of both approaches combined.
     /// </summary>
     public unsafe bool bNonModulatedSelfShadowing
     {
@@ -425,8 +421,7 @@ public partial class LightComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
     }
 
     /// <summary>
-    /// Whether the light should cast shadows as if it was movable, regardless of its class.
-    /// This is useful for gameplay lights dynamically spawned and attached to a static actor.
+    /// Whether the light should cast shadows as if it was movable, regardless of its class. This is useful for gameplay lights dynamically spawned and attached to a static actor.
     /// </summary>
     public unsafe bool bForceDynamicLight
     {
@@ -547,7 +542,7 @@ public partial class LightComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
 
     /// <summary>
     /// The light environment which the light affects.
-    /// NULL represents an implicit default light environment including all primitives and lights with LightEnvironment=NULL.
+    /// <br/>NULL represents an implicit default light environment including all primitives and lights with LightEnvironment=NULL.
     /// </summary>
     public unsafe BmSDK.Engine.LightEnvironmentComponent LightEnvironment
     {
@@ -592,13 +587,8 @@ public partial class LightComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
     }
 
     /// <summary>
-    /// This is the classification of this light. This is used for placing a light for an explicit
-    /// purpose. Basically you can now have "type" information with lights and understand the
-    /// intent of why a light was placed. This is very useful for content people getting maps
-    /// from others and understanding why there is a dynamic affect light in the middle of the world
-    /// with a radius of 32k! And also useful for being able to do searches such as the following:
-    /// show me all lights which effect dynamic objects. Now show me the set of lights which are
-    /// not explicitly set as Dynamic Affecting lights.
+    /// This is the classification of this light. This is used for placing a light for an explicit purpose. Basically you can now have "type" information with lights and understand the intent of why a light was placed. This is very useful for content people getting maps from others and understanding why there is a dynamic affect light in the middle of the world with a radius of 32k! And also useful for being able to do searches such as the following:
+    /// <br/>show me all lights which effect dynamic objects. Now show me the set of lights which are not explicitly set as Dynamic Affecting lights.
     /// </summary>
     public unsafe BmSDK.Engine.LightComponent.ELightAffectsClassification LightAffectsClassification
     {
@@ -680,8 +670,7 @@ public partial class LightComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
 
     /// <summary>
     /// Override for min dimensions (in texels) allowed for rendering shadow subject depths.
-    /// This also controls shadow fading, once the shadow resolution reaches MinShadowResolution it will be faded out completely.
-    /// A value of 0 defaults to MinShadowResolution in SystemSettings.
+    /// <br/>This also controls shadow fading, once the shadow resolution reaches MinShadowResolution it will be faded out completely. A value of 0 defaults to MinShadowResolution in SystemSettings.
     /// </summary>
     public unsafe int MinShadowResolution
     {
@@ -690,8 +679,7 @@ public partial class LightComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
     }
 
     /// <summary>
-    /// Override for max square dimensions (in texels) allowed for rendering shadow subject depths.
-    /// A value of 0 defaults to MaxShadowResolution in SystemSettings.
+    /// Override for max square dimensions (in texels) allowed for rendering shadow subject depths. A value of 0 defaults to MaxShadowResolution in SystemSettings.
     /// </summary>
     public unsafe int MaxShadowResolution
     {
@@ -700,9 +688,7 @@ public partial class LightComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
     }
 
     /// <summary>
-    /// Resolution in texels below which shadows begin to be faded out.
-    /// Once the shadow resolution reaches MinShadowResolution it will be faded out completely.
-    /// A value of 0 defaults to ShadowFadeResolution in SystemSettings.
+    /// Resolution in texels below which shadows begin to be faded out. Once the shadow resolution reaches MinShadowResolution it will be faded out completely. A value of 0 defaults to ShadowFadeResolution in SystemSettings.
     /// </summary>
     public unsafe int ShadowFadeResolution
     {
@@ -732,8 +718,7 @@ public partial class LightComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
     }
 
     /// <summary>
-    /// Scales additive color near the light source. A value of 0 will result in no additive term.
-    /// If BloomScale is 0 and OcclusionMaskDarkness is 1, light shafts will effectively be disabled.
+    /// Scales additive color near the light source. A value of 0 will result in no additive term. If BloomScale is 0 and OcclusionMaskDarkness is 1, light shafts will effectively be disabled.
     /// </summary>
     public unsafe float BloomScale
     {
@@ -752,8 +737,7 @@ public partial class LightComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
 
     /// <summary>
     /// Scene color luminance must be less than this to receive bloom from light shafts.
-    /// This behaves like Photoshop's screen blend mode and prevents over-saturation from adding bloom to already bright areas.
-    /// The default value of 1 means that a pixel with a luminance of 1 won't receive any bloom, but a pixel with a luminance of .5 will receive half bloom.
+    /// <br/>This behaves like Photoshop's screen blend mode and prevents over-saturation from adding bloom to already bright areas. The default value of 1 means that a pixel with a luminance of 1 won't receive any bloom, but a pixel with a luminance of .5 will receive half bloom.
     /// </summary>
     public unsafe float BloomScreenBlendThreshold
     {
@@ -777,8 +761,7 @@ public partial class LightComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameOb
     }
 
     /// <summary>
-    /// Controls how dark the occlusion masking is, a value of .5 would mean that an occlusion of 0 only darkens underlying color by half.
-    /// A value of 1 results in no darkening term. If BloomScale is 0 and OcclusionMaskDarkness is 1, light shafts will effectively be disabled.
+    /// Controls how dark the occlusion masking is, a value of .5 would mean that an occlusion of 0 only darkens underlying color by half. A value of 1 results in no darkening term. If BloomScale is 0 and OcclusionMaskDarkness is 1, light shafts will effectively be disabled.
     /// </summary>
     public unsafe float OcclusionMaskDarkness
     {

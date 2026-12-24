@@ -1,8 +1,7 @@
 namespace BmSDK.Engine;
 
 /// <summary>
-/// A location module that uses particles from another emitters particles as
-/// spawn points for its particles.
+/// A location module that uses particles from another emitters particles as spawn points for its particles.
 /// </summary>
 public partial class ParticleModuleLocationEmitter : BmSDK.Engine.ParticleModuleLocationBase, BmSDK.IGameObject
 {
@@ -91,10 +90,11 @@ public partial class ParticleModuleLocationEmitter : BmSDK.Engine.ParticleModule
     }
 
     /// <summary>
-    /// The method to use when selecting a spawn target particle from the emitter.
-    /// Can be one of the following:
-    /// ELESM_Random Randomly select a particle from the source emitter.
-    /// ELESM_Sequential Step through each particle from the source emitter in order.
+    /// The method to use when selecting a spawn target particle from the emitter. Can be one of the following:
+    /// <list type="bullet">
+    /// <item>ELESM_Random Randomly select a particle from the source emitter.</item>
+    /// <item>ELESM_Sequential Step through each particle from the source emitter in order.</item>
+    /// </list>
     /// </summary>
     public unsafe BmSDK.Engine.ParticleModuleLocationEmitter.ELocationEmitterSelectionMethod SelectionMethod
     {

@@ -78,9 +78,7 @@ public partial class ParticleModule : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// If TRUE, the module will attempt to get the seed from the owner
-        /// instance. If that fails, it will fall back to getting it from
-        /// the RandomSeeds array.
+        /// If TRUE, the module will attempt to get the seed from the owner instance. If that fails, it will fall back to getting it from the RandomSeeds array.
         /// </summary>
         public unsafe bool bGetSeedFromInstance
         {
@@ -89,8 +87,7 @@ public partial class ParticleModule : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// If TRUE, the seed value retrieved from teh instance will be an
-        /// index into the array of seeds.
+        /// If TRUE, the seed value retrieved from teh instance will be an index into the array of seeds.
         /// </summary>
         public unsafe bool bInstanceSeedIsIndex
         {
@@ -99,9 +96,7 @@ public partial class ParticleModule : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// If TRUE, then reset the seed upon the emitter looping.
-        /// For looping environmental effects this should likely be set to FALSE to avoid
-        /// a repeating pattern.
+        /// If TRUE, then reset the seed upon the emitter looping. For looping environmental effects this should likely be set to FALSE to avoid a repeating pattern.
         /// </summary>
         public unsafe bool bResetSeedOnEmitterLooping
         {
@@ -110,8 +105,7 @@ public partial class ParticleModule : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// The random seed values to utilize for the module.
-        /// More than 1 means the instance will randomly select one.
+        /// The random seed values to utilize for the module. More than 1 means the instance will randomly select one.
         /// </summary>
         public unsafe BmSDK.TArray<int> RandomSeeds
         {
@@ -121,8 +115,7 @@ public partial class ParticleModule : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Particle Selection Method, for any emitters that utilize particles
-    /// as the source points.
+    /// Particle Selection Method, for any emitters that utilize particles as the source points.
     /// </summary>
     public enum EParticleSourceSelectionMethod : byte
     {
@@ -139,8 +132,7 @@ public partial class ParticleModule : BmSDK.GameObject, BmSDK.IGameObject
 
     /// <summary>
     /// ModuleType
-    /// Indicates the kind of emitter the module can be applied to.
-    /// ie, EPMT_Beam - only applies to beam emitters.
+    /// <br/>Indicates the kind of emitter the module can be applied to. ie, EPMT_Beam - only applies to beam emitters.
     /// <para/>
     /// The TypeData field is present to speed up finding the TypeData module.
     /// </summary>
@@ -266,9 +258,7 @@ public partial class ParticleModule : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// If TRUE, this flag indicates that auto-generation for LOD will result in
-    /// an exact duplicate of the module, regardless of the percentage.
-    /// If FALSE, it will result in a module with different settings.
+    /// If TRUE, this flag indicates that auto-generation for LOD will result in an exact duplicate of the module, regardless of the percentage. If FALSE, it will result in a module with different settings.
     /// </summary>
     public unsafe bool LODDuplicate
     {
@@ -295,11 +285,9 @@ public partial class ParticleModule : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// The LOD levels this module is present in.
-    /// Bit-flags are used to indicate validity for a given LOD level.
-    /// For example, if
-    /// ((1 &lt;&lt; Level) &amp; LODValidity) != 0
-    /// then the module is used in that LOD.
+    /// The LOD levels this module is present in. Bit-flags are used to indicate validity for a given LOD level. For example, if
+    /// <br/>((1 &lt;&lt; Level) &amp; LODValidity) != 0
+    /// <br/>then the module is used in that LOD.
     /// </summary>
     public unsafe byte LODValidity
     {
@@ -308,8 +296,7 @@ public partial class ParticleModule : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// The color to draw the modules curves in the curve editor.
-    /// If bCurvesAsColor is TRUE, it overrides this value.
+    /// The color to draw the modules curves in the curve editor. If bCurvesAsColor is TRUE, it overrides this value.
     /// </summary>
     public unsafe ref BmSDK.GameObject.FColor ModuleEditorColor
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FColor>(Ptr + 52);

@@ -112,8 +112,7 @@ public partial class UberPostProcessEffect : BmSDK.Engine.DOFBloomMotionBlurEffe
     }
 
     /// <summary>
-    /// This tonemapper property allows to specify the HDR brightness value that is mapping to the maximum LDR value. Brighter values will be
-    /// mapped to white (good values are in the range 2 to 16). Only affects the "Customizable" tonemapper.
+    /// This tonemapper property allows to specify the HDR brightness value that is mapping to the maximum LDR value. Brighter values will be mapped to white (good values are in the range 2 to 16). Only affects the "Customizable" tonemapper.
     /// </summary>
     public unsafe float TonemapperRange
     {
@@ -122,9 +121,7 @@ public partial class UberPostProcessEffect : BmSDK.Engine.DOFBloomMotionBlurEffe
     }
 
     /// <summary>
-    /// This tonemapper property allows to adjust the mapping of the darker colors (tonemapper toe).
-    /// As the adjustment is independent per color channel it can introduce slight shifts color and saturation changes.
-    /// Only affects the "Customizable" tonemapper.
+    /// This tonemapper property allows to adjust the mapping of the darker colors (tonemapper toe). As the adjustment is independent per color channel it can introduce slight shifts color and saturation changes. Only affects the "Customizable" tonemapper.
     /// <br/>0=linear .. 1=crushed darks (more filmic)
     /// </summary>
     public unsafe float TonemapperToeFactor
@@ -135,7 +132,7 @@ public partial class UberPostProcessEffect : BmSDK.Engine.DOFBloomMotionBlurEffe
 
     /// <summary>
     /// Scale the input for the tonemapper. Only used if a tonemapper is specified.
-    /// &gt;=0, 0:black, 1(default), &gt;1 brighter
+    /// <br/>&gt;=0, 0:black, 1(default), &gt;1 brighter
     /// </summary>
     public unsafe float TonemapperScale
     {
@@ -144,9 +141,7 @@ public partial class UberPostProcessEffect : BmSDK.Engine.DOFBloomMotionBlurEffe
     }
 
     /// <summary>
-    /// The radius of the soft edge for motion blur. A value bigger than 0 enables the soft edge motion blur. The method improves motion blur
-    /// by blurring the silhuette of moving objects. The method works in screen space. Therefore the performance of the method only depends
-    /// on screen size, not on the object/vertex/triangle count.
+    /// The radius of the soft edge for motion blur. A value bigger than 0 enables the soft edge motion blur. The method improves motion blur by blurring the silhuette of moving objects. The method works in screen space. Therefore the performance of the method only depends on screen size, not on the object/vertex/triangle count.
     /// </summary>
     public unsafe float MotionBlurSoftEdgeKernelSize
     {
@@ -181,9 +176,7 @@ public partial class UberPostProcessEffect : BmSDK.Engine.DOFBloomMotionBlurEffe
     /// <summary>
     /// To adjust the bloom to get an extra inner, more sharp glow.
     /// <br/>0=off
-    /// If this feature is used, it might costs additional performance depending on the bloom radius.
-    /// However in some cases it might get faster as the bigger radius is done in lower resolution.
-    /// The actual weight is computed as the ratio between all bloom weights.
+    /// <br/>If this feature is used, it might costs additional performance depending on the bloom radius. However in some cases it might get faster as the bigger radius is done in lower resolution. The actual weight is computed as the ratio between all bloom weights.
     /// </summary>
     public unsafe float BloomWeightSmall
     {
@@ -192,10 +185,8 @@ public partial class UberPostProcessEffect : BmSDK.Engine.DOFBloomMotionBlurEffe
     }
 
     /// <summary>
-    /// To adjust the bloom shape to reduce the extra inner and outer weight.
-    /// Should be bigger than 0.
-    /// However in some cases it might get faster as the bigger radius is done in lower resolution.
-    /// The actual weight is computed as the ratio between all bloom weights.
+    /// To adjust the bloom shape to reduce the extra inner and outer weight. Should be bigger than 0.
+    /// <br/>However in some cases it might get faster as the bigger radius is done in lower resolution. The actual weight is computed as the ratio between all bloom weights.
     /// </summary>
     public unsafe float BloomWeightMedium
     {
@@ -206,9 +197,7 @@ public partial class UberPostProcessEffect : BmSDK.Engine.DOFBloomMotionBlurEffe
     /// <summary>
     /// To adjust the bloom to get an extra outer, more wide spread glow.
     /// <br/>0=off
-    /// If this feature is used, it might costs additional performance depending on the bloom radius.
-    /// However in some cases it might get faster as the bigger radius is done in lower resolution.
-    /// The actual weight is computed as the ratio between all bloom weights.
+    /// <br/>If this feature is used, it might costs additional performance depending on the bloom radius. However in some cases it might get faster as the bigger radius is done in lower resolution. The actual weight is computed as the ratio between all bloom weights.
     /// </summary>
     public unsafe float BloomWeightLarge
     {
@@ -217,8 +206,7 @@ public partial class UberPostProcessEffect : BmSDK.Engine.DOFBloomMotionBlurEffe
     }
 
     /// <summary>
-    /// Scales the small kernel size. A good number is in the range from 0.1 to 0.5.
-    /// This property is only used if BloomWeightSmall specifies some weight.
+    /// Scales the small kernel size. A good number is in the range from 0.1 to 0.5. This property is only used if BloomWeightSmall specifies some weight.
     /// </summary>
     public unsafe float BloomSizeScaleSmall
     {
@@ -236,8 +224,7 @@ public partial class UberPostProcessEffect : BmSDK.Engine.DOFBloomMotionBlurEffe
     }
 
     /// <summary>
-    /// Scales the large kernel size. A good number is in the range from 2 to 4.
-    /// This property is only used if BloomWeightLarge specifies some weight.
+    /// Scales the large kernel size. A good number is in the range from 2 to 4. This property is only used if BloomWeightLarge specifies some weight.
     /// </summary>
     public unsafe float BloomSizeScaleLarge
     {

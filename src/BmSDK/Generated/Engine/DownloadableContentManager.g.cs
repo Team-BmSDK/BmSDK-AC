@@ -1,8 +1,7 @@
 namespace BmSDK.Engine;
 
 /// <summary>
-/// This object is responsible for the installation and removal of
-/// downloadable content
+/// This object is responsible for the installation and removal of downloadable content
 /// </summary>
 public partial class DownloadableContentManager : BmSDK.GameObject, BmSDK.IGameObject
 {
@@ -89,8 +88,7 @@ public partial class DownloadableContentManager : BmSDK.GameObject, BmSDK.IGameO
 
     private static BmSDK.FName __name_RefreshDLC;
     /// <summary>
-    /// Delegate used when content is changed (add or deletion) for any user or
-    /// when any storage devices are changed
+    /// Delegate used when content is changed (add or deletion) for any user or when any storage devices are changed
     /// </summary>
     public unsafe virtual void RefreshDLC()
     {

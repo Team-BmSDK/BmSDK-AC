@@ -77,10 +77,7 @@ public partial class ParticleModuleEventReceiverSpawn : BmSDK.Engine.ParticleMod
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.DistributionFloat.FRawDistributionFloat>(Ptr + 68);
 
     /// <summary>
-    /// For Death-based event receiving, if this is TRUE, it indicates that the
-    /// ParticleTime of the event should be used to look-up the SpawnCount.
-    /// Otherwise (and in all other events received), use the emitter time of
-    /// the event.
+    /// For Death-based event receiving, if this is TRUE, it indicates that the ParticleTime of the event should be used to look-up the SpawnCount. Otherwise (and in all other events received), use the emitter time of the event.
     /// </summary>
     public unsafe bool bUseParticleTime
     {
@@ -89,8 +86,7 @@ public partial class ParticleModuleEventReceiverSpawn : BmSDK.Engine.ParticleMod
     }
 
     /// <summary>
-    /// If TRUE, use the location of the particle system component for spawning.
-    /// if FALSE (default), use the location of the particle event.
+    /// If TRUE, use the location of the particle system component for spawning. if FALSE (default), use the location of the particle event.
     /// </summary>
     public unsafe bool bUsePSysLocation
     {
@@ -99,8 +95,7 @@ public partial class ParticleModuleEventReceiverSpawn : BmSDK.Engine.ParticleMod
     }
 
     /// <summary>
-    /// If TRUE, use the velocity of the dying particle as the start velocity of
-    /// the spawned particle.
+    /// If TRUE, use the velocity of the dying particle as the start velocity of the spawned particle.
     /// </summary>
     public unsafe bool bInheritVelocity
     {

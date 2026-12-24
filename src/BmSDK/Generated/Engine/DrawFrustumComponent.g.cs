@@ -78,7 +78,7 @@ public partial class DrawFrustumComponent : BmSDK.Engine.PrimitiveComponent, BmS
 
     /// <summary>
     /// Angle of longest dimension of view shape.
-    /// If the angle is 0 then an orthographic projection is used
+    /// <br/>If the angle is 0 then an orthographic projection is used
     /// </summary>
     public unsafe float FrustumAngle
     {

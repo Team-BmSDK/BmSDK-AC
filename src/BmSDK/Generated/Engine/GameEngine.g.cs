@@ -297,8 +297,7 @@ public partial class GameEngine : BmSDK.Engine._Engine, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// set for one tick after completely loading and initializing a new world
-    /// (regardless of whether it's LoadMap() or seamless travel)
+    /// set for one tick after completely loading and initializing a new world (regardless of whether it's LoadMap() or seamless travel)
     /// </summary>
     public unsafe bool bWorldWasLoadedThisTick
     {
@@ -317,7 +316,7 @@ public partial class GameEngine : BmSDK.Engine._Engine, BmSDK.IGameObject
 
     /// <summary>
     /// If true - clear all AnimSet LinkupCaches during map load.
-    /// You need to do this is the set of skeletal meshes that you are playing anims on is not bounded.
+    /// <br/>You need to do this is the set of skeletal meshes that you are playing anims on is not bounded.
     /// </summary>
     public unsafe bool bClearAnimSetLinkupCachesOnLoadMap
     {
@@ -383,8 +382,7 @@ public partial class GameEngine : BmSDK.Engine._Engine, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Array of package/ level names that need to be loaded for the pending map change. First level in that array is
-    /// going to be made a fake persistent one by using ULevelStreamingPersistent.
+    /// Array of package/ level names that need to be loaded for the pending map change. First level in that array is going to be made a fake persistent one by using ULevelStreamingPersistent.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.FName> LevelsToLoadForPendingMapChange
     {

@@ -1,10 +1,7 @@
 namespace BmSDK.Engine;
 
 /// <summary>
-/// This is a special type of actor used as the container for a large number of LightComponents on the console. This
-/// actor is created only during the console cooking process so cannot be placed by designers in the editor. It replaces
-/// multiple normal static Light actors in content which has been cooked for the a console platform, becoming the owner for
-/// those Light's LightComponent.
+/// This is a special type of actor used as the container for a large number of LightComponents on the console. This actor is created only during the console cooking process so cannot be placed by designers in the editor. It replaces multiple normal static Light actors in content which has been cooked for the a console platform, becoming the owner for those Light's LightComponent.
 /// </summary>
 public partial class StaticLightCollectionActor : BmSDK.Engine.Light, BmSDK.IGameObject
 {
@@ -86,8 +83,7 @@ public partial class StaticLightCollectionActor : BmSDK.Engine.Light, BmSDK.IGam
     }
 
     /// <summary>
-    /// The maximum number of LightComponents that can be attached to this actor. Once this number has been reached, a
-    /// new StaticLightCollectionActor will be created.
+    /// The maximum number of LightComponents that can be attached to this actor. Once this number has been reached, a new StaticLightCollectionActor will be created.
     /// </summary>
     public unsafe int MaxLightComponents
     {

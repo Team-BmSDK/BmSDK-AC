@@ -1,8 +1,7 @@
 namespace BmSDK.Engine;
 
 /// <summary>
-/// A material expression that routes particle emitter parameters to the
-/// material.
+/// A material expression that routes particle emitter parameters to the material.
 /// </summary>
 public partial class MaterialExpressionDynamicParameter : BmSDK.Engine.MaterialExpression, BmSDK.IGameObject
 {
@@ -76,8 +75,7 @@ public partial class MaterialExpressionDynamicParameter : BmSDK.Engine.MaterialE
 
     /// <summary>
     /// The names of the parameters.
-    /// These will show up in Cascade when editing a particle system
-    /// that uses the material it is in...
+    /// <br/>These will show up in Cascade when editing a particle system that uses the material it is in...
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.FString> ParamNames
     {

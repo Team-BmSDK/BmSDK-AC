@@ -72,8 +72,7 @@ public partial class ParticleSystemComponent : BmSDK.Engine.PrimitiveComponent, 
 
     private static BmSDK.Function __fn_SetActive;
     /// <summary>
-    /// calls ActivateSystem() or DeactivateSystem() only if the component is not already activated/deactivated
-    /// necessary because ActivateSystem() resets already active emitters so it shouldn't be called multiple times on looping effects
+    /// calls ActivateSystem() or DeactivateSystem() only if the component is not already activated/deactivated necessary because ActivateSystem() resets already active emitters so it shouldn't be called multiple times on looping effects
     /// </summary>
     /// <param name="bNowActive">
     /// whether the system should be active
@@ -378,9 +377,7 @@ public partial class ParticleSystemComponent : BmSDK.Engine.PrimitiveComponent, 
 
     private static BmSDK.Function __fn_SetKillOnCompleted;
     /// <summary>
-    /// SetKillOnDeactivate is used to set the KillOnCompleted( flag. If true, when
-    /// the particle system is completed, it will immediately kill the emitter
-    /// instance.
+    /// SetKillOnDeactivate is used to set the KillOnCompleted( flag. If true, when the particle system is completed, it will immediately kill the emitter instance.
     /// <para/>
     /// Set this to true for cached ParticleSystems
     /// </summary>
@@ -410,10 +407,7 @@ public partial class ParticleSystemComponent : BmSDK.Engine.PrimitiveComponent, 
 
     private static BmSDK.Function __fn_SetKillOnDeactivate;
     /// <summary>
-    /// SetKillOnDeactivate is used to set the KillOnDeactivate flag. If true, when
-    /// the particle system is deactivated, it will immediately kill the emitter
-    /// instance. If false, the emitter instance live particles will complete their
-    /// lifetime.
+    /// SetKillOnDeactivate is used to set the KillOnDeactivate flag. If true, when the particle system is deactivated, it will immediately kill the emitter instance. If false, the emitter instance live particles will complete their lifetime.
     /// <para/>
     /// Set this to true for cached ParticleSystems
     /// </summary>
@@ -958,13 +952,11 @@ public partial class ParticleSystemComponent : BmSDK.Engine.PrimitiveComponent, 
         /// </summary>
         PRS_Disabled = 0,
         /// <summary>
-        /// Capture all particle data to the clip specified by ReplayClipIDNumber. The frame to capture
-        /// must be specified using the ReplayFrameIndex
+        /// Capture all particle data to the clip specified by ReplayClipIDNumber. The frame to capture must be specified using the ReplayFrameIndex
         /// </summary>
         PRS_Capturing = 1,
         /// <summary>
-        /// Replay captured particle state from the clip specified by ReplayClipIDNumber. The frame to play
-        /// must be specified using the ReplayFrameIndex
+        /// Replay captured particle state from the clip specified by ReplayClipIDNumber. The frame to play must be specified using the ReplayFrameIndex
         /// </summary>
         PRS_Replaying = 2,
         PRS_MAX = 3,
@@ -1129,8 +1121,7 @@ public partial class ParticleSystemComponent : BmSDK.Engine.PrimitiveComponent, 
     }
 
     /// <summary>
-    /// The static mesh components for a mesh emitter.
-    /// This is to prevent the SMCs from being garbage collected.
+    /// The static mesh components for a mesh emitter. This is to prevent the SMCs from being garbage collected.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.StaticMeshComponent> SMComponents
     {
@@ -1139,8 +1130,7 @@ public partial class ParticleSystemComponent : BmSDK.Engine.PrimitiveComponent, 
     }
 
     /// <summary>
-    /// The static mesh MaterialInterfaces for a mesh emitter.
-    /// This is to prevent them from being garbage collected.
+    /// The static mesh MaterialInterfaces for a mesh emitter. This is to prevent them from being garbage collected.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.MaterialInterface> SMMaterialInterfaces
     {
@@ -1149,8 +1139,7 @@ public partial class ParticleSystemComponent : BmSDK.Engine.PrimitiveComponent, 
     }
 
     /// <summary>
-    /// The skeletal mesh components used with the socket location module.
-    /// This is to prevent them from being garbage collected.
+    /// The skeletal mesh components used with the socket location module. This is to prevent them from being garbage collected.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.SkeletalMeshComponent> SkelMeshComponents
     {
@@ -1226,10 +1215,8 @@ public partial class ParticleSystemComponent : BmSDK.Engine.PrimitiveComponent, 
 
     /// <summary>
     /// INTERNAL
-    /// Set to TRUE when InitParticles has been called.
-    /// Set to FALSE when ResetParticles has been called.
-    /// Used to quick-out of Tick and Render calls
-    /// (when caching PSysComps and emitter instances).
+    /// <br/>Set to TRUE when InitParticles has been called.
+    /// <br/>Set to FALSE when ResetParticles has been called. Used to quick-out of Tick and Render calls (when caching PSysComps and emitter instances).
     /// </summary>
     public unsafe bool bIsActive
     {
@@ -1253,11 +1240,9 @@ public partial class ParticleSystemComponent : BmSDK.Engine.PrimitiveComponent, 
     /// bCanBeCachedInPool
     /// <para/>
     /// If this is true, when the PSC completes it will do the following:
-    /// bHidden = TRUE
+    /// <br/>bHidden = TRUE
     /// <para/>
-    /// This is used for Particles which are cached in a pool where you need
-    /// to make certain to NOT kill off the EmitterInstances so we do not
-    /// re allocate.
+    /// This is used for Particles which are cached in a pool where you need to make certain to NOT kill off the EmitterInstances so we do not re allocate.
     /// <para/>
     /// See: ActivateSystem() where it rewinds the indiv emitters if they need it
     /// </summary>
@@ -1277,8 +1262,7 @@ public partial class ParticleSystemComponent : BmSDK.Engine.PrimitiveComponent, 
     }
 
     /// <summary>
-    /// Flag indicating that dynamic updating of render data should NOT occur during Tick.
-    /// This is used primarily to allow for warming up and simulated effects to a certain state.
+    /// Flag indicating that dynamic updating of render data should NOT occur during Tick. This is used primarily to allow for warming up and simulated effects to a certain state.
     /// </summary>
     public unsafe bool bSkipUpdateDynamicDataDuringTick
     {
@@ -1359,8 +1343,7 @@ public partial class ParticleSystemComponent : BmSDK.Engine.PrimitiveComponent, 
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 480);
 
     /// <summary>
-    /// Array holding name instance parameters for this ParticleSystemComponent.
-    /// Parameters can be used in Cascade using DistributionFloat/VectorParticleParameters.
+    /// Array holding name instance parameters for this ParticleSystemComponent. Parameters can be used in Cascade using DistributionFloat/VectorParticleParameters.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.ParticleSystemComponent.FParticleSysParam> InstanceParameters
     {
@@ -1387,8 +1370,7 @@ public partial class ParticleSystemComponent : BmSDK.Engine.PrimitiveComponent, 
     }
 
     /// <summary>
-    /// Number of seconds of emitter not being rendered that need to pass before it
-    /// no longer gets ticked/ becomes inactive.
+    /// Number of seconds of emitter not being rendered that need to pass before it no longer gets ticked/ becomes inactive.
     /// </summary>
     public unsafe float SecondsBeforeInactive
     {
@@ -1406,8 +1388,7 @@ public partial class ParticleSystemComponent : BmSDK.Engine.PrimitiveComponent, 
     }
 
     /// <summary>
-    /// Time between forced UpdateTransforms for systems that use dynamically calculated bounds,
-    /// Which is effectively how often the bounds are shrunk.
+    /// Time between forced UpdateTransforms for systems that use dynamically calculated bounds, Which is effectively how often the bounds are shrunk.
     /// </summary>
     public unsafe float MaxTimeBeforeForceUpdateTransform
     {

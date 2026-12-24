@@ -71,10 +71,7 @@ public partial class SkeletalMeshSocket : BmSDK.GameObject, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// Defines a named attachment location on the SkeletalMesh.
-    /// These are set up in editor and used as a shortcut instead of specifying
-    /// everything explicitly to AttachComponent in the SkeletalMeshComponent.
-    /// The Outer of a SkeletalMeshSocket should always be the SkeletalMesh.
+    /// Defines a named attachment location on the SkeletalMesh. These are set up in editor and used as a shortcut instead of specifying everything explicitly to AttachComponent in the SkeletalMeshComponent. The Outer of a SkeletalMeshSocket should always be the SkeletalMesh.
     /// </summary>
     public unsafe BmSDK.FName SocketName
     {

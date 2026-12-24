@@ -1,8 +1,7 @@
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Dominant version of DirectionalLight that generates static shadow maps.
-/// There can only be one!
+/// Dominant version of DirectionalLight that generates static shadow maps. There can only be one!
 /// </summary>
 public partial class DominantDirectionalLight : BmSDK.Engine.DirectionalLight, BmSDK.IGameObject
 {

@@ -71,8 +71,7 @@ public partial class ParticleModuleMeshRotationRate : BmSDK.Engine.ParticleModul
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// Initial rotation rate, in rotations per second.
-    /// The value is retrieved using the EmitterTime.
+    /// Initial rotation rate, in rotations per second. The value is retrieved using the EmitterTime.
     /// </summary>
     public unsafe ref BmSDK.DistributionVector.FRawDistributionVector StartRotationRate
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.DistributionVector.FRawDistributionVector>(Ptr + 56);

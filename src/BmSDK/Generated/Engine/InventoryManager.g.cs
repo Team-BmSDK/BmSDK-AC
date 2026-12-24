@@ -2,8 +2,7 @@ namespace BmSDK.Engine;
 
 /// <summary>
 /// Base class to manage Pawn's inventory
-/// This provides a simple interface to control and interact with the Pawn's inventory,
-/// such as weapons, items and ammunition.
+/// <br/>This provides a simple interface to control and interact with the Pawn's inventory, such as weapons, items and ammunition.
 /// </summary>
 public partial class InventoryManager : BmSDK.Engine.Actor, BmSDK.IGameObject
 {
@@ -88,8 +87,8 @@ public partial class InventoryManager : BmSDK.Engine.Actor, BmSDK.IGameObject
     private static BmSDK.Function __fn_ClientWeaponSet;
     /// <summary>
     /// Weapon just given to a player, check if player should switch to this weapon
-    /// Network: LocalPlayer
-    /// Called from Weapon.ClientWeaponSet()
+    /// <br/>Network: LocalPlayer
+    /// <br/>Called from Weapon.ClientWeaponSet()
     /// </summary>
     public unsafe virtual void ClientWeaponSet(BmSDK.Engine.Weapon NewWeapon, bool bOptionalSet, bool bDoNotActivate = default)
     {
@@ -145,7 +144,7 @@ public partial class InventoryManager : BmSDK.Engine.Actor, BmSDK.IGameObject
     private static BmSDK.Function __fn_SetPendingWeapon;
     /// <summary>
     /// Set the pending weapon for switching.
-    /// This shouldn't be called outside of SetCurrentWeapon()
+    /// <br/>This shouldn't be called outside of SetCurrentWeapon()
     /// </summary>
     public unsafe virtual void SetPendingWeapon(BmSDK.Engine.Weapon DesiredWeapon, BmSDK.FName MovementStance, BmSDK.FName WeaponStance)
     {
@@ -174,9 +173,7 @@ public partial class InventoryManager : BmSDK.Engine.Actor, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_ServerSetCurrentWeapon;
     /// <summary>
-    /// ServerSetCurrentWeapon begins the Putdown sequence on the server. This function makes
-    /// the assumption that if TryPutDown succeeded on the client, it will succeed on the server.
-    /// This function shouldn't be called from anywhere except SetCurrentWeapon
+    /// ServerSetCurrentWeapon begins the Putdown sequence on the server. This function makes the assumption that if TryPutDown succeeded on the client, it will succeed on the server. This function shouldn't be called from anywhere except SetCurrentWeapon
     /// <para/>
     /// Network: Dedicated Server
     /// </summary>
@@ -195,7 +192,7 @@ public partial class InventoryManager : BmSDK.Engine.Actor, BmSDK.IGameObject
     private static BmSDK.Function __fn_SetCurrentWeapon;
     /// <summary>
     /// Set DesiredWeapon as Current (Active) Weapon.
-    /// Network: LocalPlayer
+    /// <br/>Network: LocalPlayer
     /// </summary>
     /// <param name="DesiredWeapon">
     /// Desired weapon to assign to player
@@ -215,7 +212,7 @@ public partial class InventoryManager : BmSDK.Engine.Actor, BmSDK.IGameObject
     private static BmSDK.Function __fn_NextWeapon;
     /// <summary>
     /// Switches to Next weapon
-    /// Network: Client
+    /// <br/>Network: Client
     /// </summary>
     public unsafe virtual void NextWeapon()
     {
@@ -229,7 +226,7 @@ public partial class InventoryManager : BmSDK.Engine.Actor, BmSDK.IGameObject
     private static BmSDK.Function __fn_PrevWeapon;
     /// <summary>
     /// Switches to Previous weapon
-    /// Network: Client
+    /// <br/>Network: Client
     /// </summary>
     public unsafe virtual void PrevWeapon()
     {
@@ -243,7 +240,7 @@ public partial class InventoryManager : BmSDK.Engine.Actor, BmSDK.IGameObject
     private static BmSDK.Function __fn_SwitchToBestWeapon;
     /// <summary>
     /// Switch to best weapon available in loadout
-    /// Network: LocalPlayer
+    /// <br/>Network: LocalPlayer
     /// </summary>
     public unsafe virtual void SwitchToBestWeapon(bool bForceADifferentWeapon = default)
     {
@@ -271,9 +268,7 @@ public partial class InventoryManager : BmSDK.Engine.Actor, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_GetWeaponRatingFor;
     /// <summary>
-    /// Returns a weight reflecting the desire to use the
-    /// given weapon, used for AI and player best weapon
-    /// selection.
+    /// Returns a weight reflecting the desire to use the given weapon, used for AI and player best weapon selection.
     /// </summary>
     /// <returns>
     /// Weapon rating (range -1.f to 1.f)
@@ -348,7 +343,7 @@ public partial class InventoryManager : BmSDK.Engine.Actor, BmSDK.IGameObject
     private static BmSDK.FName __name_AddInventory;
     /// <summary>
     /// Adds an existing inventory item to the list.
-    /// Returns true to indicate it was added, false if it was already in the list.
+    /// <br/>Returns true to indicate it was added, false if it was already in the list.
     /// </summary>
     /// <param name="NewItem">
     /// Item to add to inventory manager.
@@ -452,8 +447,8 @@ public partial class InventoryManager : BmSDK.Engine.Actor, BmSDK.IGameObject
     private static BmSDK.Function __fn_SetupFor;
     /// <summary>
     /// Setup Inventory for Pawn P.
-    /// Override this to change inventory assignment (from a pawn to another)
-    /// Network: Server only
+    /// <br/>Override this to change inventory assignment (from a pawn to another)
+    /// <br/>Network: Server only
     /// </summary>
     public unsafe virtual void SetupFor(BmSDK.Engine.Pawn P)
     {

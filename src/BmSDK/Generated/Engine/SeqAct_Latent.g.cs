@@ -1,9 +1,7 @@
 namespace BmSDK.Engine;
 
 /// <summary>
-/// This is a basic action that supports latent execution on actors. It will
-/// remain active by default until all targeted actors have either finished the
-/// latent behavior, or have been destroyed.
+/// This is a basic action that supports latent execution on actors. It will remain active by default until all targeted actors have either finished the latent behavior, or have been destroyed.
 /// </summary>
 public partial class SeqAct_Latent : BmSDK.Engine.SequenceAction, BmSDK.IGameObject
 {
@@ -73,7 +71,7 @@ public partial class SeqAct_Latent : BmSDK.Engine.SequenceAction, BmSDK.IGameObj
     private static BmSDK.FName __name_Update;
     /// <summary>
     /// script tick interface
-    /// the action deactivates when this function returns false and LatentActors is empty
+    /// <br/>the action deactivates when this function returns false and LatentActors is empty
     /// </summary>
     /// <returns>
     /// whether the action needs to keep ticking
@@ -90,9 +88,7 @@ public partial class SeqAct_Latent : BmSDK.Engine.SequenceAction, BmSDK.IGameObj
 
     private static BmSDK.Function __fn_AbortFor;
     /// <summary>
-    /// Allows an actor to abort this current latent action, forcing
-    /// the Aborted output link to be activated instead of the default
-    /// one on normal completion.
+    /// Allows an actor to abort this current latent action, forcing the Aborted output link to be activated instead of the default one on normal completion.
     /// </summary>
     /// <param name="latentActor">
     /// actor aborting the latent action

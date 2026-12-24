@@ -93,7 +93,7 @@ public partial class ParticleModuleKillBox : BmSDK.Engine.ParticleModuleKillBase
 
     /// <summary>
     /// If TRUE, particles INSIDE the box will be killed.
-    /// If FALSE (the default), particles OUTSIDE the box will be killed.
+    /// <br/>If FALSE (the default), particles OUTSIDE the box will be killed.
     /// </summary>
     public unsafe bool bKillInside
     {

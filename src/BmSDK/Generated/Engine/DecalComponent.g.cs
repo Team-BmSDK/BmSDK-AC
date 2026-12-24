@@ -324,8 +324,7 @@ public partial class DecalComponent : BmSDK.Engine.PrimitiveComponent, BmSDK.IGa
 
     /// <summary>
     /// If FALSE (the default), use precise clipping to compute the decal geometry.
-    /// If TRUE, decal geometry generation is faster, but the decal material will have
-    /// to use clamped texture coordinates.
+    /// <br/>If TRUE, decal geometry generation is faster, but the decal material will have to use clamped texture coordinates.
     /// </summary>
     public unsafe bool bNoClip
     {

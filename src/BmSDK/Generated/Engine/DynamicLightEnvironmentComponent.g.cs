@@ -2,7 +2,7 @@ namespace BmSDK.Engine;
 
 /// <summary>
 /// This is used to light components / actors during the game. Doing something like:
-/// LightEnvironment=FooLightEnvironment
+/// <br/>LightEnvironment=FooLightEnvironment
 /// </summary>
 public partial class DynamicLightEnvironmentComponent : BmSDK.Engine.LightEnvironmentComponent, BmSDK.IGameObject
 {
@@ -112,8 +112,7 @@ public partial class DynamicLightEnvironmentComponent : BmSDK.Engine.LightEnviro
     }
 
     /// <summary>
-    /// Methods used to calculate the bounds that this light environment will use as a representation of what it is lighting.
-    /// The default settings will trace one ray from the center of the calculated bounds to each relevant light.
+    /// Methods used to calculate the bounds that this light environment will use as a representation of what it is lighting. The default settings will trace one ray from the center of the calculated bounds to each relevant light.
     /// </summary>
     public enum EDynamicLightEnvironmentBoundsMethod : byte
     {
@@ -126,9 +125,8 @@ public partial class DynamicLightEnvironmentComponent : BmSDK.Engine.LightEnviro
         /// </summary>
         DLEB_ManualOverride = 1,
         /// <summary>
-        /// Accumulates the bounds of attached components on any actor using this DLE.
-        /// This is useful when the DLE is lighting something whose Owner is placed in the world, like a pool actor.
-        /// This method only works when the components using this DLE are attached before the DLE is updated.
+        /// Accumulates the bounds of attached components on any actor using this DLE. This is useful when the DLE is lighting something whose Owner is placed in the world, like a pool actor.
+        /// <br/>This method only works when the components using this DLE are attached before the DLE is updated.
         /// </summary>
         DLEB_ActiveComponents = 2,
         DLEB_MAX = 3,
@@ -162,8 +160,7 @@ public partial class DynamicLightEnvironmentComponent : BmSDK.Engine.LightEnviro
     }
 
     /// <summary>
-    /// Speed to interpolate the current shadow to the newly captured shadow.
-    /// A value of .01 means the interpolation will be complete after the DLE moves 100 Unreal Units.
+    /// Speed to interpolate the current shadow to the newly captured shadow. A value of .01 means the interpolation will be complete after the DLE moves 100 Unreal Units.
     /// </summary>
     public unsafe float ShadowInterpolationSpeed
     {
@@ -259,8 +256,7 @@ public partial class DynamicLightEnvironmentComponent : BmSDK.Engine.LightEnviro
     }
 
     /// <summary>
-    /// Whether to be affected by small dynamic lights (like muzzle flashes) which may expose artifacts since the whole DLE will be lit up by them.
-    /// If FALSE, dynamic lights smaller than the DLE will not affect the DLE.
+    /// Whether to be affected by small dynamic lights (like muzzle flashes) which may expose artifacts since the whole DLE will be lit up by them. If FALSE, dynamic lights smaller than the DLE will not affect the DLE.
     /// </summary>
     public unsafe bool bAffectedBySmallDynamicLights
     {
@@ -305,8 +301,7 @@ public partial class DynamicLightEnvironmentComponent : BmSDK.Engine.LightEnviro
     }
 
     /// <summary>
-    /// Whether a SH light should be used to synthesize all light not accounted for by the synthesized directional light.
-    /// If not, a sky light is used instead. Using an SH light gives higher quality secondary lighting, but at a steeper performance cost.
+    /// Whether a SH light should be used to synthesize all light not accounted for by the synthesized directional light. If not, a sky light is used instead. Using an SH light gives higher quality secondary lighting, but at a steeper performance cost.
     /// </summary>
     public unsafe bool bSynthesizeSHLight
     {
@@ -330,8 +325,7 @@ public partial class DynamicLightEnvironmentComponent : BmSDK.Engine.LightEnviro
     }
 
     /// <summary>
-    /// Whether to do visibility traces from the closest point on the bounds to the light, or just from the center of the bounds.
-    /// This is useful when using a DLE on an object that is likely embedded in shadow casting objects (ie fractured meshes).
+    /// Whether to do visibility traces from the closest point on the bounds to the light, or just from the center of the bounds. This is useful when using a DLE on an object that is likely embedded in shadow casting objects (ie fractured meshes).
     /// </summary>
     public unsafe bool bTraceFromClosestBoundsPoint
     {
@@ -340,8 +334,7 @@ public partial class DynamicLightEnvironmentComponent : BmSDK.Engine.LightEnviro
     }
 
     /// <summary>
-    /// Whether this light environment is being applied to a character
-    /// And should be affected by character specific lighting like WorldInfo's CharacterLightingContrastFactor.
+    /// Whether this light environment is being applied to a character And should be affected by character specific lighting like WorldInfo's CharacterLightingContrastFactor.
     /// </summary>
     public unsafe bool bIsCharacterLightEnvironment
     {
@@ -413,8 +406,7 @@ public partial class DynamicLightEnvironmentComponent : BmSDK.Engine.LightEnviro
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FLinearColor>(Ptr + 188);
 
     /// <summary>
-    /// The distance from the dominant light shadow transition at which to start fading out the DLE's modulated shadow and primary light.
-    /// This must be larger than DominantShadowTransitionEndDistance.
+    /// The distance from the dominant light shadow transition at which to start fading out the DLE's modulated shadow and primary light. This must be larger than DominantShadowTransitionEndDistance.
     /// </summary>
     public unsafe float DominantShadowTransitionStartDistance
     {
@@ -423,8 +415,7 @@ public partial class DynamicLightEnvironmentComponent : BmSDK.Engine.LightEnviro
     }
 
     /// <summary>
-    /// The distance from the dominant light shadow transition at which to end fading out the DLE's modulated shadow and primary light.
-    /// This must be smaller than DominantShadowTransitionStartDistance.
+    /// The distance from the dominant light shadow transition at which to end fading out the DLE's modulated shadow and primary light. This must be smaller than DominantShadowTransitionStartDistance.
     /// </summary>
     public unsafe float DominantShadowTransitionEndDistance
     {
@@ -481,8 +472,7 @@ public partial class DynamicLightEnvironmentComponent : BmSDK.Engine.LightEnviro
     }
 
     /// <summary>
-    /// The minimum angle to allow between the shadow direction and horizontal. An angle &gt; 0 constrains the shadow to never be cast from a light
-    /// below horizontal.
+    /// The minimum angle to allow between the shadow direction and horizontal. An angle &gt; 0 constrains the shadow to never be cast from a light below horizontal.
     /// </summary>
     public unsafe float MinShadowAngle
     {

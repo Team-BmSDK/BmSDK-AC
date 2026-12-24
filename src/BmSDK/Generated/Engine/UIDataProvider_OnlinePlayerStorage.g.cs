@@ -1,8 +1,7 @@
 namespace BmSDK.Engine;
 
 /// <summary>
-/// This class is responsible for mapping properties in an OnlineGameSettings
-/// object to something that the UI system can consume.
+/// This class is responsible for mapping properties in an OnlineGameSettings object to something that the UI system can consume.
 /// </summary>
 public partial class UIDataProvider_OnlinePlayerStorage : BmSDK.Engine.UIDataProvider_OnlinePlayerDataBase, BmSDK.IGameObject
 {
@@ -331,8 +330,7 @@ public partial class UIDataProvider_OnlinePlayerStorage : BmSDK.Engine.UIDataPro
     }
 
     /// <summary>
-    /// If there was an error, it was possible the read was already in progress. This
-    /// indicates to re-read upon a good completion
+    /// If there was an error, it was possible the read was already in progress. This indicates to re-read upon a good completion
     /// </summary>
     public unsafe bool bWasErrorLastRead
     {

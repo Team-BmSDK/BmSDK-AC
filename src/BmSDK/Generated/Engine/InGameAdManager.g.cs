@@ -1,8 +1,7 @@
 namespace BmSDK.Engine;
 
 /// <summary>
-/// This object is responsible for the display and callbacks associated
-/// with handling ingame advertisements
+/// This object is responsible for the display and callbacks associated with handling ingame advertisements
 /// </summary>
 public partial class InGameAdManager : BmSDK.GameObject, BmSDK.IGameObject
 {

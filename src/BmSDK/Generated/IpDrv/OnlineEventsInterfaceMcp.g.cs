@@ -150,8 +150,7 @@ public partial class OnlineEventsInterfaceMcp : BmSDK.IpDrv.MCPBase, BmSDK.Engin
     }
 
     /// <summary>
-    /// The types of events that are to be uploaded
-    /// Keep in sync with [IpDrv.OnlineEventsInterfaceMcp] entries
+    /// The types of events that are to be uploaded Keep in sync with [IpDrv.OnlineEventsInterfaceMcp] entries
     /// </summary>
     public enum EEventUploadType : byte
     {

@@ -1,8 +1,7 @@
 namespace BmSDK.Engine;
 
 /// <summary>
-/// A sticky note. Level designers can place these in the level and then
-/// view them as a batch in the error/warnings window.
+/// A sticky note. Level designers can place these in the level and then view them as a batch in the error/warnings window.
 /// </summary>
 public partial class Note : BmSDK.Engine.Actor, BmSDK.IGameObject
 {

@@ -1,8 +1,7 @@
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Abstract base class for a track of interpolated data. Contains the actual data.
-/// The Outer of an InterpTrack is the InterpGroup.
+/// Abstract base class for a track of interpolated data. Contains the actual data. The Outer of an InterpTrack is the InterpGroup.
 /// </summary>
 public partial class InterpTrack : BmSDK.GameObject, BmSDK.IGameObject
 {

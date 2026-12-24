@@ -1,8 +1,7 @@
 namespace BmSDK.Engine;
 
 /// <summary>
-/// This class holds the data used in reading/writing online player data.
-/// The online player data is stored by an external service.
+/// This class holds the data used in reading/writing online player data. The online player data is stored by an external service.
 /// </summary>
 public partial class OnlinePlayerStorage : BmSDK.GameObject, BmSDK.IGameObject
 {
@@ -96,10 +95,7 @@ public partial class OnlinePlayerStorage : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_GetProfileSettingValueName;
     /// <summary>
-    /// Finds the human readable name for a profile setting's value. Searches the
-    /// profile settings mappings for the specifc profile setting and then searches
-    /// the set of values for the specific value index and returns that value's
-    /// human readable name
+    /// Finds the human readable name for a profile setting's value. Searches the profile settings mappings for the specifc profile setting and then searches the set of values for the specific value index and returns that value's human readable name
     /// </summary>
     /// <param name="ProfileSettingId">
     /// the id to look up in the mappings table
@@ -126,10 +122,7 @@ public partial class OnlinePlayerStorage : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_GetProfileSettingValue;
     /// <summary>
-    /// Finds the human readable name for a profile setting's value. Searches the
-    /// profile settings mappings for the specifc profile setting and then searches
-    /// the set of values for the specific value index and returns that value's
-    /// human readable name
+    /// Finds the human readable name for a profile setting's value. Searches the profile settings mappings for the specifc profile setting and then searches the set of values for the specific value index and returns that value's human readable name
     /// </summary>
     /// <param name="ProfileSettingId">
     /// the id to look up in the mappings table
@@ -138,9 +131,7 @@ public partial class OnlinePlayerStorage : BmSDK.GameObject, BmSDK.IGameObject
     /// the out param that gets the value copied to it
     /// </param>
     /// <param name="ValueMapID">
-    /// optional parameter that allows you to select a specific index in the ValueMappings instead
-    /// of automatically using the currently set index (if -1 is passed in, which is the default, it means to just
-    /// use the set index
+    /// optional parameter that allows you to select a specific index in the ValueMappings instead of automatically using the currently set index (if -1 is passed in, which is the default, it means to just use the set index
     /// </param>
     /// <returns>
     /// true if found, false otherwise

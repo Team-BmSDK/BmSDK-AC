@@ -2,7 +2,7 @@ namespace BmSDK.Engine;
 
 /// <summary>
 /// Slot for Matinee controlled Animation Trees.
-/// Each slot will be able to blend a defined number of channels (AnimNodeSequence connections).
+/// <br/>Each slot will be able to blend a defined number of channels (AnimNodeSequence connections).
 /// </summary>
 public partial class AnimNodeSlot : BmSDK.Engine.AnimNodeBlendBase, BmSDK.IGameObject
 {
@@ -84,10 +84,8 @@ public partial class AnimNodeSlot : BmSDK.Engine.AnimNodeBlendBase, BmSDK.IGameO
     }
 
     /// <summary>
-    /// If TRUE (default), then forward the AnimEnd notification when we start blending out the animation.
-    /// This usually improves transitions and blends, as we can start playing new animations as soon as this one
-    /// starts blending out, as opposed to waiting until it is fully blended out.
-    /// Setting this to FALSE, will trigger the standard behavior of triggering AnimEnd notifies when the animation is really done playing.
+    /// If TRUE (default), then forward the AnimEnd notification when we start blending out the animation. This usually improves transitions and blends, as we can start playing new animations as soon as this one starts blending out, as opposed to waiting until it is fully blended out.
+    /// <br/>Setting this to FALSE, will trigger the standard behavior of triggering AnimEnd notifies when the animation is really done playing.
     /// </summary>
     public unsafe bool bEarlyAnimEndNotify
     {
@@ -96,9 +94,7 @@ public partial class AnimNodeSlot : BmSDK.Engine.AnimNodeBlendBase, BmSDK.IGameO
     }
 
     /// <summary>
-    /// if TRUE, do not blend when the Skeletal Mesh is not visible.
-    /// Optimization to save on blending time when meshes are not rendered.
-    /// Instant switch instead.
+    /// if TRUE, do not blend when the Skeletal Mesh is not visible. Optimization to save on blending time when meshes are not rendered. Instant switch instead.
     /// </summary>
     public unsafe bool bSkipBlendWhenNotRendered
     {
@@ -108,7 +104,7 @@ public partial class AnimNodeSlot : BmSDK.Engine.AnimNodeBlendBase, BmSDK.IGameO
 
     /// <summary>
     /// If TRUE, Additive Animations override the source input.
-    /// If FALSE, Additive Animations are added to source input. (DEFAULT)
+    /// <br/>If FALSE, Additive Animations are added to source input. (DEFAULT)
     /// </summary>
     public unsafe bool bAdditiveAnimationsOverrideSource
     {

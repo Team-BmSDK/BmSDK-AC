@@ -2,10 +2,7 @@ namespace BmSDK.Engine;
 
 /// <summary>
 /// AccessControl is a helper class for GameInfo.
-/// The AccessControl class determines whether or not the player is allowed to
-/// login in the PreLogin() function, controls whether or not a player can enter
-/// as a spectator or a game administrator, and handles authentication of
-/// clients with the online subsystem (including the listen server host).
+/// <br/>The AccessControl class determines whether or not the player is allowed to login in the PreLogin() function, controls whether or not a player can enter as a spectator or a game administrator, and handles authentication of clients with the online subsystem (including the listen server host).
 /// </summary>
 public partial class AccessControl : BmSDK.Engine.Info, BmSDK.IGameObject
 {
@@ -227,8 +224,7 @@ public partial class AccessControl : BmSDK.Engine.Info, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_GetControllerFromString;
     /// <summary>
-    /// Takes a string and tries to find the matching controller associated with it. First it searches as if the string is the
-    /// player's name. If it doesn't find a match, it attempts to resolve itself using the target as the player id.
+    /// Takes a string and tries to find the matching controller associated with it. First it searches as if the string is the player's name. If it doesn't find a match, it attempts to resolve itself using the target as the player id.
     /// </summary>
     /// <param name="Target">
     /// The search key

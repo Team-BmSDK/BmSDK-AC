@@ -71,8 +71,7 @@ public partial class ParticleModuleMeshRotation : BmSDK.Engine.ParticleModuleRot
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// Initial rotation in ROTATIONS PER SECOND (1 = 360 degrees).
-    /// The value is retrieved using the EmitterTime.
+    /// Initial rotation in ROTATIONS PER SECOND (1 = 360 degrees). The value is retrieved using the EmitterTime.
     /// </summary>
     public unsafe ref BmSDK.DistributionVector.FRawDistributionVector StartRotation
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.DistributionVector.FRawDistributionVector>(Ptr + 56);

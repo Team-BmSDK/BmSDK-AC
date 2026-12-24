@@ -84,7 +84,7 @@ public partial class PrefabInstance : BmSDK.Engine.Actor, BmSDK.IGameObject
 
     /// <summary>
     /// The version of the Prefab that this is an instance of.
-    /// This allows us to detect if the prefab has changed, and the instance needs to be updated.
+    /// <br/>This allows us to detect if the prefab has changed, and the instance needs to be updated.
     /// </summary>
     public unsafe int TemplateVersion
     {

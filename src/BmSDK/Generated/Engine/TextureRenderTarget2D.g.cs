@@ -1,8 +1,7 @@
 namespace BmSDK.Engine;
 
 /// <summary>
-/// 2D render target texture resource. This can be used as a target
-/// for rendering as well as rendered as a regular 2D texture resource.
+/// 2D render target texture resource. This can be used as a target for rendering as well as rendered as a regular 2D texture resource.
 /// </summary>
 public partial class TextureRenderTarget2D : BmSDK.Engine.TextureRenderTarget, BmSDK.IGameObject
 {

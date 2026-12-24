@@ -1,10 +1,7 @@
 namespace BmSDK.Engine;
 
 /// <summary>
-/// These are useful when you have a space that wasn't explored by a pylon but it safely enclosed in the pylon
-/// (e.g. a ledge that a mantle check didn't explore properly but should be able to have jump down edges) but you don't
-/// feel it's necessary to add a whole new pylon/navmesh/heavyweight thing it's just an exploration hint for the path generator
-/// or mesh generator
+/// These are useful when you have a space that wasn't explored by a pylon but it safely enclosed in the pylon (e.g. a ledge that a mantle check didn't explore properly but should be able to have jump down edges) but you don't feel it's necessary to add a whole new pylon/navmesh/heavyweight thing it's just an exploration hint for the path generator or mesh generator
 /// </summary>
 public partial class PylonSeed : BmSDK.Engine.Actor, BmSDK.Engine.Interface_NavMeshPathObject, BmSDK.IGameObject
 {

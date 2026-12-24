@@ -204,9 +204,7 @@ public partial class ParticleEmitter : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// If TRUE, then this emitter was 'cooked out' by the cooker.
-    /// This means it was completely disabled, but to preserve any
-    /// indexing schemes, it is left in place.
+    /// If TRUE, then this emitter was 'cooked out' by the cooker. This means it was completely disabled, but to preserve any indexing schemes, it is left in place.
     /// </summary>
     public unsafe bool bCookedOut
     {

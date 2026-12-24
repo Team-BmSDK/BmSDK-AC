@@ -125,7 +125,7 @@ public partial class AmbientOcclusionEffect : BmSDK.Engine.PostProcessEffect, Bm
 
     /// <summary>
     /// Power to apply to the calculated occlusion value.
-    /// Higher powers result in more contrast, but will need other factors like OcclusionScale to be tweaked as well.
+    /// <br/>Higher powers result in more contrast, but will need other factors like OcclusionScale to be tweaked as well.
     /// </summary>
     public unsafe float OcclusionPower
     {
@@ -197,8 +197,7 @@ public partial class AmbientOcclusionEffect : BmSDK.Engine.PostProcessEffect, Bm
     }
 
     /// <summary>
-    /// Quality of the ambient occlusion effect. Low quality gives the best performance and is appropriate for gameplay.
-    /// Medium quality smooths noise between frames at a slightly higher performance cost. High quality uses extra samples to preserve detail.
+    /// Quality of the ambient occlusion effect. Low quality gives the best performance and is appropriate for gameplay. Medium quality smooths noise between frames at a slightly higher performance cost. High quality uses extra samples to preserve detail.
     /// </summary>
     public unsafe BmSDK.Engine.AmbientOcclusionEffect.EAmbientOcclusionQuality OcclusionQuality
     {
@@ -207,8 +206,7 @@ public partial class AmbientOcclusionEffect : BmSDK.Engine.PostProcessEffect, Bm
     }
 
     /// <summary>
-    /// Distance at which to start fading out the occlusion factor, in world units.
-    /// This is useful for hiding distant artifacts on skyboxes.
+    /// Distance at which to start fading out the occlusion factor, in world units. This is useful for hiding distant artifacts on skyboxes.
     /// </summary>
     public unsafe float OcclusionFadeoutMinDistance
     {
@@ -226,8 +224,7 @@ public partial class AmbientOcclusionEffect : BmSDK.Engine.PostProcessEffect, Bm
     }
 
     /// <summary>
-    /// Distance in front of a pixel that an occluder must be to be considered a different object, in world units.
-    /// This threshold is used to identify halo regions around nearby objects, for example a first person weapon.
+    /// Distance in front of a pixel that an occluder must be to be considered a different object, in world units. This threshold is used to identify halo regions around nearby objects, for example a first person weapon.
     /// </summary>
     public unsafe float HaloDistanceThreshold
     {
@@ -237,7 +234,7 @@ public partial class AmbientOcclusionEffect : BmSDK.Engine.PostProcessEffect, Bm
 
     /// <summary>
     /// Scale factor to increase HaloDistanceThreshold for distant pixels.
-    /// A value of .001 would result in HaloDistanceThreshold being 1 unit larger at a distance of 1000 world units.
+    /// <br/>A value of .001 would result in HaloDistanceThreshold being 1 unit larger at a distance of 1000 world units.
     /// </summary>
     public unsafe float HaloDistanceScale
     {
@@ -247,7 +244,7 @@ public partial class AmbientOcclusionEffect : BmSDK.Engine.PostProcessEffect, Bm
 
     /// <summary>
     /// Occlusion factor to assign to samples determined to be contributing to a halo.
-    /// 0 would result in full occlusion for that sample, increasing values map to quadratically decreasing occlusion values.
+    /// <br/>0 would result in full occlusion for that sample, increasing values map to quadratically decreasing occlusion values.
     /// </summary>
     public unsafe float HaloOcclusion
     {
@@ -266,7 +263,7 @@ public partial class AmbientOcclusionEffect : BmSDK.Engine.PostProcessEffect, Bm
 
     /// <summary>
     /// Scale factor to increase EdgeDistanceThreshold for distant pixels.
-    /// A value of .001 would result in EdgeDistanceThreshold being 1 unit larger at a distance of 1000 world units.
+    /// <br/>A value of .001 would result in EdgeDistanceThreshold being 1 unit larger at a distance of 1000 world units.
     /// </summary>
     public unsafe float EdgeDistanceScale
     {
@@ -276,7 +273,7 @@ public partial class AmbientOcclusionEffect : BmSDK.Engine.PostProcessEffect, Bm
 
     /// <summary>
     /// Distance in world units which should map to the kernel size in screen space.
-    /// This is useful to reduce filter kernel size for distant pixels and keep detail, at the cost of leaving more noise in the result.
+    /// <br/>This is useful to reduce filter kernel size for distant pixels and keep detail, at the cost of leaving more noise in the result.
     /// </summary>
     public unsafe float FilterDistanceScale
     {
@@ -295,8 +292,7 @@ public partial class AmbientOcclusionEffect : BmSDK.Engine.PostProcessEffect, Bm
 
     /// <summary>
     /// Time in which the occlusion history should approximately converge.
-    /// Longer times (.5s) allow more smoothing between frames and less noise but history streaking is more noticeable.
-    /// 0 means the feature is off (less GPU performance and memory overhead)
+    /// <br/>Longer times (.5s) allow more smoothing between frames and less noise but history streaking is more noticeable. 0 means the feature is off (less GPU performance and memory overhead)
     /// </summary>
     public unsafe float HistoryConvergenceTime
     {

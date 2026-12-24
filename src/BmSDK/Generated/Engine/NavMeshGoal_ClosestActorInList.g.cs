@@ -1,13 +1,11 @@
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Given a list of actors we're interested in, will find the closest one to us (closest path distance)
-/// accomplished by seeding the working set with start nodes for all the actors
+/// Given a list of actors we're interested in, will find the closest one to us (closest path distance) accomplished by seeding the working set with start nodes for all the actors
 /// <para/>
 /// Usage:
-/// needs to go last in the GoalList as this does DetermineFinalGoal
-/// need to pass in a out_DestActor to the call to FindPath() as that will have the specific actor
-/// (the returned GoalPoint is is the center of the poly (which could have N goals on it)
+/// <br/>needs to go last in the GoalList as this does DetermineFinalGoal
+/// <br/>need to pass in a out_DestActor to the call to FindPath() as that will have the specific actor (the returned GoalPoint is is the center of the poly (which could have N goals on it)
 /// </summary>
 public partial class NavMeshGoal_ClosestActorInList : BmSDK.Engine.NavMeshPathGoalEvaluator, BmSDK.IGameObject
 {

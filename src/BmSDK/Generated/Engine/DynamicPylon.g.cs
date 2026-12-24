@@ -115,8 +115,7 @@ public partial class DynamicPylon : BmSDK.Engine.Pylon, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_RebuildDynamicEdges;
     /// <summary>
-    /// will wipe all dynamic edges for this pylon, and rebuild them from the currently position (use this sparingly, it's not cheap)
-    /// good time to call this is after the pylon is finished moving, or comes to rest
+    /// will wipe all dynamic edges for this pylon, and rebuild them from the currently position (use this sparingly, it's not cheap) good time to call this is after the pylon is finished moving, or comes to rest
     /// </summary>
     public unsafe virtual void RebuildDynamicEdges()
     {

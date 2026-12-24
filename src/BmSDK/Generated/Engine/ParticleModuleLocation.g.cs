@@ -72,9 +72,8 @@ public partial class ParticleModuleLocation : BmSDK.Engine.ParticleModuleLocatio
 
     /// <summary>
     /// The location the particle should be emitted.
-    /// Relative in local space to the emitter by default.
-    /// Relative in world space as a WorldOffset module or when the emitter's UseLocalSpace is off.
-    /// Retrieved using the EmitterTime at the spawn of the particle.
+    /// <br/>Relative in local space to the emitter by default.
+    /// <br/>Relative in world space as a WorldOffset module or when the emitter's UseLocalSpace is off. Retrieved using the EmitterTime at the spawn of the particle.
     /// </summary>
     public unsafe ref BmSDK.DistributionVector.FRawDistributionVector StartLocation
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.DistributionVector.FRawDistributionVector>(Ptr + 56);

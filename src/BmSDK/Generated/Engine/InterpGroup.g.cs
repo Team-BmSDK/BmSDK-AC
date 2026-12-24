@@ -112,7 +112,7 @@ public partial class InterpGroup : BmSDK.GameObject, BmSDK.IGameObject
 
     /// <summary>
     /// Within an InterpData, all GroupNames must be unique.
-    /// Used for naming Variable connectors on the Action in Kismet and finding each groups object.
+    /// <br/>Used for naming Variable connectors on the Action in Kismet and finding each groups object.
     /// </summary>
     public unsafe BmSDK.FName GroupName
     {
@@ -128,7 +128,7 @@ public partial class InterpGroup : BmSDK.GameObject, BmSDK.IGameObject
 
     /// <summary>
     /// The AnimSets that are used by any AnimControl tracks.
-    /// These will be passed to the Actor when the cinematic begins, and sequences named in the tracks should be found in them.
+    /// <br/>These will be passed to the Actor when the cinematic begins, and sequences named in the tracks should be found in them.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.AnimSet> GroupAnimSets
     {

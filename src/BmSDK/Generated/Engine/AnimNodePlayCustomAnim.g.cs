@@ -1,10 +1,9 @@
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Gives code control to override an AnimTree branch, with a custom animation.
-/// . Normal branch is the normal tree branch (for example Human upper body).
-/// . Custom branch must be connected to an AnimNodeSequence.
-/// This node can then take over the upper body to play a cutom animation given various parameters.
+/// Gives code control to override an AnimTree branch, with a custom animation. . Normal branch is the normal tree branch (for example Human upper body).
+/// <br/>. Custom branch must be connected to an AnimNodeSequence.
+/// <br/>This node can then take over the upper body to play a cutom animation given various parameters.
 /// </summary>
 public partial class AnimNodePlayCustomAnim : BmSDK.Engine.AnimNodeBlend, BmSDK.IGameObject
 {

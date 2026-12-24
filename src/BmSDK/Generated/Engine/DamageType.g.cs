@@ -2,10 +2,9 @@ namespace BmSDK.Engine;
 
 /// <summary>
 /// DamageType, the base class of all damagetypes.
-/// this and its subclasses are never spawned, just used as information holders
+/// <br/>this and its subclasses are never spawned, just used as information holders
 /// <para/>
-/// NOTE: we can not do: HideDropDown on this class as we need to be able to use it in SeqEvent_TakeDamage for objects taking
-/// damage from any DamageType!
+/// NOTE: we can not do: HideDropDown on this class as we need to be able to use it in SeqEvent_TakeDamage for objects taking damage from any DamageType!
 /// </summary>
 public partial class DamageType : BmSDK.GameObject, BmSDK.IGameObject
 {

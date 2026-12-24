@@ -86,7 +86,7 @@ public partial class Scene : BmSDK.GameObject, BmSDK.IGameObject
 
     /// <summary>
     /// A priority for sorting scene elements by depth.
-    /// Elements with higher priority occlude elements with lower priority, disregarding distance.
+    /// <br/>Elements with higher priority occlude elements with lower priority, disregarding distance.
     /// </summary>
     public enum ESceneDepthPriorityGroup : byte
     {

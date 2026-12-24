@@ -1,8 +1,7 @@
 namespace BmSDK.Engine;
 
 /// <summary>
-/// This event will be fired when a level is loaded and made visible. It is primarily
-/// used for notifying when a sublevel is associated with the world.
+/// This event will be fired when a level is loaded and made visible. It is primarily used for notifying when a sublevel is associated with the world.
 /// </summary>
 public partial class SeqEvent_LevelLoaded : BmSDK.Engine.SequenceEvent, BmSDK.IGameObject
 {

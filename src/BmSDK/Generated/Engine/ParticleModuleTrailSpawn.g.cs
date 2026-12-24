@@ -74,12 +74,9 @@ public partial class ParticleModuleTrailSpawn : BmSDK.Engine.ParticleModuleTrail
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// This parameter will map a given distance range [MinInput..MaxInput]
-    /// to the given spawn values [MinOutput..MaxOutput]
-    /// Anything below the MinOutput will result in no particles being spawned
-    /// <br/>NOTE: The distance travelled is accumulated. If it takes 10 frames to travel the min.
-    /// distance, then MinOutput particles will be spawned every 10 frames...
-    /// IMPORTANT! This type must be a floatparticleparam type, but nothing is forcing it now!
+    /// This parameter will map a given distance range [MinInput..MaxInput] to the given spawn values [MinOutput..MaxOutput]
+    /// <br/>Anything below the MinOutput will result in no particles being spawned
+    /// <br/>NOTE: The distance travelled is accumulated. If it takes 10 frames to travel the min. distance, then MinOutput particles will be spawned every 10 frames... IMPORTANT! This type must be a floatparticleparam type, but nothing is forcing it now!
     /// </summary>
     public unsafe BmSDK.Engine.DistributionFloatParticleParameter SpawnDistanceMap
     {

@@ -105,12 +105,12 @@ public partial class ParticleModuleOrbit : BmSDK.Engine.ParticleModuleOrbitBase,
     }
 
     /// <summary>
-    /// Orbit modules will chain together in the order they appear in the module stack.
-    /// The combination of a module with the one prior to it is defined by using one
-    /// of the following enumerations:
-    /// EOChainMode_Add Add the values to the previous results
-    /// EOChainMode_Scale Multiply the values by the previous results
-    /// EOChainMode_Link 'Break' the chain and apply the values from the previous results
+    /// Orbit modules will chain together in the order they appear in the module stack. The combination of a module with the one prior to it is defined by using one of the following enumerations:
+    /// <list type="bullet">
+    /// <item>EOChainMode_Add Add the values to the previous results</item>
+    /// <item>EOChainMode_Scale Multiply the values by the previous results</item>
+    /// <item>EOChainMode_Link 'Break' the chain and apply the values from the previous results</item>
+    /// </list>
     /// </summary>
     public unsafe BmSDK.Engine.ParticleModuleOrbit.EOrbitChainMode ChainMode
     {

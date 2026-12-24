@@ -111,8 +111,7 @@ public partial class BrushComponent : BmSDK.Engine.PrimitiveComponent, BmSDK.IGa
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.BrushComponent.FKCachedConvexData_Mirror>(Ptr + 468);
 
     /// <summary>
-    /// Indicates version that CachedPhysBrushData was created at.
-    /// Compared against CurrentCachedPhysDataVersion.
+    /// Indicates version that CachedPhysBrushData was created at. Compared against CurrentCachedPhysDataVersion.
     /// </summary>
     public unsafe int CachedPhysBrushDataVersion
     {
@@ -121,8 +120,7 @@ public partial class BrushComponent : BmSDK.Engine.PrimitiveComponent, BmSDK.IGa
     }
 
     /// <summary>
-    /// Normally a blocking volume is considered 'pure simplified collision', so when tracing for complex collision, never collide
-    /// This flag overrides that behaviour
+    /// Normally a blocking volume is considered 'pure simplified collision', so when tracing for complex collision, never collide This flag overrides that behaviour
     /// </summary>
     public unsafe bool bBlockComplexCollisionTrace
     {

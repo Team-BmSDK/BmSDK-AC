@@ -122,8 +122,7 @@ public partial class ExponentialHeightFogComponent : BmSDK.Engine.ActorComponent
     }
 
     /// <summary>
-    /// Height density factor, controls how the density increases as height decreases.
-    /// Smaller values make the visible transition larger.
+    /// Height density factor, controls how the density increases as height decreases. Smaller values make the visible transition larger.
     /// </summary>
     public unsafe float FogHeightFalloff
     {
@@ -133,8 +132,8 @@ public partial class ExponentialHeightFogComponent : BmSDK.Engine.ActorComponent
 
     /// <summary>
     /// Maximum opacity of the fog.
-    /// A value of 1 means the fog can become fully opaque at a distance and replace scene color completely,
-    /// A value of 0 means the fog color will not be factored in at all.
+    /// <br/>A value of 1 means the fog can become fully opaque at a distance and replace scene color completely,
+    /// <br/>A value of 0 means the fog color will not be factored in at all.
     /// </summary>
     public unsafe float FogMaxOpacity
     {
@@ -152,9 +151,7 @@ public partial class ExponentialHeightFogComponent : BmSDK.Engine.ActorComponent
     }
 
     /// <summary>
-    /// LightInscatteringColor is used in the direction of the dominant directional light, and OppositeLightColor is used in the opposite direction.
-    /// LightTerminatorAngle is the angle in degrees from the dominant directional light that an even amount of OppositeLightColor and LightInscatteringColor are used for the final fog color.
-    /// If there is no dominant directional light enabled, LightInscatteringColor will correspond to up in world space.
+    /// LightInscatteringColor is used in the direction of the dominant directional light, and OppositeLightColor is used in the opposite direction. LightTerminatorAngle is the angle in degrees from the dominant directional light that an even amount of OppositeLightColor and LightInscatteringColor are used for the final fog color. If there is no dominant directional light enabled, LightInscatteringColor will correspond to up in world space.
     /// </summary>
     public unsafe float LightTerminatorAngle
     {

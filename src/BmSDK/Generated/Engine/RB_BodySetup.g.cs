@@ -169,8 +169,7 @@ public partial class RB_BodySetup : BmSDK.Engine.KMeshProps, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Turn on continuous collision detection for this body.
-    /// This should avoid it passing through other objects when moving quickly.
+    /// Turn on continuous collision detection for this body. This should avoid it passing through other objects when moving quickly.
     /// </summary>
     public unsafe bool bEnableContinuousCollisionDetection
     {
@@ -191,8 +190,7 @@ public partial class RB_BodySetup : BmSDK.Engine.KMeshProps, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// If true (and bEnableFullAnimWeightBodies in SkelMeshComp is true), the physics of this bone will always be blended into the skeletal mesh, regardless of what PhysicsWeight of the SkelMeshComp is.
-    /// This is useful for bones that should always be physics, even when blending physics in and out for hit reactions (eg cloth or pony-tails).
+    /// If true (and bEnableFullAnimWeightBodies in SkelMeshComp is true), the physics of this bone will always be blended into the skeletal mesh, regardless of what PhysicsWeight of the SkelMeshComp is. This is useful for bones that should always be physics, even when blending physics in and out for hit reactions (eg cloth or pony-tails).
     /// </summary>
     public unsafe bool bAlwaysFullAnimWeight
     {
@@ -201,8 +199,7 @@ public partial class RB_BodySetup : BmSDK.Engine.KMeshProps, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Should this BodySetup be considered for the bounding box of the PhysicsAsset (and hence SkeletalMeshComponent).
-    /// There is a speed improvement from having less BodySetups processed each frame when updating the bounds.
+    /// Should this BodySetup be considered for the bounding box of the PhysicsAsset (and hence SkeletalMeshComponent). There is a speed improvement from having less BodySetups processed each frame when updating the bounds.
     /// </summary>
     public unsafe bool bConsiderForBounds
     {
@@ -226,8 +223,7 @@ public partial class RB_BodySetup : BmSDK.Engine.KMeshProps, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// The mass of a body is calculated automatically based on the volume of the collision geometry and the density specified by the PhysicalMaterial.
-    /// This parameters allows you to scale the auto-generated value for this specific body.
+    /// The mass of a body is calculated automatically based on the volume of the collision geometry and the density specified by the PhysicalMaterial. This parameters allows you to scale the auto-generated value for this specific body.
     /// </summary>
     public unsafe float MassScale
     {

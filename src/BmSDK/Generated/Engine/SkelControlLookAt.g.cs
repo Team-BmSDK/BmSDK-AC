@@ -311,8 +311,7 @@ public partial class SkelControlLookAt : BmSDK.Engine.SkelControlBase, BmSDK.IGa
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 284);
 
     /// <summary>
-    /// Keep track of when the controller was last calculated.
-    /// We need this to make sure BaseLookDir is accurate, when using CanLookAt().
+    /// Keep track of when the controller was last calculated. We need this to make sure BaseLookDir is accurate, when using CanLookAt().
     /// </summary>
     public unsafe float LastCalcTime
     {

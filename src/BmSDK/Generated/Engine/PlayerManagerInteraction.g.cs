@@ -1,8 +1,7 @@
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Responsible for routing input events from the GameViewportClient to the
-/// appropriate player.
+/// Responsible for routing input events from the GameViewportClient to the appropriate player.
 /// </summary>
 public partial class PlayerManagerInteraction : BmSDK.Engine.Interaction, BmSDK.IGameObject
 {

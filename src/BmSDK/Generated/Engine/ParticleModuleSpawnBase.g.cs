@@ -67,8 +67,7 @@ public partial class ParticleModuleSpawnBase : BmSDK.Engine.ParticleModule, BmSD
 
     /// <summary>
     /// If TRUE, the SpawnRate of the SpawnModule of the emitter will be processed.
-    /// If mutliple Spawn modules are 'stacked' in an emitter, if ANY of them
-    /// have this set to FALSE, it will not process the SpawnModule SpawnRate.
+    /// <br/>If mutliple Spawn modules are 'stacked' in an emitter, if ANY of them have this set to FALSE, it will not process the SpawnModule SpawnRate.
     /// </summary>
     public unsafe bool bProcessSpawnRate
     {
@@ -78,8 +77,7 @@ public partial class ParticleModuleSpawnBase : BmSDK.Engine.ParticleModule, BmSD
 
     /// <summary>
     /// If TRUE, the BurstList of the SpawnModule of the emitter will be processed.
-    /// If mutliple Spawn modules are 'stacked' in an emitter, if ANY of them
-    /// have this set to FALSE, it will not process the SpawnModule BurstList.
+    /// <br/>If mutliple Spawn modules are 'stacked' in an emitter, if ANY of them have this set to FALSE, it will not process the SpawnModule BurstList.
     /// </summary>
     public unsafe bool bProcessBurstList
     {

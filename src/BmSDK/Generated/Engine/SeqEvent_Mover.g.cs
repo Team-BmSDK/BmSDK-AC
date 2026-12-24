@@ -1,9 +1,8 @@
 namespace BmSDK.Engine;
 
 /// <summary>
-/// event that encapsulates basic mover functionality such as activating when a player gets on/off, automatically reversing direction after
-/// a delay, and handling hitting other actors in transit
-/// the Originator of this event should be the mover (InterpActor or subclass), which notifies us when things we might care about happen
+/// event that encapsulates basic mover functionality such as activating when a player gets on/off, automatically reversing direction after a delay, and handling hitting other actors in transit
+/// <br/>the Originator of this event should be the mover (InterpActor or subclass), which notifies us when things we might care about happen
 /// </summary>
 public partial class SeqEvent_Mover : BmSDK.Engine.SequenceEvent, BmSDK.IGameObject
 {
@@ -142,7 +141,7 @@ public partial class SeqEvent_Mover : BmSDK.Engine.SequenceEvent, BmSDK.IGameObj
 
     /// <summary>
     /// how long the mover should stay open before automatically closing (reverse playback)
-    /// values &lt;= 0.0 turn off this auto behavior and allow manual control (via the "Completed" and "Reversed" output links for the attached matinee action)
+    /// <br/>values &lt;= 0.0 turn off this auto behavior and allow manual control (via the "Completed" and "Reversed" output links for the attached matinee action)
     /// </summary>
     public unsafe float StayOpenTime
     {

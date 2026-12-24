@@ -128,7 +128,7 @@ public partial class AnimNodeSequenceBlendBase : BmSDK.Engine.AnimNodeSequence, 
 
         /// <summary>
         /// Pointer to actual AnimSequence.
-        /// Found from SkeletalMeshComponent using AnimSeqName when you call SetAnim.
+        /// <br/>Found from SkeletalMeshComponent using AnimSeqName when you call SetAnim.
         /// </summary>
         public unsafe BmSDK.Engine.AnimSequence AnimSeq
         {
@@ -137,9 +137,7 @@ public partial class AnimNodeSequenceBlendBase : BmSDK.Engine.AnimNodeSequence, 
         }
 
         /// <summary>
-        /// Bone -&gt; Track mapping info for this player node.
-        /// Index into the LinkupCache array in the AnimSet.
-        /// Found from AnimSet when you call SetAnim.
+        /// Bone -&gt; Track mapping info for this player node. Index into the LinkupCache array in the AnimSet. Found from AnimSet when you call SetAnim.
         /// </summary>
         public unsafe int AnimLinkupIndex
         {

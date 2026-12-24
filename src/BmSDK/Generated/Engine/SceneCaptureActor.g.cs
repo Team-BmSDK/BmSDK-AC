@@ -1,8 +1,7 @@
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Base class for actors that want to capture the scene
-/// using a scene capture component
+/// Base class for actors that want to capture the scene using a scene capture component
 /// </summary>
 public partial class SceneCaptureActor : BmSDK.Engine.Actor, BmSDK.IGameObject
 {

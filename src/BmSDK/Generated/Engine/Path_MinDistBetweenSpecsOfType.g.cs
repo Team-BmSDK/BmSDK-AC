@@ -93,15 +93,13 @@ public partial class Path_MinDistBetweenSpecsOfType : BmSDK.Engine.PathConstrain
     }
 
     /// <summary>
-    /// can be used to indicate we last mantled at this location in previous path and we shouldn't take mantles within
-    /// mindistbetweenmantles of that location
+    /// can be used to indicate we last mantled at this location in previous path and we shouldn't take mantles within mindistbetweenmantles of that location
     /// </summary>
     public unsafe ref System.Numerics.Vector3 InitLocation
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 56);
 
     /// <summary>
-    /// the class of the reach spec we want to enforce minimum distance between
-    /// <br/>Note: this must be the exact class, child classes will not match
+    /// the class of the reach spec we want to enforce minimum distance between Note: this must be the exact class, child classes will not match
     /// </summary>
     public unsafe BmSDK.Class ReachSpecClass
     {

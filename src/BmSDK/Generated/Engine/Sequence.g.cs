@@ -1,9 +1,7 @@
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Container object for all sequence objects, also responsible
-/// for execution of objects. Can contain nested Sequence objects
-/// as well.
+/// Container object for all sequence objects, also responsible for execution of objects. Can contain nested Sequence objects as well.
 /// </summary>
 public partial class Sequence : BmSDK.Engine.SequenceOp, BmSDK.IGameObject
 {
@@ -220,7 +218,7 @@ public partial class Sequence : BmSDK.Engine.SequenceOp, BmSDK.IGameObject
 
     /// <summary>
     /// List of any nested sequences, to recursively execute in UpdateOp
-    /// Do not rely on this in the editor - it is really built and accuracte only when play begins.
+    /// <br/>Do not rely on this in the editor - it is really built and accuracte only when play begins.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.Sequence> NestedSequences
     {

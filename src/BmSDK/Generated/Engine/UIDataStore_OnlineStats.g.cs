@@ -1,14 +1,9 @@
 namespace BmSDK.Engine;
 
 /// <summary>
-/// This class is responsible for mapping properties in an OnlineStatsRead
-/// class to the UI. It maintains a set of different read objects that are
-/// switched between at run time. This allows you to show leaderboards by
-/// age (one week, month, year, etc.) from the same UI by having this
-/// data store just use different query objects
+/// This class is responsible for mapping properties in an OnlineStatsRead class to the UI. It maintains a set of different read objects that are switched between at run time. This allows you to show leaderboards by age (one week, month, year, etc.) from the same UI by having this data store just use different query objects
 /// <para/>
-/// NOTE: Each game needs to derive at least one class from this one in
-/// order to expose the game's specific stats class(es)
+/// NOTE: Each game needs to derive at least one class from this one in order to expose the game's specific stats class(es)
 /// </summary>
 public partial class UIDataStore_OnlineStats : BmSDK.Engine.UIDataStore_Remote, BmSDK.IGameObject
 {

@@ -84,7 +84,7 @@ public partial class AnimationCompressionAlgorithm_RemoveEverySecondKey : BmSDK.
 
     /// <summary>
     /// If bStartAtSecondKey is TRUE, remove keys 1,3,5,etc.
-    /// If bStartAtSecondKey is FALSE, remove keys 0,2,4,etc.
+    /// <br/>If bStartAtSecondKey is FALSE, remove keys 0,2,4,etc.
     /// </summary>
     public unsafe bool bStartAtSecondKey
     {

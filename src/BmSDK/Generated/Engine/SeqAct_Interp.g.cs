@@ -92,9 +92,7 @@ public partial class SeqAct_Interp : BmSDK.Engine.SeqAct_Latent, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_AddPlayerToDirectorTracks;
     /// <summary>
-    /// adds the passed in PlayerController to all running Director tracks so that its camera is controlled
-    /// all PCs that are available at playback start time are hooked up automatically, but this needs to be called to hook up
-    /// any that are created during playback (player joining a network game during a cinematic, for example)
+    /// adds the passed in PlayerController to all running Director tracks so that its camera is controlled all PCs that are available at playback start time are hooked up automatically, but this needs to be called to hook up any that are created during playback (player joining a network game during a cinematic, for example)
     /// </summary>
     /// <param name="PC">
     /// the PlayerController to add
@@ -231,7 +229,7 @@ public partial class SeqAct_Interp : BmSDK.Engine.SeqAct_Latent, BmSDK.IGameObje
 
     /// <summary>
     /// If sequence should pop back to beginning when finished.
-    /// Note, if true, will never get Completed/Reversed events - sequence must be explicitly Stopped.
+    /// <br/>Note, if true, will never get Completed/Reversed events - sequence must be explicitly Stopped.
     /// </summary>
     public unsafe bool bLooping
     {
@@ -255,8 +253,7 @@ public partial class SeqAct_Interp : BmSDK.Engine.SeqAct_Latent, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// If true, when rewinding this interpolation, reset the 'initial positions' of any RelateToInitial movements to the current location.
-    /// This allows the next loop of movement to proceed from the current locations.
+    /// If true, when rewinding this interpolation, reset the 'initial positions' of any RelateToInitial movements to the current location. This allows the next loop of movement to proceed from the current locations.
     /// </summary>
     public unsafe bool bNoResetOnRewind
     {
@@ -265,9 +262,8 @@ public partial class SeqAct_Interp : BmSDK.Engine.SeqAct_Latent, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// Only used if bRewindOnPlay if true. Defines what should happen if the Play input is activated while currently playing.
-    /// If true, hitting Play while currently playing will pop the position back to the start and begin playback over again.
-    /// If false, hitting Play while currently playing will do nothing.
+    /// Only used if bRewindOnPlay if true. Defines what should happen if the Play input is activated while currently playing. If true, hitting Play while currently playing will pop the position back to the start and begin playback over again.
+    /// <br/>If false, hitting Play while currently playing will do nothing.
     /// </summary>
     public unsafe bool bRewindIfAlreadyPlaying
     {

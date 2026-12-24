@@ -1,8 +1,7 @@
 namespace BmSDK.Engine;
 
 /// <summary>
-/// This interface provides accessors to the platform specific system methods,
-/// features that do not pertain to a single user but to the game as a whole.
+/// This interface provides accessors to the platform specific system methods, features that do not pertain to a single user but to the game as a whole.
 /// </summary>
 public partial interface OnlineSystemInterface : BmSDK.Interface
 {
@@ -98,8 +97,7 @@ public partial interface OnlineSystemInterface : BmSDK.Interface
     public unsafe void ClearExternalUIChangeDelegate(System.IntPtr ExternalUIDelegate);
 
     /// <summary>
-    /// Sets the delegate used to notify the gameplay code that external UI state
-    /// changed (opened/closed)
+    /// Sets the delegate used to notify the gameplay code that external UI state changed (opened/closed)
     /// </summary>
     /// <param name="ExternalUIDelegate">
     /// the delegate to use for notifications

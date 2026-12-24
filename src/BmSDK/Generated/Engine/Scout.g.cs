@@ -192,9 +192,7 @@ public partial class Scout : BmSDK.Engine.Pawn, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// when two potential vert locations are within stepheight, but greater than this threshold
-    /// a line check is done to snap the new shared vert to the ground
-    /// (should probably be about half of max step height)
+    /// when two potential vert locations are within stepheight, but greater than this threshold a line check is done to snap the new shared vert to the ground (should probably be about half of max step height)
     /// </summary>
     public unsafe float NavMeshGen_VertZDeltaSnapThresh
     {
@@ -281,8 +279,7 @@ public partial class Scout : BmSDK.Engine.Pawn, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// the maximum size (used as Extent X/Y on ground check) to be used for ground checks. this is useful to allow large step sizes, while still maintaining
-    /// ground check resolution.
+    /// the maximum size (used as Extent X/Y on ground check) to be used for ground checks. this is useful to allow large step sizes, while still maintaining ground check resolution.
     /// </summary>
     public unsafe float NavMeshGen_MaxGroundCheckSize
     {

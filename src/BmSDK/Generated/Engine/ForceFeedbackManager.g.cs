@@ -1,12 +1,7 @@
 namespace BmSDK.Engine;
 
 /// <summary>
-/// This class handles various waveform activities. It manages the waveform data
-/// that is being played on any given gamepad at any given time. It is called by
-/// the player controller to start/stop/pause a waveform for a given gamepad. It
-/// is queried by the Viewport to get the current rumble state information
-/// to apply that to the gamepad. It does this by evaluating the function
-/// defined in the waveform sample data.
+/// This class handles various waveform activities. It manages the waveform data that is being played on any given gamepad at any given time. It is called by the player controller to start/stop/pause a waveform for a given gamepad. It is queried by the Viewport to get the current rumble state information to apply that to the gamepad. It does this by evaluating the function defined in the waveform sample data.
 /// </summary>
 public partial class ForceFeedbackManager : BmSDK.GameObject, BmSDK.IGameObject
 {

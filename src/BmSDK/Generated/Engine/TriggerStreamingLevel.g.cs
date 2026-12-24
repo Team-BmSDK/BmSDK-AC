@@ -1,8 +1,7 @@
 namespace BmSDK.Engine;
 
 /// <summary>
-/// This volume is used to control which levels are loaded/unloaded during
-/// gameplay.
+/// This volume is used to control which levels are loaded/unloaded during gameplay.
 /// </summary>
 public partial class TriggerStreamingLevel : BmSDK.Engine.Trigger, BmSDK.IGameObject
 {

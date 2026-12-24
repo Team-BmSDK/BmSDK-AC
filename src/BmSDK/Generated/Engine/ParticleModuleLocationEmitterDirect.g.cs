@@ -1,8 +1,7 @@
 namespace BmSDK.Engine;
 
 /// <summary>
-/// A location module that uses particles from another emitters particles as
-/// position for its particles.
+/// A location module that uses particles from another emitters particles as position for its particles.
 /// </summary>
 public partial class ParticleModuleLocationEmitterDirect : BmSDK.Engine.ParticleModuleLocationBase, BmSDK.IGameObject
 {

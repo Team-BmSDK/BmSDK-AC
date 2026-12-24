@@ -84,7 +84,7 @@ public partial class ParticleModuleBeamNoise : BmSDK.Engine.ParticleModuleBeamBa
 
     /// <summary>
     /// If TRUE, the NoiseRangeScale will be grabbed based on the emitter time.
-    /// If FALSE, the NoiseRangeScale will be grabbed based on the particle time.
+    /// <br/>If FALSE, the NoiseRangeScale will be grabbed based on the particle time.
     /// </summary>
     public unsafe bool bNRScaleEmitterTime
     {
@@ -129,8 +129,7 @@ public partial class ParticleModuleBeamNoise : BmSDK.Engine.ParticleModuleBeamBa
     }
 
     /// <summary>
-    /// Whether to apply noise to the target point (or end of line in distance mode...)
-    /// If TRUE, the beam could potentially 'leave' the target...
+    /// Whether to apply noise to the target point (or end of line in distance mode...) If TRUE, the beam could potentially 'leave' the target...
     /// </summary>
     public unsafe bool bTargetNoise
     {
@@ -157,8 +156,7 @@ public partial class ParticleModuleBeamNoise : BmSDK.Engine.ParticleModuleBeamBa
     }
 
     /// <summary>
-    /// If not 0, then the frequency will select a random value in the range
-    /// [Frequency_LowRange..Frequency]
+    /// If not 0, then the frequency will select a random value in the range [Frequency_LowRange..Frequency]
     /// </summary>
     public unsafe int Frequency_LowRange
     {
@@ -228,9 +226,8 @@ public partial class ParticleModuleBeamNoise : BmSDK.Engine.ParticleModuleBeamBa
 
     /// <summary>
     /// The distance at which to deposit noise points.
-    /// If 0.0, then use the static frequency value.
-    /// If not, distribute noise points at the given distance, up to the static Frequency value.
-    /// At that point, evenly distribute them along the beam.
+    /// <br/>If 0.0, then use the static frequency value.
+    /// <br/>If not, distribute noise points at the given distance, up to the static Frequency value. At that point, evenly distribute them along the beam.
     /// </summary>
     public unsafe float FrequencyDistance
     {
@@ -240,8 +237,7 @@ public partial class ParticleModuleBeamNoise : BmSDK.Engine.ParticleModuleBeamBa
 
     /// <summary>
     /// The scale factor to apply to noise range.
-    /// The lookup value is determined by dividing the number of noise points present by the
-    /// maximum number of noise points (Frequency).
+    /// <br/>The lookup value is determined by dividing the number of noise points present by the maximum number of noise points (Frequency).
     /// </summary>
     public unsafe ref BmSDK.DistributionFloat.FRawDistributionFloat NoiseScale
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.DistributionFloat.FRawDistributionFloat>(Ptr + 200);
