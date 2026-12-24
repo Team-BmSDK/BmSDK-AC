@@ -25,13 +25,6 @@ static const json& FindDocs(const json& docs, const string& name)
 
 void Printer::PrintFile(const ClassInfo& _class, const json& docs, ostream& out)
 {
-    // Print preprocessor directives
-    Printer::Indent(out) << "#pragma warning disable CS0108" << endl;
-    Printer::Indent(out) << "#pragma warning disable CS1591" << endl;
-    // The API reference doesn't describe every parameter
-    Printer::Indent(out) << "#pragma warning disable CS1573" << endl;
-    out << endl;
-
     // Print namespace declaration
     Printer::Indent(out) << "namespace " << _class.PackageNameManaged << ";" << endl;
     out << endl;
