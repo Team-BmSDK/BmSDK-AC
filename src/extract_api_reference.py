@@ -56,15 +56,19 @@ def comment_lines(raw):
         raw = LICENSE.sub("", re.sub(r"^/\*+|\*+/$", "", raw))
         lines = [re.sub(r"^\s*/?\*+", "", line) for line in raw.split("\n")]
     else:
-        lines = [re.sub(r"^\s*//+[!<*]*", "", line) for line in raw.split("\n")]
+        lines = [re.sub(r"^\s*//+[!<*]*|\*+/\s*$", "", line) for line in raw.split("\n")]
     lines = [re.sub(r"\s+", " ", line).strip() for line in lines]
-    return [
+    lines = [
         line
         for line in lines
         if not BOILERPLATE.search(line)
         and not CODE.search(line)
         and not (BANNER.search(line) and not re.search(r"\w{2}", line))
     ]
+    # Some blocks consist of line comments; elsewhere the slashes belong to code examples
+    if all(line.startswith("//") for line in lines if line):
+        lines = [line.lstrip("/ ") for line in lines]
+    return lines
 
 
 def make_doc(raw, name, params=()):
@@ -326,6 +330,15 @@ native(12) final `{no_calls} function bool Run(optional array<int> foo[2] = 3, i
 state S { /** In a state */ function Hidden() {} }
 /** After */
 event Last() { /* body */ }
+/*
+// Slashes
+// in a block
+*/
+function Slashes();
+/** Usage:
+ * // Comment
+ * Run(); */
+function Example();
 """
     )
     assert result == {
@@ -351,6 +364,8 @@ event Last() { /* body */ }
                 "returns": "the result",
             },
             "Last": {"comment": "After"},
+            "Slashes": {"comment": "in a block"},
+            "Example": {"comment": "Usage:\n// Comment"},
         },
     }, result
 

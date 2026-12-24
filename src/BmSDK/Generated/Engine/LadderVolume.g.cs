@@ -1,8 +1,8 @@
 namespace BmSDK.Engine;
 
 /// <summary>
-/// // LadderVolumes, when touched, cause ladder supporting actors to use Phys_Ladder.
-/// // note that underwater ladders won't be waterzones (no breathing problems)
+/// LadderVolumes, when touched, cause ladder supporting actors to use Phys_Ladder.
+/// note that underwater ladders won't be waterzones (no breathing problems)
 /// </summary>
 public partial class LadderVolume : BmSDK.Engine.PhysicsVolume, BmSDK.IGameObject
 {

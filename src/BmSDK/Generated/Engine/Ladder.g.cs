@@ -1,9 +1,9 @@
 namespace BmSDK.Engine;
 
 /// <summary>
-/// // Ladders are associated with the LadderVolume that encompasses them, and provide AI navigation
-/// // support for ladder volumes. Direction should be the direction that climbing pawns
-/// // should face
+/// Ladders are associated with the LadderVolume that encompasses them, and provide AI navigation
+/// support for ladder volumes. Direction should be the direction that climbing pawns
+/// should face
 /// </summary>
 public partial class Ladder : BmSDK.Engine.NavigationPoint, BmSDK.IGameObject
 {

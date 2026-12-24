@@ -5757,7 +5757,7 @@
       }
     },
     "AutoLadder": {
-      "comment": "// AutoLadder - automatically placed at top and bottom of LadderVolume"
+      "comment": "automatically placed at top and bottom of LadderVolume"
     },
     "AutoNavMeshPathObstacleUnregister": {
       "comment": "this object's sole purpose is to bind the lifetime of itself with that of a pathobstacle.. such that when this\nobject is garbage collected the path obstacle is unregistered. Only the object implementing Interface_navMeshpathObstacle should\nreference this, so that the lifetime of this object is direclty coupled with that object"
@@ -17591,7 +17591,7 @@
       }
     },
     "Ladder": {
-      "comment": "// Ladders are associated with the LadderVolume that encompasses them, and provide AI navigation\n// support for ladder volumes. Direction should be the direction that climbing pawns\n// should face",
+      "comment": "Ladders are associated with the LadderVolume that encompasses them, and provide AI navigation\nsupport for ladder volumes. Direction should be the direction that climbing pawns\nshould face",
       "functions": {
         "SuggestMovePreparation": {
           "comment": "Check if ladder is already occupied"
@@ -17602,7 +17602,7 @@
       "comment": "A LadderReachSpec connects Ladder NavigationPoints in a LadderVolume"
     },
     "LadderVolume": {
-      "comment": "// LadderVolumes, when touched, cause ladder supporting actors to use Phys_Ladder.\n// note that underwater ladders won't be waterzones (no breathing problems)",
+      "comment": "LadderVolumes, when touched, cause ladder supporting actors to use Phys_Ladder.\nnote that underwater ladders won't be waterzones (no breathing problems)",
       "properties": {
         "ClimbDir": {
           "comment": "pawn can move in this direction (or reverse)"
@@ -20054,7 +20054,7 @@
           "comment": "This will interrogate all of the parameter and see what the max duration needed for them is. Useful for setting the Duration / or knowing how long this MITV will take"
         },
         "CheckForVectorParameterConflicts": {
-          "comment": "This will check for conflict between LinearColor and Vector Parameters **/"
+          "comment": "This will check for conflict between LinearColor and Vector Parameters"
         }
       }
     },
@@ -50297,7 +50297,7 @@
       }
     },
     "InternetLink": {
-      "comment": "// InternetLink: Parent class for Internet connection classes",
+      "comment": "Parent class for Internet connection classes",
       "structs": {
         "IpAddr": {
           "comment": "An IP address."
@@ -56545,7 +56545,7 @@
       }
     },
     "WebApplication": {
-      "comment": "// WebApplication: Parent class for Web Server applications",
+      "comment": "Parent class for Web Server applications",
       "functions": {
         "Cleanup": {
           "comment": "This is a dummy function which should never be called\nHere for backwards compatibility"
@@ -56561,7 +56561,7 @@
       }
     },
     "WebRequest": {
-      "comment": "// WebRequest: Parent class for handling/decoding web server requests",
+      "comment": "Parent class for handling/decoding web server requests",
       "properties": {
         "HeaderMap": {
           "comment": "C++ placeholder."
