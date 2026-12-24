@@ -139,7 +139,7 @@ public partial class SequenceEvent : BmSDK.Engine.SequenceOp, BmSDK.IGameObject
 
     private static BmSDK.FName __name_RegisterEvent;
     /// <summary>
-    /// Called when the sequence that contains this event is initialized (@see USequence::InitializeSequence). For events attached to actors, this will occur at level startup (@see USequence::BeginPlay())
+    /// Called when the sequence that contains this event is initialized (see USequence::InitializeSequence). For events attached to actors, this will occur at level startup (see USequence::BeginPlay())
     /// </summary>
     public unsafe virtual void RegisterEvent()
     {

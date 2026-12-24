@@ -89,7 +89,7 @@ public partial class InterpTrackInstMove : BmSDK.Engine.InterpTrackInst, BmSDK.I
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FMatrix>(Ptr + 80);
 
     /// <summary>
-    /// Orientation of group's actor when sequence was started. @see InitialTM
+    /// Orientation of group's actor when sequence was started. see InitialTM
     /// </summary>
     public unsafe ref BmSDK.GameObject.FQuat InitialQuat
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FQuat>(Ptr + 144);

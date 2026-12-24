@@ -708,7 +708,7 @@ public partial class _Console : BmSDK.Engine.Interaction, BmSDK.IGameObject
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine._Console.FAutoCompleteNode>(Ptr + 400);
 
     /// <summary>
-    /// Current list of matching commands for auto-complete, @see UpdateCompleteIndices()
+    /// Current list of matching commands for auto-complete, see UpdateCompleteIndices()
     /// </summary>
     public unsafe BmSDK.TArray<int> AutoCompleteIndices
     {

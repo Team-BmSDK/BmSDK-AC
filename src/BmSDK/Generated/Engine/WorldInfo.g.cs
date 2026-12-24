@@ -271,7 +271,7 @@ public partial class WorldInfo : BmSDK.Engine.ZoneInfo, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_CancelPendingMapChange;
     /// <summary>
-    /// cancels pending map change (@note: we can't cancel pending async loads, so this won't immediately free the memory)
+    /// cancels pending map change (note: we can't cancel pending async loads, so this won't immediately free the memory)
     /// </summary>
     public unsafe virtual void CancelPendingMapChange()
     {

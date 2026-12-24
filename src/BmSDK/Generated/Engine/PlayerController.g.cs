@@ -4289,7 +4289,7 @@ public partial class PlayerController : BmSDK.Engine.Controller, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// List of actors and debug text to draw, @see AddDebugText(), RemoveDebugText(), and DrawDebugTextList()
+    /// List of actors and debug text to draw, see AddDebugText(), RemoveDebugText(), and DrawDebugTextList()
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 72)]
     public partial record struct FDebugTextInfo

@@ -7581,7 +7581,7 @@
           "comment": "Do we need to rebuild auto complete?"
         },
         "AutoCompleteIndices": {
-          "comment": "Current list of matching commands for auto-complete, @see UpdateCompleteIndices()"
+          "comment": "Current list of matching commands for auto-complete, see UpdateCompleteIndices()"
         }
       },
       "structs": {
@@ -16932,7 +16932,7 @@
           "comment": "Transform of group's actor when sequence was started. This is used to reset sequence and also as basis when using IMF_RelativeToInitial."
         },
         "InitialQuat": {
-          "comment": "Orientation of group's actor when sequence was started. @see InitialTM"
+          "comment": "Orientation of group's actor when sequence was started. see InitialTM"
         }
       }
     },
@@ -34091,7 +34091,7 @@
           }
         },
         "DebugTextInfo": {
-          "comment": "List of actors and debug text to draw, @see AddDebugText(), RemoveDebugText(), and DrawDebugTextList()",
+          "comment": "List of actors and debug text to draw, see AddDebugText(), RemoveDebugText(), and DrawDebugTextList()",
           "properties": {
             "SrcActor": {
               "comment": "Actor to draw DebugText over"
@@ -40531,7 +40531,7 @@
       },
       "functions": {
         "RegisterEvent": {
-          "comment": "Called when the sequence that contains this event is initialized (@see USequence::InitializeSequence). For events attached to actors, this will occur at level startup (@see USequence::BeginPlay())"
+          "comment": "Called when the sequence that contains this event is initialized (see USequence::InitializeSequence). For events attached to actors, this will occur at level startup (see USequence::BeginPlay())"
         },
         "CheckActivate": {
           "comment": "Checks if this event could be activated, and if bTest == false then the event will be activated with the specified actor as the instigator.",
@@ -41007,7 +41007,7 @@
           "comment": "Has the list been cached?"
         },
         "Actors": {
-          "comment": "List of actors w/ matching Group, @note using Object simply for GetObjectRef(), typing isn't really important here"
+          "comment": "List of actors w/ matching Group, note using Object simply for GetObjectRef(), typing isn't really important here"
         }
       }
     },
@@ -50305,7 +50305,7 @@
           "comment": "if there is a map change being prepared, returns whether that change is ready to be committed (if no change is pending, always returns false)"
         },
         "CancelPendingMapChange": {
-          "comment": "cancels pending map change (@note: we can't cancel pending async loads, so this won't immediately free the memory)"
+          "comment": "cancels pending map change (note: we can't cancel pending async loads, so this won't immediately free the memory)"
         },
         "CommitMapChange": {
           "comment": "actually performs the map transition prepared by PrepareMapChange()\nit happens in the next tick to avoid GC issues\nif a map change is being prepared but isn't ready yet, the transition code will block until it is wait until IsMapChangeReady() returns true if this is undesired behavior"

@@ -186,6 +186,8 @@ def make_doc(raw, name, params=()):
 
     def text(lines):
         joined = re.sub(r"\n{3,}", "\n\n", "\n".join(lines)).strip()
+        # Tags in the middle of a sentence
+        joined = re.sub(r"@(?=(?:see|note)\b)", "", joined)
         return reflow(joined) if re.search(r"[A-Za-z]{2}", joined) else ""
 
     doc = {
@@ -514,7 +516,7 @@ function Wrapped();
             },
             "Banner": {"comment": "Real docs."},
             "Both": {
-                "comment": "Draws. @see x\n\nSLOW!",
+                "comment": "Draws. see x\n\nSLOW!",
                 "params": {"Speed": "(opt) - how fast"},
             },
         },
