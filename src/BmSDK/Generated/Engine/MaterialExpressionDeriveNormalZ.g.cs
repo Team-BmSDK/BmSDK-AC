@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: MaterialExpressionDeriveNormalZ<br/>
-/// (size = 120)
-/// (flags = 134226066)
-/// </summary>
 public partial class MaterialExpressionDeriveNormalZ : BmSDK.Engine.MaterialExpression, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,9 +70,6 @@ public partial class MaterialExpressionDeriveNormalZ : BmSDK.Engine.MaterialExpr
         where TComponent : class, Framework.IScriptComponent<MaterialExpressionDeriveNormalZ>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// StructProperty: InXY
-    /// </summary>
     public unsafe ref BmSDK.Engine.MaterialExpression.FExpressionInput InXY
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.MaterialExpression.FExpressionInput>(Ptr + 92);
 }

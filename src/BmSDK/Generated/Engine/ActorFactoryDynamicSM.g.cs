@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// ABSTRACT Class: ActorFactoryDynamicSM<br/>
-/// (size = 113)
-/// (flags = 134230167)
-/// </summary>
 public partial class ActorFactoryDynamicSM : BmSDK.Engine.ActorFactory, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -73,23 +65,20 @@ public partial class ActorFactoryDynamicSM : BmSDK.Engine.ActorFactory, BmSDK.IG
         where TComponent : class, Framework.IScriptComponent<ActorFactoryDynamicSM>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// ObjectProperty: StaticMesh
-    /// </summary>
     public unsafe BmSDK.Engine.StaticMesh StaticMesh
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.StaticMesh>(Ptr + 92); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 92); }
     }
 
-    /// <summary>
-    /// StructProperty: DrawScale3D
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 DrawScale3D
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 96);
 
     /// <summary>
-    /// BoolProperty: bNoEncroachCheck
+    /// For encroachers, don't do the overlap check when they move. You will not get touch events for this actor moving, but it is much faster.
+    /// So if you want touch events from volumes or triggers you need to set this to be FALSE.
+    /// This is an optimisation for large numbers of PHYS_RigidBody actors for example.
+    /// <br/>See: Actor.uc bNoEncroachCheck
     /// </summary>
     public unsafe bool bNoEncroachCheck
     {
@@ -97,18 +86,12 @@ public partial class ActorFactoryDynamicSM : BmSDK.Engine.ActorFactory, BmSDK.IG
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 108); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 108); }
     }
 
-    /// <summary>
-    /// BoolProperty: bNotifyRigidBodyCollision
-    /// </summary>
     public unsafe bool bNotifyRigidBodyCollision
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 108) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 108); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 108); }
     }
 
-    /// <summary>
-    /// BoolProperty: bBlockRigidBody
-    /// </summary>
     public unsafe bool bBlockRigidBody
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 108) & 4) != 0; }
@@ -116,7 +99,7 @@ public partial class ActorFactoryDynamicSM : BmSDK.Engine.ActorFactory, BmSDK.IG
     }
 
     /// <summary>
-    /// BoolProperty: bUseCompartment
+    /// Try and use physics hardware for this spawned object.
     /// </summary>
     public unsafe bool bUseCompartment
     {
@@ -125,7 +108,7 @@ public partial class ActorFactoryDynamicSM : BmSDK.Engine.ActorFactory, BmSDK.IG
     }
 
     /// <summary>
-    /// BoolProperty: bCastDynamicShadow
+    /// If false, primitive does not cast dynamic shadows.
     /// </summary>
     public unsafe bool bCastDynamicShadow
     {
@@ -133,9 +116,6 @@ public partial class ActorFactoryDynamicSM : BmSDK.Engine.ActorFactory, BmSDK.IG
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 108); var newMask = value ? (currentMask | 16) : (currentMask & ~16); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 108); }
     }
 
-    /// <summary>
-    /// ByteProperty: CollisionType
-    /// </summary>
     public unsafe BmSDK.Engine.Actor.ECollisionType CollisionType
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Actor.ECollisionType>(Ptr + 112); }

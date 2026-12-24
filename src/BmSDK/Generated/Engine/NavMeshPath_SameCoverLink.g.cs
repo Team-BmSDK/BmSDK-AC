@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: NavMeshPath_SameCoverLink<br/>
-/// (size = 68)
-/// (flags = 134217874)
+/// only allows polys that contain cover from the specified CoverLink
 /// </summary>
 public partial class NavMeshPath_SameCoverLink : BmSDK.Engine.NavMeshPathConstraint, BmSDK.IGameObject
 {
@@ -79,9 +74,6 @@ public partial class NavMeshPath_SameCoverLink : BmSDK.Engine.NavMeshPathConstra
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_Recycle;
-    /// <summary>
-    /// Function: Recycle
-    /// </summary>
     public unsafe override void Recycle()
     {
         if (__name_Recycle.Index == 0) __name_Recycle = new("Recycle");
@@ -91,9 +83,6 @@ public partial class NavMeshPath_SameCoverLink : BmSDK.Engine.NavMeshPathConstra
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: TestLink
-    /// </summary>
     public unsafe BmSDK.Engine.CoverLink TestLink
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.CoverLink>(Ptr + 64); }

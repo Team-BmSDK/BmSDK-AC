@@ -1,12 +1,8 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: AnimationCompressionAlgorithm_Automatic<br/>
-/// (size = 72)
-/// (flags = 134217874)
+/// Animation compression algorithm that is just a shell for trying the range of other compression schemes and pikcing the
+/// smallest result within a configurable error threshold.
 /// </summary>
 public partial class AnimationCompressionAlgorithm_Automatic : BmSDK.Engine.AnimationCompressionAlgorithm, BmSDK.IGameObject
 {
@@ -79,7 +75,7 @@ public partial class AnimationCompressionAlgorithm_Automatic : BmSDK.Engine.Anim
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// FloatProperty: MaxEndEffectorError
+    /// Maximum amount of error that a compression technique can introduce in an end effector
     /// </summary>
     public unsafe float MaxEndEffectorError
     {
@@ -87,63 +83,42 @@ public partial class AnimationCompressionAlgorithm_Automatic : BmSDK.Engine.Anim
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 64); }
     }
 
-    /// <summary>
-    /// BoolProperty: bTryFixedBitwiseCompression
-    /// </summary>
     public unsafe bool bTryFixedBitwiseCompression
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 68) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 68); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 68); }
     }
 
-    /// <summary>
-    /// BoolProperty: bTryPerTrackBitwiseCompression
-    /// </summary>
     public unsafe bool bTryPerTrackBitwiseCompression
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 68) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 68); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 68); }
     }
 
-    /// <summary>
-    /// BoolProperty: bTryLinearKeyRemovalCompression
-    /// </summary>
     public unsafe bool bTryLinearKeyRemovalCompression
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 68) & 4) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 68); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 68); }
     }
 
-    /// <summary>
-    /// BoolProperty: bTryIntervalKeyRemoval
-    /// </summary>
     public unsafe bool bTryIntervalKeyRemoval
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 68) & 8) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 68); var newMask = value ? (currentMask | 8) : (currentMask & ~8); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 68); }
     }
 
-    /// <summary>
-    /// BoolProperty: bRunCurrentDefaultCompressor
-    /// </summary>
     public unsafe bool bRunCurrentDefaultCompressor
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 68) & 16) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 68); var newMask = value ? (currentMask | 16) : (currentMask & ~16); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 68); }
     }
 
-    /// <summary>
-    /// BoolProperty: bAutoReplaceIfExistingErrorTooGreat
-    /// </summary>
     public unsafe bool bAutoReplaceIfExistingErrorTooGreat
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 68) & 32) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 68); var newMask = value ? (currentMask | 32) : (currentMask & ~32); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 68); }
     }
 
-    /// <summary>
-    /// BoolProperty: bRaiseMaxErrorToExisting
-    /// </summary>
     public unsafe bool bRaiseMaxErrorToExisting
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 68) & 64) != 0; }

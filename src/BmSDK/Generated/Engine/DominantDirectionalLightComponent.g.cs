@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: DominantDirectionalLightComponent<br/>
-/// (size = 620)
-/// (flags = 144707730)
-/// </summary>
 public partial class DominantDirectionalLightComponent : BmSDK.Engine.DirectionalLightComponent, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,14 +70,11 @@ public partial class DominantDirectionalLightComponent : BmSDK.Engine.Directiona
         where TComponent : class, Framework.IScriptComponent<DominantDirectionalLightComponent>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// StructProperty: DominantLightShadowInfo
-    /// </summary>
     public unsafe ref BmSDK.Engine.EngineTypes.FDominantShadowInfo DominantLightShadowInfo
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.EngineTypes.FDominantShadowInfo>(Ptr + 432);
 
     /// <summary>
-    /// StructProperty: DominantLightShadowMap
+    /// Array of depths to the furthest shadow casting geometry in each shadowmap cell, quantized to a WORD and stored relative to LightSpaceImportanceBounds.Min.Z.
     /// </summary>
     public unsafe ref BmSDK.GameObject.FArray_Mirror DominantLightShadowMap
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FArray_Mirror>(Ptr + 608);

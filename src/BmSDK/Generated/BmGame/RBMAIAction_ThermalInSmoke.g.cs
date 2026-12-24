@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RBMAIAction_ThermalInSmoke<br/>
-/// (size = 624)
-/// (flags = 8388626)
-/// </summary>
 public partial class RBMAIAction_ThermalInSmoke : BmSDK.BmGame.RBMAIAction, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBMAIAction_ThermalInSmoke : BmSDK.BmGame.RBMAIAction, BmSD
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_ActionTick;
-    /// <summary>
-    /// Function: ActionTick
-    /// </summary>
     public unsafe override BmSDK.BmGame.RBMAIAction.ActionTickResult ActionTick(float DeltaTime)
     {
         if (__name_ActionTick.Index == 0) __name_ActionTick = new("ActionTick");
@@ -93,9 +82,6 @@ public partial class RBMAIAction_ThermalInSmoke : BmSDK.BmGame.RBMAIAction, BmSD
     }
 
     private static BmSDK.Function __fn_StartExitAnim;
-    /// <summary>
-    /// Function: StartExitAnim
-    /// </summary>
     public unsafe virtual void StartExitAnim()
     {
         if (__fn_StartExitAnim?.IsValid != true) __fn_StartExitAnim = this.FindFunction("StartExitAnim", true);
@@ -106,9 +92,6 @@ public partial class RBMAIAction_ThermalInSmoke : BmSDK.BmGame.RBMAIAction, BmSD
     }
 
     private static BmSDK.Function __fn_AimAway;
-    /// <summary>
-    /// Function: AimAway
-    /// </summary>
     public unsafe virtual void AimAway()
     {
         if (__fn_AimAway?.IsValid != true) __fn_AimAway = this.FindFunction("AimAway", true);
@@ -119,9 +102,6 @@ public partial class RBMAIAction_ThermalInSmoke : BmSDK.BmGame.RBMAIAction, BmSD
     }
 
     private static BmSDK.Function __fn_AimNearby;
-    /// <summary>
-    /// Function: AimNearby
-    /// </summary>
     public unsafe virtual void AimNearby()
     {
         if (__fn_AimNearby?.IsValid != true) __fn_AimNearby = this.FindFunction("AimNearby", true);
@@ -132,9 +112,6 @@ public partial class RBMAIAction_ThermalInSmoke : BmSDK.BmGame.RBMAIAction, BmSD
     }
 
     private static BmSDK.Function __fn_ProcessAimTargets;
-    /// <summary>
-    /// Function: ProcessAimTargets
-    /// </summary>
     public unsafe virtual void ProcessAimTargets()
     {
         if (__fn_ProcessAimTargets?.IsValid != true) __fn_ProcessAimTargets = this.FindFunction("ProcessAimTargets", true);
@@ -145,9 +122,6 @@ public partial class RBMAIAction_ThermalInSmoke : BmSDK.BmGame.RBMAIAction, BmSD
     }
 
     private static BmSDK.Function __fn_SwitchOff;
-    /// <summary>
-    /// Function: SwitchOff
-    /// </summary>
     public unsafe virtual void SwitchOff()
     {
         if (__fn_SwitchOff?.IsValid != true) __fn_SwitchOff = this.FindFunction("SwitchOff", true);
@@ -158,9 +132,6 @@ public partial class RBMAIAction_ThermalInSmoke : BmSDK.BmGame.RBMAIAction, BmSD
     }
 
     private static BmSDK.Function __fn_EnableLookAt;
-    /// <summary>
-    /// Function: EnableLookAt
-    /// </summary>
     public unsafe virtual void EnableLookAt()
     {
         if (__fn_EnableLookAt?.IsValid != true) __fn_EnableLookAt = this.FindFunction("EnableLookAt", true);
@@ -171,9 +142,6 @@ public partial class RBMAIAction_ThermalInSmoke : BmSDK.BmGame.RBMAIAction, BmSD
     }
 
     private static BmSDK.FName __name_Cleanup;
-    /// <summary>
-    /// Function: Cleanup
-    /// </summary>
     public unsafe override void Cleanup()
     {
         if (__name_Cleanup.Index == 0) __name_Cleanup = new("Cleanup");
@@ -184,9 +152,6 @@ public partial class RBMAIAction_ThermalInSmoke : BmSDK.BmGame.RBMAIAction, BmSD
     }
 
     private static BmSDK.FName __name_OnDeactivate;
-    /// <summary>
-    /// Function: OnDeactivate
-    /// </summary>
     public unsafe override void OnDeactivate()
     {
         if (__name_OnDeactivate.Index == 0) __name_OnDeactivate = new("OnDeactivate");
@@ -197,9 +162,6 @@ public partial class RBMAIAction_ThermalInSmoke : BmSDK.BmGame.RBMAIAction, BmSD
     }
 
     private static BmSDK.FName __name_OnActivate;
-    /// <summary>
-    /// Function: OnActivate
-    /// </summary>
     public unsafe override void OnActivate()
     {
         if (__name_OnActivate.Index == 0) __name_OnActivate = new("OnActivate");
@@ -209,84 +171,54 @@ public partial class RBMAIAction_ThermalInSmoke : BmSDK.BmGame.RBMAIAction, BmSD
         return;
     }
 
-    /// <summary>
-    /// StructProperty: ReactAnimID
-    /// </summary>
     public unsafe ref BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId ReactAnimID
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId>(Ptr + 572);
 
-    /// <summary>
-    /// StructProperty: ExitAnimID
-    /// </summary>
     public unsafe ref BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId ExitAnimID
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId>(Ptr + 576);
 
-    /// <summary>
-    /// BoolProperty: bCheckStarted
-    /// </summary>
     public unsafe bool bCheckStarted
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 580) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 580); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 580); }
     }
 
-    /// <summary>
-    /// BoolProperty: bExitStarted
-    /// </summary>
     public unsafe bool bExitStarted
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 580) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 580); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 580); }
     }
 
-    /// <summary>
-    /// ObjectProperty: PlayerAlert
-    /// </summary>
     public unsafe BmSDK.BmGame.AlertInstance PlayerAlert
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.AlertInstance>(Ptr + 584); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 584); }
     }
 
-    /// <summary>
-    /// ObjectProperty: APS
-    /// </summary>
     public unsafe BmSDK.BmGame.RAttackPointSearch APS
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RAttackPointSearch>(Ptr + 588); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 588); }
     }
 
-    /// <summary>
-    /// ArrayProperty: Unchecked
-    /// </summary>
     public unsafe BmSDK.TArray<System.Numerics.Vector3> Unchecked
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<System.Numerics.Vector3>>(Ptr + 592); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 592); }
     }
 
-    /// <summary>
-    /// ArrayProperty: Checked
-    /// </summary>
     public unsafe BmSDK.TArray<System.Numerics.Vector3> Checked
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<System.Numerics.Vector3>>(Ptr + 604); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 604); }
     }
 
-    /// <summary>
-    /// FloatProperty: AimUpdateTimer
-    /// </summary>
     public unsafe float AimUpdateTimer
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 616); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 616); }
     }
 
-    /// <summary>
-    /// IntProperty: NextBigAimCount
-    /// </summary>
     public unsafe int NextBigAimCount
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 620); }

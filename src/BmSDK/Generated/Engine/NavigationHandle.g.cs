@@ -1,12 +1,8 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: NavigationHandle<br/>
-/// (size = 412)
-/// (flags = 134217874)
+/// Component that encapsulates navigation behavior. Attach this to your actor of choice to
+/// enable that actor to pathfind
 /// </summary>
 public partial class NavigationHandle : BmSDK.GameObject, BmSDK.IGameObject
 {
@@ -80,8 +76,12 @@ public partial class NavigationHandle : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_PopulatePathfindingParamCache;
     /// <summary>
-    /// Function: PopulatePathfindingParamCache
+    /// This will attempt to grab an interface_navigationhandle from outer, and have that interface populate
+    /// our cached pathing params.
     /// </summary>
+    /// <returns>
+    /// TRUE if cache population was succesful
+    /// </returns>
     public unsafe virtual bool PopulatePathfindingParamCache()
     {
         if (__fn_PopulatePathfindingParamCache?.IsValid != true) __fn_PopulatePathfindingParamCache = this.FindFunction("PopulatePathfindingParamCache", true);
@@ -100,8 +100,29 @@ public partial class NavigationHandle : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_GetValidPositionsForBox;
     /// <summary>
-    /// Function: GetValidPositionsForBox
+    /// will return a list of valid spots on the mesh which fit the passed extent and are within radius to Pos
     /// </summary>
+    /// <param name="pos">
+    /// Center of bounds to check for polys
+    /// </param>
+    /// <param name="Radius">
+    /// radius from Pos to find valid positions within
+    /// </param>
+    /// <param name="Extent">
+    /// Extent of entity we're finding a spot for
+    /// </param>
+    /// <param name="bMustBeReachableFromStartPos">
+    /// if TRUE, only positions which are directly reachable from the starting position will be returned
+    /// </param>
+    /// <param name="MaxPositions">
+    /// the maximum positions needed (e.g. the search for valid positions will stop after this many have been found)
+    /// </param>
+    /// <param name="MinRadius">
+    /// minimum distance from center position to potential spots (default 0)
+    /// </param>
+    /// <param name="ValidBoxAroundStartPos">
+    /// when bMustBeReachableFromStartPos is TRUE, all hits that are within this AABB of the start pos will be considered valid
+    /// </param>
     public unsafe static void GetValidPositionsForBox(System.Numerics.Vector3 pos, float Radius, System.Numerics.Vector3 Extent, bool bMustBeReachableFromStartPos, out BmSDK.TArray<System.Numerics.Vector3> out_ValidPositions, int MaxPositions = default, float MinRadius = default, System.Numerics.Vector3 ValidBoxAroundStartPos = default)
     {
         if (__fn_GetValidPositionsForBox?.IsValid != true) __fn_GetValidPositionsForBox = StaticClass().DefaultObject.FindFunction("GetValidPositionsForBox", true);
@@ -128,7 +149,7 @@ public partial class NavigationHandle : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_DrawPathCache;
     /// <summary>
-    /// Function: DrawPathCache
+    /// debug function for drawing cache polys
     /// </summary>
     public unsafe virtual void DrawPathCache(System.Numerics.Vector3 DrawOffset = default, bool bPersistent = default, BmSDK.GameObject.FColor DrawColor = default)
     {
@@ -151,8 +172,20 @@ public partial class NavigationHandle : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_PointReachable;
     /// <summary>
-    /// Function: PointReachable
+    /// returns TRUE if Point/Actor is directly reachable
     /// </summary>
+    /// <param name="Point">
+    /// point we want to test to
+    /// </param>
+    /// <param name="OverrideStartPoint">
+    /// optional) - optional override for starting position of AI (default uses bot location)
+    /// </param>
+    /// <param name="bAllowHitsInEndCollisionBox">
+    /// optional) - optional.. (defaults to ON) if this is true and a hit is detected that falls within the collision cylinder of the entity, let the hit pass
+    /// </param>
+    /// <returns>
+    /// TRUE if the point is reachable
+    /// </returns>
     public unsafe virtual bool PointReachable(System.Numerics.Vector3 Point, System.Numerics.Vector3 OverrideStartPoint = default, bool bAllowHitsInEndCollisionBox = default)
     {
         if (__fn_PointReachable?.IsValid != true) __fn_PointReachable = this.FindFunction("PointReachable", true);
@@ -174,8 +207,20 @@ public partial class NavigationHandle : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_LineCheck;
     /// <summary>
-    /// Function: LineCheck
+    /// does a line check against the Walkable mesh
     /// </summary>
+    /// <param name="Start">
+    /// start of the line segment to check
+    /// </param>
+    /// <param name="End">
+    /// end position of the line segment to check
+    /// </param>
+    /// <param name="Extent">
+    /// extent of box to be swept along line segment
+    /// </param>
+    /// <returns>
+    /// - TRUE if nothing was hit
+    /// </returns>
     public unsafe static bool LineCheck(System.Numerics.Vector3 Start, System.Numerics.Vector3 End, System.Numerics.Vector3 Extent, out System.Numerics.Vector3 out_HitLocation, out System.Numerics.Vector3 out_HitNormal, bool bGetFirstHit)
     {
         if (__fn_LineCheck?.IsValid != true) __fn_LineCheck = StaticClass().DefaultObject.FindFunction("LineCheck", true);
@@ -199,9 +244,6 @@ public partial class NavigationHandle : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_ObstacleLineCheckIgnoreWalkable;
-    /// <summary>
-    /// Function: ObstacleLineCheckIgnoreWalkable
-    /// </summary>
     public unsafe static bool ObstacleLineCheckIgnoreWalkable(System.Numerics.Vector3 Start, System.Numerics.Vector3 End, System.Numerics.Vector3 Extent, out System.Numerics.Vector3 out_HitLoc, out System.Numerics.Vector3 out_HitNorm)
     {
         if (__fn_ObstacleLineCheckIgnoreWalkable?.IsValid != true) __fn_ObstacleLineCheckIgnoreWalkable = StaticClass().DefaultObject.FindFunction("ObstacleLineCheckIgnoreWalkable", true);
@@ -225,8 +267,26 @@ public partial class NavigationHandle : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_ObstacleLineCheck;
     /// <summary>
-    /// Function: ObstacleLineCheck
+    /// does a line check against the obstacle mesh
     /// </summary>
+    /// <param name="Start">
+    /// start of the line segment to check
+    /// </param>
+    /// <param name="End">
+    /// end position of the line segment to check
+    /// </param>
+    /// <param name="Extent">
+    /// extent of box to be swept along line segment
+    /// </param>
+    /// <param name="out_HitLoc">
+    /// hit location of obstacle line check (if any)
+    /// </param>
+    /// <param name="out_HitNorm">
+    /// hit normal of surface we hit during obstacle line check (if any)
+    /// </param>
+    /// <returns>
+    /// - TRUE if nothing was hit (note: only collides against the obstacle mesh, not the normal mesh)
+    /// </returns>
     public unsafe static bool ObstacleLineCheck(System.Numerics.Vector3 Start, System.Numerics.Vector3 End, System.Numerics.Vector3 Extent, out System.Numerics.Vector3 out_HitLoc, out System.Numerics.Vector3 out_HitNorm)
     {
         if (__fn_ObstacleLineCheck?.IsValid != true) __fn_ObstacleLineCheck = StaticClass().DefaultObject.FindFunction("ObstacleLineCheck", true);
@@ -250,8 +310,23 @@ public partial class NavigationHandle : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.FName __name_FindPath;
     /// <summary>
-    /// Function: FindPath
+    /// this will set up a path search, and ultimately call GeneratePath to do the A* path search
+    /// <br/>Note: it's up to your constraints to determine what it is you're doing.. if you're trying to
+    /// path to a particular point you probably want to add a NavmeshGoal_At goal evaluator
+    /// and supply it with the position you're pathing toward so the goal evaluator can stop the path search
+    /// once the destination is found. You also need a path constraint to provide a heuristic for the search,
+    /// which typically is going to consist of at least a NavMeshPath_Toward which will weight based on
+    /// euclidian distance to the goal.
     /// </summary>
+    /// <param name="out_DestActor">
+    /// output variable which goal evaluators can use to supply the 'found' actor at path finish
+    /// </param>
+    /// <param name="out_DestItem">
+    /// output variable which goal evaluators can use to supply extra data to path search clients
+    /// </param>
+    /// <returns>
+    /// - whether the path search was successful or not
+    /// </returns>
     public unsafe virtual bool FindPath(out BmSDK.Engine.Actor out_DestActor, out int out_DestItem, out int PathRequestsUsed)
     {
         if (__name_FindPath.Index == 0) __name_FindPath = new("FindPath");
@@ -273,8 +348,14 @@ public partial class NavigationHandle : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_SetFinalDestination;
     /// <summary>
-    /// Function: SetFinalDestination
+    /// lets the navigation handle know what the ultimate goal of the current move is
     /// </summary>
+    /// <param name="FinalDest">
+    /// the destination desired
+    /// </param>
+    /// <returns>
+    /// - whether or not the final destination is reachable
+    /// </returns>
     public unsafe virtual bool SetFinalDestination(System.Numerics.Vector3 FinalDest)
     {
         if (__fn_SetFinalDestination?.IsValid != true) __fn_SetFinalDestination = this.FindFunction("SetFinalDestination", true);
@@ -294,8 +375,17 @@ public partial class NavigationHandle : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.FName __name_GetNextMoveLocation;
     /// <summary>
-    /// Function: GetNextMoveLocation
+    /// will return the actual point that we should move to right now to walk along our path
+    /// this will usually be a point along our current edge, but sometimes will
+    /// be something else in special situations (e.g. right on top of the edge)
     /// </summary>
+    /// <param name="out_MoveDest">
+    /// output movement destination we have determined
+    /// </param>
+    /// <param name="ArrivalDistance">
+    /// this tells getnextmovelocation how close to a point we have to be before MoveTo() returns
+    /// necessary so we can compesnate for early arrivals in some situations
+    /// </param>
     public unsafe virtual bool GetNextMoveLocation(out System.Numerics.Vector3 out_MoveDest, float ArrivalDistance)
     {
         if (__name_GetNextMoveLocation.Index == 0) __name_GetNextMoveLocation = new("GetNextMoveLocation");
@@ -316,7 +406,7 @@ public partial class NavigationHandle : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_GetPylonFromPos;
     /// <summary>
-    /// Function: GetPylonFromPos
+    /// finds the pylon (if any) assoicated with the position passed
     /// </summary>
     public unsafe static BmSDK.Engine.Pylon GetPylonFromPos(System.Numerics.Vector3 Position)
     {
@@ -337,7 +427,9 @@ public partial class NavigationHandle : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.FName __name_PathCache_Empty;
     /// <summary>
-    /// Function: PathCache_Empty
+    /// Path Cache Operations
+    /// Allows operations on nodes in the route while modifying route (ie before emptying the cache)
+    /// Should override in subclasses as needed
     /// </summary>
     public unsafe virtual bool PathCache_Empty()
     {
@@ -356,9 +448,6 @@ public partial class NavigationHandle : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_CreatePathGoalEvaluator;
-    /// <summary>
-    /// Function: CreatePathGoalEvaluator
-    /// </summary>
     public unsafe virtual BmSDK.Engine.NavMeshPathGoalEvaluator CreatePathGoalEvaluator(BmSDK.Class GoalEvalClass)
     {
         if (__name_CreatePathGoalEvaluator.Index == 0) __name_CreatePathGoalEvaluator = new("CreatePathGoalEvaluator");
@@ -371,7 +460,9 @@ public partial class NavigationHandle : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.FName __name_CreatePathConstraint;
     /// <summary>
-    /// Function: CreatePathConstraint
+    /// Path shaping creation functions...
+    /// these functions by default will just new the class, but this offers a handy
+    /// interface to override for to do things like pool the constraints
     /// </summary>
     public unsafe virtual BmSDK.Engine.NavMeshPathConstraint CreatePathConstraint(BmSDK.Class ConstraintClass)
     {
@@ -384,9 +475,6 @@ public partial class NavigationHandle : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_AddGoalEvaluator;
-    /// <summary>
-    /// Function: AddGoalEvaluator
-    /// </summary>
     public unsafe virtual void AddGoalEvaluator(BmSDK.Engine.NavMeshPathGoalEvaluator Evaluator)
     {
         if (__fn_AddGoalEvaluator?.IsValid != true) __fn_AddGoalEvaluator = this.FindFunction("AddGoalEvaluator", true);
@@ -405,9 +493,6 @@ public partial class NavigationHandle : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_AddPathConstraint;
-    /// <summary>
-    /// Function: AddPathConstraint
-    /// </summary>
     public unsafe virtual void AddPathConstraint(BmSDK.Engine.NavMeshPathConstraint Constraint)
     {
         if (__fn_AddPathConstraint?.IsValid != true) __fn_AddPathConstraint = this.FindFunction("AddPathConstraint", true);
@@ -427,7 +512,8 @@ public partial class NavigationHandle : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.FName __name_ClearConstraints;
     /// <summary>
-    /// Function: ClearConstraints
+    /// Path constraint operations
+    /// Allows the user to push a list of constraints which affect pathing heuristics, as well as determine when the path traversal is finished
     /// </summary>
     public unsafe virtual void ClearConstraints()
     {
@@ -446,13 +532,14 @@ public partial class NavigationHandle : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FNavMeshPathParams
+    /// this struct is where all the non-volatile pathing params are cached at the beginning of a path search.
+    /// Populated from Interface_NavigationHandle::SetupPathfindingParams()
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 52)]
     public partial record struct FNavMeshPathParams
     {
         /// <summary>
-        /// StructProperty: Interface
+        /// the navhandle interface for the pathing entity
         /// </summary>
         public unsafe System.IntPtr Interface
         {
@@ -461,7 +548,7 @@ public partial class NavigationHandle : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bCanMantle
+        /// can this entity use mantle edges?
         /// </summary>
         public unsafe bool bCanMantle
         {
@@ -470,7 +557,7 @@ public partial class NavigationHandle : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bNeedsMantleValidityTest
+        /// do we need to perform extra checks when determining if an edge supports the entiy?
         /// </summary>
         public unsafe bool bNeedsMantleValidityTest
         {
@@ -479,7 +566,7 @@ public partial class NavigationHandle : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bAbleToSearch
+        /// is this entity valid to pathfind (does it have a pawn, etc..)
         /// </summary>
         public unsafe bool bAbleToSearch
         {
@@ -487,18 +574,12 @@ public partial class NavigationHandle : BmSDK.GameObject, BmSDK.IGameObject
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 4); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 4); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: bCanUseLadders
-        /// </summary>
         public unsafe bool bCanUseLadders
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 4) & 8) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 4); var newMask = value ? (currentMask | 8) : (currentMask & ~8); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 4); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: bUseCheapSupportCheck
-        /// </summary>
         public unsafe bool bUseCheapSupportCheck
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 4) & 16) != 0; }; }
@@ -506,7 +587,9 @@ public partial class NavigationHandle : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// StructProperty: SearchExtent
+        /// Note: this will use the LARGEST of the X/Y dimensions. Pathfinding extents must be symmetrical, so if the extent is not,
+        /// it will be made to be symmetric. (for long train-like objects path with the extent of the leader, and the rest will follow)
+        /// <br/>See: FNavMeshEdgeBase::Supports()
         /// </summary>
         public unsafe System.Numerics.Vector3 SearchExtent
         {
@@ -514,9 +597,6 @@ public partial class NavigationHandle : BmSDK.GameObject, BmSDK.IGameObject
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 8); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: SearchLaneMultiplier
-        /// </summary>
         public unsafe float SearchLaneMultiplier
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 20); }; }
@@ -524,7 +604,7 @@ public partial class NavigationHandle : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// StructProperty: SearchStart
+        /// the starting location for the path search
         /// </summary>
         public unsafe System.Numerics.Vector3 SearchStart
         {
@@ -533,7 +613,7 @@ public partial class NavigationHandle : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// FloatProperty: MaxDropHeight
+        /// the maximum valid height for this entity to 'drop down' (e.g. max height to use on dropdown edges)
         /// </summary>
         public unsafe float MaxDropHeight
         {
@@ -542,7 +622,7 @@ public partial class NavigationHandle : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// FloatProperty: MinWalkableZ
+        /// the minimum value for the Z component of walkable surfaces
         /// </summary>
         public unsafe float MinWalkableZ
         {
@@ -551,7 +631,7 @@ public partial class NavigationHandle : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// FloatProperty: MaxHoverDistance
+        /// max hover distance -- the maximum distance this entity can hover above the surface of a polygon. (-1 means arbitrarily high)
         /// </summary>
         public unsafe float MaxHoverDistance
         {
@@ -559,9 +639,6 @@ public partial class NavigationHandle : BmSDK.GameObject, BmSDK.IGameObject
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 44); }; }
         }
 
-        /// <summary>
-        /// StructProperty: PathSessionData
-        /// </summary>
         public unsafe System.IntPtr PathSessionData
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<System.IntPtr>(Ptr + 48); }; }
@@ -569,69 +646,45 @@ public partial class NavigationHandle : BmSDK.GameObject, BmSDK.IGameObject
         }
     }
 
-    /// <summary>
-    /// Struct: FNavMeshPathSessionData
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 84)]
     public partial record struct FNavMeshPathSessionData
     {
-        /// <summary>
-        /// BoolProperty: IsSearching
-        /// </summary>
         public unsafe bool IsSearching
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 1) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// StructProperty: OpenList
-        /// </summary>
         public unsafe System.IntPtr OpenList
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<System.IntPtr>(Ptr + 4); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 4); }; }
         }
 
-        /// <summary>
-        /// StructProperty: GeneratedGoal
-        /// </summary>
         public unsafe System.IntPtr GeneratedGoal
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<System.IntPtr>(Ptr + 8); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 8); }; }
         }
 
-        /// <summary>
-        /// IntProperty: MaxPathVisits
-        /// </summary>
         public unsafe int MaxPathVisits
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 12); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 12); }; }
         }
 
-        /// <summary>
-        /// IntProperty: PathSessionID
-        /// </summary>
         public unsafe int PathSessionID
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 16); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 16); }; }
         }
 
-        /// <summary>
-        /// IntProperty: NumVisits
-        /// </summary>
         public unsafe int NumVisits
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 20); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 20); }; }
         }
 
-        /// <summary>
-        /// MapProperty: NodeToPathSessionDataMap
-        /// </summary>
         public unsafe BmSDK.TMap<object, object> /* TODO */ NodeToPathSessionDataMap
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TMap<object, object> /* TODO */>(Ptr + 24); }; }
@@ -640,14 +693,12 @@ public partial class NavigationHandle : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FPathStore
+    /// struct containing the pathcache aray. Used so that
+    /// pathcaches can easily be stored and copied around in script
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 12)]
     public partial record struct FPathStore
     {
-        /// <summary>
-        /// ArrayProperty: EdgeList
-        /// </summary>
         public unsafe BmSDK.TArray<BmSDK.Engine.NavigationHandle.FEdgePointer> EdgeList
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.NavigationHandle.FEdgePointer>>(Ptr + 0); }; }
@@ -656,14 +707,11 @@ public partial class NavigationHandle : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FEdgePointer
+    /// dummy struct used to match alignment in pathcache array
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 4)]
     public partial record struct FEdgePointer
     {
-        /// <summary>
-        /// StructProperty: Dummy
-        /// </summary>
         public unsafe System.IntPtr Dummy
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<System.IntPtr>(Ptr + 0); }; }
@@ -672,7 +720,7 @@ public partial class NavigationHandle : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: AnchorPylon
+    /// Current pylon AI is anchored to
     /// </summary>
     public unsafe BmSDK.Engine.Pylon AnchorPylon
     {
@@ -680,23 +728,19 @@ public partial class NavigationHandle : BmSDK.GameObject, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 44); }
     }
 
-    /// <summary>
-    /// StructProperty: AnchorPoly
-    /// </summary>
     public unsafe System.IntPtr AnchorPoly
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<System.IntPtr>(Ptr + 48); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 48); }
     }
 
-    /// <summary>
-    /// StructProperty: PathCache
-    /// </summary>
     public unsafe ref BmSDK.Engine.NavigationHandle.FPathStore PathCache
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.NavigationHandle.FPathStore>(Ptr + 52);
 
     /// <summary>
-    /// StructProperty: BestUnfinishedPathPoint
+    /// This points to the BestUnfinishedPathPoint. Which will usually be set by some EvaluateGoal or DetermineFinalGoal function/
+    /// In some cases it is not possible to get a full path, but having the best unfinished path is good enough (e.g. ai on top
+    /// of a crevice, or on a navmesh island disconnected from everyone else)
     /// </summary>
     public unsafe System.IntPtr BestUnfinishedPathPoint
     {
@@ -705,7 +749,7 @@ public partial class NavigationHandle : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StructProperty: CurrentEdge
+    /// List of polys to move through
     /// </summary>
     public unsafe System.IntPtr CurrentEdge
     {
@@ -714,7 +758,7 @@ public partial class NavigationHandle : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StructProperty: SubGoal_DestPoly
+    /// the poly we're currently trying to get inside
     /// </summary>
     public unsafe System.IntPtr SubGoal_DestPoly
     {
@@ -723,13 +767,13 @@ public partial class NavigationHandle : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StructProperty: FinalDestination
+    /// Final destination
     /// </summary>
     public unsafe ref BmSDK.Engine.Actor.FBasedPosition FinalDestination
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.Actor.FBasedPosition>(Ptr + 76);
 
     /// <summary>
-    /// BoolProperty: bSkipRouteCacheUpdates
+    /// AI should not update route cache - flag to prevent cache from being changed when pathing is used to evaluate squad location
     /// </summary>
     public unsafe bool bSkipRouteCacheUpdates
     {
@@ -738,7 +782,7 @@ public partial class NavigationHandle : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bUseORforEvaluateGoal
+    /// when this is TRUE the goal evaluator chain will be treated as an OR chain instead of an AND chain
     /// </summary>
     public unsafe bool bUseORforEvaluateGoal
     {
@@ -747,7 +791,8 @@ public partial class NavigationHandle : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bDebugConstraintsAndGoalEvals
+    /// when this bool is TRUE, statistics about which constraints are doing what will be printed following
+    /// path searches
     /// </summary>
     public unsafe bool bDebugConstraintsAndGoalEvals
     {
@@ -756,7 +801,12 @@ public partial class NavigationHandle : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bUltraVerbosePathDebugging
+    /// when true TONS of information will be printed to the log, as well as a bunch of stuff drawn to the screen.
+    /// debug lines will be drawn indicating the progress of the path traversal, and whenever a log message is printed related
+    /// to an edge on the navmesh a number will be printed to the screen above it indexing into the log messages to tell you
+    /// what that message is.
+    /// RED lines indicate expansion was stopped at that step, other colors will change depending on the expansion generation
+    /// (e.g. all edges traversed in the first step will be of the same color, second step a different color etc..
     /// </summary>
     public unsafe bool bUltraVerbosePathDebugging
     {
@@ -765,7 +815,7 @@ public partial class NavigationHandle : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bDebug_Breadcrumbs
+    /// draw breadcrumb debug info?
     /// </summary>
     public unsafe bool bDebug_Breadcrumbs
     {
@@ -774,7 +824,7 @@ public partial class NavigationHandle : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: PathConstraintList
+    /// List of search constraints for pathing
     /// </summary>
     public unsafe BmSDK.Engine.NavMeshPathConstraint PathConstraintList
     {
@@ -782,9 +832,6 @@ public partial class NavigationHandle : BmSDK.GameObject, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 132); }
     }
 
-    /// <summary>
-    /// ObjectProperty: PathGoalList
-    /// </summary>
     public unsafe BmSDK.Engine.NavMeshPathGoalEvaluator PathGoalList
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.NavMeshPathGoalEvaluator>(Ptr + 136); }
@@ -792,19 +839,19 @@ public partial class NavigationHandle : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StructProperty: CachedPathParams
+    /// the cached path params for the current search
     /// </summary>
     public unsafe ref BmSDK.Engine.NavigationHandle.FNavMeshPathParams CachedPathParams
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.NavigationHandle.FNavMeshPathParams>(Ptr + 140);
 
-    /// <summary>
-    /// StructProperty: PathSessionData
-    /// </summary>
     public unsafe ref BmSDK.Engine.NavigationHandle.FNavMeshPathSessionData PathSessionData
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.NavigationHandle.FNavMeshPathSessionData>(Ptr + 192);
 
     /// <summary>
-    /// ByteProperty: LastPathError
+    /// Relevant error code set by FindPath when a path search fails.
+    /// Allows decision on how to resolve a failed search by providing more information on the failure cause .
+    /// Only valid if FindPath returns FALSE. Safe to ignore otherwise.
+    /// This value is not updated until the next search fails.
     /// </summary>
     public unsafe BmSDK.Engine.EngineTypes.EPathFindingError LastPathError
     {
@@ -812,9 +859,6 @@ public partial class NavigationHandle : BmSDK.GameObject, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 276); }
     }
 
-    /// <summary>
-    /// FloatProperty: LastPathFailTime
-    /// </summary>
     public unsafe float LastPathFailTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 280); }
@@ -822,63 +866,63 @@ public partial class NavigationHandle : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// InlineArray{StructProperty}: Breadcrumbs
+    /// ring buffer of breadcrumb positions
     /// </summary>
     public InlineArray<System.Numerics.Vector3> Breadcrumbs => new(10, Ptr + 284, 12, this);
 
     /// <summary>
-    /// StructProperty: Breadcrumbs
+    /// ring buffer of breadcrumb positions
     /// </summary>
     public unsafe ref System.Numerics.Vector3 Breadcrumbs_0
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 284);
     /// <summary>
-    /// StructProperty: Breadcrumbs
+    /// ring buffer of breadcrumb positions
     /// </summary>
     public unsafe ref System.Numerics.Vector3 Breadcrumbs_1
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 296);
     /// <summary>
-    /// StructProperty: Breadcrumbs
+    /// ring buffer of breadcrumb positions
     /// </summary>
     public unsafe ref System.Numerics.Vector3 Breadcrumbs_2
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 308);
     /// <summary>
-    /// StructProperty: Breadcrumbs
+    /// ring buffer of breadcrumb positions
     /// </summary>
     public unsafe ref System.Numerics.Vector3 Breadcrumbs_3
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 320);
     /// <summary>
-    /// StructProperty: Breadcrumbs
+    /// ring buffer of breadcrumb positions
     /// </summary>
     public unsafe ref System.Numerics.Vector3 Breadcrumbs_4
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 332);
     /// <summary>
-    /// StructProperty: Breadcrumbs
+    /// ring buffer of breadcrumb positions
     /// </summary>
     public unsafe ref System.Numerics.Vector3 Breadcrumbs_5
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 344);
     /// <summary>
-    /// StructProperty: Breadcrumbs
+    /// ring buffer of breadcrumb positions
     /// </summary>
     public unsafe ref System.Numerics.Vector3 Breadcrumbs_6
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 356);
     /// <summary>
-    /// StructProperty: Breadcrumbs
+    /// ring buffer of breadcrumb positions
     /// </summary>
     public unsafe ref System.Numerics.Vector3 Breadcrumbs_7
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 368);
     /// <summary>
-    /// StructProperty: Breadcrumbs
+    /// ring buffer of breadcrumb positions
     /// </summary>
     public unsafe ref System.Numerics.Vector3 Breadcrumbs_8
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 380);
     /// <summary>
-    /// StructProperty: Breadcrumbs
+    /// ring buffer of breadcrumb positions
     /// </summary>
     public unsafe ref System.Numerics.Vector3 Breadcrumbs_9
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 392);
 
     /// <summary>
-    /// IntProperty: BreadCrumbMostRecentIdx
+    /// index that represents the most recent breadcrumb
     /// </summary>
     public unsafe int BreadCrumbMostRecentIdx
     {
@@ -887,7 +931,7 @@ public partial class NavigationHandle : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: BreadCrumbDistanceInterval
+    /// bread crumb interval (how far we need to move before laying a new breadcrumb)
     /// </summary>
     public unsafe float BreadCrumbDistanceInterval
     {
@@ -895,33 +939,21 @@ public partial class NavigationHandle : BmSDK.GameObject, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 408); }
     }
 
-    /// <summary>
-    /// Struct: FPolySegmentSpan
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 28)]
     public partial record struct FPolySegmentSpan
     {
-        /// <summary>
-        /// StructProperty: Poly
-        /// </summary>
         public unsafe System.IntPtr Poly
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<System.IntPtr>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// StructProperty: P1
-        /// </summary>
         public unsafe System.Numerics.Vector3 P1
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(Ptr + 4); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 4); }; }
         }
 
-        /// <summary>
-        /// StructProperty: P2
-        /// </summary>
         public unsafe System.Numerics.Vector3 P2
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(Ptr + 16); }; }

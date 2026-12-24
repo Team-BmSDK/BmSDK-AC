@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RPawnFriendlyTalia<br/>
-/// (size = 2748)
-/// (flags = 10485814)
-/// </summary>
 public partial class RPawnFriendlyTalia : BmSDK.BmGame.RPawnFriendly, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RPawnFriendlyTalia : BmSDK.BmGame.RPawnFriendly, BmSDK.IGam
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_CreateBasicWeaponConfig;
-    /// <summary>
-    /// Function: CreateBasicWeaponConfig
-    /// </summary>
     public unsafe override BmSDK.BmGame.RWeaponConfig CreateBasicWeaponConfig(BmSDK.GameObject NewOwner, BmSDK.TArray<BmSDK.Engine.AnimSet> AnimSets, BmSDK.Engine.AnimSet TurnAnimSet = default)
     {
         if (__name_CreateBasicWeaponConfig.Index == 0) __name_CreateBasicWeaponConfig = new("CreateBasicWeaponConfig");

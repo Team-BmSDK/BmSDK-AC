@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RWeaponConfig<br/>
-/// (size = 80)
-/// (flags = 134217874)
-/// </summary>
 public partial class RWeaponConfig : BmSDK.BmGame.RConfig, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RWeaponConfig : BmSDK.BmGame.RConfig, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_Shrink;
-    /// <summary>
-    /// Function: Shrink
-    /// </summary>
     public unsafe virtual void Shrink()
     {
         if (__fn_Shrink?.IsValid != true) __fn_Shrink = this.FindFunction("Shrink", true);
@@ -98,27 +87,18 @@ public partial class RWeaponConfig : BmSDK.BmGame.RConfig, BmSDK.IGameObject
         return;
     }
 
-    /// <summary>
-    /// ArrayProperty: AnimSets
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.AnimSet> AnimSets
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.AnimSet>>(Ptr + 44); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 44); }
     }
 
-    /// <summary>
-    /// ArrayProperty: PoseConfigs
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.BmGame.RPoseConfig> PoseConfigs
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RPoseConfig>>(Ptr + 56); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 56); }
     }
 
-    /// <summary>
-    /// ArrayProperty: Extends
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.BmGame.RWeaponConfig> Extends
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RWeaponConfig>>(Ptr + 68); }

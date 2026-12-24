@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RCombatMove_ChurchHarleyAttack<br/>
-/// (size = 636)
-/// (flags = 8388626)
-/// </summary>
 public partial class RCombatMove_ChurchHarleyAttack : BmSDK.BmGame.RCombatMove_VillainCloseAttack, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RCombatMove_ChurchHarleyAttack : BmSDK.BmGame.RCombatMove_V
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_PlayStrikeAnim;
-    /// <summary>
-    /// Function: PlayStrikeAnim
-    /// </summary>
     public unsafe override void PlayStrikeAnim()
     {
         if (__name_PlayStrikeAnim.Index == 0) __name_PlayStrikeAnim = new("PlayStrikeAnim");
@@ -92,9 +81,6 @@ public partial class RCombatMove_ChurchHarleyAttack : BmSDK.BmGame.RCombatMove_V
     }
 
     private static BmSDK.FName __name_ExitMove;
-    /// <summary>
-    /// Function: ExitMove
-    /// </summary>
     public unsafe override void ExitMove()
     {
         if (__name_ExitMove.Index == 0) __name_ExitMove = new("ExitMove");
@@ -105,9 +91,6 @@ public partial class RCombatMove_ChurchHarleyAttack : BmSDK.BmGame.RCombatMove_V
     }
 
     private static BmSDK.FName __name_CombatAnimHit;
-    /// <summary>
-    /// Function: CombatAnimHit
-    /// </summary>
     public unsafe override void CombatAnimHit()
     {
         if (__name_CombatAnimHit.Index == 0) __name_CombatAnimHit = new("CombatAnimHit");
@@ -118,9 +101,6 @@ public partial class RCombatMove_ChurchHarleyAttack : BmSDK.BmGame.RCombatMove_V
     }
 
     private static BmSDK.FName __name_ChooseAttack;
-    /// <summary>
-    /// Function: ChooseAttack
-    /// </summary>
     public unsafe override void ChooseAttack()
     {
         if (__name_ChooseAttack.Index == 0) __name_ChooseAttack = new("ChooseAttack");
@@ -131,9 +111,6 @@ public partial class RCombatMove_ChurchHarleyAttack : BmSDK.BmGame.RCombatMove_V
     }
 
     private static BmSDK.FName __name_TurnOffHighlight;
-    /// <summary>
-    /// Function: TurnOffHighlight
-    /// </summary>
     public unsafe override void TurnOffHighlight(bool bSuccess = default)
     {
         if (__name_TurnOffHighlight.Index == 0) __name_TurnOffHighlight = new("TurnOffHighlight");
@@ -145,9 +122,6 @@ public partial class RCombatMove_ChurchHarleyAttack : BmSDK.BmGame.RCombatMove_V
     }
 
     private static BmSDK.FName __name_TurnOnHighlight;
-    /// <summary>
-    /// Function: TurnOnHighlight
-    /// </summary>
     public unsafe override void TurnOnHighlight()
     {
         if (__name_TurnOnHighlight.Index == 0) __name_TurnOnHighlight = new("TurnOnHighlight");
@@ -158,9 +132,6 @@ public partial class RCombatMove_ChurchHarleyAttack : BmSDK.BmGame.RCombatMove_V
     }
 
     private static BmSDK.FName __name_Initialise;
-    /// <summary>
-    /// Function: Initialise
-    /// </summary>
     public unsafe override void Initialise()
     {
         if (__name_Initialise.Index == 0) __name_Initialise = new("Initialise");

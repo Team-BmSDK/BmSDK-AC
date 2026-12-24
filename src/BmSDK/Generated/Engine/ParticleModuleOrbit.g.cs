@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: ParticleModuleOrbit<br/>
-/// (size = 160)
-/// (flags = 142610578)
-/// </summary>
 public partial class ParticleModuleOrbit : BmSDK.Engine.ParticleModuleOrbitBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,13 +71,13 @@ public partial class ParticleModuleOrbit : BmSDK.Engine.ParticleModuleOrbitBase,
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// Struct: FOrbitOptions
+    /// Container struct for holding options on the data updating for the module.
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 4)]
     public partial record struct FOrbitOptions
     {
         /// <summary>
-        /// BoolProperty: bProcessDuringSpawn
+        /// Whether to process the data during spawning.
         /// </summary>
         public unsafe bool bProcessDuringSpawn
         {
@@ -94,7 +86,7 @@ public partial class ParticleModuleOrbit : BmSDK.Engine.ParticleModuleOrbitBase,
         }
 
         /// <summary>
-        /// BoolProperty: bProcessDuringUpdate
+        /// Whether to process the data during updating.
         /// </summary>
         public unsafe bool bProcessDuringUpdate
         {
@@ -103,7 +95,7 @@ public partial class ParticleModuleOrbit : BmSDK.Engine.ParticleModuleOrbitBase,
         }
 
         /// <summary>
-        /// BoolProperty: bUseEmitterTime
+        /// Whether to use emitter time during data retrieval.
         /// </summary>
         public unsafe bool bUseEmitterTime
         {
@@ -113,7 +105,12 @@ public partial class ParticleModuleOrbit : BmSDK.Engine.ParticleModuleOrbitBase,
     }
 
     /// <summary>
-    /// ByteProperty: ChainMode
+    /// Orbit modules will chain together in the order they appear in the module stack.
+    /// The combination of a module with the one prior to it is defined by using one
+    /// of the following enumerations:
+    /// EOChainMode_Add Add the values to the previous results
+    /// EOChainMode_Scale Multiply the values by the previous results
+    /// EOChainMode_Link 'Break' the chain and apply the values from the previous results
     /// </summary>
     public unsafe BmSDK.Engine.ParticleModuleOrbit.EOrbitChainMode ChainMode
     {
@@ -122,48 +119,60 @@ public partial class ParticleModuleOrbit : BmSDK.Engine.ParticleModuleOrbitBase,
     }
 
     /// <summary>
-    /// StructProperty: OffsetAmount
+    /// The amount to offset the sprite from the particle position.
     /// </summary>
     public unsafe ref BmSDK.DistributionVector.FRawDistributionVector OffsetAmount
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.DistributionVector.FRawDistributionVector>(Ptr + 64);
 
     /// <summary>
-    /// StructProperty: OffsetOptions
+    /// The options associated with the OffsetAmount look-up.
     /// </summary>
     public unsafe ref BmSDK.Engine.ParticleModuleOrbit.FOrbitOptions OffsetOptions
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.ParticleModuleOrbit.FOrbitOptions>(Ptr + 92);
 
     /// <summary>
-    /// StructProperty: RotationAmount
+    /// The amount (in 'turns') to rotate the offset about the particle position.
+    /// <br/>0.0 = no rotation
+    /// <br/>0.5 = 180 degree rotation
+    /// <br/>1.0 = 360 degree rotation
     /// </summary>
     public unsafe ref BmSDK.DistributionVector.FRawDistributionVector RotationAmount
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.DistributionVector.FRawDistributionVector>(Ptr + 96);
 
     /// <summary>
-    /// StructProperty: RotationOptions
+    /// The options associated with the RotationAmount look-up.
     /// </summary>
     public unsafe ref BmSDK.Engine.ParticleModuleOrbit.FOrbitOptions RotationOptions
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.ParticleModuleOrbit.FOrbitOptions>(Ptr + 124);
 
     /// <summary>
-    /// StructProperty: RotationRateAmount
+    /// The rate (in 'turns') at which to rotate the offset about the particle positon.
+    /// <br/>0.0 = no rotation
+    /// <br/>0.5 = 180 degree rotation
+    /// <br/>1.0 = 360 degree rotation
     /// </summary>
     public unsafe ref BmSDK.DistributionVector.FRawDistributionVector RotationRateAmount
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.DistributionVector.FRawDistributionVector>(Ptr + 128);
 
     /// <summary>
-    /// StructProperty: RotationRateOptions
+    /// The options associated with the RotationRateAmount look-up.
     /// </summary>
     public unsafe ref BmSDK.Engine.ParticleModuleOrbit.FOrbitOptions RotationRateOptions
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.ParticleModuleOrbit.FOrbitOptions>(Ptr + 156);
 
-    /// <summary>
-    /// Enum: EOrbitChainMode
-    /// </summary>
     public enum EOrbitChainMode : byte
     {
+        /// <summary>
+        /// Add the module values to the previous results
+        /// </summary>
         EOChainMode_Add = 0,
+        /// <summary>
+        /// Multiply the module values by the previous results
+        /// </summary>
         EOChainMode_Scale = 1,
+        /// <summary>
+        /// 'Break' the chain and apply the values from the previous results
+        /// </summary>
         EOChainMode_Link = 2,
         EOChainMode_MAX = 3,
     }

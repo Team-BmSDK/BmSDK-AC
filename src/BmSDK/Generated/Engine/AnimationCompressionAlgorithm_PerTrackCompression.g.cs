@@ -1,12 +1,8 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: AnimationCompressionAlgorithm_PerTrackCompression<br/>
-/// (size = 172)
-/// (flags = 134217874)
+/// Keyframe reduction algorithm that removes keys which are linear interpolations of surrounding keys, as
+/// well as choosing the best bitwise compression for each track independently.
 /// </summary>
 public partial class AnimationCompressionAlgorithm_PerTrackCompression : BmSDK.Engine.AnimationCompressionAlgorithm_RemoveLinearKeys, BmSDK.IGameObject
 {
@@ -79,7 +75,7 @@ public partial class AnimationCompressionAlgorithm_PerTrackCompression : BmSDK.E
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// FloatProperty: MaxZeroingThreshold
+    /// Maximum threshold to use when replacing a component with zero. Lower values retain more keys, but yield less compression.
     /// </summary>
     public unsafe float MaxZeroingThreshold
     {
@@ -88,7 +84,7 @@ public partial class AnimationCompressionAlgorithm_PerTrackCompression : BmSDK.E
     }
 
     /// <summary>
-    /// FloatProperty: MaxPosDiffBitwise
+    /// Maximum position difference to use when testing if an animation key may be removed. Lower values retain more keys, but yield less compression.
     /// </summary>
     public unsafe float MaxPosDiffBitwise
     {
@@ -97,7 +93,7 @@ public partial class AnimationCompressionAlgorithm_PerTrackCompression : BmSDK.E
     }
 
     /// <summary>
-    /// FloatProperty: MaxAngleDiffBitwise
+    /// Maximum angle difference to use when testing if an animation key may be removed. Lower values retain more keys, but yield less compression.
     /// </summary>
     public unsafe float MaxAngleDiffBitwise
     {
@@ -106,7 +102,7 @@ public partial class AnimationCompressionAlgorithm_PerTrackCompression : BmSDK.E
     }
 
     /// <summary>
-    /// ArrayProperty: AllowedRotationFormats
+    /// Which encoding formats is the per-track compressor allowed to try on rotation keys
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.AnimSequence.AnimationCompressionFormat> AllowedRotationFormats
     {
@@ -115,7 +111,7 @@ public partial class AnimationCompressionAlgorithm_PerTrackCompression : BmSDK.E
     }
 
     /// <summary>
-    /// ArrayProperty: AllowedTranslationFormats
+    /// Which encoding formats is the per-track compressor allowed to try on translation keys
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.AnimSequence.AnimationCompressionFormat> AllowedTranslationFormats
     {
@@ -124,7 +120,7 @@ public partial class AnimationCompressionAlgorithm_PerTrackCompression : BmSDK.E
     }
 
     /// <summary>
-    /// BoolProperty: bResampleAnimation
+    /// If TRUE, resample the animation to ResampleFramerate frames per second
     /// </summary>
     public unsafe bool bResampleAnimation
     {
@@ -133,7 +129,7 @@ public partial class AnimationCompressionAlgorithm_PerTrackCompression : BmSDK.E
     }
 
     /// <summary>
-    /// BoolProperty: bUseAdaptiveError
+    /// If TRUE, adjust the error thresholds based on the 'height' within the skeleton
     /// </summary>
     public unsafe bool bUseAdaptiveError
     {
@@ -142,7 +138,7 @@ public partial class AnimationCompressionAlgorithm_PerTrackCompression : BmSDK.E
     }
 
     /// <summary>
-    /// BoolProperty: bUseOverrideForEndEffectors
+    /// If TRUE, uses MinEffectorDiff as the threhsold for end effectors
     /// </summary>
     public unsafe bool bUseOverrideForEndEffectors
     {
@@ -151,7 +147,8 @@ public partial class AnimationCompressionAlgorithm_PerTrackCompression : BmSDK.E
     }
 
     /// <summary>
-    /// BoolProperty: bUseAdaptiveError2
+    /// If true, the adaptive error system will determine how much error to allow for each track, based on the
+    /// error introduced in end effectors due to errors in the track.
     /// </summary>
     public unsafe bool bUseAdaptiveError2
     {
@@ -160,7 +157,7 @@ public partial class AnimationCompressionAlgorithm_PerTrackCompression : BmSDK.E
     }
 
     /// <summary>
-    /// FloatProperty: ResampledFramerate
+    /// When bResampleAnimation is true, this defines the desired framerate
     /// </summary>
     public unsafe float ResampledFramerate
     {
@@ -169,7 +166,7 @@ public partial class AnimationCompressionAlgorithm_PerTrackCompression : BmSDK.E
     }
 
     /// <summary>
-    /// IntProperty: MinKeysForResampling
+    /// Animations with fewer keys than MinKeysForResampling will not be resampled.
     /// </summary>
     public unsafe int MinKeysForResampling
     {
@@ -178,7 +175,7 @@ public partial class AnimationCompressionAlgorithm_PerTrackCompression : BmSDK.E
     }
 
     /// <summary>
-    /// IntProperty: TrackHeightBias
+    /// A bias added to the track height before using it to calculate the adaptive error
     /// </summary>
     public unsafe int TrackHeightBias
     {
@@ -187,7 +184,9 @@ public partial class AnimationCompressionAlgorithm_PerTrackCompression : BmSDK.E
     }
 
     /// <summary>
-    /// FloatProperty: ParentingDivisor
+    /// Reduces the error tolerance the further up the tree that a key occurs
+    /// EffectiveErrorTolerance = Max(BaseErrorTolerance / Power(ParentingDivisor, Max(Height+Bias,0) * ParentingDivisorExponent), ZeroingThreshold)
+    /// Only has an effect bUseAdaptiveError is TRUE
     /// </summary>
     public unsafe float ParentingDivisor
     {
@@ -196,7 +195,9 @@ public partial class AnimationCompressionAlgorithm_PerTrackCompression : BmSDK.E
     }
 
     /// <summary>
-    /// FloatProperty: ParentingDivisorExponent
+    /// Reduces the error tolerance the further up the tree that a key occurs
+    /// EffectiveErrorTolerance = Max(BaseErrorTolerance / Power(ParentingDivisor, Max(Height+Bias,0) * ParentingDivisorExponent), ZeroingThreshold)
+    /// Only has an effect bUseAdaptiveError is TRUE
     /// </summary>
     public unsafe float ParentingDivisorExponent
     {
@@ -205,7 +206,8 @@ public partial class AnimationCompressionAlgorithm_PerTrackCompression : BmSDK.E
     }
 
     /// <summary>
-    /// FloatProperty: RotationErrorSourceRatio
+    /// This ratio determines how much error in end effector rotation can come from a given track's rotation error or translation error.
+    /// If 1, all of it must come from rotation error, if 0.5, half can come from each, and if 0.0, all must come from translation error.
     /// </summary>
     public unsafe float RotationErrorSourceRatio
     {
@@ -214,7 +216,8 @@ public partial class AnimationCompressionAlgorithm_PerTrackCompression : BmSDK.E
     }
 
     /// <summary>
-    /// FloatProperty: TranslationErrorSourceRatio
+    /// This ratio determines how much error in end effector translation can come from a given track's rotation error or translation error.
+    /// If 1, all of it must come from rotation error, if 0.5, half can come from each, and if 0.0, all must come from translation error.
     /// </summary>
     public unsafe float TranslationErrorSourceRatio
     {
@@ -223,7 +226,7 @@ public partial class AnimationCompressionAlgorithm_PerTrackCompression : BmSDK.E
     }
 
     /// <summary>
-    /// FloatProperty: MaxErrorPerTrackRatio
+    /// A fraction that determines how much of the total error budget can be introduced by any particular track
     /// </summary>
     public unsafe float MaxErrorPerTrackRatio
     {
@@ -232,7 +235,7 @@ public partial class AnimationCompressionAlgorithm_PerTrackCompression : BmSDK.E
     }
 
     /// <summary>
-    /// FloatProperty: PerturbationProbeSize
+    /// How big of a perturbation should be made when probing error propagation
     /// </summary>
     public unsafe float PerturbationProbeSize
     {
@@ -241,7 +244,7 @@ public partial class AnimationCompressionAlgorithm_PerTrackCompression : BmSDK.E
     }
 
     /// <summary>
-    /// StructProperty: PerReductionCachedData
+    /// Cached metastructures used within DoReduction, tied to a particular sequence and mesh
     /// </summary>
     public unsafe System.IntPtr PerReductionCachedData
     {

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: ParticleModuleLocationBoneSocket<br/>
-/// (size = 100)
-/// (flags = 134221970)
-/// </summary>
 public partial class ParticleModuleLocationBoneSocket : BmSDK.Engine.ParticleModuleLocationBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,9 +70,6 @@ public partial class ParticleModuleLocationBoneSocket : BmSDK.Engine.ParticleMod
         where TComponent : class, Framework.IScriptComponent<ParticleModuleLocationBoneSocket>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// Enum: ELocationBoneSocketSelectionMethod
-    /// </summary>
     public enum ELocationBoneSocketSelectionMethod : byte
     {
         BONESOCKETSEL_Sequential = 0,
@@ -89,14 +78,11 @@ public partial class ParticleModuleLocationBoneSocket : BmSDK.Engine.ParticleMod
         BONESOCKETSEL_MAX = 3,
     }
 
-    /// <summary>
-    /// Struct: FLocationBoneSocketInfo
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 20)]
     public partial record struct FLocationBoneSocketInfo
     {
         /// <summary>
-        /// NameProperty: BoneSocketName
+        /// The name of the bone/socket on the skeletal mesh
         /// </summary>
         public unsafe BmSDK.FName BoneSocketName
         {
@@ -105,7 +91,7 @@ public partial class ParticleModuleLocationBoneSocket : BmSDK.Engine.ParticleMod
         }
 
         /// <summary>
-        /// StructProperty: Offset
+        /// The offset from the bone/socket to use
         /// </summary>
         public unsafe System.Numerics.Vector3 Offset
         {
@@ -115,7 +101,10 @@ public partial class ParticleModuleLocationBoneSocket : BmSDK.Engine.ParticleMod
     }
 
     /// <summary>
-    /// ByteProperty: SourceType
+    /// Whether the module uses Bones or Sockets for locations.
+    /// <para/>
+    /// BONESOCKETSOURCE_Bones - Use Bones as the source locations.
+    /// BONESOCKETSOURCE_Sockets - Use Sockets as the source locations.
     /// </summary>
     public unsafe BmSDK.Engine.ParticleModuleLocationBoneSocket.ELocationBoneSocketSource SourceType
     {
@@ -124,7 +113,11 @@ public partial class ParticleModuleLocationBoneSocket : BmSDK.Engine.ParticleMod
     }
 
     /// <summary>
-    /// ByteProperty: SelectionMethod
+    /// The method by which to select the bone/socket to spawn at.
+    /// <para/>
+    /// SEL_Sequential - loop through the bone/socket array in order
+    /// SEL_Random - randomly select a bone/socket from the array
+    /// SEL_RandomExhaustive - randomly select a bone/socket, but never the same one twice until all have been used, then reset
     /// </summary>
     public unsafe BmSDK.Engine.ParticleModuleLocationBoneSocket.ELocationBoneSocketSelectionMethod SelectionMethod
     {
@@ -133,13 +126,13 @@ public partial class ParticleModuleLocationBoneSocket : BmSDK.Engine.ParticleMod
     }
 
     /// <summary>
-    /// StructProperty: UniversalOffset
+    /// An offset to apply to each bone/socket
     /// </summary>
     public unsafe ref System.Numerics.Vector3 UniversalOffset
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 60);
 
     /// <summary>
-    /// ArrayProperty: SourceLocations
+    /// The name(s) of the bone/socket(s) to position at
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.ParticleModuleLocationBoneSocket.FLocationBoneSocketInfo> SourceLocations
     {
@@ -148,7 +141,7 @@ public partial class ParticleModuleLocationBoneSocket : BmSDK.Engine.ParticleMod
     }
 
     /// <summary>
-    /// BoolProperty: bUpdatePositionEachFrame
+    /// If TRUE, update the particle locations each frame with that of the bone/socket
     /// </summary>
     public unsafe bool bUpdatePositionEachFrame
     {
@@ -157,7 +150,7 @@ public partial class ParticleModuleLocationBoneSocket : BmSDK.Engine.ParticleMod
     }
 
     /// <summary>
-    /// BoolProperty: bOrientMeshEmitters
+    /// If TRUE, rotate mesh emitter meshes to orient w/ the socket
     /// </summary>
     public unsafe bool bOrientMeshEmitters
     {
@@ -166,7 +159,7 @@ public partial class ParticleModuleLocationBoneSocket : BmSDK.Engine.ParticleMod
     }
 
     /// <summary>
-    /// NameProperty: SkelMeshActorParamName
+    /// The parameter name of the skeletal mesh actor that supplies the SkelMeshComponent for in-game.
     /// </summary>
     public unsafe BmSDK.FName SkelMeshActorParamName
     {
@@ -175,7 +168,7 @@ public partial class ParticleModuleLocationBoneSocket : BmSDK.Engine.ParticleMod
     }
 
     /// <summary>
-    /// ObjectProperty: EditorSkelMesh
+    /// The name of the skeletal mesh to use in the editor
     /// </summary>
     public unsafe BmSDK.Engine.SkeletalMesh EditorSkelMesh
     {
@@ -183,9 +176,6 @@ public partial class ParticleModuleLocationBoneSocket : BmSDK.Engine.ParticleMod
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 96); }
     }
 
-    /// <summary>
-    /// Enum: ELocationBoneSocketSource
-    /// </summary>
     public enum ELocationBoneSocketSource : byte
     {
         BONESOCKETSOURCE_Bones = 0,

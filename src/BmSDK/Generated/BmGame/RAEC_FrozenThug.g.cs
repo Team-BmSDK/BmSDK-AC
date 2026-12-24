@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RAEC_FrozenThug<br/>
-/// (size = 460)
-/// (flags = 8388626)
-/// </summary>
 public partial class RAEC_FrozenThug : BmSDK.BmGame.RAlertEventCoordinatorBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RAEC_FrozenThug : BmSDK.BmGame.RAlertEventCoordinatorBase, 
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_FrozenThugSpottedBy;
-    /// <summary>
-    /// Function: FrozenThugSpottedBy
-    /// </summary>
     public unsafe virtual void FrozenThugSpottedBy(BmSDK.BmGame.RBMAIController Spotter)
     {
         if (__fn_FrozenThugSpottedBy?.IsValid != true) __fn_FrozenThugSpottedBy = this.FindFunction("FrozenThugSpottedBy", true);
@@ -93,9 +82,6 @@ public partial class RAEC_FrozenThug : BmSDK.BmGame.RAlertEventCoordinatorBase, 
     }
 
     private static BmSDK.Function __fn_SetFrozenThug;
-    /// <summary>
-    /// Function: SetFrozenThug
-    /// </summary>
     public unsafe virtual void SetFrozenThug(BmSDK.BmGame.RBMAIController FrozenCon)
     {
         if (__fn_SetFrozenThug?.IsValid != true) __fn_SetFrozenThug = this.FindFunction("SetFrozenThug", true);
@@ -107,9 +93,6 @@ public partial class RAEC_FrozenThug : BmSDK.BmGame.RAlertEventCoordinatorBase, 
     }
 
     private static BmSDK.FName __name_RemoveChild;
-    /// <summary>
-    /// Function: RemoveChild
-    /// </summary>
     public unsafe override void RemoveChild(BmSDK.BmGame.RAlertEventCoordinatorBase RemAEC)
     {
         if (__name_RemoveChild.Index == 0) __name_RemoveChild = new("RemoveChild");
@@ -120,18 +103,12 @@ public partial class RAEC_FrozenThug : BmSDK.BmGame.RAlertEventCoordinatorBase, 
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: FrozenChild
-    /// </summary>
     public unsafe BmSDK.BmGame.RAEC_Sub_FrozenThug FrozenChild
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RAEC_Sub_FrozenThug>(Ptr + 452); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 452); }
     }
 
-    /// <summary>
-    /// ObjectProperty: BreakerChild
-    /// </summary>
     public unsafe BmSDK.BmGame.RAEC_IceBreaker BreakerChild
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RAEC_IceBreaker>(Ptr + 456); }

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RHangingAnimatedRope<br/>
-/// (size = 544)
-/// (flags = 8389138)
-/// </summary>
 public partial class RHangingAnimatedRope : BmSDK.BmGame.RSkeletalMeshActor, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RHangingAnimatedRope : BmSDK.BmGame.RSkeletalMeshActor, BmS
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_PlayAnimation;
-    /// <summary>
-    /// Function: PlayAnimation
-    /// </summary>
     public unsafe virtual void PlayAnimation(int AnimationNo)
     {
         if (__fn_PlayAnimation?.IsValid != true) __fn_PlayAnimation = this.FindFunction("PlayAnimation", true);
@@ -92,18 +81,12 @@ public partial class RHangingAnimatedRope : BmSDK.BmGame.RSkeletalMeshActor, BmS
         return;
     }
 
-    /// <summary>
-    /// ArrayProperty: AnimNames
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.FName> AnimNames
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.FName>>(Ptr + 528); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 528); }
     }
 
-    /// <summary>
-    /// IntProperty: AnimationPlaying
-    /// </summary>
     public unsafe int AnimationPlaying
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 540); }

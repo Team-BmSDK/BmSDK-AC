@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RBMAIAction_RoofPerimMove<br/>
-/// (size = 592)
-/// (flags = 8388626)
-/// </summary>
 public partial class RBMAIAction_RoofPerimMove : BmSDK.BmGame.RBMAIAction_BaseMove, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBMAIAction_RoofPerimMove : BmSDK.BmGame.RBMAIAction_BaseMo
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_HandlesGlance;
-    /// <summary>
-    /// Function: HandlesGlance
-    /// </summary>
     public unsafe override bool HandlesGlance()
     {
         if (__name_HandlesGlance.Index == 0) __name_HandlesGlance = new("HandlesGlance");
@@ -92,9 +81,6 @@ public partial class RBMAIAction_RoofPerimMove : BmSDK.BmGame.RBMAIAction_BaseMo
     }
 
     private static BmSDK.FName __name_ActionTick;
-    /// <summary>
-    /// Function: ActionTick
-    /// </summary>
     public unsafe override BmSDK.BmGame.RBMAIAction.ActionTickResult ActionTick(float DeltaTime)
     {
         if (__name_ActionTick.Index == 0) __name_ActionTick = new("ActionTick");
@@ -106,9 +92,6 @@ public partial class RBMAIAction_RoofPerimMove : BmSDK.BmGame.RBMAIAction_BaseMo
     }
 
     private static BmSDK.FName __name_BuildHandle;
-    /// <summary>
-    /// Function: BuildHandle
-    /// </summary>
     public unsafe override BmSDK.BmGame.RNavigationHandle BuildHandle()
     {
         if (__name_BuildHandle.Index == 0) __name_BuildHandle = new("BuildHandle");
@@ -119,9 +102,6 @@ public partial class RBMAIAction_RoofPerimMove : BmSDK.BmGame.RBMAIAction_BaseMo
     }
 
     private static BmSDK.FName __name_OnActivate;
-    /// <summary>
-    /// Function: OnActivate
-    /// </summary>
     public unsafe override void OnActivate()
     {
         if (__name_OnActivate.Index == 0) __name_OnActivate = new("OnActivate");
@@ -132,9 +112,6 @@ public partial class RBMAIAction_RoofPerimMove : BmSDK.BmGame.RBMAIAction_BaseMo
     }
 
     private static BmSDK.Function __fn_SetupGoal;
-    /// <summary>
-    /// Function: SetupGoal
-    /// </summary>
     public unsafe virtual void SetupGoal(System.Numerics.Vector3 NewGoalPos)
     {
         if (__fn_SetupGoal?.IsValid != true) __fn_SetupGoal = this.FindFunction("SetupGoal", true);
@@ -145,9 +122,6 @@ public partial class RBMAIAction_RoofPerimMove : BmSDK.BmGame.RBMAIAction_BaseMo
         return;
     }
 
-    /// <summary>
-    /// StructProperty: GoalPos
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 GoalPos
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 580);
 }

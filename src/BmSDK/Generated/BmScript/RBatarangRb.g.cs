@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RBatarangRb<br/>
-/// (size = 1292)
-/// (flags = 8388658)
-/// </summary>
 public partial class RBatarangRb : BmSDK.BmGame.RBatarang, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBatarangRb : BmSDK.BmGame.RBatarang, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_GetPrimedPose;
-    /// <summary>
-    /// Function: GetPrimedPose
-    /// </summary>
     public unsafe override BmSDK.FName GetPrimedPose(out BmSDK.BmGame.RInventoryGadget.PlayerWantsToCrouch StanceIsCrouched, out BmSDK.BmGame.RAnimUtil.EMirrorChoice MirroredNess, bool InSoftCover, BmSDK.BmGame.RInventoryGadget.CoverCornerType CornerType, out BmSDK.FName OutCapeState)
     {
         if (__name_GetPrimedPose.Index == 0) __name_GetPrimedPose = new("GetPrimedPose");
@@ -97,9 +86,6 @@ public partial class RBatarangRb : BmSDK.BmGame.RBatarang, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_GetPromptName;
-    /// <summary>
-    /// Function: GetPromptName
-    /// </summary>
     public unsafe static BmSDK.FName GetPromptName()
     {
         if (__fn_GetPromptName?.IsValid != true) __fn_GetPromptName = StaticClass().DefaultObject.FindFunction("GetPromptName", true);

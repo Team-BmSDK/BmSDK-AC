@@ -1,12 +1,8 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: UIDataStore_OnlinePlayerData<br/>
-/// (size = 204)
-/// (flags = 134217886)
+/// This class is responsible for retrieving the friends list from the online
+/// subsystem and populating the UI with that data.
 /// </summary>
 public partial class UIDataStore_OnlinePlayerData : BmSDK.Engine.UIDataStore_Remote, BmSDK.IGameObject
 {
@@ -80,8 +76,15 @@ public partial class UIDataStore_OnlinePlayerData : BmSDK.Engine.UIDataStore_Rem
 
     private static BmSDK.Function __fn_GetCachedPlayerStorage;
     /// <summary>
-    /// Function: GetCachedPlayerStorage
+    /// Retrieves a player storage which has been cached by the online subsystem.
     /// </summary>
+    /// <param name="ControllerId">
+    /// the controller ID for the player to retrieve the profile for.
+    /// </param>
+    /// <returns>
+    /// a player storage which was previously created and cached by the online subsystem for
+    /// the specified controller id.
+    /// </returns>
     public unsafe virtual BmSDK.Engine.OnlinePlayerStorage GetCachedPlayerStorage(int ControllerId)
     {
         if (__fn_GetCachedPlayerStorage?.IsValid != true) __fn_GetCachedPlayerStorage = this.FindFunction("GetCachedPlayerStorage", true);
@@ -94,8 +97,15 @@ public partial class UIDataStore_OnlinePlayerData : BmSDK.Engine.UIDataStore_Rem
 
     private static BmSDK.Function __fn_GetCachedPlayerProfile;
     /// <summary>
-    /// Function: GetCachedPlayerProfile
+    /// Retrieves a player profile which has been cached by the online subsystem.
     /// </summary>
+    /// <param name="ControllerId">
+    /// the controller ID for the player to retrieve the profile for.
+    /// </param>
+    /// <returns>
+    /// a player profile which was previously created and cached by the online subsystem for
+    /// the specified controller id.
+    /// </returns>
     public unsafe virtual BmSDK.Engine.OnlineProfileSettings GetCachedPlayerProfile(int ControllerId)
     {
         if (__fn_GetCachedPlayerProfile?.IsValid != true) __fn_GetCachedPlayerProfile = this.FindFunction("GetCachedPlayerProfile", true);
@@ -107,9 +117,6 @@ public partial class UIDataStore_OnlinePlayerData : BmSDK.Engine.UIDataStore_Rem
     }
 
     private static BmSDK.Function __fn_ClearDelegates;
-    /// <summary>
-    /// Function: ClearDelegates
-    /// </summary>
     public unsafe virtual void ClearDelegates()
     {
         if (__fn_ClearDelegates?.IsValid != true) __fn_ClearDelegates = this.FindFunction("ClearDelegates", true);
@@ -121,7 +128,7 @@ public partial class UIDataStore_OnlinePlayerData : BmSDK.Engine.UIDataStore_Rem
 
     private static BmSDK.Function __fn_RegisterDelegates;
     /// <summary>
-    /// Function: RegisterDelegates
+    /// Registers the delegates with the providers so we can know when async data changes
     /// </summary>
     public unsafe virtual void RegisterDelegates()
     {
@@ -134,7 +141,7 @@ public partial class UIDataStore_OnlinePlayerData : BmSDK.Engine.UIDataStore_Rem
 
     private static BmSDK.Function __fn_OnPlayerDataChange;
     /// <summary>
-    /// Function: OnPlayerDataChange
+    /// Refetches the player's nick name from the online subsystem
     /// </summary>
     public unsafe virtual void OnPlayerDataChange()
     {
@@ -147,8 +154,11 @@ public partial class UIDataStore_OnlinePlayerData : BmSDK.Engine.UIDataStore_Rem
 
     private static BmSDK.Function __fn_OnLoginChange;
     /// <summary>
-    /// Function: OnLoginChange
+    /// Refetches the player's nick name from the online subsystem
     /// </summary>
+    /// <param name="LocalUserNum">
+    /// the player that logged in/out
+    /// </param>
     public unsafe virtual void OnLoginChange(byte LocalUserNum)
     {
         if (__fn_OnLoginChange?.IsValid != true) __fn_OnLoginChange = this.FindFunction("OnLoginChange", true);
@@ -161,7 +171,7 @@ public partial class UIDataStore_OnlinePlayerData : BmSDK.Engine.UIDataStore_Rem
 
     private static BmSDK.Function __fn_OnUnregister;
     /// <summary>
-    /// Function: OnUnregister
+    /// Clears our delegate for getting login change notifications
     /// </summary>
     public unsafe virtual void OnUnregister()
     {
@@ -174,8 +184,11 @@ public partial class UIDataStore_OnlinePlayerData : BmSDK.Engine.UIDataStore_Rem
 
     private static BmSDK.Function __fn_OnRegister;
     /// <summary>
-    /// Function: OnRegister
+    /// Binds the player to this provider. Starts the async friends list gathering
     /// </summary>
+    /// <param name="InPlayer">
+    /// the player that we are retrieving friends for
+    /// </param>
     public unsafe virtual void OnRegister(BmSDK.Engine.LocalPlayer InPlayer)
     {
         if (__fn_OnRegister?.IsValid != true) __fn_OnRegister = this.FindFunction("OnRegister", true);
@@ -187,9 +200,6 @@ public partial class UIDataStore_OnlinePlayerData : BmSDK.Engine.UIDataStore_Rem
     }
 
     private static BmSDK.Function __fn_OnSettingProviderChanged;
-    /// <summary>
-    /// Function: OnSettingProviderChanged
-    /// </summary>
     public unsafe virtual void OnSettingProviderChanged(BmSDK.Engine.UIDataProvider SourceProvider, BmSDK.FName SettingsName = default)
     {
         if (__fn_OnSettingProviderChanged?.IsValid != true) __fn_OnSettingProviderChanged = this.FindFunction("OnSettingProviderChanged", true);
@@ -209,7 +219,7 @@ public partial class UIDataStore_OnlinePlayerData : BmSDK.Engine.UIDataStore_Rem
     }
 
     /// <summary>
-    /// ObjectProperty: FriendsProvider
+    /// Provides access to the player's online friends list
     /// </summary>
     public unsafe BmSDK.Engine.UIDataProvider_OnlineFriends FriendsProvider
     {
@@ -218,7 +228,7 @@ public partial class UIDataStore_OnlinePlayerData : BmSDK.Engine.UIDataStore_Rem
     }
 
     /// <summary>
-    /// IntProperty: PlayerControllerId
+    /// Holds the player controller that this data store is associated with
     /// </summary>
     public unsafe int PlayerControllerId
     {
@@ -227,7 +237,7 @@ public partial class UIDataStore_OnlinePlayerData : BmSDK.Engine.UIDataStore_Rem
     }
 
     /// <summary>
-    /// StrProperty: PlayerNick
+    /// The online nick name for the player
     /// </summary>
     public unsafe BmSDK.FString PlayerNick
     {
@@ -236,7 +246,7 @@ public partial class UIDataStore_OnlinePlayerData : BmSDK.Engine.UIDataStore_Rem
     }
 
     /// <summary>
-    /// StrProperty: ProfileSettingsClassName
+    /// The name of the OnlineProfileSettings class to use as the default
     /// </summary>
     public unsafe BmSDK.FString ProfileSettingsClassName
     {
@@ -245,7 +255,7 @@ public partial class UIDataStore_OnlinePlayerData : BmSDK.Engine.UIDataStore_Rem
     }
 
     /// <summary>
-    /// ClassProperty: ProfileSettingsClass
+    /// The class that should be created when a player is bound to this data store
     /// </summary>
     public unsafe BmSDK.Class ProfileSettingsClass
     {
@@ -254,7 +264,7 @@ public partial class UIDataStore_OnlinePlayerData : BmSDK.Engine.UIDataStore_Rem
     }
 
     /// <summary>
-    /// ObjectProperty: ProfileProvider
+    /// Provides access to the player's profile data
     /// </summary>
     public unsafe BmSDK.Engine.UIDataProvider_OnlineProfileSettings ProfileProvider
     {
@@ -263,7 +273,7 @@ public partial class UIDataStore_OnlinePlayerData : BmSDK.Engine.UIDataStore_Rem
     }
 
     /// <summary>
-    /// StrProperty: PlayerStorageClassName
+    /// The name of the OnlinePlayerStorage class to use as the default
     /// </summary>
     public unsafe BmSDK.FString PlayerStorageClassName
     {
@@ -272,7 +282,7 @@ public partial class UIDataStore_OnlinePlayerData : BmSDK.Engine.UIDataStore_Rem
     }
 
     /// <summary>
-    /// ClassProperty: PlayerStorageClass
+    /// The class that should be created when a player is bound to this data store
     /// </summary>
     public unsafe BmSDK.Class PlayerStorageClass
     {
@@ -281,7 +291,7 @@ public partial class UIDataStore_OnlinePlayerData : BmSDK.Engine.UIDataStore_Rem
     }
 
     /// <summary>
-    /// ObjectProperty: StorageProvider
+    /// Provides access to the player's storage data
     /// </summary>
     public unsafe BmSDK.Engine.UIDataProvider_OnlinePlayerStorage StorageProvider
     {
@@ -290,7 +300,7 @@ public partial class UIDataStore_OnlinePlayerData : BmSDK.Engine.UIDataStore_Rem
     }
 
     /// <summary>
-    /// ObjectProperty: AchievementsProvider
+    /// Provides access to the list of achievements for this player
     /// </summary>
     public unsafe BmSDK.Engine.UIDataProvider_PlayerAchievements AchievementsProvider
     {
@@ -299,7 +309,7 @@ public partial class UIDataStore_OnlinePlayerData : BmSDK.Engine.UIDataStore_Rem
     }
 
     /// <summary>
-    /// StrProperty: FriendsProviderClassName
+    /// The name of the data provider class to use as the default for friends
     /// </summary>
     public unsafe BmSDK.FString FriendsProviderClassName
     {
@@ -308,7 +318,7 @@ public partial class UIDataStore_OnlinePlayerData : BmSDK.Engine.UIDataStore_Rem
     }
 
     /// <summary>
-    /// ClassProperty: FriendsProviderClass
+    /// The class that should be created when a player is bound to this data store
     /// </summary>
     public unsafe BmSDK.Class FriendsProviderClass
     {
@@ -317,7 +327,7 @@ public partial class UIDataStore_OnlinePlayerData : BmSDK.Engine.UIDataStore_Rem
     }
 
     /// <summary>
-    /// StrProperty: AchievementsProviderClassName
+    /// The name of the data provider class to use as the default for enumerating achievements
     /// </summary>
     public unsafe BmSDK.FString AchievementsProviderClassName
     {
@@ -326,7 +336,7 @@ public partial class UIDataStore_OnlinePlayerData : BmSDK.Engine.UIDataStore_Rem
     }
 
     /// <summary>
-    /// ClassProperty: AchievementsProviderClass
+    /// The class that should be created when a player is bound to this data store for providing achievements data to the UI
     /// </summary>
     public unsafe BmSDK.Class AchievementsProviderClass
     {

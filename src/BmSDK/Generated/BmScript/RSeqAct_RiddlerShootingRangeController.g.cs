@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RSeqAct_RiddlerShootingRangeController<br/>
-/// (size = 260)
-/// (flags = 8210)
-/// </summary>
 public partial class RSeqAct_RiddlerShootingRangeController : BmSDK.Engine.SeqAct_Latent, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RSeqAct_RiddlerShootingRangeController : BmSDK.Engine.SeqAc
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_GetObjClassVersion;
-    /// <summary>
-    /// Function: GetObjClassVersion
-    /// </summary>
     public unsafe static int GetObjClassVersion()
     {
         if (__fn_GetObjClassVersion?.IsValid != true) __fn_GetObjClassVersion = StaticClass().DefaultObject.FindFunction("GetObjClassVersion", true);
@@ -92,9 +81,6 @@ public partial class RSeqAct_RiddlerShootingRangeController : BmSDK.Engine.SeqAc
     }
 
     private static BmSDK.FName __name_Update;
-    /// <summary>
-    /// Function: Update
-    /// </summary>
     public unsafe override bool Update(float DeltaTime)
     {
         if (__name_Update.Index == 0) __name_Update = new("Update");
@@ -106,9 +92,6 @@ public partial class RSeqAct_RiddlerShootingRangeController : BmSDK.Engine.SeqAc
     }
 
     private static BmSDK.Function __fn_RegisterLightHit;
-    /// <summary>
-    /// Function: RegisterLightHit
-    /// </summary>
     public unsafe virtual void RegisterLightHit(BmSDK.BmScript.RRiddlerLightSwitch Light)
     {
         if (__fn_RegisterLightHit?.IsValid != true) __fn_RegisterLightHit = this.FindFunction("RegisterLightHit", true);
@@ -120,9 +103,6 @@ public partial class RSeqAct_RiddlerShootingRangeController : BmSDK.Engine.SeqAc
     }
 
     private static BmSDK.Function __fn_NewLight;
-    /// <summary>
-    /// Function: NewLight
-    /// </summary>
     public unsafe virtual void NewLight()
     {
         if (__fn_NewLight?.IsValid != true) __fn_NewLight = this.FindFunction("NewLight", true);
@@ -133,9 +113,6 @@ public partial class RSeqAct_RiddlerShootingRangeController : BmSDK.Engine.SeqAc
     }
 
     private static BmSDK.Function __fn_Failed;
-    /// <summary>
-    /// Function: Failed
-    /// </summary>
     public unsafe virtual void Failed()
     {
         if (__fn_Failed?.IsValid != true) __fn_Failed = this.FindFunction("Failed", true);
@@ -146,9 +123,6 @@ public partial class RSeqAct_RiddlerShootingRangeController : BmSDK.Engine.SeqAc
     }
 
     private static BmSDK.Function __fn_Success;
-    /// <summary>
-    /// Function: Success
-    /// </summary>
     public unsafe virtual void Success()
     {
         if (__fn_Success?.IsValid != true) __fn_Success = this.FindFunction("Success", true);
@@ -159,9 +133,6 @@ public partial class RSeqAct_RiddlerShootingRangeController : BmSDK.Engine.SeqAc
     }
 
     private static BmSDK.FName __name_Activated;
-    /// <summary>
-    /// Function: Activated
-    /// </summary>
     public unsafe override void Activated()
     {
         if (__name_Activated.Index == 0) __name_Activated = new("Activated");
@@ -171,24 +142,15 @@ public partial class RSeqAct_RiddlerShootingRangeController : BmSDK.Engine.SeqAc
         return;
     }
 
-    /// <summary>
-    /// Struct: FLightOrder
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 8)]
     public partial record struct FLightOrder
     {
-        /// <summary>
-        /// IntProperty: LightIndex
-        /// </summary>
         public unsafe int LightIndex
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: TimeToHit
-        /// </summary>
         public unsafe float TimeToHit
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 4); }; }
@@ -196,63 +158,42 @@ public partial class RSeqAct_RiddlerShootingRangeController : BmSDK.Engine.SeqAc
         }
     }
 
-    /// <summary>
-    /// ArrayProperty: ShootingTargets
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.BmScript.RRiddlerLightSwitch> ShootingTargets
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmScript.RRiddlerLightSwitch>>(Ptr + 220); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 220); }
     }
 
-    /// <summary>
-    /// ArrayProperty: LightSequence
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.BmScript.RSeqAct_RiddlerShootingRangeController.FLightOrder> LightSequence
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmScript.RSeqAct_RiddlerShootingRangeController.FLightOrder>>(Ptr + 232); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 232); }
     }
 
-    /// <summary>
-    /// IntProperty: CurrentLight
-    /// </summary>
     public unsafe int CurrentLight
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 244); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 244); }
     }
 
-    /// <summary>
-    /// FloatProperty: RunningTime
-    /// </summary>
     public unsafe float RunningTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 248); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 248); }
     }
 
-    /// <summary>
-    /// BoolProperty: bRunning
-    /// </summary>
     public unsafe bool bRunning
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 252) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 252); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 252); }
     }
 
-    /// <summary>
-    /// BoolProperty: bInWarning
-    /// </summary>
     public unsafe bool bInWarning
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 252) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 252); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 252); }
     }
 
-    /// <summary>
-    /// FloatProperty: FlashTime
-    /// </summary>
     public unsafe float FlashTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 256); }

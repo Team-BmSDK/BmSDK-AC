@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RSeqAct_ToggleDoDamage<br/>
-/// (size = 204)
-/// (flags = 8210)
-/// </summary>
 public partial class RSeqAct_ToggleDoDamage : BmSDK.Engine.SeqAct_Toggle, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

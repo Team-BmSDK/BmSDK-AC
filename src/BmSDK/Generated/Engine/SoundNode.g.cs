@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// ABSTRACT Class: SoundNode<br/>
-/// (size = 60)
-/// (flags = 134221971)
-/// </summary>
 public partial class SoundNode : BmSDK.GameObject, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -73,18 +65,12 @@ public partial class SoundNode : BmSDK.GameObject, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<SoundNode>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// IntProperty: NodeUpdateHint
-    /// </summary>
     public unsafe int NodeUpdateHint
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 44); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 44); }
     }
 
-    /// <summary>
-    /// ArrayProperty: ChildNodes
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.SoundNode> ChildNodes
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.SoundNode>>(Ptr + 48); }

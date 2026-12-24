@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: SceneCapture2DHitMaskComponent<br/>
-/// (size = 176)
-/// (flags = 142606482)
+/// Allows owner's skeletal mesh capture to a 2D texture render target with mask information
 /// </summary>
 public partial class SceneCapture2DHitMaskComponent : BmSDK.Engine.SceneCaptureComponent, BmSDK.IGameObject
 {
@@ -79,7 +74,7 @@ public partial class SceneCapture2DHitMaskComponent : BmSDK.Engine.SceneCaptureC
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// ObjectProperty: TextureTarget
+    /// render target resource to set as target for capture
     /// </summary>
     public unsafe BmSDK.Engine.TextureRenderTarget2D TextureTarget
     {
@@ -88,7 +83,7 @@ public partial class SceneCapture2DHitMaskComponent : BmSDK.Engine.SceneCaptureC
     }
 
     /// <summary>
-    /// ComponentProperty: SkeletalMeshComp
+    /// mesh to render to target resource - Owner's SkeletalMesh
     /// </summary>
     public unsafe BmSDK.Engine.SkeletalMeshComponent SkeletalMeshComp
     {
@@ -97,7 +92,7 @@ public partial class SceneCapture2DHitMaskComponent : BmSDK.Engine.SceneCaptureC
     }
 
     /// <summary>
-    /// IntProperty: MaterialIndex
+    /// Which section to render for mask
     /// </summary>
     public unsafe int MaterialIndex
     {
@@ -106,7 +101,7 @@ public partial class SceneCapture2DHitMaskComponent : BmSDK.Engine.SceneCaptureC
     }
 
     /// <summary>
-    /// IntProperty: ForceLOD
+    /// To do this properly we need to use ForcedLOD system of SkeletalMeshComponent
     /// </summary>
     public unsafe int ForceLOD
     {
@@ -115,7 +110,7 @@ public partial class SceneCapture2DHitMaskComponent : BmSDK.Engine.SceneCaptureC
     }
 
     /// <summary>
-    /// IntProperty: HitMaskCullDistance
+    /// Hit Mask Cull Distance. If a point is further than this distance, it will ignore
     /// </summary>
     public unsafe int HitMaskCullDistance
     {
@@ -124,7 +119,8 @@ public partial class SceneCapture2DHitMaskComponent : BmSDK.Engine.SceneCaptureC
     }
 
     /// <summary>
-    /// FloatProperty: FadingStartTimeSinceHit
+    /// Fading start time after hit - in second - by default 10 seconds
+    /// Infinite if less than zero
     /// </summary>
     public unsafe float FadingStartTimeSinceHit
     {
@@ -133,7 +129,7 @@ public partial class SceneCapture2DHitMaskComponent : BmSDK.Engine.SceneCaptureC
     }
 
     /// <summary>
-    /// FloatProperty: FadingPercentage
+    /// What % of color to apply - Range of 0 to 1
     /// </summary>
     public unsafe float FadingPercentage
     {
@@ -142,7 +138,7 @@ public partial class SceneCapture2DHitMaskComponent : BmSDK.Engine.SceneCaptureC
     }
 
     /// <summary>
-    /// FloatProperty: FadingDurationTime
+    /// Fading duration time since fading starts - in second
     /// </summary>
     public unsafe float FadingDurationTime
     {
@@ -151,7 +147,7 @@ public partial class SceneCapture2DHitMaskComponent : BmSDK.Engine.SceneCaptureC
     }
 
     /// <summary>
-    /// FloatProperty: FadingIntervalTime
+    /// Fading interval - in second
     /// </summary>
     public unsafe float FadingIntervalTime
     {

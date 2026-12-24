@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RMagBlastLight<br/>
-/// (size = 448)
-/// (flags = 8388626)
-/// </summary>
 public partial class RMagBlastLight : BmSDK.Engine.Actor, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RMagBlastLight : BmSDK.Engine.Actor, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_UpdateLight;
-    /// <summary>
-    /// Function: UpdateLight
-    /// </summary>
     public unsafe virtual void UpdateLight(float DeltaTime, System.Numerics.Vector3 Position, float NewRadius, float Power)
     {
         if (__fn_UpdateLight?.IsValid != true) __fn_UpdateLight = this.FindFunction("UpdateLight", true);
@@ -96,9 +85,6 @@ public partial class RMagBlastLight : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_StartLight;
-    /// <summary>
-    /// Function: StartLight
-    /// </summary>
     public unsafe virtual void StartLight()
     {
         if (__fn_StartLight?.IsValid != true) __fn_StartLight = this.FindFunction("StartLight", true);
@@ -109,9 +95,6 @@ public partial class RMagBlastLight : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_PostBeginPlay;
-    /// <summary>
-    /// Function: PostBeginPlay
-    /// </summary>
     public unsafe override void PostBeginPlay()
     {
         if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
@@ -121,45 +104,30 @@ public partial class RMagBlastLight : BmSDK.Engine.Actor, BmSDK.IGameObject
         return;
     }
 
-    /// <summary>
-    /// FloatProperty: Brightness
-    /// </summary>
     public unsafe float Brightness
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 428); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 428); }
     }
 
-    /// <summary>
-    /// FloatProperty: CurrentRadius
-    /// </summary>
     public unsafe float CurrentRadius
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 432); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 432); }
     }
 
-    /// <summary>
-    /// FloatProperty: MaxRadius
-    /// </summary>
     public unsafe float MaxRadius
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 436); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 436); }
     }
 
-    /// <summary>
-    /// ComponentProperty: CheapLightComponent
-    /// </summary>
     public unsafe BmSDK.Engine.PointLightComponent CheapLightComponent
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.PointLightComponent>(Ptr + 440); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 440); }
     }
 
-    /// <summary>
-    /// StructProperty: LightColor
-    /// </summary>
     public unsafe ref BmSDK.GameObject.FColor LightColor
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FColor>(Ptr + 444);
 }

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// ABSTRACT Class: RSeqAct_CombatSpawnerBase<br/>
-/// (size = 224)
-/// (flags = 201334931)
-/// </summary>
 public partial class RSeqAct_CombatSpawnerBase : BmSDK.Engine.SeqAct_Latent, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -74,9 +66,6 @@ public partial class RSeqAct_CombatSpawnerBase : BmSDK.Engine.SeqAct_Latent, BmS
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_SpawnPawn;
-    /// <summary>
-    /// Function: SpawnPawn
-    /// </summary>
     public unsafe virtual BmSDK.BmGame.RPawn SpawnPawn(BmSDK.Class NewPawnClass, BmSDK.Class NewCharacterClass, BmSDK.Class NewWeaponClass, BmSDK.Engine.Actor NewSpawnPoint)
     {
         if (__fn_SpawnPawn?.IsValid != true) __fn_SpawnPawn = this.FindFunction("SpawnPawn", true);
@@ -97,9 +86,6 @@ public partial class RSeqAct_CombatSpawnerBase : BmSDK.Engine.SeqAct_Latent, BmS
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPawn>(paramsPtr + 16);
     }
 
-    /// <summary>
-    /// BoolProperty: bSnapToGround
-    /// </summary>
     public unsafe bool bSnapToGround
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 220) & 1) != 0; }

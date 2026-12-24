@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RScriptConversation<br/>
-/// (size = 68)
-/// (flags = 134230162)
-/// </summary>
 public partial class RScriptConversation : BmSDK.GameObject, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,96 +70,63 @@ public partial class RScriptConversation : BmSDK.GameObject, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<RScriptConversation>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// ArrayProperty: ConversationLines
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.BmGame.RScriptConversation.FConversationLine> ConversationLines
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RScriptConversation.FConversationLine>>(Ptr + 44); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 44); }
     }
 
-    /// <summary>
-    /// BoolProperty: bDeleted
-    /// </summary>
     public unsafe bool bDeleted
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 56) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 56); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 56); }
     }
 
-    /// <summary>
-    /// BoolProperty: bNoFaceFX
-    /// </summary>
     public unsafe bool bNoFaceFX
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 56) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 56); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 56); }
     }
 
-    /// <summary>
-    /// BoolProperty: bUsedAsBroadcastIntercept
-    /// </summary>
     public unsafe bool bUsedAsBroadcastIntercept
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 56) & 4) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 56); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 56); }
     }
 
-    /// <summary>
-    /// ByteProperty: DialogueConv_Type
-    /// </summary>
     public unsafe BmSDK.Engine.AkWwise.EDialogueHelperType DialogueConv_Type
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AkWwise.EDialogueHelperType>(Ptr + 60); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 60); }
     }
 
-    /// <summary>
-    /// ByteProperty: ConversationPriority
-    /// </summary>
     public unsafe BmSDK.Engine.RDialogueEvent.EPriority ConversationPriority
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.RDialogueEvent.EPriority>(Ptr + 61); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 61); }
     }
 
-    /// <summary>
-    /// IntProperty: ImportRef
-    /// </summary>
     public unsafe int ImportRef
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 64); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 64); }
     }
 
-    /// <summary>
-    /// Struct: FConversationLine
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 20)]
     public partial record struct FConversationLine
     {
-        /// <summary>
-        /// NameProperty: CharacterName
-        /// </summary>
         public unsafe BmSDK.FName CharacterName
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// NameProperty: AnimationName
-        /// </summary>
         public unsafe BmSDK.FName AnimationName
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 8); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 8); }; }
         }
 
-        /// <summary>
-        /// ObjectProperty: DialogueLine
-        /// </summary>
         public unsafe BmSDK.Engine.RDialogueLine DialogueLine
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.RDialogueLine>(Ptr + 16); }; }

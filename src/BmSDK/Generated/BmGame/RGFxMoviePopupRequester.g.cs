@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RGFxMoviePopupRequester<br/>
-/// (size = 508)
-/// (flags = 18)
-/// </summary>
 public partial class RGFxMoviePopupRequester : BmSDK.BmGame.RGFxMovie, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RGFxMoviePopupRequester : BmSDK.BmGame.RGFxMovie, BmSDK.IGa
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_OnBack;
-    /// <summary>
-    /// Function: OnBack
-    /// </summary>
     public unsafe virtual void OnBack()
     {
         if (__name_OnBack.Index == 0) __name_OnBack = new("OnBack");
@@ -92,9 +81,6 @@ public partial class RGFxMoviePopupRequester : BmSDK.BmGame.RGFxMovie, BmSDK.IGa
     }
 
     private static BmSDK.FName __name_OnLostFocus;
-    /// <summary>
-    /// Function: OnLostFocus
-    /// </summary>
     public unsafe virtual void OnLostFocus(int Id)
     {
         if (__name_OnLostFocus.Index == 0) __name_OnLostFocus = new("OnLostFocus");
@@ -106,9 +92,6 @@ public partial class RGFxMoviePopupRequester : BmSDK.BmGame.RGFxMovie, BmSDK.IGa
     }
 
     private static BmSDK.FName __name_OnFocus;
-    /// <summary>
-    /// Function: OnFocus
-    /// </summary>
     public unsafe virtual void OnFocus(int Id)
     {
         if (__name_OnFocus.Index == 0) __name_OnFocus = new("OnFocus");
@@ -120,9 +103,6 @@ public partial class RGFxMoviePopupRequester : BmSDK.BmGame.RGFxMovie, BmSDK.IGa
     }
 
     private static BmSDK.Function __fn_OnButton2;
-    /// <summary>
-    /// Function: OnButton2
-    /// </summary>
     public unsafe virtual void OnButton2()
     {
         if (__fn_OnButton2?.IsValid != true) __fn_OnButton2 = this.FindFunction("OnButton2", true);
@@ -133,9 +113,6 @@ public partial class RGFxMoviePopupRequester : BmSDK.BmGame.RGFxMovie, BmSDK.IGa
     }
 
     private static BmSDK.Function __fn_OnButton1;
-    /// <summary>
-    /// Function: OnButton1
-    /// </summary>
     public unsafe virtual void OnButton1()
     {
         if (__fn_OnButton1?.IsValid != true) __fn_OnButton1 = this.FindFunction("OnButton1", true);
@@ -146,9 +123,6 @@ public partial class RGFxMoviePopupRequester : BmSDK.BmGame.RGFxMovie, BmSDK.IGa
     }
 
     private static BmSDK.Function __fn_OnClicked;
-    /// <summary>
-    /// Function: OnClicked
-    /// </summary>
     public unsafe virtual void OnClicked(int Id)
     {
         if (__fn_OnClicked?.IsValid != true) __fn_OnClicked = this.FindFunction("OnClicked", true);
@@ -160,9 +134,6 @@ public partial class RGFxMoviePopupRequester : BmSDK.BmGame.RGFxMovie, BmSDK.IGa
     }
 
     private static BmSDK.Function __fn_OnClosed;
-    /// <summary>
-    /// Function: OnClosed
-    /// </summary>
     public unsafe virtual void OnClosed()
     {
         if (__fn_OnClosed?.IsValid != true) __fn_OnClosed = this.FindFunction("OnClosed", true);
@@ -173,9 +144,6 @@ public partial class RGFxMoviePopupRequester : BmSDK.BmGame.RGFxMovie, BmSDK.IGa
     }
 
     private static BmSDK.Function __fn_CloseScreen;
-    /// <summary>
-    /// Function: CloseScreen
-    /// </summary>
     public unsafe virtual void CloseScreen()
     {
         if (__fn_CloseScreen?.IsValid != true) __fn_CloseScreen = this.FindFunction("CloseScreen", true);
@@ -186,9 +154,6 @@ public partial class RGFxMoviePopupRequester : BmSDK.BmGame.RGFxMovie, BmSDK.IGa
     }
 
     private static BmSDK.Function __fn_SetData;
-    /// <summary>
-    /// Function: SetData
-    /// </summary>
     public unsafe virtual void SetData(BmSDK.BmGame.RGFxMoviePopupRequester.GPopup_Type TheType, BmSDK.BmGame.RGFxMovie RespondTo, BmSDK.FString Message, BmSDK.TArray<BmSDK.FString> Prompts)
     {
         if (__fn_SetData?.IsValid != true) __fn_SetData = this.FindFunction("SetData", true);
@@ -203,9 +168,6 @@ public partial class RGFxMoviePopupRequester : BmSDK.BmGame.RGFxMovie, BmSDK.IGa
     }
 
     private static BmSDK.FName __name_Init;
-    /// <summary>
-    /// Function: Init
-    /// </summary>
     public unsafe override void Init(BmSDK.Engine.LocalPlayer LocPlay = default)
     {
         if (__name_Init.Index == 0) __name_Init = new("Init");
@@ -216,36 +178,24 @@ public partial class RGFxMoviePopupRequester : BmSDK.BmGame.RGFxMovie, BmSDK.IGa
         return;
     }
 
-    /// <summary>
-    /// ByteProperty: CurrentType
-    /// </summary>
     public unsafe BmSDK.BmGame.RGFxMoviePopupRequester.GPopup_Type CurrentType
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RGFxMoviePopupRequester.GPopup_Type>(Ptr + 496); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 496); }
     }
 
-    /// <summary>
-    /// ObjectProperty: RespondToMovie
-    /// </summary>
     public unsafe BmSDK.BmGame.RGFxMovie RespondToMovie
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RGFxMovie>(Ptr + 500); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 500); }
     }
 
-    /// <summary>
-    /// IntProperty: ButtonSelected
-    /// </summary>
     public unsafe int ButtonSelected
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 504); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 504); }
     }
 
-    /// <summary>
-    /// Enum: GPopup_Type
-    /// </summary>
     public enum GPopup_Type : byte
     {
         GPopup_Callback = 0,

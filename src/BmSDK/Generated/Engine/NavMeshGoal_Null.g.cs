@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: NavMeshGoal_Null<br/>
-/// (size = 72)
-/// (flags = 134217874)
+/// this goal eval will not stop until its out of paths, and will simply return the node with the least cost
 /// </summary>
 public partial class NavMeshGoal_Null : BmSDK.Engine.NavMeshPathGoalEvaluator, BmSDK.IGameObject
 {
@@ -79,9 +74,6 @@ public partial class NavMeshGoal_Null : BmSDK.Engine.NavMeshPathGoalEvaluator, B
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_RestartPathFind;
-    /// <summary>
-    /// Function: RestartPathFind
-    /// </summary>
     public unsafe override void RestartPathFind()
     {
         if (__name_RestartPathFind.Index == 0) __name_RestartPathFind = new("RestartPathFind");
@@ -92,9 +84,6 @@ public partial class NavMeshGoal_Null : BmSDK.Engine.NavMeshPathGoalEvaluator, B
     }
 
     private static BmSDK.FName __name_Recycle;
-    /// <summary>
-    /// Function: Recycle
-    /// </summary>
     public unsafe override void Recycle()
     {
         if (__name_Recycle.Index == 0) __name_Recycle = new("Recycle");
@@ -105,9 +94,6 @@ public partial class NavMeshGoal_Null : BmSDK.Engine.NavMeshPathGoalEvaluator, B
     }
 
     private static BmSDK.Function __fn_RecycleNative;
-    /// <summary>
-    /// Function: RecycleNative
-    /// </summary>
     public unsafe virtual void RecycleNative()
     {
         if (__fn_RecycleNative?.IsValid != true) __fn_RecycleNative = this.FindFunction("RecycleNative", true);
@@ -125,9 +111,6 @@ public partial class NavMeshGoal_Null : BmSDK.Engine.NavMeshPathGoalEvaluator, B
     }
 
     private static BmSDK.Function __fn_GoUntilBust;
-    /// <summary>
-    /// Function: GoUntilBust
-    /// </summary>
     public unsafe static bool GoUntilBust(BmSDK.Engine.NavigationHandle NavHandle, int InMaxPathVisits = default, bool bNewAlwaysSucceed = default)
     {
         if (__fn_GoUntilBust?.IsValid != true) __fn_GoUntilBust = StaticClass().DefaultObject.FindFunction("GoUntilBust", true);
@@ -140,18 +123,12 @@ public partial class NavMeshGoal_Null : BmSDK.Engine.NavMeshPathGoalEvaluator, B
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 12);
     }
 
-    /// <summary>
-    /// BoolProperty: bAlwaysSucceed
-    /// </summary>
     public unsafe bool bAlwaysSucceed
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 64) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 64); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 64); }
     }
 
-    /// <summary>
-    /// StructProperty: PartialGoal
-    /// </summary>
     public unsafe System.IntPtr PartialGoal
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<System.IntPtr>(Ptr + 68); }

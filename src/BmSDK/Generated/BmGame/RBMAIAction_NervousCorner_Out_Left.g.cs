@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RBMAIAction_NervousCorner_Out_Left<br/>
-/// (size = 624)
-/// (flags = 8388626)
-/// </summary>
 public partial class RBMAIAction_NervousCorner_Out_Left : BmSDK.BmGame.RBMAIAction_NervousCorner_Out, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

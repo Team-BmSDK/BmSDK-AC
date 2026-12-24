@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: AnimNotify_CameraEffect<br/>
-/// (size = 48)
-/// (flags = 134230162)
-/// </summary>
 public partial class AnimNotify_CameraEffect : BmSDK.Engine.AnimNotify, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,7 +71,7 @@ public partial class AnimNotify_CameraEffect : BmSDK.Engine.AnimNotify, BmSDK.IG
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// ClassProperty: CameraLensEffect
+    /// The effect to play non the camera
     /// </summary>
     public unsafe BmSDK.Class CameraLensEffect
     {

@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: SkeletalMesh<br/>
-/// (size = 1048)
-/// (flags = 402)
+/// Contains the shared data that is used by all SkeletalMeshComponents (instances).
 /// </summary>
 public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
 {
@@ -79,13 +74,13 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// Struct: FSoftBodySpecialBoneInfo
+    /// Used to specify a set of special softbody bones which are attached to the physics asset
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 24)]
     public partial record struct FSoftBodySpecialBoneInfo
     {
         /// <summary>
-        /// NameProperty: BoneName
+        /// The bone name to attach to a cloth vertex
         /// </summary>
         public unsafe BmSDK.FName BoneName
         {
@@ -94,7 +89,7 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// ByteProperty: BoneType
+        /// The type of attachment
         /// </summary>
         public unsafe BmSDK.Engine.SkeletalMesh.SoftBodyBoneType BoneType
         {
@@ -103,7 +98,8 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// ArrayProperty: AttachedVertexIndices
+        /// Array used to cache softbody indices which will be attached to this bone, created in BuildSoftBodyMapping(),
+        /// <br/>Note: These are welded indices.
         /// </summary>
         public unsafe BmSDK.TArray<int> AttachedVertexIndices
         {
@@ -113,7 +109,7 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Enum: SoftBodyBoneType
+    /// Cloth bone type, used when attaching to the physics asset.
     /// </summary>
     public enum SoftBodyBoneType : byte
     {
@@ -123,24 +119,15 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
         SOFTBODYBONE_MAX = 3,
     }
 
-    /// <summary>
-    /// Struct: FSoftBodyTetraLink
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 16)]
     public partial record struct FSoftBodyTetraLink
     {
-        /// <summary>
-        /// IntProperty: Index
-        /// </summary>
         public unsafe int Index
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// StructProperty: Bary
-        /// </summary>
         public unsafe System.Numerics.Vector3 Bary
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(Ptr + 4); }; }
@@ -149,13 +136,13 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FClothSpecialBoneInfo
+    /// Used to specify a set of special cloth bones which are attached to the physics asset
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 24)]
     public partial record struct FClothSpecialBoneInfo
     {
         /// <summary>
-        /// NameProperty: BoneName
+        /// The bone name to attach to a cloth vertex
         /// </summary>
         public unsafe BmSDK.FName BoneName
         {
@@ -164,7 +151,7 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// ByteProperty: BoneType
+        /// The type of attachment
         /// </summary>
         public unsafe BmSDK.Engine.SkeletalMesh.ClothBoneType BoneType
         {
@@ -173,7 +160,8 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// ArrayProperty: AttachedVertexIndices
+        /// Array used to cache cloth indices which will be attached to this bone, created in BuildClothMapping(),
+        /// <br/>Note: These are welded indices.
         /// </summary>
         public unsafe BmSDK.TArray<int> AttachedVertexIndices
         {
@@ -183,7 +171,7 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Enum: ClothBoneType
+    /// Cloth bone type, used when attaching to the physics asset.
     /// </summary>
     public enum ClothBoneType : byte
     {
@@ -194,13 +182,13 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FSkeletalMeshLODInfo
+    /// Struct containing information for a particular LOD level, such as materials and info for when to use it.
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 80)]
     public partial record struct FSkeletalMeshLODInfo
     {
         /// <summary>
-        /// FloatProperty: DisplayFactor
+        /// Indicates when to use this LOD. A smaller number means use this LOD when further away.
         /// </summary>
         public unsafe float DisplayFactor
         {
@@ -209,7 +197,7 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// FloatProperty: LODHysteresis
+        /// Used to avoid 'flickering' when on LOD boundary. Only taken into account when moving from complex-&gt;simple.
         /// </summary>
         public unsafe float LODHysteresis
         {
@@ -218,7 +206,7 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// ArrayProperty: LODMaterialMap
+        /// Mapping table from this LOD's materials to the SkeletalMesh materials array.
         /// </summary>
         public unsafe BmSDK.TArray<int> LODMaterialMap
         {
@@ -227,7 +215,7 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// ArrayProperty: bEnableShadowCasting
+        /// Per-section control over whether to enable shadow casting.
         /// </summary>
         public unsafe BmSDK.TArray<bool> bEnableShadowCasting
         {
@@ -236,7 +224,7 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// ArrayProperty: TriangleSorting
+        /// Per-section sorting options
         /// </summary>
         public unsafe BmSDK.TArray<BmSDK.Engine.SkeletalMesh.TriangleSortOption> TriangleSorting
         {
@@ -244,27 +232,18 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 32); }; }
         }
 
-        /// <summary>
-        /// ArrayProperty: TriangleSortSettings
-        /// </summary>
         public unsafe BmSDK.TArray<BmSDK.Engine.SkeletalMesh.FTriangleSortSettings> TriangleSortSettings
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.SkeletalMesh.FTriangleSortSettings>>(Ptr + 44); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 44); }; }
         }
 
-        /// <summary>
-        /// StrProperty: SourceAuthor
-        /// </summary>
         public unsafe BmSDK.FString SourceAuthor
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 56); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 56); }; }
         }
 
-        /// <summary>
-        /// StrProperty: MaxFilePath
-        /// </summary>
         public unsafe BmSDK.FString MaxFilePath
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 68); }; }
@@ -273,32 +252,23 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FTriangleSortSettings
+    /// Struct containing triangle sort settings for a particular section
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 12)]
     public partial record struct FTriangleSortSettings
     {
-        /// <summary>
-        /// ByteProperty: TriangleSorting
-        /// </summary>
         public unsafe BmSDK.Engine.SkeletalMesh.TriangleSortOption TriangleSorting
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.SkeletalMesh.TriangleSortOption>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// ByteProperty: CustomLeftRightAxis
-        /// </summary>
         public unsafe BmSDK.Engine.SkeletalMesh.TriangleSortAxis CustomLeftRightAxis
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.SkeletalMesh.TriangleSortAxis>(Ptr + 1); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1); }; }
         }
 
-        /// <summary>
-        /// NameProperty: CustomLeftRightBoneName
-        /// </summary>
         public unsafe BmSDK.FName CustomLeftRightBoneName
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 4); }; }
@@ -307,7 +277,7 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Enum: TriangleSortAxis
+    /// Enum to specify which axis to use for the forward vector when using TRISORT_CustomLeftRight sort mode
     /// </summary>
     public enum TriangleSortAxis : byte
     {
@@ -318,7 +288,7 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Enum: ClothMovementScaleGen
+    /// Enum indicating which method to use to generate per-vertex cloth vert movement scale (ClothMovementScale)
     /// </summary>
     public enum ClothMovementScaleGen : byte
     {
@@ -328,9 +298,6 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
         ECMDM_MAX = 3,
     }
 
-    /// <summary>
-    /// Enum: TriangleSortOption
-    /// </summary>
     public enum TriangleSortOption : byte
     {
         TRISORT_None = 0,
@@ -343,9 +310,6 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
         TRISORT_MAX = 7,
     }
 
-    /// <summary>
-    /// Enum: BoneBreakOption
-    /// </summary>
     public enum BoneBreakOption : byte
     {
         BONEBREAK_SoftPreferred = 0,
@@ -355,32 +319,23 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FBoneMirrorExport
+    /// Structure to export/import bone mirroring information
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 20)]
     public partial record struct FBoneMirrorExport
     {
-        /// <summary>
-        /// NameProperty: BoneName
-        /// </summary>
         public unsafe BmSDK.FName BoneName
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// NameProperty: SourceBoneName
-        /// </summary>
         public unsafe BmSDK.FName SourceBoneName
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 8); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 8); }; }
         }
 
-        /// <summary>
-        /// ByteProperty: BoneFlipAxis
-        /// </summary>
         public unsafe BmSDK.GameObject.EAxis BoneFlipAxis
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.GameObject.EAxis>(Ptr + 16); }; }
@@ -388,14 +343,11 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
         }
     }
 
-    /// <summary>
-    /// Struct: FBoneMirrorInfo
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 8)]
     public partial record struct FBoneMirrorInfo
     {
         /// <summary>
-        /// IntProperty: SourceIndex
+        /// The bone to mirror.
         /// </summary>
         public unsafe int SourceIndex
         {
@@ -404,7 +356,7 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// ByteProperty: BoneFlipAxis
+        /// Axis the bone is mirrored across.
         /// </summary>
         public unsafe BmSDK.GameObject.EAxis BoneFlipAxis
         {
@@ -413,24 +365,15 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
         }
     }
 
-    /// <summary>
-    /// Struct: FBoneBounds
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 28)]
     public partial record struct FBoneBounds
     {
-        /// <summary>
-        /// IntProperty: BoneIndex
-        /// </summary>
         public unsafe int BoneIndex
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// StructProperty: Box
-        /// </summary>
         public unsafe BmSDK.GameObject.FSimpleBox Box
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.GameObject.FSimpleBox>(Ptr + 4); }; }
@@ -438,24 +381,15 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
         }
     }
 
-    /// <summary>
-    /// StructProperty: Bounds
-    /// </summary>
     public unsafe ref BmSDK.GameObject.FBoxSphereBounds Bounds
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FBoxSphereBounds>(Ptr + 44);
 
-    /// <summary>
-    /// FloatProperty: ConservativeBounds
-    /// </summary>
     public unsafe float ConservativeBounds
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 72); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 72); }
     }
 
-    /// <summary>
-    /// ArrayProperty: PerBoneBounds
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.SkeletalMesh.FBoneBounds> PerBoneBounds
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.SkeletalMesh.FBoneBounds>>(Ptr + 76); }
@@ -463,7 +397,7 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: Materials
+    /// List of materials applied to this mesh.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.MaterialInterface> Materials
     {
@@ -472,7 +406,7 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: ClothingAssets
+    /// List of clothing assets associated with each material int this mesh.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.ApexClothingAsset> ClothingAssets
     {
@@ -480,9 +414,6 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 100); }
     }
 
-    /// <summary>
-    /// ArrayProperty: ClothingTeleportRefBones
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.FName> ClothingTeleportRefBones
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.FName>>(Ptr + 112); }
@@ -490,19 +421,19 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StructProperty: Origin
+    /// Origin in original coordinate system
     /// </summary>
     public unsafe ref System.Numerics.Vector3 Origin
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 124);
 
     /// <summary>
-    /// StructProperty: RotOrigin
+    /// Amount to rotate when importing (mostly for yawing)
     /// </summary>
     public unsafe ref BmSDK.Rotator RotOrigin
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Rotator>(Ptr + 136);
 
     /// <summary>
-    /// ArrayProperty: RefSkeleton
+    /// FMeshBone
     /// </summary>
     public unsafe BmSDK.TArray<int> RefSkeleton
     {
@@ -510,18 +441,12 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 148); }
     }
 
-    /// <summary>
-    /// IntProperty: SkeletalDepth
-    /// </summary>
     public unsafe int SkeletalDepth
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 160); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 160); }
     }
 
-    /// <summary>
-    /// MapProperty: NameIndexMap
-    /// </summary>
     public unsafe BmSDK.TMap<object, object> /* TODO */ NameIndexMap
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TMap<object, object> /* TODO */>(Ptr + 164); }
@@ -529,23 +454,17 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StructProperty: LODModels
+    /// FStaticLODModel
     /// </summary>
     public unsafe ref BmSDK.GameObject.FIndirectArray_Mirror LODModels
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FIndirectArray_Mirror>(Ptr + 224);
 
-    /// <summary>
-    /// ArrayProperty: RefBasesInvMatrix
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.GameObject.FBoneAtom> RefBasesInvMatrix
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.GameObject.FBoneAtom>>(Ptr + 236); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 236); }
     }
 
-    /// <summary>
-    /// ArrayProperty: FaceFXBoneToRefBone
-    /// </summary>
     public unsafe BmSDK.TArray<int> FaceFXBoneToRefBone
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<int>>(Ptr + 248); }
@@ -553,7 +472,7 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: SkelMirrorTable
+    /// List of bones that should be mirrored.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.SkeletalMesh.FBoneMirrorInfo> SkelMirrorTable
     {
@@ -561,27 +480,18 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 260); }
     }
 
-    /// <summary>
-    /// ByteProperty: SkelMirrorAxis
-    /// </summary>
     public unsafe BmSDK.GameObject.EAxis SkelMirrorAxis
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.GameObject.EAxis>(Ptr + 272); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 272); }
     }
 
-    /// <summary>
-    /// ByteProperty: SkelMirrorFlipAxis
-    /// </summary>
     public unsafe BmSDK.GameObject.EAxis SkelMirrorFlipAxis
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.GameObject.EAxis>(Ptr + 273); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 273); }
     }
 
-    /// <summary>
-    /// ArrayProperty: Sockets
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.SkeletalMeshSocket> Sockets
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.SkeletalMeshSocket>>(Ptr + 276); }
@@ -589,7 +499,7 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: BoneBreakNames
+    /// Array of bone names that break for use in game/editor
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.FString> BoneBreakNames
     {
@@ -598,7 +508,7 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: BoneBreakOptions
+    /// Match with BoneBreakNames array
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.SkeletalMesh.BoneBreakOption> BoneBreakOptions
     {
@@ -607,7 +517,7 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: LODInfo
+    /// Struct containing information for each LOD level, such as materials to use, whether to cast shadows, and when use the LOD.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.SkeletalMesh.FSkeletalMeshLODInfo> LODInfo
     {
@@ -616,7 +526,7 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: PerPolyCollisionBones
+    /// For each bone specified here, all triangles rigidly weighted to that bone are entered into a kDOP, allowing per-poly collision checks.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.FName> PerPolyCollisionBones
     {
@@ -625,7 +535,7 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: AddToParentPerPolyCollisionBone
+    /// For each of these bones, find the parent that is in PerPolyCollisionBones and add its polys to that bone.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.FName> AddToParentPerPolyCollisionBone
     {
@@ -634,7 +544,8 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: PerPolyBoneKDOPs
+    /// KDOP tree's used for storing rigid triangle information for a subset of bones.
+    /// Length of this array matches PerPolyCollisionBones
     /// </summary>
     public unsafe BmSDK.TArray<int> PerPolyBoneKDOPs
     {
@@ -643,7 +554,7 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bPerPolyUseSoftWeighting
+    /// If true, include triangles that are soft weighted to bones.
     /// </summary>
     public unsafe bool bPerPolyUseSoftWeighting
     {
@@ -652,7 +563,7 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bUseSimpleLineCollision
+    /// If true, use PhysicsAsset for line collision checks. If false, use per-poly bone collision (if present).
     /// </summary>
     public unsafe bool bUseSimpleLineCollision
     {
@@ -661,7 +572,7 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bUseSimpleBoxCollision
+    /// If true, use PhysicsAsset for extent (swept box) collision checks. If false, use per-poly bone collision (if present).
     /// </summary>
     public unsafe bool bUseSimpleBoxCollision
     {
@@ -670,7 +581,7 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bForceCPUSkinning
+    /// All meshes default to GPU skinning. Set to True to enable CPU skinning. If CPU skinning is enabled, bUsePackedPosition can't be enabled
     /// </summary>
     public unsafe bool bForceCPUSkinning
     {
@@ -679,7 +590,7 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bUseFullPrecisionUVs
+    /// If true, use 32 bit UVs. If false, use 16 bit UVs to save memory
     /// </summary>
     public unsafe bool bUseFullPrecisionUVs
     {
@@ -687,72 +598,48 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 360); var newMask = value ? (currentMask | 16) : (currentMask & ~16); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 360); }
     }
 
-    /// <summary>
-    /// BoolProperty: bUsePackedPosition
-    /// </summary>
     public unsafe bool bUsePackedPosition
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 360) & 32) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 360); var newMask = value ? (currentMask | 32) : (currentMask & ~32); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 360); }
     }
 
-    /// <summary>
-    /// BoolProperty: ForceShadowVolumes
-    /// </summary>
     public unsafe bool ForceShadowVolumes
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 360) & 64) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 360); var newMask = value ? (currentMask | 64) : (currentMask & ~64); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 360); }
     }
 
-    /// <summary>
-    /// BoolProperty: EnablePerBoneBounds
-    /// </summary>
     public unsafe bool EnablePerBoneBounds
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 360) & 128) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 360); var newMask = value ? (currentMask | 128) : (currentMask & ~128); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 360); }
     }
 
-    /// <summary>
-    /// BoolProperty: EnableFaceFX
-    /// </summary>
     public unsafe bool EnableFaceFX
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 360) & 256) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 360); var newMask = value ? (currentMask | 256) : (currentMask & ~256); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 360); }
     }
 
-    /// <summary>
-    /// BoolProperty: EnableFaceFXBoneScaling
-    /// </summary>
     public unsafe bool EnableFaceFXBoneScaling
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 360) & 512) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 360); var newMask = value ? (currentMask | 512) : (currentMask & ~512); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 360); }
     }
 
-    /// <summary>
-    /// BoolProperty: EnableTwistBoneFixers
-    /// </summary>
     public unsafe bool EnableTwistBoneFixers
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 360) & 1024) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 360); var newMask = value ? (currentMask | 1024) : (currentMask & ~1024); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 360); }
     }
 
-    /// <summary>
-    /// BoolProperty: EnableClavicleFixer
-    /// </summary>
     public unsafe bool EnableClavicleFixer
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 360) & 2048) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 360); var newMask = value ? (currentMask | 2048) : (currentMask & ~2048); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 360); }
     }
 
-    /// <summary>
-    /// BoolProperty: EnableStretches
-    /// </summary>
     public unsafe bool EnableStretches
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 360) & 4096) != 0; }
@@ -760,7 +647,7 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: FaceFXAsset
+    /// The FaceFX asset the skeletal mesh uses for FaceFX operations.
     /// </summary>
     public unsafe BmSDK.Engine.FaceFXAsset FaceFXAsset
     {
@@ -768,27 +655,18 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 364); }
     }
 
-    /// <summary>
-    /// ObjectProperty: DrivenMaterialParameterConfig
-    /// </summary>
     public unsafe BmSDK.Engine.RSkeletalMeshDrivenMaterialParameterConfig DrivenMaterialParameterConfig
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.RSkeletalMeshDrivenMaterialParameterConfig>(Ptr + 368); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 368); }
     }
 
-    /// <summary>
-    /// ObjectProperty: PreviewBoundsPhysicsAsset
-    /// </summary>
     public unsafe BmSDK.Engine.PhysicsAsset PreviewBoundsPhysicsAsset
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.PhysicsAsset>(Ptr + 372); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 372); }
     }
 
-    /// <summary>
-    /// ByteProperty: PreviewBoundsType
-    /// </summary>
     public unsafe BmSDK.Engine.RSkeletalMeshComponent_Export.ESkeletalMeshComponentBoundsType PreviewBoundsType
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.RSkeletalMeshComponent_Export.ESkeletalMeshComponentBoundsType>(Ptr + 376); }
@@ -796,7 +674,7 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: PreviewMorphSets
+    /// Asset used for previewing morph target animations in AnimSetViewer. Only for editor.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.MorphTargetSet> PreviewMorphSets
     {
@@ -805,7 +683,7 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// IntProperty: LODBiasPC
+    /// LOD bias to use for PC.
     /// </summary>
     public unsafe int LODBiasPC
     {
@@ -814,7 +692,7 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// IntProperty: LODBiasPS3
+    /// LOD bias to use for PS3.
     /// </summary>
     public unsafe int LODBiasPS3
     {
@@ -823,7 +701,7 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// IntProperty: LODBiasXbox360
+    /// LOD bias to use for Xbox 360.
     /// </summary>
     public unsafe int LODBiasXbox360
     {
@@ -831,18 +709,12 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 400); }
     }
 
-    /// <summary>
-    /// IntProperty: MaxBonesPerBatch
-    /// </summary>
     public unsafe int MaxBonesPerBatch
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 404); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 404); }
     }
 
-    /// <summary>
-    /// NameProperty: CachedPathName
-    /// </summary>
     public unsafe BmSDK.FName CachedPathName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 408); }
@@ -850,7 +722,7 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StrProperty: SourceFilePath
+    /// Path to the resource used to construct this skeletal mesh
     /// </summary>
     public unsafe BmSDK.FString SourceFilePath
     {
@@ -859,7 +731,7 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StrProperty: SourceFileTimestamp
+    /// Date/Time-stamp of the file from the last import
     /// </summary>
     public unsafe BmSDK.FString SourceFileTimestamp
     {
@@ -868,7 +740,7 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: ClothMesh
+    /// Cache of ClothMesh objects at different scales.
     /// </summary>
     public unsafe BmSDK.TArray<System.IntPtr> ClothMesh
     {
@@ -877,7 +749,7 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: ClothMeshScale
+    /// Scale of each of the ClothMesh objects in cache. This array is same size as ClothMesh.
     /// </summary>
     public unsafe BmSDK.TArray<float> ClothMeshScale
     {
@@ -886,7 +758,8 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: ClothToGraphicsVertMap
+    /// Mapping between each vertex in the simulation mesh and the graphics mesh.
+    /// This is ordered so that 'free' vertices are first, and then after NumFreeClothVerts they are 'fixed' to the skinned mesh.
     /// </summary>
     public unsafe BmSDK.TArray<int> ClothToGraphicsVertMap
     {
@@ -895,7 +768,7 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: ClothMovementScale
+    /// Scaling (per vertex) for how far cloth vert can move from its animated position
     /// </summary>
     public unsafe BmSDK.TArray<float> ClothMovementScale
     {
@@ -904,7 +777,7 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ByteProperty: ClothMovementScaleGenMode
+    /// Method to use to generate the ClothMovementScale table
     /// </summary>
     public unsafe BmSDK.Engine.SkeletalMesh.ClothMovementScaleGen ClothMovementScaleGenMode
     {
@@ -913,7 +786,7 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: ClothToAnimMeshMaxDist
+    /// How far a simulated vertex can move from its animated location
     /// </summary>
     public unsafe float ClothToAnimMeshMaxDist
     {
@@ -922,7 +795,7 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bLimitClothToAnimMesh
+    /// If TRUE, simulated verts are limited to a certain distance from
     /// </summary>
     public unsafe bool bLimitClothToAnimMesh
     {
@@ -931,7 +804,10 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: ClothWeldingMap
+    /// Mapping from index of rendered mesh to index of simulated mesh.
+    /// This mapping applies before ClothToGraphicsVertMap which can then operate normally
+    /// The reason for this mapping is to weld several vertices with the same position but different texture coordinates into one
+    /// simulated vertex which makes it possible to run closed meshes for cloth.
     /// </summary>
     public unsafe BmSDK.TArray<int> ClothWeldingMap
     {
@@ -940,7 +816,7 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// IntProperty: ClothWeldingDomain
+    /// This is the highest value stored in ClothWeldingMap
     /// </summary>
     public unsafe int ClothWeldingDomain
     {
@@ -949,7 +825,7 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: ClothWeldedIndices
+    /// This will hold the indices to the reduced number of cloth vertices used for cooking the NxClothMesh.
     /// </summary>
     public unsafe BmSDK.TArray<int> ClothWeldedIndices
     {
@@ -958,7 +834,7 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bForceNoWelding
+    /// Forces the Welding Code to be turned off even if the mesh has doubled vertices
     /// </summary>
     public unsafe bool bForceNoWelding
     {
@@ -967,7 +843,7 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// IntProperty: NumFreeClothVerts
+    /// Point in the simulation cloth vertex array where the free verts finish and we start having 'fixed' verts.
     /// </summary>
     public unsafe int NumFreeClothVerts
     {
@@ -976,7 +852,7 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: ClothIndexBuffer
+    /// Index buffer for simulation cloth.
     /// </summary>
     public unsafe BmSDK.TArray<int> ClothIndexBuffer
     {
@@ -985,7 +861,7 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: ClothBones
+    /// Vertices with any weight to these bones are considered 'cloth'.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.FName> ClothBones
     {
@@ -994,7 +870,7 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// IntProperty: ClothHierarchyLevels
+    /// If greater than 1, will generate smaller meshes internally, used to improve simulation time and reduce stretching.
     /// </summary>
     public unsafe int ClothHierarchyLevels
     {
@@ -1003,7 +879,7 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bEnableClothBendConstraints
+    /// Enable constraints that attempt to minimize curvature or folding of the cloth.
     /// </summary>
     public unsafe bool bEnableClothBendConstraints
     {
@@ -1012,7 +888,7 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bEnableClothDamping
+    /// Enable damping forces on the cloth.
     /// </summary>
     public unsafe bool bEnableClothDamping
     {
@@ -1021,7 +897,7 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bUseClothCOMDamping
+    /// Enable center of mass damping of cloth internal velocities.
     /// </summary>
     public unsafe bool bUseClothCOMDamping
     {
@@ -1030,7 +906,7 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: ClothStretchStiffness
+    /// Controls strength of springs that attempts to keep particles in the cloth together.
     /// </summary>
     public unsafe float ClothStretchStiffness
     {
@@ -1039,7 +915,8 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: ClothBendStiffness
+    /// Controls strength of springs that stop the cloth from bending.
+    /// bEnableClothBendConstraints must be true to take affect.
     /// </summary>
     public unsafe float ClothBendStiffness
     {
@@ -1048,7 +925,8 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: ClothDensity
+    /// This is multiplied by the size of triangles sharing a point to calculate the points mass.
+    /// This cannot be modified after the cloth has been created.
     /// </summary>
     public unsafe float ClothDensity
     {
@@ -1057,7 +935,7 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: ClothThickness
+    /// How thick the cloth is considered when doing collision detection.
     /// </summary>
     public unsafe float ClothThickness
     {
@@ -1066,7 +944,8 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: ClothDamping
+    /// Controls how much damping force is applied to cloth particles.
+    /// bEnableClothDamping must be true to take affect.
     /// </summary>
     public unsafe float ClothDamping
     {
@@ -1075,7 +954,7 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// IntProperty: ClothIterations
+    /// Increasing the number of solver iterations improves how accurately the cloth is simulated, but will also slow down simulation.
     /// </summary>
     public unsafe int ClothIterations
     {
@@ -1084,7 +963,7 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// IntProperty: ClothHierarchicalIterations
+    /// If ClothHierarchyLevels is more than 0, this number controls the number of iterations of the hierarchical solver.
     /// </summary>
     public unsafe int ClothHierarchicalIterations
     {
@@ -1093,7 +972,7 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: ClothFriction
+    /// Controls movement of cloth when in contact with other bodies.
     /// </summary>
     public unsafe float ClothFriction
     {
@@ -1102,7 +981,8 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: ClothRelativeGridSpacing
+    /// Controls the size of the grid cells a cloth is divided into when performing broadphase collision.
+    /// The cell size is relative to the AABB of the cloth.
     /// </summary>
     public unsafe float ClothRelativeGridSpacing
     {
@@ -1111,7 +991,7 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: ClothPressure
+    /// Adjusts the internal "air" pressure of the cloth. Only has affect when bEnableClothPressure.
     /// </summary>
     public unsafe float ClothPressure
     {
@@ -1120,7 +1000,7 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: ClothCollisionResponseCoefficient
+    /// Response coefficient for cloth/rb collision
     /// </summary>
     public unsafe float ClothCollisionResponseCoefficient
     {
@@ -1129,7 +1009,7 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: ClothAttachmentResponseCoefficient
+    /// How much an attachment to a rigid body influences the cloth
     /// </summary>
     public unsafe float ClothAttachmentResponseCoefficient
     {
@@ -1138,7 +1018,7 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: ClothAttachmentTearFactor
+    /// How much extension an attachment can undergo before it tears/breaks
     /// </summary>
     public unsafe float ClothAttachmentTearFactor
     {
@@ -1147,7 +1027,8 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: ClothSleepLinearVelocity
+    /// Maximum linear velocity at which cloth can go to sleep.
+    /// If negative, the global default will be used.
     /// </summary>
     public unsafe float ClothSleepLinearVelocity
     {
@@ -1156,7 +1037,7 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: HardStretchLimitFactor
+    /// If bHardStretchLimit is TRUE, how much stretch is allowed in the cloth. 1.0 is no stretch (but will cause jitter)
     /// </summary>
     public unsafe float HardStretchLimitFactor
     {
@@ -1165,7 +1046,8 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bHardStretchLimit
+    /// If TRUE, limit the total amount of stretch that is allowed in the cloth, based on HardStretchLimitFactor.
+    /// Note that bLimitClothToAnimMesh must be TRUE for this to work.
     /// </summary>
     public unsafe bool bHardStretchLimit
     {
@@ -1174,7 +1056,9 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bEnableClothOrthoBendConstraints
+    /// Enable orthogonal bending resistance to minimize curvature or folding of the cloth.
+    /// This technique uses angular springs instead of distance springs as used in
+    /// 'bEnableClothBendConstraints'. This mode is slower but independent of stretching resistance.
     /// </summary>
     public unsafe bool bEnableClothOrthoBendConstraints
     {
@@ -1183,7 +1067,7 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bEnableClothSelfCollision
+    /// Enables cloth self collision.
     /// </summary>
     public unsafe bool bEnableClothSelfCollision
     {
@@ -1192,7 +1076,7 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bEnableClothPressure
+    /// Enables pressure support. Simulates inflated objects like balloons.
     /// </summary>
     public unsafe bool bEnableClothPressure
     {
@@ -1201,7 +1085,7 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bEnableClothTwoWayCollision
+    /// Enables two way collision with rigid-bodies.
     /// </summary>
     public unsafe bool bEnableClothTwoWayCollision
     {
@@ -1210,7 +1094,8 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: ClothSpecialBones
+    /// Vertices with any weight to these bones are considered cloth with special behavoir, currently
+    /// they are attached to the physics asset with fixed or breakable attachments or tearlines.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.SkeletalMesh.FClothSpecialBoneInfo> ClothSpecialBones
     {
@@ -1219,7 +1104,8 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bEnableClothLineChecks
+    /// Enable cloth line/extent/point checks.
+    /// <br/>Note: line checks are performed with a raycast against the cloth, but point and swept extent checks are performed against the cloth AABB
     /// </summary>
     public unsafe bool bEnableClothLineChecks
     {
@@ -1228,7 +1114,7 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bClothMetal
+    /// Whether cloth simulation should be wrapped inside a Rigid Body and only be used upon impact
     /// </summary>
     public unsafe bool bClothMetal
     {
@@ -1237,7 +1123,7 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: ClothMetalImpulseThreshold
+    /// Threshold for when deformation is allowed
     /// </summary>
     public unsafe float ClothMetalImpulseThreshold
     {
@@ -1246,7 +1132,7 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: ClothMetalPenetrationDepth
+    /// Amount by which colliding objects are brought closer to the cloth
     /// </summary>
     public unsafe float ClothMetalPenetrationDepth
     {
@@ -1255,7 +1141,7 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: ClothMetalMaxDeformationDistance
+    /// Maximum deviation of cloth particles from initial position
     /// </summary>
     public unsafe float ClothMetalMaxDeformationDistance
     {
@@ -1264,7 +1150,8 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bEnableClothTearing
+    /// Used to enable cloth tearing. Note, extra vertices/indices must be reserved using ClothTearReserve
+    /// Also cloth tearing is not available when welding is enabled.
     /// </summary>
     public unsafe bool bEnableClothTearing
     {
@@ -1273,7 +1160,7 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: ClothTearFactor
+    /// Stretch factor beyond which a cloth edge/vertex will tear. Should be greater than 1.
     /// </summary>
     public unsafe float ClothTearFactor
     {
@@ -1282,7 +1169,7 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// IntProperty: ClothTearReserve
+    /// Number of vertices/indices to set aside to accomodate new triangles created as a result of tearing
     /// </summary>
     public unsafe int ClothTearReserve
     {
@@ -1291,7 +1178,7 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bEnableValidBounds
+    /// Any cloth vertex that exceeds its valid bounds will be deleted if bEnableValidBounds is set. Tune ValidBoundMin and ValidBoundMax if valid bound is enabled.
     /// </summary>
     public unsafe bool bEnableValidBounds
     {
@@ -1300,35 +1187,32 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StructProperty: ValidBoundsMin
+    /// The minimum coordinates triplet of the cloth valid bound
     /// </summary>
     public unsafe ref System.Numerics.Vector3 ValidBoundsMin
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 676);
 
     /// <summary>
-    /// StructProperty: ValidBoundsMax
+    /// The maximum coordinates triplet of the cloth valid bound
     /// </summary>
     public unsafe ref System.Numerics.Vector3 ValidBoundsMax
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 688);
 
     /// <summary>
-    /// StructProperty: ClothTornTriMap
+    /// Map which maps from a set of 3 triangle indices packet in a 64bit to the location in the index buffer,
+    /// Used to update indices for torn triangles.
+    /// <br/>Note: This structure is lazy initialized when a torn cloth mesh is created. (But could be precomputed
+    /// in BuildClothMapping() if serialization is handled correctly).
     /// </summary>
     public unsafe ref BmSDK.GameObject.FMap_Mirror ClothTornTriMap
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FMap_Mirror>(Ptr + 700);
 
-    /// <summary>
-    /// StrProperty: SourceAuthor
-    /// </summary>
     public unsafe BmSDK.FString SourceAuthor
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 760); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 760); }
     }
 
-    /// <summary>
-    /// StrProperty: MaxFilePath
-    /// </summary>
     public unsafe BmSDK.FString MaxFilePath
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 772); }
@@ -1336,7 +1220,7 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: SoftBodySurfaceToGraphicsVertMap
+    /// Mapping between each vertex of the simulated soft-body's surface-mesh and the graphics mesh.
     /// </summary>
     public unsafe BmSDK.TArray<int> SoftBodySurfaceToGraphicsVertMap
     {
@@ -1345,7 +1229,7 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: SoftBodySurfaceIndices
+    /// Index buffer of the triangles of the soft-body's surface mesh. Indices refer to entries in SoftBodySurfaceToGraphicsVertMap.
     /// </summary>
     public unsafe BmSDK.TArray<int> SoftBodySurfaceIndices
     {
@@ -1354,7 +1238,7 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: SoftBodyTetraVertsUnscaled
+    /// Base array of tetrahedron vertex positions. Used to generate the scaled versions from.
     /// </summary>
     public unsafe BmSDK.TArray<System.Numerics.Vector3> SoftBodyTetraVertsUnscaled
     {
@@ -1363,7 +1247,7 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: SoftBodyTetraIndices
+    /// Index buffer of the tetrahedra of the soft-body's tetra-mesh. Indices refer to the vertices in SoftBodyTetraVertsUnscaled.
     /// </summary>
     public unsafe BmSDK.TArray<int> SoftBodyTetraIndices
     {
@@ -1372,7 +1256,7 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: SoftBodyTetraLinks
+    /// Mapping between each vertex of the surface-mesh and its tetrahedron, with local positions given in barycentric coordinates.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.SkeletalMesh.FSoftBodyTetraLink> SoftBodyTetraLinks
     {
@@ -1381,7 +1265,7 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: CachedSoftBodyMeshes
+    /// Cache of pointers to NxSoftBodyMesh objects at different scales.
     /// </summary>
     public unsafe BmSDK.TArray<System.IntPtr> CachedSoftBodyMeshes
     {
@@ -1390,7 +1274,7 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: CachedSoftBodyMeshScales
+    /// Scale of each of the NxSoftBodyMesh objects in cache. This array is same size as CachedSoftBodyMeshes.
     /// </summary>
     public unsafe BmSDK.TArray<float> CachedSoftBodyMeshScales
     {
@@ -1399,7 +1283,7 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: SoftBodyBones
+    /// Vertices with any weight to these bones are considered 'soft-body'.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.FName> SoftBodyBones
     {
@@ -1408,7 +1292,8 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: SoftBodySpecialBones
+    /// Vertices with any weight to these bones are considered softbody with special behavoir, currently
+    /// they are attached to the physics asset with fixed or breakable attachments.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.SkeletalMesh.FSoftBodySpecialBoneInfo> SoftBodySpecialBones
     {
@@ -1417,7 +1302,7 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: SoftBodyVolumeStiffness
+    /// Defines how strongly the soft-body resists motion that changes the rest volume. Range (0,1].
     /// </summary>
     public unsafe float SoftBodyVolumeStiffness
     {
@@ -1426,7 +1311,7 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: SoftBodyStretchingStiffness
+    /// Defines how strongly the soft-body resists stretching motions. Range (0,1].
     /// </summary>
     public unsafe float SoftBodyStretchingStiffness
     {
@@ -1435,7 +1320,7 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: SoftBodyDensity
+    /// Density of the soft-body (mass per volume).
     /// </summary>
     public unsafe float SoftBodyDensity
     {
@@ -1444,7 +1329,7 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: SoftBodyParticleRadius
+    /// Size of the soft-body particles used for collision detection.
     /// </summary>
     public unsafe float SoftBodyParticleRadius
     {
@@ -1453,7 +1338,8 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: SoftBodyDamping
+    /// Controls how much damping force is applied to soft-body particles.
+    /// bEnableSoftBodyDamping must be true to take affect.
     /// </summary>
     public unsafe float SoftBodyDamping
     {
@@ -1462,7 +1348,7 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// IntProperty: SoftBodySolverIterations
+    /// Increasing the number of solver iterations improves how accurately the soft-body is simulated, but will also slow down simulation.
     /// </summary>
     public unsafe int SoftBodySolverIterations
     {
@@ -1471,7 +1357,7 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: SoftBodyFriction
+    /// Controls movement of soft-body when in contact with other bodies.
     /// </summary>
     public unsafe float SoftBodyFriction
     {
@@ -1480,7 +1366,8 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: SoftBodyRelativeGridSpacing
+    /// Controls the size of the grid cells a soft-body is divided into when performing broadphase collision.
+    /// The cell size is relative to the AABB of the soft-body.
     /// </summary>
     public unsafe float SoftBodyRelativeGridSpacing
     {
@@ -1489,7 +1376,8 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: SoftBodySleepLinearVelocity
+    /// Maximum linear velocity at which a soft-body can go to sleep.
+    /// If negative, the global default will be used.
     /// </summary>
     public unsafe float SoftBodySleepLinearVelocity
     {
@@ -1498,7 +1386,7 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bEnableSoftBodySelfCollision
+    /// Enables soft-body self collision.
     /// </summary>
     public unsafe bool bEnableSoftBodySelfCollision
     {
@@ -1507,7 +1395,8 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: SoftBodyAttachmentResponse
+    /// Defines a factor for the impulse transfer from the soft body to attached rigid bodies.
+    /// bEnableSoftBodyTwoWayCollision must be true to take effect.
     /// </summary>
     public unsafe float SoftBodyAttachmentResponse
     {
@@ -1516,7 +1405,8 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: SoftBodyCollisionResponse
+    /// Defines a factor for the impulse transfer from the soft body to colliding rigid bodies.
+    /// bEnableSoftBodyTwoWayCollision must be true to take effect.
     /// </summary>
     public unsafe float SoftBodyCollisionResponse
     {
@@ -1525,7 +1415,8 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: SoftBodyDetailLevel
+    /// Controls how much the original graphics mesh is simplified before it is used
+    /// to seed to tetrahedron-mesh generator.
     /// </summary>
     public unsafe float SoftBodyDetailLevel
     {
@@ -1534,7 +1425,7 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// IntProperty: SoftBodySubdivisionLevel
+    /// Controls how many tetrahedra are generated to approximate the surface-mesh.
     /// </summary>
     public unsafe int SoftBodySubdivisionLevel
     {
@@ -1543,7 +1434,8 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bSoftBodyIsoSurface
+    /// If enabled, an iso-surface is generated around the original graphics-mesh before
+    /// the tetrahedron-mesh is created.
     /// </summary>
     public unsafe bool bSoftBodyIsoSurface
     {
@@ -1552,7 +1444,7 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bEnableSoftBodyDamping
+    /// Enable damping forces on the softbody.
     /// </summary>
     public unsafe bool bEnableSoftBodyDamping
     {
@@ -1561,7 +1453,7 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bUseSoftBodyCOMDamping
+    /// Enable center of mass damping of SoftBody internal velocities.
     /// </summary>
     public unsafe bool bUseSoftBodyCOMDamping
     {
@@ -1570,7 +1462,8 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: SoftBodyAttachmentThreshold
+    /// Specifies the maximum distance a tetra-vertex is allowed to have from the
+    /// surface-mesh to still end up attached to a bone.
     /// </summary>
     public unsafe float SoftBodyAttachmentThreshold
     {
@@ -1579,7 +1472,7 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bEnableSoftBodyTwoWayCollision
+    /// Enables two way collision with rigid-bodies.
     /// </summary>
     public unsafe bool bEnableSoftBodyTwoWayCollision
     {
@@ -1588,7 +1481,7 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: SoftBodyAttachmentTearFactor
+    /// How much extension an attachment can undergo before it tears/breaks
     /// </summary>
     public unsafe float SoftBodyAttachmentTearFactor
     {
@@ -1597,7 +1490,7 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bEnableSoftBodyLineChecks
+    /// Enable soft body line checks.
     /// </summary>
     public unsafe bool bEnableSoftBodyLineChecks
     {
@@ -1606,7 +1499,7 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bHasVertexColors
+    /// Whether or not the mesh has vertex colors
     /// </summary>
     public unsafe bool bHasVertexColors
     {
@@ -1615,7 +1508,7 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: GraphicsIndexIsCloth
+    /// Saves if Graphics Vertex is simulated cloth or not
     /// </summary>
     public unsafe BmSDK.TArray<bool> GraphicsIndexIsCloth
     {
@@ -1624,7 +1517,7 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: CachedStreamingTextureFactors
+    /// The cached streaming texture factors. If the array doesn't have MAX_TEXCOORDS entries in it, the cache is outdated.
     /// </summary>
     public unsafe BmSDK.TArray<float> CachedStreamingTextureFactors
     {
@@ -1633,7 +1526,8 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: StreamingDistanceMultiplier
+    /// Allows artists to adjust the distance where textures using UV 0 are streamed in/out.
+    /// <br/>1.0 is the default, whereas a higher value increases the streamed-in resolution.
     /// </summary>
     public unsafe float StreamingDistanceMultiplier
     {
@@ -1641,9 +1535,6 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 992); }
     }
 
-    /// <summary>
-    /// IntProperty: ReleaseResourcesFence
-    /// </summary>
     public unsafe int ReleaseResourcesFence
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 996); }
@@ -1651,7 +1542,7 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StructProperty: SkelMeshRUID
+    /// Runtime UID for this SkeletalMeshm, used when linking meshes to AnimSets.
     /// </summary>
     public unsafe ulong SkelMeshRUID
     {
@@ -1659,9 +1550,6 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1000); }
     }
 
-    /// <summary>
-    /// ArrayProperty: Stretches
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.RSkeletalMeshComponent_Export.FStretchDescription> Stretches
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.RSkeletalMeshComponent_Export.FStretchDescription>>(Ptr + 1008); }
@@ -1669,7 +1557,7 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bUseClothingAssetMaterial
+    /// When enabled the material in the APEX clothing asset will override the skeletal mesh material.
     /// </summary>
     public unsafe bool bUseClothingAssetMaterial
     {
@@ -1677,72 +1565,48 @@ public partial class SkeletalMesh : BmSDK.GameObject, BmSDK.IGameObject
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1020); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 1020); }
     }
 
-    /// <summary>
-    /// BoolProperty: bUseClothCollisionChannels
-    /// </summary>
     public unsafe bool bUseClothCollisionChannels
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1020) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1020); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 1020); }
     }
 
-    /// <summary>
-    /// ByteProperty: DesiredTessellationMode
-    /// </summary>
     public unsafe BmSDK.Engine.EngineTypes.EMaterialTessellationMode DesiredTessellationMode
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.EngineTypes.EMaterialTessellationMode>(Ptr + 1024); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1024); }
     }
 
-    /// <summary>
-    /// BoolProperty: EnableWatertightNormalsOverride
-    /// </summary>
     public unsafe bool EnableWatertightNormalsOverride
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1028) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1028); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 1028); }
     }
 
-    /// <summary>
-    /// BoolProperty: EnableMeshDicingForTessellation
-    /// </summary>
     public unsafe bool EnableMeshDicingForTessellation
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1028) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1028); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 1028); }
     }
 
-    /// <summary>
-    /// IntProperty: DicingTargetMapWidth
-    /// </summary>
     public unsafe int DicingTargetMapWidth
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1032); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1032); }
     }
 
-    /// <summary>
-    /// IntProperty: DicingTargetMapHeight
-    /// </summary>
     public unsafe int DicingTargetMapHeight
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1036); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1036); }
     }
 
-    /// <summary>
-    /// FloatProperty: DicingTexelsPerEdge
-    /// </summary>
     public unsafe float DicingTexelsPerEdge
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 1040); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1040); }
     }
 
-    /// <summary>
-    /// FloatProperty: DesiredTessellationDistance
-    /// </summary>
     public unsafe float DesiredTessellationDistance
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 1044); }

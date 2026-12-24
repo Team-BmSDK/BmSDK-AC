@@ -1,12 +1,8 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: LadderVolume<br/>
-/// (size = 612)
-/// (flags = 142606482)
+/// // LadderVolumes, when touched, cause ladder supporting actors to use Phys_Ladder.
+/// // note that underwater ladders won't be waterzones (no breathing problems)
 /// </summary>
 public partial class LadderVolume : BmSDK.Engine.PhysicsVolume, BmSDK.IGameObject
 {
@@ -79,9 +75,6 @@ public partial class LadderVolume : BmSDK.Engine.PhysicsVolume, BmSDK.IGameObjec
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_InUse;
-    /// <summary>
-    /// Function: InUse
-    /// </summary>
     public unsafe virtual bool InUse(BmSDK.Engine.Pawn Ignored)
     {
         if (__fn_InUse?.IsValid != true) __fn_InUse = this.FindFunction("InUse", true);
@@ -93,9 +86,6 @@ public partial class LadderVolume : BmSDK.Engine.PhysicsVolume, BmSDK.IGameObjec
     }
 
     private static BmSDK.FName __name_PostBeginPlay;
-    /// <summary>
-    /// Function: PostBeginPlay
-    /// </summary>
     public unsafe override void PostBeginPlay()
     {
         if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
@@ -105,26 +95,20 @@ public partial class LadderVolume : BmSDK.Engine.PhysicsVolume, BmSDK.IGameObjec
         return;
     }
 
-    /// <summary>
-    /// StructProperty: WallDir
-    /// </summary>
     public unsafe ref BmSDK.Rotator WallDir
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Rotator>(Ptr + 560);
 
-    /// <summary>
-    /// StructProperty: LookDir
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 LookDir
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 572);
 
     /// <summary>
-    /// StructProperty: ClimbDir
+    /// pawn can move in this direction (or reverse)
     /// </summary>
     public unsafe ref System.Numerics.Vector3 ClimbDir
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 584);
 
     /// <summary>
-    /// ObjectProperty: LadderList
+    /// list of Ladder actors associated with this LadderVolume
     /// </summary>
     public unsafe BmSDK.Engine.Ladder LadderList
     {
@@ -133,7 +117,7 @@ public partial class LadderVolume : BmSDK.Engine.PhysicsVolume, BmSDK.IGameObjec
     }
 
     /// <summary>
-    /// BoolProperty: bNoPhysicalLadder
+    /// if true, won't push into/keep player against geometry in lookdir
     /// </summary>
     public unsafe bool bNoPhysicalLadder
     {
@@ -142,7 +126,7 @@ public partial class LadderVolume : BmSDK.Engine.PhysicsVolume, BmSDK.IGameObjec
     }
 
     /// <summary>
-    /// BoolProperty: bAutoPath
+    /// add top and bottom ladders automatically
     /// </summary>
     public unsafe bool bAutoPath
     {
@@ -151,7 +135,7 @@ public partial class LadderVolume : BmSDK.Engine.PhysicsVolume, BmSDK.IGameObjec
     }
 
     /// <summary>
-    /// BoolProperty: bAllowLadderStrafing
+    /// if true, players on ladder can strafe sideways
     /// </summary>
     public unsafe bool bAllowLadderStrafing
     {
@@ -159,9 +143,6 @@ public partial class LadderVolume : BmSDK.Engine.PhysicsVolume, BmSDK.IGameObjec
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 600); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 600); }
     }
 
-    /// <summary>
-    /// ObjectProperty: PendingClimber
-    /// </summary>
     public unsafe BmSDK.Engine.Pawn PendingClimber
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Pawn>(Ptr + 604); }
@@ -169,7 +150,7 @@ public partial class LadderVolume : BmSDK.Engine.PhysicsVolume, BmSDK.IGameObjec
     }
 
     /// <summary>
-    /// ComponentProperty: WallDirArrow
+    /// Editor visual cue for the direction of the wall
     /// </summary>
     public unsafe BmSDK.Engine.ArrowComponent WallDirArrow
     {

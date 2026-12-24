@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RBMBehaviour_SetJokerMercy<br/>
-/// (size = 400)
-/// (flags = 8210)
-/// </summary>
 public partial class RBMBehaviour_SetJokerMercy : BmSDK.BmGame.RBMBehaviour, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBMBehaviour_SetJokerMercy : BmSDK.BmGame.RBMBehaviour, BmS
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_OnActivate;
-    /// <summary>
-    /// Function: OnActivate
-    /// </summary>
     public unsafe override void OnActivate()
     {
         if (__name_OnActivate.Index == 0) __name_OnActivate = new("OnActivate");
@@ -91,9 +80,6 @@ public partial class RBMBehaviour_SetJokerMercy : BmSDK.BmGame.RBMBehaviour, BmS
         return;
     }
 
-    /// <summary>
-    /// FloatProperty: MercyHealthLimit
-    /// </summary>
     public unsafe float MercyHealthLimit
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 396); }

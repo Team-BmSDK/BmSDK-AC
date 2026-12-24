@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RSeqAct_StartCameraWander<br/>
-/// (size = 276)
-/// (flags = 8210)
-/// </summary>
 public partial class RSeqAct_StartCameraWander : BmSDK.Engine.SequenceAction, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RSeqAct_StartCameraWander : BmSDK.Engine.SequenceAction, Bm
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_Activated;
-    /// <summary>
-    /// Function: Activated
-    /// </summary>
     public unsafe override void Activated()
     {
         if (__name_Activated.Index == 0) __name_Activated = new("Activated");
@@ -91,18 +80,12 @@ public partial class RSeqAct_StartCameraWander : BmSDK.Engine.SequenceAction, Bm
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: TargetPlayer
-    /// </summary>
     public unsafe BmSDK.BmGame.RPlayerController TargetPlayer
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPlayerController>(Ptr + 204); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 204); }
     }
 
-    /// <summary>
-    /// StructProperty: Settings
-    /// </summary>
     public unsafe ref BmSDK.BmGame.R3rdPersonCamera.FCameraWanderSettings Settings
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.BmGame.R3rdPersonCamera.FCameraWanderSettings>(Ptr + 208);
 }

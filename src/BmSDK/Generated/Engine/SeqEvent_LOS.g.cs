@@ -1,12 +1,9 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: SeqEvent_LOS<br/>
-/// (size = 240)
-/// (flags = 18)
+/// Event which is activated when some pawn has a line of sight to an LOS trigger.
+/// Originator: the trigger that owns this event
+/// Instigator: the Pawn of the Player that saw the LOS trigger which owns this event
 /// </summary>
 public partial class SeqEvent_LOS : BmSDK.Engine.SequenceEvent, BmSDK.IGameObject
 {
@@ -79,9 +76,6 @@ public partial class SeqEvent_LOS : BmSDK.Engine.SequenceEvent, BmSDK.IGameObjec
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_GetObjClassVersion;
-    /// <summary>
-    /// Function: GetObjClassVersion
-    /// </summary>
     public unsafe static int GetObjClassVersion()
     {
         if (__fn_GetObjClassVersion?.IsValid != true) __fn_GetObjClassVersion = StaticClass().DefaultObject.FindFunction("GetObjClassVersion", true);
@@ -92,7 +86,7 @@ public partial class SeqEvent_LOS : BmSDK.Engine.SequenceEvent, BmSDK.IGameObjec
     }
 
     /// <summary>
-    /// FloatProperty: ScreenCenterDistance
+    /// Distance from the screen center before activating this event
     /// </summary>
     public unsafe float ScreenCenterDistance
     {
@@ -101,7 +95,7 @@ public partial class SeqEvent_LOS : BmSDK.Engine.SequenceEvent, BmSDK.IGameObjec
     }
 
     /// <summary>
-    /// FloatProperty: TriggerDistance
+    /// Distance from the trigger before activating this event
     /// </summary>
     public unsafe float TriggerDistance
     {
@@ -110,7 +104,7 @@ public partial class SeqEvent_LOS : BmSDK.Engine.SequenceEvent, BmSDK.IGameObjec
     }
 
     /// <summary>
-    /// BoolProperty: bCheckForObstructions
+    /// Force a clear line of sight to the trigger?
     /// </summary>
     public unsafe bool bCheckForObstructions
     {
@@ -118,18 +112,12 @@ public partial class SeqEvent_LOS : BmSDK.Engine.SequenceEvent, BmSDK.IGameObjec
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 236); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 236); }
     }
 
-    /// <summary>
-    /// BoolProperty: bRequiresDetectiveMode
-    /// </summary>
     public unsafe bool bRequiresDetectiveMode
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 236) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 236); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 236); }
     }
 
-    /// <summary>
-    /// BoolProperty: bRequiresZoom
-    /// </summary>
     public unsafe bool bRequiresZoom
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 236) & 4) != 0; }

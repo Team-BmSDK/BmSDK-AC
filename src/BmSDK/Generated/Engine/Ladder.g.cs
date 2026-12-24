@@ -1,12 +1,9 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: Ladder<br/>
-/// (size = 636)
-/// (flags = 142606994)
+/// // Ladders are associated with the LadderVolume that encompasses them, and provide AI navigation
+/// // support for ladder volumes. Direction should be the direction that climbing pawns
+/// // should face
 /// </summary>
 public partial class Ladder : BmSDK.Engine.NavigationPoint, BmSDK.IGameObject
 {
@@ -80,7 +77,7 @@ public partial class Ladder : BmSDK.Engine.NavigationPoint, BmSDK.IGameObject
 
     private static BmSDK.FName __name_SuggestMovePreparation;
     /// <summary>
-    /// Function: SuggestMovePreparation
+    /// Check if ladder is already occupied
     /// </summary>
     public unsafe override bool SuggestMovePreparation(BmSDK.Engine.Pawn Other)
     {
@@ -92,18 +89,12 @@ public partial class Ladder : BmSDK.Engine.NavigationPoint, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 4);
     }
 
-    /// <summary>
-    /// ObjectProperty: MyLadder
-    /// </summary>
     public unsafe BmSDK.Engine.LadderVolume MyLadder
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.LadderVolume>(Ptr + 628); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 628); }
     }
 
-    /// <summary>
-    /// ObjectProperty: LadderList
-    /// </summary>
     public unsafe BmSDK.Engine.Ladder LadderList
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Ladder>(Ptr + 632); }

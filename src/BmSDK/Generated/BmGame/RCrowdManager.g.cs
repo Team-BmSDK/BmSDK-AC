@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RCrowdManager<br/>
-/// (size = 468)
-/// (flags = 142606482)
-/// </summary>
 public partial class RCrowdManager : BmSDK.Engine.Actor, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RCrowdManager : BmSDK.Engine.Actor, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_AdvanceAgentGroup;
-    /// <summary>
-    /// Function: AdvanceAgentGroup
-    /// </summary>
     public unsafe virtual void AdvanceAgentGroup()
     {
         if (__fn_AdvanceAgentGroup?.IsValid != true) __fn_AdvanceAgentGroup = this.FindFunction("AdvanceAgentGroup", true);
@@ -92,9 +81,6 @@ public partial class RCrowdManager : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_GetNextAgentGroup;
-    /// <summary>
-    /// Function: GetNextAgentGroup
-    /// </summary>
     public unsafe virtual int GetNextAgentGroup()
     {
         if (__fn_GetNextAgentGroup?.IsValid != true) __fn_GetNextAgentGroup = this.FindFunction("GetNextAgentGroup", true);
@@ -105,9 +91,6 @@ public partial class RCrowdManager : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_DestroyXPBats;
-    /// <summary>
-    /// Function: DestroyXPBats
-    /// </summary>
     public unsafe virtual void DestroyXPBats()
     {
         if (__fn_DestroyXPBats?.IsValid != true) __fn_DestroyXPBats = this.FindFunction("DestroyXPBats", true);
@@ -118,9 +101,6 @@ public partial class RCrowdManager : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_ActivateAttractors;
-    /// <summary>
-    /// Function: ActivateAttractors
-    /// </summary>
     public unsafe virtual void ActivateAttractors()
     {
         if (__fn_ActivateAttractors?.IsValid != true) __fn_ActivateAttractors = this.FindFunction("ActivateAttractors", true);
@@ -131,9 +111,6 @@ public partial class RCrowdManager : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_DeactivateAttractors;
-    /// <summary>
-    /// Function: DeactivateAttractors
-    /// </summary>
     public unsafe virtual void DeactivateAttractors()
     {
         if (__fn_DeactivateAttractors?.IsValid != true) __fn_DeactivateAttractors = this.FindFunction("DeactivateAttractors", true);
@@ -144,9 +121,6 @@ public partial class RCrowdManager : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_RemoveAttractor;
-    /// <summary>
-    /// Function: RemoveAttractor
-    /// </summary>
     public unsafe virtual void RemoveAttractor(BmSDK.BmGame.RCrowdAttractor RemoveCA)
     {
         if (__fn_RemoveAttractor?.IsValid != true) __fn_RemoveAttractor = this.FindFunction("RemoveAttractor", true);
@@ -158,9 +132,6 @@ public partial class RCrowdManager : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_RegisterAttractor;
-    /// <summary>
-    /// Function: RegisterAttractor
-    /// </summary>
     public unsafe virtual void RegisterAttractor(BmSDK.BmGame.RCrowdAttractor NewCA)
     {
         if (__fn_RegisterAttractor?.IsValid != true) __fn_RegisterAttractor = this.FindFunction("RegisterAttractor", true);
@@ -172,9 +143,6 @@ public partial class RCrowdManager : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_RemoveAgent;
-    /// <summary>
-    /// Function: RemoveAgent
-    /// </summary>
     public unsafe virtual void RemoveAgent(BmSDK.BmGame.RCrowdAgent OldAgent)
     {
         if (__fn_RemoveAgent?.IsValid != true) __fn_RemoveAgent = this.FindFunction("RemoveAgent", true);
@@ -186,9 +154,6 @@ public partial class RCrowdManager : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_RegisterAgent;
-    /// <summary>
-    /// Function: RegisterAgent
-    /// </summary>
     public unsafe virtual void RegisterAgent(BmSDK.BmGame.RCrowdAgent NewAgent)
     {
         if (__fn_RegisterAgent?.IsValid != true) __fn_RegisterAgent = this.FindFunction("RegisterAgent", true);
@@ -200,9 +165,6 @@ public partial class RCrowdManager : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_GetNewFlockID;
-    /// <summary>
-    /// Function: GetNewFlockID
-    /// </summary>
     public unsafe virtual int GetNewFlockID()
     {
         if (__fn_GetNewFlockID?.IsValid != true) __fn_GetNewFlockID = this.FindFunction("GetNewFlockID", true);
@@ -213,9 +175,6 @@ public partial class RCrowdManager : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_GetNumAgentsInFlock;
-    /// <summary>
-    /// Function: GetNumAgentsInFlock
-    /// </summary>
     public unsafe virtual int GetNumAgentsInFlock(int FlockID)
     {
         if (__fn_GetNumAgentsInFlock?.IsValid != true) __fn_GetNumAgentsInFlock = this.FindFunction("GetNumAgentsInFlock", true);
@@ -233,54 +192,36 @@ public partial class RCrowdManager : BmSDK.Engine.Actor, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<int>(paramsPtr + 4);
     }
 
-    /// <summary>
-    /// ArrayProperty: Agents
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.BmGame.RCrowdAgent> Agents
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RCrowdAgent>>(Ptr + 428); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 428); }
     }
 
-    /// <summary>
-    /// ArrayProperty: Attractors
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.BmGame.RCrowdAttractor> Attractors
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RCrowdAttractor>>(Ptr + 440); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 440); }
     }
 
-    /// <summary>
-    /// BoolProperty: bAttractorsActivated
-    /// </summary>
     public unsafe bool bAttractorsActivated
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 452) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 452); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 452); }
     }
 
-    /// <summary>
-    /// IntProperty: CurrAgentGroup
-    /// </summary>
     public unsafe int CurrAgentGroup
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 456); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 456); }
     }
 
-    /// <summary>
-    /// IntProperty: TickingGroup
-    /// </summary>
     public unsafe int TickingGroup
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 460); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 460); }
     }
 
-    /// <summary>
-    /// IntProperty: CurrFlockID
-    /// </summary>
     public unsafe int CurrFlockID
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 464); }

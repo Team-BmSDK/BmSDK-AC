@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RBMAIAction_PerimPeekInward<br/>
-/// (size = 612)
-/// (flags = 8388626)
-/// </summary>
 public partial class RBMAIAction_PerimPeekInward : BmSDK.BmGame.RBMAIAction, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBMAIAction_PerimPeekInward : BmSDK.BmGame.RBMAIAction, BmS
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_ChoosePeekOverlay;
-    /// <summary>
-    /// Function: ChoosePeekOverlay
-    /// </summary>
     public unsafe virtual BmSDK.FName ChoosePeekOverlay()
     {
         if (__fn_ChoosePeekOverlay?.IsValid != true) __fn_ChoosePeekOverlay = this.FindFunction("ChoosePeekOverlay", true);
@@ -92,9 +81,6 @@ public partial class RBMAIAction_PerimPeekInward : BmSDK.BmGame.RBMAIAction, BmS
     }
 
     private static BmSDK.FName __name_ActionTick;
-    /// <summary>
-    /// Function: ActionTick
-    /// </summary>
     public unsafe override BmSDK.BmGame.RBMAIAction.ActionTickResult ActionTick(float DeltaTime)
     {
         if (__name_ActionTick.Index == 0) __name_ActionTick = new("ActionTick");
@@ -106,9 +92,6 @@ public partial class RBMAIAction_PerimPeekInward : BmSDK.BmGame.RBMAIAction, BmS
     }
 
     private static BmSDK.Function __fn_StartPeek;
-    /// <summary>
-    /// Function: StartPeek
-    /// </summary>
     public unsafe virtual void StartPeek(BmSDK.FName StanceName, BmSDK.FName PeekOverlayName)
     {
         if (__fn_StartPeek?.IsValid != true) __fn_StartPeek = this.FindFunction("StartPeek", true);
@@ -121,9 +104,6 @@ public partial class RBMAIAction_PerimPeekInward : BmSDK.BmGame.RBMAIAction, BmS
     }
 
     private static BmSDK.FName __name_OnDeactivate;
-    /// <summary>
-    /// Function: OnDeactivate
-    /// </summary>
     public unsafe override void OnDeactivate()
     {
         if (__name_OnDeactivate.Index == 0) __name_OnDeactivate = new("OnDeactivate");
@@ -134,9 +114,6 @@ public partial class RBMAIAction_PerimPeekInward : BmSDK.BmGame.RBMAIAction, BmS
     }
 
     private static BmSDK.FName __name_OnActivate;
-    /// <summary>
-    /// Function: OnActivate
-    /// </summary>
     public unsafe override void OnActivate()
     {
         if (__name_OnActivate.Index == 0) __name_OnActivate = new("OnActivate");
@@ -147,9 +124,6 @@ public partial class RBMAIAction_PerimPeekInward : BmSDK.BmGame.RBMAIAction, BmS
     }
 
     private static BmSDK.Function __fn_SetPositions;
-    /// <summary>
-    /// Function: SetPositions
-    /// </summary>
     public unsafe virtual void SetPositions(System.Numerics.Vector3 NewCentre, System.Numerics.Vector3 NewLookat)
     {
         if (__fn_SetPositions?.IsValid != true) __fn_SetPositions = this.FindFunction("SetPositions", true);
@@ -161,36 +135,21 @@ public partial class RBMAIAction_PerimPeekInward : BmSDK.BmGame.RBMAIAction, BmS
         return;
     }
 
-    /// <summary>
-    /// StructProperty: EventCentre
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 EventCentre
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 572);
 
-    /// <summary>
-    /// StructProperty: LookAtPoint
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 LookAtPoint
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 584);
 
-    /// <summary>
-    /// BoolProperty: bPlayPeek
-    /// </summary>
     public unsafe bool bPlayPeek
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 596) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 596); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 596); }
     }
 
-    /// <summary>
-    /// StructProperty: PeekID
-    /// </summary>
     public unsafe ref BmSDK.BmGame.RAnimUtil_OverlayPlayer.FOverlayId PeekID
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.BmGame.RAnimUtil_OverlayPlayer.FOverlayId>(Ptr + 600);
 
-    /// <summary>
-    /// FloatProperty: WaitTime
-    /// </summary>
     public unsafe float WaitTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 608); }

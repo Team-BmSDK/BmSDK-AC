@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: NxGenericForceFieldCapsule<br/>
-/// (size = 660)
-/// (flags = 142606994)
-/// </summary>
 public partial class NxGenericForceFieldCapsule : BmSDK.Engine.NxGenericForceField, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,7 +71,7 @@ public partial class NxGenericForceFieldCapsule : BmSDK.Engine.NxGenericForceFie
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// ComponentProperty: RenderComponent
+    /// Used to preview the radius of the force.
     /// </summary>
     public unsafe BmSDK.Engine.DrawCapsuleComponent RenderComponent
     {
@@ -88,7 +80,7 @@ public partial class NxGenericForceFieldCapsule : BmSDK.Engine.NxGenericForceFie
     }
 
     /// <summary>
-    /// FloatProperty: CapsuleHeight
+    /// Radius of influence of the force.
     /// </summary>
     public unsafe float CapsuleHeight
     {
@@ -96,9 +88,6 @@ public partial class NxGenericForceFieldCapsule : BmSDK.Engine.NxGenericForceFie
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 652); }
     }
 
-    /// <summary>
-    /// FloatProperty: CapsuleRadius
-    /// </summary>
     public unsafe float CapsuleRadius
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 656); }

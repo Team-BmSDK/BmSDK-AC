@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RSpecialMoveConfig_LineLauncherRescueFinish<br/>
-/// (size = 360)
-/// (flags = 4114)
-/// </summary>
 public partial class RSpecialMoveConfig_LineLauncherRescueFinish : BmSDK.BmGame.RSpecialMoveConfig_RelativeAnimMove, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,18 +70,12 @@ public partial class RSpecialMoveConfig_LineLauncherRescueFinish : BmSDK.BmGame.
         where TComponent : class, Framework.IScriptComponent<RSpecialMoveConfig_LineLauncherRescueFinish>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// NameProperty: HostageAnimName
-    /// </summary>
     public unsafe BmSDK.FName HostageAnimName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 348); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 348); }
     }
 
-    /// <summary>
-    /// ObjectProperty: HostageAnimSet
-    /// </summary>
     public unsafe BmSDK.Engine.AnimSet HostageAnimSet
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AnimSet>(Ptr + 356); }

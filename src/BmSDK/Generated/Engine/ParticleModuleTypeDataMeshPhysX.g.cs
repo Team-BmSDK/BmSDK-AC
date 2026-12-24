@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: ParticleModuleTypeDataMeshPhysX<br/>
-/// (size = 116)
-/// (flags = 134230162)
+/// PhysX Emitter Source.
 /// </summary>
 public partial class ParticleModuleTypeDataMeshPhysX : BmSDK.Engine.ParticleModuleTypeDataMesh, BmSDK.IGameObject
 {
@@ -79,7 +74,8 @@ public partial class ParticleModuleTypeDataMeshPhysX : BmSDK.Engine.ParticleModu
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// Enum: EPhysXMeshRotationMethod
+    /// Methods for simulating the rotation of small differently
+    /// shaped objects using particles.
     /// </summary>
     public enum EPhysXMeshRotationMethod : byte
     {
@@ -93,7 +89,7 @@ public partial class ParticleModuleTypeDataMeshPhysX : BmSDK.Engine.ParticleModu
     }
 
     /// <summary>
-    /// ObjectProperty: PhysXParSys
+    /// Actual wrapper for NxFluid PhsyX SDK object
     /// </summary>
     public unsafe BmSDK.Engine.PhysXParticleSystem PhysXParSys
     {
@@ -101,27 +97,18 @@ public partial class ParticleModuleTypeDataMeshPhysX : BmSDK.Engine.ParticleModu
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 80); }
     }
 
-    /// <summary>
-    /// ByteProperty: PhysXRotationMethod
-    /// </summary>
     public unsafe BmSDK.Engine.ParticleModuleTypeDataMeshPhysX.EPhysXMeshRotationMethod PhysXRotationMethod
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.ParticleModuleTypeDataMeshPhysX.EPhysXMeshRotationMethod>(Ptr + 84); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 84); }
     }
 
-    /// <summary>
-    /// FloatProperty: FluidRotationCoefficient
-    /// </summary>
     public unsafe float FluidRotationCoefficient
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 88); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 88); }
     }
 
-    /// <summary>
-    /// StructProperty: RenderInstance
-    /// </summary>
     public unsafe System.IntPtr RenderInstance
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<System.IntPtr>(Ptr + 92); }
@@ -129,13 +116,13 @@ public partial class ParticleModuleTypeDataMeshPhysX : BmSDK.Engine.ParticleModu
     }
 
     /// <summary>
-    /// StructProperty: VerticalLod
+    /// Parameters for Vertical LOD: See ParticleModuleTypeDataPhysX.uc
     /// </summary>
     public unsafe ref BmSDK.Engine.ParticleModuleTypeDataPhysX.FPhysXEmitterVerticalLodProperties VerticalLod
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.ParticleModuleTypeDataPhysX.FPhysXEmitterVerticalLodProperties>(Ptr + 96);
 
     /// <summary>
-    /// FloatProperty: ZOffset
+    /// Offset in Z direction for PhysX instanced mesh particles
     /// </summary>
     public unsafe float ZOffset
     {

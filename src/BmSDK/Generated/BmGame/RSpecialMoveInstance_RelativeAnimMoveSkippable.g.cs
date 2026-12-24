@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RSpecialMoveInstance_RelativeAnimMoveSkippable<br/>
-/// (size = 656)
-/// (flags = 8388626)
-/// </summary>
 public partial class RSpecialMoveInstance_RelativeAnimMoveSkippable : BmSDK.BmGame.RSpecialMoveInstance_RelativeAnimMove, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RSpecialMoveInstance_RelativeAnimMoveSkippable : BmSDK.BmGa
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_UpdateSpecialMove;
-    /// <summary>
-    /// Function: UpdateSpecialMove
-    /// </summary>
     public unsafe override bool UpdateSpecialMove(float DeltaTime)
     {
         if (__name_UpdateSpecialMove.Index == 0) __name_UpdateSpecialMove = new("UpdateSpecialMove");
@@ -93,9 +82,6 @@ public partial class RSpecialMoveInstance_RelativeAnimMoveSkippable : BmSDK.BmGa
     }
 
     private static BmSDK.Function __fn_AnyInput;
-    /// <summary>
-    /// Function: AnyInput
-    /// </summary>
     public unsafe virtual bool AnyInput()
     {
         if (__fn_AnyInput?.IsValid != true) __fn_AnyInput = this.FindFunction("AnyInput", true);
@@ -105,9 +91,6 @@ public partial class RSpecialMoveInstance_RelativeAnimMoveSkippable : BmSDK.BmGa
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
-    /// <summary>
-    /// FloatProperty: TimeTillMovementCheck
-    /// </summary>
     public unsafe float TimeTillMovementCheck
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 652); }

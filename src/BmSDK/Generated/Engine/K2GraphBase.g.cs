@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: K2GraphBase<br/>
-/// (size = 56)
-/// (flags = 134217874)
-/// </summary>
 public partial class K2GraphBase : BmSDK.GameObject, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,9 +70,6 @@ public partial class K2GraphBase : BmSDK.GameObject, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<K2GraphBase>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// ArrayProperty: Nodes
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.K2NodeBase> Nodes
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.K2NodeBase>>(Ptr + 44); }

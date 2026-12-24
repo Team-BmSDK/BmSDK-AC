@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: DirectionalLightComponent<br/>
-/// (size = 424)
-/// (flags = 144707730)
-/// </summary>
 public partial class DirectionalLightComponent : BmSDK.Engine.LightComponent, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -80,7 +72,7 @@ public partial class DirectionalLightComponent : BmSDK.Engine.LightComponent, Bm
 
     private static BmSDK.FName __name_OnUpdatePropertyBrightness;
     /// <summary>
-    /// Function: OnUpdatePropertyBrightness
+    /// Called from matinee code when Brightness property changes.
     /// </summary>
     public unsafe override void OnUpdatePropertyBrightness()
     {
@@ -93,7 +85,7 @@ public partial class DirectionalLightComponent : BmSDK.Engine.LightComponent, Bm
 
     private static BmSDK.FName __name_OnUpdatePropertyLightColor;
     /// <summary>
-    /// Function: OnUpdatePropertyLightColor
+    /// Called from matinee code when LightColor property changes.
     /// </summary>
     public unsafe override void OnUpdatePropertyLightColor()
     {
@@ -105,7 +97,9 @@ public partial class DirectionalLightComponent : BmSDK.Engine.LightComponent, Bm
     }
 
     /// <summary>
-    /// FloatProperty: TraceDistance
+    /// Trace distance for static lighting. Objects further than TraceDistance away from an object won't be taken into
+    /// account for static shadowing applied to said object. This is used to work around floating point consistency
+    /// issues in the collision code with regard to very long traces. The old default was WORLD_MAX.
     /// </summary>
     public unsafe float TraceDistance
     {
@@ -114,7 +108,8 @@ public partial class DirectionalLightComponent : BmSDK.Engine.LightComponent, Bm
     }
 
     /// <summary>
-    /// FloatProperty: WholeSceneDynamicShadowRadius
+    /// Radius of the whole scene dynamic shadow centered on the viewer, which replaces the precomputed shadows based on distance from the camera.
+    /// A Radius of 0 disables the dynamic shadow. This feature is currently only supported on dominant directional lights.
     /// </summary>
     public unsafe float WholeSceneDynamicShadowRadius
     {
@@ -123,7 +118,8 @@ public partial class DirectionalLightComponent : BmSDK.Engine.LightComponent, Bm
     }
 
     /// <summary>
-    /// IntProperty: NumWholeSceneDynamicShadowCascades
+    /// Number of cascades to split the view frustum into for the whole scene dynamic shadow.
+    /// More cascades result in better shadow resolution and allow WholeSceneDynamicShadowRadius to be further, but add rendering cost.
     /// </summary>
     public unsafe int NumWholeSceneDynamicShadowCascades
     {
@@ -132,7 +128,9 @@ public partial class DirectionalLightComponent : BmSDK.Engine.LightComponent, Bm
     }
 
     /// <summary>
-    /// FloatProperty: CascadeDistributionExponent
+    /// Exponent that is applied to the cascade transition distances as a fraction of WholeSceneDynamicShadowRadius.
+    /// An exponent of 1 means that cascade transitions will happen at a distance proportional to their resolution.
+    /// A value greater than 1 brings transitions closer to the camera.
     /// </summary>
     public unsafe float CascadeDistributionExponent
     {

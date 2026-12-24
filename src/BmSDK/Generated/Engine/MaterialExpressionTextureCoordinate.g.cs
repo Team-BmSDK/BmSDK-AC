@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: MaterialExpressionTextureCoordinate<br/>
-/// (size = 108)
-/// (flags = 134226066)
-/// </summary>
 public partial class MaterialExpressionTextureCoordinate : BmSDK.Engine.MaterialExpression, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,7 +71,7 @@ public partial class MaterialExpressionTextureCoordinate : BmSDK.Engine.Material
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// IntProperty: CoordinateIndex
+    /// Texture coordinate index
     /// </summary>
     public unsafe int CoordinateIndex
     {
@@ -88,7 +80,7 @@ public partial class MaterialExpressionTextureCoordinate : BmSDK.Engine.Material
     }
 
     /// <summary>
-    /// FloatProperty: UTiling
+    /// Controls how much the texture tiles horizontally, by scaling the U component of the vertex UVs by the specified amount.
     /// </summary>
     public unsafe float UTiling
     {
@@ -97,7 +89,7 @@ public partial class MaterialExpressionTextureCoordinate : BmSDK.Engine.Material
     }
 
     /// <summary>
-    /// FloatProperty: VTiling
+    /// Controls how much the texture tiles vertically, by scaling the V component of the vertex UVs by the specified amount.
     /// </summary>
     public unsafe float VTiling
     {
@@ -106,7 +98,8 @@ public partial class MaterialExpressionTextureCoordinate : BmSDK.Engine.Material
     }
 
     /// <summary>
-    /// BoolProperty: UnMirrorU
+    /// Would like to unmirror U or V
+    /// <br/>- if the texture is mirrored and if you would like to undo mirroring for this texture sample, use this to unmirror
     /// </summary>
     public unsafe bool UnMirrorU
     {
@@ -114,9 +107,6 @@ public partial class MaterialExpressionTextureCoordinate : BmSDK.Engine.Material
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 104); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 104); }
     }
 
-    /// <summary>
-    /// BoolProperty: UnMirrorV
-    /// </summary>
     public unsafe bool UnMirrorV
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 104) & 2) != 0; }

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RAEC_Sub_ExplodedJammer<br/>
-/// (size = 460)
-/// (flags = 8388626)
-/// </summary>
 public partial class RAEC_Sub_ExplodedJammer : BmSDK.BmGame.RAlertEventCoordinatorBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RAEC_Sub_ExplodedJammer : BmSDK.BmGame.RAlertEventCoordinat
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_IsAtPerimeter;
-    /// <summary>
-    /// Function: IsAtPerimeter
-    /// </summary>
     public unsafe virtual bool IsAtPerimeter()
     {
         if (__fn_IsAtPerimeter?.IsValid != true) __fn_IsAtPerimeter = this.FindFunction("IsAtPerimeter", true);
@@ -92,9 +81,6 @@ public partial class RAEC_Sub_ExplodedJammer : BmSDK.BmGame.RAlertEventCoordinat
     }
 
     private static BmSDK.Function __fn_AssignPosition;
-    /// <summary>
-    /// Function: AssignPosition
-    /// </summary>
     public unsafe virtual void AssignPosition(System.Numerics.Vector3 NewCentre, System.Numerics.Vector3 PeekAimPos, System.Numerics.Vector3 NewStandPos)
     {
         if (__fn_AssignPosition?.IsValid != true) __fn_AssignPosition = this.FindFunction("AssignPosition", true);
@@ -108,9 +94,6 @@ public partial class RAEC_Sub_ExplodedJammer : BmSDK.BmGame.RAlertEventCoordinat
     }
 
     private static BmSDK.Function __fn_StartChild;
-    /// <summary>
-    /// Function: StartChild
-    /// </summary>
     public unsafe virtual bool StartChild(BmSDK.BmGame.RBMAIController NewCon, int NewPriority, bool bForceClaim = default)
     {
         if (__fn_StartChild?.IsValid != true) __fn_StartChild = this.FindFunction("StartChild", true);
@@ -124,9 +107,6 @@ public partial class RAEC_Sub_ExplodedJammer : BmSDK.BmGame.RAlertEventCoordinat
     }
 
     private static BmSDK.FName __name_NotifyFailed;
-    /// <summary>
-    /// Function: NotifyFailed
-    /// </summary>
     public unsafe override void NotifyFailed(BmSDK.BmGame.RBMAIController FinishedCon, BmSDK.BmGame.RBMAIAction FinishedAction)
     {
         if (__name_NotifyFailed.Index == 0) __name_NotifyFailed = new("NotifyFailed");
@@ -139,9 +119,6 @@ public partial class RAEC_Sub_ExplodedJammer : BmSDK.BmGame.RAlertEventCoordinat
     }
 
     private static BmSDK.FName __name_NotifyFinished;
-    /// <summary>
-    /// Function: NotifyFinished
-    /// </summary>
     public unsafe override void NotifyFinished(BmSDK.BmGame.RBMAIController FinishedCon, BmSDK.BmGame.RBMAIAction FinishedAction)
     {
         if (__name_NotifyFinished.Index == 0) __name_NotifyFinished = new("NotifyFinished");
@@ -154,9 +131,6 @@ public partial class RAEC_Sub_ExplodedJammer : BmSDK.BmGame.RAlertEventCoordinat
     }
 
     private static BmSDK.FName __name_GetThoughts;
-    /// <summary>
-    /// Function: GetThoughts
-    /// </summary>
     public unsafe override void GetThoughts(out BmSDK.TArray<BmSDK.Engine.Actor.FThought> ThoughtList)
     {
         if (__name_GetThoughts.Index == 0) __name_GetThoughts = new("GetThoughts");
@@ -168,9 +142,6 @@ public partial class RAEC_Sub_ExplodedJammer : BmSDK.BmGame.RAlertEventCoordinat
     }
 
     private static BmSDK.FName __name_Tick;
-    /// <summary>
-    /// Function: Tick
-    /// </summary>
     public unsafe override void Tick(float DeltaTime)
     {
         if (__name_Tick.Index == 0) __name_Tick = new("Tick");
@@ -182,9 +153,6 @@ public partial class RAEC_Sub_ExplodedJammer : BmSDK.BmGame.RAlertEventCoordinat
     }
 
     private static BmSDK.FName __name_VillainStolen;
-    /// <summary>
-    /// Function: VillainStolen
-    /// </summary>
     public unsafe override void VillainStolen(BmSDK.BmGame.RBMAIController Stolen)
     {
         if (__name_VillainStolen.Index == 0) __name_VillainStolen = new("VillainStolen");
@@ -195,18 +163,12 @@ public partial class RAEC_Sub_ExplodedJammer : BmSDK.BmGame.RAlertEventCoordinat
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: HoldCon
-    /// </summary>
     public unsafe BmSDK.BmGame.RBMAIController HoldCon
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RBMAIController>(Ptr + 452); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 452); }
     }
 
-    /// <summary>
-    /// BoolProperty: bMoveFinished
-    /// </summary>
     public unsafe bool bMoveFinished
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 456) & 1) != 0; }

@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: ApexClothingAsset<br/>
-/// (size = 208)
-/// (flags = 142606482)
+/// ApexClothingAsset.h: PhysX APEX integration. Clothing Asset
 /// </summary>
 public partial class ApexClothingAsset : BmSDK.Engine.ApexAsset, BmSDK.IGameObject
 {
@@ -78,9 +73,6 @@ public partial class ApexClothingAsset : BmSDK.Engine.ApexAsset, BmSDK.IGameObje
         where TComponent : class, Framework.IScriptComponent<ApexClothingAsset>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// StructProperty: MApexAsset
-    /// </summary>
     public unsafe System.IntPtr MApexAsset
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<System.IntPtr>(Ptr + 92); }
@@ -88,7 +80,7 @@ public partial class ApexClothingAsset : BmSDK.Engine.ApexAsset, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// ArrayProperty: Materials
+    /// Clothing material override. Used only when UseClothingAssetMaterial is checked in the skeletal mesh component.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.MaterialInterface> Materials
     {
@@ -97,7 +89,7 @@ public partial class ApexClothingAsset : BmSDK.Engine.ApexAsset, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// ObjectProperty: ApexClothingLibrary
+    /// ApexClothingLibrary is only for legacy APEX 0.9 assets.
     /// </summary>
     public unsafe BmSDK.Engine.ApexGenericAsset ApexClothingLibrary
     {
@@ -106,7 +98,7 @@ public partial class ApexClothingAsset : BmSDK.Engine.ApexAsset, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// BoolProperty: bUseHardwareCloth
+    /// if true use hardware clothing for simulation
     /// </summary>
     public unsafe bool bUseHardwareCloth
     {
@@ -115,7 +107,7 @@ public partial class ApexClothingAsset : BmSDK.Engine.ApexAsset, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// BoolProperty: bFallbackSkinning
+    /// if true, falls back to skinning clothing in software instead of using GPU skinning
     /// </summary>
     public unsafe bool bFallbackSkinning
     {
@@ -124,7 +116,7 @@ public partial class ApexClothingAsset : BmSDK.Engine.ApexAsset, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// BoolProperty: bSlowStart
+    /// Designates the 'slowStart' flag; see APEX clothing documentation
     /// </summary>
     public unsafe bool bSlowStart
     {
@@ -133,7 +125,7 @@ public partial class ApexClothingAsset : BmSDK.Engine.ApexAsset, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// BoolProperty: bRecomputeNormals
+    /// Designates the 'recomputeNormals' flag; see APEX clothing documentation
     /// </summary>
     public unsafe bool bRecomputeNormals
     {
@@ -142,7 +134,7 @@ public partial class ApexClothingAsset : BmSDK.Engine.ApexAsset, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// BoolProperty: bAllowAdaptiveTargetFrequency
+    /// Slightly modifies gravity to avoid high frequency jittering due to variable time steps.
     /// </summary>
     public unsafe bool bAllowAdaptiveTargetFrequency
     {
@@ -150,9 +142,6 @@ public partial class ApexClothingAsset : BmSDK.Engine.ApexAsset, BmSDK.IGameObje
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 112); var newMask = value ? (currentMask | 16) : (currentMask & ~16); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 112); }
     }
 
-    /// <summary>
-    /// BoolProperty: bFreezeByLOD
-    /// </summary>
     public unsafe bool bFreezeByLOD
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 112) & 32) != 0; }
@@ -160,7 +149,7 @@ public partial class ApexClothingAsset : BmSDK.Engine.ApexAsset, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// BoolProperty: bResetAfterTeleport
+    /// If true, it resets the simulation after a teleport.
     /// </summary>
     public unsafe bool bResetAfterTeleport
     {
@@ -168,63 +157,42 @@ public partial class ApexClothingAsset : BmSDK.Engine.ApexAsset, BmSDK.IGameObje
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 112); var newMask = value ? (currentMask | 64) : (currentMask & ~64); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 112); }
     }
 
-    /// <summary>
-    /// BoolProperty: bForceSimulation
-    /// </summary>
     public unsafe bool bForceSimulation
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 112) & 128) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 112); var newMask = value ? (currentMask | 128) : (currentMask & ~128); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 112); }
     }
 
-    /// <summary>
-    /// BoolProperty: bApplyRenderOffset
-    /// </summary>
     public unsafe bool bApplyRenderOffset
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 112) & 256) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 112); var newMask = value ? (currentMask | 256) : (currentMask & ~256); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 112); }
     }
 
-    /// <summary>
-    /// BoolProperty: bHasUniqueAssetMaterialNames
-    /// </summary>
     public unsafe bool bHasUniqueAssetMaterialNames
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 112) & 512) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 112); var newMask = value ? (currentMask | 512) : (currentMask & ~512); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 112); }
     }
 
-    /// <summary>
-    /// BoolProperty: bSimulationSelfcollision
-    /// </summary>
     public unsafe bool bSimulationSelfcollision
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 112) & 1024) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 112); var newMask = value ? (currentMask | 1024) : (currentMask & ~1024); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 112); }
     }
 
-    /// <summary>
-    /// BoolProperty: bOrthoBending
-    /// </summary>
     public unsafe bool bOrthoBending
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 112) & 2048) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 112); var newMask = value ? (currentMask | 2048) : (currentMask & ~2048); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 112); }
     }
 
-    /// <summary>
-    /// BoolProperty: bComDamping
-    /// </summary>
     public unsafe bool bComDamping
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 112) & 4096) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 112); var newMask = value ? (currentMask | 4096) : (currentMask & ~4096); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 112); }
     }
 
-    /// <summary>
-    /// BoolProperty: bIgnoreInitialTrigger
-    /// </summary>
     public unsafe bool bIgnoreInitialTrigger
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 112) & 8192) != 0; }
@@ -232,7 +200,7 @@ public partial class ApexClothingAsset : BmSDK.Engine.ApexAsset, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// IntProperty: UVChannelForTangentUpdate
+    /// Which UV channel is used for updating tangent space.
     /// </summary>
     public unsafe int UVChannelForTangentUpdate
     {
@@ -241,7 +209,7 @@ public partial class ApexClothingAsset : BmSDK.Engine.ApexAsset, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// FloatProperty: MaxDistanceBlendTime
+    /// The maximimum distance blend time (see APEX clothing documentation)
     /// </summary>
     public unsafe float MaxDistanceBlendTime
     {
@@ -250,7 +218,7 @@ public partial class ApexClothingAsset : BmSDK.Engine.ApexAsset, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// FloatProperty: ContinuousRotationThreshold
+    /// The angle in degrees to consider the clothing simulation continuous.
     /// </summary>
     public unsafe float ContinuousRotationThreshold
     {
@@ -259,7 +227,7 @@ public partial class ApexClothingAsset : BmSDK.Engine.ApexAsset, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// FloatProperty: ContinuousDistanceThreshold
+    /// The distance to consider the clothing simulation continuous.
     /// </summary>
     public unsafe float ContinuousDistanceThreshold
     {
@@ -268,7 +236,7 @@ public partial class ApexClothingAsset : BmSDK.Engine.ApexAsset, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// FloatProperty: LodWeightsMaxDistance
+    /// LodWeightMaxDistance (see APEX clothing documentation)
     /// </summary>
     public unsafe float LodWeightsMaxDistance
     {
@@ -277,7 +245,7 @@ public partial class ApexClothingAsset : BmSDK.Engine.ApexAsset, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// FloatProperty: LodWeightsDistanceWeight
+    /// LodWeightDistanceWeight (see APEX clothing documentation)
     /// </summary>
     public unsafe float LodWeightsDistanceWeight
     {
@@ -286,7 +254,7 @@ public partial class ApexClothingAsset : BmSDK.Engine.ApexAsset, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// FloatProperty: LodWeightsBias
+    /// LodWeightBias (see APEX clothing documentation)
     /// </summary>
     public unsafe float LodWeightsBias
     {
@@ -295,7 +263,7 @@ public partial class ApexClothingAsset : BmSDK.Engine.ApexAsset, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// FloatProperty: LodWeightsBenefitsBias
+    /// LodWeightMaxBenefitsBias (see APEX clothing documentation)
     /// </summary>
     public unsafe float LodWeightsBenefitsBias
     {
@@ -303,99 +271,66 @@ public partial class ApexClothingAsset : BmSDK.Engine.ApexAsset, BmSDK.IGameObje
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 144); }
     }
 
-    /// <summary>
-    /// FloatProperty: SimulationSelfcollisionThickness
-    /// </summary>
     public unsafe float SimulationSelfcollisionThickness
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 148); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 148); }
     }
 
-    /// <summary>
-    /// FloatProperty: SimulationThickness
-    /// </summary>
     public unsafe float SimulationThickness
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 152); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 152); }
     }
 
-    /// <summary>
-    /// FloatProperty: StretchingStiffness
-    /// </summary>
     public unsafe float StretchingStiffness
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 156); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 156); }
     }
 
-    /// <summary>
-    /// FloatProperty: BendingStiffness
-    /// </summary>
     public unsafe float BendingStiffness
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 160); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 160); }
     }
 
-    /// <summary>
-    /// FloatProperty: CompressionLimit
-    /// </summary>
     public unsafe float CompressionLimit
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 164); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 164); }
     }
 
-    /// <summary>
-    /// FloatProperty: CompressionStiffness
-    /// </summary>
     public unsafe float CompressionStiffness
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 168); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 168); }
     }
 
-    /// <summary>
-    /// FloatProperty: Damping
-    /// </summary>
     public unsafe float Damping
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 172); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 172); }
     }
 
-    /// <summary>
-    /// FloatProperty: Friction
-    /// </summary>
     public unsafe float Friction
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 176); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 176); }
     }
 
-    /// <summary>
-    /// IntProperty: SolverIterations
-    /// </summary>
     public unsafe int SolverIterations
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 180); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 180); }
     }
 
-    /// <summary>
-    /// FloatProperty: GravityScale
-    /// </summary>
     public unsafe float GravityScale
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 184); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 184); }
     }
 
-    /// <summary>
-    /// FloatProperty: HardStretchLimitation
-    /// </summary>
     public unsafe float HardStretchLimitation
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 188); }
@@ -403,7 +338,7 @@ public partial class ApexClothingAsset : BmSDK.Engine.ApexAsset, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// ObjectProperty: SoundOnMove
+    /// Sound cue to play when the clothing starts moving
     /// </summary>
     public unsafe BmSDK.Engine.AkEvent SoundOnMove
     {
@@ -412,7 +347,7 @@ public partial class ApexClothingAsset : BmSDK.Engine.ApexAsset, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// ObjectProperty: SoundOnRest
+    /// Sound cue to play when clothing is moving
     /// </summary>
     public unsafe BmSDK.Engine.AkEvent SoundOnRest
     {
@@ -421,7 +356,7 @@ public partial class ApexClothingAsset : BmSDK.Engine.ApexAsset, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// FloatProperty: SpeedThresholdOnMove
+    /// Speed above which the clothing is considered moving
     /// </summary>
     public unsafe float SpeedThresholdOnMove
     {
@@ -430,7 +365,7 @@ public partial class ApexClothingAsset : BmSDK.Engine.ApexAsset, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// FloatProperty: SpeedThresholdOnRest
+    /// Speed below which the clothing is considered at rest
     /// </summary>
     public unsafe float SpeedThresholdOnRest
     {

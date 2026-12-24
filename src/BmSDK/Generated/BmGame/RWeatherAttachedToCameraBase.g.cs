@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RWeatherAttachedToCameraBase<br/>
-/// (size = 464)
-/// (flags = 142606482)
-/// </summary>
 public partial class RWeatherAttachedToCameraBase : BmSDK.Engine.Actor, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RWeatherAttachedToCameraBase : BmSDK.Engine.Actor, BmSDK.IG
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_StopPlayerSnowEffect;
-    /// <summary>
-    /// Function: StopPlayerSnowEffect
-    /// </summary>
     public unsafe virtual void StopPlayerSnowEffect()
     {
         if (__fn_StopPlayerSnowEffect?.IsValid != true) __fn_StopPlayerSnowEffect = this.FindFunction("StopPlayerSnowEffect", true);
@@ -99,9 +88,6 @@ public partial class RWeatherAttachedToCameraBase : BmSDK.Engine.Actor, BmSDK.IG
     }
 
     private static BmSDK.Function __fn_UpdatePlayerSnowEffect;
-    /// <summary>
-    /// Function: UpdatePlayerSnowEffect
-    /// </summary>
     public unsafe virtual void UpdatePlayerSnowEffect(float DeltaTime)
     {
         if (__fn_UpdatePlayerSnowEffect?.IsValid != true) __fn_UpdatePlayerSnowEffect = this.FindFunction("UpdatePlayerSnowEffect", true);
@@ -119,81 +105,54 @@ public partial class RWeatherAttachedToCameraBase : BmSDK.Engine.Actor, BmSDK.IG
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: PC
-    /// </summary>
     public unsafe BmSDK.BmGame.RPlayerController PC
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPlayerController>(Ptr + 428); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 428); }
     }
 
-    /// <summary>
-    /// ComponentProperty: RainComponent
-    /// </summary>
     public unsafe BmSDK.Engine.RRainComponent RainComponent
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.RRainComponent>(Ptr + 432); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 432); }
     }
 
-    /// <summary>
-    /// FloatProperty: WetAmount
-    /// </summary>
     public unsafe float WetAmount
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 436); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 436); }
     }
 
-    /// <summary>
-    /// FloatProperty: SnowAmount
-    /// </summary>
     public unsafe float SnowAmount
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 440); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 440); }
     }
 
-    /// <summary>
-    /// FloatProperty: SnowBuildTime
-    /// </summary>
     public unsafe float SnowBuildTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 444); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 444); }
     }
 
-    /// <summary>
-    /// FloatProperty: WetBuildTime
-    /// </summary>
     public unsafe float WetBuildTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 448); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 448); }
     }
 
-    /// <summary>
-    /// FloatProperty: WetRemoveTime
-    /// </summary>
     public unsafe float WetRemoveTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 452); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 452); }
     }
 
-    /// <summary>
-    /// FloatProperty: SnowVolumeKillTime
-    /// </summary>
     public unsafe float SnowVolumeKillTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 456); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 456); }
     }
 
-    /// <summary>
-    /// FloatProperty: WetVolumeKillTime
-    /// </summary>
     public unsafe float WetVolumeKillTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 460); }

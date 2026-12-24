@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: K2Input_Vector<br/>
-/// (size = 80)
-/// (flags = 134217874)
-/// </summary>
 public partial class K2Input_Vector : BmSDK.Engine.K2Input, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,9 +70,6 @@ public partial class K2Input_Vector : BmSDK.Engine.K2Input, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<K2Input_Vector>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// StructProperty: DefaultVector
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 DefaultVector
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 68);
 }

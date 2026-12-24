@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// ABSTRACT Class: RSeqAct_StartCombatChallengeStats<br/>
-/// (size = 232)
-/// (flags = 8211)
-/// </summary>
 public partial class RSeqAct_StartCombatChallengeStats : BmSDK.BmGame.RSeqAct_StartCombatChallengeBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -74,9 +66,6 @@ public partial class RSeqAct_StartCombatChallengeStats : BmSDK.BmGame.RSeqAct_St
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_GetObjClassVersion;
-    /// <summary>
-    /// Function: GetObjClassVersion
-    /// </summary>
     public unsafe static int GetObjClassVersion()
     {
         if (__fn_GetObjClassVersion?.IsValid != true) __fn_GetObjClassVersion = StaticClass().DefaultObject.FindFunction("GetObjClassVersion", true);
@@ -87,9 +76,6 @@ public partial class RSeqAct_StartCombatChallengeStats : BmSDK.BmGame.RSeqAct_St
     }
 
     private static BmSDK.FName __name_PublishStats;
-    /// <summary>
-    /// Function: PublishStats
-    /// </summary>
     public unsafe override void PublishStats(BmSDK.BmGame.RGFxMovieChallengeHUD GFXHud)
     {
         if (__name_PublishStats.Index == 0) __name_PublishStats = new("PublishStats");
@@ -101,9 +87,6 @@ public partial class RSeqAct_StartCombatChallengeStats : BmSDK.BmGame.RSeqAct_St
     }
 
     private static BmSDK.FName __name_OutputMoveScores;
-    /// <summary>
-    /// Function: OutputMoveScores
-    /// </summary>
     public unsafe override void OutputMoveScores()
     {
         if (__name_OutputMoveScores.Index == 0) __name_OutputMoveScores = new("OutputMoveScores");
@@ -114,9 +97,6 @@ public partial class RSeqAct_StartCombatChallengeStats : BmSDK.BmGame.RSeqAct_St
     }
 
     private static BmSDK.FName __name_ClearChallengeStats;
-    /// <summary>
-    /// Function: ClearChallengeStats
-    /// </summary>
     public unsafe override void ClearChallengeStats()
     {
         if (__name_ClearChallengeStats.Index == 0) __name_ClearChallengeStats = new("ClearChallengeStats");
@@ -127,9 +107,6 @@ public partial class RSeqAct_StartCombatChallengeStats : BmSDK.BmGame.RSeqAct_St
     }
 
     private static BmSDK.FName __name_AddCombatMove;
-    /// <summary>
-    /// Function: AddCombatMove
-    /// </summary>
     public unsafe override void AddCombatMove(BmSDK.BmGame.RGameInfo.EComboMoveType MoveType, int MoveScore, int MoveMultiplier)
     {
         if (__name_AddCombatMove.Index == 0) __name_AddCombatMove = new("AddCombatMove");
@@ -143,9 +120,6 @@ public partial class RSeqAct_StartCombatChallengeStats : BmSDK.BmGame.RSeqAct_St
     }
 
     private static BmSDK.FName __name_Activated;
-    /// <summary>
-    /// Function: Activated
-    /// </summary>
     public unsafe override void Activated()
     {
         if (__name_Activated.Index == 0) __name_Activated = new("Activated");
@@ -155,60 +129,39 @@ public partial class RSeqAct_StartCombatChallengeStats : BmSDK.BmGame.RSeqAct_St
         return;
     }
 
-    /// <summary>
-    /// ArrayProperty: CombatMoveScores
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.BmScript.RSeqAct_StartCombatChallengeStats.FMoveInfo> CombatMoveScores
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmScript.RSeqAct_StartCombatChallengeStats.FMoveInfo>>(Ptr + 220); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 220); }
     }
 
-    /// <summary>
-    /// Struct: FMoveInfo
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 20)]
     public partial record struct FMoveInfo
     {
-        /// <summary>
-        /// ByteProperty: MoveType
-        /// </summary>
         public unsafe BmSDK.BmGame.RGameInfo.EComboMoveType MoveType
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RGameInfo.EComboMoveType>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// IntProperty: MoveScore
-        /// </summary>
         public unsafe int MoveScore
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 4); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 4); }; }
         }
 
-        /// <summary>
-        /// IntProperty: MoveUses
-        /// </summary>
         public unsafe int MoveUses
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 8); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 8); }; }
         }
 
-        /// <summary>
-        /// IntProperty: HighestSingleScore
-        /// </summary>
         public unsafe int HighestSingleScore
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 12); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 12); }; }
         }
 
-        /// <summary>
-        /// IntProperty: HighestSingleScoreMultiplier
-        /// </summary>
         public unsafe int HighestSingleScoreMultiplier
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 16); }; }

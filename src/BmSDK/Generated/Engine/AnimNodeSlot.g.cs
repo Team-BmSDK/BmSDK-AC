@@ -1,12 +1,8 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: AnimNodeSlot<br/>
-/// (size = 264)
-/// (flags = 144703634)
+/// Slot for Matinee controlled Animation Trees.
+/// Each slot will be able to blend a defined number of channels (AnimNodeSequence connections).
 /// </summary>
 public partial class AnimNodeSlot : BmSDK.Engine.AnimNodeBlendBase, BmSDK.IGameObject
 {
@@ -79,7 +75,7 @@ public partial class AnimNodeSlot : BmSDK.Engine.AnimNodeBlendBase, BmSDK.IGameO
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// BoolProperty: bIsPlayingCustomAnim
+    /// True, when we're playing a custom animation
     /// </summary>
     public unsafe bool bIsPlayingCustomAnim
     {
@@ -88,7 +84,10 @@ public partial class AnimNodeSlot : BmSDK.Engine.AnimNodeBlendBase, BmSDK.IGameO
     }
 
     /// <summary>
-    /// BoolProperty: bEarlyAnimEndNotify
+    /// If TRUE (default), then forward the AnimEnd notification when we start blending out the animation.
+    /// This usually improves transitions and blends, as we can start playing new animations as soon as this one
+    /// starts blending out, as opposed to waiting until it is fully blended out.
+    /// Setting this to FALSE, will trigger the standard behavior of triggering AnimEnd notifies when the animation is really done playing.
     /// </summary>
     public unsafe bool bEarlyAnimEndNotify
     {
@@ -97,7 +96,9 @@ public partial class AnimNodeSlot : BmSDK.Engine.AnimNodeBlendBase, BmSDK.IGameO
     }
 
     /// <summary>
-    /// BoolProperty: bSkipBlendWhenNotRendered
+    /// if TRUE, do not blend when the Skeletal Mesh is not visible.
+    /// Optimization to save on blending time when meshes are not rendered.
+    /// Instant switch instead.
     /// </summary>
     public unsafe bool bSkipBlendWhenNotRendered
     {
@@ -106,7 +107,8 @@ public partial class AnimNodeSlot : BmSDK.Engine.AnimNodeBlendBase, BmSDK.IGameO
     }
 
     /// <summary>
-    /// BoolProperty: bAdditiveAnimationsOverrideSource
+    /// If TRUE, Additive Animations override the source input.
+    /// If FALSE, Additive Animations are added to source input. (DEFAULT)
     /// </summary>
     public unsafe bool bAdditiveAnimationsOverrideSource
     {
@@ -115,7 +117,7 @@ public partial class AnimNodeSlot : BmSDK.Engine.AnimNodeBlendBase, BmSDK.IGameO
     }
 
     /// <summary>
-    /// FloatProperty: PendingBlendOutTime
+    /// save blend out time when playing a one shot animation.
     /// </summary>
     public unsafe float PendingBlendOutTime
     {
@@ -124,7 +126,7 @@ public partial class AnimNodeSlot : BmSDK.Engine.AnimNodeBlendBase, BmSDK.IGameO
     }
 
     /// <summary>
-    /// IntProperty: CustomChildIndex
+    /// Child index playing a custom animation
     /// </summary>
     public unsafe int CustomChildIndex
     {
@@ -133,7 +135,7 @@ public partial class AnimNodeSlot : BmSDK.Engine.AnimNodeBlendBase, BmSDK.IGameO
     }
 
     /// <summary>
-    /// IntProperty: TargetChildIndex
+    /// Child currently active, being blended to
     /// </summary>
     public unsafe int TargetChildIndex
     {
@@ -142,7 +144,7 @@ public partial class AnimNodeSlot : BmSDK.Engine.AnimNodeBlendBase, BmSDK.IGameO
     }
 
     /// <summary>
-    /// ArrayProperty: TargetWeight
+    /// Array of target weights for each child. Size must be the same as the Children array.
     /// </summary>
     public unsafe BmSDK.TArray<float> TargetWeight
     {
@@ -151,7 +153,7 @@ public partial class AnimNodeSlot : BmSDK.Engine.AnimNodeBlendBase, BmSDK.IGameO
     }
 
     /// <summary>
-    /// FloatProperty: BlendTimeToGo
+    /// How long before current blend is complete (ie. target child reaches 100%)
     /// </summary>
     public unsafe float BlendTimeToGo
     {
@@ -159,9 +161,6 @@ public partial class AnimNodeSlot : BmSDK.Engine.AnimNodeBlendBase, BmSDK.IGameO
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 256); }
     }
 
-    /// <summary>
-    /// ObjectProperty: SynchNode
-    /// </summary>
     public unsafe BmSDK.Engine.AnimNodeSynch SynchNode
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AnimNodeSynch>(Ptr + 260); }

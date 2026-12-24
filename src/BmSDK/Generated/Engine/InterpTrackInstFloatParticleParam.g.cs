@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: InterpTrackInstFloatParticleParam<br/>
-/// (size = 48)
-/// (flags = 134217874)
-/// </summary>
 public partial class InterpTrackInstFloatParticleParam : BmSDK.Engine.InterpTrackInst, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,7 +71,7 @@ public partial class InterpTrackInstFloatParticleParam : BmSDK.Engine.InterpTrac
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// FloatProperty: ResetFloat
+    /// Saved value for restoring state when exiting Matinee.
     /// </summary>
     public unsafe float ResetFloat
     {

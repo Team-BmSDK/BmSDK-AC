@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: AkStateName<br/>
-/// (size = 60)
-/// (flags = 134217874)
-/// </summary>
 public partial class AkStateName : BmSDK.Engine.AkAsset, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,9 +70,6 @@ public partial class AkStateName : BmSDK.Engine.AkAsset, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<AkStateName>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// ObjectProperty: ParentStateGroup
-    /// </summary>
     public unsafe BmSDK.Engine.AkStateGroupName ParentStateGroup
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AkStateGroupName>(Ptr + 56); }

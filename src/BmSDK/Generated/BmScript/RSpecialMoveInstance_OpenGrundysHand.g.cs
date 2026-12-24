@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RSpecialMoveInstance_OpenGrundysHand<br/>
-/// (size = 580)
-/// (flags = 8388626)
-/// </summary>
 public partial class RSpecialMoveInstance_OpenGrundysHand : BmSDK.BmGame.RSpecialMoveInstance, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RSpecialMoveInstance_OpenGrundysHand : BmSDK.BmGame.RSpecia
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_HandleAction;
-    /// <summary>
-    /// Function: HandleAction
-    /// </summary>
     public unsafe override void HandleAction(BmSDK.FName ActionName)
     {
         if (__name_HandleAction.Index == 0) __name_HandleAction = new("HandleAction");
@@ -93,9 +82,6 @@ public partial class RSpecialMoveInstance_OpenGrundysHand : BmSDK.BmGame.RSpecia
     }
 
     private static BmSDK.FName __name_GetHelpPrompt;
-    /// <summary>
-    /// Function: GetHelpPrompt
-    /// </summary>
     public unsafe override void GetHelpPrompt(BmSDK.BmGame.RHUDPrompt HelpPrompt, bool bKismetHelpOn)
     {
         if (__name_GetHelpPrompt.Index == 0) __name_GetHelpPrompt = new("GetHelpPrompt");
@@ -108,9 +94,6 @@ public partial class RSpecialMoveInstance_OpenGrundysHand : BmSDK.BmGame.RSpecia
     }
 
     private static BmSDK.Function __fn_Init;
-    /// <summary>
-    /// Function: Init
-    /// </summary>
     public unsafe virtual void Init(BmSDK.BmScript.RPawnBossGrundy Grund)
     {
         if (__fn_Init?.IsValid != true) __fn_Init = this.FindFunction("Init", true);
@@ -121,9 +104,6 @@ public partial class RSpecialMoveInstance_OpenGrundysHand : BmSDK.BmGame.RSpecia
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: Grundy
-    /// </summary>
     public unsafe BmSDK.BmScript.RPawnBossGrundy Grundy
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmScript.RPawnBossGrundy>(Ptr + 576); }

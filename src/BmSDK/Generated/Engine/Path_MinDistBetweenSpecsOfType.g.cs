@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: Path_MinDistBetweenSpecsOfType<br/>
-/// (size = 72)
-/// (flags = 134217874)
+/// penalizes specs of a certain class if they are within a set distance of another mantle in the predecessor chain
 /// </summary>
 public partial class Path_MinDistBetweenSpecsOfType : BmSDK.Engine.PathConstraint, BmSDK.IGameObject
 {
@@ -79,9 +74,6 @@ public partial class Path_MinDistBetweenSpecsOfType : BmSDK.Engine.PathConstrain
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_Recycle;
-    /// <summary>
-    /// Function: Recycle
-    /// </summary>
     public unsafe override void Recycle()
     {
         if (__name_Recycle.Index == 0) __name_Recycle = new("Recycle");
@@ -92,7 +84,7 @@ public partial class Path_MinDistBetweenSpecsOfType : BmSDK.Engine.PathConstrain
     }
 
     /// <summary>
-    /// FloatProperty: MinDistBetweenSpecTypes
+    /// min dist between specs of the specified type type
     /// </summary>
     public unsafe float MinDistBetweenSpecTypes
     {
@@ -101,13 +93,15 @@ public partial class Path_MinDistBetweenSpecsOfType : BmSDK.Engine.PathConstrain
     }
 
     /// <summary>
-    /// StructProperty: InitLocation
+    /// can be used to indicate we last mantled at this location in previous path and we shouldn't take mantles within
+    /// mindistbetweenmantles of that location
     /// </summary>
     public unsafe ref System.Numerics.Vector3 InitLocation
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 56);
 
     /// <summary>
-    /// ClassProperty: ReachSpecClass
+    /// the class of the reach spec we want to enforce minimum distance between
+    /// <br/>Note: this must be the exact class, child classes will not match
     /// </summary>
     public unsafe BmSDK.Class ReachSpecClass
     {

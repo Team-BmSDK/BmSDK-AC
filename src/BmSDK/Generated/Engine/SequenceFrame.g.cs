@@ -1,12 +1,8 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: SequenceFrame<br/>
-/// (size = 152)
-/// (flags = 134217874)
+/// This class is used for rendering a box around a group of kismet objects in the kismet editor, for organization
+/// and clarity. Corresponds to a "comment box" in the kismet editor.
 /// </summary>
 public partial class SequenceFrame : BmSDK.Engine.SequenceObject, BmSDK.IGameObject
 {
@@ -79,7 +75,7 @@ public partial class SequenceFrame : BmSDK.Engine.SequenceObject, BmSDK.IGameObj
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// IntProperty: SizeX
+    /// Horizontal size of comment box in pixels.
     /// </summary>
     public unsafe int SizeX
     {
@@ -88,7 +84,7 @@ public partial class SequenceFrame : BmSDK.Engine.SequenceObject, BmSDK.IGameObj
     }
 
     /// <summary>
-    /// IntProperty: SizeY
+    /// Vertical size of comment box in pixels.
     /// </summary>
     public unsafe int SizeY
     {
@@ -97,7 +93,7 @@ public partial class SequenceFrame : BmSDK.Engine.SequenceObject, BmSDK.IGameObj
     }
 
     /// <summary>
-    /// IntProperty: BorderWidth
+    /// Width of border of comment box in pixels.
     /// </summary>
     public unsafe int BorderWidth
     {
@@ -106,7 +102,7 @@ public partial class SequenceFrame : BmSDK.Engine.SequenceObject, BmSDK.IGameObj
     }
 
     /// <summary>
-    /// BoolProperty: bDrawBox
+    /// Should we draw a box for this comment object, or leave it just as text.
     /// </summary>
     public unsafe bool bDrawBox
     {
@@ -115,7 +111,7 @@ public partial class SequenceFrame : BmSDK.Engine.SequenceObject, BmSDK.IGameObj
     }
 
     /// <summary>
-    /// BoolProperty: bFilled
+    /// If we are drawing a box, should it be filled, or just an outline.
     /// </summary>
     public unsafe bool bFilled
     {
@@ -124,7 +120,7 @@ public partial class SequenceFrame : BmSDK.Engine.SequenceObject, BmSDK.IGameObj
     }
 
     /// <summary>
-    /// BoolProperty: bTileFill
+    /// If bDrawBox and bFilled are true, and FillMaterial or FillTexture are true, should be tile it across the box or stretch to fit.
     /// </summary>
     public unsafe bool bTileFill
     {
@@ -133,19 +129,20 @@ public partial class SequenceFrame : BmSDK.Engine.SequenceObject, BmSDK.IGameObj
     }
 
     /// <summary>
-    /// StructProperty: BorderColor
+    /// If we are drawing a box for this comment object, what colour should the border be.
     /// </summary>
     public unsafe ref BmSDK.GameObject.FColor BorderColor
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FColor>(Ptr + 136);
 
     /// <summary>
-    /// StructProperty: FillColor
+    /// If bDrawBox and bFilled are true, what colour should the background be.
     /// </summary>
     public unsafe ref BmSDK.GameObject.FColor FillColor
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FColor>(Ptr + 140);
 
     /// <summary>
-    /// ObjectProperty: FillTexture
+    /// If bDrawBox and bFilled, you can optionally specify a texture to fill the box with.
+    /// If both FillTexture and FillMaterial are specified, the FillMaterial will be used.
     /// </summary>
     public unsafe BmSDK.Engine.Texture2D FillTexture
     {
@@ -154,7 +151,8 @@ public partial class SequenceFrame : BmSDK.Engine.SequenceObject, BmSDK.IGameObj
     }
 
     /// <summary>
-    /// ObjectProperty: FillMaterial
+    /// If bDrawBox and bFilled, you can optionally specify a material to fill the box with.
+    /// If both FillTexture and FillMaterial are specified, the FillMaterial will be used.
     /// </summary>
     public unsafe BmSDK.Engine.Material FillMaterial
     {

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RBMBehaviour_Idle<br/>
-/// (size = 432)
-/// (flags = 8210)
-/// </summary>
 public partial class RBMBehaviour_Idle : BmSDK.BmGame.RBMBehaviour, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBMBehaviour_Idle : BmSDK.BmGame.RBMBehaviour, BmSDK.IGameO
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_GetObjClassVersion;
-    /// <summary>
-    /// Function: GetObjClassVersion
-    /// </summary>
     public unsafe static int GetObjClassVersion()
     {
         if (__fn_GetObjClassVersion?.IsValid != true) __fn_GetObjClassVersion = StaticClass().DefaultObject.FindFunction("GetObjClassVersion", true);
@@ -92,9 +81,6 @@ public partial class RBMBehaviour_Idle : BmSDK.BmGame.RBMBehaviour, BmSDK.IGameO
     }
 
     private static BmSDK.FName __name_OnDeactivate;
-    /// <summary>
-    /// Function: OnDeactivate
-    /// </summary>
     public unsafe override void OnDeactivate()
     {
         if (__name_OnDeactivate.Index == 0) __name_OnDeactivate = new("OnDeactivate");
@@ -105,9 +91,6 @@ public partial class RBMBehaviour_Idle : BmSDK.BmGame.RBMBehaviour, BmSDK.IGameO
     }
 
     private static BmSDK.FName __name_CanLookAtPlayer;
-    /// <summary>
-    /// Function: CanLookAtPlayer
-    /// </summary>
     public unsafe override bool CanLookAtPlayer()
     {
         if (__name_CanLookAtPlayer.Index == 0) __name_CanLookAtPlayer = new("CanLookAtPlayer");
@@ -118,9 +101,6 @@ public partial class RBMBehaviour_Idle : BmSDK.BmGame.RBMBehaviour, BmSDK.IGameO
     }
 
     private static BmSDK.FName __name_ShouldReactBeforeJoiningCombat;
-    /// <summary>
-    /// Function: ShouldReactBeforeJoiningCombat
-    /// </summary>
     public unsafe override bool ShouldReactBeforeJoiningCombat()
     {
         if (__name_ShouldReactBeforeJoiningCombat.Index == 0) __name_ShouldReactBeforeJoiningCombat = new("ShouldReactBeforeJoiningCombat");
@@ -131,9 +111,6 @@ public partial class RBMBehaviour_Idle : BmSDK.BmGame.RBMBehaviour, BmSDK.IGameO
     }
 
     private static BmSDK.Function __fn_TriggerCombat;
-    /// <summary>
-    /// Function: TriggerCombat
-    /// </summary>
     public unsafe virtual void TriggerCombat()
     {
         if (__fn_TriggerCombat?.IsValid != true) __fn_TriggerCombat = this.FindFunction("TriggerCombat", true);
@@ -144,9 +121,6 @@ public partial class RBMBehaviour_Idle : BmSDK.BmGame.RBMBehaviour, BmSDK.IGameO
     }
 
     private static BmSDK.FName __name_PlayerBumped;
-    /// <summary>
-    /// Function: PlayerBumped
-    /// </summary>
     public unsafe override void PlayerBumped(bool bFriendly)
     {
         if (__name_PlayerBumped.Index == 0) __name_PlayerBumped = new("PlayerBumped");
@@ -158,9 +132,6 @@ public partial class RBMBehaviour_Idle : BmSDK.BmGame.RBMBehaviour, BmSDK.IGameO
     }
 
     private static BmSDK.FName __name_HandleNoise;
-    /// <summary>
-    /// Function: HandleNoise
-    /// </summary>
     public unsafe override void HandleNoise(BmSDK.BmGame.RPawnPlayer PlayerInstigator)
     {
         if (__name_HandleNoise.Index == 0) __name_HandleNoise = new("HandleNoise");
@@ -172,9 +143,6 @@ public partial class RBMBehaviour_Idle : BmSDK.BmGame.RBMBehaviour, BmSDK.IGameO
     }
 
     private static BmSDK.FName __name_Tick;
-    /// <summary>
-    /// Function: Tick
-    /// </summary>
     public unsafe override void Tick(float DeltaTime)
     {
         if (__name_Tick.Index == 0) __name_Tick = new("Tick");
@@ -186,9 +154,6 @@ public partial class RBMBehaviour_Idle : BmSDK.BmGame.RBMBehaviour, BmSDK.IGameO
     }
 
     private static BmSDK.FName __name_OnActivate;
-    /// <summary>
-    /// Function: OnActivate
-    /// </summary>
     public unsafe override void OnActivate()
     {
         if (__name_OnActivate.Index == 0) __name_OnActivate = new("OnActivate");
@@ -199,9 +164,6 @@ public partial class RBMBehaviour_Idle : BmSDK.BmGame.RBMBehaviour, BmSDK.IGameO
     }
 
     private static BmSDK.Function __fn_ShouldMirror;
-    /// <summary>
-    /// Function: ShouldMirror
-    /// </summary>
     public unsafe virtual bool ShouldMirror()
     {
         if (__fn_ShouldMirror?.IsValid != true) __fn_ShouldMirror = this.FindFunction("ShouldMirror", true);
@@ -211,9 +173,6 @@ public partial class RBMBehaviour_Idle : BmSDK.BmGame.RBMBehaviour, BmSDK.IGameO
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
-    /// <summary>
-    /// Enum: MirrorState
-    /// </summary>
     public enum MirrorState : byte
     {
         MS_RandomMirroring = 0,
@@ -222,9 +181,6 @@ public partial class RBMBehaviour_Idle : BmSDK.BmGame.RBMBehaviour, BmSDK.IGameO
         MS_MAX = 3,
     }
 
-    /// <summary>
-    /// Enum: CommonPoses
-    /// </summary>
     public enum CommonPoses : byte
     {
         CP_Current = 0,
@@ -234,108 +190,72 @@ public partial class RBMBehaviour_Idle : BmSDK.BmGame.RBMBehaviour, BmSDK.IGameO
         CP_MAX = 4,
     }
 
-    /// <summary>
-    /// FloatProperty: WaitTime
-    /// </summary>
     public unsafe float WaitTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 396); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 396); }
     }
 
-    /// <summary>
-    /// FloatProperty: IdleTimer
-    /// </summary>
     public unsafe float IdleTimer
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 400); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 400); }
     }
 
-    /// <summary>
-    /// ObjectProperty: FaceAtTarget
-    /// </summary>
     public unsafe BmSDK.Engine.Actor FaceAtTarget
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Actor>(Ptr + 404); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 404); }
     }
 
-    /// <summary>
-    /// BoolProperty: bLookAtPlayer
-    /// </summary>
     public unsafe bool bLookAtPlayer
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 408) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 408); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 408); }
     }
 
-    /// <summary>
-    /// BoolProperty: bIgnoreLookAtPlayerOverride
-    /// </summary>
     public unsafe bool bIgnoreLookAtPlayerOverride
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 408) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 408); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 408); }
     }
 
-    /// <summary>
-    /// BoolProperty: bStartCombatOnLOS
-    /// </summary>
     public unsafe bool bStartCombatOnLOS
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 408) & 4) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 408); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 408); }
     }
 
-    /// <summary>
-    /// BoolProperty: bPlayReactionBeforeJoiningCombat
-    /// </summary>
     public unsafe bool bPlayReactionBeforeJoiningCombat
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 408) & 8) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 408); var newMask = value ? (currentMask | 8) : (currentMask & ~8); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 408); }
     }
 
-    /// <summary>
-    /// BoolProperty: bCombatTriggered
-    /// </summary>
     public unsafe bool bCombatTriggered
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 408) & 16) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 408); var newMask = value ? (currentMask | 16) : (currentMask & ~16); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 408); }
     }
 
-    /// <summary>
-    /// ByteProperty: Pose
-    /// </summary>
     public unsafe BmSDK.BmGame.RBMBehaviour_Idle.CommonPoses Pose
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RBMBehaviour_Idle.CommonPoses>(Ptr + 412); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 412); }
     }
 
-    /// <summary>
-    /// ByteProperty: Pose_Mirroring
-    /// </summary>
     public unsafe BmSDK.BmGame.RBMBehaviour_Idle.MirrorState Pose_Mirroring
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RBMBehaviour_Idle.MirrorState>(Ptr + 413); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 413); }
     }
 
-    /// <summary>
-    /// NameProperty: Pose_CustomMovement
-    /// </summary>
     public unsafe BmSDK.FName Pose_CustomMovement
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 416); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 416); }
     }
 
-    /// <summary>
-    /// NameProperty: Pose_CustomWeapon
-    /// </summary>
     public unsafe BmSDK.FName Pose_CustomWeapon
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 424); }

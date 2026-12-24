@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: CodecMovieFallback<br/>
-/// (size = 52)
-/// (flags = 134217882)
-/// </summary>
 public partial class CodecMovieFallback : BmSDK.Engine.CodecMovie, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,7 +71,7 @@ public partial class CodecMovieFallback : BmSDK.Engine.CodecMovie, BmSDK.IGameOb
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// FloatProperty: CurrentTime
+    /// seconds since start of playback
     /// </summary>
     public unsafe float CurrentTime
     {

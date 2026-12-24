@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RBatarangProjectileRb_RoundTheBackarang<br/>
-/// (size = 800)
-/// (flags = 8388626)
-/// </summary>
 public partial class RBatarangProjectileRb_RoundTheBackarang : BmSDK.BmScript.RBatarangProjectile_RoundTheBackarang, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

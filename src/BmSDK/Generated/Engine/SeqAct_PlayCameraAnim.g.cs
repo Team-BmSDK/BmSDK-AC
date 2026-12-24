@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: SeqAct_PlayCameraAnim<br/>
-/// (size = 236)
-/// (flags = 134226066)
-/// </summary>
 public partial class SeqAct_PlayCameraAnim : BmSDK.Engine.SequenceAction, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -80,8 +72,14 @@ public partial class SeqAct_PlayCameraAnim : BmSDK.Engine.SequenceAction, BmSDK.
 
     private static BmSDK.Function __fn_GetObjClassVersion;
     /// <summary>
-    /// Function: GetObjClassVersion
+    /// Return the version number for this class. Child classes should increment this method by calling Super then adding
+    /// a individual class version to the result. When a class is first created, the number should be 0; each time one of the
+    /// link arrays is modified (VariableLinks, OutputLinks, InputLinks, etc.), the number that is added to the result of
+    /// Super.GetObjClassVersion() should be incremented by 1.
     /// </summary>
+    /// <returns>
+    /// the version number for this specific class.
+    /// </returns>
     public unsafe static int GetObjClassVersion()
     {
         if (__fn_GetObjClassVersion?.IsValid != true) __fn_GetObjClassVersion = StaticClass().DefaultObject.FindFunction("GetObjClassVersion", true);
@@ -92,7 +90,7 @@ public partial class SeqAct_PlayCameraAnim : BmSDK.Engine.SequenceAction, BmSDK.
     }
 
     /// <summary>
-    /// ObjectProperty: CameraAnim
+    /// Reference to CameraAnim to play.
     /// </summary>
     public unsafe BmSDK.Engine.CameraAnim CameraAnim
     {
@@ -101,7 +99,7 @@ public partial class SeqAct_PlayCameraAnim : BmSDK.Engine.SequenceAction, BmSDK.
     }
 
     /// <summary>
-    /// BoolProperty: bLoop
+    /// True to loop the animation, false otherwise.
     /// </summary>
     public unsafe bool bLoop
     {
@@ -110,7 +108,7 @@ public partial class SeqAct_PlayCameraAnim : BmSDK.Engine.SequenceAction, BmSDK.
     }
 
     /// <summary>
-    /// BoolProperty: bRandomStartTime
+    /// True to start the animation at a random time (good for things like looping shakes)
     /// </summary>
     public unsafe bool bRandomStartTime
     {
@@ -119,7 +117,7 @@ public partial class SeqAct_PlayCameraAnim : BmSDK.Engine.SequenceAction, BmSDK.
     }
 
     /// <summary>
-    /// FloatProperty: BlendInTime
+    /// Time to interpolate in from zero, for smooth starts.
     /// </summary>
     public unsafe float BlendInTime
     {
@@ -128,7 +126,7 @@ public partial class SeqAct_PlayCameraAnim : BmSDK.Engine.SequenceAction, BmSDK.
     }
 
     /// <summary>
-    /// FloatProperty: BlendOutTime
+    /// Time to interpolate out to zero, for smooth finishes.
     /// </summary>
     public unsafe float BlendOutTime
     {
@@ -137,7 +135,7 @@ public partial class SeqAct_PlayCameraAnim : BmSDK.Engine.SequenceAction, BmSDK.
     }
 
     /// <summary>
-    /// FloatProperty: Rate
+    /// Rate to play. 1.0 is normal.
     /// </summary>
     public unsafe float Rate
     {
@@ -146,7 +144,7 @@ public partial class SeqAct_PlayCameraAnim : BmSDK.Engine.SequenceAction, BmSDK.
     }
 
     /// <summary>
-    /// FloatProperty: IntensityScale
+    /// Scalar for intensity. 1.0 is normal.
     /// </summary>
     public unsafe float IntensityScale
     {
@@ -155,7 +153,7 @@ public partial class SeqAct_PlayCameraAnim : BmSDK.Engine.SequenceAction, BmSDK.
     }
 
     /// <summary>
-    /// ByteProperty: PlaySpace
+    /// Space in which to play the camera anim
     /// </summary>
     public unsafe BmSDK.Engine.Camera.ECameraAnimPlaySpace PlaySpace
     {
@@ -164,7 +162,7 @@ public partial class SeqAct_PlayCameraAnim : BmSDK.Engine.SequenceAction, BmSDK.
     }
 
     /// <summary>
-    /// ObjectProperty: UserDefinedSpaceActor
+    /// Actor to use to specify the space for CAPS_UserDefined
     /// </summary>
     public unsafe BmSDK.Engine.Actor UserDefinedSpaceActor
     {

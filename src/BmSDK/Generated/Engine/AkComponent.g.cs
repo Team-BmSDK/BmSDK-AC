@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: AkComponent<br/>
-/// (size = 328)
-/// (flags = 134217874)
-/// </summary>
 public partial class AkComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class AkComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameObjec
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_ResetPeakAudibilityRadius;
-    /// <summary>
-    /// Function: ResetPeakAudibilityRadius
-    /// </summary>
     public unsafe virtual void ResetPeakAudibilityRadius(float ResetValue = default)
     {
         if (__fn_ResetPeakAudibilityRadius?.IsValid != true) __fn_ResetPeakAudibilityRadius = this.FindFunction("ResetPeakAudibilityRadius", true);
@@ -100,9 +89,6 @@ public partial class AkComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameObjec
     }
 
     private static BmSDK.Function __fn_GetPeakAudibilityRadius;
-    /// <summary>
-    /// Function: GetPeakAudibilityRadius
-    /// </summary>
     public unsafe virtual float GetPeakAudibilityRadius()
     {
         if (__fn_GetPeakAudibilityRadius?.IsValid != true) __fn_GetPeakAudibilityRadius = this.FindFunction("GetPeakAudibilityRadius", true);
@@ -120,9 +106,6 @@ public partial class AkComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameObjec
     }
 
     private static BmSDK.Function __fn_IsPlayingLifetimeEvent;
-    /// <summary>
-    /// Function: IsPlayingLifetimeEvent
-    /// </summary>
     public unsafe virtual bool IsPlayingLifetimeEvent()
     {
         if (__fn_IsPlayingLifetimeEvent?.IsValid != true) __fn_IsPlayingLifetimeEvent = this.FindFunction("IsPlayingLifetimeEvent", true);
@@ -140,9 +123,6 @@ public partial class AkComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameObjec
     }
 
     private static BmSDK.Function __fn_StopLifetimeEvent;
-    /// <summary>
-    /// Function: StopLifetimeEvent
-    /// </summary>
     public unsafe virtual void StopLifetimeEvent(bool SetAutoplayLifetimeTo = default)
     {
         if (__fn_StopLifetimeEvent?.IsValid != true) __fn_StopLifetimeEvent = this.FindFunction("StopLifetimeEvent", true);
@@ -161,9 +141,6 @@ public partial class AkComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameObjec
     }
 
     private static BmSDK.Function __fn_StartLifetimeEvent;
-    /// <summary>
-    /// Function: StartLifetimeEvent
-    /// </summary>
     public unsafe virtual void StartLifetimeEvent(bool SetAutoplayLifetimeTo = default)
     {
         if (__fn_StartLifetimeEvent?.IsValid != true) __fn_StartLifetimeEvent = this.FindFunction("StartLifetimeEvent", true);
@@ -182,9 +159,6 @@ public partial class AkComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameObjec
     }
 
     private static BmSDK.Function __fn_SetLifetimeEvent;
-    /// <summary>
-    /// Function: SetLifetimeEvent
-    /// </summary>
     public unsafe virtual void SetLifetimeEvent(BmSDK.Engine.AkEvent NewLifetimeEvent, bool SetAutoplayLifetimeTo)
     {
         if (__fn_SetLifetimeEvent?.IsValid != true) __fn_SetLifetimeEvent = this.FindFunction("SetLifetimeEvent", true);
@@ -204,9 +178,6 @@ public partial class AkComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameObjec
     }
 
     private static BmSDK.Function __fn_SetSourceSpatialBeam;
-    /// <summary>
-    /// Function: SetSourceSpatialBeam
-    /// </summary>
     public unsafe virtual void SetSourceSpatialBeam(System.Numerics.Vector3 BeamStartPoint, System.Numerics.Vector3 BeamEndPoint, BmSDK.Rotator Orientation = default, BmSDK.Engine.AkComponent.EAkComponentUpdate NewUpdateType = default)
     {
         if (__fn_SetSourceSpatialBeam?.IsValid != true) __fn_SetSourceSpatialBeam = this.FindFunction("SetSourceSpatialBeam", true);
@@ -228,9 +199,6 @@ public partial class AkComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameObjec
     }
 
     private static BmSDK.Function __fn_SetSourceSpatialRay;
-    /// <summary>
-    /// Function: SetSourceSpatialRay
-    /// </summary>
     public unsafe virtual void SetSourceSpatialRay(System.Numerics.Vector3 RayOrigin, BmSDK.Rotator RayOrientation, BmSDK.Rotator Orientation = default, BmSDK.Engine.AkComponent.EAkComponentUpdate NewUpdateType = default)
     {
         if (__fn_SetSourceSpatialRay?.IsValid != true) __fn_SetSourceSpatialRay = this.FindFunction("SetSourceSpatialRay", true);
@@ -252,9 +220,6 @@ public partial class AkComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameObjec
     }
 
     private static BmSDK.Function __fn_SetSourceSpatialMulti;
-    /// <summary>
-    /// Function: SetSourceSpatialMulti
-    /// </summary>
     public unsafe virtual void SetSourceSpatialMulti(BmSDK.TArray<BmSDK.Engine.AkWwise.FAkSourceSpatial> MultiPositions, bool Additive, System.Numerics.Vector3 PrimaryPosition, BmSDK.Rotator PrimaryOrientation = default, BmSDK.Engine.AkComponent.EAkComponentUpdate NewUpdateType = default)
     {
         if (__fn_SetSourceSpatialMulti?.IsValid != true) __fn_SetSourceSpatialMulti = this.FindFunction("SetSourceSpatialMulti", true);
@@ -277,9 +242,6 @@ public partial class AkComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameObjec
     }
 
     private static BmSDK.Function __fn_SetSourceSpatial;
-    /// <summary>
-    /// Function: SetSourceSpatial
-    /// </summary>
     public unsafe virtual void SetSourceSpatial(System.Numerics.Vector3 Position, BmSDK.Rotator Orientation = default, BmSDK.Engine.AkComponent.EAkComponentUpdate NewUpdateType = default)
     {
         if (__fn_SetSourceSpatial?.IsValid != true) __fn_SetSourceSpatial = this.FindFunction("SetSourceSpatial", true);
@@ -300,9 +262,6 @@ public partial class AkComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameObjec
     }
 
     private static BmSDK.Function __fn_SetSurfaceSwitch;
-    /// <summary>
-    /// Function: SetSurfaceSwitch
-    /// </summary>
     public unsafe virtual void SetSurfaceSwitch(BmSDK.Engine.AkSwitchName SwitchName, BmSDK.Engine.AkSwitchName FallbackSwitchName, BmSDK.FString CharacterName)
     {
         if (__fn_SetSurfaceSwitch?.IsValid != true) __fn_SetSurfaceSwitch = this.FindFunction("SetSurfaceSwitch", true);
@@ -323,9 +282,6 @@ public partial class AkComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameObjec
     }
 
     private static BmSDK.Function __fn_SetSourceSwitch;
-    /// <summary>
-    /// Function: SetSourceSwitch
-    /// </summary>
     public unsafe virtual void SetSourceSwitch(BmSDK.Engine.AkSwitchName SwitchName)
     {
         if (__fn_SetSourceSwitch?.IsValid != true) __fn_SetSourceSwitch = this.FindFunction("SetSourceSwitch", true);
@@ -344,9 +300,6 @@ public partial class AkComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameObjec
     }
 
     private static BmSDK.Function __fn_SetSourceStickyAudioEventEx;
-    /// <summary>
-    /// Function: SetSourceStickyAudioEventEx
-    /// </summary>
     public unsafe virtual void SetSourceStickyAudioEventEx(BmSDK.Engine.AkEvent AudioEvent, float NewAttackTime, float NewSustainTime, float NewReleaseTime, BmSDK.Engine.AkParameterName ParamName, float newSustainValue = default, float NewReleaseValue = default)
     {
         if (__fn_SetSourceStickyAudioEventEx?.IsValid != true) __fn_SetSourceStickyAudioEventEx = this.FindFunction("SetSourceStickyAudioEventEx", true);
@@ -371,9 +324,6 @@ public partial class AkComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameObjec
     }
 
     private static BmSDK.Function __fn_SetSourceParameter;
-    /// <summary>
-    /// Function: SetSourceParameter
-    /// </summary>
     public unsafe virtual void SetSourceParameter(BmSDK.Engine.AkParameterName ParamName, float ParamValue)
     {
         if (__fn_SetSourceParameter?.IsValid != true) __fn_SetSourceParameter = this.FindFunction("SetSourceParameter", true);
@@ -393,9 +343,6 @@ public partial class AkComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameObjec
     }
 
     private static BmSDK.Function __fn_KillSounds;
-    /// <summary>
-    /// Function: KillSounds
-    /// </summary>
     public unsafe virtual void KillSounds(bool DestroySources = default)
     {
         if (__fn_KillSounds?.IsValid != true) __fn_KillSounds = this.FindFunction("KillSounds", true);
@@ -414,9 +361,6 @@ public partial class AkComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameObjec
     }
 
     private static BmSDK.Function __fn_StartAuxAudioEvent;
-    /// <summary>
-    /// Function: StartAuxAudioEvent
-    /// </summary>
     public unsafe virtual BmSDK.Engine.AkWwise.FAkSoundHandle StartAuxAudioEvent(BmSDK.Engine.AkEvent AudioEvent, System.Numerics.Vector3 Position, System.IntPtr SoundCallbackDelegate = default, int SoundCallbackFlags = default)
     {
         if (__fn_StartAuxAudioEvent?.IsValid != true) __fn_StartAuxAudioEvent = this.FindFunction("StartAuxAudioEvent", true);
@@ -438,9 +382,6 @@ public partial class AkComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameObjec
     }
 
     private static BmSDK.Function __fn_StartAudioEvent;
-    /// <summary>
-    /// Function: StartAudioEvent
-    /// </summary>
     public unsafe virtual BmSDK.Engine.AkWwise.FAkSoundHandle StartAudioEvent(BmSDK.Engine.AkEvent AudioEvent, System.IntPtr SoundCallbackDelegate = default, int SoundCallbackFlags = default)
     {
         if (__fn_StartAudioEvent?.IsValid != true) __fn_StartAudioEvent = this.FindFunction("StartAudioEvent", true);
@@ -461,9 +402,6 @@ public partial class AkComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameObjec
     }
 
     private static BmSDK.Function __fn_GetDistanceToListener;
-    /// <summary>
-    /// Function: GetDistanceToListener
-    /// </summary>
     public unsafe virtual float GetDistanceToListener(BmSDK.Engine.AkWwise.EListenerID listenerID)
     {
         if (__fn_GetDistanceToListener?.IsValid != true) __fn_GetDistanceToListener = this.FindFunction("GetDistanceToListener", true);
@@ -481,594 +419,387 @@ public partial class AkComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameObjec
         return BmSDK.Framework.MarshalUtil.ToManaged<float>(paramsPtr + 4);
     }
 
-    /// <summary>
-    /// ObjectProperty: LifetimeEvent
-    /// </summary>
     public unsafe BmSDK.Engine.AkEvent LifetimeEvent
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AkEvent>(Ptr + 72); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 72); }
     }
 
-    /// <summary>
-    /// BoolProperty: AutoPlayLifetimeEvent
-    /// </summary>
     public unsafe bool AutoPlayLifetimeEvent
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 76) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 76); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 76); }
     }
 
-    /// <summary>
-    /// BoolProperty: NeverAutoDestroySource
-    /// </summary>
     public unsafe bool NeverAutoDestroySource
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 76) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 76); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 76); }
     }
 
-    /// <summary>
-    /// BoolProperty: AlwaysAutoCreateSource
-    /// </summary>
     public unsafe bool AlwaysAutoCreateSource
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 76) & 4) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 76); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 76); }
     }
 
-    /// <summary>
-    /// BoolProperty: AutoDestroySourceWhenHidden
-    /// </summary>
     public unsafe bool AutoDestroySourceWhenHidden
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 76) & 8) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 76); var newMask = value ? (currentMask | 8) : (currentMask & ~8); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 76); }
     }
 
-    /// <summary>
-    /// BoolProperty: AutoDestroySourceWhenDead
-    /// </summary>
     public unsafe bool AutoDestroySourceWhenDead
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 76) & 16) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 76); var newMask = value ? (currentMask | 16) : (currentMask & ~16); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 76); }
     }
 
-    /// <summary>
-    /// BoolProperty: KillSoundsOnDestroy
-    /// </summary>
     public unsafe bool KillSoundsOnDestroy
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 76) & 32) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 76); var newMask = value ? (currentMask | 32) : (currentMask & ~32); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 76); }
     }
 
-    /// <summary>
-    /// BoolProperty: WasInsideLODRadius
-    /// </summary>
     public unsafe bool WasInsideLODRadius
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 76) & 64) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 76); var newMask = value ? (currentMask | 64) : (currentMask & ~64); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 76); }
     }
 
-    /// <summary>
-    /// BoolProperty: EnableCameraDistanceParameters
-    /// </summary>
     public unsafe bool EnableCameraDistanceParameters
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 76) & 128) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 76); var newMask = value ? (currentMask | 128) : (currentMask & ~128); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 76); }
     }
 
-    /// <summary>
-    /// BoolProperty: EnableCameraOffsetParameters
-    /// </summary>
     public unsafe bool EnableCameraOffsetParameters
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 76) & 256) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 76); var newMask = value ? (currentMask | 256) : (currentMask & ~256); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 76); }
     }
 
-    /// <summary>
-    /// BoolProperty: EnableCameraAngleParameters
-    /// </summary>
     public unsafe bool EnableCameraAngleParameters
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 76) & 512) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 76); var newMask = value ? (currentMask | 512) : (currentMask & ~512); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 76); }
     }
 
-    /// <summary>
-    /// BoolProperty: EnablePlayerDistanceParameters
-    /// </summary>
     public unsafe bool EnablePlayerDistanceParameters
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 76) & 1024) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 76); var newMask = value ? (currentMask | 1024) : (currentMask & ~1024); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 76); }
     }
 
-    /// <summary>
-    /// BoolProperty: EnablePlayerOffsetParameters
-    /// </summary>
     public unsafe bool EnablePlayerOffsetParameters
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 76) & 2048) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 76); var newMask = value ? (currentMask | 2048) : (currentMask & ~2048); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 76); }
     }
 
-    /// <summary>
-    /// BoolProperty: EnablePlayerAngleParameters
-    /// </summary>
     public unsafe bool EnablePlayerAngleParameters
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 76) & 4096) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 76); var newMask = value ? (currentMask | 4096) : (currentMask & ~4096); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 76); }
     }
 
-    /// <summary>
-    /// BoolProperty: EnableObjectVelocityParameters
-    /// </summary>
     public unsafe bool EnableObjectVelocityParameters
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 76) & 8192) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 76); var newMask = value ? (currentMask | 8192) : (currentMask & ~8192); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 76); }
     }
 
-    /// <summary>
-    /// BoolProperty: Enable2DMode
-    /// </summary>
     public unsafe bool Enable2DMode
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 76) & 16384) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 76); var newMask = value ? (currentMask | 16384) : (currentMask & ~16384); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 76); }
     }
 
-    /// <summary>
-    /// BoolProperty: EnableDialogueMeter
-    /// </summary>
     public unsafe bool EnableDialogueMeter
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 76) & 32768) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 76); var newMask = value ? (currentMask | 32768) : (currentMask & ~32768); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 76); }
     }
 
-    /// <summary>
-    /// BoolProperty: DialogueMeterEnabled
-    /// </summary>
     public unsafe bool DialogueMeterEnabled
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 76) & 65536) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 76); var newMask = value ? (currentMask | 65536) : (currentMask & ~65536); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 76); }
     }
 
-    /// <summary>
-    /// BoolProperty: EnableOcclusionParameters
-    /// </summary>
     public unsafe bool EnableOcclusionParameters
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 76) & 131072) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 76); var newMask = value ? (currentMask | 131072) : (currentMask & ~131072); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 76); }
     }
 
-    /// <summary>
-    /// BoolProperty: ParameterOnlyOcclusion
-    /// </summary>
     public unsafe bool ParameterOnlyOcclusion
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 76) & 262144) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 76); var newMask = value ? (currentMask | 262144) : (currentMask & ~262144); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 76); }
     }
 
-    /// <summary>
-    /// BoolProperty: EnableEnvironments
-    /// </summary>
     public unsafe bool EnableEnvironments
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 76) & 524288) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 76); var newMask = value ? (currentMask | 524288) : (currentMask & ~524288); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 76); }
     }
 
-    /// <summary>
-    /// BoolProperty: EnableNonListenerEnvironments
-    /// </summary>
     public unsafe bool EnableNonListenerEnvironments
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 76) & 1048576) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 76); var newMask = value ? (currentMask | 1048576) : (currentMask & ~1048576); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 76); }
     }
 
-    /// <summary>
-    /// BoolProperty: DebugLastOcclusionPrimaryHit
-    /// </summary>
     public unsafe bool DebugLastOcclusionPrimaryHit
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 76) & 2097152) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 76); var newMask = value ? (currentMask | 2097152) : (currentMask & ~2097152); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 76); }
     }
 
-    /// <summary>
-    /// BoolProperty: DebugLastOcclusionSecondaryAHit
-    /// </summary>
     public unsafe bool DebugLastOcclusionSecondaryAHit
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 76) & 4194304) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 76); var newMask = value ? (currentMask | 4194304) : (currentMask & ~4194304); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 76); }
     }
 
-    /// <summary>
-    /// BoolProperty: DebugLastOcclusionSecondaryBHit
-    /// </summary>
     public unsafe bool DebugLastOcclusionSecondaryBHit
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 76) & 8388608) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 76); var newMask = value ? (currentMask | 8388608) : (currentMask & ~8388608); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 76); }
     }
 
-    /// <summary>
-    /// BoolProperty: SourceActive
-    /// </summary>
     public unsafe bool SourceActive
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 76) & 16777216) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 76); var newMask = value ? (currentMask | 16777216) : (currentMask & ~16777216); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 76); }
     }
 
-    /// <summary>
-    /// BoolProperty: AuxSourceActive
-    /// </summary>
     public unsafe bool AuxSourceActive
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 76) & 33554432) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 76); var newMask = value ? (currentMask | 33554432) : (currentMask & ~33554432); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 76); }
     }
 
-    /// <summary>
-    /// BoolProperty: UseAuxSource
-    /// </summary>
     public unsafe bool UseAuxSource
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 76) & 67108864) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 76); var newMask = value ? (currentMask | 67108864) : (currentMask & ~67108864); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 76); }
     }
 
-    /// <summary>
-    /// BoolProperty: DefaultAkComponent
-    /// </summary>
     public unsafe bool DefaultAkComponent
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 76) & 134217728) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 76); var newMask = value ? (currentMask | 134217728) : (currentMask & ~134217728); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 76); }
     }
 
-    /// <summary>
-    /// StructProperty: LifetimeEventHandle
-    /// </summary>
     public unsafe ref BmSDK.Engine.AkWwise.FAkSoundHandle LifetimeEventHandle
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.AkWwise.FAkSoundHandle>(Ptr + 80);
 
-    /// <summary>
-    /// FloatProperty: PeakAudiblityRadius
-    /// </summary>
     public unsafe float PeakAudiblityRadius
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 92); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 92); }
     }
 
-    /// <summary>
-    /// FloatProperty: LODDestroyTimer
-    /// </summary>
     public unsafe float LODDestroyTimer
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 96); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 96); }
     }
 
-    /// <summary>
-    /// FloatProperty: ObjectVelocityFilterRCI
-    /// </summary>
     public unsafe float ObjectVelocityFilterRCI
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 100); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 100); }
     }
 
-    /// <summary>
-    /// FloatProperty: ObjectVelocityFilterRCD
-    /// </summary>
     public unsafe float ObjectVelocityFilterRCD
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 104); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 104); }
     }
 
-    /// <summary>
-    /// ObjectProperty: DialogueMeterEffect
-    /// </summary>
     public unsafe BmSDK.Engine.AkEnvironmentName DialogueMeterEffect
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AkEnvironmentName>(Ptr + 108); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 108); }
     }
 
-    /// <summary>
-    /// FloatProperty: OcclusionUpdateTimeFast
-    /// </summary>
     public unsafe float OcclusionUpdateTimeFast
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 112); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 112); }
     }
 
-    /// <summary>
-    /// FloatProperty: OcclusionUpdateTimeSlow
-    /// </summary>
     public unsafe float OcclusionUpdateTimeSlow
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 116); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 116); }
     }
 
-    /// <summary>
-    /// FloatProperty: OcclusionInterpolationTime
-    /// </summary>
     public unsafe float OcclusionInterpolationTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 120); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 120); }
     }
 
-    /// <summary>
-    /// FloatProperty: OcclusionScalingDistance
-    /// </summary>
     public unsafe float OcclusionScalingDistance
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 124); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 124); }
     }
 
-    /// <summary>
-    /// FloatProperty: OcclusionMultiplier
-    /// </summary>
     public unsafe float OcclusionMultiplier
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 128); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 128); }
     }
 
-    /// <summary>
-    /// FloatProperty: OcclusionMultiplierAux
-    /// </summary>
     public unsafe float OcclusionMultiplierAux
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 132); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 132); }
     }
 
-    /// <summary>
-    /// FloatProperty: WetDryMixVolume
-    /// </summary>
     public unsafe float WetDryMixVolume
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 136); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 136); }
     }
 
-    /// <summary>
-    /// FloatProperty: WetDryMixVolumeAux
-    /// </summary>
     public unsafe float WetDryMixVolumeAux
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 140); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 140); }
     }
 
-    /// <summary>
-    /// FloatProperty: FalloffRadiusMultiplier
-    /// </summary>
     public unsafe float FalloffRadiusMultiplier
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 144); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 144); }
     }
 
-    /// <summary>
-    /// FloatProperty: FalloffEnhancementRadius
-    /// </summary>
     public unsafe float FalloffEnhancementRadius
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 148); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 148); }
     }
 
-    /// <summary>
-    /// StructProperty: FalloffEnhancementTimestamp
-    /// </summary>
     public unsafe double FalloffEnhancementTimestamp
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<double>(Ptr + 152); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 152); }
     }
 
-    /// <summary>
-    /// StructProperty: LastOcclusionUpdateTime
-    /// </summary>
     public unsafe double LastOcclusionUpdateTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<double>(Ptr + 160); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 160); }
     }
 
-    /// <summary>
-    /// FloatProperty: CurrentOcclusion
-    /// </summary>
     public unsafe float CurrentOcclusion
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 168); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 168); }
     }
 
-    /// <summary>
-    /// FloatProperty: TargetOcclusion
-    /// </summary>
     public unsafe float TargetOcclusion
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 172); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 172); }
     }
 
-    /// <summary>
-    /// FloatProperty: OcclusionVelocity
-    /// </summary>
     public unsafe float OcclusionVelocity
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 176); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 176); }
     }
 
-    /// <summary>
-    /// StructProperty: DebugLastOcclusionPrimaryFrom
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 DebugLastOcclusionPrimaryFrom
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 180);
 
-    /// <summary>
-    /// StructProperty: DebugLastOcclusionPrimaryTo
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 DebugLastOcclusionPrimaryTo
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 192);
 
-    /// <summary>
-    /// StructProperty: DebugLastOcclusionSecondaryAFrom
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 DebugLastOcclusionSecondaryAFrom
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 204);
 
-    /// <summary>
-    /// StructProperty: DebugLastOcclusionSecondaryATo
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 DebugLastOcclusionSecondaryATo
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 216);
 
-    /// <summary>
-    /// StructProperty: DebugLastOcclusionSecondaryBFrom
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 DebugLastOcclusionSecondaryBFrom
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 228);
 
-    /// <summary>
-    /// StructProperty: DebugLastOcclusionSecondaryBTo
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 DebugLastOcclusionSecondaryBTo
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 240);
 
-    /// <summary>
-    /// StructProperty: SourcePosition
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 SourcePosition
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 252);
 
-    /// <summary>
-    /// StructProperty: SourceOrientation
-    /// </summary>
     public unsafe ref BmSDK.Rotator SourceOrientation
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Rotator>(Ptr + 264);
 
-    /// <summary>
-    /// FloatProperty: LastSourceVelocity
-    /// </summary>
     public unsafe float LastSourceVelocity
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 276); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 276); }
     }
 
-    /// <summary>
-    /// StructProperty: LastSourceVelocityUpdateTime
-    /// </summary>
     public unsafe double LastSourceVelocityUpdateTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<double>(Ptr + 280); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 280); }
     }
 
-    /// <summary>
-    /// ByteProperty: SpatialUpdateType
-    /// </summary>
     public unsafe BmSDK.Engine.AkComponent.EAkComponentUpdate SpatialUpdateType
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AkComponent.EAkComponentUpdate>(Ptr + 288); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 288); }
     }
 
-    /// <summary>
-    /// ByteProperty: DebugLastFailedSourceCreateReason
-    /// </summary>
     public unsafe BmSDK.Engine.AkComponent.EAkComponentSourceCreateFailReason DebugLastFailedSourceCreateReason
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AkComponent.EAkComponentSourceCreateFailReason>(Ptr + 289); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 289); }
     }
 
-    /// <summary>
-    /// IntProperty: SourceID
-    /// </summary>
     public unsafe int SourceID
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 292); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 292); }
     }
 
-    /// <summary>
-    /// IntProperty: AuxSourceID
-    /// </summary>
     public unsafe int AuxSourceID
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 296); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 296); }
     }
 
-    /// <summary>
-    /// ArrayProperty: ActiveEnvironments
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.AkWwise.FAkEnvironmentInfo> ActiveEnvironments
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.AkWwise.FAkEnvironmentInfo>>(Ptr + 300); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 300); }
     }
 
-    /// <summary>
-    /// ObjectProperty: DebugLastEvent
-    /// </summary>
     public unsafe BmSDK.Engine.AkEvent DebugLastEvent
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AkEvent>(Ptr + 312); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 312); }
     }
 
-    /// <summary>
-    /// ObjectProperty: DebugLastAuxEvent
-    /// </summary>
     public unsafe BmSDK.Engine.AkEvent DebugLastAuxEvent
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AkEvent>(Ptr + 316); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 316); }
     }
 
-    /// <summary>
-    /// StructProperty: DebugLastFailedSourceCreateTime
-    /// </summary>
     public unsafe double DebugLastFailedSourceCreateTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<double>(Ptr + 320); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 320); }
     }
 
-    /// <summary>
-    /// Enum: EAkComponentSourceCreateFailReason
-    /// </summary>
     public enum EAkComponentSourceCreateFailReason : byte
     {
         AK_COMPONENT_SOURCE_CREATE_FAIL_REASON_NONE = 0,
@@ -1079,9 +810,6 @@ public partial class AkComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameObjec
         AK_COMPONENT_SOURCE_CREATE_FAIL_REASON_MAX = 5,
     }
 
-    /// <summary>
-    /// Enum: EAkComponentUpdate
-    /// </summary>
     public enum EAkComponentUpdate : byte
     {
         AK_COMPONENT_UPDATE_SINGLE_AUTO = 0,

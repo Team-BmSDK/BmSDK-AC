@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RBMAIAction_GunJamDiscovery<br/>
-/// (size = 576)
-/// (flags = 8388626)
-/// </summary>
 public partial class RBMAIAction_GunJamDiscovery : BmSDK.BmGame.RBMAIAction, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBMAIAction_GunJamDiscovery : BmSDK.BmGame.RBMAIAction, BmS
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_HandlesGlance;
-    /// <summary>
-    /// Function: HandlesGlance
-    /// </summary>
     public unsafe override bool HandlesGlance()
     {
         if (__name_HandlesGlance.Index == 0) __name_HandlesGlance = new("HandlesGlance");
@@ -92,9 +81,6 @@ public partial class RBMAIAction_GunJamDiscovery : BmSDK.BmGame.RBMAIAction, BmS
     }
 
     private static BmSDK.FName __name_ActionTick;
-    /// <summary>
-    /// Function: ActionTick
-    /// </summary>
     public unsafe override BmSDK.BmGame.RBMAIAction.ActionTickResult ActionTick(float DeltaTime)
     {
         if (__name_ActionTick.Index == 0) __name_ActionTick = new("ActionTick");
@@ -106,9 +92,6 @@ public partial class RBMAIAction_GunJamDiscovery : BmSDK.BmGame.RBMAIAction, BmS
     }
 
     private static BmSDK.Function __fn_JammedGun_Drop;
-    /// <summary>
-    /// Function: JammedGun_Drop
-    /// </summary>
     public unsafe virtual void JammedGun_Drop()
     {
         if (__fn_JammedGun_Drop?.IsValid != true) __fn_JammedGun_Drop = this.FindFunction("JammedGun_Drop", true);
@@ -119,9 +102,6 @@ public partial class RBMAIAction_GunJamDiscovery : BmSDK.BmGame.RBMAIAction, BmS
     }
 
     private static BmSDK.Function __fn_StartDiscovery;
-    /// <summary>
-    /// Function: StartDiscovery
-    /// </summary>
     public unsafe virtual void StartDiscovery()
     {
         if (__fn_StartDiscovery?.IsValid != true) __fn_StartDiscovery = this.FindFunction("StartDiscovery", true);
@@ -132,9 +112,6 @@ public partial class RBMAIAction_GunJamDiscovery : BmSDK.BmGame.RBMAIAction, BmS
     }
 
     private static BmSDK.FName __name_OnActivate;
-    /// <summary>
-    /// Function: OnActivate
-    /// </summary>
     public unsafe override void OnActivate()
     {
         if (__name_OnActivate.Index == 0) __name_OnActivate = new("OnActivate");
@@ -144,9 +121,6 @@ public partial class RBMAIAction_GunJamDiscovery : BmSDK.BmGame.RBMAIAction, BmS
         return;
     }
 
-    /// <summary>
-    /// StructProperty: DiscoveryAnimID
-    /// </summary>
     public unsafe ref BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId DiscoveryAnimID
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId>(Ptr + 572);
 }

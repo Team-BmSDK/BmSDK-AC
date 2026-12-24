@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: ParticleModuleTrailSource<br/>
-/// (size = 116)
-/// (flags = 142610578)
+/// This module implements a single source for a Trail emitter.
 /// </summary>
 public partial class ParticleModuleTrailSource : BmSDK.Engine.ParticleModuleTrailBase, BmSDK.IGameObject
 {
@@ -79,7 +74,7 @@ public partial class ParticleModuleTrailSource : BmSDK.Engine.ParticleModuleTrai
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// ByteProperty: SourceMethod
+    /// The source method for the trail.
     /// </summary>
     public unsafe BmSDK.Engine.ParticleModuleTrailSource.ETrail2SourceMethod SourceMethod
     {
@@ -88,7 +83,7 @@ public partial class ParticleModuleTrailSource : BmSDK.Engine.ParticleModuleTrai
     }
 
     /// <summary>
-    /// ByteProperty: SelectionMethod
+    /// Particle selection method, when using the SourceMethod of Particle.
     /// </summary>
     public unsafe BmSDK.Engine.ParticleModule.EParticleSourceSelectionMethod SelectionMethod
     {
@@ -97,7 +92,7 @@ public partial class ParticleModuleTrailSource : BmSDK.Engine.ParticleModuleTrai
     }
 
     /// <summary>
-    /// NameProperty: SourceName
+    /// The name of the source - either the emitter or Actor.
     /// </summary>
     public unsafe BmSDK.FName SourceName
     {
@@ -106,13 +101,13 @@ public partial class ParticleModuleTrailSource : BmSDK.Engine.ParticleModuleTrai
     }
 
     /// <summary>
-    /// StructProperty: SourceStrength
+    /// The strength of the tangent from the source point for each Trail.
     /// </summary>
     public unsafe ref BmSDK.DistributionFloat.FRawDistributionFloat SourceStrength
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.DistributionFloat.FRawDistributionFloat>(Ptr + 68);
 
     /// <summary>
-    /// BoolProperty: bLockSourceStength
+    /// Whether to lock the source to the life of the particle.
     /// </summary>
     public unsafe bool bLockSourceStength
     {
@@ -121,7 +116,7 @@ public partial class ParticleModuleTrailSource : BmSDK.Engine.ParticleModuleTrai
     }
 
     /// <summary>
-    /// BoolProperty: bInheritRotation
+    /// Interhit particle rotation - only valid for SourceMethod of PET2SRCM_Particle.
     /// </summary>
     public unsafe bool bInheritRotation
     {
@@ -130,7 +125,9 @@ public partial class ParticleModuleTrailSource : BmSDK.Engine.ParticleModuleTrai
     }
 
     /// <summary>
-    /// IntProperty: SourceOffsetCount
+    /// The number of source offsets that can be expected to be found on the instance.
+    /// These must be named
+    /// TrailSourceOffset#
     /// </summary>
     public unsafe int SourceOffsetCount
     {
@@ -139,7 +136,8 @@ public partial class ParticleModuleTrailSource : BmSDK.Engine.ParticleModuleTrai
     }
 
     /// <summary>
-    /// ArrayProperty: SourceOffsetDefaults
+    /// Default offsets from the source(s).
+    /// If there are &lt; SourceOffsetCount slots, the grabbing of values will simply wrap.
     /// </summary>
     public unsafe BmSDK.TArray<System.Numerics.Vector3> SourceOffsetDefaults
     {
@@ -147,13 +145,22 @@ public partial class ParticleModuleTrailSource : BmSDK.Engine.ParticleModuleTrai
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 104); }
     }
 
-    /// <summary>
-    /// Enum: ETrail2SourceMethod
-    /// </summary>
     public enum ETrail2SourceMethod : byte
     {
+        /// <summary>
+        /// Default - use the emitter position.
+        /// This is the fallback for when other modes can't be resolved.
+        /// </summary>
         PET2SRCM_Default = 0,
+        /// <summary>
+        /// Particle - use the particles from a given emitter in the system.
+        /// The name of the emitter should be set in SourceName.
+        /// </summary>
         PET2SRCM_Particle = 1,
+        /// <summary>
+        /// Actor - use the actor as the source.
+        /// The name of the actor should be set in SourceName.
+        /// </summary>
         PET2SRCM_Actor = 2,
         PET2SRCM_MAX = 3,
     }

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: RB_BodyInstance<br/>
-/// (size = 164)
-/// (flags = 142606482)
-/// </summary>
 public partial class RB_BodyInstance : BmSDK.GameObject, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RB_BodyInstance : BmSDK.GameObject, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_GetUnrealCoMWorldPosition;
-    /// <summary>
-    /// Function: GetUnrealCoMWorldPosition
-    /// </summary>
     public unsafe virtual System.Numerics.Vector3 GetUnrealCoMWorldPosition()
     {
         if (__fn_GetUnrealCoMWorldPosition?.IsValid != true) __fn_GetUnrealCoMWorldPosition = this.FindFunction("GetUnrealCoMWorldPosition", true);
@@ -100,7 +89,7 @@ public partial class RB_BodyInstance : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_GetUnrealWorldAngularVelocity;
     /// <summary>
-    /// Function: GetUnrealWorldAngularVelocity
+    /// Get current angular velocity in world space from physics body.
     /// </summary>
     public unsafe virtual System.Numerics.Vector3 GetUnrealWorldAngularVelocity()
     {
@@ -120,7 +109,7 @@ public partial class RB_BodyInstance : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_GetUnrealWorldVelocity;
     /// <summary>
-    /// Function: GetUnrealWorldVelocity
+    /// Get current velocity in world space from physics body.
     /// </summary>
     public unsafe virtual System.Numerics.Vector3 GetUnrealWorldVelocity()
     {
@@ -140,7 +129,7 @@ public partial class RB_BodyInstance : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_GetBodyMass;
     /// <summary>
-    /// Function: GetBodyMass
+    /// Returns the body's mass
     /// </summary>
     public unsafe virtual float GetBodyMass()
     {
@@ -159,7 +148,8 @@ public partial class RB_BodyInstance : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ComponentProperty: OwnerComponent
+    /// PrimitiveComponent containing this body.
+    /// Due to the way the BodyInstance pooling works, this MUST BE FIRST PROPERTY OF THE CLASS.
     /// </summary>
     public unsafe BmSDK.Engine.PrimitiveComponent OwnerComponent
     {
@@ -167,9 +157,6 @@ public partial class RB_BodyInstance : BmSDK.GameObject, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 44); }
     }
 
-    /// <summary>
-    /// ObjectProperty: OnContactHandler
-    /// </summary>
     public unsafe BmSDK.Engine.RPhysOnContactHandler OnContactHandler
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.RPhysOnContactHandler>(Ptr + 48); }
@@ -177,7 +164,7 @@ public partial class RB_BodyInstance : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// IntProperty: BodyIndex
+    /// Index of this BodyInstance within the PhysicsAssetInstance/PhysicsAsset.
     /// </summary>
     public unsafe int BodyIndex
     {
@@ -186,19 +173,20 @@ public partial class RB_BodyInstance : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StructProperty: Velocity
+    /// Current linear velocity of this BodyInstance. Only updated if this is the root body of the CollisionComponent of an Actor in PHYS_RigidBody
     /// </summary>
     public unsafe ref System.Numerics.Vector3 Velocity
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 56);
 
     /// <summary>
-    /// StructProperty: PreviousVelocity
+    /// Previous frame Velocity of this BodyInstance. Only updated if this is the root body of the CollisionComponent of an Actor in PHYS_RigidBody
+    /// used for collision events since by the time the event is sent, Velocity would have been updated with the post-collision velocity
     /// </summary>
     public unsafe ref System.Numerics.Vector3 PreviousVelocity
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 68);
 
     /// <summary>
-    /// ByteProperty: SceneIndex
+    /// Physics scene index.
     /// </summary>
     public unsafe byte SceneIndex
     {
@@ -206,9 +194,6 @@ public partial class RB_BodyInstance : BmSDK.GameObject, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 80); }
     }
 
-    /// <summary>
-    /// ByteProperty: CurrBoneSpringUsagePriority
-    /// </summary>
     public unsafe BmSDK.Engine.PhysicsAssetInstance.EBoneSpringUsagePriority CurrBoneSpringUsagePriority
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.PhysicsAssetInstance.EBoneSpringUsagePriority>(Ptr + 81); }
@@ -216,7 +201,7 @@ public partial class RB_BodyInstance : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StructProperty: BodyData
+    /// Internal use. Physics-engine representation of this body.
     /// </summary>
     public unsafe System.IntPtr BodyData
     {
@@ -225,7 +210,7 @@ public partial class RB_BodyInstance : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StructProperty: BoneSpring
+    /// Internal use. Physics-engine representation of the spring on this body.
     /// </summary>
     public unsafe System.IntPtr BoneSpring
     {
@@ -234,7 +219,7 @@ public partial class RB_BodyInstance : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StructProperty: BoneSpringKinActor
+    /// If bUseKinActorForBoneSpring is true, this is the Physics-engine representation of the kinematic actor the spring is attached to.
     /// </summary>
     public unsafe System.IntPtr BoneSpringKinActor
     {
@@ -243,7 +228,7 @@ public partial class RB_BodyInstance : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bEnableBoneSpringLinear
+    /// Enable linear 'spring' between the physics body for this bone, and the world-space location of the animation bone.
     /// </summary>
     public unsafe bool bEnableBoneSpringLinear
     {
@@ -252,7 +237,7 @@ public partial class RB_BodyInstance : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bEnableBoneSpringAngular
+    /// Enable angular 'spring' between the physics body for this bone, and the world-space location of the animation bone.
     /// </summary>
     public unsafe bool bEnableBoneSpringAngular
     {
@@ -261,7 +246,7 @@ public partial class RB_BodyInstance : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bDisableOnOverextension
+    /// If true, bone spring will automatically disable if it ever gets longer than the OverextensionThreshold.
     /// </summary>
     public unsafe bool bDisableOnOverextension
     {
@@ -270,7 +255,7 @@ public partial class RB_BodyInstance : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bNotifyOwnerOnOverextension
+    /// Send notification to Owning Actor when overextended, by calling Actor::OnRigidBody
     /// </summary>
     public unsafe bool bNotifyOwnerOnOverextension
     {
@@ -279,7 +264,8 @@ public partial class RB_BodyInstance : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bTeleportOnOverextension
+    /// This will teleport the whole PhysicsAssetInstance if this spring gets too long, to reduce to error to zero.
+    /// Note - having this set on more than one body in a PhysicsAssetInstance will have unpredictable results.
     /// </summary>
     public unsafe bool bTeleportOnOverextension
     {
@@ -288,7 +274,8 @@ public partial class RB_BodyInstance : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bUseKinActorForBoneSpring
+    /// When using bone springs, connect them to a kinematic body and animate that, rather than animating the attachment location on the 'world'.
+    /// This adds some overhead, but tracks rapidly moving targets better.
     /// </summary>
     public unsafe bool bUseKinActorForBoneSpring
     {
@@ -297,7 +284,9 @@ public partial class RB_BodyInstance : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bMakeSpringToBaseCollisionComponent
+    /// When using bone springs, connect them to the physics body of the Base's CollisionComponent.
+    /// When using this option, SetBoneSpringTarget must be given a matrix for this bone relative to the other bone,
+    /// rather than relative to the world.
     /// </summary>
     public unsafe bool bMakeSpringToBaseCollisionComponent
     {
@@ -306,7 +295,8 @@ public partial class RB_BodyInstance : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bOnlyCollideWithPawns
+    /// This body should only collide with other bodies with their components marked bConsiderPawnForRBCollision.
+    /// Useful for flappy bits you do not want to collide with the world.
     /// </summary>
     public unsafe bool bOnlyCollideWithPawns
     {
@@ -315,7 +305,7 @@ public partial class RB_BodyInstance : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bEnableCollisionResponse
+    /// Enables physics response for this body (on by default). If FALSE, contacts are still generated and reported. Useful for "sensor" bodies.
     /// </summary>
     public unsafe bool bEnableCollisionResponse
     {
@@ -324,7 +314,7 @@ public partial class RB_BodyInstance : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bPushBody
+    /// Denotes body as a "push" body. Also disables collision response, by definition.
     /// </summary>
     public unsafe bool bPushBody
     {
@@ -332,27 +322,18 @@ public partial class RB_BodyInstance : BmSDK.GameObject, BmSDK.IGameObject
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 96); var newMask = value ? (currentMask | 512) : (currentMask & ~512); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 96); }
     }
 
-    /// <summary>
-    /// BoolProperty: bUseSecondaryPhysicsWeight
-    /// </summary>
     public unsafe bool bUseSecondaryPhysicsWeight
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 96) & 1024) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 96); var newMask = value ? (currentMask | 1024) : (currentMask & ~1024); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 96); }
     }
 
-    /// <summary>
-    /// BoolProperty: bPawnCollisionOnly
-    /// </summary>
     public unsafe bool bPawnCollisionOnly
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 96) & 2048) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 96); var newMask = value ? (currentMask | 2048) : (currentMask & ~2048); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 96); }
     }
 
-    /// <summary>
-    /// BoolProperty: bNoPawnCollision
-    /// </summary>
     public unsafe bool bNoPawnCollision
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 96) & 4096) != 0; }
@@ -360,7 +341,10 @@ public partial class RB_BodyInstance : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bForceUnfixed
+    /// An override to say whether this body has been forced (by gameplay code) to be unfixed or not. This
+    /// allows for the existing functionality and not having to change all of the existing code for setting
+    /// fixed/unfixed on body instances. Useful for chopping off limbs and having Pawn go to ragdoll and back and still
+    /// be able to play animations.
     /// </summary>
     public unsafe bool bForceUnfixed
     {
@@ -369,7 +353,10 @@ public partial class RB_BodyInstance : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bInstanceAlwaysFullAnimWeight
+    /// If this is true that all of the "updatetransform" data should come from the physics and not the anim data.
+    /// <br/>NOTE: If an animation is played on the bones and there is no actual BodyInstance (e.g. ragdolls usually have finger
+    /// and those indiv finger bones do not have a body instance on them) then the animation will still play as there is no
+    /// body instance which is being checked for this override.
     /// </summary>
     public unsafe bool bInstanceAlwaysFullAnimWeight
     {
@@ -378,7 +365,7 @@ public partial class RB_BodyInstance : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: BoneLinearSpring
+    /// Strength of linear spring to animated bone.
     /// </summary>
     public unsafe float BoneLinearSpring
     {
@@ -387,7 +374,7 @@ public partial class RB_BodyInstance : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: BoneLinearDamping
+    /// Damping on linear spring to animated bone.
     /// </summary>
     public unsafe float BoneLinearDamping
     {
@@ -396,7 +383,7 @@ public partial class RB_BodyInstance : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: BoneAngularSpring
+    /// Strength of angular spring to animated bone.
     /// </summary>
     public unsafe float BoneAngularSpring
     {
@@ -405,7 +392,7 @@ public partial class RB_BodyInstance : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: BoneAngularDamping
+    /// Damping on angular spring to animated bone.
     /// </summary>
     public unsafe float BoneAngularDamping
     {
@@ -413,9 +400,6 @@ public partial class RB_BodyInstance : BmSDK.GameObject, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 112); }
     }
 
-    /// <summary>
-    /// FloatProperty: WindResponse
-    /// </summary>
     public unsafe float WindResponse
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 116); }
@@ -423,7 +407,7 @@ public partial class RB_BodyInstance : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: OverextensionThreshold
+    /// If bDisableOnOverextension is on, the bone spring will be disabled if it stretches more than this amount.
     /// </summary>
     public unsafe float OverextensionThreshold
     {
@@ -432,7 +416,8 @@ public partial class RB_BodyInstance : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: CustomGravityFactor
+    /// The force applied to the body to address custom gravity for the actor is multiplied CustomGravityFactor, allowing bodies to individually control how
+    /// custom gravity settings affectthem
     /// </summary>
     public unsafe float CustomGravityFactor
     {
@@ -441,7 +426,7 @@ public partial class RB_BodyInstance : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: LastEffectPlayedTime
+    /// For per-bodyinstance effects this keeps track of the last time one played. Could be used for items like gib effects.
     /// </summary>
     public unsafe float LastEffectPlayedTime
     {
@@ -450,7 +435,8 @@ public partial class RB_BodyInstance : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: PhysMaterialOverride
+    /// Allows you to override the PhysicalMaterial to use for this body.
+    /// Due to the way the BodyInstance pooling works, this MUST BE LAST PROPERTY OF THE CLASS.
     /// </summary>
     public unsafe BmSDK.Engine.PhysicalMaterial PhysMaterialOverride
     {
@@ -459,7 +445,10 @@ public partial class RB_BodyInstance : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: ContactReportForceThreshold
+    /// Used for force-based collision filtering. Note: this is NOT an additional filter on top of normal
+    /// pairwise filtering. It is essentially a new kind of reporting. It can be used in conjuction
+    /// with pairwise reporting, however.
+    /// To disable this feature, set the threshold to a negative number.
     /// </summary>
     public unsafe float ContactReportForceThreshold
     {
@@ -468,7 +457,7 @@ public partial class RB_BodyInstance : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: InstanceMassScale
+    /// Per-instance scaling of mass
     /// </summary>
     public unsafe float InstanceMassScale
     {
@@ -477,7 +466,7 @@ public partial class RB_BodyInstance : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: InstanceDampingScale
+    /// Per-instance scaling of linear/angular damping
     /// </summary>
     public unsafe float InstanceDampingScale
     {
@@ -485,18 +474,12 @@ public partial class RB_BodyInstance : BmSDK.GameObject, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 144); }
     }
 
-    /// <summary>
-    /// FloatProperty: DampingRampupProportion
-    /// </summary>
     public unsafe float DampingRampupProportion
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 148); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 148); }
     }
 
-    /// <summary>
-    /// StructProperty: RBSyncOffet
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 RBSyncOffet
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 152);
 }

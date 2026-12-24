@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: ParticleModuleEventReceiverSpawn<br/>
-/// (size = 128)
-/// (flags = 142610578)
-/// </summary>
 public partial class ParticleModuleEventReceiverSpawn : BmSDK.Engine.ParticleModuleEventReceiverBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,13 +71,16 @@ public partial class ParticleModuleEventReceiverSpawn : BmSDK.Engine.ParticleMod
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// StructProperty: SpawnCount
+    /// The number of particles to spawn.
     /// </summary>
     public unsafe ref BmSDK.DistributionFloat.FRawDistributionFloat SpawnCount
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.DistributionFloat.FRawDistributionFloat>(Ptr + 68);
 
     /// <summary>
-    /// BoolProperty: bUseParticleTime
+    /// For Death-based event receiving, if this is TRUE, it indicates that the
+    /// ParticleTime of the event should be used to look-up the SpawnCount.
+    /// Otherwise (and in all other events received), use the emitter time of
+    /// the event.
     /// </summary>
     public unsafe bool bUseParticleTime
     {
@@ -94,7 +89,8 @@ public partial class ParticleModuleEventReceiverSpawn : BmSDK.Engine.ParticleMod
     }
 
     /// <summary>
-    /// BoolProperty: bUsePSysLocation
+    /// If TRUE, use the location of the particle system component for spawning.
+    /// if FALSE (default), use the location of the particle event.
     /// </summary>
     public unsafe bool bUsePSysLocation
     {
@@ -103,7 +99,8 @@ public partial class ParticleModuleEventReceiverSpawn : BmSDK.Engine.ParticleMod
     }
 
     /// <summary>
-    /// BoolProperty: bInheritVelocity
+    /// If TRUE, use the velocity of the dying particle as the start velocity of
+    /// the spawned particle.
     /// </summary>
     public unsafe bool bInheritVelocity
     {
@@ -112,7 +109,7 @@ public partial class ParticleModuleEventReceiverSpawn : BmSDK.Engine.ParticleMod
     }
 
     /// <summary>
-    /// StructProperty: InheritVelocityScale
+    /// If bInheritVelocity is TRUE, scale the velocity with this.
     /// </summary>
     public unsafe ref BmSDK.DistributionVector.FRawDistributionVector InheritVelocityScale
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.DistributionVector.FRawDistributionVector>(Ptr + 100);

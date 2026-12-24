@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK;
 
-/// <summary>
-/// Class: Linker<br/>
-/// (size = 324)
-/// (flags = 268435592)
-/// </summary>
 public partial class Linker : BmSDK.GameObject, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

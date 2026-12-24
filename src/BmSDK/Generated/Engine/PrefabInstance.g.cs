@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: PrefabInstance<br/>
-/// (size = 616)
-/// (flags = 142606482)
+/// An Actor representing an instance of a Prefab in a level.
 /// </summary>
 public partial class PrefabInstance : BmSDK.Engine.Actor, BmSDK.IGameObject
 {
@@ -79,7 +74,7 @@ public partial class PrefabInstance : BmSDK.Engine.Actor, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// ObjectProperty: TemplatePrefab
+    /// The prefab that this is an instance of.
     /// </summary>
     public unsafe BmSDK.Engine.Prefab TemplatePrefab
     {
@@ -88,7 +83,8 @@ public partial class PrefabInstance : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// IntProperty: TemplateVersion
+    /// The version of the Prefab that this is an instance of.
+    /// This allows us to detect if the prefab has changed, and the instance needs to be updated.
     /// </summary>
     public unsafe int TemplateVersion
     {
@@ -97,7 +93,7 @@ public partial class PrefabInstance : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// MapProperty: ArchetypeToInstanceMap
+    /// Mapping from archetypes in the source prefab (TemplatePrefab) to instances of those archetypes in this PrefabInstance.
     /// </summary>
     public unsafe BmSDK.TMap<object, object> /* TODO */ ArchetypeToInstanceMap
     {
@@ -106,7 +102,7 @@ public partial class PrefabInstance : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: SequenceInstance
+    /// Kismet sequence that was created for this PrefabInstance.
     /// </summary>
     public unsafe BmSDK.Engine.PrefabSequence SequenceInstance
     {
@@ -115,7 +111,7 @@ public partial class PrefabInstance : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// IntProperty: PI_PackageVersion
+    /// Contains the epic+licensee version that this PrefabInstance's package was saved with.
     /// </summary>
     public unsafe int PI_PackageVersion
     {
@@ -123,54 +119,36 @@ public partial class PrefabInstance : BmSDK.Engine.Actor, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 500); }
     }
 
-    /// <summary>
-    /// IntProperty: PI_LicenseePackageVersion
-    /// </summary>
     public unsafe int PI_LicenseePackageVersion
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 504); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 504); }
     }
 
-    /// <summary>
-    /// ArrayProperty: PI_Bytes
-    /// </summary>
     public unsafe BmSDK.TArray<byte> PI_Bytes
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<byte>>(Ptr + 508); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 508); }
     }
 
-    /// <summary>
-    /// ArrayProperty: PI_CompleteObjects
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.GameObject> PI_CompleteObjects
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.GameObject>>(Ptr + 520); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 520); }
     }
 
-    /// <summary>
-    /// ArrayProperty: PI_ReferencedObjects
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.GameObject> PI_ReferencedObjects
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.GameObject>>(Ptr + 532); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 532); }
     }
 
-    /// <summary>
-    /// ArrayProperty: PI_SavedNames
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.FString> PI_SavedNames
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.FString>>(Ptr + 544); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 544); }
     }
 
-    /// <summary>
-    /// MapProperty: PI_ObjectMap
-    /// </summary>
     public unsafe BmSDK.TMap<object, object> /* TODO */ PI_ObjectMap
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TMap<object, object> /* TODO */>(Ptr + 556); }

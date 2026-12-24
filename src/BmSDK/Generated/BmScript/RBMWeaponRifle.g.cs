@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RBMWeaponRifle<br/>
-/// (size = 1116)
-/// (flags = 8388658)
-/// </summary>
 public partial class RBMWeaponRifle : BmSDK.BmGame.RBMWeaponRiflePredBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBMWeaponRifle : BmSDK.BmGame.RBMWeaponRiflePredBase, BmSDK
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_SetupWeaponAudio;
-    /// <summary>
-    /// Function: SetupWeaponAudio
-    /// </summary>
     public unsafe override void SetupWeaponAudio()
     {
         if (__name_SetupWeaponAudio.Index == 0) __name_SetupWeaponAudio = new("SetupWeaponAudio");
@@ -92,9 +81,6 @@ public partial class RBMWeaponRifle : BmSDK.BmGame.RBMWeaponRiflePredBase, BmSDK
     }
 
     private static BmSDK.FName __name_CreateWeaponConfig;
-    /// <summary>
-    /// Function: CreateWeaponConfig
-    /// </summary>
     public unsafe override BmSDK.BmGame.RWeaponConfig CreateWeaponConfig(BmSDK.GameObject NewOwner)
     {
         if (__name_CreateWeaponConfig.Index == 0) __name_CreateWeaponConfig = new("CreateWeaponConfig");

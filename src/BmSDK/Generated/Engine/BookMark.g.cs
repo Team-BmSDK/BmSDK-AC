@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: BookMark<br/>
-/// (size = 68)
-/// (flags = 134217874)
+/// A camera position the current level.
 /// </summary>
 public partial class BookMark : BmSDK.GameObject, BmSDK.IGameObject
 {
@@ -79,14 +74,11 @@ public partial class BookMark : BmSDK.GameObject, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// StructProperty: Location
+    /// Camera position/rotation
     /// </summary>
     public unsafe ref System.Numerics.Vector3 Location
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 44);
 
-    /// <summary>
-    /// StructProperty: Rotation
-    /// </summary>
     public unsafe ref BmSDK.Rotator Rotation
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Rotator>(Ptr + 56);
 }

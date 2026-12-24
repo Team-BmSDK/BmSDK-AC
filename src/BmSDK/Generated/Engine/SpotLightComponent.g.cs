@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: SpotLightComponent<br/>
-/// (size = 548)
-/// (flags = 144707730)
-/// </summary>
 public partial class SpotLightComponent : BmSDK.Engine.PointLightComponent, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class SpotLightComponent : BmSDK.Engine.PointLightComponent, BmSD
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_SetAngleAndRadius;
-    /// <summary>
-    /// Function: SetAngleAndRadius
-    /// </summary>
     public unsafe virtual void SetAngleAndRadius(float NewInnerConeAngle, float NewOuterConeAngle, float NewRadius)
     {
         if (__fn_SetAngleAndRadius?.IsValid != true) __fn_SetAngleAndRadius = this.FindFunction("SetAngleAndRadius", true);
@@ -102,9 +91,6 @@ public partial class SpotLightComponent : BmSDK.Engine.PointLightComponent, BmSD
     }
 
     private static BmSDK.Function __fn_SetRotation;
-    /// <summary>
-    /// Function: SetRotation
-    /// </summary>
     public unsafe virtual void SetRotation(BmSDK.Rotator NewRotation)
     {
         if (__fn_SetRotation?.IsValid != true) __fn_SetRotation = this.FindFunction("SetRotation", true);
@@ -122,18 +108,12 @@ public partial class SpotLightComponent : BmSDK.Engine.PointLightComponent, BmSD
         return;
     }
 
-    /// <summary>
-    /// FloatProperty: InnerConeAngle
-    /// </summary>
     public unsafe float InnerConeAngle
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 516); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 516); }
     }
 
-    /// <summary>
-    /// FloatProperty: OuterConeAngle
-    /// </summary>
     public unsafe float OuterConeAngle
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 520); }
@@ -141,7 +121,7 @@ public partial class SpotLightComponent : BmSDK.Engine.PointLightComponent, BmSD
     }
 
     /// <summary>
-    /// FloatProperty: LightShaftConeAngle
+    /// Angle from the spot direction that pixels must be in to affect light shafts from this light.
     /// </summary>
     public unsafe float LightShaftConeAngle
     {
@@ -149,27 +129,18 @@ public partial class SpotLightComponent : BmSDK.Engine.PointLightComponent, BmSD
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 524); }
     }
 
-    /// <summary>
-    /// ComponentProperty: PreviewInnerCone
-    /// </summary>
     public unsafe BmSDK.Engine.DrawLightConeComponent PreviewInnerCone
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.DrawLightConeComponent>(Ptr + 528); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 528); }
     }
 
-    /// <summary>
-    /// ComponentProperty: PreviewOuterCone
-    /// </summary>
     public unsafe BmSDK.Engine.DrawLightConeComponent PreviewOuterCone
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.DrawLightConeComponent>(Ptr + 532); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 532); }
     }
 
-    /// <summary>
-    /// StructProperty: Rotation
-    /// </summary>
     public unsafe ref BmSDK.Rotator Rotation
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Rotator>(Ptr + 536);
 }

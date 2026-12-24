@@ -1,12 +1,8 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: Teleporter<br/>
-/// (size = 668)
-/// (flags = 142606994)
+/// Teleports actors either between different teleporters within a level
+/// or to matching teleporters on other levels, or to general Internet URLs.
 /// </summary>
 public partial class Teleporter : BmSDK.Engine.NavigationPoint, BmSDK.IGameObject
 {
@@ -78,18 +74,12 @@ public partial class Teleporter : BmSDK.Engine.NavigationPoint, BmSDK.IGameObjec
         where TComponent : class, Framework.IScriptComponent<Teleporter>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// StrProperty: URL
-    /// </summary>
     public unsafe BmSDK.FString URL
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 628); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 628); }
     }
 
-    /// <summary>
-    /// NameProperty: ProductRequired
-    /// </summary>
     public unsafe BmSDK.FName ProductRequired
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 640); }
@@ -97,7 +87,7 @@ public partial class Teleporter : BmSDK.Engine.NavigationPoint, BmSDK.IGameObjec
     }
 
     /// <summary>
-    /// BoolProperty: bChangesVelocity
+    /// Set velocity to TargetVelocity.
     /// </summary>
     public unsafe bool bChangesVelocity
     {
@@ -106,7 +96,7 @@ public partial class Teleporter : BmSDK.Engine.NavigationPoint, BmSDK.IGameObjec
     }
 
     /// <summary>
-    /// BoolProperty: bChangesYaw
+    /// Sets yaw to teleporter's Rotation.Yaw
     /// </summary>
     public unsafe bool bChangesYaw
     {
@@ -115,7 +105,7 @@ public partial class Teleporter : BmSDK.Engine.NavigationPoint, BmSDK.IGameObjec
     }
 
     /// <summary>
-    /// BoolProperty: bReversesX
+    /// Reverses X-component of velocity.
     /// </summary>
     public unsafe bool bReversesX
     {
@@ -124,7 +114,7 @@ public partial class Teleporter : BmSDK.Engine.NavigationPoint, BmSDK.IGameObjec
     }
 
     /// <summary>
-    /// BoolProperty: bReversesY
+    /// Reverses Y-component of velocity.
     /// </summary>
     public unsafe bool bReversesY
     {
@@ -133,7 +123,7 @@ public partial class Teleporter : BmSDK.Engine.NavigationPoint, BmSDK.IGameObjec
     }
 
     /// <summary>
-    /// BoolProperty: bReversesZ
+    /// Reverses Z-component of velocity.
     /// </summary>
     public unsafe bool bReversesZ
     {
@@ -142,7 +132,7 @@ public partial class Teleporter : BmSDK.Engine.NavigationPoint, BmSDK.IGameObjec
     }
 
     /// <summary>
-    /// BoolProperty: bEnabled
+    /// Teleporter is turned on;
     /// </summary>
     public unsafe bool bEnabled
     {
@@ -151,7 +141,7 @@ public partial class Teleporter : BmSDK.Engine.NavigationPoint, BmSDK.IGameObjec
     }
 
     /// <summary>
-    /// BoolProperty: bCanTeleportVehicles
+    /// whether this Teleporter works on vehicles
     /// </summary>
     public unsafe bool bCanTeleportVehicles
     {
@@ -160,14 +150,11 @@ public partial class Teleporter : BmSDK.Engine.NavigationPoint, BmSDK.IGameObjec
     }
 
     /// <summary>
-    /// StructProperty: TargetVelocity
+    /// If bChangesVelocity, set target's velocity to this.
     /// </summary>
     public unsafe ref System.Numerics.Vector3 TargetVelocity
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 652);
 
-    /// <summary>
-    /// FloatProperty: LastFired
-    /// </summary>
     public unsafe float LastFired
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 664); }

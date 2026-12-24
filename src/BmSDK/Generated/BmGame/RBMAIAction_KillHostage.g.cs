@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RBMAIAction_KillHostage<br/>
-/// (size = 592)
-/// (flags = 8388626)
-/// </summary>
 public partial class RBMAIAction_KillHostage : BmSDK.BmGame.RBMAIAction, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBMAIAction_KillHostage : BmSDK.BmGame.RBMAIAction, BmSDK.I
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_HandlesGlance;
-    /// <summary>
-    /// Function: HandlesGlance
-    /// </summary>
     public unsafe override bool HandlesGlance()
     {
         if (__name_HandlesGlance.Index == 0) __name_HandlesGlance = new("HandlesGlance");
@@ -92,9 +81,6 @@ public partial class RBMAIAction_KillHostage : BmSDK.BmGame.RBMAIAction, BmSDK.I
     }
 
     private static BmSDK.Function __fn_TriggerGameOver;
-    /// <summary>
-    /// Function: TriggerGameOver
-    /// </summary>
     public unsafe virtual void TriggerGameOver()
     {
         if (__fn_TriggerGameOver?.IsValid != true) __fn_TriggerGameOver = this.FindFunction("TriggerGameOver", true);
@@ -105,9 +91,6 @@ public partial class RBMAIAction_KillHostage : BmSDK.BmGame.RBMAIAction, BmSDK.I
     }
 
     private static BmSDK.FName __name_GunStop;
-    /// <summary>
-    /// Function: GunStop
-    /// </summary>
     public unsafe virtual void GunStop()
     {
         if (__name_GunStop.Index == 0) __name_GunStop = new("GunStop");
@@ -118,9 +101,6 @@ public partial class RBMAIAction_KillHostage : BmSDK.BmGame.RBMAIAction, BmSDK.I
     }
 
     private static BmSDK.Function __fn_GunStart;
-    /// <summary>
-    /// Function: GunStart
-    /// </summary>
     public unsafe virtual void GunStart()
     {
         if (__fn_GunStart?.IsValid != true) __fn_GunStart = this.FindFunction("GunStart", true);
@@ -131,9 +111,6 @@ public partial class RBMAIAction_KillHostage : BmSDK.BmGame.RBMAIAction, BmSDK.I
     }
 
     private static BmSDK.FName __name_ActionTick;
-    /// <summary>
-    /// Function: ActionTick
-    /// </summary>
     public unsafe override BmSDK.BmGame.RBMAIAction.ActionTickResult ActionTick(float DeltaTime)
     {
         if (__name_ActionTick.Index == 0) __name_ActionTick = new("ActionTick");
@@ -145,9 +122,6 @@ public partial class RBMAIAction_KillHostage : BmSDK.BmGame.RBMAIAction, BmSDK.I
     }
 
     private static BmSDK.Function __fn_PlayKill;
-    /// <summary>
-    /// Function: PlayKill
-    /// </summary>
     public unsafe virtual void PlayKill(System.Numerics.Vector3 KillLoc, BmSDK.BmGame.RPawnFriendly TargetHostage)
     {
         if (__fn_PlayKill?.IsValid != true) __fn_PlayKill = this.FindFunction("PlayKill", true);
@@ -160,9 +134,6 @@ public partial class RBMAIAction_KillHostage : BmSDK.BmGame.RBMAIAction, BmSDK.I
     }
 
     private static BmSDK.FName __name_OnDeactivate;
-    /// <summary>
-    /// Function: OnDeactivate
-    /// </summary>
     public unsafe override void OnDeactivate()
     {
         if (__name_OnDeactivate.Index == 0) __name_OnDeactivate = new("OnDeactivate");
@@ -173,9 +144,6 @@ public partial class RBMAIAction_KillHostage : BmSDK.BmGame.RBMAIAction, BmSDK.I
     }
 
     private static BmSDK.FName __name_OnActivate;
-    /// <summary>
-    /// Function: OnActivate
-    /// </summary>
     public unsafe override void OnActivate()
     {
         if (__name_OnActivate.Index == 0) __name_OnActivate = new("OnActivate");
@@ -186,9 +154,6 @@ public partial class RBMAIAction_KillHostage : BmSDK.BmGame.RBMAIAction, BmSDK.I
     }
 
     private static BmSDK.Function __fn_SetSpottedPlayer;
-    /// <summary>
-    /// Function: SetSpottedPlayer
-    /// </summary>
     public unsafe virtual void SetSpottedPlayer(BmSDK.BmGame.RPlayerController NewPC)
     {
         if (__fn_SetSpottedPlayer?.IsValid != true) __fn_SetSpottedPlayer = this.FindFunction("SetSpottedPlayer", true);
@@ -200,9 +165,6 @@ public partial class RBMAIAction_KillHostage : BmSDK.BmGame.RBMAIAction, BmSDK.I
     }
 
     private static BmSDK.Function __fn_SetHostage;
-    /// <summary>
-    /// Function: SetHostage
-    /// </summary>
     public unsafe virtual void SetHostage(BmSDK.BmGame.RPawnFriendly NewHostage)
     {
         if (__fn_SetHostage?.IsValid != true) __fn_SetHostage = this.FindFunction("SetHostage", true);
@@ -213,63 +175,42 @@ public partial class RBMAIAction_KillHostage : BmSDK.BmGame.RBMAIAction, BmSDK.I
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: Hostage
-    /// </summary>
     public unsafe BmSDK.BmGame.RPawnFriendly Hostage
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPawnFriendly>(Ptr + 572); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 572); }
     }
 
-    /// <summary>
-    /// ObjectProperty: PC
-    /// </summary>
     public unsafe BmSDK.BmGame.RPlayerController PC
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPlayerController>(Ptr + 576); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 576); }
     }
 
-    /// <summary>
-    /// BoolProperty: bTriggeredAnim
-    /// </summary>
     public unsafe bool bTriggeredAnim
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 580) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 580); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 580); }
     }
 
-    /// <summary>
-    /// BoolProperty: bWaitingForSlowDown
-    /// </summary>
     public unsafe bool bWaitingForSlowDown
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 580) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 580); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 580); }
     }
 
-    /// <summary>
-    /// BoolProperty: bNotifiedDeath
-    /// </summary>
     public unsafe bool bNotifiedDeath
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 580) & 4) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 580); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 580); }
     }
 
-    /// <summary>
-    /// FloatProperty: HoldSlowTimer
-    /// </summary>
     public unsafe float HoldSlowTimer
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 584); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 584); }
     }
 
-    /// <summary>
-    /// StructProperty: KillAnimID
-    /// </summary>
     public unsafe ref BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId KillAnimID
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId>(Ptr + 588);
 }

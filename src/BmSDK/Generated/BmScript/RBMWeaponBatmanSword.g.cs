@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RBMWeaponBatmanSword<br/>
-/// (size = 960)
-/// (flags = 8388658)
-/// </summary>
 public partial class RBMWeaponBatmanSword : BmSDK.BmGame.RBMWeapon, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBMWeaponBatmanSword : BmSDK.BmGame.RBMWeapon, BmSDK.IGameO
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_CreateWeaponConfig;
-    /// <summary>
-    /// Function: CreateWeaponConfig
-    /// </summary>
     public unsafe override BmSDK.BmGame.RWeaponConfig CreateWeaponConfig(BmSDK.GameObject NewOwner)
     {
         if (__name_CreateWeaponConfig.Index == 0) __name_CreateWeaponConfig = new("CreateWeaponConfig");
@@ -93,9 +82,6 @@ public partial class RBMWeaponBatmanSword : BmSDK.BmGame.RBMWeapon, BmSDK.IGameO
     }
 
     private static BmSDK.FName __name_ItemRemovedFromInvManager;
-    /// <summary>
-    /// Function: ItemRemovedFromInvManager
-    /// </summary>
     public unsafe override void ItemRemovedFromInvManager()
     {
         if (__name_ItemRemovedFromInvManager.Index == 0) __name_ItemRemovedFromInvManager = new("ItemRemovedFromInvManager");
@@ -106,9 +92,6 @@ public partial class RBMWeaponBatmanSword : BmSDK.BmGame.RBMWeapon, BmSDK.IGameO
     }
 
     private static BmSDK.FName __name_GivenTo;
-    /// <summary>
-    /// Function: GivenTo
-    /// </summary>
     public unsafe override void GivenTo(BmSDK.Engine.Pawn thisPawn, bool bDoNotActivate = default)
     {
         if (__name_GivenTo.Index == 0) __name_GivenTo = new("GivenTo");
@@ -121,9 +104,6 @@ public partial class RBMWeaponBatmanSword : BmSDK.BmGame.RBMWeapon, BmSDK.IGameO
     }
 
     private static BmSDK.FName __name_PostBeginPlay;
-    /// <summary>
-    /// Function: PostBeginPlay
-    /// </summary>
     public unsafe override void PostBeginPlay()
     {
         if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");

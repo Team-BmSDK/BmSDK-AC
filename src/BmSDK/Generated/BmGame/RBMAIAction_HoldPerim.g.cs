@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RBMAIAction_HoldPerim<br/>
-/// (size = 632)
-/// (flags = 8388626)
-/// </summary>
 public partial class RBMAIAction_HoldPerim : BmSDK.BmGame.RBMAIAction, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBMAIAction_HoldPerim : BmSDK.BmGame.RBMAIAction, BmSDK.IGa
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_ActionTick;
-    /// <summary>
-    /// Function: ActionTick
-    /// </summary>
     public unsafe override BmSDK.BmGame.RBMAIAction.ActionTickResult ActionTick(float DeltaTime)
     {
         if (__name_ActionTick.Index == 0) __name_ActionTick = new("ActionTick");
@@ -93,9 +82,6 @@ public partial class RBMAIAction_HoldPerim : BmSDK.BmGame.RBMAIAction, BmSDK.IGa
     }
 
     private static BmSDK.Function __fn_PlayLookAnim;
-    /// <summary>
-    /// Function: PlayLookAnim
-    /// </summary>
     public unsafe virtual void PlayLookAnim(BmSDK.FName AnimName)
     {
         if (__fn_PlayLookAnim?.IsValid != true) __fn_PlayLookAnim = this.FindFunction("PlayLookAnim", true);
@@ -107,9 +93,6 @@ public partial class RBMAIAction_HoldPerim : BmSDK.BmGame.RBMAIAction, BmSDK.IGa
     }
 
     private static BmSDK.Function __fn_GetLookOutAnim;
-    /// <summary>
-    /// Function: GetLookOutAnim
-    /// </summary>
     public unsafe virtual BmSDK.FName GetLookOutAnim()
     {
         if (__fn_GetLookOutAnim?.IsValid != true) __fn_GetLookOutAnim = this.FindFunction("GetLookOutAnim", true);
@@ -120,9 +103,6 @@ public partial class RBMAIAction_HoldPerim : BmSDK.BmGame.RBMAIAction, BmSDK.IGa
     }
 
     private static BmSDK.Function __fn_CentrePointIsOnRight;
-    /// <summary>
-    /// Function: CentrePointIsOnRight
-    /// </summary>
     public unsafe virtual bool CentrePointIsOnRight()
     {
         if (__fn_CentrePointIsOnRight?.IsValid != true) __fn_CentrePointIsOnRight = this.FindFunction("CentrePointIsOnRight", true);
@@ -133,9 +113,6 @@ public partial class RBMAIAction_HoldPerim : BmSDK.BmGame.RBMAIAction, BmSDK.IGa
     }
 
     private static BmSDK.FName __name_OnActivate;
-    /// <summary>
-    /// Function: OnActivate
-    /// </summary>
     public unsafe override void OnActivate()
     {
         if (__name_OnActivate.Index == 0) __name_OnActivate = new("OnActivate");
@@ -146,9 +123,6 @@ public partial class RBMAIAction_HoldPerim : BmSDK.BmGame.RBMAIAction, BmSDK.IGa
     }
 
     private static BmSDK.Function __fn_SetPoints;
-    /// <summary>
-    /// Function: SetPoints
-    /// </summary>
     public unsafe virtual void SetPoints(System.Numerics.Vector3 NewCentre, BmSDK.TArray<System.Numerics.Vector3> NewWatch)
     {
         if (__fn_SetPoints?.IsValid != true) __fn_SetPoints = this.FindFunction("SetPoints", true);
@@ -160,63 +134,39 @@ public partial class RBMAIAction_HoldPerim : BmSDK.BmGame.RBMAIAction, BmSDK.IGa
         return;
     }
 
-    /// <summary>
-    /// StructProperty: EventCentre
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 EventCentre
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 572);
 
-    /// <summary>
-    /// ArrayProperty: WatchPoint
-    /// </summary>
     public unsafe BmSDK.TArray<System.Numerics.Vector3> WatchPoint
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<System.Numerics.Vector3>>(Ptr + 584); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 584); }
     }
 
-    /// <summary>
-    /// IntProperty: NumAimsBeforeAnim
-    /// </summary>
     public unsafe int NumAimsBeforeAnim
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 596); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 596); }
     }
 
-    /// <summary>
-    /// FloatProperty: ReAimTimer
-    /// </summary>
     public unsafe float ReAimTimer
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 600); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 600); }
     }
 
-    /// <summary>
-    /// StructProperty: WatchAimAt
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 WatchAimAt
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 604);
 
-    /// <summary>
-    /// StructProperty: LookOutAnim
-    /// </summary>
     public unsafe ref BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId LookOutAnim
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId>(Ptr + 616);
 
-    /// <summary>
-    /// NameProperty: LookOutAimName
-    /// </summary>
     public unsafe BmSDK.FName LookOutAimName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 620); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 620); }
     }
 
-    /// <summary>
-    /// BoolProperty: bLookBack
-    /// </summary>
     public unsafe bool bLookBack
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 628) & 1) != 0; }

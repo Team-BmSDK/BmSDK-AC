@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: SeqAct_SetMatInstVectorParam<br/>
-/// (size = 236)
-/// (flags = 134226066)
-/// </summary>
 public partial class SeqAct_SetMatInstVectorParam : BmSDK.Engine.SequenceAction, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -80,8 +72,14 @@ public partial class SeqAct_SetMatInstVectorParam : BmSDK.Engine.SequenceAction,
 
     private static BmSDK.Function __fn_GetObjClassVersion;
     /// <summary>
-    /// Function: GetObjClassVersion
+    /// Return the version number for this class. Child classes should increment this method by calling Super then adding
+    /// a individual class version to the result. When a class is first created, the number should be 0; each time one of the
+    /// link arrays is modified (VariableLinks, OutputLinks, InputLinks, etc.), the number that is added to the result of
+    /// Super.GetObjClassVersion() should be incremented by 1.
     /// </summary>
+    /// <returns>
+    /// the version number for this specific class.
+    /// </returns>
     public unsafe static int GetObjClassVersion()
     {
         if (__fn_GetObjClassVersion?.IsValid != true) __fn_GetObjClassVersion = StaticClass().DefaultObject.FindFunction("GetObjClassVersion", true);
@@ -91,33 +89,21 @@ public partial class SeqAct_SetMatInstVectorParam : BmSDK.Engine.SequenceAction,
         return BmSDK.Framework.MarshalUtil.ToManaged<int>(paramsPtr + 0);
     }
 
-    /// <summary>
-    /// ObjectProperty: MatInst
-    /// </summary>
     public unsafe BmSDK.Engine.MaterialInstanceConstant MatInst
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.MaterialInstanceConstant>(Ptr + 204); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 204); }
     }
 
-    /// <summary>
-    /// NameProperty: ParamName
-    /// </summary>
     public unsafe BmSDK.FName ParamName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 208); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 208); }
     }
 
-    /// <summary>
-    /// StructProperty: VectorValue
-    /// </summary>
     public unsafe ref BmSDK.GameObject.FLinearColor VectorValue
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FLinearColor>(Ptr + 216);
 
-    /// <summary>
-    /// ObjectProperty: ObjectPosition
-    /// </summary>
     public unsafe BmSDK.GameObject ObjectPosition
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.GameObject>(Ptr + 232); }

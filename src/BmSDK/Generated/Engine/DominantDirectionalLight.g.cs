@@ -1,12 +1,8 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: DominantDirectionalLight<br/>
-/// (size = 444)
-/// (flags = 142606482)
+/// Dominant version of DirectionalLight that generates static shadow maps.
+/// There can only be one!
 /// </summary>
 public partial class DominantDirectionalLight : BmSDK.Engine.DirectionalLight, BmSDK.IGameObject
 {

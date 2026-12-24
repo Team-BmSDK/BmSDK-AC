@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RVantagePointGrappleCamera<br/>
-/// (size = 928)
-/// (flags = 10485778)
-/// </summary>
 public partial class RVantagePointGrappleCamera : BmSDK.BmGame.RCameraActor, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RVantagePointGrappleCamera : BmSDK.BmGame.RCameraActor, BmS
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_FreezeCamera;
-    /// <summary>
-    /// Function: FreezeCamera
-    /// </summary>
     public unsafe virtual void FreezeCamera()
     {
         if (__fn_FreezeCamera?.IsValid != true) __fn_FreezeCamera = this.FindFunction("FreezeCamera", true);
@@ -92,9 +81,6 @@ public partial class RVantagePointGrappleCamera : BmSDK.BmGame.RCameraActor, BmS
     }
 
     private static BmSDK.FName __name_Tick;
-    /// <summary>
-    /// Function: Tick
-    /// </summary>
     public unsafe override void Tick(float DeltaTime)
     {
         if (__name_Tick.Index == 0) __name_Tick = new("Tick");
@@ -106,9 +92,6 @@ public partial class RVantagePointGrappleCamera : BmSDK.BmGame.RCameraActor, BmS
     }
 
     private static BmSDK.Function __fn_SetUpCamera;
-    /// <summary>
-    /// Function: SetUpCamera
-    /// </summary>
     public unsafe virtual void SetUpCamera(BmSDK.BmGame.RHidePoint VantagePoint)
     {
         if (__fn_SetUpCamera?.IsValid != true) __fn_SetUpCamera = this.FindFunction("SetUpCamera", true);
@@ -119,78 +102,48 @@ public partial class RVantagePointGrappleCamera : BmSDK.BmGame.RCameraActor, BmS
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: CurrentVantagePoint
-    /// </summary>
     public unsafe BmSDK.BmGame.RHidePoint CurrentVantagePoint
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RHidePoint>(Ptr + 864); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 864); }
     }
 
-    /// <summary>
-    /// StructProperty: SilentPredCameraOffset
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 SilentPredCameraOffset
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 868);
 
-    /// <summary>
-    /// StructProperty: CameraOffset
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 CameraOffset
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 880);
 
-    /// <summary>
-    /// FloatProperty: PlayerTargetWeight
-    /// </summary>
     public unsafe float PlayerTargetWeight
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 892); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 892); }
     }
 
-    /// <summary>
-    /// StructProperty: InitialDirection
-    /// </summary>
     public unsafe ref BmSDK.Rotator InitialDirection
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Rotator>(Ptr + 896);
 
-    /// <summary>
-    /// StructProperty: CameraRoot
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 CameraRoot
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 908);
 
-    /// <summary>
-    /// BoolProperty: bFrozen
-    /// </summary>
     public unsafe bool bFrozen
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 920) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 920); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 920); }
     }
 
-    /// <summary>
-    /// BoolProperty: bFirstFrame
-    /// </summary>
     public unsafe bool bFirstFrame
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 920) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 920); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 920); }
     }
 
-    /// <summary>
-    /// BoolProperty: bNoRotation
-    /// </summary>
     public unsafe bool bNoRotation
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 920) & 4) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 920); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 920); }
     }
 
-    /// <summary>
-    /// ObjectProperty: TargetActor
-    /// </summary>
     public unsafe BmSDK.Engine.Actor TargetActor
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Actor>(Ptr + 924); }

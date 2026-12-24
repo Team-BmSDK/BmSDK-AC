@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RBMCombatPoint_FireExOnSide<br/>
-/// (size = 536)
-/// (flags = 8389138)
-/// </summary>
 public partial class RBMCombatPoint_FireExOnSide : BmSDK.BmScript.RBMCombatPoint_FireExUpright, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBMCombatPoint_FireExOnSide : BmSDK.BmScript.RBMCombatPoint
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_GetAnimInfo_AimAtLocation;
-    /// <summary>
-    /// Function: GetAnimInfo_AimAtLocation
-    /// </summary>
     public unsafe override System.Numerics.Vector3 GetAnimInfo_AimAtLocation()
     {
         if (__name_GetAnimInfo_AimAtLocation.Index == 0) __name_GetAnimInfo_AimAtLocation = new("GetAnimInfo_AimAtLocation");
@@ -92,9 +81,6 @@ public partial class RBMCombatPoint_FireExOnSide : BmSDK.BmScript.RBMCombatPoint
     }
 
     private static BmSDK.FName __name_GetAnimInfo_Name;
-    /// <summary>
-    /// Function: GetAnimInfo_Name
-    /// </summary>
     public unsafe override BmSDK.FName GetAnimInfo_Name()
     {
         if (__name_GetAnimInfo_Name.Index == 0) __name_GetAnimInfo_Name = new("GetAnimInfo_Name");

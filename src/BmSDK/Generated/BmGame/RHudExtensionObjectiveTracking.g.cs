@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RHudExtensionObjectiveTracking<br/>
-/// (size = 188)
-/// (flags = 18)
-/// </summary>
 public partial class RHudExtensionObjectiveTracking : BmSDK.BmGame.RHudExtension, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RHudExtensionObjectiveTracking : BmSDK.BmGame.RHudExtension
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_DrawHUD;
-    /// <summary>
-    /// Function: DrawHUD
-    /// </summary>
     public unsafe virtual void DrawHUD(BmSDK.Engine.Canvas Canvas)
     {
         if (__fn_DrawHUD?.IsValid != true) __fn_DrawHUD = this.FindFunction("DrawHUD", true);
@@ -93,9 +82,6 @@ public partial class RHudExtensionObjectiveTracking : BmSDK.BmGame.RHudExtension
     }
 
     private static BmSDK.Function __fn_JustShowDistance;
-    /// <summary>
-    /// Function: JustShowDistance
-    /// </summary>
     public unsafe virtual void JustShowDistance(int distance_to_target)
     {
         if (__fn_JustShowDistance?.IsValid != true) __fn_JustShowDistance = this.FindFunction("JustShowDistance", true);
@@ -107,9 +93,6 @@ public partial class RHudExtensionObjectiveTracking : BmSDK.BmGame.RHudExtension
     }
 
     private static BmSDK.Function __fn_SetReticleScreenLocation;
-    /// <summary>
-    /// Function: SetReticleScreenLocation
-    /// </summary>
     public unsafe virtual void SetReticleScreenLocation(float screen_x, float screen_y)
     {
         if (__fn_SetReticleScreenLocation?.IsValid != true) __fn_SetReticleScreenLocation = this.FindFunction("SetReticleScreenLocation", true);
@@ -122,9 +105,6 @@ public partial class RHudExtensionObjectiveTracking : BmSDK.BmGame.RHudExtension
     }
 
     private static BmSDK.FName __name_Close;
-    /// <summary>
-    /// Function: Close
-    /// </summary>
     public unsafe override void Close()
     {
         if (__name_Close.Index == 0) __name_Close = new("Close");
@@ -135,9 +115,6 @@ public partial class RHudExtensionObjectiveTracking : BmSDK.BmGame.RHudExtension
     }
 
     private static BmSDK.FName __name_Init;
-    /// <summary>
-    /// Function: Init
-    /// </summary>
     public unsafe override bool Init(BmSDK.BmGame.RPlayerController _RPC, BmSDK.FString _ExtensionName, BmSDK.FString _ExtensionPath)
     {
         if (__name_Init.Index == 0) __name_Init = new("Init");
@@ -150,51 +127,33 @@ public partial class RHudExtensionObjectiveTracking : BmSDK.BmGame.RHudExtension
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 28);
     }
 
-    /// <summary>
-    /// ObjectProperty: MovieInfo
-    /// </summary>
     public unsafe BmSDK.GFxUI.SwfMovie MovieInfo
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.GFxUI.SwfMovie>(Ptr + 132); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 132); }
     }
 
-    /// <summary>
-    /// StructProperty: vScreenPos
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 vScreenPos
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 136);
 
-    /// <summary>
-    /// FloatProperty: fProximityToBatman
-    /// </summary>
     public unsafe float fProximityToBatman
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 148); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 148); }
     }
 
-    /// <summary>
-    /// StrProperty: CachedFunction_SetReticleScreenLocation
-    /// </summary>
     public unsafe BmSDK.FString CachedFunction_SetReticleScreenLocation
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 152); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 152); }
     }
 
-    /// <summary>
-    /// StrProperty: CachedFunction_FirePulse
-    /// </summary>
     public unsafe BmSDK.FString CachedFunction_FirePulse
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 164); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 164); }
     }
 
-    /// <summary>
-    /// StrProperty: CachedFunction_JustShowDistance
-    /// </summary>
     public unsafe BmSDK.FString CachedFunction_JustShowDistance
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 176); }

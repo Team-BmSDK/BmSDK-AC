@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RPawnVillainMadHatter<br/>
-/// (size = 3640)
-/// (flags = 10485814)
-/// </summary>
 public partial class RPawnVillainMadHatter : BmSDK.BmGame.RPawnVillainMadHatterBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RPawnVillainMadHatter : BmSDK.BmGame.RPawnVillainMadHatterB
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_ShouldCombatantLockDoors;
-    /// <summary>
-    /// Function: ShouldCombatantLockDoors
-    /// </summary>
     public unsafe override bool ShouldCombatantLockDoors()
     {
         if (__name_ShouldCombatantLockDoors.Index == 0) __name_ShouldCombatantLockDoors = new("ShouldCombatantLockDoors");
@@ -92,9 +81,6 @@ public partial class RPawnVillainMadHatter : BmSDK.BmGame.RPawnVillainMadHatterB
     }
 
     private static BmSDK.FName __name_CreateBasicWeaponConfig;
-    /// <summary>
-    /// Function: CreateBasicWeaponConfig
-    /// </summary>
     public unsafe override BmSDK.BmGame.RWeaponConfig CreateBasicWeaponConfig(BmSDK.GameObject NewOwner, BmSDK.TArray<BmSDK.Engine.AnimSet> AnimSets, BmSDK.Engine.AnimSet TurnAnimSet = default)
     {
         if (__name_CreateBasicWeaponConfig.Index == 0) __name_CreateBasicWeaponConfig = new("CreateBasicWeaponConfig");
@@ -108,9 +94,6 @@ public partial class RPawnVillainMadHatter : BmSDK.BmGame.RPawnVillainMadHatterB
     }
 
     private static BmSDK.Function __fn_KeepInView;
-    /// <summary>
-    /// Function: KeepInView
-    /// </summary>
     public unsafe virtual void KeepInView(BmSDK.Engine.Actor Pawn, float MaxYaw = default)
     {
         if (__fn_KeepInView?.IsValid != true) __fn_KeepInView = this.FindFunction("KeepInView", true);
@@ -123,9 +106,6 @@ public partial class RPawnVillainMadHatter : BmSDK.BmGame.RPawnVillainMadHatterB
     }
 
     private static BmSDK.Function __fn_UpdateKeepInViewTarget;
-    /// <summary>
-    /// Function: UpdateKeepInViewTarget
-    /// </summary>
     public unsafe virtual void UpdateKeepInViewTarget()
     {
         if (__fn_UpdateKeepInViewTarget?.IsValid != true) __fn_UpdateKeepInViewTarget = this.FindFunction("UpdateKeepInViewTarget", true);
@@ -136,9 +116,6 @@ public partial class RPawnVillainMadHatter : BmSDK.BmGame.RPawnVillainMadHatterB
     }
 
     private static BmSDK.Function __fn_EnableKeepInView;
-    /// <summary>
-    /// Function: EnableKeepInView
-    /// </summary>
     public unsafe virtual void EnableKeepInView()
     {
         if (__fn_EnableKeepInView?.IsValid != true) __fn_EnableKeepInView = this.FindFunction("EnableKeepInView", true);
@@ -149,9 +126,6 @@ public partial class RPawnVillainMadHatter : BmSDK.BmGame.RPawnVillainMadHatterB
     }
 
     private static BmSDK.FName __name_Died;
-    /// <summary>
-    /// Function: Died
-    /// </summary>
     public unsafe override bool Died(BmSDK.Engine.Controller Killer, BmSDK.Class DamageType, System.Numerics.Vector3 HitLocation)
     {
         if (__name_Died.Index == 0) __name_Died = new("Died");
@@ -165,9 +139,6 @@ public partial class RPawnVillainMadHatter : BmSDK.BmGame.RPawnVillainMadHatterB
     }
 
     private static BmSDK.Function __fn_TriggerDespawnFX;
-    /// <summary>
-    /// Function: TriggerDespawnFX
-    /// </summary>
     public unsafe virtual void TriggerDespawnFX()
     {
         if (__fn_TriggerDespawnFX?.IsValid != true) __fn_TriggerDespawnFX = this.FindFunction("TriggerDespawnFX", true);
@@ -178,9 +149,6 @@ public partial class RPawnVillainMadHatter : BmSDK.BmGame.RPawnVillainMadHatterB
     }
 
     private static BmSDK.Function __fn_AllOver;
-    /// <summary>
-    /// Function: AllOver
-    /// </summary>
     public unsafe virtual void AllOver()
     {
         if (__fn_AllOver?.IsValid != true) __fn_AllOver = this.FindFunction("AllOver", true);
@@ -191,9 +159,6 @@ public partial class RPawnVillainMadHatter : BmSDK.BmGame.RPawnVillainMadHatterB
     }
 
     private static BmSDK.Function __fn_HideMask;
-    /// <summary>
-    /// Function: HideMask
-    /// </summary>
     public unsafe virtual void HideMask()
     {
         if (__fn_HideMask?.IsValid != true) __fn_HideMask = this.FindFunction("HideMask", true);
@@ -204,9 +169,6 @@ public partial class RPawnVillainMadHatter : BmSDK.BmGame.RPawnVillainMadHatterB
     }
 
     private static BmSDK.Function __fn_ShowMask;
-    /// <summary>
-    /// Function: ShowMask
-    /// </summary>
     public unsafe virtual void ShowMask()
     {
         if (__fn_ShowMask?.IsValid != true) __fn_ShowMask = this.FindFunction("ShowMask", true);
@@ -217,9 +179,6 @@ public partial class RPawnVillainMadHatter : BmSDK.BmGame.RPawnVillainMadHatterB
     }
 
     private static BmSDK.Function __fn_StompHat;
-    /// <summary>
-    /// Function: StompHat
-    /// </summary>
     public unsafe virtual void StompHat()
     {
         if (__fn_StompHat?.IsValid != true) __fn_StompHat = this.FindFunction("StompHat", true);
@@ -230,9 +189,6 @@ public partial class RPawnVillainMadHatter : BmSDK.BmGame.RPawnVillainMadHatterB
     }
 
     private static BmSDK.Function __fn_SwapToNormalHead;
-    /// <summary>
-    /// Function: SwapToNormalHead
-    /// </summary>
     public unsafe virtual void SwapToNormalHead()
     {
         if (__fn_SwapToNormalHead?.IsValid != true) __fn_SwapToNormalHead = this.FindFunction("SwapToNormalHead", true);
@@ -243,9 +199,6 @@ public partial class RPawnVillainMadHatter : BmSDK.BmGame.RPawnVillainMadHatterB
     }
 
     private static BmSDK.Function __fn_StartEdgeFadeOut;
-    /// <summary>
-    /// Function: StartEdgeFadeOut
-    /// </summary>
     public unsafe virtual void StartEdgeFadeOut()
     {
         if (__fn_StartEdgeFadeOut?.IsValid != true) __fn_StartEdgeFadeOut = this.FindFunction("StartEdgeFadeOut", true);
@@ -256,9 +209,6 @@ public partial class RPawnVillainMadHatter : BmSDK.BmGame.RPawnVillainMadHatterB
     }
 
     private static BmSDK.Function __fn_TriggerTeleport;
-    /// <summary>
-    /// Function: TriggerTeleport
-    /// </summary>
     public unsafe virtual void TriggerTeleport()
     {
         if (__fn_TriggerTeleport?.IsValid != true) __fn_TriggerTeleport = this.FindFunction("TriggerTeleport", true);
@@ -269,9 +219,6 @@ public partial class RPawnVillainMadHatter : BmSDK.BmGame.RPawnVillainMadHatterB
     }
 
     private static BmSDK.Function __fn_StartEdgeFadeIn;
-    /// <summary>
-    /// Function: StartEdgeFadeIn
-    /// </summary>
     public unsafe virtual void StartEdgeFadeIn()
     {
         if (__fn_StartEdgeFadeIn?.IsValid != true) __fn_StartEdgeFadeIn = this.FindFunction("StartEdgeFadeIn", true);
@@ -282,9 +229,6 @@ public partial class RPawnVillainMadHatter : BmSDK.BmGame.RPawnVillainMadHatterB
     }
 
     private static BmSDK.Function __fn_SetTakedownable;
-    /// <summary>
-    /// Function: SetTakedownable
-    /// </summary>
     public unsafe virtual void SetTakedownable()
     {
         if (__fn_SetTakedownable?.IsValid != true) __fn_SetTakedownable = this.FindFunction("SetTakedownable", true);
@@ -295,9 +239,6 @@ public partial class RPawnVillainMadHatter : BmSDK.BmGame.RPawnVillainMadHatterB
     }
 
     private static BmSDK.FName __name_DamagedBy;
-    /// <summary>
-    /// Function: DamagedBy
-    /// </summary>
     public unsafe override BmSDK.BmGame.RPawnCombat.DamageResult DamagedBy(BmSDK.BmGame.RPawnCombat.FDamageInfo DmgInfo)
     {
         if (__name_DamagedBy.Index == 0) __name_DamagedBy = new("DamagedBy");
@@ -309,9 +250,6 @@ public partial class RPawnVillainMadHatter : BmSDK.BmGame.RPawnVillainMadHatterB
     }
 
     private static BmSDK.FName __name_ApplyFakeDamage;
-    /// <summary>
-    /// Function: ApplyFakeDamage
-    /// </summary>
     public unsafe override void ApplyFakeDamage()
     {
         if (__name_ApplyFakeDamage.Index == 0) __name_ApplyFakeDamage = new("ApplyFakeDamage");
@@ -322,9 +260,6 @@ public partial class RPawnVillainMadHatter : BmSDK.BmGame.RPawnVillainMadHatterB
     }
 
     private static BmSDK.FName __name_NotifyBatclawed;
-    /// <summary>
-    /// Function: NotifyBatclawed
-    /// </summary>
     public unsafe override void NotifyBatclawed()
     {
         if (__name_NotifyBatclawed.Index == 0) __name_NotifyBatclawed = new("NotifyBatclawed");
@@ -335,9 +270,6 @@ public partial class RPawnVillainMadHatter : BmSDK.BmGame.RPawnVillainMadHatterB
     }
 
     private static BmSDK.FName __name_Tick;
-    /// <summary>
-    /// Function: Tick
-    /// </summary>
     public unsafe override void Tick(float UpdateTime)
     {
         if (__name_Tick.Index == 0) __name_Tick = new("Tick");
@@ -349,9 +281,6 @@ public partial class RPawnVillainMadHatter : BmSDK.BmGame.RPawnVillainMadHatterB
     }
 
     private static BmSDK.Function __fn_CamShouldLookAtMe;
-    /// <summary>
-    /// Function: CamShouldLookAtMe
-    /// </summary>
     public unsafe virtual bool CamShouldLookAtMe()
     {
         if (__fn_CamShouldLookAtMe?.IsValid != true) __fn_CamShouldLookAtMe = this.FindFunction("CamShouldLookAtMe", true);
@@ -362,9 +291,6 @@ public partial class RPawnVillainMadHatter : BmSDK.BmGame.RPawnVillainMadHatterB
     }
 
     private static BmSDK.Function __fn_Init;
-    /// <summary>
-    /// Function: Init
-    /// </summary>
     public unsafe virtual void Init(BmSDK.BmScript.RSeqAct_MadHatterSpawner Seq, bool KOAble)
     {
         if (__fn_Init?.IsValid != true) __fn_Init = this.FindFunction("Init", true);
@@ -377,9 +303,6 @@ public partial class RPawnVillainMadHatter : BmSDK.BmGame.RPawnVillainMadHatterB
     }
 
     private static BmSDK.FName __name_CanRedirect;
-    /// <summary>
-    /// Function: CanRedirect
-    /// </summary>
     public unsafe override bool CanRedirect()
     {
         if (__name_CanRedirect.Index == 0) __name_CanRedirect = new("CanRedirect");
@@ -390,9 +313,6 @@ public partial class RPawnVillainMadHatter : BmSDK.BmGame.RPawnVillainMadHatterB
     }
 
     private static BmSDK.FName __name_CanBeHitInCombat;
-    /// <summary>
-    /// Function: CanBeHitInCombat
-    /// </summary>
     public unsafe override bool CanBeHitInCombat(BmSDK.BmGame.RDamageType DamageType)
     {
         if (__name_CanBeHitInCombat.Index == 0) __name_CanBeHitInCombat = new("CanBeHitInCombat");
@@ -404,9 +324,6 @@ public partial class RPawnVillainMadHatter : BmSDK.BmGame.RPawnVillainMadHatterB
     }
 
     private static BmSDK.FName __name_IsAwareOfPlayer;
-    /// <summary>
-    /// Function: IsAwareOfPlayer
-    /// </summary>
     public unsafe override bool IsAwareOfPlayer(BmSDK.BmGame.RPawnPlayer PlayerPawn, BmSDK.Class dmgType = default)
     {
         if (__name_IsAwareOfPlayer.Index == 0) __name_IsAwareOfPlayer = new("IsAwareOfPlayer");
@@ -419,9 +336,6 @@ public partial class RPawnVillainMadHatter : BmSDK.BmGame.RPawnVillainMadHatterB
     }
 
     private static BmSDK.FName __name_IsVulnerableToTakedown;
-    /// <summary>
-    /// Function: IsVulnerableToTakedown
-    /// </summary>
     public unsafe override bool IsVulnerableToTakedown(BmSDK.FString takedown)
     {
         if (__name_IsVulnerableToTakedown.Index == 0) __name_IsVulnerableToTakedown = new("IsVulnerableToTakedown");
@@ -433,9 +347,6 @@ public partial class RPawnVillainMadHatter : BmSDK.BmGame.RPawnVillainMadHatterB
     }
 
     private static BmSDK.FName __name_SpawnSpecialAttack;
-    /// <summary>
-    /// Function: SpawnSpecialAttack
-    /// </summary>
     public unsafe override bool SpawnSpecialAttack(BmSDK.BmGame.RPawnPlayerCombat PlayerPawn, BmSDK.Class dmgType)
     {
         if (__name_SpawnSpecialAttack.Index == 0) __name_SpawnSpecialAttack = new("SpawnSpecialAttack");
@@ -448,9 +359,6 @@ public partial class RPawnVillainMadHatter : BmSDK.BmGame.RPawnVillainMadHatterB
     }
 
     private static BmSDK.FName __name_PostBeginPlay;
-    /// <summary>
-    /// Function: PostBeginPlay
-    /// </summary>
     public unsafe override void PostBeginPlay()
     {
         if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
@@ -460,204 +368,135 @@ public partial class RPawnVillainMadHatter : BmSDK.BmGame.RPawnVillainMadHatterB
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: SeqAct
-    /// </summary>
     public unsafe BmSDK.BmScript.RSeqAct_MadHatterSpawner SeqAct
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmScript.RSeqAct_MadHatterSpawner>(Ptr + 3560); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 3560); }
     }
 
-    /// <summary>
-    /// FloatProperty: actionTimer
-    /// </summary>
     public unsafe float actionTimer
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 3564); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 3564); }
     }
 
-    /// <summary>
-    /// BoolProperty: bBeenHit
-    /// </summary>
     public unsafe bool bBeenHit
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 3568) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 3568); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 3568); }
     }
 
-    /// <summary>
-    /// BoolProperty: bAwaitingTakedown
-    /// </summary>
     public unsafe bool bAwaitingTakedown
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 3568) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 3568); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 3568); }
     }
 
-    /// <summary>
-    /// BoolProperty: bSuspendKeepInView
-    /// </summary>
     public unsafe bool bSuspendKeepInView
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 3568) & 4) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 3568); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 3568); }
     }
 
-    /// <summary>
-    /// BoolProperty: bTakenDown
-    /// </summary>
     public unsafe bool bTakenDown
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 3568) & 8) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 3568); var newMask = value ? (currentMask | 8) : (currentMask & ~8); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 3568); }
     }
 
-    /// <summary>
-    /// BoolProperty: bKOAble
-    /// </summary>
     public unsafe bool bKOAble
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 3568) & 16) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 3568); var newMask = value ? (currentMask | 16) : (currentMask & ~16); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 3568); }
     }
 
-    /// <summary>
-    /// BoolProperty: bTakedownPrepComplete
-    /// </summary>
     public unsafe bool bTakedownPrepComplete
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 3568) & 32) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 3568); var newMask = value ? (currentMask | 32) : (currentMask & ~32); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 3568); }
     }
 
-    /// <summary>
-    /// FloatProperty: powerUpSoundDuration
-    /// </summary>
     public unsafe float powerUpSoundDuration
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 3572); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 3572); }
     }
 
-    /// <summary>
-    /// ComponentProperty: SpawnInFX
-    /// </summary>
     public unsafe BmSDK.Engine.ParticleSystemComponent SpawnInFX
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.ParticleSystemComponent>(Ptr + 3576); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 3576); }
     }
 
-    /// <summary>
-    /// ComponentProperty: GizmoFX
-    /// </summary>
     public unsafe BmSDK.Engine.ParticleSystemComponent GizmoFX
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.ParticleSystemComponent>(Ptr + 3580); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 3580); }
     }
 
-    /// <summary>
-    /// FloatProperty: SFXMin
-    /// </summary>
     public unsafe float SFXMin
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 3584); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 3584); }
     }
 
-    /// <summary>
-    /// FloatProperty: SFXMax
-    /// </summary>
     public unsafe float SFXMax
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 3588); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 3588); }
     }
 
-    /// <summary>
-    /// FloatProperty: VFXAlphaMin
-    /// </summary>
     public unsafe float VFXAlphaMin
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 3592); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 3592); }
     }
 
-    /// <summary>
-    /// FloatProperty: VFXAlphaMax
-    /// </summary>
     public unsafe float VFXAlphaMax
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 3596); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 3596); }
     }
 
-    /// <summary>
-    /// FloatProperty: VFXScaleMin
-    /// </summary>
     public unsafe float VFXScaleMin
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 3600); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 3600); }
     }
 
-    /// <summary>
-    /// FloatProperty: VFXScaleMax
-    /// </summary>
     public unsafe float VFXScaleMax
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 3604); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 3604); }
     }
 
-    /// <summary>
-    /// StructProperty: SoundHandle
-    /// </summary>
     public unsafe ref BmSDK.Engine.AkWwise.FAkSoundHandle SoundHandle
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.AkWwise.FAkSoundHandle>(Ptr + 3608);
 
-    /// <summary>
-    /// FloatProperty: CurrMaxYawOffset
-    /// </summary>
     public unsafe float CurrMaxYawOffset
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 3620); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 3620); }
     }
 
-    /// <summary>
-    /// FloatProperty: lookOffsetZ
-    /// </summary>
     public unsafe float lookOffsetZ
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 3624); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 3624); }
     }
 
-    /// <summary>
-    /// ComponentProperty: pocketWatchComp
-    /// </summary>
     public unsafe BmSDK.Engine.SkeletalMeshComponent pocketWatchComp
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.SkeletalMeshComponent>(Ptr + 3628); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 3628); }
     }
 
-    /// <summary>
-    /// ComponentProperty: Len
-    /// </summary>
     public unsafe BmSDK.Engine.DynamicLightEnvironmentComponent Len
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.DynamicLightEnvironmentComponent>(Ptr + 3632); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 3632); }
     }
 
-    /// <summary>
-    /// IntProperty: RFlapsTeleportFrames
-    /// </summary>
     public unsafe int RFlapsTeleportFrames
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 3636); }

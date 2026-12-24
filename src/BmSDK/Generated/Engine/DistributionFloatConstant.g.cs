@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: DistributionFloatConstant<br/>
-/// (size = 68)
-/// (flags = 134230162)
-/// </summary>
 public partial class DistributionFloatConstant : BmSDK.DistributionFloat, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,7 +71,7 @@ public partial class DistributionFloatConstant : BmSDK.DistributionFloat, BmSDK.
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// FloatProperty: Constant
+    /// This float will be returned for all values of time.
     /// </summary>
     public unsafe float Constant
     {

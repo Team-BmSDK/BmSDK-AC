@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK;
 
-/// <summary>
-/// Class: ObjectSerializer<br/>
-/// (size = 56)
-/// (flags = 268435592)
-/// </summary>
 public partial class ObjectSerializer : BmSDK.GameObject, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

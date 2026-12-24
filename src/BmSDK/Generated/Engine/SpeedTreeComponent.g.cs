@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: SpeedTreeComponent<br/>
-/// (size = 560)
-/// (flags = 2290094226)
-/// </summary>
 public partial class SpeedTreeComponent : BmSDK.Engine.PrimitiveComponent, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,59 +71,41 @@ public partial class SpeedTreeComponent : BmSDK.Engine.PrimitiveComponent, BmSDK
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// Struct: FSpeedTreeStaticLight
+    /// The static lighting for a single light's affect on the component.
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 24)]
     public partial record struct FSpeedTreeStaticLight
     {
-        /// <summary>
-        /// StructProperty: Guid
-        /// </summary>
         public unsafe BmSDK.GameObject.FGuid Guid
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.GameObject.FGuid>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// ObjectProperty: BranchShadowMap
-        /// </summary>
         public unsafe BmSDK.Engine.ShadowMap1D BranchShadowMap
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.ShadowMap1D>(Ptr + 4); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 4); }; }
         }
 
-        /// <summary>
-        /// ObjectProperty: FrondShadowMap
-        /// </summary>
         public unsafe BmSDK.Engine.ShadowMap1D FrondShadowMap
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.ShadowMap1D>(Ptr + 8); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 8); }; }
         }
 
-        /// <summary>
-        /// ObjectProperty: LeafMeshShadowMap
-        /// </summary>
         public unsafe BmSDK.Engine.ShadowMap1D LeafMeshShadowMap
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.ShadowMap1D>(Ptr + 12); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 12); }; }
         }
 
-        /// <summary>
-        /// ObjectProperty: LeafCardShadowMap
-        /// </summary>
         public unsafe BmSDK.Engine.ShadowMap1D LeafCardShadowMap
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.ShadowMap1D>(Ptr + 16); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 16); }; }
         }
 
-        /// <summary>
-        /// ObjectProperty: BillboardShadowMap
-        /// </summary>
         public unsafe BmSDK.Engine.ShadowMap1D BillboardShadowMap
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.ShadowMap1D>(Ptr + 20); }; }
@@ -140,7 +114,7 @@ public partial class SpeedTreeComponent : BmSDK.Engine.PrimitiveComponent, BmSDK
     }
 
     /// <summary>
-    /// ObjectProperty: SpeedTree
+    /// USpeedTree resource.
     /// </summary>
     public unsafe BmSDK.Engine.SpeedTree SpeedTree
     {
@@ -149,7 +123,7 @@ public partial class SpeedTreeComponent : BmSDK.Engine.PrimitiveComponent, BmSDK
     }
 
     /// <summary>
-    /// BoolProperty: bUseLeafCards
+    /// Whether to draw leaf cards or not.
     /// </summary>
     public unsafe bool bUseLeafCards
     {
@@ -158,7 +132,7 @@ public partial class SpeedTreeComponent : BmSDK.Engine.PrimitiveComponent, BmSDK
     }
 
     /// <summary>
-    /// BoolProperty: bUseLeafMeshes
+    /// Whether to draw leaf meshes or not.
     /// </summary>
     public unsafe bool bUseLeafMeshes
     {
@@ -167,7 +141,7 @@ public partial class SpeedTreeComponent : BmSDK.Engine.PrimitiveComponent, BmSDK
     }
 
     /// <summary>
-    /// BoolProperty: bUseBranches
+    /// Whether to draw branches or not.
     /// </summary>
     public unsafe bool bUseBranches
     {
@@ -176,7 +150,7 @@ public partial class SpeedTreeComponent : BmSDK.Engine.PrimitiveComponent, BmSDK
     }
 
     /// <summary>
-    /// BoolProperty: bUseFronds
+    /// Whether to draw fronds or not.
     /// </summary>
     public unsafe bool bUseFronds
     {
@@ -185,7 +159,7 @@ public partial class SpeedTreeComponent : BmSDK.Engine.PrimitiveComponent, BmSDK
     }
 
     /// <summary>
-    /// BoolProperty: bUseBillboards
+    /// Whether billboards are drawn at the lowest LOD or not.
     /// </summary>
     public unsafe bool bUseBillboards
     {
@@ -194,7 +168,7 @@ public partial class SpeedTreeComponent : BmSDK.Engine.PrimitiveComponent, BmSDK
     }
 
     /// <summary>
-    /// FloatProperty: Lod3DStart
+    /// The distance for the most detailed tree.
     /// </summary>
     public unsafe float Lod3DStart
     {
@@ -203,7 +177,7 @@ public partial class SpeedTreeComponent : BmSDK.Engine.PrimitiveComponent, BmSDK
     }
 
     /// <summary>
-    /// FloatProperty: Lod3DEnd
+    /// The distance for the lowest detail tree.
     /// </summary>
     public unsafe float Lod3DEnd
     {
@@ -212,7 +186,7 @@ public partial class SpeedTreeComponent : BmSDK.Engine.PrimitiveComponent, BmSDK
     }
 
     /// <summary>
-    /// FloatProperty: LodBillboardStart
+    /// The distance for the most detailed tree.
     /// </summary>
     public unsafe float LodBillboardStart
     {
@@ -221,7 +195,7 @@ public partial class SpeedTreeComponent : BmSDK.Engine.PrimitiveComponent, BmSDK
     }
 
     /// <summary>
-    /// FloatProperty: LodBillboardEnd
+    /// The distance for the lowest detail tree.
     /// </summary>
     public unsafe float LodBillboardEnd
     {
@@ -230,7 +204,7 @@ public partial class SpeedTreeComponent : BmSDK.Engine.PrimitiveComponent, BmSDK
     }
 
     /// <summary>
-    /// FloatProperty: LodLevelOverride
+    /// the tree will use this LOD level (0.0 - 1.0). If -1.0, the tree will calculate its LOD normally.
     /// </summary>
     public unsafe float LodLevelOverride
     {
@@ -239,7 +213,7 @@ public partial class SpeedTreeComponent : BmSDK.Engine.PrimitiveComponent, BmSDK
     }
 
     /// <summary>
-    /// ObjectProperty: Branch1Material
+    /// Branch material.
     /// </summary>
     public unsafe BmSDK.Engine.MaterialInterface Branch1Material
     {
@@ -248,7 +222,7 @@ public partial class SpeedTreeComponent : BmSDK.Engine.PrimitiveComponent, BmSDK
     }
 
     /// <summary>
-    /// ObjectProperty: Branch2Material
+    /// Cap material.
     /// </summary>
     public unsafe BmSDK.Engine.MaterialInterface Branch2Material
     {
@@ -257,7 +231,7 @@ public partial class SpeedTreeComponent : BmSDK.Engine.PrimitiveComponent, BmSDK
     }
 
     /// <summary>
-    /// ObjectProperty: FrondMaterial
+    /// Frond material.
     /// </summary>
     public unsafe BmSDK.Engine.MaterialInterface FrondMaterial
     {
@@ -266,7 +240,7 @@ public partial class SpeedTreeComponent : BmSDK.Engine.PrimitiveComponent, BmSDK
     }
 
     /// <summary>
-    /// ObjectProperty: LeafCardMaterial
+    /// Leaf card material.
     /// </summary>
     public unsafe BmSDK.Engine.MaterialInterface LeafCardMaterial
     {
@@ -275,7 +249,7 @@ public partial class SpeedTreeComponent : BmSDK.Engine.PrimitiveComponent, BmSDK
     }
 
     /// <summary>
-    /// ObjectProperty: LeafMeshMaterial
+    /// Leaf mesh material.
     /// </summary>
     public unsafe BmSDK.Engine.MaterialInterface LeafMeshMaterial
     {
@@ -284,7 +258,7 @@ public partial class SpeedTreeComponent : BmSDK.Engine.PrimitiveComponent, BmSDK
     }
 
     /// <summary>
-    /// ObjectProperty: BillboardMaterial
+    /// Billboard material.
     /// </summary>
     public unsafe BmSDK.Engine.MaterialInterface BillboardMaterial
     {
@@ -293,7 +267,7 @@ public partial class SpeedTreeComponent : BmSDK.Engine.PrimitiveComponent, BmSDK
     }
 
     /// <summary>
-    /// ObjectProperty: SpeedTreeIcon
+    /// Icon texture.
     /// </summary>
     public unsafe BmSDK.Engine.Texture2D SpeedTreeIcon
     {
@@ -302,7 +276,7 @@ public partial class SpeedTreeComponent : BmSDK.Engine.PrimitiveComponent, BmSDK
     }
 
     /// <summary>
-    /// ArrayProperty: StaticLights
+    /// Static lights array.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.SpeedTreeComponent.FSpeedTreeStaticLight> StaticLights
     {
@@ -311,46 +285,51 @@ public partial class SpeedTreeComponent : BmSDK.Engine.PrimitiveComponent, BmSDK
     }
 
     /// <summary>
-    /// StructProperty: BranchLightMap
+    /// The component's branch light-map.
     /// </summary>
     public unsafe ref BmSDK.Engine.EngineTypes.FLightMapRef BranchLightMap
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.EngineTypes.FLightMapRef>(Ptr + 472);
 
     /// <summary>
-    /// StructProperty: FrondLightMap
+    /// The component's frond light-map.
     /// </summary>
     public unsafe ref BmSDK.Engine.EngineTypes.FLightMapRef FrondLightMap
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.EngineTypes.FLightMapRef>(Ptr + 476);
 
     /// <summary>
-    /// StructProperty: LeafMeshLightMap
+    /// The component's leaf mesh light-map.
     /// </summary>
     public unsafe ref BmSDK.Engine.EngineTypes.FLightMapRef LeafMeshLightMap
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.EngineTypes.FLightMapRef>(Ptr + 480);
 
     /// <summary>
-    /// StructProperty: LeafCardLightMap
+    /// The component's leaf card light-map.
     /// </summary>
     public unsafe ref BmSDK.Engine.EngineTypes.FLightMapRef LeafCardLightMap
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.EngineTypes.FLightMapRef>(Ptr + 484);
 
     /// <summary>
-    /// StructProperty: BillboardLightMap
+    /// The component's billboard light-map.
     /// </summary>
     public unsafe ref BmSDK.Engine.EngineTypes.FLightMapRef BillboardLightMap
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.EngineTypes.FLightMapRef>(Ptr + 488);
 
     /// <summary>
-    /// StructProperty: RotationOnlyMatrix
+    /// The component's rotation matrix (for arbitrary rotations with wind)
     /// </summary>
     public unsafe ref BmSDK.GameObject.FMatrix RotationOnlyMatrix
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FMatrix>(Ptr + 496);
 
     /// <summary>
-    /// Enum: ESpeedTreeMeshType
+    /// Enumerates the types of meshes in a SpeedTreeComponent.
+    /// <br/>Note: This is mirrored in Lightmass.
     /// </summary>
     public enum ESpeedTreeMeshType : byte
     {
+        /// <summary>
+        /// Have to use a min that is one less than the real min,
+        /// Since we can't assign enums to other enums in UnrealScript
+        /// </summary>
         STMT_MinMinusOne = 0,
         STMT_Branches1 = 1,
         STMT_Branches2 = 2,

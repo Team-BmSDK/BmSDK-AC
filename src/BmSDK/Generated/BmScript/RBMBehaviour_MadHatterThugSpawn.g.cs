@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RBMBehaviour_MadHatterThugSpawn<br/>
-/// (size = 408)
-/// (flags = 8210)
-/// </summary>
 public partial class RBMBehaviour_MadHatterThugSpawn : BmSDK.BmGame.RBMBehaviour, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBMBehaviour_MadHatterThugSpawn : BmSDK.BmGame.RBMBehaviour
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_OnDeactivate;
-    /// <summary>
-    /// Function: OnDeactivate
-    /// </summary>
     public unsafe override void OnDeactivate()
     {
         if (__name_OnDeactivate.Index == 0) __name_OnDeactivate = new("OnDeactivate");
@@ -92,9 +81,6 @@ public partial class RBMBehaviour_MadHatterThugSpawn : BmSDK.BmGame.RBMBehaviour
     }
 
     private static BmSDK.FName __name_Tick;
-    /// <summary>
-    /// Function: Tick
-    /// </summary>
     public unsafe override void Tick(float DeltaTime)
     {
         if (__name_Tick.Index == 0) __name_Tick = new("Tick");
@@ -106,9 +92,6 @@ public partial class RBMBehaviour_MadHatterThugSpawn : BmSDK.BmGame.RBMBehaviour
     }
 
     private static BmSDK.FName __name_CanCheckFalling;
-    /// <summary>
-    /// Function: CanCheckFalling
-    /// </summary>
     public unsafe override bool CanCheckFalling()
     {
         if (__name_CanCheckFalling.Index == 0) __name_CanCheckFalling = new("CanCheckFalling");
@@ -119,9 +102,6 @@ public partial class RBMBehaviour_MadHatterThugSpawn : BmSDK.BmGame.RBMBehaviour
     }
 
     private static BmSDK.FName __name_OnActivate;
-    /// <summary>
-    /// Function: OnActivate
-    /// </summary>
     public unsafe override void OnActivate()
     {
         if (__name_OnActivate.Index == 0) __name_OnActivate = new("OnActivate");
@@ -131,24 +111,15 @@ public partial class RBMBehaviour_MadHatterThugSpawn : BmSDK.BmGame.RBMBehaviour
         return;
     }
 
-    /// <summary>
-    /// IntProperty: ShowFrames
-    /// </summary>
     public unsafe int ShowFrames
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 396); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 396); }
     }
 
-    /// <summary>
-    /// StructProperty: AnimId
-    /// </summary>
     public unsafe ref BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId AnimId
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId>(Ptr + 400);
 
-    /// <summary>
-    /// BoolProperty: bInitialised
-    /// </summary>
     public unsafe bool bInitialised
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 404) & 1) != 0; }

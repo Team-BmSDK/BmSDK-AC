@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// ABSTRACT Class: RCharacter_Venom<br/>
-/// (size = 408)
-/// (flags = 19)
-/// </summary>
 public partial class RCharacter_Venom : BmSDK.BmGame.RCharacter, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

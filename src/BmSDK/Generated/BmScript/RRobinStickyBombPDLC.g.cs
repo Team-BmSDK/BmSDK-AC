@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RRobinStickyBombPDLC<br/>
-/// (size = 1064)
-/// (flags = 8388658)
-/// </summary>
 public partial class RRobinStickyBombPDLC : BmSDK.BmScript.RRobinStickyBomb, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RRobinStickyBombPDLC : BmSDK.BmScript.RRobinStickyBomb, BmS
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_CanThrowGadget;
-    /// <summary>
-    /// Function: CanThrowGadget
-    /// </summary>
     public unsafe override bool CanThrowGadget()
     {
         if (__name_CanThrowGadget.Index == 0) __name_CanThrowGadget = new("CanThrowGadget");
@@ -92,9 +81,6 @@ public partial class RRobinStickyBombPDLC : BmSDK.BmScript.RRobinStickyBomb, BmS
     }
 
     private static BmSDK.FName __name_OnRoomChange;
-    /// <summary>
-    /// Function: OnRoomChange
-    /// </summary>
     public unsafe override void OnRoomChange()
     {
         if (__name_OnRoomChange.Index == 0) __name_OnRoomChange = new("OnRoomChange");
@@ -105,9 +91,6 @@ public partial class RRobinStickyBombPDLC : BmSDK.BmScript.RRobinStickyBomb, BmS
     }
 
     private static BmSDK.FName __name_CanDisableTick;
-    /// <summary>
-    /// Function: CanDisableTick
-    /// </summary>
     public unsafe override bool CanDisableTick()
     {
         if (__name_CanDisableTick.Index == 0) __name_CanDisableTick = new("CanDisableTick");
@@ -118,9 +101,6 @@ public partial class RRobinStickyBombPDLC : BmSDK.BmScript.RRobinStickyBomb, BmS
     }
 
     private static BmSDK.FName __name_IsValidStickyBombTarget;
-    /// <summary>
-    /// Function: IsValidStickyBombTarget
-    /// </summary>
     public unsafe override bool IsValidStickyBombTarget(BmSDK.BmGame.RPawnVillain Villain)
     {
         if (__name_IsValidStickyBombTarget.Index == 0) __name_IsValidStickyBombTarget = new("IsValidStickyBombTarget");
@@ -132,9 +112,6 @@ public partial class RRobinStickyBombPDLC : BmSDK.BmScript.RRobinStickyBomb, BmS
     }
 
     private static BmSDK.FName __name_CheckAutoTarget;
-    /// <summary>
-    /// Function: CheckAutoTarget
-    /// </summary>
     public unsafe override bool CheckAutoTarget(BmSDK.Engine.Actor Target, out System.Numerics.Vector3 TargetPosition, out float OverridePriority, out float OverrideMaxRange)
     {
         if (__name_CheckAutoTarget.Index == 0) __name_CheckAutoTarget = new("CheckAutoTarget");
@@ -149,9 +126,6 @@ public partial class RRobinStickyBombPDLC : BmSDK.BmScript.RRobinStickyBomb, BmS
     }
 
     private static BmSDK.FName __name_UpdateTargetCombat;
-    /// <summary>
-    /// Function: UpdateTargetCombat
-    /// </summary>
     public unsafe override void UpdateTargetCombat()
     {
         if (__name_UpdateTargetCombat.Index == 0) __name_UpdateTargetCombat = new("UpdateTargetCombat");
@@ -162,9 +136,6 @@ public partial class RRobinStickyBombPDLC : BmSDK.BmScript.RRobinStickyBomb, BmS
     }
 
     private static BmSDK.FName __name_FireGadgetCombat;
-    /// <summary>
-    /// Function: FireGadgetCombat
-    /// </summary>
     public unsafe override bool FireGadgetCombat()
     {
         if (__name_FireGadgetCombat.Index == 0) __name_FireGadgetCombat = new("FireGadgetCombat");
@@ -175,9 +146,6 @@ public partial class RRobinStickyBombPDLC : BmSDK.BmScript.RRobinStickyBomb, BmS
     }
 
     private static BmSDK.FName __name_DoExplodeStartle;
-    /// <summary>
-    /// Function: DoExplodeStartle
-    /// </summary>
     public unsafe override void DoExplodeStartle(BmSDK.Engine.Actor BombOwner)
     {
         if (__name_DoExplodeStartle.Index == 0) __name_DoExplodeStartle = new("DoExplodeStartle");
@@ -189,9 +157,6 @@ public partial class RRobinStickyBombPDLC : BmSDK.BmScript.RRobinStickyBomb, BmS
     }
 
     private static BmSDK.Function __fn_GetPromptName;
-    /// <summary>
-    /// Function: GetPromptName
-    /// </summary>
     public unsafe static BmSDK.FName GetPromptName()
     {
         if (__fn_GetPromptName?.IsValid != true) __fn_GetPromptName = StaticClass().DefaultObject.FindFunction("GetPromptName", true);
@@ -202,9 +167,6 @@ public partial class RRobinStickyBombPDLC : BmSDK.BmScript.RRobinStickyBomb, BmS
     }
 
     private static BmSDK.FName __name_GetGadgetClassNameForHUD;
-    /// <summary>
-    /// Function: GetGadgetClassNameForHUD
-    /// </summary>
     public unsafe override BmSDK.FName GetGadgetClassNameForHUD()
     {
         if (__name_GetGadgetClassNameForHUD.Index == 0) __name_GetGadgetClassNameForHUD = new("GetGadgetClassNameForHUD");
@@ -215,9 +177,6 @@ public partial class RRobinStickyBombPDLC : BmSDK.BmScript.RRobinStickyBomb, BmS
     }
 
     private static BmSDK.FName __name_ExplodeBomb;
-    /// <summary>
-    /// Function: ExplodeBomb
-    /// </summary>
     public unsafe override void ExplodeBomb(BmSDK.Engine.MeshComponent Bomb, BmSDK.BmGame.RPawnVillain bombWasOnDownedEnemy)
     {
         if (__name_ExplodeBomb.Index == 0) __name_ExplodeBomb = new("ExplodeBomb");
@@ -230,9 +189,6 @@ public partial class RRobinStickyBombPDLC : BmSDK.BmScript.RRobinStickyBomb, BmS
     }
 
     private static BmSDK.FName __name_DetonateAll;
-    /// <summary>
-    /// Function: DetonateAll
-    /// </summary>
     public unsafe override void DetonateAll()
     {
         if (__name_DetonateAll.Index == 0) __name_DetonateAll = new("DetonateAll");
@@ -243,9 +199,6 @@ public partial class RRobinStickyBombPDLC : BmSDK.BmScript.RRobinStickyBomb, BmS
     }
 
     private static BmSDK.FName __name_TriggerPlaceBombOnEnemyEvent;
-    /// <summary>
-    /// Function: TriggerPlaceBombOnEnemyEvent
-    /// </summary>
     public unsafe virtual void TriggerPlaceBombOnEnemyEvent()
     {
         if (__name_TriggerPlaceBombOnEnemyEvent.Index == 0) __name_TriggerPlaceBombOnEnemyEvent = new("TriggerPlaceBombOnEnemyEvent");
@@ -256,9 +209,6 @@ public partial class RRobinStickyBombPDLC : BmSDK.BmScript.RRobinStickyBomb, BmS
     }
 
     private static BmSDK.FName __name_TriggerPlaceBombOnDummyEvent;
-    /// <summary>
-    /// Function: TriggerPlaceBombOnDummyEvent
-    /// </summary>
     public unsafe virtual void TriggerPlaceBombOnDummyEvent()
     {
         if (__name_TriggerPlaceBombOnDummyEvent.Index == 0) __name_TriggerPlaceBombOnDummyEvent = new("TriggerPlaceBombOnDummyEvent");
@@ -269,9 +219,6 @@ public partial class RRobinStickyBombPDLC : BmSDK.BmScript.RRobinStickyBomb, BmS
     }
 
     private static BmSDK.FName __name_DrawTargets;
-    /// <summary>
-    /// Function: DrawTargets
-    /// </summary>
     public unsafe override void DrawTargets(BmSDK.Engine.HUD H)
     {
         if (__name_DrawTargets.Index == 0) __name_DrawTargets = new("DrawTargets");
@@ -283,9 +230,6 @@ public partial class RRobinStickyBombPDLC : BmSDK.BmScript.RRobinStickyBomb, BmS
     }
 
     private static BmSDK.FName __name_GetHelpPrompt;
-    /// <summary>
-    /// Function: GetHelpPrompt
-    /// </summary>
     public unsafe override void GetHelpPrompt(BmSDK.BmGame.RHUDPrompt HelpPrompt, bool bKismetHelpOn)
     {
         if (__name_GetHelpPrompt.Index == 0) __name_GetHelpPrompt = new("GetHelpPrompt");
@@ -298,9 +242,6 @@ public partial class RRobinStickyBombPDLC : BmSDK.BmScript.RRobinStickyBomb, BmS
     }
 
     private static BmSDK.FName __name_UpdateTarget;
-    /// <summary>
-    /// Function: UpdateTarget
-    /// </summary>
     public unsafe override void UpdateTarget()
     {
         if (__name_UpdateTarget.Index == 0) __name_UpdateTarget = new("UpdateTarget");
@@ -311,9 +252,6 @@ public partial class RRobinStickyBombPDLC : BmSDK.BmScript.RRobinStickyBomb, BmS
     }
 
     private static BmSDK.FName __name_IsValidStickyBombDummyTarget;
-    /// <summary>
-    /// Function: IsValidStickyBombDummyTarget
-    /// </summary>
     public unsafe virtual bool IsValidStickyBombDummyTarget(BmSDK.BmScript.RRobinStickyBombTarget Dummy)
     {
         if (__name_IsValidStickyBombDummyTarget.Index == 0) __name_IsValidStickyBombDummyTarget = new("IsValidStickyBombDummyTarget");
@@ -324,63 +262,42 @@ public partial class RRobinStickyBombPDLC : BmSDK.BmScript.RRobinStickyBomb, BmS
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 4);
     }
 
-    /// <summary>
-    /// ObjectProperty: DummyTarget
-    /// </summary>
     public unsafe BmSDK.BmScript.RRobinStickyBombTarget DummyTarget
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmScript.RRobinStickyBombTarget>(Ptr + 1040); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1040); }
     }
 
-    /// <summary>
-    /// ObjectProperty: PlaceBombOnDummyMove
-    /// </summary>
     public unsafe BmSDK.BmGame.RSpecialMoveConfigConfigurable PlaceBombOnDummyMove
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RSpecialMoveConfigConfigurable>(Ptr + 1044); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1044); }
     }
 
-    /// <summary>
-    /// BoolProperty: bCheatAmmo
-    /// </summary>
     public unsafe bool bCheatAmmo
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1048) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1048); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 1048); }
     }
 
-    /// <summary>
-    /// BoolProperty: bAllowPlacing
-    /// </summary>
     public unsafe bool bAllowPlacing
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1048) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1048); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 1048); }
     }
 
-    /// <summary>
-    /// BoolProperty: bDebugCombatTargets
-    /// </summary>
     public unsafe bool bDebugCombatTargets
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1048) & 4) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1048); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 1048); }
     }
 
-    /// <summary>
-    /// BoolProperty: bUseNewChecks
-    /// </summary>
     public unsafe bool bUseNewChecks
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1048) & 8) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1048); var newMask = value ? (currentMask | 8) : (currentMask & ~8); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 1048); }
     }
 
-    /// <summary>
-    /// StructProperty: CombatCheckExtent
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 CombatCheckExtent
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 1052);
 }

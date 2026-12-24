@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RBMWeaponShield<br/>
-/// (size = 960)
-/// (flags = 8388658)
-/// </summary>
 public partial class RBMWeaponShield : BmSDK.BmGame.RBMWeaponMelee, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBMWeaponShield : BmSDK.BmGame.RBMWeaponMelee, BmSDK.IGameO
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_GetBatClawPriority;
-    /// <summary>
-    /// Function: GetBatClawPriority
-    /// </summary>
     public unsafe override float GetBatClawPriority()
     {
         if (__name_GetBatClawPriority.Index == 0) __name_GetBatClawPriority = new("GetBatClawPriority");
@@ -92,9 +81,6 @@ public partial class RBMWeaponShield : BmSDK.BmGame.RBMWeaponMelee, BmSDK.IGameO
     }
 
     private static BmSDK.FName __name_GetRECPriority;
-    /// <summary>
-    /// Function: GetRECPriority
-    /// </summary>
     public unsafe override float GetRECPriority()
     {
         if (__name_GetRECPriority.Index == 0) __name_GetRECPriority = new("GetRECPriority");
@@ -105,9 +91,6 @@ public partial class RBMWeaponShield : BmSDK.BmGame.RBMWeaponMelee, BmSDK.IGameO
     }
 
     private static BmSDK.FName __name_GetRECHitReactionAnimName;
-    /// <summary>
-    /// Function: GetRECHitReactionAnimName
-    /// </summary>
     public unsafe override BmSDK.FName GetRECHitReactionAnimName()
     {
         if (__name_GetRECHitReactionAnimName.Index == 0) __name_GetRECHitReactionAnimName = new("GetRECHitReactionAnimName");
@@ -118,9 +101,6 @@ public partial class RBMWeaponShield : BmSDK.BmGame.RBMWeaponMelee, BmSDK.IGameO
     }
 
     private static BmSDK.FName __name_GetRECHitReactionAnimset;
-    /// <summary>
-    /// Function: GetRECHitReactionAnimset
-    /// </summary>
     public unsafe override BmSDK.Engine.AnimSet GetRECHitReactionAnimset()
     {
         if (__name_GetRECHitReactionAnimset.Index == 0) __name_GetRECHitReactionAnimset = new("GetRECHitReactionAnimset");
@@ -131,9 +111,6 @@ public partial class RBMWeaponShield : BmSDK.BmGame.RBMWeaponMelee, BmSDK.IGameO
     }
 
     private static BmSDK.FName __name_CreateWeaponConfig;
-    /// <summary>
-    /// Function: CreateWeaponConfig
-    /// </summary>
     public unsafe override BmSDK.BmGame.RWeaponConfig CreateWeaponConfig(BmSDK.GameObject NewOwner)
     {
         if (__name_CreateWeaponConfig.Index == 0) __name_CreateWeaponConfig = new("CreateWeaponConfig");
@@ -145,9 +122,6 @@ public partial class RBMWeaponShield : BmSDK.BmGame.RBMWeaponMelee, BmSDK.IGameO
     }
 
     private static BmSDK.Function __fn_CreateBatclawedHitReactionConfig;
-    /// <summary>
-    /// Function: CreateBatclawedHitReactionConfig
-    /// </summary>
     public unsafe static BmSDK.BmGame.RWeaponConfig CreateBatclawedHitReactionConfig(BmSDK.GameObject NewOwner, BmSDK.Engine.AnimSet AnimSet)
     {
         if (__fn_CreateBatclawedHitReactionConfig?.IsValid != true) __fn_CreateBatclawedHitReactionConfig = StaticClass().DefaultObject.FindFunction("CreateBatclawedHitReactionConfig", true);
@@ -160,9 +134,6 @@ public partial class RBMWeaponShield : BmSDK.BmGame.RBMWeaponMelee, BmSDK.IGameO
     }
 
     private static BmSDK.Function __fn_CreateKnockedBackWeaponConfig;
-    /// <summary>
-    /// Function: CreateKnockedBackWeaponConfig
-    /// </summary>
     public unsafe static BmSDK.BmGame.RWeaponConfig CreateKnockedBackWeaponConfig(BmSDK.GameObject NewOwner, BmSDK.Engine.AnimSet AnimSet)
     {
         if (__fn_CreateKnockedBackWeaponConfig?.IsValid != true) __fn_CreateKnockedBackWeaponConfig = StaticClass().DefaultObject.FindFunction("CreateKnockedBackWeaponConfig", true);
@@ -175,9 +146,6 @@ public partial class RBMWeaponShield : BmSDK.BmGame.RBMWeaponMelee, BmSDK.IGameO
     }
 
     private static BmSDK.Function __fn_CreateCombatWeaponConfig;
-    /// <summary>
-    /// Function: CreateCombatWeaponConfig
-    /// </summary>
     public unsafe static BmSDK.BmGame.RWeaponConfig CreateCombatWeaponConfig(BmSDK.GameObject NewOwner, BmSDK.Engine.AnimSet AnimSet1, BmSDK.Engine.AnimSet AnimSet2, BmSDK.Engine.AnimSet AnimSet3, BmSDK.Engine.AnimSet AnimSet4)
     {
         if (__fn_CreateCombatWeaponConfig?.IsValid != true) __fn_CreateCombatWeaponConfig = StaticClass().DefaultObject.FindFunction("CreateCombatWeaponConfig", true);
@@ -193,9 +161,6 @@ public partial class RBMWeaponShield : BmSDK.BmGame.RBMWeaponMelee, BmSDK.IGameO
     }
 
     private static BmSDK.Function __fn_GetCombatAimingConfig;
-    /// <summary>
-    /// Function: GetCombatAimingConfig
-    /// </summary>
     public unsafe static BmSDK.BmGame.RAimingConfig GetCombatAimingConfig()
     {
         if (__fn_GetCombatAimingConfig?.IsValid != true) __fn_GetCombatAimingConfig = StaticClass().DefaultObject.FindFunction("GetCombatAimingConfig", true);

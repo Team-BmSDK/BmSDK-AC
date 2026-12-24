@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RSpecialMoveConfig_HarpoonThug<br/>
-/// (size = 504)
-/// (flags = 4114)
-/// </summary>
 public partial class RSpecialMoveConfig_HarpoonThug : BmSDK.BmGame.RSpecialMoveConfig, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,108 +70,69 @@ public partial class RSpecialMoveConfig_HarpoonThug : BmSDK.BmGame.RSpecialMoveC
         where TComponent : class, Framework.IScriptComponent<RSpecialMoveConfig_HarpoonThug>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// ArrayProperty: BatmanAnims
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.BmGame.RSpecialMoveConfig_HarpoonThug.FBatclawBatmanAnimConfig> BatmanAnims
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RSpecialMoveConfig_HarpoonThug.FBatclawBatmanAnimConfig>>(Ptr + 296); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 296); }
     }
 
-    /// <summary>
-    /// StructProperty: CornerAnims
-    /// </summary>
     public unsafe ref BmSDK.BmGame.RSpecialMoveConfig_HarpoonThug.FBatclawBatmanAnimConfig CornerAnims
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.BmGame.RSpecialMoveConfig_HarpoonThug.FBatclawBatmanAnimConfig>(Ptr + 308);
 
-    /// <summary>
-    /// StructProperty: FireScreenShake
-    /// </summary>
     public unsafe ref BmSDK.BmGame.RBMScreenShakeModifier.FBMScreenShakeStruct FireScreenShake
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.BmGame.RBMScreenShakeModifier.FBMScreenShakeStruct>(Ptr + 340);
 
-    /// <summary>
-    /// ObjectProperty: FireControllerShake
-    /// </summary>
     public unsafe BmSDK.Engine.ForceFeedbackWaveform FireControllerShake
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.ForceFeedbackWaveform>(Ptr + 484); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 484); }
     }
 
-    /// <summary>
-    /// ObjectProperty: DisarmFX
-    /// </summary>
     public unsafe BmSDK.Engine.ParticleSystem DisarmFX
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.ParticleSystem>(Ptr + 488); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 488); }
     }
 
-    /// <summary>
-    /// ObjectProperty: SuperComboFX
-    /// </summary>
     public unsafe BmSDK.Engine.ParticleSystem SuperComboFX
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.ParticleSystem>(Ptr + 492); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 492); }
     }
 
-    /// <summary>
-    /// ObjectProperty: ClawImpactSound
-    /// </summary>
     public unsafe BmSDK.Engine.AkEvent ClawImpactSound
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AkEvent>(Ptr + 496); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 496); }
     }
 
-    /// <summary>
-    /// FloatProperty: MinimumReactionRange
-    /// </summary>
     public unsafe float MinimumReactionRange
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 500); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 500); }
     }
 
-    /// <summary>
-    /// Struct: FBatclawBatmanAnimConfig
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 32)]
     public partial record struct FBatclawBatmanAnimConfig
     {
-        /// <summary>
-        /// ArrayProperty: Anims
-        /// </summary>
         public unsafe BmSDK.TArray<BmSDK.FName> Anims
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.FName>>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// StructProperty: ReleaseClawImpulse
-        /// </summary>
         public unsafe System.Numerics.Vector3 ReleaseClawImpulse
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(Ptr + 12); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 12); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: MinAngle
-        /// </summary>
         public unsafe float MinAngle
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 24); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 24); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: MaxAngle
-        /// </summary>
         public unsafe float MaxAngle
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 28); }; }

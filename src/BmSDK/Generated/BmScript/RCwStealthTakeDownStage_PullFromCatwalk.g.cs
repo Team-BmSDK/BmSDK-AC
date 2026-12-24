@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RCwStealthTakeDownStage_PullFromCatwalk<br/>
-/// (size = 1060)
-/// (flags = 8388626)
-/// </summary>
 public partial class RCwStealthTakeDownStage_PullFromCatwalk : BmSDK.BmGame.RStealthTakeDownStage, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RCwStealthTakeDownStage_PullFromCatwalk : BmSDK.BmGame.RSte
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_PlaySpecialCameraAnim;
-    /// <summary>
-    /// Function: PlaySpecialCameraAnim
-    /// </summary>
     public unsafe override bool PlaySpecialCameraAnim(BmSDK.FName AnimName, bool bCamMirrored, bool CameraCollision = default, float FOV = default, BmSDK.Engine.AnimSet CustomAnimSet = default, float BlendTime = default)
     {
         if (__name_PlaySpecialCameraAnim.Index == 0) __name_PlaySpecialCameraAnim = new("PlaySpecialCameraAnim");
@@ -98,9 +87,6 @@ public partial class RCwStealthTakeDownStage_PullFromCatwalk : BmSDK.BmGame.RSte
     }
 
     private static BmSDK.Function __fn_ResetCamera;
-    /// <summary>
-    /// Function: ResetCamera
-    /// </summary>
     public unsafe virtual void ResetCamera()
     {
         if (__fn_ResetCamera?.IsValid != true) __fn_ResetCamera = this.FindFunction("ResetCamera", true);
@@ -111,9 +97,6 @@ public partial class RCwStealthTakeDownStage_PullFromCatwalk : BmSDK.BmGame.RSte
     }
 
     private static BmSDK.FName __name_GetFinishState;
-    /// <summary>
-    /// Function: GetFinishState
-    /// </summary>
     public unsafe override BmSDK.FName GetFinishState()
     {
         if (__name_GetFinishState.Index == 0) __name_GetFinishState = new("GetFinishState");
@@ -124,9 +107,6 @@ public partial class RCwStealthTakeDownStage_PullFromCatwalk : BmSDK.BmGame.RSte
     }
 
     private static BmSDK.FName __name_Tick;
-    /// <summary>
-    /// Function: Tick
-    /// </summary>
     public unsafe override void Tick(float DeltaTime)
     {
         if (__name_Tick.Index == 0) __name_Tick = new("Tick");
@@ -138,9 +118,6 @@ public partial class RCwStealthTakeDownStage_PullFromCatwalk : BmSDK.BmGame.RSte
     }
 
     private static BmSDK.FName __name_Begin;
-    /// <summary>
-    /// Function: Begin
-    /// </summary>
     public unsafe override void Begin()
     {
         if (__name_Begin.Index == 0) __name_Begin = new("Begin");
@@ -151,9 +128,6 @@ public partial class RCwStealthTakeDownStage_PullFromCatwalk : BmSDK.BmGame.RSte
     }
 
     private static BmSDK.FName __name_GetReferencePosition;
-    /// <summary>
-    /// Function: GetReferencePosition
-    /// </summary>
     public unsafe override void GetReferencePosition(out System.Numerics.Vector3 ReferencePosition, out BmSDK.Rotator ReferenceRotation)
     {
         if (__name_GetReferencePosition.Index == 0) __name_GetReferencePosition = new("GetReferencePosition");
@@ -165,24 +139,15 @@ public partial class RCwStealthTakeDownStage_PullFromCatwalk : BmSDK.BmGame.RSte
         return;
     }
 
-    /// <summary>
-    /// StructProperty: FeaturePos
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 FeaturePos
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 1032);
 
-    /// <summary>
-    /// NameProperty: VictimRightAnimName
-    /// </summary>
     public unsafe BmSDK.FName VictimRightAnimName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 1044); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1044); }
     }
 
-    /// <summary>
-    /// NameProperty: RailingMoveAnimName
-    /// </summary>
     public unsafe BmSDK.FName RailingMoveAnimName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 1052); }

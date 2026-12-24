@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RSniperPointRenderingComponent<br/>
-/// (size = 404)
-/// (flags = 2290094226)
-/// </summary>
 public partial class RSniperPointRenderingComponent : BmSDK.Engine.PrimitiveComponent, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

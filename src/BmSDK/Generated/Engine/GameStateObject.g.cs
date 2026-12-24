@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: GameStateObject<br/>
-/// (size = 112)
-/// (flags = 134217878)
-/// </summary>
 public partial class GameStateObject : BmSDK.Engine.GameplayEventsHandler, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class GameStateObject : BmSDK.Engine.GameplayEventsHandler, BmSDK
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_PreProcessStream;
-    /// <summary>
-    /// Function: PreProcessStream
-    /// </summary>
     public unsafe override void PreProcessStream()
     {
         if (__name_PreProcessStream.Index == 0) __name_PreProcessStream = new("PreProcessStream");
@@ -98,42 +87,27 @@ public partial class GameStateObject : BmSDK.Engine.GameplayEventsHandler, BmSDK
         return;
     }
 
-    /// <summary>
-    /// Struct: FPlayerState
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 16)]
     public partial record struct FPlayerState
     {
-        /// <summary>
-        /// IntProperty: PlayerIndex
-        /// </summary>
         public unsafe int PlayerIndex
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// IntProperty: CurrentTeamIndex
-        /// </summary>
         public unsafe int CurrentTeamIndex
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 4); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 4); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: TimeSpawned
-        /// </summary>
         public unsafe float TimeSpawned
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 8); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 8); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: TimeAliveSinceLastDeath
-        /// </summary>
         public unsafe float TimeAliveSinceLastDeath
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 12); }; }
@@ -141,81 +115,51 @@ public partial class GameStateObject : BmSDK.Engine.GameplayEventsHandler, BmSDK
         }
     }
 
-    /// <summary>
-    /// StructProperty: TeamStates
-    /// </summary>
     public unsafe ref BmSDK.GameObject.FArray_Mirror TeamStates
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FArray_Mirror>(Ptr + 72);
 
-    /// <summary>
-    /// StructProperty: PlayerStates
-    /// </summary>
     public unsafe ref BmSDK.GameObject.FArray_Mirror PlayerStates
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FArray_Mirror>(Ptr + 84);
 
-    /// <summary>
-    /// ByteProperty: SessionType
-    /// </summary>
     public unsafe BmSDK.Engine.GameStateObject.GameSessionType SessionType
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.GameStateObject.GameSessionType>(Ptr + 96); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 96); }
     }
 
-    /// <summary>
-    /// BoolProperty: bIsMatchStarted
-    /// </summary>
     public unsafe bool bIsMatchStarted
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 100) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 100); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 100); }
     }
 
-    /// <summary>
-    /// BoolProperty: bIsRoundStarted
-    /// </summary>
     public unsafe bool bIsRoundStarted
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 100) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 100); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 100); }
     }
 
-    /// <summary>
-    /// IntProperty: RoundNumber
-    /// </summary>
     public unsafe int RoundNumber
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 104); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 104); }
     }
 
-    /// <summary>
-    /// IntProperty: MaxRoundNumber
-    /// </summary>
     public unsafe int MaxRoundNumber
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 108); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 108); }
     }
 
-    /// <summary>
-    /// Struct: FTeamState
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 16)]
     public partial record struct FTeamState
     {
-        /// <summary>
-        /// IntProperty: TeamIndex
-        /// </summary>
         public unsafe int TeamIndex
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// ArrayProperty: PlayerIndices
-        /// </summary>
         public unsafe BmSDK.TArray<int> PlayerIndices
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<int>>(Ptr + 4); }; }
@@ -223,9 +167,6 @@ public partial class GameStateObject : BmSDK.Engine.GameplayEventsHandler, BmSDK
         }
     }
 
-    /// <summary>
-    /// Enum: GameSessionType
-    /// </summary>
     public enum GameSessionType : byte
     {
         GT_SessionInvalid = 0,

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: SeqAct_SetMesh<br/>
-/// (size = 220)
-/// (flags = 134226066)
-/// </summary>
 public partial class SeqAct_SetMesh : BmSDK.Engine.SequenceAction, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,7 +71,7 @@ public partial class SeqAct_SetMesh : BmSDK.Engine.SequenceAction, BmSDK.IGameOb
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// ObjectProperty: NewSkeletalMesh
+    /// New SkeletalMesh to use for the target actor
     /// </summary>
     public unsafe BmSDK.Engine.SkeletalMesh NewSkeletalMesh
     {
@@ -88,7 +80,7 @@ public partial class SeqAct_SetMesh : BmSDK.Engine.SequenceAction, BmSDK.IGameOb
     }
 
     /// <summary>
-    /// ObjectProperty: NewStaticMesh
+    /// New StaticMesh to use for the target actor
     /// </summary>
     public unsafe BmSDK.Engine.StaticMesh NewStaticMesh
     {
@@ -97,7 +89,7 @@ public partial class SeqAct_SetMesh : BmSDK.Engine.SequenceAction, BmSDK.IGameOb
     }
 
     /// <summary>
-    /// ByteProperty: MeshType
+    /// Type of mesh to set
     /// </summary>
     public unsafe BmSDK.Engine.SeqAct_SetMesh.EMeshType MeshType
     {
@@ -106,7 +98,7 @@ public partial class SeqAct_SetMesh : BmSDK.Engine.SequenceAction, BmSDK.IGameOb
     }
 
     /// <summary>
-    /// BoolProperty: bIsAllowedToMove
+    /// if True then the mesh will be treated as if it is movable
     /// </summary>
     public unsafe bool bIsAllowedToMove
     {
@@ -115,7 +107,7 @@ public partial class SeqAct_SetMesh : BmSDK.Engine.SequenceAction, BmSDK.IGameOb
     }
 
     /// <summary>
-    /// BoolProperty: bAllowDecalsToReattach
+    /// if True then any decals attached to the previous mesh will be reattached to the new mesh
     /// </summary>
     public unsafe bool bAllowDecalsToReattach
     {
@@ -123,9 +115,6 @@ public partial class SeqAct_SetMesh : BmSDK.Engine.SequenceAction, BmSDK.IGameOb
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 216); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 216); }
     }
 
-    /// <summary>
-    /// Enum: EMeshType
-    /// </summary>
     public enum EMeshType : byte
     {
         MeshType_StaticMesh = 0,

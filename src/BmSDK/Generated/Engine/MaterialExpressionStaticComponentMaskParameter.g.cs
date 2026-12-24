@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: MaterialExpressionStaticComponentMaskParameter<br/>
-/// (size = 140)
-/// (flags = 134226066)
-/// </summary>
 public partial class MaterialExpressionStaticComponentMaskParameter : BmSDK.Engine.MaterialExpressionParameter, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,42 +70,27 @@ public partial class MaterialExpressionStaticComponentMaskParameter : BmSDK.Engi
         where TComponent : class, Framework.IScriptComponent<MaterialExpressionStaticComponentMaskParameter>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// StructProperty: Input
-    /// </summary>
     public unsafe ref BmSDK.Engine.MaterialExpression.FExpressionInput Input
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.MaterialExpression.FExpressionInput>(Ptr + 104);
 
-    /// <summary>
-    /// BoolProperty: DefaultR
-    /// </summary>
     public unsafe bool DefaultR
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 132) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 132); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 132); }
     }
 
-    /// <summary>
-    /// BoolProperty: DefaultG
-    /// </summary>
     public unsafe bool DefaultG
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 132) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 132); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 132); }
     }
 
-    /// <summary>
-    /// BoolProperty: DefaultB
-    /// </summary>
     public unsafe bool DefaultB
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 132) & 4) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 132); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 132); }
     }
 
-    /// <summary>
-    /// BoolProperty: DefaultA
-    /// </summary>
     public unsafe bool DefaultA
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 132) & 8) != 0; }
@@ -121,7 +98,7 @@ public partial class MaterialExpressionStaticComponentMaskParameter : BmSDK.Engi
     }
 
     /// <summary>
-    /// StructProperty: InstanceOverride
+    /// the override that will be set when this expression is being compiled from a static permutation
     /// </summary>
     public unsafe System.IntPtr InstanceOverride
     {

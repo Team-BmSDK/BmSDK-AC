@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// ABSTRACT Class: RBMCombatPoint_EnvironmentWeapon<br/>
-/// (size = 516)
-/// (flags = 142606995)
-/// </summary>
 public partial class RBMCombatPoint_EnvironmentWeapon : BmSDK.BmGame.RBMCombatPoint, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -74,9 +66,6 @@ public partial class RBMCombatPoint_EnvironmentWeapon : BmSDK.BmGame.RBMCombatPo
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_WeaponRemoved;
-    /// <summary>
-    /// Function: WeaponRemoved
-    /// </summary>
     public unsafe virtual void WeaponRemoved(BmSDK.BmGame.RBMWeapon SpawnedWeapon)
     {
         if (__name_WeaponRemoved.Index == 0) __name_WeaponRemoved = new("WeaponRemoved");
@@ -88,9 +77,6 @@ public partial class RBMCombatPoint_EnvironmentWeapon : BmSDK.BmGame.RBMCombatPo
     }
 
     private static BmSDK.FName __name_WeaponRemovalFX;
-    /// <summary>
-    /// Function: WeaponRemovalFX
-    /// </summary>
     public unsafe virtual void WeaponRemovalFX(BmSDK.BmGame.RBMWeapon SpawnedWeapon)
     {
         if (__name_WeaponRemovalFX.Index == 0) __name_WeaponRemovalFX = new("WeaponRemovalFX");
@@ -102,9 +88,6 @@ public partial class RBMCombatPoint_EnvironmentWeapon : BmSDK.BmGame.RBMCombatPo
     }
 
     private static BmSDK.FName __name_WeaponDetached;
-    /// <summary>
-    /// Function: WeaponDetached
-    /// </summary>
     public unsafe virtual void WeaponDetached()
     {
         if (__name_WeaponDetached.Index == 0) __name_WeaponDetached = new("WeaponDetached");
@@ -115,9 +98,6 @@ public partial class RBMCombatPoint_EnvironmentWeapon : BmSDK.BmGame.RBMCombatPo
     }
 
     private static BmSDK.FName __name_UsedByPawn;
-    /// <summary>
-    /// Function: UsedByPawn
-    /// </summary>
     public unsafe override void UsedByPawn(BmSDK.BmGame.RPawnCombat NewUser, BmSDK.BmGame.RPawnCombat NewTarget = default, bool bUsedDuringTaunt = default)
     {
         if (__name_UsedByPawn.Index == 0) __name_UsedByPawn = new("UsedByPawn");
@@ -131,9 +111,6 @@ public partial class RBMCombatPoint_EnvironmentWeapon : BmSDK.BmGame.RBMCombatPo
     }
 
     private static BmSDK.FName __name_GetAnimInfo_AimAtLocation;
-    /// <summary>
-    /// Function: GetAnimInfo_AimAtLocation
-    /// </summary>
     public unsafe virtual System.Numerics.Vector3 GetAnimInfo_AimAtLocation()
     {
         if (__name_GetAnimInfo_AimAtLocation.Index == 0) __name_GetAnimInfo_AimAtLocation = new("GetAnimInfo_AimAtLocation");
@@ -144,9 +121,6 @@ public partial class RBMCombatPoint_EnvironmentWeapon : BmSDK.BmGame.RBMCombatPo
     }
 
     private static BmSDK.FName __name_GetAnimInfo_MoveToLocation;
-    /// <summary>
-    /// Function: GetAnimInfo_MoveToLocation
-    /// </summary>
     public unsafe virtual System.Numerics.Vector3 GetAnimInfo_MoveToLocation()
     {
         if (__name_GetAnimInfo_MoveToLocation.Index == 0) __name_GetAnimInfo_MoveToLocation = new("GetAnimInfo_MoveToLocation");
@@ -157,9 +131,6 @@ public partial class RBMCombatPoint_EnvironmentWeapon : BmSDK.BmGame.RBMCombatPo
     }
 
     private static BmSDK.FName __name_GetAnimInfo_Yaw;
-    /// <summary>
-    /// Function: GetAnimInfo_Yaw
-    /// </summary>
     public unsafe virtual float GetAnimInfo_Yaw()
     {
         if (__name_GetAnimInfo_Yaw.Index == 0) __name_GetAnimInfo_Yaw = new("GetAnimInfo_Yaw");
@@ -170,9 +141,6 @@ public partial class RBMCombatPoint_EnvironmentWeapon : BmSDK.BmGame.RBMCombatPo
     }
 
     private static BmSDK.FName __name_GetAnimInfo_Location;
-    /// <summary>
-    /// Function: GetAnimInfo_Location
-    /// </summary>
     public unsafe virtual System.Numerics.Vector3 GetAnimInfo_Location()
     {
         if (__name_GetAnimInfo_Location.Index == 0) __name_GetAnimInfo_Location = new("GetAnimInfo_Location");
@@ -183,9 +151,6 @@ public partial class RBMCombatPoint_EnvironmentWeapon : BmSDK.BmGame.RBMCombatPo
     }
 
     private static BmSDK.FName __name_GetAnimInfo_Animset;
-    /// <summary>
-    /// Function: GetAnimInfo_Animset
-    /// </summary>
     public unsafe virtual BmSDK.Engine.AnimSet GetAnimInfo_Animset()
     {
         if (__name_GetAnimInfo_Animset.Index == 0) __name_GetAnimInfo_Animset = new("GetAnimInfo_Animset");
@@ -196,9 +161,6 @@ public partial class RBMCombatPoint_EnvironmentWeapon : BmSDK.BmGame.RBMCombatPo
     }
 
     private static BmSDK.FName __name_GetAnimInfo_Name;
-    /// <summary>
-    /// Function: GetAnimInfo_Name
-    /// </summary>
     public unsafe virtual BmSDK.FName GetAnimInfo_Name()
     {
         if (__name_GetAnimInfo_Name.Index == 0) __name_GetAnimInfo_Name = new("GetAnimInfo_Name");
@@ -209,9 +171,6 @@ public partial class RBMCombatPoint_EnvironmentWeapon : BmSDK.BmGame.RBMCombatPo
     }
 
     private static BmSDK.FName __name_CanBeUsedByPawn;
-    /// <summary>
-    /// Function: CanBeUsedByPawn
-    /// </summary>
     public unsafe override bool CanBeUsedByPawn(BmSDK.BmGame.RPawnCombat NewUser, BmSDK.BmGame.RPawnCombat TargetPawn, bool bTaunting)
     {
         if (__name_CanBeUsedByPawn.Index == 0) __name_CanBeUsedByPawn = new("CanBeUsedByPawn");
@@ -225,9 +184,6 @@ public partial class RBMCombatPoint_EnvironmentWeapon : BmSDK.BmGame.RBMCombatPo
     }
 
     private static BmSDK.FName __name_Destroyed;
-    /// <summary>
-    /// Function: Destroyed
-    /// </summary>
     public unsafe override void Destroyed()
     {
         if (__name_Destroyed.Index == 0) __name_Destroyed = new("Destroyed");
@@ -238,9 +194,6 @@ public partial class RBMCombatPoint_EnvironmentWeapon : BmSDK.BmGame.RBMCombatPo
     }
 
     private static BmSDK.FName __name_PreStreamOut;
-    /// <summary>
-    /// Function: PreStreamOut
-    /// </summary>
     public unsafe override void PreStreamOut()
     {
         if (__name_PreStreamOut.Index == 0) __name_PreStreamOut = new("PreStreamOut");
@@ -251,9 +204,6 @@ public partial class RBMCombatPoint_EnvironmentWeapon : BmSDK.BmGame.RBMCombatPo
     }
 
     private static BmSDK.FName __name_PostBeginPlay;
-    /// <summary>
-    /// Function: PostBeginPlay
-    /// </summary>
     public unsafe override void PostBeginPlay()
     {
         if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
@@ -264,9 +214,6 @@ public partial class RBMCombatPoint_EnvironmentWeapon : BmSDK.BmGame.RBMCombatPo
     }
 
     private static BmSDK.FName __name_HitByGel;
-    /// <summary>
-    /// Function: HitByGel
-    /// </summary>
     public unsafe virtual void HitByGel()
     {
         if (__name_HitByGel.Index == 0) __name_HitByGel = new("HitByGel");
@@ -277,9 +224,6 @@ public partial class RBMCombatPoint_EnvironmentWeapon : BmSDK.BmGame.RBMCombatPo
     }
 
     private static BmSDK.Function __fn_CancelWeaponLoading;
-    /// <summary>
-    /// Function: CancelWeaponLoading
-    /// </summary>
     public unsafe virtual void CancelWeaponLoading()
     {
         if (__fn_CancelWeaponLoading?.IsValid != true) __fn_CancelWeaponLoading = this.FindFunction("CancelWeaponLoading", true);
@@ -297,9 +241,6 @@ public partial class RBMCombatPoint_EnvironmentWeapon : BmSDK.BmGame.RBMCombatPo
     }
 
     private static BmSDK.Function __fn_LoadWeapon;
-    /// <summary>
-    /// Function: LoadWeapon
-    /// </summary>
     public unsafe virtual bool LoadWeapon(BmSDK.FString WeaponPackageString)
     {
         if (__fn_LoadWeapon?.IsValid != true) __fn_LoadWeapon = this.FindFunction("LoadWeapon", true);
@@ -317,117 +258,78 @@ public partial class RBMCombatPoint_EnvironmentWeapon : BmSDK.BmGame.RBMCombatPo
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 12);
     }
 
-    /// <summary>
-    /// BoolProperty: bWaitingForWeaponLoad
-    /// </summary>
     public unsafe bool bWaitingForWeaponLoad
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 460) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 460); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 460); }
     }
 
-    /// <summary>
-    /// BoolProperty: bOneShot
-    /// </summary>
     public unsafe bool bOneShot
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 460) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 460); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 460); }
     }
 
-    /// <summary>
-    /// BoolProperty: bDestroyOnPickup
-    /// </summary>
     public unsafe bool bDestroyOnPickup
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 460) & 4) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 460); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 460); }
     }
 
-    /// <summary>
-    /// BoolProperty: bNewGamePlusOnly
-    /// </summary>
     public unsafe bool bNewGamePlusOnly
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 460) & 8) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 460); var newMask = value ? (currentMask | 8) : (currentMask & ~8); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 460); }
     }
 
-    /// <summary>
-    /// BoolProperty: bUseSaveFlag
-    /// </summary>
     public unsafe bool bUseSaveFlag
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 460) & 16) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 460); var newMask = value ? (currentMask | 16) : (currentMask & ~16); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 460); }
     }
 
-    /// <summary>
-    /// StrProperty: WeaponPackage
-    /// </summary>
     public unsafe BmSDK.FString WeaponPackage
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 464); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 464); }
     }
 
-    /// <summary>
-    /// StrProperty: LoadingWeaponPackage
-    /// </summary>
     public unsafe BmSDK.FString LoadingWeaponPackage
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 476); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 476); }
     }
 
-    /// <summary>
-    /// ObjectProperty: LoadedWeaponRefHolder
-    /// </summary>
     public unsafe BmSDK.BmGame.RCharacterBioCue LoadedWeaponRefHolder
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RCharacterBioCue>(Ptr + 488); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 488); }
     }
 
-    /// <summary>
-    /// ComponentProperty: WeaponStaticMesh
-    /// </summary>
     public unsafe BmSDK.Engine.StaticMeshComponent WeaponStaticMesh
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.StaticMeshComponent>(Ptr + 492); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 492); }
     }
 
-    /// <summary>
-    /// ClassProperty: WeaponClass
-    /// </summary>
     public unsafe BmSDK.Class WeaponClass
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Class>(Ptr + 496); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 496); }
     }
 
-    /// <summary>
-    /// ObjectProperty: PickupAnimSet
-    /// </summary>
     public unsafe BmSDK.Engine.AnimSet PickupAnimSet
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AnimSet>(Ptr + 500); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 500); }
     }
 
-    /// <summary>
-    /// NameProperty: PickupAnimName
-    /// </summary>
     public unsafe BmSDK.FName PickupAnimName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 504); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 504); }
     }
 
-    /// <summary>
-    /// ComponentProperty: LightEnvironment
-    /// </summary>
     public unsafe BmSDK.Engine.LightEnvironmentComponent LightEnvironment
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.LightEnvironmentComponent>(Ptr + 512); }

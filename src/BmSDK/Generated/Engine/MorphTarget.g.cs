@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: MorphTarget<br/>
-/// (size = 72)
-/// (flags = 402)
-/// </summary>
 public partial class MorphTarget : BmSDK.GameObject, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,7 +71,7 @@ public partial class MorphTarget : BmSDK.GameObject, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// ArrayProperty: MorphLODModels
+    /// morph mesh vertex data for each LOD
     /// </summary>
     public unsafe BmSDK.TArray<int> MorphLODModels
     {
@@ -88,7 +80,7 @@ public partial class MorphTarget : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// IntProperty: MaterialSlotId
+    /// Material Parameter control
     /// </summary>
     public unsafe int MaterialSlotId
     {
@@ -96,18 +88,12 @@ public partial class MorphTarget : BmSDK.GameObject, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 56); }
     }
 
-    /// <summary>
-    /// NameProperty: ScalarParameterName
-    /// </summary>
     public unsafe BmSDK.FName ScalarParameterName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 60); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 60); }
     }
 
-    /// <summary>
-    /// ObjectProperty: MaterialInstanceConstant
-    /// </summary>
     public unsafe BmSDK.Engine.MaterialInstanceConstant MaterialInstanceConstant
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.MaterialInstanceConstant>(Ptr + 68); }

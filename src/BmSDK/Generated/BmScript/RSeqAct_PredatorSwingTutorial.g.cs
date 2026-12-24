@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RSeqAct_PredatorSwingTutorial<br/>
-/// (size = 349)
-/// (flags = 8210)
-/// </summary>
 public partial class RSeqAct_PredatorSwingTutorial : BmSDK.BmGame.RSeqAct_HelpText, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RSeqAct_PredatorSwingTutorial : BmSDK.BmGame.RSeqAct_HelpTe
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_Update;
-    /// <summary>
-    /// Function: Update
-    /// </summary>
     public unsafe override bool Update(float DeltaTime)
     {
         if (__name_Update.Index == 0) __name_Update = new("Update");
@@ -93,9 +82,6 @@ public partial class RSeqAct_PredatorSwingTutorial : BmSDK.BmGame.RSeqAct_HelpTe
     }
 
     private static BmSDK.FName __name_HelpTextTurnedOff;
-    /// <summary>
-    /// Function: HelpTextTurnedOff
-    /// </summary>
     public unsafe override void HelpTextTurnedOff()
     {
         if (__name_HelpTextTurnedOff.Index == 0) __name_HelpTextTurnedOff = new("HelpTextTurnedOff");
@@ -106,9 +92,6 @@ public partial class RSeqAct_PredatorSwingTutorial : BmSDK.BmGame.RSeqAct_HelpTe
     }
 
     private static BmSDK.FName __name_ActionPerformed;
-    /// <summary>
-    /// Function: ActionPerformed
-    /// </summary>
     public unsafe override void ActionPerformed(BmSDK.BmGame.RGameInfo.EGameAction Action)
     {
         if (__name_ActionPerformed.Index == 0) __name_ActionPerformed = new("ActionPerformed");
@@ -120,9 +103,6 @@ public partial class RSeqAct_PredatorSwingTutorial : BmSDK.BmGame.RSeqAct_HelpTe
     }
 
     private static BmSDK.FName __name_CanUseGrapple;
-    /// <summary>
-    /// Function: CanUseGrapple
-    /// </summary>
     public unsafe override bool CanUseGrapple()
     {
         if (__name_CanUseGrapple.Index == 0) __name_CanUseGrapple = new("CanUseGrapple");
@@ -133,9 +113,6 @@ public partial class RSeqAct_PredatorSwingTutorial : BmSDK.BmGame.RSeqAct_HelpTe
     }
 
     private static BmSDK.FName __name_Activated;
-    /// <summary>
-    /// Function: Activated
-    /// </summary>
     public unsafe override void Activated()
     {
         if (__name_Activated.Index == 0) __name_Activated = new("Activated");
@@ -146,9 +123,6 @@ public partial class RSeqAct_PredatorSwingTutorial : BmSDK.BmGame.RSeqAct_HelpTe
     }
 
     private static BmSDK.FName __name_GetLine;
-    /// <summary>
-    /// Function: GetLine
-    /// </summary>
     public unsafe override BmSDK.BmGame.RHUDPrompt.FHelpLine GetLine(int I)
     {
         if (__name_GetLine.Index == 0) __name_GetLine = new("GetLine");
@@ -159,18 +133,12 @@ public partial class RSeqAct_PredatorSwingTutorial : BmSDK.BmGame.RSeqAct_HelpTe
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RHUDPrompt.FHelpLine>(paramsPtr + 4);
     }
 
-    /// <summary>
-    /// ByteProperty: CurrentState
-    /// </summary>
     public unsafe BmSDK.BmScript.RSeqAct_PredatorSwingTutorial.PredSwingTutorialState CurrentState
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmScript.RSeqAct_PredatorSwingTutorial.PredSwingTutorialState>(Ptr + 348); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 348); }
     }
 
-    /// <summary>
-    /// Enum: PredSwingTutorialState
-    /// </summary>
     public enum PredSwingTutorialState : byte
     {
         PSTS_GrappleToVantagePoint = 0,

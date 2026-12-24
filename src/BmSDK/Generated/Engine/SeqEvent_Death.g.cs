@@ -1,12 +1,9 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: SeqEvent_Death<br/>
-/// (size = 228)
-/// (flags = 18)
+/// Event which is activated by the gameplay code when a pawn dies.
+/// Originator: either the Pawn that died or the Controller for that Pawn
+/// Instigator: the pawn that died.
 /// </summary>
 public partial class SeqEvent_Death : BmSDK.Engine.SequenceEvent, BmSDK.IGameObject
 {

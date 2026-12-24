@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RCombatMove_BatmanCounterAndGrabRasSword<br/>
-/// (size = 888)
-/// (flags = 8388626)
-/// </summary>
 public partial class RCombatMove_BatmanCounterAndGrabRasSword : BmSDK.BmGame.RCombatMove_BatmanCounter, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RCombatMove_BatmanCounterAndGrabRasSword : BmSDK.BmGame.RCo
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_ExitMoveForPawn;
-    /// <summary>
-    /// Function: ExitMoveForPawn
-    /// </summary>
     public unsafe override void ExitMoveForPawn(BmSDK.BmGame.RPawnCombat ExitPawn)
     {
         if (__name_ExitMoveForPawn.Index == 0) __name_ExitMoveForPawn = new("ExitMoveForPawn");
@@ -93,9 +82,6 @@ public partial class RCombatMove_BatmanCounterAndGrabRasSword : BmSDK.BmGame.RCo
     }
 
     private static BmSDK.FName __name_CanPerformWeaponDestroy;
-    /// <summary>
-    /// Function: CanPerformWeaponDestroy
-    /// </summary>
     public unsafe override bool CanPerformWeaponDestroy()
     {
         if (__name_CanPerformWeaponDestroy.Index == 0) __name_CanPerformWeaponDestroy = new("CanPerformWeaponDestroy");
@@ -106,9 +92,6 @@ public partial class RCombatMove_BatmanCounterAndGrabRasSword : BmSDK.BmGame.RCo
     }
 
     private static BmSDK.FName __name_CanPerformTakedownWithStun;
-    /// <summary>
-    /// Function: CanPerformTakedownWithStun
-    /// </summary>
     public unsafe override bool CanPerformTakedownWithStun()
     {
         if (__name_CanPerformTakedownWithStun.Index == 0) __name_CanPerformTakedownWithStun = new("CanPerformTakedownWithStun");
@@ -119,9 +102,6 @@ public partial class RCombatMove_BatmanCounterAndGrabRasSword : BmSDK.BmGame.RCo
     }
 
     private static BmSDK.FName __name_CanPerformTakedownWithCounter;
-    /// <summary>
-    /// Function: CanPerformTakedownWithCounter
-    /// </summary>
     public unsafe override bool CanPerformTakedownWithCounter()
     {
         if (__name_CanPerformTakedownWithCounter.Index == 0) __name_CanPerformTakedownWithCounter = new("CanPerformTakedownWithCounter");
@@ -132,9 +112,6 @@ public partial class RCombatMove_BatmanCounterAndGrabRasSword : BmSDK.BmGame.RCo
     }
 
     private static BmSDK.FName __name_GetDamageAmount;
-    /// <summary>
-    /// Function: GetDamageAmount
-    /// </summary>
     public unsafe override int GetDamageAmount()
     {
         if (__name_GetDamageAmount.Index == 0) __name_GetDamageAmount = new("GetDamageAmount");
@@ -145,9 +122,6 @@ public partial class RCombatMove_BatmanCounterAndGrabRasSword : BmSDK.BmGame.RCo
     }
 
     private static BmSDK.FName __name_GetTeleportReferenceLocation;
-    /// <summary>
-    /// Function: GetTeleportReferenceLocation
-    /// </summary>
     public unsafe override System.Numerics.Vector3 GetTeleportReferenceLocation()
     {
         if (__name_GetTeleportReferenceLocation.Index == 0) __name_GetTeleportReferenceLocation = new("GetTeleportReferenceLocation");
@@ -158,9 +132,6 @@ public partial class RCombatMove_BatmanCounterAndGrabRasSword : BmSDK.BmGame.RCo
     }
 
     private static BmSDK.FName __name_GetTeleportPawnList;
-    /// <summary>
-    /// Function: GetTeleportPawnList
-    /// </summary>
     public unsafe override BmSDK.TArray<BmSDK.BmGame.RPawnCombat> GetTeleportPawnList()
     {
         if (__name_GetTeleportPawnList.Index == 0) __name_GetTeleportPawnList = new("GetTeleportPawnList");
@@ -171,9 +142,6 @@ public partial class RCombatMove_BatmanCounterAndGrabRasSword : BmSDK.BmGame.RCo
     }
 
     private static BmSDK.FName __name_CanTeleport;
-    /// <summary>
-    /// Function: CanTeleport
-    /// </summary>
     public unsafe override bool CanTeleport()
     {
         if (__name_CanTeleport.Index == 0) __name_CanTeleport = new("CanTeleport");
@@ -184,9 +152,6 @@ public partial class RCombatMove_BatmanCounterAndGrabRasSword : BmSDK.BmGame.RCo
     }
 
     private static BmSDK.FName __name_SetTeleportTimers;
-    /// <summary>
-    /// Function: SetTeleportTimers
-    /// </summary>
     public unsafe override void SetTeleportTimers(float AnimLength)
     {
         if (__name_SetTeleportTimers.Index == 0) __name_SetTeleportTimers = new("SetTeleportTimers");
@@ -198,9 +163,6 @@ public partial class RCombatMove_BatmanCounterAndGrabRasSword : BmSDK.BmGame.RCo
     }
 
     private static BmSDK.FName __name_PlayTargetAnimation;
-    /// <summary>
-    /// Function: PlayTargetAnimation
-    /// </summary>
     public unsafe override void PlayTargetAnimation(BmSDK.BmGame.RAnimUtil.EMirrorChoice MC, float WindingStartTime)
     {
         if (__name_PlayTargetAnimation.Index == 0) __name_PlayTargetAnimation = new("PlayTargetAnimation");
@@ -213,9 +175,6 @@ public partial class RCombatMove_BatmanCounterAndGrabRasSword : BmSDK.BmGame.RCo
     }
 
     private static BmSDK.Function __fn_PlayCamera;
-    /// <summary>
-    /// Function: PlayCamera
-    /// </summary>
     public unsafe virtual void PlayCamera(System.Numerics.Vector3 CamRootLocation, BmSDK.Rotator CamRootRotation, BmSDK.FName Anim, BmSDK.Engine.AnimSet TheAnimSet, bool bCamMirrored, float BlendInTime, float StartTime)
     {
         if (__fn_PlayCamera?.IsValid != true) __fn_PlayCamera = this.FindFunction("PlayCamera", true);
@@ -233,9 +192,6 @@ public partial class RCombatMove_BatmanCounterAndGrabRasSword : BmSDK.BmGame.RCo
     }
 
     private static BmSDK.FName __name_PlayBatmanAnimation;
-    /// <summary>
-    /// Function: PlayBatmanAnimation
-    /// </summary>
     public unsafe override void PlayBatmanAnimation(BmSDK.BmGame.RAnimUtil.EMirrorChoice MC, float WindingStartTime)
     {
         if (__name_PlayBatmanAnimation.Index == 0) __name_PlayBatmanAnimation = new("PlayBatmanAnimation");
@@ -248,9 +204,6 @@ public partial class RCombatMove_BatmanCounterAndGrabRasSword : BmSDK.BmGame.RCo
     }
 
     private static BmSDK.Function __fn_ResetStance;
-    /// <summary>
-    /// Function: ResetStance
-    /// </summary>
     public unsafe virtual void ResetStance()
     {
         if (__fn_ResetStance?.IsValid != true) __fn_ResetStance = this.FindFunction("ResetStance", true);
@@ -261,9 +214,6 @@ public partial class RCombatMove_BatmanCounterAndGrabRasSword : BmSDK.BmGame.RCo
     }
 
     private static BmSDK.Function __fn_SetAnimSets;
-    /// <summary>
-    /// Function: SetAnimSets
-    /// </summary>
     public unsafe virtual void SetAnimSets()
     {
         if (__fn_SetAnimSets?.IsValid != true) __fn_SetAnimSets = this.FindFunction("SetAnimSets", true);
@@ -274,9 +224,6 @@ public partial class RCombatMove_BatmanCounterAndGrabRasSword : BmSDK.BmGame.RCo
     }
 
     private static BmSDK.Function __fn_Kick;
-    /// <summary>
-    /// Function: Kick
-    /// </summary>
     public unsafe virtual void Kick()
     {
         if (__fn_Kick?.IsValid != true) __fn_Kick = this.FindFunction("Kick", true);
@@ -287,9 +234,6 @@ public partial class RCombatMove_BatmanCounterAndGrabRasSword : BmSDK.BmGame.RCo
     }
 
     private static BmSDK.Function __fn_FaceOnSword;
-    /// <summary>
-    /// Function: FaceOnSword
-    /// </summary>
     public unsafe virtual void FaceOnSword()
     {
         if (__fn_FaceOnSword?.IsValid != true) __fn_FaceOnSword = this.FindFunction("FaceOnSword", true);
@@ -300,9 +244,6 @@ public partial class RCombatMove_BatmanCounterAndGrabRasSword : BmSDK.BmGame.RCo
     }
 
     private static BmSDK.Function __fn_Elbow;
-    /// <summary>
-    /// Function: Elbow
-    /// </summary>
     public unsafe virtual void Elbow()
     {
         if (__fn_Elbow?.IsValid != true) __fn_Elbow = this.FindFunction("Elbow", true);
@@ -313,9 +254,6 @@ public partial class RCombatMove_BatmanCounterAndGrabRasSword : BmSDK.BmGame.RCo
     }
 
     private static BmSDK.Function __fn_Punch;
-    /// <summary>
-    /// Function: Punch
-    /// </summary>
     public unsafe virtual void Punch()
     {
         if (__fn_Punch?.IsValid != true) __fn_Punch = this.FindFunction("Punch", true);
@@ -326,9 +264,6 @@ public partial class RCombatMove_BatmanCounterAndGrabRasSword : BmSDK.BmGame.RCo
     }
 
     private static BmSDK.FName __name_BlendBackCam;
-    /// <summary>
-    /// Function: BlendBackCam
-    /// </summary>
     public unsafe virtual void BlendBackCam()
     {
         if (__name_BlendBackCam.Index == 0) __name_BlendBackCam = new("BlendBackCam");
@@ -339,9 +274,6 @@ public partial class RCombatMove_BatmanCounterAndGrabRasSword : BmSDK.BmGame.RCo
     }
 
     private static BmSDK.Function __fn_GrabSword;
-    /// <summary>
-    /// Function: GrabSword
-    /// </summary>
     public unsafe virtual void GrabSword()
     {
         if (__fn_GrabSword?.IsValid != true) __fn_GrabSword = this.FindFunction("GrabSword", true);
@@ -352,9 +284,6 @@ public partial class RCombatMove_BatmanCounterAndGrabRasSword : BmSDK.BmGame.RCo
     }
 
     private static BmSDK.Function __fn_TaliaAppears;
-    /// <summary>
-    /// Function: TaliaAppears
-    /// </summary>
     public unsafe virtual void TaliaAppears()
     {
         if (__fn_TaliaAppears?.IsValid != true) __fn_TaliaAppears = this.FindFunction("TaliaAppears", true);
@@ -365,9 +294,6 @@ public partial class RCombatMove_BatmanCounterAndGrabRasSword : BmSDK.BmGame.RCo
     }
 
     private static BmSDK.FName __name_TeleportToPoint;
-    /// <summary>
-    /// Function: TeleportToPoint
-    /// </summary>
     public unsafe override void TeleportToPoint(System.Numerics.Vector3 NewLocation, bool bBlendBack)
     {
         if (__name_TeleportToPoint.Index == 0) __name_TeleportToPoint = new("TeleportToPoint");
@@ -380,9 +306,6 @@ public partial class RCombatMove_BatmanCounterAndGrabRasSword : BmSDK.BmGame.RCo
     }
 
     private static BmSDK.FName __name_Initialise;
-    /// <summary>
-    /// Function: Initialise
-    /// </summary>
     public unsafe override void Initialise()
     {
         if (__name_Initialise.Index == 0) __name_Initialise = new("Initialise");
@@ -393,9 +316,6 @@ public partial class RCombatMove_BatmanCounterAndGrabRasSword : BmSDK.BmGame.RCo
     }
 
     private static BmSDK.FName __name_DamageTarget;
-    /// <summary>
-    /// Function: DamageTarget
-    /// </summary>
     public unsafe override void DamageTarget()
     {
         if (__name_DamageTarget.Index == 0) __name_DamageTarget = new("DamageTarget");
@@ -406,9 +326,6 @@ public partial class RCombatMove_BatmanCounterAndGrabRasSword : BmSDK.BmGame.RCo
     }
 
     private static BmSDK.FName __name_AllowNextStrike;
-    /// <summary>
-    /// Function: AllowNextStrike
-    /// </summary>
     public unsafe override void AllowNextStrike()
     {
         if (__name_AllowNextStrike.Index == 0) __name_AllowNextStrike = new("AllowNextStrike");
@@ -419,9 +336,6 @@ public partial class RCombatMove_BatmanCounterAndGrabRasSword : BmSDK.BmGame.RCo
     }
 
     private static BmSDK.FName __name_ForceTeleportBack;
-    /// <summary>
-    /// Function: ForceTeleportBack
-    /// </summary>
     public unsafe override void ForceTeleportBack()
     {
         if (__name_ForceTeleportBack.Index == 0) __name_ForceTeleportBack = new("ForceTeleportBack");
@@ -431,36 +345,24 @@ public partial class RCombatMove_BatmanCounterAndGrabRasSword : BmSDK.BmGame.RCo
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: Sword
-    /// </summary>
     public unsafe BmSDK.BmScript.RBMCombatThrownObject_RasSword Sword
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmScript.RBMCombatThrownObject_RasSword>(Ptr + 872); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 872); }
     }
 
-    /// <summary>
-    /// ObjectProperty: Talia
-    /// </summary>
     public unsafe BmSDK.BmGame.RPawnFriendly Talia
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPawnFriendly>(Ptr + 876); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 876); }
     }
 
-    /// <summary>
-    /// FloatProperty: TeleportDelay
-    /// </summary>
     public unsafe float TeleportDelay
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 880); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 880); }
     }
 
-    /// <summary>
-    /// ObjectProperty: RasBossController
-    /// </summary>
     public unsafe BmSDK.BmGame.RSeqAct_RasBossLogicBase RasBossController
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RSeqAct_RasBossLogicBase>(Ptr + 884); }

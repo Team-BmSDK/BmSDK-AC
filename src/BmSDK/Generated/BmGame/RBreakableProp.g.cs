@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RBreakableProp<br/>
-/// (size = 752)
-/// (flags = 142606994)
-/// </summary>
 public partial class RBreakableProp : BmSDK.BmGame.RBreakablePropStatic, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBreakableProp : BmSDK.BmGame.RBreakablePropStatic, BmSDK.I
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_Init;
-    /// <summary>
-    /// Function: Init
-    /// </summary>
     public unsafe override void Init()
     {
         if (__name_Init.Index == 0) __name_Init = new("Init");
@@ -92,9 +81,6 @@ public partial class RBreakableProp : BmSDK.BmGame.RBreakablePropStatic, BmSDK.I
     }
 
     private static BmSDK.FName __name_InitCollideDamageScale;
-    /// <summary>
-    /// Function: InitCollideDamageScale
-    /// </summary>
     public unsafe override void InitCollideDamageScale(float DamageScale)
     {
         if (__name_InitCollideDamageScale.Index == 0) __name_InitCollideDamageScale = new("InitCollideDamageScale");
@@ -106,9 +92,6 @@ public partial class RBreakableProp : BmSDK.BmGame.RBreakablePropStatic, BmSDK.I
     }
 
     private static BmSDK.FName __name_Bump;
-    /// <summary>
-    /// Function: Bump
-    /// </summary>
     public unsafe override void Bump(BmSDK.Engine.Actor Other, BmSDK.Engine.PrimitiveComponent OtherComp, System.Numerics.Vector3 HitNormal)
     {
         if (__name_Bump.Index == 0) __name_Bump = new("Bump");
@@ -122,9 +105,6 @@ public partial class RBreakableProp : BmSDK.BmGame.RBreakablePropStatic, BmSDK.I
     }
 
     private static BmSDK.FName __name_RigidBodyCollision;
-    /// <summary>
-    /// Function: RigidBodyCollision
-    /// </summary>
     public unsafe override void RigidBodyCollision(BmSDK.Engine.PrimitiveComponent HitComponent, BmSDK.Engine.PrimitiveComponent OtherComponent, out BmSDK.Engine.Actor.FCollisionImpactData RigidCollisionData, int ContactIndex, float Speed, int Index0, int Index1)
     {
         if (__name_RigidBodyCollision.Index == 0) __name_RigidBodyCollision = new("RigidBodyCollision");
@@ -142,9 +122,6 @@ public partial class RBreakableProp : BmSDK.BmGame.RBreakablePropStatic, BmSDK.I
     }
 
     private static BmSDK.Function __fn_DoImpactDamage;
-    /// <summary>
-    /// Function: DoImpactDamage
-    /// </summary>
     public unsafe virtual void DoImpactDamage(BmSDK.Engine.Actor HitActor, float HitVelocity, System.Numerics.Vector3 HitLocation, System.Numerics.Vector3 HitNormal)
     {
         if (__fn_DoImpactDamage?.IsValid != true) __fn_DoImpactDamage = this.FindFunction("DoImpactDamage", true);
@@ -159,9 +136,6 @@ public partial class RBreakableProp : BmSDK.BmGame.RBreakablePropStatic, BmSDK.I
     }
 
     private static BmSDK.FName __name_TakeRadiusDamage;
-    /// <summary>
-    /// Function: TakeRadiusDamage
-    /// </summary>
     public unsafe override void TakeRadiusDamage(BmSDK.Engine.Controller InstigatedBy, float BaseDamage, float DamageRadius, BmSDK.Class DamageType, float Momentum, System.Numerics.Vector3 HurtOrigin, bool bFullDamage, BmSDK.Engine.Actor DamageCauser, float DamageFalloffExponent = default)
     {
         if (__name_TakeRadiusDamage.Index == 0) __name_TakeRadiusDamage = new("TakeRadiusDamage");
@@ -181,9 +155,6 @@ public partial class RBreakableProp : BmSDK.BmGame.RBreakablePropStatic, BmSDK.I
     }
 
     private static BmSDK.FName __name_TakeDamage;
-    /// <summary>
-    /// Function: TakeDamage
-    /// </summary>
     public unsafe override void TakeDamage(int Damage, BmSDK.Engine.Controller EventInstigator, System.Numerics.Vector3 HitLocation, System.Numerics.Vector3 Momentum, BmSDK.Class DamageType, BmSDK.Engine.Actor.FTraceHitInfo HitInfo = default, BmSDK.Engine.Actor DamageCauser = default)
     {
         if (__name_TakeDamage.Index == 0) __name_TakeDamage = new("TakeDamage");
@@ -201,9 +172,6 @@ public partial class RBreakableProp : BmSDK.BmGame.RBreakablePropStatic, BmSDK.I
     }
 
     private static BmSDK.FName __name_SetToDamageStageMesh;
-    /// <summary>
-    /// Function: SetToDamageStageMesh
-    /// </summary>
     public unsafe override void SetToDamageStageMesh(int stage)
     {
         if (__name_SetToDamageStageMesh.Index == 0) __name_SetToDamageStageMesh = new("SetToDamageStageMesh");
@@ -214,9 +182,6 @@ public partial class RBreakableProp : BmSDK.BmGame.RBreakablePropStatic, BmSDK.I
         return;
     }
 
-    /// <summary>
-    /// FloatProperty: CollideDamageScale
-    /// </summary>
     public unsafe float CollideDamageScale
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 748); }

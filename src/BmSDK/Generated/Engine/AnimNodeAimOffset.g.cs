@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: AnimNodeAimOffset<br/>
-/// (size = 300)
-/// (flags = 144703634)
-/// </summary>
 public partial class AnimNodeAimOffset : BmSDK.Engine.AnimNodeBlendBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,14 +70,11 @@ public partial class AnimNodeAimOffset : BmSDK.Engine.AnimNodeBlendBase, BmSDK.I
         where TComponent : class, Framework.IScriptComponent<AnimNodeAimOffset>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// Struct: FAimOffsetProfile
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 108)]
     public partial record struct FAimOffsetProfile
     {
         /// <summary>
-        /// NameProperty: ProfileName
+        /// Name of this aim-offset profile.
         /// </summary>
         public unsafe BmSDK.FName ProfileName
         {
@@ -94,7 +83,7 @@ public partial class AnimNodeAimOffset : BmSDK.Engine.AnimNodeBlendBase, BmSDK.I
         }
 
         /// <summary>
-        /// StructProperty: HorizontalRange
+        /// Maximum horizontal range (min, max) for horizontal aiming.
         /// </summary>
         public unsafe System.Numerics.Vector2 HorizontalRange
         {
@@ -103,7 +92,7 @@ public partial class AnimNodeAimOffset : BmSDK.Engine.AnimNodeBlendBase, BmSDK.I
         }
 
         /// <summary>
-        /// StructProperty: VerticalRange
+        /// Maximum horizontal range (min, max) for vertical aiming.
         /// </summary>
         public unsafe System.Numerics.Vector2 VerticalRange
         {
@@ -112,7 +101,8 @@ public partial class AnimNodeAimOffset : BmSDK.Engine.AnimNodeBlendBase, BmSDK.I
         }
 
         /// <summary>
-        /// ArrayProperty: AimComponents
+        /// Array of AimComponents.
+        /// Represents the selected bones and their transformations.
         /// </summary>
         public unsafe BmSDK.TArray<BmSDK.Engine.AnimNodeAimOffset.FAimComponent> AimComponents
         {
@@ -121,7 +111,8 @@ public partial class AnimNodeAimOffset : BmSDK.Engine.AnimNodeBlendBase, BmSDK.I
         }
 
         /// <summary>
-        /// NameProperty: AnimName_LU
+        /// Names of animations to use when automatically generating offsets based animations for each direction.
+        /// Animations are not actually used in-game - just for editor.
         /// </summary>
         public unsafe BmSDK.FName AnimName_LU
         {
@@ -129,72 +120,48 @@ public partial class AnimNodeAimOffset : BmSDK.Engine.AnimNodeBlendBase, BmSDK.I
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 36); }; }
         }
 
-        /// <summary>
-        /// NameProperty: AnimName_LC
-        /// </summary>
         public unsafe BmSDK.FName AnimName_LC
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 44); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 44); }; }
         }
 
-        /// <summary>
-        /// NameProperty: AnimName_LD
-        /// </summary>
         public unsafe BmSDK.FName AnimName_LD
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 52); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 52); }; }
         }
 
-        /// <summary>
-        /// NameProperty: AnimName_CU
-        /// </summary>
         public unsafe BmSDK.FName AnimName_CU
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 60); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 60); }; }
         }
 
-        /// <summary>
-        /// NameProperty: AnimName_CC
-        /// </summary>
         public unsafe BmSDK.FName AnimName_CC
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 68); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 68); }; }
         }
 
-        /// <summary>
-        /// NameProperty: AnimName_CD
-        /// </summary>
         public unsafe BmSDK.FName AnimName_CD
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 76); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 76); }; }
         }
 
-        /// <summary>
-        /// NameProperty: AnimName_RU
-        /// </summary>
         public unsafe BmSDK.FName AnimName_RU
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 84); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 84); }; }
         }
 
-        /// <summary>
-        /// NameProperty: AnimName_RC
-        /// </summary>
         public unsafe BmSDK.FName AnimName_RC
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 92); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 92); }; }
         }
 
-        /// <summary>
-        /// NameProperty: AnimName_RD
-        /// </summary>
         public unsafe BmSDK.FName AnimName_RD
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 100); }; }
@@ -203,19 +170,19 @@ public partial class AnimNodeAimOffset : BmSDK.Engine.AnimNodeBlendBase, BmSDK.I
     }
 
     /// <summary>
-    /// StructProperty: Aim
+    /// Angle of aiming, between -1..+1
     /// </summary>
     public unsafe ref System.Numerics.Vector2 Aim
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector2>(Ptr + 228);
 
     /// <summary>
-    /// StructProperty: AngleOffset
+    /// Angle offset applied to Aim before processing
     /// </summary>
     public unsafe ref System.Numerics.Vector2 AngleOffset
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector2>(Ptr + 236);
 
     /// <summary>
-    /// BoolProperty: bForceAimDir
+    /// If true, ignore Aim, and use the ForcedAimDir enum instead to determine which aim direction to draw.
     /// </summary>
     public unsafe bool bForceAimDir
     {
@@ -224,7 +191,7 @@ public partial class AnimNodeAimOffset : BmSDK.Engine.AnimNodeBlendBase, BmSDK.I
     }
 
     /// <summary>
-    /// BoolProperty: bBakeFromAnimations
+    /// Bake offsets from animations.
     /// </summary>
     public unsafe bool bBakeFromAnimations
     {
@@ -233,7 +200,7 @@ public partial class AnimNodeAimOffset : BmSDK.Engine.AnimNodeBlendBase, BmSDK.I
     }
 
     /// <summary>
-    /// BoolProperty: bPassThroughWhenNotRendered
+    /// if TRUE, pass through (skip additive animation blending) when mesh is not rendered
     /// </summary>
     public unsafe bool bPassThroughWhenNotRendered
     {
@@ -242,7 +209,7 @@ public partial class AnimNodeAimOffset : BmSDK.Engine.AnimNodeBlendBase, BmSDK.I
     }
 
     /// <summary>
-    /// BoolProperty: bSynchronizeNodesInEditor
+    /// When moving the slider, keep nodes with same property in sync.
     /// </summary>
     public unsafe bool bSynchronizeNodesInEditor
     {
@@ -251,7 +218,7 @@ public partial class AnimNodeAimOffset : BmSDK.Engine.AnimNodeBlendBase, BmSDK.I
     }
 
     /// <summary>
-    /// IntProperty: PassThroughAtOrAboveLOD
+    /// If the LOD of this skeletal mesh is at or above this LOD, then this node will do nothing.
     /// </summary>
     public unsafe int PassThroughAtOrAboveLOD
     {
@@ -260,7 +227,7 @@ public partial class AnimNodeAimOffset : BmSDK.Engine.AnimNodeBlendBase, BmSDK.I
     }
 
     /// <summary>
-    /// ByteProperty: ForcedAimDir
+    /// If bForceAimDir is true, this is the direction to render the character aiming in.
     /// </summary>
     public unsafe BmSDK.Engine.AnimNodeAimOffset.EAnimAimDir ForcedAimDir
     {
@@ -269,7 +236,7 @@ public partial class AnimNodeAimOffset : BmSDK.Engine.AnimNodeBlendBase, BmSDK.I
     }
 
     /// <summary>
-    /// ArrayProperty: RequiredBones
+    /// Internal, array of required bones. Selected bones and their parents for local to component space transformation.
     /// </summary>
     public unsafe BmSDK.TArray<byte> RequiredBones
     {
@@ -278,7 +245,7 @@ public partial class AnimNodeAimOffset : BmSDK.Engine.AnimNodeBlendBase, BmSDK.I
     }
 
     /// <summary>
-    /// ArrayProperty: AimCpntIndexLUT
+    /// Look Up Table for AimCpnt Indices
     /// </summary>
     public unsafe BmSDK.TArray<byte> AimCpntIndexLUT
     {
@@ -287,7 +254,8 @@ public partial class AnimNodeAimOffset : BmSDK.Engine.AnimNodeBlendBase, BmSDK.I
     }
 
     /// <summary>
-    /// ObjectProperty: TemplateNode
+    /// Pointer to AimOffset node in package (AnimTreeTemplate), to avoid duplicating profile data.
+    /// Always NULL in AimOffset Editor (in ATE).
     /// </summary>
     public unsafe BmSDK.Engine.AnimNodeAimOffset TemplateNode
     {
@@ -296,7 +264,7 @@ public partial class AnimNodeAimOffset : BmSDK.Engine.AnimNodeBlendBase, BmSDK.I
     }
 
     /// <summary>
-    /// ArrayProperty: Profiles
+    /// Array of different aiming 'profiles'
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.AnimNodeAimOffset.FAimOffsetProfile> Profiles
     {
@@ -305,7 +273,8 @@ public partial class AnimNodeAimOffset : BmSDK.Engine.AnimNodeBlendBase, BmSDK.I
     }
 
     /// <summary>
-    /// IntProperty: CurrentProfileIndex
+    /// Index of currently active Profile.
+    /// Use the SetActiveProfileByName or SetActiveProfileByIndex function to change.
     /// </summary>
     public unsafe int CurrentProfileIndex
     {
@@ -314,7 +283,7 @@ public partial class AnimNodeAimOffset : BmSDK.Engine.AnimNodeBlendBase, BmSDK.I
     }
 
     /// <summary>
-    /// Enum: EAimID
+    /// Convert Aim(X,Y) into a an enum that we use for blending into the main loop.
     /// </summary>
     public enum EAimID : byte
     {
@@ -339,7 +308,7 @@ public partial class AnimNodeAimOffset : BmSDK.Engine.AnimNodeBlendBase, BmSDK.I
     }
 
     /// <summary>
-    /// Enum: EAnimAimDir
+    /// Handy enum for working with directions.
     /// </summary>
     public enum EAnimAimDir : byte
     {
@@ -356,13 +325,13 @@ public partial class AnimNodeAimOffset : BmSDK.Engine.AnimNodeBlendBase, BmSDK.I
     }
 
     /// <summary>
-    /// Struct: FAimComponent
+    /// definition of an AimComponent.
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 304)]
     public partial record struct FAimComponent
     {
         /// <summary>
-        /// NameProperty: BoneName
+        /// Bone transformed
         /// </summary>
         public unsafe BmSDK.FName BoneName
         {
@@ -371,7 +340,7 @@ public partial class AnimNodeAimOffset : BmSDK.Engine.AnimNodeBlendBase, BmSDK.I
         }
 
         /// <summary>
-        /// StructProperty: LU
+        /// Left column
         /// </summary>
         public unsafe BmSDK.Engine.AnimNodeAimOffset.FAimTransform LU
         {
@@ -379,18 +348,12 @@ public partial class AnimNodeAimOffset : BmSDK.Engine.AnimNodeBlendBase, BmSDK.I
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 16); }; }
         }
 
-        /// <summary>
-        /// StructProperty: LC
-        /// </summary>
         public unsafe BmSDK.Engine.AnimNodeAimOffset.FAimTransform LC
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AnimNodeAimOffset.FAimTransform>(Ptr + 48); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 48); }; }
         }
 
-        /// <summary>
-        /// StructProperty: LD
-        /// </summary>
         public unsafe BmSDK.Engine.AnimNodeAimOffset.FAimTransform LD
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AnimNodeAimOffset.FAimTransform>(Ptr + 80); }; }
@@ -398,7 +361,7 @@ public partial class AnimNodeAimOffset : BmSDK.Engine.AnimNodeBlendBase, BmSDK.I
         }
 
         /// <summary>
-        /// StructProperty: CU
+        /// Center
         /// </summary>
         public unsafe BmSDK.Engine.AnimNodeAimOffset.FAimTransform CU
         {
@@ -406,18 +369,12 @@ public partial class AnimNodeAimOffset : BmSDK.Engine.AnimNodeBlendBase, BmSDK.I
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 112); }; }
         }
 
-        /// <summary>
-        /// StructProperty: CC
-        /// </summary>
         public unsafe BmSDK.Engine.AnimNodeAimOffset.FAimTransform CC
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AnimNodeAimOffset.FAimTransform>(Ptr + 144); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 144); }; }
         }
 
-        /// <summary>
-        /// StructProperty: CD
-        /// </summary>
         public unsafe BmSDK.Engine.AnimNodeAimOffset.FAimTransform CD
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AnimNodeAimOffset.FAimTransform>(Ptr + 176); }; }
@@ -425,7 +382,7 @@ public partial class AnimNodeAimOffset : BmSDK.Engine.AnimNodeBlendBase, BmSDK.I
         }
 
         /// <summary>
-        /// StructProperty: RU
+        /// Right
         /// </summary>
         public unsafe BmSDK.Engine.AnimNodeAimOffset.FAimTransform RU
         {
@@ -433,18 +390,12 @@ public partial class AnimNodeAimOffset : BmSDK.Engine.AnimNodeBlendBase, BmSDK.I
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 208); }; }
         }
 
-        /// <summary>
-        /// StructProperty: RC
-        /// </summary>
         public unsafe BmSDK.Engine.AnimNodeAimOffset.FAimTransform RC
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AnimNodeAimOffset.FAimTransform>(Ptr + 240); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 240); }; }
         }
 
-        /// <summary>
-        /// StructProperty: RD
-        /// </summary>
         public unsafe BmSDK.Engine.AnimNodeAimOffset.FAimTransform RD
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AnimNodeAimOffset.FAimTransform>(Ptr + 272); }; }
@@ -453,23 +404,23 @@ public partial class AnimNodeAimOffset : BmSDK.Engine.AnimNodeBlendBase, BmSDK.I
     }
 
     /// <summary>
-    /// Struct: FAimTransform
+    /// 9 control points range:
+    /// <para/>
+    /// Left Center Right
+    /// <para/>
+    /// LU CU RU Up
+    /// LC CC RC Center
+    /// LD CD RD Down
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 32)]
     public partial record struct FAimTransform
     {
-        /// <summary>
-        /// StructProperty: Quaternion
-        /// </summary>
         public unsafe BmSDK.GameObject.FQuat Quaternion
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.GameObject.FQuat>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// StructProperty: Translation
-        /// </summary>
         public unsafe System.Numerics.Vector3 Translation
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(Ptr + 16); }; }

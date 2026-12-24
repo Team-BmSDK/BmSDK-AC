@@ -1,12 +1,9 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: PostProcessEffect<br/>
-/// (size = 81)
-/// (flags = 134217874)
+/// A PostProcessEffect operates on an input render target and writes to an output target
+/// These effects can be chained together in a PostProcessChain
+/// Derive your own effects from this class
 /// </summary>
 public partial class PostProcessEffect : BmSDK.GameObject, BmSDK.IGameObject
 {
@@ -79,7 +76,7 @@ public partial class PostProcessEffect : BmSDK.GameObject, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// BoolProperty: bShowInEditor
+    /// Whether to apply the effect in the Editor
     /// </summary>
     public unsafe bool bShowInEditor
     {
@@ -88,7 +85,7 @@ public partial class PostProcessEffect : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bShowInGame
+    /// Whether to apply the effect in the Game
     /// </summary>
     public unsafe bool bShowInGame
     {
@@ -97,7 +94,7 @@ public partial class PostProcessEffect : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bUseWorldSettings
+    /// Controls whether the effect should take its settings from the world's post process settings.
     /// </summary>
     public unsafe bool bUseWorldSettings
     {
@@ -106,7 +103,7 @@ public partial class PostProcessEffect : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bAffectsLightingOnly
+    /// If true, the effect should be rendered after lighting and not at the end of the DPG.
     /// </summary>
     public unsafe bool bAffectsLightingOnly
     {
@@ -115,7 +112,7 @@ public partial class PostProcessEffect : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// NameProperty: EffectName
+    /// Name of the effect, used by e.g. FindEffectByName
     /// </summary>
     public unsafe BmSDK.FName EffectName
     {
@@ -124,7 +121,7 @@ public partial class PostProcessEffect : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// IntProperty: NodePosY
+    /// Variables for post process Editor support
     /// </summary>
     public unsafe int NodePosY
     {
@@ -132,45 +129,30 @@ public partial class PostProcessEffect : BmSDK.GameObject, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 56); }
     }
 
-    /// <summary>
-    /// IntProperty: NodePosX
-    /// </summary>
     public unsafe int NodePosX
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 60); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 60); }
     }
 
-    /// <summary>
-    /// IntProperty: DrawWidth
-    /// </summary>
     public unsafe int DrawWidth
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 64); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 64); }
     }
 
-    /// <summary>
-    /// IntProperty: DrawHeight
-    /// </summary>
     public unsafe int DrawHeight
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 68); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 68); }
     }
 
-    /// <summary>
-    /// IntProperty: OutDrawY
-    /// </summary>
     public unsafe int OutDrawY
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 72); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 72); }
     }
 
-    /// <summary>
-    /// IntProperty: InDrawY
-    /// </summary>
     public unsafe int InDrawY
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 76); }
@@ -178,7 +160,7 @@ public partial class PostProcessEffect : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ByteProperty: SceneDPG
+    /// controls which scene DPG to render this post-process effect in (mirrors ESceneDepthPriorityGroup)
     /// </summary>
     public unsafe BmSDK.Engine.Scene.ESceneDepthPriorityGroup SceneDPG
     {

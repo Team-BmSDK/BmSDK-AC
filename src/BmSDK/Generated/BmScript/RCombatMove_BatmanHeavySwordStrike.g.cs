@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RCombatMove_BatmanHeavySwordStrike<br/>
-/// (size = 1044)
-/// (flags = 8388626)
-/// </summary>
 public partial class RCombatMove_BatmanHeavySwordStrike : BmSDK.BmGame.RCombatMove_BatmanHeavyStrike, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RCombatMove_BatmanHeavySwordStrike : BmSDK.BmGame.RCombatMo
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_CanPerformNextComboMove;
-    /// <summary>
-    /// Function: CanPerformNextComboMove
-    /// </summary>
     public unsafe override bool CanPerformNextComboMove(bool bSpecialMove = default, bool bStrike = default)
     {
         if (__name_CanPerformNextComboMove.Index == 0) __name_CanPerformNextComboMove = new("CanPerformNextComboMove");
@@ -94,9 +83,6 @@ public partial class RCombatMove_BatmanHeavySwordStrike : BmSDK.BmGame.RCombatMo
     }
 
     private static BmSDK.Function __fn_MultiHitCancel;
-    /// <summary>
-    /// Function: MultiHitCancel
-    /// </summary>
     public unsafe virtual void MultiHitCancel()
     {
         if (__fn_MultiHitCancel?.IsValid != true) __fn_MultiHitCancel = this.FindFunction("MultiHitCancel", true);
@@ -107,9 +93,6 @@ public partial class RCombatMove_BatmanHeavySwordStrike : BmSDK.BmGame.RCombatMo
     }
 
     private static BmSDK.FName __name_GetValidTargetStrikeRange;
-    /// <summary>
-    /// Function: GetValidTargetStrikeRange
-    /// </summary>
     public unsafe override BmSDK.BmGame.RPawnPlayerCombat.StrikeRange GetValidTargetStrikeRange()
     {
         if (__name_GetValidTargetStrikeRange.Index == 0) __name_GetValidTargetStrikeRange = new("GetValidTargetStrikeRange");
@@ -120,9 +103,6 @@ public partial class RCombatMove_BatmanHeavySwordStrike : BmSDK.BmGame.RCombatMo
     }
 
     private static BmSDK.FName __name_ShouldSlowMo;
-    /// <summary>
-    /// Function: ShouldSlowMo
-    /// </summary>
     public unsafe override bool ShouldSlowMo()
     {
         if (__name_ShouldSlowMo.Index == 0) __name_ShouldSlowMo = new("ShouldSlowMo");
@@ -133,9 +113,6 @@ public partial class RCombatMove_BatmanHeavySwordStrike : BmSDK.BmGame.RCombatMo
     }
 
     private static BmSDK.FName __name_Initialise;
-    /// <summary>
-    /// Function: Initialise
-    /// </summary>
     public unsafe override void Initialise()
     {
         if (__name_Initialise.Index == 0) __name_Initialise = new("Initialise");
@@ -146,9 +123,6 @@ public partial class RCombatMove_BatmanHeavySwordStrike : BmSDK.BmGame.RCombatMo
     }
 
     private static BmSDK.Function __fn_CheckforSwitchToVerticalStrike;
-    /// <summary>
-    /// Function: CheckforSwitchToVerticalStrike
-    /// </summary>
     public unsafe virtual bool CheckforSwitchToVerticalStrike()
     {
         if (__fn_CheckforSwitchToVerticalStrike?.IsValid != true) __fn_CheckforSwitchToVerticalStrike = this.FindFunction("CheckforSwitchToVerticalStrike", true);
@@ -159,9 +133,6 @@ public partial class RCombatMove_BatmanHeavySwordStrike : BmSDK.BmGame.RCombatMo
     }
 
     private static BmSDK.FName __name_GetImpactPS;
-    /// <summary>
-    /// Function: GetImpactPS
-    /// </summary>
     public unsafe override BmSDK.Engine.ParticleSystem GetImpactPS(BmSDK.BmGame.RPawnCombat.DamageResult DmgResult, BmSDK.BmGame.RPawnCombat HitPawn)
     {
         if (__name_GetImpactPS.Index == 0) __name_GetImpactPS = new("GetImpactPS");
@@ -174,9 +145,6 @@ public partial class RCombatMove_BatmanHeavySwordStrike : BmSDK.BmGame.RCombatMo
     }
 
     private static BmSDK.FName __name_GetStrikeAnimSet;
-    /// <summary>
-    /// Function: GetStrikeAnimSet
-    /// </summary>
     public unsafe override BmSDK.Engine.AnimSet GetStrikeAnimSet()
     {
         if (__name_GetStrikeAnimSet.Index == 0) __name_GetStrikeAnimSet = new("GetStrikeAnimSet");
@@ -187,9 +155,6 @@ public partial class RCombatMove_BatmanHeavySwordStrike : BmSDK.BmGame.RCombatMo
     }
 
     private static BmSDK.FName __name_StrikeContact;
-    /// <summary>
-    /// Function: StrikeContact
-    /// </summary>
     public unsafe override void StrikeContact(bool bPreStrike)
     {
         if (__name_StrikeContact.Index == 0) __name_StrikeContact = new("StrikeContact");
@@ -201,9 +166,6 @@ public partial class RCombatMove_BatmanHeavySwordStrike : BmSDK.BmGame.RCombatMo
     }
 
     private static BmSDK.Function __fn_MultiHitUpdate;
-    /// <summary>
-    /// Function: MultiHitUpdate
-    /// </summary>
     public unsafe virtual void MultiHitUpdate()
     {
         if (__fn_MultiHitUpdate?.IsValid != true) __fn_MultiHitUpdate = this.FindFunction("MultiHitUpdate", true);
@@ -214,9 +176,6 @@ public partial class RCombatMove_BatmanHeavySwordStrike : BmSDK.BmGame.RCombatMo
     }
 
     private static BmSDK.FName __name_PlayStrike;
-    /// <summary>
-    /// Function: PlayStrike
-    /// </summary>
     public unsafe override void PlayStrike(bool bQueue, bool bSimulated)
     {
         if (__name_PlayStrike.Index == 0) __name_PlayStrike = new("PlayStrike");
@@ -229,9 +188,6 @@ public partial class RCombatMove_BatmanHeavySwordStrike : BmSDK.BmGame.RCombatMo
     }
 
     private static BmSDK.Function __fn_MultiHitRestartCM;
-    /// <summary>
-    /// Function: MultiHitRestartCM
-    /// </summary>
     public unsafe virtual void MultiHitRestartCM()
     {
         if (__fn_MultiHitRestartCM?.IsValid != true) __fn_MultiHitRestartCM = this.FindFunction("MultiHitRestartCM", true);
@@ -242,9 +198,6 @@ public partial class RCombatMove_BatmanHeavySwordStrike : BmSDK.BmGame.RCombatMo
     }
 
     private static BmSDK.FName __name_Tick;
-    /// <summary>
-    /// Function: Tick
-    /// </summary>
     public unsafe override void Tick(float DeltaTime)
     {
         if (__name_Tick.Index == 0) __name_Tick = new("Tick");
@@ -255,54 +208,36 @@ public partial class RCombatMove_BatmanHeavySwordStrike : BmSDK.BmGame.RCombatMo
         return;
     }
 
-    /// <summary>
-    /// BoolProperty: bHitContact
-    /// </summary>
     public unsafe bool bHitContact
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1036) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1036); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 1036); }
     }
 
-    /// <summary>
-    /// BoolProperty: bNoSlide
-    /// </summary>
     public unsafe bool bNoSlide
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1036) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1036); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 1036); }
     }
 
-    /// <summary>
-    /// BoolProperty: bHasDroppedToFall
-    /// </summary>
     public unsafe bool bHasDroppedToFall
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1036) & 4) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1036); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 1036); }
     }
 
-    /// <summary>
-    /// BoolProperty: bInMultiAttack
-    /// </summary>
     public unsafe bool bInMultiAttack
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1036) & 8) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1036); var newMask = value ? (currentMask | 8) : (currentMask & ~8); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 1036); }
     }
 
-    /// <summary>
-    /// BoolProperty: bInLowMultiAttack
-    /// </summary>
     public unsafe bool bInLowMultiAttack
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1036) & 16) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1036); var newMask = value ? (currentMask | 16) : (currentMask & ~16); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 1036); }
     }
 
-    /// <summary>
-    /// IntProperty: NumHitsThisJump
-    /// </summary>
     public unsafe int NumHitsThisJump
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1040); }

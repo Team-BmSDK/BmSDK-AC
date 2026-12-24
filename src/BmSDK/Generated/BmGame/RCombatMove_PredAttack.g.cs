@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RCombatMove_PredAttack<br/>
-/// (size = 636)
-/// (flags = 8388626)
-/// </summary>
 public partial class RCombatMove_PredAttack : BmSDK.BmGame.RCombatMove_VillainCloseAttack, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RCombatMove_PredAttack : BmSDK.BmGame.RCombatMove_VillainCl
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_PlayStrikeAnim;
-    /// <summary>
-    /// Function: PlayStrikeAnim
-    /// </summary>
     public unsafe override void PlayStrikeAnim()
     {
         if (__name_PlayStrikeAnim.Index == 0) __name_PlayStrikeAnim = new("PlayStrikeAnim");
@@ -92,9 +81,6 @@ public partial class RCombatMove_PredAttack : BmSDK.BmGame.RCombatMove_VillainCl
     }
 
     private static BmSDK.FName __name_PlayAbortAnim;
-    /// <summary>
-    /// Function: PlayAbortAnim
-    /// </summary>
     public unsafe override void PlayAbortAnim()
     {
         if (__name_PlayAbortAnim.Index == 0) __name_PlayAbortAnim = new("PlayAbortAnim");
@@ -105,9 +91,6 @@ public partial class RCombatMove_PredAttack : BmSDK.BmGame.RCombatMove_VillainCl
     }
 
     private static BmSDK.FName __name_ChooseAttack;
-    /// <summary>
-    /// Function: ChooseAttack
-    /// </summary>
     public unsafe override void ChooseAttack()
     {
         if (__name_ChooseAttack.Index == 0) __name_ChooseAttack = new("ChooseAttack");
@@ -118,9 +101,6 @@ public partial class RCombatMove_PredAttack : BmSDK.BmGame.RCombatMove_VillainCl
     }
 
     private static BmSDK.FName __name_GetTransitionDurationScale;
-    /// <summary>
-    /// Function: GetTransitionDurationScale
-    /// </summary>
     public unsafe override float GetTransitionDurationScale()
     {
         if (__name_GetTransitionDurationScale.Index == 0) __name_GetTransitionDurationScale = new("GetTransitionDurationScale");

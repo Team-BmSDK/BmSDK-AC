@@ -1,12 +1,12 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: DynamicAnchor<br/>
-/// (size = 632)
-/// (flags = 142606482)
+/// a dynamic anchor is a NavigationPoint temporarily added to the navigation network during gameplay, when the AI is trying
+/// to get on the network but there is no directly reachable NavigationPoint available. It tries to find something else that is
+/// reachable (for example, part of a ReachSpec) and places one of these there and connects it to the network. Doing it this way
+/// allows us to handle these situations without any special high-level code; as far as script is concerned, the AI is moving
+/// along a perfectly normal NavigationPoint connected to the network just like any other.
+/// DynamicAnchors handle destroying themselves and cleaning up any connections when they are no longer in use.
 /// </summary>
 public partial class DynamicAnchor : BmSDK.Engine.NavigationPoint, BmSDK.IGameObject
 {
@@ -79,7 +79,7 @@ public partial class DynamicAnchor : BmSDK.Engine.NavigationPoint, BmSDK.IGameOb
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// ObjectProperty: CurrentUser
+    /// current controller that's using us to navigate
     /// </summary>
     public unsafe BmSDK.Engine.Controller CurrentUser
     {

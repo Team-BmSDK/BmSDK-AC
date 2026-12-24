@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RBmBatmanCutscene<br/>
-/// (size = 889)
-/// (flags = 142606994)
-/// </summary>
 public partial class RBmBatmanCutscene : BmSDK.BmGame.RBMCutsceneBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBmBatmanCutscene : BmSDK.BmGame.RBMCutsceneBase, BmSDK.IGa
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_InitialiseBatmanCutscene;
-    /// <summary>
-    /// Function: InitialiseBatmanCutscene
-    /// </summary>
     public unsafe virtual void InitialiseBatmanCutscene(BmSDK.BmGame.RPlayerController NewCutsceneOwner, BmSDK.BmGame.RPawn NewCutsceneTarget, BmSDK.BmGame.RBmBatmanCutscene.BatmanCutsceneType Type)
     {
         if (__fn_InitialiseBatmanCutscene?.IsValid != true) __fn_InitialiseBatmanCutscene = this.FindFunction("InitialiseBatmanCutscene", true);
@@ -94,18 +83,12 @@ public partial class RBmBatmanCutscene : BmSDK.BmGame.RBMCutsceneBase, BmSDK.IGa
         return;
     }
 
-    /// <summary>
-    /// ByteProperty: CutsceneType
-    /// </summary>
     public unsafe BmSDK.BmGame.RBmBatmanCutscene.BatmanCutsceneType CutsceneType
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RBmBatmanCutscene.BatmanCutsceneType>(Ptr + 888); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 888); }
     }
 
-    /// <summary>
-    /// Enum: BatmanCutsceneType
-    /// </summary>
     public enum BatmanCutsceneType : byte
     {
         BCT_BatClawCutscene = 0,

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: SkelControlWheel<br/>
-/// (size = 244)
-/// (flags = 142606482)
-/// </summary>
 public partial class SkelControlWheel : BmSDK.Engine.SkelControlSingleBone, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,7 +71,7 @@ public partial class SkelControlWheel : BmSDK.Engine.SkelControlSingleBone, BmSD
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// FloatProperty: WheelDisplacement
+    /// Units to move the wheel up vertically.
     /// </summary>
     public unsafe float WheelDisplacement
     {
@@ -88,7 +80,7 @@ public partial class SkelControlWheel : BmSDK.Engine.SkelControlSingleBone, BmSD
     }
 
     /// <summary>
-    /// FloatProperty: WheelMaxRenderDisplacement
+    /// Maximum displacement that the wheel will be rendered at. Used to avoid graphical clipping of wheel into chassis etc
     /// </summary>
     public unsafe float WheelMaxRenderDisplacement
     {
@@ -97,7 +89,7 @@ public partial class SkelControlWheel : BmSDK.Engine.SkelControlSingleBone, BmSD
     }
 
     /// <summary>
-    /// FloatProperty: WheelRoll
+    /// Current rolling angle of wheel. In degrees.
     /// </summary>
     public unsafe float WheelRoll
     {
@@ -106,7 +98,7 @@ public partial class SkelControlWheel : BmSDK.Engine.SkelControlSingleBone, BmSD
     }
 
     /// <summary>
-    /// ByteProperty: WheelRollAxis
+    /// Axis around which the wheel rolls.
     /// </summary>
     public unsafe BmSDK.GameObject.EAxis WheelRollAxis
     {
@@ -115,7 +107,7 @@ public partial class SkelControlWheel : BmSDK.Engine.SkelControlSingleBone, BmSD
     }
 
     /// <summary>
-    /// ByteProperty: WheelSteeringAxis
+    /// Axis around which wheel steering occurs.
     /// </summary>
     public unsafe BmSDK.GameObject.EAxis WheelSteeringAxis
     {
@@ -124,7 +116,7 @@ public partial class SkelControlWheel : BmSDK.Engine.SkelControlSingleBone, BmSD
     }
 
     /// <summary>
-    /// FloatProperty: WheelSteering
+    /// Steering angle of wheel. In degrees.
     /// </summary>
     public unsafe float WheelSteering
     {
@@ -133,7 +125,7 @@ public partial class SkelControlWheel : BmSDK.Engine.SkelControlSingleBone, BmSD
     }
 
     /// <summary>
-    /// BoolProperty: bInvertWheelRoll
+    /// If we should invert the rotation applied to the wheel for rolling motion.
     /// </summary>
     public unsafe bool bInvertWheelRoll
     {
@@ -142,7 +134,7 @@ public partial class SkelControlWheel : BmSDK.Engine.SkelControlSingleBone, BmSD
     }
 
     /// <summary>
-    /// BoolProperty: bInvertWheelSteering
+    /// If we should invert rotation applied to the wheel for steering.
     /// </summary>
     public unsafe bool bInvertWheelSteering
     {

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RSpecialMoveInstance_SmokeBombGrapple<br/>
-/// (size = 652)
-/// (flags = 8388626)
-/// </summary>
 public partial class RSpecialMoveInstance_SmokeBombGrapple : BmSDK.BmGame.RSpecialMoveInstance_FireGrapple, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RSpecialMoveInstance_SmokeBombGrapple : BmSDK.BmGame.RSpeci
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_QueueGrapple;
-    /// <summary>
-    /// Function: QueueGrapple
-    /// </summary>
     public unsafe override void QueueGrapple(BmSDK.BmGame.RPawnPlayer.FEnvironmentSpecialMoveLocator Loc)
     {
         if (__name_QueueGrapple.Index == 0) __name_QueueGrapple = new("QueueGrapple");
@@ -93,9 +82,6 @@ public partial class RSpecialMoveInstance_SmokeBombGrapple : BmSDK.BmGame.RSpeci
     }
 
     private static BmSDK.FName __name_HandleAction;
-    /// <summary>
-    /// Function: HandleAction
-    /// </summary>
     public unsafe override void HandleAction(BmSDK.FName ActionName)
     {
         if (__name_HandleAction.Index == 0) __name_HandleAction = new("HandleAction");
@@ -107,9 +93,6 @@ public partial class RSpecialMoveInstance_SmokeBombGrapple : BmSDK.BmGame.RSpeci
     }
 
     private static BmSDK.FName __name_GetEndControllerState;
-    /// <summary>
-    /// Function: GetEndControllerState
-    /// </summary>
     public unsafe override BmSDK.FName GetEndControllerState()
     {
         if (__name_GetEndControllerState.Index == 0) __name_GetEndControllerState = new("GetEndControllerState");
@@ -120,9 +103,6 @@ public partial class RSpecialMoveInstance_SmokeBombGrapple : BmSDK.BmGame.RSpeci
     }
 
     private static BmSDK.FName __name_FinishSpecialMove;
-    /// <summary>
-    /// Function: FinishSpecialMove
-    /// </summary>
     public unsafe override void FinishSpecialMove()
     {
         if (__name_FinishSpecialMove.Index == 0) __name_FinishSpecialMove = new("FinishSpecialMove");
@@ -133,9 +113,6 @@ public partial class RSpecialMoveInstance_SmokeBombGrapple : BmSDK.BmGame.RSpeci
     }
 
     private static BmSDK.Function __fn_SmokeFinished;
-    /// <summary>
-    /// Function: SmokeFinished
-    /// </summary>
     public unsafe virtual void SmokeFinished()
     {
         if (__fn_SmokeFinished?.IsValid != true) __fn_SmokeFinished = this.FindFunction("SmokeFinished", true);
@@ -146,9 +123,6 @@ public partial class RSpecialMoveInstance_SmokeBombGrapple : BmSDK.BmGame.RSpeci
     }
 
     private static BmSDK.Function __fn_ThrowSmokePellet;
-    /// <summary>
-    /// Function: ThrowSmokePellet
-    /// </summary>
     public unsafe virtual void ThrowSmokePellet()
     {
         if (__fn_ThrowSmokePellet?.IsValid != true) __fn_ThrowSmokePellet = this.FindFunction("ThrowSmokePellet", true);
@@ -159,9 +133,6 @@ public partial class RSpecialMoveInstance_SmokeBombGrapple : BmSDK.BmGame.RSpeci
     }
 
     private static BmSDK.FName __name_AllowMoveTo;
-    /// <summary>
-    /// Function: AllowMoveTo
-    /// </summary>
     public unsafe override bool AllowMoveTo()
     {
         if (__name_AllowMoveTo.Index == 0) __name_AllowMoveTo = new("AllowMoveTo");
@@ -171,24 +142,15 @@ public partial class RSpecialMoveInstance_SmokeBombGrapple : BmSDK.BmGame.RSpeci
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
-    /// <summary>
-    /// StructProperty: SmokeBombTransition
-    /// </summary>
     public unsafe ref BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId SmokeBombTransition
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId>(Ptr + 636);
 
-    /// <summary>
-    /// BoolProperty: bGrappleQueued
-    /// </summary>
     public unsafe bool bGrappleQueued
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 640) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 640); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 640); }
     }
 
-    /// <summary>
-    /// NameProperty: PreviousState
-    /// </summary>
     public unsafe BmSDK.FName PreviousState
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 644); }

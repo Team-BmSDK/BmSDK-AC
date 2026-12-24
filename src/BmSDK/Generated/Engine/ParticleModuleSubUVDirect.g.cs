@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: ParticleModuleSubUVDirect<br/>
-/// (size = 112)
-/// (flags = 142610578)
-/// </summary>
 public partial class ParticleModuleSubUVDirect : BmSDK.Engine.ParticleModuleSubUVBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,13 +71,15 @@ public partial class ParticleModuleSubUVDirect : BmSDK.Engine.ParticleModuleSubU
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// StructProperty: SubUVPosition
+    /// The upper-left corner of the texture coordinates desired.
+    /// Value is retrieved using RelativeTime of the particle.
     /// </summary>
     public unsafe ref BmSDK.DistributionVector.FRawDistributionVector SubUVPosition
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.DistributionVector.FRawDistributionVector>(Ptr + 56);
 
     /// <summary>
-    /// StructProperty: SubUVSize
+    /// The size of the texture sample desired.
+    /// Value is retrieved using RelativeTime of the particle.
     /// </summary>
     public unsafe ref BmSDK.DistributionVector.FRawDistributionVector SubUVSize
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.DistributionVector.FRawDistributionVector>(Ptr + 84);

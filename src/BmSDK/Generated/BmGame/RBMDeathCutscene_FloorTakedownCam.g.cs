@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RBMDeathCutscene_FloorTakedownCam<br/>
-/// (size = 196)
-/// (flags = 18)
-/// </summary>
 public partial class RBMDeathCutscene_FloorTakedownCam : BmSDK.BmGame.RBMDeathCutscene_Cam, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBMDeathCutscene_FloorTakedownCam : BmSDK.BmGame.RBMDeathCu
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_OnDeactivate;
-    /// <summary>
-    /// Function: OnDeactivate
-    /// </summary>
     public unsafe override void OnDeactivate()
     {
         if (__name_OnDeactivate.Index == 0) __name_OnDeactivate = new("OnDeactivate");
@@ -92,9 +81,6 @@ public partial class RBMDeathCutscene_FloorTakedownCam : BmSDK.BmGame.RBMDeathCu
     }
 
     private static BmSDK.FName __name_Tick;
-    /// <summary>
-    /// Function: Tick
-    /// </summary>
     public unsafe override void Tick(float DeltaTime)
     {
         if (__name_Tick.Index == 0) __name_Tick = new("Tick");
@@ -106,9 +92,6 @@ public partial class RBMDeathCutscene_FloorTakedownCam : BmSDK.BmGame.RBMDeathCu
     }
 
     private static BmSDK.Function __fn_SetSlowMoOff;
-    /// <summary>
-    /// Function: SetSlowMoOff
-    /// </summary>
     public unsafe virtual void SetSlowMoOff()
     {
         if (__fn_SetSlowMoOff?.IsValid != true) __fn_SetSlowMoOff = this.FindFunction("SetSlowMoOff", true);
@@ -119,9 +102,6 @@ public partial class RBMDeathCutscene_FloorTakedownCam : BmSDK.BmGame.RBMDeathCu
     }
 
     private static BmSDK.Function __fn_SetSlowMoSpeed;
-    /// <summary>
-    /// Function: SetSlowMoSpeed
-    /// </summary>
     public unsafe virtual void SetSlowMoSpeed(float Speed)
     {
         if (__fn_SetSlowMoSpeed?.IsValid != true) __fn_SetSlowMoSpeed = this.FindFunction("SetSlowMoSpeed", true);
@@ -133,9 +113,6 @@ public partial class RBMDeathCutscene_FloorTakedownCam : BmSDK.BmGame.RBMDeathCu
     }
 
     private static BmSDK.FName __name_StrikeImpact;
-    /// <summary>
-    /// Function: StrikeImpact
-    /// </summary>
     public unsafe override void StrikeImpact(bool bFinalImpact = default)
     {
         if (__name_StrikeImpact.Index == 0) __name_StrikeImpact = new("StrikeImpact");
@@ -147,9 +124,6 @@ public partial class RBMDeathCutscene_FloorTakedownCam : BmSDK.BmGame.RBMDeathCu
     }
 
     private static BmSDK.FName __name_CanSkip;
-    /// <summary>
-    /// Function: CanSkip
-    /// </summary>
     public unsafe override bool CanSkip()
     {
         if (__name_CanSkip.Index == 0) __name_CanSkip = new("CanSkip");
@@ -160,9 +134,6 @@ public partial class RBMDeathCutscene_FloorTakedownCam : BmSDK.BmGame.RBMDeathCu
     }
 
     private static BmSDK.FName __name_ResetViewTarget;
-    /// <summary>
-    /// Function: ResetViewTarget
-    /// </summary>
     public unsafe override void ResetViewTarget()
     {
         if (__name_ResetViewTarget.Index == 0) __name_ResetViewTarget = new("ResetViewTarget");
@@ -173,9 +144,6 @@ public partial class RBMDeathCutscene_FloorTakedownCam : BmSDK.BmGame.RBMDeathCu
     }
 
     private static BmSDK.Function __fn_DoLastResortCam;
-    /// <summary>
-    /// Function: DoLastResortCam
-    /// </summary>
     public unsafe virtual void DoLastResortCam(System.Numerics.Vector3 TargetOffset)
     {
         if (__fn_DoLastResortCam?.IsValid != true) __fn_DoLastResortCam = this.FindFunction("DoLastResortCam", true);
@@ -187,9 +155,6 @@ public partial class RBMDeathCutscene_FloorTakedownCam : BmSDK.BmGame.RBMDeathCu
     }
 
     private static BmSDK.Function __fn_SetFirstPos;
-    /// <summary>
-    /// Function: SetFirstPos
-    /// </summary>
     public unsafe virtual void SetFirstPos()
     {
         if (__fn_SetFirstPos?.IsValid != true) __fn_SetFirstPos = this.FindFunction("SetFirstPos", true);
@@ -200,9 +165,6 @@ public partial class RBMDeathCutscene_FloorTakedownCam : BmSDK.BmGame.RBMDeathCu
     }
 
     private static BmSDK.FName __name_OnActivate;
-    /// <summary>
-    /// Function: OnActivate
-    /// </summary>
     public unsafe override bool OnActivate()
     {
         if (__name_OnActivate.Index == 0) __name_OnActivate = new("OnActivate");
@@ -212,36 +174,24 @@ public partial class RBMDeathCutscene_FloorTakedownCam : BmSDK.BmGame.RBMDeathCu
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
-    /// <summary>
-    /// BoolProperty: bRunTimer
-    /// </summary>
     public unsafe bool bRunTimer
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 176) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 176); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 176); }
     }
 
-    /// <summary>
-    /// BoolProperty: bLookUp
-    /// </summary>
     public unsafe bool bLookUp
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 176) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 176); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 176); }
     }
 
-    /// <summary>
-    /// FloatProperty: ExitTimer
-    /// </summary>
     public unsafe float ExitTimer
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 180); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 180); }
     }
 
-    /// <summary>
-    /// StructProperty: NextPos
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 NextPos
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 184);
 }

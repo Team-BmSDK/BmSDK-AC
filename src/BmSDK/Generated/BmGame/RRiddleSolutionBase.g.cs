@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RRiddleSolutionBase<br/>
-/// (size = 464)
-/// (flags = 142606482)
-/// </summary>
 public partial class RRiddleSolutionBase : BmSDK.BmGame.RRiddleBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RRiddleSolutionBase : BmSDK.BmGame.RRiddleBase, BmSDK.IGame
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_PostBeginPlay;
-    /// <summary>
-    /// Function: PostBeginPlay
-    /// </summary>
     public unsafe override void PostBeginPlay()
     {
         if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
@@ -92,9 +81,6 @@ public partial class RRiddleSolutionBase : BmSDK.BmGame.RRiddleBase, BmSDK.IGame
     }
 
     private static BmSDK.FName __name_CheckVisibility;
-    /// <summary>
-    /// Function: CheckVisibility
-    /// </summary>
     public unsafe override bool CheckVisibility(BmSDK.GameObject.FTPOV CameraPOV, out BmSDK.BmGame.RRiddleBase.FVisibilityResult ReasonItFailed)
     {
         if (__name_CheckVisibility.Index == 0) __name_CheckVisibility = new("CheckVisibility");
@@ -106,63 +92,42 @@ public partial class RRiddleSolutionBase : BmSDK.BmGame.RRiddleBase, BmSDK.IGame
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 32);
     }
 
-    /// <summary>
-    /// FloatProperty: ScreenCoveragePercentageToIgnore
-    /// </summary>
     public unsafe float ScreenCoveragePercentageToIgnore
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 440); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 440); }
     }
 
-    /// <summary>
-    /// IntProperty: ScreenCoveragePercentageRequired
-    /// </summary>
     public unsafe int ScreenCoveragePercentageRequired
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 444); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 444); }
     }
 
-    /// <summary>
-    /// IntProperty: PercentageAllowedOffScreen
-    /// </summary>
     public unsafe int PercentageAllowedOffScreen
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 448); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 448); }
     }
 
-    /// <summary>
-    /// ObjectProperty: IgnoreForVisibilityCheck
-    /// </summary>
     public unsafe BmSDK.Engine.Actor IgnoreForVisibilityCheck
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Actor>(Ptr + 452); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 452); }
     }
 
-    /// <summary>
-    /// BoolProperty: bShowInPIE
-    /// </summary>
     public unsafe bool bShowInPIE
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 456) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 456); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 456); }
     }
 
-    /// <summary>
-    /// BoolProperty: bUseToMarkOnMap
-    /// </summary>
     public unsafe bool bUseToMarkOnMap
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 456) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 456); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 456); }
     }
 
-    /// <summary>
-    /// ComponentProperty: Mesh
-    /// </summary>
     public unsafe BmSDK.Engine.StaticMeshComponent Mesh
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.StaticMeshComponent>(Ptr + 460); }

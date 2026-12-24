@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: NavMeshPath_Toward<br/>
-/// (size = 80)
-/// (flags = 134217874)
-/// </summary>
 public partial class NavMeshPath_Toward : BmSDK.Engine.NavMeshPathConstraint, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class NavMeshPath_Toward : BmSDK.Engine.NavMeshPathConstraint, Bm
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_Recycle;
-    /// <summary>
-    /// Function: Recycle
-    /// </summary>
     public unsafe override void Recycle()
     {
         if (__name_Recycle.Index == 0) __name_Recycle = new("Recycle");
@@ -92,9 +81,6 @@ public partial class NavMeshPath_Toward : BmSDK.Engine.NavMeshPathConstraint, Bm
     }
 
     private static BmSDK.Function __fn_TowardPoint;
-    /// <summary>
-    /// Function: TowardPoint
-    /// </summary>
     public unsafe static bool TowardPoint(BmSDK.Engine.NavigationHandle NavHandle, System.Numerics.Vector3 Point)
     {
         if (__fn_TowardPoint?.IsValid != true) __fn_TowardPoint = StaticClass().DefaultObject.FindFunction("TowardPoint", true);
@@ -107,9 +93,6 @@ public partial class NavMeshPath_Toward : BmSDK.Engine.NavMeshPathConstraint, Bm
     }
 
     private static BmSDK.Function __fn_TowardGoal;
-    /// <summary>
-    /// Function: TowardGoal
-    /// </summary>
     public unsafe static bool TowardGoal(BmSDK.Engine.NavigationHandle NavHandle, BmSDK.Engine.Actor Goal)
     {
         if (__fn_TowardGoal?.IsValid != true) __fn_TowardGoal = StaticClass().DefaultObject.FindFunction("TowardGoal", true);
@@ -122,7 +105,7 @@ public partial class NavMeshPath_Toward : BmSDK.Engine.NavMeshPathConstraint, Bm
     }
 
     /// <summary>
-    /// ObjectProperty: GoalActor
+    /// Goal trying to find path toward
     /// </summary>
     public unsafe BmSDK.Engine.Actor GoalActor
     {
@@ -131,7 +114,7 @@ public partial class NavMeshPath_Toward : BmSDK.Engine.NavMeshPathConstraint, Bm
     }
 
     /// <summary>
-    /// StructProperty: GoalPoint
+    /// Goal trying to find path toward
     /// </summary>
     public unsafe ref System.Numerics.Vector3 GoalPoint
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 68);

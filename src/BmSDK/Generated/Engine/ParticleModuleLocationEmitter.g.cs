@@ -1,12 +1,8 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: ParticleModuleLocationEmitter<br/>
-/// (size = 80)
-/// (flags = 134221970)
+/// A location module that uses particles from another emitters particles as
+/// spawn points for its particles.
 /// </summary>
 public partial class ParticleModuleLocationEmitter : BmSDK.Engine.ParticleModuleLocationBase, BmSDK.IGameObject
 {
@@ -78,9 +74,6 @@ public partial class ParticleModuleLocationEmitter : BmSDK.Engine.ParticleModule
         where TComponent : class, Framework.IScriptComponent<ParticleModuleLocationEmitter>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// Enum: ELocationEmitterSelectionMethod
-    /// </summary>
     public enum ELocationEmitterSelectionMethod : byte
     {
         ELESM_Random = 0,
@@ -89,7 +82,7 @@ public partial class ParticleModuleLocationEmitter : BmSDK.Engine.ParticleModule
     }
 
     /// <summary>
-    /// NameProperty: EmitterName
+    /// The name of the emitter to use that the source location for particle.
     /// </summary>
     public unsafe BmSDK.FName EmitterName
     {
@@ -98,7 +91,10 @@ public partial class ParticleModuleLocationEmitter : BmSDK.Engine.ParticleModule
     }
 
     /// <summary>
-    /// ByteProperty: SelectionMethod
+    /// The method to use when selecting a spawn target particle from the emitter.
+    /// Can be one of the following:
+    /// ELESM_Random Randomly select a particle from the source emitter.
+    /// ELESM_Sequential Step through each particle from the source emitter in order.
     /// </summary>
     public unsafe BmSDK.Engine.ParticleModuleLocationEmitter.ELocationEmitterSelectionMethod SelectionMethod
     {
@@ -107,7 +103,7 @@ public partial class ParticleModuleLocationEmitter : BmSDK.Engine.ParticleModule
     }
 
     /// <summary>
-    /// BoolProperty: InheritSourceVelocity
+    /// If TRUE, the spawned particle should inherit the velocity of the source particle.
     /// </summary>
     public unsafe bool InheritSourceVelocity
     {
@@ -116,7 +112,7 @@ public partial class ParticleModuleLocationEmitter : BmSDK.Engine.ParticleModule
     }
 
     /// <summary>
-    /// BoolProperty: bInheritSourceRotation
+    /// If TRUE, the spawned particle should inherit the rotation of the source particle.
     /// </summary>
     public unsafe bool bInheritSourceRotation
     {
@@ -125,7 +121,7 @@ public partial class ParticleModuleLocationEmitter : BmSDK.Engine.ParticleModule
     }
 
     /// <summary>
-    /// FloatProperty: InheritSourceVelocityScale
+    /// Amount to scale the source velocity by when inheriting it.
     /// </summary>
     public unsafe float InheritSourceVelocityScale
     {
@@ -134,7 +130,7 @@ public partial class ParticleModuleLocationEmitter : BmSDK.Engine.ParticleModule
     }
 
     /// <summary>
-    /// FloatProperty: InheritSourceRotationScale
+    /// Amount to scale the source rotation by when inheriting it.
     /// </summary>
     public unsafe float InheritSourceRotationScale
     {

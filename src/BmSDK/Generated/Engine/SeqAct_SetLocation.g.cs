@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: SeqAct_SetLocation<br/>
-/// (size = 236)
-/// (flags = 134226066)
-/// </summary>
 public partial class SeqAct_SetLocation : BmSDK.Engine.SeqAct_SetSequenceVariable, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -80,8 +72,14 @@ public partial class SeqAct_SetLocation : BmSDK.Engine.SeqAct_SetSequenceVariabl
 
     private static BmSDK.Function __fn_GetObjClassVersion;
     /// <summary>
-    /// Function: GetObjClassVersion
+    /// Return the version number for this class. Child classes should increment this method by calling Super then adding
+    /// a individual class version to the result. When a class is first created, the number should be 0; each time one of the
+    /// link arrays is modified (VariableLinks, OutputLinks, InputLinks, etc.), the number that is added to the result of
+    /// Super.GetObjClassVersion() should be incremented by 1.
     /// </summary>
+    /// <returns>
+    /// the version number for this specific class.
+    /// </returns>
     public unsafe static int GetObjClassVersion()
     {
         if (__fn_GetObjClassVersion?.IsValid != true) __fn_GetObjClassVersion = StaticClass().DefaultObject.FindFunction("GetObjClassVersion", true);
@@ -92,7 +90,7 @@ public partial class SeqAct_SetLocation : BmSDK.Engine.SeqAct_SetSequenceVariabl
     }
 
     /// <summary>
-    /// BoolProperty: bSetLocation
+    /// Default value to use if no variables are linked
     /// </summary>
     public unsafe bool bSetLocation
     {
@@ -100,29 +98,23 @@ public partial class SeqAct_SetLocation : BmSDK.Engine.SeqAct_SetSequenceVariabl
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 204); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 204); }
     }
 
-    /// <summary>
-    /// BoolProperty: bSetRotation
-    /// </summary>
     public unsafe bool bSetRotation
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 204) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 204); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 204); }
     }
 
-    /// <summary>
-    /// StructProperty: LocationValue
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 LocationValue
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 208);
 
     /// <summary>
-    /// StructProperty: RotationValue
+    /// Default value to use if no variables are linked
     /// </summary>
     public unsafe ref BmSDK.Rotator RotationValue
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Rotator>(Ptr + 220);
 
     /// <summary>
-    /// ObjectProperty: Target
+    /// Object that will be moved
     /// </summary>
     public unsafe BmSDK.GameObject Target
     {

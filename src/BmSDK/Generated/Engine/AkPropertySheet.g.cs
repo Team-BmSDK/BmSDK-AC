@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: AkPropertySheet<br/>
-/// (size = 108)
-/// (flags = 134217874)
-/// </summary>
 public partial class AkPropertySheet : BmSDK.Engine.ActorComponent, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,81 +70,54 @@ public partial class AkPropertySheet : BmSDK.Engine.ActorComponent, BmSDK.IGameO
         where TComponent : class, Framework.IScriptComponent<AkPropertySheet>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// StructProperty: VfTable_AkStackable
-    /// </summary>
     public unsafe System.IntPtr VfTable_AkStackable
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<System.IntPtr>(Ptr + 72); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 72); }
     }
 
-    /// <summary>
-    /// ArrayProperty: Actions
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.AkAudioAction> Actions
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.AkAudioAction>>(Ptr + 76); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 76); }
     }
 
-    /// <summary>
-    /// BoolProperty: AutoActivation
-    /// </summary>
     public unsafe bool AutoActivation
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 88) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 88); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 88); }
     }
 
-    /// <summary>
-    /// BoolProperty: IsActive
-    /// </summary>
     public unsafe bool IsActive
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 88) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 88); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 88); }
     }
 
-    /// <summary>
-    /// BoolProperty: Suspended
-    /// </summary>
     public unsafe bool Suspended
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 88) & 4) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 88); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 88); }
     }
 
-    /// <summary>
-    /// ObjectProperty: ActionStackName
-    /// </summary>
     public unsafe BmSDK.Engine.AkStackName ActionStackName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AkStackName>(Ptr + 92); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 92); }
     }
 
-    /// <summary>
-    /// IntProperty: ActionStackPriority
-    /// </summary>
     public unsafe int ActionStackPriority
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 96); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 96); }
     }
 
-    /// <summary>
-    /// FloatProperty: CurrentActivationValue
-    /// </summary>
     public unsafe float CurrentActivationValue
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 100); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 100); }
     }
 
-    /// <summary>
-    /// FloatProperty: LastActivationValue
-    /// </summary>
     public unsafe float LastActivationValue
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 104); }

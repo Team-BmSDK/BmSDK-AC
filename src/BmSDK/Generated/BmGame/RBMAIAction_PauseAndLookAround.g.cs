@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RBMAIAction_PauseAndLookAround<br/>
-/// (size = 588)
-/// (flags = 8388626)
-/// </summary>
 public partial class RBMAIAction_PauseAndLookAround : BmSDK.BmGame.RBMAIAction, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBMAIAction_PauseAndLookAround : BmSDK.BmGame.RBMAIAction, 
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_ActionTick;
-    /// <summary>
-    /// Function: ActionTick
-    /// </summary>
     public unsafe override BmSDK.BmGame.RBMAIAction.ActionTickResult ActionTick(float DeltaTime)
     {
         if (__name_ActionTick.Index == 0) __name_ActionTick = new("ActionTick");
@@ -93,9 +82,6 @@ public partial class RBMAIAction_PauseAndLookAround : BmSDK.BmGame.RBMAIAction, 
     }
 
     private static BmSDK.Function __fn_StartPause;
-    /// <summary>
-    /// Function: StartPause
-    /// </summary>
     public unsafe virtual void StartPause()
     {
         if (__fn_StartPause?.IsValid != true) __fn_StartPause = this.FindFunction("StartPause", true);
@@ -106,9 +92,6 @@ public partial class RBMAIAction_PauseAndLookAround : BmSDK.BmGame.RBMAIAction, 
     }
 
     private static BmSDK.FName __name_OnActivate;
-    /// <summary>
-    /// Function: OnActivate
-    /// </summary>
     public unsafe override void OnActivate()
     {
         if (__name_OnActivate.Index == 0) __name_OnActivate = new("OnActivate");
@@ -119,9 +102,6 @@ public partial class RBMAIAction_PauseAndLookAround : BmSDK.BmGame.RBMAIAction, 
     }
 
     private static BmSDK.Function __fn_SetLookLocation;
-    /// <summary>
-    /// Function: SetLookLocation
-    /// </summary>
     public unsafe virtual void SetLookLocation(System.Numerics.Vector3 NewLoc)
     {
         if (__fn_SetLookLocation?.IsValid != true) __fn_SetLookLocation = this.FindFunction("SetLookLocation", true);
@@ -132,18 +112,12 @@ public partial class RBMAIAction_PauseAndLookAround : BmSDK.BmGame.RBMAIAction, 
         return;
     }
 
-    /// <summary>
-    /// BoolProperty: bRandomLookDir
-    /// </summary>
     public unsafe bool bRandomLookDir
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 572) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 572); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 572); }
     }
 
-    /// <summary>
-    /// StructProperty: LookLoc
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 LookLoc
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 576);
 }

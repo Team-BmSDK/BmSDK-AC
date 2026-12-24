@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.IpDrv;
 
 /// <summary>
-/// Class: OnlineEventsInterfaceMcp<br/>
-/// (size = 88)
-/// (flags = 134217878)
+/// Provides an in game gameplay events/stats upload mechanism via the MCP backend
 /// </summary>
 public partial class OnlineEventsInterfaceMcp : BmSDK.IpDrv.MCPBase, BmSDK.Engine.OnlineEventsInterface, BmSDK.IGameObject
 {
@@ -79,7 +74,7 @@ public partial class OnlineEventsInterfaceMcp : BmSDK.IpDrv.MCPBase, BmSDK.Engin
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// ArrayProperty: EventUploadConfigs
+    /// This is the array of upload task configurations
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.IpDrv.OnlineEventsInterfaceMcp.FEventUploadConfig> EventUploadConfigs
     {
@@ -87,9 +82,6 @@ public partial class OnlineEventsInterfaceMcp : BmSDK.IpDrv.MCPBase, BmSDK.Engin
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 48); }
     }
 
-    /// <summary>
-    /// ArrayProperty: HttpPostObjects
-    /// </summary>
     public unsafe BmSDK.TArray<System.IntPtr> HttpPostObjects
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<System.IntPtr>>(Ptr + 60); }
@@ -97,7 +89,7 @@ public partial class OnlineEventsInterfaceMcp : BmSDK.IpDrv.MCPBase, BmSDK.Engin
     }
 
     /// <summary>
-    /// ArrayProperty: DisabledUploadTypes
+    /// A list of upload types that are disabled (don't upload)
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.IpDrv.OnlineEventsInterfaceMcp.EEventUploadType> DisabledUploadTypes
     {
@@ -106,7 +98,7 @@ public partial class OnlineEventsInterfaceMcp : BmSDK.IpDrv.MCPBase, BmSDK.Engin
     }
 
     /// <summary>
-    /// BoolProperty: bBinaryStats
+    /// if true, the stats data will be sent as a binary blob instead of XML
     /// </summary>
     public unsafe bool bBinaryStats
     {
@@ -115,13 +107,13 @@ public partial class OnlineEventsInterfaceMcp : BmSDK.IpDrv.MCPBase, BmSDK.Engin
     }
 
     /// <summary>
-    /// Struct: FEventUploadConfig
+    /// Holds the configuration and instance data for event uploading
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 24)]
     public partial record struct FEventUploadConfig
     {
         /// <summary>
-        /// ByteProperty: UploadType
+        /// The type of upload this config is for
         /// </summary>
         public unsafe BmSDK.IpDrv.OnlineEventsInterfaceMcp.EEventUploadType UploadType
         {
@@ -130,7 +122,7 @@ public partial class OnlineEventsInterfaceMcp : BmSDK.IpDrv.MCPBase, BmSDK.Engin
         }
 
         /// <summary>
-        /// StrProperty: UploadUrl
+        /// The URL to send the data to
         /// </summary>
         public unsafe BmSDK.FString UploadUrl
         {
@@ -139,7 +131,7 @@ public partial class OnlineEventsInterfaceMcp : BmSDK.IpDrv.MCPBase, BmSDK.Engin
         }
 
         /// <summary>
-        /// FloatProperty: TimeOut
+        /// The amount of time to wait before erroring out
         /// </summary>
         public unsafe float TimeOut
         {
@@ -148,7 +140,7 @@ public partial class OnlineEventsInterfaceMcp : BmSDK.IpDrv.MCPBase, BmSDK.Engin
         }
 
         /// <summary>
-        /// BoolProperty: bUseCompression
+        /// Whether to compress the data before sending or not
         /// </summary>
         public unsafe bool bUseCompression
         {
@@ -158,7 +150,8 @@ public partial class OnlineEventsInterfaceMcp : BmSDK.IpDrv.MCPBase, BmSDK.Engin
     }
 
     /// <summary>
-    /// Enum: EEventUploadType
+    /// The types of events that are to be uploaded
+    /// Keep in sync with [IpDrv.OnlineEventsInterfaceMcp] entries
     /// </summary>
     public enum EEventUploadType : byte
     {

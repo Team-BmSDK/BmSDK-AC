@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RSpecialMoveConfig_DiveOverRailing<br/>
-/// (size = 324)
-/// (flags = 4114)
-/// </summary>
 public partial class RSpecialMoveConfig_DiveOverRailing : BmSDK.BmGame.RSpecialMoveConfig, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,36 +70,24 @@ public partial class RSpecialMoveConfig_DiveOverRailing : BmSDK.BmGame.RSpecialM
         where TComponent : class, Framework.IScriptComponent<RSpecialMoveConfig_DiveOverRailing>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// NameProperty: Stage1Anim
-    /// </summary>
     public unsafe BmSDK.FName Stage1Anim
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 296); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 296); }
     }
 
-    /// <summary>
-    /// NameProperty: Stage2Anim
-    /// </summary>
     public unsafe BmSDK.FName Stage2Anim
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 304); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 304); }
     }
 
-    /// <summary>
-    /// NameProperty: EndStance
-    /// </summary>
     public unsafe BmSDK.FName EndStance
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 312); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 312); }
     }
 
-    /// <summary>
-    /// FloatProperty: SmashRadius
-    /// </summary>
     public unsafe float SmashRadius
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 320); }

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RPawnBossPenguinIceberg<br/>
-/// (size = 2908)
-/// (flags = 10486326)
-/// </summary>
 public partial class RPawnBossPenguinIceberg : BmSDK.BmGame.RPawnBossPenguinIcebergBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RPawnBossPenguinIceberg : BmSDK.BmGame.RPawnBossPenguinIceb
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_GetRepelSound;
-    /// <summary>
-    /// Function: GetRepelSound
-    /// </summary>
     public unsafe override BmSDK.Engine.AkEvent GetRepelSound()
     {
         if (__name_GetRepelSound.Index == 0) __name_GetRepelSound = new("GetRepelSound");
@@ -92,9 +81,6 @@ public partial class RPawnBossPenguinIceberg : BmSDK.BmGame.RPawnBossPenguinIceb
     }
 
     private static BmSDK.FName __name_CreateBasicWeaponConfig;
-    /// <summary>
-    /// Function: CreateBasicWeaponConfig
-    /// </summary>
     public unsafe override BmSDK.BmGame.RWeaponConfig CreateBasicWeaponConfig(BmSDK.GameObject NewOwner, BmSDK.TArray<BmSDK.Engine.AnimSet> AnimSets, BmSDK.Engine.AnimSet TurnAnimSet = default)
     {
         if (__name_CreateBasicWeaponConfig.Index == 0) __name_CreateBasicWeaponConfig = new("CreateBasicWeaponConfig");
@@ -108,9 +94,6 @@ public partial class RPawnBossPenguinIceberg : BmSDK.BmGame.RPawnBossPenguinIceb
     }
 
     private static BmSDK.FName __name_StopFreezeRay;
-    /// <summary>
-    /// Function: StopFreezeRay
-    /// </summary>
     public unsafe override void StopFreezeRay()
     {
         if (__name_StopFreezeRay.Index == 0) __name_StopFreezeRay = new("StopFreezeRay");
@@ -121,9 +104,6 @@ public partial class RPawnBossPenguinIceberg : BmSDK.BmGame.RPawnBossPenguinIceb
     }
 
     private static BmSDK.Function __fn_GetWeaponUpAimingConfig;
-    /// <summary>
-    /// Function: GetWeaponUpAimingConfig
-    /// </summary>
     public unsafe static BmSDK.BmGame.RAimingConfig GetWeaponUpAimingConfig()
     {
         if (__fn_GetWeaponUpAimingConfig?.IsValid != true) __fn_GetWeaponUpAimingConfig = StaticClass().DefaultObject.FindFunction("GetWeaponUpAimingConfig", true);
@@ -134,9 +114,6 @@ public partial class RPawnBossPenguinIceberg : BmSDK.BmGame.RPawnBossPenguinIceb
     }
 
     private static BmSDK.FName __name_FreezeRayShot;
-    /// <summary>
-    /// Function: FreezeRayShot
-    /// </summary>
     public unsafe override void FreezeRayShot()
     {
         if (__name_FreezeRayShot.Index == 0) __name_FreezeRayShot = new("FreezeRayShot");
@@ -147,9 +124,6 @@ public partial class RPawnBossPenguinIceberg : BmSDK.BmGame.RPawnBossPenguinIceb
     }
 
     private static BmSDK.FName __name_CanSeeBatman;
-    /// <summary>
-    /// Function: CanSeeBatman
-    /// </summary>
     public unsafe override bool CanSeeBatman()
     {
         if (__name_CanSeeBatman.Index == 0) __name_CanSeeBatman = new("CanSeeBatman");
@@ -160,9 +134,6 @@ public partial class RPawnBossPenguinIceberg : BmSDK.BmGame.RPawnBossPenguinIceb
     }
 
     private static BmSDK.FName __name_PunchedEvent;
-    /// <summary>
-    /// Function: PunchedEvent
-    /// </summary>
     public unsafe override void PunchedEvent()
     {
         if (__name_PunchedEvent.Index == 0) __name_PunchedEvent = new("PunchedEvent");
@@ -173,9 +144,6 @@ public partial class RPawnBossPenguinIceberg : BmSDK.BmGame.RPawnBossPenguinIceb
     }
 
     private static BmSDK.FName __name_RotateGun;
-    /// <summary>
-    /// Function: RotateGun
-    /// </summary>
     public unsafe override void RotateGun()
     {
         if (__name_RotateGun.Index == 0) __name_RotateGun = new("RotateGun");
@@ -186,9 +154,6 @@ public partial class RPawnBossPenguinIceberg : BmSDK.BmGame.RPawnBossPenguinIceb
     }
 
     private static BmSDK.FName __name_AttachProps;
-    /// <summary>
-    /// Function: AttachProps
-    /// </summary>
     public unsafe override void AttachProps()
     {
         if (__name_AttachProps.Index == 0) __name_AttachProps = new("AttachProps");
@@ -199,9 +164,6 @@ public partial class RPawnBossPenguinIceberg : BmSDK.BmGame.RPawnBossPenguinIceb
     }
 
     private static BmSDK.FName __name_AddPawnProps;
-    /// <summary>
-    /// Function: AddPawnProps
-    /// </summary>
     public unsafe override void AddPawnProps()
     {
         if (__name_AddPawnProps.Index == 0) __name_AddPawnProps = new("AddPawnProps");
@@ -211,18 +173,12 @@ public partial class RPawnBossPenguinIceberg : BmSDK.BmGame.RPawnBossPenguinIceb
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: GunAiming
-    /// </summary>
     public unsafe BmSDK.BmGame.RAimingConfig GunAiming
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RAimingConfig>(Ptr + 2900); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 2900); }
     }
 
-    /// <summary>
-    /// FloatProperty: DegreesExtraForSightCheck
-    /// </summary>
     public unsafe float DegreesExtraForSightCheck
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 2904); }

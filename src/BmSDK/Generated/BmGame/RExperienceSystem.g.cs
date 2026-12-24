@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RExperienceSystem<br/>
-/// (size = 496)
-/// (flags = 8388626)
-/// </summary>
 public partial class RExperienceSystem : BmSDK.Engine.Actor, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RExperienceSystem : BmSDK.Engine.Actor, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_HideXPBar;
-    /// <summary>
-    /// Function: HideXPBar
-    /// </summary>
     public unsafe virtual void HideXPBar()
     {
         if (__fn_HideXPBar?.IsValid != true) __fn_HideXPBar = this.FindFunction("HideXPBar", true);
@@ -92,9 +81,6 @@ public partial class RExperienceSystem : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_ShowXPBar;
-    /// <summary>
-    /// Function: ShowXPBar
-    /// </summary>
     public unsafe virtual void ShowXPBar()
     {
         if (__fn_ShowXPBar?.IsValid != true) __fn_ShowXPBar = this.FindFunction("ShowXPBar", true);
@@ -105,9 +91,6 @@ public partial class RExperienceSystem : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_SpentXP;
-    /// <summary>
-    /// Function: SpentXP
-    /// </summary>
     public unsafe virtual void SpentXP()
     {
         if (__fn_SpentXP?.IsValid != true) __fn_SpentXP = this.FindFunction("SpentXP", true);
@@ -118,9 +101,6 @@ public partial class RExperienceSystem : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_AllowXPCutscene;
-    /// <summary>
-    /// Function: AllowXPCutscene
-    /// </summary>
     public unsafe virtual void AllowXPCutscene()
     {
         if (__fn_AllowXPCutscene?.IsValid != true) __fn_AllowXPCutscene = this.FindFunction("AllowXPCutscene", true);
@@ -131,9 +111,6 @@ public partial class RExperienceSystem : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_SuppressXPCutscene;
-    /// <summary>
-    /// Function: SuppressXPCutscene
-    /// </summary>
     public unsafe virtual void SuppressXPCutscene()
     {
         if (__fn_SuppressXPCutscene?.IsValid != true) __fn_SuppressXPCutscene = this.FindFunction("SuppressXPCutscene", true);
@@ -144,9 +121,6 @@ public partial class RExperienceSystem : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_SetActualXPBar;
-    /// <summary>
-    /// Function: SetActualXPBar
-    /// </summary>
     public unsafe virtual void SetActualXPBar(int NewValue)
     {
         if (__fn_SetActualXPBar?.IsValid != true) __fn_SetActualXPBar = this.FindFunction("SetActualXPBar", true);
@@ -158,9 +132,6 @@ public partial class RExperienceSystem : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_ClearActualXPBar;
-    /// <summary>
-    /// Function: ClearActualXPBar
-    /// </summary>
     public unsafe virtual void ClearActualXPBar()
     {
         if (__fn_ClearActualXPBar?.IsValid != true) __fn_ClearActualXPBar = this.FindFunction("ClearActualXPBar", true);
@@ -171,9 +142,6 @@ public partial class RExperienceSystem : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_SetFadedXPBar;
-    /// <summary>
-    /// Function: SetFadedXPBar
-    /// </summary>
     public unsafe virtual void SetFadedXPBar(int NewValue)
     {
         if (__fn_SetFadedXPBar?.IsValid != true) __fn_SetFadedXPBar = this.FindFunction("SetFadedXPBar", true);
@@ -185,9 +153,6 @@ public partial class RExperienceSystem : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_EndLevelUp;
-    /// <summary>
-    /// Function: EndLevelUp
-    /// </summary>
     public unsafe virtual void EndLevelUp()
     {
         if (__fn_EndLevelUp?.IsValid != true) __fn_EndLevelUp = this.FindFunction("EndLevelUp", true);
@@ -198,9 +163,6 @@ public partial class RExperienceSystem : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_LevelUp;
-    /// <summary>
-    /// Function: LevelUp
-    /// </summary>
     public unsafe virtual void LevelUp()
     {
         if (__fn_LevelUp?.IsValid != true) __fn_LevelUp = this.FindFunction("LevelUp", true);
@@ -211,9 +173,6 @@ public partial class RExperienceSystem : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_CheckXPAfterLoad;
-    /// <summary>
-    /// Function: CheckXPAfterLoad
-    /// </summary>
     public unsafe virtual void CheckXPAfterLoad()
     {
         if (__fn_CheckXPAfterLoad?.IsValid != true) __fn_CheckXPAfterLoad = this.FindFunction("CheckXPAfterLoad", true);
@@ -224,9 +183,6 @@ public partial class RExperienceSystem : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_EndUnbankedXP;
-    /// <summary>
-    /// Function: EndUnbankedXP
-    /// </summary>
     public unsafe virtual void EndUnbankedXP()
     {
         if (__fn_EndUnbankedXP?.IsValid != true) __fn_EndUnbankedXP = this.FindFunction("EndUnbankedXP", true);
@@ -237,9 +193,6 @@ public partial class RExperienceSystem : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_BankXP;
-    /// <summary>
-    /// Function: BankXP
-    /// </summary>
     public unsafe virtual void BankXP(bool bForSave = default)
     {
         if (__fn_BankXP?.IsValid != true) __fn_BankXP = this.FindFunction("BankXP", true);
@@ -251,9 +204,6 @@ public partial class RExperienceSystem : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_FlushPendingLevelUp;
-    /// <summary>
-    /// Function: FlushPendingLevelUp
-    /// </summary>
     public unsafe virtual void FlushPendingLevelUp()
     {
         if (__name_FlushPendingLevelUp.Index == 0) __name_FlushPendingLevelUp = new("FlushPendingLevelUp");
@@ -264,9 +214,6 @@ public partial class RExperienceSystem : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_BankIfRoomClear;
-    /// <summary>
-    /// Function: BankIfRoomClear
-    /// </summary>
     public unsafe virtual void BankIfRoomClear()
     {
         if (__fn_BankIfRoomClear?.IsValid != true) __fn_BankIfRoomClear = this.FindFunction("BankIfRoomClear", true);
@@ -277,9 +224,6 @@ public partial class RExperienceSystem : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_ForceBankIfRoomClear;
-    /// <summary>
-    /// Function: ForceBankIfRoomClear
-    /// </summary>
     public unsafe virtual void ForceBankIfRoomClear()
     {
         if (__fn_ForceBankIfRoomClear?.IsValid != true) __fn_ForceBankIfRoomClear = this.FindFunction("ForceBankIfRoomClear", true);
@@ -290,9 +234,6 @@ public partial class RExperienceSystem : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_AddUnbankedXP;
-    /// <summary>
-    /// Function: AddUnbankedXP
-    /// </summary>
     public unsafe virtual void AddUnbankedXP(int XPAwarded, bool bTeeth)
     {
         if (__fn_AddUnbankedXP?.IsValid != true) __fn_AddUnbankedXP = this.FindFunction("AddUnbankedXP", true);
@@ -305,9 +246,6 @@ public partial class RExperienceSystem : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_SpawnXPSequence;
-    /// <summary>
-    /// Function: SpawnXPSequence
-    /// </summary>
     public unsafe virtual void SpawnXPSequence(int XPAwarded, BmSDK.Engine.Actor XPTarget, BmSDK.BmGame.RGameInfo.EGameAction Type, float BatMultiplier = default)
     {
         if (__fn_SpawnXPSequence?.IsValid != true) __fn_SpawnXPSequence = this.FindFunction("SpawnXPSequence", true);
@@ -322,9 +260,6 @@ public partial class RExperienceSystem : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_ShowXPBarForUnbanked;
-    /// <summary>
-    /// Function: ShowXPBarForUnbanked
-    /// </summary>
     public unsafe virtual void ShowXPBarForUnbanked()
     {
         if (__fn_ShowXPBarForUnbanked?.IsValid != true) __fn_ShowXPBarForUnbanked = this.FindFunction("ShowXPBarForUnbanked", true);
@@ -335,9 +270,6 @@ public partial class RExperienceSystem : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_AddCombatXPBonus;
-    /// <summary>
-    /// Function: AddCombatXPBonus
-    /// </summary>
     public unsafe virtual void AddCombatXPBonus(int MaxCombo, int MaxVariation, int MaxGadgetVariation, int IntimidationTakedowns, int PredatorVariation)
     {
         if (__fn_AddCombatXPBonus?.IsValid != true) __fn_AddCombatXPBonus = this.FindFunction("AddCombatXPBonus", true);
@@ -353,9 +285,6 @@ public partial class RExperienceSystem : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_RegisterCombatKO;
-    /// <summary>
-    /// Function: RegisterCombatKO
-    /// </summary>
     public unsafe virtual void RegisterCombatKO(BmSDK.BmGame.RGameInfo.EGameAction Type, BmSDK.Engine.Actor XPTarget, int XPAmount)
     {
         if (__fn_RegisterCombatKO?.IsValid != true) __fn_RegisterCombatKO = this.FindFunction("RegisterCombatKO", true);
@@ -369,9 +298,6 @@ public partial class RExperienceSystem : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_RegisterSpecialAction;
-    /// <summary>
-    /// Function: RegisterSpecialAction
-    /// </summary>
     public unsafe virtual void RegisterSpecialAction(BmSDK.BmGame.RGameInfo.EGameAction Type, BmSDK.Engine.Actor XPTarget, int XPAmount = default)
     {
         if (__fn_RegisterSpecialAction?.IsValid != true) __fn_RegisterSpecialAction = this.FindFunction("RegisterSpecialAction", true);
@@ -385,9 +311,6 @@ public partial class RExperienceSystem : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_RegisterRepeatedAction;
-    /// <summary>
-    /// Function: RegisterRepeatedAction
-    /// </summary>
     public unsafe virtual void RegisterRepeatedAction(BmSDK.BmGame.RGameInfo.EGameAction Type, BmSDK.Engine.Actor XPTarget, int XPAmount = default)
     {
         if (__fn_RegisterRepeatedAction?.IsValid != true) __fn_RegisterRepeatedAction = this.FindFunction("RegisterRepeatedAction", true);
@@ -401,9 +324,6 @@ public partial class RExperienceSystem : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_RegisterTakedown;
-    /// <summary>
-    /// Function: RegisterTakedown
-    /// </summary>
     public unsafe virtual void RegisterTakedown(BmSDK.BmGame.RGameInfo.EGameAction Type, BmSDK.Engine.Actor XPTarget, int XPAmount)
     {
         if (__fn_RegisterTakedown?.IsValid != true) __fn_RegisterTakedown = this.FindFunction("RegisterTakedown", true);
@@ -417,9 +337,6 @@ public partial class RExperienceSystem : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_ShouldAwardCombatXP;
-    /// <summary>
-    /// Function: ShouldAwardCombatXP
-    /// </summary>
     public unsafe virtual bool ShouldAwardCombatXP()
     {
         if (__fn_ShouldAwardCombatXP?.IsValid != true) __fn_ShouldAwardCombatXP = this.FindFunction("ShouldAwardCombatXP", true);
@@ -430,9 +347,6 @@ public partial class RExperienceSystem : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_PostBeginPlay;
-    /// <summary>
-    /// Function: PostBeginPlay
-    /// </summary>
     public unsafe override void PostBeginPlay()
     {
         if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
@@ -442,153 +356,102 @@ public partial class RExperienceSystem : BmSDK.Engine.Actor, BmSDK.IGameObject
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: RPC
-    /// </summary>
     public unsafe BmSDK.BmGame.RPlayerController RPC
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPlayerController>(Ptr + 428); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 428); }
     }
 
-    /// <summary>
-    /// ObjectProperty: PData
-    /// </summary>
     public unsafe BmSDK.BmGame.RPersistentData PData
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPersistentData>(Ptr + 432); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 432); }
     }
 
-    /// <summary>
-    /// ObjectProperty: PShared
-    /// </summary>
     public unsafe BmSDK.BmGame.RPersistentShared PShared
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPersistentShared>(Ptr + 436); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 436); }
     }
 
-    /// <summary>
-    /// ArrayProperty: XPValue
-    /// </summary>
     public unsafe BmSDK.TArray<float> XPValue
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<float>>(Ptr + 440); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 440); }
     }
 
-    /// <summary>
-    /// ArrayProperty: XPCurve
-    /// </summary>
     public unsafe BmSDK.TArray<float> XPCurve
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<float>>(Ptr + 452); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 452); }
     }
 
-    /// <summary>
-    /// FloatProperty: TargetPreXP
-    /// </summary>
     public unsafe float TargetPreXP
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 464); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 464); }
     }
 
-    /// <summary>
-    /// BoolProperty: bWaitingForUpgrade
-    /// </summary>
     public unsafe bool bWaitingForUpgrade
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 468) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 468); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 468); }
     }
 
-    /// <summary>
-    /// BoolProperty: bSuppressCutscene
-    /// </summary>
     public unsafe bool bSuppressCutscene
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 468) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 468); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 468); }
     }
 
-    /// <summary>
-    /// BoolProperty: bShownBarForLevelUp
-    /// </summary>
     public unsafe bool bShownBarForLevelUp
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 468) & 4) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 468); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 468); }
     }
 
-    /// <summary>
-    /// BoolProperty: bShownBarForBanking
-    /// </summary>
     public unsafe bool bShownBarForBanking
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 468) & 8) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 468); var newMask = value ? (currentMask | 8) : (currentMask & ~8); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 468); }
     }
 
-    /// <summary>
-    /// BoolProperty: bShownBarForUnbanked
-    /// </summary>
     public unsafe bool bShownBarForUnbanked
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 468) & 16) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 468); var newMask = value ? (currentMask | 16) : (currentMask & ~16); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 468); }
     }
 
-    /// <summary>
-    /// IntProperty: ShowBar
-    /// </summary>
     public unsafe int ShowBar
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 472); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 472); }
     }
 
-    /// <summary>
-    /// IntProperty: UnbankedXP
-    /// </summary>
     public unsafe int UnbankedXP
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 476); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 476); }
     }
 
-    /// <summary>
-    /// IntProperty: UnbankedTeethXP
-    /// </summary>
     public unsafe int UnbankedTeethXP
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 480); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 480); }
     }
 
-    /// <summary>
-    /// IntProperty: MaxComboBonus
-    /// </summary>
     public unsafe int MaxComboBonus
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 484); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 484); }
     }
 
-    /// <summary>
-    /// IntProperty: MaxVariationBonus
-    /// </summary>
     public unsafe int MaxVariationBonus
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 488); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 488); }
     }
 
-    /// <summary>
-    /// IntProperty: MaxGadgetVariationBonus
-    /// </summary>
     public unsafe int MaxGadgetVariationBonus
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 492); }

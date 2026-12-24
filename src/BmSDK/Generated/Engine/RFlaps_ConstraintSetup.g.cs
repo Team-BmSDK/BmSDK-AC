@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// ABSTRACT Class: RFlaps_ConstraintSetup<br/>
-/// (size = 64)
-/// (flags = 134217875)
-/// </summary>
 public partial class RFlaps_ConstraintSetup : BmSDK.GameObject, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -73,36 +65,24 @@ public partial class RFlaps_ConstraintSetup : BmSDK.GameObject, BmSDK.IGameObjec
         where TComponent : class, Framework.IScriptComponent<RFlaps_ConstraintSetup>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// ObjectProperty: Owner
-    /// </summary>
     public unsafe BmSDK.Engine.RFlapsAsset Owner
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.RFlapsAsset>(Ptr + 44); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 44); }
     }
 
-    /// <summary>
-    /// BoolProperty: bDisable
-    /// </summary>
     public unsafe bool bDisable
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 48) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 48); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 48); }
     }
 
-    /// <summary>
-    /// StrProperty: ConstraintDescription
-    /// </summary>
     public unsafe BmSDK.FString ConstraintDescription
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 52); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 52); }
     }
 
-    /// <summary>
-    /// Enum: ERFlapsConstraintType
-    /// </summary>
     public enum ERFlapsConstraintType : byte
     {
         RFCT_Anim = 0,
@@ -115,24 +95,15 @@ public partial class RFlaps_ConstraintSetup : BmSDK.GameObject, BmSDK.IGameObjec
         RFCT_MAX = 7,
     }
 
-    /// <summary>
-    /// Struct: FRFlapsParticleReference
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 16)]
     public partial record struct FRFlapsParticleReference
     {
-        /// <summary>
-        /// NameProperty: BodyName
-        /// </summary>
         public unsafe BmSDK.FName BodyName
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// NameProperty: ParticleName
-        /// </summary>
         public unsafe BmSDK.FName ParticleName
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 8); }; }

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RPawnVillainOutcast<br/>
-/// (size = 3564)
-/// (flags = 10485814)
-/// </summary>
 public partial class RPawnVillainOutcast : BmSDK.BmGame.RPawnVillainThug, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RPawnVillainOutcast : BmSDK.BmGame.RPawnVillainThug, BmSDK.
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_ImmuneToBatarang;
-    /// <summary>
-    /// Function: ImmuneToBatarang
-    /// </summary>
     public unsafe override bool ImmuneToBatarang()
     {
         if (__name_ImmuneToBatarang.Index == 0) __name_ImmuneToBatarang = new("ImmuneToBatarang");
@@ -92,9 +81,6 @@ public partial class RPawnVillainOutcast : BmSDK.BmGame.RPawnVillainThug, BmSDK.
     }
 
     private static BmSDK.FName __name_CreateWeaponConfigUnarmed;
-    /// <summary>
-    /// Function: CreateWeaponConfigUnarmed
-    /// </summary>
     public unsafe override BmSDK.BmGame.RWeaponConfig CreateWeaponConfigUnarmed(BmSDK.GameObject NewOwner)
     {
         if (__name_CreateWeaponConfigUnarmed.Index == 0) __name_CreateWeaponConfigUnarmed = new("CreateWeaponConfigUnarmed");
@@ -106,9 +92,6 @@ public partial class RPawnVillainOutcast : BmSDK.BmGame.RPawnVillainThug, BmSDK.
     }
 
     private static BmSDK.Function __fn_CreateOutcastWeaponConfig;
-    /// <summary>
-    /// Function: CreateOutcastWeaponConfig
-    /// </summary>
     public unsafe virtual BmSDK.BmGame.RWeaponConfig CreateOutcastWeaponConfig(BmSDK.GameObject NewOwner, BmSDK.Engine.AnimSet AnimSet1)
     {
         if (__fn_CreateOutcastWeaponConfig?.IsValid != true) __fn_CreateOutcastWeaponConfig = this.FindFunction("CreateOutcastWeaponConfig", true);

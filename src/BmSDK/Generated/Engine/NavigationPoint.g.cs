@@ -1,12 +1,8 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: NavigationPoint<br/>
-/// (size = 628)
-/// (flags = 142606482)
+/// NavigationPoints are organized into a network to provide AIControllers
+/// the capability of determining paths to arbitrary destinations in a level
 /// </summary>
 public partial class NavigationPoint : BmSDK.Engine.Actor, BmSDK.IGameObject
 {
@@ -79,9 +75,9 @@ public partial class NavigationPoint : BmSDK.Engine.Actor, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_GetDebugAbbrev;
-    /// <summary>
-    /// Function: GetDebugAbbrev
-    /// </summary>
+    /// <returns>
+    /// Debug abbrev for hud printing
+    /// </returns>
     public unsafe virtual BmSDK.FString GetDebugAbbrev()
     {
         if (__name_GetDebugAbbrev.Index == 0) __name_GetDebugAbbrev = new("GetDebugAbbrev");
@@ -92,9 +88,6 @@ public partial class NavigationPoint : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_ShutDown;
-    /// <summary>
-    /// Function: ShutDown
-    /// </summary>
     public unsafe override void ShutDown()
     {
         if (__name_ShutDown.Index == 0) __name_ShutDown = new("ShutDown");
@@ -106,7 +99,7 @@ public partial class NavigationPoint : BmSDK.Engine.Actor, BmSDK.IGameObject
 
     private static BmSDK.FName __name_OnToggle;
     /// <summary>
-    /// Function: OnToggle
+    /// Toggle the blocked state of a navigation point.
     /// </summary>
     public unsafe virtual void OnToggle(BmSDK.Engine.SeqAct_Toggle inAction)
     {
@@ -120,7 +113,8 @@ public partial class NavigationPoint : BmSDK.Engine.Actor, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_ProceedWithMove;
     /// <summary>
-    /// Function: ProceedWithMove
+    /// Called by Controller to see if move is now possible when a mover reports to the waiting
+    /// pawn that it has completed its move
     /// </summary>
     public unsafe virtual bool ProceedWithMove(BmSDK.Engine.Pawn Other)
     {
@@ -134,7 +128,8 @@ public partial class NavigationPoint : BmSDK.Engine.Actor, BmSDK.IGameObject
 
     private static BmSDK.FName __name_SuggestMovePreparation;
     /// <summary>
-    /// Function: SuggestMovePreparation
+    /// Optionally tell Pawn any special instructions to prepare for moving to this goal
+    /// (called by Pawn.PrepareForMove() if this node's bSpecialMove==true
     /// </summary>
     public unsafe virtual bool SuggestMovePreparation(BmSDK.Engine.Pawn Other)
     {
@@ -148,7 +143,7 @@ public partial class NavigationPoint : BmSDK.Engine.Actor, BmSDK.IGameObject
 
     private static BmSDK.FName __name_DetourWeight;
     /// <summary>
-    /// Function: DetourWeight
+    /// value of this path to take a quick detour (usually 0, used when on route to distant objective, but want to grab inventory for example)
     /// </summary>
     public unsafe virtual float DetourWeight(BmSDK.Engine.Pawn Other, float PathWeight)
     {
@@ -162,9 +157,6 @@ public partial class NavigationPoint : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_SpecialCost;
-    /// <summary>
-    /// Function: SpecialCost
-    /// </summary>
     public unsafe virtual int SpecialCost(BmSDK.Engine.Pawn Seeker, BmSDK.Engine.ReachSpec Path)
     {
         if (__name_SpecialCost.Index == 0) __name_SpecialCost = new("SpecialCost");
@@ -177,9 +169,6 @@ public partial class NavigationPoint : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_GetBoundingCylinder;
-    /// <summary>
-    /// Function: GetBoundingCylinder
-    /// </summary>
     public unsafe override void GetBoundingCylinder(out float CollisionRadius, out float CollisionHeight)
     {
         if (__name_GetBoundingCylinder.Index == 0) __name_GetBoundingCylinder = new("GetBoundingCylinder");
@@ -198,24 +187,15 @@ public partial class NavigationPoint : BmSDK.Engine.Actor, BmSDK.IGameObject
         return;
     }
 
-    /// <summary>
-    /// Struct: FCheckpointRecord
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 4)]
     public partial record struct FCheckpointRecord
     {
-        /// <summary>
-        /// BoolProperty: bDisabled
-        /// </summary>
         public unsafe bool bDisabled
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 1) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: bBlocked
-        /// </summary>
         public unsafe bool bBlocked
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 2) != 0; }; }
@@ -224,23 +204,17 @@ public partial class NavigationPoint : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FDebugNavCost
+    /// Mapping of Cost/Description for costs of this node
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 16)]
     public partial record struct FDebugNavCost
     {
-        /// <summary>
-        /// StrProperty: Desc
-        /// </summary>
         public unsafe BmSDK.FString Desc
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// IntProperty: Cost
-        /// </summary>
         public unsafe int Cost
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 12); }; }
@@ -249,13 +223,13 @@ public partial class NavigationPoint : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FNavigationOctreeObject
+    /// structure for inserting things into the navigation octree
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 52)]
     public partial record struct FNavigationOctreeObject
     {
         /// <summary>
-        /// StructProperty: BoundingBox
+        /// the bounding box to use
         /// </summary>
         public unsafe BmSDK.GameObject.FBox BoundingBox
         {
@@ -264,7 +238,7 @@ public partial class NavigationPoint : BmSDK.Engine.Actor, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// StructProperty: BoxCenter
+        /// cached center of that box
         /// </summary>
         public unsafe System.Numerics.Vector3 BoxCenter
         {
@@ -273,7 +247,7 @@ public partial class NavigationPoint : BmSDK.Engine.Actor, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// StructProperty: OctreeNode
+        /// if this object is in the octree, pointer to the node it's in, otherwise NULL
         /// </summary>
         public unsafe System.IntPtr OctreeNode
         {
@@ -282,7 +256,7 @@ public partial class NavigationPoint : BmSDK.Engine.Actor, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// ObjectProperty: Owner
+        /// UObject that owns the entry in the octree
         /// </summary>
         public unsafe BmSDK.GameObject Owner
         {
@@ -291,7 +265,7 @@ public partial class NavigationPoint : BmSDK.Engine.Actor, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// ByteProperty: OwnerType
+        /// bitfield representing common classes of Owner so we can avoid casts
         /// </summary>
         public unsafe byte OwnerType
         {
@@ -301,7 +275,7 @@ public partial class NavigationPoint : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bEndPoint
+    /// used by C++ navigation code
     /// </summary>
     public unsafe bool bEndPoint
     {
@@ -310,7 +284,7 @@ public partial class NavigationPoint : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bTransientEndPoint
+    /// set right before a path finding attempt, cleared afterward.
     /// </summary>
     public unsafe bool bTransientEndPoint
     {
@@ -319,7 +293,7 @@ public partial class NavigationPoint : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bHideEditorPaths
+    /// don't show paths to this node in the editor
     /// </summary>
     public unsafe bool bHideEditorPaths
     {
@@ -328,7 +302,7 @@ public partial class NavigationPoint : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bCanReach
+    /// used during paths review in editor
     /// </summary>
     public unsafe bool bCanReach
     {
@@ -337,7 +311,7 @@ public partial class NavigationPoint : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bBlocked
+    /// this node is currently unuseable
     /// </summary>
     public unsafe bool bBlocked
     {
@@ -346,7 +320,7 @@ public partial class NavigationPoint : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bOneWayPath
+    /// reachspecs from this path only in the direction the path is facing (180 degrees)
     /// </summary>
     public unsafe bool bOneWayPath
     {
@@ -355,7 +329,7 @@ public partial class NavigationPoint : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bNeverUseStrafing
+    /// shouldn't use bAdvancedTactics going to this point
     /// </summary>
     public unsafe bool bNeverUseStrafing
     {
@@ -364,7 +338,7 @@ public partial class NavigationPoint : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bForceNoStrafing
+    /// override any LD changes to bNeverUseStrafing
     /// </summary>
     public unsafe bool bForceNoStrafing
     {
@@ -373,7 +347,7 @@ public partial class NavigationPoint : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bAutoBuilt
+    /// placed during execution of "PATHS BUILD"
     /// </summary>
     public unsafe bool bAutoBuilt
     {
@@ -382,7 +356,7 @@ public partial class NavigationPoint : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bSpecialMove
+    /// if true, pawn will call SuggestMovePreparation() when moving toward this node
     /// </summary>
     public unsafe bool bSpecialMove
     {
@@ -391,7 +365,7 @@ public partial class NavigationPoint : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bNoAutoConnect
+    /// don't connect this path to others except with special conditions (used by LiftCenter, for example)
     /// </summary>
     public unsafe bool bNoAutoConnect
     {
@@ -400,7 +374,7 @@ public partial class NavigationPoint : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bNotBased
+    /// used by path builder - if true, no error reported if node doesn't have a valid base
     /// </summary>
     public unsafe bool bNotBased
     {
@@ -409,7 +383,7 @@ public partial class NavigationPoint : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bPathsChanged
+    /// used for incremental path rebuilding in the editor
     /// </summary>
     public unsafe bool bPathsChanged
     {
@@ -418,7 +392,7 @@ public partial class NavigationPoint : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bDestinationOnly
+    /// used by path building - means no automatically generated paths are sourced from this node
     /// </summary>
     public unsafe bool bDestinationOnly
     {
@@ -427,7 +401,7 @@ public partial class NavigationPoint : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bSourceOnly
+    /// used by path building - means this node is not the destination of any automatically generated path
     /// </summary>
     public unsafe bool bSourceOnly
     {
@@ -436,7 +410,7 @@ public partial class NavigationPoint : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bSpecialForced
+    /// paths that are forced should call the SpecialCost() and SuggestMovePreparation() functions
     /// </summary>
     public unsafe bool bSpecialForced
     {
@@ -445,7 +419,7 @@ public partial class NavigationPoint : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bMustBeReachable
+    /// used for PathReview code
     /// </summary>
     public unsafe bool bMustBeReachable
     {
@@ -454,7 +428,7 @@ public partial class NavigationPoint : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bBlockable
+    /// true if path can become blocked (used by pruning during path building)
     /// </summary>
     public unsafe bool bBlockable
     {
@@ -463,7 +437,7 @@ public partial class NavigationPoint : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bFlyingPreferred
+    /// preferred by flying creatures
     /// </summary>
     public unsafe bool bFlyingPreferred
     {
@@ -472,7 +446,7 @@ public partial class NavigationPoint : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bMayCausePain
+    /// set in C++ if in PhysicsVolume that may cause pain
     /// </summary>
     public unsafe bool bMayCausePain
     {
@@ -481,7 +455,7 @@ public partial class NavigationPoint : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bAlreadyVisited
+    /// internal use
     /// </summary>
     public unsafe bool bAlreadyVisited
     {
@@ -490,7 +464,7 @@ public partial class NavigationPoint : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bVehicleDestination
+    /// if true, forced paths to this node will have max width to accomodate vehicles
     /// </summary>
     public unsafe bool bVehicleDestination
     {
@@ -498,9 +472,6 @@ public partial class NavigationPoint : BmSDK.Engine.Actor, BmSDK.IGameObject
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 428); var newMask = value ? (currentMask | 2097152) : (currentMask & ~2097152); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 428); }
     }
 
-    /// <summary>
-    /// BoolProperty: bMakeSourceOnly
-    /// </summary>
     public unsafe bool bMakeSourceOnly
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 428) & 4194304) != 0; }
@@ -508,7 +479,7 @@ public partial class NavigationPoint : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bMustTouchToReach
+    /// if true. reach tests are based on whether pawn can move to overlap this NavigationPoint (only valid if bCollideActors=true)
     /// </summary>
     public unsafe bool bMustTouchToReach
     {
@@ -517,7 +488,7 @@ public partial class NavigationPoint : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bCanWalkOnToReach
+    /// whether walking on (being based on) this NavigationPoint counts as reaching it
     /// </summary>
     public unsafe bool bCanWalkOnToReach
     {
@@ -526,7 +497,7 @@ public partial class NavigationPoint : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bBuildLongPaths
+    /// if true, attempt to build long range (&gt; MAXPATHDIST) paths to/from this node
     /// </summary>
     public unsafe bool bBuildLongPaths
     {
@@ -535,7 +506,7 @@ public partial class NavigationPoint : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bBlockedForVehicles
+    /// indicates vehicles cannot use this node
     /// </summary>
     public unsafe bool bBlockedForVehicles
     {
@@ -544,7 +515,7 @@ public partial class NavigationPoint : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bPreferredVehiclePath
+    /// vehicles with bUsePreferredVehiclePaths set (large vehicles, usually) will prioritize using these nodes
     /// </summary>
     public unsafe bool bPreferredVehiclePath
     {
@@ -553,7 +524,7 @@ public partial class NavigationPoint : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bHasCrossLevelPaths
+    /// Does this nav point point to others in separate levels?
     /// </summary>
     public unsafe bool bHasCrossLevelPaths
     {
@@ -561,23 +532,17 @@ public partial class NavigationPoint : BmSDK.Engine.Actor, BmSDK.IGameObject
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 428); var newMask = value ? (currentMask | 268435456) : (currentMask & ~268435456); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 428); }
     }
 
-    /// <summary>
-    /// BoolProperty: bSkipPathBuilding
-    /// </summary>
     public unsafe bool bSkipPathBuilding
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 428) & 536870912) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 428); var newMask = value ? (currentMask | 536870912) : (currentMask & ~536870912); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 428); }
     }
 
-    /// <summary>
-    /// StructProperty: NavOctreeObject
-    /// </summary>
     public unsafe ref BmSDK.Engine.NavigationPoint.FNavigationOctreeObject NavOctreeObject
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.NavigationPoint.FNavigationOctreeObject>(Ptr + 432);
 
     /// <summary>
-    /// ArrayProperty: PathList
+    /// index of reachspecs (used by C++ Navigation code)
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.ReachSpec> PathList
     {
@@ -586,7 +551,7 @@ public partial class NavigationPoint : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: EditorProscribedPaths
+    /// List of navigation points to prevent paths being built to
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.Actor.FActorReference> EditorProscribedPaths
     {
@@ -595,7 +560,7 @@ public partial class NavigationPoint : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: EditorForcedPaths
+    /// List of navigation points to force paths to be built to
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.Actor.FActorReference> EditorForcedPaths
     {
@@ -604,7 +569,7 @@ public partial class NavigationPoint : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: Volumes
+    /// List of volumes containing this navigation point relevant for gameplay
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.Actor.FActorReference> Volumes
     {
@@ -612,27 +577,18 @@ public partial class NavigationPoint : BmSDK.Engine.Actor, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 520); }
     }
 
-    /// <summary>
-    /// IntProperty: visitedWeight
-    /// </summary>
     public unsafe int visitedWeight
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 532); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 532); }
     }
 
-    /// <summary>
-    /// IntProperty: bestPathWeight
-    /// </summary>
     public unsafe int bestPathWeight
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 536); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 536); }
     }
 
-    /// <summary>
-    /// ObjectProperty: nextNavigationPoint
-    /// </summary>
     public unsafe BmSDK.Engine.NavigationPoint nextNavigationPoint
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.NavigationPoint>(Ptr + 540); }
@@ -640,7 +596,7 @@ public partial class NavigationPoint : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: nextOrdered
+    /// for internal use during route searches
     /// </summary>
     public unsafe BmSDK.Engine.NavigationPoint nextOrdered
     {
@@ -649,7 +605,7 @@ public partial class NavigationPoint : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: prevOrdered
+    /// for internal use during route searches
     /// </summary>
     public unsafe BmSDK.Engine.NavigationPoint prevOrdered
     {
@@ -657,9 +613,6 @@ public partial class NavigationPoint : BmSDK.Engine.Actor, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 548); }
     }
 
-    /// <summary>
-    /// ObjectProperty: previousPath
-    /// </summary>
     public unsafe BmSDK.Engine.NavigationPoint previousPath
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.NavigationPoint>(Ptr + 552); }
@@ -667,7 +620,7 @@ public partial class NavigationPoint : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// IntProperty: Cost
+    /// added cost to visit this pathnode
     /// </summary>
     public unsafe int Cost
     {
@@ -676,7 +629,7 @@ public partial class NavigationPoint : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// IntProperty: ExtraCost
+    /// Extra weight added by level designer
     /// </summary>
     public unsafe int ExtraCost
     {
@@ -685,7 +638,7 @@ public partial class NavigationPoint : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// IntProperty: TransientCost
+    /// added right before a path finding attempt, cleared afterward.
     /// </summary>
     public unsafe int TransientCost
     {
@@ -693,9 +646,6 @@ public partial class NavigationPoint : BmSDK.Engine.Actor, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 564); }
     }
 
-    /// <summary>
-    /// ArrayProperty: CostArray
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.NavigationPoint.FDebugNavCost> CostArray
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.NavigationPoint.FDebugNavCost>>(Ptr + 568); }
@@ -703,7 +653,7 @@ public partial class NavigationPoint : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: InventoryCache
+    /// used to point to dropped weapons
     /// </summary>
     public unsafe BmSDK.Engine.DroppedPickup InventoryCache
     {
@@ -711,27 +661,18 @@ public partial class NavigationPoint : BmSDK.Engine.Actor, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 580); }
     }
 
-    /// <summary>
-    /// FloatProperty: InventoryDist
-    /// </summary>
     public unsafe float InventoryDist
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 584); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 584); }
     }
 
-    /// <summary>
-    /// FloatProperty: LastDetourWeight
-    /// </summary>
     public unsafe float LastDetourWeight
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 588); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 588); }
     }
 
-    /// <summary>
-    /// ComponentProperty: CylinderComponent
-    /// </summary>
     public unsafe BmSDK.Engine.CylinderComponent CylinderComponent
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.CylinderComponent>(Ptr + 592); }
@@ -739,19 +680,19 @@ public partial class NavigationPoint : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StructProperty: MaxPathSize
+    /// path size of the largest ReachSpec in this node's PathList
     /// </summary>
     public unsafe ref BmSDK.GameObject.FCylinder MaxPathSize
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FCylinder>(Ptr + 596);
 
     /// <summary>
-    /// StructProperty: NavGuid
+    /// GUID used for linking paths across levels
     /// </summary>
     public unsafe ref BmSDK.GameObject.FGuid NavGuid
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FGuid>(Ptr + 604);
 
     /// <summary>
-    /// ComponentProperty: GoodSprite
+    /// Normal editor sprite
     /// </summary>
     public unsafe BmSDK.Engine.SpriteComponent GoodSprite
     {
@@ -760,7 +701,7 @@ public partial class NavigationPoint : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ComponentProperty: BadSprite
+    /// Used to draw bad collision intersection in editor
     /// </summary>
     public unsafe BmSDK.Engine.SpriteComponent BadSprite
     {
@@ -769,7 +710,7 @@ public partial class NavigationPoint : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// IntProperty: NetworkID
+    /// Which navigation network does this navigation point connect to?
     /// </summary>
     public unsafe int NetworkID
     {
@@ -778,7 +719,7 @@ public partial class NavigationPoint : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: AnchoredPawn
+    /// Pawn that is currently anchor to this navigation point
     /// </summary>
     public unsafe BmSDK.Engine.Pawn AnchoredPawn
     {
@@ -787,7 +728,7 @@ public partial class NavigationPoint : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: LastAnchoredPawnTime
+    /// Last time a pawn was anchored to this navigation point - set when Pawn chooses a new anchor
     /// </summary>
     public unsafe float LastAnchoredPawnTime
     {

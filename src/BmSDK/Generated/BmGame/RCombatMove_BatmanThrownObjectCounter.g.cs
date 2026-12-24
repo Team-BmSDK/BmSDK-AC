@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RCombatMove_BatmanThrownObjectCounter<br/>
-/// (size = 557)
-/// (flags = 8388626)
-/// </summary>
 public partial class RCombatMove_BatmanThrownObjectCounter : BmSDK.BmGame.RCombatMove_BatmanWeaponAttack, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RCombatMove_BatmanThrownObjectCounter : BmSDK.BmGame.RComba
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_ExitMove;
-    /// <summary>
-    /// Function: ExitMove
-    /// </summary>
     public unsafe override void ExitMove()
     {
         if (__name_ExitMove.Index == 0) __name_ExitMove = new("ExitMove");
@@ -92,9 +81,6 @@ public partial class RCombatMove_BatmanThrownObjectCounter : BmSDK.BmGame.RComba
     }
 
     private static BmSDK.FName __name_MoveOverridenForPawn;
-    /// <summary>
-    /// Function: MoveOverridenForPawn
-    /// </summary>
     public unsafe override void MoveOverridenForPawn(BmSDK.BmGame.RPawnCombat OverridePawn, BmSDK.BmGame.RCombatMove OverrideMove)
     {
         if (__name_MoveOverridenForPawn.Index == 0) __name_MoveOverridenForPawn = new("MoveOverridenForPawn");
@@ -107,9 +93,6 @@ public partial class RCombatMove_BatmanThrownObjectCounter : BmSDK.BmGame.RComba
     }
 
     private static BmSDK.FName __name_ThrowObject;
-    /// <summary>
-    /// Function: ThrowObject
-    /// </summary>
     public unsafe virtual void ThrowObject()
     {
         if (__name_ThrowObject.Index == 0) __name_ThrowObject = new("ThrowObject");
@@ -120,9 +103,6 @@ public partial class RCombatMove_BatmanThrownObjectCounter : BmSDK.BmGame.RComba
     }
 
     private static BmSDK.Function __fn_FindThrowTarget;
-    /// <summary>
-    /// Function: FindThrowTarget
-    /// </summary>
     public unsafe virtual BmSDK.BmGame.RPawnVillain FindThrowTarget(System.Numerics.Vector3 TestThrowDir)
     {
         if (__fn_FindThrowTarget?.IsValid != true) __fn_FindThrowTarget = this.FindFunction("FindThrowTarget", true);
@@ -134,9 +114,6 @@ public partial class RCombatMove_BatmanThrownObjectCounter : BmSDK.BmGame.RComba
     }
 
     private static BmSDK.Function __fn_GetScoreForPawn;
-    /// <summary>
-    /// Function: GetScoreForPawn
-    /// </summary>
     public unsafe virtual float GetScoreForPawn(BmSDK.BmGame.RPawnVillain TestPawn, System.Numerics.Vector3 TestThrowDir)
     {
         if (__fn_GetScoreForPawn?.IsValid != true) __fn_GetScoreForPawn = this.FindFunction("GetScoreForPawn", true);
@@ -149,9 +126,6 @@ public partial class RCombatMove_BatmanThrownObjectCounter : BmSDK.BmGame.RComba
     }
 
     private static BmSDK.Function __fn_ThrowDirLocked;
-    /// <summary>
-    /// Function: ThrowDirLocked
-    /// </summary>
     public unsafe virtual void ThrowDirLocked(BmSDK.BmGame.RPawnVillain NewTarget, System.Numerics.Vector3 NewThrowDir)
     {
         if (__fn_ThrowDirLocked?.IsValid != true) __fn_ThrowDirLocked = this.FindFunction("ThrowDirLocked", true);
@@ -164,9 +138,6 @@ public partial class RCombatMove_BatmanThrownObjectCounter : BmSDK.BmGame.RComba
     }
 
     private static BmSDK.FName __name_ThrowAnimStarted;
-    /// <summary>
-    /// Function: ThrowAnimStarted
-    /// </summary>
     public unsafe virtual void ThrowAnimStarted(BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId NextAnim)
     {
         if (__name_ThrowAnimStarted.Index == 0) __name_ThrowAnimStarted = new("ThrowAnimStarted");
@@ -178,9 +149,6 @@ public partial class RCombatMove_BatmanThrownObjectCounter : BmSDK.BmGame.RComba
     }
 
     private static BmSDK.Function __fn_GetCatchStartTime;
-    /// <summary>
-    /// Function: GetCatchStartTime
-    /// </summary>
     public unsafe virtual float GetCatchStartTime()
     {
         if (__fn_GetCatchStartTime?.IsValid != true) __fn_GetCatchStartTime = this.FindFunction("GetCatchStartTime", true);
@@ -191,9 +159,6 @@ public partial class RCombatMove_BatmanThrownObjectCounter : BmSDK.BmGame.RComba
     }
 
     private static BmSDK.FName __name_InterruptsBeatdown;
-    /// <summary>
-    /// Function: InterruptsBeatdown
-    /// </summary>
     public unsafe override bool InterruptsBeatdown()
     {
         if (__name_InterruptsBeatdown.Index == 0) __name_InterruptsBeatdown = new("InterruptsBeatdown");
@@ -204,9 +169,6 @@ public partial class RCombatMove_BatmanThrownObjectCounter : BmSDK.BmGame.RComba
     }
 
     private static BmSDK.FName __name_InitialiseSimulated;
-    /// <summary>
-    /// Function: InitialiseSimulated
-    /// </summary>
     public unsafe override void InitialiseSimulated()
     {
         if (__name_InitialiseSimulated.Index == 0) __name_InitialiseSimulated = new("InitialiseSimulated");
@@ -217,9 +179,6 @@ public partial class RCombatMove_BatmanThrownObjectCounter : BmSDK.BmGame.RComba
     }
 
     private static BmSDK.FName __name_Initialise;
-    /// <summary>
-    /// Function: Initialise
-    /// </summary>
     public unsafe override void Initialise()
     {
         if (__name_Initialise.Index == 0) __name_Initialise = new("Initialise");
@@ -229,9 +188,6 @@ public partial class RCombatMove_BatmanThrownObjectCounter : BmSDK.BmGame.RComba
         return;
     }
 
-    /// <summary>
-    /// Enum: CatchAnimType
-    /// </summary>
     public enum CatchAnimType : byte
     {
         ECAT_VQuick = 0,
@@ -240,87 +196,54 @@ public partial class RCombatMove_BatmanThrownObjectCounter : BmSDK.BmGame.RComba
         ECAT_MAX = 3,
     }
 
-    /// <summary>
-    /// ObjectProperty: ThrownObject
-    /// </summary>
     public unsafe BmSDK.BmGame.RBMCombatThrownObject ThrownObject
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RBMCombatThrownObject>(Ptr + 504); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 504); }
     }
 
-    /// <summary>
-    /// StructProperty: ThrownObjectDir
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 ThrownObjectDir
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 508);
 
-    /// <summary>
-    /// StructProperty: CatchAnimID
-    /// </summary>
     public unsafe ref BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId CatchAnimID
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId>(Ptr + 520);
 
-    /// <summary>
-    /// StructProperty: ThrowAnimID
-    /// </summary>
     public unsafe ref BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId ThrowAnimID
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId>(Ptr + 524);
 
-    /// <summary>
-    /// BoolProperty: bLockedThrowDir
-    /// </summary>
     public unsafe bool bLockedThrowDir
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 528) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 528); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 528); }
     }
 
-    /// <summary>
-    /// BoolProperty: bBeenInThrow
-    /// </summary>
     public unsafe bool bBeenInThrow
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 528) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 528); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 528); }
     }
 
-    /// <summary>
-    /// BoolProperty: bCanUpdateThrowDir
-    /// </summary>
     public unsafe bool bCanUpdateThrowDir
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 528) & 4) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 528); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 528); }
     }
 
-    /// <summary>
-    /// StructProperty: ThrowDir
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 ThrowDir
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 532);
 
-    /// <summary>
-    /// FloatProperty: ControllerInputThreshold
-    /// </summary>
     public unsafe float ControllerInputThreshold
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 544); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 544); }
     }
 
-    /// <summary>
-    /// NameProperty: ThrowCapeAnimName
-    /// </summary>
     public unsafe BmSDK.FName ThrowCapeAnimName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 548); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 548); }
     }
 
-    /// <summary>
-    /// ByteProperty: CatchType
-    /// </summary>
     public unsafe BmSDK.BmGame.RCombatMove_BatmanThrownObjectCounter.CatchAnimType CatchType
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RCombatMove_BatmanThrownObjectCounter.CatchAnimType>(Ptr + 556); }

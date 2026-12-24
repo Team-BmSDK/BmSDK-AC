@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// ABSTRACT Class: Keypoint<br/>
-/// (size = 432)
-/// (flags = 142606995)
+/// Keypoint, the base class of invisible actors which mark things.
 /// </summary>
 public partial class Keypoint : BmSDK.Engine.Actor, BmSDK.IGameObject
 {
@@ -73,9 +68,6 @@ public partial class Keypoint : BmSDK.Engine.Actor, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<Keypoint>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// ComponentProperty: SpriteComp
-    /// </summary>
     public unsafe BmSDK.Engine.SpriteComponent SpriteComp
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.SpriteComponent>(Ptr + 428); }

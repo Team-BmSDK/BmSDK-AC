@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RBMCombatThrownObject_StunStickDestroyedPart1<br/>
-/// (size = 736)
-/// (flags = 8389138)
-/// </summary>
 public partial class RBMCombatThrownObject_StunStickDestroyedPart1 : BmSDK.BmGame.RBMCombatThrownObject, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBMCombatThrownObject_StunStickDestroyedPart1 : BmSDK.BmGam
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_DoEvent;
-    /// <summary>
-    /// Function: DoEvent
-    /// </summary>
     public unsafe override void DoEvent()
     {
         if (__name_DoEvent.Index == 0) __name_DoEvent = new("DoEvent");
@@ -92,9 +81,6 @@ public partial class RBMCombatThrownObject_StunStickDestroyedPart1 : BmSDK.BmGam
     }
 
     private static BmSDK.FName __name_TurnOffLight;
-    /// <summary>
-    /// Function: TurnOffLight
-    /// </summary>
     public unsafe virtual void TurnOffLight()
     {
         if (__name_TurnOffLight.Index == 0) __name_TurnOffLight = new("TurnOffLight");
@@ -105,9 +91,6 @@ public partial class RBMCombatThrownObject_StunStickDestroyedPart1 : BmSDK.BmGam
     }
 
     private static BmSDK.FName __name_TurnOnLight;
-    /// <summary>
-    /// Function: TurnOnLight
-    /// </summary>
     public unsafe virtual void TurnOnLight()
     {
         if (__name_TurnOnLight.Index == 0) __name_TurnOnLight = new("TurnOnLight");
@@ -118,9 +101,6 @@ public partial class RBMCombatThrownObject_StunStickDestroyedPart1 : BmSDK.BmGam
     }
 
     private static BmSDK.FName __name_TurnOff;
-    /// <summary>
-    /// Function: TurnOff
-    /// </summary>
     public unsafe virtual void TurnOff()
     {
         if (__name_TurnOff.Index == 0) __name_TurnOff = new("TurnOff");
@@ -131,9 +111,6 @@ public partial class RBMCombatThrownObject_StunStickDestroyedPart1 : BmSDK.BmGam
     }
 
     private static BmSDK.FName __name_TurnOn;
-    /// <summary>
-    /// Function: TurnOn
-    /// </summary>
     public unsafe virtual void TurnOn()
     {
         if (__name_TurnOn.Index == 0) __name_TurnOn = new("TurnOn");
@@ -144,9 +121,6 @@ public partial class RBMCombatThrownObject_StunStickDestroyedPart1 : BmSDK.BmGam
     }
 
     private static BmSDK.FName __name_PostBeginPlay;
-    /// <summary>
-    /// Function: PostBeginPlay
-    /// </summary>
     public unsafe override void PostBeginPlay()
     {
         if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
@@ -156,36 +130,24 @@ public partial class RBMCombatThrownObject_StunStickDestroyedPart1 : BmSDK.BmGam
         return;
     }
 
-    /// <summary>
-    /// ComponentProperty: StunStickFX
-    /// </summary>
     public unsafe BmSDK.Engine.ParticleSystemComponent StunStickFX
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.ParticleSystemComponent>(Ptr + 720); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 720); }
     }
 
-    /// <summary>
-    /// ComponentProperty: SSSound
-    /// </summary>
     public unsafe BmSDK.Engine.AkComponent SSSound
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AkComponent>(Ptr + 724); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 724); }
     }
 
-    /// <summary>
-    /// ComponentProperty: ElectricLight
-    /// </summary>
     public unsafe BmSDK.Engine.PointLightComponent ElectricLight
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.PointLightComponent>(Ptr + 728); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 728); }
     }
 
-    /// <summary>
-    /// BoolProperty: bOn
-    /// </summary>
     public unsafe bool bOn
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 732) & 1) != 0; }

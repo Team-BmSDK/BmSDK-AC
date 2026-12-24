@@ -1,12 +1,8 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: InGameAdManager<br/>
-/// (size = 96)
-/// (flags = 134217874)
+/// This object is responsible for the display and callbacks associated
+/// with handling ingame advertisements
 /// </summary>
 public partial class InGameAdManager : BmSDK.GameObject, BmSDK.IGameObject
 {
@@ -79,9 +75,6 @@ public partial class InGameAdManager : BmSDK.GameObject, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_OnUserClosedAdvertisement;
-    /// <summary>
-    /// Function: OnUserClosedAdvertisement
-    /// </summary>
     public unsafe virtual void OnUserClosedAdvertisement()
     {
         if (__name_OnUserClosedAdvertisement.Index == 0) __name_OnUserClosedAdvertisement = new("OnUserClosedAdvertisement");
@@ -92,9 +85,6 @@ public partial class InGameAdManager : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_OnUserClickedBanner;
-    /// <summary>
-    /// Function: OnUserClickedBanner
-    /// </summary>
     public unsafe virtual void OnUserClickedBanner()
     {
         if (__name_OnUserClickedBanner.Index == 0) __name_OnUserClickedBanner = new("OnUserClickedBanner");
@@ -106,7 +96,7 @@ public partial class InGameAdManager : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_Init;
     /// <summary>
-    /// Function: Init
+    /// Perform any needed initialization
     /// </summary>
     public unsafe virtual void Init()
     {
@@ -125,7 +115,7 @@ public partial class InGameAdManager : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bShouldPauseWhileAdOpen
+    /// If true, the game will pause when the user clicks on the ad, which could take over the screen
     /// </summary>
     public unsafe bool bShouldPauseWhileAdOpen
     {
@@ -133,36 +123,24 @@ public partial class InGameAdManager : BmSDK.GameObject, BmSDK.IGameObject
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 44); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 44); }
     }
 
-    /// <summary>
-    /// ArrayProperty: ClickedBannerDelegates
-    /// </summary>
     public unsafe BmSDK.TArray<System.IntPtr> ClickedBannerDelegates
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<System.IntPtr>>(Ptr + 48); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 48); }
     }
 
-    /// <summary>
-    /// ArrayProperty: ClosedAdDelegates
-    /// </summary>
     public unsafe BmSDK.TArray<System.IntPtr> ClosedAdDelegates
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<System.IntPtr>>(Ptr + 60); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 60); }
     }
 
-    /// <summary>
-    /// DelegateProperty: __OnUserClickedBanner__Delegate
-    /// </summary>
     public unsafe System.IntPtr __OnUserClickedBanner__Delegate
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<System.IntPtr>(Ptr + 72); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 72); }
     }
 
-    /// <summary>
-    /// DelegateProperty: __OnUserClosedAdvertisement__Delegate
-    /// </summary>
     public unsafe System.IntPtr __OnUserClosedAdvertisement__Delegate
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<System.IntPtr>(Ptr + 84); }

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RMagneticBlastReceiverBm<br/>
-/// (size = 804)
-/// (flags = 8388626)
-/// </summary>
 public partial class RMagneticBlastReceiverBm : BmSDK.BmGame.RMagneticBlastReceiver, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RMagneticBlastReceiverBm : BmSDK.BmGame.RMagneticBlastRecei
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_Destroyed;
-    /// <summary>
-    /// Function: Destroyed
-    /// </summary>
     public unsafe override void Destroyed()
     {
         if (__name_Destroyed.Index == 0) __name_Destroyed = new("Destroyed");
@@ -92,9 +81,6 @@ public partial class RMagneticBlastReceiverBm : BmSDK.BmGame.RMagneticBlastRecei
     }
 
     private static BmSDK.FName __name_Tick;
-    /// <summary>
-    /// Function: Tick
-    /// </summary>
     public unsafe override void Tick(float DeltaTime)
     {
         if (__name_Tick.Index == 0) __name_Tick = new("Tick");
@@ -106,9 +92,6 @@ public partial class RMagneticBlastReceiverBm : BmSDK.BmGame.RMagneticBlastRecei
     }
 
     private static BmSDK.FName __name_SpawnLight;
-    /// <summary>
-    /// Function: SpawnLight
-    /// </summary>
     public unsafe override void SpawnLight()
     {
         if (__name_SpawnLight.Index == 0) __name_SpawnLight = new("SpawnLight");
@@ -119,9 +102,6 @@ public partial class RMagneticBlastReceiverBm : BmSDK.BmGame.RMagneticBlastRecei
     }
 
     private static BmSDK.FName __name_GetActorThoughts;
-    /// <summary>
-    /// Function: GetActorThoughts
-    /// </summary>
     public unsafe override void GetActorThoughts(out BmSDK.TArray<BmSDK.Engine.Actor.FThought> ThoughtList, out System.Numerics.Vector3 ThoughtLocationOverride, BmSDK.FString IndentString = default)
     {
         if (__name_GetActorThoughts.Index == 0) __name_GetActorThoughts = new("GetActorThoughts");
@@ -135,9 +115,6 @@ public partial class RMagneticBlastReceiverBm : BmSDK.BmGame.RMagneticBlastRecei
     }
 
     private static BmSDK.FName __name_SuperComboBlast;
-    /// <summary>
-    /// Function: SuperComboBlast
-    /// </summary>
     public unsafe override void SuperComboBlast(BmSDK.BmGame.RPawnVillain Victim)
     {
         if (__name_SuperComboBlast.Index == 0) __name_SuperComboBlast = new("SuperComboBlast");
@@ -149,9 +126,6 @@ public partial class RMagneticBlastReceiverBm : BmSDK.BmGame.RMagneticBlastRecei
     }
 
     private static BmSDK.FName __name_Detonate;
-    /// <summary>
-    /// Function: Detonate
-    /// </summary>
     public unsafe override void Detonate()
     {
         if (__name_Detonate.Index == 0) __name_Detonate = new("Detonate");
@@ -162,9 +136,6 @@ public partial class RMagneticBlastReceiverBm : BmSDK.BmGame.RMagneticBlastRecei
     }
 
     private static BmSDK.FName __name_PostBeginPlay;
-    /// <summary>
-    /// Function: PostBeginPlay
-    /// </summary>
     public unsafe override void PostBeginPlay()
     {
         if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
@@ -174,27 +145,18 @@ public partial class RMagneticBlastReceiverBm : BmSDK.BmGame.RMagneticBlastRecei
         return;
     }
 
-    /// <summary>
-    /// BoolProperty: bDebugLight
-    /// </summary>
     public unsafe bool bDebugLight
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 792) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 792); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 792); }
     }
 
-    /// <summary>
-    /// ObjectProperty: Light
-    /// </summary>
     public unsafe BmSDK.BmScript.RMagBlastLight Light
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmScript.RMagBlastLight>(Ptr + 796); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 796); }
     }
 
-    /// <summary>
-    /// ComponentProperty: LightEnvironment
-    /// </summary>
     public unsafe BmSDK.Engine.DynamicLightEnvironmentComponent LightEnvironment
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.DynamicLightEnvironmentComponent>(Ptr + 800); }

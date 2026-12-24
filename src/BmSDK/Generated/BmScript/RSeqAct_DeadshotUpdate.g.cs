@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RSeqAct_DeadshotUpdate<br/>
-/// (size = 256)
-/// (flags = 8210)
-/// </summary>
 public partial class RSeqAct_DeadshotUpdate : BmSDK.Engine.SequenceAction, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RSeqAct_DeadshotUpdate : BmSDK.Engine.SequenceAction, BmSDK
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_GetObjClassVersion;
-    /// <summary>
-    /// Function: GetObjClassVersion
-    /// </summary>
     public unsafe static int GetObjClassVersion()
     {
         if (__fn_GetObjClassVersion?.IsValid != true) __fn_GetObjClassVersion = StaticClass().DefaultObject.FindFunction("GetObjClassVersion", true);
@@ -92,9 +81,6 @@ public partial class RSeqAct_DeadshotUpdate : BmSDK.Engine.SequenceAction, BmSDK
     }
 
     private static BmSDK.FName __name_Activated;
-    /// <summary>
-    /// Function: Activated
-    /// </summary>
     public unsafe override void Activated()
     {
         if (__name_Activated.Index == 0) __name_Activated = new("Activated");
@@ -104,117 +90,78 @@ public partial class RSeqAct_DeadshotUpdate : BmSDK.Engine.SequenceAction, BmSDK
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: Deadshot
-    /// </summary>
     public unsafe BmSDK.BmScript.RPawnBossDeadshot Deadshot
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmScript.RPawnBossDeadshot>(Ptr + 204); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 204); }
     }
 
-    /// <summary>
-    /// ObjectProperty: AttackArea
-    /// </summary>
     public unsafe BmSDK.Engine.Volume AttackArea
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Volume>(Ptr + 208); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 208); }
     }
 
-    /// <summary>
-    /// ObjectProperty: innerVolumeToucher
-    /// </summary>
     public unsafe BmSDK.Engine.Actor innerVolumeToucher
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Actor>(Ptr + 212); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 212); }
     }
 
-    /// <summary>
-    /// ObjectProperty: outerVolumeToucher
-    /// </summary>
     public unsafe BmSDK.Engine.Actor outerVolumeToucher
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Actor>(Ptr + 216); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 216); }
     }
 
-    /// <summary>
-    /// FloatProperty: WarningDist
-    /// </summary>
     public unsafe float WarningDist
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 220); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 220); }
     }
 
-    /// <summary>
-    /// FloatProperty: FailDist
-    /// </summary>
     public unsafe float FailDist
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 224); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 224); }
     }
 
-    /// <summary>
-    /// FloatProperty: EpicFailDist
-    /// </summary>
     public unsafe float EpicFailDist
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 228); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 228); }
     }
 
-    /// <summary>
-    /// FloatProperty: MaxSightDist
-    /// </summary>
     public unsafe float MaxSightDist
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 232); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 232); }
     }
 
-    /// <summary>
-    /// FloatProperty: TimeBetween180TurnsMin
-    /// </summary>
     public unsafe float TimeBetween180TurnsMin
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 236); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 236); }
     }
 
-    /// <summary>
-    /// FloatProperty: TimeBetween180TurnsMax
-    /// </summary>
     public unsafe float TimeBetween180TurnsMax
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 240); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 240); }
     }
 
-    /// <summary>
-    /// FloatProperty: TimeBetweenChangingIdleLookTargetMin
-    /// </summary>
     public unsafe float TimeBetweenChangingIdleLookTargetMin
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 244); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 244); }
     }
 
-    /// <summary>
-    /// FloatProperty: TimeBetweenChangingIdleLookTargetMax
-    /// </summary>
     public unsafe float TimeBetweenChangingIdleLookTargetMax
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 248); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 248); }
     }
 
-    /// <summary>
-    /// ObjectProperty: SightExclusionVolume
-    /// </summary>
     public unsafe BmSDK.Engine.Volume SightExclusionVolume
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Volume>(Ptr + 252); }

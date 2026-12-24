@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RSpecialMoveInstance_CwPounceToTarget<br/>
-/// (size = 896)
-/// (flags = 8388626)
-/// </summary>
 public partial class RSpecialMoveInstance_CwPounceToTarget : BmSDK.BmGame.RSpecialMoveInstance_RelativeAnimMove, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RSpecialMoveInstance_CwPounceToTarget : BmSDK.BmGame.RSpeci
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_TriggerLaunchCam;
-    /// <summary>
-    /// Function: TriggerLaunchCam
-    /// </summary>
     public unsafe virtual void TriggerLaunchCam()
     {
         if (__fn_TriggerLaunchCam?.IsValid != true) __fn_TriggerLaunchCam = this.FindFunction("TriggerLaunchCam", true);
@@ -92,9 +81,6 @@ public partial class RSpecialMoveInstance_CwPounceToTarget : BmSDK.BmGame.RSpeci
     }
 
     private static BmSDK.Function __fn_WallClimbStartCam;
-    /// <summary>
-    /// Function: WallClimbStartCam
-    /// </summary>
     public unsafe virtual void WallClimbStartCam()
     {
         if (__fn_WallClimbStartCam?.IsValid != true) __fn_WallClimbStartCam = this.FindFunction("WallClimbStartCam", true);
@@ -105,9 +91,6 @@ public partial class RSpecialMoveInstance_CwPounceToTarget : BmSDK.BmGame.RSpeci
     }
 
     private static BmSDK.Function __fn_LookAtLandPoint;
-    /// <summary>
-    /// Function: LookAtLandPoint
-    /// </summary>
     public unsafe virtual void LookAtLandPoint()
     {
         if (__fn_LookAtLandPoint?.IsValid != true) __fn_LookAtLandPoint = this.FindFunction("LookAtLandPoint", true);
@@ -118,9 +101,6 @@ public partial class RSpecialMoveInstance_CwPounceToTarget : BmSDK.BmGame.RSpeci
     }
 
     private static BmSDK.FName __name_HandleAction;
-    /// <summary>
-    /// Function: HandleAction
-    /// </summary>
     public unsafe override void HandleAction(BmSDK.FName ActionName)
     {
         if (__name_HandleAction.Index == 0) __name_HandleAction = new("HandleAction");
@@ -132,9 +112,6 @@ public partial class RSpecialMoveInstance_CwPounceToTarget : BmSDK.BmGame.RSpeci
     }
 
     private static BmSDK.FName __name_NotifyTouch;
-    /// <summary>
-    /// Function: NotifyTouch
-    /// </summary>
     public unsafe override void NotifyTouch(BmSDK.Engine.Actor Other, BmSDK.Engine.PrimitiveComponent OtherComp, System.Numerics.Vector3 HitLocation, System.Numerics.Vector3 HitNormal)
     {
         if (__name_NotifyTouch.Index == 0) __name_NotifyTouch = new("NotifyTouch");
@@ -149,9 +126,6 @@ public partial class RSpecialMoveInstance_CwPounceToTarget : BmSDK.BmGame.RSpeci
     }
 
     private static BmSDK.FName __name_NotifyBump;
-    /// <summary>
-    /// Function: NotifyBump
-    /// </summary>
     public unsafe override void NotifyBump(BmSDK.Engine.Actor Other, System.Numerics.Vector3 HitNormal)
     {
         if (__name_NotifyBump.Index == 0) __name_NotifyBump = new("NotifyBump");
@@ -164,9 +138,6 @@ public partial class RSpecialMoveInstance_CwPounceToTarget : BmSDK.BmGame.RSpeci
     }
 
     private static BmSDK.Function __fn_BreakWall;
-    /// <summary>
-    /// Function: BreakWall
-    /// </summary>
     public unsafe virtual void BreakWall(BmSDK.Engine.Actor Other, System.Numerics.Vector3 HitNormal)
     {
         if (__fn_BreakWall?.IsValid != true) __fn_BreakWall = this.FindFunction("BreakWall", true);
@@ -179,9 +150,6 @@ public partial class RSpecialMoveInstance_CwPounceToTarget : BmSDK.BmGame.RSpeci
     }
 
     private static BmSDK.Function __fn_GetTargetFeature;
-    /// <summary>
-    /// Function: GetTargetFeature
-    /// </summary>
     public unsafe virtual void GetTargetFeature(BmSDK.BmGame.RPawnPlayer.FEnvironmentSpecialMoveLocator Locator)
     {
         if (__fn_GetTargetFeature?.IsValid != true) __fn_GetTargetFeature = this.FindFunction("GetTargetFeature", true);
@@ -193,9 +161,6 @@ public partial class RSpecialMoveInstance_CwPounceToTarget : BmSDK.BmGame.RSpeci
     }
 
     private static BmSDK.FName __name_FinishSpecialMove;
-    /// <summary>
-    /// Function: FinishSpecialMove
-    /// </summary>
     public unsafe override void FinishSpecialMove()
     {
         if (__name_FinishSpecialMove.Index == 0) __name_FinishSpecialMove = new("FinishSpecialMove");
@@ -206,9 +171,6 @@ public partial class RSpecialMoveInstance_CwPounceToTarget : BmSDK.BmGame.RSpeci
     }
 
     private static BmSDK.Function __fn_CanClimbFromHere;
-    /// <summary>
-    /// Function: CanClimbFromHere
-    /// </summary>
     public unsafe virtual void CanClimbFromHere()
     {
         if (__fn_CanClimbFromHere?.IsValid != true) __fn_CanClimbFromHere = this.FindFunction("CanClimbFromHere", true);
@@ -219,9 +181,6 @@ public partial class RSpecialMoveInstance_CwPounceToTarget : BmSDK.BmGame.RSpeci
     }
 
     private static BmSDK.FName __name_UpdateSpecialMove;
-    /// <summary>
-    /// Function: UpdateSpecialMove
-    /// </summary>
     public unsafe override bool UpdateSpecialMove(float DeltaTime)
     {
         if (__name_UpdateSpecialMove.Index == 0) __name_UpdateSpecialMove = new("UpdateSpecialMove");
@@ -233,9 +192,6 @@ public partial class RSpecialMoveInstance_CwPounceToTarget : BmSDK.BmGame.RSpeci
     }
 
     private static BmSDK.Function __fn_SetEndCameraState;
-    /// <summary>
-    /// Function: SetEndCameraState
-    /// </summary>
     public unsafe virtual void SetEndCameraState()
     {
         if (__fn_SetEndCameraState?.IsValid != true) __fn_SetEndCameraState = this.FindFunction("SetEndCameraState", true);
@@ -246,9 +202,6 @@ public partial class RSpecialMoveInstance_CwPounceToTarget : BmSDK.BmGame.RSpeci
     }
 
     private static BmSDK.Function __fn_StartNextPounceAnimation;
-    /// <summary>
-    /// Function: StartNextPounceAnimation
-    /// </summary>
     public unsafe virtual void StartNextPounceAnimation()
     {
         if (__fn_StartNextPounceAnimation?.IsValid != true) __fn_StartNextPounceAnimation = this.FindFunction("StartNextPounceAnimation", true);
@@ -259,9 +212,6 @@ public partial class RSpecialMoveInstance_CwPounceToTarget : BmSDK.BmGame.RSpeci
     }
 
     private static BmSDK.FName __name_TriggerSpecialMove;
-    /// <summary>
-    /// Function: TriggerSpecialMove
-    /// </summary>
     public unsafe override void TriggerSpecialMove(BmSDK.BmGame.RPawnPlayer.FEnvironmentSpecialMoveLocator MoveLocation)
     {
         if (__name_TriggerSpecialMove.Index == 0) __name_TriggerSpecialMove = new("TriggerSpecialMove");
@@ -272,120 +222,78 @@ public partial class RSpecialMoveInstance_CwPounceToTarget : BmSDK.BmGame.RSpeci
         return;
     }
 
-    /// <summary>
-    /// StructProperty: LandLocator
-    /// </summary>
     public unsafe ref BmSDK.BmGame.RPawnPlayer.FEnvironmentSpecialMoveLocator LandLocator
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.BmGame.RPawnPlayer.FEnvironmentSpecialMoveLocator>(Ptr + 652);
 
-    /// <summary>
-    /// StructProperty: GroundLocation
-    /// </summary>
     public unsafe ref BmSDK.BmGame.RPawnPlayer.FEnvironmentSpecialMoveLocator GroundLocation
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.BmGame.RPawnPlayer.FEnvironmentSpecialMoveLocator>(Ptr + 764);
 
-    /// <summary>
-    /// ObjectProperty: MyConfig
-    /// </summary>
     public unsafe BmSDK.BmScript.RSpecialMoveConfig_CwPounceToTarget MyConfig
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmScript.RSpecialMoveConfig_CwPounceToTarget>(Ptr + 876); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 876); }
     }
 
-    /// <summary>
-    /// ByteProperty: FeatureType
-    /// </summary>
     public unsafe BmSDK.BmGame.RPawnPlayer.EnvironmentSpecialMoveTypes FeatureType
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPawnPlayer.EnvironmentSpecialMoveTypes>(Ptr + 880); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 880); }
     }
 
-    /// <summary>
-    /// IntProperty: Phase
-    /// </summary>
     public unsafe int Phase
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 884); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 884); }
     }
 
-    /// <summary>
-    /// BoolProperty: bForceFalling
-    /// </summary>
     public unsafe bool bForceFalling
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 888) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 888); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 888); }
     }
 
-    /// <summary>
-    /// BoolProperty: bPlayMidAir
-    /// </summary>
     public unsafe bool bPlayMidAir
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 888) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 888); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 888); }
     }
 
-    /// <summary>
-    /// BoolProperty: bSetEndCamState
-    /// </summary>
     public unsafe bool bSetEndCamState
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 888) & 4) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 888); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 888); }
     }
 
-    /// <summary>
-    /// BoolProperty: bAllowCancelling
-    /// </summary>
     public unsafe bool bAllowCancelling
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 888) & 8) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 888); var newMask = value ? (currentMask | 8) : (currentMask & ~8); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 888); }
     }
 
-    /// <summary>
-    /// BoolProperty: bCancelPressed
-    /// </summary>
     public unsafe bool bCancelPressed
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 888) & 16) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 888); var newMask = value ? (currentMask | 16) : (currentMask & ~16); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 888); }
     }
 
-    /// <summary>
-    /// BoolProperty: bDebugExtraPounce
-    /// </summary>
     public unsafe bool bDebugExtraPounce
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 888) & 32) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 888); var newMask = value ? (currentMask | 32) : (currentMask & ~32); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 888); }
     }
 
-    /// <summary>
-    /// BoolProperty: bPlayingLongPounceIn
-    /// </summary>
     public unsafe bool bPlayingLongPounceIn
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 888) & 64) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 888); var newMask = value ? (currentMask | 64) : (currentMask & ~64); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 888); }
     }
 
-    /// <summary>
-    /// BoolProperty: bPlayingRunPounceIn
-    /// </summary>
     public unsafe bool bPlayingRunPounceIn
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 888) & 128) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 888); var newMask = value ? (currentMask | 128) : (currentMask & ~128); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 888); }
     }
 
-    /// <summary>
-    /// ObjectProperty: GrappleGun
-    /// </summary>
     public unsafe BmSDK.BmScript.RCwGrappleGun GrappleGun
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmScript.RCwGrappleGun>(Ptr + 892); }

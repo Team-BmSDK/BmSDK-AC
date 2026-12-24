@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: ParticleModuleSubUV<br/>
-/// (size = 84)
-/// (flags = 142610578)
-/// </summary>
 public partial class ParticleModuleSubUV : BmSDK.Engine.ParticleModuleSubUVBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,7 +71,8 @@ public partial class ParticleModuleSubUV : BmSDK.Engine.ParticleModuleSubUVBase,
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// StructProperty: SubImageIndex
+    /// The index of the sub-image that should be used for the particle.
+    /// The value is retrieved using the RelativeTime of the particles.
     /// </summary>
     public unsafe ref BmSDK.DistributionFloat.FRawDistributionFloat SubImageIndex
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.DistributionFloat.FRawDistributionFloat>(Ptr + 56);

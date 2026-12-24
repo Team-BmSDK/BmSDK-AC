@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RBMAIAction_LookAtHole<br/>
-/// (size = 588)
-/// (flags = 8388626)
-/// </summary>
 public partial class RBMAIAction_LookAtHole : BmSDK.BmGame.RBMAIAction, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBMAIAction_LookAtHole : BmSDK.BmGame.RBMAIAction, BmSDK.IG
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_GetInvestigateMoveStanceName;
-    /// <summary>
-    /// Function: GetInvestigateMoveStanceName
-    /// </summary>
     public unsafe virtual BmSDK.FName GetInvestigateMoveStanceName()
     {
         if (__fn_GetInvestigateMoveStanceName?.IsValid != true) __fn_GetInvestigateMoveStanceName = this.FindFunction("GetInvestigateMoveStanceName", true);
@@ -92,9 +81,6 @@ public partial class RBMAIAction_LookAtHole : BmSDK.BmGame.RBMAIAction, BmSDK.IG
     }
 
     private static BmSDK.FName __name_ActionTick;
-    /// <summary>
-    /// Function: ActionTick
-    /// </summary>
     public unsafe override BmSDK.BmGame.RBMAIAction.ActionTickResult ActionTick(float DeltaTime)
     {
         if (__name_ActionTick.Index == 0) __name_ActionTick = new("ActionTick");
@@ -106,9 +92,6 @@ public partial class RBMAIAction_LookAtHole : BmSDK.BmGame.RBMAIAction, BmSDK.IG
     }
 
     private static BmSDK.FName __name_OnActivate;
-    /// <summary>
-    /// Function: OnActivate
-    /// </summary>
     public unsafe override void OnActivate()
     {
         if (__name_OnActivate.Index == 0) __name_OnActivate = new("OnActivate");
@@ -119,9 +102,6 @@ public partial class RBMAIAction_LookAtHole : BmSDK.BmGame.RBMAIAction, BmSDK.IG
     }
 
     private static BmSDK.Function __fn_SetHoleLoc;
-    /// <summary>
-    /// Function: SetHoleLoc
-    /// </summary>
     public unsafe virtual void SetHoleLoc(System.Numerics.Vector3 NewHoleLoc, bool bNewIsHorizontal)
     {
         if (__fn_SetHoleLoc?.IsValid != true) __fn_SetHoleLoc = this.FindFunction("SetHoleLoc", true);
@@ -133,15 +113,9 @@ public partial class RBMAIAction_LookAtHole : BmSDK.BmGame.RBMAIAction, BmSDK.IG
         return;
     }
 
-    /// <summary>
-    /// StructProperty: HoleLoc
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 HoleLoc
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 572);
 
-    /// <summary>
-    /// BoolProperty: bIsHorizontal
-    /// </summary>
     public unsafe bool bIsHorizontal
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 584) & 1) != 0; }

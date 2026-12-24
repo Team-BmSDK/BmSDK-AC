@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: NxForceFieldCylindricalComponent<br/>
-/// (size = 532)
-/// (flags = 2292199570)
-/// </summary>
 public partial class NxForceFieldCylindricalComponent : BmSDK.Engine.NxForceFieldComponent, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,7 +71,7 @@ public partial class NxForceFieldCylindricalComponent : BmSDK.Engine.NxForceFiel
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// FloatProperty: RadialStrength
+    /// Strength of the force applied by this actor.
     /// </summary>
     public unsafe float RadialStrength
     {
@@ -88,7 +80,7 @@ public partial class NxForceFieldCylindricalComponent : BmSDK.Engine.NxForceFiel
     }
 
     /// <summary>
-    /// FloatProperty: RotationalStrength
+    /// Rotational strength of the force applied around the cylinder axis.
     /// </summary>
     public unsafe float RotationalStrength
     {
@@ -97,7 +89,7 @@ public partial class NxForceFieldCylindricalComponent : BmSDK.Engine.NxForceFiel
     }
 
     /// <summary>
-    /// FloatProperty: LiftStrength
+    /// Strength of the force applied along the cylinder axis
     /// </summary>
     public unsafe float LiftStrength
     {
@@ -106,7 +98,7 @@ public partial class NxForceFieldCylindricalComponent : BmSDK.Engine.NxForceFiel
     }
 
     /// <summary>
-    /// FloatProperty: ForceRadius
+    /// Radius of influence of the force at the bottom of the cylinder.
     /// </summary>
     public unsafe float ForceRadius
     {
@@ -115,7 +107,7 @@ public partial class NxForceFieldCylindricalComponent : BmSDK.Engine.NxForceFiel
     }
 
     /// <summary>
-    /// FloatProperty: ForceTopRadius
+    /// Radius of the force field at the top
     /// </summary>
     public unsafe float ForceTopRadius
     {
@@ -124,7 +116,7 @@ public partial class NxForceFieldCylindricalComponent : BmSDK.Engine.NxForceFiel
     }
 
     /// <summary>
-    /// FloatProperty: LiftFalloffHeight
+    /// Lift falloff height, 0-1, lift starts to fall off in a linear way above this height
     /// </summary>
     public unsafe float LiftFalloffHeight
     {
@@ -133,7 +125,7 @@ public partial class NxForceFieldCylindricalComponent : BmSDK.Engine.NxForceFiel
     }
 
     /// <summary>
-    /// FloatProperty: EscapeVelocity
+    /// Velocity above which the radial force is ignored.
     /// </summary>
     public unsafe float EscapeVelocity
     {
@@ -142,7 +134,7 @@ public partial class NxForceFieldCylindricalComponent : BmSDK.Engine.NxForceFiel
     }
 
     /// <summary>
-    /// FloatProperty: ForceHeight
+    /// Height of force cylinder
     /// </summary>
     public unsafe float ForceHeight
     {
@@ -151,7 +143,7 @@ public partial class NxForceFieldCylindricalComponent : BmSDK.Engine.NxForceFiel
     }
 
     /// <summary>
-    /// FloatProperty: HeightOffset
+    /// Offset from the actor base to the center of the force field
     /// </summary>
     public unsafe float HeightOffset
     {
@@ -160,7 +152,7 @@ public partial class NxForceFieldCylindricalComponent : BmSDK.Engine.NxForceFiel
     }
 
     /// <summary>
-    /// BoolProperty: UseSpecialRadialForce
+    /// Whether to use a special radial force
     /// </summary>
     public unsafe bool UseSpecialRadialForce
     {
@@ -169,7 +161,7 @@ public partial class NxForceFieldCylindricalComponent : BmSDK.Engine.NxForceFiel
     }
 
     /// <summary>
-    /// StructProperty: Kernel
+    /// custom force field kernel
     /// </summary>
     public unsafe System.IntPtr Kernel
     {

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RSeqAct_SetBatmanBreathEffect<br/>
-/// (size = 232)
-/// (flags = 8396818)
-/// </summary>
 public partial class RSeqAct_SetBatmanBreathEffect : BmSDK.Engine.SeqAct_Latent, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RSeqAct_SetBatmanBreathEffect : BmSDK.Engine.SeqAct_Latent,
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_GetObjClassVersion;
-    /// <summary>
-    /// Function: GetObjClassVersion
-    /// </summary>
     public unsafe static int GetObjClassVersion()
     {
         if (__fn_GetObjClassVersion?.IsValid != true) __fn_GetObjClassVersion = StaticClass().DefaultObject.FindFunction("GetObjClassVersion", true);
@@ -92,9 +81,6 @@ public partial class RSeqAct_SetBatmanBreathEffect : BmSDK.Engine.SeqAct_Latent,
     }
 
     private static BmSDK.Function __fn_SetBreathActive;
-    /// <summary>
-    /// Function: SetBreathActive
-    /// </summary>
     public unsafe virtual void SetBreathActive(bool is_active)
     {
         if (__fn_SetBreathActive?.IsValid != true) __fn_SetBreathActive = this.FindFunction("SetBreathActive", true);
@@ -106,9 +92,6 @@ public partial class RSeqAct_SetBatmanBreathEffect : BmSDK.Engine.SeqAct_Latent,
     }
 
     private static BmSDK.FName __name_Update;
-    /// <summary>
-    /// Function: Update
-    /// </summary>
     public unsafe override bool Update(float DeltaTime)
     {
         if (__name_Update.Index == 0) __name_Update = new("Update");
@@ -119,36 +102,24 @@ public partial class RSeqAct_SetBatmanBreathEffect : BmSDK.Engine.SeqAct_Latent,
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 4);
     }
 
-    /// <summary>
-    /// BoolProperty: BreathEnabled
-    /// </summary>
     public unsafe bool BreathEnabled
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 220) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 220); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 220); }
     }
 
-    /// <summary>
-    /// BoolProperty: BreathActive
-    /// </summary>
     public unsafe bool BreathActive
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 220) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 220); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 220); }
     }
 
-    /// <summary>
-    /// ComponentProperty: BreathFX
-    /// </summary>
     public unsafe BmSDK.Engine.ParticleSystemComponent BreathFX
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.ParticleSystemComponent>(Ptr + 224); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 224); }
     }
 
-    /// <summary>
-    /// ObjectProperty: RPC
-    /// </summary>
     public unsafe BmSDK.BmGame.RPlayerController RPC
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPlayerController>(Ptr + 228); }

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RRiddlerMine<br/>
-/// (size = 564)
-/// (flags = 8389138)
-/// </summary>
 public partial class RRiddlerMine : BmSDK.BmScript.RThugMine, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RRiddlerMine : BmSDK.BmScript.RThugMine, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_PreStreamOut;
-    /// <summary>
-    /// Function: PreStreamOut
-    /// </summary>
     public unsafe override void PreStreamOut()
     {
         if (__name_PreStreamOut.Index == 0) __name_PreStreamOut = new("PreStreamOut");
@@ -92,9 +81,6 @@ public partial class RRiddlerMine : BmSDK.BmScript.RThugMine, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_Destroyed;
-    /// <summary>
-    /// Function: Destroyed
-    /// </summary>
     public unsafe override void Destroyed()
     {
         if (__name_Destroyed.Index == 0) __name_Destroyed = new("Destroyed");
@@ -105,9 +91,6 @@ public partial class RRiddlerMine : BmSDK.BmScript.RThugMine, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_BlowUp;
-    /// <summary>
-    /// Function: BlowUp
-    /// </summary>
     public unsafe override void BlowUp(bool bByJammerGadget = default)
     {
         if (__name_BlowUp.Index == 0) __name_BlowUp = new("BlowUp");
@@ -119,9 +102,6 @@ public partial class RRiddlerMine : BmSDK.BmScript.RThugMine, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_Tick;
-    /// <summary>
-    /// Function: Tick
-    /// </summary>
     public unsafe override void Tick(float DeltaTime)
     {
         if (__name_Tick.Index == 0) __name_Tick = new("Tick");
@@ -133,9 +113,6 @@ public partial class RRiddlerMine : BmSDK.BmScript.RThugMine, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_Disarm;
-    /// <summary>
-    /// Function: Disarm
-    /// </summary>
     public unsafe override void Disarm()
     {
         if (__name_Disarm.Index == 0) __name_Disarm = new("Disarm");
@@ -146,9 +123,6 @@ public partial class RRiddlerMine : BmSDK.BmScript.RThugMine, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_RegisterMine;
-    /// <summary>
-    /// Function: RegisterMine
-    /// </summary>
     public unsafe override void RegisterMine()
     {
         if (__name_RegisterMine.Index == 0) __name_RegisterMine = new("RegisterMine");
@@ -159,9 +133,6 @@ public partial class RRiddlerMine : BmSDK.BmScript.RThugMine, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_SetInXrayMode;
-    /// <summary>
-    /// Function: SetInXrayMode
-    /// </summary>
     public unsafe override void SetInXrayMode(bool On, bool bForceOff)
     {
         if (__name_SetInXrayMode.Index == 0) __name_SetInXrayMode = new("SetInXrayMode");
@@ -173,36 +144,24 @@ public partial class RRiddlerMine : BmSDK.BmScript.RThugMine, BmSDK.IGameObject
         return;
     }
 
-    /// <summary>
-    /// ComponentProperty: StaticBaseMesh
-    /// </summary>
     public unsafe BmSDK.Engine.StaticMeshComponent StaticBaseMesh
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.StaticMeshComponent>(Ptr + 548); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 548); }
     }
 
-    /// <summary>
-    /// FloatProperty: RespawnTimer
-    /// </summary>
     public unsafe float RespawnTimer
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 552); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 552); }
     }
 
-    /// <summary>
-    /// FloatProperty: RespawnDelayTimer
-    /// </summary>
     public unsafe float RespawnDelayTimer
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 556); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 556); }
     }
 
-    /// <summary>
-    /// FloatProperty: ZTransForRespawn
-    /// </summary>
     public unsafe float ZTransForRespawn
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 560); }

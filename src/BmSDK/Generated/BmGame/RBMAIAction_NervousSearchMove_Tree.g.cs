@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RBMAIAction_NervousSearchMove_Tree<br/>
-/// (size = 608)
-/// (flags = 8388626)
-/// </summary>
 public partial class RBMAIAction_NervousSearchMove_Tree : BmSDK.BmGame.RBMAIAction_NervousSearchMove, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBMAIAction_NervousSearchMove_Tree : BmSDK.BmGame.RBMAIActi
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_BuildHandle;
-    /// <summary>
-    /// Function: BuildHandle
-    /// </summary>
     public unsafe override BmSDK.BmGame.RNavigationHandle BuildHandle()
     {
         if (__name_BuildHandle.Index == 0) __name_BuildHandle = new("BuildHandle");
@@ -91,27 +80,18 @@ public partial class RBMAIAction_NervousSearchMove_Tree : BmSDK.BmGame.RBMAIActi
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RNavigationHandle>(paramsPtr + 0);
     }
 
-    /// <summary>
-    /// ObjectProperty: StartSearchPoint
-    /// </summary>
     public unsafe BmSDK.BmGame.RChasePoint StartSearchPoint
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RChasePoint>(Ptr + 588); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 588); }
     }
 
-    /// <summary>
-    /// ObjectProperty: GoalSearchPoint
-    /// </summary>
     public unsafe BmSDK.BmGame.RChasePoint GoalSearchPoint
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RChasePoint>(Ptr + 592); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 592); }
     }
 
-    /// <summary>
-    /// StructProperty: MoveViaPoint
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 MoveViaPoint
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 596);
 }

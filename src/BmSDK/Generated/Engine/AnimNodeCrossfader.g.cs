@@ -1,12 +1,9 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: AnimNodeCrossfader<br/>
-/// (size = 260)
-/// (flags = 144703634)
+/// This single node allows to crossfade between 2 animations through script control.
+/// A typical usage scenario would be to blend between 2 player idle animations.
+/// This blend requires 2 AnimNodeSequence as childs, you cannot connect 2 blends nor any other node types.
 /// </summary>
 public partial class AnimNodeCrossfader : BmSDK.Engine.AnimNodeBlend, BmSDK.IGameObject
 {
@@ -80,8 +77,23 @@ public partial class AnimNodeCrossfader : BmSDK.Engine.AnimNodeBlend, BmSDK.IGam
 
     private static BmSDK.Function __fn_PlayOneShotAnim;
     /// <summary>
-    /// Function: PlayOneShotAnim
+    /// Play a One Shot animation.
     /// </summary>
+    /// <param name="AnimSeqName">
+    /// Name of animation sequence to play
+    /// </param>
+    /// <param name="BlendInTime">
+    /// time to blend from current animation to this (new) one.
+    /// </param>
+    /// <param name="BlendOutTime">
+    /// time to blend from this animation (before it finishes playing) back to the previous one.
+    /// </param>
+    /// <param name="bDontBlendOut">
+    /// if true, animation will freeze at last frame, and not blend back to the old one.
+    /// </param>
+    /// <param name="Rate">
+    /// Playing rate of animation.
+    /// </param>
     public unsafe virtual void PlayOneShotAnim(BmSDK.FName AnimSeqName, float BlendInTime = default, float BlendOutTime = default, bool bDontBlendOut = default, float Rate = default)
     {
         if (__fn_PlayOneShotAnim?.IsValid != true) __fn_PlayOneShotAnim = this.FindFunction("PlayOneShotAnim", true);
@@ -104,7 +116,7 @@ public partial class AnimNodeCrossfader : BmSDK.Engine.AnimNodeBlend, BmSDK.IGam
     }
 
     /// <summary>
-    /// NameProperty: DefaultAnimSeqName
+    /// default animation sequence played upon startup
     /// </summary>
     public unsafe BmSDK.FName DefaultAnimSeqName
     {
@@ -113,7 +125,7 @@ public partial class AnimNodeCrossfader : BmSDK.Engine.AnimNodeBlend, BmSDK.IGam
     }
 
     /// <summary>
-    /// BoolProperty: bDontBlendOutOneShot
+    /// true if not blending out of the current one shot anim. Anim will just freeze at last frame
     /// </summary>
     public unsafe bool bDontBlendOutOneShot
     {
@@ -122,7 +134,7 @@ public partial class AnimNodeCrossfader : BmSDK.Engine.AnimNodeBlend, BmSDK.IGam
     }
 
     /// <summary>
-    /// FloatProperty: PendingBlendOutTimeOneShot
+    /// Blend Out time for current One Shot anim
     /// </summary>
     public unsafe float PendingBlendOutTimeOneShot
     {

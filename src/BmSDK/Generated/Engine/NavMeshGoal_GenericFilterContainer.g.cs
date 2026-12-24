@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: NavMeshGoal_GenericFilterContainer<br/>
-/// (size = 84)
-/// (flags = 136315026)
+/// this goal eval will not stop until its out of paths, and will simply return the node with the least cost
 /// </summary>
 public partial class NavMeshGoal_GenericFilterContainer : BmSDK.Engine.NavMeshPathGoalEvaluator, BmSDK.IGameObject
 {
@@ -79,9 +74,6 @@ public partial class NavMeshGoal_GenericFilterContainer : BmSDK.Engine.NavMeshPa
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_Recycle;
-    /// <summary>
-    /// Function: Recycle
-    /// </summary>
     public unsafe override void Recycle()
     {
         if (__name_Recycle.Index == 0) __name_Recycle = new("Recycle");
@@ -91,9 +83,6 @@ public partial class NavMeshGoal_GenericFilterContainer : BmSDK.Engine.NavMeshPa
         return;
     }
 
-    /// <summary>
-    /// ArrayProperty: GoalFilters
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.NavMeshGoal_Filter> GoalFilters
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.NavMeshGoal_Filter>>(Ptr + 64); }
@@ -101,7 +90,7 @@ public partial class NavMeshGoal_GenericFilterContainer : BmSDK.Engine.NavMeshPa
     }
 
     /// <summary>
-    /// StructProperty: SuccessfulGoal
+    /// storage of the goal we found an determined was OK (for use when goal does not have a path, but we still want to know what the goal was)
     /// </summary>
     public unsafe System.IntPtr SuccessfulGoal
     {
@@ -110,7 +99,7 @@ public partial class NavMeshGoal_GenericFilterContainer : BmSDK.Engine.NavMeshPa
     }
 
     /// <summary>
-    /// ObjectProperty: MyNavigationHandle
+    /// Ref to our NavHandle so we can interrogate it for Debug flags.
     /// </summary>
     public unsafe BmSDK.Engine.NavigationHandle MyNavigationHandle
     {

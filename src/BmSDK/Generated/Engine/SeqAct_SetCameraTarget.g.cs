@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: SeqAct_SetCameraTarget<br/>
-/// (size = 224)
-/// (flags = 134226066)
-/// </summary>
 public partial class SeqAct_SetCameraTarget : BmSDK.Engine.SequenceAction, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -80,8 +72,14 @@ public partial class SeqAct_SetCameraTarget : BmSDK.Engine.SequenceAction, BmSDK
 
     private static BmSDK.Function __fn_GetObjClassVersion;
     /// <summary>
-    /// Function: GetObjClassVersion
+    /// Return the version number for this class. Child classes should increment this method by calling Super then adding
+    /// a individual class version to the result. When a class is first created, the number should be 0; each time one of the
+    /// link arrays is modified (VariableLinks, OutputLinks, InputLinks, etc.), the number that is added to the result of
+    /// Super.GetObjClassVersion() should be incremented by 1.
     /// </summary>
+    /// <returns>
+    /// the version number for this specific class.
+    /// </returns>
     public unsafe static int GetObjClassVersion()
     {
         if (__fn_GetObjClassVersion?.IsValid != true) __fn_GetObjClassVersion = StaticClass().DefaultObject.FindFunction("GetObjClassVersion", true);
@@ -92,9 +90,6 @@ public partial class SeqAct_SetCameraTarget : BmSDK.Engine.SequenceAction, BmSDK
     }
 
     private static BmSDK.FName __name_IsValidLevelSequenceObject;
-    /// <summary>
-    /// Function: IsValidLevelSequenceObject
-    /// </summary>
     public unsafe override bool IsValidLevelSequenceObject()
     {
         if (__name_IsValidLevelSequenceObject.Index == 0) __name_IsValidLevelSequenceObject = new("IsValidLevelSequenceObject");
@@ -105,7 +100,7 @@ public partial class SeqAct_SetCameraTarget : BmSDK.Engine.SequenceAction, BmSDK
     }
 
     /// <summary>
-    /// ObjectProperty: CameraTarget
+    /// Internal. Holds a ref to the new desired camera target.
     /// </summary>
     public unsafe BmSDK.Engine.Actor CameraTarget
     {
@@ -114,7 +109,7 @@ public partial class SeqAct_SetCameraTarget : BmSDK.Engine.SequenceAction, BmSDK
     }
 
     /// <summary>
-    /// StructProperty: TransitionParams
+    /// Parameters that define how the camera will transition to the new target.
     /// </summary>
     public unsafe ref BmSDK.Engine.Camera.FViewTargetTransitionParams TransitionParams
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.Camera.FViewTargetTransitionParams>(Ptr + 208);

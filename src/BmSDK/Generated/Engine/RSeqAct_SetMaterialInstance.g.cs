@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: RSeqAct_SetMaterialInstance<br/>
-/// (size = 216)
-/// (flags = 134226066)
-/// </summary>
 public partial class RSeqAct_SetMaterialInstance : BmSDK.Engine.SequenceAction, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RSeqAct_SetMaterialInstance : BmSDK.Engine.SequenceAction, 
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_CreateInstance;
-    /// <summary>
-    /// Function: CreateInstance
-    /// </summary>
     public unsafe virtual void CreateInstance()
     {
         if (__fn_CreateInstance?.IsValid != true) __fn_CreateInstance = this.FindFunction("CreateInstance", true);
@@ -91,27 +80,18 @@ public partial class RSeqAct_SetMaterialInstance : BmSDK.Engine.SequenceAction, 
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: MaterialToInstance
-    /// </summary>
     public unsafe BmSDK.Engine.MaterialInstance MaterialToInstance
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.MaterialInstance>(Ptr + 204); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 204); }
     }
 
-    /// <summary>
-    /// IntProperty: MaterialIndex
-    /// </summary>
     public unsafe int MaterialIndex
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 208); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 208); }
     }
 
-    /// <summary>
-    /// ObjectProperty: NewMaterial
-    /// </summary>
     public unsafe BmSDK.Engine.MaterialInstanceConstant NewMaterial
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.MaterialInstanceConstant>(Ptr + 212); }

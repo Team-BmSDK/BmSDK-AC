@@ -1,12 +1,11 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: RB_ConstraintSetup<br/>
-/// (size = 260)
-/// (flags = 134217874)
+/// Complete constraint definition used by rigid body physics.
+/// <para/>
+/// Defaults here will give you a ball and socket joint.
+/// Positions are in Physics scale.
+/// When adding stuff here, make sure to update URB_ConstraintSetup::CopyConstraintParamsFrom
 /// </summary>
 public partial class RB_ConstraintSetup : BmSDK.GameObject, BmSDK.IGameObject
 {
@@ -79,13 +78,14 @@ public partial class RB_ConstraintSetup : BmSDK.GameObject, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// Struct: FLinearDOFSetup
+    /// Struct specying one Linear Degree Of Freedom for this constraint.
+    /// Defaults to a ball-and-socket joint.
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 8)]
     public partial record struct FLinearDOFSetup
     {
         /// <summary>
-        /// ByteProperty: bLimited
+        /// Whether this DOF has any limit on it.
         /// </summary>
         public unsafe byte bLimited
         {
@@ -94,7 +94,8 @@ public partial class RB_ConstraintSetup : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// FloatProperty: LimitSize
+        /// 'Half-length' of limit gap. Can shift it by fiddling Pos1/2.
+        /// A size of 0.0 results in 'locking' the linear DOF.
         /// </summary>
         public unsafe float LimitSize
         {
@@ -103,9 +104,6 @@ public partial class RB_ConstraintSetup : BmSDK.GameObject, BmSDK.IGameObject
         }
     }
 
-    /// <summary>
-    /// Enum: ConstraintProjectionMode
-    /// </summary>
     public enum ConstraintProjectionMode : byte
     {
         ECPM_Linear = 0,
@@ -114,7 +112,7 @@ public partial class RB_ConstraintSetup : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// NameProperty: JointName
+    /// Name of bone that this joint is associated with.
     /// </summary>
     public unsafe BmSDK.FName JointName
     {
@@ -123,7 +121,8 @@ public partial class RB_ConstraintSetup : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// NameProperty: ConstraintBone1
+    /// Name of first bone (body) that this constraint is connecting.
+    /// This will be the 'child' bone in a PhysicsAsset.
     /// </summary>
     public unsafe BmSDK.FName ConstraintBone1
     {
@@ -132,7 +131,8 @@ public partial class RB_ConstraintSetup : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// NameProperty: ConstraintBone2
+    /// Name of second bone (body) that this constraint is connecting.
+    /// This will be the 'parent' bone in a PhysicsAset.
     /// </summary>
     public unsafe BmSDK.FName ConstraintBone2
     {
@@ -141,55 +141,50 @@ public partial class RB_ConstraintSetup : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StructProperty: Pos1
+    /// Location of constraint in Body1 reference frame. Physics scale.
     /// </summary>
     public unsafe ref System.Numerics.Vector3 Pos1
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 68);
 
     /// <summary>
-    /// StructProperty: PriAxis1
+    /// Primary (twist) axis in Body1 reference frame.
     /// </summary>
     public unsafe ref System.Numerics.Vector3 PriAxis1
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 80);
 
     /// <summary>
-    /// StructProperty: SecAxis1
+    /// Seconday axis in Body1 reference frame. Orthogonal to PriAxis1.
     /// </summary>
     public unsafe ref System.Numerics.Vector3 SecAxis1
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 92);
 
     /// <summary>
-    /// StructProperty: Pos2
+    /// Location of constraint in Body2 reference frame. Physics scale.
     /// </summary>
     public unsafe ref System.Numerics.Vector3 Pos2
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 104);
 
     /// <summary>
-    /// StructProperty: PriAxis2
+    /// Primary (twist) axis in Body2 reference frame.
     /// </summary>
     public unsafe ref System.Numerics.Vector3 PriAxis2
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 116);
 
     /// <summary>
-    /// StructProperty: SecAxis2
+    /// Seconday axis in Body2 reference frame. Orthogonal to PriAxis2.
     /// </summary>
     public unsafe ref System.Numerics.Vector3 SecAxis2
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 128);
 
-    /// <summary>
-    /// StructProperty: PulleyPivot1
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 PulleyPivot1
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 140);
 
-    /// <summary>
-    /// StructProperty: PulleyPivot2
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 PulleyPivot2
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 152);
 
     /// <summary>
-    /// BoolProperty: bEnableProjection
+    /// If distance error between bodies exceeds 0.1 units, or rotation error exceeds 10 degrees, body will be projected to fix this.
+    /// For example a chain spinning too fast will have its elements appear detached due to velocity, this will project all bodies so they still appear attached to each other.
     /// </summary>
     public unsafe bool bEnableProjection
     {
@@ -197,171 +192,111 @@ public partial class RB_ConstraintSetup : BmSDK.GameObject, BmSDK.IGameObject
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 164); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 164); }
     }
 
-    /// <summary>
-    /// BoolProperty: bEnableCollision
-    /// </summary>
     public unsafe bool bEnableCollision
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 164) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 164); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 164); }
     }
 
-    /// <summary>
-    /// BoolProperty: bLinearLimitSoft
-    /// </summary>
     public unsafe bool bLinearLimitSoft
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 164) & 4) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 164); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 164); }
     }
 
-    /// <summary>
-    /// BoolProperty: bLinearBreakable
-    /// </summary>
     public unsafe bool bLinearBreakable
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 164) & 8) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 164); var newMask = value ? (currentMask | 8) : (currentMask & ~8); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 164); }
     }
 
-    /// <summary>
-    /// BoolProperty: bSwingLimited
-    /// </summary>
     public unsafe bool bSwingLimited
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 164) & 16) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 164); var newMask = value ? (currentMask | 16) : (currentMask & ~16); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 164); }
     }
 
-    /// <summary>
-    /// BoolProperty: bTwistLimited
-    /// </summary>
     public unsafe bool bTwistLimited
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 164) & 32) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 164); var newMask = value ? (currentMask | 32) : (currentMask & ~32); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 164); }
     }
 
-    /// <summary>
-    /// BoolProperty: bSwingLimitSoft
-    /// </summary>
     public unsafe bool bSwingLimitSoft
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 164) & 64) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 164); var newMask = value ? (currentMask | 64) : (currentMask & ~64); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 164); }
     }
 
-    /// <summary>
-    /// BoolProperty: bTwistLimitSoft
-    /// </summary>
     public unsafe bool bTwistLimitSoft
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 164) & 128) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 164); var newMask = value ? (currentMask | 128) : (currentMask & ~128); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 164); }
     }
 
-    /// <summary>
-    /// BoolProperty: bAngularBreakable
-    /// </summary>
     public unsafe bool bAngularBreakable
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 164) & 256) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 164); var newMask = value ? (currentMask | 256) : (currentMask & ~256); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 164); }
     }
 
-    /// <summary>
-    /// BoolProperty: bIsPulley
-    /// </summary>
     public unsafe bool bIsPulley
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 164) & 512) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 164); var newMask = value ? (currentMask | 512) : (currentMask & ~512); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 164); }
     }
 
-    /// <summary>
-    /// BoolProperty: bMaintainMinDistance
-    /// </summary>
     public unsafe bool bMaintainMinDistance
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 164) & 1024) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 164); var newMask = value ? (currentMask | 1024) : (currentMask & ~1024); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 164); }
     }
 
-    /// <summary>
-    /// BoolProperty: bIsDistance
-    /// </summary>
     public unsafe bool bIsDistance
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 164) & 2048) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 164); var newMask = value ? (currentMask | 2048) : (currentMask & ~2048); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 164); }
     }
 
-    /// <summary>
-    /// ByteProperty: ProjectionMode
-    /// </summary>
     public unsafe BmSDK.Engine.RB_ConstraintSetup.ConstraintProjectionMode ProjectionMode
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.RB_ConstraintSetup.ConstraintProjectionMode>(Ptr + 168); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 168); }
     }
 
-    /// <summary>
-    /// FloatProperty: ProjectionDistance
-    /// </summary>
     public unsafe float ProjectionDistance
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 172); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 172); }
     }
 
-    /// <summary>
-    /// FloatProperty: ProjectionAngle
-    /// </summary>
     public unsafe float ProjectionAngle
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 176); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 176); }
     }
 
-    /// <summary>
-    /// StructProperty: LinearXSetup
-    /// </summary>
     public unsafe ref BmSDK.Engine.RB_ConstraintSetup.FLinearDOFSetup LinearXSetup
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.RB_ConstraintSetup.FLinearDOFSetup>(Ptr + 180);
 
-    /// <summary>
-    /// StructProperty: LinearYSetup
-    /// </summary>
     public unsafe ref BmSDK.Engine.RB_ConstraintSetup.FLinearDOFSetup LinearYSetup
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.RB_ConstraintSetup.FLinearDOFSetup>(Ptr + 188);
 
-    /// <summary>
-    /// StructProperty: LinearZSetup
-    /// </summary>
     public unsafe ref BmSDK.Engine.RB_ConstraintSetup.FLinearDOFSetup LinearZSetup
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.RB_ConstraintSetup.FLinearDOFSetup>(Ptr + 196);
 
-    /// <summary>
-    /// FloatProperty: LinearLimitStiffness
-    /// </summary>
     public unsafe float LinearLimitStiffness
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 204); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 204); }
     }
 
-    /// <summary>
-    /// FloatProperty: LinearLimitDamping
-    /// </summary>
     public unsafe float LinearLimitDamping
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 208); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 208); }
     }
 
-    /// <summary>
-    /// FloatProperty: LinearBreakThreshold
-    /// </summary>
     public unsafe float LinearBreakThreshold
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 212); }
@@ -369,7 +304,7 @@ public partial class RB_ConstraintSetup : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: Swing1LimitAngle
+    /// Used if bSwing1Limited is true. In degrees.
     /// </summary>
     public unsafe float Swing1LimitAngle
     {
@@ -378,7 +313,7 @@ public partial class RB_ConstraintSetup : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: Swing2LimitAngle
+    /// Used if bSwing2Limited is true. In degrees.
     /// </summary>
     public unsafe float Swing2LimitAngle
     {
@@ -387,7 +322,7 @@ public partial class RB_ConstraintSetup : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: TwistLimitAngle
+    /// Used if bTwistLimited is true. In degrees.
     /// </summary>
     public unsafe float TwistLimitAngle
     {
@@ -395,72 +330,48 @@ public partial class RB_ConstraintSetup : BmSDK.GameObject, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 224); }
     }
 
-    /// <summary>
-    /// FloatProperty: SwingLimitStiffness
-    /// </summary>
     public unsafe float SwingLimitStiffness
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 228); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 228); }
     }
 
-    /// <summary>
-    /// FloatProperty: SwingLimitDamping
-    /// </summary>
     public unsafe float SwingLimitDamping
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 232); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 232); }
     }
 
-    /// <summary>
-    /// FloatProperty: TwistLimitStiffness
-    /// </summary>
     public unsafe float TwistLimitStiffness
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 236); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 236); }
     }
 
-    /// <summary>
-    /// FloatProperty: TwistLimitDamping
-    /// </summary>
     public unsafe float TwistLimitDamping
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 240); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 240); }
     }
 
-    /// <summary>
-    /// FloatProperty: AngularBreakThreshold
-    /// </summary>
     public unsafe float AngularBreakThreshold
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 244); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 244); }
     }
 
-    /// <summary>
-    /// FloatProperty: PulleyRatio
-    /// </summary>
     public unsafe float PulleyRatio
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 248); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 248); }
     }
 
-    /// <summary>
-    /// FloatProperty: MaxDistance
-    /// </summary>
     public unsafe float MaxDistance
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 252); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 252); }
     }
 
-    /// <summary>
-    /// FloatProperty: MinDistance
-    /// </summary>
     public unsafe float MinDistance
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 256); }

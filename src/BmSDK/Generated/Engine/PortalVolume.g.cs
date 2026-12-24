@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: PortalVolume<br/>
-/// (size = 484)
-/// (flags = 142606482)
+/// Used to define areas of a map by portal
 /// </summary>
 public partial class PortalVolume : BmSDK.Engine.Volume, BmSDK.IGameObject
 {
@@ -79,7 +74,7 @@ public partial class PortalVolume : BmSDK.Engine.Volume, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// ArrayProperty: Portals
+    /// List of teleporters residing in this volume
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.PortalTeleporter> Portals
     {

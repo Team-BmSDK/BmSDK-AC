@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RRasSwordAttackBlade<br/>
-/// (size = 496)
-/// (flags = 8388626)
-/// </summary>
 public partial class RRasSwordAttackBlade : BmSDK.BmGame.RRasSwordAttackBladeBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

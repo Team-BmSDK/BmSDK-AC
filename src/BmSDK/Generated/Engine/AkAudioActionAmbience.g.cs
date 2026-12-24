@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: AkAudioActionAmbience<br/>
-/// (size = 56)
-/// (flags = 134230162)
-/// </summary>
 public partial class AkAudioActionAmbience : BmSDK.Engine.AkAudioAction, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,9 +70,6 @@ public partial class AkAudioActionAmbience : BmSDK.Engine.AkAudioAction, BmSDK.I
         where TComponent : class, Framework.IScriptComponent<AkAudioActionAmbience>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// ObjectProperty: AmbienceEvent
-    /// </summary>
     public unsafe BmSDK.Engine.AkEvent AmbienceEvent
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AkEvent>(Ptr + 52); }

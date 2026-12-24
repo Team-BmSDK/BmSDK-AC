@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RAEC_Search_Sub_GeneratorSmash<br/>
-/// (size = 592)
-/// (flags = 8388626)
-/// </summary>
 public partial class RAEC_Search_Sub_GeneratorSmash : BmSDK.BmGame.RAEC_Search_Sub, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RAEC_Search_Sub_GeneratorSmash : BmSDK.BmGame.RAEC_Search_S
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_PawnCanShootFromCurrentPos;
-    /// <summary>
-    /// Function: PawnCanShootFromCurrentPos
-    /// </summary>
     public unsafe virtual bool PawnCanShootFromCurrentPos()
     {
         if (__fn_PawnCanShootFromCurrentPos?.IsValid != true) __fn_PawnCanShootFromCurrentPos = this.FindFunction("PawnCanShootFromCurrentPos", true);
@@ -92,9 +81,6 @@ public partial class RAEC_Search_Sub_GeneratorSmash : BmSDK.BmGame.RAEC_Search_S
     }
 
     private static BmSDK.Function __fn_BuildGenSearch;
-    /// <summary>
-    /// Function: BuildGenSearch
-    /// </summary>
     public unsafe virtual void BuildGenSearch()
     {
         if (__fn_BuildGenSearch?.IsValid != true) __fn_BuildGenSearch = this.FindFunction("BuildGenSearch", true);
@@ -105,9 +91,6 @@ public partial class RAEC_Search_Sub_GeneratorSmash : BmSDK.BmGame.RAEC_Search_S
     }
 
     private static BmSDK.Function __fn_ClearGenSearch;
-    /// <summary>
-    /// Function: ClearGenSearch
-    /// </summary>
     public unsafe virtual void ClearGenSearch()
     {
         if (__fn_ClearGenSearch?.IsValid != true) __fn_ClearGenSearch = this.FindFunction("ClearGenSearch", true);
@@ -118,9 +101,6 @@ public partial class RAEC_Search_Sub_GeneratorSmash : BmSDK.BmGame.RAEC_Search_S
     }
 
     private static BmSDK.FName __name_AtUltimateDest;
-    /// <summary>
-    /// Function: AtUltimateDest
-    /// </summary>
     public unsafe override void AtUltimateDest()
     {
         if (__name_AtUltimateDest.Index == 0) __name_AtUltimateDest = new("AtUltimateDest");
@@ -131,9 +111,6 @@ public partial class RAEC_Search_Sub_GeneratorSmash : BmSDK.BmGame.RAEC_Search_S
     }
 
     private static BmSDK.FName __name_NotifyGunEmpty;
-    /// <summary>
-    /// Function: NotifyGunEmpty
-    /// </summary>
     public unsafe override void NotifyGunEmpty()
     {
         if (__name_NotifyGunEmpty.Index == 0) __name_NotifyGunEmpty = new("NotifyGunEmpty");
@@ -144,9 +121,6 @@ public partial class RAEC_Search_Sub_GeneratorSmash : BmSDK.BmGame.RAEC_Search_S
     }
 
     private static BmSDK.FName __name_PreStreamOut;
-    /// <summary>
-    /// Function: PreStreamOut
-    /// </summary>
     public unsafe override void PreStreamOut()
     {
         if (__name_PreStreamOut.Index == 0) __name_PreStreamOut = new("PreStreamOut");
@@ -156,24 +130,15 @@ public partial class RAEC_Search_Sub_GeneratorSmash : BmSDK.BmGame.RAEC_Search_S
         return;
     }
 
-    /// <summary>
-    /// Struct: FGenSearchItem
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 8)]
     public partial record struct FGenSearchItem
     {
-        /// <summary>
-        /// ObjectProperty: Path
-        /// </summary>
         public unsafe BmSDK.BmGame.RNavigationHandle Path
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RNavigationHandle>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// ObjectProperty: Generator
-        /// </summary>
         public unsafe BmSDK.BmGame.RMagneticSurfaceSMBase Generator
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RMagneticSurfaceSMBase>(Ptr + 4); }; }
@@ -181,27 +146,18 @@ public partial class RAEC_Search_Sub_GeneratorSmash : BmSDK.BmGame.RAEC_Search_S
         }
     }
 
-    /// <summary>
-    /// ObjectProperty: CurrentTargetGenerator
-    /// </summary>
     public unsafe BmSDK.BmGame.RMagneticSurfaceSMBase CurrentTargetGenerator
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RMagneticSurfaceSMBase>(Ptr + 572); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 572); }
     }
 
-    /// <summary>
-    /// ArrayProperty: GenSearch
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.BmGame.RAEC_Search_Sub_GeneratorSmash.FGenSearchItem> GenSearch
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RAEC_Search_Sub_GeneratorSmash.FGenSearchItem>>(Ptr + 576); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 576); }
     }
 
-    /// <summary>
-    /// FloatProperty: GeneratorVisibleTime
-    /// </summary>
     public unsafe float GeneratorVisibleTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 588); }

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: FracturedStaticMeshActor<br/>
-/// (size = 580)
-/// (flags = 142606994)
-/// </summary>
 public partial class FracturedStaticMeshActor : BmSDK.Engine.Actor, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -80,7 +72,7 @@ public partial class FracturedStaticMeshActor : BmSDK.Engine.Actor, BmSDK.IGameO
 
     private static BmSDK.Function __fn_SetLoseChunkReplacementMaterial;
     /// <summary>
-    /// Function: SetLoseChunkReplacementMaterial
+    /// This will possibly set the material on the FracturedMesh after we have lost a chunk.
     /// </summary>
     public unsafe virtual void SetLoseChunkReplacementMaterial()
     {
@@ -93,7 +85,7 @@ public partial class FracturedStaticMeshActor : BmSDK.Engine.Actor, BmSDK.IGameO
 
     private static BmSDK.Function __fn_HideFragmentsToMaximizeMemoryUsage;
     /// <summary>
-    /// Function: HideFragmentsToMaximizeMemoryUsage
+    /// Hide some percentage of the fragments from this mesh to maximize memory usage - does not spawn physics pieces etc
     /// </summary>
     public unsafe virtual void HideFragmentsToMaximizeMemoryUsage()
     {
@@ -106,7 +98,7 @@ public partial class FracturedStaticMeshActor : BmSDK.Engine.Actor, BmSDK.IGameO
 
     private static BmSDK.Function __fn_HideOneFragment;
     /// <summary>
-    /// Function: HideOneFragment
+    /// Hide one fragment from this mesh - does not spawn physics pieces etc
     /// </summary>
     public unsafe virtual void HideOneFragment()
     {
@@ -119,7 +111,7 @@ public partial class FracturedStaticMeshActor : BmSDK.Engine.Actor, BmSDK.IGameO
 
     private static BmSDK.Function __fn_ResetVisibility;
     /// <summary>
-    /// Function: ResetVisibility
+    /// Unhides all fragments
     /// </summary>
     public unsafe virtual void ResetVisibility()
     {
@@ -138,9 +130,6 @@ public partial class FracturedStaticMeshActor : BmSDK.Engine.Actor, BmSDK.IGameO
     }
 
     private static BmSDK.Function __fn_RepairAllParts;
-    /// <summary>
-    /// Function: RepairAllParts
-    /// </summary>
     public unsafe virtual void RepairAllParts()
     {
         if (__fn_RepairAllParts?.IsValid != true) __fn_RepairAllParts = this.FindFunction("RepairAllParts", true);
@@ -158,9 +147,6 @@ public partial class FracturedStaticMeshActor : BmSDK.Engine.Actor, BmSDK.IGameO
     }
 
     private static BmSDK.Function __fn_BreakOffAllParts;
-    /// <summary>
-    /// Function: BreakOffAllParts
-    /// </summary>
     public unsafe virtual void BreakOffAllParts(System.Numerics.Vector3 ExplodeVelocity, bool bIncludeSupportChunks, bool bWantPhysChunksAndParticles, BmSDK.Engine.Actor BreakInstigator, int ChunkSize = default, bool bAllowDamagedEventFiring = default)
     {
         if (__fn_BreakOffAllParts?.IsValid != true) __fn_BreakOffAllParts = this.FindFunction("BreakOffAllParts", true);
@@ -184,9 +170,6 @@ public partial class FracturedStaticMeshActor : BmSDK.Engine.Actor, BmSDK.IGameO
     }
 
     private static BmSDK.Function __fn_BreakOffPartsInRadiusConstantVel;
-    /// <summary>
-    /// Function: BreakOffPartsInRadiusConstantVel
-    /// </summary>
     public unsafe virtual void BreakOffPartsInRadiusConstantVel(System.Numerics.Vector3 Origin, float Radius, System.Numerics.Vector3 LinearVel, System.Numerics.Vector3 AngularVel, bool bWantPhysChunksAndParticles, BmSDK.Engine.Actor BreakInstigator, bool bAllowDamagedEventFiring = default)
     {
         if (__fn_BreakOffPartsInRadiusConstantVel?.IsValid != true) __fn_BreakOffPartsInRadiusConstantVel = this.FindFunction("BreakOffPartsInRadiusConstantVel", true);
@@ -212,7 +195,7 @@ public partial class FracturedStaticMeshActor : BmSDK.Engine.Actor, BmSDK.IGameO
 
     private static BmSDK.Function __fn_BreakOffPartsInRadius;
     /// <summary>
-    /// Function: BreakOffPartsInRadius
+    /// Util to break off all parts within radius of the explosion
     /// </summary>
     public unsafe virtual void BreakOffPartsInRadius(System.Numerics.Vector3 Origin, float Radius, float RBStrength, bool bWantPhysChunksAndParticles, BmSDK.Engine.Actor BreakInstigator, bool bAllowDamagedEventFiring = default, System.Numerics.Vector3 BlastOriginOffset = default)
     {
@@ -238,9 +221,6 @@ public partial class FracturedStaticMeshActor : BmSDK.Engine.Actor, BmSDK.IGameO
     }
 
     private static BmSDK.Function __fn_BreakOffParts;
-    /// <summary>
-    /// Function: BreakOffParts
-    /// </summary>
     public unsafe virtual void BreakOffParts(BmSDK.TArray<int> PartIndices, bool bWantPhysChunksAndParticles, System.Numerics.Vector3 PartVel, System.Numerics.Vector3 PartAngVel, BmSDK.Engine.Actor BreakInstigator, int NumPartsSpawnedThisFrame = default, bool bAllowDamagedEventFiring = default, bool bSupressStateSaving = default)
     {
         if (__fn_BreakOffParts?.IsValid != true) __fn_BreakOffParts = this.FindFunction("BreakOffParts", true);
@@ -266,9 +246,6 @@ public partial class FracturedStaticMeshActor : BmSDK.Engine.Actor, BmSDK.IGameO
     }
 
     private static BmSDK.FName __name_LocalBreakOffParts;
-    /// <summary>
-    /// Function: LocalBreakOffParts
-    /// </summary>
     public unsafe virtual void LocalBreakOffParts(BmSDK.Engine.FracturedStaticMeshActor.FBreakOffPartsData BreakData, BmSDK.Engine.Actor BreakInstigator)
     {
         if (__name_LocalBreakOffParts.Index == 0) __name_LocalBreakOffParts = new("LocalBreakOffParts");
@@ -288,9 +265,6 @@ public partial class FracturedStaticMeshActor : BmSDK.Engine.Actor, BmSDK.IGameO
     }
 
     private static BmSDK.Function __fn_FindPartsInDirection;
-    /// <summary>
-    /// Function: FindPartsInDirection
-    /// </summary>
     public unsafe virtual void FindPartsInDirection(System.Numerics.Vector3 Direction, int NumParts, bool bOnlyDestroyableParts, out BmSDK.TArray<int> OutPartIndices)
     {
         if (__fn_FindPartsInDirection?.IsValid != true) __fn_FindPartsInDirection = this.FindFunction("FindPartsInDirection", true);
@@ -313,7 +287,7 @@ public partial class FracturedStaticMeshActor : BmSDK.Engine.Actor, BmSDK.IGameO
 
     private static BmSDK.FName __name_Explode;
     /// <summary>
-    /// Function: Explode
+    /// Break off all pieces in one go.
     /// </summary>
     public unsafe virtual void Explode(BmSDK.Engine.Actor BreakInstigator)
     {
@@ -327,7 +301,7 @@ public partial class FracturedStaticMeshActor : BmSDK.Engine.Actor, BmSDK.IGameO
 
     private static BmSDK.FName __name_TakeDamage;
     /// <summary>
-    /// Function: TakeDamage
+    /// TakeDamage will hide/spawn chunks when they get shot.
     /// </summary>
     public unsafe override void TakeDamage(int Damage, BmSDK.Engine.Controller EventInstigator, System.Numerics.Vector3 HitLocation, System.Numerics.Vector3 Momentum, BmSDK.Class DamageType, BmSDK.Engine.Actor.FTraceHitInfo HitInfo = default, BmSDK.Engine.Actor DamageCauser = default)
     {
@@ -347,7 +321,9 @@ public partial class FracturedStaticMeshActor : BmSDK.Engine.Actor, BmSDK.IGameO
 
     private static BmSDK.Function __fn_FractureEffectIsRelevant;
     /// <summary>
-    /// Function: FractureEffectIsRelevant
+    /// Specialized to handle explicit effect instigators. Also, handles None instigators -- these are special
+    /// weapons (eg dummyfire) and are always relevant. Also, for fractured static meshes we only spawn effects if
+    /// the mesh itself has been rendered recently.
     /// </summary>
     public unsafe virtual bool FractureEffectIsRelevant(bool bForceDedicated, BmSDK.Engine.Pawn EffectInstigator, out byte bWantPhysChunksAndParticles)
     {
@@ -362,9 +338,6 @@ public partial class FracturedStaticMeshActor : BmSDK.Engine.Actor, BmSDK.IGameO
     }
 
     private static BmSDK.FName __name_OnDamaged;
-    /// <summary>
-    /// Function: OnDamaged
-    /// </summary>
     public unsafe virtual void OnDamaged()
     {
         if (__name_OnDamaged.Index == 0) __name_OnDamaged = new("OnDamaged");
@@ -376,7 +349,7 @@ public partial class FracturedStaticMeshActor : BmSDK.Engine.Actor, BmSDK.IGameO
 
     private static BmSDK.Function __fn_IsFracturedByDamageType;
     /// <summary>
-    /// Function: IsFracturedByDamageType
+    /// Util for checking if this damage type will cause fracture.
     /// </summary>
     public unsafe virtual bool IsFracturedByDamageType(BmSDK.Class dmgType)
     {
@@ -390,8 +363,11 @@ public partial class FracturedStaticMeshActor : BmSDK.Engine.Actor, BmSDK.IGameO
 
     private static BmSDK.Function __fn_SpawnDeferredParts;
     /// <summary>
-    /// Function: SpawnDeferredParts
+    /// Gives the actor a chance to spawn chunks that may have been deferred
     /// </summary>
+    /// <returns>
+    /// Returns true if there are still any deferred parts left to spawn
+    /// </returns>
     public unsafe virtual bool SpawnDeferredParts()
     {
         if (__fn_SpawnDeferredParts?.IsValid != true) __fn_SpawnDeferredParts = this.FindFunction("SpawnDeferredParts", true);
@@ -410,7 +386,8 @@ public partial class FracturedStaticMeshActor : BmSDK.Engine.Actor, BmSDK.IGameO
 
     private static BmSDK.Function __fn_BreakOffIsolatedIslands;
     /// <summary>
-    /// Function: BreakOffIsolatedIslands
+    /// Find all groups of chunks which are not connected to 'root' parts, and spawn them as new physics objects.
+    /// Updates FragmentVis with new chunks that get hidden by the process.
     /// </summary>
     public unsafe virtual void BreakOffIsolatedIslands(out BmSDK.TArray<byte> FragmentVis, BmSDK.TArray<int> IgnoreFrags, System.Numerics.Vector3 ChunkDir, BmSDK.TArray<BmSDK.Engine.FracturedStaticMeshPart> DisableCollWithPart, bool bWantPhysChunks, bool bAllowDamagedEventFiring = default)
     {
@@ -436,7 +413,7 @@ public partial class FracturedStaticMeshActor : BmSDK.Engine.Actor, BmSDK.IGameO
 
     private static BmSDK.Function __fn_ResetHealth;
     /// <summary>
-    /// Function: ResetHealth
+    /// Used to init/reset health array.
     /// </summary>
     public unsafe virtual void ResetHealth()
     {
@@ -455,9 +432,6 @@ public partial class FracturedStaticMeshActor : BmSDK.Engine.Actor, BmSDK.IGameO
     }
 
     private static BmSDK.Function __fn_FindMeshFractureSounds;
-    /// <summary>
-    /// Function: FindMeshFractureSounds
-    /// </summary>
     public unsafe virtual void FindMeshFractureSounds(out BmSDK.Engine.AkEvent ExpFracSound, out BmSDK.Engine.AkEvent ChkFractureSound, out int NumChunksForExp)
     {
         if (__fn_FindMeshFractureSounds?.IsValid != true) __fn_FindMeshFractureSounds = this.FindFunction("FindMeshFractureSounds", true);
@@ -478,9 +452,6 @@ public partial class FracturedStaticMeshActor : BmSDK.Engine.Actor, BmSDK.IGameO
     }
 
     private static BmSDK.FName __name_PostBeginPlay;
-    /// <summary>
-    /// Function: PostBeginPlay
-    /// </summary>
     public unsafe override void PostBeginPlay()
     {
         if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
@@ -492,7 +463,7 @@ public partial class FracturedStaticMeshActor : BmSDK.Engine.Actor, BmSDK.IGameO
 
     private static BmSDK.Function __fn_SpawnPart;
     /// <summary>
-    /// Function: SpawnPart
+    /// Spawn one chunk of this mesh as its own Actor, with the supplied velocities and scale relative to this Actor.
     /// </summary>
     public unsafe virtual BmSDK.Engine.FracturedStaticMeshPart SpawnPart(int ChunkIndex, System.Numerics.Vector3 InitialVel, System.Numerics.Vector3 InitialAngVel, float RelativeScale, bool bExplosion)
     {
@@ -515,150 +486,99 @@ public partial class FracturedStaticMeshActor : BmSDK.Engine.Actor, BmSDK.IGameO
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.FracturedStaticMeshPart>(paramsPtr + 36);
     }
 
-    /// <summary>
-    /// Struct: FBreakOffPartsData
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 84)]
     public partial record struct FBreakOffPartsData
     {
-        /// <summary>
-        /// BoolProperty: bWantPhysChunksAndParticles
-        /// </summary>
         public unsafe bool bWantPhysChunksAndParticles
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 1) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: bAllowDamagedEventFiring
-        /// </summary>
         public unsafe bool bAllowDamagedEventFiring
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 2) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// ByteProperty: ExplosionType
-        /// </summary>
         public unsafe BmSDK.Engine.FracturedStaticMeshActor.EFractureMeshExplosionType ExplosionType
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.FracturedStaticMeshActor.EFractureMeshExplosionType>(Ptr + 4); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 4); }; }
         }
 
-        /// <summary>
-        /// StructProperty: ExplodePosition
-        /// </summary>
         public unsafe System.Numerics.Vector3 ExplodePosition
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(Ptr + 8); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 8); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: ExplodeRadius
-        /// </summary>
         public unsafe float ExplodeRadius
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 20); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 20); }; }
         }
 
-        /// <summary>
-        /// IntProperty: PartIndex
-        /// </summary>
         public unsafe int PartIndex
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 24); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 24); }; }
         }
 
-        /// <summary>
-        /// ByteProperty: BlastType
-        /// </summary>
         public unsafe BmSDK.Engine.FracturedStaticMeshActor.EFractureMeshExplosionBlastType BlastType
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.FracturedStaticMeshActor.EFractureMeshExplosionBlastType>(Ptr + 28); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 28); }; }
         }
 
-        /// <summary>
-        /// StructProperty: BlastOriginOffset
-        /// </summary>
         public unsafe System.Numerics.Vector3 BlastOriginOffset
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(Ptr + 32); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 32); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: BlastOriginRadiusOverride
-        /// </summary>
         public unsafe float BlastOriginRadiusOverride
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 44); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 44); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: ExplodeForce
-        /// </summary>
         public unsafe float ExplodeForce
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 48); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 48); }; }
         }
 
-        /// <summary>
-        /// StructProperty: ExplodeVelocity
-        /// </summary>
         public unsafe System.Numerics.Vector3 ExplodeVelocity
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(Ptr + 52); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 52); }; }
         }
 
-        /// <summary>
-        /// StructProperty: ExplodeAngularVelocity
-        /// </summary>
         public unsafe System.Numerics.Vector3 ExplodeAngularVelocity
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(Ptr + 64); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 64); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: bUseCoreBlastPositionIfPossible
-        /// </summary>
         public unsafe bool bUseCoreBlastPositionIfPossible
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 76) & 1) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 76); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 76); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: bIncludeSupportChunks
-        /// </summary>
         public unsafe bool bIncludeSupportChunks
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 76) & 2) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 76); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 76); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: bSupressStateSaving
-        /// </summary>
         public unsafe bool bSupressStateSaving
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 76) & 4) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 76); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 76); }; }
         }
 
-        /// <summary>
-        /// IntProperty: NumPartsPerChunk
-        /// </summary>
         public unsafe int NumPartsPerChunk
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 80); }; }
@@ -666,9 +586,6 @@ public partial class FracturedStaticMeshActor : BmSDK.Engine.Actor, BmSDK.IGameO
         }
     }
 
-    /// <summary>
-    /// Enum: EFractureMeshExplosionBlastType
-    /// </summary>
     public enum EFractureMeshExplosionBlastType : byte
     {
         FMEBT_Constant = 0,
@@ -677,9 +594,6 @@ public partial class FracturedStaticMeshActor : BmSDK.Engine.Actor, BmSDK.IGameO
         FMEBT_MAX = 3,
     }
 
-    /// <summary>
-    /// Enum: EFractureMeshExplosionType
-    /// </summary>
     public enum EFractureMeshExplosionType : byte
     {
         FMET_SinglePart = 0,
@@ -689,13 +603,13 @@ public partial class FracturedStaticMeshActor : BmSDK.Engine.Actor, BmSDK.IGameO
     }
 
     /// <summary>
-    /// Struct: FDeferredPartToSpawn
+    /// Info about a fracture part that should be spawned in an upcoming Tick
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 44)]
     public partial record struct FDeferredPartToSpawn
     {
         /// <summary>
-        /// ArrayProperty: ChunkIndex
+        /// Index of the chunk to spawn
         /// </summary>
         public unsafe BmSDK.TArray<int> ChunkIndex
         {
@@ -704,7 +618,7 @@ public partial class FracturedStaticMeshActor : BmSDK.Engine.Actor, BmSDK.IGameO
         }
 
         /// <summary>
-        /// StructProperty: InitialVel
+        /// Exit velocity for this chunk
         /// </summary>
         public unsafe System.Numerics.Vector3 InitialVel
         {
@@ -713,7 +627,7 @@ public partial class FracturedStaticMeshActor : BmSDK.Engine.Actor, BmSDK.IGameO
         }
 
         /// <summary>
-        /// StructProperty: InitialAngVel
+        /// Exit angular velocity for this chunk
         /// </summary>
         public unsafe System.Numerics.Vector3 InitialAngVel
         {
@@ -722,7 +636,7 @@ public partial class FracturedStaticMeshActor : BmSDK.Engine.Actor, BmSDK.IGameO
         }
 
         /// <summary>
-        /// FloatProperty: RelativeScale
+        /// Relative scale
         /// </summary>
         public unsafe float RelativeScale
         {
@@ -731,7 +645,7 @@ public partial class FracturedStaticMeshActor : BmSDK.Engine.Actor, BmSDK.IGameO
         }
 
         /// <summary>
-        /// BoolProperty: bExplosion
+        /// TRUE if this part was spawned because of an explosion
         /// </summary>
         public unsafe bool bExplosion
         {
@@ -741,7 +655,7 @@ public partial class FracturedStaticMeshActor : BmSDK.Engine.Actor, BmSDK.IGameO
     }
 
     /// <summary>
-    /// IntProperty: MaxPartsToSpawnAtOnce
+    /// Maximum number of rigid body parts to spawn off per actor, per frame
     /// </summary>
     public unsafe int MaxPartsToSpawnAtOnce
     {
@@ -749,18 +663,12 @@ public partial class FracturedStaticMeshActor : BmSDK.Engine.Actor, BmSDK.IGameO
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 428); }
     }
 
-    /// <summary>
-    /// BoolProperty: bShouldTakeDamageWhenPunched
-    /// </summary>
     public unsafe bool bShouldTakeDamageWhenPunched
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 432) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 432); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 432); }
     }
 
-    /// <summary>
-    /// BoolProperty: UseLightingChannelFix
-    /// </summary>
     public unsafe bool UseLightingChannelFix
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 432) & 2) != 0; }
@@ -768,7 +676,7 @@ public partial class FracturedStaticMeshActor : BmSDK.Engine.Actor, BmSDK.IGameO
     }
 
     /// <summary>
-    /// BoolProperty: bHasShownMissingSoundWarning
+    /// Used so we only display the 'missing sound' warning once
     /// </summary>
     public unsafe bool bHasShownMissingSoundWarning
     {
@@ -777,7 +685,7 @@ public partial class FracturedStaticMeshActor : BmSDK.Engine.Actor, BmSDK.IGameO
     }
 
     /// <summary>
-    /// BoolProperty: bBreakChunksOnActorTouch
+    /// If true, detach parts when an Actor with bCanCauseFractureOnTouch contacts them. Actor must not be blocked by this FSMA.
     /// </summary>
     public unsafe bool bBreakChunksOnActorTouch
     {
@@ -785,63 +693,42 @@ public partial class FracturedStaticMeshActor : BmSDK.Engine.Actor, BmSDK.IGameO
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 432); var newMask = value ? (currentMask | 8) : (currentMask & ~8); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 432); }
     }
 
-    /// <summary>
-    /// BoolProperty: bAllowDisableTick
-    /// </summary>
     public unsafe bool bAllowDisableTick
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 432) & 16) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 432); var newMask = value ? (currentMask | 16) : (currentMask & ~16); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 432); }
     }
 
-    /// <summary>
-    /// BoolProperty: bSpawnExplosionChunks
-    /// </summary>
     public unsafe bool bSpawnExplosionChunks
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 432) & 32) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 432); var newMask = value ? (currentMask | 32) : (currentMask & ~32); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 432); }
     }
 
-    /// <summary>
-    /// BoolProperty: bAllowFracturedPartCollisions
-    /// </summary>
     public unsafe bool bAllowFracturedPartCollisions
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 432) & 64) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 432); var newMask = value ? (currentMask | 64) : (currentMask & ~64); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 432); }
     }
 
-    /// <summary>
-    /// BoolProperty: bIsForceFullDestroyOnDamage
-    /// </summary>
     public unsafe bool bIsForceFullDestroyOnDamage
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 432) & 128) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 432); var newMask = value ? (currentMask | 128) : (currentMask & ~128); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 432); }
     }
 
-    /// <summary>
-    /// BoolProperty: IsForceFullDestroyOnDamageIncludesRootFragments
-    /// </summary>
     public unsafe bool IsForceFullDestroyOnDamageIncludesRootFragments
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 432) & 256) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 432); var newMask = value ? (currentMask | 256) : (currentMask & ~256); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 432); }
     }
 
-    /// <summary>
-    /// BoolProperty: bIgnoreBulletFracture
-    /// </summary>
     public unsafe bool bIgnoreBulletFracture
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 432) & 512) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 432); var newMask = value ? (currentMask | 512) : (currentMask & ~512); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 432); }
     }
 
-    /// <summary>
-    /// ComponentProperty: FracturedStaticMeshComponent
-    /// </summary>
     public unsafe BmSDK.Engine.FracturedStaticMeshComponent FracturedStaticMeshComponent
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.FracturedStaticMeshComponent>(Ptr + 436); }
@@ -849,7 +736,7 @@ public partial class FracturedStaticMeshActor : BmSDK.Engine.Actor, BmSDK.IGameO
     }
 
     /// <summary>
-    /// ComponentProperty: SkinnedComponent
+    /// Skinned component which will handle rendering for FracturedStaticMeshComponent
     /// </summary>
     public unsafe BmSDK.Engine.FracturedSkinnedMeshComponent SkinnedComponent
     {
@@ -858,7 +745,7 @@ public partial class FracturedStaticMeshActor : BmSDK.Engine.Actor, BmSDK.IGameO
     }
 
     /// <summary>
-    /// ArrayProperty: ChunkHealth
+    /// Current health of each chunk
     /// </summary>
     public unsafe BmSDK.TArray<int> ChunkHealth
     {
@@ -867,7 +754,7 @@ public partial class FracturedStaticMeshActor : BmSDK.Engine.Actor, BmSDK.IGameO
     }
 
     /// <summary>
-    /// ArrayProperty: FracturedByDamageType
+    /// Set of damage types that can cause pieces to break off this FSAM. If empty, all damage types can do this.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Class> FracturedByDamageType
     {
@@ -876,7 +763,7 @@ public partial class FracturedStaticMeshActor : BmSDK.Engine.Actor, BmSDK.IGameO
     }
 
     /// <summary>
-    /// FloatProperty: ChunkHealthScale
+    /// Allows controlling how much 'health' chunks have on a per-instance basis
     /// </summary>
     public unsafe float ChunkHealthScale
     {
@@ -885,7 +772,7 @@ public partial class FracturedStaticMeshActor : BmSDK.Engine.Actor, BmSDK.IGameO
     }
 
     /// <summary>
-    /// ArrayProperty: OverrideFragmentDestroyEffects
+    /// Allows you to override particle effects to play when chunk is hidden for just this actor.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.ParticleSystem> OverrideFragmentDestroyEffects
     {
@@ -894,7 +781,7 @@ public partial class FracturedStaticMeshActor : BmSDK.Engine.Actor, BmSDK.IGameO
     }
 
     /// <summary>
-    /// FloatProperty: FractureCullMinDistance
+    /// Minimum distance from player where actor will ALWAYS fracture, even when outside the view frustum (scaled by global settings.)
     /// </summary>
     public unsafe float FractureCullMinDistance
     {
@@ -903,7 +790,7 @@ public partial class FracturedStaticMeshActor : BmSDK.Engine.Actor, BmSDK.IGameO
     }
 
     /// <summary>
-    /// FloatProperty: FractureCullMaxDistance
+    /// Maximum distance from player where actor will be allowed to fracture (scaled by global settings.)
     /// </summary>
     public unsafe float FractureCullMaxDistance
     {
@@ -911,23 +798,17 @@ public partial class FracturedStaticMeshActor : BmSDK.Engine.Actor, BmSDK.IGameO
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 488); }
     }
 
-    /// <summary>
-    /// ByteProperty: FracturePartRBChannel
-    /// </summary>
     public unsafe BmSDK.Engine.PrimitiveComponent.ERBCollisionChannel FracturePartRBChannel
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.PrimitiveComponent.ERBCollisionChannel>(Ptr + 492); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 492); }
     }
 
-    /// <summary>
-    /// StructProperty: FracturePartRBPartCollideWithChannels
-    /// </summary>
     public unsafe ref BmSDK.Engine.PrimitiveComponent.FRBCollisionChannelContainer FracturePartRBPartCollideWithChannels
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.PrimitiveComponent.FRBCollisionChannelContainer>(Ptr + 496);
 
     /// <summary>
-    /// ArrayProperty: DeferredPartsToSpawn
+    /// Array of parts that are waiting to be spawned in an upcoming tick
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.FracturedStaticMeshActor.FDeferredPartToSpawn> DeferredPartsToSpawn
     {
@@ -935,20 +816,17 @@ public partial class FracturedStaticMeshActor : BmSDK.Engine.Actor, BmSDK.IGameO
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 500); }
     }
 
-    /// <summary>
-    /// StructProperty: InvestigateOffset
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 InvestigateOffset
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 512);
 
     /// <summary>
-    /// StructProperty: PartImpactEffect
+    /// Cached info for part impacts
     /// </summary>
     public unsafe ref BmSDK.Engine.Actor.FPhysEffectInfo PartImpactEffect
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.Actor.FPhysEffectInfo>(Ptr + 524);
 
     /// <summary>
-    /// ObjectProperty: ExplosionFractureSound
+    /// Cached sound for large fractures.
     /// </summary>
     public unsafe BmSDK.Engine.AkEvent ExplosionFractureSound
     {
@@ -957,7 +835,7 @@ public partial class FracturedStaticMeshActor : BmSDK.Engine.Actor, BmSDK.IGameO
     }
 
     /// <summary>
-    /// ObjectProperty: SingleChunkFractureSound
+    /// Cached sound for single chunk fractures.
     /// </summary>
     public unsafe BmSDK.Engine.AkEvent SingleChunkFractureSound
     {
@@ -965,41 +843,29 @@ public partial class FracturedStaticMeshActor : BmSDK.Engine.Actor, BmSDK.IGameO
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 552); }
     }
 
-    /// <summary>
-    /// IntProperty: NumChunksForExplosionSound
-    /// </summary>
     public unsafe int NumChunksForExplosionSound
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 556); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 556); }
     }
 
-    /// <summary>
-    /// ObjectProperty: ExplosionFractureEffect
-    /// </summary>
     public unsafe BmSDK.Engine.ParticleSystem ExplosionFractureEffect
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.ParticleSystem>(Ptr + 560); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 560); }
     }
 
-    /// <summary>
-    /// ComponentProperty: FracturePartLightEnv
-    /// </summary>
     public unsafe BmSDK.Engine.DynamicLightEnvironmentComponent FracturePartLightEnv
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.DynamicLightEnvironmentComponent>(Ptr + 564); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 564); }
     }
 
-    /// <summary>
-    /// StructProperty: FracturePartLightingChannels
-    /// </summary>
     public unsafe ref BmSDK.Engine.LightComponent.FLightingChannelContainer FracturePartLightingChannels
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.LightComponent.FLightingChannelContainer>(Ptr + 568);
 
     /// <summary>
-    /// ObjectProperty: MI_LoseChunkPreviousMaterial
+    /// This is the material that was set on this FracuredStaticMeshActor before we overrode it with LoseChunkOutsideMaterial
     /// </summary>
     public unsafe BmSDK.Engine.MaterialInterface MI_LoseChunkPreviousMaterial
     {
@@ -1007,9 +873,6 @@ public partial class FracturedStaticMeshActor : BmSDK.Engine.Actor, BmSDK.IGameO
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 572); }
     }
 
-    /// <summary>
-    /// ObjectProperty: LastBreakInstigator
-    /// </summary>
     public unsafe BmSDK.Engine.Actor LastBreakInstigator
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Actor>(Ptr + 576); }

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RHelicopterPathNode<br/>
-/// (size = 632)
-/// (flags = 142606994)
-/// </summary>
 public partial class RHelicopterPathNode : BmSDK.Engine.PathNode, BmSDK.Engine.EditorLinkSelectionInterface, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RHelicopterPathNode : BmSDK.Engine.PathNode, BmSDK.Engine.E
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_UnlinkToActor;
-    /// <summary>
-    /// Function: UnlinkToActor
-    /// </summary>
     public unsafe override bool UnlinkToActor(BmSDK.Engine.Actor LinkTarget)
     {
         if (__name_UnlinkToActor.Index == 0) __name_UnlinkToActor = new("UnlinkToActor");
@@ -93,9 +82,6 @@ public partial class RHelicopterPathNode : BmSDK.Engine.PathNode, BmSDK.Engine.E
     }
 
     private static BmSDK.FName __name_LinkToActor;
-    /// <summary>
-    /// Function: LinkToActor
-    /// </summary>
     public unsafe override bool LinkToActor(BmSDK.Engine.Actor LinkTarget)
     {
         if (__name_LinkToActor.Index == 0) __name_LinkToActor = new("LinkToActor");
@@ -107,9 +93,6 @@ public partial class RHelicopterPathNode : BmSDK.Engine.PathNode, BmSDK.Engine.E
     }
 
     private static BmSDK.Function __fn_UnLinkPath;
-    /// <summary>
-    /// Function: UnLinkPath
-    /// </summary>
     public unsafe virtual void UnLinkPath(BmSDK.BmGame.RHelicopterPathNode Target)
     {
         if (__fn_UnLinkPath?.IsValid != true) __fn_UnLinkPath = this.FindFunction("UnLinkPath", true);
@@ -128,9 +111,6 @@ public partial class RHelicopterPathNode : BmSDK.Engine.PathNode, BmSDK.Engine.E
     }
 
     private static BmSDK.Function __fn_LinkPath;
-    /// <summary>
-    /// Function: LinkPath
-    /// </summary>
     public unsafe virtual void LinkPath(BmSDK.BmGame.RHelicopterPathNode Target)
     {
         if (__fn_LinkPath?.IsValid != true) __fn_LinkPath = this.FindFunction("LinkPath", true);
@@ -148,9 +128,6 @@ public partial class RHelicopterPathNode : BmSDK.Engine.PathNode, BmSDK.Engine.E
         return;
     }
 
-    /// <summary>
-    /// StructProperty: VfTable_IEditorLinkSelectionInterface
-    /// </summary>
     public unsafe System.IntPtr VfTable_IEditorLinkSelectionInterface
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<System.IntPtr>(Ptr + 628); }

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: WindDirectionalSource<br/>
-/// (size = 432)
-/// (flags = 8389138)
-/// </summary>
 public partial class WindDirectionalSource : BmSDK.Engine.Info, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,9 +70,6 @@ public partial class WindDirectionalSource : BmSDK.Engine.Info, BmSDK.IGameObjec
         where TComponent : class, Framework.IScriptComponent<WindDirectionalSource>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// ComponentProperty: Component
-    /// </summary>
     public unsafe BmSDK.Engine.WindDirectionalSourceComponent Component
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.WindDirectionalSourceComponent>(Ptr + 428); }

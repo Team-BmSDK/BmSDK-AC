@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RPawnBossVenomHenchmen<br/>
-/// (size = 3888)
-/// (flags = 10485814)
-/// </summary>
 public partial class RPawnBossVenomHenchmen : BmSDK.BmScript.RPawnBossVenom, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RPawnBossVenomHenchmen : BmSDK.BmScript.RPawnBossVenom, BmS
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_GetSuperStunHitReactionAnimset;
-    /// <summary>
-    /// Function: GetSuperStunHitReactionAnimset
-    /// </summary>
     public unsafe override BmSDK.Engine.AnimSet GetSuperStunHitReactionAnimset()
     {
         if (__name_GetSuperStunHitReactionAnimset.Index == 0) __name_GetSuperStunHitReactionAnimset = new("GetSuperStunHitReactionAnimset");
@@ -92,9 +81,6 @@ public partial class RPawnBossVenomHenchmen : BmSDK.BmScript.RPawnBossVenom, BmS
     }
 
     private static BmSDK.FName __name_IsVulnerableToExplosion;
-    /// <summary>
-    /// Function: IsVulnerableToExplosion
-    /// </summary>
     public unsafe override bool IsVulnerableToExplosion()
     {
         if (__name_IsVulnerableToExplosion.Index == 0) __name_IsVulnerableToExplosion = new("IsVulnerableToExplosion");
@@ -105,9 +91,6 @@ public partial class RPawnBossVenomHenchmen : BmSDK.BmScript.RPawnBossVenom, BmS
     }
 
     private static BmSDK.FName __name_GetThugThrowHitSoundCue;
-    /// <summary>
-    /// Function: GetThugThrowHitSoundCue
-    /// </summary>
     public unsafe override BmSDK.Engine.AkEvent GetThugThrowHitSoundCue()
     {
         if (__name_GetThugThrowHitSoundCue.Index == 0) __name_GetThugThrowHitSoundCue = new("GetThugThrowHitSoundCue");
@@ -118,9 +101,6 @@ public partial class RPawnBossVenomHenchmen : BmSDK.BmScript.RPawnBossVenom, BmS
     }
 
     private static BmSDK.FName __name_GetPlayerThrowHitSoundCue;
-    /// <summary>
-    /// Function: GetPlayerThrowHitSoundCue
-    /// </summary>
     public unsafe override BmSDK.Engine.AkEvent GetPlayerThrowHitSoundCue()
     {
         if (__name_GetPlayerThrowHitSoundCue.Index == 0) __name_GetPlayerThrowHitSoundCue = new("GetPlayerThrowHitSoundCue");
@@ -131,9 +111,6 @@ public partial class RPawnBossVenomHenchmen : BmSDK.BmScript.RPawnBossVenom, BmS
     }
 
     private static BmSDK.FName __name_GetThugChargedSoundCue;
-    /// <summary>
-    /// Function: GetThugChargedSoundCue
-    /// </summary>
     public unsafe override BmSDK.Engine.AkEvent GetThugChargedSoundCue()
     {
         if (__name_GetThugChargedSoundCue.Index == 0) __name_GetThugChargedSoundCue = new("GetThugChargedSoundCue");
@@ -144,9 +121,6 @@ public partial class RPawnBossVenomHenchmen : BmSDK.BmScript.RPawnBossVenom, BmS
     }
 
     private static BmSDK.FName __name_GetPlayerChargedSoundCue;
-    /// <summary>
-    /// Function: GetPlayerChargedSoundCue
-    /// </summary>
     public unsafe override BmSDK.Engine.AkEvent GetPlayerChargedSoundCue()
     {
         if (__name_GetPlayerChargedSoundCue.Index == 0) __name_GetPlayerChargedSoundCue = new("GetPlayerChargedSoundCue");
@@ -157,9 +131,6 @@ public partial class RPawnBossVenomHenchmen : BmSDK.BmScript.RPawnBossVenom, BmS
     }
 
     private static BmSDK.FName __name_GetThugPunchedSoundCue;
-    /// <summary>
-    /// Function: GetThugPunchedSoundCue
-    /// </summary>
     public unsafe override BmSDK.Engine.AkEvent GetThugPunchedSoundCue()
     {
         if (__name_GetThugPunchedSoundCue.Index == 0) __name_GetThugPunchedSoundCue = new("GetThugPunchedSoundCue");
@@ -170,9 +141,6 @@ public partial class RPawnBossVenomHenchmen : BmSDK.BmScript.RPawnBossVenom, BmS
     }
 
     private static BmSDK.FName __name_GetPlayerPunchedSoundCue;
-    /// <summary>
-    /// Function: GetPlayerPunchedSoundCue
-    /// </summary>
     public unsafe override BmSDK.Engine.AkEvent GetPlayerPunchedSoundCue()
     {
         if (__name_GetPlayerPunchedSoundCue.Index == 0) __name_GetPlayerPunchedSoundCue = new("GetPlayerPunchedSoundCue");
@@ -183,9 +151,6 @@ public partial class RPawnBossVenomHenchmen : BmSDK.BmScript.RPawnBossVenom, BmS
     }
 
     private static BmSDK.FName __name_ChargedIntoWall;
-    /// <summary>
-    /// Function: ChargedIntoWall
-    /// </summary>
     public unsafe override void ChargedIntoWall(bool bQuickBatarang)
     {
         if (__name_ChargedIntoWall.Index == 0) __name_ChargedIntoWall = new("ChargedIntoWall");
@@ -197,9 +162,6 @@ public partial class RPawnBossVenomHenchmen : BmSDK.BmScript.RPawnBossVenom, BmS
     }
 
     private static BmSDK.FName __name_IsHenchman;
-    /// <summary>
-    /// Function: IsHenchman
-    /// </summary>
     public unsafe override bool IsHenchman()
     {
         if (__name_IsHenchman.Index == 0) __name_IsHenchman = new("IsHenchman");
@@ -210,9 +172,6 @@ public partial class RPawnBossVenomHenchmen : BmSDK.BmScript.RPawnBossVenom, BmS
     }
 
     private static BmSDK.FName __name_CreateBatmansVenomWeaponConfig;
-    /// <summary>
-    /// Function: CreateBatmansVenomWeaponConfig
-    /// </summary>
     public unsafe override void CreateBatmansVenomWeaponConfig(BmSDK.BmGame.RPawnPlayerCombat PlayerPawn)
     {
         if (__name_CreateBatmansVenomWeaponConfig.Index == 0) __name_CreateBatmansVenomWeaponConfig = new("CreateBatmansVenomWeaponConfig");
@@ -224,9 +183,6 @@ public partial class RPawnBossVenomHenchmen : BmSDK.BmScript.RPawnBossVenom, BmS
     }
 
     private static BmSDK.FName __name_GetHeartBeatType;
-    /// <summary>
-    /// Function: GetHeartBeatType
-    /// </summary>
     public unsafe override int GetHeartBeatType()
     {
         if (__name_GetHeartBeatType.Index == 0) __name_GetHeartBeatType = new("GetHeartBeatType");
@@ -237,9 +193,6 @@ public partial class RPawnBossVenomHenchmen : BmSDK.BmScript.RPawnBossVenom, BmS
     }
 
     private static BmSDK.FName __name_PostBeginPlay;
-    /// <summary>
-    /// Function: PostBeginPlay
-    /// </summary>
     public unsafe override void PostBeginPlay()
     {
         if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
@@ -249,9 +202,6 @@ public partial class RPawnBossVenomHenchmen : BmSDK.BmScript.RPawnBossVenom, BmS
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: WallCollisionEffect
-    /// </summary>
     public unsafe BmSDK.Engine.ParticleSystem WallCollisionEffect
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.ParticleSystem>(Ptr + 3884); }

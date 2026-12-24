@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: SkelControlSpline<br/>
-/// (size = 192)
-/// (flags = 142606482)
-/// </summary>
 public partial class SkelControlSpline : BmSDK.Engine.SkelControlBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,19 +70,25 @@ public partial class SkelControlSpline : BmSDK.Engine.SkelControlBase, BmSDK.IGa
         where TComponent : class, Framework.IScriptComponent<SkelControlSpline>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// Enum: ESplineControlRotMode
-    /// </summary>
     public enum ESplineControlRotMode : byte
     {
+        /// <summary>
+        /// Do not modify rotation of bones along the spline.
+        /// </summary>
         SCR_NoChange = 0,
+        /// <summary>
+        /// By applying the 'minimum' rotation needed, point the SplineBoneAxis of each bone along the direction of the spline.
+        /// </summary>
         SCR_AlongSpline = 1,
+        /// <summary>
+        /// Interpolate the rotation of each bone between the rotation of the bone at the start and end of the spline.
+        /// </summary>
         SCR_Interpolate = 2,
         SCR_MAX = 3,
     }
 
     /// <summary>
-    /// IntProperty: SplineLength
+    /// Number of bones above the active one in the hierarchy to modify to make into a smooth curve.
     /// </summary>
     public unsafe int SplineLength
     {
@@ -99,7 +97,7 @@ public partial class SkelControlSpline : BmSDK.Engine.SkelControlBase, BmSDK.IGa
     }
 
     /// <summary>
-    /// ByteProperty: SplineBoneAxis
+    /// Axis of the controlled bone (ie the end of the spline) to use as the direction for the curve.
     /// </summary>
     public unsafe BmSDK.GameObject.EAxis SplineBoneAxis
     {
@@ -108,7 +106,7 @@ public partial class SkelControlSpline : BmSDK.Engine.SkelControlBase, BmSDK.IGa
     }
 
     /// <summary>
-    /// ByteProperty: BoneRotMode
+    /// Controls how the rotation of each bone along the length of the spline is modified.
     /// </summary>
     public unsafe BmSDK.Engine.SkelControlSpline.ESplineControlRotMode BoneRotMode
     {
@@ -117,7 +115,7 @@ public partial class SkelControlSpline : BmSDK.Engine.SkelControlBase, BmSDK.IGa
     }
 
     /// <summary>
-    /// BoolProperty: bInvertSplineBoneAxis
+    /// Invert the direction we get for the start of the spline.
     /// </summary>
     public unsafe bool bInvertSplineBoneAxis
     {
@@ -126,7 +124,7 @@ public partial class SkelControlSpline : BmSDK.Engine.SkelControlBase, BmSDK.IGa
     }
 
     /// <summary>
-    /// FloatProperty: EndSplineTension
+    /// Strength of tangent at the controlled bone.
     /// </summary>
     public unsafe float EndSplineTension
     {
@@ -135,7 +133,7 @@ public partial class SkelControlSpline : BmSDK.Engine.SkelControlBase, BmSDK.IGa
     }
 
     /// <summary>
-    /// FloatProperty: StartSplineTension
+    /// Strength of tangent at the start of the chain.
     /// </summary>
     public unsafe float StartSplineTension
     {

@@ -1,12 +1,10 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: DroppedPickup<br/>
-/// (size = 444)
-/// (flags = 142606482)
+/// Pickup items.
+/// <para/>
+/// PickupFactory should be used to place items in the level. This class is for dropped inventory, which should attach
+/// itself to this pickup, and set the appropriate mesh
 /// </summary>
 public partial class DroppedPickup : BmSDK.Engine.Actor, BmSDK.IGameObject
 {
@@ -79,9 +77,6 @@ public partial class DroppedPickup : BmSDK.Engine.Actor, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_RecheckValidTouch;
-    /// <summary>
-    /// Function: RecheckValidTouch
-    /// </summary>
     public unsafe virtual void RecheckValidTouch()
     {
         if (__name_RecheckValidTouch.Index == 0) __name_RecheckValidTouch = new("RecheckValidTouch");
@@ -92,9 +87,6 @@ public partial class DroppedPickup : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_PickedUpBy;
-    /// <summary>
-    /// Function: PickedUpBy
-    /// </summary>
     public unsafe virtual void PickedUpBy(BmSDK.Engine.Pawn P)
     {
         if (__fn_PickedUpBy?.IsValid != true) __fn_PickedUpBy = this.FindFunction("PickedUpBy", true);
@@ -107,7 +99,7 @@ public partial class DroppedPickup : BmSDK.Engine.Actor, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_GiveTo;
     /// <summary>
-    /// Function: GiveTo
+    /// give pickup to player
     /// </summary>
     public unsafe virtual void GiveTo(BmSDK.Engine.Pawn P)
     {
@@ -120,9 +112,6 @@ public partial class DroppedPickup : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_Landed;
-    /// <summary>
-    /// Function: Landed
-    /// </summary>
     public unsafe override void Landed(System.Numerics.Vector3 HitNormal, BmSDK.Engine.Actor FloorActor)
     {
         if (__name_Landed.Index == 0) __name_Landed = new("Landed");
@@ -135,9 +124,6 @@ public partial class DroppedPickup : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_EncroachedBy;
-    /// <summary>
-    /// Function: EncroachedBy
-    /// </summary>
     public unsafe override void EncroachedBy(BmSDK.Engine.Actor Other)
     {
         if (__name_EncroachedBy.Index == 0) __name_EncroachedBy = new("EncroachedBy");
@@ -150,7 +136,8 @@ public partial class DroppedPickup : BmSDK.Engine.Actor, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_SetPickupParticles;
     /// <summary>
-    /// Function: SetPickupParticles
+    /// Set Pickup particles to use.
+    /// Replicated through InventoryClass to remote clients using Inventory.DroppedPickup component as default mesh.
     /// </summary>
     public unsafe virtual void SetPickupParticles(BmSDK.Engine.ParticleSystemComponent PickupParticles)
     {
@@ -164,7 +151,8 @@ public partial class DroppedPickup : BmSDK.Engine.Actor, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_SetPickupMesh;
     /// <summary>
-    /// Function: SetPickupMesh
+    /// Set Pickup mesh to use.
+    /// Replicated through InventoryClass to remote clients using Inventory.DroppedPickup component as default mesh.
     /// </summary>
     public unsafe virtual void SetPickupMesh(BmSDK.Engine.PrimitiveComponent PickupMesh)
     {
@@ -178,7 +166,7 @@ public partial class DroppedPickup : BmSDK.Engine.Actor, BmSDK.IGameObject
 
     private static BmSDK.FName __name_Reset;
     /// <summary>
-    /// Function: Reset
+    /// reset actor to initial state - used when restarting level without reloading.
     /// </summary>
     public unsafe override void Reset()
     {
@@ -190,9 +178,6 @@ public partial class DroppedPickup : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_ReplicatedEvent;
-    /// <summary>
-    /// Function: ReplicatedEvent
-    /// </summary>
     public unsafe override void ReplicatedEvent(BmSDK.FName VarName)
     {
         if (__name_ReplicatedEvent.Index == 0) __name_ReplicatedEvent = new("ReplicatedEvent");
@@ -204,9 +189,6 @@ public partial class DroppedPickup : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_Destroyed;
-    /// <summary>
-    /// Function: Destroyed
-    /// </summary>
     public unsafe override void Destroyed()
     {
         if (__name_Destroyed.Index == 0) __name_Destroyed = new("Destroyed");
@@ -217,9 +199,6 @@ public partial class DroppedPickup : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_RemoveFromNavigation;
-    /// <summary>
-    /// Function: RemoveFromNavigation
-    /// </summary>
     public unsafe virtual void RemoveFromNavigation()
     {
         if (__fn_RemoveFromNavigation?.IsValid != true) __fn_RemoveFromNavigation = this.FindFunction("RemoveFromNavigation", true);
@@ -238,7 +217,7 @@ public partial class DroppedPickup : BmSDK.Engine.Actor, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_AddToNavigation;
     /// <summary>
-    /// Function: AddToNavigation
+    /// cache dropped inventory in navigation network
     /// </summary>
     public unsafe virtual void AddToNavigation()
     {
@@ -257,7 +236,7 @@ public partial class DroppedPickup : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: Inventory
+    /// the dropped inventory item which spawned this pickup
     /// </summary>
     public unsafe BmSDK.Engine.Inventory Inventory
     {
@@ -266,7 +245,7 @@ public partial class DroppedPickup : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ClassProperty: InventoryClass
+    /// Class of the inventory object to pickup
     /// </summary>
     public unsafe BmSDK.Class InventoryClass
     {
@@ -275,7 +254,7 @@ public partial class DroppedPickup : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: PickupCache
+    /// navigationpoint this pickup is attached to
     /// </summary>
     public unsafe BmSDK.Engine.NavigationPoint PickupCache
     {
@@ -283,9 +262,6 @@ public partial class DroppedPickup : BmSDK.Engine.Actor, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 436); }
     }
 
-    /// <summary>
-    /// BoolProperty: bFadeOut
-    /// </summary>
     public unsafe bool bFadeOut
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 440) & 1) != 0; }

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RAEC_Casualty_Sub_CheckCas<br/>
-/// (size = 464)
-/// (flags = 8388626)
-/// </summary>
 public partial class RAEC_Casualty_Sub_CheckCas : BmSDK.BmGame.RAEC_Casualty_Sub_Centre, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RAEC_Casualty_Sub_CheckCas : BmSDK.BmGame.RAEC_Casualty_Sub
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_StartDisperse;
-    /// <summary>
-    /// Function: StartDisperse
-    /// </summary>
     public unsafe override void StartDisperse()
     {
         if (__name_StartDisperse.Index == 0) __name_StartDisperse = new("StartDisperse");
@@ -92,9 +81,6 @@ public partial class RAEC_Casualty_Sub_CheckCas : BmSDK.BmGame.RAEC_Casualty_Sub
     }
 
     private static BmSDK.FName __name_HasDoneConsole;
-    /// <summary>
-    /// Function: HasDoneConsole
-    /// </summary>
     public unsafe override bool HasDoneConsole()
     {
         if (__name_HasDoneConsole.Index == 0) __name_HasDoneConsole = new("HasDoneConsole");
@@ -105,9 +91,6 @@ public partial class RAEC_Casualty_Sub_CheckCas : BmSDK.BmGame.RAEC_Casualty_Sub
     }
 
     private static BmSDK.FName __name_IsAtCasualty;
-    /// <summary>
-    /// Function: IsAtCasualty
-    /// </summary>
     public unsafe override bool IsAtCasualty()
     {
         if (__name_IsAtCasualty.Index == 0) __name_IsAtCasualty = new("IsAtCasualty");
@@ -118,9 +101,6 @@ public partial class RAEC_Casualty_Sub_CheckCas : BmSDK.BmGame.RAEC_Casualty_Sub
     }
 
     private static BmSDK.FName __name_HasDoneDiscoverGesture;
-    /// <summary>
-    /// Function: HasDoneDiscoverGesture
-    /// </summary>
     public unsafe override bool HasDoneDiscoverGesture()
     {
         if (__name_HasDoneDiscoverGesture.Index == 0) __name_HasDoneDiscoverGesture = new("HasDoneDiscoverGesture");
@@ -131,9 +111,6 @@ public partial class RAEC_Casualty_Sub_CheckCas : BmSDK.BmGame.RAEC_Casualty_Sub
     }
 
     private static BmSDK.FName __name_AssignCasualty;
-    /// <summary>
-    /// Function: AssignCasualty
-    /// </summary>
     public unsafe override void AssignCasualty(BmSDK.BmGame.RPawnVillain NewCas)
     {
         if (__name_AssignCasualty.Index == 0) __name_AssignCasualty = new("AssignCasualty");
@@ -145,9 +122,6 @@ public partial class RAEC_Casualty_Sub_CheckCas : BmSDK.BmGame.RAEC_Casualty_Sub
     }
 
     private static BmSDK.FName __name_NotifyEvent;
-    /// <summary>
-    /// Function: NotifyEvent
-    /// </summary>
     public unsafe override void NotifyEvent(BmSDK.BmGame.RBMAIController EventCon, BmSDK.BmGame.RBMAIAction EventAction, BmSDK.FString EventType)
     {
         if (__name_NotifyEvent.Index == 0) __name_NotifyEvent = new("NotifyEvent");
@@ -161,9 +135,6 @@ public partial class RAEC_Casualty_Sub_CheckCas : BmSDK.BmGame.RAEC_Casualty_Sub
     }
 
     private static BmSDK.FName __name_NotifyFailed;
-    /// <summary>
-    /// Function: NotifyFailed
-    /// </summary>
     public unsafe override void NotifyFailed(BmSDK.BmGame.RBMAIController FinishedCon, BmSDK.BmGame.RBMAIAction FinishedAction)
     {
         if (__name_NotifyFailed.Index == 0) __name_NotifyFailed = new("NotifyFailed");
@@ -176,9 +147,6 @@ public partial class RAEC_Casualty_Sub_CheckCas : BmSDK.BmGame.RAEC_Casualty_Sub
     }
 
     private static BmSDK.FName __name_NotifyFinished;
-    /// <summary>
-    /// Function: NotifyFinished
-    /// </summary>
     public unsafe override void NotifyFinished(BmSDK.BmGame.RBMAIController FinishedCon, BmSDK.BmGame.RBMAIAction FinishedAction)
     {
         if (__name_NotifyFinished.Index == 0) __name_NotifyFinished = new("NotifyFinished");
@@ -191,9 +159,6 @@ public partial class RAEC_Casualty_Sub_CheckCas : BmSDK.BmGame.RAEC_Casualty_Sub
     }
 
     private static BmSDK.FName __name_GetThoughts;
-    /// <summary>
-    /// Function: GetThoughts
-    /// </summary>
     public unsafe override void GetThoughts(out BmSDK.TArray<BmSDK.Engine.Actor.FThought> ThoughtList)
     {
         if (__name_GetThoughts.Index == 0) __name_GetThoughts = new("GetThoughts");
@@ -204,18 +169,12 @@ public partial class RAEC_Casualty_Sub_CheckCas : BmSDK.BmGame.RAEC_Casualty_Sub
         return;
     }
 
-    /// <summary>
-    /// BoolProperty: bIsAtCasualty
-    /// </summary>
     public unsafe bool bIsAtCasualty
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 460) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 460); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 460); }
     }
 
-    /// <summary>
-    /// BoolProperty: bConsoleFinished
-    /// </summary>
     public unsafe bool bConsoleFinished
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 460) & 2) != 0; }

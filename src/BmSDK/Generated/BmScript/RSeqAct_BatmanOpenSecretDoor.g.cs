@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RSeqAct_BatmanOpenSecretDoor<br/>
-/// (size = 256)
-/// (flags = 8210)
-/// </summary>
 public partial class RSeqAct_BatmanOpenSecretDoor : BmSDK.Engine.SeqAct_Latent, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RSeqAct_BatmanOpenSecretDoor : BmSDK.Engine.SeqAct_Latent, 
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_Update;
-    /// <summary>
-    /// Function: Update
-    /// </summary>
     public unsafe override bool Update(float DeltaTime)
     {
         if (__name_Update.Index == 0) __name_Update = new("Update");
@@ -93,9 +82,6 @@ public partial class RSeqAct_BatmanOpenSecretDoor : BmSDK.Engine.SeqAct_Latent, 
     }
 
     private static BmSDK.Function __fn_GetObjClassVersion;
-    /// <summary>
-    /// Function: GetObjClassVersion
-    /// </summary>
     public unsafe static int GetObjClassVersion()
     {
         if (__fn_GetObjClassVersion?.IsValid != true) __fn_GetObjClassVersion = StaticClass().DefaultObject.FindFunction("GetObjClassVersion", true);
@@ -106,9 +92,6 @@ public partial class RSeqAct_BatmanOpenSecretDoor : BmSDK.Engine.SeqAct_Latent, 
     }
 
     private static BmSDK.Function __fn_ExitAction;
-    /// <summary>
-    /// Function: ExitAction
-    /// </summary>
     public unsafe virtual void ExitAction()
     {
         if (__fn_ExitAction?.IsValid != true) __fn_ExitAction = this.FindFunction("ExitAction", true);
@@ -119,9 +102,6 @@ public partial class RSeqAct_BatmanOpenSecretDoor : BmSDK.Engine.SeqAct_Latent, 
     }
 
     private static BmSDK.Function __fn_ActivateAnims;
-    /// <summary>
-    /// Function: ActivateAnims
-    /// </summary>
     public unsafe virtual void ActivateAnims()
     {
         if (__fn_ActivateAnims?.IsValid != true) __fn_ActivateAnims = this.FindFunction("ActivateAnims", true);
@@ -131,72 +111,48 @@ public partial class RSeqAct_BatmanOpenSecretDoor : BmSDK.Engine.SeqAct_Latent, 
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: Player
-    /// </summary>
     public unsafe BmSDK.BmGame.RPlayerController Player
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPlayerController>(Ptr + 220); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 220); }
     }
 
-    /// <summary>
-    /// ObjectProperty: PPawn
-    /// </summary>
     public unsafe BmSDK.BmGame.RPawnPlayer PPawn
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPawnPlayer>(Ptr + 224); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 224); }
     }
 
-    /// <summary>
-    /// NameProperty: PCState
-    /// </summary>
     public unsafe BmSDK.FName PCState
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 228); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 228); }
     }
 
-    /// <summary>
-    /// ObjectProperty: StartActor
-    /// </summary>
     public unsafe BmSDK.Engine.Actor StartActor
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Actor>(Ptr + 236); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 236); }
     }
 
-    /// <summary>
-    /// ObjectProperty: BMAnimset
-    /// </summary>
     public unsafe BmSDK.Engine.AnimSet BMAnimset
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AnimSet>(Ptr + 240); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 240); }
     }
 
-    /// <summary>
-    /// ObjectProperty: Ninja
-    /// </summary>
     public unsafe BmSDK.BmScript.RPawnVillainNinjaSecretDoor Ninja
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmScript.RPawnVillainNinjaSecretDoor>(Ptr + 244); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 244); }
     }
 
-    /// <summary>
-    /// BoolProperty: bDoneExitOut
-    /// </summary>
     public unsafe bool bDoneExitOut
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 248) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 248); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 248); }
     }
 
-    /// <summary>
-    /// FloatProperty: ExitTime
-    /// </summary>
     public unsafe float ExitTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 252); }

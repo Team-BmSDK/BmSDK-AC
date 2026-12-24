@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RSeqAct_InfiniteCombatStats<br/>
-/// (size = 232)
-/// (flags = 8210)
-/// </summary>
 public partial class RSeqAct_InfiniteCombatStats : BmSDK.BmScript.RSeqAct_StartCombatChallengeStats, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

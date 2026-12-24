@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: Canvas<br/>
-/// (size = 132)
-/// (flags = 134217882)
+/// A drawing canvas.
 /// </summary>
 public partial class Canvas : BmSDK.GameObject, BmSDK.IGameObject
 {
@@ -79,9 +74,6 @@ public partial class Canvas : BmSDK.GameObject, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_SetDrawColor;
-    /// <summary>
-    /// Function: SetDrawColor
-    /// </summary>
     public unsafe virtual void SetDrawColor(byte R, byte G, byte B, byte A = default)
     {
         if (__fn_SetDrawColor?.IsValid != true) __fn_SetDrawColor = this.FindFunction("SetDrawColor", true);
@@ -103,9 +95,6 @@ public partial class Canvas : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_DrawBox;
-    /// <summary>
-    /// Function: DrawBox
-    /// </summary>
     public unsafe virtual void DrawBox(float Width, float Height)
     {
         if (__fn_DrawBox?.IsValid != true) __fn_DrawBox = this.FindFunction("DrawBox", true);
@@ -118,9 +107,6 @@ public partial class Canvas : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_DrawRect;
-    /// <summary>
-    /// Function: DrawRect
-    /// </summary>
     public unsafe virtual void DrawRect(float RectX, float RectY, BmSDK.Engine.Texture Tex = default)
     {
         if (__fn_DrawRect?.IsValid != true) __fn_DrawRect = this.FindFunction("DrawRect", true);
@@ -134,9 +120,6 @@ public partial class Canvas : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_SetPos;
-    /// <summary>
-    /// Function: SetPos
-    /// </summary>
     public unsafe virtual void SetPos(float PosX, float PosY, float PosZ = default)
     {
         if (__fn_SetPos?.IsValid != true) __fn_SetPos = this.FindFunction("SetPos", true);
@@ -158,7 +141,7 @@ public partial class Canvas : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_Reset;
     /// <summary>
-    /// Function: Reset
+    /// UnrealScript functions.
     /// </summary>
     public unsafe virtual void Reset(bool bKeepOrigin = default)
     {
@@ -171,9 +154,6 @@ public partial class Canvas : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_WorldToPixel;
-    /// <summary>
-    /// Function: WorldToPixel
-    /// </summary>
     public unsafe virtual bool WorldToPixel(System.Numerics.Vector3 InPosition, out System.Numerics.Vector3 OutPosition)
     {
         if (__fn_WorldToPixel?.IsValid != true) __fn_WorldToPixel = this.FindFunction("WorldToPixel", true);
@@ -194,7 +174,7 @@ public partial class Canvas : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_Project;
     /// <summary>
-    /// Function: Project
+    /// Convert a 3D vector to a 2D screen coords.
     /// </summary>
     public unsafe virtual System.Numerics.Vector3 Project(System.Numerics.Vector3 Location)
     {
@@ -214,9 +194,6 @@ public partial class Canvas : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_DrawTextRA;
-    /// <summary>
-    /// Function: DrawTextRA
-    /// </summary>
     public unsafe virtual void DrawTextRA(BmSDK.FString Text, bool CR = default)
     {
         if (__fn_DrawTextRA?.IsValid != true) __fn_DrawTextRA = this.FindFunction("DrawTextRA", true);
@@ -229,9 +206,6 @@ public partial class Canvas : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_DrawText;
-    /// <summary>
-    /// Function: DrawText
-    /// </summary>
     public unsafe virtual void DrawText(BmSDK.FString Text, bool CR, float XScale, float YScale, out BmSDK.Engine.Canvas.FFontRenderInfo RenderInfo)
     {
         if (__fn_DrawText?.IsValid != true) __fn_DrawText = this.FindFunction("DrawText", true);
@@ -255,7 +229,7 @@ public partial class Canvas : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_TextSize;
     /// <summary>
-    /// Function: TextSize
+    /// Clipped!
     /// </summary>
     public unsafe virtual void TextSize(BmSDK.FString String, out float XL, out float YL)
     {
@@ -278,7 +252,7 @@ public partial class Canvas : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_StrLen;
     /// <summary>
-    /// Function: StrLen
+    /// Wrapped!
     /// </summary>
     public unsafe virtual void StrLen(BmSDK.FString String, out float XL, out float YL)
     {
@@ -300,9 +274,6 @@ public partial class Canvas : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_DrawRotatedMaterialTile;
-    /// <summary>
-    /// Function: DrawRotatedMaterialTile
-    /// </summary>
     public unsafe virtual void DrawRotatedMaterialTile(BmSDK.Engine.MaterialInterface Mat, BmSDK.Rotator Rotation, float XL, float YL, float U = default, float V = default, float UL = default, float VL = default, float AnchorX = default, float AnchorY = default)
     {
         if (__fn_DrawRotatedMaterialTile?.IsValid != true) __fn_DrawRotatedMaterialTile = this.FindFunction("DrawRotatedMaterialTile", true);
@@ -331,8 +302,32 @@ public partial class Canvas : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_DrawMaterialTile;
     /// <summary>
-    /// Function: DrawMaterialTile
+    /// Draws the emissive channel of a material to an axis-aligned quad at CurX,CurY.
     /// </summary>
+    /// <param name="Mat">
+    /// The material which contains the emissive expression to render.
+    /// </param>
+    /// <param name="XL">
+    /// The width of the quad in pixels.
+    /// </param>
+    /// <param name="YL">
+    /// The height of the quad in pixels.
+    /// </param>
+    /// <param name="U">
+    /// The U coordinate of the quad's upper left corner, in normalized coordinates.
+    /// </param>
+    /// <param name="V">
+    /// The V coordinate of the quad's upper left corner, in normalized coordinates.
+    /// </param>
+    /// <param name="UL">
+    /// The range of U coordinates which is mapped to the quad.
+    /// </param>
+    /// <param name="VL">
+    /// The range of V coordinates which is mapped to the quad.
+    /// </param>
+    /// <param name="bClipTile">
+    /// Whether to clip the texture (FALSE by default).
+    /// </param>
     public unsafe virtual void DrawMaterialTile(BmSDK.Engine.MaterialInterface Mat, float XL, float YL, float U = default, float V = default, float UL = default, float VL = default, bool bClipTile = default)
     {
         if (__fn_DrawMaterialTile?.IsValid != true) __fn_DrawMaterialTile = this.FindFunction("DrawMaterialTile", true);
@@ -359,8 +354,32 @@ public partial class Canvas : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_DrawTile;
     /// <summary>
-    /// Function: DrawTile
+    /// Draws a texture to an axis-aligned quad at CurX,CurY.
     /// </summary>
+    /// <param name="Tex">
+    /// The texture to render.
+    /// </param>
+    /// <param name="XL">
+    /// The width of the quad in pixels.
+    /// </param>
+    /// <param name="YL">
+    /// The height of the quad in pixels.
+    /// </param>
+    /// <param name="U">
+    /// The U coordinate of the quad's upper left corner, in normalized coordinates.
+    /// </param>
+    /// <param name="V">
+    /// The V coordinate of the quad's upper left corner, in normalized coordinates.
+    /// </param>
+    /// <param name="UL">
+    /// The range of U coordinates which is mapped to the quad.
+    /// </param>
+    /// <param name="VL">
+    /// The range of V coordinates which is mapped to the quad.
+    /// </param>
+    /// <param name="LColor">
+    /// Color to colorize this texture.
+    /// </param>
     public unsafe virtual void DrawTile(BmSDK.Engine.Texture Tex, float XL, float YL, float U, float V, float UL, float VL, BmSDK.GameObject.FLinearColor LColor = default, bool ClipTile = default, BmSDK.Engine.EngineTypes.EBlendMode Blend = default)
     {
         if (__fn_DrawTile?.IsValid != true) __fn_DrawTile = this.FindFunction("DrawTile", true);
@@ -388,13 +407,13 @@ public partial class Canvas : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FWrappedStringElement
+    /// Used by UUIString::WrapString to track information about each line that is generated as the result of wrapping.
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 20)]
     public partial record struct FWrappedStringElement
     {
         /// <summary>
-        /// StrProperty: Value
+        /// the string associated with this line
         /// </summary>
         public unsafe BmSDK.FString Value
         {
@@ -403,7 +422,7 @@ public partial class Canvas : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// StructProperty: LineExtent
+        /// the size (in pixels) that it will take to render this string
         /// </summary>
         public unsafe System.Numerics.Vector2 LineExtent
         {
@@ -413,13 +432,13 @@ public partial class Canvas : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FTextSizingParameters
+    /// General purpose data structure for grouping all parameters needed when sizing or wrapping a string
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 40)]
     public partial record struct FTextSizingParameters
     {
         /// <summary>
-        /// FloatProperty: DrawX
+        /// a pixel value representing the horizontal screen location to begin rendering the string
         /// </summary>
         public unsafe float DrawX
         {
@@ -428,7 +447,7 @@ public partial class Canvas : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// FloatProperty: DrawY
+        /// a pixel value representing the vertical screen location to begin rendering the string
         /// </summary>
         public unsafe float DrawY
         {
@@ -437,7 +456,7 @@ public partial class Canvas : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// FloatProperty: DrawXL
+        /// a pixel value representing the width of the area available for rendering the string
         /// </summary>
         public unsafe float DrawXL
         {
@@ -446,7 +465,7 @@ public partial class Canvas : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// FloatProperty: DrawYL
+        /// a pixel value representing the height of the area available for rendering the string
         /// </summary>
         public unsafe float DrawYL
         {
@@ -455,7 +474,8 @@ public partial class Canvas : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// StructProperty: Scaling
+        /// A value between 0.0 and 1.0, which represents how much the width/height should be scaled,
+        /// where 1.0 represents 100% scaling.
         /// </summary>
         public unsafe System.Numerics.Vector2 Scaling
         {
@@ -464,7 +484,7 @@ public partial class Canvas : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// ObjectProperty: DrawFont
+        /// the font to use for sizing/wrapping the string
         /// </summary>
         public unsafe BmSDK.Engine.Font DrawFont
         {
@@ -473,7 +493,7 @@ public partial class Canvas : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// StructProperty: SpacingAdjust
+        /// Horizontal spacing adjustment between characters and vertical spacing adjustment between wrapped lines
         /// </summary>
         public unsafe System.Numerics.Vector2 SpacingAdjust
         {
@@ -482,7 +502,7 @@ public partial class Canvas : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// FloatProperty: ViewportHeight
+        /// the current height of the viewport; needed to support multifont
         /// </summary>
         public unsafe float ViewportHeight
         {
@@ -492,7 +512,7 @@ public partial class Canvas : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: Font
+    /// Font for DrawText.
     /// </summary>
     public unsafe BmSDK.Engine.Font Font
     {
@@ -501,7 +521,7 @@ public partial class Canvas : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: OrgX
+    /// Origin for drawing.
     /// </summary>
     public unsafe float OrgX
     {
@@ -510,7 +530,7 @@ public partial class Canvas : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: OrgY
+    /// Origin for drawing.
     /// </summary>
     public unsafe float OrgY
     {
@@ -519,7 +539,7 @@ public partial class Canvas : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: ClipX
+    /// Bottom right clipping region.
     /// </summary>
     public unsafe float ClipX
     {
@@ -528,7 +548,7 @@ public partial class Canvas : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: ClipY
+    /// Bottom right clipping region.
     /// </summary>
     public unsafe float ClipY
     {
@@ -537,7 +557,7 @@ public partial class Canvas : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: CurX
+    /// Current position for drawing. Always use SetPos to set these
     /// </summary>
     public unsafe float CurX
     {
@@ -546,7 +566,7 @@ public partial class Canvas : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: CurY
+    /// Current position for drawing. Always use SetPos to set these
     /// </summary>
     public unsafe float CurY
     {
@@ -555,7 +575,7 @@ public partial class Canvas : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: CurZ
+    /// Current position for drawing. Always use SetPos to set these
     /// </summary>
     public unsafe float CurZ
     {
@@ -564,7 +584,7 @@ public partial class Canvas : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: CurYL
+    /// Largest Y size since DrawText.
     /// </summary>
     public unsafe float CurYL
     {
@@ -573,13 +593,13 @@ public partial class Canvas : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StructProperty: DrawColor
+    /// Color for drawing.
     /// </summary>
     public unsafe ref BmSDK.GameObject.FColor DrawColor
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FColor>(Ptr + 80);
 
     /// <summary>
-    /// BoolProperty: bCenter
+    /// Whether to center the text.
     /// </summary>
     public unsafe bool bCenter
     {
@@ -588,7 +608,7 @@ public partial class Canvas : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bNoSmooth
+    /// Don't bilinear filter.
     /// </summary>
     public unsafe bool bNoSmooth
     {
@@ -597,7 +617,7 @@ public partial class Canvas : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// IntProperty: SizeX
+    /// Zero-based actual dimensions.
     /// </summary>
     public unsafe int SizeX
     {
@@ -606,7 +626,7 @@ public partial class Canvas : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// IntProperty: SizeY
+    /// Zero-based actual dimensions.
     /// </summary>
     public unsafe int SizeY
     {
@@ -614,33 +634,21 @@ public partial class Canvas : BmSDK.GameObject, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 92); }
     }
 
-    /// <summary>
-    /// StructProperty: Canvas
-    /// </summary>
     public unsafe System.IntPtr _Canvas
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<System.IntPtr>(Ptr + 96); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 96); }
     }
 
-    /// <summary>
-    /// StructProperty: SceneView
-    /// </summary>
     public unsafe System.IntPtr SceneView
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<System.IntPtr>(Ptr + 100); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 100); }
     }
 
-    /// <summary>
-    /// StructProperty: ColorModulate
-    /// </summary>
     public unsafe ref BmSDK.GameObject.FPlane ColorModulate
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FPlane>(Ptr + 112);
 
-    /// <summary>
-    /// ObjectProperty: DefaultTexture
-    /// </summary>
     public unsafe BmSDK.Engine.Texture2D DefaultTexture
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Texture2D>(Ptr + 128); }
@@ -648,13 +656,13 @@ public partial class Canvas : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FCanvasUVTri
+    /// Simple 2d triangle with UVs
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 48)]
     public partial record struct FCanvasUVTri
     {
         /// <summary>
-        /// StructProperty: V0_Pos
+        /// Position of first vertex
         /// </summary>
         public unsafe System.Numerics.Vector2 V0_Pos
         {
@@ -663,7 +671,7 @@ public partial class Canvas : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// StructProperty: V0_UV
+        /// UV of first vertex
         /// </summary>
         public unsafe System.Numerics.Vector2 V0_UV
         {
@@ -672,7 +680,7 @@ public partial class Canvas : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// StructProperty: V1_Pos
+        /// Position of second vertex
         /// </summary>
         public unsafe System.Numerics.Vector2 V1_Pos
         {
@@ -681,7 +689,7 @@ public partial class Canvas : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// StructProperty: V1_UV
+        /// UV of second vertex
         /// </summary>
         public unsafe System.Numerics.Vector2 V1_UV
         {
@@ -690,7 +698,7 @@ public partial class Canvas : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// StructProperty: V2_Pos
+        /// Position of third vertex
         /// </summary>
         public unsafe System.Numerics.Vector2 V2_Pos
         {
@@ -699,7 +707,7 @@ public partial class Canvas : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// StructProperty: V2_UV
+        /// UV of third vertex
         /// </summary>
         public unsafe System.Numerics.Vector2 V2_UV
         {
@@ -709,13 +717,13 @@ public partial class Canvas : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FFontRenderInfo
+    /// information used in font rendering
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 40)]
     public partial record struct FFontRenderInfo
     {
         /// <summary>
-        /// BoolProperty: bClipText
+        /// whether to clip text
         /// </summary>
         public unsafe bool bClipText
         {
@@ -724,7 +732,7 @@ public partial class Canvas : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bEnableShadow
+        /// whether to turn on shadowing
         /// </summary>
         public unsafe bool bEnableShadow
         {
@@ -733,7 +741,7 @@ public partial class Canvas : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// StructProperty: GlowInfo
+        /// depth field glow parameters (only usable if font was imported with a depth field)
         /// </summary>
         public unsafe BmSDK.Engine.Canvas.FDepthFieldGlowInfo GlowInfo
         {
@@ -743,13 +751,13 @@ public partial class Canvas : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FDepthFieldGlowInfo
+    /// info for glow when using depth field rendering
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 36)]
     public partial record struct FDepthFieldGlowInfo
     {
         /// <summary>
-        /// BoolProperty: bEnableGlow
+        /// whether to turn on the outline glow (depth field fonts only)
         /// </summary>
         public unsafe bool bEnableGlow
         {
@@ -758,7 +766,7 @@ public partial class Canvas : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// StructProperty: GlowColor
+        /// base color to use for the glow
         /// </summary>
         public unsafe BmSDK.GameObject.FLinearColor GlowColor
         {
@@ -767,7 +775,8 @@ public partial class Canvas : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// StructProperty: GlowOuterRadius
+        /// if bEnableGlow, outline glow outer radius (0 to 1, 0.5 is edge of character silhouette)
+        /// glow influence will be 0 at GlowOuterRadius.X and 1 at GlowOuterRadius.Y
         /// </summary>
         public unsafe System.Numerics.Vector2 GlowOuterRadius
         {
@@ -776,7 +785,8 @@ public partial class Canvas : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// StructProperty: GlowInnerRadius
+        /// if bEnableGlow, outline glow inner radius (0 to 1, 0.5 is edge of character silhouette)
+        /// glow influence will be 1 at GlowInnerRadius.X and 0 at GlowInnerRadius.Y
         /// </summary>
         public unsafe System.Numerics.Vector2 GlowInnerRadius
         {
@@ -786,13 +796,13 @@ public partial class Canvas : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FCanvasIcon
+    /// Holds texture information with UV coordinates as well.
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 20)]
     public partial record struct FCanvasIcon
     {
         /// <summary>
-        /// ObjectProperty: Texture
+        /// Source texture
         /// </summary>
         public unsafe BmSDK.Engine.Texture Texture
         {
@@ -801,7 +811,7 @@ public partial class Canvas : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// FloatProperty: U
+        /// UV coords
         /// </summary>
         public unsafe float U
         {
@@ -810,7 +820,7 @@ public partial class Canvas : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// FloatProperty: V
+        /// UV coords
         /// </summary>
         public unsafe float V
         {
@@ -819,7 +829,7 @@ public partial class Canvas : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// FloatProperty: UL
+        /// UV coords
         /// </summary>
         public unsafe float UL
         {
@@ -828,7 +838,7 @@ public partial class Canvas : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// FloatProperty: VL
+        /// UV coords
         /// </summary>
         public unsafe float VL
         {

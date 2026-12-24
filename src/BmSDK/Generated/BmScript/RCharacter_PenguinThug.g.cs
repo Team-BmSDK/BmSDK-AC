@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RCharacter_PenguinThug<br/>
-/// (size = 556)
-/// (flags = 67108882)
-/// </summary>
 public partial class RCharacter_PenguinThug : BmSDK.BmGame.RCharacter_PenguinThugBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

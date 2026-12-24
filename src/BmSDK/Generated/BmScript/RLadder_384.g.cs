@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RLadder_384<br/>
-/// (size = 560)
-/// (flags = 8389138)
-/// </summary>
 public partial class RLadder_384 : BmSDK.BmGame.RLadder, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

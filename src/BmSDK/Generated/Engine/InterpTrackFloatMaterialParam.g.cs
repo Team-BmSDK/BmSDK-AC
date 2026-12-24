@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: InterpTrackFloatMaterialParam<br/>
-/// (size = 212)
-/// (flags = 142614674)
-/// </summary>
 public partial class InterpTrackFloatMaterialParam : BmSDK.Engine.InterpTrackFloatBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,7 +71,8 @@ public partial class InterpTrackFloatMaterialParam : BmSDK.Engine.InterpTrackFlo
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// ArrayProperty: Materials
+    /// materials whose parameters we want to change and the references to those materials
+    /// that need to be given MICs in the same level, compiled at save time
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.EngineTypes.FMaterialReferenceList> Materials
     {
@@ -87,9 +80,6 @@ public partial class InterpTrackFloatMaterialParam : BmSDK.Engine.InterpTrackFlo
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 184); }
     }
 
-    /// <summary>
-    /// ObjectProperty: Material
-    /// </summary>
     public unsafe BmSDK.Engine.MaterialInterface Material
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.MaterialInterface>(Ptr + 196); }
@@ -97,7 +87,7 @@ public partial class InterpTrackFloatMaterialParam : BmSDK.Engine.InterpTrackFlo
     }
 
     /// <summary>
-    /// NameProperty: ParamName
+    /// Name of parameter in the MaterialInstance which this track will modify over time.
     /// </summary>
     public unsafe BmSDK.FName ParamName
     {
@@ -106,7 +96,8 @@ public partial class InterpTrackFloatMaterialParam : BmSDK.Engine.InterpTrackFlo
     }
 
     /// <summary>
-    /// BoolProperty: bNeedsMaterialRefsUpdate
+    /// Compatibility: indicates we need to gather material references on first use
+    /// (can't do in PostLoad() because Actors initialize components array in their own PostLoad() which might not have been called yet)
     /// </summary>
     public unsafe bool bNeedsMaterialRefsUpdate
     {

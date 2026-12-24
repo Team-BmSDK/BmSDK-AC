@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RMissingHostageAIMarker<br/>
-/// (size = 444)
-/// (flags = 142606482)
-/// </summary>
 public partial class RMissingHostageAIMarker : BmSDK.Engine.Actor, BmSDK.BmGame.RSpotableInterface, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RMissingHostageAIMarker : BmSDK.Engine.Actor, BmSDK.BmGame.
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_GetGlanceScore;
-    /// <summary>
-    /// Function: GetGlanceScore
-    /// </summary>
     public unsafe virtual int GetGlanceScore()
     {
         if (__fn_GetGlanceScore?.IsValid != true) __fn_GetGlanceScore = this.FindFunction("GetGlanceScore", true);
@@ -92,9 +81,6 @@ public partial class RMissingHostageAIMarker : BmSDK.Engine.Actor, BmSDK.BmGame.
     }
 
     private static BmSDK.Function __fn_EventFinished;
-    /// <summary>
-    /// Function: EventFinished
-    /// </summary>
     public unsafe virtual void EventFinished()
     {
         if (__fn_EventFinished?.IsValid != true) __fn_EventFinished = this.FindFunction("EventFinished", true);
@@ -105,9 +91,6 @@ public partial class RMissingHostageAIMarker : BmSDK.Engine.Actor, BmSDK.BmGame.
     }
 
     private static BmSDK.Function __fn_MissingHostageNoticedBy;
-    /// <summary>
-    /// Function: MissingHostageNoticedBy
-    /// </summary>
     public unsafe virtual void MissingHostageNoticedBy(BmSDK.BmGame.RBMAIController Spotter)
     {
         if (__fn_MissingHostageNoticedBy?.IsValid != true) __fn_MissingHostageNoticedBy = this.FindFunction("MissingHostageNoticedBy", true);
@@ -119,9 +102,6 @@ public partial class RMissingHostageAIMarker : BmSDK.Engine.Actor, BmSDK.BmGame.
     }
 
     private static BmSDK.FName __name_PostBeginPlay;
-    /// <summary>
-    /// Function: PostBeginPlay
-    /// </summary>
     public unsafe override void PostBeginPlay()
     {
         if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
@@ -131,36 +111,24 @@ public partial class RMissingHostageAIMarker : BmSDK.Engine.Actor, BmSDK.BmGame.
         return;
     }
 
-    /// <summary>
-    /// StructProperty: VfTable_IRSpotableInterface
-    /// </summary>
     public unsafe System.IntPtr VfTable_IRSpotableInterface
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<System.IntPtr>(Ptr + 428); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 428); }
     }
 
-    /// <summary>
-    /// ComponentProperty: RoomState
-    /// </summary>
     public unsafe BmSDK.BmGame.RBMRoomAIState RoomState
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RBMRoomAIState>(Ptr + 432); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 432); }
     }
 
-    /// <summary>
-    /// ObjectProperty: EventCoordinator
-    /// </summary>
     public unsafe BmSDK.BmGame.RAEC_MissingHostage EventCoordinator
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RAEC_MissingHostage>(Ptr + 436); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 436); }
     }
 
-    /// <summary>
-    /// BoolProperty: bHasBeenSeen
-    /// </summary>
     public unsafe bool bHasBeenSeen
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 440) & 1) != 0; }

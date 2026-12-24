@@ -1,12 +1,8 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: SceneCaptureCubeMapActor<br/>
-/// (size = 444)
-/// (flags = 142606994)
+/// Place this actor in the level iot capture it to a cube map render target texture.
+/// Uses a Cube map scene capture component
 /// </summary>
 public partial class SceneCaptureCubeMapActor : BmSDK.Engine.SceneCaptureActor, BmSDK.IGameObject
 {
@@ -79,7 +75,7 @@ public partial class SceneCaptureCubeMapActor : BmSDK.Engine.SceneCaptureActor, 
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// ComponentProperty: StaticMesh
+    /// for visualizing the cube capture
     /// </summary>
     public unsafe BmSDK.Engine.StaticMeshComponent StaticMesh
     {
@@ -88,7 +84,7 @@ public partial class SceneCaptureCubeMapActor : BmSDK.Engine.SceneCaptureActor, 
     }
 
     /// <summary>
-    /// ObjectProperty: CubeMaterialInst
+    /// material instance used to apply the target texture to the static mesh
     /// </summary>
     public unsafe BmSDK.Engine.MaterialInstanceConstant CubeMaterialInst
     {

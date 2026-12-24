@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// ABSTRACT Class: RPawnVillainGunPredBase<br/>
-/// (size = 3612)
-/// (flags = 10485815)
-/// </summary>
 public partial class RPawnVillainGunPredBase : BmSDK.BmGame.RPawnVillainGunBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -74,9 +66,6 @@ public partial class RPawnVillainGunPredBase : BmSDK.BmGame.RPawnVillainGunBase,
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_CreateCorePanicWeaponConfig;
-    /// <summary>
-    /// Function: CreateCorePanicWeaponConfig
-    /// </summary>
     public unsafe virtual BmSDK.BmGame.RWeaponConfig CreateCorePanicWeaponConfig(BmSDK.GameObject NewOwner, BmSDK.Engine.AnimSet AnimSet1, BmSDK.Engine.AnimSet AnimSet2, BmSDK.Engine.AnimSet AnimSet3, BmSDK.Engine.AnimSet TurnAnimSet2)
     {
         if (__fn_CreateCorePanicWeaponConfig?.IsValid != true) __fn_CreateCorePanicWeaponConfig = this.FindFunction("CreateCorePanicWeaponConfig", true);
@@ -92,9 +81,6 @@ public partial class RPawnVillainGunPredBase : BmSDK.BmGame.RPawnVillainGunBase,
     }
 
     private static BmSDK.Function __fn_CreateHitReactionWeaponConfigForGun;
-    /// <summary>
-    /// Function: CreateHitReactionWeaponConfigForGun
-    /// </summary>
     public unsafe virtual BmSDK.BmGame.RWeaponConfig CreateHitReactionWeaponConfigForGun(BmSDK.GameObject NewOwner, BmSDK.FName CombatMovementStance, BmSDK.Engine.AnimSet AnimSet1, BmSDK.Engine.AnimSet AnimSet2 = default, BmSDK.Engine.AnimSet AnimSet3 = default)
     {
         if (__fn_CreateHitReactionWeaponConfigForGun?.IsValid != true) __fn_CreateHitReactionWeaponConfigForGun = this.FindFunction("CreateHitReactionWeaponConfigForGun", true);
@@ -110,9 +96,6 @@ public partial class RPawnVillainGunPredBase : BmSDK.BmGame.RPawnVillainGunBase,
     }
 
     private static BmSDK.Function __fn_AddGrenadeProps;
-    /// <summary>
-    /// Function: AddGrenadeProps
-    /// </summary>
     public unsafe virtual void AddGrenadeProps()
     {
         if (__fn_AddGrenadeProps?.IsValid != true) __fn_AddGrenadeProps = this.FindFunction("AddGrenadeProps", true);
@@ -123,9 +106,6 @@ public partial class RPawnVillainGunPredBase : BmSDK.BmGame.RPawnVillainGunBase,
     }
 
     private static BmSDK.FName __name_WeaponSwitchCallback;
-    /// <summary>
-    /// Function: WeaponSwitchCallback
-    /// </summary>
     public unsafe override void WeaponSwitchCallback(BmSDK.Engine.Inventory NewWeapon, BmSDK.Engine.Inventory PreviousWeapon)
     {
         if (__name_WeaponSwitchCallback.Index == 0) __name_WeaponSwitchCallback = new("WeaponSwitchCallback");
@@ -138,9 +118,6 @@ public partial class RPawnVillainGunPredBase : BmSDK.BmGame.RPawnVillainGunBase,
     }
 
     private static BmSDK.FName __name_SetInXrayMode;
-    /// <summary>
-    /// Function: SetInXrayMode
-    /// </summary>
     public unsafe override void SetInXrayMode(bool show, bool bForceOff)
     {
         if (__name_SetInXrayMode.Index == 0) __name_SetInXrayMode = new("SetInXrayMode");
@@ -153,9 +130,6 @@ public partial class RPawnVillainGunPredBase : BmSDK.BmGame.RPawnVillainGunBase,
     }
 
     private static BmSDK.FName __name_IsAwareOfPlayer;
-    /// <summary>
-    /// Function: IsAwareOfPlayer
-    /// </summary>
     public unsafe override bool IsAwareOfPlayer(BmSDK.BmGame.RPawnPlayer PlayerPawn, BmSDK.Class dmgType = default)
     {
         if (__name_IsAwareOfPlayer.Index == 0) __name_IsAwareOfPlayer = new("IsAwareOfPlayer");
@@ -168,9 +142,6 @@ public partial class RPawnVillainGunPredBase : BmSDK.BmGame.RPawnVillainGunBase,
     }
 
     private static BmSDK.FName __name_SetGrenadeHidden;
-    /// <summary>
-    /// Function: SetGrenadeHidden
-    /// </summary>
     public unsafe override void SetGrenadeHidden(BmSDK.BmGame.RPawnVillainGunBase.LeftRight GrenadeHand, bool bNewVal)
     {
         if (__name_SetGrenadeHidden.Index == 0) __name_SetGrenadeHidden = new("SetGrenadeHidden");
@@ -183,9 +154,6 @@ public partial class RPawnVillainGunPredBase : BmSDK.BmGame.RPawnVillainGunBase,
     }
 
     private static BmSDK.FName __name_CurrentGrenadeFuseTime;
-    /// <summary>
-    /// Function: CurrentGrenadeFuseTime
-    /// </summary>
     public unsafe override float CurrentGrenadeFuseTime()
     {
         if (__name_CurrentGrenadeFuseTime.Index == 0) __name_CurrentGrenadeFuseTime = new("CurrentGrenadeFuseTime");
@@ -196,9 +164,6 @@ public partial class RPawnVillainGunPredBase : BmSDK.BmGame.RPawnVillainGunBase,
     }
 
     private static BmSDK.FName __name_DoGrenadeLaunch;
-    /// <summary>
-    /// Function: DoGrenadeLaunch
-    /// </summary>
     public unsafe override bool DoGrenadeLaunch(System.Numerics.Vector3 ThrowVel, System.Numerics.Vector3 TargetLoc)
     {
         if (__name_DoGrenadeLaunch.Index == 0) __name_DoGrenadeLaunch = new("DoGrenadeLaunch");
@@ -211,9 +176,6 @@ public partial class RPawnVillainGunPredBase : BmSDK.BmGame.RPawnVillainGunBase,
     }
 
     private static BmSDK.FName __name_GetGrenadeSpawnOffset;
-    /// <summary>
-    /// Function: GetGrenadeSpawnOffset
-    /// </summary>
     public unsafe override System.Numerics.Vector3 GetGrenadeSpawnOffset(BmSDK.Rotator PawnLaunchRot)
     {
         if (__name_GetGrenadeSpawnOffset.Index == 0) __name_GetGrenadeSpawnOffset = new("GetGrenadeSpawnOffset");
@@ -225,9 +187,6 @@ public partial class RPawnVillainGunPredBase : BmSDK.BmGame.RPawnVillainGunBase,
     }
 
     private static BmSDK.FName __name_PlaySound_Splash;
-    /// <summary>
-    /// Function: PlaySound_Splash
-    /// </summary>
     public unsafe override void PlaySound_Splash()
     {
         if (__name_PlaySound_Splash.Index == 0) __name_PlaySound_Splash = new("PlaySound_Splash");
@@ -238,9 +197,6 @@ public partial class RPawnVillainGunPredBase : BmSDK.BmGame.RPawnVillainGunBase,
     }
 
     private static BmSDK.Function __fn_CreateMiniCombatWeaponConfig;
-    /// <summary>
-    /// Function: CreateMiniCombatWeaponConfig
-    /// </summary>
     public unsafe virtual BmSDK.BmGame.RWeaponConfig CreateMiniCombatWeaponConfig(BmSDK.GameObject NewOwner, BmSDK.Engine.AnimSet AnimSet1, BmSDK.Engine.AnimSet AnimSet2)
     {
         if (__fn_CreateMiniCombatWeaponConfig?.IsValid != true) __fn_CreateMiniCombatWeaponConfig = this.FindFunction("CreateMiniCombatWeaponConfig", true);
@@ -254,9 +210,6 @@ public partial class RPawnVillainGunPredBase : BmSDK.BmGame.RPawnVillainGunBase,
     }
 
     private static BmSDK.FName __name_CreateWeaponConfigUnarmed;
-    /// <summary>
-    /// Function: CreateWeaponConfigUnarmed
-    /// </summary>
     public unsafe override BmSDK.BmGame.RWeaponConfig CreateWeaponConfigUnarmed(BmSDK.GameObject NewOwner)
     {
         if (__name_CreateWeaponConfigUnarmed.Index == 0) __name_CreateWeaponConfigUnarmed = new("CreateWeaponConfigUnarmed");
@@ -268,9 +221,6 @@ public partial class RPawnVillainGunPredBase : BmSDK.BmGame.RPawnVillainGunBase,
     }
 
     private static BmSDK.FName __name_PostInitCharacter;
-    /// <summary>
-    /// Function: PostInitCharacter
-    /// </summary>
     public unsafe override void PostInitCharacter()
     {
         if (__name_PostInitCharacter.Index == 0) __name_PostInitCharacter = new("PostInitCharacter");
@@ -280,18 +230,12 @@ public partial class RPawnVillainGunPredBase : BmSDK.BmGame.RPawnVillainGunBase,
         return;
     }
 
-    /// <summary>
-    /// IntProperty: GrenadeLeftIndex
-    /// </summary>
     public unsafe int GrenadeLeftIndex
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 3604); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 3604); }
     }
 
-    /// <summary>
-    /// IntProperty: GrenadeRightIndex
-    /// </summary>
     public unsafe int GrenadeRightIndex
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 3608); }

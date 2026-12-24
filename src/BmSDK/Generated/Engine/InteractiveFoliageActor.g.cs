@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: InteractiveFoliageActor<br/>
-/// (size = 528)
-/// (flags = 142606994)
-/// </summary>
 public partial class InteractiveFoliageActor : BmSDK.Engine.StaticMeshActor, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class InteractiveFoliageActor : BmSDK.Engine.StaticMeshActor, BmS
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_Touch;
-    /// <summary>
-    /// Function: Touch
-    /// </summary>
     public unsafe override void Touch(BmSDK.Engine.Actor Other, BmSDK.Engine.PrimitiveComponent OtherComp, System.Numerics.Vector3 HitLocation, System.Numerics.Vector3 HitNormal)
     {
         if (__name_Touch.Index == 0) __name_Touch = new("Touch");
@@ -103,9 +92,6 @@ public partial class InteractiveFoliageActor : BmSDK.Engine.StaticMeshActor, BmS
     }
 
     private static BmSDK.FName __name_TakeDamage;
-    /// <summary>
-    /// Function: TakeDamage
-    /// </summary>
     public unsafe override void TakeDamage(int Damage, BmSDK.Engine.Controller EventInstigator, System.Numerics.Vector3 HitLocation, System.Numerics.Vector3 Momentum, BmSDK.Class DamageType, BmSDK.Engine.Actor.FTraceHitInfo HitInfo = default, BmSDK.Engine.Actor DamageCauser = default)
     {
         if (__name_TakeDamage.Index == 0) __name_TakeDamage = new("TakeDamage");
@@ -130,7 +116,7 @@ public partial class InteractiveFoliageActor : BmSDK.Engine.StaticMeshActor, BmS
     }
 
     /// <summary>
-    /// ComponentProperty: CylinderComponent
+    /// Collision cylinder
     /// </summary>
     public unsafe BmSDK.Engine.CylinderComponent CylinderComponent
     {
@@ -139,31 +125,26 @@ public partial class InteractiveFoliageActor : BmSDK.Engine.StaticMeshActor, BmS
     }
 
     /// <summary>
-    /// StructProperty: TouchingActorEntryPosition
+    /// Position of the last actor to enter the collision cylinder.
+    /// This currently does not handle multiple actors affecting the foliage simultaneously.
     /// </summary>
     public unsafe ref System.Numerics.Vector3 TouchingActorEntryPosition
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 444);
 
     /// <summary>
-    /// StructProperty: FoliageVelocity
+    /// Simulated physics state
     /// </summary>
     public unsafe ref System.Numerics.Vector3 FoliageVelocity
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 456);
 
-    /// <summary>
-    /// StructProperty: FoliageForce
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 FoliageForce
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 468);
 
-    /// <summary>
-    /// StructProperty: FoliagePosition
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 FoliagePosition
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 480);
 
     /// <summary>
-    /// FloatProperty: FoliageDamageImpulseScale
+    /// Scales forces applied from damage events.
     /// </summary>
     public unsafe float FoliageDamageImpulseScale
     {
@@ -172,7 +153,7 @@ public partial class InteractiveFoliageActor : BmSDK.Engine.StaticMeshActor, BmS
     }
 
     /// <summary>
-    /// FloatProperty: FoliageTouchImpulseScale
+    /// Scales forces applied from touch events.
     /// </summary>
     public unsafe float FoliageTouchImpulseScale
     {
@@ -181,7 +162,7 @@ public partial class InteractiveFoliageActor : BmSDK.Engine.StaticMeshActor, BmS
     }
 
     /// <summary>
-    /// FloatProperty: FoliageStiffness
+    /// Determines how strong the force that pushes toward the spring's center will be.
     /// </summary>
     public unsafe float FoliageStiffness
     {
@@ -190,7 +171,8 @@ public partial class InteractiveFoliageActor : BmSDK.Engine.StaticMeshActor, BmS
     }
 
     /// <summary>
-    /// FloatProperty: FoliageStiffnessQuadratic
+    /// Same as FoliageStiffness, but the strength of this force increases with the square of the distance to the spring's center.
+    /// This force is used to prevent the spring from extending past a certain point due to touch and damage forces.
     /// </summary>
     public unsafe float FoliageStiffnessQuadratic
     {
@@ -199,7 +181,8 @@ public partial class InteractiveFoliageActor : BmSDK.Engine.StaticMeshActor, BmS
     }
 
     /// <summary>
-    /// FloatProperty: FoliageDamping
+    /// Determines the amount of energy lost by the spring as it oscillates.
+    /// This force is similar to air friction.
     /// </summary>
     public unsafe float FoliageDamping
     {
@@ -208,7 +191,7 @@ public partial class InteractiveFoliageActor : BmSDK.Engine.StaticMeshActor, BmS
     }
 
     /// <summary>
-    /// FloatProperty: MaxDamageImpulse
+    /// Clamps the magnitude of each damage force applied.
     /// </summary>
     public unsafe float MaxDamageImpulse
     {
@@ -217,7 +200,7 @@ public partial class InteractiveFoliageActor : BmSDK.Engine.StaticMeshActor, BmS
     }
 
     /// <summary>
-    /// FloatProperty: MaxTouchImpulse
+    /// Clamps the magnitude of each touch force applied.
     /// </summary>
     public unsafe float MaxTouchImpulse
     {
@@ -226,7 +209,7 @@ public partial class InteractiveFoliageActor : BmSDK.Engine.StaticMeshActor, BmS
     }
 
     /// <summary>
-    /// FloatProperty: MaxForce
+    /// Clamps the magnitude of combined forces applied each update.
     /// </summary>
     public unsafe float MaxForce
     {
@@ -234,9 +217,6 @@ public partial class InteractiveFoliageActor : BmSDK.Engine.StaticMeshActor, BmS
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 520); }
     }
 
-    /// <summary>
-    /// FloatProperty: Mass
-    /// </summary>
     public unsafe float Mass
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 524); }

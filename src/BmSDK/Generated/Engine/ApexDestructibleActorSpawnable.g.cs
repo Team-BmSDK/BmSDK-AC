@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: ApexDestructibleActorSpawnable<br/>
-/// (size = 508)
-/// (flags = 8388630)
+/// PhysX APEX integration.
 /// </summary>
 public partial class ApexDestructibleActorSpawnable : BmSDK.Engine.ApexDestructibleActor, BmSDK.IGameObject
 {

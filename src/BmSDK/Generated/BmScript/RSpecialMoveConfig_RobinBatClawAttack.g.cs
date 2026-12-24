@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RSpecialMoveConfig_RobinBatClawAttack<br/>
-/// (size = 368)
-/// (flags = 4114)
-/// </summary>
 public partial class RSpecialMoveConfig_RobinBatClawAttack : BmSDK.BmGame.RSpecialMoveConfig_RelativeAnimMove, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,45 +70,30 @@ public partial class RSpecialMoveConfig_RobinBatClawAttack : BmSDK.BmGame.RSpeci
         where TComponent : class, Framework.IScriptComponent<RSpecialMoveConfig_RobinBatClawAttack>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// FloatProperty: AttackSpeed
-    /// </summary>
     public unsafe float AttackSpeed
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 348); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 348); }
     }
 
-    /// <summary>
-    /// FloatProperty: AttackAccel
-    /// </summary>
     public unsafe float AttackAccel
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 352); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 352); }
     }
 
-    /// <summary>
-    /// ObjectProperty: VictimReactionAnimSet
-    /// </summary>
     public unsafe BmSDK.Engine.AnimSet VictimReactionAnimSet
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AnimSet>(Ptr + 356); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 356); }
     }
 
-    /// <summary>
-    /// ObjectProperty: VictimReactionAnimSet_Harley
-    /// </summary>
     public unsafe BmSDK.Engine.AnimSet VictimReactionAnimSet_Harley
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AnimSet>(Ptr + 360); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 360); }
     }
 
-    /// <summary>
-    /// ObjectProperty: PlayerAnimset
-    /// </summary>
     public unsafe BmSDK.Engine.AnimSet PlayerAnimset
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AnimSet>(Ptr + 364); }

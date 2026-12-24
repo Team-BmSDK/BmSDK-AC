@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RPickup_Riddler<br/>
-/// (size = 532)
-/// (flags = 8389138)
-/// </summary>
 public partial class RPickup_Riddler : BmSDK.BmGame.RPickupBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RPickup_Riddler : BmSDK.BmGame.RPickupBase, BmSDK.IGameObje
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_GenerateScanEvent;
-    /// <summary>
-    /// Function: GenerateScanEvent
-    /// </summary>
     public unsafe override void GenerateScanEvent(BmSDK.BmGame.RPlayerController RPC, bool Rescanned)
     {
         if (__name_GenerateScanEvent.Index == 0) __name_GenerateScanEvent = new("GenerateScanEvent");
@@ -94,9 +83,6 @@ public partial class RPickup_Riddler : BmSDK.BmGame.RPickupBase, BmSDK.IGameObje
     }
 
     private static BmSDK.FName __name_CanScanAndAddToMap;
-    /// <summary>
-    /// Function: CanScanAndAddToMap
-    /// </summary>
     public unsafe override bool CanScanAndAddToMap()
     {
         if (__name_CanScanAndAddToMap.Index == 0) __name_CanScanAndAddToMap = new("CanScanAndAddToMap");
@@ -107,9 +93,6 @@ public partial class RPickup_Riddler : BmSDK.BmGame.RPickupBase, BmSDK.IGameObje
     }
 
     private static BmSDK.FName __name_PickedUp;
-    /// <summary>
-    /// Function: PickedUp
-    /// </summary>
     public unsafe override void PickedUp(BmSDK.BmGame.RPlayerController PC)
     {
         if (__name_PickedUp.Index == 0) __name_PickedUp = new("PickedUp");
@@ -121,9 +104,6 @@ public partial class RPickup_Riddler : BmSDK.BmGame.RPickupBase, BmSDK.IGameObje
     }
 
     private static BmSDK.FName __name_HasBeenPickedUp;
-    /// <summary>
-    /// Function: HasBeenPickedUp
-    /// </summary>
     public unsafe override bool HasBeenPickedUp()
     {
         if (__name_HasBeenPickedUp.Index == 0) __name_HasBeenPickedUp = new("HasBeenPickedUp");
@@ -133,45 +113,30 @@ public partial class RPickup_Riddler : BmSDK.BmGame.RPickupBase, BmSDK.IGameObje
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
-    /// <summary>
-    /// ByteProperty: UnlockCharacterViewer
-    /// </summary>
     public unsafe BmSDK.BmGame.RPersistentData.ECharacterViewer UnlockCharacterViewer
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPersistentData.ECharacterViewer>(Ptr + 520); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 520); }
     }
 
-    /// <summary>
-    /// ByteProperty: UnlockConceptArt
-    /// </summary>
     public unsafe BmSDK.BmGame.RPersistentData.EConceptArt UnlockConceptArt
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPersistentData.EConceptArt>(Ptr + 521); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 521); }
     }
 
-    /// <summary>
-    /// BoolProperty: bAutoSaveWhenCollected
-    /// </summary>
     public unsafe bool bAutoSaveWhenCollected
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 524) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 524); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 524); }
     }
 
-    /// <summary>
-    /// BoolProperty: bHasBeenPickedUp
-    /// </summary>
     public unsafe bool bHasBeenPickedUp
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 524) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 524); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 524); }
     }
 
-    /// <summary>
-    /// ComponentProperty: Light
-    /// </summary>
     public unsafe BmSDK.Engine.PointLightComponent Light
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.PointLightComponent>(Ptr + 528); }

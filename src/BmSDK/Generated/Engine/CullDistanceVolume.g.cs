@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: CullDistanceVolume<br/>
-/// (size = 488)
-/// (flags = 142606994)
-/// </summary>
 public partial class CullDistanceVolume : BmSDK.Engine.Volume, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,7 +71,8 @@ public partial class CullDistanceVolume : BmSDK.Engine.Volume, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// ArrayProperty: CullDistances
+    /// Array of size and cull distance pairs. The code will calculate the sphere diameter of a primitive's BB and look for a best
+    /// fit in this array to determine which cull distance to use.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.CullDistanceVolume.FCullDistanceSizePair> CullDistances
     {
@@ -88,7 +81,7 @@ public partial class CullDistanceVolume : BmSDK.Engine.Volume, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bEnabled
+    /// Whether the volume is currently enabled or not.
     /// </summary>
     public unsafe bool bEnabled
     {
@@ -97,13 +90,13 @@ public partial class CullDistanceVolume : BmSDK.Engine.Volume, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FCullDistanceSizePair
+    /// Helper structure containing size and cull distance pair.
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 8)]
     public partial record struct FCullDistanceSizePair
     {
         /// <summary>
-        /// FloatProperty: Size
+        /// Size to associate with cull distance.
         /// </summary>
         public unsafe float Size
         {
@@ -112,7 +105,7 @@ public partial class CullDistanceVolume : BmSDK.Engine.Volume, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// FloatProperty: CullDistance
+        /// Cull distance associated with size.
         /// </summary>
         public unsafe float CullDistance
         {

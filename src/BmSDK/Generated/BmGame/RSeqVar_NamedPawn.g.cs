@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RSeqVar_NamedPawn<br/>
-/// (size = 176)
-/// (flags = 134217874)
-/// </summary>
 public partial class RSeqVar_NamedPawn : BmSDK.Engine.SeqVar_Object, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RSeqVar_NamedPawn : BmSDK.Engine.SeqVar_Object, BmSDK.IGame
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_GetObjectValue;
-    /// <summary>
-    /// Function: GetObjectValue
-    /// </summary>
     public unsafe override BmSDK.GameObject GetObjectValue()
     {
         if (__name_GetObjectValue.Index == 0) __name_GetObjectValue = new("GetObjectValue");
@@ -92,9 +81,6 @@ public partial class RSeqVar_NamedPawn : BmSDK.Engine.SeqVar_Object, BmSDK.IGame
     }
 
     private static BmSDK.Function __fn_SetObjValue;
-    /// <summary>
-    /// Function: SetObjValue
-    /// </summary>
     public unsafe virtual void SetObjValue()
     {
         if (__fn_SetObjValue?.IsValid != true) __fn_SetObjValue = this.FindFunction("SetObjValue", true);
@@ -111,27 +97,18 @@ public partial class RSeqVar_NamedPawn : BmSDK.Engine.SeqVar_Object, BmSDK.IGame
         return;
     }
 
-    /// <summary>
-    /// ClassProperty: CharacterType
-    /// </summary>
     public unsafe BmSDK.Class CharacterType
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Class>(Ptr + 156); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 156); }
     }
 
-    /// <summary>
-    /// NameProperty: SpawnedByLevel
-    /// </summary>
     public unsafe BmSDK.FName SpawnedByLevel
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 160); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 160); }
     }
 
-    /// <summary>
-    /// NameProperty: CharacterTypeName
-    /// </summary>
     public unsafe BmSDK.FName CharacterTypeName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 168); }

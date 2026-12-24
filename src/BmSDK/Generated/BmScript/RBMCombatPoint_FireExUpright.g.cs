@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RBMCombatPoint_FireExUpright<br/>
-/// (size = 536)
-/// (flags = 8389138)
-/// </summary>
 public partial class RBMCombatPoint_FireExUpright : BmSDK.BmGame.RBMCombatPoint_EnvironmentWeapon, BmSDK.BmGame.RBatarangableInterface, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBMCombatPoint_FireExUpright : BmSDK.BmGame.RBMCombatPoint_
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_GetAnimInfo_Yaw;
-    /// <summary>
-    /// Function: GetAnimInfo_Yaw
-    /// </summary>
     public unsafe override float GetAnimInfo_Yaw()
     {
         if (__name_GetAnimInfo_Yaw.Index == 0) __name_GetAnimInfo_Yaw = new("GetAnimInfo_Yaw");
@@ -92,9 +81,6 @@ public partial class RBMCombatPoint_FireExUpright : BmSDK.BmGame.RBMCombatPoint_
     }
 
     private static BmSDK.FName __name_GetAnimInfo_AimAtLocation;
-    /// <summary>
-    /// Function: GetAnimInfo_AimAtLocation
-    /// </summary>
     public unsafe override System.Numerics.Vector3 GetAnimInfo_AimAtLocation()
     {
         if (__name_GetAnimInfo_AimAtLocation.Index == 0) __name_GetAnimInfo_AimAtLocation = new("GetAnimInfo_AimAtLocation");
@@ -105,9 +91,6 @@ public partial class RBMCombatPoint_FireExUpright : BmSDK.BmGame.RBMCombatPoint_
     }
 
     private static BmSDK.FName __name_GetAnimInfo_Location;
-    /// <summary>
-    /// Function: GetAnimInfo_Location
-    /// </summary>
     public unsafe override System.Numerics.Vector3 GetAnimInfo_Location()
     {
         if (__name_GetAnimInfo_Location.Index == 0) __name_GetAnimInfo_Location = new("GetAnimInfo_Location");
@@ -118,9 +101,6 @@ public partial class RBMCombatPoint_FireExUpright : BmSDK.BmGame.RBMCombatPoint_
     }
 
     private static BmSDK.FName __name_GetAnimInfo_Name;
-    /// <summary>
-    /// Function: GetAnimInfo_Name
-    /// </summary>
     public unsafe override BmSDK.FName GetAnimInfo_Name()
     {
         if (__name_GetAnimInfo_Name.Index == 0) __name_GetAnimInfo_Name = new("GetAnimInfo_Name");
@@ -131,9 +111,6 @@ public partial class RBMCombatPoint_FireExUpright : BmSDK.BmGame.RBMCombatPoint_
     }
 
     private static BmSDK.FName __name_TakeDamage;
-    /// <summary>
-    /// Function: TakeDamage
-    /// </summary>
     public unsafe override void TakeDamage(int Damage, BmSDK.Engine.Controller InstigatedBy, System.Numerics.Vector3 HitLocation, System.Numerics.Vector3 Momentum, BmSDK.Class DamageType, BmSDK.Engine.Actor.FTraceHitInfo HitInfo = default, BmSDK.Engine.Actor DamageCauser = default)
     {
         if (__name_TakeDamage.Index == 0) __name_TakeDamage = new("TakeDamage");
@@ -151,9 +128,6 @@ public partial class RBMCombatPoint_FireExUpright : BmSDK.BmGame.RBMCombatPoint_
     }
 
     private static BmSDK.FName __name_HitByGel;
-    /// <summary>
-    /// Function: HitByGel
-    /// </summary>
     public unsafe override void HitByGel()
     {
         if (__name_HitByGel.Index == 0) __name_HitByGel = new("HitByGel");
@@ -164,9 +138,6 @@ public partial class RBMCombatPoint_FireExUpright : BmSDK.BmGame.RBMCombatPoint_
     }
 
     private static BmSDK.FName __name_CanBeUsedByPawn;
-    /// <summary>
-    /// Function: CanBeUsedByPawn
-    /// </summary>
     public unsafe override bool CanBeUsedByPawn(BmSDK.BmGame.RPawnCombat NewUser, BmSDK.BmGame.RPawnCombat TargetPawn, bool bTaunting)
     {
         if (__name_CanBeUsedByPawn.Index == 0) __name_CanBeUsedByPawn = new("CanBeUsedByPawn");
@@ -180,9 +151,6 @@ public partial class RBMCombatPoint_FireExUpright : BmSDK.BmGame.RBMCombatPoint_
     }
 
     private static BmSDK.Function __fn_GetBatarangSpeedBoost;
-    /// <summary>
-    /// Function: GetBatarangSpeedBoost
-    /// </summary>
     public unsafe virtual float GetBatarangSpeedBoost()
     {
         if (__fn_GetBatarangSpeedBoost?.IsValid != true) __fn_GetBatarangSpeedBoost = this.FindFunction("GetBatarangSpeedBoost", true);
@@ -193,9 +161,6 @@ public partial class RBMCombatPoint_FireExUpright : BmSDK.BmGame.RBMCombatPoint_
     }
 
     private static BmSDK.Function __fn_ForceHitAtEndOfFlight;
-    /// <summary>
-    /// Function: ForceHitAtEndOfFlight
-    /// </summary>
     public unsafe virtual bool ForceHitAtEndOfFlight()
     {
         if (__fn_ForceHitAtEndOfFlight?.IsValid != true) __fn_ForceHitAtEndOfFlight = this.FindFunction("ForceHitAtEndOfFlight", true);
@@ -206,9 +171,6 @@ public partial class RBMCombatPoint_FireExUpright : BmSDK.BmGame.RBMCombatPoint_
     }
 
     private static BmSDK.Function __fn_GetBatarangPriority;
-    /// <summary>
-    /// Function: GetBatarangPriority
-    /// </summary>
     public unsafe virtual float GetBatarangPriority()
     {
         if (__fn_GetBatarangPriority?.IsValid != true) __fn_GetBatarangPriority = this.FindFunction("GetBatarangPriority", true);
@@ -219,9 +181,6 @@ public partial class RBMCombatPoint_FireExUpright : BmSDK.BmGame.RBMCombatPoint_
     }
 
     private static BmSDK.Function __fn_IsBatarangable;
-    /// <summary>
-    /// Function: IsBatarangable
-    /// </summary>
     public unsafe virtual bool IsBatarangable()
     {
         if (__fn_IsBatarangable?.IsValid != true) __fn_IsBatarangable = this.FindFunction("IsBatarangable", true);
@@ -232,9 +191,6 @@ public partial class RBMCombatPoint_FireExUpright : BmSDK.BmGame.RBMCombatPoint_
     }
 
     private static BmSDK.Function __fn_GetBatarangTargetPosition;
-    /// <summary>
-    /// Function: GetBatarangTargetPosition
-    /// </summary>
     public unsafe virtual System.Numerics.Vector3 GetBatarangTargetPosition(System.Numerics.Vector3 AimLocation, System.Numerics.Vector3 AimDirection, bool bDuringTargetPhase = default)
     {
         if (__fn_GetBatarangTargetPosition?.IsValid != true) __fn_GetBatarangTargetPosition = this.FindFunction("GetBatarangTargetPosition", true);
@@ -248,9 +204,6 @@ public partial class RBMCombatPoint_FireExUpright : BmSDK.BmGame.RBMCombatPoint_
     }
 
     private static BmSDK.FName __name_PostBeginPlay;
-    /// <summary>
-    /// Function: PostBeginPlay
-    /// </summary>
     public unsafe override void PostBeginPlay()
     {
         if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
@@ -260,27 +213,18 @@ public partial class RBMCombatPoint_FireExUpright : BmSDK.BmGame.RBMCombatPoint_
         return;
     }
 
-    /// <summary>
-    /// ArrayProperty: OldMaterials
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.MaterialInterface> OldMaterials
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.MaterialInterface>>(Ptr + 516); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 516); }
     }
 
-    /// <summary>
-    /// BoolProperty: bBroken
-    /// </summary>
     public unsafe bool bBroken
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 528) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 528); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 528); }
     }
 
-    /// <summary>
-    /// ComponentProperty: InteractionComponent
-    /// </summary>
     public unsafe BmSDK.Engine.RInteractionComponent InteractionComponent
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.RInteractionComponent>(Ptr + 532); }

@@ -1,12 +1,10 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: PathNode_Dynamic<br/>
-/// (size = 628)
-/// (flags = 8389138)
+/// Avoid warnings for pathnodes that are based on and should move with an interpactor platform
+/// When platform moves, this will cause path costs for ReachSpecs be invalid.
+/// Update in game specific way... Epic usually handles by forcing paths between static/moving networks
+/// and using bBlocked to allow movement across the networks at the correct time.
 /// </summary>
 public partial class PathNode_Dynamic : BmSDK.Engine.PathNode, BmSDK.IGameObject
 {
@@ -79,9 +77,6 @@ public partial class PathNode_Dynamic : BmSDK.Engine.PathNode, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_GetDebugAbbrev;
-    /// <summary>
-    /// Function: GetDebugAbbrev
-    /// </summary>
     public unsafe override BmSDK.FString GetDebugAbbrev()
     {
         if (__name_GetDebugAbbrev.Index == 0) __name_GetDebugAbbrev = new("GetDebugAbbrev");

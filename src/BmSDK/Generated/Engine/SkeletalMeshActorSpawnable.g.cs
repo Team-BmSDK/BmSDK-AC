@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: SkeletalMeshActorSpawnable<br/>
-/// (size = 496)
-/// (flags = 142606482)
-/// </summary>
 public partial class SkeletalMeshActorSpawnable : BmSDK.Engine.SkeletalMeshActor, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

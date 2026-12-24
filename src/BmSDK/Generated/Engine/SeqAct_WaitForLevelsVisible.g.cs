@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: SeqAct_WaitForLevelsVisible<br/>
-/// (size = 236)
-/// (flags = 134226066)
+/// Kismet action exposing associating/ dissociating of levels.
 /// </summary>
 public partial class SeqAct_WaitForLevelsVisible : BmSDK.Engine.SeqAct_Latent, BmSDK.IGameObject
 {
@@ -79,7 +74,7 @@ public partial class SeqAct_WaitForLevelsVisible : BmSDK.Engine.SeqAct_Latent, B
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// ArrayProperty: LevelNames
+    /// Names of levels to wait for visibility.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.FName> LevelNames
     {
@@ -88,7 +83,7 @@ public partial class SeqAct_WaitForLevelsVisible : BmSDK.Engine.SeqAct_Latent, B
     }
 
     /// <summary>
-    /// BoolProperty: bShouldBlockOnLoad
+    /// If TRUE engine will request blocking load if level is in process of being loaded.
     /// </summary>
     public unsafe bool bShouldBlockOnLoad
     {

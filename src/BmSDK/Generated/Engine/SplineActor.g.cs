@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: SplineActor<br/>
-/// (size = 508)
-/// (flags = 142606994)
-/// </summary>
 public partial class SplineActor : BmSDK.Engine.Actor, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -80,7 +72,7 @@ public partial class SplineActor : BmSDK.Engine.Actor, BmSDK.IGameObject
 
     private static BmSDK.FName __name_OnToggleHidden;
     /// <summary>
-    /// Function: OnToggleHidden
+    /// Handler for SeqAct_ToggleHidden, just sets bHidden.
     /// </summary>
     public unsafe override void OnToggleHidden(BmSDK.Engine.SeqAct_ToggleHidden Action)
     {
@@ -94,7 +86,7 @@ public partial class SplineActor : BmSDK.Engine.Actor, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_OnToggle;
     /// <summary>
-    /// Function: OnToggle
+    /// Handle Toggle action for setting bDisableDestination
     /// </summary>
     public unsafe virtual void OnToggle(BmSDK.Engine.SeqAct_Toggle inAction)
     {
@@ -108,7 +100,7 @@ public partial class SplineActor : BmSDK.Engine.Actor, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_BreakAllConnectionsFrom;
     /// <summary>
-    /// Function: BreakAllConnectionsFrom
+    /// Break all connections from this SplineActor
     /// </summary>
     public unsafe virtual void BreakAllConnectionsFrom()
     {
@@ -128,7 +120,7 @@ public partial class SplineActor : BmSDK.Engine.Actor, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_BreakAllConnections;
     /// <summary>
-    /// Function: BreakAllConnections
+    /// Break all connections to and from this SplineActor
     /// </summary>
     public unsafe virtual void BreakAllConnections()
     {
@@ -148,7 +140,7 @@ public partial class SplineActor : BmSDK.Engine.Actor, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_UpdateConnectedSplineComponents;
     /// <summary>
-    /// Function: UpdateConnectedSplineComponents
+    /// Create/destroy/update SplineComponents belonging to this SplineActor, and all SplineActors that link to this.
     /// </summary>
     public unsafe virtual void UpdateConnectedSplineComponents(bool bFinish)
     {
@@ -169,7 +161,7 @@ public partial class SplineActor : BmSDK.Engine.Actor, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_UpdateSplineComponents;
     /// <summary>
-    /// Function: UpdateSplineComponents
+    /// Create/destroy/update SplineComponents belonging to this SplineActor.
     /// </summary>
     public unsafe virtual void UpdateSplineComponents()
     {
@@ -188,7 +180,7 @@ public partial class SplineActor : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: Connections
+    /// Array of connections
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.SplineActor.FSplineConnection> Connections
     {
@@ -197,19 +189,19 @@ public partial class SplineActor : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StructProperty: SplineActorTangent
+    /// Tangent of spline at this actor - this is in local space
     /// </summary>
     public unsafe ref System.Numerics.Vector3 SplineActorTangent
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 440);
 
     /// <summary>
-    /// StructProperty: SplineColor
+    /// Color to use to draw the splines
     /// </summary>
     public unsafe ref BmSDK.GameObject.FColor SplineColor
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FColor>(Ptr + 452);
 
     /// <summary>
-    /// BoolProperty: bDisableDestination
+    /// Splines connectin to this SplineActor will be marked as bSplineDisabled
     /// </summary>
     public unsafe bool bDisableDestination
     {
@@ -217,9 +209,6 @@ public partial class SplineActor : BmSDK.Engine.Actor, BmSDK.IGameObject
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 456); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 456); }
     }
 
-    /// <summary>
-    /// BoolProperty: bAlreadyVisited
-    /// </summary>
     public unsafe bool bAlreadyVisited
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 456) & 2) != 0; }
@@ -227,7 +216,7 @@ public partial class SplineActor : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: LinksFrom
+    /// Set of SplineActors that link to this one
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.SplineActor> LinksFrom
     {
@@ -235,45 +224,30 @@ public partial class SplineActor : BmSDK.Engine.Actor, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 460); }
     }
 
-    /// <summary>
-    /// ObjectProperty: nextOrdered
-    /// </summary>
     public unsafe BmSDK.Engine.SplineActor nextOrdered
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.SplineActor>(Ptr + 472); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 472); }
     }
 
-    /// <summary>
-    /// ObjectProperty: prevOrdered
-    /// </summary>
     public unsafe BmSDK.Engine.SplineActor prevOrdered
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.SplineActor>(Ptr + 476); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 476); }
     }
 
-    /// <summary>
-    /// ObjectProperty: previousPath
-    /// </summary>
     public unsafe BmSDK.Engine.SplineActor previousPath
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.SplineActor>(Ptr + 480); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 480); }
     }
 
-    /// <summary>
-    /// IntProperty: bestPathWeight
-    /// </summary>
     public unsafe int bestPathWeight
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 484); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 484); }
     }
 
-    /// <summary>
-    /// IntProperty: visitedWeight
-    /// </summary>
     public unsafe int visitedWeight
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 488); }
@@ -281,19 +255,19 @@ public partial class SplineActor : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StructProperty: SplineVelocityOverTime
+    /// For actors using this spline, how quickly to move along the spline over time
     /// </summary>
     public unsafe ref BmSDK.GameObject.FInterpCurveFloat SplineVelocityOverTime
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FInterpCurveFloat>(Ptr + 492);
 
     /// <summary>
-    /// Struct: FSplineConnection
+    /// Struct containing information about one connection from this SplineActor to another.
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 8)]
     public partial record struct FSplineConnection
     {
         /// <summary>
-        /// ComponentProperty: SplineComponent
+        /// Component that stores actual spline points, tangents, reparam table etc
         /// </summary>
         public unsafe BmSDK.Engine.SplineComponent SplineComponent
         {
@@ -302,7 +276,7 @@ public partial class SplineActor : BmSDK.Engine.Actor, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// ObjectProperty: ConnectTo
+        /// Which SplineActor this one connects to - spline is between these locations
         /// </summary>
         public unsafe BmSDK.Engine.SplineActor ConnectTo
         {

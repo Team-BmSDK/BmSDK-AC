@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RGFxMovieUI_PauseOptionsPlayer<br/>
-/// (size = 672)
-/// (flags = 18)
-/// </summary>
 public partial class RGFxMovieUI_PauseOptionsPlayer : BmSDK.BmGame.RGFxMovieUI_PauseBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RGFxMovieUI_PauseOptionsPlayer : BmSDK.BmGame.RGFxMovieUI_P
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_CloseScreen;
-    /// <summary>
-    /// Function: CloseScreen
-    /// </summary>
     public unsafe override void CloseScreen()
     {
         if (__name_CloseScreen.Index == 0) __name_CloseScreen = new("CloseScreen");
@@ -92,9 +81,6 @@ public partial class RGFxMovieUI_PauseOptionsPlayer : BmSDK.BmGame.RGFxMovieUI_P
     }
 
     private static BmSDK.FName __name_OnClicked;
-    /// <summary>
-    /// Function: OnClicked
-    /// </summary>
     public unsafe override void OnClicked(int Id)
     {
         if (__name_OnClicked.Index == 0) __name_OnClicked = new("OnClicked");
@@ -106,9 +92,6 @@ public partial class RGFxMovieUI_PauseOptionsPlayer : BmSDK.BmGame.RGFxMovieUI_P
     }
 
     private static BmSDK.FName __name_SetupScreenPrompts;
-    /// <summary>
-    /// Function: SetupScreenPrompts
-    /// </summary>
     public unsafe override void SetupScreenPrompts()
     {
         if (__name_SetupScreenPrompts.Index == 0) __name_SetupScreenPrompts = new("SetupScreenPrompts");
@@ -119,9 +102,6 @@ public partial class RGFxMovieUI_PauseOptionsPlayer : BmSDK.BmGame.RGFxMovieUI_P
     }
 
     private static BmSDK.FName __name_Init;
-    /// <summary>
-    /// Function: Init
-    /// </summary>
     public unsafe override void Init(BmSDK.Engine.LocalPlayer LocPlay = default)
     {
         if (__name_Init.Index == 0) __name_Init = new("Init");

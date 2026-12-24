@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RPawnFriendlyAzriel<br/>
-/// (size = 2752)
-/// (flags = 10485814)
-/// </summary>
 public partial class RPawnFriendlyAzriel : BmSDK.BmGame.RPawnFriendly, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RPawnFriendlyAzriel : BmSDK.BmGame.RPawnFriendly, BmSDK.IGa
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_CatchBatarangNPC;
-    /// <summary>
-    /// Function: CatchBatarangNPC
-    /// </summary>
     public unsafe virtual void CatchBatarangNPC(BmSDK.BmGame.RBatarangProjectile CatchProjectile)
     {
         if (__fn_CatchBatarangNPC?.IsValid != true) __fn_CatchBatarangNPC = this.FindFunction("CatchBatarangNPC", true);
@@ -93,9 +82,6 @@ public partial class RPawnFriendlyAzriel : BmSDK.BmGame.RPawnFriendly, BmSDK.IGa
     }
 
     private static BmSDK.Function __fn_DropBatarang;
-    /// <summary>
-    /// Function: DropBatarang
-    /// </summary>
     public unsafe virtual void DropBatarang()
     {
         if (__fn_DropBatarang?.IsValid != true) __fn_DropBatarang = this.FindFunction("DropBatarang", true);
@@ -106,9 +92,6 @@ public partial class RPawnFriendlyAzriel : BmSDK.BmGame.RPawnFriendly, BmSDK.IGa
     }
 
     private static BmSDK.Function __fn_CheckCatchBatarang;
-    /// <summary>
-    /// Function: CheckCatchBatarang
-    /// </summary>
     public unsafe virtual void CheckCatchBatarang()
     {
         if (__fn_CheckCatchBatarang?.IsValid != true) __fn_CheckCatchBatarang = this.FindFunction("CheckCatchBatarang", true);
@@ -119,9 +102,6 @@ public partial class RPawnFriendlyAzriel : BmSDK.BmGame.RPawnFriendly, BmSDK.IGa
     }
 
     private static BmSDK.FName __name_PostBeginPlay;
-    /// <summary>
-    /// Function: PostBeginPlay
-    /// </summary>
     public unsafe override void PostBeginPlay()
     {
         if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
@@ -131,9 +111,6 @@ public partial class RPawnFriendlyAzriel : BmSDK.BmGame.RPawnFriendly, BmSDK.IGa
         return;
     }
 
-    /// <summary>
-    /// ComponentProperty: FakeBatarang
-    /// </summary>
     public unsafe BmSDK.Engine.SkeletalMeshComponent FakeBatarang
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.SkeletalMeshComponent>(Ptr + 2748); }

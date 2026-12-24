@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// ABSTRACT Class: ActorFactoryPathNode<br/>
-/// (size = 92)
-/// (flags = 134230167)
-/// </summary>
 public partial class ActorFactoryPathNode : BmSDK.Engine.ActorFactory, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

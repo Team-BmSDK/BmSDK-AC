@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RJammerTowerWaypointVolume<br/>
-/// (size = 488)
-/// (flags = 8389138)
-/// </summary>
 public partial class RJammerTowerWaypointVolume : BmSDK.Engine.Volume, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RJammerTowerWaypointVolume : BmSDK.Engine.Volume, BmSDK.IGa
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_GetPlayer;
-    /// <summary>
-    /// Function: GetPlayer
-    /// </summary>
     public unsafe virtual BmSDK.BmGame.RPlayerController GetPlayer()
     {
         if (__fn_GetPlayer?.IsValid != true) __fn_GetPlayer = this.FindFunction("GetPlayer", true);
@@ -92,9 +81,6 @@ public partial class RJammerTowerWaypointVolume : BmSDK.Engine.Volume, BmSDK.IGa
     }
 
     private static BmSDK.FName __name_UnTouch;
-    /// <summary>
-    /// Function: UnTouch
-    /// </summary>
     public unsafe override void UnTouch(BmSDK.Engine.Actor Other)
     {
         if (__name_UnTouch.Index == 0) __name_UnTouch = new("UnTouch");
@@ -106,9 +92,6 @@ public partial class RJammerTowerWaypointVolume : BmSDK.Engine.Volume, BmSDK.IGa
     }
 
     private static BmSDK.FName __name_Touch;
-    /// <summary>
-    /// Function: Touch
-    /// </summary>
     public unsafe override void Touch(BmSDK.Engine.Actor Other, BmSDK.Engine.PrimitiveComponent OtherComp, System.Numerics.Vector3 HitLocation, System.Numerics.Vector3 HitNormal)
     {
         if (__name_Touch.Index == 0) __name_Touch = new("Touch");
@@ -122,36 +105,24 @@ public partial class RJammerTowerWaypointVolume : BmSDK.Engine.Volume, BmSDK.IGa
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: ParentTower
-    /// </summary>
     public unsafe BmSDK.BmGame.RJammerTowerLocation ParentTower
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RJammerTowerLocation>(Ptr + 472); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 472); }
     }
 
-    /// <summary>
-    /// ObjectProperty: WaypointLocationActor
-    /// </summary>
     public unsafe BmSDK.Engine.Actor WaypointLocationActor
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Actor>(Ptr + 476); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 476); }
     }
 
-    /// <summary>
-    /// FloatProperty: DistanceFromMyWaypointToTower
-    /// </summary>
     public unsafe float DistanceFromMyWaypointToTower
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 480); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 480); }
     }
 
-    /// <summary>
-    /// BoolProperty: PlayerIsInVolume
-    /// </summary>
     public unsafe bool PlayerIsInVolume
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 484) & 1) != 0; }

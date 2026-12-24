@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: VoiceChannel<br/>
-/// (size = 100)
-/// (flags = 268435592)
-/// </summary>
 public partial class VoiceChannel : BmSDK.Engine.Channel, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

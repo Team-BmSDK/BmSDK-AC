@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: NxGenericForceFieldBox<br/>
-/// (size = 664)
-/// (flags = 142606994)
-/// </summary>
 public partial class NxGenericForceFieldBox : BmSDK.Engine.NxGenericForceField, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -80,7 +72,8 @@ public partial class NxGenericForceFieldBox : BmSDK.Engine.NxGenericForceField, 
 
     private static BmSDK.FName __name_DoInitRBPhys;
     /// <summary>
-    /// Function: DoInitRBPhys
+    /// This is used to InitRBPhys for a dynamically spawned ForceField.
+    /// Used for starting RBPhsys on dyanmically spawned force fields. This will probably need to set some transient pointer to NULL
     /// </summary>
     public unsafe override void DoInitRBPhys()
     {
@@ -99,7 +92,7 @@ public partial class NxGenericForceFieldBox : BmSDK.Engine.NxGenericForceField, 
     }
 
     /// <summary>
-    /// ComponentProperty: RenderComponent
+    /// Used to preview the radius of the force.
     /// </summary>
     public unsafe BmSDK.Engine.DrawBoxComponent RenderComponent
     {
@@ -108,7 +101,7 @@ public partial class NxGenericForceFieldBox : BmSDK.Engine.NxGenericForceField, 
     }
 
     /// <summary>
-    /// StructProperty: BoxExtent
+    /// Radius of influence of the force.
     /// </summary>
     public unsafe ref System.Numerics.Vector3 BoxExtent
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 652);

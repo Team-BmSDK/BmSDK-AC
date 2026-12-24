@@ -1,12 +1,8 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: IniLocPatcher<br/>
-/// (size = 76)
-/// (flags = 134217878)
+/// This class reads a set of files from Live/NP servers and uses it to
+/// update the game.
 /// </summary>
 public partial class IniLocPatcher : BmSDK.GameObject, BmSDK.IGameObject
 {
@@ -80,8 +76,15 @@ public partial class IniLocPatcher : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_ProcessIniLocFile;
     /// <summary>
-    /// Function: ProcessIniLocFile
+    /// Takes the data, merges with the INI/Loc system, and then reloads the config for the
+    /// affected objects
     /// </summary>
+    /// <param name="Filename">
+    /// the name of the file being merged
+    /// </param>
+    /// <param name="FileData">
+    /// the file data to merge with the config cache
+    /// </param>
     public unsafe virtual void ProcessIniLocFile(BmSDK.FString Filename, out BmSDK.TArray<byte> FileData)
     {
         if (__fn_ProcessIniLocFile?.IsValid != true) __fn_ProcessIniLocFile = this.FindFunction("ProcessIniLocFile", true);
@@ -101,9 +104,6 @@ public partial class IniLocPatcher : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_OnReadFileComplete;
-    /// <summary>
-    /// Function: OnReadFileComplete
-    /// </summary>
     public unsafe virtual void OnReadFileComplete(bool bWasSuccessful, BmSDK.FString Filename)
     {
         if (__fn_OnReadFileComplete?.IsValid != true) __fn_OnReadFileComplete = this.FindFunction("OnReadFileComplete", true);
@@ -117,7 +117,7 @@ public partial class IniLocPatcher : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_Init;
     /// <summary>
-    /// Function: Init
+    /// Initializes the patcher, sets delegates, vars, etc.
     /// </summary>
     public unsafe virtual void Init()
     {
@@ -130,8 +130,14 @@ public partial class IniLocPatcher : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.FName __name_OnReadTitleFileComplete;
     /// <summary>
-    /// Function: OnReadTitleFileComplete
+    /// Delegate fired when a file read from the network platform's title specific storage is complete
     /// </summary>
+    /// <param name="bWasSuccessful">
+    /// whether the file read was successful or not
+    /// </param>
+    /// <param name="Filename">
+    /// the name of the file this was for
+    /// </param>
     public unsafe virtual void OnReadTitleFileComplete(bool bWasSuccessful, BmSDK.FString Filename)
     {
         if (__name_OnReadTitleFileComplete.Index == 0) __name_OnReadTitleFileComplete = new("OnReadTitleFileComplete");
@@ -144,7 +150,7 @@ public partial class IniLocPatcher : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: Files
+    /// The list of files to request from the online service
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.IniLocPatcher.FIniLocFileEntry> Files
     {
@@ -153,7 +159,7 @@ public partial class IniLocPatcher : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// InterfaceProperty: TitleFileInterface
+    /// Interface for downloading files
     /// </summary>
     public unsafe BmSDK.Engine.OnlineTitleFileInterface TitleFileInterface
     {
@@ -161,9 +167,6 @@ public partial class IniLocPatcher : BmSDK.GameObject, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 56); }
     }
 
-    /// <summary>
-    /// DelegateProperty: __OnReadTitleFileComplete__Delegate
-    /// </summary>
     public unsafe System.IntPtr __OnReadTitleFileComplete__Delegate
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<System.IntPtr>(Ptr + 64); }
@@ -171,13 +174,13 @@ public partial class IniLocPatcher : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FIniLocFileEntry
+    /// Holds the list of files to download and their download state
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 16)]
     public partial record struct FIniLocFileEntry
     {
         /// <summary>
-        /// StrProperty: Filename
+        /// The file to read from the online service
         /// </summary>
         public unsafe BmSDK.FString Filename
         {
@@ -186,7 +189,7 @@ public partial class IniLocPatcher : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// ByteProperty: ReadState
+        /// The state of that read
         /// </summary>
         public unsafe BmSDK.Engine.OnlineSubsystem.EOnlineEnumerationReadState ReadState
         {

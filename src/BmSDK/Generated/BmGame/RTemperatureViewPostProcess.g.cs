@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RTemperatureViewPostProcess<br/>
-/// (size = 128)
-/// (flags = 18)
-/// </summary>
 public partial class RTemperatureViewPostProcess : BmSDK.BmGame.RViewPostProcess, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

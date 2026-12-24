@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: ParticleModuleAcceleration<br/>
-/// (size = 92)
-/// (flags = 142610578)
-/// </summary>
 public partial class ParticleModuleAcceleration : BmSDK.Engine.ParticleModuleAccelerationBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,13 +71,19 @@ public partial class ParticleModuleAcceleration : BmSDK.Engine.ParticleModuleAcc
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// StructProperty: Acceleration
+    /// The initial acceleration of the particle.
+    /// Value is obtained using the EmitterTime at particle spawn.
+    /// Each frame, the current and base velocity of the particle
+    /// is then updated using the formula
+    /// velocity += acceleration * DeltaTime
+    /// where DeltaTime is the time passed since the last frame.
     /// </summary>
     public unsafe ref BmSDK.DistributionVector.FRawDistributionVector Acceleration
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.DistributionVector.FRawDistributionVector>(Ptr + 60);
 
     /// <summary>
-    /// BoolProperty: bApplyOwnerScale
+    /// If true, then apply the particle system components scale
+    /// to the acceleration value.
     /// </summary>
     public unsafe bool bApplyOwnerScale
     {

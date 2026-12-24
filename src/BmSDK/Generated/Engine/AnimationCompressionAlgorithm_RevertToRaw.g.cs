@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: AnimationCompressionAlgorithm_RevertToRaw<br/>
-/// (size = 64)
-/// (flags = 134217874)
+/// Reverts any animation compression, restoring the animation to the raw data.
 /// </summary>
 public partial class AnimationCompressionAlgorithm_RevertToRaw : BmSDK.Engine.AnimationCompressionAlgorithm, BmSDK.IGameObject
 {

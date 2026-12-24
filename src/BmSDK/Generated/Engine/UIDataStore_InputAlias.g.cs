@@ -1,12 +1,10 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: UIDataStore_InputAlias<br/>
-/// (size = 180)
-/// (flags = 134217886)
+/// This datastore provides aliases for input keys. These aliases allow gameplay code to be decoupled from actual input key
+/// names (which can change based on platform or language) by storing the association between a gameplay concept or event
+/// (such as "Jump") with the name of the input key which should trigger that event (such as LeftMouseButton) in a way that
+/// can be easily customized for different platforms and/or languages, without the need to touch gameplay code.
 /// </summary>
 public partial class UIDataStore_InputAlias : BmSDK.Engine.UIDataStore_StringBase, BmSDK.IGameObject
 {
@@ -79,7 +77,7 @@ public partial class UIDataStore_InputAlias : BmSDK.Engine.UIDataStore_StringBas
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// ArrayProperty: InputAliases
+    /// Defines the list of supported aliases and their associated input keys.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.UIDataStore_InputAlias.FUIDataStoreInputAlias> InputAliases
     {
@@ -88,7 +86,9 @@ public partial class UIDataStore_InputAlias : BmSDK.Engine.UIDataStore_StringBas
     }
 
     /// <summary>
-    /// MapProperty: InputAliasLookupMap
+    /// Mapping of input alias name =&gt; index into the InputAliases array for the UIDataStoreInputAlias associated with that
+    /// input alias. Provides a way to quickly access the input key data for an input alias without linear searching.
+    /// Generated when the data store is registered.
     /// </summary>
     public unsafe BmSDK.TMap<object, object> /* TODO */ InputAliasLookupMap
     {
@@ -97,13 +97,13 @@ public partial class UIDataStore_InputAlias : BmSDK.Engine.UIDataStore_StringBas
     }
 
     /// <summary>
-    /// Struct: FUIDataStoreInputAlias
+    /// Defines a single input alias (i.e. Accept) along with the raw input keys for each platform which should activate that alias.
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 80)]
     public partial record struct FUIDataStoreInputAlias
     {
         /// <summary>
-        /// NameProperty: AliasName
+        /// The name of the alias which will be referenced by the game (i.e. Accept, Cancel, ShiftUp, etc.).
         /// </summary>
         public unsafe BmSDK.FName AliasName
         {
@@ -112,7 +112,7 @@ public partial class UIDataStore_InputAlias : BmSDK.Engine.UIDataStore_StringBas
         }
 
         /// <summary>
-        /// StructProperty: PlatformInputKeys
+        /// Input keys associated with this alias, per platform.
         /// </summary>
         public unsafe BmSDK.Engine.UIDataStore_InputAlias.FUIInputKeyData PlatformInputKeys_0
         {
@@ -120,7 +120,7 @@ public partial class UIDataStore_InputAlias : BmSDK.Engine.UIDataStore_StringBas
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 8); }; }
         }
         /// <summary>
-        /// StructProperty: PlatformInputKeys
+        /// Input keys associated with this alias, per platform.
         /// </summary>
         public unsafe BmSDK.Engine.UIDataStore_InputAlias.FUIInputKeyData PlatformInputKeys_1
         {
@@ -128,7 +128,7 @@ public partial class UIDataStore_InputAlias : BmSDK.Engine.UIDataStore_StringBas
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 32); }; }
         }
         /// <summary>
-        /// StructProperty: PlatformInputKeys
+        /// Input keys associated with this alias, per platform.
         /// </summary>
         public unsafe BmSDK.Engine.UIDataStore_InputAlias.FUIInputKeyData PlatformInputKeys_2
         {
@@ -138,13 +138,13 @@ public partial class UIDataStore_InputAlias : BmSDK.Engine.UIDataStore_StringBas
     }
 
     /// <summary>
-    /// Struct: FUIInputKeyData
+    /// Stores an input key name (and optional modifier keys) and a button icon markup string.
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 24)]
     public partial record struct FUIInputKeyData
     {
         /// <summary>
-        /// StructProperty: InputKeyData
+        /// The name of the actual input key (LeftMouseButton) and optional modifiers (Ctrl, Alt, Shift).
         /// </summary>
         public unsafe BmSDK.Engine.UIRoot.FRawInputKeyEventData InputKeyData
         {
@@ -153,7 +153,10 @@ public partial class UIDataStore_InputAlias : BmSDK.Engine.UIDataStore_StringBas
         }
 
         /// <summary>
-        /// StrProperty: ButtonFontMarkupString
+        /// A string containing data store markup for this key's graph from an icon font. Can refer to the button icon
+        /// directly (such as &lt;Fonts:GamepadKeyFont&gt;X&lt;Fonts:/&gt;), or cases where the button itself might be different in another
+        /// language (e.g. Circle and Square are swapped on PS3 in Japan) can refer to a localized string containing the button
+        /// markup (i.e. &lt;Strings:UILocFile.ButtonIcons.CircleButton&gt;).
         /// </summary>
         public unsafe BmSDK.FString ButtonFontMarkupString
         {

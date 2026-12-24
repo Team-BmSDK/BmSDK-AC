@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RBMAIAction_NervousCorner_In_Right<br/>
-/// (size = 616)
-/// (flags = 8388626)
-/// </summary>
 public partial class RBMAIAction_NervousCorner_In_Right : BmSDK.BmGame.RBMAIAction_NervousCorner_In, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

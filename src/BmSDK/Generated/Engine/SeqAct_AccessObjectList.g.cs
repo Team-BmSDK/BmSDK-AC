@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: SeqAct_AccessObjectList<br/>
-/// (size = 212)
-/// (flags = 134226066)
+/// An AccessObjectList Action is used to access the contents of an ObjectListVar.
 /// </summary>
 public partial class SeqAct_AccessObjectList : BmSDK.Engine.SeqAct_SetSequenceVariable, BmSDK.IGameObject
 {
@@ -78,18 +73,12 @@ public partial class SeqAct_AccessObjectList : BmSDK.Engine.SeqAct_SetSequenceVa
         where TComponent : class, Framework.IScriptComponent<SeqAct_AccessObjectList>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// ObjectProperty: OutputObject
-    /// </summary>
     public unsafe BmSDK.GameObject OutputObject
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.GameObject>(Ptr + 204); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 204); }
     }
 
-    /// <summary>
-    /// IntProperty: ObjectIndex
-    /// </summary>
     public unsafe int ObjectIndex
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 208); }

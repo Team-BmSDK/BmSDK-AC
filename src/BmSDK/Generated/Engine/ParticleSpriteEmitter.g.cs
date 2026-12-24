@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: ParticleSpriteEmitter<br/>
-/// (size = 104)
-/// (flags = 136327314)
-/// </summary>
 public partial class ParticleSpriteEmitter : BmSDK.Engine.ParticleEmitter, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,9 +70,6 @@ public partial class ParticleSpriteEmitter : BmSDK.Engine.ParticleEmitter, BmSDK
         where TComponent : class, Framework.IScriptComponent<ParticleSpriteEmitter>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// Enum: EParticleScreenAlignment
-    /// </summary>
     public enum EParticleScreenAlignment : byte
     {
         PSA_Square = 0,

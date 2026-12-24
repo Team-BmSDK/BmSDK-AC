@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: InterpTrackInstSlomo<br/>
-/// (size = 48)
-/// (flags = 134217874)
-/// </summary>
 public partial class InterpTrackInstSlomo : BmSDK.Engine.InterpTrackInst, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,7 +71,7 @@ public partial class InterpTrackInstSlomo : BmSDK.Engine.InterpTrackInst, BmSDK.
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// FloatProperty: OldTimeDilation
+    /// Backup of initial LevelInfo TimeDilation setting when interpolation started.
     /// </summary>
     public unsafe float OldTimeDilation
     {

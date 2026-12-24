@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RFreezeEnvironmentElectricalDevice<br/>
-/// (size = 432)
-/// (flags = 8389138)
-/// </summary>
 public partial class RFreezeEnvironmentElectricalDevice : BmSDK.Engine.Actor, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,9 +70,6 @@ public partial class RFreezeEnvironmentElectricalDevice : BmSDK.Engine.Actor, Bm
         where TComponent : class, Framework.IScriptComponent<RFreezeEnvironmentElectricalDevice>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// FloatProperty: DistanceFromEmpSource
-    /// </summary>
     public unsafe float DistanceFromEmpSource
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 428); }

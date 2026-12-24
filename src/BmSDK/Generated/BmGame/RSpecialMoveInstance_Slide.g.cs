@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RSpecialMoveInstance_Slide<br/>
-/// (size = 636)
-/// (flags = 8388626)
-/// </summary>
 public partial class RSpecialMoveInstance_Slide : BmSDK.BmGame.RSpecialMoveInstance, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RSpecialMoveInstance_Slide : BmSDK.BmGame.RSpecialMoveInsta
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_UpdateCamera;
-    /// <summary>
-    /// Function: UpdateCamera
-    /// </summary>
     public unsafe virtual void UpdateCamera()
     {
         if (__fn_UpdateCamera?.IsValid != true) __fn_UpdateCamera = this.FindFunction("UpdateCamera", true);
@@ -92,9 +81,6 @@ public partial class RSpecialMoveInstance_Slide : BmSDK.BmGame.RSpecialMoveInsta
     }
 
     private static BmSDK.Function __fn_UpdateEmitter;
-    /// <summary>
-    /// Function: UpdateEmitter
-    /// </summary>
     public unsafe virtual void UpdateEmitter()
     {
         if (__fn_UpdateEmitter?.IsValid != true) __fn_UpdateEmitter = this.FindFunction("UpdateEmitter", true);
@@ -105,9 +91,6 @@ public partial class RSpecialMoveInstance_Slide : BmSDK.BmGame.RSpecialMoveInsta
     }
 
     private static BmSDK.Function __fn_SetSlideEmitter;
-    /// <summary>
-    /// Function: SetSlideEmitter
-    /// </summary>
     public unsafe virtual void SetSlideEmitter(BmSDK.Engine.Emitter NewSlideEmitter)
     {
         if (__fn_SetSlideEmitter?.IsValid != true) __fn_SetSlideEmitter = this.FindFunction("SetSlideEmitter", true);
@@ -119,9 +102,6 @@ public partial class RSpecialMoveInstance_Slide : BmSDK.BmGame.RSpecialMoveInsta
     }
 
     private static BmSDK.FName __name_GetHelpPrompt;
-    /// <summary>
-    /// Function: GetHelpPrompt
-    /// </summary>
     public unsafe override void GetHelpPrompt(BmSDK.BmGame.RHUDPrompt HelpPrompt, bool bKismetHelpOn)
     {
         if (__name_GetHelpPrompt.Index == 0) __name_GetHelpPrompt = new("GetHelpPrompt");
@@ -134,9 +114,6 @@ public partial class RSpecialMoveInstance_Slide : BmSDK.BmGame.RSpecialMoveInsta
     }
 
     private static BmSDK.FName __name_HandleAction;
-    /// <summary>
-    /// Function: HandleAction
-    /// </summary>
     public unsafe override void HandleAction(BmSDK.FName ActionName)
     {
         if (__name_HandleAction.Index == 0) __name_HandleAction = new("HandleAction");
@@ -148,9 +125,6 @@ public partial class RSpecialMoveInstance_Slide : BmSDK.BmGame.RSpecialMoveInsta
     }
 
     private static BmSDK.Function __fn_CheckForRiddlerTrophies;
-    /// <summary>
-    /// Function: CheckForRiddlerTrophies
-    /// </summary>
     public unsafe virtual void CheckForRiddlerTrophies()
     {
         if (__fn_CheckForRiddlerTrophies?.IsValid != true) __fn_CheckForRiddlerTrophies = this.FindFunction("CheckForRiddlerTrophies", true);
@@ -161,9 +135,6 @@ public partial class RSpecialMoveInstance_Slide : BmSDK.BmGame.RSpecialMoveInsta
     }
 
     private static BmSDK.Function __fn_CheckForNewSpecialMove;
-    /// <summary>
-    /// Function: CheckForNewSpecialMove
-    /// </summary>
     public unsafe virtual bool CheckForNewSpecialMove(float DeltaTime)
     {
         if (__fn_CheckForNewSpecialMove?.IsValid != true) __fn_CheckForNewSpecialMove = this.FindFunction("CheckForNewSpecialMove", true);
@@ -175,9 +146,6 @@ public partial class RSpecialMoveInstance_Slide : BmSDK.BmGame.RSpecialMoveInsta
     }
 
     private static BmSDK.Function __fn_ChangeCollisionHeight;
-    /// <summary>
-    /// Function: ChangeCollisionHeight
-    /// </summary>
     public unsafe virtual void ChangeCollisionHeight()
     {
         if (__fn_ChangeCollisionHeight?.IsValid != true) __fn_ChangeCollisionHeight = this.FindFunction("ChangeCollisionHeight", true);
@@ -188,9 +156,6 @@ public partial class RSpecialMoveInstance_Slide : BmSDK.BmGame.RSpecialMoveInsta
     }
 
     private static BmSDK.FName __name_FinishSpecialMove;
-    /// <summary>
-    /// Function: FinishSpecialMove
-    /// </summary>
     public unsafe override void FinishSpecialMove()
     {
         if (__name_FinishSpecialMove.Index == 0) __name_FinishSpecialMove = new("FinishSpecialMove");
@@ -201,9 +166,6 @@ public partial class RSpecialMoveInstance_Slide : BmSDK.BmGame.RSpecialMoveInsta
     }
 
     private static BmSDK.FName __name_CancelSpecialMove;
-    /// <summary>
-    /// Function: CancelSpecialMove
-    /// </summary>
     public unsafe override void CancelSpecialMove(BmSDK.BmGame.RSpecialMoveConfig NextSpecialMove)
     {
         if (__name_CancelSpecialMove.Index == 0) __name_CancelSpecialMove = new("CancelSpecialMove");
@@ -215,9 +177,6 @@ public partial class RSpecialMoveInstance_Slide : BmSDK.BmGame.RSpecialMoveInsta
     }
 
     private static BmSDK.FName __name_SlideTimer;
-    /// <summary>
-    /// Function: SlideTimer
-    /// </summary>
     public unsafe virtual void SlideTimer()
     {
         if (__name_SlideTimer.Index == 0) __name_SlideTimer = new("SlideTimer");
@@ -228,9 +187,6 @@ public partial class RSpecialMoveInstance_Slide : BmSDK.BmGame.RSpecialMoveInsta
     }
 
     private static BmSDK.FName __name_NotifyBump;
-    /// <summary>
-    /// Function: NotifyBump
-    /// </summary>
     public unsafe override void NotifyBump(BmSDK.Engine.Actor Other, System.Numerics.Vector3 HitNormal)
     {
         if (__name_NotifyBump.Index == 0) __name_NotifyBump = new("NotifyBump");
@@ -243,9 +199,6 @@ public partial class RSpecialMoveInstance_Slide : BmSDK.BmGame.RSpecialMoveInsta
     }
 
     private static BmSDK.Function __fn_AlertPredThugs;
-    /// <summary>
-    /// Function: AlertPredThugs
-    /// </summary>
     public unsafe virtual void AlertPredThugs()
     {
         if (__fn_AlertPredThugs?.IsValid != true) __fn_AlertPredThugs = this.FindFunction("AlertPredThugs", true);
@@ -256,9 +209,6 @@ public partial class RSpecialMoveInstance_Slide : BmSDK.BmGame.RSpecialMoveInsta
     }
 
     private static BmSDK.Function __fn_UpdateSlideDirection;
-    /// <summary>
-    /// Function: UpdateSlideDirection
-    /// </summary>
     public unsafe virtual void UpdateSlideDirection(float DeltaTime)
     {
         if (__fn_UpdateSlideDirection?.IsValid != true) __fn_UpdateSlideDirection = this.FindFunction("UpdateSlideDirection", true);
@@ -270,9 +220,6 @@ public partial class RSpecialMoveInstance_Slide : BmSDK.BmGame.RSpecialMoveInsta
     }
 
     private static BmSDK.FName __name_PredictEndLocation;
-    /// <summary>
-    /// Function: PredictEndLocation
-    /// </summary>
     public unsafe override bool PredictEndLocation(out System.Numerics.Vector3 EndLocation)
     {
         if (__name_PredictEndLocation.Index == 0) __name_PredictEndLocation = new("PredictEndLocation");
@@ -284,9 +231,6 @@ public partial class RSpecialMoveInstance_Slide : BmSDK.BmGame.RSpecialMoveInsta
     }
 
     private static BmSDK.FName __name_SlideTimeout;
-    /// <summary>
-    /// Function: SlideTimeout
-    /// </summary>
     public unsafe virtual void SlideTimeout()
     {
         if (__name_SlideTimeout.Index == 0) __name_SlideTimeout = new("SlideTimeout");
@@ -297,9 +241,6 @@ public partial class RSpecialMoveInstance_Slide : BmSDK.BmGame.RSpecialMoveInsta
     }
 
     private static BmSDK.FName __name_TriggerSpecialMove;
-    /// <summary>
-    /// Function: TriggerSpecialMove
-    /// </summary>
     public unsafe override void TriggerSpecialMove(BmSDK.BmGame.RPawnPlayer.FEnvironmentSpecialMoveLocator MoveLocation)
     {
         if (__name_TriggerSpecialMove.Index == 0) __name_TriggerSpecialMove = new("TriggerSpecialMove");
@@ -310,108 +251,69 @@ public partial class RSpecialMoveInstance_Slide : BmSDK.BmGame.RSpecialMoveInsta
         return;
     }
 
-    /// <summary>
-    /// StructProperty: Transition
-    /// </summary>
     public unsafe ref BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId Transition
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId>(Ptr + 576);
 
-    /// <summary>
-    /// StructProperty: SlideVelocity
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 SlideVelocity
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 580);
 
-    /// <summary>
-    /// StructProperty: DesiredDirection
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 DesiredDirection
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 592);
 
-    /// <summary>
-    /// ObjectProperty: SlideEmitter
-    /// </summary>
     public unsafe BmSDK.Engine.Emitter SlideEmitter
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Emitter>(Ptr + 604); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 604); }
     }
 
-    /// <summary>
-    /// BoolProperty: HitFirstVillain
-    /// </summary>
     public unsafe bool HitFirstVillain
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 608) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 608); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 608); }
     }
 
-    /// <summary>
-    /// BoolProperty: ShrinkCollision
-    /// </summary>
     public unsafe bool ShrinkCollision
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 608) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 608); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 608); }
     }
 
-    /// <summary>
-    /// BoolProperty: DoingGroundTakedown
-    /// </summary>
     public unsafe bool DoingGroundTakedown
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 608) & 4) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 608); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 608); }
     }
 
-    /// <summary>
-    /// BoolProperty: bSlidIntoWall
-    /// </summary>
     public unsafe bool bSlidIntoWall
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 608) & 8) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 608); var newMask = value ? (currentMask | 8) : (currentMask & ~8); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 608); }
     }
 
-    /// <summary>
-    /// BoolProperty: bMirrored
-    /// </summary>
     public unsafe bool bMirrored
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 608) & 16) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 608); var newMask = value ? (currentMask | 16) : (currentMask & ~16); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 608); }
     }
 
-    /// <summary>
-    /// ObjectProperty: SlideTarget
-    /// </summary>
     public unsafe BmSDK.BmGame.RPawnVillain SlideTarget
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPawnVillain>(Ptr + 612); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 612); }
     }
 
-    /// <summary>
-    /// ArrayProperty: HitVillains
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.BmGame.RPawnVillain> HitVillains
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RPawnVillain>>(Ptr + 616); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 616); }
     }
 
-    /// <summary>
-    /// ObjectProperty: DestLocator
-    /// </summary>
     public unsafe BmSDK.Engine.Actor DestLocator
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Actor>(Ptr + 628); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 628); }
     }
 
-    /// <summary>
-    /// ObjectProperty: DestroyedSomethingRumble
-    /// </summary>
     public unsafe BmSDK.Engine.ForceFeedbackWaveform DestroyedSomethingRumble
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.ForceFeedbackWaveform>(Ptr + 632); }

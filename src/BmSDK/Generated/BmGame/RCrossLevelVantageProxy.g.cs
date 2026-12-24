@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RCrossLevelVantageProxy<br/>
-/// (size = 428)
-/// (flags = 8389138)
-/// </summary>
 public partial class RCrossLevelVantageProxy : BmSDK.Engine.Actor, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RCrossLevelVantageProxy : BmSDK.Engine.Actor, BmSDK.IGameOb
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_GetNearestHidePoint;
-    /// <summary>
-    /// Function: GetNearestHidePoint
-    /// </summary>
     public unsafe virtual BmSDK.BmGame.RHidePoint GetNearestHidePoint()
     {
         if (__fn_GetNearestHidePoint?.IsValid != true) __fn_GetNearestHidePoint = this.FindFunction("GetNearestHidePoint", true);

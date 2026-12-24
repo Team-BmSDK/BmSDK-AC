@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// ABSTRACT Class: RAnimUtil_Layers<br/>
-/// (size = 44)
-/// (flags = 134217875)
-/// </summary>
 public partial class RAnimUtil_Layers : BmSDK.GameObject, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -73,15 +65,9 @@ public partial class RAnimUtil_Layers : BmSDK.GameObject, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<RAnimUtil_Layers>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// Struct: FFallLandLayer
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 12)]
     public partial record struct FFallLandLayer
     {
-        /// <summary>
-        /// StructProperty: FallTime
-        /// </summary>
         public unsafe BmSDK.BmGame.RAnimUtil.FNormalizedTimeSpan FallTime
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RAnimUtil.FNormalizedTimeSpan>(Ptr + 0); }; }

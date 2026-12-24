@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RBMExitConditionCombiner<br/>
-/// (size = 284)
-/// (flags = 134226066)
-/// </summary>
 public partial class RBMExitConditionCombiner : BmSDK.BmGame.RBMExitCondition, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBMExitConditionCombiner : BmSDK.BmGame.RBMExitCondition, B
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_TriggerExitConditionCombiner;
-    /// <summary>
-    /// Function: TriggerExitConditionCombiner
-    /// </summary>
     public unsafe virtual void TriggerExitConditionCombiner()
     {
         if (__fn_TriggerExitConditionCombiner?.IsValid != true) __fn_TriggerExitConditionCombiner = this.FindFunction("TriggerExitConditionCombiner", true);
@@ -91,36 +80,24 @@ public partial class RBMExitConditionCombiner : BmSDK.BmGame.RBMExitCondition, B
         return;
     }
 
-    /// <summary>
-    /// IntProperty: NumExitConditions
-    /// </summary>
     public unsafe int NumExitConditions
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 264); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 264); }
     }
 
-    /// <summary>
-    /// BoolProperty: bAllMustBeActiveInSameFrame
-    /// </summary>
     public unsafe bool bAllMustBeActiveInSameFrame
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 268) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 268); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 268); }
     }
 
-    /// <summary>
-    /// BoolProperty: bMustActivateInOrder
-    /// </summary>
     public unsafe bool bMustActivateInOrder
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 268) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 268); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 268); }
     }
 
-    /// <summary>
-    /// ArrayProperty: ExitConditionsTriggered
-    /// </summary>
     public unsafe BmSDK.TArray<bool> ExitConditionsTriggered
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<bool>>(Ptr + 272); }

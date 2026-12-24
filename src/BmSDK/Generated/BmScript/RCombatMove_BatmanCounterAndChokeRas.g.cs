@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RCombatMove_BatmanCounterAndChokeRas<br/>
-/// (size = 532)
-/// (flags = 8388626)
-/// </summary>
 public partial class RCombatMove_BatmanCounterAndChokeRas : BmSDK.BmGame.RCombatMove, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RCombatMove_BatmanCounterAndChokeRas : BmSDK.BmGame.RCombat
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_ExitMove;
-    /// <summary>
-    /// Function: ExitMove
-    /// </summary>
     public unsafe override void ExitMove()
     {
         if (__name_ExitMove.Index == 0) __name_ExitMove = new("ExitMove");
@@ -92,9 +81,6 @@ public partial class RCombatMove_BatmanCounterAndChokeRas : BmSDK.BmGame.RCombat
     }
 
     private static BmSDK.FName __name_TeleportToPoint;
-    /// <summary>
-    /// Function: TeleportToPoint
-    /// </summary>
     public unsafe override void TeleportToPoint(System.Numerics.Vector3 NewLocation, bool bBlendBack)
     {
         if (__name_TeleportToPoint.Index == 0) __name_TeleportToPoint = new("TeleportToPoint");
@@ -107,9 +93,6 @@ public partial class RCombatMove_BatmanCounterAndChokeRas : BmSDK.BmGame.RCombat
     }
 
     private static BmSDK.Function __fn_PlayOutCameraAnim;
-    /// <summary>
-    /// Function: PlayOutCameraAnim
-    /// </summary>
     public unsafe virtual void PlayOutCameraAnim(System.Numerics.Vector3 CamLocation, float StartTime = default, float BlendTime = default)
     {
         if (__fn_PlayOutCameraAnim?.IsValid != true) __fn_PlayOutCameraAnim = this.FindFunction("PlayOutCameraAnim", true);
@@ -123,9 +106,6 @@ public partial class RCombatMove_BatmanCounterAndChokeRas : BmSDK.BmGame.RCombat
     }
 
     private static BmSDK.Function __fn_PlayCameraAnim;
-    /// <summary>
-    /// Function: PlayCameraAnim
-    /// </summary>
     public unsafe virtual void PlayCameraAnim(System.Numerics.Vector3 CamPos, BmSDK.Rotator CamRot, float StartTime = default)
     {
         if (__fn_PlayCameraAnim?.IsValid != true) __fn_PlayCameraAnim = this.FindFunction("PlayCameraAnim", true);
@@ -139,9 +119,6 @@ public partial class RCombatMove_BatmanCounterAndChokeRas : BmSDK.BmGame.RCombat
     }
 
     private static BmSDK.FName __name_GetTeleportReferenceLocation;
-    /// <summary>
-    /// Function: GetTeleportReferenceLocation
-    /// </summary>
     public unsafe override System.Numerics.Vector3 GetTeleportReferenceLocation()
     {
         if (__name_GetTeleportReferenceLocation.Index == 0) __name_GetTeleportReferenceLocation = new("GetTeleportReferenceLocation");
@@ -152,9 +129,6 @@ public partial class RCombatMove_BatmanCounterAndChokeRas : BmSDK.BmGame.RCombat
     }
 
     private static BmSDK.FName __name_GetTeleportPawnList;
-    /// <summary>
-    /// Function: GetTeleportPawnList
-    /// </summary>
     public unsafe override BmSDK.TArray<BmSDK.BmGame.RPawnCombat> GetTeleportPawnList()
     {
         if (__name_GetTeleportPawnList.Index == 0) __name_GetTeleportPawnList = new("GetTeleportPawnList");
@@ -165,9 +139,6 @@ public partial class RCombatMove_BatmanCounterAndChokeRas : BmSDK.BmGame.RCombat
     }
 
     private static BmSDK.FName __name_CanTeleport;
-    /// <summary>
-    /// Function: CanTeleport
-    /// </summary>
     public unsafe override bool CanTeleport()
     {
         if (__name_CanTeleport.Index == 0) __name_CanTeleport = new("CanTeleport");
@@ -178,9 +149,6 @@ public partial class RCombatMove_BatmanCounterAndChokeRas : BmSDK.BmGame.RCombat
     }
 
     private static BmSDK.Function __fn_Disappear;
-    /// <summary>
-    /// Function: Disappear
-    /// </summary>
     public unsafe virtual void Disappear()
     {
         if (__fn_Disappear?.IsValid != true) __fn_Disappear = this.FindFunction("Disappear", true);
@@ -191,9 +159,6 @@ public partial class RCombatMove_BatmanCounterAndChokeRas : BmSDK.BmGame.RCombat
     }
 
     private static BmSDK.Function __fn_StartDecay;
-    /// <summary>
-    /// Function: StartDecay
-    /// </summary>
     public unsafe virtual void StartDecay()
     {
         if (__fn_StartDecay?.IsValid != true) __fn_StartDecay = this.FindFunction("StartDecay", true);
@@ -204,9 +169,6 @@ public partial class RCombatMove_BatmanCounterAndChokeRas : BmSDK.BmGame.RCombat
     }
 
     private static BmSDK.Function __fn_SwordToThroat;
-    /// <summary>
-    /// Function: SwordToThroat
-    /// </summary>
     public unsafe virtual void SwordToThroat()
     {
         if (__fn_SwordToThroat?.IsValid != true) __fn_SwordToThroat = this.FindFunction("SwordToThroat", true);
@@ -217,9 +179,6 @@ public partial class RCombatMove_BatmanCounterAndChokeRas : BmSDK.BmGame.RCombat
     }
 
     private static BmSDK.Function __fn_Never;
-    /// <summary>
-    /// Function: Never
-    /// </summary>
     public unsafe virtual void Never()
     {
         if (__fn_Never?.IsValid != true) __fn_Never = this.FindFunction("Never", true);
@@ -230,9 +189,6 @@ public partial class RCombatMove_BatmanCounterAndChokeRas : BmSDK.BmGame.RCombat
     }
 
     private static BmSDK.Function __fn_ReleaseSandClone;
-    /// <summary>
-    /// Function: ReleaseSandClone
-    /// </summary>
     public unsafe virtual void ReleaseSandClone()
     {
         if (__fn_ReleaseSandClone?.IsValid != true) __fn_ReleaseSandClone = this.FindFunction("ReleaseSandClone", true);
@@ -243,9 +199,6 @@ public partial class RCombatMove_BatmanCounterAndChokeRas : BmSDK.BmGame.RCombat
     }
 
     private static BmSDK.Function __fn_Punch;
-    /// <summary>
-    /// Function: Punch
-    /// </summary>
     public unsafe virtual void Punch()
     {
         if (__fn_Punch?.IsValid != true) __fn_Punch = this.FindFunction("Punch", true);
@@ -256,9 +209,6 @@ public partial class RCombatMove_BatmanCounterAndChokeRas : BmSDK.BmGame.RCombat
     }
 
     private static BmSDK.Function __fn_Catch;
-    /// <summary>
-    /// Function: Catch
-    /// </summary>
     public unsafe virtual void Catch()
     {
         if (__fn_Catch?.IsValid != true) __fn_Catch = this.FindFunction("Catch", true);
@@ -269,9 +219,6 @@ public partial class RCombatMove_BatmanCounterAndChokeRas : BmSDK.BmGame.RCombat
     }
 
     private static BmSDK.Function __fn_ActivateTalia;
-    /// <summary>
-    /// Function: ActivateTalia
-    /// </summary>
     public unsafe virtual void ActivateTalia()
     {
         if (__fn_ActivateTalia?.IsValid != true) __fn_ActivateTalia = this.FindFunction("ActivateTalia", true);
@@ -282,9 +229,6 @@ public partial class RCombatMove_BatmanCounterAndChokeRas : BmSDK.BmGame.RCombat
     }
 
     private static BmSDK.Function __fn_SkyMild;
-    /// <summary>
-    /// Function: SkyMild
-    /// </summary>
     public unsafe virtual void SkyMild()
     {
         if (__fn_SkyMild?.IsValid != true) __fn_SkyMild = this.FindFunction("SkyMild", true);
@@ -295,9 +239,6 @@ public partial class RCombatMove_BatmanCounterAndChokeRas : BmSDK.BmGame.RCombat
     }
 
     private static BmSDK.FName __name_Initialise;
-    /// <summary>
-    /// Function: Initialise
-    /// </summary>
     public unsafe override void Initialise()
     {
         if (__name_Initialise.Index == 0) __name_Initialise = new("Initialise");
@@ -307,108 +248,69 @@ public partial class RCombatMove_BatmanCounterAndChokeRas : BmSDK.BmGame.RCombat
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: Batman
-    /// </summary>
     public unsafe BmSDK.BmGame.RPawnPlayerCombat Batman
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPawnPlayerCombat>(Ptr + 464); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 464); }
     }
 
-    /// <summary>
-    /// ObjectProperty: Ras
-    /// </summary>
     public unsafe BmSDK.BmGame.RPawnBossRasBase Ras
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPawnBossRasBase>(Ptr + 468); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 468); }
     }
 
-    /// <summary>
-    /// ObjectProperty: Talia
-    /// </summary>
     public unsafe BmSDK.BmScript.RPawnFriendlyTalia Talia
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmScript.RPawnFriendlyTalia>(Ptr + 472); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 472); }
     }
 
-    /// <summary>
-    /// ObjectProperty: VillainAnimSet
-    /// </summary>
     public unsafe BmSDK.Engine.AnimSet VillainAnimSet
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AnimSet>(Ptr + 476); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 476); }
     }
 
-    /// <summary>
-    /// ObjectProperty: TargetAnimSet
-    /// </summary>
     public unsafe BmSDK.Engine.AnimSet TargetAnimSet
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AnimSet>(Ptr + 480); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 480); }
     }
 
-    /// <summary>
-    /// StructProperty: VillainAnimID
-    /// </summary>
     public unsafe ref BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId VillainAnimID
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId>(Ptr + 484);
 
-    /// <summary>
-    /// StructProperty: BatmanAnimID
-    /// </summary>
     public unsafe ref BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId BatmanAnimID
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId>(Ptr + 488);
 
-    /// <summary>
-    /// FloatProperty: TimeTillStruggle
-    /// </summary>
     public unsafe float TimeTillStruggle
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 492); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 492); }
     }
 
-    /// <summary>
-    /// FloatProperty: DisappearTime
-    /// </summary>
     public unsafe float DisappearTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 496); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 496); }
     }
 
-    /// <summary>
-    /// FloatProperty: TeleportOutDelay
-    /// </summary>
     public unsafe float TeleportOutDelay
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 500); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 500); }
     }
 
-    /// <summary>
-    /// FloatProperty: FlashTeleportDelay
-    /// </summary>
     public unsafe float FlashTeleportDelay
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 504); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 504); }
     }
 
-    /// <summary>
-    /// StructProperty: AnimPos
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 AnimPos
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 508);
 
-    /// <summary>
-    /// StructProperty: AnimRot
-    /// </summary>
     public unsafe ref BmSDK.Rotator AnimRot
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Rotator>(Ptr + 520);
 }

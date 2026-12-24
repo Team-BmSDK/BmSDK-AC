@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: BrushShape<br/>
-/// (size = 464)
-/// (flags = 142606994)
+/// A brush that acts as a template for geometry mode modifiers like "Lathe"
 /// </summary>
 public partial class BrushShape : BmSDK.Engine.Brush, BmSDK.IGameObject
 {

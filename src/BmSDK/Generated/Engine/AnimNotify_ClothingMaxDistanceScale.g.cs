@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: AnimNotify_ClothingMaxDistanceScale<br/>
-/// (size = 60)
-/// (flags = 134230162)
-/// </summary>
 public partial class AnimNotify_ClothingMaxDistanceScale : BmSDK.Engine.AnimNotify, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,7 +71,7 @@ public partial class AnimNotify_ClothingMaxDistanceScale : BmSDK.Engine.AnimNoti
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// FloatProperty: StartScale
+    /// The Particle system to play
     /// </summary>
     public unsafe float StartScale
     {
@@ -87,27 +79,18 @@ public partial class AnimNotify_ClothingMaxDistanceScale : BmSDK.Engine.AnimNoti
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 44); }
     }
 
-    /// <summary>
-    /// FloatProperty: EndScale
-    /// </summary>
     public unsafe float EndScale
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 48); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 48); }
     }
 
-    /// <summary>
-    /// ByteProperty: ScaleMode
-    /// </summary>
     public unsafe BmSDK.Engine.SkeletalMeshComponent.EMaxDistanceScaleMode ScaleMode
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.SkeletalMeshComponent.EMaxDistanceScaleMode>(Ptr + 52); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 52); }
     }
 
-    /// <summary>
-    /// FloatProperty: Duration
-    /// </summary>
     public unsafe float Duration
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 56); }

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RBMWeaponNinjaSword<br/>
-/// (size = 964)
-/// (flags = 8388658)
-/// </summary>
 public partial class RBMWeaponNinjaSword : BmSDK.BmGame.RBMWeaponMelee, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBMWeaponNinjaSword : BmSDK.BmGame.RBMWeaponMelee, BmSDK.IG
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_GetMultiAttackAnimNames;
-    /// <summary>
-    /// Function: GetMultiAttackAnimNames
-    /// </summary>
     public unsafe override void GetMultiAttackAnimNames(out BmSDK.FName IntroName, out BmSDK.FName AttackName, out BmSDK.FName FailName, out BmSDK.FName CounterName, BmSDK.BmGame.RPawnPlayerCombat Player)
     {
         if (__name_GetMultiAttackAnimNames.Index == 0) __name_GetMultiAttackAnimNames = new("GetMultiAttackAnimNames");
@@ -97,9 +86,6 @@ public partial class RBMWeaponNinjaSword : BmSDK.BmGame.RBMWeaponMelee, BmSDK.IG
     }
 
     private static BmSDK.FName __name_GetRECPriority;
-    /// <summary>
-    /// Function: GetRECPriority
-    /// </summary>
     public unsafe override float GetRECPriority()
     {
         if (__name_GetRECPriority.Index == 0) __name_GetRECPriority = new("GetRECPriority");
@@ -110,9 +96,6 @@ public partial class RBMWeaponNinjaSword : BmSDK.BmGame.RBMWeaponMelee, BmSDK.IG
     }
 
     private static BmSDK.FName __name_CreateWeaponConfig;
-    /// <summary>
-    /// Function: CreateWeaponConfig
-    /// </summary>
     public unsafe override BmSDK.BmGame.RWeaponConfig CreateWeaponConfig(BmSDK.GameObject NewOwner)
     {
         if (__name_CreateWeaponConfig.Index == 0) __name_CreateWeaponConfig = new("CreateWeaponConfig");
@@ -124,9 +107,6 @@ public partial class RBMWeaponNinjaSword : BmSDK.BmGame.RBMWeaponMelee, BmSDK.IG
     }
 
     private static BmSDK.Function __fn_CreateCombatWeaponConfig;
-    /// <summary>
-    /// Function: CreateCombatWeaponConfig
-    /// </summary>
     public unsafe virtual BmSDK.BmGame.RWeaponConfig CreateCombatWeaponConfig(BmSDK.GameObject NewOwner, BmSDK.Engine.AnimSet AnimSet1, BmSDK.Engine.AnimSet AnimSet2, BmSDK.Engine.AnimSet AnimSet3, BmSDK.Engine.AnimSet AnimSet4)
     {
         if (__fn_CreateCombatWeaponConfig?.IsValid != true) __fn_CreateCombatWeaponConfig = this.FindFunction("CreateCombatWeaponConfig", true);
@@ -142,9 +122,6 @@ public partial class RBMWeaponNinjaSword : BmSDK.BmGame.RBMWeaponMelee, BmSDK.IG
     }
 
     private static BmSDK.FName __name_HideWeapon;
-    /// <summary>
-    /// Function: HideWeapon
-    /// </summary>
     public unsafe override void HideWeapon()
     {
         if (__name_HideWeapon.Index == 0) __name_HideWeapon = new("HideWeapon");
@@ -155,9 +132,6 @@ public partial class RBMWeaponNinjaSword : BmSDK.BmGame.RBMWeaponMelee, BmSDK.IG
     }
 
     private static BmSDK.Function __fn_GetCombatAimingConfig;
-    /// <summary>
-    /// Function: GetCombatAimingConfig
-    /// </summary>
     public unsafe static BmSDK.BmGame.RAimingConfig GetCombatAimingConfig()
     {
         if (__fn_GetCombatAimingConfig?.IsValid != true) __fn_GetCombatAimingConfig = StaticClass().DefaultObject.FindFunction("GetCombatAimingConfig", true);
@@ -167,9 +141,6 @@ public partial class RBMWeaponNinjaSword : BmSDK.BmGame.RBMWeaponMelee, BmSDK.IG
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RAimingConfig>(paramsPtr + 0);
     }
 
-    /// <summary>
-    /// ObjectProperty: BatclawAnimset
-    /// </summary>
     public unsafe BmSDK.Engine.AnimSet BatclawAnimset
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AnimSet>(Ptr + 960); }

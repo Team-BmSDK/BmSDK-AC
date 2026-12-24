@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: LevelStreamingAlwaysLoaded<br/>
-/// (size = 168)
-/// (flags = 134221970)
-/// </summary>
 public partial class LevelStreamingAlwaysLoaded : BmSDK.Engine.LevelStreaming, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,7 +71,7 @@ public partial class LevelStreamingAlwaysLoaded : BmSDK.Engine.LevelStreaming, B
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// BoolProperty: bIsProceduralBuildingLODLevel
+    /// Determines whether or not his Always loaded level is one that was auto created for a Procedural Building LOD level.
     /// </summary>
     public unsafe bool bIsProceduralBuildingLODLevel
     {

@@ -1,12 +1,11 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// ABSTRACT Class: OnlineSubsystem<br/>
-/// (size = 208)
-/// (flags = 134217879)
+/// This class holds a set of online interfaces that game code uses to talk
+/// with the platform layer's services. The set of services are implemented
+/// as interface pointers so that we can mix &amp; match services at run time.
+/// This also allows licensees the ability to use part of our base services
+/// and provide custom implmentations of others.
 /// </summary>
 public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
 {
@@ -74,9 +73,6 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_OnlineDebugCommand;
-    /// <summary>
-    /// Function: OnlineDebugCommand
-    /// </summary>
     public unsafe virtual bool OnlineDebugCommand(int Command, int Parameter = default)
     {
         if (__name_OnlineDebugCommand.Index == 0) __name_OnlineDebugCommand = new("OnlineDebugCommand");
@@ -90,8 +86,11 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.FName __name_SetDebugSpewLevel;
     /// <summary>
-    /// Function: SetDebugSpewLevel
+    /// Sets the debug output level for the platform specific API (if applicable)
     /// </summary>
+    /// <param name="DebugSpewLevel">
+    /// the level to set
+    /// </param>
     public unsafe virtual void SetDebugSpewLevel(int DebugSpewLevel)
     {
         if (__name_SetDebugSpewLevel.Index == 0) __name_SetDebugSpewLevel = new("SetDebugSpewLevel");
@@ -104,7 +103,7 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.FName __name_DumpVoiceRegistration;
     /// <summary>
-    /// Function: DumpVoiceRegistration
+    /// Logs the list of players that are registered for voice
     /// </summary>
     public unsafe virtual void DumpVoiceRegistration()
     {
@@ -117,7 +116,7 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.FName __name_DumpSessionState;
     /// <summary>
-    /// Function: DumpSessionState
+    /// Logs the session state for all sessions present
     /// </summary>
     public unsafe virtual void DumpSessionState()
     {
@@ -130,8 +129,11 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_DumpGameSettings;
     /// <summary>
-    /// Function: DumpGameSettings
+    /// Logs the game settings object
     /// </summary>
+    /// <param name="GameSettings">
+    /// settings to dump
+    /// </param>
     public unsafe static void DumpGameSettings(BmSDK.Engine.OnlineGameSettings GameSettings)
     {
         if (__fn_DumpGameSettings?.IsValid != true) __fn_DumpGameSettings = StaticClass().DefaultObject.FindFunction("DumpGameSettings", true);
@@ -144,8 +146,14 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_UniqueNetIdToString;
     /// <summary>
-    /// Function: UniqueNetIdToString
+    /// Generates a string representation of a UniqueNetId struct.
     /// </summary>
+    /// <param name="IdToConvert">
+    /// the unique net id that should be converted to a string.
+    /// </param>
+    /// <returns>
+    /// the specified UniqueNetId represented as a string.
+    /// </returns>
     public unsafe static BmSDK.FString UniqueNetIdToString(out BmSDK.Engine.OnlineSubsystem.FUniqueNetId IdToConvert)
     {
         if (__fn_UniqueNetIdToString?.IsValid != true) __fn_UniqueNetIdToString = StaticClass().DefaultObject.FindFunction("UniqueNetIdToString", true);
@@ -165,8 +173,14 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_GetNamedInterface;
     /// <summary>
-    /// Function: GetNamedInterface
+    /// Returns the interface object associated with the specified name
     /// </summary>
+    /// <param name="InterfaceName">
+    /// the name of the interface to retrieve
+    /// </param>
+    /// <returns>
+    /// The object that matches the interface name if found
+    /// </returns>
     public unsafe virtual BmSDK.GameObject GetNamedInterface(BmSDK.FName InterfaceName)
     {
         if (__fn_GetNamedInterface?.IsValid != true) __fn_GetNamedInterface = this.FindFunction("GetNamedInterface", true);
@@ -179,8 +193,14 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_SetTitleFileInterface;
     /// <summary>
-    /// Function: SetTitleFileInterface
+    /// Called from native code to assign the title file interface
     /// </summary>
+    /// <param name="NewInterface">
+    /// the object to assign as providing the file downloading interface
+    /// </param>
+    /// <returns>
+    /// TRUE if the interface is valid, FALSE otherwise
+    /// </returns>
     public unsafe virtual bool SetTitleFileInterface(BmSDK.GameObject NewInterface)
     {
         if (__fn_SetTitleFileInterface?.IsValid != true) __fn_SetTitleFileInterface = this.FindFunction("SetTitleFileInterface", true);
@@ -193,8 +213,14 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_SetPartyChatInterface;
     /// <summary>
-    /// Function: SetPartyChatInterface
+    /// Called from native code to assign the party chat interface
     /// </summary>
+    /// <param name="NewInterface">
+    /// the object to assign as providing the party chat interface
+    /// </param>
+    /// <returns>
+    /// TRUE if the interface is valid, FALSE otherwise
+    /// </returns>
     public unsafe virtual bool SetPartyChatInterface(BmSDK.GameObject NewInterface)
     {
         if (__fn_SetPartyChatInterface?.IsValid != true) __fn_SetPartyChatInterface = this.FindFunction("SetPartyChatInterface", true);
@@ -207,8 +233,14 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_SetStatsInterface;
     /// <summary>
-    /// Function: SetStatsInterface
+    /// Called from native code to assign the stats interface
     /// </summary>
+    /// <param name="NewInterface">
+    /// the object to assign as providing the stats interface
+    /// </param>
+    /// <returns>
+    /// TRUE if the interface is valid, FALSE otherwise
+    /// </returns>
     public unsafe virtual bool SetStatsInterface(BmSDK.GameObject NewInterface)
     {
         if (__fn_SetStatsInterface?.IsValid != true) __fn_SetStatsInterface = this.FindFunction("SetStatsInterface", true);
@@ -221,8 +253,14 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_SetVoiceInterface;
     /// <summary>
-    /// Function: SetVoiceInterface
+    /// Called from native code to assign the voice interface
     /// </summary>
+    /// <param name="NewInterface">
+    /// the object to assign as providing the voice interface
+    /// </param>
+    /// <returns>
+    /// TRUE if the interface is valid, FALSE otherwise
+    /// </returns>
     public unsafe virtual bool SetVoiceInterface(BmSDK.GameObject NewInterface)
     {
         if (__fn_SetVoiceInterface?.IsValid != true) __fn_SetVoiceInterface = this.FindFunction("SetVoiceInterface", true);
@@ -235,8 +273,14 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_SetContentInterface;
     /// <summary>
-    /// Function: SetContentInterface
+    /// Called from native code to assign the content interface
     /// </summary>
+    /// <param name="NewInterface">
+    /// the object to assign as providing the content interface
+    /// </param>
+    /// <returns>
+    /// TRUE if the interface is valid, FALSE otherwise
+    /// </returns>
     public unsafe virtual bool SetContentInterface(BmSDK.GameObject NewInterface)
     {
         if (__fn_SetContentInterface?.IsValid != true) __fn_SetContentInterface = this.FindFunction("SetContentInterface", true);
@@ -249,8 +293,14 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_SetGameInterface;
     /// <summary>
-    /// Function: SetGameInterface
+    /// Called from native code to assign the game interface
     /// </summary>
+    /// <param name="NewInterface">
+    /// the object to assign as providing the game interface
+    /// </param>
+    /// <returns>
+    /// TRUE if the interface is valid, FALSE otherwise
+    /// </returns>
     public unsafe virtual bool SetGameInterface(BmSDK.GameObject NewInterface)
     {
         if (__fn_SetGameInterface?.IsValid != true) __fn_SetGameInterface = this.FindFunction("SetGameInterface", true);
@@ -263,8 +313,14 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_SetSystemInterface;
     /// <summary>
-    /// Function: SetSystemInterface
+    /// Called from native code to assign the system interface
     /// </summary>
+    /// <param name="NewInterface">
+    /// the object to assign as providing the system interface
+    /// </param>
+    /// <returns>
+    /// TRUE if the interface is valid, FALSE otherwise
+    /// </returns>
     public unsafe virtual bool SetSystemInterface(BmSDK.GameObject NewInterface)
     {
         if (__fn_SetSystemInterface?.IsValid != true) __fn_SetSystemInterface = this.FindFunction("SetSystemInterface", true);
@@ -277,8 +333,14 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_SetPlayerInterfaceEx;
     /// <summary>
-    /// Function: SetPlayerInterfaceEx
+    /// Called from native code to assign the extended player interface
     /// </summary>
+    /// <param name="NewInterface">
+    /// the object to assign as providing the player interface
+    /// </param>
+    /// <returns>
+    /// TRUE if the interface is valid, FALSE otherwise
+    /// </returns>
     public unsafe virtual bool SetPlayerInterfaceEx(BmSDK.GameObject NewInterface)
     {
         if (__fn_SetPlayerInterfaceEx?.IsValid != true) __fn_SetPlayerInterfaceEx = this.FindFunction("SetPlayerInterfaceEx", true);
@@ -291,8 +353,14 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_SetPlayerInterface;
     /// <summary>
-    /// Function: SetPlayerInterface
+    /// Called from native code to assign the player interface
     /// </summary>
+    /// <param name="NewInterface">
+    /// the object to assign as providing the player interface
+    /// </param>
+    /// <returns>
+    /// TRUE if the interface is valid, FALSE otherwise
+    /// </returns>
     public unsafe virtual bool SetPlayerInterface(BmSDK.GameObject NewInterface)
     {
         if (__fn_SetPlayerInterface?.IsValid != true) __fn_SetPlayerInterface = this.FindFunction("SetPlayerInterface", true);
@@ -305,8 +373,14 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.FName __name_SetAccountInterface;
     /// <summary>
-    /// Function: SetAccountInterface
+    /// Called from native code to assign the account interface
     /// </summary>
+    /// <param name="NewInterface">
+    /// the object to assign as providing the account interface
+    /// </param>
+    /// <returns>
+    /// TRUE if the interface is valid, FALSE otherwise
+    /// </returns>
     public unsafe virtual bool SetAccountInterface(BmSDK.GameObject NewInterface)
     {
         if (__name_SetAccountInterface.Index == 0) __name_SetAccountInterface = new("SetAccountInterface");
@@ -319,7 +393,8 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.FName __name_Exit;
     /// <summary>
-    /// Function: Exit
+    /// Called from the engine shutdown code to allow the subsystem to release any
+    /// resources that may have been allocated
     /// </summary>
     public unsafe virtual void Exit()
     {
@@ -332,7 +407,7 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_PostInit;
     /// <summary>
-    /// Function: PostInit
+    /// Used to trigger any automated tasks that need to happen just after startup
     /// </summary>
     public unsafe virtual bool PostInit()
     {
@@ -345,8 +420,11 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.FName __name_Init;
     /// <summary>
-    /// Function: Init
+    /// Called from engine start up code to allow the subsystem to initialize
     /// </summary>
+    /// <returns>
+    /// TRUE if the initialization was successful, FALSE otherwise
+    /// </returns>
     public unsafe virtual bool Init()
     {
         if (__name_Init.Index == 0) __name_Init = new("Init");
@@ -364,13 +442,13 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FOnlinePartyMember
+    /// Holds information about a player in a friends list
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 56)]
     public partial record struct FOnlinePartyMember
     {
         /// <summary>
-        /// StructProperty: UniqueId
+        /// Unique identifier of the friend
         /// </summary>
         public unsafe BmSDK.Engine.OnlineSubsystem.FUniqueNetId UniqueId
         {
@@ -379,7 +457,7 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// StrProperty: NickName
+        /// The player's nickname
         /// </summary>
         public unsafe BmSDK.FString NickName
         {
@@ -388,7 +466,7 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// ByteProperty: LocalUserNum
+        /// The local controller id if local
         /// </summary>
         public unsafe byte LocalUserNum
         {
@@ -397,7 +475,7 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// ByteProperty: NatType
+        /// The NAT type for this player
         /// </summary>
         public unsafe BmSDK.Engine.OnlineSubsystem.ENATType NatType
         {
@@ -406,7 +484,7 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// IntProperty: TitleId
+        /// The title id of the title the player is in
         /// </summary>
         public unsafe int TitleId
         {
@@ -415,7 +493,7 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bIsLocal
+        /// Whether the player is local to this machine or remote
         /// </summary>
         public unsafe bool bIsLocal
         {
@@ -424,7 +502,7 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bIsInPartyVoice
+        /// Whether the player is in party voice or game voice
         /// </summary>
         public unsafe bool bIsInPartyVoice
         {
@@ -433,7 +511,7 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bIsTalking
+        /// Whether the player is talking or not
         /// </summary>
         public unsafe bool bIsTalking
         {
@@ -442,7 +520,7 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bIsInGameSession
+        /// Whether the player is in a game session
         /// </summary>
         public unsafe bool bIsInGameSession
         {
@@ -451,7 +529,7 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bIsPlayingThisGame
+        /// Whether the party member is playing the same game or not
         /// </summary>
         public unsafe bool bIsPlayingThisGame
         {
@@ -460,7 +538,7 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// StructProperty: SessionId
+        /// The session id that the player is in
         /// </summary>
         public unsafe ulong SessionId
         {
@@ -469,7 +547,7 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// IntProperty: Data1
+        /// The first 4 bytes of custom application data
         /// </summary>
         public unsafe int Data1
         {
@@ -478,7 +556,7 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// IntProperty: Data2
+        /// The second 4 bytes of custom application data
         /// </summary>
         public unsafe int Data2
         {
@@ -487,7 +565,7 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// IntProperty: Data3
+        /// The third 4 bytes of custom application data
         /// </summary>
         public unsafe int Data3
         {
@@ -496,7 +574,7 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// IntProperty: Data4
+        /// The fourth 4 bytes of custom application data
         /// </summary>
         public unsafe int Data4
         {
@@ -506,7 +584,7 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Enum: EOnlineNewsType
+    /// The state of an async enumeration (friends, content, etc) read request
     /// </summary>
     public enum EOnlineNewsType : byte
     {
@@ -518,13 +596,13 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FAchievementDetails
+    /// Holds the information contained in Live's achievements for this title
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 52)]
     public partial record struct FAchievementDetails
     {
         /// <summary>
-        /// IntProperty: Id
+        /// The ID of the achievement
         /// </summary>
         public unsafe int Id
         {
@@ -533,7 +611,7 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// StrProperty: AchievementName
+        /// The name of the achievement
         /// </summary>
         public unsafe BmSDK.FString AchievementName
         {
@@ -542,7 +620,7 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// StrProperty: Description
+        /// The description of the achievement
         /// </summary>
         public unsafe BmSDK.FString Description
         {
@@ -551,7 +629,7 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// StrProperty: HowTo
+        /// The description of how to meet the requirements of the achievement
         /// </summary>
         public unsafe BmSDK.FString HowTo
         {
@@ -560,7 +638,7 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// ObjectProperty: Image
+        /// The image associated with the achievement
         /// </summary>
         public unsafe BmSDK.Engine.Surface Image
         {
@@ -569,7 +647,7 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// IntProperty: GamerPoints
+        /// How much this achievement is worth
         /// </summary>
         public unsafe int GamerPoints
         {
@@ -578,7 +656,7 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bIsSecret
+        /// Whether the achievement is secret (hidden if not achieved) or not
         /// </summary>
         public unsafe bool bIsSecret
         {
@@ -587,7 +665,7 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bWasAchievedOnline
+        /// Whether the achievement awarded online or not
         /// </summary>
         public unsafe bool bWasAchievedOnline
         {
@@ -596,7 +674,7 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bWasAchievedOffline
+        /// Whether the achievement awarded offline or not
         /// </summary>
         public unsafe bool bWasAchievedOffline
         {
@@ -606,13 +684,13 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FNamedSession
+    /// Holds the per session information for named sessions
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 40)]
     public partial record struct FNamedSession
     {
         /// <summary>
-        /// NameProperty: SessionName
+        /// The name of the session
         /// </summary>
         public unsafe BmSDK.FName SessionName
         {
@@ -621,7 +699,7 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// StructProperty: SessionInfo
+        /// The platform specific session information
         /// </summary>
         public unsafe System.IntPtr SessionInfo
         {
@@ -630,7 +708,7 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// ObjectProperty: GameSettings
+        /// The game settings associated with this session
         /// </summary>
         public unsafe BmSDK.Engine.OnlineGameSettings GameSettings
         {
@@ -639,7 +717,7 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// ArrayProperty: Registrants
+        /// List of players registered in the session
         /// </summary>
         public unsafe BmSDK.TArray<BmSDK.Engine.OnlineSubsystem.FOnlineRegistrant> Registrants
         {
@@ -648,7 +726,7 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// ArrayProperty: ArbitrationRegistrants
+        /// The set of registered players for arbitration
         /// </summary>
         public unsafe BmSDK.TArray<BmSDK.Engine.OnlineSubsystem.FOnlineArbitrationRegistrant> ArbitrationRegistrants
         {
@@ -658,13 +736,13 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FCommunityContentMetadata
+    /// Community file metadata
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 16)]
     public partial record struct FCommunityContentMetadata
     {
         /// <summary>
-        /// IntProperty: ContentType
+        /// Unique identifier for this content type
         /// </summary>
         public unsafe int ContentType
         {
@@ -673,7 +751,7 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// ArrayProperty: MetadataItems
+        /// Metadata to associate with the file
         /// </summary>
         public unsafe BmSDK.TArray<BmSDK.Engine.Settings.FSettingsProperty> MetadataItems
         {
@@ -683,13 +761,13 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FCommunityContentFile
+    /// Community file info
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 52)]
     public partial record struct FCommunityContentFile
     {
         /// <summary>
-        /// IntProperty: ContentId
+        /// Unique identifier for this content file
         /// </summary>
         public unsafe int ContentId
         {
@@ -698,7 +776,7 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// IntProperty: FileId
+        /// Additional identifier for providers that need it
         /// </summary>
         public unsafe int FileId
         {
@@ -707,7 +785,7 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// IntProperty: ContentType
+        /// Game specific content type field
         /// </summary>
         public unsafe int ContentType
         {
@@ -716,7 +794,7 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// IntProperty: FileSize
+        /// Size in bytes of the payload in the file
         /// </summary>
         public unsafe int FileSize
         {
@@ -725,7 +803,7 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// StructProperty: Owner
+        /// The original owner of the file
         /// </summary>
         public unsafe BmSDK.Engine.OnlineSubsystem.FUniqueNetId Owner
         {
@@ -734,7 +812,7 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// IntProperty: DownloadCount
+        /// The number of times this file has been downloaded
         /// </summary>
         public unsafe int DownloadCount
         {
@@ -743,7 +821,7 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// FloatProperty: AverageRating
+        /// The average rating for this file from the community
         /// </summary>
         public unsafe float AverageRating
         {
@@ -752,7 +830,7 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// IntProperty: RatingCount
+        /// The number of times this file has been rated
         /// </summary>
         public unsafe int RatingCount
         {
@@ -761,7 +839,7 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// IntProperty: LastRatingGiven
+        /// The last rating the user gave this content
         /// </summary>
         public unsafe int LastRatingGiven
         {
@@ -770,7 +848,7 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// StrProperty: LocalFilePath
+        /// The path to the file if stored locally
         /// </summary>
         public unsafe BmSDK.FString LocalFilePath
         {
@@ -780,13 +858,13 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FTitleFile
+    /// Holds the data used in downloading a file asynchronously from the online service
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 28)]
     public partial record struct FTitleFile
     {
         /// <summary>
-        /// StrProperty: Filename
+        /// The name of the file as requested
         /// </summary>
         public unsafe BmSDK.FString Filename
         {
@@ -795,7 +873,7 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// ByteProperty: AsyncState
+        /// The async state the file download is in
         /// </summary>
         public unsafe BmSDK.Engine.OnlineSubsystem.EOnlineEnumerationReadState AsyncState
         {
@@ -804,7 +882,7 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// ArrayProperty: Data
+        /// The buffer of data for the file
         /// </summary>
         public unsafe BmSDK.TArray<byte> Data
         {
@@ -814,13 +892,13 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FNamedInterfaceDef
+    /// Holds a name to class name mapping for adding the named interfaces automatically
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 20)]
     public partial record struct FNamedInterfaceDef
     {
         /// <summary>
-        /// NameProperty: InterfaceName
+        /// The name to bind this object to
         /// </summary>
         public unsafe BmSDK.FName InterfaceName
         {
@@ -829,7 +907,7 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// StrProperty: InterfaceClassName
+        /// The class to load and create for the named interface
         /// </summary>
         public unsafe BmSDK.FString InterfaceClassName
         {
@@ -839,13 +917,13 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FNamedInterface
+    /// Holds a named object interface for dynamically bound interfaces
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 12)]
     public partial record struct FNamedInterface
     {
         /// <summary>
-        /// NameProperty: InterfaceName
+        /// The name to bind this object to
         /// </summary>
         public unsafe BmSDK.FName InterfaceName
         {
@@ -854,7 +932,7 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// ObjectProperty: InterfaceObject
+        /// The object to store at this location
         /// </summary>
         public unsafe BmSDK.GameObject InterfaceObject
         {
@@ -864,13 +942,13 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FOnlineFriendMessage
+    /// Holds the data used in a friend message
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 36)]
     public partial record struct FOnlineFriendMessage
     {
         /// <summary>
-        /// StructProperty: SendingPlayerId
+        /// The player that is sending the message
         /// </summary>
         public unsafe BmSDK.Engine.OnlineSubsystem.FUniqueNetId SendingPlayerId
         {
@@ -879,7 +957,7 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// StrProperty: SendingPlayerNick
+        /// The nick name of the player that sent the message
         /// </summary>
         public unsafe BmSDK.FString SendingPlayerNick
         {
@@ -888,7 +966,7 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bIsFriendInvite
+        /// Whether this is a friend invite or just a generic message
         /// </summary>
         public unsafe bool bIsFriendInvite
         {
@@ -897,7 +975,7 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bIsGameInvite
+        /// Whether this message is a game invite or not
         /// </summary>
         public unsafe bool bIsGameInvite
         {
@@ -906,7 +984,7 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bWasAccepted
+        /// Whether the invite has been accepted or not
         /// </summary>
         public unsafe bool bWasAccepted
         {
@@ -915,7 +993,7 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bWasDenied
+        /// Whether the invite has been denied or not
         /// </summary>
         public unsafe bool bWasDenied
         {
@@ -924,7 +1002,7 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// StrProperty: Message
+        /// The corresponding message that was sent
         /// </summary>
         public unsafe BmSDK.FString Message
         {
@@ -934,13 +1012,13 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FRemoteTalker
+    /// Information about a remote talker
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 16)]
     public partial record struct FRemoteTalker
     {
         /// <summary>
-        /// StructProperty: TalkerId
+        /// The unique id for this talker
         /// </summary>
         public unsafe BmSDK.Engine.OnlineSubsystem.FUniqueNetId TalkerId
         {
@@ -949,7 +1027,7 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// FloatProperty: LastNotificationTime
+        /// Used to trigger talking delegates only after a certain period of time has passed
         /// </summary>
         public unsafe float LastNotificationTime
         {
@@ -958,7 +1036,7 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bWasTalking
+        /// Whether the remote talker was speaking last frame
         /// </summary>
         public unsafe bool bWasTalking
         {
@@ -967,7 +1045,7 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bIsTalking
+        /// Whether the remote talker is speaking this frame
         /// </summary>
         public unsafe bool bIsTalking
         {
@@ -976,7 +1054,7 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bIsRegistered
+        /// Whether this player was already registered with the voice interface or not
         /// </summary>
         public unsafe bool bIsRegistered
         {
@@ -986,13 +1064,13 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FLocalTalker
+    /// Information about a local talker
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 4)]
     public partial record struct FLocalTalker
     {
         /// <summary>
-        /// BoolProperty: bHasVoice
+        /// Whether this talker is currently registered
         /// </summary>
         public unsafe bool bHasVoice
         {
@@ -1001,7 +1079,7 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bHasNetworkedVoice
+        /// Whether the talker should send network data
         /// </summary>
         public unsafe bool bHasNetworkedVoice
         {
@@ -1010,7 +1088,7 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bIsRecognizingSpeech
+        /// Whether the player is trying to speak voice commands
         /// </summary>
         public unsafe bool bIsRecognizingSpeech
         {
@@ -1019,7 +1097,7 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bWasTalking
+        /// Whether the local talker was speaking last frame
         /// </summary>
         public unsafe bool bWasTalking
         {
@@ -1028,7 +1106,7 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bIsTalking
+        /// Whether the remote talker is speaking this frame
         /// </summary>
         public unsafe bool bIsTalking
         {
@@ -1037,7 +1115,7 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bIsRegistered
+        /// Whether this player was already registered with the voice interface or not
         /// </summary>
         public unsafe bool bIsRegistered
         {
@@ -1047,28 +1125,50 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Enum: EOnlineAccountCreateStatus
+    /// The series of status codes that the account creation method can return
     /// </summary>
     public enum EOnlineAccountCreateStatus : byte
     {
+        /// <summary>
+        /// Created the account successfully
+        /// </summary>
         OACS_CreateSuccessful = 0,
+        /// <summary>
+        /// Failed but no indication why
+        /// </summary>
         OACS_UnknownError = 1,
+        /// <summary>
+        /// The user name is invalid
+        /// </summary>
         OACS_InvalidUserName = 2,
+        /// <summary>
+        /// The password is invalid
+        /// </summary>
         OACS_InvalidPassword = 3,
+        /// <summary>
+        /// The unique user name is invalid
+        /// </summary>
         OACS_InvalidUniqueUserName = 4,
+        /// <summary>
+        /// The user name is invalid
+        /// </summary>
         OACS_UniqueUserNameInUse = 5,
+        /// <summary>
+        /// The backend service is not reachable
+        /// </summary>
         OACS_ServiceUnavailable = 6,
         OACS_MAX = 7,
     }
 
     /// <summary>
-    /// Struct: FOnlinePlayerScore
+    /// Struct holding information used when writing scoring information that is used
+    /// to determine a player's skill rating
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 16)]
     public partial record struct FOnlinePlayerScore
     {
         /// <summary>
-        /// StructProperty: PlayerID
+        /// The player that this score is for
         /// </summary>
         public unsafe BmSDK.Engine.OnlineSubsystem.FUniqueNetId PlayerID
         {
@@ -1077,7 +1177,7 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// IntProperty: TeamID
+        /// The team that the player is on
         /// </summary>
         public unsafe int TeamID
         {
@@ -1086,7 +1186,7 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// IntProperty: Score
+        /// The score for this player
         /// </summary>
         public unsafe int Score
         {
@@ -1096,24 +1196,35 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Enum: ELanBeaconState
+    /// Indicates the state the LAN beacon is in
     /// </summary>
     public enum ELanBeaconState : byte
     {
+        /// <summary>
+        /// The lan beacon is disabled
+        /// </summary>
         LANB_NotUsingLanBeacon = 0,
+        /// <summary>
+        /// The lan beacon is responding to client requests for information
+        /// </summary>
         LANB_Hosting = 1,
+        /// <summary>
+        /// The lan beacon is querying servers for information
+        /// </summary>
         LANB_Searching = 2,
         LANB_MAX = 3,
     }
 
     /// <summary>
-    /// Struct: FSpeechRecognizedWord
+    /// Holds a word/phrase that was recognized by the speech analyzer
+    /// <para/>
+    /// Note: See VoiceInterface.h to change the native layout of this struct
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 20)]
     public partial record struct FSpeechRecognizedWord
     {
         /// <summary>
-        /// IntProperty: WordId
+        /// The id of the word in the vocabulary
         /// </summary>
         public unsafe int WordId
         {
@@ -1122,7 +1233,7 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// StrProperty: WordText
+        /// the actual word
         /// </summary>
         public unsafe BmSDK.FString WordText
         {
@@ -1131,7 +1242,7 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// FloatProperty: Confidence
+        /// How confident the analyzer was in the recognition
         /// </summary>
         public unsafe float Confidence
         {
@@ -1141,14 +1252,11 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FOnlineArbitrationRegistrant
+    /// Struct holding the information about a single arbitration registrant
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 20)]
     public partial record struct FOnlineArbitrationRegistrant
     {
-        /// <summary>
-        /// StructProperty: PlayerNetId
-        /// </summary>
         public unsafe BmSDK.Engine.OnlineSubsystem.FUniqueNetId PlayerNetId
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.OnlineSubsystem.FUniqueNetId>(Ptr + 0); }; }
@@ -1156,7 +1264,7 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// StructProperty: MachineId
+        /// Unique id of the machine involved in the arbitrated session
         /// </summary>
         public unsafe ulong MachineId
         {
@@ -1165,7 +1273,7 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// IntProperty: Trustworthiness
+        /// Trust level of the machine/player for the arbitrated session
         /// </summary>
         public unsafe int Trustworthiness
         {
@@ -1175,13 +1283,13 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FOnlineRegistrant
+    /// A player in a session
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 8)]
     public partial record struct FOnlineRegistrant
     {
         /// <summary>
-        /// StructProperty: PlayerNetId
+        /// Unique id of the player involved in the arbitrated session
         /// </summary>
         public unsafe BmSDK.Engine.OnlineSubsystem.FUniqueNetId PlayerNetId
         {
@@ -1191,42 +1299,81 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Enum: ENATType
+    /// The various NAT types the player may have
     /// </summary>
     public enum ENATType : byte
     {
+        /// <summary>
+        /// Unable to determine the NAT type
+        /// </summary>
         NAT_Unknown = 0,
+        /// <summary>
+        /// Anyone can join without connectivity problems
+        /// </summary>
         NAT_Open = 1,
+        /// <summary>
+        /// Most can join but might have problems with strict
+        /// </summary>
         NAT_Moderate = 2,
+        /// <summary>
+        /// Will most likely have connectivity problems with strict/moderate
+        /// </summary>
         NAT_Strict = 3,
         NAT_MAX = 4,
     }
 
     /// <summary>
-    /// Enum: EOnlineServerConnectionStatus
+    /// Indicates the connection status with the remote online servers
     /// </summary>
     public enum EOnlineServerConnectionStatus : byte
     {
+        /// <summary>
+        /// Gracefully disconnected from the online servers
+        /// </summary>
         OSCS_NotConnected = 0,
+        /// <summary>
+        /// Connected to the online servers just fine
+        /// </summary>
         OSCS_Connected = 1,
+        /// <summary>
+        /// Connection was lost for some reason
+        /// </summary>
         OSCS_ConnectionDropped = 2,
+        /// <summary>
+        /// Can't connect because of missing network connection
+        /// </summary>
         OSCS_NoNetworkConnection = 3,
+        /// <summary>
+        /// Service is temporarily unavailable
+        /// </summary>
         OSCS_ServiceUnavailable = 4,
+        /// <summary>
+        /// An update is required before connecting is possible
+        /// </summary>
         OSCS_UpdateRequired = 5,
+        /// <summary>
+        /// Servers are too busy to handle the request right now
+        /// </summary>
         OSCS_ServersTooBusy = 6,
+        /// <summary>
+        /// Disconnected due to duplicate login
+        /// </summary>
         OSCS_DuplicateLoginDetected = 7,
+        /// <summary>
+        /// Can't connect because of an invalid/unknown user
+        /// </summary>
         OSCS_InvalidUser = 8,
         OSCS_MAX = 9,
     }
 
     /// <summary>
-    /// Struct: FOnlineContent
+    /// Holds information about a single piece of downloaded content
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 80)]
     public partial record struct FOnlineContent
     {
         /// <summary>
-        /// ByteProperty: ContentType
+        /// The type of content this represents
         /// </summary>
         public unsafe BmSDK.Engine.OnlineSubsystem.EOnlineContentType ContentType
         {
@@ -1235,7 +1382,7 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// IntProperty: UserIndex
+        /// Optional user index that content is downloaded for (-1 means it's not associated with any user)
         /// </summary>
         public unsafe int UserIndex
         {
@@ -1244,7 +1391,7 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// IntProperty: DeviceID
+        /// The device ID the DLC is on
         /// </summary>
         public unsafe int DeviceID
         {
@@ -1252,9 +1399,6 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 8); }; }
         }
 
-        /// <summary>
-        /// IntProperty: DLCPackId
-        /// </summary>
         public unsafe int DLCPackId
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 12); }; }
@@ -1262,7 +1406,7 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// StrProperty: FriendlyName
+        /// Displayable name of the content
         /// </summary>
         public unsafe BmSDK.FString FriendlyName
         {
@@ -1271,7 +1415,7 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// StrProperty: Filename
+        /// Non-displayable file name of the content
         /// </summary>
         public unsafe BmSDK.FString Filename
         {
@@ -1280,7 +1424,7 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// StrProperty: ContentPath
+        /// File system usable reference to the content
         /// </summary>
         public unsafe BmSDK.FString ContentPath
         {
@@ -1289,7 +1433,7 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// ArrayProperty: ContentPackages
+        /// List of packages in the content
         /// </summary>
         public unsafe BmSDK.TArray<BmSDK.FString> ContentPackages
         {
@@ -1298,7 +1442,7 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// ArrayProperty: ContentFiles
+        /// List of all non-package files in the content
         /// </summary>
         public unsafe BmSDK.TArray<BmSDK.FString> ContentFiles
         {
@@ -1306,18 +1450,12 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 64); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: bCorrupt
-        /// </summary>
         public unsafe bool bCorrupt
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 76) & 1) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 76); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 76); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: bInvalid
-        /// </summary>
         public unsafe bool bInvalid
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 76) & 2) != 0; }; }
@@ -1326,23 +1464,29 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Enum: EOnlineContentType
+    /// The type of player owned content
     /// </summary>
     public enum EOnlineContentType : byte
     {
+        /// <summary>
+        /// Content downloaded digitally from the online market
+        /// </summary>
         OCT_Downloaded = 0,
+        /// <summary>
+        /// Player's save game content
+        /// </summary>
         OCT_SaveGame = 1,
         OCT_MAX = 2,
     }
 
     /// <summary>
-    /// Struct: FOnlineFriend
+    /// Holds information about a player in a friends list
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 48)]
     public partial record struct FOnlineFriend
     {
         /// <summary>
-        /// StructProperty: UniqueId
+        /// Unique identifier of the friend
         /// </summary>
         public unsafe BmSDK.Engine.OnlineSubsystem.FUniqueNetId UniqueId
         {
@@ -1351,7 +1495,7 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// StructProperty: SessionId
+        /// The session id that the player is in
         /// </summary>
         public unsafe ulong SessionId
         {
@@ -1360,7 +1504,7 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// StrProperty: NickName
+        /// Player's nick as published to the online service
         /// </summary>
         public unsafe BmSDK.FString NickName
         {
@@ -1369,7 +1513,7 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// StrProperty: PresenceInfo
+        /// String holding information about the player's game state (cap-ed flag, etc.)
         /// </summary>
         public unsafe BmSDK.FString PresenceInfo
         {
@@ -1378,7 +1522,7 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// ByteProperty: FriendState
+        /// The current state for this friend
         /// </summary>
         public unsafe BmSDK.Engine.OnlineSubsystem.EOnlineFriendState FriendState
         {
@@ -1387,7 +1531,7 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bIsOnline
+        /// Whether the friend is online or not
         /// </summary>
         public unsafe bool bIsOnline
         {
@@ -1396,7 +1540,7 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bIsPlaying
+        /// Whether the friend is playing a game or not
         /// </summary>
         public unsafe bool bIsPlaying
         {
@@ -1405,7 +1549,7 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bIsPlayingThisGame
+        /// Whether the friend is playing the same game or not
         /// </summary>
         public unsafe bool bIsPlayingThisGame
         {
@@ -1414,7 +1558,7 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bIsJoinable
+        /// Whether the game the friend is in is joinable or not
         /// </summary>
         public unsafe bool bIsJoinable
         {
@@ -1423,7 +1567,7 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bHasVoiceSupport
+        /// Whether the friend can chat via voice or not
         /// </summary>
         public unsafe bool bHasVoiceSupport
         {
@@ -1432,7 +1576,7 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bHaveInvited
+        /// Whether the friends has an invitation outstanding from you or not
         /// </summary>
         public unsafe bool bHaveInvited
         {
@@ -1441,7 +1585,7 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bHasInvitedYou
+        /// Whether the friends has sent an invite to you or not
         /// </summary>
         public unsafe bool bHasInvitedYou
         {
@@ -1451,19 +1595,31 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Enum: EOnlineFriendState
+    /// The possible friend states for a friend entry
     /// </summary>
     public enum EOnlineFriendState : byte
     {
+        /// <summary>
+        /// Not currently online
+        /// </summary>
         OFS_Offline = 0,
+        /// <summary>
+        /// Signed in and online
+        /// </summary>
         OFS_Online = 1,
+        /// <summary>
+        /// Signed in, online, and idle
+        /// </summary>
         OFS_Away = 2,
+        /// <summary>
+        /// Signed in, online, and asks to be left alone
+        /// </summary>
         OFS_Busy = 3,
         OFS_MAX = 4,
     }
 
     /// <summary>
-    /// Enum: EOnlineEnumerationReadState
+    /// The state of an async enumeration (friends, content, etc) read request
     /// </summary>
     public enum EOnlineEnumerationReadState : byte
     {
@@ -1475,21 +1631,39 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Enum: EOnlineGameState
+    /// Enum indicating the current state of the online game (in progress, ended, etc.)
     /// </summary>
     public enum EOnlineGameState : byte
     {
+        /// <summary>
+        /// An online game has not been created yet
+        /// </summary>
         OGS_NoSession = 0,
+        /// <summary>
+        /// Session has been created and the match hasn't started (pre match lobby)
+        /// </summary>
         OGS_Pending = 1,
+        /// <summary>
+        /// Session has been asked to start (may take time due to communication with backend)
+        /// </summary>
         OGS_Starting = 2,
+        /// <summary>
+        /// The current session has started. Matches with join in progress disabled are no longer joinable
+        /// </summary>
         OGS_InProgress = 3,
+        /// <summary>
+        /// The session is still valid, but the match is no longer being played (post match lobby)
+        /// </summary>
         OGS_Ending = 4,
+        /// <summary>
+        /// The session is closed and any stats committed
+        /// </summary>
         OGS_Ended = 5,
         OGS_MAX = 6,
     }
 
     /// <summary>
-    /// Enum: ENetworkNotificationPosition
+    /// Indicates where network notifications should appear on the screen
     /// </summary>
     public enum ENetworkNotificationPosition : byte
     {
@@ -1506,13 +1680,13 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FFriendsQuery
+    /// Used to bulk query the friends list
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 12)]
     public partial record struct FFriendsQuery
     {
         /// <summary>
-        /// StructProperty: UniqueId
+        /// The unique player id to check friends status for
         /// </summary>
         public unsafe BmSDK.Engine.OnlineSubsystem.FUniqueNetId UniqueId
         {
@@ -1521,7 +1695,7 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bIsFriend
+        /// Out param indicating whether the player is a friend or not
         /// </summary>
         public unsafe bool bIsFriend
         {
@@ -1531,35 +1705,53 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Enum: EFeaturePrivilegeLevel
+    /// This enum indicates access to major features in the game (parent controls
     /// </summary>
     public enum EFeaturePrivilegeLevel : byte
     {
+        /// <summary>
+        /// Parental controls have disabled this feature
+        /// </summary>
         FPL_Disabled = 0,
+        /// <summary>
+        /// Parental controls allow this feature only with people on their friends list
+        /// </summary>
         FPL_EnabledFriendsOnly = 1,
+        /// <summary>
+        /// Parental controls allow this feature everywhere
+        /// </summary>
         FPL_Enabled = 2,
         FPL_MAX = 3,
     }
 
     /// <summary>
-    /// Enum: ELoginStatus
+    /// The different login statuses for a player
     /// </summary>
     public enum ELoginStatus : byte
     {
+        /// <summary>
+        /// Player has not logged in or chosen a local profile
+        /// </summary>
         LS_NotLoggedIn = 0,
+        /// <summary>
+        /// Player is using a local profile but is not logged in
+        /// </summary>
         LS_UsingLocalProfile = 1,
+        /// <summary>
+        /// Player has been validated by the platform specific authentication service
+        /// </summary>
         LS_LoggedIn = 2,
         LS_MAX = 3,
     }
 
     /// <summary>
-    /// Struct: FUniqueNetId
+    /// Struct that holds a transient, unique identifier for a player
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 8)]
     public partial record struct FUniqueNetId
     {
         /// <summary>
-        /// StructProperty: Uid
+        /// The id used by the network to uniquely identify a player
         /// </summary>
         public unsafe ulong Uid
         {
@@ -1568,9 +1760,6 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
         }
     }
 
-    /// <summary>
-    /// StructProperty: VfTable_FTickableObject
-    /// </summary>
     public unsafe System.IntPtr VfTable_FTickableObject
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<System.IntPtr>(Ptr + 44); }
@@ -1578,7 +1767,7 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// InterfaceProperty: AccountInterface
+    /// The interface to use for creating and/or enumerating account information
     /// </summary>
     public unsafe BmSDK.Engine.OnlineAccountInterface AccountInterface
     {
@@ -1587,7 +1776,7 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// InterfaceProperty: PlayerInterface
+    /// The interface for accessing online player methods
     /// </summary>
     public unsafe BmSDK.Engine.OnlinePlayerInterface PlayerInterface
     {
@@ -1596,7 +1785,7 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// InterfaceProperty: PlayerInterfaceEx
+    /// The interface for accessing online player extension methods
     /// </summary>
     public unsafe BmSDK.Engine.OnlinePlayerInterfaceEx PlayerInterfaceEx
     {
@@ -1605,7 +1794,7 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// InterfaceProperty: SystemInterface
+    /// The interface for accessing system wide network functions
     /// </summary>
     public unsafe BmSDK.Engine.OnlineSystemInterface SystemInterface
     {
@@ -1614,7 +1803,7 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// InterfaceProperty: GameInterface
+    /// The interface to use for creating, searching for, or destroying online games
     /// </summary>
     public unsafe BmSDK.Engine.OnlineGameInterface GameInterface
     {
@@ -1623,7 +1812,7 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// InterfaceProperty: ContentInterface
+    /// The interface to use for online content
     /// </summary>
     public unsafe BmSDK.Engine.OnlineContentInterface ContentInterface
     {
@@ -1632,7 +1821,7 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// InterfaceProperty: VoiceInterface
+    /// The interface to use for voice communication
     /// </summary>
     public unsafe BmSDK.Engine.OnlineVoiceInterface VoiceInterface
     {
@@ -1641,7 +1830,7 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// InterfaceProperty: StatsInterface
+    /// The interface to use for stats read/write operations
     /// </summary>
     public unsafe BmSDK.Engine.OnlineStatsInterface StatsInterface
     {
@@ -1650,7 +1839,7 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// InterfaceProperty: NewsInterface
+    /// The interface to use for reading game specific news announcements
     /// </summary>
     public unsafe BmSDK.Engine.OnlineNewsInterface NewsInterface
     {
@@ -1658,9 +1847,6 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 112); }
     }
 
-    /// <summary>
-    /// BoolProperty: bWasLastLoginAutomatic
-    /// </summary>
     public unsafe bool bWasLastLoginAutomatic
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 120) & 1) != 0; }
@@ -1668,7 +1854,7 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bUseBuildIdOverride
+    /// Whether to use the override or not
     /// </summary>
     public unsafe bool bUseBuildIdOverride
     {
@@ -1676,18 +1862,12 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 120); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 120); }
     }
 
-    /// <summary>
-    /// FloatProperty: TimeGuideLastOpened
-    /// </summary>
     public unsafe float TimeGuideLastOpened
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 124); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 124); }
     }
 
-    /// <summary>
-    /// FloatProperty: TimeGuideLastClosed
-    /// </summary>
     public unsafe float TimeGuideLastClosed
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 128); }
@@ -1695,7 +1875,7 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// InterfaceProperty: PartyChatInterface
+    /// The interface to use for accessing online party chat methods
     /// </summary>
     public unsafe BmSDK.Engine.OnlinePartyChatInterface PartyChatInterface
     {
@@ -1704,7 +1884,7 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// InterfaceProperty: TitleFileInterface
+    /// The interface to use for downloading files from the network platform
     /// </summary>
     public unsafe BmSDK.Engine.OnlineTitleFileInterface TitleFileInterface
     {
@@ -1713,7 +1893,7 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: NamedInterfaces
+    /// Holds the set of registered named interfaces
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.OnlineSubsystem.FNamedInterface> NamedInterfaces
     {
@@ -1722,7 +1902,7 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: NamedInterfaceDefs
+    /// The list of named interfaces to automatically create and store
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.OnlineSubsystem.FNamedInterfaceDef> NamedInterfaceDefs
     {
@@ -1731,7 +1911,7 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: Sessions
+    /// The list of sessions currently managed by the online subsystem
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.OnlineSubsystem.FNamedSession> Sessions
     {
@@ -1740,7 +1920,7 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// IntProperty: BuildIdOverride
+    /// Used to specify a build override value
     /// </summary>
     public unsafe int BuildIdOverride
     {
@@ -1749,7 +1929,7 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StrProperty: IniLocPatcherClassName
+    /// The class to create our patcher instance from
     /// </summary>
     public unsafe BmSDK.FString IniLocPatcherClassName
     {
@@ -1758,7 +1938,7 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: Patcher
+    /// The object responsible for patching downloaded INI/loc files
     /// </summary>
     public unsafe BmSDK.Engine.IniLocPatcher Patcher
     {
@@ -1767,7 +1947,7 @@ public partial class OnlineSubsystem : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: AsyncMinCompletionTime
+    /// Used to introduce latency when communicating with the online layer for testing purposes
     /// </summary>
     public unsafe float AsyncMinCompletionTime
     {

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.GFxUI;
 
-/// <summary>
-/// Class: GFxInteraction<br/>
-/// (size = 100)
-/// (flags = 134217882)
-/// </summary>
 public partial class GFxInteraction : BmSDK.Engine.Interaction, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class GFxInteraction : BmSDK.Engine.Interaction, BmSDK.IGameObjec
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_NotifyPlayerRemoved;
-    /// <summary>
-    /// Function: NotifyPlayerRemoved
-    /// </summary>
     public unsafe override void NotifyPlayerRemoved(int PlayerIndex, BmSDK.Engine.LocalPlayer RemovedPlayer)
     {
         if (__name_NotifyPlayerRemoved.Index == 0) __name_NotifyPlayerRemoved = new("NotifyPlayerRemoved");
@@ -101,9 +90,6 @@ public partial class GFxInteraction : BmSDK.Engine.Interaction, BmSDK.IGameObjec
     }
 
     private static BmSDK.FName __name_NotifyPlayerAdded;
-    /// <summary>
-    /// Function: NotifyPlayerAdded
-    /// </summary>
     public unsafe override void NotifyPlayerAdded(int PlayerIndex, BmSDK.Engine.LocalPlayer AddedPlayer)
     {
         if (__name_NotifyPlayerAdded.Index == 0) __name_NotifyPlayerAdded = new("NotifyPlayerAdded");
@@ -123,9 +109,6 @@ public partial class GFxInteraction : BmSDK.Engine.Interaction, BmSDK.IGameObjec
     }
 
     private static BmSDK.FName __name_NotifyGameSessionEnded;
-    /// <summary>
-    /// Function: NotifyGameSessionEnded
-    /// </summary>
     public unsafe override void NotifyGameSessionEnded()
     {
         if (__name_NotifyGameSessionEnded.Index == 0) __name_NotifyGameSessionEnded = new("NotifyGameSessionEnded");
@@ -142,9 +125,6 @@ public partial class GFxInteraction : BmSDK.Engine.Interaction, BmSDK.IGameObjec
         return;
     }
 
-    /// <summary>
-    /// StructProperty: VfTable_FCallbackEventDevice
-    /// </summary>
     public unsafe System.IntPtr VfTable_FCallbackEventDevice
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<System.IntPtr>(Ptr + 96); }

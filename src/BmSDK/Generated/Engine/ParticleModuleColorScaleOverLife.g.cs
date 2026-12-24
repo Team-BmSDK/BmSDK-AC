@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: ParticleModuleColorScaleOverLife<br/>
-/// (size = 116)
-/// (flags = 142610578)
+/// The base class for all Beam modules.
 /// </summary>
 public partial class ParticleModuleColorScaleOverLife : BmSDK.Engine.ParticleModuleColorBase, BmSDK.IGameObject
 {
@@ -79,19 +74,19 @@ public partial class ParticleModuleColorScaleOverLife : BmSDK.Engine.ParticleMod
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// StructProperty: ColorScaleOverLife
+    /// The scale factor for the color.
     /// </summary>
     public unsafe ref BmSDK.DistributionVector.FRawDistributionVector ColorScaleOverLife
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.DistributionVector.FRawDistributionVector>(Ptr + 56);
 
     /// <summary>
-    /// StructProperty: AlphaScaleOverLife
+    /// The scale factor for the alpha.
     /// </summary>
     public unsafe ref BmSDK.DistributionFloat.FRawDistributionFloat AlphaScaleOverLife
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.DistributionFloat.FRawDistributionFloat>(Ptr + 84);
 
     /// <summary>
-    /// BoolProperty: bEmitterTime
+    /// Whether it is EmitterTime or ParticleTime related.
     /// </summary>
     public unsafe bool bEmitterTime
     {

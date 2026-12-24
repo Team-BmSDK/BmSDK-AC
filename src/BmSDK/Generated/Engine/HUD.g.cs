@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: HUD<br/>
-/// (size = 1076)
-/// (flags = 142606494)
+/// Superclass of the heads-up display.
 /// </summary>
 public partial class HUD : BmSDK.Engine.Actor, BmSDK.IGameObject
 {
@@ -80,7 +75,7 @@ public partial class HUD : BmSDK.Engine.Actor, BmSDK.IGameObject
 
     private static BmSDK.FName __name_PlayerOwnerDied;
     /// <summary>
-    /// Function: PlayerOwnerDied
+    /// Called when the player owner has died.
     /// </summary>
     public unsafe virtual void PlayerOwnerDied()
     {
@@ -92,9 +87,6 @@ public partial class HUD : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_GetFontSizeIndex;
-    /// <summary>
-    /// Function: GetFontSizeIndex
-    /// </summary>
     public unsafe static BmSDK.Engine.Font GetFontSizeIndex(int FontSize)
     {
         if (__fn_GetFontSizeIndex?.IsValid != true) __fn_GetFontSizeIndex = StaticClass().DefaultObject.FindFunction("GetFontSizeIndex", true);
@@ -106,9 +98,6 @@ public partial class HUD : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_DrawText;
-    /// <summary>
-    /// Function: DrawText
-    /// </summary>
     public unsafe virtual void DrawText(BmSDK.FString Text, System.Numerics.Vector2 Position, BmSDK.Engine.Font TextFont, System.Numerics.Vector2 FontScale, BmSDK.GameObject.FColor TextColor)
     {
         if (__fn_DrawText?.IsValid != true) __fn_DrawText = this.FindFunction("DrawText", true);
@@ -124,9 +113,6 @@ public partial class HUD : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_DisplayKismetMessages;
-    /// <summary>
-    /// Function: DisplayKismetMessages
-    /// </summary>
     public unsafe virtual void DisplayKismetMessages()
     {
         if (__fn_DisplayKismetMessages?.IsValid != true) __fn_DisplayKismetMessages = this.FindFunction("DisplayKismetMessages", true);
@@ -137,9 +123,6 @@ public partial class HUD : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_DisplayLocalMessages;
-    /// <summary>
-    /// Function: DisplayLocalMessages
-    /// </summary>
     public unsafe virtual void DisplayLocalMessages()
     {
         if (__fn_DisplayLocalMessages?.IsValid != true) __fn_DisplayLocalMessages = this.FindFunction("DisplayLocalMessages", true);
@@ -150,9 +133,6 @@ public partial class HUD : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_DrawMessageText;
-    /// <summary>
-    /// Function: DrawMessageText
-    /// </summary>
     public unsafe virtual void DrawMessageText(BmSDK.Engine.HUD.FHudLocalizedMessage LocalMessage, float ScreenX, float ScreenY)
     {
         if (__fn_DrawMessageText?.IsValid != true) __fn_DrawMessageText = this.FindFunction("DrawMessageText", true);
@@ -166,9 +146,6 @@ public partial class HUD : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_DrawMessage;
-    /// <summary>
-    /// Function: DrawMessage
-    /// </summary>
     public unsafe virtual void DrawMessage(int I, float PosY, out float DX, out float DY)
     {
         if (__fn_DrawMessage?.IsValid != true) __fn_DrawMessage = this.FindFunction("DrawMessage", true);
@@ -183,9 +160,6 @@ public partial class HUD : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_GetScreenCoords;
-    /// <summary>
-    /// Function: GetScreenCoords
-    /// </summary>
     public unsafe virtual void GetScreenCoords(float PosY, out float ScreenX, out float ScreenY, out BmSDK.Engine.HUD.FHudLocalizedMessage InMessage)
     {
         if (__fn_GetScreenCoords?.IsValid != true) __fn_GetScreenCoords = this.FindFunction("GetScreenCoords", true);
@@ -201,8 +175,29 @@ public partial class HUD : BmSDK.Engine.Actor, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_AddLocalizedMessage;
     /// <summary>
-    /// Function: AddLocalizedMessage
+    /// Add the actual message to the array. Made easier to tweak in a subclass
     /// </summary>
+    /// <param name="Index">
+    /// The index in to the LocalMessages array to place it.
+    /// </param>
+    /// <param name="InMessageClass">
+    /// Class of the message
+    /// </param>
+    /// <param name="Switch">
+    /// The message switch
+    /// </param>
+    /// <param name="Position">
+    /// Where on the screen is the message
+    /// </param>
+    /// <param name="Lifetime">
+    /// How long does this message live
+    /// </param>
+    /// <param name="FontSize">
+    /// How big is the message
+    /// </param>
+    /// <param name="DrawColor">
+    /// The Color of the message
+    /// </param>
     public unsafe virtual void AddLocalizedMessage(int Index, BmSDK.Class InMessageClass, BmSDK.FString CriticalString, int Switch, float Position, float Lifetime, int FontSize, BmSDK.GameObject.FColor DrawColor, int MessageCount = default, BmSDK.GameObject OptionalObject = default)
     {
         if (__fn_AddLocalizedMessage?.IsValid != true) __fn_AddLocalizedMessage = this.FindFunction("AddLocalizedMessage", true);
@@ -223,9 +218,6 @@ public partial class HUD : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_LocalizedMessage;
-    /// <summary>
-    /// Function: LocalizedMessage
-    /// </summary>
     public unsafe virtual void LocalizedMessage(BmSDK.Class InMessageClass, BmSDK.Engine.PlayerReplicationInfo RelatedPRI_1, BmSDK.Engine.PlayerReplicationInfo RelatedPRI_2, BmSDK.FString CriticalString, int Switch, float Position, float Lifetime, int FontSize, BmSDK.GameObject.FColor DrawColor, BmSDK.GameObject OptionalObject = default)
     {
         if (__fn_LocalizedMessage?.IsValid != true) __fn_LocalizedMessage = this.FindFunction("LocalizedMessage", true);
@@ -247,7 +239,7 @@ public partial class HUD : BmSDK.Engine.Actor, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_AddConsoleMessage;
     /// <summary>
-    /// Function: AddConsoleMessage
+    /// Add a new console message to display.
     /// </summary>
     public unsafe virtual void AddConsoleMessage(BmSDK.FString M, BmSDK.Class InMessageClass, BmSDK.Engine.PlayerReplicationInfo PRI, float Lifetime = default)
     {
@@ -264,7 +256,7 @@ public partial class HUD : BmSDK.Engine.Actor, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_DisplayConsoleMessages;
     /// <summary>
-    /// Function: DisplayConsoleMessages
+    /// Display current messages
     /// </summary>
     public unsafe virtual void DisplayConsoleMessages()
     {
@@ -276,9 +268,6 @@ public partial class HUD : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_Message;
-    /// <summary>
-    /// Function: Message
-    /// </summary>
     public unsafe virtual void Message(BmSDK.Engine.PlayerReplicationInfo PRI, BmSDK.FString msg, BmSDK.FName MsgType, float Lifetime = default)
     {
         if (__fn_Message?.IsValid != true) __fn_Message = this.FindFunction("Message", true);
@@ -293,9 +282,6 @@ public partial class HUD : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_ClearMessage;
-    /// <summary>
-    /// Function: ClearMessage
-    /// </summary>
     public unsafe virtual void ClearMessage(out BmSDK.Engine.HUD.FHudLocalizedMessage M)
     {
         if (__fn_ClearMessage?.IsValid != true) __fn_ClearMessage = this.FindFunction("ClearMessage", true);
@@ -308,7 +294,7 @@ public partial class HUD : BmSDK.Engine.Actor, BmSDK.IGameObject
 
     private static BmSDK.FName __name_DisplayBadConnectionAlert;
     /// <summary>
-    /// Function: DisplayBadConnectionAlert
+    /// Subclass Me
     /// </summary>
     public unsafe virtual void DisplayBadConnectionAlert()
     {
@@ -321,7 +307,7 @@ public partial class HUD : BmSDK.Engine.Actor, BmSDK.IGameObject
 
     private static BmSDK.FName __name_DrawHUD;
     /// <summary>
-    /// Function: DrawHUD
+    /// The Main Draw loop for the hud. Gets called before any messaging. Should be subclassed
     /// </summary>
     public unsafe virtual void DrawHUD()
     {
@@ -334,7 +320,7 @@ public partial class HUD : BmSDK.Engine.Actor, BmSDK.IGameObject
 
     private static BmSDK.FName __name_PostRender;
     /// <summary>
-    /// Function: PostRender
+    /// PostRender is the main draw loop.
     /// </summary>
     public unsafe virtual void PostRender()
     {
@@ -347,7 +333,7 @@ public partial class HUD : BmSDK.Engine.Actor, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_PreCalcValues;
     /// <summary>
-    /// Function: PreCalcValues
+    /// Pre-Calculate most common values, to avoid doing 1200 times the same operations
     /// </summary>
     public unsafe virtual void PreCalcValues()
     {
@@ -360,7 +346,7 @@ public partial class HUD : BmSDK.Engine.Actor, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_ShowDebugInfo;
     /// <summary>
-    /// Function: ShowDebugInfo
+    /// Entry point for basic debug rendering on the HUD. Activated and controlled via the "showdebug" console command. Can be overridden to display custom debug per-game.
     /// </summary>
     public unsafe virtual void ShowDebugInfo(out float out_YL, out float out_YPos)
     {
@@ -374,9 +360,6 @@ public partial class HUD : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_ShouldDisplayDebug;
-    /// <summary>
-    /// Function: ShouldDisplayDebug
-    /// </summary>
     public unsafe virtual bool ShouldDisplayDebug(BmSDK.FName DebugType)
     {
         if (__fn_ShouldDisplayDebug?.IsValid != true) __fn_ShouldDisplayDebug = this.FindFunction("ShouldDisplayDebug", true);
@@ -389,7 +372,8 @@ public partial class HUD : BmSDK.Engine.Actor, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_ShowDebug;
     /// <summary>
-    /// Function: ShowDebug
+    /// Toggles displaying properties of player's current ViewTarget
+    /// DebugType input values supported by base engine include "AI", "physics", "weapon", "net", "camera", and "collision"
     /// </summary>
     public unsafe virtual void ShowDebug(BmSDK.FName DebugType = default)
     {
@@ -403,7 +387,7 @@ public partial class HUD : BmSDK.Engine.Actor, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_SetShowScores;
     /// <summary>
-    /// Function: SetShowScores
+    /// sets bShowScores to a specific value (not toggle)
     /// </summary>
     public unsafe virtual void SetShowScores(bool bNewValue)
     {
@@ -417,7 +401,7 @@ public partial class HUD : BmSDK.Engine.Actor, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_ShowScores;
     /// <summary>
-    /// Function: ShowScores
+    /// toggles displaying scoreboard
     /// </summary>
     public unsafe virtual void ShowScores()
     {
@@ -429,9 +413,6 @@ public partial class HUD : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_ShowHUD;
-    /// <summary>
-    /// Function: ShowHUD
-    /// </summary>
     public unsafe virtual void ShowHUD()
     {
         if (__fn_ShowHUD?.IsValid != true) __fn_ShowHUD = this.FindFunction("ShowHUD", true);
@@ -443,7 +424,7 @@ public partial class HUD : BmSDK.Engine.Actor, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_ToggleHUD;
     /// <summary>
-    /// Function: ToggleHUD
+    /// hides or shows HUD
     /// </summary>
     public unsafe virtual void ToggleHUD()
     {
@@ -456,7 +437,7 @@ public partial class HUD : BmSDK.Engine.Actor, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_DrawActorOverlays;
     /// <summary>
-    /// Function: DrawActorOverlays
+    /// draw overlays for actors that were rendered this tick and have added themselves to the PostRenderedActors array
     /// </summary>
     public unsafe virtual void DrawActorOverlays(System.Numerics.Vector3 ViewPoint, BmSDK.Rotator ViewRotation)
     {
@@ -477,9 +458,6 @@ public partial class HUD : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_PostBeginPlay;
-    /// <summary>
-    /// Function: PostBeginPlay
-    /// </summary>
     public unsafe override void PostBeginPlay()
     {
         if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
@@ -489,69 +467,45 @@ public partial class HUD : BmSDK.Engine.Actor, BmSDK.IGameObject
         return;
     }
 
-    /// <summary>
-    /// Struct: FKismetDrawTextInfo
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 52)]
     public partial record struct FKismetDrawTextInfo
     {
-        /// <summary>
-        /// StrProperty: MessageText
-        /// </summary>
         public unsafe BmSDK.FString MessageText
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// StrProperty: AppendedText
-        /// </summary>
         public unsafe BmSDK.FString AppendedText
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 12); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 12); }; }
         }
 
-        /// <summary>
-        /// ObjectProperty: MessageFont
-        /// </summary>
         public unsafe BmSDK.Engine.Font MessageFont
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Font>(Ptr + 24); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 24); }; }
         }
 
-        /// <summary>
-        /// StructProperty: MessageFontScale
-        /// </summary>
         public unsafe System.Numerics.Vector2 MessageFontScale
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector2>(Ptr + 28); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 28); }; }
         }
 
-        /// <summary>
-        /// StructProperty: MessageOffset
-        /// </summary>
         public unsafe System.Numerics.Vector2 MessageOffset
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector2>(Ptr + 36); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 36); }; }
         }
 
-        /// <summary>
-        /// StructProperty: MessageColor
-        /// </summary>
         public unsafe BmSDK.GameObject.FColor MessageColor
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.GameObject.FColor>(Ptr + 44); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 44); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: MessageEndTime
-        /// </summary>
         public unsafe float MessageEndTime
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 48); }; }
@@ -560,131 +514,89 @@ public partial class HUD : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FHudLocalizedMessage
+    /// Localized Messages
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 64)]
     public partial record struct FHudLocalizedMessage
     {
-        /// <summary>
-        /// ClassProperty: Message
-        /// </summary>
         public unsafe BmSDK.Class Message
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Class>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// StrProperty: StringMessage
-        /// </summary>
         public unsafe BmSDK.FString StringMessage
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 4); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 4); }; }
         }
 
-        /// <summary>
-        /// IntProperty: Switch
-        /// </summary>
         public unsafe int Switch
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 16); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 16); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: EndOfLife
-        /// </summary>
         public unsafe float EndOfLife
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 20); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 20); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: Lifetime
-        /// </summary>
         public unsafe float Lifetime
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 24); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 24); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: PosY
-        /// </summary>
         public unsafe float PosY
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 28); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 28); }; }
         }
 
-        /// <summary>
-        /// StructProperty: DrawColor
-        /// </summary>
         public unsafe BmSDK.GameObject.FColor DrawColor
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.GameObject.FColor>(Ptr + 32); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 32); }; }
         }
 
-        /// <summary>
-        /// IntProperty: FontSize
-        /// </summary>
         public unsafe int FontSize
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 36); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 36); }; }
         }
 
-        /// <summary>
-        /// ObjectProperty: StringFont
-        /// </summary>
         public unsafe BmSDK.Engine.Font StringFont
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Font>(Ptr + 40); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 40); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: DX
-        /// </summary>
         public unsafe float DX
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 44); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 44); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: DY
-        /// </summary>
         public unsafe float DY
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 48); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 48); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: Drawn
-        /// </summary>
         public unsafe bool Drawn
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 52) & 1) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 52); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 52); }; }
         }
 
-        /// <summary>
-        /// IntProperty: Count
-        /// </summary>
         public unsafe int Count
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 56); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 56); }; }
         }
 
-        /// <summary>
-        /// ObjectProperty: OptionalObject
-        /// </summary>
         public unsafe BmSDK.GameObject OptionalObject
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.GameObject>(Ptr + 60); }; }
@@ -692,42 +604,27 @@ public partial class HUD : BmSDK.Engine.Actor, BmSDK.IGameObject
         }
     }
 
-    /// <summary>
-    /// Struct: FConsoleMessage
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 24)]
     public partial record struct FConsoleMessage
     {
-        /// <summary>
-        /// StrProperty: Text
-        /// </summary>
         public unsafe BmSDK.FString Text
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// StructProperty: TextColor
-        /// </summary>
         public unsafe BmSDK.GameObject.FColor TextColor
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.GameObject.FColor>(Ptr + 12); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 12); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: MessageLife
-        /// </summary>
         public unsafe float MessageLife
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 16); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 16); }; }
         }
 
-        /// <summary>
-        /// ObjectProperty: PRI
-        /// </summary>
         public unsafe BmSDK.Engine.PlayerReplicationInfo PRI
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.PlayerReplicationInfo>(Ptr + 20); }; }
@@ -735,26 +632,17 @@ public partial class HUD : BmSDK.Engine.Actor, BmSDK.IGameObject
         }
     }
 
-    /// <summary>
-    /// StructProperty: WhiteColor
-    /// </summary>
     public unsafe ref BmSDK.GameObject.FColor WhiteColor
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FColor>(Ptr + 428);
 
-    /// <summary>
-    /// StructProperty: GreenColor
-    /// </summary>
     public unsafe ref BmSDK.GameObject.FColor GreenColor
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FColor>(Ptr + 432);
 
-    /// <summary>
-    /// StructProperty: RedColor
-    /// </summary>
     public unsafe ref BmSDK.GameObject.FColor RedColor
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FColor>(Ptr + 436);
 
     /// <summary>
-    /// ObjectProperty: PlayerOwner
+    /// always the actual owner
     /// </summary>
     public unsafe BmSDK.Engine.PlayerController PlayerOwner
     {
@@ -763,7 +651,7 @@ public partial class HUD : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bLostFocusPaused
+    /// Tells whether the game was paused due to lost focus
     /// </summary>
     public unsafe bool bLostFocusPaused
     {
@@ -772,7 +660,7 @@ public partial class HUD : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bShowHUD
+    /// Is the hud visible
     /// </summary>
     public unsafe bool bShowHUD
     {
@@ -781,7 +669,7 @@ public partial class HUD : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bShowScores
+    /// Is the Scoreboard visible
     /// </summary>
     public unsafe bool bShowScores
     {
@@ -790,7 +678,7 @@ public partial class HUD : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bShowDebugInfo
+    /// If true, show properties of current ViewTarget
     /// </summary>
     public unsafe bool bShowDebugInfo
     {
@@ -799,7 +687,7 @@ public partial class HUD : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bShowBadConnectionAlert
+    /// Display indication of bad connection (set in C++ based on lag and packetloss).
     /// </summary>
     public unsafe bool bShowBadConnectionAlert
     {
@@ -808,7 +696,7 @@ public partial class HUD : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bMessageBeep
+    /// If true, any console messages will make a beep
     /// </summary>
     public unsafe bool bMessageBeep
     {
@@ -817,7 +705,7 @@ public partial class HUD : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bShowOverlays
+    /// If true, render actor overlays
     /// </summary>
     public unsafe bool bShowOverlays
     {
@@ -826,7 +714,7 @@ public partial class HUD : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: HudCanvasScale
+    /// Specifies amount of screen-space to use (for TV's).
     /// </summary>
     public unsafe float HudCanvasScale
     {
@@ -835,7 +723,7 @@ public partial class HUD : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: PostRenderedActors
+    /// Holds a list of Actors that need PostRender calls
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.Actor> PostRenderedActors
     {
@@ -843,105 +731,60 @@ public partial class HUD : BmSDK.Engine.Actor, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 452); }
     }
 
-    /// <summary>
-    /// ArrayProperty: ConsoleMessages
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.HUD.FConsoleMessage> ConsoleMessages
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.HUD.FConsoleMessage>>(Ptr + 464); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 464); }
     }
 
-    /// <summary>
-    /// StructProperty: ConsoleColor
-    /// </summary>
     public unsafe ref BmSDK.GameObject.FColor ConsoleColor
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FColor>(Ptr + 476);
 
-    /// <summary>
-    /// IntProperty: ConsoleMessageCount
-    /// </summary>
     public unsafe int ConsoleMessageCount
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 480); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 480); }
     }
 
-    /// <summary>
-    /// IntProperty: ConsoleFontSize
-    /// </summary>
     public unsafe int ConsoleFontSize
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 484); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 484); }
     }
 
-    /// <summary>
-    /// IntProperty: MessageFontOffset
-    /// </summary>
     public unsafe int MessageFontOffset
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 488); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 488); }
     }
 
-    /// <summary>
-    /// IntProperty: MaxHUDAreaMessageCount
-    /// </summary>
     public unsafe int MaxHUDAreaMessageCount
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 492); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 492); }
     }
 
-    /// <summary>
-    /// InlineArray{StructProperty}: LocalMessages
-    /// </summary>
     public InlineArray<BmSDK.Engine.HUD.FHudLocalizedMessage> LocalMessages => new(8, Ptr + 496, 64, this);
 
-    /// <summary>
-    /// StructProperty: LocalMessages
-    /// </summary>
     public unsafe ref BmSDK.Engine.HUD.FHudLocalizedMessage LocalMessages_0
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.HUD.FHudLocalizedMessage>(Ptr + 496);
-    /// <summary>
-    /// StructProperty: LocalMessages
-    /// </summary>
     public unsafe ref BmSDK.Engine.HUD.FHudLocalizedMessage LocalMessages_1
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.HUD.FHudLocalizedMessage>(Ptr + 560);
-    /// <summary>
-    /// StructProperty: LocalMessages
-    /// </summary>
     public unsafe ref BmSDK.Engine.HUD.FHudLocalizedMessage LocalMessages_2
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.HUD.FHudLocalizedMessage>(Ptr + 624);
-    /// <summary>
-    /// StructProperty: LocalMessages
-    /// </summary>
     public unsafe ref BmSDK.Engine.HUD.FHudLocalizedMessage LocalMessages_3
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.HUD.FHudLocalizedMessage>(Ptr + 688);
-    /// <summary>
-    /// StructProperty: LocalMessages
-    /// </summary>
     public unsafe ref BmSDK.Engine.HUD.FHudLocalizedMessage LocalMessages_4
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.HUD.FHudLocalizedMessage>(Ptr + 752);
-    /// <summary>
-    /// StructProperty: LocalMessages
-    /// </summary>
     public unsafe ref BmSDK.Engine.HUD.FHudLocalizedMessage LocalMessages_5
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.HUD.FHudLocalizedMessage>(Ptr + 816);
-    /// <summary>
-    /// StructProperty: LocalMessages
-    /// </summary>
     public unsafe ref BmSDK.Engine.HUD.FHudLocalizedMessage LocalMessages_6
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.HUD.FHudLocalizedMessage>(Ptr + 880);
-    /// <summary>
-    /// StructProperty: LocalMessages
-    /// </summary>
     public unsafe ref BmSDK.Engine.HUD.FHudLocalizedMessage LocalMessages_7
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.HUD.FHudLocalizedMessage>(Ptr + 944);
 
     /// <summary>
-    /// FloatProperty: ConsoleMessagePosX
+    /// DP_LowerLeft
     /// </summary>
     public unsafe float ConsoleMessagePosX
     {
@@ -950,7 +793,7 @@ public partial class HUD : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: ConsoleMessagePosY
+    /// DP_LowerLeft
     /// </summary>
     public unsafe float ConsoleMessagePosY
     {
@@ -959,7 +802,8 @@ public partial class HUD : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: Canvas
+    /// Canvas to Draw HUD on.
+    /// <br/>NOTE: a new Canvas is given every frame, only draw on it from the HUD::PostRender() event
     /// </summary>
     public unsafe BmSDK.Engine.Canvas Canvas
     {
@@ -968,7 +812,7 @@ public partial class HUD : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: LastHUDRenderTime
+    /// Used to create DeltaTime
     /// </summary>
     public unsafe float LastHUDRenderTime
     {
@@ -977,7 +821,7 @@ public partial class HUD : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: RenderDelta
+    /// Time since last render
     /// </summary>
     public unsafe float RenderDelta
     {
@@ -986,7 +830,7 @@ public partial class HUD : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: SizeX
+    /// Size of ViewPort in pixels
     /// </summary>
     public unsafe float SizeX
     {
@@ -995,7 +839,7 @@ public partial class HUD : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: SizeY
+    /// Size of ViewPort in pixels
     /// </summary>
     public unsafe float SizeY
     {
@@ -1004,7 +848,7 @@ public partial class HUD : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: CenterX
+    /// Center of Viewport
     /// </summary>
     public unsafe float CenterX
     {
@@ -1013,7 +857,7 @@ public partial class HUD : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: CenterY
+    /// Center of Viewport
     /// </summary>
     public unsafe float CenterY
     {
@@ -1022,7 +866,7 @@ public partial class HUD : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: RatioX
+    /// Ratio of viewport compared to native resolution 1024x768
     /// </summary>
     public unsafe float RatioX
     {
@@ -1031,7 +875,7 @@ public partial class HUD : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: RatioY
+    /// Ratio of viewport compared to native resolution 1024x768
     /// </summary>
     public unsafe float RatioY
     {
@@ -1040,7 +884,8 @@ public partial class HUD : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: DebugDisplay
+    /// array of strings specifying what debug info to display for viewtarget actor
+    /// base engine types include "AI", "physics", "weapon", "net", "camera", and "collision"
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.FName> DebugDisplay
     {
@@ -1048,9 +893,6 @@ public partial class HUD : BmSDK.Engine.Actor, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1052); }
     }
 
-    /// <summary>
-    /// ArrayProperty: KismetTextInfo
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.HUD.FKismetDrawTextInfo> KismetTextInfo
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.HUD.FKismetDrawTextInfo>>(Ptr + 1064); }

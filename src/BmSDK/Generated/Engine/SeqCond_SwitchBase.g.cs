@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// ABSTRACT Class: SeqCond_SwitchBase<br/>
-/// (size = 180)
-/// (flags = 134218387)
+/// Base class for all condition sequence objects which act as switch constructs.
 /// </summary>
 public partial class SeqCond_SwitchBase : BmSDK.Engine.SequenceCondition, BmSDK.IGameObject
 {
@@ -75,7 +70,7 @@ public partial class SeqCond_SwitchBase : BmSDK.Engine.SequenceCondition, BmSDK.
 
     private static BmSDK.FName __name_RemoveValueEntry;
     /// <summary>
-    /// Function: RemoveValueEntry
+    /// Remove an element from this switch's value array at the specified index.
     /// </summary>
     public unsafe virtual void RemoveValueEntry(int RemoveIndex)
     {
@@ -89,7 +84,7 @@ public partial class SeqCond_SwitchBase : BmSDK.Engine.SequenceCondition, BmSDK.
 
     private static BmSDK.FName __name_InsertValueEntry;
     /// <summary>
-    /// Function: InsertValueEntry
+    /// Insert an empty element into this switch's value array at the specified index.
     /// </summary>
     public unsafe virtual void InsertValueEntry(int InsertIndex)
     {
@@ -103,7 +98,7 @@ public partial class SeqCond_SwitchBase : BmSDK.Engine.SequenceCondition, BmSDK.
 
     private static BmSDK.FName __name_IsFallThruEnabled;
     /// <summary>
-    /// Function: IsFallThruEnabled
+    /// Returns whether fall through is enabled for the specified case value.
     /// </summary>
     public unsafe virtual bool IsFallThruEnabled(int ValueIndex)
     {
@@ -117,7 +112,8 @@ public partial class SeqCond_SwitchBase : BmSDK.Engine.SequenceCondition, BmSDK.
 
     private static BmSDK.FName __name_VerifyDefaultCaseValue;
     /// <summary>
-    /// Function: VerifyDefaultCaseValue
+    /// Ensures that the last item in the value array represents the "default" item. Child classes should override this method to ensure that
+    /// their value array stays synchronized with the OutputLinks array.
     /// </summary>
     public unsafe virtual void VerifyDefaultCaseValue()
     {

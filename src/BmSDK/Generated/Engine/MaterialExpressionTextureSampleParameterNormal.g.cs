@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: MaterialExpressionTextureSampleParameterNormal<br/>
-/// (size = 140)
-/// (flags = 134226066)
-/// </summary>
 public partial class MaterialExpressionTextureSampleParameterNormal : BmSDK.Engine.MaterialExpressionTextureSampleParameter, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,7 +71,7 @@ public partial class MaterialExpressionTextureSampleParameterNormal : BmSDK.Engi
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// StructProperty: InstanceOverride
+    /// the override that will be set when this expression is being compiled from a static permutation
     /// </summary>
     public unsafe System.IntPtr InstanceOverride
     {

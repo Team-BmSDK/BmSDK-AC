@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: ParticleModuleSizeScaleByTime<br/>
-/// (size = 88)
-/// (flags = 142610578)
-/// </summary>
 public partial class ParticleModuleSizeScaleByTime : BmSDK.Engine.ParticleModuleSizeBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,13 +71,14 @@ public partial class ParticleModuleSizeScaleByTime : BmSDK.Engine.ParticleModule
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// StructProperty: SizeScaleByTime
+    /// The amount the size should be scaled before being used as the size of the particle.
+    /// The value is retrieved using the ABSOLUTE lifetime of the particle during its update.
     /// </summary>
     public unsafe ref BmSDK.DistributionVector.FRawDistributionVector SizeScaleByTime
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.DistributionVector.FRawDistributionVector>(Ptr + 56);
 
     /// <summary>
-    /// BoolProperty: bEnableX
+    /// If TRUE, scale the X-component of the size.
     /// </summary>
     public unsafe bool bEnableX
     {
@@ -94,7 +87,7 @@ public partial class ParticleModuleSizeScaleByTime : BmSDK.Engine.ParticleModule
     }
 
     /// <summary>
-    /// BoolProperty: bEnableY
+    /// If TRUE, scale the Y-component of the size.
     /// </summary>
     public unsafe bool bEnableY
     {
@@ -103,7 +96,7 @@ public partial class ParticleModuleSizeScaleByTime : BmSDK.Engine.ParticleModule
     }
 
     /// <summary>
-    /// BoolProperty: bEnableZ
+    /// If TRUE, scale the Z-component of the size.
     /// </summary>
     public unsafe bool bEnableZ
     {

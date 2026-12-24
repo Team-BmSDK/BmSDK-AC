@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RGFxMovieUI_CharacterSkinSelect<br/>
-/// (size = 788)
-/// (flags = 134217874)
-/// </summary>
 public partial class RGFxMovieUI_CharacterSkinSelect : BmSDK.BmGame.RGFxMovieUI, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RGFxMovieUI_CharacterSkinSelect : BmSDK.BmGame.RGFxMovieUI,
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_OnFadeCompleted_Callback;
-    /// <summary>
-    /// Function: OnFadeCompleted_Callback
-    /// </summary>
     public unsafe override void OnFadeCompleted_Callback()
     {
         if (__name_OnFadeCompleted_Callback.Index == 0) __name_OnFadeCompleted_Callback = new("OnFadeCompleted_Callback");
@@ -92,9 +81,6 @@ public partial class RGFxMovieUI_CharacterSkinSelect : BmSDK.BmGame.RGFxMovieUI,
     }
 
     private static BmSDK.Function __fn_FadeTrigger;
-    /// <summary>
-    /// Function: FadeTrigger
-    /// </summary>
     public unsafe virtual void FadeTrigger()
     {
         if (__fn_FadeTrigger?.IsValid != true) __fn_FadeTrigger = this.FindFunction("FadeTrigger", true);
@@ -105,9 +91,6 @@ public partial class RGFxMovieUI_CharacterSkinSelect : BmSDK.BmGame.RGFxMovieUI,
     }
 
     private static BmSDK.Function __fn_AddItem;
-    /// <summary>
-    /// Function: AddItem
-    /// </summary>
     public unsafe virtual void AddItem(int inID, BmSDK.FString inSectionName, BmSDK.FString inLabelName)
     {
         if (__fn_AddItem?.IsValid != true) __fn_AddItem = this.FindFunction("AddItem", true);
@@ -121,9 +104,6 @@ public partial class RGFxMovieUI_CharacterSkinSelect : BmSDK.BmGame.RGFxMovieUI,
     }
 
     private static BmSDK.Function __fn_BuildCharacterList;
-    /// <summary>
-    /// Function: BuildCharacterList
-    /// </summary>
     public unsafe virtual void BuildCharacterList()
     {
         if (__fn_BuildCharacterList?.IsValid != true) __fn_BuildCharacterList = this.FindFunction("BuildCharacterList", true);
@@ -134,9 +114,6 @@ public partial class RGFxMovieUI_CharacterSkinSelect : BmSDK.BmGame.RGFxMovieUI,
     }
 
     private static BmSDK.Function __fn_SortById;
-    /// <summary>
-    /// Function: SortById
-    /// </summary>
     public unsafe virtual int SortById(BmSDK.BmGame.RGFxMovieUI_CharacterSkinSelect.FCharacterSkin A, BmSDK.BmGame.RGFxMovieUI_CharacterSkinSelect.FCharacterSkin B)
     {
         if (__fn_SortById?.IsValid != true) __fn_SortById = this.FindFunction("SortById", true);
@@ -149,9 +126,6 @@ public partial class RGFxMovieUI_CharacterSkinSelect : BmSDK.BmGame.RGFxMovieUI,
     }
 
     private static BmSDK.Function __fn_LoadingBar_Load;
-    /// <summary>
-    /// Function: LoadingBar_Load
-    /// </summary>
     public unsafe virtual void LoadingBar_Load(BmSDK.FString inItem, BmSDK.FString inFlash_Callback)
     {
         if (__fn_LoadingBar_Load?.IsValid != true) __fn_LoadingBar_Load = this.FindFunction("LoadingBar_Load", true);
@@ -164,9 +138,6 @@ public partial class RGFxMovieUI_CharacterSkinSelect : BmSDK.BmGame.RGFxMovieUI,
     }
 
     private static BmSDK.Function __fn_LoadingBar_FetchLoadList;
-    /// <summary>
-    /// Function: LoadingBar_FetchLoadList
-    /// </summary>
     public unsafe virtual void LoadingBar_FetchLoadList(BmSDK.FString TargetPath)
     {
         if (__fn_LoadingBar_FetchLoadList?.IsValid != true) __fn_LoadingBar_FetchLoadList = this.FindFunction("LoadingBar_FetchLoadList", true);
@@ -178,9 +149,6 @@ public partial class RGFxMovieUI_CharacterSkinSelect : BmSDK.BmGame.RGFxMovieUI,
     }
 
     private static BmSDK.Function __fn_IsBusy;
-    /// <summary>
-    /// Function: IsBusy
-    /// </summary>
     public unsafe virtual bool IsBusy()
     {
         if (__fn_IsBusy?.IsValid != true) __fn_IsBusy = this.FindFunction("IsBusy", true);
@@ -191,9 +159,6 @@ public partial class RGFxMovieUI_CharacterSkinSelect : BmSDK.BmGame.RGFxMovieUI,
     }
 
     private static BmSDK.Function __fn_BuildLoadList;
-    /// <summary>
-    /// Function: BuildLoadList
-    /// </summary>
     public unsafe virtual bool BuildLoadList()
     {
         if (__fn_BuildLoadList?.IsValid != true) __fn_BuildLoadList = this.FindFunction("BuildLoadList", true);
@@ -204,9 +169,6 @@ public partial class RGFxMovieUI_CharacterSkinSelect : BmSDK.BmGame.RGFxMovieUI,
     }
 
     private static BmSDK.Function __fn_LoadPackage;
-    /// <summary>
-    /// Function: LoadPackage
-    /// </summary>
     public unsafe virtual void LoadPackage(BmSDK.FString PkgName)
     {
         if (__fn_LoadPackage?.IsValid != true) __fn_LoadPackage = this.FindFunction("LoadPackage", true);
@@ -225,9 +187,6 @@ public partial class RGFxMovieUI_CharacterSkinSelect : BmSDK.BmGame.RGFxMovieUI,
     }
 
     private static BmSDK.Function __fn_LoadPackages_CB;
-    /// <summary>
-    /// Function: LoadPackages_CB
-    /// </summary>
     public unsafe virtual void LoadPackages_CB(BmSDK.GameObject pkg)
     {
         if (__fn_LoadPackages_CB?.IsValid != true) __fn_LoadPackages_CB = this.FindFunction("LoadPackages_CB", true);
@@ -239,9 +198,6 @@ public partial class RGFxMovieUI_CharacterSkinSelect : BmSDK.BmGame.RGFxMovieUI,
     }
 
     private static BmSDK.Function __fn_DumpItems;
-    /// <summary>
-    /// Function: DumpItems
-    /// </summary>
     public unsafe virtual void DumpItems()
     {
         if (__fn_DumpItems?.IsValid != true) __fn_DumpItems = this.FindFunction("DumpItems", true);
@@ -252,9 +208,6 @@ public partial class RGFxMovieUI_CharacterSkinSelect : BmSDK.BmGame.RGFxMovieUI,
     }
 
     private static BmSDK.Function __fn_OnChangeIndex;
-    /// <summary>
-    /// Function: OnChangeIndex
-    /// </summary>
     public unsafe virtual void OnChangeIndex(int Index)
     {
         if (__fn_OnChangeIndex?.IsValid != true) __fn_OnChangeIndex = this.FindFunction("OnChangeIndex", true);
@@ -266,9 +219,6 @@ public partial class RGFxMovieUI_CharacterSkinSelect : BmSDK.BmGame.RGFxMovieUI,
     }
 
     private static BmSDK.FName __name_OnClicked;
-    /// <summary>
-    /// Function: OnClicked
-    /// </summary>
     public unsafe override void OnClicked(int Index)
     {
         if (__name_OnClicked.Index == 0) __name_OnClicked = new("OnClicked");
@@ -280,9 +230,6 @@ public partial class RGFxMovieUI_CharacterSkinSelect : BmSDK.BmGame.RGFxMovieUI,
     }
 
     private static BmSDK.FName __name_OnClosed;
-    /// <summary>
-    /// Function: OnClosed
-    /// </summary>
     public unsafe override void OnClosed()
     {
         if (__name_OnClosed.Index == 0) __name_OnClosed = new("OnClosed");
@@ -293,9 +240,6 @@ public partial class RGFxMovieUI_CharacterSkinSelect : BmSDK.BmGame.RGFxMovieUI,
     }
 
     private static BmSDK.FName __name_OnBack;
-    /// <summary>
-    /// Function: OnBack
-    /// </summary>
     public unsafe override void OnBack()
     {
         if (__name_OnBack.Index == 0) __name_OnBack = new("OnBack");
@@ -306,9 +250,6 @@ public partial class RGFxMovieUI_CharacterSkinSelect : BmSDK.BmGame.RGFxMovieUI,
     }
 
     private static BmSDK.Function __fn_SetInitialPrompt;
-    /// <summary>
-    /// Function: SetInitialPrompt
-    /// </summary>
     public unsafe virtual void SetInitialPrompt()
     {
         if (__fn_SetInitialPrompt?.IsValid != true) __fn_SetInitialPrompt = this.FindFunction("SetInitialPrompt", true);
@@ -319,9 +260,6 @@ public partial class RGFxMovieUI_CharacterSkinSelect : BmSDK.BmGame.RGFxMovieUI,
     }
 
     private static BmSDK.FName __name_Init;
-    /// <summary>
-    /// Function: Init
-    /// </summary>
     public unsafe override void Init(BmSDK.Engine.LocalPlayer LocPlay = default)
     {
         if (__name_Init.Index == 0) __name_Init = new("Init");
@@ -332,24 +270,15 @@ public partial class RGFxMovieUI_CharacterSkinSelect : BmSDK.BmGame.RGFxMovieUI,
         return;
     }
 
-    /// <summary>
-    /// Struct: FCharacterSkin
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 16)]
     public partial record struct FCharacterSkin
     {
-        /// <summary>
-        /// IntProperty: Id
-        /// </summary>
         public unsafe int Id
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// StrProperty: SkinName
-        /// </summary>
         public unsafe BmSDK.FString SkinName
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 4); }; }
@@ -357,108 +286,72 @@ public partial class RGFxMovieUI_CharacterSkinSelect : BmSDK.BmGame.RGFxMovieUI,
         }
     }
 
-    /// <summary>
-    /// ArrayProperty: Id
-    /// </summary>
     public unsafe BmSDK.TArray<int> Id
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<int>>(Ptr + 660); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 660); }
     }
 
-    /// <summary>
-    /// ArrayProperty: SectionName
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.FString> SectionName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.FString>>(Ptr + 672); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 672); }
     }
 
-    /// <summary>
-    /// ArrayProperty: LabelName
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.FString> LabelName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.FString>>(Ptr + 684); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 684); }
     }
 
-    /// <summary>
-    /// IntProperty: ActiveMode
-    /// </summary>
     public unsafe int ActiveMode
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 696); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 696); }
     }
 
-    /// <summary>
-    /// StrProperty: DesiredCharacter
-    /// </summary>
     public unsafe BmSDK.FString DesiredCharacter
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 700); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 700); }
     }
 
-    /// <summary>
-    /// StrProperty: StartString
-    /// </summary>
     public unsafe BmSDK.FString StartString
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 712); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 712); }
     }
 
-    /// <summary>
-    /// StrProperty: SkinName
-    /// </summary>
     public unsafe BmSDK.FString SkinName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 724); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 724); }
     }
 
-    /// <summary>
-    /// BoolProperty: bBusy
-    /// </summary>
     public unsafe bool bBusy
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 736) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 736); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 736); }
     }
 
-    /// <summary>
-    /// ArrayProperty: PkgNames
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.FString> PkgNames
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.FString>>(Ptr + 740); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 740); }
     }
 
-    /// <summary>
-    /// ArrayProperty: PkgRefs
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.GameObject> PkgRefs
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.GameObject>>(Ptr + 752); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 752); }
     }
 
-    /// <summary>
-    /// ArrayProperty: SkinsList
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.BmGame.RGFxMovieUI_CharacterSkinSelect.FCharacterSkin> SkinsList
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RGFxMovieUI_CharacterSkinSelect.FCharacterSkin>>(Ptr + 764); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 764); }
     }
 
-    /// <summary>
-    /// DelegateProperty: __SortById__Delegate
-    /// </summary>
     public unsafe System.IntPtr __SortById__Delegate
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<System.IntPtr>(Ptr + 776); }

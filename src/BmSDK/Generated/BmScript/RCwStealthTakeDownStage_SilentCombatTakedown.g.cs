@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RCwStealthTakeDownStage_SilentCombatTakedown<br/>
-/// (size = 1032)
-/// (flags = 8388626)
-/// </summary>
 public partial class RCwStealthTakeDownStage_SilentCombatTakedown : BmSDK.BmGame.RStealthTakeDownStage_SilentCombatTakedown, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

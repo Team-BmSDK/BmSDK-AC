@@ -1,12 +1,10 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: SeqEvent_TakeDamage<br/>
-/// (size = 268)
-/// (flags = 134217874)
+/// Activated when a certain amount of damage is taken. Allows the designer to define how much and
+/// which types of damage should be be required (or ignored).
+/// Originator: the actor that was damaged
+/// Instigator: the actor that did the damaging
 /// </summary>
 public partial class SeqEvent_TakeDamage : BmSDK.Engine.SequenceEvent, BmSDK.IGameObject
 {
@@ -79,9 +77,6 @@ public partial class SeqEvent_TakeDamage : BmSDK.Engine.SequenceEvent, BmSDK.IGa
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_Toggled;
-    /// <summary>
-    /// Function: Toggled
-    /// </summary>
     public unsafe override void Toggled()
     {
         if (__name_Toggled.Index == 0) __name_Toggled = new("Toggled");
@@ -93,8 +88,14 @@ public partial class SeqEvent_TakeDamage : BmSDK.Engine.SequenceEvent, BmSDK.IGa
 
     private static BmSDK.Function __fn_GetObjClassVersion;
     /// <summary>
-    /// Function: GetObjClassVersion
+    /// Return the version number for this class. Child classes should increment this method by calling Super then adding
+    /// a individual class version to the result. When a class is first created, the number should be 0; each time one of the
+    /// link arrays is modified (VariableLinks, OutputLinks, InputLinks, etc.), the number that is added to the result of
+    /// Super.GetObjClassVersion() should be incremented by 1.
     /// </summary>
+    /// <returns>
+    /// the version number for this specific class.
+    /// </returns>
     public unsafe static int GetObjClassVersion()
     {
         if (__fn_GetObjClassVersion?.IsValid != true) __fn_GetObjClassVersion = StaticClass().DefaultObject.FindFunction("GetObjClassVersion", true);
@@ -105,9 +106,6 @@ public partial class SeqEvent_TakeDamage : BmSDK.Engine.SequenceEvent, BmSDK.IGa
     }
 
     private static BmSDK.FName __name_Reset;
-    /// <summary>
-    /// Function: Reset
-    /// </summary>
     public unsafe override void Reset()
     {
         if (__name_Reset.Index == 0) __name_Reset = new("Reset");
@@ -119,7 +117,7 @@ public partial class SeqEvent_TakeDamage : BmSDK.Engine.SequenceEvent, BmSDK.IGa
 
     private static BmSDK.Function __fn_HandleDamage;
     /// <summary>
-    /// Function: HandleDamage
+    /// Applies the damage and checks for activation of the event.
     /// </summary>
     public unsafe virtual void HandleDamage(BmSDK.Engine.Actor InOriginator, BmSDK.Engine.Actor InInstigator, BmSDK.Class inDamageType, int inAmount, System.Numerics.Vector3 HitLocation)
     {
@@ -137,7 +135,10 @@ public partial class SeqEvent_TakeDamage : BmSDK.Engine.SequenceEvent, BmSDK.IGa
 
     private static BmSDK.Function __fn_IsValidDamageType;
     /// <summary>
-    /// Function: IsValidDamageType
+    /// Searches DamageTypes[] for the specified damage type.
+    /// <para/>
+    /// Default case is to return true for no damage types listed. This makes workflow a lot faster as you do not need to
+    /// add a damage type each time you use this event.
     /// </summary>
     public unsafe virtual bool IsValidDamageType(BmSDK.Class inDamageType)
     {
@@ -150,7 +151,7 @@ public partial class SeqEvent_TakeDamage : BmSDK.Engine.SequenceEvent, BmSDK.IGa
     }
 
     /// <summary>
-    /// FloatProperty: MinDamageAmount
+    /// Damage must exceed this value to be counted
     /// </summary>
     public unsafe float MinDamageAmount
     {
@@ -159,7 +160,7 @@ public partial class SeqEvent_TakeDamage : BmSDK.Engine.SequenceEvent, BmSDK.IGa
     }
 
     /// <summary>
-    /// FloatProperty: DamageThreshold
+    /// Total amount of damage to take before activating the event
     /// </summary>
     public unsafe float DamageThreshold
     {
@@ -168,7 +169,7 @@ public partial class SeqEvent_TakeDamage : BmSDK.Engine.SequenceEvent, BmSDK.IGa
     }
 
     /// <summary>
-    /// ArrayProperty: DamageTypes
+    /// Types of damage that are counted
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Class> DamageTypes
     {
@@ -177,7 +178,7 @@ public partial class SeqEvent_TakeDamage : BmSDK.Engine.SequenceEvent, BmSDK.IGa
     }
 
     /// <summary>
-    /// ArrayProperty: IgnoreDamageTypes
+    /// Types of damage that are ignored
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Class> IgnoreDamageTypes
     {
@@ -186,7 +187,7 @@ public partial class SeqEvent_TakeDamage : BmSDK.Engine.SequenceEvent, BmSDK.IGa
     }
 
     /// <summary>
-    /// FloatProperty: CurrentDamage
+    /// Current damage amount
     /// </summary>
     public unsafe float CurrentDamage
     {
@@ -195,7 +196,7 @@ public partial class SeqEvent_TakeDamage : BmSDK.Engine.SequenceEvent, BmSDK.IGa
     }
 
     /// <summary>
-    /// BoolProperty: bResetDamageOnToggle
+    /// Should the damage counter be reset if this event is toggled?
     /// </summary>
     public unsafe bool bResetDamageOnToggle
     {

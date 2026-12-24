@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RBMAIAction_FollowSearch<br/>
-/// (size = 620)
-/// (flags = 8388626)
-/// </summary>
 public partial class RBMAIAction_FollowSearch : BmSDK.BmGame.RBMAIAction_BaseMove, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBMAIAction_FollowSearch : BmSDK.BmGame.RBMAIAction_BaseMov
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_SetWalkSlow;
-    /// <summary>
-    /// Function: SetWalkSlow
-    /// </summary>
     public unsafe virtual void SetWalkSlow(bool bNewWalkSlow)
     {
         if (__fn_SetWalkSlow?.IsValid != true) __fn_SetWalkSlow = this.FindFunction("SetWalkSlow", true);
@@ -93,9 +82,6 @@ public partial class RBMAIAction_FollowSearch : BmSDK.BmGame.RBMAIAction_BaseMov
     }
 
     private static BmSDK.Function __fn_UpdateStance;
-    /// <summary>
-    /// Function: UpdateStance
-    /// </summary>
     public unsafe virtual void UpdateStance()
     {
         if (__fn_UpdateStance?.IsValid != true) __fn_UpdateStance = this.FindFunction("UpdateStance", true);
@@ -106,9 +92,6 @@ public partial class RBMAIAction_FollowSearch : BmSDK.BmGame.RBMAIAction_BaseMov
     }
 
     private static BmSDK.Function __fn_WantsLeaderToWait;
-    /// <summary>
-    /// Function: WantsLeaderToWait
-    /// </summary>
     public unsafe virtual bool WantsLeaderToWait()
     {
         if (__fn_WantsLeaderToWait?.IsValid != true) __fn_WantsLeaderToWait = this.FindFunction("WantsLeaderToWait", true);
@@ -119,9 +102,6 @@ public partial class RBMAIAction_FollowSearch : BmSDK.BmGame.RBMAIAction_BaseMov
     }
 
     private static BmSDK.Function __fn_IsInFormation;
-    /// <summary>
-    /// Function: IsInFormation
-    /// </summary>
     public unsafe virtual bool IsInFormation()
     {
         if (__fn_IsInFormation?.IsValid != true) __fn_IsInFormation = this.FindFunction("IsInFormation", true);
@@ -132,9 +112,6 @@ public partial class RBMAIAction_FollowSearch : BmSDK.BmGame.RBMAIAction_BaseMov
     }
 
     private static BmSDK.FName __name_ReplicatedEvent;
-    /// <summary>
-    /// Function: ReplicatedEvent
-    /// </summary>
     public unsafe override void ReplicatedEvent(BmSDK.FName VarName)
     {
         if (__name_ReplicatedEvent.Index == 0) __name_ReplicatedEvent = new("ReplicatedEvent");
@@ -146,9 +123,6 @@ public partial class RBMAIAction_FollowSearch : BmSDK.BmGame.RBMAIAction_BaseMov
     }
 
     private static BmSDK.FName __name_ActionTick;
-    /// <summary>
-    /// Function: ActionTick
-    /// </summary>
     public unsafe override BmSDK.BmGame.RBMAIAction.ActionTickResult ActionTick(float DeltaTime)
     {
         if (__name_ActionTick.Index == 0) __name_ActionTick = new("ActionTick");
@@ -160,9 +134,6 @@ public partial class RBMAIAction_FollowSearch : BmSDK.BmGame.RBMAIAction_BaseMov
     }
 
     private static BmSDK.FName __name_BuildHandle;
-    /// <summary>
-    /// Function: BuildHandle
-    /// </summary>
     public unsafe override BmSDK.BmGame.RNavigationHandle BuildHandle()
     {
         if (__name_BuildHandle.Index == 0) __name_BuildHandle = new("BuildHandle");
@@ -173,9 +144,6 @@ public partial class RBMAIAction_FollowSearch : BmSDK.BmGame.RBMAIAction_BaseMov
     }
 
     private static BmSDK.Function __fn_SetHasBackwardsFollower;
-    /// <summary>
-    /// Function: SetHasBackwardsFollower
-    /// </summary>
     public unsafe virtual void SetHasBackwardsFollower(bool bNewVal)
     {
         if (__fn_SetHasBackwardsFollower?.IsValid != true) __fn_SetHasBackwardsFollower = this.FindFunction("SetHasBackwardsFollower", true);
@@ -187,9 +155,6 @@ public partial class RBMAIAction_FollowSearch : BmSDK.BmGame.RBMAIAction_BaseMov
     }
 
     private static BmSDK.Function __fn_SetBackwards;
-    /// <summary>
-    /// Function: SetBackwards
-    /// </summary>
     public unsafe virtual void SetBackwards(bool bNewVal)
     {
         if (__fn_SetBackwards?.IsValid != true) __fn_SetBackwards = this.FindFunction("SetBackwards", true);
@@ -201,9 +166,6 @@ public partial class RBMAIAction_FollowSearch : BmSDK.BmGame.RBMAIAction_BaseMov
     }
 
     private static BmSDK.Function __fn_SetupFollowPosition;
-    /// <summary>
-    /// Function: SetupFollowPosition
-    /// </summary>
     public unsafe virtual void SetupFollowPosition(System.Numerics.Vector3 NewOffset, float newdist)
     {
         if (__fn_SetupFollowPosition?.IsValid != true) __fn_SetupFollowPosition = this.FindFunction("SetupFollowPosition", true);
@@ -216,9 +178,6 @@ public partial class RBMAIAction_FollowSearch : BmSDK.BmGame.RBMAIAction_BaseMov
     }
 
     private static BmSDK.Function __fn_SetupFollowTarget;
-    /// <summary>
-    /// Function: SetupFollowTarget
-    /// </summary>
     public unsafe virtual void SetupFollowTarget(BmSDK.BmGame.RBMPawnAI NewFollowTarget)
     {
         if (__fn_SetupFollowTarget?.IsValid != true) __fn_SetupFollowTarget = this.FindFunction("SetupFollowTarget", true);
@@ -229,69 +188,45 @@ public partial class RBMAIAction_FollowSearch : BmSDK.BmGame.RBMAIAction_BaseMov
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: FollowTarget
-    /// </summary>
     public unsafe BmSDK.BmGame.RBMPawnAI FollowTarget
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RBMPawnAI>(Ptr + 580); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 580); }
     }
 
-    /// <summary>
-    /// FloatProperty: FollowDist
-    /// </summary>
     public unsafe float FollowDist
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 584); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 584); }
     }
 
-    /// <summary>
-    /// StructProperty: FollowOffset
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 FollowOffset
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 588);
 
-    /// <summary>
-    /// BoolProperty: bHasBeenInFormation
-    /// </summary>
     public unsafe bool bHasBeenInFormation
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 600) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 600); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 600); }
     }
 
-    /// <summary>
-    /// BoolProperty: bBackwards
-    /// </summary>
     public unsafe bool bBackwards
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 600) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 600); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 600); }
     }
 
-    /// <summary>
-    /// BoolProperty: bHasBackwardsFollower
-    /// </summary>
     public unsafe bool bHasBackwardsFollower
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 600) & 4) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 600); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 600); }
     }
 
-    /// <summary>
-    /// ObjectProperty: RepathHandle
-    /// </summary>
     public unsafe BmSDK.BmGame.RNavigationHandle RepathHandle
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RNavigationHandle>(Ptr + 604); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 604); }
     }
 
-    /// <summary>
-    /// StructProperty: PathDir
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 PathDir
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 608);
 }

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RStealthTakedownStage_GlideBoostTackle<br/>
-/// (size = 1044)
-/// (flags = 8388626)
-/// </summary>
 public partial class RStealthTakedownStage_GlideBoostTackle : BmSDK.BmGame.RStealthTakeDownStage_FallingTakeDown, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RStealthTakedownStage_GlideBoostTackle : BmSDK.BmGame.RStea
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_GetWritheAnim;
-    /// <summary>
-    /// Function: GetWritheAnim
-    /// </summary>
     public unsafe override BmSDK.FName GetWritheAnim()
     {
         if (__name_GetWritheAnim.Index == 0) __name_GetWritheAnim = new("GetWritheAnim");
@@ -92,9 +81,6 @@ public partial class RStealthTakedownStage_GlideBoostTackle : BmSDK.BmGame.RStea
     }
 
     private static BmSDK.FName __name_FinishAttackVictim;
-    /// <summary>
-    /// Function: FinishAttackVictim
-    /// </summary>
     public unsafe override bool FinishAttackVictim()
     {
         if (__name_FinishAttackVictim.Index == 0) __name_FinishAttackVictim = new("FinishAttackVictim");
@@ -105,9 +91,6 @@ public partial class RStealthTakedownStage_GlideBoostTackle : BmSDK.BmGame.RStea
     }
 
     private static BmSDK.FName __name_NotifyBump;
-    /// <summary>
-    /// Function: NotifyBump
-    /// </summary>
     public unsafe override void NotifyBump(BmSDK.Engine.Actor Other, System.Numerics.Vector3 HitNormal)
     {
         if (__name_NotifyBump.Index == 0) __name_NotifyBump = new("NotifyBump");
@@ -120,9 +103,6 @@ public partial class RStealthTakedownStage_GlideBoostTackle : BmSDK.BmGame.RStea
     }
 
     private static BmSDK.FName __name_Tick;
-    /// <summary>
-    /// Function: Tick
-    /// </summary>
     public unsafe override void Tick(float DeltaTime)
     {
         if (__name_Tick.Index == 0) __name_Tick = new("Tick");
@@ -134,9 +114,6 @@ public partial class RStealthTakedownStage_GlideBoostTackle : BmSDK.BmGame.RStea
     }
 
     private static BmSDK.FName __name_Cancel;
-    /// <summary>
-    /// Function: Cancel
-    /// </summary>
     public unsafe override void Cancel(bool SetState = default)
     {
         if (__name_Cancel.Index == 0) __name_Cancel = new("Cancel");
@@ -148,9 +125,6 @@ public partial class RStealthTakedownStage_GlideBoostTackle : BmSDK.BmGame.RStea
     }
 
     private static BmSDK.FName __name_Begin;
-    /// <summary>
-    /// Function: Begin
-    /// </summary>
     public unsafe override void Begin()
     {
         if (__name_Begin.Index == 0) __name_Begin = new("Begin");
@@ -161,9 +135,6 @@ public partial class RStealthTakedownStage_GlideBoostTackle : BmSDK.BmGame.RStea
     }
 
     private static BmSDK.FName __name_GetReferencePosition;
-    /// <summary>
-    /// Function: GetReferencePosition
-    /// </summary>
     public unsafe override void GetReferencePosition(out System.Numerics.Vector3 ReferencePosition, out BmSDK.Rotator ReferenceRotation)
     {
         if (__name_GetReferencePosition.Index == 0) __name_GetReferencePosition = new("GetReferencePosition");
@@ -176,9 +147,6 @@ public partial class RStealthTakedownStage_GlideBoostTackle : BmSDK.BmGame.RStea
     }
 
     private static BmSDK.FName __name_GetStageAnim;
-    /// <summary>
-    /// Function: GetStageAnim
-    /// </summary>
     public unsafe override int GetStageAnim()
     {
         if (__name_GetStageAnim.Index == 0) __name_GetStageAnim = new("GetStageAnim");
@@ -188,27 +156,18 @@ public partial class RStealthTakedownStage_GlideBoostTackle : BmSDK.BmGame.RStea
         return BmSDK.Framework.MarshalUtil.ToManaged<int>(paramsPtr + 0);
     }
 
-    /// <summary>
-    /// FloatProperty: BowlingRadius
-    /// </summary>
     public unsafe float BowlingRadius
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 1032); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1032); }
     }
 
-    /// <summary>
-    /// FloatProperty: BowlingImpulse
-    /// </summary>
     public unsafe float BowlingImpulse
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 1036); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1036); }
     }
 
-    /// <summary>
-    /// BoolProperty: DoGroundCorrection
-    /// </summary>
     public unsafe bool DoGroundCorrection
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1040) & 1) != 0; }

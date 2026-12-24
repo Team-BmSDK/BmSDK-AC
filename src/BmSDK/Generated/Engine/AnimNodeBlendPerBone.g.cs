@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: AnimNodeBlendPerBone<br/>
-/// (size = 296)
-/// (flags = 144703634)
-/// </summary>
 public partial class AnimNodeBlendPerBone : BmSDK.Engine.AnimNodeBlend, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -80,7 +72,7 @@ public partial class AnimNodeBlendPerBone : BmSDK.Engine.AnimNodeBlend, BmSDK.IG
 
     private static BmSDK.FName __name_SetBlendTarget;
     /// <summary>
-    /// Function: SetBlendTarget
+    /// Overridden so we can keep child zero weight at 1.
     /// </summary>
     public unsafe override void SetBlendTarget(float BlendTarget, float BlendTime)
     {
@@ -101,7 +93,7 @@ public partial class AnimNodeBlendPerBone : BmSDK.Engine.AnimNodeBlend, BmSDK.IG
     }
 
     /// <summary>
-    /// BoolProperty: bForceLocalSpaceBlend
+    /// If TRUE, blend will be done in local space.
     /// </summary>
     public unsafe bool bForceLocalSpaceBlend
     {
@@ -110,7 +102,7 @@ public partial class AnimNodeBlendPerBone : BmSDK.Engine.AnimNodeBlend, BmSDK.IG
     }
 
     /// <summary>
-    /// ArrayProperty: BranchStartBoneName
+    /// List of branches to mask in from child2
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.FName> BranchStartBoneName
     {
@@ -118,9 +110,6 @@ public partial class AnimNodeBlendPerBone : BmSDK.Engine.AnimNodeBlend, BmSDK.IG
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 248); }
     }
 
-    /// <summary>
-    /// ArrayProperty: ExcludeFromBranchesBoneName
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.FName> ExcludeFromBranchesBoneName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.FName>>(Ptr + 260); }
@@ -128,7 +117,7 @@ public partial class AnimNodeBlendPerBone : BmSDK.Engine.AnimNodeBlend, BmSDK.IG
     }
 
     /// <summary>
-    /// ArrayProperty: Child2PerBoneWeight
+    /// per bone weight list, built from list of branches.
     /// </summary>
     public unsafe BmSDK.TArray<float> Child2PerBoneWeight
     {
@@ -137,7 +126,7 @@ public partial class AnimNodeBlendPerBone : BmSDK.Engine.AnimNodeBlend, BmSDK.IG
     }
 
     /// <summary>
-    /// ArrayProperty: LocalToCompReqBones
+    /// Required bones for local to component space conversion
     /// </summary>
     public unsafe BmSDK.TArray<byte> LocalToCompReqBones
     {

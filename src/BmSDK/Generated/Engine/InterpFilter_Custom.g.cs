@@ -1,12 +1,8 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: InterpFilter_Custom<br/>
-/// (size = 68)
-/// (flags = 134217874)
+/// Filter class for filtering matinee groups.
+/// Used by the matinee editor to let users organize tracks/groups.
 /// </summary>
 public partial class InterpFilter_Custom : BmSDK.Engine.InterpFilter, BmSDK.IGameObject
 {
@@ -79,7 +75,7 @@ public partial class InterpFilter_Custom : BmSDK.Engine.InterpFilter, BmSDK.IGam
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// ArrayProperty: GroupsToInclude
+    /// Which groups are included in this filter.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.InterpGroup> GroupsToInclude
     {

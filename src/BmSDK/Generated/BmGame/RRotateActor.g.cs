@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RRotateActor<br/>
-/// (size = 552)
-/// (flags = 142606994)
-/// </summary>
 public partial class RRotateActor : BmSDK.Engine.InterpActor, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,15 +70,9 @@ public partial class RRotateActor : BmSDK.Engine.InterpActor, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<RRotateActor>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// StructProperty: BaseRotation
-    /// </summary>
     public unsafe ref BmSDK.Rotator BaseRotation
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Rotator>(Ptr + 528);
 
-    /// <summary>
-    /// StructProperty: AccumulatedRotation
-    /// </summary>
     public unsafe ref BmSDK.Rotator AccumulatedRotation
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Rotator>(Ptr + 540);
 }

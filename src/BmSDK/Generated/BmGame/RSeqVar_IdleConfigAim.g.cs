@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RSeqVar_IdleConfigAim<br/>
-/// (size = 164)
-/// (flags = 134217874)
-/// </summary>
 public partial class RSeqVar_IdleConfigAim : BmSDK.Engine.SequenceVariable, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RSeqVar_IdleConfigAim : BmSDK.Engine.SequenceVariable, BmSD
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_UpdateStatus;
-    /// <summary>
-    /// Function: UpdateStatus
-    /// </summary>
     public unsafe virtual void UpdateStatus()
     {
         if (__fn_UpdateStatus?.IsValid != true) __fn_UpdateStatus = this.FindFunction("UpdateStatus", true);
@@ -98,81 +87,54 @@ public partial class RSeqVar_IdleConfigAim : BmSDK.Engine.SequenceVariable, BmSD
         return;
     }
 
-    /// <summary>
-    /// FloatProperty: AimDistance
-    /// </summary>
     public unsafe float AimDistance
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 128); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 128); }
     }
 
-    /// <summary>
-    /// BoolProperty: bPlayer
-    /// </summary>
     public unsafe bool bPlayer
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 132) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 132); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 132); }
     }
 
-    /// <summary>
-    /// BoolProperty: bStatusIsOk
-    /// </summary>
     public unsafe bool bStatusIsOk
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 132) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 132); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 132); }
     }
 
-    /// <summary>
-    /// IntProperty: Priority
-    /// </summary>
     public unsafe int Priority
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 136); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 136); }
     }
 
-    /// <summary>
-    /// FloatProperty: DotProdMin
-    /// </summary>
     public unsafe float DotProdMin
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 140); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 140); }
     }
 
-    /// <summary>
-    /// FloatProperty: SavedDistance
-    /// </summary>
     public unsafe float SavedDistance
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 144); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 144); }
     }
 
-    /// <summary>
-    /// ObjectProperty: LinkedObj
-    /// </summary>
     public unsafe BmSDK.Engine.SeqVar_Object LinkedObj
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.SeqVar_Object>(Ptr + 148); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 148); }
     }
 
-    /// <summary>
-    /// ClassProperty: ExpectedType
-    /// </summary>
     public unsafe BmSDK.Class ExpectedType
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Class>(Ptr + 152); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 152); }
     }
 
-    /// <summary>
-    /// NameProperty: FindVarName
-    /// </summary>
     public unsafe BmSDK.FName FindVarName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 156); }

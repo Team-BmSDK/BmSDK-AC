@@ -1,12 +1,8 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// ABSTRACT Class: SequenceOp<br/>
-/// (size = 180)
-/// (flags = 134217875)
+/// Base class of any sequence object that can be executed, such
+/// as SequenceAction, SequenceCondtion, etc.
 /// </summary>
 public partial class SequenceOp : BmSDK.Engine.SequenceObject, BmSDK.IGameObject
 {
@@ -75,7 +71,7 @@ public partial class SequenceOp : BmSDK.Engine.SequenceObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_GetController;
     /// <summary>
-    /// Function: GetController
+    /// utility to try to get a Controller out of the given Actor (tries looking for a Pawn if necessary)
     /// </summary>
     public unsafe virtual BmSDK.Engine.Controller GetController(BmSDK.Engine.Actor TheActor)
     {
@@ -89,7 +85,7 @@ public partial class SequenceOp : BmSDK.Engine.SequenceObject, BmSDK.IGameObject
 
     private static BmSDK.FName __name_Reset;
     /// <summary>
-    /// Function: Reset
+    /// Reset() - reset to initial state - used when restarting level without reloading
     /// </summary>
     public unsafe virtual void Reset()
     {
@@ -102,7 +98,7 @@ public partial class SequenceOp : BmSDK.Engine.SequenceObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_PublishLinkedVariableValues;
     /// <summary>
-    /// Function: PublishLinkedVariableValues
+    /// Copies the values from all VariableLinks to the member variable [of this sequence op] associated with that VariableLink.
     /// </summary>
     public unsafe virtual void PublishLinkedVariableValues()
     {
@@ -122,7 +118,7 @@ public partial class SequenceOp : BmSDK.Engine.SequenceObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_PopulateLinkedVariableValues;
     /// <summary>
-    /// Function: PopulateLinkedVariableValues
+    /// Copies the values from member variables contained by this sequence op into any VariableLinks attached to that member variable.
     /// </summary>
     public unsafe virtual void PopulateLinkedVariableValues()
     {
@@ -142,7 +138,7 @@ public partial class SequenceOp : BmSDK.Engine.SequenceObject, BmSDK.IGameObject
 
     private static BmSDK.FName __name_VersionUpdated;
     /// <summary>
-    /// Function: VersionUpdated
+    /// Called when the version is updated, in case any special handling is desired script-side.
     /// </summary>
     public unsafe virtual void VersionUpdated(int OldVersion, int NewVersion)
     {
@@ -157,7 +153,7 @@ public partial class SequenceOp : BmSDK.Engine.SequenceObject, BmSDK.IGameObject
 
     private static BmSDK.FName __name_Deactivated;
     /// <summary>
-    /// Function: Deactivated
+    /// Called when this event is deactivated.
     /// </summary>
     public unsafe virtual void Deactivated()
     {
@@ -170,7 +166,7 @@ public partial class SequenceOp : BmSDK.Engine.SequenceObject, BmSDK.IGameObject
 
     private static BmSDK.FName __name_Activated;
     /// <summary>
-    /// Function: Activated
+    /// Called when this event is activated.
     /// </summary>
     public unsafe virtual void Activated()
     {
@@ -183,8 +179,11 @@ public partial class SequenceOp : BmSDK.Engine.SequenceObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_ActivateOutputLink;
     /// <summary>
-    /// Function: ActivateOutputLink
+    /// Activates an output link by index
     /// </summary>
+    /// <param name="OutputIdx">
+    /// output index to set impulse on (if it's not disabled)
+    /// </param>
     public unsafe virtual bool ActivateOutputLink(int OutputIdx)
     {
         if (__fn_ActivateOutputLink?.IsValid != true) __fn_ActivateOutputLink = this.FindFunction("ActivateOutputLink", true);
@@ -203,9 +202,6 @@ public partial class SequenceOp : BmSDK.Engine.SequenceObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_GetBoolVars;
-    /// <summary>
-    /// Function: GetBoolVars
-    /// </summary>
     public unsafe virtual void GetBoolVars(out BmSDK.TArray<byte> boolVars, BmSDK.FString inDesc = default)
     {
         if (__fn_GetBoolVars?.IsValid != true) __fn_GetBoolVars = this.FindFunction("GetBoolVars", true);
@@ -226,7 +222,8 @@ public partial class SequenceOp : BmSDK.Engine.SequenceObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_GetObjectVars;
     /// <summary>
-    /// Function: GetObjectVars
+    /// Returns all the objects linked via SeqVar_Object, optionally specifying the
+    /// link to filter by.
     /// </summary>
     public unsafe virtual void GetObjectVars(out BmSDK.TArray<BmSDK.GameObject> ObjVars, BmSDK.FString inDesc = default)
     {
@@ -247,9 +244,6 @@ public partial class SequenceOp : BmSDK.Engine.SequenceObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_GetVectorVars;
-    /// <summary>
-    /// Function: GetVectorVars
-    /// </summary>
     public unsafe virtual void GetVectorVars(out BmSDK.TArray<System.Numerics.Vector3> vecVars, BmSDK.FString inDesc = default)
     {
         if (__fn_GetVectorVars?.IsValid != true) __fn_GetVectorVars = this.FindFunction("GetVectorVars", true);
@@ -269,50 +263,36 @@ public partial class SequenceOp : BmSDK.Engine.SequenceObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FSeqEventLink
+    /// Represents an event linked to the operation, similar to a variable link. Necessary
+    /// only since SequenceEvent does not derive from SequenceVariable.
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 40)]
     public partial record struct FSeqEventLink
     {
-        /// <summary>
-        /// ClassProperty: ExpectedType
-        /// </summary>
         public unsafe BmSDK.Class ExpectedType
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Class>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// ArrayProperty: LinkedEvents
-        /// </summary>
         public unsafe BmSDK.TArray<BmSDK.Engine.SequenceEvent> LinkedEvents
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.SequenceEvent>>(Ptr + 4); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 4); }; }
         }
 
-        /// <summary>
-        /// StrProperty: LinkDesc
-        /// </summary>
         public unsafe BmSDK.FString LinkDesc
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 16); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 16); }; }
         }
 
-        /// <summary>
-        /// IntProperty: DrawX
-        /// </summary>
         public unsafe int DrawX
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 28); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 28); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: bHidden
-        /// </summary>
         public unsafe bool bHidden
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 32) & 1) != 0; }; }
@@ -320,7 +300,7 @@ public partial class SequenceOp : BmSDK.Engine.SequenceObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bMoving
+        /// True if the connector is moving
         /// </summary>
         public unsafe bool bMoving
         {
@@ -329,7 +309,7 @@ public partial class SequenceOp : BmSDK.Engine.SequenceObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bClampedMax
+        /// True if the connector cant be moved to the right any further
         /// </summary>
         public unsafe bool bClampedMax
         {
@@ -338,7 +318,7 @@ public partial class SequenceOp : BmSDK.Engine.SequenceObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bClampedMin
+        /// True if the connector cant be move to the left any further
         /// </summary>
         public unsafe bool bClampedMin
         {
@@ -347,7 +327,7 @@ public partial class SequenceOp : BmSDK.Engine.SequenceObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// IntProperty: OverrideDelta
+        /// The delta position that is applied to the connector in the event that it has moved
         /// </summary>
         public unsafe int OverrideDelta
         {
@@ -357,13 +337,16 @@ public partial class SequenceOp : BmSDK.Engine.SequenceObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FSeqVarLink
+    /// Represents a variable linked to the operation for manipulation upon
+    /// activation.
+    /// <para/>
+    /// NOTE: if you are adding vars to this you will need recreate var links on existing kismet actions to get non default values propagated
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 68)]
     public partial record struct FSeqVarLink
     {
         /// <summary>
-        /// ClassProperty: ExpectedType
+        /// Class of variable that can be attached to this connector.
         /// </summary>
         public unsafe BmSDK.Class ExpectedType
         {
@@ -372,7 +355,7 @@ public partial class SequenceOp : BmSDK.Engine.SequenceObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// ArrayProperty: LinkedVariables
+        /// SequenceVariables that we are linked to.
         /// </summary>
         public unsafe BmSDK.TArray<BmSDK.Engine.SequenceVariable> LinkedVariables
         {
@@ -381,7 +364,7 @@ public partial class SequenceOp : BmSDK.Engine.SequenceObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// StrProperty: LinkDesc
+        /// Text description of this variable's use with this op
         /// </summary>
         public unsafe BmSDK.FString LinkDesc
         {
@@ -390,7 +373,7 @@ public partial class SequenceOp : BmSDK.Engine.SequenceObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// NameProperty: LinkVar
+        /// Name of the linked external variable that creates this link, for sub-Sequences
         /// </summary>
         public unsafe BmSDK.FName LinkVar
         {
@@ -399,7 +382,7 @@ public partial class SequenceOp : BmSDK.Engine.SequenceObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// NameProperty: PropertyName
+        /// Name of the property this variable is associated with
         /// </summary>
         public unsafe BmSDK.FName PropertyName
         {
@@ -408,7 +391,7 @@ public partial class SequenceOp : BmSDK.Engine.SequenceObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// IntProperty: MinVars
+        /// Minimum number of variables that should be attached to this connector.
         /// </summary>
         public unsafe int MinVars
         {
@@ -417,7 +400,7 @@ public partial class SequenceOp : BmSDK.Engine.SequenceObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// IntProperty: MaxVars
+        /// Maximum number of variables that should be attached to this connector.
         /// </summary>
         public unsafe int MaxVars
         {
@@ -426,7 +409,7 @@ public partial class SequenceOp : BmSDK.Engine.SequenceObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// IntProperty: DrawX
+        /// For drawing.
         /// </summary>
         public unsafe int DrawX
         {
@@ -435,7 +418,7 @@ public partial class SequenceOp : BmSDK.Engine.SequenceObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// ObjectProperty: CachedProperty
+        /// Cached property ref
         /// </summary>
         public unsafe BmSDK.Property CachedProperty
         {
@@ -444,7 +427,7 @@ public partial class SequenceOp : BmSDK.Engine.SequenceObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bWriteable
+        /// Is this variable written to by this op?
         /// </summary>
         public unsafe bool bWriteable
         {
@@ -453,7 +436,10 @@ public partial class SequenceOp : BmSDK.Engine.SequenceObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bSequenceNeverReadsOnlyWritesToThisVar
+        /// Determines if this variable ONLY allowed to be written to by this SeqAct. (e.g. never grab data from it) This is needed to stop
+        /// USequence::ExecuteActiveOps from immediately reading from a var and overwriting any member var data. Then the SeqAct
+        /// will more than likely use PopulateLinkedVariableValues() in UpdateOp to push data to the vars which other kismet actions
+        /// can read from.
         /// </summary>
         public unsafe bool bSequenceNeverReadsOnlyWritesToThisVar
         {
@@ -462,7 +448,7 @@ public partial class SequenceOp : BmSDK.Engine.SequenceObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bModifiesLinkedObject
+        /// do the object(s) pointed to by this variable get modified by this op? (ignored if not an object variable)
         /// </summary>
         public unsafe bool bModifiesLinkedObject
         {
@@ -471,7 +457,7 @@ public partial class SequenceOp : BmSDK.Engine.SequenceObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bHidden
+        /// Should draw this connector in Kismet.
         /// </summary>
         public unsafe bool bHidden
         {
@@ -479,9 +465,6 @@ public partial class SequenceOp : BmSDK.Engine.SequenceObject, BmSDK.IGameObject
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 60); var newMask = value ? (currentMask | 8) : (currentMask & ~8); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 60); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: bMustBeLinked
-        /// </summary>
         public unsafe bool bMustBeLinked
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 60) & 16) != 0; }; }
@@ -489,7 +472,7 @@ public partial class SequenceOp : BmSDK.Engine.SequenceObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bAllowAnyType
+        /// Does this link support any type of property?
         /// </summary>
         public unsafe bool bAllowAnyType
         {
@@ -498,7 +481,7 @@ public partial class SequenceOp : BmSDK.Engine.SequenceObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bMoving
+        /// True if the connector is moving
         /// </summary>
         public unsafe bool bMoving
         {
@@ -507,7 +490,7 @@ public partial class SequenceOp : BmSDK.Engine.SequenceObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bClampedMax
+        /// True if the connector cant be moved to the right any further
         /// </summary>
         public unsafe bool bClampedMax
         {
@@ -516,7 +499,7 @@ public partial class SequenceOp : BmSDK.Engine.SequenceObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bClampedMin
+        /// True if the connector cant be move to the left any further
         /// </summary>
         public unsafe bool bClampedMin
         {
@@ -525,7 +508,7 @@ public partial class SequenceOp : BmSDK.Engine.SequenceObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// IntProperty: OverrideDelta
+        /// The delta position that is applied to the connector in the event that it has moved
         /// </summary>
         public unsafe int OverrideDelta
         {
@@ -535,13 +518,14 @@ public partial class SequenceOp : BmSDK.Engine.SequenceObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FSeqOpOutputLink
+    /// Actual output link for a SequenceOp, containing connection
+    /// information to multiple InputLinks in other SequenceOps.
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 44)]
     public partial record struct FSeqOpOutputLink
     {
         /// <summary>
-        /// ArrayProperty: Links
+        /// List of actual connections for this output
         /// </summary>
         public unsafe BmSDK.TArray<BmSDK.Engine.SequenceOp.FSeqOpOutputInputLink> Links
         {
@@ -550,7 +534,7 @@ public partial class SequenceOp : BmSDK.Engine.SequenceObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// StrProperty: LinkDesc
+        /// Text description of this link
         /// </summary>
         public unsafe BmSDK.FString LinkDesc
         {
@@ -559,7 +543,7 @@ public partial class SequenceOp : BmSDK.Engine.SequenceObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// ObjectProperty: LinkedOp
+        /// Linked op that creates this output, for Sequences
         /// </summary>
         public unsafe BmSDK.Engine.SequenceOp LinkedOp
         {
@@ -568,7 +552,7 @@ public partial class SequenceOp : BmSDK.Engine.SequenceObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// FloatProperty: ActivateDelay
+        /// Delay applied before activating this output
         /// </summary>
         public unsafe float ActivateDelay
         {
@@ -576,18 +560,12 @@ public partial class SequenceOp : BmSDK.Engine.SequenceObject, BmSDK.IGameObject
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 28); }; }
         }
 
-        /// <summary>
-        /// IntProperty: DrawY
-        /// </summary>
         public unsafe int DrawY
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 32); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 32); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: bHidden
-        /// </summary>
         public unsafe bool bHidden
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 36) & 1) != 0; }; }
@@ -595,7 +573,8 @@ public partial class SequenceOp : BmSDK.Engine.SequenceObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bHasImpulse
+        /// Indicates whether this link is pending activation. If true, the SequenceOps attached to this
+        /// link will be activated the next time the sequence is ticked
         /// </summary>
         public unsafe bool bHasImpulse
         {
@@ -604,7 +583,7 @@ public partial class SequenceOp : BmSDK.Engine.SequenceObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bDisabled
+        /// Is this link disabled for debugging/testing?
         /// </summary>
         public unsafe bool bDisabled
         {
@@ -613,7 +592,7 @@ public partial class SequenceOp : BmSDK.Engine.SequenceObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bDisabledPIE
+        /// Is this link disabled for PIE?
         /// </summary>
         public unsafe bool bDisabledPIE
         {
@@ -622,7 +601,7 @@ public partial class SequenceOp : BmSDK.Engine.SequenceObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bMoving
+        /// True if the connector is moving
         /// </summary>
         public unsafe bool bMoving
         {
@@ -631,7 +610,7 @@ public partial class SequenceOp : BmSDK.Engine.SequenceObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bClampedMax
+        /// True if the connector cant be moved to the right any further
         /// </summary>
         public unsafe bool bClampedMax
         {
@@ -640,7 +619,7 @@ public partial class SequenceOp : BmSDK.Engine.SequenceObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bClampedMin
+        /// True if the connector cant be move to the left any further
         /// </summary>
         public unsafe bool bClampedMin
         {
@@ -649,7 +628,7 @@ public partial class SequenceOp : BmSDK.Engine.SequenceObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// IntProperty: OverrideDelta
+        /// The delta position that is applied to the connector in the event that it has moved
         /// </summary>
         public unsafe int OverrideDelta
         {
@@ -659,13 +638,14 @@ public partial class SequenceOp : BmSDK.Engine.SequenceObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FSeqOpOutputInputLink
+    /// Individual output link entry, for linking an output link
+    /// to an input link on another operation.
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 8)]
     public partial record struct FSeqOpOutputInputLink
     {
         /// <summary>
-        /// ObjectProperty: LinkedOp
+        /// SequenceOp this is linked to
         /// </summary>
         public unsafe BmSDK.Engine.SequenceOp LinkedOp
         {
@@ -674,7 +654,7 @@ public partial class SequenceOp : BmSDK.Engine.SequenceObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// IntProperty: InputLinkIdx
+        /// Index to LinkedOp's InputLinks array that this is linked to
         /// </summary>
         public unsafe int InputLinkIdx
         {
@@ -684,13 +664,14 @@ public partial class SequenceOp : BmSDK.Engine.SequenceObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FSeqOpInputLink
+    /// Represents an input link for a SequenceOp, that is
+    /// connected via another SequenceOp's output link.
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 36)]
     public partial record struct FSeqOpInputLink
     {
         /// <summary>
-        /// StrProperty: LinkDesc
+        /// Text description of this link
         /// </summary>
         public unsafe BmSDK.FString LinkDesc
         {
@@ -699,7 +680,7 @@ public partial class SequenceOp : BmSDK.Engine.SequenceObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// IntProperty: QueuedActivations
+        /// Number of activations received for this input when bHasImpulse == TRUE
         /// </summary>
         public unsafe int QueuedActivations
         {
@@ -708,7 +689,7 @@ public partial class SequenceOp : BmSDK.Engine.SequenceObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// ObjectProperty: LinkedOp
+        /// Linked action that creates this input, for Sequences
         /// </summary>
         public unsafe BmSDK.Engine.SequenceOp LinkedOp
         {
@@ -716,27 +697,18 @@ public partial class SequenceOp : BmSDK.Engine.SequenceObject, BmSDK.IGameObject
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 16); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: ActivateDelay
-        /// </summary>
         public unsafe float ActivateDelay
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 20); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 20); }; }
         }
 
-        /// <summary>
-        /// IntProperty: DrawY
-        /// </summary>
         public unsafe int DrawY
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 24); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 24); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: bHidden
-        /// </summary>
         public unsafe bool bHidden
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 28) & 1) != 0; }; }
@@ -744,7 +716,7 @@ public partial class SequenceOp : BmSDK.Engine.SequenceObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bHasImpulse
+        /// Indicates whether this input is ready to provide data to this sequence operation.
         /// </summary>
         public unsafe bool bHasImpulse
         {
@@ -753,7 +725,7 @@ public partial class SequenceOp : BmSDK.Engine.SequenceObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bDisabled
+        /// Is this link disabled for debugging/testing?
         /// </summary>
         public unsafe bool bDisabled
         {
@@ -762,7 +734,7 @@ public partial class SequenceOp : BmSDK.Engine.SequenceObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bDisabledPIE
+        /// Is this link disabled for PIE?
         /// </summary>
         public unsafe bool bDisabledPIE
         {
@@ -771,7 +743,7 @@ public partial class SequenceOp : BmSDK.Engine.SequenceObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bMoving
+        /// True if the connector is moving
         /// </summary>
         public unsafe bool bMoving
         {
@@ -780,7 +752,7 @@ public partial class SequenceOp : BmSDK.Engine.SequenceObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bClampedMax
+        /// True if the connector cant be moved to the right any further
         /// </summary>
         public unsafe bool bClampedMax
         {
@@ -789,7 +761,7 @@ public partial class SequenceOp : BmSDK.Engine.SequenceObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bClampedMin
+        /// True if the connector cant be move to the left any further
         /// </summary>
         public unsafe bool bClampedMin
         {
@@ -798,7 +770,7 @@ public partial class SequenceOp : BmSDK.Engine.SequenceObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// IntProperty: OverrideDelta
+        /// The delta position that is applied to the connector in the event that it has moved
         /// </summary>
         public unsafe int OverrideDelta
         {
@@ -808,7 +780,7 @@ public partial class SequenceOp : BmSDK.Engine.SequenceObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bActive
+    /// Is this operation currently active?
     /// </summary>
     public unsafe bool bActive
     {
@@ -817,7 +789,7 @@ public partial class SequenceOp : BmSDK.Engine.SequenceObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bLatentExecution
+    /// Does this op use latent execution (can it stay active multiple updates?)
     /// </summary>
     public unsafe bool bLatentExecution
     {
@@ -825,18 +797,12 @@ public partial class SequenceOp : BmSDK.Engine.SequenceObject, BmSDK.IGameObject
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 120); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 120); }
     }
 
-    /// <summary>
-    /// BoolProperty: bStripInputLinkDesc
-    /// </summary>
     public unsafe bool bStripInputLinkDesc
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 120) & 4) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 120); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 120); }
     }
 
-    /// <summary>
-    /// BoolProperty: bStripOutputLinkDesc
-    /// </summary>
     public unsafe bool bStripOutputLinkDesc
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 120) & 8) != 0; }
@@ -844,7 +810,7 @@ public partial class SequenceOp : BmSDK.Engine.SequenceObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bAutoActivateOutputLinks
+    /// indicates whether all output links should be activated when this op has finished executing
     /// </summary>
     public unsafe bool bAutoActivateOutputLinks
     {
@@ -852,9 +818,6 @@ public partial class SequenceOp : BmSDK.Engine.SequenceObject, BmSDK.IGameObject
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 120); var newMask = value ? (currentMask | 16) : (currentMask & ~16); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 120); }
     }
 
-    /// <summary>
-    /// BoolProperty: bDontStripEmptyVarLinks
-    /// </summary>
     public unsafe bool bDontStripEmptyVarLinks
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 120) & 32) != 0; }
@@ -862,7 +825,7 @@ public partial class SequenceOp : BmSDK.Engine.SequenceObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bHaveMovingVarConnector
+    /// True if there is currently a moving variable connector
     /// </summary>
     public unsafe bool bHaveMovingVarConnector
     {
@@ -871,7 +834,7 @@ public partial class SequenceOp : BmSDK.Engine.SequenceObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bHaveMovingInputConnector
+    /// True if there is currently moving input connector
     /// </summary>
     public unsafe bool bHaveMovingInputConnector
     {
@@ -880,7 +843,7 @@ public partial class SequenceOp : BmSDK.Engine.SequenceObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bHaveMovingOutputConnector
+    /// True if there is currently moving output connector
     /// </summary>
     public unsafe bool bHaveMovingOutputConnector
     {
@@ -889,7 +852,7 @@ public partial class SequenceOp : BmSDK.Engine.SequenceObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bPendingVarConnectorRecalc
+    /// True if there is a pending variable connector position recalculation (I.E when a connector has just moved, or a connector as added or deleted
     /// </summary>
     public unsafe bool bPendingVarConnectorRecalc
     {
@@ -898,7 +861,7 @@ public partial class SequenceOp : BmSDK.Engine.SequenceObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bPendingInputConnectorRecalc
+    /// True if there is a pending input connector position recalculation (I.E when a connector has just moved, or a connector as added or deleted
     /// </summary>
     public unsafe bool bPendingInputConnectorRecalc
     {
@@ -907,7 +870,7 @@ public partial class SequenceOp : BmSDK.Engine.SequenceObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bPendingOutputConnectorRecalc
+    /// True if there is a pending output connector position recalculation (I.E when a connector has just moved, or a connector as added or deleted
     /// </summary>
     public unsafe bool bPendingOutputConnectorRecalc
     {
@@ -915,18 +878,12 @@ public partial class SequenceOp : BmSDK.Engine.SequenceObject, BmSDK.IGameObject
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 120); var newMask = value ? (currentMask | 2048) : (currentMask & ~2048); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 120); }
     }
 
-    /// <summary>
-    /// ArrayProperty: InputLinks
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.SequenceOp.FSeqOpInputLink> InputLinks
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.SequenceOp.FSeqOpInputLink>>(Ptr + 124); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 124); }
     }
 
-    /// <summary>
-    /// ArrayProperty: OutputLinks
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.SequenceOp.FSeqOpOutputLink> OutputLinks
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.SequenceOp.FSeqOpOutputLink>>(Ptr + 136); }
@@ -934,7 +891,7 @@ public partial class SequenceOp : BmSDK.Engine.SequenceObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: VariableLinks
+    /// All variables used by this operation, both input/output.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.SequenceOp.FSeqVarLink> VariableLinks
     {
@@ -942,9 +899,6 @@ public partial class SequenceOp : BmSDK.Engine.SequenceObject, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 148); }
     }
 
-    /// <summary>
-    /// ArrayProperty: EventLinks
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.SequenceOp.FSeqEventLink> EventLinks
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.SequenceOp.FSeqEventLink>>(Ptr + 160); }
@@ -952,7 +906,7 @@ public partial class SequenceOp : BmSDK.Engine.SequenceObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// IntProperty: ActivateCount
+    /// Number of times that this Op has had Activate called on it. Used for finding often-hit ops and optimising levels.
     /// </summary>
     public unsafe int ActivateCount
     {
@@ -961,7 +915,7 @@ public partial class SequenceOp : BmSDK.Engine.SequenceObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// IntProperty: SearchTag
+    /// used when searching for objects to avoid unnecessary recursion
     /// </summary>
     public unsafe int SearchTag
     {

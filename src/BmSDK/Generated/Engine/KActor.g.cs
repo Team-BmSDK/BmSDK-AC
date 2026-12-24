@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: KActor<br/>
-/// (size = 696)
-/// (flags = 142609042)
-/// </summary>
 public partial class KActor : BmSDK.Engine.DynamicSMActor, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class KActor : BmSDK.Engine.DynamicSMActor, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_Reset;
-    /// <summary>
-    /// Function: Reset
-    /// </summary>
     public unsafe override void Reset()
     {
         if (__name_Reset.Index == 0) __name_Reset = new("Reset");
@@ -93,8 +82,13 @@ public partial class KActor : BmSDK.Engine.DynamicSMActor, BmSDK.IGameObject
 
     private static BmSDK.FName __name_OnTeleport;
     /// <summary>
-    /// Function: OnTeleport
+    /// Called upon receiving a SeqAct_Teleport action. Grabs
+    /// the first destination available and attempts to teleport
+    /// this actor.
     /// </summary>
+    /// <param name="inAction">
+    /// teleport action that was activated
+    /// </param>
     public unsafe override void OnTeleport(BmSDK.Engine.SeqAct_Teleport inAction)
     {
         if (__name_OnTeleport.Index == 0) __name_OnTeleport = new("OnTeleport");
@@ -107,7 +101,7 @@ public partial class KActor : BmSDK.Engine.DynamicSMActor, BmSDK.IGameObject
 
     private static BmSDK.FName __name_OnToggle;
     /// <summary>
-    /// Function: OnToggle
+    /// If this KActor receives a Toggle ON event from Kismet, wake the physics up.
     /// </summary>
     public unsafe virtual void OnToggle(BmSDK.Engine.SeqAct_Toggle Action)
     {
@@ -121,7 +115,7 @@ public partial class KActor : BmSDK.Engine.DynamicSMActor, BmSDK.IGameObject
 
     private static BmSDK.FName __name_TakeRadiusDamage;
     /// <summary>
-    /// Function: TakeRadiusDamage
+    /// Respond to radial damage as well.
     /// </summary>
     public unsafe override void TakeRadiusDamage(BmSDK.Engine.Controller InstigatedBy, float BaseDamage, float DamageRadius, BmSDK.Class DamageType, float Momentum, System.Numerics.Vector3 HurtOrigin, bool bFullDamage, BmSDK.Engine.Actor DamageCauser, float DamageFalloffExponent = default)
     {
@@ -143,7 +137,7 @@ public partial class KActor : BmSDK.Engine.DynamicSMActor, BmSDK.IGameObject
 
     private static BmSDK.FName __name_TakeDamage;
     /// <summary>
-    /// Function: TakeDamage
+    /// Default behaviour when shot is to apply an impulse and kick the KActor.
     /// </summary>
     public unsafe override void TakeDamage(int Damage, BmSDK.Engine.Controller EventInstigator, System.Numerics.Vector3 HitLocation, System.Numerics.Vector3 Momentum, BmSDK.Class DamageType, BmSDK.Engine.Actor.FTraceHitInfo HitInfo = default, BmSDK.Engine.Actor DamageCauser = default)
     {
@@ -162,9 +156,6 @@ public partial class KActor : BmSDK.Engine.DynamicSMActor, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_ApplyImpulse;
-    /// <summary>
-    /// Function: ApplyImpulse
-    /// </summary>
     public unsafe virtual void ApplyImpulse(System.Numerics.Vector3 ImpulseDir, float ImpulseMag, System.Numerics.Vector3 HitLocation, BmSDK.Engine.Actor.FTraceHitInfo HitInfo = default, BmSDK.Class DamageType = default)
     {
         if (__name_ApplyImpulse.Index == 0) __name_ApplyImpulse = new("ApplyImpulse");
@@ -180,9 +171,6 @@ public partial class KActor : BmSDK.Engine.DynamicSMActor, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_ReplicatedEvent;
-    /// <summary>
-    /// Function: ReplicatedEvent
-    /// </summary>
     public unsafe override void ReplicatedEvent(BmSDK.FName VarName)
     {
         if (__name_ReplicatedEvent.Index == 0) __name_ReplicatedEvent = new("ReplicatedEvent");
@@ -195,7 +183,7 @@ public partial class KActor : BmSDK.Engine.DynamicSMActor, BmSDK.IGameObject
 
     private static BmSDK.FName __name_SpawnedByKismet;
     /// <summary>
-    /// Function: SpawnedByKismet
+    /// Makes sure these properties get set up on spawned meshes. Factories do not set the mesh before PostBeginPlay is called.
     /// </summary>
     public unsafe override void SpawnedByKismet()
     {
@@ -207,9 +195,6 @@ public partial class KActor : BmSDK.Engine.DynamicSMActor, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_SetPhysicalCollisionProperties;
-    /// <summary>
-    /// Function: SetPhysicalCollisionProperties
-    /// </summary>
     public unsafe virtual void SetPhysicalCollisionProperties()
     {
         if (__fn_SetPhysicalCollisionProperties?.IsValid != true) __fn_SetPhysicalCollisionProperties = this.FindFunction("SetPhysicalCollisionProperties", true);
@@ -220,9 +205,6 @@ public partial class KActor : BmSDK.Engine.DynamicSMActor, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_Destroyed;
-    /// <summary>
-    /// Function: Destroyed
-    /// </summary>
     public unsafe override void Destroyed()
     {
         if (__name_Destroyed.Index == 0) __name_Destroyed = new("Destroyed");
@@ -234,7 +216,7 @@ public partial class KActor : BmSDK.Engine.DynamicSMActor, BmSDK.IGameObject
 
     private static BmSDK.FName __name_FellOutOfWorld;
     /// <summary>
-    /// Function: FellOutOfWorld
+    /// called when the actor falls out of the world 'safely' (below KillZ and such)
     /// </summary>
     public unsafe override void FellOutOfWorld(BmSDK.Class dmgType)
     {
@@ -247,9 +229,6 @@ public partial class KActor : BmSDK.Engine.DynamicSMActor, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_PostBeginPlay;
-    /// <summary>
-    /// Function: PostBeginPlay
-    /// </summary>
     public unsafe override void PostBeginPlay()
     {
         if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
@@ -261,7 +240,7 @@ public partial class KActor : BmSDK.Engine.DynamicSMActor, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_ResolveRBState;
     /// <summary>
-    /// Function: ResolveRBState
+    /// Forces the resolve the RBState regardless of whether the actor is sleeping
     /// </summary>
     public unsafe virtual void ResolveRBState()
     {
@@ -281,7 +260,7 @@ public partial class KActor : BmSDK.Engine.DynamicSMActor, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_GetKActorPhysMaterial;
     /// <summary>
-    /// Function: GetKActorPhysMaterial
+    /// Util for getting the PhysicalMaterial applied to this KActor's StaticMesh.
     /// </summary>
     public unsafe virtual BmSDK.Engine.PhysicalMaterial GetKActorPhysMaterial()
     {
@@ -299,45 +278,30 @@ public partial class KActor : BmSDK.Engine.DynamicSMActor, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.PhysicalMaterial>(paramsPtr + 0);
     }
 
-    /// <summary>
-    /// BoolProperty: bDamageAppliesImpulse
-    /// </summary>
     public unsafe bool bDamageAppliesImpulse
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 484) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 484); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 484); }
     }
 
-    /// <summary>
-    /// BoolProperty: bWakeOnLevelStart
-    /// </summary>
     public unsafe bool bWakeOnLevelStart
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 484) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 484); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 484); }
     }
 
-    /// <summary>
-    /// BoolProperty: bCurrentSlide
-    /// </summary>
     public unsafe bool bCurrentSlide
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 484) & 4) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 484); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 484); }
     }
 
-    /// <summary>
-    /// BoolProperty: bSlideActive
-    /// </summary>
     public unsafe bool bSlideActive
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 484) & 8) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 484); var newMask = value ? (currentMask | 8) : (currentMask & ~8); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 484); }
     }
 
-    /// <summary>
-    /// BoolProperty: bDontBlockActors
-    /// </summary>
     public unsafe bool bDontBlockActors
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 484) & 16) != 0; }
@@ -345,7 +309,7 @@ public partial class KActor : BmSDK.Engine.DynamicSMActor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bEnableStayUprightSpring
+    /// Enable 'Stay upright' torque, that tries to keep Z axis of KActor pointing along world Z
     /// </summary>
     public unsafe bool bEnableStayUprightSpring
     {
@@ -354,7 +318,7 @@ public partial class KActor : BmSDK.Engine.DynamicSMActor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bLimitMaxPhysicsVelocity
+    /// If TRUE limit the maximum speed this object can move.
     /// </summary>
     public unsafe bool bLimitMaxPhysicsVelocity
     {
@@ -363,7 +327,8 @@ public partial class KActor : BmSDK.Engine.DynamicSMActor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bNeedsRBStateReplication
+    /// whether we need to replicate RBState - used to avoid it for bNoDelete KActors that haven't moved or been awakened yet
+    /// as in that case the client should already have the same data
     /// </summary>
     public unsafe bool bNeedsRBStateReplication
     {
@@ -372,7 +337,9 @@ public partial class KActor : BmSDK.Engine.DynamicSMActor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bDisableClientSidePawnInteractions
+    /// Set TRUE to disable collisions with Pawn rigid bodies on clients. Set this to true if using optimizations that
+    /// could cause the server to miss or ignore contacts that the client might dtect with this KActor, which could cause
+    /// vibration, rubberbanding, and general visual badness.
     /// </summary>
     public unsafe bool bDisableClientSidePawnInteractions
     {
@@ -380,80 +347,53 @@ public partial class KActor : BmSDK.Engine.DynamicSMActor, BmSDK.IGameObject
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 484); var newMask = value ? (currentMask | 256) : (currentMask & ~256); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 484); }
     }
 
-    /// <summary>
-    /// ComponentProperty: ImpactEffectComponent
-    /// </summary>
     public unsafe BmSDK.Engine.ParticleSystemComponent ImpactEffectComponent
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.ParticleSystemComponent>(Ptr + 488); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 488); }
     }
 
-    /// <summary>
-    /// ObjectProperty: ImpactSoundEvent
-    /// </summary>
     public unsafe BmSDK.Engine.AkEvent ImpactSoundEvent
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AkEvent>(Ptr + 492); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 492); }
     }
 
-    /// <summary>
-    /// FloatProperty: LastImpactTime
-    /// </summary>
     public unsafe float LastImpactTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 496); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 496); }
     }
 
-    /// <summary>
-    /// StructProperty: ImpactEffectInfo
-    /// </summary>
     public unsafe ref BmSDK.Engine.Actor.FPhysEffectInfo ImpactEffectInfo
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.Actor.FPhysEffectInfo>(Ptr + 500);
 
-    /// <summary>
-    /// ComponentProperty: ImpactForceComponent
-    /// </summary>
     public unsafe BmSDK.Engine.RB_ForceComponent ImpactForceComponent
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.RB_ForceComponent>(Ptr + 524); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 524); }
     }
 
-    /// <summary>
-    /// ComponentProperty: SlideEffectComponent
-    /// </summary>
     public unsafe BmSDK.Engine.ParticleSystemComponent SlideEffectComponent
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.ParticleSystemComponent>(Ptr + 528); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 528); }
     }
 
-    /// <summary>
-    /// StructProperty: SlideSoundLoop
-    /// </summary>
     public unsafe ref BmSDK.Engine.AkWwise.FAkSoundLoop SlideSoundLoop
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.AkWwise.FAkSoundLoop>(Ptr + 532);
 
-    /// <summary>
-    /// FloatProperty: LastSlideTime
-    /// </summary>
     public unsafe float LastSlideTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 548); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 548); }
     }
 
-    /// <summary>
-    /// StructProperty: SlideEffectInfo
-    /// </summary>
     public unsafe ref BmSDK.Engine.Actor.FPhysEffectInfo SlideEffectInfo
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.Actor.FPhysEffectInfo>(Ptr + 552);
 
     /// <summary>
-    /// FloatProperty: StayUprightTorqueFactor
+    /// Torque applied to try and keep KActor horizontal.
     /// </summary>
     public unsafe float StayUprightTorqueFactor
     {
@@ -462,7 +402,7 @@ public partial class KActor : BmSDK.Engine.DynamicSMActor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: StayUprightMaxTorque
+    /// Max torque that can be applied to try and keep KActor horizontal
     /// </summary>
     public unsafe float StayUprightMaxTorque
     {
@@ -471,7 +411,7 @@ public partial class KActor : BmSDK.Engine.DynamicSMActor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: MaxPhysicsVelocity
+    /// If bLimitMaxPhysicsVelocity is TRUE, this is how fast the object can move.
     /// </summary>
     public unsafe float MaxPhysicsVelocity
     {
@@ -479,15 +419,9 @@ public partial class KActor : BmSDK.Engine.DynamicSMActor, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 584); }
     }
 
-    /// <summary>
-    /// StructProperty: RBState
-    /// </summary>
     public unsafe ref BmSDK.Engine.Actor.FRigidBodyState RBState
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.Actor.FRigidBodyState>(Ptr + 592);
 
-    /// <summary>
-    /// FloatProperty: AngErrorAccumulator
-    /// </summary>
     public unsafe float AngErrorAccumulator
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 656); }
@@ -495,20 +429,14 @@ public partial class KActor : BmSDK.Engine.DynamicSMActor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StructProperty: ReplicatedDrawScale3D
+    /// replicated version of DrawScale3D
     /// </summary>
     public unsafe ref System.Numerics.Vector3 ReplicatedDrawScale3D
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 660);
 
-    /// <summary>
-    /// StructProperty: InitialLocation
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 InitialLocation
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 672);
 
-    /// <summary>
-    /// StructProperty: InitialRotation
-    /// </summary>
     public unsafe ref BmSDK.Rotator InitialRotation
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Rotator>(Ptr + 684);
 }

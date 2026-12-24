@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RBMAIController_Venom<br/>
-/// (size = 1068)
-/// (flags = 8388626)
-/// </summary>
 public partial class RBMAIController_Venom : BmSDK.BmGame.RBMAIController, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBMAIController_Venom : BmSDK.BmGame.RBMAIController, BmSDK
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_CanBatmanGrab;
-    /// <summary>
-    /// Function: CanBatmanGrab
-    /// </summary>
     public unsafe override BmSDK.BmGame.RBMAIController.BatmanGrabType CanBatmanGrab()
     {
         if (__name_CanBatmanGrab.Index == 0) __name_CanBatmanGrab = new("CanBatmanGrab");

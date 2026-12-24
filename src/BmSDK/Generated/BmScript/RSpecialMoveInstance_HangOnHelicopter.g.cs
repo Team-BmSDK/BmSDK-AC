@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RSpecialMoveInstance_HangOnHelicopter<br/>
-/// (size = 740)
-/// (flags = 8388626)
-/// </summary>
 public partial class RSpecialMoveInstance_HangOnHelicopter : BmSDK.BmGame.RSpecialMoveInstance, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RSpecialMoveInstance_HangOnHelicopter : BmSDK.BmGame.RSpeci
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_UpdateGForceAnims;
-    /// <summary>
-    /// Function: UpdateGForceAnims
-    /// </summary>
     public unsafe virtual void UpdateGForceAnims()
     {
         if (__fn_UpdateGForceAnims?.IsValid != true) __fn_UpdateGForceAnims = this.FindFunction("UpdateGForceAnims", true);
@@ -92,9 +81,6 @@ public partial class RSpecialMoveInstance_HangOnHelicopter : BmSDK.BmGame.RSpeci
     }
 
     private static BmSDK.Function __fn_GetGlideOutAnim;
-    /// <summary>
-    /// Function: GetGlideOutAnim
-    /// </summary>
     public unsafe virtual BmSDK.BmScript.RSpecialMoveConfig_HangOnHelicopter.FGlideOutAnim GetGlideOutAnim()
     {
         if (__fn_GetGlideOutAnim?.IsValid != true) __fn_GetGlideOutAnim = this.FindFunction("GetGlideOutAnim", true);
@@ -105,9 +91,6 @@ public partial class RSpecialMoveInstance_HangOnHelicopter : BmSDK.BmGame.RSpeci
     }
 
     private static BmSDK.Function __fn_StartScan;
-    /// <summary>
-    /// Function: StartScan
-    /// </summary>
     public unsafe virtual void StartScan()
     {
         if (__fn_StartScan?.IsValid != true) __fn_StartScan = this.FindFunction("StartScan", true);
@@ -118,9 +101,6 @@ public partial class RSpecialMoveInstance_HangOnHelicopter : BmSDK.BmGame.RSpeci
     }
 
     private static BmSDK.Function __fn_OpenHelicopterPanel;
-    /// <summary>
-    /// Function: OpenHelicopterPanel
-    /// </summary>
     public unsafe virtual void OpenHelicopterPanel()
     {
         if (__fn_OpenHelicopterPanel?.IsValid != true) __fn_OpenHelicopterPanel = this.FindFunction("OpenHelicopterPanel", true);
@@ -131,9 +111,6 @@ public partial class RSpecialMoveInstance_HangOnHelicopter : BmSDK.BmGame.RSpeci
     }
 
     private static BmSDK.Function __fn_GetHelicopter;
-    /// <summary>
-    /// Function: GetHelicopter
-    /// </summary>
     public unsafe virtual BmSDK.BmGame.RHelicopterBase GetHelicopter()
     {
         if (__fn_GetHelicopter?.IsValid != true) __fn_GetHelicopter = this.FindFunction("GetHelicopter", true);
@@ -144,9 +121,6 @@ public partial class RSpecialMoveInstance_HangOnHelicopter : BmSDK.BmGame.RSpeci
     }
 
     private static BmSDK.FName __name_CancelSpecialMove;
-    /// <summary>
-    /// Function: CancelSpecialMove
-    /// </summary>
     public unsafe override void CancelSpecialMove(BmSDK.BmGame.RSpecialMoveConfig NextSpecialMove)
     {
         if (__name_CancelSpecialMove.Index == 0) __name_CancelSpecialMove = new("CancelSpecialMove");
@@ -158,9 +132,6 @@ public partial class RSpecialMoveInstance_HangOnHelicopter : BmSDK.BmGame.RSpeci
     }
 
     private static BmSDK.FName __name_FinishSpecialMove;
-    /// <summary>
-    /// Function: FinishSpecialMove
-    /// </summary>
     public unsafe override void FinishSpecialMove()
     {
         if (__name_FinishSpecialMove.Index == 0) __name_FinishSpecialMove = new("FinishSpecialMove");
@@ -171,9 +142,6 @@ public partial class RSpecialMoveInstance_HangOnHelicopter : BmSDK.BmGame.RSpeci
     }
 
     private static BmSDK.FName __name_TriggerSpecialMove;
-    /// <summary>
-    /// Function: TriggerSpecialMove
-    /// </summary>
     public unsafe override void TriggerSpecialMove(BmSDK.BmGame.RPawnPlayer.FEnvironmentSpecialMoveLocator MoveLocation)
     {
         if (__name_TriggerSpecialMove.Index == 0) __name_TriggerSpecialMove = new("TriggerSpecialMove");
@@ -184,30 +152,18 @@ public partial class RSpecialMoveInstance_HangOnHelicopter : BmSDK.BmGame.RSpeci
         return;
     }
 
-    /// <summary>
-    /// StructProperty: CurrentTransition
-    /// </summary>
     public unsafe ref BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId CurrentTransition
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId>(Ptr + 576);
 
-    /// <summary>
-    /// StructProperty: LastHeliAccel
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 LastHeliAccel
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 580);
 
-    /// <summary>
-    /// IntProperty: screenShakeID
-    /// </summary>
     public unsafe int screenShakeID
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 592); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 592); }
     }
 
-    /// <summary>
-    /// StructProperty: ScreenShake
-    /// </summary>
     public unsafe ref BmSDK.BmGame.RBMScreenShakeModifier.FBMScreenShakeStruct ScreenShake
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.BmGame.RBMScreenShakeModifier.FBMScreenShakeStruct>(Ptr + 596);
 }

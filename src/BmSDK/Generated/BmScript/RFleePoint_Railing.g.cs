@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RFleePoint_Railing<br/>
-/// (size = 440)
-/// (flags = 8389138)
-/// </summary>
 public partial class RFleePoint_Railing : BmSDK.BmGame.RFleePoint, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RFleePoint_Railing : BmSDK.BmGame.RFleePoint, BmSDK.IGameOb
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_GetMoveToPoint;
-    /// <summary>
-    /// Function: GetMoveToPoint
-    /// </summary>
     public unsafe override System.Numerics.Vector3 GetMoveToPoint(BmSDK.BmGame.RBMPawnAI Mover)
     {
         if (__name_GetMoveToPoint.Index == 0) __name_GetMoveToPoint = new("GetMoveToPoint");
@@ -93,9 +82,6 @@ public partial class RFleePoint_Railing : BmSDK.BmGame.RFleePoint, BmSDK.IGameOb
     }
 
     private static BmSDK.FName __name_UsedByPawn;
-    /// <summary>
-    /// Function: UsedByPawn
-    /// </summary>
     public unsafe override bool UsedByPawn(BmSDK.BmGame.RBMPawnAI NewUser, bool bInstantUse = default)
     {
         if (__name_UsedByPawn.Index == 0) __name_UsedByPawn = new("UsedByPawn");
@@ -107,9 +93,6 @@ public partial class RFleePoint_Railing : BmSDK.BmGame.RFleePoint, BmSDK.IGameOb
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 8);
     }
 
-    /// <summary>
-    /// ComponentProperty: BoxMesh
-    /// </summary>
     public unsafe BmSDK.Engine.StaticMeshComponent BoxMesh
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.StaticMeshComponent>(Ptr + 436); }

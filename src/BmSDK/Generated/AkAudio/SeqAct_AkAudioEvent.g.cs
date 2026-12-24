@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.AkAudio;
 
-/// <summary>
-/// Class: SeqAct_AkAudioEvent<br/>
-/// (size = 212)
-/// (flags = 134226066)
-/// </summary>
 public partial class SeqAct_AkAudioEvent : BmSDK.Engine.SequenceAction, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,18 +70,12 @@ public partial class SeqAct_AkAudioEvent : BmSDK.Engine.SequenceAction, BmSDK.IG
         where TComponent : class, Framework.IScriptComponent<SeqAct_AkAudioEvent>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// ObjectProperty: AudioEvent
-    /// </summary>
     public unsafe BmSDK.Engine.AkEvent AudioEvent
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AkEvent>(Ptr + 204); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 204); }
     }
 
-    /// <summary>
-    /// IntProperty: PendingCallbacks
-    /// </summary>
     public unsafe int PendingCallbacks
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 208); }

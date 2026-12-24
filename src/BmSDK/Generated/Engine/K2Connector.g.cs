@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: K2Connector<br/>
-/// (size = 61)
-/// (flags = 134217874)
-/// </summary>
 public partial class K2Connector : BmSDK.GameObject, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,36 +70,24 @@ public partial class K2Connector : BmSDK.GameObject, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<K2Connector>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// ObjectProperty: OwningNode
-    /// </summary>
     public unsafe BmSDK.Engine.K2NodeBase OwningNode
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.K2NodeBase>(Ptr + 44); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 44); }
     }
 
-    /// <summary>
-    /// StrProperty: ConnName
-    /// </summary>
     public unsafe BmSDK.FString ConnName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 48); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 48); }
     }
 
-    /// <summary>
-    /// ByteProperty: Type
-    /// </summary>
     public unsafe BmSDK.Engine.K2Connector.EK2ConnectorType Type
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.K2Connector.EK2ConnectorType>(Ptr + 60); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 60); }
     }
 
-    /// <summary>
-    /// Enum: EK2ConnectorDirection
-    /// </summary>
     public enum EK2ConnectorDirection : byte
     {
         K2CD_Input = 0,
@@ -115,9 +95,6 @@ public partial class K2Connector : BmSDK.GameObject, BmSDK.IGameObject
         K2CD_MAX = 2,
     }
 
-    /// <summary>
-    /// Enum: EK2ConnectorType
-    /// </summary>
     public enum EK2ConnectorType : byte
     {
         K2CT_Bool = 0,

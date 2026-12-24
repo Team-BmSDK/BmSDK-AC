@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RRasDemonBlastBase<br/>
-/// (size = 628)
-/// (flags = 142606482)
-/// </summary>
 public partial class RRasDemonBlastBase : BmSDK.BmGame.RProjectile, BmSDK.BmGame.RBatarangableInterface, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RRasDemonBlastBase : BmSDK.BmGame.RProjectile, BmSDK.BmGame
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_StartSink;
-    /// <summary>
-    /// Function: StartSink
-    /// </summary>
     public unsafe virtual void StartSink()
     {
         if (__fn_StartSink?.IsValid != true) __fn_StartSink = this.FindFunction("StartSink", true);
@@ -92,9 +81,6 @@ public partial class RRasDemonBlastBase : BmSDK.BmGame.RProjectile, BmSDK.BmGame
     }
 
     private static BmSDK.Function __fn_DestroyShurikan;
-    /// <summary>
-    /// Function: DestroyShurikan
-    /// </summary>
     public unsafe virtual void DestroyShurikan()
     {
         if (__fn_DestroyShurikan?.IsValid != true) __fn_DestroyShurikan = this.FindFunction("DestroyShurikan", true);
@@ -105,9 +91,6 @@ public partial class RRasDemonBlastBase : BmSDK.BmGame.RProjectile, BmSDK.BmGame
     }
 
     private static BmSDK.FName __name_Touch;
-    /// <summary>
-    /// Function: Touch
-    /// </summary>
     public unsafe override void Touch(BmSDK.Engine.Actor Other, BmSDK.Engine.PrimitiveComponent OtherComp, System.Numerics.Vector3 HitLocation, System.Numerics.Vector3 HitNormal)
     {
         if (__name_Touch.Index == 0) __name_Touch = new("Touch");
@@ -122,9 +105,6 @@ public partial class RRasDemonBlastBase : BmSDK.BmGame.RProjectile, BmSDK.BmGame
     }
 
     private static BmSDK.FName __name_Explode;
-    /// <summary>
-    /// Function: Explode
-    /// </summary>
     public unsafe override void Explode(System.Numerics.Vector3 HitLocation, System.Numerics.Vector3 HitNormal)
     {
         if (__name_Explode.Index == 0) __name_Explode = new("Explode");
@@ -137,9 +117,6 @@ public partial class RRasDemonBlastBase : BmSDK.BmGame.RProjectile, BmSDK.BmGame
     }
 
     private static BmSDK.FName __name_HitWall;
-    /// <summary>
-    /// Function: HitWall
-    /// </summary>
     public unsafe override void HitWall(System.Numerics.Vector3 HitNormal, BmSDK.Engine.Actor Wall, BmSDK.Engine.PrimitiveComponent WallComp)
     {
         if (__name_HitWall.Index == 0) __name_HitWall = new("HitWall");
@@ -153,9 +130,6 @@ public partial class RRasDemonBlastBase : BmSDK.BmGame.RProjectile, BmSDK.BmGame
     }
 
     private static BmSDK.FName __name_TakeDamage;
-    /// <summary>
-    /// Function: TakeDamage
-    /// </summary>
     public unsafe override void TakeDamage(int DamageAmount, BmSDK.Engine.Controller EventInstigator, System.Numerics.Vector3 HitLocation, System.Numerics.Vector3 Momentum, BmSDK.Class DamageType, BmSDK.Engine.Actor.FTraceHitInfo HitInfo = default, BmSDK.Engine.Actor DamageCauser = default)
     {
         if (__name_TakeDamage.Index == 0) __name_TakeDamage = new("TakeDamage");
@@ -173,9 +147,6 @@ public partial class RRasDemonBlastBase : BmSDK.BmGame.RProjectile, BmSDK.BmGame
     }
 
     private static BmSDK.FName __name_IsBatarangable;
-    /// <summary>
-    /// Function: IsBatarangable
-    /// </summary>
     public unsafe virtual bool IsBatarangable()
     {
         if (__name_IsBatarangable.Index == 0) __name_IsBatarangable = new("IsBatarangable");
@@ -186,9 +157,6 @@ public partial class RRasDemonBlastBase : BmSDK.BmGame.RProjectile, BmSDK.BmGame
     }
 
     private static BmSDK.Function __fn_GetBatarangSpeedBoost;
-    /// <summary>
-    /// Function: GetBatarangSpeedBoost
-    /// </summary>
     public unsafe virtual float GetBatarangSpeedBoost()
     {
         if (__fn_GetBatarangSpeedBoost?.IsValid != true) __fn_GetBatarangSpeedBoost = this.FindFunction("GetBatarangSpeedBoost", true);
@@ -199,9 +167,6 @@ public partial class RRasDemonBlastBase : BmSDK.BmGame.RProjectile, BmSDK.BmGame
     }
 
     private static BmSDK.Function __fn_ForceHitAtEndOfFlight;
-    /// <summary>
-    /// Function: ForceHitAtEndOfFlight
-    /// </summary>
     public unsafe virtual bool ForceHitAtEndOfFlight()
     {
         if (__fn_ForceHitAtEndOfFlight?.IsValid != true) __fn_ForceHitAtEndOfFlight = this.FindFunction("ForceHitAtEndOfFlight", true);
@@ -212,9 +177,6 @@ public partial class RRasDemonBlastBase : BmSDK.BmGame.RProjectile, BmSDK.BmGame
     }
 
     private static BmSDK.Function __fn_GetBatarangPriority;
-    /// <summary>
-    /// Function: GetBatarangPriority
-    /// </summary>
     public unsafe virtual float GetBatarangPriority()
     {
         if (__fn_GetBatarangPriority?.IsValid != true) __fn_GetBatarangPriority = this.FindFunction("GetBatarangPriority", true);
@@ -225,9 +187,6 @@ public partial class RRasDemonBlastBase : BmSDK.BmGame.RProjectile, BmSDK.BmGame
     }
 
     private static BmSDK.Function __fn_GetBatarangTargetPosition;
-    /// <summary>
-    /// Function: GetBatarangTargetPosition
-    /// </summary>
     public unsafe virtual System.Numerics.Vector3 GetBatarangTargetPosition(System.Numerics.Vector3 AimLocation, System.Numerics.Vector3 AimDirection, bool bDuringTargetPhase = default)
     {
         if (__fn_GetBatarangTargetPosition?.IsValid != true) __fn_GetBatarangTargetPosition = this.FindFunction("GetBatarangTargetPosition", true);
@@ -241,9 +200,6 @@ public partial class RRasDemonBlastBase : BmSDK.BmGame.RProjectile, BmSDK.BmGame
     }
 
     private static BmSDK.Function __fn_SpawnBatarangedParticles;
-    /// <summary>
-    /// Function: SpawnBatarangedParticles
-    /// </summary>
     public unsafe virtual void SpawnBatarangedParticles()
     {
         if (__fn_SpawnBatarangedParticles?.IsValid != true) __fn_SpawnBatarangedParticles = this.FindFunction("SpawnBatarangedParticles", true);
@@ -254,9 +210,6 @@ public partial class RRasDemonBlastBase : BmSDK.BmGame.RProjectile, BmSDK.BmGame
     }
 
     private static BmSDK.Function __fn_SpawnSandParticles;
-    /// <summary>
-    /// Function: SpawnSandParticles
-    /// </summary>
     public unsafe virtual void SpawnSandParticles()
     {
         if (__fn_SpawnSandParticles?.IsValid != true) __fn_SpawnSandParticles = this.FindFunction("SpawnSandParticles", true);
@@ -267,9 +220,6 @@ public partial class RRasDemonBlastBase : BmSDK.BmGame.RProjectile, BmSDK.BmGame
     }
 
     private static BmSDK.Function __fn_SpawnHitParticles;
-    /// <summary>
-    /// Function: SpawnHitParticles
-    /// </summary>
     public unsafe virtual void SpawnHitParticles()
     {
         if (__fn_SpawnHitParticles?.IsValid != true) __fn_SpawnHitParticles = this.FindFunction("SpawnHitParticles", true);
@@ -280,9 +230,6 @@ public partial class RRasDemonBlastBase : BmSDK.BmGame.RProjectile, BmSDK.BmGame
     }
 
     private static BmSDK.Function __fn_Release;
-    /// <summary>
-    /// Function: Release
-    /// </summary>
     public unsafe virtual void Release(BmSDK.Engine.ParticleSystem BlastPS, System.Numerics.Vector3 InitialMoveVec, System.Numerics.Vector3 TargetLoc)
     {
         if (__fn_Release?.IsValid != true) __fn_Release = this.FindFunction("Release", true);
@@ -296,9 +243,6 @@ public partial class RRasDemonBlastBase : BmSDK.BmGame.RProjectile, BmSDK.BmGame
     }
 
     private static BmSDK.Function __fn_Initialise;
-    /// <summary>
-    /// Function: Initialise
-    /// </summary>
     public unsafe virtual void Initialise(BmSDK.BmGame.RPawnBossRasBase RasPawn, BmSDK.BmGame.RRasDemonBlastBase NextDemonBlast = default)
     {
         if (__fn_Initialise?.IsValid != true) __fn_Initialise = this.FindFunction("Initialise", true);
@@ -311,9 +255,6 @@ public partial class RRasDemonBlastBase : BmSDK.BmGame.RProjectile, BmSDK.BmGame
     }
 
     private static BmSDK.Function __fn_UpdateRotation;
-    /// <summary>
-    /// Function: UpdateRotation
-    /// </summary>
     public unsafe virtual void UpdateRotation()
     {
         if (__fn_UpdateRotation?.IsValid != true) __fn_UpdateRotation = this.FindFunction("UpdateRotation", true);
@@ -330,153 +271,96 @@ public partial class RRasDemonBlastBase : BmSDK.BmGame.RProjectile, BmSDK.BmGame
         return;
     }
 
-    /// <summary>
-    /// ComponentProperty: BlastFX
-    /// </summary>
     public unsafe BmSDK.Engine.ParticleSystemComponent BlastFX
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.ParticleSystemComponent>(Ptr + 504); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 504); }
     }
 
-    /// <summary>
-    /// ObjectProperty: TargetPawn
-    /// </summary>
     public unsafe BmSDK.BmGame.RPawnCombat TargetPawn
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPawnCombat>(Ptr + 508); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 508); }
     }
 
-    /// <summary>
-    /// StructProperty: TargetLocation
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 TargetLocation
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 512);
 
-    /// <summary>
-    /// ObjectProperty: Ras
-    /// </summary>
     public unsafe BmSDK.BmGame.RPawnBossRasBase Ras
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPawnBossRasBase>(Ptr + 524); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 524); }
     }
 
-    /// <summary>
-    /// FloatProperty: DemonBlastSpeed
-    /// </summary>
     public unsafe float DemonBlastSpeed
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 528); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 528); }
     }
 
-    /// <summary>
-    /// FloatProperty: ToWaitSpeed
-    /// </summary>
     public unsafe float ToWaitSpeed
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 532); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 532); }
     }
 
-    /// <summary>
-    /// StructProperty: WaitPos
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 WaitPos
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 536);
 
-    /// <summary>
-    /// FloatProperty: WaitTime
-    /// </summary>
     public unsafe float WaitTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 548); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 548); }
     }
 
-    /// <summary>
-    /// FloatProperty: MaxTiltDeg
-    /// </summary>
     public unsafe float MaxTiltDeg
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 552); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 552); }
     }
 
-    /// <summary>
-    /// FloatProperty: YawDeltaClampDeg
-    /// </summary>
     public unsafe float YawDeltaClampDeg
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 556); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 556); }
     }
 
-    /// <summary>
-    /// StructProperty: LastVelocity
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 LastVelocity
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 560);
 
-    /// <summary>
-    /// StructProperty: LastVelocityDelta
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 LastVelocityDelta
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 572);
 
-    /// <summary>
-    /// FloatProperty: TurnSpeed
-    /// </summary>
     public unsafe float TurnSpeed
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 584); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 584); }
     }
 
-    /// <summary>
-    /// FloatProperty: TurnAccel
-    /// </summary>
     public unsafe float TurnAccel
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 588); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 588); }
     }
 
-    /// <summary>
-    /// StructProperty: MeshYaw
-    /// </summary>
     public unsafe ref BmSDK.Rotator MeshYaw
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Rotator>(Ptr + 592);
 
-    /// <summary>
-    /// StructProperty: MeshRoll
-    /// </summary>
     public unsafe ref BmSDK.Rotator MeshRoll
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Rotator>(Ptr + 604);
 
-    /// <summary>
-    /// ComponentProperty: ShurikanMeshComp
-    /// </summary>
     public unsafe BmSDK.Engine.StaticMeshComponent ShurikanMeshComp
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.StaticMeshComponent>(Ptr + 616); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 616); }
     }
 
-    /// <summary>
-    /// ComponentProperty: LightEnvironment
-    /// </summary>
     public unsafe BmSDK.Engine.DynamicLightEnvironmentComponent LightEnvironment
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.DynamicLightEnvironmentComponent>(Ptr + 620); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 620); }
     }
 
-    /// <summary>
-    /// ObjectProperty: NextInList
-    /// </summary>
     public unsafe BmSDK.BmGame.RRasDemonBlastBase NextInList
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RRasDemonBlastBase>(Ptr + 624); }

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.AkAudio;
 
-/// <summary>
-/// Class: InterpTrackAkRTPC<br/>
-/// (size = 192)
-/// (flags = 134226066)
-/// </summary>
 public partial class InterpTrackAkRTPC : BmSDK.Engine.InterpTrackFloatBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,18 +70,12 @@ public partial class InterpTrackAkRTPC : BmSDK.Engine.InterpTrackFloatBase, BmSD
         where TComponent : class, Framework.IScriptComponent<InterpTrackAkRTPC>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// ObjectProperty: Param
-    /// </summary>
     public unsafe BmSDK.Engine.AkParameterName Param
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AkParameterName>(Ptr + 184); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 184); }
     }
 
-    /// <summary>
-    /// BoolProperty: GlobalParam
-    /// </summary>
     public unsafe bool GlobalParam
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 188) & 1) != 0; }

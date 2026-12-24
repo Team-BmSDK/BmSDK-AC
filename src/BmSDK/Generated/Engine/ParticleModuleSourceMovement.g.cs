@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: ParticleModuleSourceMovement<br/>
-/// (size = 84)
-/// (flags = 142610578)
-/// </summary>
 public partial class ParticleModuleSourceMovement : BmSDK.Engine.ParticleModuleLocationBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,7 +71,8 @@ public partial class ParticleModuleSourceMovement : BmSDK.Engine.ParticleModuleL
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// StructProperty: SourceMovementScale
+    /// The scale factor to apply to the source movement before adding to the particle location.
+    /// The value is looked up using the particles RELATIVE time [0..1].
     /// </summary>
     public unsafe ref BmSDK.DistributionVector.FRawDistributionVector SourceMovementScale
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.DistributionVector.FRawDistributionVector>(Ptr + 56);

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RCombatMove_ChaseNinjaAttack<br/>
-/// (size = 540)
-/// (flags = 8388626)
-/// </summary>
 public partial class RCombatMove_ChaseNinjaAttack : BmSDK.BmGame.RCombatMove_NinjaSingleSwordAttack, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RCombatMove_ChaseNinjaAttack : BmSDK.BmGame.RCombatMove_Nin
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_TurnOffHighlight;
-    /// <summary>
-    /// Function: TurnOffHighlight
-    /// </summary>
     public unsafe override void TurnOffHighlight(bool bSuccess = default)
     {
         if (__name_TurnOffHighlight.Index == 0) __name_TurnOffHighlight = new("TurnOffHighlight");
@@ -93,9 +82,6 @@ public partial class RCombatMove_ChaseNinjaAttack : BmSDK.BmGame.RCombatMove_Nin
     }
 
     private static BmSDK.FName __name_TurnOnHighlight;
-    /// <summary>
-    /// Function: TurnOnHighlight
-    /// </summary>
     public unsafe override void TurnOnHighlight()
     {
         if (__name_TurnOnHighlight.Index == 0) __name_TurnOnHighlight = new("TurnOnHighlight");

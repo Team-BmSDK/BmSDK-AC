@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RBMAIAction_GrabHostage<br/>
-/// (size = 612)
-/// (flags = 8388626)
-/// </summary>
 public partial class RBMAIAction_GrabHostage : BmSDK.BmGame.RBMAIAction, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBMAIAction_GrabHostage : BmSDK.BmGame.RBMAIAction, BmSDK.I
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_PlayRandomBark;
-    /// <summary>
-    /// Function: PlayRandomBark
-    /// </summary>
     public unsafe override bool PlayRandomBark()
     {
         if (__name_PlayRandomBark.Index == 0) __name_PlayRandomBark = new("PlayRandomBark");
@@ -92,9 +81,6 @@ public partial class RBMAIAction_GrabHostage : BmSDK.BmGame.RBMAIAction, BmSDK.I
     }
 
     private static BmSDK.FName __name_HandlesGlance;
-    /// <summary>
-    /// Function: HandlesGlance
-    /// </summary>
     public unsafe override bool HandlesGlance()
     {
         if (__name_HandlesGlance.Index == 0) __name_HandlesGlance = new("HandlesGlance");
@@ -105,9 +91,6 @@ public partial class RBMAIAction_GrabHostage : BmSDK.BmGame.RBMAIAction, BmSDK.I
     }
 
     private static BmSDK.FName __name_ActionTick;
-    /// <summary>
-    /// Function: ActionTick
-    /// </summary>
     public unsafe override BmSDK.BmGame.RBMAIAction.ActionTickResult ActionTick(float DeltaTime)
     {
         if (__name_ActionTick.Index == 0) __name_ActionTick = new("ActionTick");
@@ -119,9 +102,6 @@ public partial class RBMAIAction_GrabHostage : BmSDK.BmGame.RBMAIAction, BmSDK.I
     }
 
     private static BmSDK.Function __fn_GetTurnAnim;
-    /// <summary>
-    /// Function: GetTurnAnim
-    /// </summary>
     public unsafe virtual BmSDK.FName GetTurnAnim(BmSDK.Rotator DestRot)
     {
         if (__fn_GetTurnAnim?.IsValid != true) __fn_GetTurnAnim = this.FindFunction("GetTurnAnim", true);
@@ -133,9 +113,6 @@ public partial class RBMAIAction_GrabHostage : BmSDK.BmGame.RBMAIAction, BmSDK.I
     }
 
     private static BmSDK.Function __fn_PlayTurn;
-    /// <summary>
-    /// Function: PlayTurn
-    /// </summary>
     public unsafe virtual void PlayTurn(BmSDK.Rotator NewRot)
     {
         if (__fn_PlayTurn?.IsValid != true) __fn_PlayTurn = this.FindFunction("PlayTurn", true);
@@ -147,9 +124,6 @@ public partial class RBMAIAction_GrabHostage : BmSDK.BmGame.RBMAIAction, BmSDK.I
     }
 
     private static BmSDK.Function __fn_PlayGrab;
-    /// <summary>
-    /// Function: PlayGrab
-    /// </summary>
     public unsafe virtual void PlayGrab(System.Numerics.Vector3 GrabLoc, BmSDK.BmGame.RPawnFriendly TargetHostage)
     {
         if (__fn_PlayGrab?.IsValid != true) __fn_PlayGrab = this.FindFunction("PlayGrab", true);
@@ -162,9 +136,6 @@ public partial class RBMAIAction_GrabHostage : BmSDK.BmGame.RBMAIAction, BmSDK.I
     }
 
     private static BmSDK.Function __fn_GetGrabAnimNameNoTurn;
-    /// <summary>
-    /// Function: GetGrabAnimNameNoTurn
-    /// </summary>
     public unsafe virtual BmSDK.FName GetGrabAnimNameNoTurn()
     {
         if (__fn_GetGrabAnimNameNoTurn?.IsValid != true) __fn_GetGrabAnimNameNoTurn = this.FindFunction("GetGrabAnimNameNoTurn", true);
@@ -175,9 +146,6 @@ public partial class RBMAIAction_GrabHostage : BmSDK.BmGame.RBMAIAction, BmSDK.I
     }
 
     private static BmSDK.Function __fn_GetGrabAnimNameNormal;
-    /// <summary>
-    /// Function: GetGrabAnimNameNormal
-    /// </summary>
     public unsafe virtual BmSDK.FName GetGrabAnimNameNormal()
     {
         if (__fn_GetGrabAnimNameNormal?.IsValid != true) __fn_GetGrabAnimNameNormal = this.FindFunction("GetGrabAnimNameNormal", true);
@@ -188,9 +156,6 @@ public partial class RBMAIAction_GrabHostage : BmSDK.BmGame.RBMAIAction, BmSDK.I
     }
 
     private static BmSDK.Function __fn_FireGrabbedEvents;
-    /// <summary>
-    /// Function: FireGrabbedEvents
-    /// </summary>
     public unsafe virtual void FireGrabbedEvents()
     {
         if (__fn_FireGrabbedEvents?.IsValid != true) __fn_FireGrabbedEvents = this.FindFunction("FireGrabbedEvents", true);
@@ -201,9 +166,6 @@ public partial class RBMAIAction_GrabHostage : BmSDK.BmGame.RBMAIAction, BmSDK.I
     }
 
     private static BmSDK.FName __name_OnDeactivate;
-    /// <summary>
-    /// Function: OnDeactivate
-    /// </summary>
     public unsafe override void OnDeactivate()
     {
         if (__name_OnDeactivate.Index == 0) __name_OnDeactivate = new("OnDeactivate");
@@ -214,9 +176,6 @@ public partial class RBMAIAction_GrabHostage : BmSDK.BmGame.RBMAIAction, BmSDK.I
     }
 
     private static BmSDK.FName __name_OnActivate;
-    /// <summary>
-    /// Function: OnActivate
-    /// </summary>
     public unsafe override void OnActivate()
     {
         if (__name_OnActivate.Index == 0) __name_OnActivate = new("OnActivate");
@@ -227,9 +186,6 @@ public partial class RBMAIAction_GrabHostage : BmSDK.BmGame.RBMAIAction, BmSDK.I
     }
 
     private static BmSDK.Function __fn_SetHostage;
-    /// <summary>
-    /// Function: SetHostage
-    /// </summary>
     public unsafe virtual void SetHostage(BmSDK.BmGame.RPawnFriendly NewHostage, int NewGrabIndex)
     {
         if (__fn_SetHostage?.IsValid != true) __fn_SetHostage = this.FindFunction("SetHostage", true);
@@ -241,66 +197,42 @@ public partial class RBMAIAction_GrabHostage : BmSDK.BmGame.RBMAIAction, BmSDK.I
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: Hostage
-    /// </summary>
     public unsafe BmSDK.BmGame.RPawnFriendly Hostage
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPawnFriendly>(Ptr + 572); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 572); }
     }
 
-    /// <summary>
-    /// IntProperty: GrabIndex
-    /// </summary>
     public unsafe int GrabIndex
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 576); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 576); }
     }
 
-    /// <summary>
-    /// StructProperty: GrabAnimID
-    /// </summary>
     public unsafe ref BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId GrabAnimID
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId>(Ptr + 580);
 
-    /// <summary>
-    /// StructProperty: TurnRefPoint
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 TurnRefPoint
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 584);
 
-    /// <summary>
-    /// FloatProperty: TurnTimer
-    /// </summary>
     public unsafe float TurnTimer
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 596); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 596); }
     }
 
-    /// <summary>
-    /// IntProperty: NextWatchIndex
-    /// </summary>
     public unsafe int NextWatchIndex
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 600); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 600); }
     }
 
-    /// <summary>
-    /// ObjectProperty: GrabPoint
-    /// </summary>
     public unsafe BmSDK.BmGame.RHostageGrabPoint GrabPoint
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RHostageGrabPoint>(Ptr + 604); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 604); }
     }
 
-    /// <summary>
-    /// BoolProperty: bFailedGrab
-    /// </summary>
     public unsafe bool bFailedGrab
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 608) & 1) != 0; }

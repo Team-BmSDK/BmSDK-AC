@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: SaveGameSummary<br/>
-/// (size = 64)
-/// (flags = 167772306)
+/// Helper object embedded in save games containing information about saved map.
 /// </summary>
 public partial class SaveGameSummary : BmSDK.GameObject, BmSDK.IGameObject
 {
@@ -79,7 +74,8 @@ public partial class SaveGameSummary : BmSDK.GameObject, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// NameProperty: BaseLevel
+    /// Name of level this savegame is saved against. The level must be already in memory
+    /// before the savegame can be applied.
     /// </summary>
     public unsafe BmSDK.FName BaseLevel
     {
@@ -88,7 +84,7 @@ public partial class SaveGameSummary : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StrProperty: Description
+    /// Human readable description
     /// </summary>
     public unsafe BmSDK.FString Description
     {

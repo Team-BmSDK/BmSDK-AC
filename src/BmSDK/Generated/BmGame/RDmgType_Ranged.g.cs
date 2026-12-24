@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RDmgType_Ranged<br/>
-/// (size = 124)
-/// (flags = 18)
-/// </summary>
 public partial class RDmgType_Ranged : BmSDK.BmGame.RDamageType, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,9 +70,6 @@ public partial class RDmgType_Ranged : BmSDK.BmGame.RDamageType, BmSDK.IGameObje
         where TComponent : class, Framework.IScriptComponent<RDmgType_Ranged>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// FloatProperty: StaggerBatmanRange
-    /// </summary>
     public unsafe float StaggerBatmanRange
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 120); }

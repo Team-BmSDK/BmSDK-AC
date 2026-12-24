@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: LensFlareComponent<br/>
-/// (size = 476)
-/// (flags = 2290094226)
-/// </summary>
 public partial class LensFlareComponent : BmSDK.Engine.PrimitiveComponent, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class LensFlareComponent : BmSDK.Engine.PrimitiveComponent, BmSDK
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_SetIsActive;
-    /// <summary>
-    /// Function: SetIsActive
-    /// </summary>
     public unsafe virtual void SetIsActive(bool bInIsActive)
     {
         if (__fn_SetIsActive?.IsValid != true) __fn_SetIsActive = this.FindFunction("SetIsActive", true);
@@ -100,9 +89,6 @@ public partial class LensFlareComponent : BmSDK.Engine.PrimitiveComponent, BmSDK
     }
 
     private static BmSDK.Function __fn_SetSourceColor;
-    /// <summary>
-    /// Function: SetSourceColor
-    /// </summary>
     public unsafe virtual void SetSourceColor(BmSDK.GameObject.FLinearColor InSourceColor)
     {
         if (__fn_SetSourceColor?.IsValid != true) __fn_SetSourceColor = this.FindFunction("SetSourceColor", true);
@@ -120,15 +106,9 @@ public partial class LensFlareComponent : BmSDK.Engine.PrimitiveComponent, BmSDK
         return;
     }
 
-    /// <summary>
-    /// Struct: FLensFlareElementMaterials
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 12)]
     public partial record struct FLensFlareElementMaterials
     {
-        /// <summary>
-        /// ArrayProperty: ElementMaterials
-        /// </summary>
         public unsafe BmSDK.TArray<BmSDK.Engine.MaterialInterface> ElementMaterials
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.MaterialInterface>>(Ptr + 0); }; }
@@ -136,44 +116,29 @@ public partial class LensFlareComponent : BmSDK.Engine.PrimitiveComponent, BmSDK
         }
     }
 
-    /// <summary>
-    /// Struct: FLensFlareElementInstance
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 0)]
     public partial record struct FLensFlareElementInstance
     {
     }
 
-    /// <summary>
-    /// ObjectProperty: Template
-    /// </summary>
     public unsafe BmSDK.Engine.LensFlare Template
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.LensFlare>(Ptr + 404); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 404); }
     }
 
-    /// <summary>
-    /// ComponentProperty: PreviewInnerCone
-    /// </summary>
     public unsafe BmSDK.Engine.DrawLightConeComponent PreviewInnerCone
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.DrawLightConeComponent>(Ptr + 408); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 408); }
     }
 
-    /// <summary>
-    /// ComponentProperty: PreviewOuterCone
-    /// </summary>
     public unsafe BmSDK.Engine.DrawLightConeComponent PreviewOuterCone
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.DrawLightConeComponent>(Ptr + 412); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 412); }
     }
 
-    /// <summary>
-    /// ComponentProperty: PreviewRadius
-    /// </summary>
     public unsafe BmSDK.Engine.DrawLightRadiusComponent PreviewRadius
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.DrawLightRadiusComponent>(Ptr + 416); }
@@ -181,7 +146,7 @@ public partial class LensFlareComponent : BmSDK.Engine.PrimitiveComponent, BmSDK
     }
 
     /// <summary>
-    /// BoolProperty: bAutoActivate
+    /// If TRUE, automatically enable this flare when it is attached
     /// </summary>
     public unsafe bool bAutoActivate
     {
@@ -190,7 +155,7 @@ public partial class LensFlareComponent : BmSDK.Engine.PrimitiveComponent, BmSDK
     }
 
     /// <summary>
-    /// BoolProperty: bIsActive
+    /// Internal variables
     /// </summary>
     public unsafe bool bIsActive
     {
@@ -198,36 +163,24 @@ public partial class LensFlareComponent : BmSDK.Engine.PrimitiveComponent, BmSDK
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 420); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 420); }
     }
 
-    /// <summary>
-    /// BoolProperty: bHasTranslucency
-    /// </summary>
     public unsafe bool bHasTranslucency
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 420) & 4) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 420); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 420); }
     }
 
-    /// <summary>
-    /// BoolProperty: bHasUnlitTranslucency
-    /// </summary>
     public unsafe bool bHasUnlitTranslucency
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 420) & 8) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 420); var newMask = value ? (currentMask | 8) : (currentMask & ~8); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 420); }
     }
 
-    /// <summary>
-    /// BoolProperty: bHasUnlitDistortion
-    /// </summary>
     public unsafe bool bHasUnlitDistortion
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 420) & 16) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 420); var newMask = value ? (currentMask | 16) : (currentMask & ~16); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 420); }
     }
 
-    /// <summary>
-    /// BoolProperty: bUsesSceneColor
-    /// </summary>
     public unsafe bool bUsesSceneColor
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 420) & 32) != 0; }
@@ -235,7 +188,7 @@ public partial class LensFlareComponent : BmSDK.Engine.PrimitiveComponent, BmSDK
     }
 
     /// <summary>
-    /// BoolProperty: bVisibleForMobile
+    /// Storage for mobile as to whether this lens flare was visible based on a line check on previous check
     /// </summary>
     public unsafe bool bVisibleForMobile
     {
@@ -244,7 +197,7 @@ public partial class LensFlareComponent : BmSDK.Engine.PrimitiveComponent, BmSDK
     }
 
     /// <summary>
-    /// FloatProperty: OuterCone
+    /// Viewing cone angles.
     /// </summary>
     public unsafe float OuterCone
     {
@@ -252,27 +205,18 @@ public partial class LensFlareComponent : BmSDK.Engine.PrimitiveComponent, BmSDK
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 424); }
     }
 
-    /// <summary>
-    /// FloatProperty: InnerCone
-    /// </summary>
     public unsafe float InnerCone
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 428); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 428); }
     }
 
-    /// <summary>
-    /// FloatProperty: ConeFudgeFactor
-    /// </summary>
     public unsafe float ConeFudgeFactor
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 432); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 432); }
     }
 
-    /// <summary>
-    /// FloatProperty: Radius
-    /// </summary>
     public unsafe float Radius
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 436); }
@@ -280,13 +224,13 @@ public partial class LensFlareComponent : BmSDK.Engine.PrimitiveComponent, BmSDK
     }
 
     /// <summary>
-    /// StructProperty: SourceColor
+    /// The color of the source
     /// </summary>
     public unsafe ref BmSDK.GameObject.FLinearColor SourceColor
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FLinearColor>(Ptr + 440);
 
     /// <summary>
-    /// ArrayProperty: Materials
+    /// Per-element material overrides. These must NOT be set directly or a race condition can occur between GC and the rendering thread.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.LensFlareComponent.FLensFlareElementMaterials> Materials
     {
@@ -295,7 +239,7 @@ public partial class LensFlareComponent : BmSDK.Engine.PrimitiveComponent, BmSDK
     }
 
     /// <summary>
-    /// StructProperty: ReleaseResourcesFence
+    /// Command fence used to shut down properly
     /// </summary>
     public unsafe System.IntPtr ReleaseResourcesFence
     {
@@ -304,7 +248,7 @@ public partial class LensFlareComponent : BmSDK.Engine.PrimitiveComponent, BmSDK
     }
 
     /// <summary>
-    /// FloatProperty: NextTraceTime
+    /// Used to determine when to trace on mobile platforms
     /// </summary>
     public unsafe float NextTraceTime
     {

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RCrowdSequence_Flock<br/>
-/// (size = 480)
-/// (flags = 8388626)
-/// </summary>
 public partial class RCrowdSequence_Flock : BmSDK.BmGame.RCrowdSequence, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RCrowdSequence_Flock : BmSDK.BmGame.RCrowdSequence, BmSDK.I
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_EndSequence;
-    /// <summary>
-    /// Function: EndSequence
-    /// </summary>
     public unsafe override void EndSequence()
     {
         if (__name_EndSequence.Index == 0) __name_EndSequence = new("EndSequence");
@@ -92,9 +81,6 @@ public partial class RCrowdSequence_Flock : BmSDK.BmGame.RCrowdSequence, BmSDK.I
     }
 
     private static BmSDK.FName __name_UpdateAttractors;
-    /// <summary>
-    /// Function: UpdateAttractors
-    /// </summary>
     public unsafe override void UpdateAttractors(float DeltaTime)
     {
         if (__name_UpdateAttractors.Index == 0) __name_UpdateAttractors = new("UpdateAttractors");
@@ -106,9 +92,6 @@ public partial class RCrowdSequence_Flock : BmSDK.BmGame.RCrowdSequence, BmSDK.I
     }
 
     private static BmSDK.FName __name_CreateAttractors;
-    /// <summary>
-    /// Function: CreateAttractors
-    /// </summary>
     public unsafe override void CreateAttractors()
     {
         if (__name_CreateAttractors.Index == 0) __name_CreateAttractors = new("CreateAttractors");
@@ -119,9 +102,6 @@ public partial class RCrowdSequence_Flock : BmSDK.BmGame.RCrowdSequence, BmSDK.I
     }
 
     private static BmSDK.FName __name_GetSpawnLocation;
-    /// <summary>
-    /// Function: GetSpawnLocation
-    /// </summary>
     public unsafe override System.Numerics.Vector3 GetSpawnLocation()
     {
         if (__name_GetSpawnLocation.Index == 0) __name_GetSpawnLocation = new("GetSpawnLocation");
@@ -131,27 +111,18 @@ public partial class RCrowdSequence_Flock : BmSDK.BmGame.RCrowdSequence, BmSDK.I
         return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 0);
     }
 
-    /// <summary>
-    /// ArrayProperty: AttractorActors
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.Actor> AttractorActors
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.Actor>>(Ptr + 452); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 452); }
     }
 
-    /// <summary>
-    /// ArrayProperty: Attractors
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.BmGame.RCrowdAttractor> Attractors
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RCrowdAttractor>>(Ptr + 464); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 464); }
     }
 
-    /// <summary>
-    /// FloatProperty: AttractorTime
-    /// </summary>
     public unsafe float AttractorTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 476); }

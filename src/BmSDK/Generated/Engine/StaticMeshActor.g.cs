@@ -1,12 +1,9 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: StaticMeshActor<br/>
-/// (size = 440)
-/// (flags = 142606994)
+/// An actor that is drawn using a static mesh(a mesh that never changes, and
+/// can be cached in video memory, resulting in a speed boost).
+/// Note that PostBeginPlay() and SetInitialState() are never called for StaticMeshActors
 /// </summary>
 public partial class StaticMeshActor : BmSDK.Engine.StaticMeshActorBase, BmSDK.IGameObject
 {
@@ -79,9 +76,6 @@ public partial class StaticMeshActor : BmSDK.Engine.StaticMeshActorBase, BmSDK.I
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_PreBeginPlay;
-    /// <summary>
-    /// Function: PreBeginPlay
-    /// </summary>
     public unsafe override void PreBeginPlay()
     {
         if (__name_PreBeginPlay.Index == 0) __name_PreBeginPlay = new("PreBeginPlay");
@@ -91,9 +85,6 @@ public partial class StaticMeshActor : BmSDK.Engine.StaticMeshActorBase, BmSDK.I
         return;
     }
 
-    /// <summary>
-    /// ComponentProperty: StaticMeshComponent
-    /// </summary>
     public unsafe BmSDK.Engine.StaticMeshComponent StaticMeshComponent
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.StaticMeshComponent>(Ptr + 432); }
@@ -101,7 +92,7 @@ public partial class StaticMeshActor : BmSDK.Engine.StaticMeshActorBase, BmSDK.I
     }
 
     /// <summary>
-    /// BoolProperty: bDisableAutoBaseOnProcBuilding
+    /// If checked, this actor will not try to set its base to any proc building below it.
     /// </summary>
     public unsafe bool bDisableAutoBaseOnProcBuilding
     {

@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: SeqCond_SwitchObject<br/>
-/// (size = 192)
-/// (flags = 134218386)
+/// Base class for all switch condition ops which use an object value for branching.
 /// </summary>
 public partial class SeqCond_SwitchObject : BmSDK.Engine.SeqCond_SwitchBase, BmSDK.IGameObject
 {
@@ -80,7 +75,7 @@ public partial class SeqCond_SwitchObject : BmSDK.Engine.SeqCond_SwitchBase, BmS
 
     private static BmSDK.FName __name_RemoveValueEntry;
     /// <summary>
-    /// Function: RemoveValueEntry
+    /// Remove an element from this switch's value array at the specified index.
     /// </summary>
     public unsafe override void RemoveValueEntry(int RemoveIndex)
     {
@@ -94,7 +89,7 @@ public partial class SeqCond_SwitchObject : BmSDK.Engine.SeqCond_SwitchBase, BmS
 
     private static BmSDK.FName __name_InsertValueEntry;
     /// <summary>
-    /// Function: InsertValueEntry
+    /// Insert an empty element into this switch's value array at the specified index.
     /// </summary>
     public unsafe override void InsertValueEntry(int InsertIndex)
     {
@@ -108,7 +103,7 @@ public partial class SeqCond_SwitchObject : BmSDK.Engine.SeqCond_SwitchBase, BmS
 
     private static BmSDK.FName __name_IsFallThruEnabled;
     /// <summary>
-    /// Function: IsFallThruEnabled
+    /// Returns whether fall through is enabled for the specified case value.
     /// </summary>
     public unsafe override bool IsFallThruEnabled(int ValueIndex)
     {
@@ -122,7 +117,8 @@ public partial class SeqCond_SwitchObject : BmSDK.Engine.SeqCond_SwitchBase, BmS
 
     private static BmSDK.FName __name_VerifyDefaultCaseValue;
     /// <summary>
-    /// Function: VerifyDefaultCaseValue
+    /// Ensures that the last item in the value array represents the "default" item. Child classes should override this method to ensure that
+    /// their value array stays synchronized with the OutputLinks array.
     /// </summary>
     public unsafe override void VerifyDefaultCaseValue()
     {
@@ -134,7 +130,7 @@ public partial class SeqCond_SwitchObject : BmSDK.Engine.SeqCond_SwitchBase, BmS
     }
 
     /// <summary>
-    /// ArrayProperty: SupportedValues
+    /// Stores the list of values which are handled by this switch object.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.SeqCond_SwitchObject.FSwitchObjectCase> SupportedValues
     {
@@ -143,13 +139,13 @@ public partial class SeqCond_SwitchObject : BmSDK.Engine.SeqCond_SwitchBase, BmS
     }
 
     /// <summary>
-    /// Struct: FSwitchObjectCase
+    /// Stores class name to compare for each output link and whether it should fall through to next node
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 8)]
     public partial record struct FSwitchObjectCase
     {
         /// <summary>
-        /// ObjectProperty: ObjectValue
+        /// the value of this case statement
         /// </summary>
         public unsafe BmSDK.GameObject ObjectValue
         {
@@ -158,7 +154,7 @@ public partial class SeqCond_SwitchObject : BmSDK.Engine.SeqCond_SwitchBase, BmS
         }
 
         /// <summary>
-        /// BoolProperty: bFallThru
+        /// indicates whether control should fall through to the next case upon a match
         /// </summary>
         public unsafe bool bFallThru
         {
@@ -167,7 +163,7 @@ public partial class SeqCond_SwitchObject : BmSDK.Engine.SeqCond_SwitchBase, BmS
         }
 
         /// <summary>
-        /// BoolProperty: bDefaultValue
+        /// true if this represents the default value option
         /// </summary>
         public unsafe bool bDefaultValue
         {

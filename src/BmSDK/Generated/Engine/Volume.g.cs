@@ -1,12 +1,10 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: Volume<br/>
-/// (size = 472)
-/// (flags = 142608530)
+/// a bounding volume
+/// touch() and untouch() notifications to the volume as actors enter or leave it
+/// enteredvolume() and leftvolume() notifications when center of actor enters the volume
+/// pawns with bIsPlayer==true cause playerenteredvolume notifications instead of actorenteredvolume()
 /// </summary>
 public partial class Volume : BmSDK.Engine.Brush, BmSDK.IGameObject
 {
@@ -79,9 +77,6 @@ public partial class Volume : BmSDK.Engine.Brush, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_ProcessActorSetVolume;
-    /// <summary>
-    /// Function: ProcessActorSetVolume
-    /// </summary>
     public unsafe virtual void ProcessActorSetVolume(BmSDK.Engine.Actor Other)
     {
         if (__name_ProcessActorSetVolume.Index == 0) __name_ProcessActorSetVolume = new("ProcessActorSetVolume");
@@ -93,9 +88,6 @@ public partial class Volume : BmSDK.Engine.Brush, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_CollisionChanged;
-    /// <summary>
-    /// Function: CollisionChanged
-    /// </summary>
     public unsafe override void CollisionChanged()
     {
         if (__name_CollisionChanged.Index == 0) __name_CollisionChanged = new("CollisionChanged");
@@ -107,7 +99,7 @@ public partial class Volume : BmSDK.Engine.Brush, BmSDK.IGameObject
 
     private static BmSDK.FName __name_OnToggle;
     /// <summary>
-    /// Function: OnToggle
+    /// Handling Toggle event from Kismet.
     /// </summary>
     public unsafe virtual void OnToggle(BmSDK.Engine.SeqAct_Toggle Action)
     {
@@ -120,9 +112,6 @@ public partial class Volume : BmSDK.Engine.Brush, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_EncompassesAABB;
-    /// <summary>
-    /// Function: EncompassesAABB
-    /// </summary>
     public unsafe virtual bool EncompassesAABB(System.Numerics.Vector3 Loc, System.Numerics.Vector3 Extent)
     {
         if (__fn_EncompassesAABB?.IsValid != true) __fn_EncompassesAABB = this.FindFunction("EncompassesAABB", true);
@@ -142,9 +131,6 @@ public partial class Volume : BmSDK.Engine.Brush, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_EncompassesPoint;
-    /// <summary>
-    /// Function: EncompassesPoint
-    /// </summary>
     public unsafe virtual bool EncompassesPoint(System.Numerics.Vector3 Loc)
     {
         if (__fn_EncompassesPoint?.IsValid != true) __fn_EncompassesPoint = this.FindFunction("EncompassesPoint", true);
@@ -164,7 +150,7 @@ public partial class Volume : BmSDK.Engine.Brush, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_Encompasses;
     /// <summary>
-    /// Function: Encompasses
+    /// returns true if center of actor is within volume
     /// </summary>
     public unsafe virtual bool Encompasses(BmSDK.Engine.Actor Other)
     {
@@ -184,7 +170,7 @@ public partial class Volume : BmSDK.Engine.Brush, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bForcePawnWalk
+    /// Should pawns be forced to walk when inside this volume?
     /// </summary>
     public unsafe bool bForcePawnWalk
     {
@@ -193,7 +179,7 @@ public partial class Volume : BmSDK.Engine.Brush, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bProcessAllActors
+    /// Should process all actors within this volume
     /// </summary>
     public unsafe bool bProcessAllActors
     {
@@ -201,27 +187,18 @@ public partial class Volume : BmSDK.Engine.Brush, BmSDK.IGameObject
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 464); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 464); }
     }
 
-    /// <summary>
-    /// BoolProperty: bOnlyCollideWithPlayer
-    /// </summary>
     public unsafe bool bOnlyCollideWithPlayer
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 464) & 4) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 464); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 464); }
     }
 
-    /// <summary>
-    /// BoolProperty: bNoWallPlant
-    /// </summary>
     public unsafe bool bNoWallPlant
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 464) & 8) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 464); var newMask = value ? (currentMask | 8) : (currentMask & ~8); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 464); }
     }
 
-    /// <summary>
-    /// ObjectProperty: PhysicalMaterialOverrideForCollisionComponent
-    /// </summary>
     public unsafe BmSDK.Engine.PhysicalMaterial PhysicalMaterialOverrideForCollisionComponent
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.PhysicalMaterial>(Ptr + 468); }

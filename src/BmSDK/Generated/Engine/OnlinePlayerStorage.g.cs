@@ -1,12 +1,8 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: OnlinePlayerStorage<br/>
-/// (size = 84)
-/// (flags = 134217906)
+/// This class holds the data used in reading/writing online player data.
+/// The online player data is stored by an external service.
 /// </summary>
 public partial class OnlinePlayerStorage : BmSDK.GameObject, BmSDK.IGameObject
 {
@@ -80,7 +76,7 @@ public partial class OnlinePlayerStorage : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.FName __name_SetToDefaults;
     /// <summary>
-    /// Function: SetToDefaults
+    /// Clear out the settings. Subclasses can override to set their own defaults.
     /// </summary>
     public unsafe virtual void SetToDefaults()
     {
@@ -100,8 +96,17 @@ public partial class OnlinePlayerStorage : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_GetProfileSettingValueName;
     /// <summary>
-    /// Function: GetProfileSettingValueName
+    /// Finds the human readable name for a profile setting's value. Searches the
+    /// profile settings mappings for the specifc profile setting and then searches
+    /// the set of values for the specific value index and returns that value's
+    /// human readable name
     /// </summary>
+    /// <param name="ProfileSettingId">
+    /// the id to look up in the mappings table
+    /// </param>
+    /// <returns>
+    /// the name of the value or NAME_None if not value mapped
+    /// </returns>
     public unsafe virtual BmSDK.FName GetProfileSettingValueName(int ProfileSettingId)
     {
         if (__fn_GetProfileSettingValueName?.IsValid != true) __fn_GetProfileSettingValueName = this.FindFunction("GetProfileSettingValueName", true);
@@ -121,8 +126,25 @@ public partial class OnlinePlayerStorage : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_GetProfileSettingValue;
     /// <summary>
-    /// Function: GetProfileSettingValue
+    /// Finds the human readable name for a profile setting's value. Searches the
+    /// profile settings mappings for the specifc profile setting and then searches
+    /// the set of values for the specific value index and returns that value's
+    /// human readable name
     /// </summary>
+    /// <param name="ProfileSettingId">
+    /// the id to look up in the mappings table
+    /// </param>
+    /// <param name="Value">
+    /// the out param that gets the value copied to it
+    /// </param>
+    /// <param name="ValueMapID">
+    /// optional parameter that allows you to select a specific index in the ValueMappings instead
+    /// of automatically using the currently set index (if -1 is passed in, which is the default, it means to just
+    /// use the set index
+    /// </param>
+    /// <returns>
+    /// true if found, false otherwise
+    /// </returns>
     public unsafe virtual bool GetProfileSettingValue(int ProfileSettingId, out BmSDK.FString Value, int ValueMapID = default)
     {
         if (__fn_GetProfileSettingValue?.IsValid != true) __fn_GetProfileSettingValue = this.FindFunction("GetProfileSettingValue", true);
@@ -144,8 +166,14 @@ public partial class OnlinePlayerStorage : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_GetProfileSettingName;
     /// <summary>
-    /// Function: GetProfileSettingName
+    /// Finds the human readable name for the profile setting
     /// </summary>
+    /// <param name="ProfileSettingId">
+    /// the id to look up in the mappings table
+    /// </param>
+    /// <returns>
+    /// the name of the string setting that matches the id or NAME_None if not found
+    /// </returns>
     public unsafe virtual BmSDK.FName GetProfileSettingName(int ProfileSettingId)
     {
         if (__fn_GetProfileSettingName?.IsValid != true) __fn_GetProfileSettingName = this.FindFunction("GetProfileSettingName", true);
@@ -164,18 +192,24 @@ public partial class OnlinePlayerStorage : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Enum: EOnlinePlayerStorageAsyncState
+    /// Enum indicating the current async action happening on the player data
     /// </summary>
     public enum EOnlinePlayerStorageAsyncState : byte
     {
         OPAS_None = 0,
+        /// <summary>
+        /// Read operation is currently in progress
+        /// </summary>
         OPAS_Read = 1,
+        /// <summary>
+        /// Write operation is currently in progress
+        /// </summary>
         OPAS_Write = 2,
         OPAS_MAX = 3,
     }
 
     /// <summary>
-    /// IntProperty: VersionNumber
+    /// Used to determine if the read online player data is the proper version or not
     /// </summary>
     public unsafe int VersionNumber
     {
@@ -184,7 +218,7 @@ public partial class OnlinePlayerStorage : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// IntProperty: VersionSettingsId
+    /// id for profile setting that contains the version #
     /// </summary>
     public unsafe int VersionSettingsId
     {
@@ -193,7 +227,7 @@ public partial class OnlinePlayerStorage : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: ProfileSettings
+    /// Current set of player data that is either returned from a read or to be written out
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.OnlinePlayerStorage.FOnlineProfileSetting> ProfileSettings
     {
@@ -202,7 +236,7 @@ public partial class OnlinePlayerStorage : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: ProfileMappings
+    /// Holds the set of mappings from native format to human readable format
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.Settings.FSettingsPropertyPropertyMetaData> ProfileMappings
     {
@@ -211,7 +245,7 @@ public partial class OnlinePlayerStorage : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ByteProperty: AsyncState
+    /// Indicates the state of the profile (whether an async action is happening and what type)
     /// </summary>
     public unsafe BmSDK.Engine.OnlinePlayerStorage.EOnlinePlayerStorageAsyncState AsyncState
     {
@@ -220,7 +254,7 @@ public partial class OnlinePlayerStorage : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// IntProperty: DeviceID
+    /// The device id this data is stored to if applicable
     /// </summary>
     public unsafe int DeviceID
     {
@@ -229,13 +263,13 @@ public partial class OnlinePlayerStorage : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FOnlineProfileSetting
+    /// Structure used to hold the information for a given profile setting
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 24)]
     public partial record struct FOnlineProfileSetting
     {
         /// <summary>
-        /// ByteProperty: Owner
+        /// Which party owns the data (online service vs game)
         /// </summary>
         public unsafe BmSDK.Engine.OnlinePlayerStorage.EOnlineProfilePropertyOwner Owner
         {
@@ -244,7 +278,7 @@ public partial class OnlinePlayerStorage : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// StructProperty: ProfileSetting
+        /// The profile setting comprised of unique id and union of held types
         /// </summary>
         public unsafe BmSDK.Engine.Settings.FSettingsProperty ProfileSetting
         {
@@ -254,12 +288,21 @@ public partial class OnlinePlayerStorage : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Enum: EOnlineProfilePropertyOwner
+    /// Enum indicating who owns a given online profile proprety
     /// </summary>
     public enum EOnlineProfilePropertyOwner : byte
     {
+        /// <summary>
+        /// No owner assigned
+        /// </summary>
         OPPO_None = 0,
+        /// <summary>
+        /// Owned by the online service
+        /// </summary>
         OPPO_OnlineService = 1,
+        /// <summary>
+        /// Owned by the game in question
+        /// </summary>
         OPPO_Game = 2,
         OPPO_MAX = 3,
     }

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: SeqAct_SetObject<br/>
-/// (size = 216)
-/// (flags = 134226066)
-/// </summary>
 public partial class SeqAct_SetObject : BmSDK.Engine.SeqAct_SetSequenceVariable, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -80,8 +72,14 @@ public partial class SeqAct_SetObject : BmSDK.Engine.SeqAct_SetSequenceVariable,
 
     private static BmSDK.Function __fn_GetObjClassVersion;
     /// <summary>
-    /// Function: GetObjClassVersion
+    /// Return the version number for this class. Child classes should increment this method by calling Super then adding
+    /// a individual class version to the result. When a class is first created, the number should be 0; each time one of the
+    /// link arrays is modified (VariableLinks, OutputLinks, InputLinks, etc.), the number that is added to the result of
+    /// Super.GetObjClassVersion() should be incremented by 1.
     /// </summary>
+    /// <returns>
+    /// the version number for this specific class.
+    /// </returns>
     public unsafe static int GetObjClassVersion()
     {
         if (__fn_GetObjClassVersion?.IsValid != true) __fn_GetObjClassVersion = StaticClass().DefaultObject.FindFunction("GetObjClassVersion", true);
@@ -92,7 +90,7 @@ public partial class SeqAct_SetObject : BmSDK.Engine.SeqAct_SetSequenceVariable,
     }
 
     /// <summary>
-    /// ObjectProperty: DefaultValue
+    /// Default value to use if no variables are linked
     /// </summary>
     public unsafe BmSDK.GameObject DefaultValue
     {
@@ -100,18 +98,12 @@ public partial class SeqAct_SetObject : BmSDK.Engine.SeqAct_SetSequenceVariable,
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 204); }
     }
 
-    /// <summary>
-    /// ObjectProperty: Value
-    /// </summary>
     public unsafe BmSDK.GameObject Value
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.GameObject>(Ptr + 208); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 208); }
     }
 
-    /// <summary>
-    /// BoolProperty: GetPawnFromController
-    /// </summary>
     public unsafe bool GetPawnFromController
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 212) & 1) != 0; }

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RPredHostageFleePoint_Behaviour<br/>
-/// (size = 436)
-/// (flags = 8389138)
-/// </summary>
 public partial class RPredHostageFleePoint_Behaviour : BmSDK.BmGame.RPredHostageFleePoint, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RPredHostageFleePoint_Behaviour : BmSDK.BmGame.RPredHostage
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_PawnAtDest;
-    /// <summary>
-    /// Function: PawnAtDest
-    /// </summary>
     public unsafe override bool PawnAtDest(BmSDK.BmGame.RBMPawnAI NewUser)
     {
         if (__name_PawnAtDest.Index == 0) __name_PawnAtDest = new("PawnAtDest");

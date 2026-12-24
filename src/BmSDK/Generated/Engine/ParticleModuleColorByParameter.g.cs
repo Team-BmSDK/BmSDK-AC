@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: ParticleModuleColorByParameter<br/>
-/// (size = 68)
-/// (flags = 134221970)
-/// </summary>
 public partial class ParticleModuleColorByParameter : BmSDK.Engine.ParticleModuleColorBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,7 +71,7 @@ public partial class ParticleModuleColorByParameter : BmSDK.Engine.ParticleModul
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// NameProperty: ColorParam
+    /// The name of the parameter to retrieve the color from.
     /// </summary>
     public unsafe BmSDK.FName ColorParam
     {
@@ -88,7 +80,7 @@ public partial class ParticleModuleColorByParameter : BmSDK.Engine.ParticleModul
     }
 
     /// <summary>
-    /// StructProperty: DefaultColor
+    /// The default color to use in the even that the parameter is not set on the emitter.
     /// </summary>
     public unsafe ref BmSDK.GameObject.FColor DefaultColor
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FColor>(Ptr + 64);

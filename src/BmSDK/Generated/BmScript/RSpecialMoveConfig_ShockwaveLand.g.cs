@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RSpecialMoveConfig_ShockwaveLand<br/>
-/// (size = 544)
-/// (flags = 4114)
-/// </summary>
 public partial class RSpecialMoveConfig_ShockwaveLand : BmSDK.BmGame.RSpecialMoveConfig_Land, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,126 +70,84 @@ public partial class RSpecialMoveConfig_ShockwaveLand : BmSDK.BmGame.RSpecialMov
         where TComponent : class, Framework.IScriptComponent<RSpecialMoveConfig_ShockwaveLand>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// FloatProperty: SmashRadius
-    /// </summary>
     public unsafe float SmashRadius
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 488); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 488); }
     }
 
-    /// <summary>
-    /// FloatProperty: MinShockwaveRadius
-    /// </summary>
     public unsafe float MinShockwaveRadius
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 492); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 492); }
     }
 
-    /// <summary>
-    /// FloatProperty: MaxShockwaveRadius
-    /// </summary>
     public unsafe float MaxShockwaveRadius
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 496); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 496); }
     }
 
-    /// <summary>
-    /// FloatProperty: ShockwaveRadiusPower
-    /// </summary>
     public unsafe float ShockwaveRadiusPower
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 500); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 500); }
     }
 
-    /// <summary>
-    /// FloatProperty: ShockwaveForce
-    /// </summary>
     public unsafe float ShockwaveForce
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 504); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 504); }
     }
 
-    /// <summary>
-    /// FloatProperty: ShockwaveTan
-    /// </summary>
     public unsafe float ShockwaveTan
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 508); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 508); }
     }
 
-    /// <summary>
-    /// FloatProperty: ShockwaveUpgradeDelay
-    /// </summary>
     public unsafe float ShockwaveUpgradeDelay
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 512); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 512); }
     }
 
-    /// <summary>
-    /// BoolProperty: bTriggerSecondaryShockwave
-    /// </summary>
     public unsafe bool bTriggerSecondaryShockwave
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 516) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 516); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 516); }
     }
 
-    /// <summary>
-    /// ObjectProperty: ShockwaveUpgradeFX
-    /// </summary>
     public unsafe BmSDK.Engine.ParticleSystem ShockwaveUpgradeFX
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.ParticleSystem>(Ptr + 520); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 520); }
     }
 
-    /// <summary>
-    /// FloatProperty: ShockwaveFXRadius
-    /// </summary>
     public unsafe float ShockwaveFXRadius
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 524); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 524); }
     }
 
-    /// <summary>
-    /// ObjectProperty: ShockwaveChargeSound
-    /// </summary>
     public unsafe BmSDK.Engine.AkEvent ShockwaveChargeSound
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AkEvent>(Ptr + 528); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 528); }
     }
 
-    /// <summary>
-    /// ObjectProperty: ShockwaveBlastSound
-    /// </summary>
     public unsafe BmSDK.Engine.AkEvent ShockwaveBlastSound
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AkEvent>(Ptr + 532); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 532); }
     }
 
-    /// <summary>
-    /// FloatProperty: ChargeSoundDuration
-    /// </summary>
     public unsafe float ChargeSoundDuration
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 536); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 536); }
     }
 
-    /// <summary>
-    /// ObjectProperty: rumble
-    /// </summary>
     public unsafe BmSDK.Engine.ForceFeedbackWaveform rumble
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.ForceFeedbackWaveform>(Ptr + 540); }

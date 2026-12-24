@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RSeqAct_SetNeedsRescue<br/>
-/// (size = 224)
-/// (flags = 134226066)
-/// </summary>
 public partial class RSeqAct_SetNeedsRescue : BmSDK.Engine.SequenceAction, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RSeqAct_SetNeedsRescue : BmSDK.Engine.SequenceAction, BmSDK
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_GetObjClassVersion;
-    /// <summary>
-    /// Function: GetObjClassVersion
-    /// </summary>
     public unsafe static int GetObjClassVersion()
     {
         if (__fn_GetObjClassVersion?.IsValid != true) __fn_GetObjClassVersion = StaticClass().DefaultObject.FindFunction("GetObjClassVersion", true);
@@ -92,9 +81,6 @@ public partial class RSeqAct_SetNeedsRescue : BmSDK.Engine.SequenceAction, BmSDK
     }
 
     private static BmSDK.Function __fn_SetNR;
-    /// <summary>
-    /// Function: SetNR
-    /// </summary>
     public unsafe virtual void SetNR()
     {
         if (__fn_SetNR?.IsValid != true) __fn_SetNR = this.FindFunction("SetNR", true);
@@ -104,36 +90,24 @@ public partial class RSeqAct_SetNeedsRescue : BmSDK.Engine.SequenceAction, BmSDK
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: NPC
-    /// </summary>
     public unsafe BmSDK.BmGame.RPawnFriendly NPC
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPawnFriendly>(Ptr + 204); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 204); }
     }
 
-    /// <summary>
-    /// StrProperty: RescueText
-    /// </summary>
     public unsafe BmSDK.FString RescueText
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 208); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 208); }
     }
 
-    /// <summary>
-    /// BoolProperty: DontAppendCharName
-    /// </summary>
     public unsafe bool DontAppendCharName
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 220) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 220); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 220); }
     }
 
-    /// <summary>
-    /// BoolProperty: bUseCounterForRescue
-    /// </summary>
     public unsafe bool bUseCounterForRescue
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 220) & 2) != 0; }

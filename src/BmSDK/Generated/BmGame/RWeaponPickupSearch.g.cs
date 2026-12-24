@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RWeaponPickupSearch<br/>
-/// (size = 104)
-/// (flags = 18)
-/// </summary>
 public partial class RWeaponPickupSearch : BmSDK.GameObject, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RWeaponPickupSearch : BmSDK.GameObject, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_GetThoughtString;
-    /// <summary>
-    /// Function: GetThoughtString
-    /// </summary>
     public unsafe virtual BmSDK.FString GetThoughtString()
     {
         if (__fn_GetThoughtString?.IsValid != true) __fn_GetThoughtString = this.FindFunction("GetThoughtString", true);
@@ -92,9 +81,6 @@ public partial class RWeaponPickupSearch : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_WeaponSearchFailed;
-    /// <summary>
-    /// Function: WeaponSearchFailed
-    /// </summary>
     public unsafe virtual void WeaponSearchFailed()
     {
         if (__fn_WeaponSearchFailed?.IsValid != true) __fn_WeaponSearchFailed = this.FindFunction("WeaponSearchFailed", true);
@@ -105,9 +91,6 @@ public partial class RWeaponPickupSearch : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_Tick;
-    /// <summary>
-    /// Function: Tick
-    /// </summary>
     public unsafe virtual void Tick(float DeltaTime)
     {
         if (__fn_Tick?.IsValid != true) __fn_Tick = this.FindFunction("Tick", true);
@@ -119,9 +102,6 @@ public partial class RWeaponPickupSearch : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_IsActive;
-    /// <summary>
-    /// Function: IsActive
-    /// </summary>
     public unsafe virtual bool IsActive()
     {
         if (__fn_IsActive?.IsValid != true) __fn_IsActive = this.FindFunction("IsActive", true);
@@ -132,9 +112,6 @@ public partial class RWeaponPickupSearch : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_PathToWeaponNotFound;
-    /// <summary>
-    /// Function: PathToWeaponNotFound
-    /// </summary>
     public unsafe virtual void PathToWeaponNotFound(BmSDK.BmGame.RNavigationHandle Nav)
     {
         if (__fn_PathToWeaponNotFound?.IsValid != true) __fn_PathToWeaponNotFound = this.FindFunction("PathToWeaponNotFound", true);
@@ -146,9 +123,6 @@ public partial class RWeaponPickupSearch : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_PathToWeaponFound;
-    /// <summary>
-    /// Function: PathToWeaponFound
-    /// </summary>
     public unsafe virtual void PathToWeaponFound(BmSDK.BmGame.RNavigationHandle Nav)
     {
         if (__fn_PathToWeaponFound?.IsValid != true) __fn_PathToWeaponFound = this.FindFunction("PathToWeaponFound", true);
@@ -160,9 +134,6 @@ public partial class RWeaponPickupSearch : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_GetPathToNextWeapon;
-    /// <summary>
-    /// Function: GetPathToNextWeapon
-    /// </summary>
     public unsafe virtual void GetPathToNextWeapon()
     {
         if (__fn_GetPathToNextWeapon?.IsValid != true) __fn_GetPathToNextWeapon = this.FindFunction("GetPathToNextWeapon", true);
@@ -173,9 +144,6 @@ public partial class RWeaponPickupSearch : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_GetNextWeapon;
-    /// <summary>
-    /// Function: GetNextWeapon
-    /// </summary>
     public unsafe virtual void GetNextWeapon()
     {
         if (__fn_GetNextWeapon?.IsValid != true) __fn_GetNextWeapon = this.FindFunction("GetNextWeapon", true);
@@ -186,9 +154,6 @@ public partial class RWeaponPickupSearch : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_IsValidPickup;
-    /// <summary>
-    /// Function: IsValidPickup
-    /// </summary>
     public unsafe virtual bool IsValidPickup(BmSDK.BmGame.RBMCombatThrownObject TestPickup)
     {
         if (__fn_IsValidPickup?.IsValid != true) __fn_IsValidPickup = this.FindFunction("IsValidPickup", true);
@@ -200,9 +165,6 @@ public partial class RWeaponPickupSearch : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_CancelSearch;
-    /// <summary>
-    /// Function: CancelSearch
-    /// </summary>
     public unsafe virtual void CancelSearch()
     {
         if (__fn_CancelSearch?.IsValid != true) __fn_CancelSearch = this.FindFunction("CancelSearch", true);
@@ -213,9 +175,6 @@ public partial class RWeaponPickupSearch : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_Initialise;
-    /// <summary>
-    /// Function: Initialise
-    /// </summary>
     public unsafe virtual void Initialise(BmSDK.BmGame.RBMPawnAI NewHostPawn, BmSDK.Class NewPickupClass, float NewMaxRadius = default, BmSDK.BmGame.RBMCombatThrownObject NewPickupToTestFirst = default)
     {
         if (__fn_Initialise?.IsValid != true) __fn_Initialise = this.FindFunction("Initialise", true);
@@ -230,9 +189,6 @@ public partial class RWeaponPickupSearch : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_WeaponPickupSearchFailure;
-    /// <summary>
-    /// Function: WeaponPickupSearchFailure
-    /// </summary>
     public unsafe virtual void WeaponPickupSearchFailure()
     {
         if (__name_WeaponPickupSearchFailure.Index == 0) __name_WeaponPickupSearchFailure = new("WeaponPickupSearchFailure");
@@ -243,9 +199,6 @@ public partial class RWeaponPickupSearch : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_WeaponPickupSearchSuccess;
-    /// <summary>
-    /// Function: WeaponPickupSearchSuccess
-    /// </summary>
     public unsafe virtual void WeaponPickupSearchSuccess(BmSDK.BmGame.RBMCombatThrownObject NewWeapon)
     {
         if (__name_WeaponPickupSearchSuccess.Index == 0) __name_WeaponPickupSearchSuccess = new("WeaponPickupSearchSuccess");
@@ -256,117 +209,78 @@ public partial class RWeaponPickupSearch : BmSDK.GameObject, BmSDK.IGameObject
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: HostPawn
-    /// </summary>
     public unsafe BmSDK.BmGame.RBMPawnAI HostPawn
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RBMPawnAI>(Ptr + 44); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 44); }
     }
 
-    /// <summary>
-    /// ClassProperty: PickupClass
-    /// </summary>
     public unsafe BmSDK.Class PickupClass
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Class>(Ptr + 48); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 48); }
     }
 
-    /// <summary>
-    /// FloatProperty: MaxRadius
-    /// </summary>
     public unsafe float MaxRadius
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 52); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 52); }
     }
 
-    /// <summary>
-    /// BoolProperty: bInitialised
-    /// </summary>
     public unsafe bool bInitialised
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 56) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 56); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 56); }
     }
 
-    /// <summary>
-    /// BoolProperty: bPendingFinished
-    /// </summary>
     public unsafe bool bPendingFinished
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 56) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 56); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 56); }
     }
 
-    /// <summary>
-    /// BoolProperty: bSuccess
-    /// </summary>
     public unsafe bool bSuccess
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 56) & 4) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 56); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 56); }
     }
 
-    /// <summary>
-    /// BoolProperty: bFinished
-    /// </summary>
     public unsafe bool bFinished
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 56) & 8) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 56); var newMask = value ? (currentMask | 8) : (currentMask & ~8); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 56); }
     }
 
-    /// <summary>
-    /// BoolProperty: bFirstTick
-    /// </summary>
     public unsafe bool bFirstTick
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 56) & 16) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 56); var newMask = value ? (currentMask | 16) : (currentMask & ~16); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 56); }
     }
 
-    /// <summary>
-    /// ObjectProperty: CurrPickup
-    /// </summary>
     public unsafe BmSDK.BmGame.RBMCombatThrownObject CurrPickup
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RBMCombatThrownObject>(Ptr + 60); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 60); }
     }
 
-    /// <summary>
-    /// ArrayProperty: CheckedPickups
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.BmGame.RBMCombatThrownObject> CheckedPickups
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RBMCombatThrownObject>>(Ptr + 64); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 64); }
     }
 
-    /// <summary>
-    /// ObjectProperty: NavHandle
-    /// </summary>
     public unsafe BmSDK.BmGame.RNavigationHandle NavHandle
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RNavigationHandle>(Ptr + 76); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 76); }
     }
 
-    /// <summary>
-    /// DelegateProperty: __WeaponPickupSearchSuccess__Delegate
-    /// </summary>
     public unsafe System.IntPtr __WeaponPickupSearchSuccess__Delegate
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<System.IntPtr>(Ptr + 80); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 80); }
     }
 
-    /// <summary>
-    /// DelegateProperty: __WeaponPickupSearchFailure__Delegate
-    /// </summary>
     public unsafe System.IntPtr __WeaponPickupSearchFailure__Delegate
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<System.IntPtr>(Ptr + 92); }

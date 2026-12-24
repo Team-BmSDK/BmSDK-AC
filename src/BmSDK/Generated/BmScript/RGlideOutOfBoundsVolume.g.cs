@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RGlideOutOfBoundsVolume<br/>
-/// (size = 536)
-/// (flags = 8389138)
-/// </summary>
 public partial class RGlideOutOfBoundsVolume : BmSDK.BmGame.RBlockingVolume, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RGlideOutOfBoundsVolume : BmSDK.BmGame.RBlockingVolume, BmS
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_Tick;
-    /// <summary>
-    /// Function: Tick
-    /// </summary>
     public unsafe override void Tick(float DeltaTime)
     {
         if (__name_Tick.Index == 0) __name_Tick = new("Tick");
@@ -93,9 +82,6 @@ public partial class RGlideOutOfBoundsVolume : BmSDK.BmGame.RBlockingVolume, BmS
     }
 
     private static BmSDK.FName __name_Touch;
-    /// <summary>
-    /// Function: Touch
-    /// </summary>
     public unsafe override void Touch(BmSDK.Engine.Actor Other, BmSDK.Engine.PrimitiveComponent OtherComp, System.Numerics.Vector3 HitLocation, System.Numerics.Vector3 HitNormal)
     {
         if (__name_Touch.Index == 0) __name_Touch = new("Touch");
@@ -110,9 +96,6 @@ public partial class RGlideOutOfBoundsVolume : BmSDK.BmGame.RBlockingVolume, BmS
     }
 
     private static BmSDK.FName __name_Bump;
-    /// <summary>
-    /// Function: Bump
-    /// </summary>
     public unsafe override void Bump(BmSDK.Engine.Actor Other, BmSDK.Engine.PrimitiveComponent OtherComp, System.Numerics.Vector3 HitNormal)
     {
         if (__name_Bump.Index == 0) __name_Bump = new("Bump");
@@ -125,42 +108,27 @@ public partial class RGlideOutOfBoundsVolume : BmSDK.BmGame.RBlockingVolume, BmS
         return;
     }
 
-    /// <summary>
-    /// Struct: FGunFireLocator
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 32)]
     public partial record struct FGunFireLocator
     {
-        /// <summary>
-        /// StructProperty: OriginLocationOffset
-        /// </summary>
         public unsafe System.Numerics.Vector3 OriginLocationOffset
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// StructProperty: OriginRotationOffset
-        /// </summary>
         public unsafe BmSDK.Rotator OriginRotationOffset
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Rotator>(Ptr + 12); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 12); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: DelayInSeconds
-        /// </summary>
         public unsafe float DelayInSeconds
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 24); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 24); }; }
         }
 
-        /// <summary>
-        /// ObjectProperty: GunFireParticleSystem
-        /// </summary>
         public unsafe BmSDK.Engine.ParticleSystem GunFireParticleSystem
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.ParticleSystem>(Ptr + 28); }; }
@@ -168,57 +136,36 @@ public partial class RGlideOutOfBoundsVolume : BmSDK.BmGame.RBlockingVolume, BmS
         }
     }
 
-    /// <summary>
-    /// ObjectProperty: TurnAroundMove
-    /// </summary>
     public unsafe BmSDK.BmGame.RSpecialMoveConfig TurnAroundMove
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RSpecialMoveConfig>(Ptr + 484); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 484); }
     }
 
-    /// <summary>
-    /// BoolProperty: PlayGunfireFX
-    /// </summary>
     public unsafe bool PlayGunfireFX
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 488) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 488); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 488); }
     }
 
-    /// <summary>
-    /// FloatProperty: GunFireTimer
-    /// </summary>
     public unsafe float GunFireTimer
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 492); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 492); }
     }
 
-    /// <summary>
-    /// FloatProperty: PreviousGunFireTimer
-    /// </summary>
     public unsafe float PreviousGunFireTimer
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 496); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 496); }
     }
 
-    /// <summary>
-    /// StructProperty: ImpactLocation
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 ImpactLocation
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 500);
 
-    /// <summary>
-    /// StructProperty: ImpactRotation
-    /// </summary>
     public unsafe ref BmSDK.Rotator ImpactRotation
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Rotator>(Ptr + 512);
 
-    /// <summary>
-    /// ArrayProperty: GunFireEffects
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.BmScript.RGlideOutOfBoundsVolume.FGunFireLocator> GunFireEffects
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmScript.RGlideOutOfBoundsVolume.FGunFireLocator>>(Ptr + 524); }

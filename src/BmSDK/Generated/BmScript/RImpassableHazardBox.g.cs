@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RImpassableHazardBox<br/>
-/// (size = 448)
-/// (flags = 8389138)
-/// </summary>
 public partial class RImpassableHazardBox : BmSDK.BmGame.RImpassableHazardBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RImpassableHazardBox : BmSDK.BmGame.RImpassableHazardBase, 
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_CanBasePawn;
-    /// <summary>
-    /// Function: CanBasePawn
-    /// </summary>
     public unsafe override bool CanBasePawn(BmSDK.Engine.Pawn P)
     {
         if (__name_CanBasePawn.Index == 0) __name_CanBasePawn = new("CanBasePawn");
@@ -93,9 +82,6 @@ public partial class RImpassableHazardBox : BmSDK.BmGame.RImpassableHazardBase, 
     }
 
     private static BmSDK.FName __name_Bump;
-    /// <summary>
-    /// Function: Bump
-    /// </summary>
     public unsafe override void Bump(BmSDK.Engine.Actor Other, BmSDK.Engine.PrimitiveComponent OtherComp, System.Numerics.Vector3 HitNormal)
     {
         if (__name_Bump.Index == 0) __name_Bump = new("Bump");
@@ -108,27 +94,18 @@ public partial class RImpassableHazardBox : BmSDK.BmGame.RImpassableHazardBase, 
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: StumbleMove
-    /// </summary>
     public unsafe BmSDK.BmGame.RSpecialMoveConfig StumbleMove
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RSpecialMoveConfig>(Ptr + 432); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 432); }
     }
 
-    /// <summary>
-    /// NameProperty: StumbleAnimation
-    /// </summary>
     public unsafe BmSDK.FName StumbleAnimation
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 436); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 436); }
     }
 
-    /// <summary>
-    /// ObjectProperty: StumbleAnimset
-    /// </summary>
     public unsafe BmSDK.Engine.AnimSet StumbleAnimset
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AnimSet>(Ptr + 444); }

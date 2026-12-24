@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: SplineMeshComponent<br/>
-/// (size = 580)
-/// (flags = 2290094226)
-/// </summary>
 public partial class SplineMeshComponent : BmSDK.Engine.StaticMeshComponent, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,19 +71,19 @@ public partial class SplineMeshComponent : BmSDK.Engine.StaticMeshComponent, BmS
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// StructProperty: SplineParams
+    /// Spline that is used to deform mesh
     /// </summary>
     public unsafe ref BmSDK.Engine.SplineMeshComponent.FSplineMeshParams SplineParams
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.SplineMeshComponent.FSplineMeshParams>(Ptr + 476);
 
     /// <summary>
-    /// StructProperty: SplineXDir
+    /// Axis (in component space) that is used to determine X axis for co-ordinates along spline
     /// </summary>
     public unsafe ref System.Numerics.Vector3 SplineXDir
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 564);
 
     /// <summary>
-    /// BoolProperty: bSmoothInterpRollScale
+    /// If TRUE, will use smooth interpolation (ease in/out) for Scale, Roll, and Offset along this section of spline. If FALSE, uses linear
     /// </summary>
     public unsafe bool bSmoothInterpRollScale
     {
@@ -100,13 +92,14 @@ public partial class SplineMeshComponent : BmSDK.Engine.StaticMeshComponent, BmS
     }
 
     /// <summary>
-    /// Struct: FSplineMeshParams
+    /// Structure that holds info about spline, passed to renderer to deform StaticMesh.
+    /// Also used by Lightmass, so be sure to update Lightmass::FSplineMeshParams and the static lighting code if this changes!
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 88)]
     public partial record struct FSplineMeshParams
     {
         /// <summary>
-        /// StructProperty: StartPos
+        /// Start location of spline, in component space
         /// </summary>
         public unsafe System.Numerics.Vector3 StartPos
         {
@@ -115,7 +108,7 @@ public partial class SplineMeshComponent : BmSDK.Engine.StaticMeshComponent, BmS
         }
 
         /// <summary>
-        /// StructProperty: StartTangent
+        /// Start tangent of spline, in component space
         /// </summary>
         public unsafe System.Numerics.Vector3 StartTangent
         {
@@ -124,7 +117,7 @@ public partial class SplineMeshComponent : BmSDK.Engine.StaticMeshComponent, BmS
         }
 
         /// <summary>
-        /// StructProperty: StartScale
+        /// X and Y scale applied to mesh at start of spline
         /// </summary>
         public unsafe System.Numerics.Vector2 StartScale
         {
@@ -133,7 +126,7 @@ public partial class SplineMeshComponent : BmSDK.Engine.StaticMeshComponent, BmS
         }
 
         /// <summary>
-        /// FloatProperty: StartRoll
+        /// Roll around spline applied at start
         /// </summary>
         public unsafe float StartRoll
         {
@@ -142,7 +135,7 @@ public partial class SplineMeshComponent : BmSDK.Engine.StaticMeshComponent, BmS
         }
 
         /// <summary>
-        /// StructProperty: StartOffset
+        /// Starting offset of the mesh from the spline, in component space
         /// </summary>
         public unsafe System.Numerics.Vector2 StartOffset
         {
@@ -151,7 +144,7 @@ public partial class SplineMeshComponent : BmSDK.Engine.StaticMeshComponent, BmS
         }
 
         /// <summary>
-        /// StructProperty: EndPos
+        /// End location of spline, in component space
         /// </summary>
         public unsafe System.Numerics.Vector3 EndPos
         {
@@ -160,7 +153,7 @@ public partial class SplineMeshComponent : BmSDK.Engine.StaticMeshComponent, BmS
         }
 
         /// <summary>
-        /// StructProperty: EndTangent
+        /// End tangent of spline, in component space
         /// </summary>
         public unsafe System.Numerics.Vector3 EndTangent
         {
@@ -169,7 +162,7 @@ public partial class SplineMeshComponent : BmSDK.Engine.StaticMeshComponent, BmS
         }
 
         /// <summary>
-        /// StructProperty: EndScale
+        /// X and Y scale applied to mesh at end of spline
         /// </summary>
         public unsafe System.Numerics.Vector2 EndScale
         {
@@ -178,7 +171,7 @@ public partial class SplineMeshComponent : BmSDK.Engine.StaticMeshComponent, BmS
         }
 
         /// <summary>
-        /// FloatProperty: EndRoll
+        /// Roll around spline applied at end
         /// </summary>
         public unsafe float EndRoll
         {
@@ -187,7 +180,7 @@ public partial class SplineMeshComponent : BmSDK.Engine.StaticMeshComponent, BmS
         }
 
         /// <summary>
-        /// StructProperty: EndOffset
+        /// Ending offset of the mesh from the spline, in component space
         /// </summary>
         public unsafe System.Numerics.Vector2 EndOffset
         {

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RForensicVisibleEvidence<br/>
-/// (size = 540)
-/// (flags = 8389138)
-/// </summary>
 public partial class RForensicVisibleEvidence : BmSDK.BmGame.RForensicDnaSplatStatic, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RForensicVisibleEvidence : BmSDK.BmGame.RForensicDnaSplatSt
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_show;
-    /// <summary>
-    /// Function: show
-    /// </summary>
     public unsafe override void show(float _show, int ShowMode = default)
     {
         if (__name_show.Index == 0) __name_show = new("show");
@@ -94,9 +83,6 @@ public partial class RForensicVisibleEvidence : BmSDK.BmGame.RForensicDnaSplatSt
     }
 
     private static BmSDK.FName __name_InitialiseDna;
-    /// <summary>
-    /// Function: InitialiseDna
-    /// </summary>
     public unsafe override void InitialiseDna()
     {
         if (__name_InitialiseDna.Index == 0) __name_InitialiseDna = new("InitialiseDna");
@@ -107,9 +93,6 @@ public partial class RForensicVisibleEvidence : BmSDK.BmGame.RForensicDnaSplatSt
     }
 
     private static BmSDK.FName __name_RegisterEvidence;
-    /// <summary>
-    /// Function: RegisterEvidence
-    /// </summary>
     public unsafe override void RegisterEvidence()
     {
         if (__name_RegisterEvidence.Index == 0) __name_RegisterEvidence = new("RegisterEvidence");
@@ -120,9 +103,6 @@ public partial class RForensicVisibleEvidence : BmSDK.BmGame.RForensicDnaSplatSt
     }
 
     private static BmSDK.Function __fn_IsEvidenceInView;
-    /// <summary>
-    /// Function: IsEvidenceInView
-    /// </summary>
     public unsafe virtual bool IsEvidenceInView()
     {
         if (__fn_IsEvidenceInView?.IsValid != true) __fn_IsEvidenceInView = this.FindFunction("IsEvidenceInView", true);
@@ -133,9 +113,6 @@ public partial class RForensicVisibleEvidence : BmSDK.BmGame.RForensicDnaSplatSt
     }
 
     private static BmSDK.FName __name_SetInXrayMode;
-    /// <summary>
-    /// Function: SetInXrayMode
-    /// </summary>
     public unsafe override void SetInXrayMode(bool On, bool bForceOff)
     {
         if (__name_SetInXrayMode.Index == 0) __name_SetInXrayMode = new("SetInXrayMode");
@@ -147,36 +124,24 @@ public partial class RForensicVisibleEvidence : BmSDK.BmGame.RForensicDnaSplatSt
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: scanMat
-    /// </summary>
     public unsafe BmSDK.Engine.MaterialInstanceConstant scanMat
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.MaterialInstanceConstant>(Ptr + 516); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 516); }
     }
 
-    /// <summary>
-    /// ArrayProperty: oldMat
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.MaterialInterface> oldMat
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.MaterialInterface>>(Ptr + 520); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 520); }
     }
 
-    /// <summary>
-    /// ObjectProperty: glowMat
-    /// </summary>
     public unsafe BmSDK.Engine.MaterialInterface glowMat
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.MaterialInterface>(Ptr + 532); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 532); }
     }
 
-    /// <summary>
-    /// IntProperty: currentFoundLevel
-    /// </summary>
     public unsafe int currentFoundLevel
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 536); }

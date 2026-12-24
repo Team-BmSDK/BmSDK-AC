@@ -1,12 +1,9 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: SeqEvent_Destroyed<br/>
-/// (size = 228)
-/// (flags = 134217874)
+/// Event which is activated when an actor is destroyed.
+/// Originator: the Actor that was destroyed.
+/// Instigator: the Actor that was destroyed
 /// </summary>
 public partial class SeqEvent_Destroyed : BmSDK.Engine.SequenceEvent, BmSDK.IGameObject
 {

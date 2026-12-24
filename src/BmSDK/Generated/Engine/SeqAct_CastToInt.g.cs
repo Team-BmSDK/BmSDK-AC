@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: SeqAct_CastToInt<br/>
-/// (size = 216)
-/// (flags = 134226066)
-/// </summary>
 public partial class SeqAct_CastToInt : BmSDK.Engine.SeqAct_SetSequenceVariable, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,7 +71,7 @@ public partial class SeqAct_CastToInt : BmSDK.Engine.SeqAct_SetSequenceVariable,
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// BoolProperty: bTruncate
+    /// If TRUE, the float value will be truncated into the integer rather than rounded into it.
     /// </summary>
     public unsafe bool bTruncate
     {
@@ -87,18 +79,12 @@ public partial class SeqAct_CastToInt : BmSDK.Engine.SeqAct_SetSequenceVariable,
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 204); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 204); }
     }
 
-    /// <summary>
-    /// FloatProperty: Value
-    /// </summary>
     public unsafe float Value
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 208); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 208); }
     }
 
-    /// <summary>
-    /// IntProperty: IntResult
-    /// </summary>
     public unsafe int IntResult
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 212); }

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RMagneticObjectForceField<br/>
-/// (size = 516)
-/// (flags = 142606994)
-/// </summary>
 public partial class RMagneticObjectForceField : BmSDK.Engine.NxRadialForceField, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RMagneticObjectForceField : BmSDK.Engine.NxRadialForceField
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_SetFieldProperties;
-    /// <summary>
-    /// Function: SetFieldProperties
-    /// </summary>
     public unsafe virtual void SetFieldProperties(float Radius, float Strength)
     {
         if (__fn_SetFieldProperties?.IsValid != true) __fn_SetFieldProperties = this.FindFunction("SetFieldProperties", true);
@@ -100,9 +89,6 @@ public partial class RMagneticObjectForceField : BmSDK.Engine.NxRadialForceField
         return;
     }
 
-    /// <summary>
-    /// FloatProperty: FieldStrengthMultiplier
-    /// </summary>
     public unsafe float FieldStrengthMultiplier
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 512); }

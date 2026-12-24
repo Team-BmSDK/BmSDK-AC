@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RBreakablePickupPenguin<br/>
-/// (size = 584)
-/// (flags = 8389138)
-/// </summary>
 public partial class RBreakablePickupPenguin : BmSDK.BmScript.RPenguinTarget, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBreakablePickupPenguin : BmSDK.BmScript.RPenguinTarget, Bm
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_SignalHit;
-    /// <summary>
-    /// Function: SignalHit
-    /// </summary>
     public unsafe override bool SignalHit()
     {
         if (__name_SignalHit.Index == 0) __name_SignalHit = new("SignalHit");
@@ -92,9 +81,6 @@ public partial class RBreakablePickupPenguin : BmSDK.BmScript.RPenguinTarget, Bm
     }
 
     private static BmSDK.FName __name_PostBeginPlay;
-    /// <summary>
-    /// Function: PostBeginPlay
-    /// </summary>
     public unsafe override void PostBeginPlay()
     {
         if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
@@ -105,9 +91,6 @@ public partial class RBreakablePickupPenguin : BmSDK.BmScript.RPenguinTarget, Bm
     }
 
     private static BmSDK.FName __name_GetSecretZone;
-    /// <summary>
-    /// Function: GetSecretZone
-    /// </summary>
     public unsafe override byte GetSecretZone()
     {
         if (__name_GetSecretZone.Index == 0) __name_GetSecretZone = new("GetSecretZone");
@@ -118,9 +101,6 @@ public partial class RBreakablePickupPenguin : BmSDK.BmScript.RPenguinTarget, Bm
     }
 
     private static BmSDK.FName __name_GetSecretPickupIndex;
-    /// <summary>
-    /// Function: GetSecretPickupIndex
-    /// </summary>
     public unsafe override int GetSecretPickupIndex()
     {
         if (__name_GetSecretPickupIndex.Index == 0) __name_GetSecretPickupIndex = new("GetSecretPickupIndex");
@@ -131,9 +111,6 @@ public partial class RBreakablePickupPenguin : BmSDK.BmScript.RPenguinTarget, Bm
     }
 
     private static BmSDK.FName __name_GetSecretSubType;
-    /// <summary>
-    /// Function: GetSecretSubType
-    /// </summary>
     public unsafe override BmSDK.FString GetSecretSubType()
     {
         if (__name_GetSecretSubType.Index == 0) __name_GetSecretSubType = new("GetSecretSubType");
@@ -144,9 +121,6 @@ public partial class RBreakablePickupPenguin : BmSDK.BmScript.RPenguinTarget, Bm
     }
 
     private static BmSDK.FName __name_GetSecretName;
-    /// <summary>
-    /// Function: GetSecretName
-    /// </summary>
     public unsafe override BmSDK.FString GetSecretName()
     {
         if (__name_GetSecretName.Index == 0) __name_GetSecretName = new("GetSecretName");
@@ -157,9 +131,6 @@ public partial class RBreakablePickupPenguin : BmSDK.BmScript.RPenguinTarget, Bm
     }
 
     private static BmSDK.FName __name_IsValidSecret;
-    /// <summary>
-    /// Function: IsValidSecret
-    /// </summary>
     public unsafe override bool IsValidSecret()
     {
         if (__name_IsValidSecret.Index == 0) __name_IsValidSecret = new("IsValidSecret");
@@ -169,36 +140,24 @@ public partial class RBreakablePickupPenguin : BmSDK.BmScript.RPenguinTarget, Bm
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
-    /// <summary>
-    /// ByteProperty: Zone
-    /// </summary>
     public unsafe BmSDK.BmGame.RPersistentData.ERiddlerLocationName Zone
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPersistentData.ERiddlerLocationName>(Ptr + 552); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 552); }
     }
 
-    /// <summary>
-    /// IntProperty: Index
-    /// </summary>
     public unsafe int Index
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 556); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 556); }
     }
 
-    /// <summary>
-    /// StrProperty: pickupUniqueName
-    /// </summary>
     public unsafe BmSDK.FString pickupUniqueName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 560); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 560); }
     }
 
-    /// <summary>
-    /// StrProperty: locatedFlagName
-    /// </summary>
     public unsafe BmSDK.FString locatedFlagName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 572); }

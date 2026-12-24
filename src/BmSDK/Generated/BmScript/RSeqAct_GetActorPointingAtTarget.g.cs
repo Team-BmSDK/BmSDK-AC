@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RSeqAct_GetActorPointingAtTarget<br/>
-/// (size = 216)
-/// (flags = 8210)
-/// </summary>
 public partial class RSeqAct_GetActorPointingAtTarget : BmSDK.Engine.SequenceAction, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RSeqAct_GetActorPointingAtTarget : BmSDK.Engine.SequenceAct
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_GetObjClassVersion;
-    /// <summary>
-    /// Function: GetObjClassVersion
-    /// </summary>
     public unsafe static int GetObjClassVersion()
     {
         if (__fn_GetObjClassVersion?.IsValid != true) __fn_GetObjClassVersion = StaticClass().DefaultObject.FindFunction("GetObjClassVersion", true);
@@ -92,9 +81,6 @@ public partial class RSeqAct_GetActorPointingAtTarget : BmSDK.Engine.SequenceAct
     }
 
     private static BmSDK.FName __name_Activated;
-    /// <summary>
-    /// Function: Activated
-    /// </summary>
     public unsafe override void Activated()
     {
         if (__name_Activated.Index == 0) __name_Activated = new("Activated");
@@ -104,27 +90,18 @@ public partial class RSeqAct_GetActorPointingAtTarget : BmSDK.Engine.SequenceAct
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: StartActor
-    /// </summary>
     public unsafe BmSDK.Engine.Actor StartActor
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Actor>(Ptr + 204); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 204); }
     }
 
-    /// <summary>
-    /// ObjectProperty: EndActor
-    /// </summary>
     public unsafe BmSDK.Engine.Actor EndActor
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Actor>(Ptr + 208); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 208); }
     }
 
-    /// <summary>
-    /// ObjectProperty: PointingActor
-    /// </summary>
     public unsafe BmSDK.BmGame.RDummyTarget_Spawnable PointingActor
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RDummyTarget_Spawnable>(Ptr + 212); }

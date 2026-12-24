@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RAnimUtil_FaceFXOutput<br/>
-/// (size = 76)
-/// (flags = 134217874)
-/// </summary>
 public partial class RAnimUtil_FaceFXOutput : BmSDK.GameObject, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,60 +70,36 @@ public partial class RAnimUtil_FaceFXOutput : BmSDK.GameObject, BmSDK.IGameObjec
         where TComponent : class, Framework.IScriptComponent<RAnimUtil_FaceFXOutput>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// StructProperty: CurrentBlinkState
-    /// </summary>
     public unsafe ref BmSDK.BmGame.RAnimUtil_FaceFXOutput.FBlinkState CurrentBlinkState
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.BmGame.RAnimUtil_FaceFXOutput.FBlinkState>(Ptr + 44);
 
-    /// <summary>
-    /// StructProperty: CurrentLeftEyeRotation
-    /// </summary>
     public unsafe ref BmSDK.BmGame.RAnimUtil.FYawPitch CurrentLeftEyeRotation
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.BmGame.RAnimUtil.FYawPitch>(Ptr + 56);
 
-    /// <summary>
-    /// StructProperty: CurrentRightEyeRotation
-    /// </summary>
     public unsafe ref BmSDK.BmGame.RAnimUtil.FYawPitch CurrentRightEyeRotation
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.BmGame.RAnimUtil.FYawPitch>(Ptr + 64);
 
-    /// <summary>
-    /// BoolProperty: ReduceBlinksAndEyeMovements
-    /// </summary>
     public unsafe bool ReduceBlinksAndEyeMovements
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 72) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 72); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 72); }
     }
 
-    /// <summary>
-    /// Struct: FBlinkState
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 12)]
     public partial record struct FBlinkState
     {
-        /// <summary>
-        /// ByteProperty: SequenceState
-        /// </summary>
         public unsafe BmSDK.BmGame.RAnimUtil_FaceFXOutput.EBlinkSequenceState SequenceState
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RAnimUtil_FaceFXOutput.EBlinkSequenceState>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: RegisterValue
-        /// </summary>
         public unsafe float RegisterValue
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 4); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 4); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: TimeRemaining
-        /// </summary>
         public unsafe float TimeRemaining
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 8); }; }
@@ -139,9 +107,6 @@ public partial class RAnimUtil_FaceFXOutput : BmSDK.GameObject, BmSDK.IGameObjec
         }
     }
 
-    /// <summary>
-    /// Enum: EBlinkSequenceState
-    /// </summary>
     public enum EBlinkSequenceState : byte
     {
         BSS_Waiting = 0,

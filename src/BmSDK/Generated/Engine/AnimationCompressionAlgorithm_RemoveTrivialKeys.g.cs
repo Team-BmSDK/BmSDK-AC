@@ -1,12 +1,9 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: AnimationCompressionAlgorithm_RemoveTrivialKeys<br/>
-/// (size = 72)
-/// (flags = 134217874)
+/// Removes trivial frames -- frames of tracks when position or orientation is constant
+/// over the entire animation -- from the raw animation data. If both position and rotation
+/// go down to a single frame, the time is stripped out as well.
 /// </summary>
 public partial class AnimationCompressionAlgorithm_RemoveTrivialKeys : BmSDK.Engine.AnimationCompressionAlgorithm, BmSDK.IGameObject
 {
@@ -78,18 +75,12 @@ public partial class AnimationCompressionAlgorithm_RemoveTrivialKeys : BmSDK.Eng
         where TComponent : class, Framework.IScriptComponent<AnimationCompressionAlgorithm_RemoveTrivialKeys>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// FloatProperty: MaxPosDiff
-    /// </summary>
     public unsafe float MaxPosDiff
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 64); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 64); }
     }
 
-    /// <summary>
-    /// FloatProperty: MaxAngleDiff
-    /// </summary>
     public unsafe float MaxAngleDiff
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 68); }

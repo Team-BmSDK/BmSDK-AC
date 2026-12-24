@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RAEC_GroupPauseAndLook<br/>
-/// (size = 476)
-/// (flags = 8388626)
-/// </summary>
 public partial class RAEC_GroupPauseAndLook : BmSDK.BmGame.RAEC_SubGroup, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RAEC_GroupPauseAndLook : BmSDK.BmGame.RAEC_SubGroup, BmSDK.
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_TryDisperse;
-    /// <summary>
-    /// Function: TryDisperse
-    /// </summary>
     public unsafe virtual void TryDisperse()
     {
         if (__name_TryDisperse.Index == 0) __name_TryDisperse = new("TryDisperse");
@@ -92,9 +81,6 @@ public partial class RAEC_GroupPauseAndLook : BmSDK.BmGame.RAEC_SubGroup, BmSDK.
     }
 
     private static BmSDK.FName __name_AddToGroup;
-    /// <summary>
-    /// Function: AddToGroup
-    /// </summary>
     public unsafe override void AddToGroup(BmSDK.BmGame.RBMAIController NewCon)
     {
         if (__name_AddToGroup.Index == 0) __name_AddToGroup = new("AddToGroup");
@@ -106,9 +92,6 @@ public partial class RAEC_GroupPauseAndLook : BmSDK.BmGame.RAEC_SubGroup, BmSDK.
     }
 
     private static BmSDK.Function __fn_SetLookPoint;
-    /// <summary>
-    /// Function: SetLookPoint
-    /// </summary>
     public unsafe virtual void SetLookPoint(System.Numerics.Vector3 NewLookPoint)
     {
         if (__fn_SetLookPoint?.IsValid != true) __fn_SetLookPoint = this.FindFunction("SetLookPoint", true);
@@ -120,9 +103,6 @@ public partial class RAEC_GroupPauseAndLook : BmSDK.BmGame.RAEC_SubGroup, BmSDK.
     }
 
     private static BmSDK.Function __fn_SetLookPriority;
-    /// <summary>
-    /// Function: SetLookPriority
-    /// </summary>
     public unsafe virtual void SetLookPriority(int NewPriority, bool bNewForce)
     {
         if (__fn_SetLookPriority?.IsValid != true) __fn_SetLookPriority = this.FindFunction("SetLookPriority", true);
@@ -134,45 +114,30 @@ public partial class RAEC_GroupPauseAndLook : BmSDK.BmGame.RAEC_SubGroup, BmSDK.
         return;
     }
 
-    /// <summary>
-    /// FloatProperty: ReleaseTimer
-    /// </summary>
     public unsafe float ReleaseTimer
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 452); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 452); }
     }
 
-    /// <summary>
-    /// IntProperty: LookPriority
-    /// </summary>
     public unsafe int LookPriority
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 456); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 456); }
     }
 
-    /// <summary>
-    /// BoolProperty: bForceStart
-    /// </summary>
     public unsafe bool bForceStart
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 460) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 460); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 460); }
     }
 
-    /// <summary>
-    /// BoolProperty: bLookPointSet
-    /// </summary>
     public unsafe bool bLookPointSet
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 460) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 460); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 460); }
     }
 
-    /// <summary>
-    /// StructProperty: LookPoint
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 LookPoint
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 464);
 }

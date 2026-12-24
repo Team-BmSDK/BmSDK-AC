@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: InterpTrackAnimControl<br/>
-/// (size = 220)
-/// (flags = 134226066)
-/// </summary>
 public partial class InterpTrackAnimControl : BmSDK.Engine.InterpTrackFloatBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,13 +71,13 @@ public partial class InterpTrackAnimControl : BmSDK.Engine.InterpTrackFloatBase,
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// Struct: FAnimControlTrackKey
+    /// Structure used for holding information for one animation played on the Anim Control track.
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 28)]
     public partial record struct FAnimControlTrackKey
     {
         /// <summary>
-        /// FloatProperty: StartTime
+        /// Position in the Matinee sequence to start playing this animation.
         /// </summary>
         public unsafe float StartTime
         {
@@ -94,7 +86,7 @@ public partial class InterpTrackAnimControl : BmSDK.Engine.InterpTrackFloatBase,
         }
 
         /// <summary>
-        /// NameProperty: AnimSeqName
+        /// Name of AnimSequence to play.
         /// </summary>
         public unsafe BmSDK.FName AnimSeqName
         {
@@ -103,7 +95,7 @@ public partial class InterpTrackAnimControl : BmSDK.Engine.InterpTrackFloatBase,
         }
 
         /// <summary>
-        /// FloatProperty: AnimStartOffset
+        /// Time to start playing AnimSequence at.
         /// </summary>
         public unsafe float AnimStartOffset
         {
@@ -112,7 +104,7 @@ public partial class InterpTrackAnimControl : BmSDK.Engine.InterpTrackFloatBase,
         }
 
         /// <summary>
-        /// FloatProperty: AnimEndOffset
+        /// Time to end playing the AnimSequence at.
         /// </summary>
         public unsafe float AnimEndOffset
         {
@@ -121,7 +113,7 @@ public partial class InterpTrackAnimControl : BmSDK.Engine.InterpTrackFloatBase,
         }
 
         /// <summary>
-        /// FloatProperty: AnimPlayRate
+        /// Playback speed of this animation.
         /// </summary>
         public unsafe float AnimPlayRate
         {
@@ -130,7 +122,7 @@ public partial class InterpTrackAnimControl : BmSDK.Engine.InterpTrackFloatBase,
         }
 
         /// <summary>
-        /// BoolProperty: bLooping
+        /// Should this animation loop.
         /// </summary>
         public unsafe bool bLooping
         {
@@ -139,7 +131,7 @@ public partial class InterpTrackAnimControl : BmSDK.Engine.InterpTrackFloatBase,
         }
 
         /// <summary>
-        /// BoolProperty: bReverse
+        /// Whether to play the animation in reverse or not.
         /// </summary>
         public unsafe bool bReverse
         {
@@ -149,7 +141,7 @@ public partial class InterpTrackAnimControl : BmSDK.Engine.InterpTrackFloatBase,
     }
 
     /// <summary>
-    /// ArrayProperty: AnimSets
+    /// DEPRECATED! USE UInterpGroup::GroupAnimSets instead now.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.AnimSet> AnimSets
     {
@@ -158,7 +150,8 @@ public partial class InterpTrackAnimControl : BmSDK.Engine.InterpTrackFloatBase,
     }
 
     /// <summary>
-    /// NameProperty: SlotName
+    /// Name of slot to use when playing animation. Passed to Actor.
+    /// When multiple tracks use the same slot name, they are each given a different ChannelIndex when SetAnimPosition is called.
     /// </summary>
     public unsafe BmSDK.FName SlotName
     {
@@ -167,7 +160,7 @@ public partial class InterpTrackAnimControl : BmSDK.Engine.InterpTrackFloatBase,
     }
 
     /// <summary>
-    /// ArrayProperty: AnimSeqs
+    /// Track of different animations to play and when to start playing them.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.InterpTrackAnimControl.FAnimControlTrackKey> AnimSeqs
     {
@@ -176,7 +169,7 @@ public partial class InterpTrackAnimControl : BmSDK.Engine.InterpTrackFloatBase,
     }
 
     /// <summary>
-    /// BoolProperty: bEnableRootMotion
+    /// Enable root motion. This only works if you delete Movement Track to avoid conflicts
     /// </summary>
     public unsafe bool bEnableRootMotion
     {
@@ -184,9 +177,6 @@ public partial class InterpTrackAnimControl : BmSDK.Engine.InterpTrackFloatBase,
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 216); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 216); }
     }
 
-    /// <summary>
-    /// BoolProperty: bEnableAutomaticTeleports
-    /// </summary>
     public unsafe bool bEnableAutomaticTeleports
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 216) & 2) != 0; }

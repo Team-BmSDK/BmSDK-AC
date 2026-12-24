@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// ABSTRACT Class: AnimNodeBlendBase<br/>
-/// (size = 225)
-/// (flags = 144703635)
-/// </summary>
 public partial class AnimNodeBlendBase : BmSDK.Engine.AnimNode, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -74,9 +66,6 @@ public partial class AnimNodeBlendBase : BmSDK.Engine.AnimNode, BmSDK.IGameObjec
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_StopAnim;
-    /// <summary>
-    /// Function: StopAnim
-    /// </summary>
     public unsafe override void StopAnim()
     {
         if (__name_StopAnim.Index == 0) __name_StopAnim = new("StopAnim");
@@ -94,9 +83,6 @@ public partial class AnimNodeBlendBase : BmSDK.Engine.AnimNode, BmSDK.IGameObjec
     }
 
     private static BmSDK.FName __name_PlayAnim;
-    /// <summary>
-    /// Function: PlayAnim
-    /// </summary>
     public unsafe override void PlayAnim(bool bLoop = default, float Rate = default, float StartTime = default)
     {
         if (__name_PlayAnim.Index == 0) __name_PlayAnim = new("PlayAnim");
@@ -117,7 +103,7 @@ public partial class AnimNodeBlendBase : BmSDK.Engine.AnimNode, BmSDK.IGameObjec
     }
 
     /// <summary>
-    /// ArrayProperty: Children
+    /// Array of children AnimNodes. These will be blended together and the results returned by GetBoneAtoms.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.AnimNodeBlendBase.FAnimBlendChild> Children
     {
@@ -126,7 +112,7 @@ public partial class AnimNodeBlendBase : BmSDK.Engine.AnimNode, BmSDK.IGameObjec
     }
 
     /// <summary>
-    /// BoolProperty: bFixNumChildren
+    /// Whether children connectors (ie elements of the Children array) may be added/removed.
     /// </summary>
     public unsafe bool bFixNumChildren
     {
@@ -135,7 +121,7 @@ public partial class AnimNodeBlendBase : BmSDK.Engine.AnimNode, BmSDK.IGameObjec
     }
 
     /// <summary>
-    /// ByteProperty: BlendType
+    /// Type of animation blending. Affects how the weight interpolates.
     /// </summary>
     public unsafe BmSDK.GameObject.AlphaBlendType BlendType
     {
@@ -144,13 +130,13 @@ public partial class AnimNodeBlendBase : BmSDK.Engine.AnimNode, BmSDK.IGameObjec
     }
 
     /// <summary>
-    /// Struct: FAnimBlendChild
+    /// Link to a child AnimNode.
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 28)]
     public partial record struct FAnimBlendChild
     {
         /// <summary>
-        /// NameProperty: Name
+        /// Name of link.
         /// </summary>
         public unsafe BmSDK.FName Name
         {
@@ -159,7 +145,7 @@ public partial class AnimNodeBlendBase : BmSDK.Engine.AnimNode, BmSDK.IGameObjec
         }
 
         /// <summary>
-        /// ObjectProperty: Anim
+        /// Child AnimNode.
         /// </summary>
         public unsafe BmSDK.Engine.AnimNode Anim
         {
@@ -168,7 +154,7 @@ public partial class AnimNodeBlendBase : BmSDK.Engine.AnimNode, BmSDK.IGameObjec
         }
 
         /// <summary>
-        /// FloatProperty: Weight
+        /// Weight with which this child will be blended in. Sum of all weights in the Children array must be 1.0
         /// </summary>
         public unsafe float Weight
         {
@@ -177,7 +163,7 @@ public partial class AnimNodeBlendBase : BmSDK.Engine.AnimNode, BmSDK.IGameObjec
         }
 
         /// <summary>
-        /// FloatProperty: BlendWeight
+        /// Weight used for blending. See AnimBlendType.
         /// </summary>
         public unsafe float BlendWeight
         {
@@ -186,7 +172,9 @@ public partial class AnimNodeBlendBase : BmSDK.Engine.AnimNode, BmSDK.IGameObjec
         }
 
         /// <summary>
-        /// BoolProperty: bMirrorSkeleton
+        /// Whether this child's skeleton should be mirrored.
+        /// Do not use this lightly, mirroring is rather expensive.
+        /// So minimize the number of times mirroring is done in the tree.
         /// </summary>
         public unsafe bool bMirrorSkeleton
         {
@@ -195,7 +183,7 @@ public partial class AnimNodeBlendBase : BmSDK.Engine.AnimNode, BmSDK.IGameObjec
         }
 
         /// <summary>
-        /// BoolProperty: bIsAdditive
+        /// Is Children Additive Animation.
         /// </summary>
         public unsafe bool bIsAdditive
         {
@@ -204,7 +192,7 @@ public partial class AnimNodeBlendBase : BmSDK.Engine.AnimNode, BmSDK.IGameObjec
         }
 
         /// <summary>
-        /// IntProperty: DrawY
+        /// For editor use.
         /// </summary>
         public unsafe int DrawY
         {

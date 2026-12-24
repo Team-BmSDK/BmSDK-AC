@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RSpecialMoveInstance_CatchLedge<br/>
-/// (size = 664)
-/// (flags = 142606482)
-/// </summary>
 public partial class RSpecialMoveInstance_CatchLedge : BmSDK.BmGame.RSpecialMoveInstance_RelativeAnimMove, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RSpecialMoveInstance_CatchLedge : BmSDK.BmGame.RSpecialMove
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_LandFinished;
-    /// <summary>
-    /// Function: LandFinished
-    /// </summary>
     public unsafe override void LandFinished()
     {
         if (__name_LandFinished.Index == 0) __name_LandFinished = new("LandFinished");
@@ -92,9 +81,6 @@ public partial class RSpecialMoveInstance_CatchLedge : BmSDK.BmGame.RSpecialMove
     }
 
     private static BmSDK.Function __fn_ReachedDest;
-    /// <summary>
-    /// Function: ReachedDest
-    /// </summary>
     public unsafe virtual void ReachedDest()
     {
         if (__fn_ReachedDest?.IsValid != true) __fn_ReachedDest = this.FindFunction("ReachedDest", true);
@@ -105,9 +91,6 @@ public partial class RSpecialMoveInstance_CatchLedge : BmSDK.BmGame.RSpecialMove
     }
 
     private static BmSDK.FName __name_CancelSpecialMove;
-    /// <summary>
-    /// Function: CancelSpecialMove
-    /// </summary>
     public unsafe override void CancelSpecialMove(BmSDK.BmGame.RSpecialMoveConfig NextSpecialMove)
     {
         if (__name_CancelSpecialMove.Index == 0) __name_CancelSpecialMove = new("CancelSpecialMove");
@@ -119,9 +102,6 @@ public partial class RSpecialMoveInstance_CatchLedge : BmSDK.BmGame.RSpecialMove
     }
 
     private static BmSDK.FName __name_FinishSpecialMove;
-    /// <summary>
-    /// Function: FinishSpecialMove
-    /// </summary>
     public unsafe override void FinishSpecialMove()
     {
         if (__name_FinishSpecialMove.Index == 0) __name_FinishSpecialMove = new("FinishSpecialMove");
@@ -132,9 +112,6 @@ public partial class RSpecialMoveInstance_CatchLedge : BmSDK.BmGame.RSpecialMove
     }
 
     private static BmSDK.FName __name_TriggerSpecialMove;
-    /// <summary>
-    /// Function: TriggerSpecialMove
-    /// </summary>
     public unsafe override void TriggerSpecialMove(BmSDK.BmGame.RPawnPlayer.FEnvironmentSpecialMoveLocator Loc)
     {
         if (__name_TriggerSpecialMove.Index == 0) __name_TriggerSpecialMove = new("TriggerSpecialMove");
@@ -146,9 +123,6 @@ public partial class RSpecialMoveInstance_CatchLedge : BmSDK.BmGame.RSpecialMove
     }
 
     private static BmSDK.FName __name_PickRandomAnim;
-    /// <summary>
-    /// Function: PickRandomAnim
-    /// </summary>
     public unsafe override void PickRandomAnim()
     {
         if (__name_PickRandomAnim.Index == 0) __name_PickRandomAnim = new("PickRandomAnim");
@@ -158,9 +132,6 @@ public partial class RSpecialMoveInstance_CatchLedge : BmSDK.BmGame.RSpecialMove
         return;
     }
 
-    /// <summary>
-    /// StructProperty: AnimStartLocation
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 AnimStartLocation
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 652);
 }

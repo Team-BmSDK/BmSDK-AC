@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: CameraActor<br/>
-/// (size = 852)
-/// (flags = 142606994)
-/// </summary>
 public partial class CameraActor : BmSDK.Engine.Actor, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -80,8 +72,15 @@ public partial class CameraActor : BmSDK.Engine.Actor, BmSDK.IGameObject
 
     private static BmSDK.FName __name_DisplayDebug;
     /// <summary>
-    /// Function: DisplayDebug
+    /// list important CameraActor variables on canvas. HUD will call DisplayDebug() on the current ViewTarget when
+    /// the ShowDebug exec is used
+    /// <para/>
+    /// Input: out_YL - Height of the current font
+    /// Input: out_YPos - Y position on Canvas. out_YPos += out_YL, gives position to draw text for next debug line.
     /// </summary>
+    /// <param name="HUD">
+    /// HUD with canvas to draw on
+    /// </param>
     public unsafe override void DisplayDebug(BmSDK.Engine.HUD HUD, out float out_YL, out float out_YPos)
     {
         if (__name_DisplayDebug.Index == 0) __name_DisplayDebug = new("DisplayDebug");
@@ -96,7 +95,8 @@ public partial class CameraActor : BmSDK.Engine.Actor, BmSDK.IGameObject
 
     private static BmSDK.FName __name_GetCameraView;
     /// <summary>
-    /// Function: GetCameraView
+    /// Returns camera's Point of View.
+    /// Called by Camera.uc class. Subclass and postprocess to add any effects.
     /// </summary>
     public unsafe virtual void GetCameraView(float DeltaTime, out BmSDK.GameObject.FTPOV OutPOV)
     {
@@ -109,90 +109,60 @@ public partial class CameraActor : BmSDK.Engine.Actor, BmSDK.IGameObject
         return;
     }
 
-    /// <summary>
-    /// BoolProperty: bConstrainAspectRatio
-    /// </summary>
     public unsafe bool bConstrainAspectRatio
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 428) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 428); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 428); }
     }
 
-    /// <summary>
-    /// BoolProperty: bCamOverridePostProcess
-    /// </summary>
     public unsafe bool bCamOverridePostProcess
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 428) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 428); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 428); }
     }
 
-    /// <summary>
-    /// BoolProperty: bOverrideDOF
-    /// </summary>
     public unsafe bool bOverrideDOF
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 428) & 4) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 428); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 428); }
     }
 
-    /// <summary>
-    /// BoolProperty: bOverrideMotionBlur
-    /// </summary>
     public unsafe bool bOverrideMotionBlur
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 428) & 8) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 428); var newMask = value ? (currentMask | 8) : (currentMask & ~8); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 428); }
     }
 
-    /// <summary>
-    /// BoolProperty: bOverrideBloom
-    /// </summary>
     public unsafe bool bOverrideBloom
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 428) & 16) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 428); var newMask = value ? (currentMask | 16) : (currentMask & ~16); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 428); }
     }
 
-    /// <summary>
-    /// BoolProperty: bOverrideScene
-    /// </summary>
     public unsafe bool bOverrideScene
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 428) & 32) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 428); var newMask = value ? (currentMask | 32) : (currentMask & ~32); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 428); }
     }
 
-    /// <summary>
-    /// BoolProperty: bOverrideAtmospherics
-    /// </summary>
     public unsafe bool bOverrideAtmospherics
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 428) & 64) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 428); var newMask = value ? (currentMask | 64) : (currentMask & ~64); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 428); }
     }
 
-    /// <summary>
-    /// BoolProperty: bCamActorSoundStillAtPlayer
-    /// </summary>
     public unsafe bool bCamActorSoundStillAtPlayer
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 428) & 128) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 428); var newMask = value ? (currentMask | 128) : (currentMask & ~128); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 428); }
     }
 
-    /// <summary>
-    /// FloatProperty: AspectRatio
-    /// </summary>
     public unsafe float AspectRatio
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 432); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 432); }
     }
 
-    /// <summary>
-    /// FloatProperty: FOVAngle
-    /// </summary>
     public unsafe float FOVAngle
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 436); }
@@ -200,7 +170,7 @@ public partial class CameraActor : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: CamOverridePostProcessAlpha
+    /// Blend value for CamOverridePostProcess. 0.f means it's ignored, 1.f means use it exclusively.
     /// </summary>
     public unsafe float CamOverridePostProcessAlpha
     {
@@ -208,24 +178,15 @@ public partial class CameraActor : BmSDK.Engine.Actor, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 440); }
     }
 
-    /// <summary>
-    /// StructProperty: CamOverridePostProcess
-    /// </summary>
     public unsafe ref BmSDK.Engine.PostProcessVolume.FPostProcessSettings CamOverridePostProcess
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.PostProcessVolume.FPostProcessSettings>(Ptr + 444);
 
-    /// <summary>
-    /// ComponentProperty: DrawFrustum
-    /// </summary>
     public unsafe BmSDK.Engine.DrawFrustumComponent DrawFrustum
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.DrawFrustumComponent>(Ptr + 844); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 844); }
     }
 
-    /// <summary>
-    /// ComponentProperty: MeshComp
-    /// </summary>
     public unsafe BmSDK.Engine.StaticMeshComponent MeshComp
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.StaticMeshComponent>(Ptr + 848); }

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: SeqVar_Object<br/>
-/// (size = 156)
-/// (flags = 134217874)
-/// </summary>
 public partial class SeqVar_Object : BmSDK.Engine.SequenceVariable, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -80,7 +72,7 @@ public partial class SeqVar_Object : BmSDK.Engine.SequenceVariable, BmSDK.IGameO
 
     private static BmSDK.FName __name_SetObjectValue;
     /// <summary>
-    /// Function: SetObjectValue
+    /// sets the object this variable points to
     /// </summary>
     public unsafe virtual void SetObjectValue(BmSDK.GameObject NewValue)
     {
@@ -94,7 +86,8 @@ public partial class SeqVar_Object : BmSDK.Engine.SequenceVariable, BmSDK.IGameO
 
     private static BmSDK.FName __name_GetObjectValue;
     /// <summary>
-    /// Function: GetObjectValue
+    /// returns the object this variable is currently pointing to
+    /// if this variable represents a list of objects, only returns the first one
     /// </summary>
     public unsafe virtual BmSDK.GameObject GetObjectValue()
     {
@@ -105,9 +98,6 @@ public partial class SeqVar_Object : BmSDK.Engine.SequenceVariable, BmSDK.IGameO
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.GameObject>(paramsPtr + 0);
     }
 
-    /// <summary>
-    /// ObjectProperty: ObjValue
-    /// </summary>
     public unsafe BmSDK.GameObject ObjValue
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.GameObject>(Ptr + 128); }
@@ -115,14 +105,11 @@ public partial class SeqVar_Object : BmSDK.Engine.SequenceVariable, BmSDK.IGameO
     }
 
     /// <summary>
-    /// StructProperty: ActorLocation
+    /// Local copy of the actor location, used as a dummy when treating an Actor as a vector, to prevent accidental writes to the Actor location
     /// </summary>
     public unsafe ref System.Numerics.Vector3 ActorLocation
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 132);
 
-    /// <summary>
-    /// ArrayProperty: SupportedClasses
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Class> SupportedClasses
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Class>>(Ptr + 144); }

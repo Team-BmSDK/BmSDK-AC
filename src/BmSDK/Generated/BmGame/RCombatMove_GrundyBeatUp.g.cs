@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RCombatMove_GrundyBeatUp<br/>
-/// (size = 1048)
-/// (flags = 8388626)
-/// </summary>
 public partial class RCombatMove_GrundyBeatUp : BmSDK.BmGame.RCombatMove_BatmanStrike, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RCombatMove_GrundyBeatUp : BmSDK.BmGame.RCombatMove_BatmanS
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_CanPerformNextComboMove;
-    /// <summary>
-    /// Function: CanPerformNextComboMove
-    /// </summary>
     public unsafe override bool CanPerformNextComboMove(bool bSpecialMove = default, bool bStrike = default)
     {
         if (__name_CanPerformNextComboMove.Index == 0) __name_CanPerformNextComboMove = new("CanPerformNextComboMove");
@@ -94,9 +83,6 @@ public partial class RCombatMove_GrundyBeatUp : BmSDK.BmGame.RCombatMove_BatmanS
     }
 
     private static BmSDK.FName __name_PreventedWalkingOverLedge;
-    /// <summary>
-    /// Function: PreventedWalkingOverLedge
-    /// </summary>
     public unsafe override void PreventedWalkingOverLedge(BmSDK.BmGame.RPawnCombat PawnAtLedge)
     {
         if (__name_PreventedWalkingOverLedge.Index == 0) __name_PreventedWalkingOverLedge = new("PreventedWalkingOverLedge");
@@ -108,9 +94,6 @@ public partial class RCombatMove_GrundyBeatUp : BmSDK.BmGame.RCombatMove_BatmanS
     }
 
     private static BmSDK.FName __name_ForceHitTarget;
-    /// <summary>
-    /// Function: ForceHitTarget
-    /// </summary>
     public unsafe override void ForceHitTarget()
     {
         if (__name_ForceHitTarget.Index == 0) __name_ForceHitTarget = new("ForceHitTarget");
@@ -121,9 +104,6 @@ public partial class RCombatMove_GrundyBeatUp : BmSDK.BmGame.RCombatMove_BatmanS
     }
 
     private static BmSDK.FName __name_SetStrikeInfo;
-    /// <summary>
-    /// Function: SetStrikeInfo
-    /// </summary>
     public unsafe override int SetStrikeInfo()
     {
         if (__name_SetStrikeInfo.Index == 0) __name_SetStrikeInfo = new("SetStrikeInfo");
@@ -134,9 +114,6 @@ public partial class RCombatMove_GrundyBeatUp : BmSDK.BmGame.RCombatMove_BatmanS
     }
 
     private static BmSDK.FName __name_GetStrikeTargetLocation;
-    /// <summary>
-    /// Function: GetStrikeTargetLocation
-    /// </summary>
     public unsafe override System.Numerics.Vector3 GetStrikeTargetLocation()
     {
         if (__name_GetStrikeTargetLocation.Index == 0) __name_GetStrikeTargetLocation = new("GetStrikeTargetLocation");
@@ -147,9 +124,6 @@ public partial class RCombatMove_GrundyBeatUp : BmSDK.BmGame.RCombatMove_BatmanS
     }
 
     private static BmSDK.FName __name_ShouldIncCombo;
-    /// <summary>
-    /// Function: ShouldIncCombo
-    /// </summary>
     public unsafe override bool ShouldIncCombo(out int ComboIncrease, out int SpecialMoveCountIncrease)
     {
         if (__name_ShouldIncCombo.Index == 0) __name_ShouldIncCombo = new("ShouldIncCombo");
@@ -162,9 +136,6 @@ public partial class RCombatMove_GrundyBeatUp : BmSDK.BmGame.RCombatMove_BatmanS
     }
 
     private static BmSDK.FName __name_Initialise;
-    /// <summary>
-    /// Function: Initialise
-    /// </summary>
     public unsafe override void Initialise()
     {
         if (__name_Initialise.Index == 0) __name_Initialise = new("Initialise");
@@ -174,27 +145,18 @@ public partial class RCombatMove_GrundyBeatUp : BmSDK.BmGame.RCombatMove_BatmanS
         return;
     }
 
-    /// <summary>
-    /// BoolProperty: bInUppercut
-    /// </summary>
     public unsafe bool bInUppercut
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1036) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1036); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 1036); }
     }
 
-    /// <summary>
-    /// IntProperty: targetYawOffset
-    /// </summary>
     public unsafe int targetYawOffset
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1040); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1040); }
     }
 
-    /// <summary>
-    /// IntProperty: targetDistOffset
-    /// </summary>
     public unsafe int targetDistOffset
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1044); }

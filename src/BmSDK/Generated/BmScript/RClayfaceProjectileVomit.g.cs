@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RClayfaceProjectileVomit<br/>
-/// (size = 560)
-/// (flags = 8388626)
-/// </summary>
 public partial class RClayfaceProjectileVomit : BmSDK.BmScript.RClayfaceProjectile, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RClayfaceProjectileVomit : BmSDK.BmScript.RClayfaceProjecti
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_HurtThug;
-    /// <summary>
-    /// Function: HurtThug
-    /// </summary>
     public unsafe virtual void HurtThug(BmSDK.BmGame.RPawnVillain Drone)
     {
         if (__fn_HurtThug?.IsValid != true) __fn_HurtThug = this.FindFunction("HurtThug", true);
@@ -93,9 +82,6 @@ public partial class RClayfaceProjectileVomit : BmSDK.BmScript.RClayfaceProjecti
     }
 
     private static BmSDK.FName __name_CheckDistanceToTargets;
-    /// <summary>
-    /// Function: CheckDistanceToTargets
-    /// </summary>
     public unsafe override void CheckDistanceToTargets()
     {
         if (__name_CheckDistanceToTargets.Index == 0) __name_CheckDistanceToTargets = new("CheckDistanceToTargets");
@@ -105,9 +91,6 @@ public partial class RClayfaceProjectileVomit : BmSDK.BmScript.RClayfaceProjecti
         return;
     }
 
-    /// <summary>
-    /// BoolProperty: bHitBm
-    /// </summary>
     public unsafe bool bHitBm
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 556) & 1) != 0; }

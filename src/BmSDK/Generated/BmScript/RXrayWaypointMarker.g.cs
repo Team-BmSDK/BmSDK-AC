@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RXrayWaypointMarker<br/>
-/// (size = 572)
-/// (flags = 8389138)
-/// </summary>
 public partial class RXrayWaypointMarker : BmSDK.BmGame.RXrayInterpActor, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RXrayWaypointMarker : BmSDK.BmGame.RXrayInterpActor, BmSDK.
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_OnToggleHidden;
-    /// <summary>
-    /// Function: OnToggleHidden
-    /// </summary>
     public unsafe override void OnToggleHidden(BmSDK.Engine.SeqAct_ToggleHidden Action)
     {
         if (__name_OnToggleHidden.Index == 0) __name_OnToggleHidden = new("OnToggleHidden");
@@ -93,9 +82,6 @@ public partial class RXrayWaypointMarker : BmSDK.BmGame.RXrayInterpActor, BmSDK.
     }
 
     private static BmSDK.FName __name_Tick;
-    /// <summary>
-    /// Function: Tick
-    /// </summary>
     public unsafe override void Tick(float DeltaTime)
     {
         if (__name_Tick.Index == 0) __name_Tick = new("Tick");
@@ -107,9 +93,6 @@ public partial class RXrayWaypointMarker : BmSDK.BmGame.RXrayInterpActor, BmSDK.
     }
 
     private static BmSDK.FName __name_SetInXrayMode;
-    /// <summary>
-    /// Function: SetInXrayMode
-    /// </summary>
     public unsafe override void SetInXrayMode(bool On, bool bForceOff)
     {
         if (__name_SetInXrayMode.Index == 0) __name_SetInXrayMode = new("SetInXrayMode");
@@ -121,27 +104,18 @@ public partial class RXrayWaypointMarker : BmSDK.BmGame.RXrayInterpActor, BmSDK.
         return;
     }
 
-    /// <summary>
-    /// BoolProperty: bSuperHidden
-    /// </summary>
     public unsafe bool bSuperHidden
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 564) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 564); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 564); }
     }
 
-    /// <summary>
-    /// BoolProperty: bLastXRayCall
-    /// </summary>
     public unsafe bool bLastXRayCall
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 564) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 564); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 564); }
     }
 
-    /// <summary>
-    /// ComponentProperty: ParticleFX
-    /// </summary>
     public unsafe BmSDK.Engine.ParticleSystemComponent ParticleFX
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.ParticleSystemComponent>(Ptr + 568); }

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: TerrainComponent<br/>
-/// (size = 520)
-/// (flags = 2290090130)
-/// </summary>
 public partial class TerrainComponent : BmSDK.Engine.PrimitiveComponent, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,14 +71,11 @@ public partial class TerrainComponent : BmSDK.Engine.PrimitiveComponent, BmSDK.I
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// Struct: FTerrainBVTree
+    /// Place holder structure that mirrors the byte size needed for a BV tree.
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 12)]
     public partial record struct FTerrainBVTree
     {
-        /// <summary>
-        /// ArrayProperty: Nodes
-        /// </summary>
         public unsafe BmSDK.TArray<int> Nodes
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<int>>(Ptr + 0); }; }
@@ -94,24 +83,15 @@ public partial class TerrainComponent : BmSDK.Engine.PrimitiveComponent, BmSDK.I
         }
     }
 
-    /// <summary>
-    /// Struct: FTerrainMaterialMask
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 12)]
     public partial record struct FTerrainMaterialMask
     {
-        /// <summary>
-        /// StructProperty: BitMask
-        /// </summary>
         public unsafe ulong BitMask
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<ulong>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// IntProperty: NumBits
-        /// </summary>
         public unsafe int NumBits
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 8); }; }
@@ -119,33 +99,21 @@ public partial class TerrainComponent : BmSDK.Engine.PrimitiveComponent, BmSDK.I
         }
     }
 
-    /// <summary>
-    /// Struct: FTerrainPatchBounds
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 12)]
     public partial record struct FTerrainPatchBounds
     {
-        /// <summary>
-        /// FloatProperty: MinHeight
-        /// </summary>
         public unsafe float MinHeight
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: MaxHeight
-        /// </summary>
         public unsafe float MaxHeight
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 4); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 4); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: MaxDisplacement
-        /// </summary>
         public unsafe float MaxDisplacement
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 8); }; }
@@ -154,7 +122,7 @@ public partial class TerrainComponent : BmSDK.Engine.PrimitiveComponent, BmSDK.I
     }
 
     /// <summary>
-    /// ArrayProperty: ShadowMaps
+    /// INTERNAL: Array of shadow map data applied to the terrain component.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.ShadowMap2D> ShadowMaps
     {
@@ -163,7 +131,7 @@ public partial class TerrainComponent : BmSDK.Engine.PrimitiveComponent, BmSDK.I
     }
 
     /// <summary>
-    /// ArrayProperty: IrrelevantLights
+    /// INTERNAL: Array of lights that don't apply to the terrain component.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.GameObject.FGuid> IrrelevantLights
     {
@@ -171,45 +139,30 @@ public partial class TerrainComponent : BmSDK.Engine.PrimitiveComponent, BmSDK.I
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 416); }
     }
 
-    /// <summary>
-    /// StructProperty: TerrainObject
-    /// </summary>
     public unsafe System.IntPtr TerrainObject
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<System.IntPtr>(Ptr + 428); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 428); }
     }
 
-    /// <summary>
-    /// IntProperty: SectionBaseX
-    /// </summary>
     public unsafe int SectionBaseX
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 432); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 432); }
     }
 
-    /// <summary>
-    /// IntProperty: SectionBaseY
-    /// </summary>
     public unsafe int SectionBaseY
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 436); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 436); }
     }
 
-    /// <summary>
-    /// IntProperty: SectionSizeX
-    /// </summary>
     public unsafe int SectionSizeX
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 440); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 440); }
     }
 
-    /// <summary>
-    /// IntProperty: SectionSizeY
-    /// </summary>
     public unsafe int SectionSizeY
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 444); }
@@ -217,7 +170,7 @@ public partial class TerrainComponent : BmSDK.Engine.PrimitiveComponent, BmSDK.I
     }
 
     /// <summary>
-    /// IntProperty: TrueSectionSizeX
+    /// The actual section size in vertices...
     /// </summary>
     public unsafe int TrueSectionSizeX
     {
@@ -225,42 +178,27 @@ public partial class TerrainComponent : BmSDK.Engine.PrimitiveComponent, BmSDK.I
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 448); }
     }
 
-    /// <summary>
-    /// IntProperty: TrueSectionSizeY
-    /// </summary>
     public unsafe int TrueSectionSizeY
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 452); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 452); }
     }
 
-    /// <summary>
-    /// StructProperty: LightMap
-    /// </summary>
     public unsafe ref BmSDK.Engine.EngineTypes.FLightMapRef LightMap
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.EngineTypes.FLightMapRef>(Ptr + 456);
 
-    /// <summary>
-    /// ArrayProperty: PatchBounds
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.TerrainComponent.FTerrainPatchBounds> PatchBounds
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.TerrainComponent.FTerrainPatchBounds>>(Ptr + 460); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 460); }
     }
 
-    /// <summary>
-    /// ArrayProperty: BatchMaterials
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.TerrainComponent.FTerrainMaterialMask> BatchMaterials
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.TerrainComponent.FTerrainMaterialMask>>(Ptr + 472); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 472); }
     }
 
-    /// <summary>
-    /// IntProperty: FullBatch
-    /// </summary>
     public unsafe int FullBatch
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 484); }
@@ -268,13 +206,14 @@ public partial class TerrainComponent : BmSDK.Engine.PrimitiveComponent, BmSDK.I
     }
 
     /// <summary>
-    /// StructProperty: BVTree
+    /// Used for in-game collision tests against terrain.
     /// </summary>
     public unsafe ref BmSDK.Engine.TerrainComponent.FTerrainBVTree BVTree
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.TerrainComponent.FTerrainBVTree>(Ptr + 488);
 
     /// <summary>
-    /// ArrayProperty: CollisionVertices
+    /// This is a low poly version of the terrain vertices in world space. The
+    /// triangle data is created based upon Terrain-&gt;CollisionTesselationLevel
     /// </summary>
     public unsafe BmSDK.TArray<System.Numerics.Vector3> CollisionVertices
     {
@@ -283,7 +222,7 @@ public partial class TerrainComponent : BmSDK.Engine.PrimitiveComponent, BmSDK.I
     }
 
     /// <summary>
-    /// StructProperty: RBHeightfield
+    /// Physics engine version of heightfield data.
     /// </summary>
     public unsafe System.IntPtr RBHeightfield
     {
@@ -292,7 +231,7 @@ public partial class TerrainComponent : BmSDK.Engine.PrimitiveComponent, BmSDK.I
     }
 
     /// <summary>
-    /// BoolProperty: bDisplayCollisionLevel
+    /// Indicates the the terrain collision level should be rendered.
     /// </summary>
     public unsafe bool bDisplayCollisionLevel
     {

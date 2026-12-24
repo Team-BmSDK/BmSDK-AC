@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.WinDrv;
 
-/// <summary>
-/// Class: XnaForceFeedbackManager<br/>
-/// (size = 68)
-/// (flags = 268435596)
-/// </summary>
 public partial class XnaForceFeedbackManager : BmSDK.Engine.ForceFeedbackManager, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

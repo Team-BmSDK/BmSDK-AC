@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RShieldRas_StatueBase<br/>
-/// (size = 432)
-/// (flags = 8388626)
-/// </summary>
 public partial class RShieldRas_StatueBase : BmSDK.Engine.Actor, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RShieldRas_StatueBase : BmSDK.Engine.Actor, BmSDK.IGameObje
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_IsBlocked;
-    /// <summary>
-    /// Function: IsBlocked
-    /// </summary>
     public unsafe virtual bool IsBlocked(System.Numerics.Vector3 HitLocation, System.Numerics.Vector3 HitNormal)
     {
         if (__name_IsBlocked.Index == 0) __name_IsBlocked = new("IsBlocked");
@@ -93,9 +82,6 @@ public partial class RShieldRas_StatueBase : BmSDK.Engine.Actor, BmSDK.IGameObje
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 24);
     }
 
-    /// <summary>
-    /// ComponentProperty: StatueMeshComp
-    /// </summary>
     public unsafe BmSDK.Engine.StaticMeshComponent StatueMeshComp
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.StaticMeshComponent>(Ptr + 428); }

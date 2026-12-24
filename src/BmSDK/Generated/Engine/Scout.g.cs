@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: Scout<br/>
-/// (size = 1236)
-/// (flags = 142606526)
+/// Scout used for path generation.
 /// </summary>
 public partial class Scout : BmSDK.Engine.Pawn, BmSDK.IGameObject
 {
@@ -79,9 +74,6 @@ public partial class Scout : BmSDK.Engine.Pawn, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_PreBeginPlay;
-    /// <summary>
-    /// Function: PreBeginPlay
-    /// </summary>
     public unsafe override void PreBeginPlay()
     {
         if (__name_PreBeginPlay.Index == 0) __name_PreBeginPlay = new("PreBeginPlay");
@@ -92,7 +84,7 @@ public partial class Scout : BmSDK.Engine.Pawn, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: PathSizes
+    /// dimensions of reach specs to test for
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.Scout.FPathSizeInfo> PathSizes
     {
@@ -100,54 +92,36 @@ public partial class Scout : BmSDK.Engine.Pawn, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1092); }
     }
 
-    /// <summary>
-    /// FloatProperty: TestJumpZ
-    /// </summary>
     public unsafe float TestJumpZ
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 1104); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1104); }
     }
 
-    /// <summary>
-    /// FloatProperty: TestGroundSpeed
-    /// </summary>
     public unsafe float TestGroundSpeed
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 1108); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1108); }
     }
 
-    /// <summary>
-    /// FloatProperty: TestMaxFallSpeed
-    /// </summary>
     public unsafe float TestMaxFallSpeed
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 1112); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1112); }
     }
 
-    /// <summary>
-    /// FloatProperty: TestFallSpeed
-    /// </summary>
     public unsafe float TestFallSpeed
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 1116); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1116); }
     }
 
-    /// <summary>
-    /// FloatProperty: MaxLandingVelocity
-    /// </summary>
     public unsafe float MaxLandingVelocity
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 1120); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1120); }
     }
 
-    /// <summary>
-    /// IntProperty: MinNumPlayerStarts
-    /// </summary>
     public unsafe int MinNumPlayerStarts
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1124); }
@@ -155,7 +129,7 @@ public partial class Scout : BmSDK.Engine.Pawn, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ClassProperty: DefaultReachSpecClass
+    /// Specifies the default class to use when constructing reachspecs connecting NavigationPoints
     /// </summary>
     public unsafe BmSDK.Class DefaultReachSpecClass
     {
@@ -164,7 +138,7 @@ public partial class Scout : BmSDK.Engine.Pawn, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: EdgePathColors
+    /// color to draw edges at the given index
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.GameObject.FColor> EdgePathColors
     {
@@ -173,7 +147,7 @@ public partial class Scout : BmSDK.Engine.Pawn, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: NavMeshGen_StepSize
+    /// Size of our expansion step. (also the size of the base square added at each step to the mesh)
     /// </summary>
     public unsafe float NavMeshGen_StepSize
     {
@@ -182,7 +156,7 @@ public partial class Scout : BmSDK.Engine.Pawn, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: NavMeshGen_EntityHalfHeight
+    /// half height of expansion tests done (this should be the half height of your smallest pathing entity)
     /// </summary>
     public unsafe float NavMeshGen_EntityHalfHeight
     {
@@ -191,7 +165,7 @@ public partial class Scout : BmSDK.Engine.Pawn, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: NavMeshGen_StartingHeightOffset
+    /// starting offset for ground checks done during each expansion step
     /// </summary>
     public unsafe float NavMeshGen_StartingHeightOffset
     {
@@ -200,7 +174,7 @@ public partial class Scout : BmSDK.Engine.Pawn, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: NavMeshGen_MaxDropHeight
+    /// maximum valid height for ledges to drop before no expansion is allowed
     /// </summary>
     public unsafe float NavMeshGen_MaxDropHeight
     {
@@ -209,7 +183,7 @@ public partial class Scout : BmSDK.Engine.Pawn, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: NavMeshGen_MaxStepHeight
+    /// maximum height to consider valid for step-ups
     /// </summary>
     public unsafe float NavMeshGen_MaxStepHeight
     {
@@ -218,7 +192,9 @@ public partial class Scout : BmSDK.Engine.Pawn, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: NavMeshGen_VertZDeltaSnapThresh
+    /// when two potential vert locations are within stepheight, but greater than this threshold
+    /// a line check is done to snap the new shared vert to the ground
+    /// (should probably be about half of max step height)
     /// </summary>
     public unsafe float NavMeshGen_VertZDeltaSnapThresh
     {
@@ -227,7 +203,7 @@ public partial class Scout : BmSDK.Engine.Pawn, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: NavMeshGen_MinPolyArea
+    /// minimum area of polygons (below threshold will be culled)
     /// </summary>
     public unsafe float NavMeshGen_MinPolyArea
     {
@@ -236,7 +212,7 @@ public partial class Scout : BmSDK.Engine.Pawn, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: NavMeshGen_BorderBackfill_CheckDist
+    /// size around each vertex to check for other verts which might be candidates for backfilling
     /// </summary>
     public unsafe float NavMeshGen_BorderBackfill_CheckDist
     {
@@ -245,7 +221,7 @@ public partial class Scout : BmSDK.Engine.Pawn, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: NavMeshGen_MinMergeDotAreaThreshold
+    /// multiplier of NAVMESHGEN_STEP_SIZE used to determine if small area mindot or large area mindot should be used
     /// </summary>
     public unsafe float NavMeshGen_MinMergeDotAreaThreshold
     {
@@ -254,7 +230,7 @@ public partial class Scout : BmSDK.Engine.Pawn, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: NavMeshGen_MinMergeDotSmallArea
+    /// minimum dot product necessary for merging polys of an area below NAVMESHGEN_MERGE_DOT_AREA_THRESH
     /// </summary>
     public unsafe float NavMeshGen_MinMergeDotSmallArea
     {
@@ -263,7 +239,7 @@ public partial class Scout : BmSDK.Engine.Pawn, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: NavMeshGen_MinMergeDotLargeArea
+    /// minimum dot product necessary for merging polys of an area above NAVMESHGEN_MERGE_DOT_AREA_THRESH
     /// </summary>
     public unsafe float NavMeshGen_MinMergeDotLargeArea
     {
@@ -272,7 +248,7 @@ public partial class Scout : BmSDK.Engine.Pawn, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: NavMeshGen_MaxPolyHeight
+    /// maximum height to check height against (should be the height of your biggest entity)
     /// </summary>
     public unsafe float NavMeshGen_MaxPolyHeight
     {
@@ -280,9 +256,6 @@ public partial class Scout : BmSDK.Engine.Pawn, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1188); }
     }
 
-    /// <summary>
-    /// FloatProperty: NavMeshGen_MaxPolyBuildHeight
-    /// </summary>
     public unsafe float NavMeshGen_MaxPolyBuildHeight
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 1192); }
@@ -290,7 +263,7 @@ public partial class Scout : BmSDK.Engine.Pawn, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: NavMeshGen_HeightMergeThreshold
+    /// height threshold used when determining if two polys can be merged (e.g. if the two poly heights are within this value, they are OK to merge)
     /// </summary>
     public unsafe float NavMeshGen_HeightMergeThreshold
     {
@@ -299,7 +272,7 @@ public partial class Scout : BmSDK.Engine.Pawn, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: NavMeshGen_EdgeMaxDelta
+    /// NavMeshGen_EdgeCreationThreshold - the maximum distance off projected points along paralell edges
     /// </summary>
     public unsafe float NavMeshGen_EdgeMaxDelta
     {
@@ -308,7 +281,8 @@ public partial class Scout : BmSDK.Engine.Pawn, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: NavMeshGen_MaxGroundCheckSize
+    /// the maximum size (used as Extent X/Y on ground check) to be used for ground checks. this is useful to allow large step sizes, while still maintaining
+    /// ground check resolution.
     /// </summary>
     public unsafe float NavMeshGen_MaxGroundCheckSize
     {
@@ -317,7 +291,7 @@ public partial class Scout : BmSDK.Engine.Pawn, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: NavMeshGen_MinEdgeLength
+    /// minimum length for an edge. Edges shorter than this value will be thrown out
     /// </summary>
     public unsafe float NavMeshGen_MinEdgeLength
     {
@@ -326,7 +300,7 @@ public partial class Scout : BmSDK.Engine.Pawn, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: NavMeshGen_ExpansionDoObstacleMeshSimplification
+    /// simplify the obstacle mesh with a basic poly merge??
     /// </summary>
     public unsafe bool NavMeshGen_ExpansionDoObstacleMeshSimplification
     {
@@ -335,7 +309,7 @@ public partial class Scout : BmSDK.Engine.Pawn, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bHightlightOneWayReachSpecs
+    /// when this is TRUE a dashed-red line will be drawn across the gap of a one-way edge to highlight those situations
     /// </summary>
     public unsafe bool bHightlightOneWayReachSpecs
     {
@@ -343,96 +317,63 @@ public partial class Scout : BmSDK.Engine.Pawn, BmSDK.IGameObject
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1212); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 1212); }
     }
 
-    /// <summary>
-    /// FloatProperty: MinMantleFallDist
-    /// </summary>
     public unsafe float MinMantleFallDist
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 1216); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1216); }
     }
 
-    /// <summary>
-    /// FloatProperty: MaxMantleFallDist
-    /// </summary>
     public unsafe float MaxMantleFallDist
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 1220); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1220); }
     }
 
-    /// <summary>
-    /// FloatProperty: MinMantleLateralDist
-    /// </summary>
     public unsafe float MinMantleLateralDist
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 1224); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1224); }
     }
 
-    /// <summary>
-    /// FloatProperty: MaxMantleLateralDist
-    /// </summary>
     public unsafe float MaxMantleLateralDist
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 1228); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1228); }
     }
 
-    /// <summary>
-    /// FloatProperty: MaxMantleFallTime
-    /// </summary>
     public unsafe float MaxMantleFallTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 1232); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1232); }
     }
 
-    /// <summary>
-    /// Struct: FPathSizeInfo
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 24)]
     public partial record struct FPathSizeInfo
     {
-        /// <summary>
-        /// NameProperty: Desc
-        /// </summary>
         public unsafe BmSDK.FName Desc
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: Radius
-        /// </summary>
         public unsafe float Radius
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 8); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 8); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: Height
-        /// </summary>
         public unsafe float Height
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 12); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 12); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: CrouchHeight
-        /// </summary>
         public unsafe float CrouchHeight
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 16); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 16); }; }
         }
 
-        /// <summary>
-        /// ByteProperty: PathColor
-        /// </summary>
         public unsafe byte PathColor
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<byte>(Ptr + 20); }; }

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RGFxMovieUI_DifficultySelect<br/>
-/// (size = 660)
-/// (flags = 18)
-/// </summary>
 public partial class RGFxMovieUI_DifficultySelect : BmSDK.BmGame.RGFxMovieUI, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RGFxMovieUI_DifficultySelect : BmSDK.BmGame.RGFxMovieUI, Bm
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_ChangeCalibState;
-    /// <summary>
-    /// Function: ChangeCalibState
-    /// </summary>
     public unsafe virtual void ChangeCalibState(bool bOn)
     {
         if (__fn_ChangeCalibState?.IsValid != true) __fn_ChangeCalibState = this.FindFunction("ChangeCalibState", true);
@@ -93,9 +82,6 @@ public partial class RGFxMovieUI_DifficultySelect : BmSDK.BmGame.RGFxMovieUI, Bm
     }
 
     private static BmSDK.FName __name_OnLostFocus;
-    /// <summary>
-    /// Function: OnLostFocus
-    /// </summary>
     public unsafe override void OnLostFocus(int Id)
     {
         if (__name_OnLostFocus.Index == 0) __name_OnLostFocus = new("OnLostFocus");
@@ -107,9 +93,6 @@ public partial class RGFxMovieUI_DifficultySelect : BmSDK.BmGame.RGFxMovieUI, Bm
     }
 
     private static BmSDK.FName __name_OnFocus;
-    /// <summary>
-    /// Function: OnFocus
-    /// </summary>
     public unsafe override void OnFocus(int Id)
     {
         if (__name_OnFocus.Index == 0) __name_OnFocus = new("OnFocus");
@@ -121,9 +104,6 @@ public partial class RGFxMovieUI_DifficultySelect : BmSDK.BmGame.RGFxMovieUI, Bm
     }
 
     private static BmSDK.FName __name_OnFadeCompleted_Callback;
-    /// <summary>
-    /// Function: OnFadeCompleted_Callback
-    /// </summary>
     public unsafe override void OnFadeCompleted_Callback()
     {
         if (__name_OnFadeCompleted_Callback.Index == 0) __name_OnFadeCompleted_Callback = new("OnFadeCompleted_Callback");
@@ -134,9 +114,6 @@ public partial class RGFxMovieUI_DifficultySelect : BmSDK.BmGame.RGFxMovieUI, Bm
     }
 
     private static BmSDK.Function __fn_FadeTrigger;
-    /// <summary>
-    /// Function: FadeTrigger
-    /// </summary>
     public unsafe virtual void FadeTrigger(int Mode)
     {
         if (__fn_FadeTrigger?.IsValid != true) __fn_FadeTrigger = this.FindFunction("FadeTrigger", true);
@@ -148,9 +125,6 @@ public partial class RGFxMovieUI_DifficultySelect : BmSDK.BmGame.RGFxMovieUI, Bm
     }
 
     private static BmSDK.FName __name_OnBack;
-    /// <summary>
-    /// Function: OnBack
-    /// </summary>
     public unsafe override void OnBack()
     {
         if (__name_OnBack.Index == 0) __name_OnBack = new("OnBack");
@@ -161,9 +135,6 @@ public partial class RGFxMovieUI_DifficultySelect : BmSDK.BmGame.RGFxMovieUI, Bm
     }
 
     private static BmSDK.FName __name_OnClicked;
-    /// <summary>
-    /// Function: OnClicked
-    /// </summary>
     public unsafe override void OnClicked(int Id)
     {
         if (__name_OnClicked.Index == 0) __name_OnClicked = new("OnClicked");
@@ -175,9 +146,6 @@ public partial class RGFxMovieUI_DifficultySelect : BmSDK.BmGame.RGFxMovieUI, Bm
     }
 
     private static BmSDK.FName __name_SetupScreenPrompts;
-    /// <summary>
-    /// Function: SetupScreenPrompts
-    /// </summary>
     public unsafe override void SetupScreenPrompts()
     {
         if (__name_SetupScreenPrompts.Index == 0) __name_SetupScreenPrompts = new("SetupScreenPrompts");
@@ -187,9 +155,6 @@ public partial class RGFxMovieUI_DifficultySelect : BmSDK.BmGame.RGFxMovieUI, Bm
         return;
     }
 
-    /// <summary>
-    /// Enum: GODifficultyMenuItem
-    /// </summary>
     public enum GODifficultyMenuItem : byte
     {
         GODMI_None = 0,

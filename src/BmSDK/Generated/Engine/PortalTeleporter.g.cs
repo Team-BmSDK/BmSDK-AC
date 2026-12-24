@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// ABSTRACT Class: PortalTeleporter<br/>
-/// (size = 468)
-/// (flags = 142606483)
-/// </summary>
 public partial class PortalTeleporter : BmSDK.Engine.SceneCapturePortalActor, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -74,9 +66,6 @@ public partial class PortalTeleporter : BmSDK.Engine.SceneCapturePortalActor, Bm
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_StopsProjectile;
-    /// <summary>
-    /// Function: StopsProjectile
-    /// </summary>
     public unsafe override bool StopsProjectile(BmSDK.Engine.Projectile P)
     {
         if (__name_StopsProjectile.Index == 0) __name_StopsProjectile = new("StopsProjectile");
@@ -89,7 +78,7 @@ public partial class PortalTeleporter : BmSDK.Engine.SceneCapturePortalActor, Bm
 
     private static BmSDK.Function __fn_TransformHitLocation;
     /// <summary>
-    /// Function: TransformHitLocation
+    /// transform the given location to be relative to SisterPortal
     /// </summary>
     public unsafe virtual System.Numerics.Vector3 TransformHitLocation(System.Numerics.Vector3 HitLocation)
     {
@@ -110,7 +99,7 @@ public partial class PortalTeleporter : BmSDK.Engine.SceneCapturePortalActor, Bm
 
     private static BmSDK.Function __fn_TransformVectorDir;
     /// <summary>
-    /// Function: TransformVectorDir
+    /// transform the given movement vector to be relative to SisterPortal
     /// </summary>
     public unsafe virtual System.Numerics.Vector3 TransformVectorDir(System.Numerics.Vector3 V)
     {
@@ -131,8 +120,14 @@ public partial class PortalTeleporter : BmSDK.Engine.SceneCapturePortalActor, Bm
 
     private static BmSDK.Function __fn_TransformActor;
     /// <summary>
-    /// Function: TransformActor
+    /// teleport an actor to be relative to SisterPortal, including transforming its velocity, acceleration, and rotation
     /// </summary>
+    /// <param name="A">
+    /// the Actor to teleport
+    /// </param>
+    /// <returns>
+    /// whether the teleport succeeded
+    /// </returns>
     public unsafe virtual bool TransformActor(BmSDK.Engine.Actor A)
     {
         if (__fn_TransformActor?.IsValid != true) __fn_TransformActor = this.FindFunction("TransformActor", true);
@@ -151,7 +146,7 @@ public partial class PortalTeleporter : BmSDK.Engine.SceneCapturePortalActor, Bm
     }
 
     /// <summary>
-    /// ObjectProperty: SisterPortal
+    /// destination portal
     /// </summary>
     public unsafe BmSDK.Engine.PortalTeleporter SisterPortal
     {
@@ -160,7 +155,7 @@ public partial class PortalTeleporter : BmSDK.Engine.SceneCapturePortalActor, Bm
     }
 
     /// <summary>
-    /// IntProperty: TextureResolutionX
+    /// resolution for texture render target; must be a power of 2
     /// </summary>
     public unsafe int TextureResolutionX
     {
@@ -169,7 +164,7 @@ public partial class PortalTeleporter : BmSDK.Engine.SceneCapturePortalActor, Bm
     }
 
     /// <summary>
-    /// IntProperty: TextureResolutionY
+    /// resolution for texture render target; must be a power of 2
     /// </summary>
     public unsafe int TextureResolutionY
     {
@@ -178,7 +173,7 @@ public partial class PortalTeleporter : BmSDK.Engine.SceneCapturePortalActor, Bm
     }
 
     /// <summary>
-    /// ObjectProperty: MyMarker
+    /// marker on path network for AI
     /// </summary>
     public unsafe BmSDK.Engine.PortalMarker MyMarker
     {
@@ -187,7 +182,7 @@ public partial class PortalTeleporter : BmSDK.Engine.SceneCapturePortalActor, Bm
     }
 
     /// <summary>
-    /// BoolProperty: bMovablePortal
+    /// whether or not encroachers (movers, vehicles, and such) can move this portal
     /// </summary>
     public unsafe bool bMovablePortal
     {
@@ -196,7 +191,7 @@ public partial class PortalTeleporter : BmSDK.Engine.SceneCapturePortalActor, Bm
     }
 
     /// <summary>
-    /// BoolProperty: bAlwaysTeleportNonPawns
+    /// if true, non-Pawn actors are always teleporter, regardless of their bCanTeleport flag
     /// </summary>
     public unsafe bool bAlwaysTeleportNonPawns
     {
@@ -205,7 +200,7 @@ public partial class PortalTeleporter : BmSDK.Engine.SceneCapturePortalActor, Bm
     }
 
     /// <summary>
-    /// BoolProperty: bCanTeleportVehicles
+    /// whether or not this PortalTeleporter works on vehicles
     /// </summary>
     public unsafe bool bCanTeleportVehicles
     {

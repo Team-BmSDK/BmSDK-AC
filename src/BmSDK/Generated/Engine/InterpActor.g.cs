@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: InterpActor<br/>
-/// (size = 528)
-/// (flags = 142606994)
+/// Dynamic static mesh actor intended to be used with Matinee replaces movers
 /// </summary>
 public partial class InterpActor : BmSDK.Engine.DynamicSMActor, BmSDK.IGameObject
 {
@@ -79,9 +74,6 @@ public partial class InterpActor : BmSDK.Engine.DynamicSMActor, BmSDK.IGameObjec
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_OverrideAkComponentDefaults;
-    /// <summary>
-    /// Function: OverrideAkComponentDefaults
-    /// </summary>
     public unsafe override void OverrideAkComponentDefaults(BmSDK.Engine.AkComponent akComp)
     {
         if (__name_OverrideAkComponentDefaults.Index == 0) __name_OverrideAkComponentDefaults = new("OverrideAkComponentDefaults");
@@ -100,9 +92,6 @@ public partial class InterpActor : BmSDK.Engine.DynamicSMActor, BmSDK.IGameObjec
     }
 
     private static BmSDK.FName __name_ShutDown;
-    /// <summary>
-    /// Function: ShutDown
-    /// </summary>
     public unsafe override void ShutDown()
     {
         if (__name_ShutDown.Index == 0) __name_ShutDown = new("ShutDown");
@@ -113,9 +102,6 @@ public partial class InterpActor : BmSDK.Engine.DynamicSMActor, BmSDK.IGameObjec
     }
 
     private static BmSDK.FName __name_InterpolationChanged;
-    /// <summary>
-    /// Function: InterpolationChanged
-    /// </summary>
     public unsafe override void InterpolationChanged(BmSDK.Engine.SeqAct_Interp InterpAction)
     {
         if (__name_InterpolationChanged.Index == 0) __name_InterpolationChanged = new("InterpolationChanged");
@@ -127,9 +113,6 @@ public partial class InterpActor : BmSDK.Engine.DynamicSMActor, BmSDK.IGameObjec
     }
 
     private static BmSDK.FName __name_InterpolationFinished;
-    /// <summary>
-    /// Function: InterpolationFinished
-    /// </summary>
     public unsafe override void InterpolationFinished(BmSDK.Engine.SeqAct_Interp InterpAction)
     {
         if (__name_InterpolationFinished.Index == 0) __name_InterpolationFinished = new("InterpolationFinished");
@@ -141,9 +124,6 @@ public partial class InterpActor : BmSDK.Engine.DynamicSMActor, BmSDK.IGameObjec
     }
 
     private static BmSDK.FName __name_InterpolationStarted;
-    /// <summary>
-    /// Function: InterpolationStarted
-    /// </summary>
     public unsafe override void InterpolationStarted(BmSDK.Engine.SeqAct_Interp InterpAction, BmSDK.Engine.InterpGroupInst GroupInst)
     {
         if (__name_InterpolationStarted.Index == 0) __name_InterpolationStarted = new("InterpolationStarted");
@@ -156,9 +136,6 @@ public partial class InterpActor : BmSDK.Engine.DynamicSMActor, BmSDK.IGameObjec
     }
 
     private static BmSDK.Function __fn_PlayMovingSound;
-    /// <summary>
-    /// Function: PlayMovingSound
-    /// </summary>
     public unsafe virtual void PlayMovingSound(bool bClosing)
     {
         if (__fn_PlayMovingSound?.IsValid != true) __fn_PlayMovingSound = this.FindFunction("PlayMovingSound", true);
@@ -171,7 +148,7 @@ public partial class InterpActor : BmSDK.Engine.DynamicSMActor, BmSDK.IGameObjec
 
     private static BmSDK.Function __fn_FinishedOpen;
     /// <summary>
-    /// Function: FinishedOpen
+    /// called on a timer StayOpenTime seconds after the mover has finished opening (forward matinee playback)
     /// </summary>
     public unsafe virtual void FinishedOpen()
     {
@@ -184,7 +161,7 @@ public partial class InterpActor : BmSDK.Engine.DynamicSMActor, BmSDK.IGameObjec
 
     private static BmSDK.Function __fn_Restart;
     /// <summary>
-    /// Function: Restart
+    /// checks if anything is still attached to the mover, and if so notifies Kismet so that it may restart it if desired
     /// </summary>
     public unsafe virtual void Restart()
     {
@@ -196,9 +173,6 @@ public partial class InterpActor : BmSDK.Engine.DynamicSMActor, BmSDK.IGameObjec
     }
 
     private static BmSDK.FName __name_Detach;
-    /// <summary>
-    /// Function: Detach
-    /// </summary>
     public unsafe override void Detach(BmSDK.Engine.Actor Other)
     {
         if (__name_Detach.Index == 0) __name_Detach = new("Detach");
@@ -210,9 +184,6 @@ public partial class InterpActor : BmSDK.Engine.DynamicSMActor, BmSDK.IGameObjec
     }
 
     private static BmSDK.FName __name_Attach;
-    /// <summary>
-    /// Function: Attach
-    /// </summary>
     public unsafe override void Attach(BmSDK.Engine.Actor Other)
     {
         if (__name_Attach.Index == 0) __name_Attach = new("Attach");
@@ -225,7 +196,7 @@ public partial class InterpActor : BmSDK.Engine.DynamicSMActor, BmSDK.IGameObjec
 
     private static BmSDK.FName __name_RanInto;
     /// <summary>
-    /// Function: RanInto
+    /// called for encroaching actors which successfully moved the other actor out of the way
     /// </summary>
     public unsafe override void RanInto(BmSDK.Engine.Actor Other)
     {
@@ -238,9 +209,6 @@ public partial class InterpActor : BmSDK.Engine.DynamicSMActor, BmSDK.IGameObjec
     }
 
     private static BmSDK.FName __name_EncroachingOn;
-    /// <summary>
-    /// Function: EncroachingOn
-    /// </summary>
     public unsafe override bool EncroachingOn(BmSDK.Engine.Actor Other)
     {
         if (__name_EncroachingOn.Index == 0) __name_EncroachingOn = new("EncroachingOn");
@@ -252,9 +220,6 @@ public partial class InterpActor : BmSDK.Engine.DynamicSMActor, BmSDK.IGameObjec
     }
 
     private static BmSDK.Function __fn_SetShadowParentOnAllAttachedComponents;
-    /// <summary>
-    /// Function: SetShadowParentOnAllAttachedComponents
-    /// </summary>
     public unsafe virtual void SetShadowParentOnAllAttachedComponents()
     {
         if (__fn_SetShadowParentOnAllAttachedComponents?.IsValid != true) __fn_SetShadowParentOnAllAttachedComponents = this.FindFunction("SetShadowParentOnAllAttachedComponents", true);
@@ -272,9 +237,6 @@ public partial class InterpActor : BmSDK.Engine.DynamicSMActor, BmSDK.IGameObjec
     }
 
     private static BmSDK.FName __name_PostBeginPlay;
-    /// <summary>
-    /// Function: PostBeginPlay
-    /// </summary>
     public unsafe override void PostBeginPlay()
     {
         if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
@@ -285,7 +247,7 @@ public partial class InterpActor : BmSDK.Engine.DynamicSMActor, BmSDK.IGameObjec
     }
 
     /// <summary>
-    /// BoolProperty: bShouldSaveForCheckpoint
+    /// whether this should be saved in checkpoints
     /// </summary>
     public unsafe bool bShouldSaveForCheckpoint
     {
@@ -294,7 +256,7 @@ public partial class InterpActor : BmSDK.Engine.DynamicSMActor, BmSDK.IGameObjec
     }
 
     /// <summary>
-    /// BoolProperty: bMonitorMover
+    /// true when AI is waiting for us to finish moving
     /// </summary>
     public unsafe bool bMonitorMover
     {
@@ -303,7 +265,7 @@ public partial class InterpActor : BmSDK.Engine.DynamicSMActor, BmSDK.IGameObjec
     }
 
     /// <summary>
-    /// BoolProperty: bMonitorZVelocity
+    /// if true, call MoverFinished() event on all Controllers with us as their PendingMover when we reach peak Z velocity
     /// </summary>
     public unsafe bool bMonitorZVelocity
     {
@@ -312,7 +274,7 @@ public partial class InterpActor : BmSDK.Engine.DynamicSMActor, BmSDK.IGameObjec
     }
 
     /// <summary>
-    /// BoolProperty: bDestroyProjectilesOnEncroach
+    /// if set this mover blows up projectiles when it encroaches them
     /// </summary>
     public unsafe bool bDestroyProjectilesOnEncroach
     {
@@ -321,7 +283,7 @@ public partial class InterpActor : BmSDK.Engine.DynamicSMActor, BmSDK.IGameObjec
     }
 
     /// <summary>
-    /// BoolProperty: bContinueOnEncroachPhysicsObject
+    /// if set, this mover keeps going if it encroaches an Actor in PHYS_RigidBody.
     /// </summary>
     public unsafe bool bContinueOnEncroachPhysicsObject
     {
@@ -330,7 +292,7 @@ public partial class InterpActor : BmSDK.Engine.DynamicSMActor, BmSDK.IGameObjec
     }
 
     /// <summary>
-    /// BoolProperty: bStopOnEncroach
+    /// true by default, prevents mover from completing the movement that would leave it encroaching another actor
     /// </summary>
     public unsafe bool bStopOnEncroach
     {
@@ -339,7 +301,8 @@ public partial class InterpActor : BmSDK.Engine.DynamicSMActor, BmSDK.IGameObjec
     }
 
     /// <summary>
-    /// BoolProperty: bShouldShadowParentAllAttachedActors
+    /// This is used for having the Actor ShadowParent all of the components that are "SetBased" onto it. This allows LDs to
+    /// take InterpActors in the level and then SetBase a ton of other meshes to them and not incur multiple shadow casters.
     /// </summary>
     public unsafe bool bShouldShadowParentAllAttachedActors
     {
@@ -348,7 +311,7 @@ public partial class InterpActor : BmSDK.Engine.DynamicSMActor, BmSDK.IGameObjec
     }
 
     /// <summary>
-    /// BoolProperty: bIsLift
+    /// If true, have a liftcenter associated with this interpactor, so it is being used as a lift
     /// </summary>
     public unsafe bool bIsLift
     {
@@ -357,7 +320,7 @@ public partial class InterpActor : BmSDK.Engine.DynamicSMActor, BmSDK.IGameObjec
     }
 
     /// <summary>
-    /// ObjectProperty: MyMarker
+    /// NavigationPoint associated with this actor for sending AI related notifications (could be a LiftCenter or DoorMarker)
     /// </summary>
     public unsafe BmSDK.Engine.NavigationPoint MyMarker
     {
@@ -366,7 +329,7 @@ public partial class InterpActor : BmSDK.Engine.DynamicSMActor, BmSDK.IGameObjec
     }
 
     /// <summary>
-    /// FloatProperty: MaxZVelocity
+    /// set while monitoring lift movement
     /// </summary>
     public unsafe float MaxZVelocity
     {
@@ -375,7 +338,7 @@ public partial class InterpActor : BmSDK.Engine.DynamicSMActor, BmSDK.IGameObjec
     }
 
     /// <summary>
-    /// FloatProperty: StayOpenTime
+    /// delay after mover finishes interpolating before it notifies any mover events
     /// </summary>
     public unsafe float StayOpenTime
     {
@@ -384,7 +347,7 @@ public partial class InterpActor : BmSDK.Engine.DynamicSMActor, BmSDK.IGameObjec
     }
 
     /// <summary>
-    /// ObjectProperty: OpenSound
+    /// sound played when the mover is interpolated forward
     /// </summary>
     public unsafe BmSDK.Engine.SoundCue OpenSound
     {
@@ -393,7 +356,7 @@ public partial class InterpActor : BmSDK.Engine.DynamicSMActor, BmSDK.IGameObjec
     }
 
     /// <summary>
-    /// ObjectProperty: OpeningAmbientSound
+    /// looping sound while opening
     /// </summary>
     public unsafe BmSDK.Engine.SoundCue OpeningAmbientSound
     {
@@ -402,7 +365,7 @@ public partial class InterpActor : BmSDK.Engine.DynamicSMActor, BmSDK.IGameObjec
     }
 
     /// <summary>
-    /// ObjectProperty: OpenedSound
+    /// sound played when mover finished moving forward
     /// </summary>
     public unsafe BmSDK.Engine.SoundCue OpenedSound
     {
@@ -411,7 +374,7 @@ public partial class InterpActor : BmSDK.Engine.DynamicSMActor, BmSDK.IGameObjec
     }
 
     /// <summary>
-    /// ObjectProperty: CloseSound
+    /// sound played when the mover is interpolated in reverse
     /// </summary>
     public unsafe BmSDK.Engine.SoundCue CloseSound
     {
@@ -420,7 +383,7 @@ public partial class InterpActor : BmSDK.Engine.DynamicSMActor, BmSDK.IGameObjec
     }
 
     /// <summary>
-    /// ObjectProperty: ClosingAmbientSound
+    /// looping sound while closing
     /// </summary>
     public unsafe BmSDK.Engine.SoundCue ClosingAmbientSound
     {
@@ -429,7 +392,7 @@ public partial class InterpActor : BmSDK.Engine.DynamicSMActor, BmSDK.IGameObjec
     }
 
     /// <summary>
-    /// ObjectProperty: ClosedSound
+    /// sound played when mover finished moving backward
     /// </summary>
     public unsafe BmSDK.Engine.SoundCue ClosedSound
     {
@@ -438,7 +401,7 @@ public partial class InterpActor : BmSDK.Engine.DynamicSMActor, BmSDK.IGameObjec
     }
 
     /// <summary>
-    /// ComponentProperty: AmbientSoundComponent
+    /// component for looping sounds
     /// </summary>
     public unsafe BmSDK.Engine.AudioComponent AmbientSoundComponent
     {
@@ -447,59 +410,41 @@ public partial class InterpActor : BmSDK.Engine.DynamicSMActor, BmSDK.IGameObjec
     }
 
     /// <summary>
-    /// Struct: FCheckpointRecord
+    /// Data relevant to checkpoint save/load, see CreateCheckpointRecord/ApplyCheckpointRecord below
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 32)]
     public partial record struct FCheckpointRecord
     {
-        /// <summary>
-        /// StructProperty: Location
-        /// </summary>
         public unsafe System.Numerics.Vector3 Location
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// StructProperty: Rotation
-        /// </summary>
         public unsafe BmSDK.Rotator Rotation
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Rotator>(Ptr + 12); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 12); }; }
         }
 
-        /// <summary>
-        /// ByteProperty: CollisionType
-        /// </summary>
         public unsafe BmSDK.Engine.Actor.ECollisionType CollisionType
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Actor.ECollisionType>(Ptr + 24); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 24); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: bHidden
-        /// </summary>
         public unsafe bool bHidden
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 28) & 1) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 28); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 28); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: bIsShutdown
-        /// </summary>
         public unsafe bool bIsShutdown
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 28) & 2) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 28); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 28); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: bNeedsPositionReplication
-        /// </summary>
         public unsafe bool bNeedsPositionReplication
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 28) & 4) != 0; }; }

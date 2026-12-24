@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: RInterpTrackInstRumble<br/>
-/// (size = 52)
-/// (flags = 134217874)
-/// </summary>
 public partial class RInterpTrackInstRumble : BmSDK.Engine.InterpTrackInst, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,18 +70,12 @@ public partial class RInterpTrackInstRumble : BmSDK.Engine.InterpTrackInst, BmSD
         where TComponent : class, Framework.IScriptComponent<RInterpTrackInstRumble>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// FloatProperty: LastUpdatePosition
-    /// </summary>
     public unsafe float LastUpdatePosition
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 44); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 44); }
     }
 
-    /// <summary>
-    /// FloatProperty: fSeekPos
-    /// </summary>
     public unsafe float fSeekPos
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 48); }

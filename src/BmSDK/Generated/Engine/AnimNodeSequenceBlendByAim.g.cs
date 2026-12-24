@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: AnimNodeSequenceBlendByAim<br/>
-/// (size = 424)
-/// (flags = 142606482)
-/// </summary>
 public partial class AnimNodeSequenceBlendByAim : BmSDK.Engine.AnimNodeSequenceBlendBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,110 +71,77 @@ public partial class AnimNodeSequenceBlendByAim : BmSDK.Engine.AnimNodeSequenceB
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// StructProperty: Aim
+    /// Angle of aiming, between -1..+1
     /// </summary>
     public unsafe ref System.Numerics.Vector2 Aim
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector2>(Ptr + 312);
 
     /// <summary>
-    /// StructProperty: PreviousAim
+    /// Keep track if aim changed to force an update of the node
     /// </summary>
     public unsafe ref System.Numerics.Vector2 PreviousAim
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector2>(Ptr + 320);
 
-    /// <summary>
-    /// StructProperty: HorizontalRange
-    /// </summary>
     public unsafe ref System.Numerics.Vector2 HorizontalRange
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector2>(Ptr + 328);
 
-    /// <summary>
-    /// StructProperty: VerticalRange
-    /// </summary>
     public unsafe ref System.Numerics.Vector2 VerticalRange
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector2>(Ptr + 336);
 
     /// <summary>
-    /// StructProperty: AngleOffset
+    /// Angle offset applied to Aim before processing
     /// </summary>
     public unsafe ref System.Numerics.Vector2 AngleOffset
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector2>(Ptr + 344);
 
-    /// <summary>
-    /// NameProperty: AnimName_LU
-    /// </summary>
     public unsafe BmSDK.FName AnimName_LU
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 352); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 352); }
     }
 
-    /// <summary>
-    /// NameProperty: AnimName_LC
-    /// </summary>
     public unsafe BmSDK.FName AnimName_LC
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 360); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 360); }
     }
 
-    /// <summary>
-    /// NameProperty: AnimName_LD
-    /// </summary>
     public unsafe BmSDK.FName AnimName_LD
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 368); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 368); }
     }
 
-    /// <summary>
-    /// NameProperty: AnimName_CU
-    /// </summary>
     public unsafe BmSDK.FName AnimName_CU
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 376); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 376); }
     }
 
-    /// <summary>
-    /// NameProperty: AnimName_CC
-    /// </summary>
     public unsafe BmSDK.FName AnimName_CC
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 384); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 384); }
     }
 
-    /// <summary>
-    /// NameProperty: AnimName_CD
-    /// </summary>
     public unsafe BmSDK.FName AnimName_CD
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 392); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 392); }
     }
 
-    /// <summary>
-    /// NameProperty: AnimName_RU
-    /// </summary>
     public unsafe BmSDK.FName AnimName_RU
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 400); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 400); }
     }
 
-    /// <summary>
-    /// NameProperty: AnimName_RC
-    /// </summary>
     public unsafe BmSDK.FName AnimName_RC
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 408); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 408); }
     }
 
-    /// <summary>
-    /// NameProperty: AnimName_RD
-    /// </summary>
     public unsafe BmSDK.FName AnimName_RD
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 416); }

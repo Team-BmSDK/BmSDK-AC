@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RSpecialMoveInstance_HarpoonDragBoat<br/>
-/// (size = 688)
-/// (flags = 10485778)
-/// </summary>
 public partial class RSpecialMoveInstance_HarpoonDragBoat : BmSDK.BmGame.RSpecialMoveInstance_HarpoonDragBoatBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RSpecialMoveInstance_HarpoonDragBoat : BmSDK.BmGame.RSpecia
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_GetHelpPrompt;
-    /// <summary>
-    /// Function: GetHelpPrompt
-    /// </summary>
     public unsafe override void GetHelpPrompt(BmSDK.BmGame.RHUDPrompt HelpPrompt, bool bKismetHelpOn)
     {
         if (__name_GetHelpPrompt.Index == 0) __name_GetHelpPrompt = new("GetHelpPrompt");
@@ -94,9 +83,6 @@ public partial class RSpecialMoveInstance_HarpoonDragBoat : BmSDK.BmGame.RSpecia
     }
 
     private static BmSDK.FName __name_HandleAction;
-    /// <summary>
-    /// Function: HandleAction
-    /// </summary>
     public unsafe override void HandleAction(BmSDK.FName ActionName)
     {
         if (__name_HandleAction.Index == 0) __name_HandleAction = new("HandleAction");
@@ -108,9 +94,6 @@ public partial class RSpecialMoveInstance_HarpoonDragBoat : BmSDK.BmGame.RSpecia
     }
 
     private static BmSDK.FName __name_CancelSpecialMove;
-    /// <summary>
-    /// Function: CancelSpecialMove
-    /// </summary>
     public unsafe override void CancelSpecialMove(BmSDK.BmGame.RSpecialMoveConfig NextSpecialMove)
     {
         if (__name_CancelSpecialMove.Index == 0) __name_CancelSpecialMove = new("CancelSpecialMove");
@@ -122,9 +105,6 @@ public partial class RSpecialMoveInstance_HarpoonDragBoat : BmSDK.BmGame.RSpecia
     }
 
     private static BmSDK.FName __name_FinishSpecialMove;
-    /// <summary>
-    /// Function: FinishSpecialMove
-    /// </summary>
     public unsafe override void FinishSpecialMove()
     {
         if (__name_FinishSpecialMove.Index == 0) __name_FinishSpecialMove = new("FinishSpecialMove");
@@ -135,9 +115,6 @@ public partial class RSpecialMoveInstance_HarpoonDragBoat : BmSDK.BmGame.RSpecia
     }
 
     private static BmSDK.FName __name_GetRopeEndLoc;
-    /// <summary>
-    /// Function: GetRopeEndLoc
-    /// </summary>
     public unsafe override System.Numerics.Vector3 GetRopeEndLoc()
     {
         if (__name_GetRopeEndLoc.Index == 0) __name_GetRopeEndLoc = new("GetRopeEndLoc");
@@ -148,9 +125,6 @@ public partial class RSpecialMoveInstance_HarpoonDragBoat : BmSDK.BmGame.RSpecia
     }
 
     private static BmSDK.Function __fn_RopeObstructed;
-    /// <summary>
-    /// Function: RopeObstructed
-    /// </summary>
     public unsafe virtual void RopeObstructed()
     {
         if (__fn_RopeObstructed?.IsValid != true) __fn_RopeObstructed = this.FindFunction("RopeObstructed", true);
@@ -161,9 +135,6 @@ public partial class RSpecialMoveInstance_HarpoonDragBoat : BmSDK.BmGame.RSpecia
     }
 
     private static BmSDK.FName __name_ReleaseClaws;
-    /// <summary>
-    /// Function: ReleaseClaws
-    /// </summary>
     public unsafe override void ReleaseClaws()
     {
         if (__name_ReleaseClaws.Index == 0) __name_ReleaseClaws = new("ReleaseClaws");
@@ -174,9 +145,6 @@ public partial class RSpecialMoveInstance_HarpoonDragBoat : BmSDK.BmGame.RSpecia
     }
 
     private static BmSDK.FName __name_UpdateRope;
-    /// <summary>
-    /// Function: UpdateRope
-    /// </summary>
     public unsafe override void UpdateRope(float DeltaTime)
     {
         if (__name_UpdateRope.Index == 0) __name_UpdateRope = new("UpdateRope");
@@ -188,9 +156,6 @@ public partial class RSpecialMoveInstance_HarpoonDragBoat : BmSDK.BmGame.RSpecia
     }
 
     private static BmSDK.FName __name_DragObjectEndingNotCancelled;
-    /// <summary>
-    /// Function: DragObjectEndingNotCancelled
-    /// </summary>
     public unsafe override void DragObjectEndingNotCancelled()
     {
         if (__name_DragObjectEndingNotCancelled.Index == 0) __name_DragObjectEndingNotCancelled = new("DragObjectEndingNotCancelled");
@@ -201,9 +166,6 @@ public partial class RSpecialMoveInstance_HarpoonDragBoat : BmSDK.BmGame.RSpecia
     }
 
     private static BmSDK.FName __name_IsRopeTooShort;
-    /// <summary>
-    /// Function: IsRopeTooShort
-    /// </summary>
     public unsafe override bool IsRopeTooShort()
     {
         if (__name_IsRopeTooShort.Index == 0) __name_IsRopeTooShort = new("IsRopeTooShort");
@@ -214,9 +176,6 @@ public partial class RSpecialMoveInstance_HarpoonDragBoat : BmSDK.BmGame.RSpecia
     }
 
     private static BmSDK.Function __fn_StopPull;
-    /// <summary>
-    /// Function: StopPull
-    /// </summary>
     public unsafe virtual void StopPull()
     {
         if (__fn_StopPull?.IsValid != true) __fn_StopPull = this.FindFunction("StopPull", true);
@@ -227,9 +186,6 @@ public partial class RSpecialMoveInstance_HarpoonDragBoat : BmSDK.BmGame.RSpecia
     }
 
     private static BmSDK.FName __name_StartPull;
-    /// <summary>
-    /// Function: StartPull
-    /// </summary>
     public unsafe override void StartPull()
     {
         if (__name_StartPull.Index == 0) __name_StartPull = new("StartPull");
@@ -240,9 +196,6 @@ public partial class RSpecialMoveInstance_HarpoonDragBoat : BmSDK.BmGame.RSpecia
     }
 
     private static BmSDK.Function __fn_GetBoat;
-    /// <summary>
-    /// Function: GetBoat
-    /// </summary>
     public unsafe virtual BmSDK.BmGame.RFloatingRaft GetBoat()
     {
         if (__fn_GetBoat?.IsValid != true) __fn_GetBoat = this.FindFunction("GetBoat", true);
@@ -253,9 +206,6 @@ public partial class RSpecialMoveInstance_HarpoonDragBoat : BmSDK.BmGame.RSpecia
     }
 
     private static BmSDK.FName __name_SetupRope;
-    /// <summary>
-    /// Function: SetupRope
-    /// </summary>
     public unsafe override void SetupRope()
     {
         if (__name_SetupRope.Index == 0) __name_SetupRope = new("SetupRope");
@@ -265,42 +215,27 @@ public partial class RSpecialMoveInstance_HarpoonDragBoat : BmSDK.BmGame.RSpecia
         return;
     }
 
-    /// <summary>
-    /// FloatProperty: CurrentForce
-    /// </summary>
     public unsafe float CurrentForce
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 656); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 656); }
     }
 
-    /// <summary>
-    /// BoolProperty: bApplyingForce
-    /// </summary>
     public unsafe bool bApplyingForce
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 660) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 660); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 660); }
     }
 
-    /// <summary>
-    /// BoolProperty: bWaitingToReleaseCrouch
-    /// </summary>
     public unsafe bool bWaitingToReleaseCrouch
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 660) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 660); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 660); }
     }
 
-    /// <summary>
-    /// StructProperty: FixedConstraintLocation
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 FixedConstraintLocation
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 664);
 
-    /// <summary>
-    /// StructProperty: BoatConstraintOffset
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 BoatConstraintOffset
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 676);
 }

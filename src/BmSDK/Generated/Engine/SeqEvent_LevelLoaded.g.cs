@@ -1,12 +1,8 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: SeqEvent_LevelLoaded<br/>
-/// (size = 228)
-/// (flags = 134217874)
+/// This event will be fired when a level is loaded and made visible. It is primarily
+/// used for notifying when a sublevel is associated with the world.
 /// </summary>
 public partial class SeqEvent_LevelLoaded : BmSDK.Engine.SequenceEvent, BmSDK.IGameObject
 {
@@ -79,9 +75,6 @@ public partial class SeqEvent_LevelLoaded : BmSDK.Engine.SequenceEvent, BmSDK.IG
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_GetObjClassVersion;
-    /// <summary>
-    /// Function: GetObjClassVersion
-    /// </summary>
     public unsafe static int GetObjClassVersion()
     {
         if (__fn_GetObjClassVersion?.IsValid != true) __fn_GetObjClassVersion = StaticClass().DefaultObject.FindFunction("GetObjClassVersion", true);

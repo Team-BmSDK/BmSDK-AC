@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// ABSTRACT Class: ParticleModuleSpawnBase<br/>
-/// (size = 60)
-/// (flags = 134221971)
-/// </summary>
 public partial class ParticleModuleSpawnBase : BmSDK.Engine.ParticleModule, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -74,7 +66,9 @@ public partial class ParticleModuleSpawnBase : BmSDK.Engine.ParticleModule, BmSD
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// BoolProperty: bProcessSpawnRate
+    /// If TRUE, the SpawnRate of the SpawnModule of the emitter will be processed.
+    /// If mutliple Spawn modules are 'stacked' in an emitter, if ANY of them
+    /// have this set to FALSE, it will not process the SpawnModule SpawnRate.
     /// </summary>
     public unsafe bool bProcessSpawnRate
     {
@@ -83,7 +77,9 @@ public partial class ParticleModuleSpawnBase : BmSDK.Engine.ParticleModule, BmSD
     }
 
     /// <summary>
-    /// BoolProperty: bProcessBurstList
+    /// If TRUE, the BurstList of the SpawnModule of the emitter will be processed.
+    /// If mutliple Spawn modules are 'stacked' in an emitter, if ANY of them
+    /// have this set to FALSE, it will not process the SpawnModule BurstList.
     /// </summary>
     public unsafe bool bProcessBurstList
     {

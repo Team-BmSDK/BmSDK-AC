@@ -1,12 +1,8 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// ABSTRACT Class: SequenceEvent<br/>
-/// (size = 228)
-/// (flags = 134217875)
+/// Sequence event is a representation of any event that
+/// is used to instigate a sequence.
 /// </summary>
 public partial class SequenceEvent : BmSDK.Engine.SequenceOp, BmSDK.IGameObject
 {
@@ -75,7 +71,7 @@ public partial class SequenceEvent : BmSDK.Engine.SequenceOp, BmSDK.IGameObject
 
     private static BmSDK.FName __name_Toggled;
     /// <summary>
-    /// Function: Toggled
+    /// Called once this event is toggled via SeqAct_Toggle.
     /// </summary>
     public unsafe virtual void Toggled()
     {
@@ -88,7 +84,7 @@ public partial class SequenceEvent : BmSDK.Engine.SequenceOp, BmSDK.IGameObject
 
     private static BmSDK.FName __name_Reset;
     /// <summary>
-    /// Function: Reset
+    /// Reset() - reset to initial state - used when restarting level without reloading
     /// </summary>
     public unsafe override void Reset()
     {
@@ -101,8 +97,32 @@ public partial class SequenceEvent : BmSDK.Engine.SequenceOp, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_CheckActivate;
     /// <summary>
-    /// Function: CheckActivate
+    /// Checks if this event could be activated, and if bTest == false
+    /// then the event will be activated with the specified actor as the
+    /// instigator.
     /// </summary>
+    /// <param name="InOriginator">
+    /// actor to use as the originator
+    /// </param>
+    /// <param name="InInstigator">
+    /// actor to use as the instigator
+    /// </param>
+    /// <param name="bTest">
+    /// if true, then the event will not actually be
+    /// activated, only tested for success
+    /// </param>
+    /// <param name="ActivateIndices">
+    /// array of indices of output links to activate
+    /// if the event is activated. If unspecified, the default
+    /// is to activate all of them.
+    /// </param>
+    /// <param name="bPushTop">
+    /// if true and the event is activated,
+    /// adds it to the top of the stack (meaning it will be executed first), rather than the bottom
+    /// </param>
+    /// <returns>
+    /// true if this event can be activated, or was activate if !bTest
+    /// </returns>
     public unsafe virtual bool CheckActivate(BmSDK.Engine.Actor InOriginator, BmSDK.Engine.Actor InInstigator, bool bTest, out BmSDK.TArray<int> ActivateIndices, bool bPushTop)
     {
         if (__fn_CheckActivate?.IsValid != true) __fn_CheckActivate = this.FindFunction("CheckActivate", true);
@@ -126,7 +146,8 @@ public partial class SequenceEvent : BmSDK.Engine.SequenceOp, BmSDK.IGameObject
 
     private static BmSDK.FName __name_RegisterEvent;
     /// <summary>
-    /// Function: RegisterEvent
+    /// Called when the sequence that contains this event is initialized (@see USequence::InitializeSequence). For events
+    /// attached to actors, this will occur at level startup (@see USequence::BeginPlay())
     /// </summary>
     public unsafe virtual void RegisterEvent()
     {
@@ -138,7 +159,7 @@ public partial class SequenceEvent : BmSDK.Engine.SequenceOp, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: DuplicateEvts
+    /// List of events that are in-place duplicates of this event, used to relay messages.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.SequenceEvent> DuplicateEvts
     {
@@ -147,7 +168,7 @@ public partial class SequenceEvent : BmSDK.Engine.SequenceOp, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: Originator
+    /// Originator of this event, set at editor time. Usually the actor that this event is attached to.
     /// </summary>
     public unsafe BmSDK.Engine.Actor Originator
     {
@@ -156,7 +177,8 @@ public partial class SequenceEvent : BmSDK.Engine.SequenceOp, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: Instigator
+    /// Instigator of the event activation, or the actor that caused the event to be activated. Can vary depending
+    /// on the type of event.
     /// </summary>
     public unsafe BmSDK.Engine.Actor Instigator
     {
@@ -165,7 +187,7 @@ public partial class SequenceEvent : BmSDK.Engine.SequenceOp, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: ActivationTime
+    /// Last time this event was activated at
     /// </summary>
     public unsafe float ActivationTime
     {
@@ -174,7 +196,7 @@ public partial class SequenceEvent : BmSDK.Engine.SequenceOp, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// IntProperty: TriggerCount
+    /// Number of times this event has been activated
     /// </summary>
     public unsafe int TriggerCount
     {
@@ -183,7 +205,7 @@ public partial class SequenceEvent : BmSDK.Engine.SequenceOp, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// IntProperty: MaxTriggerCount
+    /// How many times can this event be activated, 0 for infinite
     /// </summary>
     public unsafe int MaxTriggerCount
     {
@@ -192,7 +214,7 @@ public partial class SequenceEvent : BmSDK.Engine.SequenceOp, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: ReTriggerDelay
+    /// Delay between allowed activations
     /// </summary>
     public unsafe float ReTriggerDelay
     {
@@ -201,7 +223,7 @@ public partial class SequenceEvent : BmSDK.Engine.SequenceOp, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bEnabled
+    /// Is this event currently enabled?
     /// </summary>
     public unsafe bool bEnabled
     {
@@ -210,7 +232,7 @@ public partial class SequenceEvent : BmSDK.Engine.SequenceOp, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bPlayerOnly
+    /// Require this event to be activated by a player?
     /// </summary>
     public unsafe bool bPlayerOnly
     {
@@ -219,7 +241,7 @@ public partial class SequenceEvent : BmSDK.Engine.SequenceOp, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bRegistered
+    /// Has this event been successfully register?
     /// </summary>
     public unsafe bool bRegistered
     {
@@ -228,7 +250,10 @@ public partial class SequenceEvent : BmSDK.Engine.SequenceOp, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bClientSideOnly
+    /// if true, this event (and therefore all linked actions) is triggered on the client instead of the server
+    /// use for events that don't affect gameplay
+    /// <br/>Note: direct references to level placed actors used by client side events/actions require that the actors have
+    /// bStatic or bNoDelete set; otherwise the reference will be NULL on the client
     /// </summary>
     public unsafe bool bClientSideOnly
     {
@@ -237,7 +262,7 @@ public partial class SequenceEvent : BmSDK.Engine.SequenceOp, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ByteProperty: Priority
+    /// Used by event managers (such as DialogueManager) to help filter out events that occur at same time
     /// </summary>
     public unsafe byte Priority
     {
@@ -246,7 +271,7 @@ public partial class SequenceEvent : BmSDK.Engine.SequenceOp, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// IntProperty: MaxWidth
+    /// Editor only, max width of the title bar?
     /// </summary>
     public unsafe int MaxWidth
     {

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RAnimNode_Additive<br/>
-/// (size = 232)
-/// (flags = 144703634)
-/// </summary>
 public partial class RAnimNode_Additive : BmSDK.Engine.AnimNodeBlendBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,9 +70,6 @@ public partial class RAnimNode_Additive : BmSDK.Engine.AnimNodeBlendBase, BmSDK.
         where TComponent : class, Framework.IScriptComponent<RAnimNode_Additive>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// FloatProperty: Weight
-    /// </summary>
     public unsafe float Weight
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 228); }

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: SoundMode<br/>
-/// (size = 112)
-/// (flags = 134217874)
-/// </summary>
 public partial class SoundMode : BmSDK.GameObject, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,7 +71,7 @@ public partial class SoundMode : BmSDK.GameObject, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// BoolProperty: bApplyEQ
+    /// Whether to apply the EQ effect
     /// </summary>
     public unsafe bool bApplyEQ
     {
@@ -87,14 +79,11 @@ public partial class SoundMode : BmSDK.GameObject, BmSDK.IGameObject
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 44); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 44); }
     }
 
-    /// <summary>
-    /// StructProperty: EQSettings
-    /// </summary>
     public unsafe ref BmSDK.Engine.SoundMode.FAudioEQEffect EQSettings
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.SoundMode.FAudioEQEffect>(Ptr + 48);
 
     /// <summary>
-    /// ArrayProperty: SoundClassEffects
+    /// Array of changes to be applied to groups
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.SoundMode.FSoundClassAdjuster> SoundClassEffects
     {
@@ -102,36 +91,24 @@ public partial class SoundMode : BmSDK.GameObject, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 84); }
     }
 
-    /// <summary>
-    /// FloatProperty: InitialDelay
-    /// </summary>
     public unsafe float InitialDelay
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 96); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 96); }
     }
 
-    /// <summary>
-    /// FloatProperty: FadeInTime
-    /// </summary>
     public unsafe float FadeInTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 100); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 100); }
     }
 
-    /// <summary>
-    /// FloatProperty: Duration
-    /// </summary>
     public unsafe float Duration
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 104); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 104); }
     }
 
-    /// <summary>
-    /// FloatProperty: FadeOutTime
-    /// </summary>
     public unsafe float FadeOutTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 108); }
@@ -139,59 +116,41 @@ public partial class SoundMode : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FSoundClassAdjuster
+    /// Elements of data for sound group volume control
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 28)]
     public partial record struct FSoundClassAdjuster
     {
-        /// <summary>
-        /// ByteProperty: SoundClassName
-        /// </summary>
         public unsafe BmSDK.Engine.AudioDevice.ESoundClassName SoundClassName
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AudioDevice.ESoundClassName>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// NameProperty: SoundClass
-        /// </summary>
         public unsafe BmSDK.FName SoundClass
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 4); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 4); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: VolumeAdjuster
-        /// </summary>
         public unsafe float VolumeAdjuster
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 12); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 12); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: PitchAdjuster
-        /// </summary>
         public unsafe float PitchAdjuster
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 16); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 16); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: bApplyToChildren
-        /// </summary>
         public unsafe bool bApplyToChildren
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 20) & 1) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 20); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 20); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: VoiceCenterChannelVolumeAdjuster
-        /// </summary>
         public unsafe float VoiceCenterChannelVolumeAdjuster
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 24); }; }
@@ -199,14 +158,11 @@ public partial class SoundMode : BmSDK.GameObject, BmSDK.IGameObject
         }
     }
 
-    /// <summary>
-    /// Struct: FAudioEQEffect
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 36)]
     public partial record struct FAudioEQEffect
     {
         /// <summary>
-        /// StructProperty: RootTime
+        /// Start time of effect
         /// </summary>
         public unsafe double RootTime
         {
@@ -215,7 +171,7 @@ public partial class SoundMode : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// FloatProperty: HFFrequency
+        /// High frequency filter cutoff frequency (Hz)
         /// </summary>
         public unsafe float HFFrequency
         {
@@ -224,7 +180,7 @@ public partial class SoundMode : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// FloatProperty: HFGain
+        /// High frequency gain
         /// </summary>
         public unsafe float HFGain
         {
@@ -233,7 +189,7 @@ public partial class SoundMode : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// FloatProperty: MFCutoffFrequency
+        /// Middle frequency filter cutoff frequency (Hz)
         /// </summary>
         public unsafe float MFCutoffFrequency
         {
@@ -242,7 +198,7 @@ public partial class SoundMode : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// FloatProperty: MFBandwidth
+        /// Middle frequency filter bandwidth frequency (Hz)
         /// </summary>
         public unsafe float MFBandwidth
         {
@@ -251,7 +207,7 @@ public partial class SoundMode : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// FloatProperty: MFGain
+        /// Middle frequency filter gain
         /// </summary>
         public unsafe float MFGain
         {
@@ -260,7 +216,7 @@ public partial class SoundMode : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// FloatProperty: LFFrequency
+        /// Low frequency filter cutoff frequency (Hz)
         /// </summary>
         public unsafe float LFFrequency
         {
@@ -269,7 +225,7 @@ public partial class SoundMode : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// FloatProperty: LFGain
+        /// Low frequency filter gain
         /// </summary>
         public unsafe float LFGain
         {

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RRemoveableGrate_GroundLevel<br/>
-/// (size = 768)
-/// (flags = 10486290)
-/// </summary>
 public partial class RRemoveableGrate_GroundLevel : BmSDK.BmGame.RRemoveableGrate, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,9 +70,6 @@ public partial class RRemoveableGrate_GroundLevel : BmSDK.BmGame.RRemoveableGrat
         where TComponent : class, Framework.IScriptComponent<RRemoveableGrate_GroundLevel>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// ComponentProperty: LightEnvironment
-    /// </summary>
     public unsafe BmSDK.Engine.DynamicLightEnvironmentComponent LightEnvironment
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.DynamicLightEnvironmentComponent>(Ptr + 764); }

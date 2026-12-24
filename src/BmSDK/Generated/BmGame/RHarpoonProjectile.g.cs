@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RHarpoonProjectile<br/>
-/// (size = 624)
-/// (flags = 142606482)
-/// </summary>
 public partial class RHarpoonProjectile : BmSDK.BmGame.RProjectileWithRope, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RHarpoonProjectile : BmSDK.BmGame.RProjectileWithRope, BmSD
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_HitWall;
-    /// <summary>
-    /// Function: HitWall
-    /// </summary>
     public unsafe override void HitWall(System.Numerics.Vector3 HitNormal, BmSDK.Engine.Actor Other, BmSDK.Engine.PrimitiveComponent WallComp)
     {
         if (__name_HitWall.Index == 0) __name_HitWall = new("HitWall");
@@ -95,9 +84,6 @@ public partial class RHarpoonProjectile : BmSDK.BmGame.RProjectileWithRope, BmSD
     }
 
     private static BmSDK.FName __name_BumpLevel;
-    /// <summary>
-    /// Function: BumpLevel
-    /// </summary>
     public unsafe virtual void BumpLevel(System.Numerics.Vector3 HitLocation, System.Numerics.Vector3 HitNormal)
     {
         if (__name_BumpLevel.Index == 0) __name_BumpLevel = new("BumpLevel");
@@ -110,9 +96,6 @@ public partial class RHarpoonProjectile : BmSDK.BmGame.RProjectileWithRope, BmSD
     }
 
     private static BmSDK.FName __name_ApplyFluidSurfaceImpact;
-    /// <summary>
-    /// Function: ApplyFluidSurfaceImpact
-    /// </summary>
     public unsafe override void ApplyFluidSurfaceImpact(BmSDK.Engine.FluidSurfaceActor Fluid, System.Numerics.Vector3 HitLocation)
     {
         if (__name_ApplyFluidSurfaceImpact.Index == 0) __name_ApplyFluidSurfaceImpact = new("ApplyFluidSurfaceImpact");
@@ -125,9 +108,6 @@ public partial class RHarpoonProjectile : BmSDK.BmGame.RProjectileWithRope, BmSD
     }
 
     private static BmSDK.Function __fn_SpawnHitEffects;
-    /// <summary>
-    /// Function: SpawnHitEffects
-    /// </summary>
     public unsafe virtual void SpawnHitEffects(System.Numerics.Vector3 HitLocation, System.Numerics.Vector3 HitVelocity, BmSDK.FName ImpactType, bool bPlaySound = default)
     {
         if (__fn_SpawnHitEffects?.IsValid != true) __fn_SpawnHitEffects = this.FindFunction("SpawnHitEffects", true);
@@ -142,9 +122,6 @@ public partial class RHarpoonProjectile : BmSDK.BmGame.RProjectileWithRope, BmSD
     }
 
     private static BmSDK.Function __fn_GetImpactMaterial;
-    /// <summary>
-    /// Function: GetImpactMaterial
-    /// </summary>
     public unsafe virtual BmSDK.BmGame.RPhysicalMaterialProperty GetImpactMaterial(BmSDK.Engine.Actor.FImpactInfo Impact)
     {
         if (__fn_GetImpactMaterial?.IsValid != true) __fn_GetImpactMaterial = this.FindFunction("GetImpactMaterial", true);
@@ -156,9 +133,6 @@ public partial class RHarpoonProjectile : BmSDK.BmGame.RProjectileWithRope, BmSD
     }
 
     private static BmSDK.FName __name_BaseChange;
-    /// <summary>
-    /// Function: BaseChange
-    /// </summary>
     public unsafe override void BaseChange()
     {
         if (__name_BaseChange.Index == 0) __name_BaseChange = new("BaseChange");
@@ -169,9 +143,6 @@ public partial class RHarpoonProjectile : BmSDK.BmGame.RProjectileWithRope, BmSD
     }
 
     private static BmSDK.FName __name_Hide;
-    /// <summary>
-    /// Function: Hide
-    /// </summary>
     public unsafe override void Hide(bool NewHidden)
     {
         if (__name_Hide.Index == 0) __name_Hide = new("Hide");
@@ -183,9 +154,6 @@ public partial class RHarpoonProjectile : BmSDK.BmGame.RProjectileWithRope, BmSD
     }
 
     private static BmSDK.Function __fn_PlayClawAnim;
-    /// <summary>
-    /// Function: PlayClawAnim
-    /// </summary>
     public unsafe virtual void PlayClawAnim(BmSDK.FName GadgetAnim)
     {
         if (__fn_PlayClawAnim?.IsValid != true) __fn_PlayClawAnim = this.FindFunction("PlayClawAnim", true);
@@ -197,9 +165,6 @@ public partial class RHarpoonProjectile : BmSDK.BmGame.RProjectileWithRope, BmSD
     }
 
     private static BmSDK.FName __name_PostInitAnimTree;
-    /// <summary>
-    /// Function: PostInitAnimTree
-    /// </summary>
     public unsafe override void PostInitAnimTree(BmSDK.Engine.SkeletalMeshComponent SkelComp)
     {
         if (__name_PostInitAnimTree.Index == 0) __name_PostInitAnimTree = new("PostInitAnimTree");
@@ -211,9 +176,6 @@ public partial class RHarpoonProjectile : BmSDK.BmGame.RProjectileWithRope, BmSD
     }
 
     private static BmSDK.Function __fn_SpawnRicochetFX;
-    /// <summary>
-    /// Function: SpawnRicochetFX
-    /// </summary>
     public unsafe virtual void SpawnRicochetFX()
     {
         if (__fn_SpawnRicochetFX?.IsValid != true) __fn_SpawnRicochetFX = this.FindFunction("SpawnRicochetFX", true);
@@ -224,9 +186,6 @@ public partial class RHarpoonProjectile : BmSDK.BmGame.RProjectileWithRope, BmSD
     }
 
     private static BmSDK.Function __fn_TriggerNoiseEvent;
-    /// <summary>
-    /// Function: TriggerNoiseEvent
-    /// </summary>
     public unsafe virtual void TriggerNoiseEvent()
     {
         if (__fn_TriggerNoiseEvent?.IsValid != true) __fn_TriggerNoiseEvent = this.FindFunction("TriggerNoiseEvent", true);
@@ -237,9 +196,6 @@ public partial class RHarpoonProjectile : BmSDK.BmGame.RProjectileWithRope, BmSD
     }
 
     private static BmSDK.FName __name_Fire;
-    /// <summary>
-    /// Function: Fire
-    /// </summary>
     public unsafe override void Fire(System.Numerics.Vector3 To)
     {
         if (__name_Fire.Index == 0) __name_Fire = new("Fire");
@@ -251,9 +207,6 @@ public partial class RHarpoonProjectile : BmSDK.BmGame.RProjectileWithRope, BmSD
     }
 
     private static BmSDK.FName __name_ReachedDest;
-    /// <summary>
-    /// Function: ReachedDest
-    /// </summary>
     public unsafe override void ReachedDest()
     {
         if (__name_ReachedDest.Index == 0) __name_ReachedDest = new("ReachedDest");
@@ -264,9 +217,6 @@ public partial class RHarpoonProjectile : BmSDK.BmGame.RProjectileWithRope, BmSD
     }
 
     private static BmSDK.FName __name_PostBeginPlay;
-    /// <summary>
-    /// Function: PostBeginPlay
-    /// </summary>
     public unsafe override void PostBeginPlay()
     {
         if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
@@ -276,138 +226,90 @@ public partial class RHarpoonProjectile : BmSDK.BmGame.RProjectileWithRope, BmSD
         return;
     }
 
-    /// <summary>
-    /// StructProperty: BaseProjectileLocation
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 BaseProjectileLocation
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 556);
 
-    /// <summary>
-    /// StructProperty: BaseProjectileVelocity
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 BaseProjectileVelocity
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 568);
 
-    /// <summary>
-    /// BoolProperty: bFixed
-    /// </summary>
     public unsafe bool bFixed
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 580) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 580); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 580); }
     }
 
-    /// <summary>
-    /// BoolProperty: HasPlayedOpenAnim
-    /// </summary>
     public unsafe bool HasPlayedOpenAnim
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 580) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 580); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 580); }
     }
 
-    /// <summary>
-    /// BoolProperty: CantDoGadgetCamera
-    /// </summary>
     public unsafe bool CantDoGadgetCamera
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 580) & 4) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 580); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 580); }
     }
 
-    /// <summary>
-    /// BoolProperty: bAlertAiOnReachedDest
-    /// </summary>
     public unsafe bool bAlertAiOnReachedDest
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 580) & 8) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 580); var newMask = value ? (currentMask | 8) : (currentMask & ~8); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 580); }
     }
 
-    /// <summary>
-    /// FloatProperty: FireSpeed
-    /// </summary>
     public unsafe float FireSpeed
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 584); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 584); }
     }
 
-    /// <summary>
-    /// FloatProperty: WigglePeriod
-    /// </summary>
     public unsafe float WigglePeriod
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 588); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 588); }
     }
 
-    /// <summary>
-    /// FloatProperty: WiggleSize
-    /// </summary>
     public unsafe float WiggleSize
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 592); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 592); }
     }
 
-    /// <summary>
-    /// FloatProperty: WiggleOffset
-    /// </summary>
     public unsafe float WiggleOffset
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 596); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 596); }
     }
 
-    /// <summary>
-    /// ComponentProperty: RetractionParticleTrail
-    /// </summary>
     public unsafe BmSDK.Engine.ParticleSystemComponent RetractionParticleTrail
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.ParticleSystemComponent>(Ptr + 600); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 600); }
     }
 
-    /// <summary>
-    /// ObjectProperty: WallRicochetFX
-    /// </summary>
     public unsafe BmSDK.Engine.ParticleSystem WallRicochetFX
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.ParticleSystem>(Ptr + 604); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 604); }
     }
 
-    /// <summary>
-    /// IntProperty: ProjectileIndex
-    /// </summary>
     public unsafe int ProjectileIndex
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 608); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 608); }
     }
 
-    /// <summary>
-    /// ObjectProperty: AnimNode
-    /// </summary>
     public unsafe BmSDK.Engine.AnimNodeSequence AnimNode
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AnimNodeSequence>(Ptr + 612); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 612); }
     }
 
-    /// <summary>
-    /// ObjectProperty: SingleTrackingSound
-    /// </summary>
     public unsafe BmSDK.Engine.AkEvent SingleTrackingSound
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AkEvent>(Ptr + 616); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 616); }
     }
 
-    /// <summary>
-    /// ObjectProperty: MultiTrackingSound
-    /// </summary>
     public unsafe BmSDK.Engine.AkEvent MultiTrackingSound
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AkEvent>(Ptr + 620); }

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: DmgType_Telefragged<br/>
-/// (size = 84)
-/// (flags = 18)
-/// </summary>
 public partial class DmgType_Telefragged : BmSDK.Engine.DamageType, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

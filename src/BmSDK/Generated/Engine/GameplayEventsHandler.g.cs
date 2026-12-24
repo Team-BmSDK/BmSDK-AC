@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// ABSTRACT Class: GameplayEventsHandler<br/>
-/// (size = 72)
-/// (flags = 134217879)
+/// Interface for processing events as they are read out of the game stats stream
 /// </summary>
 public partial class GameplayEventsHandler : BmSDK.GameObject, BmSDK.IGameObject
 {
@@ -74,9 +69,6 @@ public partial class GameplayEventsHandler : BmSDK.GameObject, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_IsEventFiltered;
-    /// <summary>
-    /// Function: IsEventFiltered
-    /// </summary>
     public unsafe virtual bool IsEventFiltered(int EventID)
     {
         if (__fn_IsEventFiltered?.IsValid != true) __fn_IsEventFiltered = this.FindFunction("IsEventFiltered", true);
@@ -89,7 +81,7 @@ public partial class GameplayEventsHandler : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_AddFilter;
     /// <summary>
-    /// Function: AddFilter
+    /// Add an event id to ignore while processing
     /// </summary>
     public unsafe virtual void AddFilter(int EventID)
     {
@@ -103,7 +95,7 @@ public partial class GameplayEventsHandler : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_ResolveGroupFilters;
     /// <summary>
-    /// Function: ResolveGroupFilters
+    /// Iterate over all events, checking to see if they should be filtered out by their group
     /// </summary>
     public unsafe virtual void ResolveGroupFilters()
     {
@@ -116,7 +108,7 @@ public partial class GameplayEventsHandler : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.FName __name_PostProcessStream;
     /// <summary>
-    /// Function: PostProcessStream
+    /// A chance to do something after the stream ends
     /// </summary>
     public unsafe virtual void PostProcessStream()
     {
@@ -129,7 +121,7 @@ public partial class GameplayEventsHandler : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.FName __name_PreProcessStream;
     /// <summary>
-    /// Function: PreProcessStream
+    /// A chance to do something before the stream starts
     /// </summary>
     public unsafe virtual void PreProcessStream()
     {
@@ -149,7 +141,7 @@ public partial class GameplayEventsHandler : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_SetReader;
     /// <summary>
-    /// Function: SetReader
+    /// Set the reader on this handler
     /// </summary>
     public unsafe virtual void SetReader(BmSDK.Engine.GameplayEventsReader NewReader)
     {
@@ -162,7 +154,7 @@ public partial class GameplayEventsHandler : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: EventIDFilter
+    /// Array of event types that will be ignored
     /// </summary>
     public unsafe BmSDK.TArray<int> EventIDFilter
     {
@@ -171,7 +163,7 @@ public partial class GameplayEventsHandler : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: GroupFilter
+    /// Array of groups to filter, expands out into EventIDFilter above
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.GameplayEvents.FGameStatGroup> GroupFilter
     {
@@ -180,7 +172,7 @@ public partial class GameplayEventsHandler : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: Reader
+    /// Reference to the reader for access to metadata, etc
     /// </summary>
     public unsafe BmSDK.Engine.GameplayEventsReader Reader
     {

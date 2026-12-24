@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RSeqAct_LoadConversation<br/>
-/// (size = 236)
-/// (flags = 134226066)
-/// </summary>
 public partial class RSeqAct_LoadConversation : BmSDK.Engine.SeqAct_Latent, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RSeqAct_LoadConversation : BmSDK.Engine.SeqAct_Latent, BmSD
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_GetObjClassVersion;
-    /// <summary>
-    /// Function: GetObjClassVersion
-    /// </summary>
     public unsafe static int GetObjClassVersion()
     {
         if (__fn_GetObjClassVersion?.IsValid != true) __fn_GetObjClassVersion = StaticClass().DefaultObject.FindFunction("GetObjClassVersion", true);
@@ -92,9 +81,6 @@ public partial class RSeqAct_LoadConversation : BmSDK.Engine.SeqAct_Latent, BmSD
     }
 
     private static BmSDK.FName __name_Update;
-    /// <summary>
-    /// Function: Update
-    /// </summary>
     public unsafe override bool Update(float DeltaTime)
     {
         if (__name_Update.Index == 0) __name_Update = new("Update");
@@ -106,9 +92,6 @@ public partial class RSeqAct_LoadConversation : BmSDK.Engine.SeqAct_Latent, BmSD
     }
 
     private static BmSDK.FName __name_Activated;
-    /// <summary>
-    /// Function: Activated
-    /// </summary>
     public unsafe override void Activated()
     {
         if (__name_Activated.Index == 0) __name_Activated = new("Activated");
@@ -119,9 +102,6 @@ public partial class RSeqAct_LoadConversation : BmSDK.Engine.SeqAct_Latent, BmSD
     }
 
     private static BmSDK.Function __fn_UnreferenceBanks;
-    /// <summary>
-    /// Function: UnreferenceBanks
-    /// </summary>
     public unsafe virtual void UnreferenceBanks()
     {
         if (__fn_UnreferenceBanks?.IsValid != true) __fn_UnreferenceBanks = this.FindFunction("UnreferenceBanks", true);
@@ -139,9 +119,6 @@ public partial class RSeqAct_LoadConversation : BmSDK.Engine.SeqAct_Latent, BmSD
     }
 
     private static BmSDK.Function __fn_ReferenceBanks;
-    /// <summary>
-    /// Function: ReferenceBanks
-    /// </summary>
     public unsafe virtual void ReferenceBanks()
     {
         if (__fn_ReferenceBanks?.IsValid != true) __fn_ReferenceBanks = this.FindFunction("ReferenceBanks", true);
@@ -159,9 +136,6 @@ public partial class RSeqAct_LoadConversation : BmSDK.Engine.SeqAct_Latent, BmSD
     }
 
     private static BmSDK.Function __fn_GetDialogueManager;
-    /// <summary>
-    /// Function: GetDialogueManager
-    /// </summary>
     public unsafe virtual BmSDK.BmGame.RDialogueManager GetDialogueManager()
     {
         if (__fn_GetDialogueManager?.IsValid != true) __fn_GetDialogueManager = this.FindFunction("GetDialogueManager", true);
@@ -178,72 +152,48 @@ public partial class RSeqAct_LoadConversation : BmSDK.Engine.SeqAct_Latent, BmSD
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RDialogueManager>(paramsPtr + 0);
     }
 
-    /// <summary>
-    /// ObjectProperty: Conversation
-    /// </summary>
     public unsafe BmSDK.BmGame.RScriptConversation Conversation
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RScriptConversation>(Ptr + 220); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 220); }
     }
 
-    /// <summary>
-    /// ObjectProperty: SingleLine
-    /// </summary>
     public unsafe BmSDK.Engine.RDialogueLine SingleLine
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.RDialogueLine>(Ptr + 224); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 224); }
     }
 
-    /// <summary>
-    /// FloatProperty: TimeToKeep
-    /// </summary>
     public unsafe float TimeToKeep
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 228); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 228); }
     }
 
-    /// <summary>
-    /// BoolProperty: RemoveFromMemory
-    /// </summary>
     public unsafe bool RemoveFromMemory
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 232) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 232); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 232); }
     }
 
-    /// <summary>
-    /// BoolProperty: OnlyLoadBanks
-    /// </summary>
     public unsafe bool OnlyLoadBanks
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 232) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 232); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 232); }
     }
 
-    /// <summary>
-    /// BoolProperty: bLoading
-    /// </summary>
     public unsafe bool bLoading
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 232) & 4) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 232); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 232); }
     }
 
-    /// <summary>
-    /// BoolProperty: LoadingBanks
-    /// </summary>
     public unsafe bool LoadingBanks
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 232) & 8) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 232); var newMask = value ? (currentMask | 8) : (currentMask & ~8); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 232); }
     }
 
-    /// <summary>
-    /// BoolProperty: LoadedBanks
-    /// </summary>
     public unsafe bool LoadedBanks
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 232) & 16) != 0; }

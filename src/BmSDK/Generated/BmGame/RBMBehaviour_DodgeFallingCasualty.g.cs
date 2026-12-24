@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RBMBehaviour_DodgeFallingCasualty<br/>
-/// (size = 432)
-/// (flags = 8210)
-/// </summary>
 public partial class RBMBehaviour_DodgeFallingCasualty : BmSDK.BmGame.RBMBehaviour_Startle, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

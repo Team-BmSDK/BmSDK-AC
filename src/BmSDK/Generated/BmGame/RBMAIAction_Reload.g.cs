@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RBMAIAction_Reload<br/>
-/// (size = 580)
-/// (flags = 8388626)
-/// </summary>
 public partial class RBMAIAction_Reload : BmSDK.BmGame.RBMAIAction, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBMAIAction_Reload : BmSDK.BmGame.RBMAIAction, BmSDK.IGameO
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_GetReloadAnimName;
-    /// <summary>
-    /// Function: GetReloadAnimName
-    /// </summary>
     public unsafe virtual BmSDK.FName GetReloadAnimName()
     {
         if (__fn_GetReloadAnimName?.IsValid != true) __fn_GetReloadAnimName = this.FindFunction("GetReloadAnimName", true);
@@ -92,9 +81,6 @@ public partial class RBMAIAction_Reload : BmSDK.BmGame.RBMAIAction, BmSDK.IGameO
     }
 
     private static BmSDK.FName __name_HandlesGlance;
-    /// <summary>
-    /// Function: HandlesGlance
-    /// </summary>
     public unsafe override bool HandlesGlance()
     {
         if (__name_HandlesGlance.Index == 0) __name_HandlesGlance = new("HandlesGlance");
@@ -105,9 +91,6 @@ public partial class RBMAIAction_Reload : BmSDK.BmGame.RBMAIAction, BmSDK.IGameO
     }
 
     private static BmSDK.FName __name_ActionTick;
-    /// <summary>
-    /// Function: ActionTick
-    /// </summary>
     public unsafe override BmSDK.BmGame.RBMAIAction.ActionTickResult ActionTick(float DeltaTime)
     {
         if (__name_ActionTick.Index == 0) __name_ActionTick = new("ActionTick");
@@ -119,9 +102,6 @@ public partial class RBMAIAction_Reload : BmSDK.BmGame.RBMAIAction, BmSDK.IGameO
     }
 
     private static BmSDK.FName __name_OnExitRequested;
-    /// <summary>
-    /// Function: OnExitRequested
-    /// </summary>
     public unsafe override void OnExitRequested()
     {
         if (__name_OnExitRequested.Index == 0) __name_OnExitRequested = new("OnExitRequested");
@@ -132,9 +112,6 @@ public partial class RBMAIAction_Reload : BmSDK.BmGame.RBMAIAction, BmSDK.IGameO
     }
 
     private static BmSDK.Function __fn_StartReloadAnim;
-    /// <summary>
-    /// Function: StartReloadAnim
-    /// </summary>
     public unsafe virtual void StartReloadAnim(BmSDK.FName AnimName)
     {
         if (__fn_StartReloadAnim?.IsValid != true) __fn_StartReloadAnim = this.FindFunction("StartReloadAnim", true);
@@ -146,9 +123,6 @@ public partial class RBMAIAction_Reload : BmSDK.BmGame.RBMAIAction, BmSDK.IGameO
     }
 
     private static BmSDK.FName __name_OnActivate;
-    /// <summary>
-    /// Function: OnActivate
-    /// </summary>
     public unsafe override void OnActivate()
     {
         if (__name_OnActivate.Index == 0) __name_OnActivate = new("OnActivate");
@@ -158,9 +132,6 @@ public partial class RBMAIAction_Reload : BmSDK.BmGame.RBMAIAction, BmSDK.IGameO
         return;
     }
 
-    /// <summary>
-    /// StructProperty: AR_Reload
-    /// </summary>
     public unsafe ref BmSDK.BmGame.RAnimUtil_OverlayPlayer.FOverlayId AR_Reload
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.BmGame.RAnimUtil_OverlayPlayer.FOverlayId>(Ptr + 572);
 }

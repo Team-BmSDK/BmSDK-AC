@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: WindDirectionalSourceComponent<br/>
-/// (size = 92)
-/// (flags = 134230162)
-/// </summary>
 public partial class WindDirectionalSourceComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,45 +70,30 @@ public partial class WindDirectionalSourceComponent : BmSDK.Engine.ActorComponen
         where TComponent : class, Framework.IScriptComponent<WindDirectionalSourceComponent>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// StructProperty: SceneProxy
-    /// </summary>
     public unsafe System.IntPtr SceneProxy
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<System.IntPtr>(Ptr + 72); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 72); }
     }
 
-    /// <summary>
-    /// FloatProperty: Strength
-    /// </summary>
     public unsafe float Strength
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 76); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 76); }
     }
 
-    /// <summary>
-    /// FloatProperty: Phase
-    /// </summary>
     public unsafe float Phase
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 80); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 80); }
     }
 
-    /// <summary>
-    /// FloatProperty: Frequency
-    /// </summary>
     public unsafe float Frequency
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 84); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 84); }
     }
 
-    /// <summary>
-    /// FloatProperty: Speed
-    /// </summary>
     public unsafe float Speed
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 88); }

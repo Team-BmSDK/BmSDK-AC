@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RRiddleCipher<br/>
-/// (size = 468)
-/// (flags = 8389138)
-/// </summary>
 public partial class RRiddleCipher : BmSDK.BmGame.RRiddleSolutionBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RRiddleCipher : BmSDK.BmGame.RRiddleSolutionBase, BmSDK.IGa
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_PostBeginPlay;
-    /// <summary>
-    /// Function: PostBeginPlay
-    /// </summary>
     public unsafe override void PostBeginPlay()
     {
         if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
@@ -92,9 +81,6 @@ public partial class RRiddleCipher : BmSDK.BmGame.RRiddleSolutionBase, BmSDK.IGa
     }
 
     private static BmSDK.FName __name_RiddleReScanned;
-    /// <summary>
-    /// Function: RiddleReScanned
-    /// </summary>
     public unsafe override void RiddleReScanned(BmSDK.BmGame.RPlayerController PC)
     {
         if (__name_RiddleReScanned.Index == 0) __name_RiddleReScanned = new("RiddleReScanned");
@@ -106,9 +92,6 @@ public partial class RRiddleCipher : BmSDK.BmGame.RRiddleSolutionBase, BmSDK.IGa
     }
 
     private static BmSDK.FName __name_BringUpBio;
-    /// <summary>
-    /// Function: BringUpBio
-    /// </summary>
     public unsafe virtual void BringUpBio()
     {
         if (__name_BringUpBio.Index == 0) __name_BringUpBio = new("BringUpBio");
@@ -119,9 +102,6 @@ public partial class RRiddleCipher : BmSDK.BmGame.RRiddleSolutionBase, BmSDK.IGa
     }
 
     private static BmSDK.FName __name_RiddleFound;
-    /// <summary>
-    /// Function: RiddleFound
-    /// </summary>
     public unsafe override void RiddleFound(BmSDK.BmGame.RPlayerController PC)
     {
         if (__name_RiddleFound.Index == 0) __name_RiddleFound = new("RiddleFound");
@@ -133,9 +113,6 @@ public partial class RRiddleCipher : BmSDK.BmGame.RRiddleSolutionBase, BmSDK.IGa
     }
 
     private static BmSDK.FName __name_CheckVisibility;
-    /// <summary>
-    /// Function: CheckVisibility
-    /// </summary>
     public unsafe override bool CheckVisibility(BmSDK.GameObject.FTPOV CameraPOV, out BmSDK.BmGame.RRiddleBase.FVisibilityResult ReasonItFailed)
     {
         if (__name_CheckVisibility.Index == 0) __name_CheckVisibility = new("CheckVisibility");
@@ -148,9 +125,6 @@ public partial class RRiddleCipher : BmSDK.BmGame.RRiddleSolutionBase, BmSDK.IGa
     }
 
     private static BmSDK.FName __name_GetObjectName;
-    /// <summary>
-    /// Function: GetObjectName
-    /// </summary>
     public unsafe override BmSDK.FString GetObjectName()
     {
         if (__name_GetObjectName.Index == 0) __name_GetObjectName = new("GetObjectName");
@@ -160,9 +134,6 @@ public partial class RRiddleCipher : BmSDK.BmGame.RRiddleSolutionBase, BmSDK.IGa
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(paramsPtr + 0);
     }
 
-    /// <summary>
-    /// IntProperty: CipherIndex
-    /// </summary>
     public unsafe int CipherIndex
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 464); }

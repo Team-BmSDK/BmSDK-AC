@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.AkAudio;
 
-/// <summary>
-/// Class: AkMultipointEmitter<br/>
-/// (size = 536)
-/// (flags = 142606994)
-/// </summary>
 public partial class AkMultipointEmitter : BmSDK.AkAudio.AkEmitter, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class AkMultipointEmitter : BmSDK.AkAudio.AkEmitter, BmSDK.IGameO
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_HandleUnlinkAll;
-    /// <summary>
-    /// Function: HandleUnlinkAll
-    /// </summary>
     public unsafe virtual void HandleUnlinkAll()
     {
         if (__fn_HandleUnlinkAll?.IsValid != true) __fn_HandleUnlinkAll = this.FindFunction("HandleUnlinkAll", true);
@@ -99,9 +88,6 @@ public partial class AkMultipointEmitter : BmSDK.AkAudio.AkEmitter, BmSDK.IGameO
     }
 
     private static BmSDK.Function __fn_HandleUnlink;
-    /// <summary>
-    /// Function: HandleUnlink
-    /// </summary>
     public unsafe virtual bool HandleUnlink(BmSDK.Engine.Actor Target)
     {
         if (__fn_HandleUnlink?.IsValid != true) __fn_HandleUnlink = this.FindFunction("HandleUnlink", true);
@@ -120,9 +106,6 @@ public partial class AkMultipointEmitter : BmSDK.AkAudio.AkEmitter, BmSDK.IGameO
     }
 
     private static BmSDK.Function __fn_HandleLink;
-    /// <summary>
-    /// Function: HandleLink
-    /// </summary>
     public unsafe virtual bool HandleLink(BmSDK.Engine.Actor Target)
     {
         if (__fn_HandleLink?.IsValid != true) __fn_HandleLink = this.FindFunction("HandleLink", true);
@@ -141,9 +124,6 @@ public partial class AkMultipointEmitter : BmSDK.AkAudio.AkEmitter, BmSDK.IGameO
     }
 
     private static BmSDK.FName __name_ApplyEmitterSpatial;
-    /// <summary>
-    /// Function: ApplyEmitterSpatial
-    /// </summary>
     public unsafe override void ApplyEmitterSpatial()
     {
         if (__name_ApplyEmitterSpatial.Index == 0) __name_ApplyEmitterSpatial = new("ApplyEmitterSpatial");
@@ -161,9 +141,6 @@ public partial class AkMultipointEmitter : BmSDK.AkAudio.AkEmitter, BmSDK.IGameO
     }
 
     private static BmSDK.FName __name_GetAkComponent;
-    /// <summary>
-    /// Function: GetAkComponent
-    /// </summary>
     public unsafe override BmSDK.Engine.AkComponent GetAkComponent(bool AllowCreate = default)
     {
         if (__name_GetAkComponent.Index == 0) __name_GetAkComponent = new("GetAkComponent");
@@ -182,9 +159,6 @@ public partial class AkMultipointEmitter : BmSDK.AkAudio.AkEmitter, BmSDK.IGameO
     }
 
     private static BmSDK.FName __name_UnlinkToActor;
-    /// <summary>
-    /// Function: UnlinkToActor
-    /// </summary>
     public unsafe override bool UnlinkToActor(BmSDK.Engine.Actor LinkTarget)
     {
         if (__name_UnlinkToActor.Index == 0) __name_UnlinkToActor = new("UnlinkToActor");
@@ -196,9 +170,6 @@ public partial class AkMultipointEmitter : BmSDK.AkAudio.AkEmitter, BmSDK.IGameO
     }
 
     private static BmSDK.FName __name_LinkToActor;
-    /// <summary>
-    /// Function: LinkToActor
-    /// </summary>
     public unsafe override bool LinkToActor(BmSDK.Engine.Actor LinkTarget)
     {
         if (__name_LinkToActor.Index == 0) __name_LinkToActor = new("LinkToActor");
@@ -210,9 +181,6 @@ public partial class AkMultipointEmitter : BmSDK.AkAudio.AkEmitter, BmSDK.IGameO
     }
 
     private static BmSDK.FName __name_Destroyed;
-    /// <summary>
-    /// Function: Destroyed
-    /// </summary>
     public unsafe override void Destroyed()
     {
         if (__name_Destroyed.Index == 0) __name_Destroyed = new("Destroyed");
@@ -223,9 +191,6 @@ public partial class AkMultipointEmitter : BmSDK.AkAudio.AkEmitter, BmSDK.IGameO
     }
 
     private static BmSDK.FName __name_PreStreamOut;
-    /// <summary>
-    /// Function: PreStreamOut
-    /// </summary>
     public unsafe override void PreStreamOut()
     {
         if (__name_PreStreamOut.Index == 0) __name_PreStreamOut = new("PreStreamOut");
@@ -235,123 +200,81 @@ public partial class AkMultipointEmitter : BmSDK.AkAudio.AkEmitter, BmSDK.IGameO
         return;
     }
 
-    /// <summary>
-    /// ByteProperty: MultipointType
-    /// </summary>
     public unsafe BmSDK.AkAudio.AkMultipointEmitter.EMultipointEmitterType MultipointType
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.AkAudio.AkMultipointEmitter.EMultipointEmitterType>(Ptr + 480); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 480); }
     }
 
-    /// <summary>
-    /// ByteProperty: MultipointFollowListener
-    /// </summary>
     public unsafe BmSDK.Engine.AkWwise.EListenerID MultipointFollowListener
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AkWwise.EListenerID>(Ptr + 481); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 481); }
     }
 
-    /// <summary>
-    /// ObjectProperty: MultipointParameter
-    /// </summary>
     public unsafe BmSDK.Engine.AkParameterName MultipointParameter
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AkParameterName>(Ptr + 484); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 484); }
     }
 
-    /// <summary>
-    /// BoolProperty: MultipointParameterIsGlobal
-    /// </summary>
     public unsafe bool MultipointParameterIsGlobal
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 488) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 488); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 488); }
     }
 
-    /// <summary>
-    /// BoolProperty: MultipointProximityParameterIsGlobal
-    /// </summary>
     public unsafe bool MultipointProximityParameterIsGlobal
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 488) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 488); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 488); }
     }
 
-    /// <summary>
-    /// BoolProperty: EmitterLinkVisited
-    /// </summary>
     public unsafe bool EmitterLinkVisited
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 488) & 4) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 488); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 488); }
     }
 
-    /// <summary>
-    /// ObjectProperty: MultipointProximityParameter
-    /// </summary>
     public unsafe BmSDK.Engine.AkParameterName MultipointProximityParameter
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AkParameterName>(Ptr + 492); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 492); }
     }
 
-    /// <summary>
-    /// FloatProperty: MultipointNodeValue
-    /// </summary>
     public unsafe float MultipointNodeValue
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 496); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 496); }
     }
 
-    /// <summary>
-    /// FloatProperty: MultipointNodeProximityRadiusMin
-    /// </summary>
     public unsafe float MultipointNodeProximityRadiusMin
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 500); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 500); }
     }
 
-    /// <summary>
-    /// FloatProperty: MultipointNodeProximityRadiusMax
-    /// </summary>
     public unsafe float MultipointNodeProximityRadiusMax
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 504); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 504); }
     }
 
-    /// <summary>
-    /// ArrayProperty: EmitterLinks
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.AkAudio.AkMultipointEmitter> EmitterLinks
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.AkAudio.AkMultipointEmitter>>(Ptr + 508); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 508); }
     }
 
-    /// <summary>
-    /// ComponentProperty: LineComponent
-    /// </summary>
     public unsafe BmSDK.AkAudio.AkMultipointEmitterLineComponent LineComponent
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.AkAudio.AkMultipointEmitterLineComponent>(Ptr + 520); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 520); }
     }
 
-    /// <summary>
-    /// StructProperty: MultipointEmitterSourcePosition
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 MultipointEmitterSourcePosition
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 524);
 
-    /// <summary>
-    /// Enum: EMultipointEmitterType
-    /// </summary>
     public enum EMultipointEmitterType : byte
     {
         MULTIPOINT_ADDITIVE = 0,

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: K2Node_Func_NewComp<br/>
-/// (size = 84)
-/// (flags = 142606482)
-/// </summary>
 public partial class K2Node_Func_NewComp : BmSDK.Engine.K2Node_Func, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,9 +70,6 @@ public partial class K2Node_Func_NewComp : BmSDK.Engine.K2Node_Func, BmSDK.IGame
         where TComponent : class, Framework.IScriptComponent<K2Node_Func_NewComp>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// ComponentProperty: ComponentTemplate
-    /// </summary>
     public unsafe BmSDK.Engine.ActorComponent ComponentTemplate
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.ActorComponent>(Ptr + 80); }

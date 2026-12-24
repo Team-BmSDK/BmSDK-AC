@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RBMAIAction_GestureAtCasualty<br/>
-/// (size = 588)
-/// (flags = 8388626)
-/// </summary>
 public partial class RBMAIAction_GestureAtCasualty : BmSDK.BmGame.RBMAIAction, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBMAIAction_GestureAtCasualty : BmSDK.BmGame.RBMAIAction, B
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_GetDiscoverAnimName;
-    /// <summary>
-    /// Function: GetDiscoverAnimName
-    /// </summary>
     public unsafe virtual BmSDK.FName GetDiscoverAnimName()
     {
         if (__fn_GetDiscoverAnimName?.IsValid != true) __fn_GetDiscoverAnimName = this.FindFunction("GetDiscoverAnimName", true);
@@ -92,9 +81,6 @@ public partial class RBMAIAction_GestureAtCasualty : BmSDK.BmGame.RBMAIAction, B
     }
 
     private static BmSDK.FName __name_ActionTick;
-    /// <summary>
-    /// Function: ActionTick
-    /// </summary>
     public unsafe override BmSDK.BmGame.RBMAIAction.ActionTickResult ActionTick(float DeltaTime)
     {
         if (__name_ActionTick.Index == 0) __name_ActionTick = new("ActionTick");
@@ -106,9 +92,6 @@ public partial class RBMAIAction_GestureAtCasualty : BmSDK.BmGame.RBMAIAction, B
     }
 
     private static BmSDK.Function __fn_StartGestureAnim;
-    /// <summary>
-    /// Function: StartGestureAnim
-    /// </summary>
     public unsafe virtual void StartGestureAnim(int AnimYaw, BmSDK.FName AnimName)
     {
         if (__fn_StartGestureAnim?.IsValid != true) __fn_StartGestureAnim = this.FindFunction("StartGestureAnim", true);
@@ -121,9 +104,6 @@ public partial class RBMAIAction_GestureAtCasualty : BmSDK.BmGame.RBMAIAction, B
     }
 
     private static BmSDK.FName __name_OnActivate;
-    /// <summary>
-    /// Function: OnActivate
-    /// </summary>
     public unsafe override void OnActivate()
     {
         if (__name_OnActivate.Index == 0) __name_OnActivate = new("OnActivate");
@@ -134,9 +114,6 @@ public partial class RBMAIAction_GestureAtCasualty : BmSDK.BmGame.RBMAIAction, B
     }
 
     private static BmSDK.Function __fn_SetCasLocation;
-    /// <summary>
-    /// Function: SetCasLocation
-    /// </summary>
     public unsafe virtual void SetCasLocation(System.Numerics.Vector3 NewCasLoc)
     {
         if (__fn_SetCasLocation?.IsValid != true) __fn_SetCasLocation = this.FindFunction("SetCasLocation", true);
@@ -147,15 +124,9 @@ public partial class RBMAIAction_GestureAtCasualty : BmSDK.BmGame.RBMAIAction, B
         return;
     }
 
-    /// <summary>
-    /// StructProperty: CasLoc
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 CasLoc
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 572);
 
-    /// <summary>
-    /// StructProperty: GestureAnimID
-    /// </summary>
     public unsafe ref BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId GestureAnimID
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId>(Ptr + 584);
 }

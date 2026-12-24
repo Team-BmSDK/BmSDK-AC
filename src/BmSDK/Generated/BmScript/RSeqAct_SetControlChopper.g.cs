@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RSeqAct_SetControlChopper<br/>
-/// (size = 228)
-/// (flags = 8210)
-/// </summary>
 public partial class RSeqAct_SetControlChopper : BmSDK.Engine.SequenceAction, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RSeqAct_SetControlChopper : BmSDK.Engine.SequenceAction, Bm
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_Activated;
-    /// <summary>
-    /// Function: Activated
-    /// </summary>
     public unsafe override void Activated()
     {
         if (__name_Activated.Index == 0) __name_Activated = new("Activated");
@@ -91,54 +80,36 @@ public partial class RSeqAct_SetControlChopper : BmSDK.Engine.SequenceAction, Bm
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: RPC
-    /// </summary>
     public unsafe BmSDK.BmGame.RPlayerController RPC
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPlayerController>(Ptr + 204); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 204); }
     }
 
-    /// <summary>
-    /// IntProperty: NumHelicoptersToScanBeforeFind
-    /// </summary>
     public unsafe int NumHelicoptersToScanBeforeFind
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 208); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 208); }
     }
 
-    /// <summary>
-    /// FloatProperty: HelicopterScanRange
-    /// </summary>
     public unsafe float HelicopterScanRange
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 212); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 212); }
     }
 
-    /// <summary>
-    /// FloatProperty: HelicopterPrescanPeriod
-    /// </summary>
     public unsafe float HelicopterPrescanPeriod
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 216); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 216); }
     }
 
-    /// <summary>
-    /// FloatProperty: HelicopterScanPeriod
-    /// </summary>
     public unsafe float HelicopterScanPeriod
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 220); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 220); }
     }
 
-    /// <summary>
-    /// ObjectProperty: HelicopterScaleGfxMovieInfo
-    /// </summary>
     public unsafe BmSDK.GFxUI.SwfMovie HelicopterScaleGfxMovieInfo
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.GFxUI.SwfMovie>(Ptr + 224); }

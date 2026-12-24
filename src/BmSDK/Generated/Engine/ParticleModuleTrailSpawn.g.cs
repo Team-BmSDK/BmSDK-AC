@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: ParticleModuleTrailSpawn<br/>
-/// (size = 64)
-/// (flags = 142610578)
+/// The trail spawn module.
 /// </summary>
 public partial class ParticleModuleTrailSpawn : BmSDK.Engine.ParticleModuleTrailBase, BmSDK.IGameObject
 {
@@ -79,7 +74,12 @@ public partial class ParticleModuleTrailSpawn : BmSDK.Engine.ParticleModuleTrail
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// ComponentProperty: SpawnDistanceMap
+    /// This parameter will map a given distance range [MinInput..MaxInput]
+    /// to the given spawn values [MinOutput..MaxOutput]
+    /// Anything below the MinOutput will result in no particles being spawned
+    /// <br/>NOTE: The distance travelled is accumulated. If it takes 10 frames to travel the min.
+    /// distance, then MinOutput particles will be spawned every 10 frames...
+    /// IMPORTANT! This type must be a floatparticleparam type, but nothing is forcing it now!
     /// </summary>
     public unsafe BmSDK.Engine.DistributionFloatParticleParameter SpawnDistanceMap
     {
@@ -88,7 +88,7 @@ public partial class ParticleModuleTrailSpawn : BmSDK.Engine.ParticleModuleTrail
     }
 
     /// <summary>
-    /// FloatProperty: MinSpawnVelocity
+    /// The minimum velocity the source must be travelling at in order to spawn particles.
     /// </summary>
     public unsafe float MinSpawnVelocity
     {
@@ -96,13 +96,19 @@ public partial class ParticleModuleTrailSpawn : BmSDK.Engine.ParticleModuleTrail
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 60); }
     }
 
-    /// <summary>
-    /// Enum: ETrail2SpawnMethod
-    /// </summary>
     public enum ETrail2SpawnMethod : byte
     {
+        /// <summary>
+        /// Use the emitter spawn settings
+        /// </summary>
         PET2SM_Emitter = 0,
+        /// <summary>
+        /// Spawn based on the velocity of the source
+        /// </summary>
         PET2SM_Velocity = 1,
+        /// <summary>
+        /// Spawn base on the distanced covered by the source
+        /// </summary>
         PET2SM_Distance = 2,
         PET2SM_MAX = 3,
     }

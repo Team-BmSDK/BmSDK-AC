@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: SeqCond_IncrementFloat<br/>
-/// (size = 192)
-/// (flags = 134217874)
-/// </summary>
 public partial class SeqCond_IncrementFloat : BmSDK.Engine.SequenceCondition, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,9 +70,6 @@ public partial class SeqCond_IncrementFloat : BmSDK.Engine.SequenceCondition, Bm
         where TComponent : class, Framework.IScriptComponent<SeqCond_IncrementFloat>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// FloatProperty: IncrementAmount
-    /// </summary>
     public unsafe float IncrementAmount
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 180); }
@@ -88,7 +77,7 @@ public partial class SeqCond_IncrementFloat : BmSDK.Engine.SequenceCondition, Bm
     }
 
     /// <summary>
-    /// FloatProperty: ValueA
+    /// Default value to use if no variables are linked to A
     /// </summary>
     public unsafe float ValueA
     {
@@ -97,7 +86,7 @@ public partial class SeqCond_IncrementFloat : BmSDK.Engine.SequenceCondition, Bm
     }
 
     /// <summary>
-    /// FloatProperty: ValueB
+    /// Default value to use if no variables are linked to B
     /// </summary>
     public unsafe float ValueB
     {

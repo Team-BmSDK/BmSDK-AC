@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RSeqAct_IceMeter<br/>
-/// (size = 344)
-/// (flags = 8210)
-/// </summary>
 public partial class RSeqAct_IceMeter : BmSDK.BmGame.RSeqAct_IceMeterBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RSeqAct_IceMeter : BmSDK.BmGame.RSeqAct_IceMeterBase, BmSDK
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_GetObjClassVersion;
-    /// <summary>
-    /// Function: GetObjClassVersion
-    /// </summary>
     public unsafe static int GetObjClassVersion()
     {
         if (__fn_GetObjClassVersion?.IsValid != true) __fn_GetObjClassVersion = StaticClass().DefaultObject.FindFunction("GetObjClassVersion", true);
@@ -92,9 +81,6 @@ public partial class RSeqAct_IceMeter : BmSDK.BmGame.RSeqAct_IceMeterBase, BmSDK
     }
 
     private static BmSDK.Function __fn_BatmanExceedsAmbient;
-    /// <summary>
-    /// Function: BatmanExceedsAmbient
-    /// </summary>
     public unsafe virtual bool BatmanExceedsAmbient()
     {
         if (__fn_BatmanExceedsAmbient?.IsValid != true) __fn_BatmanExceedsAmbient = this.FindFunction("BatmanExceedsAmbient", true);
@@ -105,9 +91,6 @@ public partial class RSeqAct_IceMeter : BmSDK.BmGame.RSeqAct_IceMeterBase, BmSDK
     }
 
     private static BmSDK.Function __fn_AddBatmanSound;
-    /// <summary>
-    /// Function: AddBatmanSound
-    /// </summary>
     public unsafe virtual void AddBatmanSound(BmSDK.BmGame.RSeqAct_IceMeterBase.SoundMeterVolume ffv)
     {
         if (__fn_AddBatmanSound?.IsValid != true) __fn_AddBatmanSound = this.FindFunction("AddBatmanSound", true);
@@ -119,9 +102,6 @@ public partial class RSeqAct_IceMeter : BmSDK.BmGame.RSeqAct_IceMeterBase, BmSDK
     }
 
     private static BmSDK.FName __name_UpdateHud;
-    /// <summary>
-    /// Function: UpdateHud
-    /// </summary>
     public unsafe override void UpdateHud()
     {
         if (__name_UpdateHud.Index == 0) __name_UpdateHud = new("UpdateHud");
@@ -132,9 +112,6 @@ public partial class RSeqAct_IceMeter : BmSDK.BmGame.RSeqAct_IceMeterBase, BmSDK
     }
 
     private static BmSDK.FName __name_Update;
-    /// <summary>
-    /// Function: Update
-    /// </summary>
     public unsafe override bool Update(float DeltaTime)
     {
         if (__name_Update.Index == 0) __name_Update = new("Update");
@@ -146,9 +123,6 @@ public partial class RSeqAct_IceMeter : BmSDK.BmGame.RSeqAct_IceMeterBase, BmSDK
     }
 
     private static BmSDK.FName __name_PlayBMWobbleAnimation;
-    /// <summary>
-    /// Function: PlayBMWobbleAnimation
-    /// </summary>
     public unsafe override void PlayBMWobbleAnimation()
     {
         if (__name_PlayBMWobbleAnimation.Index == 0) __name_PlayBMWobbleAnimation = new("PlayBMWobbleAnimation");
@@ -159,9 +133,6 @@ public partial class RSeqAct_IceMeter : BmSDK.BmGame.RSeqAct_IceMeterBase, BmSDK
     }
 
     private static BmSDK.FName __name_UpdateTiles;
-    /// <summary>
-    /// Function: UpdateTiles
-    /// </summary>
     public unsafe override void UpdateTiles(float DeltaTime)
     {
         if (__name_UpdateTiles.Index == 0) __name_UpdateTiles = new("UpdateTiles");
@@ -173,9 +144,6 @@ public partial class RSeqAct_IceMeter : BmSDK.BmGame.RSeqAct_IceMeterBase, BmSDK
     }
 
     private static BmSDK.FName __name_IsWeakAndBatmanWalking;
-    /// <summary>
-    /// Function: IsWeakAndBatmanWalking
-    /// </summary>
     public unsafe override bool IsWeakAndBatmanWalking()
     {
         if (__name_IsWeakAndBatmanWalking.Index == 0) __name_IsWeakAndBatmanWalking = new("IsWeakAndBatmanWalking");
@@ -186,9 +154,6 @@ public partial class RSeqAct_IceMeter : BmSDK.BmGame.RSeqAct_IceMeterBase, BmSDK
     }
 
     private static BmSDK.FName __name_BreakTile;
-    /// <summary>
-    /// Function: BreakTile
-    /// </summary>
     public unsafe override void BreakTile()
     {
         if (__name_BreakTile.Index == 0) __name_BreakTile = new("BreakTile");
@@ -199,9 +164,6 @@ public partial class RSeqAct_IceMeter : BmSDK.BmGame.RSeqAct_IceMeterBase, BmSDK
     }
 
     private static BmSDK.FName __name_CrackTile;
-    /// <summary>
-    /// Function: CrackTile
-    /// </summary>
     public unsafe override void CrackTile()
     {
         if (__name_CrackTile.Index == 0) __name_CrackTile = new("CrackTile");
@@ -212,9 +174,6 @@ public partial class RSeqAct_IceMeter : BmSDK.BmGame.RSeqAct_IceMeterBase, BmSDK
     }
 
     private static BmSDK.FName __name_IsOnIceBaseAndSetValues;
-    /// <summary>
-    /// Function: IsOnIceBaseAndSetValues
-    /// </summary>
     public unsafe override bool IsOnIceBaseAndSetValues()
     {
         if (__name_IsOnIceBaseAndSetValues.Index == 0) __name_IsOnIceBaseAndSetValues = new("IsOnIceBaseAndSetValues");
@@ -225,9 +184,6 @@ public partial class RSeqAct_IceMeter : BmSDK.BmGame.RSeqAct_IceMeterBase, BmSDK
     }
 
     private static BmSDK.FName __name_IsBeingNoisyThisFrame;
-    /// <summary>
-    /// Function: IsBeingNoisyThisFrame
-    /// </summary>
     public unsafe override bool IsBeingNoisyThisFrame()
     {
         if (__name_IsBeingNoisyThisFrame.Index == 0) __name_IsBeingNoisyThisFrame = new("IsBeingNoisyThisFrame");
@@ -238,9 +194,6 @@ public partial class RSeqAct_IceMeter : BmSDK.BmGame.RSeqAct_IceMeterBase, BmSDK
     }
 
     private static BmSDK.FName __name_UpdateNoiseLevel;
-    /// <summary>
-    /// Function: UpdateNoiseLevel
-    /// </summary>
     public unsafe override void UpdateNoiseLevel(float UpdateTime)
     {
         if (__name_UpdateNoiseLevel.Index == 0) __name_UpdateNoiseLevel = new("UpdateNoiseLevel");
@@ -252,9 +205,6 @@ public partial class RSeqAct_IceMeter : BmSDK.BmGame.RSeqAct_IceMeterBase, BmSDK
     }
 
     private static BmSDK.Function __fn_SetAmbientLevel;
-    /// <summary>
-    /// Function: SetAmbientLevel
-    /// </summary>
     public unsafe virtual void SetAmbientLevel(float fLev)
     {
         if (__fn_SetAmbientLevel?.IsValid != true) __fn_SetAmbientLevel = this.FindFunction("SetAmbientLevel", true);
@@ -266,9 +216,6 @@ public partial class RSeqAct_IceMeter : BmSDK.BmGame.RSeqAct_IceMeterBase, BmSDK
     }
 
     private static BmSDK.FName __name_Activated;
-    /// <summary>
-    /// Function: Activated
-    /// </summary>
     public unsafe override void Activated()
     {
         if (__name_Activated.Index == 0) __name_Activated = new("Activated");
@@ -279,9 +226,6 @@ public partial class RSeqAct_IceMeter : BmSDK.BmGame.RSeqAct_IceMeterBase, BmSDK
     }
 
     private static BmSDK.FName __name_AddBatWalkIfCan;
-    /// <summary>
-    /// Function: AddBatWalkIfCan
-    /// </summary>
     public unsafe override void AddBatWalkIfCan()
     {
         if (__name_AddBatWalkIfCan.Index == 0) __name_AddBatWalkIfCan = new("AddBatWalkIfCan");
@@ -292,9 +236,6 @@ public partial class RSeqAct_IceMeter : BmSDK.BmGame.RSeqAct_IceMeterBase, BmSDK
     }
 
     private static BmSDK.FName __name_RemoveBatWalkIfCan;
-    /// <summary>
-    /// Function: RemoveBatWalkIfCan
-    /// </summary>
     public unsafe override void RemoveBatWalkIfCan()
     {
         if (__name_RemoveBatWalkIfCan.Index == 0) __name_RemoveBatWalkIfCan = new("RemoveBatWalkIfCan");
@@ -305,9 +246,6 @@ public partial class RSeqAct_IceMeter : BmSDK.BmGame.RSeqAct_IceMeterBase, BmSDK
     }
 
     private static BmSDK.FName __name_RemoveBatWalk;
-    /// <summary>
-    /// Function: RemoveBatWalk
-    /// </summary>
     public unsafe override void RemoveBatWalk()
     {
         if (__name_RemoveBatWalk.Index == 0) __name_RemoveBatWalk = new("RemoveBatWalk");
@@ -317,36 +255,24 @@ public partial class RSeqAct_IceMeter : BmSDK.BmGame.RSeqAct_IceMeterBase, BmSDK
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: BatmanIceWeapon
-    /// </summary>
     public unsafe BmSDK.BmScript.RBMWeaponBatmanIceWalker BatmanIceWeapon
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmScript.RBMWeaponBatmanIceWalker>(Ptr + 328); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 328); }
     }
 
-    /// <summary>
-    /// BoolProperty: bEasyMode
-    /// </summary>
     public unsafe bool bEasyMode
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 332) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 332); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 332); }
     }
 
-    /// <summary>
-    /// IntProperty: IceBreakProximityDist
-    /// </summary>
     public unsafe int IceBreakProximityDist
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 336); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 336); }
     }
 
-    /// <summary>
-    /// FloatProperty: BatmanLevelExtraLast
-    /// </summary>
     public unsafe float BatmanLevelExtraLast
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 340); }

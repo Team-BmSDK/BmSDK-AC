@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RProfileSettings<br/>
-/// (size = 120)
-/// (flags = 50)
-/// </summary>
 public partial class RProfileSettings : BmSDK.Engine.OnlineProfileSettings, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

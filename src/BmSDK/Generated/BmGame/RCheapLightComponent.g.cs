@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RCheapLightComponent<br/>
-/// (size = 164)
-/// (flags = 176173202)
-/// </summary>
 public partial class RCheapLightComponent : BmSDK.Engine.FogVolumeSphericalDensityComponent, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,9 +70,6 @@ public partial class RCheapLightComponent : BmSDK.Engine.FogVolumeSphericalDensi
         where TComponent : class, Framework.IScriptComponent<RCheapLightComponent>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// ComponentProperty: AutomaticMeshComponent
-    /// </summary>
     public unsafe BmSDK.Engine.StaticMeshComponent AutomaticMeshComponent
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.StaticMeshComponent>(Ptr + 160); }

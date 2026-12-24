@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: SeqAct_PrepareMapChange<br/>
-/// (size = 244)
-/// (flags = 134226066)
+/// Kismet action exposing kicking off async map changes
 /// </summary>
 public partial class SeqAct_PrepareMapChange : BmSDK.Engine.SeqAct_Latent, BmSDK.IGameObject
 {
@@ -79,7 +74,7 @@ public partial class SeqAct_PrepareMapChange : BmSDK.Engine.SeqAct_Latent, BmSDK
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// NameProperty: MainLevelName
+    /// The main level that should be transitioned to.
     /// </summary>
     public unsafe BmSDK.FName MainLevelName
     {
@@ -88,7 +83,7 @@ public partial class SeqAct_PrepareMapChange : BmSDK.Engine.SeqAct_Latent, BmSDK
     }
 
     /// <summary>
-    /// ArrayProperty: InitiallyLoadedSecondaryLevelNames
+    /// Additional secondary levels that should be pre-loaded before the switcheroo.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.FName> InitiallyLoadedSecondaryLevelNames
     {
@@ -97,7 +92,7 @@ public partial class SeqAct_PrepareMapChange : BmSDK.Engine.SeqAct_Latent, BmSDK
     }
 
     /// <summary>
-    /// BoolProperty: bIsHighPriority
+    /// If this is TRUE, then a much larger time slice will be given to the loading code (useful for loading during a movie, etc)
     /// </summary>
     public unsafe bool bIsHighPriority
     {
@@ -105,9 +100,6 @@ public partial class SeqAct_PrepareMapChange : BmSDK.Engine.SeqAct_Latent, BmSDK
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 240); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 240); }
     }
 
-    /// <summary>
-    /// BoolProperty: bStatusIsOk
-    /// </summary>
     public unsafe bool bStatusIsOk
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 240) & 2) != 0; }

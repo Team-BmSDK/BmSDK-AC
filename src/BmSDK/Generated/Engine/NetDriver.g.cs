@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// ABSTRACT Class: NetDriver<br/>
-/// (size = 388)
-/// (flags = 268435597)
-/// </summary>
 public partial class NetDriver : BmSDK.Subsystem, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

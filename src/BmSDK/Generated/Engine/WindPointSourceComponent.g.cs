@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: WindPointSourceComponent<br/>
-/// (size = 100)
-/// (flags = 142618770)
-/// </summary>
 public partial class WindPointSourceComponent : BmSDK.Engine.WindDirectionalSourceComponent, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,18 +70,12 @@ public partial class WindPointSourceComponent : BmSDK.Engine.WindDirectionalSour
         where TComponent : class, Framework.IScriptComponent<WindPointSourceComponent>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// ComponentProperty: PreviewRadiusComponent
-    /// </summary>
     public unsafe BmSDK.Engine.DrawSphereComponent PreviewRadiusComponent
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.DrawSphereComponent>(Ptr + 92); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 92); }
     }
 
-    /// <summary>
-    /// FloatProperty: Radius
-    /// </summary>
     public unsafe float Radius
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 96); }

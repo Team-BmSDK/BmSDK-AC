@@ -1,12 +1,10 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: ParticleModuleStoreSpawnTime<br/>
-/// (size = 56)
-/// (flags = 134221970)
+/// With this you can store the exact time a particle system was spawned. This is useful for additional effects based off the
+/// time when the parent effect's particles were spawned. You need to the spawn time because the RelativeTime is for when that
+/// specific particle system will die. Due to having random durations you are not guarenteed for that value to represent the order in
+/// which the individual particles were spawned.
 /// </summary>
 public partial class ParticleModuleStoreSpawnTime : BmSDK.Engine.ParticleModuleStoreSpawnTimeBase, BmSDK.IGameObject
 {

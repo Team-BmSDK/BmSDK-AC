@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RTitanCrate<br/>
-/// (size = 568)
-/// (flags = 8389138)
-/// </summary>
 public partial class RTitanCrate : BmSDK.BmGame.RTitanCrateBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RTitanCrate : BmSDK.BmGame.RTitanCrateBase, BmSDK.IGameObje
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_SpawnExplosionParticle;
-    /// <summary>
-    /// Function: SpawnExplosionParticle
-    /// </summary>
     public unsafe override void SpawnExplosionParticle()
     {
         if (__name_SpawnExplosionParticle.Index == 0) __name_SpawnExplosionParticle = new("SpawnExplosionParticle");
@@ -91,9 +80,6 @@ public partial class RTitanCrate : BmSDK.BmGame.RTitanCrateBase, BmSDK.IGameObje
         return;
     }
 
-    /// <summary>
-    /// ComponentProperty: GelInteractions
-    /// </summary>
     public unsafe BmSDK.Engine.RInteractionComponent GelInteractions
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.RInteractionComponent>(Ptr + 564); }

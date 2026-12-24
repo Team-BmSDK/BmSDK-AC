@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: RB_Spring<br/>
-/// (size = 152)
-/// (flags = 142606482)
-/// </summary>
 public partial class RB_Spring : BmSDK.Engine.ActorComponent, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,7 +71,7 @@ public partial class RB_Spring : BmSDK.Engine.ActorComponent, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// ComponentProperty: Component1
+    /// PrimitiveComponent attached to one end of this spring.
     /// </summary>
     public unsafe BmSDK.Engine.PrimitiveComponent Component1
     {
@@ -88,7 +80,7 @@ public partial class RB_Spring : BmSDK.Engine.ActorComponent, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// NameProperty: BoneName1
+    /// Optional name of bone inside Component1 that spring is attached to (for PhysicsAsset case).
     /// </summary>
     public unsafe BmSDK.FName BoneName1
     {
@@ -97,7 +89,7 @@ public partial class RB_Spring : BmSDK.Engine.ActorComponent, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ComponentProperty: Component2
+    /// PrimitiveComponent attached to other end of this spring.
     /// </summary>
     public unsafe BmSDK.Engine.PrimitiveComponent Component2
     {
@@ -106,7 +98,7 @@ public partial class RB_Spring : BmSDK.Engine.ActorComponent, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// NameProperty: BoneName2
+    /// Optional name of bone inside Component2 that spring is attached to (for PhysicsAsset case).
     /// </summary>
     public unsafe BmSDK.FName BoneName2
     {
@@ -115,7 +107,7 @@ public partial class RB_Spring : BmSDK.Engine.ActorComponent, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// IntProperty: SceneIndex
+    /// Physics scene index.
     /// </summary>
     public unsafe int SceneIndex
     {
@@ -124,7 +116,7 @@ public partial class RB_Spring : BmSDK.Engine.ActorComponent, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bInHardware
+    /// Whether we are in the hardware or software scene.
     /// </summary>
     public unsafe bool bInHardware
     {
@@ -133,7 +125,7 @@ public partial class RB_Spring : BmSDK.Engine.ActorComponent, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bEnableForceMassRatio
+    /// Allows you to limit the maximum force applied by spring based on MinBodyMass.
     /// </summary>
     public unsafe bool bEnableForceMassRatio
     {
@@ -142,7 +134,7 @@ public partial class RB_Spring : BmSDK.Engine.ActorComponent, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StructProperty: SpringData
+    /// Internal phyiscs engine use.
     /// </summary>
     public unsafe System.IntPtr SpringData
     {
@@ -151,7 +143,7 @@ public partial class RB_Spring : BmSDK.Engine.ActorComponent, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: TimeSinceActivation
+    /// Zeroed when SetComponents is called, this indicates the time the spring has been acting.
     /// </summary>
     public unsafe float TimeSinceActivation
     {
@@ -160,7 +152,7 @@ public partial class RB_Spring : BmSDK.Engine.ActorComponent, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: MinBodyMass
+    /// Minimum mass of bodies connected by spring.
     /// </summary>
     public unsafe float MinBodyMass
     {
@@ -169,7 +161,7 @@ public partial class RB_Spring : BmSDK.Engine.ActorComponent, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: SpringSaturateDist
+    /// Spring extension at which maximum spring force is applied. Force linear ramps up to this point and is constant beyond it.
     /// </summary>
     public unsafe float SpringSaturateDist
     {
@@ -178,7 +170,7 @@ public partial class RB_Spring : BmSDK.Engine.ActorComponent, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: SpringMaxForce
+    /// Max linear force applied by spring. Multiplied by SpringMaxForceTimeScale before being passed to simulation.
     /// </summary>
     public unsafe float SpringMaxForce
     {
@@ -187,7 +179,7 @@ public partial class RB_Spring : BmSDK.Engine.ActorComponent, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: MaxForceMassRatio
+    /// If bEnableForceMassRatio is true, this is maximum allowed ratio between MinBodyMass and the applied spring force.
     /// </summary>
     public unsafe float MaxForceMassRatio
     {
@@ -196,13 +188,14 @@ public partial class RB_Spring : BmSDK.Engine.ActorComponent, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StructProperty: SpringMaxForceTimeScale
+    /// Allows scaling of spring force over time. Time is zeroed when SetComponents is called,
+    /// and this curve is a scaling of SpringMaxForce over time from then (in seconds).
     /// </summary>
     public unsafe ref BmSDK.GameObject.FInterpCurveFloat SpringMaxForceTimeScale
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FInterpCurveFloat>(Ptr + 128);
 
     /// <summary>
-    /// FloatProperty: DampSaturateVel
+    /// Linear velocity (along spring direction) at which damping force is maximum.
     /// </summary>
     public unsafe float DampSaturateVel
     {
@@ -211,7 +204,7 @@ public partial class RB_Spring : BmSDK.Engine.ActorComponent, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: DampMaxForce
+    /// Maximum velocity damping force applied between sprung bodies.
     /// </summary>
     public unsafe float DampMaxForce
     {

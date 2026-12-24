@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: MatineeActor<br/>
-/// (size = 608)
-/// (flags = 142608530)
+/// Actor used by matinee (SeqAct_Interp) objects to replicate activation, playback, and other relevant flags to net clients
 /// </summary>
 public partial class MatineeActor : BmSDK.Engine.Actor, BmSDK.IGameObject
 {
@@ -80,7 +75,9 @@ public partial class MatineeActor : BmSDK.Engine.Actor, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_CheckPriorityRefresh;
     /// <summary>
-    /// Function: CheckPriorityRefresh
+    /// check if we should perform a network positional update of this matinee
+    /// to make sure it's in sync even if it hasn't had significant changes
+    /// because it's really important (e.g. a player is standing on it or being controlled by it)
     /// </summary>
     public unsafe virtual void CheckPriorityRefresh()
     {
@@ -93,7 +90,7 @@ public partial class MatineeActor : BmSDK.Engine.Actor, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_Update;
     /// <summary>
-    /// Function: Update
+    /// called by InterpAction when significant changes occur. Updates replicated data.
     /// </summary>
     public unsafe virtual void Update()
     {
@@ -106,7 +103,7 @@ public partial class MatineeActor : BmSDK.Engine.Actor, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_AddAIGroupActor;
     /// <summary>
-    /// Function: AddAIGroupActor
+    /// Add AI group actors to this actor
     /// </summary>
     public unsafe virtual void AddAIGroupActor(BmSDK.Engine.InterpGroupInstAI AIGroupInst)
     {
@@ -126,7 +123,8 @@ public partial class MatineeActor : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: InterpAction
+    /// the SeqAct_Interp associated with this actor (this is set in C++ by the action that spawns this actor)
+    /// on the client, the MatineeActor will tick this SeqAct_Interp and notify the actors it should be affecting
     /// </summary>
     public unsafe BmSDK.Engine.SeqAct_Interp InterpAction
     {
@@ -135,7 +133,7 @@ public partial class MatineeActor : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bIsPlaying
+    /// properties that may change on InterpAction that we need to notify clients about, since the object's properties will not be replicated
     /// </summary>
     public unsafe bool bIsPlaying
     {
@@ -144,7 +142,7 @@ public partial class MatineeActor : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bReversePlayback
+    /// properties that may change on InterpAction that we need to notify clients about, since the object's properties will not be replicated
     /// </summary>
     public unsafe bool bReversePlayback
     {
@@ -153,7 +151,7 @@ public partial class MatineeActor : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bPaused
+    /// properties that may change on InterpAction that we need to notify clients about, since the object's properties will not be replicated
     /// </summary>
     public unsafe bool bPaused
     {
@@ -162,7 +160,7 @@ public partial class MatineeActor : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: AllAIGroupsInitialized
+    /// This is just optimization flag to skip checking it again. If all is initialized, it will set this to be TRUE
     /// </summary>
     public unsafe bool AllAIGroupsInitialized
     {
@@ -170,18 +168,12 @@ public partial class MatineeActor : BmSDK.Engine.Actor, BmSDK.IGameObject
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 432); var newMask = value ? (currentMask | 8) : (currentMask & ~8); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 432); }
     }
 
-    /// <summary>
-    /// FloatProperty: PlayRate
-    /// </summary>
     public unsafe float PlayRate
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 436); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 436); }
     }
 
-    /// <summary>
-    /// FloatProperty: Position
-    /// </summary>
     public unsafe float Position
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 440); }
@@ -189,12 +181,12 @@ public partial class MatineeActor : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// InlineArray{NameProperty}: AIGroupNames
+    /// to replicate AIGroup actors - for now up to 10 it can replicate
     /// </summary>
     public InlineArray<BmSDK.FName> AIGroupNames => new(10, Ptr + 444, 8, this);
 
     /// <summary>
-    /// NameProperty: AIGroupNames
+    /// to replicate AIGroup actors - for now up to 10 it can replicate
     /// </summary>
     public unsafe BmSDK.FName AIGroupNames_0
     {
@@ -202,7 +194,7 @@ public partial class MatineeActor : BmSDK.Engine.Actor, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 444); }
     }
     /// <summary>
-    /// NameProperty: AIGroupNames
+    /// to replicate AIGroup actors - for now up to 10 it can replicate
     /// </summary>
     public unsafe BmSDK.FName AIGroupNames_1
     {
@@ -210,7 +202,7 @@ public partial class MatineeActor : BmSDK.Engine.Actor, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 452); }
     }
     /// <summary>
-    /// NameProperty: AIGroupNames
+    /// to replicate AIGroup actors - for now up to 10 it can replicate
     /// </summary>
     public unsafe BmSDK.FName AIGroupNames_2
     {
@@ -218,7 +210,7 @@ public partial class MatineeActor : BmSDK.Engine.Actor, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 460); }
     }
     /// <summary>
-    /// NameProperty: AIGroupNames
+    /// to replicate AIGroup actors - for now up to 10 it can replicate
     /// </summary>
     public unsafe BmSDK.FName AIGroupNames_3
     {
@@ -226,7 +218,7 @@ public partial class MatineeActor : BmSDK.Engine.Actor, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 468); }
     }
     /// <summary>
-    /// NameProperty: AIGroupNames
+    /// to replicate AIGroup actors - for now up to 10 it can replicate
     /// </summary>
     public unsafe BmSDK.FName AIGroupNames_4
     {
@@ -234,7 +226,7 @@ public partial class MatineeActor : BmSDK.Engine.Actor, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 476); }
     }
     /// <summary>
-    /// NameProperty: AIGroupNames
+    /// to replicate AIGroup actors - for now up to 10 it can replicate
     /// </summary>
     public unsafe BmSDK.FName AIGroupNames_5
     {
@@ -242,7 +234,7 @@ public partial class MatineeActor : BmSDK.Engine.Actor, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 484); }
     }
     /// <summary>
-    /// NameProperty: AIGroupNames
+    /// to replicate AIGroup actors - for now up to 10 it can replicate
     /// </summary>
     public unsafe BmSDK.FName AIGroupNames_6
     {
@@ -250,7 +242,7 @@ public partial class MatineeActor : BmSDK.Engine.Actor, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 492); }
     }
     /// <summary>
-    /// NameProperty: AIGroupNames
+    /// to replicate AIGroup actors - for now up to 10 it can replicate
     /// </summary>
     public unsafe BmSDK.FName AIGroupNames_7
     {
@@ -258,7 +250,7 @@ public partial class MatineeActor : BmSDK.Engine.Actor, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 500); }
     }
     /// <summary>
-    /// NameProperty: AIGroupNames
+    /// to replicate AIGroup actors - for now up to 10 it can replicate
     /// </summary>
     public unsafe BmSDK.FName AIGroupNames_8
     {
@@ -266,7 +258,7 @@ public partial class MatineeActor : BmSDK.Engine.Actor, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 508); }
     }
     /// <summary>
-    /// NameProperty: AIGroupNames
+    /// to replicate AIGroup actors - for now up to 10 it can replicate
     /// </summary>
     public unsafe BmSDK.FName AIGroupNames_9
     {
@@ -274,86 +266,53 @@ public partial class MatineeActor : BmSDK.Engine.Actor, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 516); }
     }
 
-    /// <summary>
-    /// InlineArray{ObjectProperty}: AIGroupPawns
-    /// </summary>
     public InlineArray<BmSDK.Engine.Pawn> AIGroupPawns => new(10, Ptr + 524, 4, this);
 
-    /// <summary>
-    /// ObjectProperty: AIGroupPawns
-    /// </summary>
     public unsafe BmSDK.Engine.Pawn AIGroupPawns_0
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Pawn>(Ptr + 524); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 524); }
     }
-    /// <summary>
-    /// ObjectProperty: AIGroupPawns
-    /// </summary>
     public unsafe BmSDK.Engine.Pawn AIGroupPawns_1
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Pawn>(Ptr + 528); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 528); }
     }
-    /// <summary>
-    /// ObjectProperty: AIGroupPawns
-    /// </summary>
     public unsafe BmSDK.Engine.Pawn AIGroupPawns_2
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Pawn>(Ptr + 532); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 532); }
     }
-    /// <summary>
-    /// ObjectProperty: AIGroupPawns
-    /// </summary>
     public unsafe BmSDK.Engine.Pawn AIGroupPawns_3
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Pawn>(Ptr + 536); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 536); }
     }
-    /// <summary>
-    /// ObjectProperty: AIGroupPawns
-    /// </summary>
     public unsafe BmSDK.Engine.Pawn AIGroupPawns_4
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Pawn>(Ptr + 540); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 540); }
     }
-    /// <summary>
-    /// ObjectProperty: AIGroupPawns
-    /// </summary>
     public unsafe BmSDK.Engine.Pawn AIGroupPawns_5
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Pawn>(Ptr + 544); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 544); }
     }
-    /// <summary>
-    /// ObjectProperty: AIGroupPawns
-    /// </summary>
     public unsafe BmSDK.Engine.Pawn AIGroupPawns_6
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Pawn>(Ptr + 548); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 548); }
     }
-    /// <summary>
-    /// ObjectProperty: AIGroupPawns
-    /// </summary>
     public unsafe BmSDK.Engine.Pawn AIGroupPawns_7
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Pawn>(Ptr + 552); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 552); }
     }
-    /// <summary>
-    /// ObjectProperty: AIGroupPawns
-    /// </summary>
     public unsafe BmSDK.Engine.Pawn AIGroupPawns_8
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Pawn>(Ptr + 556); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 556); }
     }
-    /// <summary>
-    /// ObjectProperty: AIGroupPawns
-    /// </summary>
     public unsafe BmSDK.Engine.Pawn AIGroupPawns_9
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Pawn>(Ptr + 560); }
@@ -361,12 +320,18 @@ public partial class MatineeActor : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// InlineArray{IntProperty}: AIGroupInitStage
+    /// This flag is used by multiple purpose. At the end of initializtion, it will be set.
+    /// 0: not initialized
+    /// 1: called InitGroup
+    /// 2: set init interpolation or physics stuff == DONE
     /// </summary>
     public InlineArray<int> AIGroupInitStage => new(10, Ptr + 564, 4, this);
 
     /// <summary>
-    /// IntProperty: AIGroupInitStage
+    /// This flag is used by multiple purpose. At the end of initializtion, it will be set.
+    /// 0: not initialized
+    /// 1: called InitGroup
+    /// 2: set init interpolation or physics stuff == DONE
     /// </summary>
     public unsafe int AIGroupInitStage_0
     {
@@ -374,7 +339,10 @@ public partial class MatineeActor : BmSDK.Engine.Actor, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 564); }
     }
     /// <summary>
-    /// IntProperty: AIGroupInitStage
+    /// This flag is used by multiple purpose. At the end of initializtion, it will be set.
+    /// 0: not initialized
+    /// 1: called InitGroup
+    /// 2: set init interpolation or physics stuff == DONE
     /// </summary>
     public unsafe int AIGroupInitStage_1
     {
@@ -382,7 +350,10 @@ public partial class MatineeActor : BmSDK.Engine.Actor, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 568); }
     }
     /// <summary>
-    /// IntProperty: AIGroupInitStage
+    /// This flag is used by multiple purpose. At the end of initializtion, it will be set.
+    /// 0: not initialized
+    /// 1: called InitGroup
+    /// 2: set init interpolation or physics stuff == DONE
     /// </summary>
     public unsafe int AIGroupInitStage_2
     {
@@ -390,7 +361,10 @@ public partial class MatineeActor : BmSDK.Engine.Actor, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 572); }
     }
     /// <summary>
-    /// IntProperty: AIGroupInitStage
+    /// This flag is used by multiple purpose. At the end of initializtion, it will be set.
+    /// 0: not initialized
+    /// 1: called InitGroup
+    /// 2: set init interpolation or physics stuff == DONE
     /// </summary>
     public unsafe int AIGroupInitStage_3
     {
@@ -398,7 +372,10 @@ public partial class MatineeActor : BmSDK.Engine.Actor, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 576); }
     }
     /// <summary>
-    /// IntProperty: AIGroupInitStage
+    /// This flag is used by multiple purpose. At the end of initializtion, it will be set.
+    /// 0: not initialized
+    /// 1: called InitGroup
+    /// 2: set init interpolation or physics stuff == DONE
     /// </summary>
     public unsafe int AIGroupInitStage_4
     {
@@ -406,7 +383,10 @@ public partial class MatineeActor : BmSDK.Engine.Actor, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 580); }
     }
     /// <summary>
-    /// IntProperty: AIGroupInitStage
+    /// This flag is used by multiple purpose. At the end of initializtion, it will be set.
+    /// 0: not initialized
+    /// 1: called InitGroup
+    /// 2: set init interpolation or physics stuff == DONE
     /// </summary>
     public unsafe int AIGroupInitStage_5
     {
@@ -414,7 +394,10 @@ public partial class MatineeActor : BmSDK.Engine.Actor, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 584); }
     }
     /// <summary>
-    /// IntProperty: AIGroupInitStage
+    /// This flag is used by multiple purpose. At the end of initializtion, it will be set.
+    /// 0: not initialized
+    /// 1: called InitGroup
+    /// 2: set init interpolation or physics stuff == DONE
     /// </summary>
     public unsafe int AIGroupInitStage_6
     {
@@ -422,7 +405,10 @@ public partial class MatineeActor : BmSDK.Engine.Actor, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 588); }
     }
     /// <summary>
-    /// IntProperty: AIGroupInitStage
+    /// This flag is used by multiple purpose. At the end of initializtion, it will be set.
+    /// 0: not initialized
+    /// 1: called InitGroup
+    /// 2: set init interpolation or physics stuff == DONE
     /// </summary>
     public unsafe int AIGroupInitStage_7
     {
@@ -430,7 +416,10 @@ public partial class MatineeActor : BmSDK.Engine.Actor, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 592); }
     }
     /// <summary>
-    /// IntProperty: AIGroupInitStage
+    /// This flag is used by multiple purpose. At the end of initializtion, it will be set.
+    /// 0: not initialized
+    /// 1: called InitGroup
+    /// 2: set init interpolation or physics stuff == DONE
     /// </summary>
     public unsafe int AIGroupInitStage_8
     {
@@ -438,7 +427,10 @@ public partial class MatineeActor : BmSDK.Engine.Actor, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 596); }
     }
     /// <summary>
-    /// IntProperty: AIGroupInitStage
+    /// This flag is used by multiple purpose. At the end of initializtion, it will be set.
+    /// 0: not initialized
+    /// 1: called InitGroup
+    /// 2: set init interpolation or physics stuff == DONE
     /// </summary>
     public unsafe int AIGroupInitStage_9
     {
@@ -447,7 +439,7 @@ public partial class MatineeActor : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: ClientSidePositionErrorTolerance
+    /// How much error is tolerated in the client-side position before the position that the server replicated is applied
     /// </summary>
     public unsafe float ClientSidePositionErrorTolerance
     {

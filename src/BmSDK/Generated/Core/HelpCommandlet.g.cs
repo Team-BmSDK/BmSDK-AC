@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK;
 
 /// <summary>
-/// Class: HelpCommandlet<br/>
-/// (size = 108)
-/// (flags = 134217914)
+/// This commandlet finds and displays help information on other commandlets
 /// </summary>
 public partial class HelpCommandlet : BmSDK.Commandlet, BmSDK.IGameObject
 {
@@ -80,8 +75,11 @@ public partial class HelpCommandlet : BmSDK.Commandlet, BmSDK.IGameObject
 
     private static BmSDK.FName __name_Main;
     /// <summary>
-    /// Function: Main
+    /// Looks at the parameters and displays help based upon those parameters
     /// </summary>
+    /// <param name="Params">
+    /// the string containing the parameters for the commandlet
+    /// </param>
     public unsafe override int Main(BmSDK.FString Params)
     {
         if (__name_Main.Index == 0) __name_Main = new("Main");

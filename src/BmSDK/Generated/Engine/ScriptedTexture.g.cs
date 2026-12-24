@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: ScriptedTexture<br/>
-/// (size = 268)
-/// (flags = 134217874)
-/// </summary>
 public partial class ScriptedTexture : BmSDK.Engine.TextureRenderTarget2D, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -80,7 +72,10 @@ public partial class ScriptedTexture : BmSDK.Engine.TextureRenderTarget2D, BmSDK
 
     private static BmSDK.FName __name_Render;
     /// <summary>
-    /// Function: Render
+    /// Called whenever bNeedsUpdate is true to update the texture. The texture is cleared to ClearColor prior to calling this function
+    /// (unless bSkipNextClear is set to true).
+    /// bNeedsUpdate is reset before calling this function, so you can set it to true here to get another update next tick.
+    /// bSkipNextClear is reset to false before calling this function, so set it to true here whenever you want the next clear to be skipped
     /// </summary>
     public unsafe virtual void Render(BmSDK.Engine.Canvas C)
     {
@@ -93,7 +88,7 @@ public partial class ScriptedTexture : BmSDK.Engine.TextureRenderTarget2D, BmSDK
     }
 
     /// <summary>
-    /// BoolProperty: bNeedsUpdate
+    /// whether the texture needs to be redrawn. Render() will be called at the end of the tick, just before all other rendering.
     /// </summary>
     public unsafe bool bNeedsUpdate
     {
@@ -102,7 +97,7 @@ public partial class ScriptedTexture : BmSDK.Engine.TextureRenderTarget2D, BmSDK
     }
 
     /// <summary>
-    /// BoolProperty: bSkipNextClear
+    /// whether or not to clear the texture before the next call of the Render delegate
     /// </summary>
     public unsafe bool bSkipNextClear
     {
@@ -110,9 +105,6 @@ public partial class ScriptedTexture : BmSDK.Engine.TextureRenderTarget2D, BmSDK
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 252); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 252); }
     }
 
-    /// <summary>
-    /// DelegateProperty: __Render__Delegate
-    /// </summary>
     public unsafe System.IntPtr __Render__Delegate
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<System.IntPtr>(Ptr + 256); }

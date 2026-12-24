@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RBMAIAction_LookAllDirections<br/>
-/// (size = 612)
-/// (flags = 8388626)
-/// </summary>
 public partial class RBMAIAction_LookAllDirections : BmSDK.BmGame.RBMAIAction, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBMAIAction_LookAllDirections : BmSDK.BmGame.RBMAIAction, B
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_ActionTick;
-    /// <summary>
-    /// Function: ActionTick
-    /// </summary>
     public unsafe override BmSDK.BmGame.RBMAIAction.ActionTickResult ActionTick(float DeltaTime)
     {
         if (__name_ActionTick.Index == 0) __name_ActionTick = new("ActionTick");
@@ -93,9 +82,6 @@ public partial class RBMAIAction_LookAllDirections : BmSDK.BmGame.RBMAIAction, B
     }
 
     private static BmSDK.Function __fn_AimAway;
-    /// <summary>
-    /// Function: AimAway
-    /// </summary>
     public unsafe virtual void AimAway()
     {
         if (__fn_AimAway?.IsValid != true) __fn_AimAway = this.FindFunction("AimAway", true);
@@ -106,9 +92,6 @@ public partial class RBMAIAction_LookAllDirections : BmSDK.BmGame.RBMAIAction, B
     }
 
     private static BmSDK.Function __fn_AimNearby;
-    /// <summary>
-    /// Function: AimNearby
-    /// </summary>
     public unsafe virtual void AimNearby()
     {
         if (__fn_AimNearby?.IsValid != true) __fn_AimNearby = this.FindFunction("AimNearby", true);
@@ -119,9 +102,6 @@ public partial class RBMAIAction_LookAllDirections : BmSDK.BmGame.RBMAIAction, B
     }
 
     private static BmSDK.Function __fn_ProcessAimTargets;
-    /// <summary>
-    /// Function: ProcessAimTargets
-    /// </summary>
     public unsafe virtual void ProcessAimTargets()
     {
         if (__fn_ProcessAimTargets?.IsValid != true) __fn_ProcessAimTargets = this.FindFunction("ProcessAimTargets", true);
@@ -132,9 +112,6 @@ public partial class RBMAIAction_LookAllDirections : BmSDK.BmGame.RBMAIAction, B
     }
 
     private static BmSDK.FName __name_Cleanup;
-    /// <summary>
-    /// Function: Cleanup
-    /// </summary>
     public unsafe override void Cleanup()
     {
         if (__name_Cleanup.Index == 0) __name_Cleanup = new("Cleanup");
@@ -145,9 +122,6 @@ public partial class RBMAIAction_LookAllDirections : BmSDK.BmGame.RBMAIAction, B
     }
 
     private static BmSDK.FName __name_OnActivate;
-    /// <summary>
-    /// Function: OnActivate
-    /// </summary>
     public unsafe override void OnActivate()
     {
         if (__name_OnActivate.Index == 0) __name_OnActivate = new("OnActivate");
@@ -157,54 +131,36 @@ public partial class RBMAIAction_LookAllDirections : BmSDK.BmGame.RBMAIAction, B
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: APS
-    /// </summary>
     public unsafe BmSDK.BmGame.RAttackPointSearch APS
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RAttackPointSearch>(Ptr + 572); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 572); }
     }
 
-    /// <summary>
-    /// ArrayProperty: Unchecked
-    /// </summary>
     public unsafe BmSDK.TArray<System.Numerics.Vector3> Unchecked
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<System.Numerics.Vector3>>(Ptr + 576); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 576); }
     }
 
-    /// <summary>
-    /// ArrayProperty: Checked
-    /// </summary>
     public unsafe BmSDK.TArray<System.Numerics.Vector3> Checked
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<System.Numerics.Vector3>>(Ptr + 588); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 588); }
     }
 
-    /// <summary>
-    /// FloatProperty: AimUpdateTimer
-    /// </summary>
     public unsafe float AimUpdateTimer
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 600); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 600); }
     }
 
-    /// <summary>
-    /// IntProperty: NextBigAimCount
-    /// </summary>
     public unsafe int NextBigAimCount
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 604); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 604); }
     }
 
-    /// <summary>
-    /// IntProperty: BigAimsBeforeExit
-    /// </summary>
     public unsafe int BigAimsBeforeExit
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 608); }

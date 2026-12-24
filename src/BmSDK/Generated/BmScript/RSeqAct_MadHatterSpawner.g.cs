@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RSeqAct_MadHatterSpawner<br/>
-/// (size = 260)
-/// (flags = 8210)
-/// </summary>
 public partial class RSeqAct_MadHatterSpawner : BmSDK.Engine.SeqAct_Latent, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RSeqAct_MadHatterSpawner : BmSDK.Engine.SeqAct_Latent, BmSD
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_GetObjClassVersion;
-    /// <summary>
-    /// Function: GetObjClassVersion
-    /// </summary>
     public unsafe static int GetObjClassVersion()
     {
         if (__fn_GetObjClassVersion?.IsValid != true) __fn_GetObjClassVersion = StaticClass().DefaultObject.FindFunction("GetObjClassVersion", true);
@@ -92,9 +81,6 @@ public partial class RSeqAct_MadHatterSpawner : BmSDK.Engine.SeqAct_Latent, BmSD
     }
 
     private static BmSDK.Function __fn_CheckInputs;
-    /// <summary>
-    /// Function: CheckInputs
-    /// </summary>
     public unsafe virtual void CheckInputs()
     {
         if (__fn_CheckInputs?.IsValid != true) __fn_CheckInputs = this.FindFunction("CheckInputs", true);
@@ -105,9 +91,6 @@ public partial class RSeqAct_MadHatterSpawner : BmSDK.Engine.SeqAct_Latent, BmSD
     }
 
     private static BmSDK.FName __name_Activated;
-    /// <summary>
-    /// Function: Activated
-    /// </summary>
     public unsafe override void Activated()
     {
         if (__name_Activated.Index == 0) __name_Activated = new("Activated");
@@ -118,9 +101,6 @@ public partial class RSeqAct_MadHatterSpawner : BmSDK.Engine.SeqAct_Latent, BmSD
     }
 
     private static BmSDK.Function __fn_NotifyDeactivated;
-    /// <summary>
-    /// Function: NotifyDeactivated
-    /// </summary>
     public unsafe virtual void NotifyDeactivated(BmSDK.BmScript.RPawnVillainMadHatter notifier)
     {
         if (__fn_NotifyDeactivated?.IsValid != true) __fn_NotifyDeactivated = this.FindFunction("NotifyDeactivated", true);
@@ -132,9 +112,6 @@ public partial class RSeqAct_MadHatterSpawner : BmSDK.Engine.SeqAct_Latent, BmSD
     }
 
     private static BmSDK.FName __name_PlayFinalAnimPart;
-    /// <summary>
-    /// Function: PlayFinalAnimPart
-    /// </summary>
     public unsafe virtual void PlayFinalAnimPart()
     {
         if (__name_PlayFinalAnimPart.Index == 0) __name_PlayFinalAnimPart = new("PlayFinalAnimPart");
@@ -145,9 +122,6 @@ public partial class RSeqAct_MadHatterSpawner : BmSDK.Engine.SeqAct_Latent, BmSD
     }
 
     private static BmSDK.Function __fn_BlendBackFromCineCam;
-    /// <summary>
-    /// Function: BlendBackFromCineCam
-    /// </summary>
     public unsafe virtual void BlendBackFromCineCam()
     {
         if (__fn_BlendBackFromCineCam?.IsValid != true) __fn_BlendBackFromCineCam = this.FindFunction("BlendBackFromCineCam", true);
@@ -158,9 +132,6 @@ public partial class RSeqAct_MadHatterSpawner : BmSDK.Engine.SeqAct_Latent, BmSD
     }
 
     private static BmSDK.Function __fn_SwapToBMNormalHead;
-    /// <summary>
-    /// Function: SwapToBMNormalHead
-    /// </summary>
     public unsafe virtual void SwapToBMNormalHead()
     {
         if (__fn_SwapToBMNormalHead?.IsValid != true) __fn_SwapToBMNormalHead = this.FindFunction("SwapToBMNormalHead", true);
@@ -171,9 +142,6 @@ public partial class RSeqAct_MadHatterSpawner : BmSDK.Engine.SeqAct_Latent, BmSD
     }
 
     private static BmSDK.Function __fn_ChooseHatterSpawnPoint;
-    /// <summary>
-    /// Function: ChooseHatterSpawnPoint
-    /// </summary>
     public unsafe virtual int ChooseHatterSpawnPoint()
     {
         if (__fn_ChooseHatterSpawnPoint?.IsValid != true) __fn_ChooseHatterSpawnPoint = this.FindFunction("ChooseHatterSpawnPoint", true);
@@ -184,9 +152,6 @@ public partial class RSeqAct_MadHatterSpawner : BmSDK.Engine.SeqAct_Latent, BmSD
     }
 
     private static BmSDK.Function __fn_DespawnHatter;
-    /// <summary>
-    /// Function: DespawnHatter
-    /// </summary>
     public unsafe virtual void DespawnHatter()
     {
         if (__fn_DespawnHatter?.IsValid != true) __fn_DespawnHatter = this.FindFunction("DespawnHatter", true);
@@ -197,9 +162,6 @@ public partial class RSeqAct_MadHatterSpawner : BmSDK.Engine.SeqAct_Latent, BmSD
     }
 
     private static BmSDK.Function __fn_SpawnHatter;
-    /// <summary>
-    /// Function: SpawnHatter
-    /// </summary>
     public unsafe virtual void SpawnHatter(bool KOAble = default)
     {
         if (__fn_SpawnHatter?.IsValid != true) __fn_SpawnHatter = this.FindFunction("SpawnHatter", true);
@@ -211,9 +173,6 @@ public partial class RSeqAct_MadHatterSpawner : BmSDK.Engine.SeqAct_Latent, BmSD
     }
 
     private static BmSDK.FName __name_Update;
-    /// <summary>
-    /// Function: Update
-    /// </summary>
     public unsafe override bool Update(float DeltaTime)
     {
         if (__name_Update.Index == 0) __name_Update = new("Update");
@@ -224,81 +183,54 @@ public partial class RSeqAct_MadHatterSpawner : BmSDK.Engine.SeqAct_Latent, BmSD
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 4);
     }
 
-    /// <summary>
-    /// ArrayProperty: hatterSpawnPoints
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.BmGame.RDummyTarget> hatterSpawnPoints
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RDummyTarget>>(Ptr + 220); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 220); }
     }
 
-    /// <summary>
-    /// FloatProperty: timeBeforeHatterStartsSlowdown
-    /// </summary>
     public unsafe float timeBeforeHatterStartsSlowdown
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 232); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 232); }
     }
 
-    /// <summary>
-    /// FloatProperty: timeBetweenHatterDamageApplication
-    /// </summary>
     public unsafe float timeBetweenHatterDamageApplication
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 236); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 236); }
     }
 
-    /// <summary>
-    /// BoolProperty: bUsingNormalCam
-    /// </summary>
     public unsafe bool bUsingNormalCam
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 240) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 240); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 240); }
     }
 
-    /// <summary>
-    /// BoolProperty: needToPlayAnim
-    /// </summary>
     public unsafe bool needToPlayAnim
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 240) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 240); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 240); }
     }
 
-    /// <summary>
-    /// ObjectProperty: PC
-    /// </summary>
     public unsafe BmSDK.BmGame.RPlayerController PC
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPlayerController>(Ptr + 244); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 244); }
     }
 
-    /// <summary>
-    /// ObjectProperty: BM
-    /// </summary>
     public unsafe BmSDK.BmGame.RPawnPlayerBmBase BM
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPawnPlayerBmBase>(Ptr + 248); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 248); }
     }
 
-    /// <summary>
-    /// ObjectProperty: Hatter
-    /// </summary>
     public unsafe BmSDK.BmScript.RPawnVillainMadHatter Hatter
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmScript.RPawnVillainMadHatter>(Ptr + 252); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 252); }
     }
 
-    /// <summary>
-    /// FloatProperty: camBlendBackTime
-    /// </summary>
     public unsafe float camBlendBackTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 256); }

@@ -1,12 +1,8 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// ABSTRACT Class: UISceneClient<br/>
-/// (size = 216)
-/// (flags = 134217883)
+/// Serves as the interface between a UIScene and scene owners. Provides scenes with all
+/// data necessary for operation and routes rendering to the scenes.
 /// </summary>
 public partial class UISceneClient : BmSDK.Engine.UIRoot, BmSDK.IGameObject
 {
@@ -75,7 +71,7 @@ public partial class UISceneClient : BmSDK.Engine.UIRoot, BmSDK.IGameObject
 
     private static BmSDK.FName __name_InitializeSceneClient;
     /// <summary>
-    /// Function: InitializeSceneClient
+    /// Called when the scene client is first initialized.
     /// </summary>
     public unsafe virtual void InitializeSceneClient()
     {
@@ -88,8 +84,15 @@ public partial class UISceneClient : BmSDK.Engine.UIRoot, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_IsUIActive;
     /// <summary>
-    /// Function: IsUIActive
+    /// Returns true if there is an unhidden fullscreen UI active
     /// </summary>
+    /// <param name="Flags">
+    /// a bitmask of values which alter the result of this method; the bits are derived from the ESceneFilterTypes
+    /// enum (which is native-only); script callers must pass these values literally
+    /// </param>
+    /// <returns>
+    /// TRUE if the UI is currently active
+    /// </returns>
     public unsafe virtual bool IsUIActive(int Flags = default)
     {
         if (__fn_IsUIActive?.IsValid != true) __fn_IsUIActive = this.FindFunction("IsUIActive", true);
@@ -107,9 +110,6 @@ public partial class UISceneClient : BmSDK.Engine.UIRoot, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 4);
     }
 
-    /// <summary>
-    /// StructProperty: VfTable_FExec
-    /// </summary>
     public unsafe System.IntPtr VfTable_FExec
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<System.IntPtr>(Ptr + 48); }
@@ -117,7 +117,7 @@ public partial class UISceneClient : BmSDK.Engine.UIRoot, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StructProperty: RenderViewport
+    /// the viewport to use for rendering scenes
     /// </summary>
     public unsafe System.IntPtr RenderViewport
     {
@@ -126,13 +126,13 @@ public partial class UISceneClient : BmSDK.Engine.UIRoot, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StructProperty: MousePosition
+    /// the location of the mouse
     /// </summary>
     public unsafe ref BmSDK.GameObject.FIntPoint MousePosition
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FIntPoint>(Ptr + 56);
 
     /// <summary>
-    /// ObjectProperty: DataStoreManager
+    /// Manager all persistent global data stores. Set by the object that creates the scene client.
     /// </summary>
     public unsafe BmSDK.Engine.DataStoreClient DataStoreManager
     {
@@ -141,19 +141,16 @@ public partial class UISceneClient : BmSDK.Engine.UIRoot, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StructProperty: CanvasToScreen
+    /// Stores the 3D projection matrix being used to render the UI.
     /// </summary>
     public unsafe ref BmSDK.GameObject.FMatrix CanvasToScreen
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FMatrix>(Ptr + 80);
 
-    /// <summary>
-    /// StructProperty: InvCanvasToScreen
-    /// </summary>
     public unsafe ref BmSDK.GameObject.FMatrix InvCanvasToScreen
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FMatrix>(Ptr + 144);
 
     /// <summary>
-    /// ObjectProperty: UIScenePostProcess
+    /// Post process chain to be applied when rendering UI Scenes
     /// </summary>
     public unsafe BmSDK.Engine.PostProcessChain UIScenePostProcess
     {
@@ -162,7 +159,7 @@ public partial class UISceneClient : BmSDK.Engine.UIRoot, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bEnablePostProcess
+    /// if TRUE then post processing is enabled using the UIScenePostProcess
     /// </summary>
     public unsafe bool bEnablePostProcess
     {

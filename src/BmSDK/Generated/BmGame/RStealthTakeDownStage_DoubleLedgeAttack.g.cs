@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RStealthTakeDownStage_DoubleLedgeAttack<br/>
-/// (size = 1280)
-/// (flags = 8388626)
-/// </summary>
 public partial class RStealthTakeDownStage_DoubleLedgeAttack : BmSDK.BmGame.RStealthTakeDownStageDoubleBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RStealthTakeDownStage_DoubleLedgeAttack : BmSDK.BmGame.RSte
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_End;
-    /// <summary>
-    /// Function: End
-    /// </summary>
     public unsafe override void End(bool bLastStage = default)
     {
         if (__name_End.Index == 0) __name_End = new("End");
@@ -93,9 +82,6 @@ public partial class RStealthTakeDownStage_DoubleLedgeAttack : BmSDK.BmGame.RSte
     }
 
     private static BmSDK.FName __name_Begin;
-    /// <summary>
-    /// Function: Begin
-    /// </summary>
     public unsafe override void Begin()
     {
         if (__name_Begin.Index == 0) __name_Begin = new("Begin");
@@ -106,9 +92,6 @@ public partial class RStealthTakeDownStage_DoubleLedgeAttack : BmSDK.BmGame.RSte
     }
 
     private static BmSDK.Function __fn_SetupRopeNeeded;
-    /// <summary>
-    /// Function: SetupRopeNeeded
-    /// </summary>
     public unsafe virtual void SetupRopeNeeded(int Index)
     {
         if (__fn_SetupRopeNeeded?.IsValid != true) __fn_SetupRopeNeeded = this.FindFunction("SetupRopeNeeded", true);
@@ -120,9 +103,6 @@ public partial class RStealthTakeDownStage_DoubleLedgeAttack : BmSDK.BmGame.RSte
     }
 
     private static BmSDK.Function __fn_CreateRopeN;
-    /// <summary>
-    /// Function: CreateRopeN
-    /// </summary>
     public unsafe virtual void CreateRopeN(int Index)
     {
         if (__fn_CreateRopeN?.IsValid != true) __fn_CreateRopeN = this.FindFunction("CreateRopeN", true);
@@ -134,9 +114,6 @@ public partial class RStealthTakeDownStage_DoubleLedgeAttack : BmSDK.BmGame.RSte
     }
 
     private static BmSDK.FName __name_FinishAttackVictim;
-    /// <summary>
-    /// Function: FinishAttackVictim
-    /// </summary>
     public unsafe override bool FinishAttackVictim()
     {
         if (__name_FinishAttackVictim.Index == 0) __name_FinishAttackVictim = new("FinishAttackVictim");
@@ -147,9 +124,6 @@ public partial class RStealthTakeDownStage_DoubleLedgeAttack : BmSDK.BmGame.RSte
     }
 
     private static BmSDK.FName __name_FinishAttackVictimN;
-    /// <summary>
-    /// Function: FinishAttackVictimN
-    /// </summary>
     public unsafe override bool FinishAttackVictimN(int Index)
     {
         if (__name_FinishAttackVictimN.Index == 0) __name_FinishAttackVictimN = new("FinishAttackVictimN");
@@ -161,9 +135,6 @@ public partial class RStealthTakeDownStage_DoubleLedgeAttack : BmSDK.BmGame.RSte
     }
 
     private static BmSDK.FName __name_GetFinishState;
-    /// <summary>
-    /// Function: GetFinishState
-    /// </summary>
     public unsafe override BmSDK.FName GetFinishState()
     {
         if (__name_GetFinishState.Index == 0) __name_GetFinishState = new("GetFinishState");
@@ -174,9 +145,6 @@ public partial class RStealthTakeDownStage_DoubleLedgeAttack : BmSDK.BmGame.RSte
     }
 
     private static BmSDK.Function __fn_FindRopeAttachPoints;
-    /// <summary>
-    /// Function: FindRopeAttachPoints
-    /// </summary>
     public unsafe virtual void FindRopeAttachPoints()
     {
         if (__fn_FindRopeAttachPoints?.IsValid != true) __fn_FindRopeAttachPoints = this.FindFunction("FindRopeAttachPoints", true);
@@ -187,9 +155,6 @@ public partial class RStealthTakeDownStage_DoubleLedgeAttack : BmSDK.BmGame.RSte
     }
 
     private static BmSDK.FName __name_GetReferencePosition;
-    /// <summary>
-    /// Function: GetReferencePosition
-    /// </summary>
     public unsafe override void GetReferencePosition(out System.Numerics.Vector3 ReferencePosition, out BmSDK.Rotator ReferenceRotation)
     {
         if (__name_GetReferencePosition.Index == 0) __name_GetReferencePosition = new("GetReferencePosition");
@@ -201,143 +166,89 @@ public partial class RStealthTakeDownStage_DoubleLedgeAttack : BmSDK.BmGame.RSte
         return;
     }
 
-    /// <summary>
-    /// ArrayProperty: RopeAttachPoint
-    /// </summary>
     public unsafe BmSDK.TArray<System.Numerics.Vector3> RopeAttachPoint
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<System.Numerics.Vector3>>(Ptr + 1156); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1156); }
     }
 
-    /// <summary>
-    /// ArrayProperty: RopeRenderAttachPoint
-    /// </summary>
     public unsafe BmSDK.TArray<System.Numerics.Vector3> RopeRenderAttachPoint
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<System.Numerics.Vector3>>(Ptr + 1168); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1168); }
     }
 
-    /// <summary>
-    /// InlineArray{ByteProperty}: AttachRope
-    /// </summary>
     public InlineArray<byte> AttachRope => new(2, Ptr + 1180, 1, this);
 
-    /// <summary>
-    /// ByteProperty: AttachRope
-    /// </summary>
     public unsafe byte AttachRope_0
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<byte>(Ptr + 1180); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1180); }
     }
-    /// <summary>
-    /// ByteProperty: AttachRope
-    /// </summary>
     public unsafe byte AttachRope_1
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<byte>(Ptr + 1181); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1181); }
     }
 
-    /// <summary>
-    /// InlineArray{FloatProperty}: RopeLength
-    /// </summary>
     public InlineArray<float> RopeLength => new(2, Ptr + 1184, 4, this);
 
-    /// <summary>
-    /// FloatProperty: RopeLength
-    /// </summary>
     public unsafe float RopeLength_0
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 1184); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1184); }
     }
-    /// <summary>
-    /// FloatProperty: RopeLength
-    /// </summary>
     public unsafe float RopeLength_1
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 1188); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1188); }
     }
 
-    /// <summary>
-    /// BoolProperty: DisableCutRope
-    /// </summary>
     public unsafe bool DisableCutRope
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1192) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1192); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 1192); }
     }
 
-    /// <summary>
-    /// BoolProperty: bAttachRopeToFeet
-    /// </summary>
     public unsafe bool bAttachRopeToFeet
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1192) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1192); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 1192); }
     }
 
-    /// <summary>
-    /// NameProperty: RopeBoneAttachName
-    /// </summary>
     public unsafe BmSDK.FName RopeBoneAttachName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 1196); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1196); }
     }
 
-    /// <summary>
-    /// FloatProperty: RopeAttachConnectionDistance
-    /// </summary>
     public unsafe float RopeAttachConnectionDistance
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 1204); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1204); }
     }
 
-    /// <summary>
-    /// StructProperty: RopePelvisAttachPoint
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 RopePelvisAttachPoint
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 1208);
 
-    /// <summary>
-    /// ArrayProperty: RopeExtraAttachConnections
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.BmGame.RRopeComponent.FRopeExtraAttachConnection> RopeExtraAttachConnections
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RRopeComponent.FRopeExtraAttachConnection>>(Ptr + 1220); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1220); }
     }
 
-    /// <summary>
-    /// StructProperty: RopeRenderStartOffset
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 RopeRenderStartOffset
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 1232);
 
-    /// <summary>
-    /// StructProperty: RopePhysStartOffset
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 RopePhysStartOffset
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 1244);
 
-    /// <summary>
-    /// ArrayProperty: HangRope
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.BmGame.RStringUpRope> HangRope
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RStringUpRope>>(Ptr + 1256); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1256); }
     }
 
-    /// <summary>
-    /// ArrayProperty: StageAnimNoRailingEx
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.BmGame.RStealthTakeDownStageDoubleBase.FTakeDownStageDoubleAnimSet> StageAnimNoRailingEx
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RStealthTakeDownStageDoubleBase.FTakeDownStageDoubleAnimSet>>(Ptr + 1268); }

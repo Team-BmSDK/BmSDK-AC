@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RDisruptableLaserGridInvisible<br/>
-/// (size = 628)
-/// (flags = 8389138)
-/// </summary>
 public partial class RDisruptableLaserGridInvisible : BmSDK.BmScript.RDisruptableLaserGrid, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RDisruptableLaserGridInvisible : BmSDK.BmScript.RDisruptabl
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_Tick;
-    /// <summary>
-    /// Function: Tick
-    /// </summary>
     public unsafe override void Tick(float DeltaTime)
     {
         if (__name_Tick.Index == 0) __name_Tick = new("Tick");
@@ -93,9 +82,6 @@ public partial class RDisruptableLaserGridInvisible : BmSDK.BmScript.RDisruptabl
     }
 
     private static BmSDK.FName __name_SetInvestigateHighlighted;
-    /// <summary>
-    /// Function: SetInvestigateHighlighted
-    /// </summary>
     public unsafe override void SetInvestigateHighlighted(BmSDK.Engine.MaterialInstanceConstant highMat, bool On)
     {
         if (__name_SetInvestigateHighlighted.Index == 0) __name_SetInvestigateHighlighted = new("SetInvestigateHighlighted");

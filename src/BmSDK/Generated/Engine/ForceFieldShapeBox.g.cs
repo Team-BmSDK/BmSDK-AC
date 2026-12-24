@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: ForceFieldShapeBox<br/>
-/// (size = 48)
-/// (flags = 142610578)
-/// </summary>
 public partial class ForceFieldShapeBox : BmSDK.Engine.ForceFieldShape, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class ForceFieldShapeBox : BmSDK.Engine.ForceFieldShape, BmSDK.IG
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_GetDrawComponent;
-    /// <summary>
-    /// Function: GetDrawComponent
-    /// </summary>
     public unsafe override BmSDK.Engine.PrimitiveComponent GetDrawComponent()
     {
         if (__name_GetDrawComponent.Index == 0) __name_GetDrawComponent = new("GetDrawComponent");
@@ -92,9 +81,6 @@ public partial class ForceFieldShapeBox : BmSDK.Engine.ForceFieldShape, BmSDK.IG
     }
 
     private static BmSDK.FName __name_FillByCylinder;
-    /// <summary>
-    /// Function: FillByCylinder
-    /// </summary>
     public unsafe override void FillByCylinder(float BottomRadius, float TopRadius, float Height, float HeightOffset)
     {
         if (__name_FillByCylinder.Index == 0) __name_FillByCylinder = new("FillByCylinder");
@@ -109,9 +95,6 @@ public partial class ForceFieldShapeBox : BmSDK.Engine.ForceFieldShape, BmSDK.IG
     }
 
     private static BmSDK.FName __name_FillByCapsule;
-    /// <summary>
-    /// Function: FillByCapsule
-    /// </summary>
     public unsafe override void FillByCapsule(float Height, float Radius)
     {
         if (__name_FillByCapsule.Index == 0) __name_FillByCapsule = new("FillByCapsule");
@@ -124,9 +107,6 @@ public partial class ForceFieldShapeBox : BmSDK.Engine.ForceFieldShape, BmSDK.IG
     }
 
     private static BmSDK.FName __name_FillByBox;
-    /// <summary>
-    /// Function: FillByBox
-    /// </summary>
     public unsafe override void FillByBox(System.Numerics.Vector3 Extent)
     {
         if (__name_FillByBox.Index == 0) __name_FillByBox = new("FillByBox");
@@ -138,9 +118,6 @@ public partial class ForceFieldShapeBox : BmSDK.Engine.ForceFieldShape, BmSDK.IG
     }
 
     private static BmSDK.FName __name_FillBySphere;
-    /// <summary>
-    /// Function: FillBySphere
-    /// </summary>
     public unsafe override void FillBySphere(float Radius)
     {
         if (__name_FillBySphere.Index == 0) __name_FillBySphere = new("FillBySphere");
@@ -152,9 +129,6 @@ public partial class ForceFieldShapeBox : BmSDK.Engine.ForceFieldShape, BmSDK.IG
     }
 
     private static BmSDK.Function __fn_GetRadii;
-    /// <summary>
-    /// Function: GetRadii
-    /// </summary>
     public unsafe virtual System.Numerics.Vector3 GetRadii()
     {
         if (__fn_GetRadii?.IsValid != true) __fn_GetRadii = this.FindFunction("GetRadii", true);
@@ -164,9 +138,6 @@ public partial class ForceFieldShapeBox : BmSDK.Engine.ForceFieldShape, BmSDK.IG
         return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 0);
     }
 
-    /// <summary>
-    /// ComponentProperty: Shape
-    /// </summary>
     public unsafe BmSDK.Engine.DrawBoxComponent Shape
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.DrawBoxComponent>(Ptr + 44); }

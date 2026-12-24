@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: SeqVar_Float<br/>
-/// (size = 132)
-/// (flags = 134217874)
-/// </summary>
 public partial class SeqVar_Float : BmSDK.Engine.SequenceVariable, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,9 +70,6 @@ public partial class SeqVar_Float : BmSDK.Engine.SequenceVariable, BmSDK.IGameOb
         where TComponent : class, Framework.IScriptComponent<SeqVar_Float>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// FloatProperty: FloatValue
-    /// </summary>
     public unsafe float FloatValue
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 128); }

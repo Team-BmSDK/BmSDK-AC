@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RSecurityLaser<br/>
-/// (size = 504)
-/// (flags = 8389138)
-/// </summary>
 public partial class RSecurityLaser : BmSDK.BmGame.RSecurityLaserBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RSecurityLaser : BmSDK.BmGame.RSecurityLaserBase, BmSDK.IGa
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_Tick;
-    /// <summary>
-    /// Function: Tick
-    /// </summary>
     public unsafe override void Tick(float DeltaTime)
     {
         if (__name_Tick.Index == 0) __name_Tick = new("Tick");
@@ -93,9 +82,6 @@ public partial class RSecurityLaser : BmSDK.BmGame.RSecurityLaserBase, BmSDK.IGa
     }
 
     private static BmSDK.FName __name_Touch;
-    /// <summary>
-    /// Function: Touch
-    /// </summary>
     public unsafe override void Touch(BmSDK.Engine.Actor Other, BmSDK.Engine.PrimitiveComponent OtherComp, System.Numerics.Vector3 HitLocation, System.Numerics.Vector3 HitNormal)
     {
         if (__name_Touch.Index == 0) __name_Touch = new("Touch");
@@ -110,9 +96,6 @@ public partial class RSecurityLaser : BmSDK.BmGame.RSecurityLaserBase, BmSDK.IGa
     }
 
     private static BmSDK.Function __fn_OnToggle;
-    /// <summary>
-    /// Function: OnToggle
-    /// </summary>
     public unsafe virtual void OnToggle(BmSDK.Engine.SeqAct_Toggle Action)
     {
         if (__fn_OnToggle?.IsValid != true) __fn_OnToggle = this.FindFunction("OnToggle", true);
@@ -124,9 +107,6 @@ public partial class RSecurityLaser : BmSDK.BmGame.RSecurityLaserBase, BmSDK.IGa
     }
 
     private static BmSDK.FName __name_SuccessfullyDisrupted;
-    /// <summary>
-    /// Function: SuccessfullyDisrupted
-    /// </summary>
     public unsafe override void SuccessfullyDisrupted()
     {
         if (__name_SuccessfullyDisrupted.Index == 0) __name_SuccessfullyDisrupted = new("SuccessfullyDisrupted");
@@ -137,9 +117,6 @@ public partial class RSecurityLaser : BmSDK.BmGame.RSecurityLaserBase, BmSDK.IGa
     }
 
     private static BmSDK.FName __name_PostBeginPlay;
-    /// <summary>
-    /// Function: PostBeginPlay
-    /// </summary>
     public unsafe override void PostBeginPlay()
     {
         if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
@@ -150,9 +127,6 @@ public partial class RSecurityLaser : BmSDK.BmGame.RSecurityLaserBase, BmSDK.IGa
     }
 
     private static BmSDK.FName __name_SetInvestigateHighlighted;
-    /// <summary>
-    /// Function: SetInvestigateHighlighted
-    /// </summary>
     public unsafe override void SetInvestigateHighlighted(BmSDK.Engine.MaterialInstanceConstant highMat, bool On)
     {
         if (__name_SetInvestigateHighlighted.Index == 0) __name_SetInvestigateHighlighted = new("SetInvestigateHighlighted");
@@ -164,63 +138,42 @@ public partial class RSecurityLaser : BmSDK.BmGame.RSecurityLaserBase, BmSDK.IGa
         return;
     }
 
-    /// <summary>
-    /// ComponentProperty: InvestigationMesh1
-    /// </summary>
     public unsafe BmSDK.Engine.StaticMeshComponent InvestigationMesh1
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.StaticMeshComponent>(Ptr + 476); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 476); }
     }
 
-    /// <summary>
-    /// ComponentProperty: InvestigationMesh2
-    /// </summary>
     public unsafe BmSDK.Engine.StaticMeshComponent InvestigationMesh2
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.StaticMeshComponent>(Ptr + 480); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 480); }
     }
 
-    /// <summary>
-    /// BoolProperty: bActive
-    /// </summary>
     public unsafe bool bActive
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 484) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 484); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 484); }
     }
 
-    /// <summary>
-    /// BoolProperty: bRealActive
-    /// </summary>
     public unsafe bool bRealActive
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 484) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 484); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 484); }
     }
 
-    /// <summary>
-    /// BoolProperty: bForceLock
-    /// </summary>
     public unsafe bool bForceLock
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 484) & 4) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 484); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 484); }
     }
 
-    /// <summary>
-    /// ObjectProperty: SecurityDoor
-    /// </summary>
     public unsafe BmSDK.BmScript.RSecurityLaserDoor SecurityDoor
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmScript.RSecurityLaserDoor>(Ptr + 488); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 488); }
     }
 
-    /// <summary>
-    /// ArrayProperty: MyTouching
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.Actor> MyTouching
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.Actor>>(Ptr + 492); }

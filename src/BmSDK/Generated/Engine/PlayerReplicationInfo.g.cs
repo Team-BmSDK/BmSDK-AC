@@ -1,12 +1,10 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: PlayerReplicationInfo<br/>
-/// (size = 604)
-/// (flags = 142608562)
+/// A PlayerReplicationInfo is created for every player on a server (or in a standalone game).
+/// Players are PlayerControllers, or other Controllers with bIsPlayer=true
+/// PlayerReplicationInfos are replicated to all clients, and contain network game relevant information about the player,
+/// such as playername, score, etc.
 /// </summary>
 public partial class PlayerReplicationInfo : BmSDK.Engine.ReplicationInfo, BmSDK.IGameObject
 {
@@ -80,7 +78,8 @@ public partial class PlayerReplicationInfo : BmSDK.Engine.ReplicationInfo, BmSDK
 
     private static BmSDK.Function __fn_UnregisterPlayerFromSession;
     /// <summary>
-    /// Function: UnregisterPlayerFromSession
+    /// The base implementation unregisters the player with the online session so that
+    /// session counts are updated.
     /// </summary>
     public unsafe virtual void UnregisterPlayerFromSession()
     {
@@ -93,7 +92,8 @@ public partial class PlayerReplicationInfo : BmSDK.Engine.ReplicationInfo, BmSDK
 
     private static BmSDK.Function __fn_RegisterPlayerWithSession;
     /// <summary>
-    /// Function: RegisterPlayerWithSession
+    /// The base implementation registers the player with the online session so that
+    /// recent players list and session counts are updated.
     /// </summary>
     public unsafe virtual void RegisterPlayerWithSession()
     {
@@ -106,8 +106,11 @@ public partial class PlayerReplicationInfo : BmSDK.Engine.ReplicationInfo, BmSDK
 
     private static BmSDK.Function __fn_IsInvalidName;
     /// <summary>
-    /// Function: IsInvalidName
+    /// Validates that the new name matches the profile if the player is logged in
     /// </summary>
+    /// <returns>
+    /// TRUE if the name doesn't match, FALSE otherwise
+    /// </returns>
     public unsafe virtual bool IsInvalidName()
     {
         if (__fn_IsInvalidName?.IsValid != true) __fn_IsInvalidName = this.FindFunction("IsInvalidName", true);
@@ -118,9 +121,6 @@ public partial class PlayerReplicationInfo : BmSDK.Engine.ReplicationInfo, BmSDK
     }
 
     private static BmSDK.FName __name_GetTeamNum;
-    /// <summary>
-    /// Function: GetTeamNum
-    /// </summary>
     public unsafe override byte GetTeamNum()
     {
         if (__name_GetTeamNum.Index == 0) __name_GetTeamNum = new("GetTeamNum");
@@ -139,7 +139,7 @@ public partial class PlayerReplicationInfo : BmSDK.Engine.ReplicationInfo, BmSDK
 
     private static BmSDK.Function __fn_SetUniqueId;
     /// <summary>
-    /// Function: SetUniqueId
+    /// Sets the player's unique net id on the server.
     /// </summary>
     public unsafe virtual void SetUniqueId(BmSDK.Engine.OnlineSubsystem.FUniqueNetId PlayerUniqueId)
     {
@@ -153,7 +153,7 @@ public partial class PlayerReplicationInfo : BmSDK.Engine.ReplicationInfo, BmSDK
 
     private static BmSDK.Function __fn_SeamlessTravelTo;
     /// <summary>
-    /// Function: SeamlessTravelTo
+    /// called by seamless travel when initializing a player on the other side - copy properties to the new PRI that should persist
     /// </summary>
     public unsafe virtual void SeamlessTravelTo(BmSDK.Engine.PlayerReplicationInfo NewPRI)
     {
@@ -166,9 +166,6 @@ public partial class PlayerReplicationInfo : BmSDK.Engine.ReplicationInfo, BmSDK
     }
 
     private static BmSDK.Function __fn_IncrementDeaths;
-    /// <summary>
-    /// Function: IncrementDeaths
-    /// </summary>
     public unsafe virtual void IncrementDeaths(int Amt = default)
     {
         if (__fn_IncrementDeaths?.IsValid != true) __fn_IncrementDeaths = this.FindFunction("IncrementDeaths", true);
@@ -180,9 +177,6 @@ public partial class PlayerReplicationInfo : BmSDK.Engine.ReplicationInfo, BmSDK
     }
 
     private static BmSDK.Function __fn_CopyProperties;
-    /// <summary>
-    /// Function: CopyProperties
-    /// </summary>
     public unsafe virtual void CopyProperties(BmSDK.Engine.PlayerReplicationInfo PRI)
     {
         if (__fn_CopyProperties?.IsValid != true) __fn_CopyProperties = this.FindFunction("CopyProperties", true);
@@ -194,9 +188,6 @@ public partial class PlayerReplicationInfo : BmSDK.Engine.ReplicationInfo, BmSDK
     }
 
     private static BmSDK.Function __fn_OverrideWith;
-    /// <summary>
-    /// Function: OverrideWith
-    /// </summary>
     public unsafe virtual void OverrideWith(BmSDK.Engine.PlayerReplicationInfo PRI)
     {
         if (__fn_OverrideWith?.IsValid != true) __fn_OverrideWith = this.FindFunction("OverrideWith", true);
@@ -208,9 +199,6 @@ public partial class PlayerReplicationInfo : BmSDK.Engine.ReplicationInfo, BmSDK
     }
 
     private static BmSDK.Function __fn_Duplicate;
-    /// <summary>
-    /// Function: Duplicate
-    /// </summary>
     public unsafe virtual BmSDK.Engine.PlayerReplicationInfo Duplicate()
     {
         if (__fn_Duplicate?.IsValid != true) __fn_Duplicate = this.FindFunction("Duplicate", true);
@@ -221,9 +209,6 @@ public partial class PlayerReplicationInfo : BmSDK.Engine.ReplicationInfo, BmSDK
     }
 
     private static BmSDK.Function __fn_SetWaitingPlayer;
-    /// <summary>
-    /// Function: SetWaitingPlayer
-    /// </summary>
     public unsafe virtual void SetWaitingPlayer(bool B)
     {
         if (__fn_SetWaitingPlayer?.IsValid != true) __fn_SetWaitingPlayer = this.FindFunction("SetWaitingPlayer", true);
@@ -235,9 +220,6 @@ public partial class PlayerReplicationInfo : BmSDK.Engine.ReplicationInfo, BmSDK
     }
 
     private static BmSDK.Function __fn_SetPlayerName;
-    /// <summary>
-    /// Function: SetPlayerName
-    /// </summary>
     public unsafe virtual void SetPlayerName(BmSDK.FString S)
     {
         if (__fn_SetPlayerName?.IsValid != true) __fn_SetPlayerName = this.FindFunction("SetPlayerName", true);
@@ -250,7 +232,7 @@ public partial class PlayerReplicationInfo : BmSDK.Engine.ReplicationInfo, BmSDK
 
     private static BmSDK.FName __name_DisplayDebug;
     /// <summary>
-    /// Function: DisplayDebug
+    /// list important controller attributes on canvas
     /// </summary>
     public unsafe override void DisplayDebug(BmSDK.Engine.HUD HUD, out float YL, out float YPos)
     {
@@ -265,9 +247,6 @@ public partial class PlayerReplicationInfo : BmSDK.Engine.ReplicationInfo, BmSDK
     }
 
     private static BmSDK.FName __name_GetHumanReadableName;
-    /// <summary>
-    /// Function: GetHumanReadableName
-    /// </summary>
     public unsafe override BmSDK.FString GetHumanReadableName()
     {
         if (__name_GetHumanReadableName.Index == 0) __name_GetHumanReadableName = new("GetHumanReadableName");
@@ -279,7 +258,7 @@ public partial class PlayerReplicationInfo : BmSDK.Engine.ReplicationInfo, BmSDK
 
     private static BmSDK.FName __name_Reset;
     /// <summary>
-    /// Function: Reset
+    /// reset actor to initial state - used when restarting level without reloading.
     /// </summary>
     public unsafe override void Reset()
     {
@@ -291,9 +270,6 @@ public partial class PlayerReplicationInfo : BmSDK.Engine.ReplicationInfo, BmSDK
     }
 
     private static BmSDK.FName __name_Destroyed;
-    /// <summary>
-    /// Function: Destroyed
-    /// </summary>
     public unsafe override void Destroyed()
     {
         if (__name_Destroyed.Index == 0) __name_Destroyed = new("Destroyed");
@@ -305,7 +281,8 @@ public partial class PlayerReplicationInfo : BmSDK.Engine.ReplicationInfo, BmSDK
 
     private static BmSDK.Function __fn_ShouldBroadCastWelcomeMessage;
     /// <summary>
-    /// Function: ShouldBroadCastWelcomeMessage
+    /// Returns true if should broadcast player welcome/left messages.
+    /// Current conditions: must be a human player a network game
     /// </summary>
     public unsafe virtual bool ShouldBroadCastWelcomeMessage(bool bExiting = default)
     {
@@ -318,9 +295,6 @@ public partial class PlayerReplicationInfo : BmSDK.Engine.ReplicationInfo, BmSDK
     }
 
     private static BmSDK.FName __name_ReplicatedEvent;
-    /// <summary>
-    /// Function: ReplicatedEvent
-    /// </summary>
     public unsafe override void ReplicatedEvent(BmSDK.FName VarName)
     {
         if (__name_ReplicatedEvent.Index == 0) __name_ReplicatedEvent = new("ReplicatedEvent");
@@ -332,9 +306,6 @@ public partial class PlayerReplicationInfo : BmSDK.Engine.ReplicationInfo, BmSDK
     }
 
     private static BmSDK.Function __fn_SetPlayerTeam;
-    /// <summary>
-    /// Function: SetPlayerTeam
-    /// </summary>
     public unsafe virtual void SetPlayerTeam(BmSDK.Engine.TeamInfo NewTeam)
     {
         if (__fn_SetPlayerTeam?.IsValid != true) __fn_SetPlayerTeam = this.FindFunction("SetPlayerTeam", true);
@@ -346,9 +317,6 @@ public partial class PlayerReplicationInfo : BmSDK.Engine.ReplicationInfo, BmSDK
     }
 
     private static BmSDK.Function __fn_ClientInitialize;
-    /// <summary>
-    /// Function: ClientInitialize
-    /// </summary>
     public unsafe virtual void ClientInitialize(BmSDK.Engine.Controller C)
     {
         if (__fn_ClientInitialize?.IsValid != true) __fn_ClientInitialize = this.FindFunction("ClientInitialize", true);
@@ -360,9 +328,6 @@ public partial class PlayerReplicationInfo : BmSDK.Engine.ReplicationInfo, BmSDK
     }
 
     private static BmSDK.FName __name_PostBeginPlay;
-    /// <summary>
-    /// Function: PostBeginPlay
-    /// </summary>
     public unsafe override void PostBeginPlay()
     {
         if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
@@ -372,14 +337,11 @@ public partial class PlayerReplicationInfo : BmSDK.Engine.ReplicationInfo, BmSDK
         return;
     }
 
-    /// <summary>
-    /// Struct: FAutomatedTestingDatum
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 8)]
     public partial record struct FAutomatedTestingDatum
     {
         /// <summary>
-        /// IntProperty: NumberOfMatchesPlayed
+        /// Number of matches played (maybe remove this before shipping) This is really useful for doing soak testing and such to see how long you lasted! NOTE: This is not replicated out to clients atm.
         /// </summary>
         public unsafe int NumberOfMatchesPlayed
         {
@@ -388,7 +350,7 @@ public partial class PlayerReplicationInfo : BmSDK.Engine.ReplicationInfo, BmSDK
         }
 
         /// <summary>
-        /// IntProperty: NumMapListCyclesDone
+        /// Keeps track of the current run so when we have repeats and such we know how far along we are
         /// </summary>
         public unsafe int NumMapListCyclesDone
         {
@@ -398,7 +360,7 @@ public partial class PlayerReplicationInfo : BmSDK.Engine.ReplicationInfo, BmSDK
     }
 
     /// <summary>
-    /// FloatProperty: Score
+    /// Player's current score.
     /// </summary>
     public unsafe float Score
     {
@@ -407,7 +369,7 @@ public partial class PlayerReplicationInfo : BmSDK.Engine.ReplicationInfo, BmSDK
     }
 
     /// <summary>
-    /// IntProperty: Deaths
+    /// Number of player's deaths.
     /// </summary>
     public unsafe int Deaths
     {
@@ -416,7 +378,7 @@ public partial class PlayerReplicationInfo : BmSDK.Engine.ReplicationInfo, BmSDK
     }
 
     /// <summary>
-    /// ByteProperty: Ping
+    /// Replicated compressed ping for this player (holds ping in msec divided by 4)
     /// </summary>
     public unsafe byte Ping
     {
@@ -425,7 +387,7 @@ public partial class PlayerReplicationInfo : BmSDK.Engine.ReplicationInfo, BmSDK
     }
 
     /// <summary>
-    /// ByteProperty: TTSSpeaker
+    /// Voice to use for TTS
     /// </summary>
     public unsafe BmSDK.Engine.AudioDevice.ETTSSpeaker TTSSpeaker
     {
@@ -434,7 +396,7 @@ public partial class PlayerReplicationInfo : BmSDK.Engine.ReplicationInfo, BmSDK
     }
 
     /// <summary>
-    /// IntProperty: NumLives
+    /// Number of lives used by this player
     /// </summary>
     public unsafe int NumLives
     {
@@ -443,7 +405,7 @@ public partial class PlayerReplicationInfo : BmSDK.Engine.ReplicationInfo, BmSDK
     }
 
     /// <summary>
-    /// StrProperty: PlayerName
+    /// Player name, or blank if none.
     /// </summary>
     public unsafe BmSDK.FString PlayerName
     {
@@ -452,7 +414,7 @@ public partial class PlayerReplicationInfo : BmSDK.Engine.ReplicationInfo, BmSDK
     }
 
     /// <summary>
-    /// StrProperty: OldName
+    /// Previous playername. Saved on client-side to detect playername changes.
     /// </summary>
     public unsafe BmSDK.FString OldName
     {
@@ -461,7 +423,7 @@ public partial class PlayerReplicationInfo : BmSDK.Engine.ReplicationInfo, BmSDK
     }
 
     /// <summary>
-    /// IntProperty: PlayerID
+    /// Unique id number.
     /// </summary>
     public unsafe int PlayerID
     {
@@ -470,7 +432,7 @@ public partial class PlayerReplicationInfo : BmSDK.Engine.ReplicationInfo, BmSDK
     }
 
     /// <summary>
-    /// ObjectProperty: Team
+    /// Player team
     /// </summary>
     public unsafe BmSDK.Engine.TeamInfo Team
     {
@@ -479,7 +441,7 @@ public partial class PlayerReplicationInfo : BmSDK.Engine.ReplicationInfo, BmSDK
     }
 
     /// <summary>
-    /// BoolProperty: bAdmin
+    /// Player logged in as Administrator
     /// </summary>
     public unsafe bool bAdmin
     {
@@ -488,7 +450,7 @@ public partial class PlayerReplicationInfo : BmSDK.Engine.ReplicationInfo, BmSDK
     }
 
     /// <summary>
-    /// BoolProperty: bIsSpectator
+    /// Whether this player is currently a spectator
     /// </summary>
     public unsafe bool bIsSpectator
     {
@@ -497,7 +459,7 @@ public partial class PlayerReplicationInfo : BmSDK.Engine.ReplicationInfo, BmSDK
     }
 
     /// <summary>
-    /// BoolProperty: bOnlySpectator
+    /// Whether this player can only ever be a spectator
     /// </summary>
     public unsafe bool bOnlySpectator
     {
@@ -506,7 +468,7 @@ public partial class PlayerReplicationInfo : BmSDK.Engine.ReplicationInfo, BmSDK
     }
 
     /// <summary>
-    /// BoolProperty: bWaitingPlayer
+    /// Whether this player is waiting to enter match
     /// </summary>
     public unsafe bool bWaitingPlayer
     {
@@ -515,7 +477,7 @@ public partial class PlayerReplicationInfo : BmSDK.Engine.ReplicationInfo, BmSDK
     }
 
     /// <summary>
-    /// BoolProperty: bReadyToPlay
+    /// Whether this player has confirmed ready to play
     /// </summary>
     public unsafe bool bReadyToPlay
     {
@@ -524,7 +486,7 @@ public partial class PlayerReplicationInfo : BmSDK.Engine.ReplicationInfo, BmSDK
     }
 
     /// <summary>
-    /// BoolProperty: bOutOfLives
+    /// Can't respawn once out of lives
     /// </summary>
     public unsafe bool bOutOfLives
     {
@@ -533,7 +495,7 @@ public partial class PlayerReplicationInfo : BmSDK.Engine.ReplicationInfo, BmSDK
     }
 
     /// <summary>
-    /// BoolProperty: bBot
+    /// True if this PRI is associated with an AIController
     /// </summary>
     public unsafe bool bBot
     {
@@ -542,7 +504,7 @@ public partial class PlayerReplicationInfo : BmSDK.Engine.ReplicationInfo, BmSDK
     }
 
     /// <summary>
-    /// BoolProperty: bHasBeenWelcomed
+    /// client side flag - whether this player has been welcomed or not (player entered message)
     /// </summary>
     public unsafe bool bHasBeenWelcomed
     {
@@ -551,7 +513,7 @@ public partial class PlayerReplicationInfo : BmSDK.Engine.ReplicationInfo, BmSDK
     }
 
     /// <summary>
-    /// BoolProperty: bIsInactive
+    /// Means this PRI came from the GameInfo's InactivePRIArray
     /// </summary>
     public unsafe bool bIsInactive
     {
@@ -560,7 +522,9 @@ public partial class PlayerReplicationInfo : BmSDK.Engine.ReplicationInfo, BmSDK
     }
 
     /// <summary>
-    /// BoolProperty: bFromPreviousLevel
+    /// indicates this is a PRI from the previous level of a seamless travel,
+    /// waiting for the player to finish the transition before creating a new one
+    /// this is used to avoid preserving the PRI in the InactivePRIArray if the player leaves
     /// </summary>
     public unsafe bool bFromPreviousLevel
     {
@@ -569,7 +533,7 @@ public partial class PlayerReplicationInfo : BmSDK.Engine.ReplicationInfo, BmSDK
     }
 
     /// <summary>
-    /// IntProperty: StartTime
+    /// Elapsed time on server when this PRI was first created.
     /// </summary>
     public unsafe int StartTime
     {
@@ -578,7 +542,7 @@ public partial class PlayerReplicationInfo : BmSDK.Engine.ReplicationInfo, BmSDK
     }
 
     /// <summary>
-    /// StrProperty: StringSpectating
+    /// Used for reporting player location
     /// </summary>
     public unsafe BmSDK.FString StringSpectating
     {
@@ -586,9 +550,6 @@ public partial class PlayerReplicationInfo : BmSDK.Engine.ReplicationInfo, BmSDK
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 484); }
     }
 
-    /// <summary>
-    /// StrProperty: StringUnknown
-    /// </summary>
     public unsafe BmSDK.FString StringUnknown
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 496); }
@@ -596,7 +557,7 @@ public partial class PlayerReplicationInfo : BmSDK.Engine.ReplicationInfo, BmSDK
     }
 
     /// <summary>
-    /// IntProperty: Kills
+    /// Kills by this player. Not replicated.
     /// </summary>
     public unsafe int Kills
     {
@@ -605,7 +566,7 @@ public partial class PlayerReplicationInfo : BmSDK.Engine.ReplicationInfo, BmSDK
     }
 
     /// <summary>
-    /// ClassProperty: GameMessageClass
+    /// Message class to use for PRI originated localized messages
     /// </summary>
     public unsafe BmSDK.Class GameMessageClass
     {
@@ -614,7 +575,7 @@ public partial class PlayerReplicationInfo : BmSDK.Engine.ReplicationInfo, BmSDK
     }
 
     /// <summary>
-    /// FloatProperty: ExactPing
+    /// Exact ping as float (rounded and compressed in Ping)
     /// </summary>
     public unsafe float ExactPing
     {
@@ -623,7 +584,7 @@ public partial class PlayerReplicationInfo : BmSDK.Engine.ReplicationInfo, BmSDK
     }
 
     /// <summary>
-    /// StrProperty: SavedNetworkAddress
+    /// Used to match up InactivePRI with rejoining playercontroller.
     /// </summary>
     public unsafe BmSDK.FString SavedNetworkAddress
     {
@@ -632,13 +593,15 @@ public partial class PlayerReplicationInfo : BmSDK.Engine.ReplicationInfo, BmSDK
     }
 
     /// <summary>
-    /// StructProperty: UniqueId
+    /// The id used by the network to uniquely identify a player.
+    /// <br/>NOTE: this property should *never* be exposed to the player as it's transient
+    /// and opaque in meaning (ie it might mean date/time followed by something else)
     /// </summary>
     public unsafe ref BmSDK.Engine.OnlineSubsystem.FUniqueNetId UniqueId
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.OnlineSubsystem.FUniqueNetId>(Ptr + 532);
 
     /// <summary>
-    /// NameProperty: SessionName
+    /// The session that the player needs to join/remove from as it is created/leaves
     /// </summary>
     public unsafe BmSDK.FName SessionName
     {
@@ -646,14 +609,11 @@ public partial class PlayerReplicationInfo : BmSDK.Engine.ReplicationInfo, BmSDK
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 540); }
     }
 
-    /// <summary>
-    /// StructProperty: AutomatedTestingData
-    /// </summary>
     public unsafe ref BmSDK.Engine.PlayerReplicationInfo.FAutomatedTestingDatum AutomatedTestingData
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.PlayerReplicationInfo.FAutomatedTestingDatum>(Ptr + 548);
 
     /// <summary>
-    /// IntProperty: StatConnectionCounts
+    /// Used for Averages;
     /// </summary>
     public unsafe int StatConnectionCounts
     {
@@ -661,90 +621,60 @@ public partial class PlayerReplicationInfo : BmSDK.Engine.ReplicationInfo, BmSDK
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 556); }
     }
 
-    /// <summary>
-    /// IntProperty: StatPingTotals
-    /// </summary>
     public unsafe int StatPingTotals
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 560); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 560); }
     }
 
-    /// <summary>
-    /// IntProperty: StatPingMin
-    /// </summary>
     public unsafe int StatPingMin
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 564); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 564); }
     }
 
-    /// <summary>
-    /// IntProperty: StatPingMax
-    /// </summary>
     public unsafe int StatPingMax
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 568); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 568); }
     }
 
-    /// <summary>
-    /// IntProperty: StatPKLTotal
-    /// </summary>
     public unsafe int StatPKLTotal
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 572); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 572); }
     }
 
-    /// <summary>
-    /// IntProperty: StatPKLMin
-    /// </summary>
     public unsafe int StatPKLMin
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 576); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 576); }
     }
 
-    /// <summary>
-    /// IntProperty: StatPKLMax
-    /// </summary>
     public unsafe int StatPKLMax
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 580); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 580); }
     }
 
-    /// <summary>
-    /// IntProperty: StatMaxInBPS
-    /// </summary>
     public unsafe int StatMaxInBPS
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 584); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 584); }
     }
 
-    /// <summary>
-    /// IntProperty: StatAvgInBPS
-    /// </summary>
     public unsafe int StatAvgInBPS
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 588); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 588); }
     }
 
-    /// <summary>
-    /// IntProperty: StatMaxOutBPS
-    /// </summary>
     public unsafe int StatMaxOutBPS
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 592); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 592); }
     }
 
-    /// <summary>
-    /// IntProperty: StatAvgOutBPS
-    /// </summary>
     public unsafe int StatAvgOutBPS
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 596); }
@@ -752,7 +682,7 @@ public partial class PlayerReplicationInfo : BmSDK.Engine.ReplicationInfo, BmSDK
     }
 
     /// <summary>
-    /// ObjectProperty: Avatar
+    /// The online avatar for this player. May be None if we haven't downloaded it yet, or player doesn't have one.
     /// </summary>
     public unsafe BmSDK.Engine.Texture2D Avatar
     {

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RClayfaceArcingProjectile<br/>
-/// (size = 576)
-/// (flags = 8388626)
-/// </summary>
 public partial class RClayfaceArcingProjectile : BmSDK.BmScript.RClayfaceProjectile, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RClayfaceArcingProjectile : BmSDK.BmScript.RClayfaceProject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_Explode;
-    /// <summary>
-    /// Function: Explode
-    /// </summary>
     public unsafe override void Explode()
     {
         if (__name_Explode.Index == 0) __name_Explode = new("Explode");
@@ -92,9 +81,6 @@ public partial class RClayfaceArcingProjectile : BmSDK.BmScript.RClayfaceProject
     }
 
     private static BmSDK.FName __name_HurtBatman;
-    /// <summary>
-    /// Function: HurtBatman
-    /// </summary>
     public unsafe override bool HurtBatman()
     {
         if (__name_HurtBatman.Index == 0) __name_HurtBatman = new("HurtBatman");
@@ -105,9 +91,6 @@ public partial class RClayfaceArcingProjectile : BmSDK.BmScript.RClayfaceProject
     }
 
     private static BmSDK.FName __name_UpdateMoveTarget;
-    /// <summary>
-    /// Function: UpdateMoveTarget
-    /// </summary>
     public unsafe override void UpdateMoveTarget(float DeltaTime)
     {
         if (__name_UpdateMoveTarget.Index == 0) __name_UpdateMoveTarget = new("UpdateMoveTarget");
@@ -119,9 +102,6 @@ public partial class RClayfaceArcingProjectile : BmSDK.BmScript.RClayfaceProject
     }
 
     private static BmSDK.FName __name_Tick;
-    /// <summary>
-    /// Function: Tick
-    /// </summary>
     public unsafe override void Tick(float DeltaTime)
     {
         if (__name_Tick.Index == 0) __name_Tick = new("Tick");
@@ -133,9 +113,6 @@ public partial class RClayfaceArcingProjectile : BmSDK.BmScript.RClayfaceProject
     }
 
     private static BmSDK.Function __fn_InitialiseArcProj;
-    /// <summary>
-    /// Function: InitialiseArcProj
-    /// </summary>
     public unsafe virtual void InitialiseArcProj(BmSDK.BmGame.RPawnBossClayfaceBase CF, float FlightSpd, float Damage, bool bLarge, bool bDelaySpawn, float TimeBeforeActivate = default)
     {
         if (__fn_InitialiseArcProj?.IsValid != true) __fn_InitialiseArcProj = this.FindFunction("InitialiseArcProj", true);
@@ -151,24 +128,15 @@ public partial class RClayfaceArcingProjectile : BmSDK.BmScript.RClayfaceProject
         return;
     }
 
-    /// <summary>
-    /// StructProperty: DownSpeed
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 DownSpeed
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 556);
 
-    /// <summary>
-    /// FloatProperty: WaitTime
-    /// </summary>
     public unsafe float WaitTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 568); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 568); }
     }
 
-    /// <summary>
-    /// FloatProperty: GravityVal
-    /// </summary>
     public unsafe float GravityVal
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 572); }

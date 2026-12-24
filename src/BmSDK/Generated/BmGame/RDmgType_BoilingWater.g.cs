@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RDmgType_BoilingWater<br/>
-/// (size = 120)
-/// (flags = 18)
-/// </summary>
 public partial class RDmgType_BoilingWater : BmSDK.BmGame.RDmgType_Fell, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

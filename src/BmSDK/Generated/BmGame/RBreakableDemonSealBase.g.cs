@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RBreakableDemonSealBase<br/>
-/// (size = 492)
-/// (flags = 142606482)
-/// </summary>
 public partial class RBreakableDemonSealBase : BmSDK.BmGame.RHarpoonTriggerBase, BmSDK.BmGame.RSecretInterface, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBreakableDemonSealBase : BmSDK.BmGame.RHarpoonTriggerBase,
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_UseSecretLocation;
-    /// <summary>
-    /// Function: UseSecretLocation
-    /// </summary>
     public unsafe virtual bool UseSecretLocation()
     {
         if (__fn_UseSecretLocation?.IsValid != true) __fn_UseSecretLocation = this.FindFunction("UseSecretLocation", true);
@@ -92,9 +81,6 @@ public partial class RBreakableDemonSealBase : BmSDK.BmGame.RHarpoonTriggerBase,
     }
 
     private static BmSDK.Function __fn_GetSecretLocationY;
-    /// <summary>
-    /// Function: GetSecretLocationY
-    /// </summary>
     public unsafe virtual int GetSecretLocationY()
     {
         if (__fn_GetSecretLocationY?.IsValid != true) __fn_GetSecretLocationY = this.FindFunction("GetSecretLocationY", true);
@@ -105,9 +91,6 @@ public partial class RBreakableDemonSealBase : BmSDK.BmGame.RHarpoonTriggerBase,
     }
 
     private static BmSDK.Function __fn_GetSecretLocationX;
-    /// <summary>
-    /// Function: GetSecretLocationX
-    /// </summary>
     public unsafe virtual int GetSecretLocationX()
     {
         if (__fn_GetSecretLocationX?.IsValid != true) __fn_GetSecretLocationX = this.FindFunction("GetSecretLocationX", true);
@@ -118,9 +101,6 @@ public partial class RBreakableDemonSealBase : BmSDK.BmGame.RHarpoonTriggerBase,
     }
 
     private static BmSDK.Function __fn_GetSecretZone;
-    /// <summary>
-    /// Function: GetSecretZone
-    /// </summary>
     public unsafe virtual byte GetSecretZone()
     {
         if (__fn_GetSecretZone?.IsValid != true) __fn_GetSecretZone = this.FindFunction("GetSecretZone", true);
@@ -131,9 +111,6 @@ public partial class RBreakableDemonSealBase : BmSDK.BmGame.RHarpoonTriggerBase,
     }
 
     private static BmSDK.Function __fn_GetSecretPickupIndex;
-    /// <summary>
-    /// Function: GetSecretPickupIndex
-    /// </summary>
     public unsafe virtual int GetSecretPickupIndex()
     {
         if (__fn_GetSecretPickupIndex?.IsValid != true) __fn_GetSecretPickupIndex = this.FindFunction("GetSecretPickupIndex", true);
@@ -144,9 +121,6 @@ public partial class RBreakableDemonSealBase : BmSDK.BmGame.RHarpoonTriggerBase,
     }
 
     private static BmSDK.Function __fn_GetSecretSubType;
-    /// <summary>
-    /// Function: GetSecretSubType
-    /// </summary>
     public unsafe virtual BmSDK.FString GetSecretSubType()
     {
         if (__fn_GetSecretSubType?.IsValid != true) __fn_GetSecretSubType = this.FindFunction("GetSecretSubType", true);
@@ -157,9 +131,6 @@ public partial class RBreakableDemonSealBase : BmSDK.BmGame.RHarpoonTriggerBase,
     }
 
     private static BmSDK.Function __fn_GetSecretName;
-    /// <summary>
-    /// Function: GetSecretName
-    /// </summary>
     public unsafe virtual BmSDK.FString GetSecretName()
     {
         if (__fn_GetSecretName?.IsValid != true) __fn_GetSecretName = this.FindFunction("GetSecretName", true);
@@ -170,9 +141,6 @@ public partial class RBreakableDemonSealBase : BmSDK.BmGame.RHarpoonTriggerBase,
     }
 
     private static BmSDK.Function __fn_IsValidSecret;
-    /// <summary>
-    /// Function: IsValidSecret
-    /// </summary>
     public unsafe virtual bool IsValidSecret()
     {
         if (__fn_IsValidSecret?.IsValid != true) __fn_IsValidSecret = this.FindFunction("IsValidSecret", true);
@@ -182,54 +150,36 @@ public partial class RBreakableDemonSealBase : BmSDK.BmGame.RHarpoonTriggerBase,
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
-    /// <summary>
-    /// StructProperty: VfTable_IRSecretInterface
-    /// </summary>
     public unsafe System.IntPtr VfTable_IRSecretInterface
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<System.IntPtr>(Ptr + 468); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 468); }
     }
 
-    /// <summary>
-    /// IntProperty: SecretIndex
-    /// </summary>
     public unsafe int SecretIndex
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 472); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 472); }
     }
 
-    /// <summary>
-    /// ByteProperty: Zone
-    /// </summary>
     public unsafe BmSDK.BmGame.RPersistentData.ERiddlerLocationName Zone
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPersistentData.ERiddlerLocationName>(Ptr + 476); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 476); }
     }
 
-    /// <summary>
-    /// IntProperty: SecretX
-    /// </summary>
     public unsafe int SecretX
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 480); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 480); }
     }
 
-    /// <summary>
-    /// IntProperty: SecretY
-    /// </summary>
     public unsafe int SecretY
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 484); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 484); }
     }
 
-    /// <summary>
-    /// BoolProperty: bUseSecretLocation
-    /// </summary>
     public unsafe bool bUseSecretLocation
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 488) & 1) != 0; }

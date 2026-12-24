@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: ExponentialHeightFogComponent<br/>
-/// (size = 116)
-/// (flags = 134230162)
-/// </summary>
 public partial class ExponentialHeightFogComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -80,8 +72,11 @@ public partial class ExponentialHeightFogComponent : BmSDK.Engine.ActorComponent
 
     private static BmSDK.Function __fn_SetEnabled;
     /// <summary>
-    /// Function: SetEnabled
+    /// Changes the enabled state of the height fog component.
     /// </summary>
+    /// <param name="bSetEnabled">
+    /// The new value for bEnabled.
+    /// </param>
     public unsafe virtual void SetEnabled(bool bSetEnabled)
     {
         if (__fn_SetEnabled?.IsValid != true) __fn_SetEnabled = this.FindFunction("SetEnabled", true);
@@ -100,7 +95,7 @@ public partial class ExponentialHeightFogComponent : BmSDK.Engine.ActorComponent
     }
 
     /// <summary>
-    /// BoolProperty: bEnabled
+    /// True if the fog is enabled.
     /// </summary>
     public unsafe bool bEnabled
     {
@@ -109,7 +104,7 @@ public partial class ExponentialHeightFogComponent : BmSDK.Engine.ActorComponent
     }
 
     /// <summary>
-    /// FloatProperty: FogHeight
+    /// z-height for the fog plane - updated by the owning actor
     /// </summary>
     public unsafe float FogHeight
     {
@@ -118,7 +113,7 @@ public partial class ExponentialHeightFogComponent : BmSDK.Engine.ActorComponent
     }
 
     /// <summary>
-    /// FloatProperty: FogDensity
+    /// Global density factor.
     /// </summary>
     public unsafe float FogDensity
     {
@@ -127,7 +122,8 @@ public partial class ExponentialHeightFogComponent : BmSDK.Engine.ActorComponent
     }
 
     /// <summary>
-    /// FloatProperty: FogHeightFalloff
+    /// Height density factor, controls how the density increases as height decreases.
+    /// Smaller values make the visible transition larger.
     /// </summary>
     public unsafe float FogHeightFalloff
     {
@@ -136,7 +132,9 @@ public partial class ExponentialHeightFogComponent : BmSDK.Engine.ActorComponent
     }
 
     /// <summary>
-    /// FloatProperty: FogMaxOpacity
+    /// Maximum opacity of the fog.
+    /// A value of 1 means the fog can become fully opaque at a distance and replace scene color completely,
+    /// A value of 0 means the fog color will not be factored in at all.
     /// </summary>
     public unsafe float FogMaxOpacity
     {
@@ -145,7 +143,7 @@ public partial class ExponentialHeightFogComponent : BmSDK.Engine.ActorComponent
     }
 
     /// <summary>
-    /// FloatProperty: StartDistance
+    /// Distance from the camera that the fog will start, in world units.
     /// </summary>
     public unsafe float StartDistance
     {
@@ -154,7 +152,9 @@ public partial class ExponentialHeightFogComponent : BmSDK.Engine.ActorComponent
     }
 
     /// <summary>
-    /// FloatProperty: LightTerminatorAngle
+    /// LightInscatteringColor is used in the direction of the dominant directional light, and OppositeLightColor is used in the opposite direction.
+    /// LightTerminatorAngle is the angle in degrees from the dominant directional light that an even amount of OppositeLightColor and LightInscatteringColor are used for the final fog color.
+    /// If there is no dominant directional light enabled, LightInscatteringColor will correspond to up in world space.
     /// </summary>
     public unsafe float LightTerminatorAngle
     {
@@ -163,7 +163,7 @@ public partial class ExponentialHeightFogComponent : BmSDK.Engine.ActorComponent
     }
 
     /// <summary>
-    /// FloatProperty: OppositeLightBrightness
+    /// Scales OppositeLightColor.
     /// </summary>
     public unsafe float OppositeLightBrightness
     {
@@ -172,13 +172,13 @@ public partial class ExponentialHeightFogComponent : BmSDK.Engine.ActorComponent
     }
 
     /// <summary>
-    /// StructProperty: OppositeLightColor
+    /// Fog Color used for the opposite direction from the dominant directional light.
     /// </summary>
     public unsafe ref BmSDK.GameObject.FColor OppositeLightColor
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FColor>(Ptr + 104);
 
     /// <summary>
-    /// FloatProperty: LightInscatteringBrightness
+    /// Scales LightInscatteringColor.
     /// </summary>
     public unsafe float LightInscatteringBrightness
     {
@@ -187,7 +187,7 @@ public partial class ExponentialHeightFogComponent : BmSDK.Engine.ActorComponent
     }
 
     /// <summary>
-    /// StructProperty: LightInscatteringColor
+    /// Fog Color used for the direction of the dominant directional light.
     /// </summary>
     public unsafe ref BmSDK.GameObject.FColor LightInscatteringColor
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FColor>(Ptr + 112);

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: VolumeTimer<br/>
-/// (size = 432)
-/// (flags = 8388626)
-/// </summary>
 public partial class VolumeTimer : BmSDK.Engine.Info, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class VolumeTimer : BmSDK.Engine.Info, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_Timer;
-    /// <summary>
-    /// Function: Timer
-    /// </summary>
     public unsafe override void Timer()
     {
         if (__name_Timer.Index == 0) __name_Timer = new("Timer");
@@ -92,9 +81,6 @@ public partial class VolumeTimer : BmSDK.Engine.Info, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_PostBeginPlay;
-    /// <summary>
-    /// Function: PostBeginPlay
-    /// </summary>
     public unsafe override void PostBeginPlay()
     {
         if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
@@ -104,9 +90,6 @@ public partial class VolumeTimer : BmSDK.Engine.Info, BmSDK.IGameObject
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: V
-    /// </summary>
     public unsafe BmSDK.Engine.PhysicsVolume V
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.PhysicsVolume>(Ptr + 428); }

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RGFxMovieKismetBase<br/>
-/// (size = 496)
-/// (flags = 134217874)
-/// </summary>
 public partial class RGFxMovieKismetBase : BmSDK.BmGame.RGFxMovie, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RGFxMovieKismetBase : BmSDK.BmGame.RGFxMovie, BmSDK.IGameOb
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_CloseWindow;
-    /// <summary>
-    /// Function: CloseWindow
-    /// </summary>
     public unsafe virtual void CloseWindow()
     {
         if (__fn_CloseWindow?.IsValid != true) __fn_CloseWindow = this.FindFunction("CloseWindow", true);
@@ -99,9 +88,6 @@ public partial class RGFxMovieKismetBase : BmSDK.BmGame.RGFxMovie, BmSDK.IGameOb
     }
 
     private static BmSDK.FName __name_Start;
-    /// <summary>
-    /// Function: Start
-    /// </summary>
     public unsafe override bool Start(bool StartPaused = default)
     {
         if (__name_Start.Index == 0) __name_Start = new("Start");

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RBMAIAction_AimGunAt<br/>
-/// (size = 596)
-/// (flags = 8388626)
-/// </summary>
 public partial class RBMAIAction_AimGunAt : BmSDK.BmGame.RBMAIAction, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBMAIAction_AimGunAt : BmSDK.BmGame.RBMAIAction, BmSDK.IGam
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_ActionTick;
-    /// <summary>
-    /// Function: ActionTick
-    /// </summary>
     public unsafe override BmSDK.BmGame.RBMAIAction.ActionTickResult ActionTick(float DeltaTime)
     {
         if (__name_ActionTick.Index == 0) __name_ActionTick = new("ActionTick");
@@ -93,9 +82,6 @@ public partial class RBMAIAction_AimGunAt : BmSDK.BmGame.RBMAIAction, BmSDK.IGam
     }
 
     private static BmSDK.Function __fn_SetLifetime;
-    /// <summary>
-    /// Function: SetLifetime
-    /// </summary>
     public unsafe virtual void SetLifetime(float NewLifetime)
     {
         if (__fn_SetLifetime?.IsValid != true) __fn_SetLifetime = this.FindFunction("SetLifetime", true);
@@ -107,9 +93,6 @@ public partial class RBMAIAction_AimGunAt : BmSDK.BmGame.RBMAIAction, BmSDK.IGam
     }
 
     private static BmSDK.Function __fn_SetAimTarget;
-    /// <summary>
-    /// Function: SetAimTarget
-    /// </summary>
     public unsafe virtual void SetAimTarget(System.Numerics.Vector3 NewTarget, bool bNewAimRandom = default)
     {
         if (__fn_SetAimTarget?.IsValid != true) __fn_SetAimTarget = this.FindFunction("SetAimTarget", true);
@@ -122,9 +105,6 @@ public partial class RBMAIAction_AimGunAt : BmSDK.BmGame.RBMAIAction, BmSDK.IGam
     }
 
     private static BmSDK.FName __name_OnDeactivate;
-    /// <summary>
-    /// Function: OnDeactivate
-    /// </summary>
     public unsafe override void OnDeactivate()
     {
         if (__name_OnDeactivate.Index == 0) __name_OnDeactivate = new("OnDeactivate");
@@ -135,9 +115,6 @@ public partial class RBMAIAction_AimGunAt : BmSDK.BmGame.RBMAIAction, BmSDK.IGam
     }
 
     private static BmSDK.FName __name_OnActivate;
-    /// <summary>
-    /// Function: OnActivate
-    /// </summary>
     public unsafe override void OnActivate()
     {
         if (__name_OnActivate.Index == 0) __name_OnActivate = new("OnActivate");
@@ -148,9 +125,6 @@ public partial class RBMAIAction_AimGunAt : BmSDK.BmGame.RBMAIAction, BmSDK.IGam
     }
 
     private static BmSDK.Function __fn_SetLongFOV;
-    /// <summary>
-    /// Function: SetLongFOV
-    /// </summary>
     public unsafe virtual void SetLongFOV()
     {
         if (__fn_SetLongFOV?.IsValid != true) __fn_SetLongFOV = this.FindFunction("SetLongFOV", true);
@@ -161,9 +135,6 @@ public partial class RBMAIAction_AimGunAt : BmSDK.BmGame.RBMAIAction, BmSDK.IGam
     }
 
     private static BmSDK.Function __fn_SetShortFOV;
-    /// <summary>
-    /// Function: SetShortFOV
-    /// </summary>
     public unsafe virtual void SetShortFOV()
     {
         if (__fn_SetShortFOV?.IsValid != true) __fn_SetShortFOV = this.FindFunction("SetShortFOV", true);
@@ -173,33 +144,21 @@ public partial class RBMAIAction_AimGunAt : BmSDK.BmGame.RBMAIAction, BmSDK.IGam
         return;
     }
 
-    /// <summary>
-    /// BoolProperty: bAimRandom
-    /// </summary>
     public unsafe bool bAimRandom
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 572) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 572); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 572); }
     }
 
-    /// <summary>
-    /// StructProperty: AimPos
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 AimPos
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 576);
 
-    /// <summary>
-    /// FloatProperty: AimTime
-    /// </summary>
     public unsafe float AimTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 588); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 588); }
     }
 
-    /// <summary>
-    /// FloatProperty: Lifetime
-    /// </summary>
     public unsafe float Lifetime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 592); }

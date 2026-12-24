@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RBMBehaviour_IdleAllowCombat<br/>
-/// (size = 432)
-/// (flags = 8210)
-/// </summary>
 public partial class RBMBehaviour_IdleAllowCombat : BmSDK.BmGame.RBMBehaviour_Idle, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

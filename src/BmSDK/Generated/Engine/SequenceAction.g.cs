@@ -1,12 +1,8 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// ABSTRACT Class: SequenceAction<br/>
-/// (size = 204)
-/// (flags = 134226067)
+/// This is an op that by default performs a behavior on any targeted
+/// objects.
 /// </summary>
 public partial class SequenceAction : BmSDK.Engine.SequenceOp, BmSDK.IGameObject
 {
@@ -74,7 +70,7 @@ public partial class SequenceAction : BmSDK.Engine.SequenceOp, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// NameProperty: HandlerName
+    /// Handler function name for this action, if none will use the class name to autogenerate one: SeqAct_DoSomething sets HandlerName to "OnDoSomething"
     /// </summary>
     public unsafe BmSDK.FName HandlerName
     {
@@ -83,7 +79,7 @@ public partial class SequenceAction : BmSDK.Engine.SequenceOp, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bCallHandler
+    /// If true this action will call the handler function on all targeted actors
     /// </summary>
     public unsafe bool bCallHandler
     {
@@ -92,7 +88,7 @@ public partial class SequenceAction : BmSDK.Engine.SequenceOp, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: Targets
+    /// List of objects to call the handler function on
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.GameObject> Targets
     {

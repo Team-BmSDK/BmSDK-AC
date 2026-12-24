@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// ABSTRACT Class: RThugMineablePointBase<br/>
-/// (size = 448)
-/// (flags = 142606995)
-/// </summary>
 public partial class RThugMineablePointBase : BmSDK.Engine.Actor, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -74,9 +66,6 @@ public partial class RThugMineablePointBase : BmSDK.Engine.Actor, BmSDK.IGameObj
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_GetStandPoint;
-    /// <summary>
-    /// Function: GetStandPoint
-    /// </summary>
     public unsafe virtual System.Numerics.Vector3 GetStandPoint()
     {
         if (__name_GetStandPoint.Index == 0) __name_GetStandPoint = new("GetStandPoint");
@@ -86,45 +75,30 @@ public partial class RThugMineablePointBase : BmSDK.Engine.Actor, BmSDK.IGameObj
         return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 0);
     }
 
-    /// <summary>
-    /// BoolProperty: bValidPlacement
-    /// </summary>
     public unsafe bool bValidPlacement
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 428) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 428); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 428); }
     }
 
-    /// <summary>
-    /// ComponentProperty: GoodIcon
-    /// </summary>
     public unsafe BmSDK.Engine.SpriteComponent GoodIcon
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.SpriteComponent>(Ptr + 432); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 432); }
     }
 
-    /// <summary>
-    /// ComponentProperty: BadIcon
-    /// </summary>
     public unsafe BmSDK.Engine.SpriteComponent BadIcon
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.SpriteComponent>(Ptr + 436); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 436); }
     }
 
-    /// <summary>
-    /// ObjectProperty: CurrentMine
-    /// </summary>
     public unsafe BmSDK.BmGame.RThugMineBase CurrentMine
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RThugMineBase>(Ptr + 440); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 440); }
     }
 
-    /// <summary>
-    /// ObjectProperty: AssignedMiner
-    /// </summary>
     public unsafe BmSDK.BmGame.RAEC_Search_Sub_MineLayer AssignedMiner
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RAEC_Search_Sub_MineLayer>(Ptr + 444); }

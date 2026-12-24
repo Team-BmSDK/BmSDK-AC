@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RMagneticBlastVolume<br/>
-/// (size = 476)
-/// (flags = 142606994)
-/// </summary>
 public partial class RMagneticBlastVolume : BmSDK.Engine.Volume, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RMagneticBlastVolume : BmSDK.Engine.Volume, BmSDK.IGameObje
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_OnToggle;
-    /// <summary>
-    /// Function: OnToggle
-    /// </summary>
     public unsafe override void OnToggle(BmSDK.Engine.SeqAct_Toggle Action)
     {
         if (__name_OnToggle.Index == 0) __name_OnToggle = new("OnToggle");
@@ -93,9 +82,6 @@ public partial class RMagneticBlastVolume : BmSDK.Engine.Volume, BmSDK.IGameObje
     }
 
     private static BmSDK.FName __name_PostBeginPlay;
-    /// <summary>
-    /// Function: PostBeginPlay
-    /// </summary>
     public unsafe override void PostBeginPlay()
     {
         if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
@@ -106,9 +92,6 @@ public partial class RMagneticBlastVolume : BmSDK.Engine.Volume, BmSDK.IGameObje
     }
 
     private static BmSDK.Function __fn_ForceFindTouchingActors;
-    /// <summary>
-    /// Function: ForceFindTouchingActors
-    /// </summary>
     public unsafe virtual void ForceFindTouchingActors()
     {
         if (__fn_ForceFindTouchingActors?.IsValid != true) __fn_ForceFindTouchingActors = this.FindFunction("ForceFindTouchingActors", true);
@@ -125,9 +108,6 @@ public partial class RMagneticBlastVolume : BmSDK.Engine.Volume, BmSDK.IGameObje
         return;
     }
 
-    /// <summary>
-    /// BoolProperty: bBlockingPlayerInteraction
-    /// </summary>
     public unsafe bool bBlockingPlayerInteraction
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 472) & 1) != 0; }

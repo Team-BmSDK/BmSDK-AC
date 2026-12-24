@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: RParticleModuleAttractorComponent<br/>
-/// (size = 60)
-/// (flags = 134230162)
-/// </summary>
 public partial class RParticleModuleAttractorComponent : BmSDK.Engine.ParticleModuleAttractorBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,9 +70,6 @@ public partial class RParticleModuleAttractorComponent : BmSDK.Engine.ParticleMo
         where TComponent : class, Framework.IScriptComponent<RParticleModuleAttractorComponent>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// StructProperty: AttractorChannel
-    /// </summary>
     public unsafe ref BmSDK.GameObject.FRChannel8 AttractorChannel
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FRChannel8>(Ptr + 56);
 }

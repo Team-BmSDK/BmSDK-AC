@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: CylinderComponent<br/>
-/// (size = 424)
-/// (flags = 2155884946)
-/// </summary>
 public partial class CylinderComponent : BmSDK.Engine.PrimitiveComponent, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class CylinderComponent : BmSDK.Engine.PrimitiveComponent, BmSDK.
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_GetExtent;
-    /// <summary>
-    /// Function: GetExtent
-    /// </summary>
     public unsafe virtual System.Numerics.Vector3 GetExtent()
     {
         if (__fn_GetExtent?.IsValid != true) __fn_GetExtent = this.FindFunction("GetExtent", true);
@@ -92,9 +81,6 @@ public partial class CylinderComponent : BmSDK.Engine.PrimitiveComponent, BmSDK.
     }
 
     private static BmSDK.Function __fn_SetCylinderSize;
-    /// <summary>
-    /// Function: SetCylinderSize
-    /// </summary>
     public unsafe virtual void SetCylinderSize(float NewRadius, float NewHeight)
     {
         if (__fn_SetCylinderSize?.IsValid != true) __fn_SetCylinderSize = this.FindFunction("SetCylinderSize", true);
@@ -113,27 +99,18 @@ public partial class CylinderComponent : BmSDK.Engine.PrimitiveComponent, BmSDK.
         return;
     }
 
-    /// <summary>
-    /// FloatProperty: CollisionHeight
-    /// </summary>
     public unsafe float CollisionHeight
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 404); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 404); }
     }
 
-    /// <summary>
-    /// FloatProperty: CollisionRadius
-    /// </summary>
     public unsafe float CollisionRadius
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 408); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 408); }
     }
 
-    /// <summary>
-    /// FloatProperty: AABBScale
-    /// </summary>
     public unsafe float AABBScale
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 412); }
@@ -141,13 +118,13 @@ public partial class CylinderComponent : BmSDK.Engine.PrimitiveComponent, BmSDK.
     }
 
     /// <summary>
-    /// StructProperty: CylinderColor
+    /// Color used to draw the cylinder.
     /// </summary>
     public unsafe ref BmSDK.GameObject.FColor CylinderColor
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FColor>(Ptr + 416);
 
     /// <summary>
-    /// BoolProperty: bDrawBoundingBox
+    /// Whether to draw the red bounding box for this cylinder.
     /// </summary>
     public unsafe bool bDrawBoundingBox
     {
@@ -156,7 +133,7 @@ public partial class CylinderComponent : BmSDK.Engine.PrimitiveComponent, BmSDK.
     }
 
     /// <summary>
-    /// BoolProperty: bDrawNonColliding
+    /// If TRUE, this cylinder will always draw when SHOW_Collision is on, even if CollideActors is FALSE.
     /// </summary>
     public unsafe bool bDrawNonColliding
     {
@@ -165,7 +142,7 @@ public partial class CylinderComponent : BmSDK.Engine.PrimitiveComponent, BmSDK.
     }
 
     /// <summary>
-    /// BoolProperty: bAlwaysRenderIfSelected
+    /// If TRUE, this cylinder will always draw when the actor is selected.
     /// </summary>
     public unsafe bool bAlwaysRenderIfSelected
     {

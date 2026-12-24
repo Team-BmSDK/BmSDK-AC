@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RDisruptableControlBoxTimed_HS<br/>
-/// (size = 632)
-/// (flags = 8389138)
-/// </summary>
 public partial class RDisruptableControlBoxTimed_HS : BmSDK.BmScript.RDisruptableControlBoxTimed, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

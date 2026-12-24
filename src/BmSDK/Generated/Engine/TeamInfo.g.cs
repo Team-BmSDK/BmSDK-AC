@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: TeamInfo<br/>
-/// (size = 456)
-/// (flags = 142608562)
-/// </summary>
 public partial class TeamInfo : BmSDK.Engine.ReplicationInfo, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class TeamInfo : BmSDK.Engine.ReplicationInfo, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_GetTeamNum;
-    /// <summary>
-    /// Function: GetTeamNum
-    /// </summary>
     public unsafe override byte GetTeamNum()
     {
         if (__name_GetTeamNum.Index == 0) __name_GetTeamNum = new("GetTeamNum");
@@ -99,9 +88,6 @@ public partial class TeamInfo : BmSDK.Engine.ReplicationInfo, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_GetHumanReadableName;
-    /// <summary>
-    /// Function: GetHumanReadableName
-    /// </summary>
     public unsafe override BmSDK.FString GetHumanReadableName()
     {
         if (__name_GetHumanReadableName.Index == 0) __name_GetHumanReadableName = new("GetHumanReadableName");
@@ -112,9 +98,6 @@ public partial class TeamInfo : BmSDK.Engine.ReplicationInfo, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_RemoveFromTeam;
-    /// <summary>
-    /// Function: RemoveFromTeam
-    /// </summary>
     public unsafe virtual void RemoveFromTeam(BmSDK.Engine.Controller Other)
     {
         if (__fn_RemoveFromTeam?.IsValid != true) __fn_RemoveFromTeam = this.FindFunction("RemoveFromTeam", true);
@@ -126,9 +109,6 @@ public partial class TeamInfo : BmSDK.Engine.ReplicationInfo, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_Destroyed;
-    /// <summary>
-    /// Function: Destroyed
-    /// </summary>
     public unsafe override void Destroyed()
     {
         if (__name_Destroyed.Index == 0) __name_Destroyed = new("Destroyed");
@@ -139,9 +119,6 @@ public partial class TeamInfo : BmSDK.Engine.ReplicationInfo, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_ReplicatedEvent;
-    /// <summary>
-    /// Function: ReplicatedEvent
-    /// </summary>
     public unsafe override void ReplicatedEvent(BmSDK.FName VarName)
     {
         if (__name_ReplicatedEvent.Index == 0) __name_ReplicatedEvent = new("ReplicatedEvent");
@@ -152,9 +129,6 @@ public partial class TeamInfo : BmSDK.Engine.ReplicationInfo, BmSDK.IGameObject
         return;
     }
 
-    /// <summary>
-    /// StrProperty: TeamName
-    /// </summary>
     public unsafe BmSDK.FString TeamName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 428); }
@@ -162,7 +136,7 @@ public partial class TeamInfo : BmSDK.Engine.ReplicationInfo, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// IntProperty: Size
+    /// number of players on this team in the level
     /// </summary>
     public unsafe int Size
     {
@@ -170,27 +144,18 @@ public partial class TeamInfo : BmSDK.Engine.ReplicationInfo, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 440); }
     }
 
-    /// <summary>
-    /// FloatProperty: Score
-    /// </summary>
     public unsafe float Score
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 444); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 444); }
     }
 
-    /// <summary>
-    /// IntProperty: TeamIndex
-    /// </summary>
     public unsafe int TeamIndex
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 448); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 448); }
     }
 
-    /// <summary>
-    /// StructProperty: TeamColor
-    /// </summary>
     public unsafe ref BmSDK.GameObject.FColor TeamColor
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FColor>(Ptr + 452);
 }

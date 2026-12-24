@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RBMAIAction_RunToCas<br/>
-/// (size = 592)
-/// (flags = 8388626)
-/// </summary>
 public partial class RBMAIAction_RunToCas : BmSDK.BmGame.RBMAIAction_BaseMove, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBMAIAction_RunToCas : BmSDK.BmGame.RBMAIAction_BaseMove, B
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_ActionTick;
-    /// <summary>
-    /// Function: ActionTick
-    /// </summary>
     public unsafe override BmSDK.BmGame.RBMAIAction.ActionTickResult ActionTick(float DeltaTime)
     {
         if (__name_ActionTick.Index == 0) __name_ActionTick = new("ActionTick");
@@ -93,9 +82,6 @@ public partial class RBMAIAction_RunToCas : BmSDK.BmGame.RBMAIAction_BaseMove, B
     }
 
     private static BmSDK.Function __fn_GetCasDist;
-    /// <summary>
-    /// Function: GetCasDist
-    /// </summary>
     public unsafe virtual float GetCasDist()
     {
         if (__fn_GetCasDist?.IsValid != true) __fn_GetCasDist = this.FindFunction("GetCasDist", true);
@@ -106,9 +92,6 @@ public partial class RBMAIAction_RunToCas : BmSDK.BmGame.RBMAIAction_BaseMove, B
     }
 
     private static BmSDK.FName __name_BuildHandle;
-    /// <summary>
-    /// Function: BuildHandle
-    /// </summary>
     public unsafe override BmSDK.BmGame.RNavigationHandle BuildHandle()
     {
         if (__name_BuildHandle.Index == 0) __name_BuildHandle = new("BuildHandle");
@@ -119,9 +102,6 @@ public partial class RBMAIAction_RunToCas : BmSDK.BmGame.RBMAIAction_BaseMove, B
     }
 
     private static BmSDK.FName __name_OnActivate;
-    /// <summary>
-    /// Function: OnActivate
-    /// </summary>
     public unsafe override void OnActivate()
     {
         if (__name_OnActivate.Index == 0) __name_OnActivate = new("OnActivate");
@@ -132,9 +112,6 @@ public partial class RBMAIAction_RunToCas : BmSDK.BmGame.RBMAIAction_BaseMove, B
     }
 
     private static BmSDK.Function __fn_SetCasualty;
-    /// <summary>
-    /// Function: SetCasualty
-    /// </summary>
     public unsafe virtual void SetCasualty(BmSDK.BmGame.RPawnVillain NewCas)
     {
         if (__fn_SetCasualty?.IsValid != true) __fn_SetCasualty = this.FindFunction("SetCasualty", true);
@@ -145,27 +122,18 @@ public partial class RBMAIAction_RunToCas : BmSDK.BmGame.RBMAIAction_BaseMove, B
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: Casualty
-    /// </summary>
     public unsafe BmSDK.BmGame.RPawnVillain Casualty
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPawnVillain>(Ptr + 580); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 580); }
     }
 
-    /// <summary>
-    /// FloatProperty: GiveUpWaitingForCasToSettleTimer
-    /// </summary>
     public unsafe float GiveUpWaitingForCasToSettleTimer
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 584); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 584); }
     }
 
-    /// <summary>
-    /// BoolProperty: bHoldOffMoving
-    /// </summary>
     public unsafe bool bHoldOffMoving
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 588) & 1) != 0; }

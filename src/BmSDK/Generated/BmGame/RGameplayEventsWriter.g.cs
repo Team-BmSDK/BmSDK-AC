@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RGameplayEventsWriter<br/>
-/// (size = 468)
-/// (flags = 134217878)
-/// </summary>
 public partial class RGameplayEventsWriter : BmSDK.BmGame.RGameplayEventsHydra, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RGameplayEventsWriter : BmSDK.BmGame.RGameplayEventsHydra, 
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_LogSystemPollEvents;
-    /// <summary>
-    /// Function: LogSystemPollEvents
-    /// </summary>
     public unsafe override void LogSystemPollEvents()
     {
         if (__name_LogSystemPollEvents.Index == 0) __name_LogSystemPollEvents = new("LogSystemPollEvents");
@@ -99,9 +88,6 @@ public partial class RGameplayEventsWriter : BmSDK.BmGame.RGameplayEventsHydra, 
     }
 
     private static BmSDK.FName __name_LogAllPlayerPositionsEvent;
-    /// <summary>
-    /// Function: LogAllPlayerPositionsEvent
-    /// </summary>
     public unsafe override void LogAllPlayerPositionsEvent(int EventID)
     {
         if (__name_LogAllPlayerPositionsEvent.Index == 0) __name_LogAllPlayerPositionsEvent = new("LogAllPlayerPositionsEvent");
@@ -120,9 +106,6 @@ public partial class RGameplayEventsWriter : BmSDK.BmGame.RGameplayEventsHydra, 
     }
 
     private static BmSDK.FName __name_LogPlayerIntEvent;
-    /// <summary>
-    /// Function: LogPlayerIntEvent
-    /// </summary>
     public unsafe override void LogPlayerIntEvent(int EventID, BmSDK.Engine.Controller Player, int Value)
     {
         if (__name_LogPlayerIntEvent.Index == 0) __name_LogPlayerIntEvent = new("LogPlayerIntEvent");
@@ -143,9 +126,6 @@ public partial class RGameplayEventsWriter : BmSDK.BmGame.RGameplayEventsHydra, 
     }
 
     private static BmSDK.FName __name_Init;
-    /// <summary>
-    /// Function: Init
-    /// </summary>
     public unsafe override void Init()
     {
         if (__name_Init.Index == 0) __name_Init = new("Init");
@@ -162,72 +142,48 @@ public partial class RGameplayEventsWriter : BmSDK.BmGame.RGameplayEventsHydra, 
         return;
     }
 
-    /// <summary>
-    /// BoolProperty: bLogStatsToDatabase
-    /// </summary>
     public unsafe bool bLogStatsToDatabase
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 416) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 416); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 416); }
     }
 
-    /// <summary>
-    /// BoolProperty: bLogStatsToFile
-    /// </summary>
     public unsafe bool bLogStatsToFile
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 416) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 416); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 416); }
     }
 
-    /// <summary>
-    /// StrProperty: ConnectionString
-    /// </summary>
     public unsafe BmSDK.FString ConnectionString
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 420); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 420); }
     }
 
-    /// <summary>
-    /// StrProperty: RemoteConnectionIP
-    /// </summary>
     public unsafe BmSDK.FString RemoteConnectionIP
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 432); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 432); }
     }
 
-    /// <summary>
-    /// StrProperty: RemoteConnectionStringOverride
-    /// </summary>
     public unsafe BmSDK.FString RemoteConnectionStringOverride
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 444); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 444); }
     }
 
-    /// <summary>
-    /// StructProperty: Connection
-    /// </summary>
     public unsafe System.IntPtr Connection
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<System.IntPtr>(Ptr + 456); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 456); }
     }
 
-    /// <summary>
-    /// IntProperty: SessionDBID
-    /// </summary>
     public unsafe int SessionDBID
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 460); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 460); }
     }
 
-    /// <summary>
-    /// IntProperty: PlayerDBID
-    /// </summary>
     public unsafe int PlayerDBID
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 464); }

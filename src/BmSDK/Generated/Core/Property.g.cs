@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK;
 
-/// <summary>
-/// ABSTRACT Class: Property<br/>
-/// (size = 88)
-/// (flags = 268435585)
-/// </summary>
 public partial class Property : BmSDK.Field, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

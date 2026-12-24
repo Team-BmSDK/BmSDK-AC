@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: ParticleModuleAttractorLine<br/>
-/// (size = 136)
-/// (flags = 142610578)
-/// </summary>
 public partial class ParticleModuleAttractorLine : BmSDK.Engine.ParticleModuleAttractorBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,25 +71,25 @@ public partial class ParticleModuleAttractorLine : BmSDK.Engine.ParticleModuleAt
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// StructProperty: EndPoint0
+    /// The first endpoint of the line.
     /// </summary>
     public unsafe ref System.Numerics.Vector3 EndPoint0
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 56);
 
     /// <summary>
-    /// StructProperty: EndPoint1
+    /// The second endpoint of the line.
     /// </summary>
     public unsafe ref System.Numerics.Vector3 EndPoint1
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 68);
 
     /// <summary>
-    /// StructProperty: Range
+    /// The range of the line attractor.
     /// </summary>
     public unsafe ref BmSDK.DistributionFloat.FRawDistributionFloat Range
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.DistributionFloat.FRawDistributionFloat>(Ptr + 80);
 
     /// <summary>
-    /// StructProperty: Strength
+    /// The strength of the line attractor.
     /// </summary>
     public unsafe ref BmSDK.DistributionFloat.FRawDistributionFloat Strength
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.DistributionFloat.FRawDistributionFloat>(Ptr + 108);

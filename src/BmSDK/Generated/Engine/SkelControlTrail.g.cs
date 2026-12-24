@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: SkelControlTrail<br/>
-/// (size = 288)
-/// (flags = 142606482)
+/// Allows a chain of bones to 'trail' behind its head.
 /// </summary>
 public partial class SkelControlTrail : BmSDK.Engine.SkelControlBase, BmSDK.IGameObject
 {
@@ -79,7 +74,7 @@ public partial class SkelControlTrail : BmSDK.Engine.SkelControlBase, BmSDK.IGam
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// IntProperty: ChainLength
+    /// Number of bones above the active one in the hierarchy to modify.
     /// </summary>
     public unsafe int ChainLength
     {
@@ -88,7 +83,7 @@ public partial class SkelControlTrail : BmSDK.Engine.SkelControlBase, BmSDK.IGam
     }
 
     /// <summary>
-    /// ByteProperty: ChainBoneAxis
+    /// Axis of the bones to point along trail.
     /// </summary>
     public unsafe BmSDK.GameObject.EAxis ChainBoneAxis
     {
@@ -97,7 +92,7 @@ public partial class SkelControlTrail : BmSDK.Engine.SkelControlBase, BmSDK.IGam
     }
 
     /// <summary>
-    /// BoolProperty: bInvertChainBoneAxis
+    /// Invert the direction specified in ChainBoneAxis.
     /// </summary>
     public unsafe bool bInvertChainBoneAxis
     {
@@ -106,7 +101,7 @@ public partial class SkelControlTrail : BmSDK.Engine.SkelControlBase, BmSDK.IGam
     }
 
     /// <summary>
-    /// BoolProperty: bLimitStretch
+    /// Limit the amount that a bone can stretch from its ref-pose length.
     /// </summary>
     public unsafe bool bLimitStretch
     {
@@ -115,7 +110,7 @@ public partial class SkelControlTrail : BmSDK.Engine.SkelControlBase, BmSDK.IGam
     }
 
     /// <summary>
-    /// BoolProperty: bActorSpaceFakeVel
+    /// Whether 'fake' velocity should be applied in actor or world space.
     /// </summary>
     public unsafe bool bActorSpaceFakeVel
     {
@@ -124,7 +119,7 @@ public partial class SkelControlTrail : BmSDK.Engine.SkelControlBase, BmSDK.IGam
     }
 
     /// <summary>
-    /// BoolProperty: bHadValidStrength
+    /// Did we have a non-zero ControlStrength last frame.
     /// </summary>
     public unsafe bool bHadValidStrength
     {
@@ -133,7 +128,7 @@ public partial class SkelControlTrail : BmSDK.Engine.SkelControlBase, BmSDK.IGam
     }
 
     /// <summary>
-    /// FloatProperty: TrailRelaxation
+    /// How quickly we 'relax' the bones to their animated positions.
     /// </summary>
     public unsafe float TrailRelaxation
     {
@@ -142,7 +137,7 @@ public partial class SkelControlTrail : BmSDK.Engine.SkelControlBase, BmSDK.IGam
     }
 
     /// <summary>
-    /// FloatProperty: StretchLimit
+    /// If bLimitStretch is true, this indicates how long a bone can stretch beyond its length in the ref-pose.
     /// </summary>
     public unsafe float StretchLimit
     {
@@ -151,13 +146,13 @@ public partial class SkelControlTrail : BmSDK.Engine.SkelControlBase, BmSDK.IGam
     }
 
     /// <summary>
-    /// StructProperty: FakeVelocity
+    /// 'Fake' velocity applied to bones.
     /// </summary>
     public unsafe ref System.Numerics.Vector3 FakeVelocity
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 192);
 
     /// <summary>
-    /// FloatProperty: ThisTimstep
+    /// Internal use - we need the timestep to do the relaxation in CalculateNewBoneTransforms.
     /// </summary>
     public unsafe float ThisTimstep
     {
@@ -166,7 +161,7 @@ public partial class SkelControlTrail : BmSDK.Engine.SkelControlBase, BmSDK.IGam
     }
 
     /// <summary>
-    /// ArrayProperty: TrailBoneLocations
+    /// Component-space locations of the bones from last frame. Each frame these are moved towards their 'animated' locations.
     /// </summary>
     public unsafe BmSDK.TArray<System.Numerics.Vector3> TrailBoneLocations
     {
@@ -175,7 +170,7 @@ public partial class SkelControlTrail : BmSDK.Engine.SkelControlBase, BmSDK.IGam
     }
 
     /// <summary>
-    /// StructProperty: OldLocalToWorld
+    /// LocalToWorld used last frame, used for building transform between frames.
     /// </summary>
     public unsafe ref BmSDK.GameObject.FMatrix OldLocalToWorld
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FMatrix>(Ptr + 224);

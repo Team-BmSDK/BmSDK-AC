@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// ABSTRACT Class: Vehicle<br/>
-/// (size = 1092)
-/// (flags = 142609079)
+/// The base class of all vehicles.
 /// </summary>
 public partial class Vehicle : BmSDK.Engine.Pawn, BmSDK.IGameObject
 {

@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: Emitter<br/>
-/// (size = 440)
-/// (flags = 142606994)
+/// Emitter actor class.
 /// </summary>
 public partial class Emitter : BmSDK.Engine.Actor, BmSDK.IGameObject
 {
@@ -80,7 +75,7 @@ public partial class Emitter : BmSDK.Engine.Actor, BmSDK.IGameObject
 
     private static BmSDK.FName __name_HideSelf;
     /// <summary>
-    /// Function: HideSelf
+    /// Function used to have the emitter hide itself and put itself into stasis
     /// </summary>
     public unsafe virtual void HideSelf()
     {
@@ -93,7 +88,7 @@ public partial class Emitter : BmSDK.Engine.Actor, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_OnSetParticleSysParam;
     /// <summary>
-    /// Function: OnSetParticleSysParam
+    /// Kismet handler for setting particle instance parameters.
     /// </summary>
     public unsafe virtual void OnSetParticleSysParam(BmSDK.Engine.SeqAct_SetParticleSysParam Action)
     {
@@ -106,9 +101,6 @@ public partial class Emitter : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_SetVectorParameter;
-    /// <summary>
-    /// Function: SetVectorParameter
-    /// </summary>
     public unsafe virtual void SetVectorParameter(BmSDK.FName ParameterName, System.Numerics.Vector3 Param)
     {
         if (__fn_SetVectorParameter?.IsValid != true) __fn_SetVectorParameter = this.FindFunction("SetVectorParameter", true);
@@ -121,9 +113,6 @@ public partial class Emitter : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_ShutDown;
-    /// <summary>
-    /// Function: ShutDown
-    /// </summary>
     public unsafe override void ShutDown()
     {
         if (__name_ShutDown.Index == 0) __name_ShutDown = new("ShutDown");
@@ -135,7 +124,8 @@ public partial class Emitter : BmSDK.Engine.Actor, BmSDK.IGameObject
 
     private static BmSDK.FName __name_OnParticleEventGenerator;
     /// <summary>
-    /// Function: OnParticleEventGenerator
+    /// Handling ParticleEventGenerator event from Kismet.
+    /// <br/>- Does nothing... just here to stop Kismet from complaining
     /// </summary>
     public unsafe virtual void OnParticleEventGenerator(BmSDK.Engine.SeqAct_ParticleEventGenerator Action)
     {
@@ -149,7 +139,7 @@ public partial class Emitter : BmSDK.Engine.Actor, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_OnToggle;
     /// <summary>
-    /// Function: OnToggle
+    /// Handling Toggle event from Kismet.
     /// </summary>
     public unsafe virtual void OnToggle(BmSDK.Engine.SeqAct_Toggle Action)
     {
@@ -162,9 +152,6 @@ public partial class Emitter : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_OnParticleSystemFinished;
-    /// <summary>
-    /// Function: OnParticleSystemFinished
-    /// </summary>
     public unsafe virtual void OnParticleSystemFinished(BmSDK.Engine.ParticleSystemComponent FinishedComponent)
     {
         if (__name_OnParticleSystemFinished.Index == 0) __name_OnParticleSystemFinished = new("OnParticleSystemFinished");
@@ -176,9 +163,6 @@ public partial class Emitter : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_ReplicatedEvent;
-    /// <summary>
-    /// Function: ReplicatedEvent
-    /// </summary>
     public unsafe override void ReplicatedEvent(BmSDK.FName VarName)
     {
         if (__name_ReplicatedEvent.Index == 0) __name_ReplicatedEvent = new("ReplicatedEvent");
@@ -190,9 +174,6 @@ public partial class Emitter : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_PostBeginPlay;
-    /// <summary>
-    /// Function: PostBeginPlay
-    /// </summary>
     public unsafe override void PostBeginPlay()
     {
         if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
@@ -203,9 +184,6 @@ public partial class Emitter : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_SetTemplate;
-    /// <summary>
-    /// Function: SetTemplate
-    /// </summary>
     public unsafe virtual void SetTemplate(BmSDK.Engine.ParticleSystem NewTemplate, bool bDestroyOnFinish)
     {
         if (__name_SetTemplate.Index == 0) __name_SetTemplate = new("SetTemplate");
@@ -224,15 +202,9 @@ public partial class Emitter : BmSDK.Engine.Actor, BmSDK.IGameObject
         return;
     }
 
-    /// <summary>
-    /// Struct: FCheckpointRecord
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 4)]
     public partial record struct FCheckpointRecord
     {
-        /// <summary>
-        /// BoolProperty: bIsActive
-        /// </summary>
         public unsafe bool bIsActive
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 1) != 0; }; }
@@ -240,45 +212,30 @@ public partial class Emitter : BmSDK.Engine.Actor, BmSDK.IGameObject
         }
     }
 
-    /// <summary>
-    /// ComponentProperty: ParticleSystemComponent
-    /// </summary>
     public unsafe BmSDK.Engine.ParticleSystemComponent ParticleSystemComponent
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.ParticleSystemComponent>(Ptr + 428); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 428); }
     }
 
-    /// <summary>
-    /// ComponentProperty: LightEnvironment
-    /// </summary>
     public unsafe BmSDK.Engine.DynamicLightEnvironmentComponent LightEnvironment
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.DynamicLightEnvironmentComponent>(Ptr + 432); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 432); }
     }
 
-    /// <summary>
-    /// BoolProperty: bDestroyOnSystemFinish
-    /// </summary>
     public unsafe bool bDestroyOnSystemFinish
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 436) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 436); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 436); }
     }
 
-    /// <summary>
-    /// BoolProperty: bPostUpdateTickGroup
-    /// </summary>
     public unsafe bool bPostUpdateTickGroup
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 436) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 436); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 436); }
     }
 
-    /// <summary>
-    /// BoolProperty: bSkipFirstTick
-    /// </summary>
     public unsafe bool bSkipFirstTick
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 436) & 4) != 0; }
@@ -286,7 +243,7 @@ public partial class Emitter : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bCurrentlyActive
+    /// used to update status of toggleable level placed emitters on clients
     /// </summary>
     public unsafe bool bCurrentlyActive
     {

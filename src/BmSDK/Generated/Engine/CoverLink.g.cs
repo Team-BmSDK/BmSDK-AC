@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: CoverLink<br/>
-/// (size = 765)
-/// (flags = 142606998)
-/// </summary>
 public partial class CoverLink : BmSDK.Engine.NavigationPoint, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class CoverLink : BmSDK.Engine.NavigationPoint, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_GetDebugAbbrev;
-    /// <summary>
-    /// Function: GetDebugAbbrev
-    /// </summary>
     public unsafe override BmSDK.FString GetDebugAbbrev()
     {
         if (__name_GetDebugAbbrev.Index == 0) __name_GetDebugAbbrev = new("GetDebugAbbrev");
@@ -92,9 +81,6 @@ public partial class CoverLink : BmSDK.Engine.NavigationPoint, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_ShutDown;
-    /// <summary>
-    /// Function: ShutDown
-    /// </summary>
     public unsafe override void ShutDown()
     {
         if (__name_ShutDown.Index == 0) __name_ShutDown = new("ShutDown");
@@ -106,7 +92,7 @@ public partial class CoverLink : BmSDK.Engine.NavigationPoint, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_GetSlotLocation;
     /// <summary>
-    /// Function: GetSlotLocation
+    /// Returns the world location of the requested slot.
     /// </summary>
     public unsafe virtual System.Numerics.Vector3 GetSlotLocation(int SlotIdx, bool bForceUseOffset = default)
     {
@@ -127,13 +113,13 @@ public partial class CoverLink : BmSDK.Engine.NavigationPoint, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FCoverSlot
+    /// Contains information for a cover slot that a player can occupy
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 116)]
     public partial record struct FCoverSlot
     {
         /// <summary>
-        /// ObjectProperty: SlotOwner
+        /// Current owner of this slot
         /// </summary>
         public unsafe BmSDK.Engine.Pawn SlotOwner
         {
@@ -142,7 +128,7 @@ public partial class CoverLink : BmSDK.Engine.NavigationPoint, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// FloatProperty: SlotValidAfterTime
+        /// Slot is invalid until world.timeseconds is &gt;= this value (allows temporary disabling of slots)
         /// </summary>
         public unsafe float SlotValidAfterTime
         {
@@ -151,7 +137,7 @@ public partial class CoverLink : BmSDK.Engine.NavigationPoint, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// ByteProperty: ForceCoverType
+        /// Gives LDs ability to force the type - CT_None == auto find
         /// </summary>
         public unsafe BmSDK.Engine.CoverLink.ECoverType ForceCoverType
         {
@@ -160,7 +146,7 @@ public partial class CoverLink : BmSDK.Engine.NavigationPoint, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// ByteProperty: CoverType
+        /// Type of cover this slot provides
         /// </summary>
         public unsafe BmSDK.Engine.CoverLink.ECoverType CoverType
         {
@@ -169,7 +155,7 @@ public partial class CoverLink : BmSDK.Engine.NavigationPoint, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// ByteProperty: LocationDescription
+        /// Per-slot description tag. If _None, fall back to the description in the CoverLink.
         /// </summary>
         public unsafe BmSDK.Engine.CoverLink.ECoverLocationDescription LocationDescription
         {
@@ -178,7 +164,7 @@ public partial class CoverLink : BmSDK.Engine.NavigationPoint, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// StructProperty: LocationOffset
+        /// Offset from node location for this slot
         /// </summary>
         public unsafe System.Numerics.Vector3 LocationOffset
         {
@@ -187,7 +173,7 @@ public partial class CoverLink : BmSDK.Engine.NavigationPoint, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// StructProperty: RotationOffset
+        /// Offset from node rotation for this slot
         /// </summary>
         public unsafe BmSDK.Rotator RotationOffset
         {
@@ -196,7 +182,7 @@ public partial class CoverLink : BmSDK.Engine.NavigationPoint, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// ArrayProperty: Actions
+        /// List of actions possible from this slot
         /// </summary>
         public unsafe BmSDK.TArray<BmSDK.Engine.CoverLink.ECoverAction> Actions
         {
@@ -205,7 +191,7 @@ public partial class CoverLink : BmSDK.Engine.NavigationPoint, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// ArrayProperty: FireLinks
+        /// List of all attackable nodes
         /// </summary>
         public unsafe BmSDK.TArray<BmSDK.Engine.CoverLink.FFireLink> FireLinks
         {
@@ -214,7 +200,7 @@ public partial class CoverLink : BmSDK.Engine.NavigationPoint, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// ArrayProperty: RejectedFireLinks
+        /// List of coverlinks/slots that couldn't be shot at - used by COVERLINK_DYNAMIC
         /// </summary>
         public unsafe BmSDK.TArray<BmSDK.Engine.CoverLink.FFireLink> RejectedFireLinks
         {
@@ -223,7 +209,10 @@ public partial class CoverLink : BmSDK.Engine.NavigationPoint, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// ArrayProperty: ExposedCoverPackedProperties
+        /// ExposedCover Packed Properties
+        /// CoverRefIdx (Bits 0 - 15) - Index into Levels CoverIndexPairs array
+        /// ExposedScale (Bits 16 - 23) - Scale of how dangerous this exposure is
+        /// (0,255] -- ~0 = not very dangerous, 255 = extremely dangerous
         /// </summary>
         public unsafe BmSDK.TArray<int> ExposedCoverPackedProperties
         {
@@ -232,7 +221,9 @@ public partial class CoverLink : BmSDK.Engine.NavigationPoint, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// IntProperty: TurnTargetPackedProperties
+        /// Link/slot info about where swat turn evade can move to
+        /// Packs left/right index into Level CoverIndexPair
+        /// left turn target into bits 0-15, right turn target into 16-31
         /// </summary>
         public unsafe int TurnTargetPackedProperties
         {
@@ -241,7 +232,7 @@ public partial class CoverLink : BmSDK.Engine.NavigationPoint, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// ArrayProperty: SlipRefs
+        /// Info about where cover slip can move to
         /// </summary>
         public unsafe BmSDK.TArray<BmSDK.Engine.CoverLink.FSlotMoveRef> SlipRefs
         {
@@ -250,7 +241,8 @@ public partial class CoverLink : BmSDK.Engine.NavigationPoint, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// ArrayProperty: OverlapClaimsList
+        /// List of cover slots that should be claimed when this slot is claimed
+        /// because they are overlapping
         /// </summary>
         public unsafe BmSDK.TArray<BmSDK.Engine.CoverLink.FCoverInfo> OverlapClaimsList
         {
@@ -259,7 +251,7 @@ public partial class CoverLink : BmSDK.Engine.NavigationPoint, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bLeanLeft
+        /// Can we lean left/right to shoot from this slot?
         /// </summary>
         public unsafe bool bLeanLeft
         {
@@ -268,7 +260,7 @@ public partial class CoverLink : BmSDK.Engine.NavigationPoint, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bLeanRight
+        /// Can we lean left/right to shoot from this slot?
         /// </summary>
         public unsafe bool bLeanRight
         {
@@ -277,7 +269,7 @@ public partial class CoverLink : BmSDK.Engine.NavigationPoint, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bForceCanPopUp
+        /// Can we popup?
         /// </summary>
         public unsafe bool bForceCanPopUp
         {
@@ -285,9 +277,6 @@ public partial class CoverLink : BmSDK.Engine.NavigationPoint, BmSDK.IGameObject
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 112); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 112); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: bCanPopUp
-        /// </summary>
         public unsafe bool bCanPopUp
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 112) & 8) != 0; }; }
@@ -295,7 +284,7 @@ public partial class CoverLink : BmSDK.Engine.NavigationPoint, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bCanMantle
+        /// Can we mantle over this cover?
         /// </summary>
         public unsafe bool bCanMantle
         {
@@ -304,7 +293,7 @@ public partial class CoverLink : BmSDK.Engine.NavigationPoint, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bCanClimbUp
+        /// Can we mantle up?
         /// </summary>
         public unsafe bool bCanClimbUp
         {
@@ -313,7 +302,7 @@ public partial class CoverLink : BmSDK.Engine.NavigationPoint, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bForceCanCoverSlip_Left
+        /// Can cover slip at this slot?
         /// </summary>
         public unsafe bool bForceCanCoverSlip_Left
         {
@@ -322,7 +311,7 @@ public partial class CoverLink : BmSDK.Engine.NavigationPoint, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bForceCanCoverSlip_Right
+        /// Can cover slip at this slot?
         /// </summary>
         public unsafe bool bForceCanCoverSlip_Right
         {
@@ -330,18 +319,12 @@ public partial class CoverLink : BmSDK.Engine.NavigationPoint, BmSDK.IGameObject
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 112); var newMask = value ? (currentMask | 128) : (currentMask & ~128); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 112); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: bCanCoverSlip_Left
-        /// </summary>
         public unsafe bool bCanCoverSlip_Left
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 112) & 256) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 112); var newMask = value ? (currentMask | 256) : (currentMask & ~256); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 112); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: bCanCoverSlip_Right
-        /// </summary>
         public unsafe bool bCanCoverSlip_Right
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 112) & 512) != 0; }; }
@@ -349,7 +332,7 @@ public partial class CoverLink : BmSDK.Engine.NavigationPoint, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bCanSwatTurn_Left
+        /// Can swat turn at this slot?
         /// </summary>
         public unsafe bool bCanSwatTurn_Left
         {
@@ -358,7 +341,7 @@ public partial class CoverLink : BmSDK.Engine.NavigationPoint, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bCanSwatTurn_Right
+        /// Can swat turn at this slot?
         /// </summary>
         public unsafe bool bCanSwatTurn_Right
         {
@@ -367,7 +350,7 @@ public partial class CoverLink : BmSDK.Engine.NavigationPoint, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bEnabled
+        /// Is this slot currently enabled?
         /// </summary>
         public unsafe bool bEnabled
         {
@@ -376,7 +359,7 @@ public partial class CoverLink : BmSDK.Engine.NavigationPoint, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bAllowPopup
+        /// Is popping up allowed for midlevel/crouching cover?
         /// </summary>
         public unsafe bool bAllowPopup
         {
@@ -385,7 +368,7 @@ public partial class CoverLink : BmSDK.Engine.NavigationPoint, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bAllowMantle
+        /// Is mantling allowed here?
         /// </summary>
         public unsafe bool bAllowMantle
         {
@@ -394,7 +377,7 @@ public partial class CoverLink : BmSDK.Engine.NavigationPoint, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bAllowCoverSlip
+        /// Is cover slip allowed?
         /// </summary>
         public unsafe bool bAllowCoverSlip
         {
@@ -403,7 +386,7 @@ public partial class CoverLink : BmSDK.Engine.NavigationPoint, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bAllowClimbUp
+        /// Is climbing up allowed here?
         /// </summary>
         public unsafe bool bAllowClimbUp
         {
@@ -412,7 +395,7 @@ public partial class CoverLink : BmSDK.Engine.NavigationPoint, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bAllowSwatTurn
+        /// Is swat turn allowed?
         /// </summary>
         public unsafe bool bAllowSwatTurn
         {
@@ -421,7 +404,7 @@ public partial class CoverLink : BmSDK.Engine.NavigationPoint, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bForceNoGroundAdjust
+        /// if this is on ground adjustments will be skipped
         /// </summary>
         public unsafe bool bForceNoGroundAdjust
         {
@@ -430,7 +413,7 @@ public partial class CoverLink : BmSDK.Engine.NavigationPoint, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bPlayerOnly
+        /// Slot can only be used by players, not AI
         /// </summary>
         public unsafe bool bPlayerOnly
         {
@@ -439,7 +422,7 @@ public partial class CoverLink : BmSDK.Engine.NavigationPoint, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bSelected
+        /// Is this slot currently selected for editing?
         /// </summary>
         public unsafe bool bSelected
         {
@@ -448,7 +431,7 @@ public partial class CoverLink : BmSDK.Engine.NavigationPoint, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bFailedToFindSurface
+        /// Map Error: Cover slot failed to find surface to align to
         /// </summary>
         public unsafe bool bFailedToFindSurface
         {
@@ -457,33 +440,21 @@ public partial class CoverLink : BmSDK.Engine.NavigationPoint, BmSDK.IGameObject
         }
     }
 
-    /// <summary>
-    /// Struct: FSlotMoveRef
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 72)]
     public partial record struct FSlotMoveRef
     {
-        /// <summary>
-        /// StructProperty: Poly
-        /// </summary>
         public unsafe BmSDK.Engine.Pylon.FPolyReference Poly
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Pylon.FPolyReference>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// StructProperty: Dest
-        /// </summary>
         public unsafe BmSDK.Engine.Actor.FBasedPosition Dest
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Actor.FBasedPosition>(Ptr + 16); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 16); }; }
         }
 
-        /// <summary>
-        /// IntProperty: Direction
-        /// </summary>
         public unsafe int Direction
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 68); }; }
@@ -492,13 +463,14 @@ public partial class CoverLink : BmSDK.Engine.NavigationPoint, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FExposedLink
+    /// Contains information about other cover nodes this node is exposed to
+    /// (ie flanked by)
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 16)]
     public partial record struct FExposedLink
     {
         /// <summary>
-        /// StructProperty: TargetActor
+        /// Slot that is dangerous to this link
         /// </summary>
         public unsafe BmSDK.Engine.CoverLink.FCoverReference TargetActor
         {
@@ -507,7 +479,8 @@ public partial class CoverLink : BmSDK.Engine.NavigationPoint, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// ByteProperty: ExposedScale
+        /// Scale of how dangerous this exposure is
+        /// (0,255] -- ~0 = not very dangerous, 255 = extremely dangerous
         /// </summary>
         public unsafe byte ExposedScale
         {
@@ -516,14 +489,11 @@ public partial class CoverLink : BmSDK.Engine.NavigationPoint, BmSDK.IGameObject
         }
     }
 
-    /// <summary>
-    /// Struct: FDynamicLinkInfo
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 24)]
     public partial record struct FDynamicLinkInfo
     {
         /// <summary>
-        /// StructProperty: LastTargetLocation
+        /// Location of the target when this FireLink was created/updated (Used for tracking CoverLink_Dynamic)
         /// </summary>
         public unsafe System.Numerics.Vector3 LastTargetLocation
         {
@@ -532,7 +502,7 @@ public partial class CoverLink : BmSDK.Engine.NavigationPoint, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// StructProperty: LastSrcLocation
+        /// Location of the src when this FireLink was created/updated (Used for tracking CoverLink_Dynamic)
         /// </summary>
         public unsafe System.Numerics.Vector3 LastSrcLocation
         {
@@ -542,13 +512,14 @@ public partial class CoverLink : BmSDK.Engine.NavigationPoint, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FFireLink
+    /// Contains information about what other cover nodes this node is
+    /// capable of firing on.
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 20)]
     public partial record struct FFireLink
     {
         /// <summary>
-        /// ArrayProperty: Interactions
+        /// List of fire link interactions
         /// </summary>
         public unsafe BmSDK.TArray<byte> Interactions
         {
@@ -557,7 +528,9 @@ public partial class CoverLink : BmSDK.Engine.NavigationPoint, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// IntProperty: PackedProperties_CoverPairRefAndDynamicInfo
+        /// Packed properties
+        /// CoverRefIdx (Bits 0 - 15) - Index into Levels CoverIndexPairs array
+        /// DynamicLinkInfoIndex (Bits 16 - 31) - Index into this CoverLinks DynamicLinkInfos array
         /// </summary>
         public unsafe int PackedProperties_CoverPairRefAndDynamicInfo
         {
@@ -566,7 +539,7 @@ public partial class CoverLink : BmSDK.Engine.NavigationPoint, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bFallbackLink
+        /// Is this link considered a fallback link? (Shouldn't be desired, but is acceptable)
         /// </summary>
         public unsafe bool bFallbackLink
         {
@@ -575,7 +548,7 @@ public partial class CoverLink : BmSDK.Engine.NavigationPoint, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bDynamicIndexInited
+        /// Whether DynamicLinkInfoIndex has been initialized
         /// </summary>
         public unsafe bool bDynamicIndexInited
         {
@@ -585,13 +558,13 @@ public partial class CoverLink : BmSDK.Engine.NavigationPoint, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FFireLinkItem
+    /// Contains specific links between SOURCE actions/postures to DEST actions/postures
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 4)]
     public partial record struct FFireLinkItem
     {
         /// <summary>
-        /// ByteProperty: SrcType
+        /// CT_Standing/CT_MidLevel for source
         /// </summary>
         public unsafe BmSDK.Engine.CoverLink.ECoverType SrcType
         {
@@ -600,7 +573,7 @@ public partial class CoverLink : BmSDK.Engine.NavigationPoint, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// ByteProperty: SrcAction
+        /// Action for source
         /// </summary>
         public unsafe BmSDK.Engine.CoverLink.ECoverAction SrcAction
         {
@@ -609,7 +582,7 @@ public partial class CoverLink : BmSDK.Engine.NavigationPoint, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// ByteProperty: DestType
+        /// CT_Standing/CT_MidLevel for source
         /// </summary>
         public unsafe BmSDK.Engine.CoverLink.ECoverType DestType
         {
@@ -618,7 +591,7 @@ public partial class CoverLink : BmSDK.Engine.NavigationPoint, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// ByteProperty: DestAction
+        /// Action for source
         /// </summary>
         public unsafe BmSDK.Engine.CoverLink.ECoverAction DestAction
         {
@@ -627,9 +600,6 @@ public partial class CoverLink : BmSDK.Engine.NavigationPoint, BmSDK.IGameObject
         }
     }
 
-    /// <summary>
-    /// Enum: EFireLinkID
-    /// </summary>
     public enum EFireLinkID : byte
     {
         FLI_FireLink = 0,
@@ -638,7 +608,7 @@ public partial class CoverLink : BmSDK.Engine.NavigationPoint, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Enum: ECoverLocationDescription
+    /// Descriptive tags for a particular cover location. Could be used for custom dialogue, for instance.
     /// </summary>
     public enum ECoverLocationDescription : byte
     {
@@ -658,18 +628,27 @@ public partial class CoverLink : BmSDK.Engine.NavigationPoint, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Enum: ECoverType
+    /// Represents what type of cover this node provides.
     /// </summary>
     public enum ECoverType : byte
     {
+        /// <summary>
+        /// Default, no cover
+        /// </summary>
         CT_None = 0,
+        /// <summary>
+        /// Full standing cover
+        /// </summary>
         CT_Standing = 1,
+        /// <summary>
+        /// Mid-level crouch cover, stand to fire
+        /// </summary>
         CT_MidLevel = 2,
         CT_MAX = 3,
     }
 
     /// <summary>
-    /// Enum: ECoverDirection
+    /// Represents a direction associated with cover, for use with movement/camera/etc.
     /// </summary>
     public enum ECoverDirection : byte
     {
@@ -681,17 +660,42 @@ public partial class CoverLink : BmSDK.Engine.NavigationPoint, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Enum: ECoverAction
+    /// Represents the current action this pawn is performing at the
+    /// current cover node.
     /// </summary>
     public enum ECoverAction : byte
     {
+        /// <summary>
+        /// Default no action
+        /// </summary>
         CA_Default = 0,
+        /// <summary>
+        /// Blindfiring to the left
+        /// </summary>
         CA_BlindLeft = 1,
+        /// <summary>
+        /// Blindfiring to the right
+        /// </summary>
         CA_BlindRight = 2,
+        /// <summary>
+        /// Leaning to the left
+        /// </summary>
         CA_LeanLeft = 3,
+        /// <summary>
+        /// Leaning to the right
+        /// </summary>
         CA_LeanRight = 4,
+        /// <summary>
+        /// Pop up, out of cover
+        /// </summary>
         CA_PopUp = 5,
+        /// <summary>
+        /// Blind fire up
+        /// </summary>
         CA_BlindUp = 6,
+        /// <summary>
+        /// AI Peek from cover options
+        /// </summary>
         CA_PeekLeft = 7,
         CA_PeekRight = 8,
         CA_PeekUp = 9,
@@ -699,13 +703,13 @@ public partial class CoverLink : BmSDK.Engine.NavigationPoint, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FCovPosInfo
+    /// Utility struct to reference a position in cover
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 52)]
     public partial record struct FCovPosInfo
     {
         /// <summary>
-        /// ObjectProperty: Link
+        /// CoverLink holding cover position
         /// </summary>
         public unsafe BmSDK.Engine.CoverLink Link
         {
@@ -714,7 +718,7 @@ public partial class CoverLink : BmSDK.Engine.NavigationPoint, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// IntProperty: LtSlotIdx
+        /// Index of left bounding slot
         /// </summary>
         public unsafe int LtSlotIdx
         {
@@ -723,7 +727,7 @@ public partial class CoverLink : BmSDK.Engine.NavigationPoint, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// IntProperty: RtSlotIdx
+        /// Index of right bounding slot
         /// </summary>
         public unsafe int RtSlotIdx
         {
@@ -732,7 +736,7 @@ public partial class CoverLink : BmSDK.Engine.NavigationPoint, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// FloatProperty: LtToRtPct
+        /// Pct of distance Location is, between left and right slots
         /// </summary>
         public unsafe float LtToRtPct
         {
@@ -741,7 +745,7 @@ public partial class CoverLink : BmSDK.Engine.NavigationPoint, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// StructProperty: Location
+        /// Location in cover
         /// </summary>
         public unsafe System.Numerics.Vector3 Location
         {
@@ -750,7 +754,7 @@ public partial class CoverLink : BmSDK.Engine.NavigationPoint, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// StructProperty: Normal
+        /// Normal vector, used to define direction. Pointing from Location away from Wall.
         /// </summary>
         public unsafe System.Numerics.Vector3 Normal
         {
@@ -759,7 +763,7 @@ public partial class CoverLink : BmSDK.Engine.NavigationPoint, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// StructProperty: Tangent
+        /// Tangent vector, gives alignement of cover. With multiple slots cover, this gives the direction from Left to Right slots.
         /// </summary>
         public unsafe System.Numerics.Vector3 Tangent
         {
@@ -769,23 +773,17 @@ public partial class CoverLink : BmSDK.Engine.NavigationPoint, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FCoverInfo
+    /// Utility struct for referencing cover link slots.
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 8)]
     public partial record struct FCoverInfo
     {
-        /// <summary>
-        /// ObjectProperty: Link
-        /// </summary>
         public unsafe BmSDK.Engine.CoverLink Link
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.CoverLink>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// IntProperty: SlotIdx
-        /// </summary>
         public unsafe int SlotIdx
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 4); }; }
@@ -793,24 +791,15 @@ public partial class CoverLink : BmSDK.Engine.NavigationPoint, BmSDK.IGameObject
         }
     }
 
-    /// <summary>
-    /// Struct: FCoverReference
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 12)]
     public partial record struct FCoverReference
     {
-        /// <summary>
-        /// ObjectProperty: Actor
-        /// </summary>
         public unsafe BmSDK.Engine.Actor Actor
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Actor>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// StructProperty: Guid
-        /// </summary>
         public unsafe BmSDK.GameObject.FGuid Guid
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.GameObject.FGuid>(Ptr + 4); }; }
@@ -818,7 +807,7 @@ public partial class CoverLink : BmSDK.Engine.NavigationPoint, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// IntProperty: SlotIdx
+        /// Slot referenced in the link
         /// </summary>
         public unsafe int SlotIdx
         {
@@ -828,7 +817,8 @@ public partial class CoverLink : BmSDK.Engine.NavigationPoint, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: GLOBAL_bUseSlotMarkers
+    /// Global flag: Whether coverlinks should create slot markers for navigation
+    /// Should be FALSE if using navigation mesh, where cover navigation info will be built into the mesh
     /// </summary>
     public unsafe bool GLOBAL_bUseSlotMarkers
     {
@@ -837,7 +827,7 @@ public partial class CoverLink : BmSDK.Engine.NavigationPoint, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bDisabled
+    /// Whether cover link is disabled
     /// </summary>
     public unsafe bool bDisabled
     {
@@ -846,7 +836,7 @@ public partial class CoverLink : BmSDK.Engine.NavigationPoint, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bClaimAllSlots
+    /// Claim all slots when someone claims one - used for cover that needs more than one slot, but slots overlap
     /// </summary>
     public unsafe bool bClaimAllSlots
     {
@@ -855,7 +845,7 @@ public partial class CoverLink : BmSDK.Engine.NavigationPoint, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bAutoSort
+    /// Allow auto-sorting of the Slots array
     /// </summary>
     public unsafe bool bAutoSort
     {
@@ -864,7 +854,7 @@ public partial class CoverLink : BmSDK.Engine.NavigationPoint, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bAutoAdjust
+    /// Allow auto-adjusting of the Slots orientation/position and covertype?
     /// </summary>
     public unsafe bool bAutoAdjust
     {
@@ -873,7 +863,7 @@ public partial class CoverLink : BmSDK.Engine.NavigationPoint, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bCircular
+    /// Is this circular cover?
     /// </summary>
     public unsafe bool bCircular
     {
@@ -882,7 +872,7 @@ public partial class CoverLink : BmSDK.Engine.NavigationPoint, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bLooped
+    /// Cover is looped, first slot and last slot should be reachable direclty
     /// </summary>
     public unsafe bool bLooped
     {
@@ -891,7 +881,7 @@ public partial class CoverLink : BmSDK.Engine.NavigationPoint, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bPlayerOnly
+    /// Is this cover restricted to player use?
     /// </summary>
     public unsafe bool bPlayerOnly
     {
@@ -900,7 +890,7 @@ public partial class CoverLink : BmSDK.Engine.NavigationPoint, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bDynamicCover
+    /// This cover is dynamic
     /// </summary>
     public unsafe bool bDynamicCover
     {
@@ -909,7 +899,7 @@ public partial class CoverLink : BmSDK.Engine.NavigationPoint, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bFractureOnTouch
+    /// This cover fractures when it is interacted with
     /// </summary>
     public unsafe bool bFractureOnTouch
     {
@@ -917,18 +907,12 @@ public partial class CoverLink : BmSDK.Engine.NavigationPoint, BmSDK.IGameObject
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 628); var newMask = value ? (currentMask | 512) : (currentMask & ~512); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 628); }
     }
 
-    /// <summary>
-    /// BoolProperty: bDebug_FireLinks
-    /// </summary>
     public unsafe bool bDebug_FireLinks
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 628) & 1024) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 628); var newMask = value ? (currentMask | 1024) : (currentMask & ~1024); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 628); }
     }
 
-    /// <summary>
-    /// BoolProperty: bDebug_ExposedLinks
-    /// </summary>
     public unsafe bool bDebug_ExposedLinks
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 628) & 2048) != 0; }
@@ -936,7 +920,7 @@ public partial class CoverLink : BmSDK.Engine.NavigationPoint, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bDebug_CoverGen
+    /// when enabled, extra info will be drawn and printed to the log related to generation of cover information for this link
     /// </summary>
     public unsafe bool bDebug_CoverGen
     {
@@ -945,7 +929,7 @@ public partial class CoverLink : BmSDK.Engine.NavigationPoint, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bDoAutoSlotDensityFixup
+    /// Should we automatically insert slots when there is too big of a gap?
     /// </summary>
     public unsafe bool bDoAutoSlotDensityFixup
     {
@@ -954,7 +938,8 @@ public partial class CoverLink : BmSDK.Engine.NavigationPoint, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: LeanTraceDist
+    /// How far auto adjust code traces forward from lean fire point
+    /// to determine if the lean has a valid fire line
     /// </summary>
     public unsafe float LeanTraceDist
     {
@@ -963,7 +948,7 @@ public partial class CoverLink : BmSDK.Engine.NavigationPoint, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: Slots
+    /// All slots linked to this node
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.CoverLink.FCoverSlot> Slots
     {
@@ -972,7 +957,7 @@ public partial class CoverLink : BmSDK.Engine.NavigationPoint, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: DynamicLinkInfos
+    /// Array of src and target location for dynamic links
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.CoverLink.FDynamicLinkInfo> DynamicLinkInfos
     {
@@ -981,7 +966,7 @@ public partial class CoverLink : BmSDK.Engine.NavigationPoint, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: Claims
+    /// List of all players using this cover
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.Pawn> Claims
     {
@@ -990,7 +975,7 @@ public partial class CoverLink : BmSDK.Engine.NavigationPoint, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: InvalidateDistance
+    /// Distance link must move to invalidate it's info
     /// </summary>
     public unsafe float InvalidateDistance
     {
@@ -999,7 +984,7 @@ public partial class CoverLink : BmSDK.Engine.NavigationPoint, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: MaxFireLinkDist
+    /// Max trace dist for fire links to check
     /// </summary>
     public unsafe float MaxFireLinkDist
     {
@@ -1008,13 +993,13 @@ public partial class CoverLink : BmSDK.Engine.NavigationPoint, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StructProperty: CircularOrigin
+    /// Origin for circular cover
     /// </summary>
     public unsafe ref System.Numerics.Vector3 CircularOrigin
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 680);
 
     /// <summary>
-    /// FloatProperty: CircularRadius
+    /// Radius for circular cover
     /// </summary>
     public unsafe float CircularRadius
     {
@@ -1023,7 +1008,7 @@ public partial class CoverLink : BmSDK.Engine.NavigationPoint, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: AlignDist
+    /// Distance used when aligning to nearby surfaces
     /// </summary>
     public unsafe float AlignDist
     {
@@ -1032,7 +1017,7 @@ public partial class CoverLink : BmSDK.Engine.NavigationPoint, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: AutoCoverSlotInterval
+    /// Minimum distance to place between non-essential cover slots when auto-generating a cover link
     /// </summary>
     public unsafe float AutoCoverSlotInterval
     {
@@ -1041,7 +1026,7 @@ public partial class CoverLink : BmSDK.Engine.NavigationPoint, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: StandHeight
+    /// Min height for nearby geometry to categorize as standing cover
     /// </summary>
     public unsafe float StandHeight
     {
@@ -1050,7 +1035,7 @@ public partial class CoverLink : BmSDK.Engine.NavigationPoint, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: MidHeight
+    /// Min height for nearby geometry to categorize as mid-level cover
     /// </summary>
     public unsafe float MidHeight
     {
@@ -1058,26 +1043,17 @@ public partial class CoverLink : BmSDK.Engine.NavigationPoint, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 708); }
     }
 
-    /// <summary>
-    /// StructProperty: StandingLeanOffset
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 StandingLeanOffset
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 712);
 
-    /// <summary>
-    /// StructProperty: CrouchLeanOffset
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 CrouchLeanOffset
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 724);
 
-    /// <summary>
-    /// StructProperty: PopupOffset
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 PopupOffset
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 736);
 
     /// <summary>
-    /// FloatProperty: SlipDist
+    /// Forward distance for checking cover slip links
     /// </summary>
     public unsafe float SlipDist
     {
@@ -1086,7 +1062,7 @@ public partial class CoverLink : BmSDK.Engine.NavigationPoint, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: TurnDist
+    /// Lateral distance for checking swat turn links
     /// </summary>
     public unsafe float TurnDist
     {
@@ -1095,7 +1071,7 @@ public partial class CoverLink : BmSDK.Engine.NavigationPoint, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: DangerScale
+    /// Scale applied to danger cost during path finding for slots of this link
     /// </summary>
     public unsafe float DangerScale
     {
@@ -1104,7 +1080,7 @@ public partial class CoverLink : BmSDK.Engine.NavigationPoint, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: NextCoverLink
+    /// Used for the WorldInfo.CoverList linked list
     /// </summary>
     public unsafe BmSDK.Engine.CoverLink NextCoverLink
     {
@@ -1113,7 +1089,7 @@ public partial class CoverLink : BmSDK.Engine.NavigationPoint, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ByteProperty: LocationDescription
+    /// Description for the entire CoverLink. Can be overridden per-slot.
     /// </summary>
     public unsafe BmSDK.Engine.CoverLink.ECoverLocationDescription LocationDescription
     {

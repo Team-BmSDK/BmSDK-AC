@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK;
 
-/// <summary>
-/// Class: Class<br/>
-/// (size = 424)
-/// (flags = 268435584)
-/// </summary>
 public partial class Class : BmSDK.State, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

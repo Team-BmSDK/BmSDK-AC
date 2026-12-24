@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RBMAIAction_RunTo<br/>
-/// (size = 612)
-/// (flags = 8388626)
-/// </summary>
 public partial class RBMAIAction_RunTo : BmSDK.BmGame.RBMAIAction_BaseMove, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBMAIAction_RunTo : BmSDK.BmGame.RBMAIAction_BaseMove, BmSD
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_HandlesGlance;
-    /// <summary>
-    /// Function: HandlesGlance
-    /// </summary>
     public unsafe override bool HandlesGlance()
     {
         if (__name_HandlesGlance.Index == 0) __name_HandlesGlance = new("HandlesGlance");
@@ -92,9 +81,6 @@ public partial class RBMAIAction_RunTo : BmSDK.BmGame.RBMAIAction_BaseMove, BmSD
     }
 
     private static BmSDK.FName __name_ActionTick;
-    /// <summary>
-    /// Function: ActionTick
-    /// </summary>
     public unsafe override BmSDK.BmGame.RBMAIAction.ActionTickResult ActionTick(float DeltaTime)
     {
         if (__name_ActionTick.Index == 0) __name_ActionTick = new("ActionTick");
@@ -106,9 +92,6 @@ public partial class RBMAIAction_RunTo : BmSDK.BmGame.RBMAIAction_BaseMove, BmSD
     }
 
     private static BmSDK.FName __name_BuildHandle;
-    /// <summary>
-    /// Function: BuildHandle
-    /// </summary>
     public unsafe override BmSDK.BmGame.RNavigationHandle BuildHandle()
     {
         if (__name_BuildHandle.Index == 0) __name_BuildHandle = new("BuildHandle");
@@ -119,9 +102,6 @@ public partial class RBMAIAction_RunTo : BmSDK.BmGame.RBMAIAction_BaseMove, BmSD
     }
 
     private static BmSDK.Function __fn_SetCanExitEarlyIfSeeDest;
-    /// <summary>
-    /// Function: SetCanExitEarlyIfSeeDest
-    /// </summary>
     public unsafe virtual void SetCanExitEarlyIfSeeDest(bool bNewCanExitEarlyIfSeeDest)
     {
         if (__fn_SetCanExitEarlyIfSeeDest?.IsValid != true) __fn_SetCanExitEarlyIfSeeDest = this.FindFunction("SetCanExitEarlyIfSeeDest", true);
@@ -133,9 +113,6 @@ public partial class RBMAIAction_RunTo : BmSDK.BmGame.RBMAIAction_BaseMove, BmSD
     }
 
     private static BmSDK.Function __fn_SetWalkDist;
-    /// <summary>
-    /// Function: SetWalkDist
-    /// </summary>
     public unsafe virtual void SetWalkDist(float NewWalkDist)
     {
         if (__fn_SetWalkDist?.IsValid != true) __fn_SetWalkDist = this.FindFunction("SetWalkDist", true);
@@ -147,9 +124,6 @@ public partial class RBMAIAction_RunTo : BmSDK.BmGame.RBMAIAction_BaseMove, BmSD
     }
 
     private static BmSDK.Function __fn_SetAimTarget;
-    /// <summary>
-    /// Function: SetAimTarget
-    /// </summary>
     public unsafe virtual void SetAimTarget(BmSDK.Engine.Actor NewTarget)
     {
         if (__fn_SetAimTarget?.IsValid != true) __fn_SetAimTarget = this.FindFunction("SetAimTarget", true);
@@ -161,9 +135,6 @@ public partial class RBMAIAction_RunTo : BmSDK.BmGame.RBMAIAction_BaseMove, BmSD
     }
 
     private static BmSDK.Function __fn_SetupGoal;
-    /// <summary>
-    /// Function: SetupGoal
-    /// </summary>
     public unsafe virtual void SetupGoal(System.Numerics.Vector3 NewGoalPos)
     {
         if (__fn_SetupGoal?.IsValid != true) __fn_SetupGoal = this.FindFunction("SetupGoal", true);
@@ -174,51 +145,33 @@ public partial class RBMAIAction_RunTo : BmSDK.BmGame.RBMAIAction_BaseMove, BmSD
         return;
     }
 
-    /// <summary>
-    /// StructProperty: GoalPos
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 GoalPos
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 580);
 
-    /// <summary>
-    /// ObjectProperty: AimTarget
-    /// </summary>
     public unsafe BmSDK.Engine.Actor AimTarget
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Actor>(Ptr + 592); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 592); }
     }
 
-    /// <summary>
-    /// FloatProperty: WalkDist
-    /// </summary>
     public unsafe float WalkDist
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 596); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 596); }
     }
 
-    /// <summary>
-    /// BoolProperty: bCanExitEarlyIfSeeDest
-    /// </summary>
     public unsafe bool bCanExitEarlyIfSeeDest
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 600) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 600); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 600); }
     }
 
-    /// <summary>
-    /// FloatProperty: CanSeeDestinationTimer
-    /// </summary>
     public unsafe float CanSeeDestinationTimer
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 604); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 604); }
     }
 
-    /// <summary>
-    /// FloatProperty: CanSeeDestinationMinTime
-    /// </summary>
     public unsafe float CanSeeDestinationMinTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 608); }

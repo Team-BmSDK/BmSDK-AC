@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RSeqAct_CombatChallengeEndurance<br/>
-/// (size = 244)
-/// (flags = 8210)
-/// </summary>
 public partial class RSeqAct_CombatChallengeEndurance : BmSDK.Engine.SeqAct_Latent, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RSeqAct_CombatChallengeEndurance : BmSDK.Engine.SeqAct_Late
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_GetObjClassVersion;
-    /// <summary>
-    /// Function: GetObjClassVersion
-    /// </summary>
     public unsafe static int GetObjClassVersion()
     {
         if (__fn_GetObjClassVersion?.IsValid != true) __fn_GetObjClassVersion = StaticClass().DefaultObject.FindFunction("GetObjClassVersion", true);
@@ -92,9 +81,6 @@ public partial class RSeqAct_CombatChallengeEndurance : BmSDK.Engine.SeqAct_Late
     }
 
     private static BmSDK.FName __name_Update;
-    /// <summary>
-    /// Function: Update
-    /// </summary>
     public unsafe override bool Update(float DeltaTime)
     {
         if (__name_Update.Index == 0) __name_Update = new("Update");
@@ -106,9 +92,6 @@ public partial class RSeqAct_CombatChallengeEndurance : BmSDK.Engine.SeqAct_Late
     }
 
     private static BmSDK.Function __fn_EnduranceDoneCallback;
-    /// <summary>
-    /// Function: EnduranceDoneCallback
-    /// </summary>
     public unsafe virtual void EnduranceDoneCallback()
     {
         if (__fn_EnduranceDoneCallback?.IsValid != true) __fn_EnduranceDoneCallback = this.FindFunction("EnduranceDoneCallback", true);
@@ -119,9 +102,6 @@ public partial class RSeqAct_CombatChallengeEndurance : BmSDK.Engine.SeqAct_Late
     }
 
     private static BmSDK.FName __name_Activated;
-    /// <summary>
-    /// Function: Activated
-    /// </summary>
     public unsafe override void Activated()
     {
         if (__name_Activated.Index == 0) __name_Activated = new("Activated");
@@ -131,45 +111,30 @@ public partial class RSeqAct_CombatChallengeEndurance : BmSDK.Engine.SeqAct_Late
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: RPCC
-    /// </summary>
     public unsafe BmSDK.BmGame.RPlayerControllerCombat RPCC
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPlayerControllerCombat>(Ptr + 220); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 220); }
     }
 
-    /// <summary>
-    /// BoolProperty: bExit
-    /// </summary>
     public unsafe bool bExit
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 224) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 224); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 224); }
     }
 
-    /// <summary>
-    /// BoolProperty: bWaitingForToExit
-    /// </summary>
     public unsafe bool bWaitingForToExit
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 224) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 224); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 224); }
     }
 
-    /// <summary>
-    /// ObjectProperty: ComboIncCue
-    /// </summary>
     public unsafe BmSDK.Engine.SoundCue ComboIncCue
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.SoundCue>(Ptr + 228); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 228); }
     }
 
-    /// <summary>
-    /// StrProperty: IntroText
-    /// </summary>
     public unsafe BmSDK.FString IntroText
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 232); }

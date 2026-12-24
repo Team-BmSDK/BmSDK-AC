@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RExplosiveGooMineRbDLC<br/>
-/// (size = 676)
-/// (flags = 10486290)
-/// </summary>
 public partial class RExplosiveGooMineRbDLC : BmSDK.BmScript.RExplosiveGooMineRb, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RExplosiveGooMineRbDLC : BmSDK.BmScript.RExplosiveGooMineRb
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_DamageVictim;
-    /// <summary>
-    /// Function: DamageVictim
-    /// </summary>
     public unsafe override void DamageVictim(BmSDK.BmGame.RPawnVillain Victim)
     {
         if (__name_DamageVictim.Index == 0) __name_DamageVictim = new("DamageVictim");
@@ -93,9 +82,6 @@ public partial class RExplosiveGooMineRbDLC : BmSDK.BmScript.RExplosiveGooMineRb
     }
 
     private static BmSDK.FName __name_CheckWallBase;
-    /// <summary>
-    /// Function: CheckWallBase
-    /// </summary>
     public unsafe virtual void CheckWallBase()
     {
         if (__name_CheckWallBase.Index == 0) __name_CheckWallBase = new("CheckWallBase");
@@ -106,9 +92,6 @@ public partial class RExplosiveGooMineRbDLC : BmSDK.BmScript.RExplosiveGooMineRb
     }
 
     private static BmSDK.FName __name_Explode;
-    /// <summary>
-    /// Function: Explode
-    /// </summary>
     public unsafe override void Explode()
     {
         if (__name_Explode.Index == 0) __name_Explode = new("Explode");

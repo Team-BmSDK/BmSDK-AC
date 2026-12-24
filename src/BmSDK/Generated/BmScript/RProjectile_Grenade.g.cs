@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RProjectile_Grenade<br/>
-/// (size = 544)
-/// (flags = 8388626)
-/// </summary>
 public partial class RProjectile_Grenade : BmSDK.BmGame.RProjectile_GrenadeBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RProjectile_Grenade : BmSDK.BmGame.RProjectile_GrenadeBase,
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_GetBounceLandLoc;
-    /// <summary>
-    /// Function: GetBounceLandLoc
-    /// </summary>
     public unsafe virtual bool GetBounceLandLoc(out System.Numerics.Vector3 Result, System.Numerics.Vector3 StartPos, System.Numerics.Vector3 BounceVel)
     {
         if (__fn_GetBounceLandLoc?.IsValid != true) __fn_GetBounceLandLoc = this.FindFunction("GetBounceLandLoc", true);
@@ -95,9 +84,6 @@ public partial class RProjectile_Grenade : BmSDK.BmGame.RProjectile_GrenadeBase,
     }
 
     private static BmSDK.Function __fn_DamagePlayersInRange;
-    /// <summary>
-    /// Function: DamagePlayersInRange
-    /// </summary>
     public unsafe virtual void DamagePlayersInRange()
     {
         if (__fn_DamagePlayersInRange?.IsValid != true) __fn_DamagePlayersInRange = this.FindFunction("DamagePlayersInRange", true);
@@ -108,9 +94,6 @@ public partial class RProjectile_Grenade : BmSDK.BmGame.RProjectile_GrenadeBase,
     }
 
     private static BmSDK.Function __fn_DoBlast;
-    /// <summary>
-    /// Function: DoBlast
-    /// </summary>
     public unsafe virtual void DoBlast()
     {
         if (__fn_DoBlast?.IsValid != true) __fn_DoBlast = this.FindFunction("DoBlast", true);
@@ -121,9 +104,6 @@ public partial class RProjectile_Grenade : BmSDK.BmGame.RProjectile_GrenadeBase,
     }
 
     private static BmSDK.FName __name_HitWall;
-    /// <summary>
-    /// Function: HitWall
-    /// </summary>
     public unsafe override void HitWall(System.Numerics.Vector3 HitNormal, BmSDK.Engine.Actor Wall, BmSDK.Engine.PrimitiveComponent WallComp)
     {
         if (__name_HitWall.Index == 0) __name_HitWall = new("HitWall");
@@ -137,9 +117,6 @@ public partial class RProjectile_Grenade : BmSDK.BmGame.RProjectile_GrenadeBase,
     }
 
     private static BmSDK.FName __name_Tick;
-    /// <summary>
-    /// Function: Tick
-    /// </summary>
     public unsafe override void Tick(float DeltaTime)
     {
         if (__name_Tick.Index == 0) __name_Tick = new("Tick");
@@ -151,9 +128,6 @@ public partial class RProjectile_Grenade : BmSDK.BmGame.RProjectile_GrenadeBase,
     }
 
     private static BmSDK.FName __name_PostBeginPlay;
-    /// <summary>
-    /// Function: PostBeginPlay
-    /// </summary>
     public unsafe override void PostBeginPlay()
     {
         if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
@@ -163,27 +137,18 @@ public partial class RProjectile_Grenade : BmSDK.BmGame.RProjectile_GrenadeBase,
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: ExplodeEvent
-    /// </summary>
     public unsafe BmSDK.Engine.AkEvent ExplodeEvent
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AkEvent>(Ptr + 532); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 532); }
     }
 
-    /// <summary>
-    /// ObjectProperty: BounceSound
-    /// </summary>
     public unsafe BmSDK.Engine.AkEvent BounceSound
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AkEvent>(Ptr + 536); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 536); }
     }
 
-    /// <summary>
-    /// ObjectProperty: BounceSoundParam
-    /// </summary>
     public unsafe BmSDK.Engine.AkParameterName BounceSoundParam
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AkParameterName>(Ptr + 540); }

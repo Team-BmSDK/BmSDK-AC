@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RHangPointSpawnable<br/>
-/// (size = 948)
-/// (flags = 2155872786)
-/// </summary>
 public partial class RHangPointSpawnable : BmSDK.BmGame.RHangAttackHook, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RHangPointSpawnable : BmSDK.BmGame.RHangAttackHook, BmSDK.I
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_LeaveHangPoint;
-    /// <summary>
-    /// Function: LeaveHangPoint
-    /// </summary>
     public unsafe override void LeaveHangPoint()
     {
         if (__name_LeaveHangPoint.Index == 0) __name_LeaveHangPoint = new("LeaveHangPoint");
@@ -92,9 +81,6 @@ public partial class RHangPointSpawnable : BmSDK.BmGame.RHangAttackHook, BmSDK.I
     }
 
     private static BmSDK.FName __name_MovePawnTo;
-    /// <summary>
-    /// Function: MovePawnTo
-    /// </summary>
     public unsafe override void MovePawnTo(BmSDK.Engine.Pawn PawnToMove)
     {
         if (__name_MovePawnTo.Index == 0) __name_MovePawnTo = new("MovePawnTo");
@@ -106,9 +92,6 @@ public partial class RHangPointSpawnable : BmSDK.BmGame.RHangAttackHook, BmSDK.I
     }
 
     private static BmSDK.FName __name_PostBeginPlay;
-    /// <summary>
-    /// Function: PostBeginPlay
-    /// </summary>
     public unsafe override void PostBeginPlay()
     {
         if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
@@ -118,9 +101,6 @@ public partial class RHangPointSpawnable : BmSDK.BmGame.RHangAttackHook, BmSDK.I
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: SourceHidePoint
-    /// </summary>
     public unsafe BmSDK.BmGame.RHidePoint SourceHidePoint
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RHidePoint>(Ptr + 944); }

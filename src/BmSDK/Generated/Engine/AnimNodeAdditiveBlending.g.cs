@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: AnimNodeAdditiveBlending<br/>
-/// (size = 248)
-/// (flags = 144703634)
-/// </summary>
 public partial class AnimNodeAdditiveBlending : BmSDK.Engine.AnimNodeBlend, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -80,7 +72,7 @@ public partial class AnimNodeAdditiveBlending : BmSDK.Engine.AnimNodeBlend, BmSD
 
     private static BmSDK.FName __name_SetBlendTarget;
     /// <summary>
-    /// Function: SetBlendTarget
+    /// Overridden so we can keep child zero weight at 1.
     /// </summary>
     public unsafe override void SetBlendTarget(float BlendTarget, float BlendTime)
     {
@@ -101,7 +93,7 @@ public partial class AnimNodeAdditiveBlending : BmSDK.Engine.AnimNodeBlend, BmSD
     }
 
     /// <summary>
-    /// BoolProperty: bPassThroughWhenNotRendered
+    /// if TRUE, pass through (skip additive animation blending) when mesh is not rendered
     /// </summary>
     public unsafe bool bPassThroughWhenNotRendered
     {

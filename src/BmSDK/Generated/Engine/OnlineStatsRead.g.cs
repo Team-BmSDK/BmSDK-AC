@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// ABSTRACT Class: OnlineStatsRead<br/>
-/// (size = 120)
-/// (flags = 134217907)
+/// Stats class that holds the read request definitions and the resulting data
 /// </summary>
 public partial class OnlineStatsRead : BmSDK.Engine.OnlineStats, BmSDK.IGameObject
 {
@@ -75,7 +70,8 @@ public partial class OnlineStatsRead : BmSDK.Engine.OnlineStats, BmSDK.IGameObje
 
     private static BmSDK.FName __name_OnReadComplete;
     /// <summary>
-    /// Function: OnReadComplete
+    /// This event is called post read complete so that the stats object has a chance
+    /// synthesize new stats from returned data, e.g. ratios, averages, etc.
     /// </summary>
     public unsafe virtual void OnReadComplete()
     {
@@ -87,13 +83,13 @@ public partial class OnlineStatsRead : BmSDK.Engine.OnlineStats, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// Struct: FColumnMetaData
+    /// Provides human readable values for column ids
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 24)]
     public partial record struct FColumnMetaData
     {
         /// <summary>
-        /// IntProperty: Id
+        /// Id for the given string
         /// </summary>
         public unsafe int Id
         {
@@ -102,7 +98,7 @@ public partial class OnlineStatsRead : BmSDK.Engine.OnlineStats, BmSDK.IGameObje
         }
 
         /// <summary>
-        /// NameProperty: Name
+        /// Human readable form of the Id
         /// </summary>
         public unsafe BmSDK.FName Name
         {
@@ -111,7 +107,7 @@ public partial class OnlineStatsRead : BmSDK.Engine.OnlineStats, BmSDK.IGameObje
         }
 
         /// <summary>
-        /// StrProperty: ColumnName
+        /// The name displayed in column headings in the UI
         /// </summary>
         public unsafe BmSDK.FString ColumnName
         {
@@ -121,7 +117,7 @@ public partial class OnlineStatsRead : BmSDK.Engine.OnlineStats, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// IntProperty: ViewId
+    /// The unique id of the view that these stats are from
     /// </summary>
     public unsafe int ViewId
     {
@@ -130,7 +126,7 @@ public partial class OnlineStatsRead : BmSDK.Engine.OnlineStats, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// IntProperty: SortColumnId
+    /// The column id to use for sorting rank
     /// </summary>
     public unsafe int SortColumnId
     {
@@ -139,7 +135,7 @@ public partial class OnlineStatsRead : BmSDK.Engine.OnlineStats, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// ArrayProperty: ColumnIds
+    /// The columns to read in the view we are interested in
     /// </summary>
     public unsafe BmSDK.TArray<int> ColumnIds
     {
@@ -148,7 +144,7 @@ public partial class OnlineStatsRead : BmSDK.Engine.OnlineStats, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// IntProperty: TotalRowsInView
+    /// The total number of rows in the view
     /// </summary>
     public unsafe int TotalRowsInView
     {
@@ -157,7 +153,7 @@ public partial class OnlineStatsRead : BmSDK.Engine.OnlineStats, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// ArrayProperty: Rows
+    /// The rows of data returned by the online service
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.OnlineStatsRead.FOnlineStatsRow> Rows
     {
@@ -166,7 +162,7 @@ public partial class OnlineStatsRead : BmSDK.Engine.OnlineStats, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// ArrayProperty: ColumnMappings
+    /// Provides metadata for column ids so that we can present their human readable form
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.OnlineStatsRead.FColumnMetaData> ColumnMappings
     {
@@ -175,7 +171,7 @@ public partial class OnlineStatsRead : BmSDK.Engine.OnlineStats, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// StrProperty: ViewName
+    /// The name of the view in human readable terms
     /// </summary>
     public unsafe BmSDK.FString ViewName
     {
@@ -184,7 +180,7 @@ public partial class OnlineStatsRead : BmSDK.Engine.OnlineStats, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// IntProperty: TitleId
+    /// An optional title id to specify when reading stats (zero uses the default for the exe)
     /// </summary>
     public unsafe int TitleId
     {
@@ -193,13 +189,13 @@ public partial class OnlineStatsRead : BmSDK.Engine.OnlineStats, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// Struct: FOnlineStatsRow
+    /// Holds a single player's set of data for this stats view
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 44)]
     public partial record struct FOnlineStatsRow
     {
         /// <summary>
-        /// StructProperty: PlayerID
+        /// The unique player id of the player these stats are for
         /// </summary>
         public unsafe BmSDK.Engine.OnlineSubsystem.FUniqueNetId PlayerID
         {
@@ -208,7 +204,7 @@ public partial class OnlineStatsRead : BmSDK.Engine.OnlineStats, BmSDK.IGameObje
         }
 
         /// <summary>
-        /// StructProperty: Rank
+        /// The rank of the player in this stats view
         /// </summary>
         public unsafe BmSDK.Engine.Settings.FSettingsData Rank
         {
@@ -217,7 +213,7 @@ public partial class OnlineStatsRead : BmSDK.Engine.OnlineStats, BmSDK.IGameObje
         }
 
         /// <summary>
-        /// StrProperty: NickName
+        /// Player's online nickname
         /// </summary>
         public unsafe BmSDK.FString NickName
         {
@@ -226,7 +222,7 @@ public partial class OnlineStatsRead : BmSDK.Engine.OnlineStats, BmSDK.IGameObje
         }
 
         /// <summary>
-        /// ArrayProperty: Columns
+        /// The set of columns (stat instances) for this row
         /// </summary>
         public unsafe BmSDK.TArray<BmSDK.Engine.OnlineStatsRead.FOnlineStatsColumn> Columns
         {
@@ -236,13 +232,13 @@ public partial class OnlineStatsRead : BmSDK.Engine.OnlineStats, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// Struct: FOnlineStatsColumn
+    /// A single instance of a stat in a row
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 16)]
     public partial record struct FOnlineStatsColumn
     {
         /// <summary>
-        /// IntProperty: ColumnNo
+        /// The ordinal value of the column
         /// </summary>
         public unsafe int ColumnNo
         {
@@ -251,7 +247,7 @@ public partial class OnlineStatsRead : BmSDK.Engine.OnlineStats, BmSDK.IGameObje
         }
 
         /// <summary>
-        /// StructProperty: StatValue
+        /// The value of the stat for this column
         /// </summary>
         public unsafe BmSDK.Engine.Settings.FSettingsData StatValue
         {

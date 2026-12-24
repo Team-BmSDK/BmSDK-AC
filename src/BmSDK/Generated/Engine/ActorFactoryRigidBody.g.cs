@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// ABSTRACT Class: ActorFactoryRigidBody<br/>
-/// (size = 152)
-/// (flags = 142618775)
-/// </summary>
 public partial class ActorFactoryRigidBody : BmSDK.Engine.ActorFactoryDynamicSM, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -74,7 +66,7 @@ public partial class ActorFactoryRigidBody : BmSDK.Engine.ActorFactoryDynamicSM,
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// BoolProperty: bStartAwake
+    /// Should spawned Actor start simulating as soon as its created, or be 'asleep' until hit.
     /// </summary>
     public unsafe bool bStartAwake
     {
@@ -83,7 +75,7 @@ public partial class ActorFactoryRigidBody : BmSDK.Engine.ActorFactoryDynamicSM,
     }
 
     /// <summary>
-    /// BoolProperty: bDamageAppliesImpulse
+    /// Sets the bDamageAppliesImpulse flag on the new Actor.
     /// </summary>
     public unsafe bool bDamageAppliesImpulse
     {
@@ -92,7 +84,7 @@ public partial class ActorFactoryRigidBody : BmSDK.Engine.ActorFactoryDynamicSM,
     }
 
     /// <summary>
-    /// BoolProperty: bLocalSpaceInitialVelocity
+    /// Indicates if the initial velocity settings below should be considered in the world space or local space of the spawn target actor.
     /// </summary>
     public unsafe bool bLocalSpaceInitialVelocity
     {
@@ -101,7 +93,7 @@ public partial class ActorFactoryRigidBody : BmSDK.Engine.ActorFactoryDynamicSM,
     }
 
     /// <summary>
-    /// BoolProperty: bEnableStayUprightSpring
+    /// Enable 'Stay upright' torque, that tries to keep Z axis of KActor pointing along world Z
     /// </summary>
     public unsafe bool bEnableStayUprightSpring
     {
@@ -110,13 +102,14 @@ public partial class ActorFactoryRigidBody : BmSDK.Engine.ActorFactoryDynamicSM,
     }
 
     /// <summary>
-    /// StructProperty: InitialVelocity
+    /// Velocity that new rigid bodies will have when created. In the ref frame of the spawn target actor.
     /// </summary>
     public unsafe ref System.Numerics.Vector3 InitialVelocity
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 120);
 
     /// <summary>
-    /// ComponentProperty: AdditionalVelocity
+    /// If valid, Velocity added to InitialVelocity when creating actor.
+    /// This is here in addition to InitialVelocity to maintain backwards compatibility.
     /// </summary>
     public unsafe BmSDK.DistributionVector AdditionalVelocity
     {
@@ -125,7 +118,7 @@ public partial class ActorFactoryRigidBody : BmSDK.Engine.ActorFactoryDynamicSM,
     }
 
     /// <summary>
-    /// ComponentProperty: InitialAngularVelocity
+    /// If valid, Angular Velocity given to newly spawned Actor.
     /// </summary>
     public unsafe BmSDK.DistributionVector InitialAngularVelocity
     {
@@ -134,7 +127,7 @@ public partial class ActorFactoryRigidBody : BmSDK.Engine.ActorFactoryDynamicSM,
     }
 
     /// <summary>
-    /// ByteProperty: RBChannel
+    /// Allows setting the RBChannel flag on the spawned rigid body's StaticMeshComponent.
     /// </summary>
     public unsafe BmSDK.Engine.PrimitiveComponent.ERBCollisionChannel RBChannel
     {
@@ -143,7 +136,7 @@ public partial class ActorFactoryRigidBody : BmSDK.Engine.ActorFactoryDynamicSM,
     }
 
     /// <summary>
-    /// FloatProperty: StayUprightTorqueFactor
+    /// Torque applied to try and keep KActor horizontal.
     /// </summary>
     public unsafe float StayUprightTorqueFactor
     {
@@ -152,7 +145,7 @@ public partial class ActorFactoryRigidBody : BmSDK.Engine.ActorFactoryDynamicSM,
     }
 
     /// <summary>
-    /// FloatProperty: StayUprightMaxTorque
+    /// Max torque that can be applied to try and keep KActor horizontal
     /// </summary>
     public unsafe float StayUprightMaxTorque
     {

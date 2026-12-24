@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RBMSpecialMove_ReachSpec<br/>
-/// (size = 116)
-/// (flags = 134217874)
-/// </summary>
 public partial class RBMSpecialMove_ReachSpec : BmSDK.BmGame.RReachSpec, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

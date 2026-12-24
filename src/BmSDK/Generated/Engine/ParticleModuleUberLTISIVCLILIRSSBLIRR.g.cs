@@ -1,12 +1,15 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: ParticleModuleUberLTISIVCLILIRSSBLIRR<br/>
-/// (size = 352)
-/// (flags = 142618770)
+/// Uber-module replacing the following classes:
+/// LT - Lifetime
+/// IS - Initial Size
+/// IV - Initial Velocity
+/// CL - Color over Life
+/// IL - Initial Location
+/// IR - Initial Rotation
+/// SSBL - Scale Size By Life
+/// IRR - Initial Rotation Rate
 /// </summary>
 public partial class ParticleModuleUberLTISIVCLILIRSSBLIRR : BmSDK.Engine.ParticleModuleUberBase, BmSDK.IGameObject
 {
@@ -79,61 +82,61 @@ public partial class ParticleModuleUberLTISIVCLILIRSSBLIRR : BmSDK.Engine.Partic
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// StructProperty: Lifetime
+    /// Gives the lifetime of the particles
     /// </summary>
     public unsafe ref BmSDK.DistributionFloat.FRawDistributionFloat Lifetime
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.DistributionFloat.FRawDistributionFloat>(Ptr + 68);
 
     /// <summary>
-    /// StructProperty: StartSize
+    /// Size - Gives the size of the particles
     /// </summary>
     public unsafe ref BmSDK.DistributionVector.FRawDistributionVector StartSize
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.DistributionVector.FRawDistributionVector>(Ptr + 96);
 
     /// <summary>
-    /// StructProperty: StartVelocity
+    /// StartVelociy - Gives the start velocity of the particles
     /// </summary>
     public unsafe ref BmSDK.DistributionVector.FRawDistributionVector StartVelocity
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.DistributionVector.FRawDistributionVector>(Ptr + 124);
 
     /// <summary>
-    /// StructProperty: StartVelocityRadial
+    /// StartRadialVelociy - Gives the start radial velocity of the particles
     /// </summary>
     public unsafe ref BmSDK.DistributionFloat.FRawDistributionFloat StartVelocityRadial
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.DistributionFloat.FRawDistributionFloat>(Ptr + 152);
 
     /// <summary>
-    /// StructProperty: ColorOverLife
+    /// Gives the color to apply to the particles
     /// </summary>
     public unsafe ref BmSDK.DistributionVector.FRawDistributionVector ColorOverLife
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.DistributionVector.FRawDistributionVector>(Ptr + 180);
 
     /// <summary>
-    /// StructProperty: AlphaOverLife
+    /// Gives the alpha to apply to the particles
     /// </summary>
     public unsafe ref BmSDK.DistributionFloat.FRawDistributionFloat AlphaOverLife
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.DistributionFloat.FRawDistributionFloat>(Ptr + 208);
 
     /// <summary>
-    /// StructProperty: StartLocation
+    /// Gives the start location of particles
     /// </summary>
     public unsafe ref BmSDK.DistributionVector.FRawDistributionVector StartLocation
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.DistributionVector.FRawDistributionVector>(Ptr + 236);
 
     /// <summary>
-    /// StructProperty: StartRotation
+    /// Gives the rotation of particles in turns (1 = 360 degrees)
     /// </summary>
     public unsafe ref BmSDK.DistributionFloat.FRawDistributionFloat StartRotation
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.DistributionFloat.FRawDistributionFloat>(Ptr + 264);
 
     /// <summary>
-    /// StructProperty: SizeLifeMultiplier
+    /// Size scale factor
     /// </summary>
     public unsafe ref BmSDK.DistributionVector.FRawDistributionVector SizeLifeMultiplier
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.DistributionVector.FRawDistributionVector>(Ptr + 292);
 
     /// <summary>
-    /// BoolProperty: SizeMultiplyX
+    /// MultiplyX - If TRUE, scale along the X size axis
     /// </summary>
     public unsafe bool SizeMultiplyX
     {
@@ -142,7 +145,7 @@ public partial class ParticleModuleUberLTISIVCLILIRSSBLIRR : BmSDK.Engine.Partic
     }
 
     /// <summary>
-    /// BoolProperty: SizeMultiplyY
+    /// MultiplyY - If TRUE, scale along the Y size axis
     /// </summary>
     public unsafe bool SizeMultiplyY
     {
@@ -151,7 +154,7 @@ public partial class ParticleModuleUberLTISIVCLILIRSSBLIRR : BmSDK.Engine.Partic
     }
 
     /// <summary>
-    /// BoolProperty: SizeMultiplyZ
+    /// MultiplyZ - If TRUE, scale along the Z size axis
     /// </summary>
     public unsafe bool SizeMultiplyZ
     {
@@ -160,7 +163,7 @@ public partial class ParticleModuleUberLTISIVCLILIRSSBLIRR : BmSDK.Engine.Partic
     }
 
     /// <summary>
-    /// StructProperty: StartRotationRate
+    /// Gives the rotation rate of particles in turns per second
     /// </summary>
     public unsafe ref BmSDK.DistributionFloat.FRawDistributionFloat StartRotationRate
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.DistributionFloat.FRawDistributionFloat>(Ptr + 324);

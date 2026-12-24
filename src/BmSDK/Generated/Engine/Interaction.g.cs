@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: Interaction<br/>
-/// (size = 96)
-/// (flags = 134217882)
-/// </summary>
 public partial class Interaction : BmSDK.Engine.UIRoot, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -80,8 +72,14 @@ public partial class Interaction : BmSDK.Engine.UIRoot, BmSDK.IGameObject
 
     private static BmSDK.FName __name_NotifyPlayerRemoved;
     /// <summary>
-    /// Function: NotifyPlayerRemoved
+    /// Called when a player has been removed from the list of active players (i.e. split-screen players)
     /// </summary>
+    /// <param name="PlayerIndex">
+    /// the index [into the GamePlayers array] where the player was located
+    /// </param>
+    /// <param name="RemovedPlayer">
+    /// the player that was removed
+    /// </param>
     public unsafe virtual void NotifyPlayerRemoved(int PlayerIndex, BmSDK.Engine.LocalPlayer RemovedPlayer)
     {
         if (__name_NotifyPlayerRemoved.Index == 0) __name_NotifyPlayerRemoved = new("NotifyPlayerRemoved");
@@ -95,8 +93,14 @@ public partial class Interaction : BmSDK.Engine.UIRoot, BmSDK.IGameObject
 
     private static BmSDK.FName __name_NotifyPlayerAdded;
     /// <summary>
-    /// Function: NotifyPlayerAdded
+    /// Called when a new player has been added to the list of active players (i.e. split-screen join)
     /// </summary>
+    /// <param name="PlayerIndex">
+    /// the index [into the GamePlayers array] where the player was inserted
+    /// </param>
+    /// <param name="AddedPlayer">
+    /// the player that was added
+    /// </param>
     public unsafe virtual void NotifyPlayerAdded(int PlayerIndex, BmSDK.Engine.LocalPlayer AddedPlayer)
     {
         if (__name_NotifyPlayerAdded.Index == 0) __name_NotifyPlayerAdded = new("NotifyPlayerAdded");
@@ -110,7 +114,7 @@ public partial class Interaction : BmSDK.Engine.UIRoot, BmSDK.IGameObject
 
     private static BmSDK.FName __name_NotifyGameSessionEnded;
     /// <summary>
-    /// Function: NotifyGameSessionEnded
+    /// Called when the current map is being unloaded. Cleans up any references which would prevent garbage collection.
     /// </summary>
     public unsafe virtual void NotifyGameSessionEnded()
     {
@@ -123,7 +127,7 @@ public partial class Interaction : BmSDK.Engine.UIRoot, BmSDK.IGameObject
 
     private static BmSDK.FName __name_Initialized;
     /// <summary>
-    /// Function: Initialized
+    /// default handler for OnInitialize delegate. Here so that child classes can override the default behavior easily
     /// </summary>
     public unsafe virtual void Initialized()
     {
@@ -136,7 +140,7 @@ public partial class Interaction : BmSDK.Engine.UIRoot, BmSDK.IGameObject
 
     private static BmSDK.FName __name_OnInitialize;
     /// <summary>
-    /// Function: OnInitialize
+    /// Called from native Init() after native initialization has been performed.
     /// </summary>
     public unsafe virtual void OnInitialize()
     {
@@ -149,7 +153,7 @@ public partial class Interaction : BmSDK.Engine.UIRoot, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_Init;
     /// <summary>
-    /// Function: Init
+    /// Called when the interaction is added to the GlobalInteractions array.
     /// </summary>
     public unsafe virtual void Init()
     {
@@ -169,8 +173,11 @@ public partial class Interaction : BmSDK.Engine.UIRoot, BmSDK.IGameObject
 
     private static BmSDK.FName __name_PostRender;
     /// <summary>
-    /// Function: PostRender
+    /// Called once a frame to allow the interaction to draw to the canvas
     /// </summary>
+    /// <param name="Canvas">
+    /// Canvas object to draw to
+    /// </param>
     public unsafe virtual void PostRender(BmSDK.Engine.Canvas Canvas)
     {
         if (__name_PostRender.Index == 0) __name_PostRender = new("PostRender");
@@ -183,8 +190,11 @@ public partial class Interaction : BmSDK.Engine.UIRoot, BmSDK.IGameObject
 
     private static BmSDK.FName __name_Tick;
     /// <summary>
-    /// Function: Tick
+    /// Called once a frame to update the interaction's state.
     /// </summary>
+    /// <param name="DeltaTime">
+    /// The time since the last frame.
+    /// </param>
     public unsafe virtual void Tick(float DeltaTime)
     {
         if (__name_Tick.Index == 0) __name_Tick = new("Tick");
@@ -197,8 +207,20 @@ public partial class Interaction : BmSDK.Engine.UIRoot, BmSDK.IGameObject
 
     private static BmSDK.FName __name_OnReceivedNativeInputChar;
     /// <summary>
-    /// Function: OnReceivedNativeInputChar
+    /// Provides script-only child classes the opportunity to handle character input (typing) events received from the viewport.
+    /// This delegate is ONLY called when input is being routed natively from the GameViewportClient
+    /// (i.e. NOT when unrealscript calls the InputKey native unrealscript function on this Interaction).
     /// </summary>
+    /// <param name="ControllerId">
+    /// the controller that generated this character input event
+    /// </param>
+    /// <param name="Unicode">
+    /// the character that was typed
+    /// </param>
+    /// <returns>
+    /// return TRUE to indicate that the input event was handled. if the return value is TRUE, the input event will not
+    /// be processed by this Interaction's native code.
+    /// </returns>
     public unsafe virtual bool OnReceivedNativeInputChar(int ControllerId, BmSDK.FString Unicode)
     {
         if (__name_OnReceivedNativeInputChar.Index == 0) __name_OnReceivedNativeInputChar = new("OnReceivedNativeInputChar");
@@ -212,8 +234,29 @@ public partial class Interaction : BmSDK.Engine.UIRoot, BmSDK.IGameObject
 
     private static BmSDK.FName __name_OnReceivedNativeInputAxis;
     /// <summary>
-    /// Function: OnReceivedNativeInputAxis
+    /// Provides script-only child classes the opportunity to handle input axis events received from the viewport.
+    /// This delegate is ONLY called when input is being routed natively from the GameViewportClient
+    /// (i.e. NOT when unrealscript calls the InputKey native unrealscript function on this Interaction).
     /// </summary>
+    /// <param name="ControllerId">
+    /// the controller that generated this input axis event
+    /// </param>
+    /// <param name="Key">
+    /// the name of the axis that moved (KEY_MouseX, KEY_XboxTypeS_LeftX, etc.)
+    /// </param>
+    /// <param name="Delta">
+    /// the movement delta for the axis
+    /// </param>
+    /// <param name="DeltaTime">
+    /// the time (in seconds) since the last axis update.
+    /// </param>
+    /// <param name="bGamepad">
+    /// input came from gamepad (ie xbox controller)
+    /// </param>
+    /// <returns>
+    /// return TRUE to indicate that the input event was handled. if the return value is TRUE, the input event will not
+    /// be processed by this Interaction's native code.
+    /// </returns>
     public unsafe virtual bool OnReceivedNativeInputAxis(int ControllerId, BmSDK.FName Key, float Delta, float DeltaTime, bool bGamepad = default)
     {
         if (__name_OnReceivedNativeInputAxis.Index == 0) __name_OnReceivedNativeInputAxis = new("OnReceivedNativeInputAxis");
@@ -228,36 +271,24 @@ public partial class Interaction : BmSDK.Engine.UIRoot, BmSDK.IGameObject
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 24);
     }
 
-    /// <summary>
-    /// DelegateProperty: __OnReceivedNativeInputKey__Delegate
-    /// </summary>
     public unsafe System.IntPtr __OnReceivedNativeInputKey__Delegate
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<System.IntPtr>(Ptr + 48); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 48); }
     }
 
-    /// <summary>
-    /// DelegateProperty: __OnReceivedNativeInputAxis__Delegate
-    /// </summary>
     public unsafe System.IntPtr __OnReceivedNativeInputAxis__Delegate
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<System.IntPtr>(Ptr + 60); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 60); }
     }
 
-    /// <summary>
-    /// DelegateProperty: __OnReceivedNativeInputChar__Delegate
-    /// </summary>
     public unsafe System.IntPtr __OnReceivedNativeInputChar__Delegate
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<System.IntPtr>(Ptr + 72); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 72); }
     }
 
-    /// <summary>
-    /// DelegateProperty: __OnInitialize__Delegate
-    /// </summary>
     public unsafe System.IntPtr __OnInitialize__Delegate
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<System.IntPtr>(Ptr + 84); }
@@ -266,8 +297,29 @@ public partial class Interaction : BmSDK.Engine.UIRoot, BmSDK.IGameObject
 
     private static BmSDK.FName __name_OnReceivedNativeInputKey;
     /// <summary>
-    /// Function: OnReceivedNativeInputKey
+    /// Provides script-only child classes the opportunity to handle input key events received from the viewport.
+    /// This delegate is ONLY called when input is being routed natively from the GameViewportClient
+    /// (i.e. NOT when unrealscript calls the InputKey native unrealscript function on this Interaction).
     /// </summary>
+    /// <param name="ControllerId">
+    /// the controller that generated this input key event
+    /// </param>
+    /// <param name="Key">
+    /// the name of the key which an event occured for (KEY_Up, KEY_Down, etc.)
+    /// </param>
+    /// <param name="EventType">
+    /// the type of event which occured (pressed, released, etc.)
+    /// </param>
+    /// <param name="AmountDepressed">
+    /// for analog keys, the depression percent.
+    /// </param>
+    /// <param name="bGamepad">
+    /// input came from gamepad (ie xbox controller)
+    /// </param>
+    /// <returns>
+    /// return TRUE to indicate that the input event was handled. if the return value is TRUE, the input event will not
+    /// be processed by this Interaction's native code.
+    /// </returns>
     public unsafe virtual bool OnReceivedNativeInputKey(int ControllerId, BmSDK.FName Key, BmSDK.GameObject.EInputEvent EventType, float AmountDepressed = default, bool bGamepad = default)
     {
         if (__name_OnReceivedNativeInputKey.Index == 0) __name_OnReceivedNativeInputKey = new("OnReceivedNativeInputKey");

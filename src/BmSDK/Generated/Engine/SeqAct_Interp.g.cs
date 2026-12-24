@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: SeqAct_Interp<br/>
-/// (size = 444)
-/// (flags = 134226066)
-/// </summary>
 public partial class SeqAct_Interp : BmSDK.Engine.SeqAct_Latent, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class SeqAct_Interp : BmSDK.Engine.SeqAct_Latent, BmSDK.IGameObje
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_GetObjClassVersion;
-    /// <summary>
-    /// Function: GetObjClassVersion
-    /// </summary>
     public unsafe static int GetObjClassVersion()
     {
         if (__fn_GetObjClassVersion?.IsValid != true) __fn_GetObjClassVersion = StaticClass().DefaultObject.FindFunction("GetObjClassVersion", true);
@@ -92,9 +81,6 @@ public partial class SeqAct_Interp : BmSDK.Engine.SeqAct_Latent, BmSDK.IGameObje
     }
 
     private static BmSDK.FName __name_Reset;
-    /// <summary>
-    /// Function: Reset
-    /// </summary>
     public unsafe override void Reset()
     {
         if (__name_Reset.Index == 0) __name_Reset = new("Reset");
@@ -106,8 +92,13 @@ public partial class SeqAct_Interp : BmSDK.Engine.SeqAct_Latent, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_AddPlayerToDirectorTracks;
     /// <summary>
-    /// Function: AddPlayerToDirectorTracks
+    /// adds the passed in PlayerController to all running Director tracks so that its camera is controlled
+    /// all PCs that are available at playback start time are hooked up automatically, but this needs to be called to hook up
+    /// any that are created during playback (player joining a network game during a cinematic, for example)
     /// </summary>
+    /// <param name="PC">
+    /// the PlayerController to add
+    /// </param>
     public unsafe virtual void AddPlayerToDirectorTracks(BmSDK.Engine.PlayerController PC)
     {
         if (__fn_AddPlayerToDirectorTracks?.IsValid != true) __fn_AddPlayerToDirectorTracks = this.FindFunction("AddPlayerToDirectorTracks", true);
@@ -127,8 +118,15 @@ public partial class SeqAct_Interp : BmSDK.Engine.SeqAct_Latent, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_SetPosition;
     /// <summary>
-    /// Function: SetPosition
+    /// sets the position of the interpolation
+    /// <br/>Note: if the interpolation is not currently active, this function doesn't send any Kismet or UnrealScript events
     /// </summary>
+    /// <param name="NewPosition">
+    /// the new position to set the interpolation to
+    /// </param>
+    /// <param name="bJump">
+    /// if true, teleport to the new position (don't trigger any events between the old and new positions, etc)
+    /// </param>
     public unsafe virtual void SetPosition(float NewPosition, bool bJump = default)
     {
         if (__fn_SetPosition?.IsValid != true) __fn_SetPosition = this.FindFunction("SetPosition", true);
@@ -148,7 +146,7 @@ public partial class SeqAct_Interp : BmSDK.Engine.SeqAct_Latent, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// MapProperty: SavedActorTransforms
+    /// A map from actors to their pre-Matinee world-space positions/orientations. Includes actors attached to Matinee-affected actors.
     /// </summary>
     public unsafe BmSDK.TMap<object, object> /* TODO */ SavedActorTransforms
     {
@@ -157,7 +155,7 @@ public partial class SeqAct_Interp : BmSDK.Engine.SeqAct_Latent, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// MapProperty: SavedActorVisibilities
+    /// A map from actors to their pre-Matinee visibility state
     /// </summary>
     public unsafe BmSDK.TMap<object, object> /* TODO */ SavedActorVisibilities
     {
@@ -166,7 +164,7 @@ public partial class SeqAct_Interp : BmSDK.Engine.SeqAct_Latent, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// FloatProperty: PlayRate
+    /// Time multiplier for playback.
     /// </summary>
     public unsafe float PlayRate
     {
@@ -174,9 +172,6 @@ public partial class SeqAct_Interp : BmSDK.Engine.SeqAct_Latent, BmSDK.IGameObje
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 340); }
     }
 
-    /// <summary>
-    /// FloatProperty: StartPosition
-    /// </summary>
     public unsafe float StartPosition
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 344); }
@@ -184,7 +179,7 @@ public partial class SeqAct_Interp : BmSDK.Engine.SeqAct_Latent, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// FloatProperty: Position
+    /// Time position in sequence - starts at 0.0
     /// </summary>
     public unsafe float Position
     {
@@ -193,7 +188,7 @@ public partial class SeqAct_Interp : BmSDK.Engine.SeqAct_Latent, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// FloatProperty: ForceStartPosition
+    /// Time position to always start at if bForceStartPos is set to TRUE.
     /// </summary>
     public unsafe float ForceStartPosition
     {
@@ -201,9 +196,6 @@ public partial class SeqAct_Interp : BmSDK.Engine.SeqAct_Latent, BmSDK.IGameObje
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 352); }
     }
 
-    /// <summary>
-    /// BoolProperty: DisplayTime
-    /// </summary>
     public unsafe bool DisplayTime
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 356) & 1) != 0; }
@@ -211,7 +203,7 @@ public partial class SeqAct_Interp : BmSDK.Engine.SeqAct_Latent, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// BoolProperty: bIsPlaying
+    /// If sequence is currently playing.
     /// </summary>
     public unsafe bool bIsPlaying
     {
@@ -220,7 +212,7 @@ public partial class SeqAct_Interp : BmSDK.Engine.SeqAct_Latent, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// BoolProperty: bPaused
+    /// Sequence is initialised, but ticking will not increment its current position.
     /// </summary>
     public unsafe bool bPaused
     {
@@ -229,7 +221,7 @@ public partial class SeqAct_Interp : BmSDK.Engine.SeqAct_Latent, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// BoolProperty: bIsBeingEdited
+    /// Indicates whether this SeqAct_Interp is currently open in the Matinee tool.
     /// </summary>
     public unsafe bool bIsBeingEdited
     {
@@ -238,7 +230,8 @@ public partial class SeqAct_Interp : BmSDK.Engine.SeqAct_Latent, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// BoolProperty: bLooping
+    /// If sequence should pop back to beginning when finished.
+    /// Note, if true, will never get Completed/Reversed events - sequence must be explicitly Stopped.
     /// </summary>
     public unsafe bool bLooping
     {
@@ -247,7 +240,7 @@ public partial class SeqAct_Interp : BmSDK.Engine.SeqAct_Latent, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// BoolProperty: bRewindOnPlay
+    /// If true, sequence will rewind itself back to the start each time the Play input is activated.
     /// </summary>
     public unsafe bool bRewindOnPlay
     {
@@ -255,9 +248,6 @@ public partial class SeqAct_Interp : BmSDK.Engine.SeqAct_Latent, BmSDK.IGameObje
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 356); var newMask = value ? (currentMask | 32) : (currentMask & ~32); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 356); }
     }
 
-    /// <summary>
-    /// BoolProperty: bRewindToEndOnReverse
-    /// </summary>
     public unsafe bool bRewindToEndOnReverse
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 356) & 64) != 0; }
@@ -265,7 +255,8 @@ public partial class SeqAct_Interp : BmSDK.Engine.SeqAct_Latent, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// BoolProperty: bNoResetOnRewind
+    /// If true, when rewinding this interpolation, reset the 'initial positions' of any RelateToInitial movements to the current location.
+    /// This allows the next loop of movement to proceed from the current locations.
     /// </summary>
     public unsafe bool bNoResetOnRewind
     {
@@ -274,7 +265,9 @@ public partial class SeqAct_Interp : BmSDK.Engine.SeqAct_Latent, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// BoolProperty: bRewindIfAlreadyPlaying
+    /// Only used if bRewindOnPlay if true. Defines what should happen if the Play input is activated while currently playing.
+    /// If true, hitting Play while currently playing will pop the position back to the start and begin playback over again.
+    /// If false, hitting Play while currently playing will do nothing.
     /// </summary>
     public unsafe bool bRewindIfAlreadyPlaying
     {
@@ -283,7 +276,7 @@ public partial class SeqAct_Interp : BmSDK.Engine.SeqAct_Latent, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// BoolProperty: bReversePlayback
+    /// If sequence playback should be reversed.
     /// </summary>
     public unsafe bool bReversePlayback
     {
@@ -292,7 +285,7 @@ public partial class SeqAct_Interp : BmSDK.Engine.SeqAct_Latent, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// BoolProperty: bInterpForPathBuilding
+    /// Whether this action should be initialised and moved to the 'path building time' when building paths.
     /// </summary>
     public unsafe bool bInterpForPathBuilding
     {
@@ -301,7 +294,7 @@ public partial class SeqAct_Interp : BmSDK.Engine.SeqAct_Latent, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// BoolProperty: bForceStartPos
+    /// Lets you force the sequence to always start at ForceStartPosition
     /// </summary>
     public unsafe bool bForceStartPos
     {
@@ -310,7 +303,7 @@ public partial class SeqAct_Interp : BmSDK.Engine.SeqAct_Latent, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// BoolProperty: bDisableRadioFilter
+    /// If true, disables the realtime radio effect
     /// </summary>
     public unsafe bool bDisableRadioFilter
     {
@@ -319,7 +312,10 @@ public partial class SeqAct_Interp : BmSDK.Engine.SeqAct_Latent, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// BoolProperty: bClientSideOnly
+    /// Indicates that this interpolation does not affect gameplay. This means that:
+    /// <br/>-it is not replicated via MatineeActor
+    /// <br/>-it is not ticked if no affected Actors are visible
+    /// <br/>-on dedicated servers, it is completely ignored
     /// </summary>
     public unsafe bool bClientSideOnly
     {
@@ -328,7 +324,7 @@ public partial class SeqAct_Interp : BmSDK.Engine.SeqAct_Latent, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// BoolProperty: bSkipUpdateIfNotVisible
+    /// if bClientSideOnly is true, whether this matinee should be completely skipped if none of the affected Actors are visible
     /// </summary>
     public unsafe bool bSkipUpdateIfNotVisible
     {
@@ -337,7 +333,7 @@ public partial class SeqAct_Interp : BmSDK.Engine.SeqAct_Latent, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// BoolProperty: bIsSkippable
+    /// Lets you skip the matinee with the CANCELMATINEE exec command. Triggers all events to the end along the way.
     /// </summary>
     public unsafe bool bIsSkippable
     {
@@ -345,18 +341,12 @@ public partial class SeqAct_Interp : BmSDK.Engine.SeqAct_Latent, BmSDK.IGameObje
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 356); var newMask = value ? (currentMask | 32768) : (currentMask & ~32768); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 356); }
     }
 
-    /// <summary>
-    /// BoolProperty: ExitAutoBink
-    /// </summary>
     public unsafe bool ExitAutoBink
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 356) & 65536) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 356); var newMask = value ? (currentMask | 65536) : (currentMask & ~65536); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 356); }
     }
 
-    /// <summary>
-    /// BoolProperty: ExitAutoCapture
-    /// </summary>
     public unsafe bool ExitAutoCapture
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 356) & 131072) != 0; }
@@ -364,7 +354,7 @@ public partial class SeqAct_Interp : BmSDK.Engine.SeqAct_Latent, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// BoolProperty: bShouldShowGore
+    /// Cached value that indicates whether or not gore was enabled when the sequence was started
     /// </summary>
     public unsafe bool bShouldShowGore
     {
@@ -372,18 +362,12 @@ public partial class SeqAct_Interp : BmSDK.Engine.SeqAct_Latent, BmSDK.IGameObje
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 356); var newMask = value ? (currentMask | 262144) : (currentMask & ~262144); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 356); }
     }
 
-    /// <summary>
-    /// BoolProperty: bWasStopped
-    /// </summary>
     public unsafe bool bWasStopped
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 356) & 524288) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 356); var newMask = value ? (currentMask | 524288) : (currentMask & ~524288); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 356); }
     }
 
-    /// <summary>
-    /// BoolProperty: HACK_SyncTimeToAudio
-    /// </summary>
     public unsafe bool HACK_SyncTimeToAudio
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 356) & 1048576) != 0; }
@@ -391,7 +375,7 @@ public partial class SeqAct_Interp : BmSDK.Engine.SeqAct_Latent, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// ArrayProperty: LinkedCover
+    /// Cover linked to this matinee that should be updated once path building time has been played
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.CoverLink> LinkedCover
     {
@@ -400,7 +384,7 @@ public partial class SeqAct_Interp : BmSDK.Engine.SeqAct_Latent, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// ObjectProperty: InterpData
+    /// Actual track data. Can be shared between SeqAct_Interps.
     /// </summary>
     public unsafe BmSDK.Engine.InterpData InterpData
     {
@@ -409,7 +393,7 @@ public partial class SeqAct_Interp : BmSDK.Engine.SeqAct_Latent, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// ArrayProperty: GroupInst
+    /// Instance data for interp groups. One for each variable/group combination.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.InterpGroupInst> GroupInst
     {
@@ -418,7 +402,7 @@ public partial class SeqAct_Interp : BmSDK.Engine.SeqAct_Latent, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// ClassProperty: ReplicatedActorClass
+    /// on a net server, actor spawned to handle replicating relevant data to the client
     /// </summary>
     public unsafe BmSDK.Class ReplicatedActorClass
     {
@@ -426,9 +410,6 @@ public partial class SeqAct_Interp : BmSDK.Engine.SeqAct_Latent, BmSDK.IGameObje
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 388); }
     }
 
-    /// <summary>
-    /// ObjectProperty: ReplicatedActor
-    /// </summary>
     public unsafe BmSDK.Engine.MatineeActor ReplicatedActor
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.MatineeActor>(Ptr + 392); }
@@ -436,7 +417,7 @@ public partial class SeqAct_Interp : BmSDK.Engine.SeqAct_Latent, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// IntProperty: PreferredSplitScreenNum
+    /// Preferred local viewport number (when split screen is active) the director track should associate with, or zero for 'all'.
     /// </summary>
     public unsafe int PreferredSplitScreenNum
     {
@@ -445,7 +426,7 @@ public partial class SeqAct_Interp : BmSDK.Engine.SeqAct_Latent, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// ArrayProperty: CameraCuts
+    /// Contains the camera world-position for each camera cut in the cinematic.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.SeqAct_Interp.FCameraCutInfo> CameraCuts
     {
@@ -453,27 +434,18 @@ public partial class SeqAct_Interp : BmSDK.Engine.SeqAct_Latent, BmSDK.IGameObje
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 400); }
     }
 
-    /// <summary>
-    /// ArrayProperty: CameraCutsNV
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.SeqAct_Interp.FCameraCutInfoNV> CameraCutsNV
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.SeqAct_Interp.FCameraCutInfoNV>>(Ptr + 412); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 412); }
     }
 
-    /// <summary>
-    /// IntProperty: CameraCutIndexNV
-    /// </summary>
     public unsafe int CameraCutIndexNV
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 424); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 424); }
     }
 
-    /// <summary>
-    /// StrProperty: CameraCutNameNV
-    /// </summary>
     public unsafe BmSDK.FString CameraCutNameNV
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 428); }
@@ -481,7 +453,7 @@ public partial class SeqAct_Interp : BmSDK.Engine.SeqAct_Latent, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// FloatProperty: TerminationTime
+    /// last time TermInterp() was called on this action. Only updated in game
     /// </summary>
     public unsafe float TerminationTime
     {
@@ -489,24 +461,15 @@ public partial class SeqAct_Interp : BmSDK.Engine.SeqAct_Latent, BmSDK.IGameObje
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 440); }
     }
 
-    /// <summary>
-    /// Struct: FCameraCutInfoNV
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 8)]
     public partial record struct FCameraCutInfoNV
     {
-        /// <summary>
-        /// FloatProperty: TimeStamp
-        /// </summary>
         public unsafe float TimeStamp
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: MinViewDepth
-        /// </summary>
         public unsafe float MinViewDepth
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 4); }; }
@@ -515,23 +478,17 @@ public partial class SeqAct_Interp : BmSDK.Engine.SeqAct_Latent, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// Struct: FCameraCutInfo
+    /// Helper struct for storing the camera world-position for each camera cut in the cinematic.
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 16)]
     public partial record struct FCameraCutInfo
     {
-        /// <summary>
-        /// StructProperty: Location
-        /// </summary>
         public unsafe System.Numerics.Vector3 Location
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: TimeStamp
-        /// </summary>
         public unsafe float TimeStamp
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 12); }; }
@@ -540,23 +497,17 @@ public partial class SeqAct_Interp : BmSDK.Engine.SeqAct_Latent, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// Struct: FSavedTransform
+    /// Helper type for storing actors' World-space locations/rotations.
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 24)]
     public partial record struct FSavedTransform
     {
-        /// <summary>
-        /// StructProperty: Location
-        /// </summary>
         public unsafe System.Numerics.Vector3 Location
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// StructProperty: Rotation
-        /// </summary>
         public unsafe BmSDK.Rotator Rotation
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Rotator>(Ptr + 12); }; }

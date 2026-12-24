@@ -1,12 +1,8 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: UIDataProvider_OnlineFriends<br/>
-/// (size = 264)
-/// (flags = 134217914)
+/// This class is responsible for retrieving the friends list from the online
+/// subsystem and populating the UI with that data.
 /// </summary>
 public partial class UIDataProvider_OnlineFriends : BmSDK.Engine.UIDataProvider_OnlinePlayerDataBase, BmSDK.Engine.UIListElementCellProvider, BmSDK.IGameObject
 {
@@ -80,8 +76,12 @@ public partial class UIDataProvider_OnlineFriends : BmSDK.Engine.UIDataProvider_
 
     private static BmSDK.Function __fn_OnLoginChange;
     /// <summary>
-    /// Function: OnLoginChange
+    /// Executes a refetching of the friends data when the login for this player
+    /// changes
     /// </summary>
+    /// <param name="LocalUserNum">
+    /// the player that logged in/out
+    /// </param>
     public unsafe virtual void OnLoginChange(byte LocalUserNum)
     {
         if (__fn_OnLoginChange?.IsValid != true) __fn_OnLoginChange = this.FindFunction("OnLoginChange", true);
@@ -94,8 +94,11 @@ public partial class UIDataProvider_OnlineFriends : BmSDK.Engine.UIDataProvider_
 
     private static BmSDK.Function __fn_OnFriendsReadComplete;
     /// <summary>
-    /// Function: OnFriendsReadComplete
+    /// Handles the notification that the async read of the friends data is done
     /// </summary>
+    /// <param name="bWasSuccessful">
+    /// whether the call completed ok or not
+    /// </param>
     public unsafe virtual void OnFriendsReadComplete(bool bWasSuccessful)
     {
         if (__fn_OnFriendsReadComplete?.IsValid != true) __fn_OnFriendsReadComplete = this.FindFunction("OnFriendsReadComplete", true);
@@ -108,7 +111,7 @@ public partial class UIDataProvider_OnlineFriends : BmSDK.Engine.UIDataProvider_
 
     private static BmSDK.FName __name_OnUnregister;
     /// <summary>
-    /// Function: OnUnregister
+    /// Clears our delegate for getting login change notifications
     /// </summary>
     public unsafe override void OnUnregister()
     {
@@ -121,8 +124,11 @@ public partial class UIDataProvider_OnlineFriends : BmSDK.Engine.UIDataProvider_
 
     private static BmSDK.FName __name_OnRegister;
     /// <summary>
-    /// Function: OnRegister
+    /// Binds the player to this provider. Starts the async friends list gathering
     /// </summary>
+    /// <param name="InPlayer">
+    /// the player that we are retrieving friends for
+    /// </param>
     public unsafe override void OnRegister(BmSDK.Engine.LocalPlayer InPlayer)
     {
         if (__name_OnRegister.Index == 0) __name_OnRegister = new("OnRegister");
@@ -133,9 +139,6 @@ public partial class UIDataProvider_OnlineFriends : BmSDK.Engine.UIDataProvider_
         return;
     }
 
-    /// <summary>
-    /// StructProperty: VfTable_IUIListElementCellProvider
-    /// </summary>
     public unsafe System.IntPtr VfTable_IUIListElementCellProvider
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<System.IntPtr>(Ptr + 80); }
@@ -143,7 +146,7 @@ public partial class UIDataProvider_OnlineFriends : BmSDK.Engine.UIDataProvider_
     }
 
     /// <summary>
-    /// ArrayProperty: FriendsList
+    /// Gets a copy of the friends data from the online subsystem
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.OnlineSubsystem.FOnlineFriend> FriendsList
     {
@@ -152,7 +155,7 @@ public partial class UIDataProvider_OnlineFriends : BmSDK.Engine.UIDataProvider_
     }
 
     /// <summary>
-    /// StrProperty: NickNameCol
+    /// The column name to display in the UI
     /// </summary>
     public unsafe BmSDK.FString NickNameCol
     {
@@ -161,7 +164,7 @@ public partial class UIDataProvider_OnlineFriends : BmSDK.Engine.UIDataProvider_
     }
 
     /// <summary>
-    /// StrProperty: PresenceInfoCol
+    /// The column name to display in the UI
     /// </summary>
     public unsafe BmSDK.FString PresenceInfoCol
     {
@@ -170,7 +173,7 @@ public partial class UIDataProvider_OnlineFriends : BmSDK.Engine.UIDataProvider_
     }
 
     /// <summary>
-    /// StrProperty: FriendStateCol
+    /// The column name to display in the UI
     /// </summary>
     public unsafe BmSDK.FString FriendStateCol
     {
@@ -179,7 +182,7 @@ public partial class UIDataProvider_OnlineFriends : BmSDK.Engine.UIDataProvider_
     }
 
     /// <summary>
-    /// StrProperty: bIsOnlineCol
+    /// The column name to display in the UI
     /// </summary>
     public unsafe BmSDK.FString bIsOnlineCol
     {
@@ -188,7 +191,7 @@ public partial class UIDataProvider_OnlineFriends : BmSDK.Engine.UIDataProvider_
     }
 
     /// <summary>
-    /// StrProperty: bIsPlayingCol
+    /// The column name to display in the UI
     /// </summary>
     public unsafe BmSDK.FString bIsPlayingCol
     {
@@ -197,7 +200,7 @@ public partial class UIDataProvider_OnlineFriends : BmSDK.Engine.UIDataProvider_
     }
 
     /// <summary>
-    /// StrProperty: bIsPlayingThisGameCol
+    /// The column name to display in the UI
     /// </summary>
     public unsafe BmSDK.FString bIsPlayingThisGameCol
     {
@@ -206,7 +209,7 @@ public partial class UIDataProvider_OnlineFriends : BmSDK.Engine.UIDataProvider_
     }
 
     /// <summary>
-    /// StrProperty: bIsJoinableCol
+    /// The column name to display in the UI
     /// </summary>
     public unsafe BmSDK.FString bIsJoinableCol
     {
@@ -215,7 +218,7 @@ public partial class UIDataProvider_OnlineFriends : BmSDK.Engine.UIDataProvider_
     }
 
     /// <summary>
-    /// StrProperty: bHasVoiceSupportCol
+    /// The column name to display in the UI
     /// </summary>
     public unsafe BmSDK.FString bHasVoiceSupportCol
     {
@@ -224,7 +227,7 @@ public partial class UIDataProvider_OnlineFriends : BmSDK.Engine.UIDataProvider_
     }
 
     /// <summary>
-    /// StrProperty: bHaveInvitedCol
+    /// The column name to display in the UI
     /// </summary>
     public unsafe BmSDK.FString bHaveInvitedCol
     {
@@ -233,7 +236,7 @@ public partial class UIDataProvider_OnlineFriends : BmSDK.Engine.UIDataProvider_
     }
 
     /// <summary>
-    /// StrProperty: bHasInvitedYouCol
+    /// The column name to display in the UI
     /// </summary>
     public unsafe BmSDK.FString bHasInvitedYouCol
     {
@@ -242,7 +245,7 @@ public partial class UIDataProvider_OnlineFriends : BmSDK.Engine.UIDataProvider_
     }
 
     /// <summary>
-    /// StrProperty: OfflineText
+    /// The text to use when offline
     /// </summary>
     public unsafe BmSDK.FString OfflineText
     {
@@ -251,7 +254,7 @@ public partial class UIDataProvider_OnlineFriends : BmSDK.Engine.UIDataProvider_
     }
 
     /// <summary>
-    /// StrProperty: OnlineText
+    /// The text to use when online
     /// </summary>
     public unsafe BmSDK.FString OnlineText
     {
@@ -260,7 +263,7 @@ public partial class UIDataProvider_OnlineFriends : BmSDK.Engine.UIDataProvider_
     }
 
     /// <summary>
-    /// StrProperty: AwayText
+    /// The text to use when away
     /// </summary>
     public unsafe BmSDK.FString AwayText
     {
@@ -269,7 +272,7 @@ public partial class UIDataProvider_OnlineFriends : BmSDK.Engine.UIDataProvider_
     }
 
     /// <summary>
-    /// StrProperty: BusyText
+    /// The text to use when busy
     /// </summary>
     public unsafe BmSDK.FString BusyText
     {

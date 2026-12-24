@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// ABSTRACT Class: NxForceField<br/>
-/// (size = 492)
-/// (flags = 142606483)
-/// </summary>
 public partial class NxForceField : BmSDK.Engine.Actor, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -75,7 +67,7 @@ public partial class NxForceField : BmSDK.Engine.Actor, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_OnToggle;
     /// <summary>
-    /// Function: OnToggle
+    /// Handling Toggle event from Kismet.
     /// </summary>
     public unsafe virtual void OnToggle(BmSDK.Engine.SeqAct_Toggle inAction)
     {
@@ -89,7 +81,8 @@ public partial class NxForceField : BmSDK.Engine.Actor, BmSDK.IGameObject
 
     private static BmSDK.FName __name_DoInitRBPhys;
     /// <summary>
-    /// Function: DoInitRBPhys
+    /// This is used to InitRBPhys for a dynamically spawned ForceField.
+    /// Used for starting RBPhsys on dyanmically spawned force fields. This will probably need to set some transient pointer to NULL
     /// </summary>
     public unsafe virtual void DoInitRBPhys()
     {
@@ -108,7 +101,7 @@ public partial class NxForceField : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// IntProperty: ExcludeChannel
+    /// Channel id, used to identify which force field exclude volumes apply to this force field
     /// </summary>
     public unsafe int ExcludeChannel
     {
@@ -117,7 +110,7 @@ public partial class NxForceField : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bForceActive
+    /// Indicates whether the force is active at the moment.
     /// </summary>
     public unsafe bool bForceActive
     {
@@ -126,13 +119,13 @@ public partial class NxForceField : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StructProperty: CollideWithChannels
+    /// Which types of object to apply this force field to
     /// </summary>
     public unsafe ref BmSDK.Engine.PrimitiveComponent.FRBCollisionChannelContainer CollideWithChannels
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.PrimitiveComponent.FRBCollisionChannelContainer>(Ptr + 436);
 
     /// <summary>
-    /// ByteProperty: RBChannel
+    /// enum indicating what collision filtering channel this force field should be in
     /// </summary>
     public unsafe BmSDK.Engine.PrimitiveComponent.ERBCollisionChannel RBChannel
     {
@@ -141,7 +134,7 @@ public partial class NxForceField : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StructProperty: ForceField
+    /// Pointer that stores force field
     /// </summary>
     public unsafe System.IntPtr ForceField
     {
@@ -150,7 +143,7 @@ public partial class NxForceField : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: ConvexMeshes
+    /// Array storing pointers to convex meshes
     /// </summary>
     public unsafe BmSDK.TArray<System.IntPtr> ConvexMeshes
     {
@@ -159,7 +152,7 @@ public partial class NxForceField : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: ExclusionShapes
+    /// Array storing pointers to exclusion shapes (used to make them static)
     /// </summary>
     public unsafe BmSDK.TArray<System.IntPtr> ExclusionShapes
     {
@@ -168,7 +161,7 @@ public partial class NxForceField : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: ExclusionShapePoses
+    /// Array storing pointers to global shape poses (used to make them static)
     /// </summary>
     public unsafe BmSDK.TArray<System.IntPtr> ExclusionShapePoses
     {
@@ -177,7 +170,7 @@ public partial class NxForceField : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StructProperty: U2NRotation
+    /// Pointer to matrix that stores a possibly necessary rotation.
     /// </summary>
     public unsafe System.IntPtr U2NRotation
     {
@@ -186,7 +179,7 @@ public partial class NxForceField : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// IntProperty: SceneIndex
+    /// Physics scene index.
     /// </summary>
     public unsafe int SceneIndex
     {

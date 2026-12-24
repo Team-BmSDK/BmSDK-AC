@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RBMBehaviour_DLCSniper<br/>
-/// (size = 652)
-/// (flags = 8210)
-/// </summary>
 public partial class RBMBehaviour_DLCSniper : BmSDK.BmGame.RBMBehaviour_Sniper, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBMBehaviour_DLCSniper : BmSDK.BmGame.RBMBehaviour_Sniper, 
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_CheckBMInSightAndRange;
-    /// <summary>
-    /// Function: CheckBMInSightAndRange
-    /// </summary>
     public unsafe virtual bool CheckBMInSightAndRange()
     {
         if (__name_CheckBMInSightAndRange.Index == 0) __name_CheckBMInSightAndRange = new("CheckBMInSightAndRange");
@@ -92,9 +81,6 @@ public partial class RBMBehaviour_DLCSniper : BmSDK.BmGame.RBMBehaviour_Sniper, 
     }
 
     private static BmSDK.FName __name_GetDLCSniperPointInfo;
-    /// <summary>
-    /// Function: GetDLCSniperPointInfo
-    /// </summary>
     public unsafe virtual bool GetDLCSniperPointInfo(out System.Numerics.Vector3 StandPos, out BmSDK.Rotator StandRotator)
     {
         if (__name_GetDLCSniperPointInfo.Index == 0) __name_GetDLCSniperPointInfo = new("GetDLCSniperPointInfo");
@@ -106,18 +92,12 @@ public partial class RBMBehaviour_DLCSniper : BmSDK.BmGame.RBMBehaviour_Sniper, 
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 24);
     }
 
-    /// <summary>
-    /// BoolProperty: bDontSnapToRailing
-    /// </summary>
     public unsafe bool bDontSnapToRailing
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 648) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 648); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 648); }
     }
 
-    /// <summary>
-    /// BoolProperty: bExtRangeForCh2AroundInterrogation
-    /// </summary>
     public unsafe bool bExtRangeForCh2AroundInterrogation
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 648) & 2) != 0; }

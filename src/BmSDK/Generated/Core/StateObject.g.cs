@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK;
 
-/// <summary>
-/// ABSTRACT Class: StateObject<br/>
-/// (size = 48)
-/// (flags = 134217875)
-/// </summary>
 public partial class StateObject : BmSDK.GameObject, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -74,9 +66,6 @@ public partial class StateObject : BmSDK.GameObject, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_Disable;
-    /// <summary>
-    /// Function: Disable
-    /// </summary>
     public unsafe virtual void Disable(BmSDK.FName ProbeFunc)
     {
         if (__fn_Disable?.IsValid != true) __fn_Disable = this.FindFunction("Disable", true);
@@ -95,9 +84,6 @@ public partial class StateObject : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_ContinuedState;
-    /// <summary>
-    /// Function: ContinuedState
-    /// </summary>
     public unsafe virtual void ContinuedState()
     {
         if (__name_ContinuedState.Index == 0) __name_ContinuedState = new("ContinuedState");
@@ -108,9 +94,6 @@ public partial class StateObject : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_PausedState;
-    /// <summary>
-    /// Function: PausedState
-    /// </summary>
     public unsafe virtual void PausedState()
     {
         if (__name_PausedState.Index == 0) __name_PausedState = new("PausedState");
@@ -121,9 +104,6 @@ public partial class StateObject : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_PoppedState;
-    /// <summary>
-    /// Function: PoppedState
-    /// </summary>
     public unsafe virtual void PoppedState()
     {
         if (__name_PoppedState.Index == 0) __name_PoppedState = new("PoppedState");
@@ -134,9 +114,6 @@ public partial class StateObject : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_PushedState;
-    /// <summary>
-    /// Function: PushedState
-    /// </summary>
     public unsafe virtual void PushedState()
     {
         if (__name_PushedState.Index == 0) __name_PushedState = new("PushedState");
@@ -147,9 +124,6 @@ public partial class StateObject : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_EndState;
-    /// <summary>
-    /// Function: EndState
-    /// </summary>
     public unsafe virtual void EndState(BmSDK.FName NextStateName)
     {
         if (__name_EndState.Index == 0) __name_EndState = new("EndState");
@@ -161,9 +135,6 @@ public partial class StateObject : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_BeginState;
-    /// <summary>
-    /// Function: BeginState
-    /// </summary>
     public unsafe virtual void BeginState(BmSDK.FName PreviousStateName)
     {
         if (__name_BeginState.Index == 0) __name_BeginState = new("BeginState");
@@ -175,9 +146,6 @@ public partial class StateObject : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_DumpStateStack;
-    /// <summary>
-    /// Function: DumpStateStack
-    /// </summary>
     public unsafe virtual void DumpStateStack()
     {
         if (__fn_DumpStateStack?.IsValid != true) __fn_DumpStateStack = this.FindFunction("DumpStateStack", true);
@@ -195,9 +163,6 @@ public partial class StateObject : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_PopState;
-    /// <summary>
-    /// Function: PopState
-    /// </summary>
     public unsafe virtual void PopState(bool bPopAll = default)
     {
         if (__fn_PopState?.IsValid != true) __fn_PopState = this.FindFunction("PopState", true);
@@ -216,9 +181,6 @@ public partial class StateObject : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_PushState;
-    /// <summary>
-    /// Function: PushState
-    /// </summary>
     public unsafe virtual void PushState(BmSDK.FName NewState, BmSDK.FName NewLabel = default)
     {
         if (__fn_PushState?.IsValid != true) __fn_PushState = this.FindFunction("PushState", true);
@@ -238,9 +200,6 @@ public partial class StateObject : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_GetStateName;
-    /// <summary>
-    /// Function: GetStateName
-    /// </summary>
     public unsafe virtual BmSDK.FName GetStateName()
     {
         if (__fn_GetStateName?.IsValid != true) __fn_GetStateName = this.FindFunction("GetStateName", true);
@@ -258,9 +217,6 @@ public partial class StateObject : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_IsChildState;
-    /// <summary>
-    /// Function: IsChildState
-    /// </summary>
     public unsafe virtual bool IsChildState(BmSDK.FName TestState, BmSDK.FName TestParentState)
     {
         if (__fn_IsChildState?.IsValid != true) __fn_IsChildState = this.FindFunction("IsChildState", true);
@@ -280,9 +236,6 @@ public partial class StateObject : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_IsInState;
-    /// <summary>
-    /// Function: IsInState
-    /// </summary>
     public unsafe virtual bool IsInState(BmSDK.FName TestState, bool bTestStateStack = default)
     {
         if (__fn_IsInState?.IsValid != true) __fn_IsInState = this.FindFunction("IsInState", true);
@@ -302,9 +255,6 @@ public partial class StateObject : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_GotoState;
-    /// <summary>
-    /// Function: GotoState
-    /// </summary>
     public unsafe virtual void GotoState(BmSDK.FName NewState = default, BmSDK.FName Label = default, bool bForceEvents = default, bool bKeepStack = default)
     {
         if (__fn_GotoState?.IsValid != true) __fn_GotoState = this.FindFunction("GotoState", true);
@@ -325,9 +275,6 @@ public partial class StateObject : BmSDK.GameObject, BmSDK.IGameObject
         return;
     }
 
-    /// <summary>
-    /// StructProperty: StateFrame
-    /// </summary>
     public unsafe System.IntPtr StateFrame
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<System.IntPtr>(Ptr + 44); }

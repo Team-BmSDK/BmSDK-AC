@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: NxForceFieldRadial<br/>
-/// (size = 520)
-/// (flags = 142606994)
-/// </summary>
 public partial class NxForceFieldRadial : BmSDK.Engine.NxForceField, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -80,7 +72,8 @@ public partial class NxForceFieldRadial : BmSDK.Engine.NxForceField, BmSDK.IGame
 
     private static BmSDK.FName __name_DoInitRBPhys;
     /// <summary>
-    /// Function: DoInitRBPhys
+    /// This is used to InitRBPhys for a dynamically spawned ForceField.
+    /// Used for starting RBPhsys on dyanmically spawned force fields. This will probably need to set some transient pointer to NULL
     /// </summary>
     public unsafe override void DoInitRBPhys()
     {
@@ -98,18 +91,12 @@ public partial class NxForceFieldRadial : BmSDK.Engine.NxForceField, BmSDK.IGame
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: Shape
-    /// </summary>
     public unsafe BmSDK.Engine.ForceFieldShape Shape
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.ForceFieldShape>(Ptr + 492); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 492); }
     }
 
-    /// <summary>
-    /// ComponentProperty: DrawComponent
-    /// </summary>
     public unsafe BmSDK.Engine.ActorComponent DrawComponent
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.ActorComponent>(Ptr + 496); }
@@ -117,7 +104,7 @@ public partial class NxForceFieldRadial : BmSDK.Engine.NxForceField, BmSDK.IGame
     }
 
     /// <summary>
-    /// FloatProperty: ForceStrength
+    /// Strength of the force applied by this actor. Positive forces are applied outwards.
     /// </summary>
     public unsafe float ForceStrength
     {
@@ -126,7 +113,7 @@ public partial class NxForceFieldRadial : BmSDK.Engine.NxForceField, BmSDK.IGame
     }
 
     /// <summary>
-    /// FloatProperty: ForceRadius
+    /// Radius of influence of the force.
     /// </summary>
     public unsafe float ForceRadius
     {
@@ -134,9 +121,6 @@ public partial class NxForceFieldRadial : BmSDK.Engine.NxForceField, BmSDK.IGame
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 504); }
     }
 
-    /// <summary>
-    /// FloatProperty: SelfRotationStrength
-    /// </summary>
     public unsafe float SelfRotationStrength
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 508); }
@@ -144,7 +128,7 @@ public partial class NxForceFieldRadial : BmSDK.Engine.NxForceField, BmSDK.IGame
     }
 
     /// <summary>
-    /// ByteProperty: ForceFalloff
+    /// Way in which the force falls off as objects are further away from the location.
     /// </summary>
     public unsafe BmSDK.Engine.PrimitiveComponent.ERadialImpulseFalloff ForceFalloff
     {
@@ -153,7 +137,7 @@ public partial class NxForceFieldRadial : BmSDK.Engine.NxForceField, BmSDK.IGame
     }
 
     /// <summary>
-    /// StructProperty: Kernel
+    /// custom force field kernel
     /// </summary>
     public unsafe System.IntPtr Kernel
     {

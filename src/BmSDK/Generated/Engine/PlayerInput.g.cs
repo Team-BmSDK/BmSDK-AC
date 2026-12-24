@@ -1,12 +1,8 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: PlayerInput<br/>
-/// (size = 356)
-/// (flags = 134217886)
+/// Object within playercontroller that manages player input.
+/// only spawned on client
 /// </summary>
 public partial class PlayerInput : BmSDK.Engine.Input, BmSDK.IGameObject
 {
@@ -80,7 +76,7 @@ public partial class PlayerInput : BmSDK.Engine.Input, BmSDK.IGameObject
 
     private static BmSDK.FName __name_PreClientTravel;
     /// <summary>
-    /// Function: PreClientTravel
+    /// The player controll will call this function directly before traveling
     /// </summary>
     public unsafe virtual void PreClientTravel(BmSDK.FString PendingURL, BmSDK.Engine.Actor.ETravelType TravelType, bool bIsSeamlessTravel)
     {
@@ -96,7 +92,7 @@ public partial class PlayerInput : BmSDK.Engine.Input, BmSDK.IGameObject
 
     private static BmSDK.FName __name_ClientInitInputSystem;
     /// <summary>
-    /// Function: ClientInitInputSystem
+    /// Called via replication to tell the Client to Init it's input system
     /// </summary>
     public unsafe virtual void ClientInitInputSystem()
     {
@@ -109,7 +105,7 @@ public partial class PlayerInput : BmSDK.Engine.Input, BmSDK.IGameObject
 
     private static BmSDK.FName __name_InitInputSystem;
     /// <summary>
-    /// Function: InitInputSystem
+    /// The player controller will call this function directly after creating the input system
     /// </summary>
     public unsafe virtual void InitInputSystem()
     {
@@ -122,8 +118,25 @@ public partial class PlayerInput : BmSDK.Engine.Input, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_SmoothMouse;
     /// <summary>
-    /// Function: SmoothMouse
+    /// Smooth mouse movement, because mouse sampling doesn't match up with tick time.
+    /// <br/>Note: if we got sample event for zero mouse samples (so we
+    /// didn't have to guess whether a 0 was caused by no sample occuring during the tick (at high frame rates) or because the mouse actually stopped)
     /// </summary>
+    /// <param name="aMouse">
+    /// is the mouse axis movement received from DirectInput
+    /// </param>
+    /// <param name="DeltaTime">
+    /// is the tick time
+    /// </param>
+    /// <param name="SampleCount">
+    /// is the number of mouse samples received from DirectInput
+    /// </param>
+    /// <param name="Index">
+    /// is 0 for X axis, 1 for Y axis
+    /// </param>
+    /// <returns>
+    /// the smoothed mouse axis movement
+    /// </returns>
     public unsafe virtual float SmoothMouse(float aMouse, float DeltaTime, out byte SampleCount, int Index)
     {
         if (__fn_SmoothMouse?.IsValid != true) __fn_SmoothMouse = this.FindFunction("SmoothMouse", true);
@@ -138,9 +151,6 @@ public partial class PlayerInput : BmSDK.Engine.Input, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_ClearSmoothing;
-    /// <summary>
-    /// Function: ClearSmoothing
-    /// </summary>
     public unsafe virtual void ClearSmoothing()
     {
         if (__fn_ClearSmoothing?.IsValid != true) __fn_ClearSmoothing = this.FindFunction("ClearSmoothing", true);
@@ -151,9 +161,6 @@ public partial class PlayerInput : BmSDK.Engine.Input, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_SmartJump;
-    /// <summary>
-    /// Function: SmartJump
-    /// </summary>
     public unsafe virtual void SmartJump()
     {
         if (__fn_SmartJump?.IsValid != true) __fn_SmartJump = this.FindFunction("SmartJump", true);
@@ -164,9 +171,6 @@ public partial class PlayerInput : BmSDK.Engine.Input, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_Jump;
-    /// <summary>
-    /// Function: Jump
-    /// </summary>
     public unsafe virtual void Jump()
     {
         if (__fn_Jump?.IsValid != true) __fn_Jump = this.FindFunction("Jump", true);
@@ -178,8 +182,13 @@ public partial class PlayerInput : BmSDK.Engine.Input, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_ProcessInputMatching;
     /// <summary>
-    /// Function: ProcessInputMatching
+    /// Iterates through all InputRequests on the PlayerController and
+    /// checks to see if a new input has been matched, or if the entire
+    /// match sequence should be reset.
     /// </summary>
+    /// <param name="DeltaTime">
+    /// time since last tick
+    /// </param>
     public unsafe virtual void ProcessInputMatching(float DeltaTime)
     {
         if (__fn_ProcessInputMatching?.IsValid != true) __fn_ProcessInputMatching = this.FindFunction("ProcessInputMatching", true);
@@ -192,7 +201,7 @@ public partial class PlayerInput : BmSDK.Engine.Input, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_CheckForDoubleClickMove;
     /// <summary>
-    /// Function: CheckForDoubleClickMove
+    /// check for double click move
     /// </summary>
     public unsafe virtual BmSDK.Engine.Actor.EDoubleClickDir CheckForDoubleClickMove(float DeltaTime)
     {
@@ -205,9 +214,6 @@ public partial class PlayerInput : BmSDK.Engine.Input, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_CatchDoubleClickInput;
-    /// <summary>
-    /// Function: CatchDoubleClickInput
-    /// </summary>
     public unsafe virtual void CatchDoubleClickInput()
     {
         if (__fn_CatchDoubleClickInput?.IsValid != true) __fn_CatchDoubleClickInput = this.FindFunction("CatchDoubleClickInput", true);
@@ -219,7 +225,7 @@ public partial class PlayerInput : BmSDK.Engine.Input, BmSDK.IGameObject
 
     private static BmSDK.FName __name__PlayerInput;
     /// <summary>
-    /// Function: PlayerInput
+    /// Postprocess the player's input.
     /// </summary>
     public unsafe virtual void _PlayerInput(float DeltaTime)
     {
@@ -232,9 +238,6 @@ public partial class PlayerInput : BmSDK.Engine.Input, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_AdjustMouseSensitivity;
-    /// <summary>
-    /// Function: AdjustMouseSensitivity
-    /// </summary>
     public unsafe virtual void AdjustMouseSensitivity(float FOVScale)
     {
         if (__fn_AdjustMouseSensitivity?.IsValid != true) __fn_AdjustMouseSensitivity = this.FindFunction("AdjustMouseSensitivity", true);
@@ -246,9 +249,6 @@ public partial class PlayerInput : BmSDK.Engine.Input, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_PostProcessInput;
-    /// <summary>
-    /// Function: PostProcessInput
-    /// </summary>
     public unsafe virtual void PostProcessInput(float DeltaTime)
     {
         if (__name_PostProcessInput.Index == 0) __name_PostProcessInput = new("PostProcessInput");
@@ -260,9 +260,6 @@ public partial class PlayerInput : BmSDK.Engine.Input, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_PreProcessInput;
-    /// <summary>
-    /// Function: PreProcessInput
-    /// </summary>
     public unsafe virtual void PreProcessInput(float DeltaTime)
     {
         if (__name_PreProcessInput.Index == 0) __name_PreProcessInput = new("PreProcessInput");
@@ -275,7 +272,7 @@ public partial class PlayerInput : BmSDK.Engine.Input, BmSDK.IGameObject
 
     private static BmSDK.FName __name_DrawHUD;
     /// <summary>
-    /// Function: DrawHUD
+    /// Hook called from HUD actor. Gives access to HUD and Canvas
     /// </summary>
     public unsafe virtual void DrawHUD(BmSDK.Engine.HUD H)
     {
@@ -288,9 +285,6 @@ public partial class PlayerInput : BmSDK.Engine.Input, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_SetSensitivity;
-    /// <summary>
-    /// Function: SetSensitivity
-    /// </summary>
     public unsafe virtual void SetSensitivity(float F)
     {
         if (__fn_SetSensitivity?.IsValid != true) __fn_SetSensitivity = this.FindFunction("SetSensitivity", true);
@@ -302,9 +296,6 @@ public partial class PlayerInput : BmSDK.Engine.Input, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_InvertTurn;
-    /// <summary>
-    /// Function: InvertTurn
-    /// </summary>
     public unsafe virtual bool InvertTurn()
     {
         if (__fn_InvertTurn?.IsValid != true) __fn_InvertTurn = this.FindFunction("InvertTurn", true);
@@ -315,9 +306,6 @@ public partial class PlayerInput : BmSDK.Engine.Input, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_InvertMouse;
-    /// <summary>
-    /// Function: InvertMouse
-    /// </summary>
     public unsafe virtual bool InvertMouse()
     {
         if (__fn_InvertMouse?.IsValid != true) __fn_InvertMouse = this.FindFunction("InvertMouse", true);
@@ -328,7 +316,7 @@ public partial class PlayerInput : BmSDK.Engine.Input, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bUsingGamepad
+    /// Player is giving input through a gamepad
     /// </summary>
     public unsafe bool bUsingGamepad
     {
@@ -337,7 +325,7 @@ public partial class PlayerInput : BmSDK.Engine.Input, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bInvertMouse
+    /// if true, mouse y axis is inverted from normal FPS mode
     /// </summary>
     public unsafe bool bInvertMouse
     {
@@ -346,7 +334,7 @@ public partial class PlayerInput : BmSDK.Engine.Input, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bInvertTurn
+    /// if true, mouse x axis is inverted from normal FPS mode
     /// </summary>
     public unsafe bool bInvertTurn
     {
@@ -354,72 +342,48 @@ public partial class PlayerInput : BmSDK.Engine.Input, BmSDK.IGameObject
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 204); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 204); }
     }
 
-    /// <summary>
-    /// BoolProperty: bWasForward
-    /// </summary>
     public unsafe bool bWasForward
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 204) & 8) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 204); var newMask = value ? (currentMask | 8) : (currentMask & ~8); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 204); }
     }
 
-    /// <summary>
-    /// BoolProperty: bWasBack
-    /// </summary>
     public unsafe bool bWasBack
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 204) & 16) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 204); var newMask = value ? (currentMask | 16) : (currentMask & ~16); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 204); }
     }
 
-    /// <summary>
-    /// BoolProperty: bWasLeft
-    /// </summary>
     public unsafe bool bWasLeft
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 204) & 32) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 204); var newMask = value ? (currentMask | 32) : (currentMask & ~32); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 204); }
     }
 
-    /// <summary>
-    /// BoolProperty: bWasRight
-    /// </summary>
     public unsafe bool bWasRight
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 204) & 64) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 204); var newMask = value ? (currentMask | 64) : (currentMask & ~64); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 204); }
     }
 
-    /// <summary>
-    /// BoolProperty: bEdgeForward
-    /// </summary>
     public unsafe bool bEdgeForward
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 204) & 128) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 204); var newMask = value ? (currentMask | 128) : (currentMask & ~128); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 204); }
     }
 
-    /// <summary>
-    /// BoolProperty: bEdgeBack
-    /// </summary>
     public unsafe bool bEdgeBack
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 204) & 256) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 204); var newMask = value ? (currentMask | 256) : (currentMask & ~256); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 204); }
     }
 
-    /// <summary>
-    /// BoolProperty: bEdgeLeft
-    /// </summary>
     public unsafe bool bEdgeLeft
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 204) & 512) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 204); var newMask = value ? (currentMask | 512) : (currentMask & ~512); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 204); }
     }
 
-    /// <summary>
-    /// BoolProperty: bEdgeRight
-    /// </summary>
     public unsafe bool bEdgeRight
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 204) & 1024) != 0; }
@@ -427,7 +391,7 @@ public partial class PlayerInput : BmSDK.Engine.Input, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bEnableMouseSmoothing
+    /// if true, mouse smoothing is enabled
     /// </summary>
     public unsafe bool bEnableMouseSmoothing
     {
@@ -436,7 +400,7 @@ public partial class PlayerInput : BmSDK.Engine.Input, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bEnableFOVScaling
+    /// Zoom Scaling
     /// </summary>
     public unsafe bool bEnableFOVScaling
     {
@@ -445,7 +409,7 @@ public partial class PlayerInput : BmSDK.Engine.Input, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bLockTurnUntilRelease
+    /// If TRUE turn input will be ignored until the stick is released
     /// </summary>
     public unsafe bool bLockTurnUntilRelease
     {
@@ -453,9 +417,6 @@ public partial class PlayerInput : BmSDK.Engine.Input, BmSDK.IGameObject
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 204); var newMask = value ? (currentMask | 8192) : (currentMask & ~8192); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 204); }
     }
 
-    /// <summary>
-    /// NameProperty: LastAxisKeyName
-    /// </summary>
     public unsafe BmSDK.FName LastAxisKeyName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 208); }
@@ -463,7 +424,7 @@ public partial class PlayerInput : BmSDK.Engine.Input, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: DoubleClickTimer
+    /// max double click interval for double click move
     /// </summary>
     public unsafe float DoubleClickTimer
     {
@@ -472,7 +433,7 @@ public partial class PlayerInput : BmSDK.Engine.Input, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: DoubleClickTime
+    /// stores time of first click for potential double click
     /// </summary>
     public unsafe float DoubleClickTime
     {
@@ -480,153 +441,102 @@ public partial class PlayerInput : BmSDK.Engine.Input, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 220); }
     }
 
-    /// <summary>
-    /// FloatProperty: MouseSensitivity
-    /// </summary>
     public unsafe float MouseSensitivity
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 224); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 224); }
     }
 
-    /// <summary>
-    /// FloatProperty: aBaseX
-    /// </summary>
     public unsafe float aBaseX
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 228); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 228); }
     }
 
-    /// <summary>
-    /// FloatProperty: aBaseY
-    /// </summary>
     public unsafe float aBaseY
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 232); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 232); }
     }
 
-    /// <summary>
-    /// FloatProperty: aBaseZ
-    /// </summary>
     public unsafe float aBaseZ
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 236); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 236); }
     }
 
-    /// <summary>
-    /// FloatProperty: aMouseX
-    /// </summary>
     public unsafe float aMouseX
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 240); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 240); }
     }
 
-    /// <summary>
-    /// FloatProperty: aMouseY
-    /// </summary>
     public unsafe float aMouseY
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 244); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 244); }
     }
 
-    /// <summary>
-    /// FloatProperty: aForward
-    /// </summary>
     public unsafe float aForward
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 248); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 248); }
     }
 
-    /// <summary>
-    /// FloatProperty: aTurn
-    /// </summary>
     public unsafe float aTurn
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 252); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 252); }
     }
 
-    /// <summary>
-    /// FloatProperty: aStrafe
-    /// </summary>
     public unsafe float aStrafe
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 256); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 256); }
     }
 
-    /// <summary>
-    /// FloatProperty: aUp
-    /// </summary>
     public unsafe float aUp
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 260); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 260); }
     }
 
-    /// <summary>
-    /// FloatProperty: aLookUp
-    /// </summary>
     public unsafe float aLookUp
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 264); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 264); }
     }
 
-    /// <summary>
-    /// FloatProperty: aRightAnalogTrigger
-    /// </summary>
     public unsafe float aRightAnalogTrigger
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 268); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 268); }
     }
 
-    /// <summary>
-    /// FloatProperty: aLeftAnalogTrigger
-    /// </summary>
     public unsafe float aLeftAnalogTrigger
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 272); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 272); }
     }
 
-    /// <summary>
-    /// FloatProperty: aPS3AccelX
-    /// </summary>
     public unsafe float aPS3AccelX
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 276); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 276); }
     }
 
-    /// <summary>
-    /// FloatProperty: aPS3AccelY
-    /// </summary>
     public unsafe float aPS3AccelY
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 280); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 280); }
     }
 
-    /// <summary>
-    /// FloatProperty: aPS3AccelZ
-    /// </summary>
     public unsafe float aPS3AccelZ
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 284); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 284); }
     }
 
-    /// <summary>
-    /// FloatProperty: aPS3Gyro
-    /// </summary>
     public unsafe float aPS3Gyro
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 288); }
@@ -634,7 +544,7 @@ public partial class PlayerInput : BmSDK.Engine.Input, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: RawJoyUp
+    /// Joypad left thumbstick, vertical axis. Range [-1,+1]
     /// </summary>
     public unsafe float RawJoyUp
     {
@@ -643,7 +553,7 @@ public partial class PlayerInput : BmSDK.Engine.Input, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: RawJoyRight
+    /// Joypad left thumbstick, horizontal axis. Range [-1,+1]
     /// </summary>
     public unsafe float RawJoyRight
     {
@@ -652,7 +562,7 @@ public partial class PlayerInput : BmSDK.Engine.Input, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: RawJoyLookRight
+    /// Joypad right thumbstick, horizontal axis. Range [-1,+1]
     /// </summary>
     public unsafe float RawJoyLookRight
     {
@@ -661,7 +571,7 @@ public partial class PlayerInput : BmSDK.Engine.Input, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: RawJoyLookUp
+    /// Joypad right thumbstick, vertical axis. Range [-1,+1]
     /// </summary>
     public unsafe float RawJoyLookUp
     {
@@ -670,7 +580,7 @@ public partial class PlayerInput : BmSDK.Engine.Input, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: MoveForwardSpeed
+    /// move forward speed scaling
     /// </summary>
     public unsafe float MoveForwardSpeed
     {
@@ -679,7 +589,7 @@ public partial class PlayerInput : BmSDK.Engine.Input, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: MoveStrafeSpeed
+    /// strafe speed scaling
     /// </summary>
     public unsafe float MoveStrafeSpeed
     {
@@ -688,7 +598,7 @@ public partial class PlayerInput : BmSDK.Engine.Input, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: LookRightScale
+    /// Yaw turn speed scaling
     /// </summary>
     public unsafe float LookRightScale
     {
@@ -697,7 +607,7 @@ public partial class PlayerInput : BmSDK.Engine.Input, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: LookUpScale
+    /// pitch turn speed scaling
     /// </summary>
     public unsafe float LookUpScale
     {
@@ -705,27 +615,18 @@ public partial class PlayerInput : BmSDK.Engine.Input, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 320); }
     }
 
-    /// <summary>
-    /// ByteProperty: bStrafe
-    /// </summary>
     public unsafe byte bStrafe
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<byte>(Ptr + 324); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 324); }
     }
 
-    /// <summary>
-    /// ByteProperty: bXAxis
-    /// </summary>
     public unsafe byte bXAxis
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<byte>(Ptr + 325); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 325); }
     }
 
-    /// <summary>
-    /// ByteProperty: bYAxis
-    /// </summary>
     public unsafe byte bYAxis
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<byte>(Ptr + 326); }
@@ -733,12 +634,12 @@ public partial class PlayerInput : BmSDK.Engine.Input, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// InlineArray{FloatProperty}: ZeroTime
+    /// How long received mouse movement has been zero.
     /// </summary>
     public InlineArray<float> ZeroTime => new(2, Ptr + 328, 4, this);
 
     /// <summary>
-    /// FloatProperty: ZeroTime
+    /// How long received mouse movement has been zero.
     /// </summary>
     public unsafe float ZeroTime_0
     {
@@ -746,7 +647,7 @@ public partial class PlayerInput : BmSDK.Engine.Input, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 328); }
     }
     /// <summary>
-    /// FloatProperty: ZeroTime
+    /// How long received mouse movement has been zero.
     /// </summary>
     public unsafe float ZeroTime_1
     {
@@ -755,12 +656,12 @@ public partial class PlayerInput : BmSDK.Engine.Input, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// InlineArray{FloatProperty}: SmoothedMouse
+    /// Current average mouse movement/sample
     /// </summary>
     public InlineArray<float> SmoothedMouse => new(2, Ptr + 336, 4, this);
 
     /// <summary>
-    /// FloatProperty: SmoothedMouse
+    /// Current average mouse movement/sample
     /// </summary>
     public unsafe float SmoothedMouse_0
     {
@@ -768,7 +669,7 @@ public partial class PlayerInput : BmSDK.Engine.Input, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 336); }
     }
     /// <summary>
-    /// FloatProperty: SmoothedMouse
+    /// Current average mouse movement/sample
     /// </summary>
     public unsafe float SmoothedMouse_1
     {
@@ -777,7 +678,7 @@ public partial class PlayerInput : BmSDK.Engine.Input, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// IntProperty: MouseSamples
+    /// Number of mouse samples since mouse movement has been zero
     /// </summary>
     public unsafe int MouseSamples
     {
@@ -786,7 +687,7 @@ public partial class PlayerInput : BmSDK.Engine.Input, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: MouseSamplingTotal
+    /// DirectInput's mouse sampling total time
     /// </summary>
     public unsafe float MouseSamplingTotal
     {
@@ -795,7 +696,7 @@ public partial class PlayerInput : BmSDK.Engine.Input, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: AutoUnlockTurnTime
+    /// Time remaining to disable bLockTurnUntilRelease
     /// </summary>
     public unsafe float AutoUnlockTurnTime
     {

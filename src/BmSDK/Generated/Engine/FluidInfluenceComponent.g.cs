@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: FluidInfluenceComponent<br/>
-/// (size = 500)
-/// (flags = 2290094226)
-/// </summary>
 public partial class FluidInfluenceComponent : BmSDK.Engine.PrimitiveComponent, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,7 +71,7 @@ public partial class FluidInfluenceComponent : BmSDK.Engine.PrimitiveComponent, 
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// BoolProperty: bActive
+    /// Whether the effect is active and applying forces to the fluid.
     /// </summary>
     public unsafe bool bActive
     {
@@ -88,7 +80,7 @@ public partial class FluidInfluenceComponent : BmSDK.Engine.PrimitiveComponent, 
     }
 
     /// <summary>
-    /// BoolProperty: RaindropFillEntireFluid
+    /// Whether raindrops should fill the entire fluid (TRUE), or just in a circular area around the influenceactor (FALSE).
     /// </summary>
     public unsafe bool RaindropFillEntireFluid
     {
@@ -97,7 +89,7 @@ public partial class FluidInfluenceComponent : BmSDK.Engine.PrimitiveComponent, 
     }
 
     /// <summary>
-    /// BoolProperty: bIsToggleTriggered
+    /// The "toggle" Kismet event will set this to true, which will enable/disable the influence for 1 tick, then automatically go back to its previous state.
     /// </summary>
     public unsafe bool bIsToggleTriggered
     {
@@ -106,7 +98,7 @@ public partial class FluidInfluenceComponent : BmSDK.Engine.PrimitiveComponent, 
     }
 
     /// <summary>
-    /// ObjectProperty: FluidActor
+    /// If a specific FluidSurfaceActor is set, this influence won't automatically affect any other fluid and MaxDistance is ignored.
     /// </summary>
     public unsafe BmSDK.Engine.FluidSurfaceActor FluidActor
     {
@@ -115,7 +107,7 @@ public partial class FluidInfluenceComponent : BmSDK.Engine.PrimitiveComponent, 
     }
 
     /// <summary>
-    /// ByteProperty: InfluenceType
+    /// Type of fluid influence (a flow of waves, raindrops, or a single wave).
     /// </summary>
     public unsafe BmSDK.Engine.FluidInfluenceComponent.EInfluenceType InfluenceType
     {
@@ -124,7 +116,7 @@ public partial class FluidInfluenceComponent : BmSDK.Engine.PrimitiveComponent, 
     }
 
     /// <summary>
-    /// FloatProperty: MaxDistance
+    /// Maximum distance (from the fluid plane) from where this influence will affect a fluid.
     /// </summary>
     public unsafe float MaxDistance
     {
@@ -133,7 +125,7 @@ public partial class FluidInfluenceComponent : BmSDK.Engine.PrimitiveComponent, 
     }
 
     /// <summary>
-    /// FloatProperty: WaveStrength
+    /// Strength of the influencing force.
     /// </summary>
     public unsafe float WaveStrength
     {
@@ -142,7 +134,7 @@ public partial class FluidInfluenceComponent : BmSDK.Engine.PrimitiveComponent, 
     }
 
     /// <summary>
-    /// FloatProperty: WaveFrequency
+    /// Wave frequency (can be 0 for a standing wave).
     /// </summary>
     public unsafe float WaveFrequency
     {
@@ -151,7 +143,7 @@ public partial class FluidInfluenceComponent : BmSDK.Engine.PrimitiveComponent, 
     }
 
     /// <summary>
-    /// FloatProperty: WavePhase
+    /// Angular phase, in 0-360 degrees.
     /// </summary>
     public unsafe float WavePhase
     {
@@ -160,7 +152,7 @@ public partial class FluidInfluenceComponent : BmSDK.Engine.PrimitiveComponent, 
     }
 
     /// <summary>
-    /// FloatProperty: WaveRadius
+    /// Radius of the wave, in world space units.
     /// </summary>
     public unsafe float WaveRadius
     {
@@ -169,7 +161,7 @@ public partial class FluidInfluenceComponent : BmSDK.Engine.PrimitiveComponent, 
     }
 
     /// <summary>
-    /// FloatProperty: RaindropAreaRadius
+    /// Radius of the area where raindrops fall.
     /// </summary>
     public unsafe float RaindropAreaRadius
     {
@@ -178,7 +170,7 @@ public partial class FluidInfluenceComponent : BmSDK.Engine.PrimitiveComponent, 
     }
 
     /// <summary>
-    /// FloatProperty: RaindropRadius
+    /// Radius of each raindrop, in world space units.
     /// </summary>
     public unsafe float RaindropRadius
     {
@@ -187,7 +179,7 @@ public partial class FluidInfluenceComponent : BmSDK.Engine.PrimitiveComponent, 
     }
 
     /// <summary>
-    /// FloatProperty: RaindropStrength
+    /// Strength of each raindrop.
     /// </summary>
     public unsafe float RaindropStrength
     {
@@ -196,7 +188,7 @@ public partial class FluidInfluenceComponent : BmSDK.Engine.PrimitiveComponent, 
     }
 
     /// <summary>
-    /// FloatProperty: RaindropRate
+    /// Number of raindrops per second.
     /// </summary>
     public unsafe float RaindropRate
     {
@@ -205,7 +197,7 @@ public partial class FluidInfluenceComponent : BmSDK.Engine.PrimitiveComponent, 
     }
 
     /// <summary>
-    /// FloatProperty: FlowSpeed
+    /// How fast the flow moves thru the fluid, in world space units per second.
     /// </summary>
     public unsafe float FlowSpeed
     {
@@ -214,7 +206,7 @@ public partial class FluidInfluenceComponent : BmSDK.Engine.PrimitiveComponent, 
     }
 
     /// <summary>
-    /// IntProperty: FlowNumRipples
+    /// Number of flow ripples generated on the fluid surface.
     /// </summary>
     public unsafe int FlowNumRipples
     {
@@ -223,7 +215,7 @@ public partial class FluidInfluenceComponent : BmSDK.Engine.PrimitiveComponent, 
     }
 
     /// <summary>
-    /// FloatProperty: FlowSideMotionRadius
+    /// How much each flow ripple should oscillate sideways while moving down that flow direction.
     /// </summary>
     public unsafe float FlowSideMotionRadius
     {
@@ -232,7 +224,7 @@ public partial class FluidInfluenceComponent : BmSDK.Engine.PrimitiveComponent, 
     }
 
     /// <summary>
-    /// FloatProperty: FlowWaveRadius
+    /// Radius of each flow wave, in world space units.
     /// </summary>
     public unsafe float FlowWaveRadius
     {
@@ -241,7 +233,7 @@ public partial class FluidInfluenceComponent : BmSDK.Engine.PrimitiveComponent, 
     }
 
     /// <summary>
-    /// FloatProperty: FlowStrength
+    /// Strength of each wave ripple.
     /// </summary>
     public unsafe float FlowStrength
     {
@@ -250,7 +242,7 @@ public partial class FluidInfluenceComponent : BmSDK.Engine.PrimitiveComponent, 
     }
 
     /// <summary>
-    /// FloatProperty: FlowFrequency
+    /// Frequency of up/down and sideways motion of each ripple.
     /// </summary>
     public unsafe float FlowFrequency
     {
@@ -259,7 +251,7 @@ public partial class FluidInfluenceComponent : BmSDK.Engine.PrimitiveComponent, 
     }
 
     /// <summary>
-    /// FloatProperty: SphereOuterRadius
+    /// Outer radius of the 3D sphere. While inside this radius, the force will increase as it moves closer to the fluid plane.
     /// </summary>
     public unsafe float SphereOuterRadius
     {
@@ -268,7 +260,7 @@ public partial class FluidInfluenceComponent : BmSDK.Engine.PrimitiveComponent, 
     }
 
     /// <summary>
-    /// FloatProperty: SphereInnerRadius
+    /// Inner radius of the 3D sphere. While inside this radius, the force will decrease as it moves closer to the fluid plane.
     /// </summary>
     public unsafe float SphereInnerRadius
     {
@@ -277,7 +269,7 @@ public partial class FluidInfluenceComponent : BmSDK.Engine.PrimitiveComponent, 
     }
 
     /// <summary>
-    /// FloatProperty: SphereStrength
+    /// Strength of the force applied by the sphere.
     /// </summary>
     public unsafe float SphereStrength
     {
@@ -285,18 +277,12 @@ public partial class FluidInfluenceComponent : BmSDK.Engine.PrimitiveComponent, 
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 484); }
     }
 
-    /// <summary>
-    /// FloatProperty: CurrentAngle
-    /// </summary>
     public unsafe float CurrentAngle
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 488); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 488); }
     }
 
-    /// <summary>
-    /// FloatProperty: CurrentTimer
-    /// </summary>
     public unsafe float CurrentTimer
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 492); }
@@ -304,7 +290,7 @@ public partial class FluidInfluenceComponent : BmSDK.Engine.PrimitiveComponent, 
     }
 
     /// <summary>
-    /// ObjectProperty: CurrentFluidActor
+    /// The currently affected FluidSurfaceActor.
     /// </summary>
     public unsafe BmSDK.Engine.FluidSurfaceActor CurrentFluidActor
     {
@@ -312,9 +298,6 @@ public partial class FluidInfluenceComponent : BmSDK.Engine.PrimitiveComponent, 
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 496); }
     }
 
-    /// <summary>
-    /// Enum: EInfluenceType
-    /// </summary>
     public enum EInfluenceType : byte
     {
         Fluid_Flow = 0,

@@ -1,12 +1,10 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: Path_AvoidInEscapableNodes<br/>
-/// (size = 68)
-/// (flags = 134217874)
+/// - this constraint will throw out nodes which the pathing bot could get to, but not get away from. Normally this
+/// is not necessary as you're usually pathing somewhere so a node which you can't get out of is thrown out by A*, but if
+/// you're doing some sort of generic search (ie. for a node in range of something) you could end up with a node the bot can't
+/// escape from, thus causing him to be forever stuck.. this constraint will prevent that from happening
 /// </summary>
 public partial class Path_AvoidInEscapableNodes : BmSDK.Engine.PathConstraint, BmSDK.IGameObject
 {
@@ -79,9 +77,6 @@ public partial class Path_AvoidInEscapableNodes : BmSDK.Engine.PathConstraint, B
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_Recycle;
-    /// <summary>
-    /// Function: Recycle
-    /// </summary>
     public unsafe override void Recycle()
     {
         if (__name_Recycle.Index == 0) __name_Recycle = new("Recycle");
@@ -91,36 +86,24 @@ public partial class Path_AvoidInEscapableNodes : BmSDK.Engine.PathConstraint, B
         return;
     }
 
-    /// <summary>
-    /// IntProperty: Radius
-    /// </summary>
     public unsafe int Radius
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 52); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 52); }
     }
 
-    /// <summary>
-    /// IntProperty: Height
-    /// </summary>
     public unsafe int Height
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 56); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 56); }
     }
 
-    /// <summary>
-    /// IntProperty: MaxFallSpeed
-    /// </summary>
     public unsafe int MaxFallSpeed
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 60); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 60); }
     }
 
-    /// <summary>
-    /// IntProperty: MoveFlags
-    /// </summary>
     public unsafe int MoveFlags
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 64); }

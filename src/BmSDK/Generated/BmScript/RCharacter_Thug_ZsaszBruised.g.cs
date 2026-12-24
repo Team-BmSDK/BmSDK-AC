@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RCharacter_Thug_ZsaszBruised<br/>
-/// (size = 584)
-/// (flags = 18)
-/// </summary>
 public partial class RCharacter_Thug_ZsaszBruised : BmSDK.BmScript.RCharacter_Thug_Zsasz, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: ParticleModuleSpawnPerUnit<br/>
-/// (size = 100)
-/// (flags = 142610578)
-/// </summary>
 public partial class ParticleModuleSpawnPerUnit : BmSDK.Engine.ParticleModuleSpawnBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,7 +71,9 @@ public partial class ParticleModuleSpawnPerUnit : BmSDK.Engine.ParticleModuleSpa
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// FloatProperty: UnitScalar
+    /// The scalar to apply to the distance traveled.
+    /// The value from SpawnPerUnit is divided by this value to give the actual
+    /// number of particles per unit.
     /// </summary>
     public unsafe float UnitScalar
     {
@@ -88,13 +82,16 @@ public partial class ParticleModuleSpawnPerUnit : BmSDK.Engine.ParticleModuleSpa
     }
 
     /// <summary>
-    /// StructProperty: SpawnPerUnit
+    /// The amount to spawn per meter distribution.
+    /// The value is retrieved using the EmitterTime.
     /// </summary>
     public unsafe ref BmSDK.DistributionFloat.FRawDistributionFloat SpawnPerUnit
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.DistributionFloat.FRawDistributionFloat>(Ptr + 64);
 
     /// <summary>
-    /// BoolProperty: bIgnoreSpawnRateWhenMoving
+    /// If TRUE, process the default spawn rate when not moving...
+    /// When not moving, skip the default spawn rate.
+    /// If FALSE, return the bProcessSpawnRate setting.
     /// </summary>
     public unsafe bool bIgnoreSpawnRateWhenMoving
     {
@@ -103,7 +100,7 @@ public partial class ParticleModuleSpawnPerUnit : BmSDK.Engine.ParticleModuleSpa
     }
 
     /// <summary>
-    /// BoolProperty: bIgnoreMovementAlongX
+    /// If TRUE, ignore the X-component of the movement
     /// </summary>
     public unsafe bool bIgnoreMovementAlongX
     {
@@ -112,7 +109,7 @@ public partial class ParticleModuleSpawnPerUnit : BmSDK.Engine.ParticleModuleSpa
     }
 
     /// <summary>
-    /// BoolProperty: bIgnoreMovementAlongY
+    /// If TRUE, ignore the Y-component of the movement
     /// </summary>
     public unsafe bool bIgnoreMovementAlongY
     {
@@ -121,7 +118,7 @@ public partial class ParticleModuleSpawnPerUnit : BmSDK.Engine.ParticleModuleSpa
     }
 
     /// <summary>
-    /// BoolProperty: bIgnoreMovementAlongZ
+    /// If TRUE, ignore the Z-component of the movement
     /// </summary>
     public unsafe bool bIgnoreMovementAlongZ
     {
@@ -130,7 +127,8 @@ public partial class ParticleModuleSpawnPerUnit : BmSDK.Engine.ParticleModuleSpa
     }
 
     /// <summary>
-    /// FloatProperty: MovementTolerance
+    /// The tolerance for moving vs. not moving w.r.t. the bIgnoreSpawnRateWhenMoving flag.
+    /// Ie, if (DistanceMoved &lt; (UnitScalar x MovementTolerance)) then consider it not moving.
     /// </summary>
     public unsafe float MovementTolerance
     {

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: ParticleModuleVelocity<br/>
-/// (size = 116)
-/// (flags = 142610578)
-/// </summary>
 public partial class ParticleModuleVelocity : BmSDK.Engine.ParticleModuleVelocityBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,13 +71,16 @@ public partial class ParticleModuleVelocity : BmSDK.Engine.ParticleModuleVelocit
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// StructProperty: StartVelocity
+    /// The velocity to apply to a particle when it is spawned.
+    /// Value is retrieved using the EmitterTime of the emitter.
     /// </summary>
     public unsafe ref BmSDK.DistributionVector.FRawDistributionVector StartVelocity
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.DistributionVector.FRawDistributionVector>(Ptr + 60);
 
     /// <summary>
-    /// StructProperty: StartVelocityRadial
+    /// The velocity to apply to a particle along its radial direction.
+    /// Direction is determined by subtracting the location of the emitter from the particle location at spawn.
+    /// Value is retrieved using the EmitterTime of the emitter.
     /// </summary>
     public unsafe ref BmSDK.DistributionFloat.FRawDistributionFloat StartVelocityRadial
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.DistributionFloat.FRawDistributionFloat>(Ptr + 88);

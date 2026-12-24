@@ -1,12 +1,8 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: InterpActor_ForCinematic<br/>
-/// (size = 528)
-/// (flags = 8389138)
+/// This actor is meant to be used by Matinee for all of the usage scenerios where you have an invisible
+/// InterpActor moving around some track that the camera is eventually attached to.
 /// </summary>
 public partial class InterpActor_ForCinematic : BmSDK.Engine.InterpActor, BmSDK.IGameObject
 {

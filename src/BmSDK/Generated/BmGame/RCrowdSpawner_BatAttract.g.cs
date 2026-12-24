@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RCrowdSpawner_BatAttract<br/>
-/// (size = 520)
-/// (flags = 8388626)
-/// </summary>
 public partial class RCrowdSpawner_BatAttract : BmSDK.BmGame.RCrowdSpawner_XPBats, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RCrowdSpawner_BatAttract : BmSDK.BmGame.RCrowdSpawner_XPBat
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_SpawnCrowd;
-    /// <summary>
-    /// Function: SpawnCrowd
-    /// </summary>
     public unsafe override void SpawnCrowd(int NumToSpawn, int NewFlockID = default, BmSDK.BmGame.RCrowdSequence NewCrowdSequence = default)
     {
         if (__name_SpawnCrowd.Index == 0) __name_SpawnCrowd = new("SpawnCrowd");

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RDmgType_Batarang<br/>
-/// (size = 120)
-/// (flags = 18)
-/// </summary>
 public partial class RDmgType_Batarang : BmSDK.BmGame.RDamageType, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

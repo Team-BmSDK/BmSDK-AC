@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.WinDrv;
 
-/// <summary>
-/// Class: WindowsClient<br/>
-/// (size = 500)
-/// (flags = 268435596)
-/// </summary>
 public partial class WindowsClient : BmSDK.Engine.Client, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

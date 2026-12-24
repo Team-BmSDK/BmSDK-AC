@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RRbStealthTakeDownStage_LedgeAttack_Harley<br/>
-/// (size = 1032)
-/// (flags = 8388626)
-/// </summary>
 public partial class RRbStealthTakeDownStage_LedgeAttack_Harley : BmSDK.BmScript.RRbStealthTakeDownStage_RailingAttack_Harley, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

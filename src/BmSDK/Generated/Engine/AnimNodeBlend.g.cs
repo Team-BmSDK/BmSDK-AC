@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: AnimNodeBlend<br/>
-/// (size = 244)
-/// (flags = 144703634)
-/// </summary>
 public partial class AnimNodeBlend : BmSDK.Engine.AnimNodeBlendBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -80,8 +72,15 @@ public partial class AnimNodeBlend : BmSDK.Engine.AnimNodeBlendBase, BmSDK.IGame
 
     private static BmSDK.FName __name_SetBlendTarget;
     /// <summary>
-    /// Function: SetBlendTarget
+    /// Set desired balance of this blend.
     /// </summary>
+    /// <param name="BlendTarget">
+    /// Target amount of weight to put on Children(1) (second child). Between 0.0 and 1.0.
+    /// <br/>1.0 means take all animation from second child.
+    /// </param>
+    /// <param name="BlendTime">
+    /// How long to take to get to BlendTarget.
+    /// </param>
     public unsafe virtual void SetBlendTarget(float BlendTarget, float BlendTime)
     {
         if (__name_SetBlendTarget.Index == 0) __name_SetBlendTarget = new("SetBlendTarget");
@@ -100,18 +99,12 @@ public partial class AnimNodeBlend : BmSDK.Engine.AnimNodeBlendBase, BmSDK.IGame
         return;
     }
 
-    /// <summary>
-    /// FloatProperty: Child2Weight
-    /// </summary>
     public unsafe float Child2Weight
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 228); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 228); }
     }
 
-    /// <summary>
-    /// FloatProperty: Child2WeightTarget
-    /// </summary>
     public unsafe float Child2WeightTarget
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 232); }
@@ -119,7 +112,7 @@ public partial class AnimNodeBlend : BmSDK.Engine.AnimNodeBlendBase, BmSDK.IGame
     }
 
     /// <summary>
-    /// FloatProperty: BlendTimeToGo
+    /// Seconds
     /// </summary>
     public unsafe float BlendTimeToGo
     {
@@ -128,7 +121,9 @@ public partial class AnimNodeBlend : BmSDK.Engine.AnimNodeBlendBase, BmSDK.IGame
     }
 
     /// <summary>
-    /// BoolProperty: bSkipBlendWhenNotRendered
+    /// if TRUE, do not blend when the Skeletal Mesh is not visible.
+    /// Optimization to save on blending time when meshes are not rendered.
+    /// Instant switch instead.
     /// </summary>
     public unsafe bool bSkipBlendWhenNotRendered
     {

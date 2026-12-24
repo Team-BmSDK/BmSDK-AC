@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: NxCylindricalForceFieldCapsule<br/>
-/// (size = 540)
-/// (flags = 142606994)
-/// </summary>
 public partial class NxCylindricalForceFieldCapsule : BmSDK.Engine.NxCylindricalForceField, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -80,7 +72,8 @@ public partial class NxCylindricalForceFieldCapsule : BmSDK.Engine.NxCylindrical
 
     private static BmSDK.FName __name_DoInitRBPhys;
     /// <summary>
-    /// Function: DoInitRBPhys
+    /// This is used to InitRBPhys for a dynamically spawned ForceField.
+    /// Used for starting RBPhsys on dyanmically spawned force fields. This will probably need to set some transient pointer to NULL
     /// </summary>
     public unsafe override void DoInitRBPhys()
     {
@@ -99,7 +92,7 @@ public partial class NxCylindricalForceFieldCapsule : BmSDK.Engine.NxCylindrical
     }
 
     /// <summary>
-    /// ComponentProperty: RenderComponent
+    /// Used to preview the radius of the force.
     /// </summary>
     public unsafe BmSDK.Engine.DrawCapsuleComponent RenderComponent
     {

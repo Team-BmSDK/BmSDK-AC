@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: SkelControlSingleBone<br/>
-/// (size = 220)
-/// (flags = 142606482)
+/// Simple controller that replaces or adds to the translation/rotation of a single bone.
 /// </summary>
 public partial class SkelControlSingleBone : BmSDK.Engine.SkelControlBase, BmSDK.IGameObject
 {
@@ -79,7 +74,7 @@ public partial class SkelControlSingleBone : BmSDK.Engine.SkelControlBase, BmSDK
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// BoolProperty: bApplyTranslation
+    /// Whether to modify the translation of this bone.
     /// </summary>
     public unsafe bool bApplyTranslation
     {
@@ -88,7 +83,7 @@ public partial class SkelControlSingleBone : BmSDK.Engine.SkelControlBase, BmSDK
     }
 
     /// <summary>
-    /// BoolProperty: bApplyRotation
+    /// Whether to modify the translation of this bone.
     /// </summary>
     public unsafe bool bApplyRotation
     {
@@ -97,7 +92,7 @@ public partial class SkelControlSingleBone : BmSDK.Engine.SkelControlBase, BmSDK
     }
 
     /// <summary>
-    /// BoolProperty: bAddTranslation
+    /// If false, replaces rotation with BoneRotation. If true, adds to existing rotation.
     /// </summary>
     public unsafe bool bAddTranslation
     {
@@ -106,7 +101,7 @@ public partial class SkelControlSingleBone : BmSDK.Engine.SkelControlBase, BmSDK
     }
 
     /// <summary>
-    /// BoolProperty: bAddRotation
+    /// If false, replaces rotation with BoneRotation. If true, adds to existing rotation.
     /// </summary>
     public unsafe bool bAddRotation
     {
@@ -115,7 +110,7 @@ public partial class SkelControlSingleBone : BmSDK.Engine.SkelControlBase, BmSDK
     }
 
     /// <summary>
-    /// BoolProperty: bRemoveMeshRotation
+    /// If bAddRotation and BCS_WorldSpace, then remove mesh relative rotation
     /// </summary>
     public unsafe bool bRemoveMeshRotation
     {
@@ -124,13 +119,13 @@ public partial class SkelControlSingleBone : BmSDK.Engine.SkelControlBase, BmSDK
     }
 
     /// <summary>
-    /// StructProperty: BoneTranslation
+    /// New translation of bone to apply.
     /// </summary>
     public unsafe ref System.Numerics.Vector3 BoneTranslation
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 176);
 
     /// <summary>
-    /// ByteProperty: BoneTranslationSpace
+    /// Reference frame to apply BoneTranslation in.
     /// </summary>
     public unsafe BmSDK.Engine.SkelControlBase.EBoneControlSpace BoneTranslationSpace
     {
@@ -139,7 +134,7 @@ public partial class SkelControlSingleBone : BmSDK.Engine.SkelControlBase, BmSDK
     }
 
     /// <summary>
-    /// ByteProperty: BoneRotationSpace
+    /// Reference frame to apply BoneRotation in.
     /// </summary>
     public unsafe BmSDK.Engine.SkelControlBase.EBoneControlSpace BoneRotationSpace
     {
@@ -148,7 +143,7 @@ public partial class SkelControlSingleBone : BmSDK.Engine.SkelControlBase, BmSDK
     }
 
     /// <summary>
-    /// NameProperty: TranslationSpaceBoneName
+    /// Name of bone used if BoneTranslationSpace is BCS_OtherBoneSpace.
     /// </summary>
     public unsafe BmSDK.FName TranslationSpaceBoneName
     {
@@ -157,13 +152,13 @@ public partial class SkelControlSingleBone : BmSDK.Engine.SkelControlBase, BmSDK
     }
 
     /// <summary>
-    /// StructProperty: BoneRotation
+    /// New rotation of bone to apply.
     /// </summary>
     public unsafe ref BmSDK.Rotator BoneRotation
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Rotator>(Ptr + 200);
 
     /// <summary>
-    /// NameProperty: RotationSpaceBoneName
+    /// Name of bone used if BoneRotationSpace is BCS_OtherBoneSpace.
     /// </summary>
     public unsafe BmSDK.FName RotationSpaceBoneName
     {

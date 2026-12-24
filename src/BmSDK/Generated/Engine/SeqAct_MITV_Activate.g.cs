@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: SeqAct_MITV_Activate<br/>
-/// (size = 208)
-/// (flags = 8210)
-/// </summary>
 public partial class SeqAct_MITV_Activate : BmSDK.Engine.SequenceAction, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -80,7 +72,7 @@ public partial class SeqAct_MITV_Activate : BmSDK.Engine.SequenceAction, BmSDK.I
 
     private static BmSDK.FName __name_Activated;
     /// <summary>
-    /// Function: Activated
+    /// Called when this event is activated.
     /// </summary>
     public unsafe override void Activated()
     {
@@ -92,9 +84,6 @@ public partial class SeqAct_MITV_Activate : BmSDK.Engine.SequenceAction, BmSDK.I
     }
 
     private static BmSDK.Function __fn_GetObjClassVersion;
-    /// <summary>
-    /// Function: GetObjClassVersion
-    /// </summary>
     public unsafe static int GetObjClassVersion()
     {
         if (__fn_GetObjClassVersion?.IsValid != true) __fn_GetObjClassVersion = StaticClass().DefaultObject.FindFunction("GetObjClassVersion", true);
@@ -105,7 +94,7 @@ public partial class SeqAct_MITV_Activate : BmSDK.Engine.SequenceAction, BmSDK.I
     }
 
     /// <summary>
-    /// FloatProperty: DurationOfMITV
+    /// This is how long this MITV should last
     /// </summary>
     public unsafe float DurationOfMITV
     {

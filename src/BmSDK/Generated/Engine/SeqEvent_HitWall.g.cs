@@ -1,12 +1,8 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: SeqEvent_HitWall<br/>
-/// (size = 228)
-/// (flags = 18)
+/// Activated when an actor hits a wall
+/// Originator: the actor that owns this event
 /// </summary>
 public partial class SeqEvent_HitWall : BmSDK.Engine.SequenceEvent, BmSDK.IGameObject
 {

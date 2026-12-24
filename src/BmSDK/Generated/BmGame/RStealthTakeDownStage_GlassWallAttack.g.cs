@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RStealthTakeDownStage_GlassWallAttack<br/>
-/// (size = 1224)
-/// (flags = 8388626)
-/// </summary>
 public partial class RStealthTakeDownStage_GlassWallAttack : BmSDK.BmGame.RStealthTakeDownStage, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RStealthTakeDownStage_GlassWallAttack : BmSDK.BmGame.RSteal
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_FinaleCamera;
-    /// <summary>
-    /// Function: FinaleCamera
-    /// </summary>
     public unsafe override void FinaleCamera()
     {
         if (__name_FinaleCamera.Index == 0) __name_FinaleCamera = new("FinaleCamera");
@@ -92,9 +81,6 @@ public partial class RStealthTakeDownStage_GlassWallAttack : BmSDK.BmGame.RSteal
     }
 
     private static BmSDK.Function __fn_HandleBreakWall;
-    /// <summary>
-    /// Function: HandleBreakWall
-    /// </summary>
     public unsafe virtual void HandleBreakWall(BmSDK.Engine.FracturedStaticMeshActor FractureWindow, System.Numerics.Vector3 Loc, System.Numerics.Vector3 Direction)
     {
         if (__fn_HandleBreakWall?.IsValid != true) __fn_HandleBreakWall = this.FindFunction("HandleBreakWall", true);
@@ -108,9 +94,6 @@ public partial class RStealthTakeDownStage_GlassWallAttack : BmSDK.BmGame.RSteal
     }
 
     private static BmSDK.Function __fn_BreakWall;
-    /// <summary>
-    /// Function: BreakWall
-    /// </summary>
     public unsafe virtual void BreakWall()
     {
         if (__fn_BreakWall?.IsValid != true) __fn_BreakWall = this.FindFunction("BreakWall", true);
@@ -121,9 +104,6 @@ public partial class RStealthTakeDownStage_GlassWallAttack : BmSDK.BmGame.RSteal
     }
 
     private static BmSDK.Function __fn_PlayCameraAnim;
-    /// <summary>
-    /// Function: PlayCameraAnim
-    /// </summary>
     public unsafe virtual void PlayCameraAnim(BmSDK.FName AnimName, bool bCamMirrored, BmSDK.Engine.Actor CameraCollisionTarget, float FOV = default, System.Numerics.Vector3 CollisionTargetPos = default, bool bHardCut = default)
     {
         if (__fn_PlayCameraAnim?.IsValid != true) __fn_PlayCameraAnim = this.FindFunction("PlayCameraAnim", true);
@@ -140,9 +120,6 @@ public partial class RStealthTakeDownStage_GlassWallAttack : BmSDK.BmGame.RSteal
     }
 
     private static BmSDK.Function __fn_BackToPlayerCamera;
-    /// <summary>
-    /// Function: BackToPlayerCamera
-    /// </summary>
     public unsafe virtual void BackToPlayerCamera()
     {
         if (__fn_BackToPlayerCamera?.IsValid != true) __fn_BackToPlayerCamera = this.FindFunction("BackToPlayerCamera", true);
@@ -153,9 +130,6 @@ public partial class RStealthTakeDownStage_GlassWallAttack : BmSDK.BmGame.RSteal
     }
 
     private static BmSDK.Function __fn_CameraCut;
-    /// <summary>
-    /// Function: CameraCut
-    /// </summary>
     public unsafe virtual void CameraCut()
     {
         if (__fn_CameraCut?.IsValid != true) __fn_CameraCut = this.FindFunction("CameraCut", true);
@@ -166,9 +140,6 @@ public partial class RStealthTakeDownStage_GlassWallAttack : BmSDK.BmGame.RSteal
     }
 
     private static BmSDK.Function __fn_StartCamera;
-    /// <summary>
-    /// Function: StartCamera
-    /// </summary>
     public unsafe virtual void StartCamera()
     {
         if (__fn_StartCamera?.IsValid != true) __fn_StartCamera = this.FindFunction("StartCamera", true);
@@ -179,9 +150,6 @@ public partial class RStealthTakeDownStage_GlassWallAttack : BmSDK.BmGame.RSteal
     }
 
     private static BmSDK.Function __fn_PlayCameraPhase;
-    /// <summary>
-    /// Function: PlayCameraPhase
-    /// </summary>
     public unsafe virtual void PlayCameraPhase(int Index)
     {
         if (__fn_PlayCameraPhase?.IsValid != true) __fn_PlayCameraPhase = this.FindFunction("PlayCameraPhase", true);
@@ -193,9 +161,6 @@ public partial class RStealthTakeDownStage_GlassWallAttack : BmSDK.BmGame.RSteal
     }
 
     private static BmSDK.FName __name_End;
-    /// <summary>
-    /// Function: End
-    /// </summary>
     public unsafe override void End(bool bLastStage = default)
     {
         if (__name_End.Index == 0) __name_End = new("End");
@@ -207,9 +172,6 @@ public partial class RStealthTakeDownStage_GlassWallAttack : BmSDK.BmGame.RSteal
     }
 
     private static BmSDK.FName __name_Begin;
-    /// <summary>
-    /// Function: Begin
-    /// </summary>
     public unsafe override void Begin()
     {
         if (__name_Begin.Index == 0) __name_Begin = new("Begin");
@@ -220,9 +182,6 @@ public partial class RStealthTakeDownStage_GlassWallAttack : BmSDK.BmGame.RSteal
     }
 
     private static BmSDK.FName __name_OverrideChosenAnim;
-    /// <summary>
-    /// Function: OverrideChosenAnim
-    /// </summary>
     public unsafe override void OverrideChosenAnim(out int Anim)
     {
         if (__name_OverrideChosenAnim.Index == 0) __name_OverrideChosenAnim = new("OverrideChosenAnim");
@@ -234,9 +193,6 @@ public partial class RStealthTakeDownStage_GlassWallAttack : BmSDK.BmGame.RSteal
     }
 
     private static BmSDK.FName __name_GetStageAnim;
-    /// <summary>
-    /// Function: GetStageAnim
-    /// </summary>
     public unsafe override int GetStageAnim()
     {
         if (__name_GetStageAnim.Index == 0) __name_GetStageAnim = new("GetStageAnim");
@@ -247,9 +203,6 @@ public partial class RStealthTakeDownStage_GlassWallAttack : BmSDK.BmGame.RSteal
     }
 
     private static BmSDK.Function __fn_StopXray;
-    /// <summary>
-    /// Function: StopXray
-    /// </summary>
     public unsafe virtual void StopXray(BmSDK.BmGame.RPlayerController lPC)
     {
         if (__fn_StopXray?.IsValid != true) __fn_StopXray = this.FindFunction("StopXray", true);
@@ -261,9 +214,6 @@ public partial class RStealthTakeDownStage_GlassWallAttack : BmSDK.BmGame.RSteal
     }
 
     private static BmSDK.FName __name_GetReferencePosition;
-    /// <summary>
-    /// Function: GetReferencePosition
-    /// </summary>
     public unsafe override void GetReferencePosition(out System.Numerics.Vector3 ReferencePosition, out BmSDK.Rotator ReferenceRotation)
     {
         if (__name_GetReferencePosition.Index == 0) __name_GetReferencePosition = new("GetReferencePosition");
@@ -276,9 +226,6 @@ public partial class RStealthTakeDownStage_GlassWallAttack : BmSDK.BmGame.RSteal
     }
 
     private static BmSDK.Function __fn_AlignWithWall;
-    /// <summary>
-    /// Function: AlignWithWall
-    /// </summary>
     public unsafe virtual void AlignWithWall(out System.Numerics.Vector3 BestPoint)
     {
         if (__fn_AlignWithWall?.IsValid != true) __fn_AlignWithWall = this.FindFunction("AlignWithWall", true);
@@ -289,15 +236,9 @@ public partial class RStealthTakeDownStage_GlassWallAttack : BmSDK.BmGame.RSteal
         return;
     }
 
-    /// <summary>
-    /// Struct: FWallAttackStageInfo
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 12)]
     public partial record struct FWallAttackStageInfo
     {
-        /// <summary>
-        /// ArrayProperty: AnimInfos
-        /// </summary>
         public unsafe BmSDK.TArray<BmSDK.BmGame.RStealthTakeDownStage_GlassWallAttack.FWallAttackAnimInfo> AnimInfos
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RStealthTakeDownStage_GlassWallAttack.FWallAttackAnimInfo>>(Ptr + 0); }; }
@@ -305,24 +246,15 @@ public partial class RStealthTakeDownStage_GlassWallAttack : BmSDK.BmGame.RSteal
         }
     }
 
-    /// <summary>
-    /// Struct: FWallAttackAnimInfo
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 24)]
     public partial record struct FWallAttackAnimInfo
     {
-        /// <summary>
-        /// ArrayProperty: CameraCollisionOptions
-        /// </summary>
         public unsafe BmSDK.TArray<BmSDK.BmGame.RStealthTakeDownStage_GlassWallAttack.CameraCollisionOption> CameraCollisionOptions
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RStealthTakeDownStage_GlassWallAttack.CameraCollisionOption>>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// ArrayProperty: CameraAnims
-        /// </summary>
         public unsafe BmSDK.TArray<BmSDK.FName> CameraAnims
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.FName>>(Ptr + 12); }; }
@@ -330,9 +262,6 @@ public partial class RStealthTakeDownStage_GlassWallAttack : BmSDK.BmGame.RSteal
         }
     }
 
-    /// <summary>
-    /// Enum: CameraCollisionOption
-    /// </summary>
     public enum CameraCollisionOption : byte
     {
         CCO_None = 0,
@@ -341,105 +270,66 @@ public partial class RStealthTakeDownStage_GlassWallAttack : BmSDK.BmGame.RSteal
         CCO_MAX = 3,
     }
 
-    /// <summary>
-    /// StructProperty: StartLoc
-    /// </summary>
     public unsafe ref BmSDK.BmGame.RPawnPlayer.FEnvironmentSpecialMoveLocator StartLoc
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.BmGame.RPawnPlayer.FEnvironmentSpecialMoveLocator>(Ptr + 1032);
 
-    /// <summary>
-    /// ObjectProperty: Player
-    /// </summary>
     public unsafe BmSDK.BmGame.RPawnPlayer Player
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPawnPlayer>(Ptr + 1144); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1144); }
     }
 
-    /// <summary>
-    /// ObjectProperty: PlayerController
-    /// </summary>
     public unsafe BmSDK.BmGame.RPlayerController PlayerController
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPlayerController>(Ptr + 1148); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1148); }
     }
 
-    /// <summary>
-    /// ObjectProperty: Wall
-    /// </summary>
     public unsafe BmSDK.BmGame.RFractureWallBase Wall
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RFractureWallBase>(Ptr + 1152); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1152); }
     }
 
-    /// <summary>
-    /// BoolProperty: bOldWallSuppressFullAIEvent
-    /// </summary>
     public unsafe bool bOldWallSuppressFullAIEvent
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1156) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1156); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 1156); }
     }
 
-    /// <summary>
-    /// BoolProperty: bPlayingCamera
-    /// </summary>
     public unsafe bool bPlayingCamera
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1156) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1156); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 1156); }
     }
 
-    /// <summary>
-    /// BoolProperty: bSupportNon128Animation
-    /// </summary>
     public unsafe bool bSupportNon128Animation
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1156) & 4) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1156); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 1156); }
     }
 
-    /// <summary>
-    /// StructProperty: StartPlayerPosition
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 StartPlayerPosition
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 1160);
 
-    /// <summary>
-    /// StructProperty: StartVictimPosition
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 StartVictimPosition
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 1172);
 
-    /// <summary>
-    /// StructProperty: CameraRootLocation
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 CameraRootLocation
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 1184);
 
-    /// <summary>
-    /// IntProperty: CameraPhase
-    /// </summary>
     public unsafe int CameraPhase
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1196); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1196); }
     }
 
-    /// <summary>
-    /// ArrayProperty: WallAttackStageInfos
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.BmGame.RStealthTakeDownStage_GlassWallAttack.FWallAttackStageInfo> WallAttackStageInfos
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RStealthTakeDownStage_GlassWallAttack.FWallAttackStageInfo>>(Ptr + 1200); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1200); }
     }
 
-    /// <summary>
-    /// StructProperty: WallAttackStage
-    /// </summary>
     public unsafe ref BmSDK.BmGame.RStealthTakeDownStage_GlassWallAttack.FWallAttackStageInfo WallAttackStage
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.BmGame.RStealthTakeDownStage_GlassWallAttack.FWallAttackStageInfo>(Ptr + 1212);
 }

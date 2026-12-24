@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RDisruptableObjectDoor<br/>
-/// (size = 488)
-/// (flags = 142606482)
-/// </summary>
 public partial class RDisruptableObjectDoor : BmSDK.Engine.Actor, BmSDK.Engine.Interface_NavMeshPathObstacle, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RDisruptableObjectDoor : BmSDK.Engine.Actor, BmSDK.Engine.I
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_PlayShockedSound;
-    /// <summary>
-    /// Function: PlayShockedSound
-    /// </summary>
     public unsafe virtual void PlayShockedSound()
     {
         if (__name_PlayShockedSound.Index == 0) __name_PlayShockedSound = new("PlayShockedSound");
@@ -92,9 +81,6 @@ public partial class RDisruptableObjectDoor : BmSDK.Engine.Actor, BmSDK.Engine.I
     }
 
     private static BmSDK.Function __fn_GetHitNormal;
-    /// <summary>
-    /// Function: GetHitNormal
-    /// </summary>
     public unsafe virtual System.Numerics.Vector3 GetHitNormal(System.Numerics.Vector3 TestLocation)
     {
         if (__fn_GetHitNormal?.IsValid != true) __fn_GetHitNormal = this.FindFunction("GetHitNormal", true);
@@ -106,9 +92,6 @@ public partial class RDisruptableObjectDoor : BmSDK.Engine.Actor, BmSDK.Engine.I
     }
 
     private static BmSDK.FName __name_PreStreamOut;
-    /// <summary>
-    /// Function: PreStreamOut
-    /// </summary>
     public unsafe override void PreStreamOut()
     {
         if (__name_PreStreamOut.Index == 0) __name_PreStreamOut = new("PreStreamOut");
@@ -119,9 +102,6 @@ public partial class RDisruptableObjectDoor : BmSDK.Engine.Actor, BmSDK.Engine.I
     }
 
     private static BmSDK.FName __name_Destroyed;
-    /// <summary>
-    /// Function: Destroyed
-    /// </summary>
     public unsafe override void Destroyed()
     {
         if (__name_Destroyed.Index == 0) __name_Destroyed = new("Destroyed");
@@ -132,9 +112,6 @@ public partial class RDisruptableObjectDoor : BmSDK.Engine.Actor, BmSDK.Engine.I
     }
 
     private static BmSDK.Function __fn_SetSplitNavMesh;
-    /// <summary>
-    /// Function: SetSplitNavMesh
-    /// </summary>
     public unsafe virtual void SetSplitNavMesh(bool bSplit)
     {
         if (__fn_SetSplitNavMesh?.IsValid != true) __fn_SetSplitNavMesh = this.FindFunction("SetSplitNavMesh", true);
@@ -153,9 +130,6 @@ public partial class RDisruptableObjectDoor : BmSDK.Engine.Actor, BmSDK.Engine.I
     }
 
     private static BmSDK.Function __fn_CalcCharge;
-    /// <summary>
-    /// Function: CalcCharge
-    /// </summary>
     public unsafe virtual float CalcCharge(System.Numerics.Vector3 InLoc, out float Dist)
     {
         if (__fn_CalcCharge?.IsValid != true) __fn_CalcCharge = this.FindFunction("CalcCharge", true);
@@ -175,9 +149,6 @@ public partial class RDisruptableObjectDoor : BmSDK.Engine.Actor, BmSDK.Engine.I
     }
 
     private static BmSDK.FName __name_StopExtraEffects;
-    /// <summary>
-    /// Function: StopExtraEffects
-    /// </summary>
     public unsafe virtual void StopExtraEffects(bool IsBats = default)
     {
         if (__name_StopExtraEffects.Index == 0) __name_StopExtraEffects = new("StopExtraEffects");
@@ -189,9 +160,6 @@ public partial class RDisruptableObjectDoor : BmSDK.Engine.Actor, BmSDK.Engine.I
     }
 
     private static BmSDK.FName __name_StartExtraEffects;
-    /// <summary>
-    /// Function: StartExtraEffects
-    /// </summary>
     public unsafe virtual void StartExtraEffects(bool IsBats = default)
     {
         if (__name_StartExtraEffects.Index == 0) __name_StartExtraEffects = new("StartExtraEffects");
@@ -202,96 +170,63 @@ public partial class RDisruptableObjectDoor : BmSDK.Engine.Actor, BmSDK.Engine.I
         return;
     }
 
-    /// <summary>
-    /// StructProperty: VfTable_IInterface_NavMeshPathObstacle
-    /// </summary>
     public unsafe System.IntPtr VfTable_IInterface_NavMeshPathObstacle
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<System.IntPtr>(Ptr + 428); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 428); }
     }
 
-    /// <summary>
-    /// ComponentProperty: LightComponent
-    /// </summary>
     public unsafe BmSDK.Engine.PointLightComponent LightComponent
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.PointLightComponent>(Ptr + 432); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 432); }
     }
 
-    /// <summary>
-    /// ComponentProperty: EndMesh1
-    /// </summary>
     public unsafe BmSDK.Engine.StaticMeshComponent EndMesh1
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.StaticMeshComponent>(Ptr + 436); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 436); }
     }
 
-    /// <summary>
-    /// ComponentProperty: EndMesh2
-    /// </summary>
     public unsafe BmSDK.Engine.StaticMeshComponent EndMesh2
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.StaticMeshComponent>(Ptr + 440); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 440); }
     }
 
-    /// <summary>
-    /// FloatProperty: EndMeshTranslation
-    /// </summary>
     public unsafe float EndMeshTranslation
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 444); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 444); }
     }
 
-    /// <summary>
-    /// FloatProperty: LightScale
-    /// </summary>
     public unsafe float LightScale
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 448); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 448); }
     }
 
-    /// <summary>
-    /// FloatProperty: LightScaleOnCharacters
-    /// </summary>
     public unsafe float LightScaleOnCharacters
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 452); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 452); }
     }
 
-    /// <summary>
-    /// StructProperty: InvestigateOffset
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 InvestigateOffset
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 456);
 
-    /// <summary>
-    /// BoolProperty: bDisrupted
-    /// </summary>
     public unsafe bool bDisrupted
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 468) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 468); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 468); }
     }
 
-    /// <summary>
-    /// FloatProperty: sizeM
-    /// </summary>
     public unsafe float sizeM
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 472); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 472); }
     }
 
-    /// <summary>
-    /// ArrayProperty: NoPathCollisionComponents
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.StaticMeshComponent> NoPathCollisionComponents
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.StaticMeshComponent>>(Ptr + 476); }

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RGFxMovieUI_StoryDLC<br/>
-/// (size = 680)
-/// (flags = 18)
-/// </summary>
 public partial class RGFxMovieUI_StoryDLC : BmSDK.BmGame.RGFxMovieUI, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RGFxMovieUI_StoryDLC : BmSDK.BmGame.RGFxMovieUI, BmSDK.IGam
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_OnFadeCompleted_Callback;
-    /// <summary>
-    /// Function: OnFadeCompleted_Callback
-    /// </summary>
     public unsafe override void OnFadeCompleted_Callback()
     {
         if (__name_OnFadeCompleted_Callback.Index == 0) __name_OnFadeCompleted_Callback = new("OnFadeCompleted_Callback");
@@ -92,9 +81,6 @@ public partial class RGFxMovieUI_StoryDLC : BmSDK.BmGame.RGFxMovieUI, BmSDK.IGam
     }
 
     private static BmSDK.Function __fn_FadeTrigger;
-    /// <summary>
-    /// Function: FadeTrigger
-    /// </summary>
     public unsafe virtual void FadeTrigger()
     {
         if (__fn_FadeTrigger?.IsValid != true) __fn_FadeTrigger = this.FindFunction("FadeTrigger", true);
@@ -105,9 +91,6 @@ public partial class RGFxMovieUI_StoryDLC : BmSDK.BmGame.RGFxMovieUI, BmSDK.IGam
     }
 
     private static BmSDK.FName __name_OnClicked;
-    /// <summary>
-    /// Function: OnClicked
-    /// </summary>
     public unsafe override void OnClicked(int inID)
     {
         if (__name_OnClicked.Index == 0) __name_OnClicked = new("OnClicked");
@@ -119,9 +102,6 @@ public partial class RGFxMovieUI_StoryDLC : BmSDK.BmGame.RGFxMovieUI, BmSDK.IGam
     }
 
     private static BmSDK.FName __name_OnClosed;
-    /// <summary>
-    /// Function: OnClosed
-    /// </summary>
     public unsafe override void OnClosed()
     {
         if (__name_OnClosed.Index == 0) __name_OnClosed = new("OnClosed");
@@ -132,9 +112,6 @@ public partial class RGFxMovieUI_StoryDLC : BmSDK.BmGame.RGFxMovieUI, BmSDK.IGam
     }
 
     private static BmSDK.Function __fn_FetchCompleted;
-    /// <summary>
-    /// Function: FetchCompleted
-    /// </summary>
     public unsafe virtual bool FetchCompleted()
     {
         if (__fn_FetchCompleted?.IsValid != true) __fn_FetchCompleted = this.FindFunction("FetchCompleted", true);
@@ -145,9 +122,6 @@ public partial class RGFxMovieUI_StoryDLC : BmSDK.BmGame.RGFxMovieUI, BmSDK.IGam
     }
 
     private static BmSDK.Function __fn_FetchDescription;
-    /// <summary>
-    /// Function: FetchDescription
-    /// </summary>
     public unsafe virtual BmSDK.FString FetchDescription(int Index)
     {
         if (__fn_FetchDescription?.IsValid != true) __fn_FetchDescription = this.FindFunction("FetchDescription", true);
@@ -159,9 +133,6 @@ public partial class RGFxMovieUI_StoryDLC : BmSDK.BmGame.RGFxMovieUI, BmSDK.IGam
     }
 
     private static BmSDK.Function __fn_FetchTitle;
-    /// <summary>
-    /// Function: FetchTitle
-    /// </summary>
     public unsafe virtual BmSDK.FString FetchTitle(int Index)
     {
         if (__fn_FetchTitle?.IsValid != true) __fn_FetchTitle = this.FindFunction("FetchTitle", true);
@@ -173,9 +144,6 @@ public partial class RGFxMovieUI_StoryDLC : BmSDK.BmGame.RGFxMovieUI, BmSDK.IGam
     }
 
     private static BmSDK.Function __fn_ContentCount;
-    /// <summary>
-    /// Function: ContentCount
-    /// </summary>
     public unsafe virtual int ContentCount()
     {
         if (__fn_ContentCount?.IsValid != true) __fn_ContentCount = this.FindFunction("ContentCount", true);
@@ -186,9 +154,6 @@ public partial class RGFxMovieUI_StoryDLC : BmSDK.BmGame.RGFxMovieUI, BmSDK.IGam
     }
 
     private static BmSDK.FName __name_GetGridButtonContext;
-    /// <summary>
-    /// Function: GetGridButtonContext
-    /// </summary>
     public unsafe override BmSDK.FString GetGridButtonContext(int ButtonId)
     {
         if (__name_GetGridButtonContext.Index == 0) __name_GetGridButtonContext = new("GetGridButtonContext");
@@ -200,9 +165,6 @@ public partial class RGFxMovieUI_StoryDLC : BmSDK.BmGame.RGFxMovieUI, BmSDK.IGam
     }
 
     private static BmSDK.FName __name_Init;
-    /// <summary>
-    /// Function: Init
-    /// </summary>
     public unsafe override void Init(BmSDK.Engine.LocalPlayer LocPlay = default)
     {
         if (__name_Init.Index == 0) __name_Init = new("Init");
@@ -213,27 +175,18 @@ public partial class RGFxMovieUI_StoryDLC : BmSDK.BmGame.RGFxMovieUI, BmSDK.IGam
         return;
     }
 
-    /// <summary>
-    /// IntProperty: selected
-    /// </summary>
     public unsafe int selected
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 660); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 660); }
     }
 
-    /// <summary>
-    /// ObjectProperty: RGI
-    /// </summary>
     public unsafe BmSDK.BmGame.RGameInfo RGI
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RGameInfo>(Ptr + 664); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 664); }
     }
 
-    /// <summary>
-    /// ArrayProperty: TmpIcons
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.FString> TmpIcons
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.FString>>(Ptr + 668); }

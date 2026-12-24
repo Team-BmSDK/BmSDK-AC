@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RGrundyRopeComponent<br/>
-/// (size = 512)
-/// (flags = 2157969426)
-/// </summary>
 public partial class RGrundyRopeComponent : BmSDK.BmGame.RRope2Component, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

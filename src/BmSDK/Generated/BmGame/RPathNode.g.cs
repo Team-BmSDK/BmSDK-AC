@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RPathNode<br/>
-/// (size = 668)
-/// (flags = 142606994)
-/// </summary>
 public partial class RPathNode : BmSDK.Engine.PathNode, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,45 +70,30 @@ public partial class RPathNode : BmSDK.Engine.PathNode, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<RPathNode>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// BoolProperty: bDeadEnd
-    /// </summary>
     public unsafe bool bDeadEnd
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 628) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 628); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 628); }
     }
 
-    /// <summary>
-    /// BoolProperty: bMustGoTo
-    /// </summary>
     public unsafe bool bMustGoTo
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 628) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 628); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 628); }
     }
 
-    /// <summary>
-    /// StrProperty: DeadEndID
-    /// </summary>
     public unsafe BmSDK.FString DeadEndID
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 632); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 632); }
     }
 
-    /// <summary>
-    /// ArrayProperty: LastSeenTime
-    /// </summary>
     public unsafe BmSDK.TArray<float> LastSeenTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<float>>(Ptr + 644); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 644); }
     }
 
-    /// <summary>
-    /// ArrayProperty: AllPhysVolumes
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.PhysicsVolume> AllPhysVolumes
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.PhysicsVolume>>(Ptr + 656); }

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RRobinGrappleGun<br/>
-/// (size = 1728)
-/// (flags = 8388658)
-/// </summary>
 public partial class RRobinGrappleGun : BmSDK.BmGame.RGrappleGun, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

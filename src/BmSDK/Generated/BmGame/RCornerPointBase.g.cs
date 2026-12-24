@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RCornerPointBase<br/>
-/// (size = 472)
-/// (flags = 142606994)
-/// </summary>
 public partial class RCornerPointBase : BmSDK.Engine.Actor, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RCornerPointBase : BmSDK.Engine.Actor, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_CanBeLockedBy;
-    /// <summary>
-    /// Function: CanBeLockedBy
-    /// </summary>
     public unsafe virtual bool CanBeLockedBy(BmSDK.BmGame.RBMAIController TestLockedBy)
     {
         if (__fn_CanBeLockedBy?.IsValid != true) __fn_CanBeLockedBy = this.FindFunction("CanBeLockedBy", true);
@@ -93,9 +82,6 @@ public partial class RCornerPointBase : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_Unlock;
-    /// <summary>
-    /// Function: Unlock
-    /// </summary>
     public unsafe virtual void Unlock(BmSDK.BmGame.RBMAIController Unlocker)
     {
         if (__fn_Unlock?.IsValid != true) __fn_Unlock = this.FindFunction("Unlock", true);
@@ -107,9 +93,6 @@ public partial class RCornerPointBase : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_Lock;
-    /// <summary>
-    /// Function: Lock
-    /// </summary>
     public unsafe virtual void Lock(BmSDK.BmGame.RBMAIController NewLockedBy)
     {
         if (__fn_Lock?.IsValid != true) __fn_Lock = this.FindFunction("Lock", true);
@@ -121,9 +104,6 @@ public partial class RCornerPointBase : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_GetAmbushDir;
-    /// <summary>
-    /// Function: GetAmbushDir
-    /// </summary>
     public unsafe virtual BmSDK.BmGame.RCornerPointBase.AmbushDir GetAmbushDir(System.Numerics.Vector3 TargetPos, BmSDK.BmGame.RBMPawnAI HostPawn, BmSDK.BmGame.RCornerWallMarker AmbushStart, out BmSDK.BmGame.RCornerWallMarker AmbushEnd)
     {
         if (__fn_GetAmbushDir?.IsValid != true) __fn_GetAmbushDir = this.FindFunction("GetAmbushDir", true);
@@ -138,9 +118,6 @@ public partial class RCornerPointBase : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_GetAmbushOffset;
-    /// <summary>
-    /// Function: GetAmbushOffset
-    /// </summary>
     public unsafe virtual System.Numerics.Vector3 GetAmbushOffset(BmSDK.BmGame.RBMPawnAI HostPawn, System.Numerics.Vector3 StartPos, BmSDK.Rotator StartRot, BmSDK.BmGame.RCornerPointBase.AmbushDir Dir)
     {
         if (__fn_GetAmbushOffset?.IsValid != true) __fn_GetAmbushOffset = this.FindFunction("GetAmbushOffset", true);
@@ -155,9 +132,6 @@ public partial class RCornerPointBase : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_Destroyed;
-    /// <summary>
-    /// Function: Destroyed
-    /// </summary>
     public unsafe override void Destroyed()
     {
         if (__name_Destroyed.Index == 0) __name_Destroyed = new("Destroyed");
@@ -168,9 +142,6 @@ public partial class RCornerPointBase : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_PreStreamOut;
-    /// <summary>
-    /// Function: PreStreamOut
-    /// </summary>
     public unsafe override void PreStreamOut()
     {
         if (__name_PreStreamOut.Index == 0) __name_PreStreamOut = new("PreStreamOut");
@@ -181,9 +152,6 @@ public partial class RCornerPointBase : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_PostBeginPlay;
-    /// <summary>
-    /// Function: PostBeginPlay
-    /// </summary>
     public unsafe override void PostBeginPlay()
     {
         if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
@@ -194,9 +162,6 @@ public partial class RCornerPointBase : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_GetCornerFor;
-    /// <summary>
-    /// Function: GetCornerFor
-    /// </summary>
     public unsafe virtual System.Numerics.Vector3 GetCornerFor(BmSDK.BmGame.RCornerWallMarker StartWall, BmSDK.BmGame.RCornerWallMarker DestWall)
     {
         if (__fn_GetCornerFor?.IsValid != true) __fn_GetCornerFor = this.FindFunction("GetCornerFor", true);
@@ -216,9 +181,6 @@ public partial class RCornerPointBase : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_DeregisterCornerPointsWithNavMesh;
-    /// <summary>
-    /// Function: DeregisterCornerPointsWithNavMesh
-    /// </summary>
     public unsafe virtual void DeregisterCornerPointsWithNavMesh()
     {
         if (__fn_DeregisterCornerPointsWithNavMesh?.IsValid != true) __fn_DeregisterCornerPointsWithNavMesh = this.FindFunction("DeregisterCornerPointsWithNavMesh", true);
@@ -236,9 +198,6 @@ public partial class RCornerPointBase : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_RegisterCornerPointsWithNavMesh;
-    /// <summary>
-    /// Function: RegisterCornerPointsWithNavMesh
-    /// </summary>
     public unsafe virtual void RegisterCornerPointsWithNavMesh()
     {
         if (__fn_RegisterCornerPointsWithNavMesh?.IsValid != true) __fn_RegisterCornerPointsWithNavMesh = this.FindFunction("RegisterCornerPointsWithNavMesh", true);
@@ -255,9 +214,6 @@ public partial class RCornerPointBase : BmSDK.Engine.Actor, BmSDK.IGameObject
         return;
     }
 
-    /// <summary>
-    /// Enum: AmbushDir
-    /// </summary>
     public enum AmbushDir : byte
     {
         AMB_NONE = 0,
@@ -266,89 +222,56 @@ public partial class RCornerPointBase : BmSDK.Engine.Actor, BmSDK.IGameObject
         AMB_MAX = 3,
     }
 
-    /// <summary>
-    /// InlineArray{ObjectProperty}: WallPoint
-    /// </summary>
     public InlineArray<BmSDK.BmGame.RCornerWallMarkerBase> WallPoint => new(4, Ptr + 428, 4, this);
 
-    /// <summary>
-    /// ObjectProperty: WallPoint
-    /// </summary>
     public unsafe BmSDK.BmGame.RCornerWallMarkerBase WallPoint_0
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RCornerWallMarkerBase>(Ptr + 428); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 428); }
     }
-    /// <summary>
-    /// ObjectProperty: WallPoint
-    /// </summary>
     public unsafe BmSDK.BmGame.RCornerWallMarkerBase WallPoint_1
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RCornerWallMarkerBase>(Ptr + 432); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 432); }
     }
-    /// <summary>
-    /// ObjectProperty: WallPoint
-    /// </summary>
     public unsafe BmSDK.BmGame.RCornerWallMarkerBase WallPoint_2
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RCornerWallMarkerBase>(Ptr + 436); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 436); }
     }
-    /// <summary>
-    /// ObjectProperty: WallPoint
-    /// </summary>
     public unsafe BmSDK.BmGame.RCornerWallMarkerBase WallPoint_3
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RCornerWallMarkerBase>(Ptr + 440); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 440); }
     }
 
-    /// <summary>
-    /// StructProperty: FirstWallNormal
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 FirstWallNormal
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 444);
 
-    /// <summary>
-    /// FloatProperty: OffsetDist
-    /// </summary>
     public unsafe float OffsetDist
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 456); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 456); }
     }
 
-    /// <summary>
-    /// BoolProperty: bUseNewWallPositioning
-    /// </summary>
     public unsafe bool bUseNewWallPositioning
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 460) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 460); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 460); }
     }
 
-    /// <summary>
-    /// BoolProperty: bAICanUse
-    /// </summary>
     public unsafe bool bAICanUse
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 460) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 460); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 460); }
     }
 
-    /// <summary>
-    /// ObjectProperty: LockedBy
-    /// </summary>
     public unsafe BmSDK.BmGame.RBMAIController LockedBy
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RBMAIController>(Ptr + 464); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 464); }
     }
 
-    /// <summary>
-    /// FloatProperty: LastLockTime
-    /// </summary>
     public unsafe float LastLockTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 468); }

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RCombatMove_VenomBerserkAttack<br/>
-/// (size = 532)
-/// (flags = 8388626)
-/// </summary>
 public partial class RCombatMove_VenomBerserkAttack : BmSDK.BmGame.RCombatMove_VillainAttack, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RCombatMove_VenomBerserkAttack : BmSDK.BmGame.RCombatMove_V
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_ExitMove;
-    /// <summary>
-    /// Function: ExitMove
-    /// </summary>
     public unsafe override void ExitMove()
     {
         if (__name_ExitMove.Index == 0) __name_ExitMove = new("ExitMove");
@@ -92,9 +81,6 @@ public partial class RCombatMove_VenomBerserkAttack : BmSDK.BmGame.RCombatMove_V
     }
 
     private static BmSDK.FName __name_GetHitPS;
-    /// <summary>
-    /// Function: GetHitPS
-    /// </summary>
     public unsafe override BmSDK.Engine.ParticleSystem GetHitPS()
     {
         if (__name_GetHitPS.Index == 0) __name_GetHitPS = new("GetHitPS");
@@ -105,9 +91,6 @@ public partial class RCombatMove_VenomBerserkAttack : BmSDK.BmGame.RCombatMove_V
     }
 
     private static BmSDK.Function __fn_GetBerserkAnimSpeed;
-    /// <summary>
-    /// Function: GetBerserkAnimSpeed
-    /// </summary>
     public unsafe virtual float GetBerserkAnimSpeed()
     {
         if (__fn_GetBerserkAnimSpeed?.IsValid != true) __fn_GetBerserkAnimSpeed = this.FindFunction("GetBerserkAnimSpeed", true);
@@ -118,9 +101,6 @@ public partial class RCombatMove_VenomBerserkAttack : BmSDK.BmGame.RCombatMove_V
     }
 
     private static BmSDK.FName __name_DamageCollisionWithObject;
-    /// <summary>
-    /// Function: DamageCollisionWithObject
-    /// </summary>
     public unsafe override void DamageCollisionWithObject(BmSDK.Engine.Actor Object)
     {
         if (__name_DamageCollisionWithObject.Index == 0) __name_DamageCollisionWithObject = new("DamageCollisionWithObject");
@@ -132,9 +112,6 @@ public partial class RCombatMove_VenomBerserkAttack : BmSDK.BmGame.RCombatMove_V
     }
 
     private static BmSDK.FName __name_DamageCollisionBetween;
-    /// <summary>
-    /// Function: DamageCollisionBetween
-    /// </summary>
     public unsafe override void DamageCollisionBetween(BmSDK.BmGame.RPawnCombat Pawn1, BmSDK.BmGame.RPawnCombat Pawn2, System.Numerics.Vector3 DamageDir)
     {
         if (__name_DamageCollisionBetween.Index == 0) __name_DamageCollisionBetween = new("DamageCollisionBetween");
@@ -148,9 +125,6 @@ public partial class RCombatMove_VenomBerserkAttack : BmSDK.BmGame.RCombatMove_V
     }
 
     private static BmSDK.Function __fn_ActivateCollisionRight;
-    /// <summary>
-    /// Function: ActivateCollisionRight
-    /// </summary>
     public unsafe virtual void ActivateCollisionRight()
     {
         if (__fn_ActivateCollisionRight?.IsValid != true) __fn_ActivateCollisionRight = this.FindFunction("ActivateCollisionRight", true);
@@ -161,9 +135,6 @@ public partial class RCombatMove_VenomBerserkAttack : BmSDK.BmGame.RCombatMove_V
     }
 
     private static BmSDK.Function __fn_ActivateCollisionLeft;
-    /// <summary>
-    /// Function: ActivateCollisionLeft
-    /// </summary>
     public unsafe virtual void ActivateCollisionLeft()
     {
         if (__fn_ActivateCollisionLeft?.IsValid != true) __fn_ActivateCollisionLeft = this.FindFunction("ActivateCollisionLeft", true);
@@ -174,9 +145,6 @@ public partial class RCombatMove_VenomBerserkAttack : BmSDK.BmGame.RCombatMove_V
     }
 
     private static BmSDK.FName __name_ShouldChangeState;
-    /// <summary>
-    /// Function: ShouldChangeState
-    /// </summary>
     public unsafe virtual bool ShouldChangeState(float TimeDelta)
     {
         if (__name_ShouldChangeState.Index == 0) __name_ShouldChangeState = new("ShouldChangeState");
@@ -188,9 +156,6 @@ public partial class RCombatMove_VenomBerserkAttack : BmSDK.BmGame.RCombatMove_V
     }
 
     private static BmSDK.FName __name_GetNextState;
-    /// <summary>
-    /// Function: GetNextState
-    /// </summary>
     public unsafe virtual BmSDK.FName GetNextState()
     {
         if (__name_GetNextState.Index == 0) __name_GetNextState = new("GetNextState");
@@ -201,9 +166,6 @@ public partial class RCombatMove_VenomBerserkAttack : BmSDK.BmGame.RCombatMove_V
     }
 
     private static BmSDK.FName __name_Tick;
-    /// <summary>
-    /// Function: Tick
-    /// </summary>
     public unsafe override void Tick(float DeltaTime)
     {
         if (__name_Tick.Index == 0) __name_Tick = new("Tick");
@@ -215,9 +177,6 @@ public partial class RCombatMove_VenomBerserkAttack : BmSDK.BmGame.RCombatMove_V
     }
 
     private static BmSDK.FName __name_CanRedirect;
-    /// <summary>
-    /// Function: CanRedirect
-    /// </summary>
     public unsafe override bool CanRedirect()
     {
         if (__name_CanRedirect.Index == 0) __name_CanRedirect = new("CanRedirect");
@@ -228,9 +187,6 @@ public partial class RCombatMove_VenomBerserkAttack : BmSDK.BmGame.RCombatMove_V
     }
 
     private static BmSDK.FName __name_Initialise;
-    /// <summary>
-    /// Function: Initialise
-    /// </summary>
     public unsafe override void Initialise()
     {
         if (__name_Initialise.Index == 0) __name_Initialise = new("Initialise");
@@ -240,60 +196,39 @@ public partial class RCombatMove_VenomBerserkAttack : BmSDK.BmGame.RCombatMove_V
         return;
     }
 
-    /// <summary>
-    /// ArrayProperty: HitTargets
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.Actor> HitTargets
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.Actor>>(Ptr + 484); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 484); }
     }
 
-    /// <summary>
-    /// StructProperty: StrikeID
-    /// </summary>
     public unsafe ref BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId StrikeID
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId>(Ptr + 496);
 
-    /// <summary>
-    /// FloatProperty: MoveTime
-    /// </summary>
     public unsafe float MoveTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 500); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 500); }
     }
 
-    /// <summary>
-    /// FloatProperty: WindowTime
-    /// </summary>
     public unsafe float WindowTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 504); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 504); }
     }
 
-    /// <summary>
-    /// NameProperty: PreviousState
-    /// </summary>
     public unsafe BmSDK.FName PreviousState
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 508); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 508); }
     }
 
-    /// <summary>
-    /// ObjectProperty: Venom
-    /// </summary>
     public unsafe BmSDK.BmGame.RPawnBossVenomBase Venom
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPawnBossVenomBase>(Ptr + 516); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 516); }
     }
 
-    /// <summary>
-    /// StructProperty: InitialHeading
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 InitialHeading
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 520);
 }

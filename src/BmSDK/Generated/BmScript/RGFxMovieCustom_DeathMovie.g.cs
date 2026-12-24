@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RGFxMovieCustom_DeathMovie<br/>
-/// (size = 496)
-/// (flags = 18)
-/// </summary>
 public partial class RGFxMovieCustom_DeathMovie : BmSDK.BmGame.RGFxMovieCustom, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RGFxMovieCustom_DeathMovie : BmSDK.BmGame.RGFxMovieCustom, 
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_HideDeathHint;
-    /// <summary>
-    /// Function: HideDeathHint
-    /// </summary>
     public unsafe virtual void HideDeathHint()
     {
         if (__fn_HideDeathHint?.IsValid != true) __fn_HideDeathHint = this.FindFunction("HideDeathHint", true);
@@ -92,9 +81,6 @@ public partial class RGFxMovieCustom_DeathMovie : BmSDK.BmGame.RGFxMovieCustom, 
     }
 
     private static BmSDK.Function __fn_GetDeathHint;
-    /// <summary>
-    /// Function: GetDeathHint
-    /// </summary>
     public unsafe virtual BmSDK.FString GetDeathHint()
     {
         if (__fn_GetDeathHint?.IsValid != true) __fn_GetDeathHint = this.FindFunction("GetDeathHint", true);

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: MaterialExpressionDestDepth<br/>
-/// (size = 96)
-/// (flags = 134226066)
-/// </summary>
 public partial class MaterialExpressionDestDepth : BmSDK.Engine.MaterialExpression, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,7 +71,7 @@ public partial class MaterialExpressionDestDepth : BmSDK.Engine.MaterialExpressi
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// BoolProperty: bNormalize
+    /// normalize the depth values to [near,far] -&gt; [0,1]
     /// </summary>
     public unsafe bool bNormalize
     {

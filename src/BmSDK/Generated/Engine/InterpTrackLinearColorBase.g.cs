@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// ABSTRACT Class: InterpTrackLinearColorBase<br/>
-/// (size = 132)
-/// (flags = 134226067)
-/// </summary>
 public partial class InterpTrackLinearColorBase : BmSDK.Engine.InterpTrack, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -74,13 +66,13 @@ public partial class InterpTrackLinearColorBase : BmSDK.Engine.InterpTrack, BmSD
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// StructProperty: LinearColorTrack
+    /// Actually track data containing keyframes of a vector as it varies over time.
     /// </summary>
     public unsafe ref BmSDK.GameObject.FInterpCurveLinearColor LinearColorTrack
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FInterpCurveLinearColor>(Ptr + 112);
 
     /// <summary>
-    /// FloatProperty: CurveTension
+    /// Tension of curve, used for keypoints using automatic tangents.
     /// </summary>
     public unsafe float CurveTension
     {

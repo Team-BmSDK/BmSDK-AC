@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RBMBehaviour_TaliaWalkAroundBats<br/>
-/// (size = 444)
-/// (flags = 8210)
-/// </summary>
 public partial class RBMBehaviour_TaliaWalkAroundBats : BmSDK.BmScript.RBMBehaviour_HarleyWalkAroundBats, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

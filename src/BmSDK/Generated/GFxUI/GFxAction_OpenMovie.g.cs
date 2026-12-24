@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.GFxUI;
 
-/// <summary>
-/// Class: GFxAction_OpenMovie<br/>
-/// (size = 252)
-/// (flags = 134226066)
-/// </summary>
 public partial class GFxAction_OpenMovie : BmSDK.Engine.SequenceAction, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class GFxAction_OpenMovie : BmSDK.Engine.SequenceAction, BmSDK.IG
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_IsValidLevelSequenceObject;
-    /// <summary>
-    /// Function: IsValidLevelSequenceObject
-    /// </summary>
     public unsafe override bool IsValidLevelSequenceObject()
     {
         if (__name_IsValidLevelSequenceObject.Index == 0) __name_IsValidLevelSequenceObject = new("IsValidLevelSequenceObject");
@@ -92,7 +81,7 @@ public partial class GFxAction_OpenMovie : BmSDK.Engine.SequenceAction, BmSDK.IG
     }
 
     /// <summary>
-    /// ObjectProperty: Movie
+    /// Swf Movie data to use
     /// </summary>
     public unsafe BmSDK.GFxUI.SwfMovie Movie
     {
@@ -101,7 +90,7 @@ public partial class GFxAction_OpenMovie : BmSDK.Engine.SequenceAction, BmSDK.IG
     }
 
     /// <summary>
-    /// ClassProperty: MoviePlayerClass
+    /// Type of movie player to use
     /// </summary>
     public unsafe BmSDK.Class MoviePlayerClass
     {
@@ -109,9 +98,6 @@ public partial class GFxAction_OpenMovie : BmSDK.Engine.SequenceAction, BmSDK.IG
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 208); }
     }
 
-    /// <summary>
-    /// ObjectProperty: MoviePlayer
-    /// </summary>
     public unsafe BmSDK.GFxUI.GFxMoviePlayer MoviePlayer
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.GFxUI.GFxMoviePlayer>(Ptr + 212); }
@@ -119,7 +105,7 @@ public partial class GFxAction_OpenMovie : BmSDK.Engine.SequenceAction, BmSDK.IG
     }
 
     /// <summary>
-    /// BoolProperty: bTakeFocus
+    /// if true, focus on load
     /// </summary>
     public unsafe bool bTakeFocus
     {
@@ -128,7 +114,7 @@ public partial class GFxAction_OpenMovie : BmSDK.Engine.SequenceAction, BmSDK.IG
     }
 
     /// <summary>
-    /// BoolProperty: bCaptureInput
+    /// if true, capture input
     /// </summary>
     public unsafe bool bCaptureInput
     {
@@ -137,7 +123,7 @@ public partial class GFxAction_OpenMovie : BmSDK.Engine.SequenceAction, BmSDK.IG
     }
 
     /// <summary>
-    /// BoolProperty: bStartPaused
+    /// if true, start paused
     /// </summary>
     public unsafe bool bStartPaused
     {
@@ -146,7 +132,7 @@ public partial class GFxAction_OpenMovie : BmSDK.Engine.SequenceAction, BmSDK.IG
     }
 
     /// <summary>
-    /// BoolProperty: bEnableGammaCorrection
+    /// Whether to gamma correct this movie before writing to the destination surface.
     /// </summary>
     public unsafe bool bEnableGammaCorrection
     {
@@ -155,7 +141,7 @@ public partial class GFxAction_OpenMovie : BmSDK.Engine.SequenceAction, BmSDK.IG
     }
 
     /// <summary>
-    /// BoolProperty: bDisplayWithHudOff
+    /// Whether to display the movie even if the HUD is turned off
     /// </summary>
     public unsafe bool bDisplayWithHudOff
     {
@@ -164,7 +150,7 @@ public partial class GFxAction_OpenMovie : BmSDK.Engine.SequenceAction, BmSDK.IG
     }
 
     /// <summary>
-    /// ByteProperty: RenderTextureMode
+    /// Use RTM_Alpha with BLEND_Translucent, doesn't support add. Use RTM_AlphaComposite with BLEND_AlphaComposite.
     /// </summary>
     public unsafe BmSDK.GFxUI.GFxMoviePlayer.GFxRenderTextureMode RenderTextureMode
     {
@@ -173,7 +159,7 @@ public partial class GFxAction_OpenMovie : BmSDK.Engine.SequenceAction, BmSDK.IG
     }
 
     /// <summary>
-    /// ObjectProperty: RenderTexture
+    /// If set, movie will be played on this RenderTexture
     /// </summary>
     public unsafe BmSDK.Engine.TextureRenderTarget2D RenderTexture
     {
@@ -181,18 +167,12 @@ public partial class GFxAction_OpenMovie : BmSDK.Engine.SequenceAction, BmSDK.IG
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 224); }
     }
 
-    /// <summary>
-    /// ArrayProperty: CaptureKeys
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.FName> CaptureKeys
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.FName>>(Ptr + 228); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 228); }
     }
 
-    /// <summary>
-    /// ArrayProperty: FocusIgnoreKeys
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.FName> FocusIgnoreKeys
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.FName>>(Ptr + 240); }

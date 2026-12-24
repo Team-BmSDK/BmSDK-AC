@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// ABSTRACT Class: RB_ConstraintActor<br/>
-/// (size = 456)
-/// (flags = 144704147)
+/// The Basic constraint actor class.
 /// </summary>
 public partial class RB_ConstraintActor : BmSDK.Engine.RigidBodyBase, BmSDK.IGameObject
 {
@@ -75,7 +70,7 @@ public partial class RB_ConstraintActor : BmSDK.Engine.RigidBodyBase, BmSDK.IGam
 
     private static BmSDK.Function __fn_OnToggleConstraintDrive;
     /// <summary>
-    /// Function: OnToggleConstraintDrive
+    /// Handle 'Toggle Constraint Drive' kismet action
     /// </summary>
     public unsafe virtual void OnToggleConstraintDrive(BmSDK.Engine.SeqAct_ToggleConstraintDrive Action)
     {
@@ -89,7 +84,7 @@ public partial class RB_ConstraintActor : BmSDK.Engine.RigidBodyBase, BmSDK.IGam
 
     private static BmSDK.Function __fn_OnToggle;
     /// <summary>
-    /// Function: OnToggle
+    /// When destroyed using Kismet, break the constraint.
     /// </summary>
     public unsafe virtual void OnToggle(BmSDK.Engine.SeqAct_Toggle Action)
     {
@@ -103,7 +98,7 @@ public partial class RB_ConstraintActor : BmSDK.Engine.RigidBodyBase, BmSDK.IGam
 
     private static BmSDK.FName __name_OnDestroy;
     /// <summary>
-    /// Function: OnDestroy
+    /// When destroyed using Kismet, break the constraint.
     /// </summary>
     public unsafe override void OnDestroy(BmSDK.Engine.SeqAct_Destroy Action)
     {
@@ -116,9 +111,6 @@ public partial class RB_ConstraintActor : BmSDK.Engine.RigidBodyBase, BmSDK.IGam
     }
 
     private static BmSDK.Function __fn_TermConstraint;
-    /// <summary>
-    /// Function: TermConstraint
-    /// </summary>
     public unsafe virtual void TermConstraint()
     {
         if (__fn_TermConstraint?.IsValid != true) __fn_TermConstraint = this.FindFunction("TermConstraint", true);
@@ -136,9 +128,6 @@ public partial class RB_ConstraintActor : BmSDK.Engine.RigidBodyBase, BmSDK.IGam
     }
 
     private static BmSDK.Function __fn_InitConstraint;
-    /// <summary>
-    /// Function: InitConstraint
-    /// </summary>
     public unsafe virtual void InitConstraint(BmSDK.Engine.Actor Actor1, BmSDK.Engine.Actor Actor2, BmSDK.FName Actor1Bone = default, BmSDK.FName Actor2Bone = default, float BreakThreshold = default)
     {
         if (__fn_InitConstraint?.IsValid != true) __fn_InitConstraint = this.FindFunction("InitConstraint", true);
@@ -161,7 +150,7 @@ public partial class RB_ConstraintActor : BmSDK.Engine.RigidBodyBase, BmSDK.IGam
     }
 
     /// <summary>
-    /// ObjectProperty: ConstraintActor1
+    /// Actors joined effected by this constraint (could be NULL for 'World')
     /// </summary>
     public unsafe BmSDK.Engine.Actor ConstraintActor1
     {
@@ -169,27 +158,18 @@ public partial class RB_ConstraintActor : BmSDK.Engine.RigidBodyBase, BmSDK.IGam
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 428); }
     }
 
-    /// <summary>
-    /// ObjectProperty: ConstraintActor2
-    /// </summary>
     public unsafe BmSDK.Engine.Actor ConstraintActor2
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Actor>(Ptr + 432); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 432); }
     }
 
-    /// <summary>
-    /// ObjectProperty: ConstraintSetup
-    /// </summary>
     public unsafe BmSDK.Engine.RB_ConstraintSetup ConstraintSetup
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.RB_ConstraintSetup>(Ptr + 436); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 436); }
     }
 
-    /// <summary>
-    /// ObjectProperty: ConstraintInstance
-    /// </summary>
     public unsafe BmSDK.Engine.RB_ConstraintInstance ConstraintInstance
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.RB_ConstraintInstance>(Ptr + 440); }
@@ -197,7 +177,7 @@ public partial class RB_ConstraintActor : BmSDK.Engine.RigidBodyBase, BmSDK.IGam
     }
 
     /// <summary>
-    /// BoolProperty: bDisableCollision
+    /// Disable collision between actors joined by this constraint.
     /// </summary>
     public unsafe bool bDisableCollision
     {
@@ -205,36 +185,24 @@ public partial class RB_ConstraintActor : BmSDK.Engine.RigidBodyBase, BmSDK.IGam
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 444); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 444); }
     }
 
-    /// <summary>
-    /// BoolProperty: bUpdateActor1RefFrame
-    /// </summary>
     public unsafe bool bUpdateActor1RefFrame
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 444) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 444); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 444); }
     }
 
-    /// <summary>
-    /// BoolProperty: bUpdateActor2RefFrame
-    /// </summary>
     public unsafe bool bUpdateActor2RefFrame
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 444) & 4) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 444); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 444); }
     }
 
-    /// <summary>
-    /// ObjectProperty: PulleyPivotActor1
-    /// </summary>
     public unsafe BmSDK.Engine.Actor PulleyPivotActor1
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Actor>(Ptr + 448); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 448); }
     }
 
-    /// <summary>
-    /// ObjectProperty: PulleyPivotActor2
-    /// </summary>
     public unsafe BmSDK.Engine.Actor PulleyPivotActor2
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Actor>(Ptr + 452); }

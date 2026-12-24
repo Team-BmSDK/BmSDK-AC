@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: DebugCameraInput<br/>
-/// (size = 356)
-/// (flags = 30)
-/// </summary>
 public partial class DebugCameraInput : BmSDK.Engine.PlayerInput, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class DebugCameraInput : BmSDK.Engine.PlayerInput, BmSDK.IGameObj
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_InputKey;
-    /// <summary>
-    /// Function: InputKey
-    /// </summary>
     public unsafe virtual bool InputKey(int ControllerId, BmSDK.FName Key, BmSDK.GameObject.EInputEvent Event, float AmountDepressed = default, bool bGamepad = default)
     {
         if (__fn_InputKey?.IsValid != true) __fn_InputKey = this.FindFunction("InputKey", true);

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RFreezeClusterGrenadeProjectileBm<br/>
-/// (size = 644)
-/// (flags = 8388626)
-/// </summary>
 public partial class RFreezeClusterGrenadeProjectileBm : BmSDK.BmGame.RFreezeClusterGrenadeProjectile, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RFreezeClusterGrenadeProjectileBm : BmSDK.BmGame.RFreezeClu
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_DestroyProjectile;
-    /// <summary>
-    /// Function: DestroyProjectile
-    /// </summary>
     public unsafe override void DestroyProjectile()
     {
         if (__name_DestroyProjectile.Index == 0) __name_DestroyProjectile = new("DestroyProjectile");
@@ -92,9 +81,6 @@ public partial class RFreezeClusterGrenadeProjectileBm : BmSDK.BmGame.RFreezeClu
     }
 
     private static BmSDK.FName __name_Detonate;
-    /// <summary>
-    /// Function: Detonate
-    /// </summary>
     public unsafe override void Detonate(bool noGroundParticles = default)
     {
         if (__name_Detonate.Index == 0) __name_Detonate = new("Detonate");
@@ -106,9 +92,6 @@ public partial class RFreezeClusterGrenadeProjectileBm : BmSDK.BmGame.RFreezeClu
     }
 
     private static BmSDK.FName __name_Touch;
-    /// <summary>
-    /// Function: Touch
-    /// </summary>
     public unsafe override void Touch(BmSDK.Engine.Actor Other, BmSDK.Engine.PrimitiveComponent OtherComp, System.Numerics.Vector3 HitLocation, System.Numerics.Vector3 HitNormal)
     {
         if (__name_Touch.Index == 0) __name_Touch = new("Touch");

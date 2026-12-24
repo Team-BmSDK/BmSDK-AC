@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RSpecialMoveConfig_CustomWalk<br/>
-/// (size = 332)
-/// (flags = 4114)
-/// </summary>
 public partial class RSpecialMoveConfig_CustomWalk : BmSDK.BmGame.RSpecialMoveConfig, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,45 +70,30 @@ public partial class RSpecialMoveConfig_CustomWalk : BmSDK.BmGame.RSpecialMoveCo
         where TComponent : class, Framework.IScriptComponent<RSpecialMoveConfig_CustomWalk>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// ObjectProperty: CustomWalkAnimSet
-    /// </summary>
     public unsafe BmSDK.Engine.AnimSet CustomWalkAnimSet
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AnimSet>(Ptr + 296); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 296); }
     }
 
-    /// <summary>
-    /// NameProperty: IdleAnimName
-    /// </summary>
     public unsafe BmSDK.FName IdleAnimName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 300); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 300); }
     }
 
-    /// <summary>
-    /// NameProperty: IdleToWalkAnimName
-    /// </summary>
     public unsafe BmSDK.FName IdleToWalkAnimName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 308); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 308); }
     }
 
-    /// <summary>
-    /// NameProperty: WalkAnimName
-    /// </summary>
     public unsafe BmSDK.FName WalkAnimName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 316); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 316); }
     }
 
-    /// <summary>
-    /// NameProperty: WalkToIdleAnimName
-    /// </summary>
     public unsafe BmSDK.FName WalkToIdleAnimName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 324); }

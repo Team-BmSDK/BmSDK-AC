@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// ABSTRACT Class: PBRuleNodeBase<br/>
-/// (size = 88)
-/// (flags = 136319123)
-/// </summary>
 public partial class PBRuleNodeBase : BmSDK.GameObject, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -73,9 +65,6 @@ public partial class PBRuleNodeBase : BmSDK.GameObject, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<PBRuleNodeBase>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// ArrayProperty: NextRules
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.PBRuleNodeBase.FPBRuleLink> NextRules
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.PBRuleNodeBase.FPBRuleLink>>(Ptr + 44); }
@@ -83,7 +72,7 @@ public partial class PBRuleNodeBase : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StrProperty: Comment
+    /// User defined comment, shown above node
     /// </summary>
     public unsafe BmSDK.FString Comment
     {
@@ -92,7 +81,7 @@ public partial class PBRuleNodeBase : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// IntProperty: RulePosX
+    /// Visual X position of this rule in editor
     /// </summary>
     public unsafe int RulePosX
     {
@@ -101,7 +90,7 @@ public partial class PBRuleNodeBase : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// IntProperty: RulePosY
+    /// Visual Y position of this rule in editor
     /// </summary>
     public unsafe int RulePosY
     {
@@ -109,60 +98,39 @@ public partial class PBRuleNodeBase : BmSDK.GameObject, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 72); }
     }
 
-    /// <summary>
-    /// IntProperty: InDrawY
-    /// </summary>
     public unsafe int InDrawY
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 76); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 76); }
     }
 
-    /// <summary>
-    /// IntProperty: DrawWidth
-    /// </summary>
     public unsafe int DrawWidth
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 80); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 80); }
     }
 
-    /// <summary>
-    /// IntProperty: DrawHeight
-    /// </summary>
     public unsafe int DrawHeight
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 84); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 84); }
     }
 
-    /// <summary>
-    /// Struct: FPBRuleLink
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 16)]
     public partial record struct FPBRuleLink
     {
-        /// <summary>
-        /// ObjectProperty: NextRule
-        /// </summary>
         public unsafe BmSDK.Engine.PBRuleNodeBase NextRule
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.PBRuleNodeBase>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// NameProperty: LinkName
-        /// </summary>
         public unsafe BmSDK.FName LinkName
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 4); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 4); }; }
         }
 
-        /// <summary>
-        /// IntProperty: DrawY
-        /// </summary>
         public unsafe int DrawY
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 12); }; }

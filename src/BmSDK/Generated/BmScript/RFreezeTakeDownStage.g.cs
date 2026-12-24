@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RFreezeTakeDownStage<br/>
-/// (size = 1096)
-/// (flags = 8388626)
-/// </summary>
 public partial class RFreezeTakeDownStage : BmSDK.BmGame.RStealthTakeDownStage, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RFreezeTakeDownStage : BmSDK.BmGame.RStealthTakeDownStage, 
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_SetSpeedNormal;
-    /// <summary>
-    /// Function: SetSpeedNormal
-    /// </summary>
     public unsafe virtual void SetSpeedNormal()
     {
         if (__fn_SetSpeedNormal?.IsValid != true) __fn_SetSpeedNormal = this.FindFunction("SetSpeedNormal", true);
@@ -92,9 +81,6 @@ public partial class RFreezeTakeDownStage : BmSDK.BmGame.RStealthTakeDownStage, 
     }
 
     private static BmSDK.Function __fn_SetSpeedLow;
-    /// <summary>
-    /// Function: SetSpeedLow
-    /// </summary>
     public unsafe virtual void SetSpeedLow()
     {
         if (__fn_SetSpeedLow?.IsValid != true) __fn_SetSpeedLow = this.FindFunction("SetSpeedLow", true);
@@ -105,9 +91,6 @@ public partial class RFreezeTakeDownStage : BmSDK.BmGame.RStealthTakeDownStage, 
     }
 
     private static BmSDK.FName __name_FinishAttackAttacker;
-    /// <summary>
-    /// Function: FinishAttackAttacker
-    /// </summary>
     public unsafe override void FinishAttackAttacker()
     {
         if (__name_FinishAttackAttacker.Index == 0) __name_FinishAttackAttacker = new("FinishAttackAttacker");
@@ -118,9 +101,6 @@ public partial class RFreezeTakeDownStage : BmSDK.BmGame.RStealthTakeDownStage, 
     }
 
     private static BmSDK.Function __fn_DoesCameraMaintainLos;
-    /// <summary>
-    /// Function: DoesCameraMaintainLos
-    /// </summary>
     public unsafe virtual bool DoesCameraMaintainLos(BmSDK.BmGame.RInGameCinematicCam CinematicCamera)
     {
         if (__fn_DoesCameraMaintainLos?.IsValid != true) __fn_DoesCameraMaintainLos = this.FindFunction("DoesCameraMaintainLos", true);
@@ -132,9 +112,6 @@ public partial class RFreezeTakeDownStage : BmSDK.BmGame.RStealthTakeDownStage, 
     }
 
     private static BmSDK.Function __fn_CanCameraSeePoint;
-    /// <summary>
-    /// Function: CanCameraSeePoint
-    /// </summary>
     public unsafe virtual bool CanCameraSeePoint(BmSDK.BmGame.RInGameCinematicCam CinematicCamera, float CameraTimeNormalised, System.Numerics.Vector3 CameraCheckTarget, BmSDK.Engine.Actor IgnoreThisActor, BmSDK.Engine.Actor IgnoreThisActorToo)
     {
         if (__fn_CanCameraSeePoint?.IsValid != true) __fn_CanCameraSeePoint = this.FindFunction("CanCameraSeePoint", true);
@@ -150,9 +127,6 @@ public partial class RFreezeTakeDownStage : BmSDK.BmGame.RStealthTakeDownStage, 
     }
 
     private static BmSDK.Function __fn_GetCameraTargetBatman;
-    /// <summary>
-    /// Function: GetCameraTargetBatman
-    /// </summary>
     public unsafe virtual System.Numerics.Vector3 GetCameraTargetBatman(bool CheckEyes)
     {
         if (__fn_GetCameraTargetBatman?.IsValid != true) __fn_GetCameraTargetBatman = this.FindFunction("GetCameraTargetBatman", true);
@@ -164,9 +138,6 @@ public partial class RFreezeTakeDownStage : BmSDK.BmGame.RStealthTakeDownStage, 
     }
 
     private static BmSDK.Function __fn_GetCameraTargetFreeze;
-    /// <summary>
-    /// Function: GetCameraTargetFreeze
-    /// </summary>
     public unsafe virtual System.Numerics.Vector3 GetCameraTargetFreeze(bool CheckEyes)
     {
         if (__fn_GetCameraTargetFreeze?.IsValid != true) __fn_GetCameraTargetFreeze = this.FindFunction("GetCameraTargetFreeze", true);
@@ -178,9 +149,6 @@ public partial class RFreezeTakeDownStage : BmSDK.BmGame.RStealthTakeDownStage, 
     }
 
     private static BmSDK.Function __fn_PlayCameraAnim;
-    /// <summary>
-    /// Function: PlayCameraAnim
-    /// </summary>
     public unsafe virtual bool PlayCameraAnim(BmSDK.FName AnimName, BmSDK.Engine.AnimSet TheAnimSet, bool bCamMirrored, float FOV = default, bool bHardCut = default)
     {
         if (__fn_PlayCameraAnim?.IsValid != true) __fn_PlayCameraAnim = this.FindFunction("PlayCameraAnim", true);
@@ -196,9 +164,6 @@ public partial class RFreezeTakeDownStage : BmSDK.BmGame.RStealthTakeDownStage, 
     }
 
     private static BmSDK.Function __fn_BackToPlayerCamera;
-    /// <summary>
-    /// Function: BackToPlayerCamera
-    /// </summary>
     public unsafe virtual void BackToPlayerCamera()
     {
         if (__fn_BackToPlayerCamera?.IsValid != true) __fn_BackToPlayerCamera = this.FindFunction("BackToPlayerCamera", true);
@@ -209,9 +174,6 @@ public partial class RFreezeTakeDownStage : BmSDK.BmGame.RStealthTakeDownStage, 
     }
 
     private static BmSDK.Function __fn_CameraCut;
-    /// <summary>
-    /// Function: CameraCut
-    /// </summary>
     public unsafe virtual void CameraCut()
     {
         if (__fn_CameraCut?.IsValid != true) __fn_CameraCut = this.FindFunction("CameraCut", true);
@@ -222,9 +184,6 @@ public partial class RFreezeTakeDownStage : BmSDK.BmGame.RStealthTakeDownStage, 
     }
 
     private static BmSDK.Function __fn_StartCamera;
-    /// <summary>
-    /// Function: StartCamera
-    /// </summary>
     public unsafe virtual void StartCamera()
     {
         if (__fn_StartCamera?.IsValid != true) __fn_StartCamera = this.FindFunction("StartCamera", true);
@@ -235,9 +194,6 @@ public partial class RFreezeTakeDownStage : BmSDK.BmGame.RStealthTakeDownStage, 
     }
 
     private static BmSDK.Function __fn_PlayCameraPhase;
-    /// <summary>
-    /// Function: PlayCameraPhase
-    /// </summary>
     public unsafe virtual void PlayCameraPhase(int Index)
     {
         if (__fn_PlayCameraPhase?.IsValid != true) __fn_PlayCameraPhase = this.FindFunction("PlayCameraPhase", true);
@@ -249,9 +205,6 @@ public partial class RFreezeTakeDownStage : BmSDK.BmGame.RStealthTakeDownStage, 
     }
 
     private static BmSDK.Function __fn_ShouldUseCustomCamera;
-    /// <summary>
-    /// Function: ShouldUseCustomCamera
-    /// </summary>
     public unsafe virtual bool ShouldUseCustomCamera()
     {
         if (__fn_ShouldUseCustomCamera?.IsValid != true) __fn_ShouldUseCustomCamera = this.FindFunction("ShouldUseCustomCamera", true);
@@ -262,9 +215,6 @@ public partial class RFreezeTakeDownStage : BmSDK.BmGame.RStealthTakeDownStage, 
     }
 
     private static BmSDK.FName __name_PlaySpecialCameraAnim;
-    /// <summary>
-    /// Function: PlaySpecialCameraAnim
-    /// </summary>
     public unsafe override bool PlaySpecialCameraAnim(BmSDK.FName AnimName, bool bCamMirrored, bool CameraCollision = default, float FOV = default, BmSDK.Engine.AnimSet CustomAnimSet = default, float BlendTime = default)
     {
         if (__name_PlaySpecialCameraAnim.Index == 0) __name_PlaySpecialCameraAnim = new("PlaySpecialCameraAnim");
@@ -281,9 +231,6 @@ public partial class RFreezeTakeDownStage : BmSDK.BmGame.RStealthTakeDownStage, 
     }
 
     private static BmSDK.Function __fn_PlayCameraAuto;
-    /// <summary>
-    /// Function: PlayCameraAuto
-    /// </summary>
     public unsafe virtual void PlayCameraAuto()
     {
         if (__fn_PlayCameraAuto?.IsValid != true) __fn_PlayCameraAuto = this.FindFunction("PlayCameraAuto", true);
@@ -294,9 +241,6 @@ public partial class RFreezeTakeDownStage : BmSDK.BmGame.RStealthTakeDownStage, 
     }
 
     private static BmSDK.FName __name_ShouldForceSafeCamera;
-    /// <summary>
-    /// Function: ShouldForceSafeCamera
-    /// </summary>
     public unsafe virtual bool ShouldForceSafeCamera()
     {
         if (__name_ShouldForceSafeCamera.Index == 0) __name_ShouldForceSafeCamera = new("ShouldForceSafeCamera");
@@ -307,9 +251,6 @@ public partial class RFreezeTakeDownStage : BmSDK.BmGame.RStealthTakeDownStage, 
     }
 
     private static BmSDK.FName __name_Begin;
-    /// <summary>
-    /// Function: Begin
-    /// </summary>
     public unsafe override void Begin()
     {
         if (__name_Begin.Index == 0) __name_Begin = new("Begin");
@@ -319,153 +260,102 @@ public partial class RFreezeTakeDownStage : BmSDK.BmGame.RStealthTakeDownStage, 
         return;
     }
 
-    /// <summary>
-    /// BoolProperty: SlaveToVictim
-    /// </summary>
     public unsafe bool SlaveToVictim
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1032) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1032); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 1032); }
     }
 
-    /// <summary>
-    /// BoolProperty: FreezeCanBeTranslated
-    /// </summary>
     public unsafe bool FreezeCanBeTranslated
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1032) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1032); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 1032); }
     }
 
-    /// <summary>
-    /// BoolProperty: RestoredPlayerCamera
-    /// </summary>
     public unsafe bool RestoredPlayerCamera
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1032) & 4) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1032); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 1032); }
     }
 
-    /// <summary>
-    /// BoolProperty: bCutToFirstCamera
-    /// </summary>
     public unsafe bool bCutToFirstCamera
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1032) & 8) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1032); var newMask = value ? (currentMask | 8) : (currentMask & ~8); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 1032); }
     }
 
-    /// <summary>
-    /// BoolProperty: bSkipCameraCheck
-    /// </summary>
     public unsafe bool bSkipCameraCheck
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1032) & 16) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1032); var newMask = value ? (currentMask | 16) : (currentMask & ~16); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 1032); }
     }
 
-    /// <summary>
-    /// FloatProperty: GameSpeedWhenSlowedDown
-    /// </summary>
     public unsafe float GameSpeedWhenSlowedDown
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 1036); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1036); }
     }
 
-    /// <summary>
-    /// FloatProperty: TransitionPeriodToSlowMotion
-    /// </summary>
     public unsafe float TransitionPeriodToSlowMotion
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 1040); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1040); }
     }
 
-    /// <summary>
-    /// FloatProperty: MaxTimeToRemainSlow
-    /// </summary>
     public unsafe float MaxTimeToRemainSlow
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 1044); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1044); }
     }
 
-    /// <summary>
-    /// FloatProperty: EarlyOutProportion
-    /// </summary>
     public unsafe float EarlyOutProportion
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 1048); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1048); }
     }
 
-    /// <summary>
-    /// FloatProperty: EarlyOutTime
-    /// </summary>
     public unsafe float EarlyOutTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 1052); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1052); }
     }
 
-    /// <summary>
-    /// ObjectProperty: AttackerPawn
-    /// </summary>
     public unsafe BmSDK.BmGame.RPawnPlayer AttackerPawn
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPawnPlayer>(Ptr + 1056); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1056); }
     }
 
-    /// <summary>
-    /// ArrayProperty: MultiCameraAnims
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.FName> MultiCameraAnims
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.FName>>(Ptr + 1060); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1060); }
     }
 
-    /// <summary>
-    /// ObjectProperty: MultiCameraAnimSet
-    /// </summary>
     public unsafe BmSDK.Engine.AnimSet MultiCameraAnimSet
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AnimSet>(Ptr + 1072); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1072); }
     }
 
-    /// <summary>
-    /// IntProperty: CameraPhase
-    /// </summary>
     public unsafe int CameraPhase
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1076); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1076); }
     }
 
-    /// <summary>
-    /// NameProperty: BackupCameraAnimation
-    /// </summary>
     public unsafe BmSDK.FName BackupCameraAnimation
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 1080); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1080); }
     }
 
-    /// <summary>
-    /// FloatProperty: fCheckCameraCollisionFromProportion
-    /// </summary>
     public unsafe float fCheckCameraCollisionFromProportion
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 1088); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1088); }
     }
 
-    /// <summary>
-    /// FloatProperty: fCheckCameraCollisionToProportion
-    /// </summary>
     public unsafe float fCheckCameraCollisionToProportion
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 1092); }

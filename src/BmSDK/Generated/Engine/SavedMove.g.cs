@@ -1,12 +1,8 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: SavedMove<br/>
-/// (size = 216)
-/// (flags = 134217874)
+/// SavedMove is used during network play to buffer recent client moves,
+/// for use when the server modifies the clients actual position, etc.
 /// </summary>
 public partial class SavedMove : BmSDK.GameObject, BmSDK.IGameObject
 {
@@ -80,7 +76,7 @@ public partial class SavedMove : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_SetFlags;
     /// <summary>
-    /// Function: SetFlags
+    /// Set the movement parameters for PC based on the passed in Flags
     /// </summary>
     public unsafe static BmSDK.Engine.Actor.EDoubleClickDir SetFlags(byte Flags, BmSDK.Engine.PlayerController PC)
     {
@@ -94,9 +90,6 @@ public partial class SavedMove : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_CanCombineWith;
-    /// <summary>
-    /// Function: CanCombineWith
-    /// </summary>
     public unsafe virtual bool CanCombineWith(BmSDK.Engine.SavedMove NewMove, BmSDK.Engine.Pawn inPawn, float MaxDelta)
     {
         if (__name_CanCombineWith.Index == 0) __name_CanCombineWith = new("CanCombineWith");
@@ -110,9 +103,6 @@ public partial class SavedMove : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_Clear;
-    /// <summary>
-    /// Function: Clear
-    /// </summary>
     public unsafe virtual void Clear()
     {
         if (__fn_Clear?.IsValid != true) __fn_Clear = this.FindFunction("Clear", true);
@@ -123,7 +113,7 @@ public partial class SavedMove : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: NextMove
+    /// Next move in linked list.
     /// </summary>
     public unsafe BmSDK.Engine.SavedMove NextMove
     {
@@ -132,7 +122,7 @@ public partial class SavedMove : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: TimeStamp
+    /// Time of this move.
     /// </summary>
     public unsafe float TimeStamp
     {
@@ -141,7 +131,7 @@ public partial class SavedMove : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: Delta
+    /// amount of time for this move
     /// </summary>
     public unsafe float Delta
     {
@@ -149,45 +139,30 @@ public partial class SavedMove : BmSDK.GameObject, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 52); }
     }
 
-    /// <summary>
-    /// BoolProperty: bRun
-    /// </summary>
     public unsafe bool bRun
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 56) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 56); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 56); }
     }
 
-    /// <summary>
-    /// BoolProperty: bDuck
-    /// </summary>
     public unsafe bool bDuck
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 56) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 56); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 56); }
     }
 
-    /// <summary>
-    /// BoolProperty: bPressedJump
-    /// </summary>
     public unsafe bool bPressedJump
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 56) & 4) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 56); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 56); }
     }
 
-    /// <summary>
-    /// BoolProperty: bDoubleJump
-    /// </summary>
     public unsafe bool bDoubleJump
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 56) & 8) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 56); var newMask = value ? (currentMask | 8) : (currentMask & ~8); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 56); }
     }
 
-    /// <summary>
-    /// BoolProperty: bPreciseDestination
-    /// </summary>
     public unsafe bool bPreciseDestination
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 56) & 16) != 0; }
@@ -195,7 +170,7 @@ public partial class SavedMove : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bForceRMVelocity
+    /// client-side only (for replaying moves) - not replicated
     /// </summary>
     public unsafe bool bForceRMVelocity
     {
@@ -203,18 +178,12 @@ public partial class SavedMove : BmSDK.GameObject, BmSDK.IGameObject
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 56); var newMask = value ? (currentMask | 32) : (currentMask & ~32); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 56); }
     }
 
-    /// <summary>
-    /// BoolProperty: bForceMaxAccel
-    /// </summary>
     public unsafe bool bForceMaxAccel
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 56) & 64) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 56); var newMask = value ? (currentMask | 64) : (currentMask & ~64); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 56); }
     }
 
-    /// <summary>
-    /// BoolProperty: bRootMotionFromInterpCurve
-    /// </summary>
     public unsafe bool bRootMotionFromInterpCurve
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 56) & 128) != 0; }
@@ -222,7 +191,7 @@ public partial class SavedMove : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ByteProperty: DoubleClickMove
+    /// Double click info.
     /// </summary>
     public unsafe BmSDK.Engine.Actor.EDoubleClickDir DoubleClickMove
     {
@@ -230,105 +199,60 @@ public partial class SavedMove : BmSDK.GameObject, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 60); }
     }
 
-    /// <summary>
-    /// ByteProperty: SavedPhysics
-    /// </summary>
     public unsafe BmSDK.Engine.Actor.EPhysics SavedPhysics
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Actor.EPhysics>(Ptr + 61); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 61); }
     }
 
-    /// <summary>
-    /// ByteProperty: RootMotionMode
-    /// </summary>
     public unsafe BmSDK.Engine.SkeletalMeshComponent.ERootMotionMode RootMotionMode
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.SkeletalMeshComponent.ERootMotionMode>(Ptr + 62); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 62); }
     }
 
-    /// <summary>
-    /// StructProperty: StartLocation
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 StartLocation
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 64);
 
-    /// <summary>
-    /// StructProperty: StartRelativeLocation
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 StartRelativeLocation
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 76);
 
-    /// <summary>
-    /// StructProperty: StartVelocity
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 StartVelocity
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 88);
 
-    /// <summary>
-    /// StructProperty: StartFloor
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 StartFloor
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 100);
 
-    /// <summary>
-    /// StructProperty: SavedLocation
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 SavedLocation
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 112);
 
-    /// <summary>
-    /// StructProperty: SavedVelocity
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 SavedVelocity
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 124);
 
-    /// <summary>
-    /// StructProperty: SavedRelativeLocation
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 SavedRelativeLocation
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 136);
 
-    /// <summary>
-    /// StructProperty: RMVelocity
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 RMVelocity
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 148);
 
-    /// <summary>
-    /// StructProperty: Acceleration
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 Acceleration
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 160);
 
-    /// <summary>
-    /// StructProperty: Rotation
-    /// </summary>
     public unsafe ref BmSDK.Rotator Rotation
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Rotator>(Ptr + 172);
 
-    /// <summary>
-    /// ObjectProperty: StartBase
-    /// </summary>
     public unsafe BmSDK.Engine.Actor StartBase
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Actor>(Ptr + 184); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 184); }
     }
 
-    /// <summary>
-    /// ObjectProperty: EndBase
-    /// </summary>
     public unsafe BmSDK.Engine.Actor EndBase
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Actor>(Ptr + 188); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 188); }
     }
 
-    /// <summary>
-    /// FloatProperty: CustomTimeDilation
-    /// </summary>
     public unsafe float CustomTimeDilation
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 192); }
@@ -336,7 +260,7 @@ public partial class SavedMove : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: AccelDotThreshold
+    /// threshold for deciding this is an "important" move based on DP with last acked acceleration
     /// </summary>
     public unsafe float AccelDotThreshold
     {
@@ -344,18 +268,12 @@ public partial class SavedMove : BmSDK.GameObject, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 196); }
     }
 
-    /// <summary>
-    /// FloatProperty: RootMotionInterpCurrentTime
-    /// </summary>
     public unsafe float RootMotionInterpCurrentTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 200); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 200); }
     }
 
-    /// <summary>
-    /// StructProperty: RootMotionInterpCurveLastValue
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 RootMotionInterpCurveLastValue
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 204);
 }

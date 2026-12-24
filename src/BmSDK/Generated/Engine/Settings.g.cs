@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// ABSTRACT Class: Settings<br/>
-/// (size = 92)
-/// (flags = 134217907)
+/// Base class for any type of settings that can be manipulated by the UI
 /// </summary>
 public partial class Settings : BmSDK.GameObject, BmSDK.IGameObject
 {
@@ -75,8 +70,11 @@ public partial class Settings : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_UpdateFromURL;
     /// <summary>
-    /// Function: UpdateFromURL
+    /// Updates the game settings object from parameters passed on the URL
     /// </summary>
+    /// <param name="URL">
+    /// the URL to parse for settings
+    /// </param>
     public unsafe virtual void UpdateFromURL(out BmSDK.FString URL, BmSDK.Engine.GameInfo Game)
     {
         if (__fn_UpdateFromURL?.IsValid != true) __fn_UpdateFromURL = this.FindFunction("UpdateFromURL", true);
@@ -96,7 +94,7 @@ public partial class Settings : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: LocalizedSettings
+    /// The various localized string settings to use with the session
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.Settings.FLocalizedStringSetting> LocalizedSettings
     {
@@ -105,7 +103,7 @@ public partial class Settings : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: Properties
+    /// The properties used by the derived settings class
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.Settings.FSettingsProperty> Properties
     {
@@ -114,7 +112,7 @@ public partial class Settings : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: LocalizedSettingsMappings
+    /// Used to map a localized string setting to a human readable string
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.Settings.FLocalizedStringSettingMetaData> LocalizedSettingsMappings
     {
@@ -123,7 +121,7 @@ public partial class Settings : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: PropertyMappings
+    /// Used to map a property to a human readable string and validate its range
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.Settings.FSettingsPropertyPropertyMetaData> PropertyMappings
     {
@@ -132,13 +130,13 @@ public partial class Settings : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FSettingsPropertyPropertyMetaData
+    /// Contains the meta information needed to validate property data
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 64)]
     public partial record struct FSettingsPropertyPropertyMetaData
     {
         /// <summary>
-        /// IntProperty: Id
+        /// Id for the given string
         /// </summary>
         public unsafe int Id
         {
@@ -147,7 +145,7 @@ public partial class Settings : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// NameProperty: Name
+        /// Human readable form of the Id
         /// </summary>
         public unsafe BmSDK.FName Name
         {
@@ -156,7 +154,7 @@ public partial class Settings : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// StrProperty: ColumnHeaderText
+        /// Localized text used for list column headers
         /// </summary>
         public unsafe BmSDK.FString ColumnHeaderText
         {
@@ -165,7 +163,7 @@ public partial class Settings : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// ByteProperty: MappingType
+        /// Whether the value is ID mapped or should be string-ized
         /// </summary>
         public unsafe BmSDK.Engine.Settings.EPropertyValueMappingType MappingType
         {
@@ -174,7 +172,7 @@ public partial class Settings : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// ArrayProperty: ValueMappings
+        /// Holds the mappings of value IDs to their human readable form
         /// </summary>
         public unsafe BmSDK.TArray<BmSDK.Engine.Settings.FIdToStringMapping> ValueMappings
         {
@@ -183,7 +181,7 @@ public partial class Settings : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// ArrayProperty: PredefinedValues
+        /// Holds a set of predefined values for a property when freeform editing isn't desired
         /// </summary>
         public unsafe BmSDK.TArray<BmSDK.Engine.Settings.FSettingsData> PredefinedValues
         {
@@ -192,7 +190,7 @@ public partial class Settings : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// FloatProperty: MinVal
+        /// The min value for this property
         /// </summary>
         public unsafe float MinVal
         {
@@ -201,7 +199,7 @@ public partial class Settings : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// FloatProperty: MaxVal
+        /// The max value for this property
         /// </summary>
         public unsafe float MaxVal
         {
@@ -210,7 +208,7 @@ public partial class Settings : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// FloatProperty: RangeIncrement
+        /// The amount that this range can be incremented/decremented by
         /// </summary>
         public unsafe float RangeIncrement
         {
@@ -220,25 +218,37 @@ public partial class Settings : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Enum: EPropertyValueMappingType
+    /// Used to indicate how the data should be retrieved for the UI
     /// </summary>
     public enum EPropertyValueMappingType : byte
     {
+        /// <summary>
+        /// The value is presented "as is" without mapping/manipulation
+        /// </summary>
         PVMT_RawValue = 0,
+        /// <summary>
+        /// The property has a set of predefined values that are the only ones to choose from
+        /// </summary>
         PVMT_PredefinedValues = 1,
+        /// <summary>
+        /// The property must exist within the min/max range specified
+        /// </summary>
         PVMT_Ranged = 2,
+        /// <summary>
+        /// The property is mapped using id/name pairs
+        /// </summary>
         PVMT_IdMapped = 3,
         PVMT_MAX = 4,
     }
 
     /// <summary>
-    /// Struct: FIdToStringMapping
+    /// Maps an Id value to a string
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 12)]
     public partial record struct FIdToStringMapping
     {
         /// <summary>
-        /// IntProperty: Id
+        /// Id for the given string
         /// </summary>
         public unsafe int Id
         {
@@ -247,7 +257,7 @@ public partial class Settings : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// NameProperty: Name
+        /// Human readable form of the Id
         /// </summary>
         public unsafe BmSDK.FName Name
         {
@@ -257,13 +267,13 @@ public partial class Settings : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FLocalizedStringSettingMetaData
+    /// Contains the meta information for a given context
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 36)]
     public partial record struct FLocalizedStringSettingMetaData
     {
         /// <summary>
-        /// IntProperty: Id
+        /// Id for the given string
         /// </summary>
         public unsafe int Id
         {
@@ -272,7 +282,7 @@ public partial class Settings : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// NameProperty: Name
+        /// Human readable form of the Id
         /// </summary>
         public unsafe BmSDK.FName Name
         {
@@ -281,7 +291,7 @@ public partial class Settings : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// StrProperty: ColumnHeaderText
+        /// Localized text used for list column headers
         /// </summary>
         public unsafe BmSDK.FString ColumnHeaderText
         {
@@ -290,7 +300,7 @@ public partial class Settings : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// ArrayProperty: ValueMappings
+        /// Holds the mappings of localized string setting values to their human readable form
         /// </summary>
         public unsafe BmSDK.TArray<BmSDK.Engine.Settings.FStringIdToStringMapping> ValueMappings
         {
@@ -300,13 +310,13 @@ public partial class Settings : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FStringIdToStringMapping
+    /// Maps an Id value to a string
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 16)]
     public partial record struct FStringIdToStringMapping
     {
         /// <summary>
-        /// IntProperty: Id
+        /// Id for the given string
         /// </summary>
         public unsafe int Id
         {
@@ -315,7 +325,7 @@ public partial class Settings : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// NameProperty: Name
+        /// Human readable form of the Id
         /// </summary>
         public unsafe BmSDK.FName Name
         {
@@ -324,7 +334,7 @@ public partial class Settings : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bIsWildcard
+        /// Whether this id is used to indicate a wildcard value or not
         /// </summary>
         public unsafe bool bIsWildcard
         {
@@ -334,13 +344,14 @@ public partial class Settings : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FSettingsProperty
+    /// Structure used to hold non-localized string data. Properties can be
+    /// arbitrary types.
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 20)]
     public partial record struct FSettingsProperty
     {
         /// <summary>
-        /// IntProperty: PropertyId
+        /// The unique id for this property
         /// </summary>
         public unsafe int PropertyId
         {
@@ -349,7 +360,7 @@ public partial class Settings : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// StructProperty: Data
+        /// The data stored for the type
         /// </summary>
         public unsafe BmSDK.Engine.Settings.FSettingsData Data
         {
@@ -358,7 +369,7 @@ public partial class Settings : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// ByteProperty: AdvertisementType
+        /// How this setting should be presented to requesting clients: online or QoS
         /// </summary>
         public unsafe BmSDK.Engine.Settings.EOnlineDataAdvertisementType AdvertisementType
         {
@@ -368,13 +379,13 @@ public partial class Settings : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FSettingsData
+    /// Structure to hold arbitrary data of a given type
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 12)]
     public partial record struct FSettingsData
     {
         /// <summary>
-        /// ByteProperty: Type
+        /// Enum (byte) indicating the type of data held in the value fields
         /// </summary>
         public unsafe BmSDK.Engine.Settings.ESettingsDataType Type
         {
@@ -383,7 +394,7 @@ public partial class Settings : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// IntProperty: Value1
+        /// This is a union of value types and should never be used in script
         /// </summary>
         public unsafe int Value1
         {
@@ -392,7 +403,8 @@ public partial class Settings : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// StructProperty: Value2
+        /// This is a union of value types and should never be used in script
+        /// <br/>NOTE: It's declared as a pointer for 64bit systems
         /// </summary>
         public unsafe System.IntPtr Value2
         {
@@ -402,29 +414,59 @@ public partial class Settings : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Enum: ESettingsDataType
+    /// The supported data types that can be stored in the union
     /// </summary>
     public enum ESettingsDataType : byte
     {
+        /// <summary>
+        /// Means the data in the OnlineData value fields should be ignored
+        /// </summary>
         SDT_Empty = 0,
+        /// <summary>
+        /// 32 bit integer goes in Value1 only
+        /// </summary>
         SDT_Int32 = 1,
+        /// <summary>
+        /// 64 bit integer stored in both value fields
+        /// </summary>
         SDT_Int64 = 2,
+        /// <summary>
+        /// Double (8 byte) stored in both value fields
+        /// </summary>
         SDT_Double = 3,
+        /// <summary>
+        /// Unicode string pointer in Value2 with length in Value1
+        /// </summary>
         SDT_String = 4,
+        /// <summary>
+        /// Float (4 byte) stored in Value1 fields
+        /// </summary>
         SDT_Float = 5,
+        /// <summary>
+        /// Binary data with count in Value1 and pointer in Value2
+        /// </summary>
         SDT_Blob = 6,
+        /// <summary>
+        /// Date/time structure. Date in Value1 and time Value2
+        /// </summary>
         SDT_DateTime = 7,
         SDT_MAX = 8,
     }
 
     /// <summary>
-    /// Struct: FLocalizedStringSetting
+    /// Structure used to represent a string setting that has a restricted and
+    /// localized set of value strings. For instance:
+    /// <para/>
+    /// GameType (id) Values = (0) Death Match, (1) Team Death Match, etc.
+    /// <para/>
+    /// This allows strings to be transmitted using only 8 bytes and each string
+    /// is correct for the destination language irrespective of sender's language
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 12)]
     public partial record struct FLocalizedStringSetting
     {
         /// <summary>
-        /// IntProperty: Id
+        /// The unique identifier for this localized string
         /// </summary>
         public unsafe int Id
         {
@@ -433,7 +475,7 @@ public partial class Settings : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// IntProperty: ValueIndex
+        /// The unique index into the list of localized strings
         /// </summary>
         public unsafe int ValueIndex
         {
@@ -442,7 +484,7 @@ public partial class Settings : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// ByteProperty: AdvertisementType
+        /// How this setting should be presented to requesting clients: online or QoS
         /// </summary>
         public unsafe BmSDK.Engine.Settings.EOnlineDataAdvertisementType AdvertisementType
         {
@@ -452,13 +494,25 @@ public partial class Settings : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Enum: EOnlineDataAdvertisementType
+    /// The types of advertisement of settings to use
     /// </summary>
     public enum EOnlineDataAdvertisementType : byte
     {
+        /// <summary>
+        /// Don't advertise via the online service or QoS data
+        /// </summary>
         ODAT_DontAdvertise = 0,
+        /// <summary>
+        /// Advertise via the online service only
+        /// </summary>
         ODAT_OnlineService = 1,
+        /// <summary>
+        /// Advertise via the QoS data only
+        /// </summary>
         ODAT_QoS = 2,
+        /// <summary>
+        /// Advertise via the online service and via the QoS data
+        /// </summary>
         ODAT_OnlineServiceAndQoS = 3,
         ODAT_MAX = 4,
     }

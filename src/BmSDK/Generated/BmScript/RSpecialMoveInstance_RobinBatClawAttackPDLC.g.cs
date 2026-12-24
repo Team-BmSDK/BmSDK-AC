@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RSpecialMoveInstance_RobinBatClawAttackPDLC<br/>
-/// (size = 648)
-/// (flags = 8388626)
-/// </summary>
 public partial class RSpecialMoveInstance_RobinBatClawAttackPDLC : BmSDK.BmScript.RSpecialMoveInstance_RobinBatClawAttack, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RSpecialMoveInstance_RobinBatClawAttackPDLC : BmSDK.BmScrip
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_GetVictimAnimSet;
-    /// <summary>
-    /// Function: GetVictimAnimSet
-    /// </summary>
     public unsafe override BmSDK.Engine.AnimSet GetVictimAnimSet()
     {
         if (__name_GetVictimAnimSet.Index == 0) __name_GetVictimAnimSet = new("GetVictimAnimSet");
@@ -92,9 +81,6 @@ public partial class RSpecialMoveInstance_RobinBatClawAttackPDLC : BmSDK.BmScrip
     }
 
     private static BmSDK.FName __name_SpecificVillainBlocks;
-    /// <summary>
-    /// Function: SpecificVillainBlocks
-    /// </summary>
     public unsafe override bool SpecificVillainBlocks(BmSDK.BmGame.RPawnVillain Villain, bool FromRear)
     {
         if (__name_SpecificVillainBlocks.Index == 0) __name_SpecificVillainBlocks = new("SpecificVillainBlocks");
@@ -107,9 +93,6 @@ public partial class RSpecialMoveInstance_RobinBatClawAttackPDLC : BmSDK.BmScrip
     }
 
     private static BmSDK.FName __name_VillainBlocks;
-    /// <summary>
-    /// Function: VillainBlocks
-    /// </summary>
     public unsafe override void VillainBlocks()
     {
         if (__name_VillainBlocks.Index == 0) __name_VillainBlocks = new("VillainBlocks");
@@ -120,9 +103,6 @@ public partial class RSpecialMoveInstance_RobinBatClawAttackPDLC : BmSDK.BmScrip
     }
 
     private static BmSDK.FName __name_MakeVillainStumble;
-    /// <summary>
-    /// Function: MakeVillainStumble
-    /// </summary>
     public unsafe override void MakeVillainStumble()
     {
         if (__name_MakeVillainStumble.Index == 0) __name_MakeVillainStumble = new("MakeVillainStumble");
@@ -133,9 +113,6 @@ public partial class RSpecialMoveInstance_RobinBatClawAttackPDLC : BmSDK.BmScrip
     }
 
     private static BmSDK.FName __name_MakeVillainStumbleShortRange;
-    /// <summary>
-    /// Function: MakeVillainStumbleShortRange
-    /// </summary>
     public unsafe override void MakeVillainStumbleShortRange()
     {
         if (__name_MakeVillainStumbleShortRange.Index == 0) __name_MakeVillainStumbleShortRange = new("MakeVillainStumbleShortRange");
@@ -146,9 +123,6 @@ public partial class RSpecialMoveInstance_RobinBatClawAttackPDLC : BmSDK.BmScrip
     }
 
     private static BmSDK.FName __name_NotifyBump;
-    /// <summary>
-    /// Function: NotifyBump
-    /// </summary>
     public unsafe override void NotifyBump(BmSDK.Engine.Actor Other, System.Numerics.Vector3 HitNormal)
     {
         if (__name_NotifyBump.Index == 0) __name_NotifyBump = new("NotifyBump");
@@ -161,9 +135,6 @@ public partial class RSpecialMoveInstance_RobinBatClawAttackPDLC : BmSDK.BmScrip
     }
 
     private static BmSDK.FName __name_LauchZipKick;
-    /// <summary>
-    /// Function: LauchZipKick
-    /// </summary>
     public unsafe virtual void LauchZipKick()
     {
         if (__name_LauchZipKick.Index == 0) __name_LauchZipKick = new("LauchZipKick");
@@ -174,9 +145,6 @@ public partial class RSpecialMoveInstance_RobinBatClawAttackPDLC : BmSDK.BmScrip
     }
 
     private static BmSDK.FName __name_FinishSpecialMove;
-    /// <summary>
-    /// Function: FinishSpecialMove
-    /// </summary>
     public unsafe override void FinishSpecialMove()
     {
         if (__name_FinishSpecialMove.Index == 0) __name_FinishSpecialMove = new("FinishSpecialMove");
@@ -187,9 +155,6 @@ public partial class RSpecialMoveInstance_RobinBatClawAttackPDLC : BmSDK.BmScrip
     }
 
     private static BmSDK.FName __name_CancelSpecialMove;
-    /// <summary>
-    /// Function: CancelSpecialMove
-    /// </summary>
     public unsafe override void CancelSpecialMove(BmSDK.BmGame.RSpecialMoveConfig NextSpecialMove)
     {
         if (__name_CancelSpecialMove.Index == 0) __name_CancelSpecialMove = new("CancelSpecialMove");
@@ -201,9 +166,6 @@ public partial class RSpecialMoveInstance_RobinBatClawAttackPDLC : BmSDK.BmScrip
     }
 
     private static BmSDK.FName __name_TriggerSpecialMove;
-    /// <summary>
-    /// Function: TriggerSpecialMove
-    /// </summary>
     public unsafe override void TriggerSpecialMove(BmSDK.BmGame.RPawnPlayer.FEnvironmentSpecialMoveLocator Loc)
     {
         if (__name_TriggerSpecialMove.Index == 0) __name_TriggerSpecialMove = new("TriggerSpecialMove");
@@ -214,27 +176,18 @@ public partial class RSpecialMoveInstance_RobinBatClawAttackPDLC : BmSDK.BmScrip
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: DummyTarget
-    /// </summary>
     public unsafe BmSDK.BmScript.RRobinZipKickTarget DummyTarget
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmScript.RRobinZipKickTarget>(Ptr + 636); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 636); }
     }
 
-    /// <summary>
-    /// BoolProperty: bWaitForLaunch
-    /// </summary>
     public unsafe bool bWaitForLaunch
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 640) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 640); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 640); }
     }
 
-    /// <summary>
-    /// StructProperty: LauchTransition
-    /// </summary>
     public unsafe ref BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId LauchTransition
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId>(Ptr + 644);
 }

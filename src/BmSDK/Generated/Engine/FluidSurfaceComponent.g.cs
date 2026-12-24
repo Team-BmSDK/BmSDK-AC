@@ -1,12 +1,8 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: FluidSurfaceComponent<br/>
-/// (size = 640)
-/// (flags = 2290094226)
+/// Utility component for drawing an interactive body of fluid.
+/// Origin is at the component location.
 /// </summary>
 public partial class FluidSurfaceComponent : BmSDK.Engine.PrimitiveComponent, BmSDK.IGameObject
 {
@@ -80,7 +76,7 @@ public partial class FluidSurfaceComponent : BmSDK.Engine.PrimitiveComponent, Bm
 
     private static BmSDK.Function __fn_ApplyForce;
     /// <summary>
-    /// Function: ApplyForce
+    /// Apply a force to the fluid.
     /// </summary>
     public unsafe virtual void ApplyForce(System.Numerics.Vector3 WorldPos, float Strength, float Radius, bool bImpulse = default)
     {
@@ -103,7 +99,7 @@ public partial class FluidSurfaceComponent : BmSDK.Engine.PrimitiveComponent, Bm
     }
 
     /// <summary>
-    /// ObjectProperty: FluidMaterial
+    /// Surface material
     /// </summary>
     public unsafe BmSDK.Engine.MaterialInterface FluidMaterial
     {
@@ -112,7 +108,7 @@ public partial class FluidSurfaceComponent : BmSDK.Engine.PrimitiveComponent, Bm
     }
 
     /// <summary>
-    /// IntProperty: LightMapResolution
+    /// Resolution of the fluid's texture lightmap.
     /// </summary>
     public unsafe int LightMapResolution
     {
@@ -121,13 +117,13 @@ public partial class FluidSurfaceComponent : BmSDK.Engine.PrimitiveComponent, Bm
     }
 
     /// <summary>
-    /// StructProperty: LightmassSettings
+    /// The Lightmass settings for this object.
     /// </summary>
     public unsafe ref BmSDK.Engine.EngineTypes.FLightmassPrimitiveSettings LightmassSettings
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.EngineTypes.FLightmassPrimitiveSettings>(Ptr + 412);
 
     /// <summary>
-    /// BoolProperty: EnableSimulation
+    /// Whether the vertex positions in the simulation grid should be animated or not
     /// </summary>
     public unsafe bool EnableSimulation
     {
@@ -136,7 +132,7 @@ public partial class FluidSurfaceComponent : BmSDK.Engine.PrimitiveComponent, Bm
     }
 
     /// <summary>
-    /// BoolProperty: EnableDetail
+    /// Whether the detail simulation grid should be used or not
     /// </summary>
     public unsafe bool EnableDetail
     {
@@ -145,7 +141,7 @@ public partial class FluidSurfaceComponent : BmSDK.Engine.PrimitiveComponent, Bm
     }
 
     /// <summary>
-    /// BoolProperty: bPause
+    /// Whether to update the fluid or pause it
     /// </summary>
     public unsafe bool bPause
     {
@@ -154,7 +150,7 @@ public partial class FluidSurfaceComponent : BmSDK.Engine.PrimitiveComponent, Bm
     }
 
     /// <summary>
-    /// BoolProperty: bShowSimulationNormals
+    /// Whether to render lines for normals
     /// </summary>
     public unsafe bool bShowSimulationNormals
     {
@@ -163,7 +159,7 @@ public partial class FluidSurfaceComponent : BmSDK.Engine.PrimitiveComponent, Bm
     }
 
     /// <summary>
-    /// BoolProperty: bShowSimulationPosition
+    /// Whether to visualize the placement of the simulated grid
     /// </summary>
     public unsafe bool bShowSimulationPosition
     {
@@ -172,7 +168,7 @@ public partial class FluidSurfaceComponent : BmSDK.Engine.PrimitiveComponent, Bm
     }
 
     /// <summary>
-    /// BoolProperty: bShowDetailNormals
+    /// Whether to render an overlay of the detail normal for debugging
     /// </summary>
     public unsafe bool bShowDetailNormals
     {
@@ -181,7 +177,7 @@ public partial class FluidSurfaceComponent : BmSDK.Engine.PrimitiveComponent, Bm
     }
 
     /// <summary>
-    /// BoolProperty: bShowDetailPosition
+    /// Whether to visualize the placement of the detail texture
     /// </summary>
     public unsafe bool bShowDetailPosition
     {
@@ -190,7 +186,7 @@ public partial class FluidSurfaceComponent : BmSDK.Engine.PrimitiveComponent, Bm
     }
 
     /// <summary>
-    /// BoolProperty: bShowFluidSimulation
+    /// Whether to visualize the height of the main fluid grid
     /// </summary>
     public unsafe bool bShowFluidSimulation
     {
@@ -199,7 +195,7 @@ public partial class FluidSurfaceComponent : BmSDK.Engine.PrimitiveComponent, Bm
     }
 
     /// <summary>
-    /// BoolProperty: bShowFluidDetail
+    /// Whether to show the detail normalmap on the fluid
     /// </summary>
     public unsafe bool bShowFluidDetail
     {
@@ -208,7 +204,7 @@ public partial class FluidSurfaceComponent : BmSDK.Engine.PrimitiveComponent, Bm
     }
 
     /// <summary>
-    /// BoolProperty: bTestRipple
+    /// Whether to enable a force for debugging
     /// </summary>
     public unsafe bool bTestRipple
     {
@@ -217,7 +213,7 @@ public partial class FluidSurfaceComponent : BmSDK.Engine.PrimitiveComponent, Bm
     }
 
     /// <summary>
-    /// BoolProperty: bTestRippleCenterOnDetail
+    /// Whether the test ripple should center on the detail texture or the main grid.
     /// </summary>
     public unsafe bool bTestRippleCenterOnDetail
     {
@@ -226,7 +222,7 @@ public partial class FluidSurfaceComponent : BmSDK.Engine.PrimitiveComponent, Bm
     }
 
     /// <summary>
-    /// IntProperty: SimulationQuadsX
+    /// Number of quads in the simulated grid (along the X-axis)
     /// </summary>
     public unsafe int SimulationQuadsX
     {
@@ -235,7 +231,7 @@ public partial class FluidSurfaceComponent : BmSDK.Engine.PrimitiveComponent, Bm
     }
 
     /// <summary>
-    /// IntProperty: SimulationQuadsY
+    /// Number of quads in the simulated grid (along the Y-axis)
     /// </summary>
     public unsafe int SimulationQuadsY
     {
@@ -244,7 +240,7 @@ public partial class FluidSurfaceComponent : BmSDK.Engine.PrimitiveComponent, Bm
     }
 
     /// <summary>
-    /// FloatProperty: GridSpacing
+    /// The size of a grid cell in the vertex simulation (in world space units)
     /// </summary>
     public unsafe float GridSpacing
     {
@@ -253,7 +249,7 @@ public partial class FluidSurfaceComponent : BmSDK.Engine.PrimitiveComponent, Bm
     }
 
     /// <summary>
-    /// FloatProperty: GridSpacingLowRes
+    /// Fluids automatically draw a low-resolution grid when they are deactivated. A reasonable value is needed for vertex fogging to work when the fluid is translucent. A maximum of 65000 vertices are allowed before GridSpacingLowRes is clamped.
     /// </summary>
     public unsafe float GridSpacingLowRes
     {
@@ -262,7 +258,7 @@ public partial class FluidSurfaceComponent : BmSDK.Engine.PrimitiveComponent, Bm
     }
 
     /// <summary>
-    /// ObjectProperty: TargetSimulation
+    /// Target actor which the simulation grid will center around. If none is provided, the simulation grid will center around the active camera.
     /// </summary>
     public unsafe BmSDK.Engine.Actor TargetSimulation
     {
@@ -271,7 +267,7 @@ public partial class FluidSurfaceComponent : BmSDK.Engine.PrimitiveComponent, Bm
     }
 
     /// <summary>
-    /// FloatProperty: GPUTessellationFactor
+    /// How much the GPU should tessellate the fluid grid. (Only used on platforms that completely supports GPU tessellation.)
     /// </summary>
     public unsafe float GPUTessellationFactor
     {
@@ -280,7 +276,7 @@ public partial class FluidSurfaceComponent : BmSDK.Engine.PrimitiveComponent, Bm
     }
 
     /// <summary>
-    /// FloatProperty: FluidDamping
+    /// How much to dampen the amplitude of waves in the fluid (0.0-30.0)
     /// </summary>
     public unsafe float FluidDamping
     {
@@ -289,7 +285,7 @@ public partial class FluidSurfaceComponent : BmSDK.Engine.PrimitiveComponent, Bm
     }
 
     /// <summary>
-    /// FloatProperty: FluidTravelSpeed
+    /// Wave travel speed factor for the simulation grid (0.0-1.0)
     /// </summary>
     public unsafe float FluidTravelSpeed
     {
@@ -298,7 +294,7 @@ public partial class FluidSurfaceComponent : BmSDK.Engine.PrimitiveComponent, Bm
     }
 
     /// <summary>
-    /// FloatProperty: FluidHeightScale
+    /// Wave height scale - higher value produces higher waves
     /// </summary>
     public unsafe float FluidHeightScale
     {
@@ -307,7 +303,7 @@ public partial class FluidSurfaceComponent : BmSDK.Engine.PrimitiveComponent, Bm
     }
 
     /// <summary>
-    /// FloatProperty: FluidUpdateRate
+    /// Fluid update rate in number of updates per second
     /// </summary>
     public unsafe float FluidUpdateRate
     {
@@ -316,7 +312,7 @@ public partial class FluidSurfaceComponent : BmSDK.Engine.PrimitiveComponent, Bm
     }
 
     /// <summary>
-    /// FloatProperty: ForceImpact
+    /// How much ripple to make when fluid is hit by a weapon or touched by a object for the first time.
     /// </summary>
     public unsafe float ForceImpact
     {
@@ -325,7 +321,7 @@ public partial class FluidSurfaceComponent : BmSDK.Engine.PrimitiveComponent, Bm
     }
 
     /// <summary>
-    /// FloatProperty: ForceContinuous
+    /// How much ripple to make when an Actor moves through the fluid.
     /// </summary>
     public unsafe float ForceContinuous
     {
@@ -334,7 +330,7 @@ public partial class FluidSurfaceComponent : BmSDK.Engine.PrimitiveComponent, Bm
     }
 
     /// <summary>
-    /// FloatProperty: LightingContrast
+    /// Increasing this value adds more contrast to the lighting by exaggerating the curvature for the fluid normals.
     /// </summary>
     public unsafe float LightingContrast
     {
@@ -343,7 +339,7 @@ public partial class FluidSurfaceComponent : BmSDK.Engine.PrimitiveComponent, Bm
     }
 
     /// <summary>
-    /// ObjectProperty: TargetDetail
+    /// Target actor which the detail texture will center around. If none is provided, the detail texture will center around the active camera.
     /// </summary>
     public unsafe BmSDK.Engine.Actor TargetDetail
     {
@@ -352,7 +348,7 @@ public partial class FluidSurfaceComponent : BmSDK.Engine.PrimitiveComponent, Bm
     }
 
     /// <summary>
-    /// FloatProperty: DeactivationDistance
+    /// Distance between the camera and the closest fluid edge where the fluid will deactivate and start rendering as a simple flat quad.
     /// </summary>
     public unsafe float DeactivationDistance
     {
@@ -361,7 +357,7 @@ public partial class FluidSurfaceComponent : BmSDK.Engine.PrimitiveComponent, Bm
     }
 
     /// <summary>
-    /// IntProperty: DetailResolution
+    /// Number of simulation cells along each axis in the detail texture
     /// </summary>
     public unsafe int DetailResolution
     {
@@ -370,7 +366,7 @@ public partial class FluidSurfaceComponent : BmSDK.Engine.PrimitiveComponent, Bm
     }
 
     /// <summary>
-    /// FloatProperty: DetailSize
+    /// World space size of one edge of the detail texture
     /// </summary>
     public unsafe float DetailSize
     {
@@ -379,7 +375,7 @@ public partial class FluidSurfaceComponent : BmSDK.Engine.PrimitiveComponent, Bm
     }
 
     /// <summary>
-    /// FloatProperty: DetailDamping
+    /// How much to dampen the amplitude of waves in the detail texture (0.0-30.0)
     /// </summary>
     public unsafe float DetailDamping
     {
@@ -388,7 +384,7 @@ public partial class FluidSurfaceComponent : BmSDK.Engine.PrimitiveComponent, Bm
     }
 
     /// <summary>
-    /// FloatProperty: DetailTravelSpeed
+    /// Wave travel speed factor for the detail texture (0.0-1.0)
     /// </summary>
     public unsafe float DetailTravelSpeed
     {
@@ -397,7 +393,7 @@ public partial class FluidSurfaceComponent : BmSDK.Engine.PrimitiveComponent, Bm
     }
 
     /// <summary>
-    /// FloatProperty: DetailTransfer
+    /// How much of an applied force should be transferred to the detail texture (0.0-1.0)
     /// </summary>
     public unsafe float DetailTransfer
     {
@@ -406,7 +402,7 @@ public partial class FluidSurfaceComponent : BmSDK.Engine.PrimitiveComponent, Bm
     }
 
     /// <summary>
-    /// FloatProperty: DetailHeightScale
+    /// Wave height scale for the detail texture - higher value produces higher waves
     /// </summary>
     public unsafe float DetailHeightScale
     {
@@ -415,7 +411,7 @@ public partial class FluidSurfaceComponent : BmSDK.Engine.PrimitiveComponent, Bm
     }
 
     /// <summary>
-    /// FloatProperty: DetailUpdateRate
+    /// Fluid update rate in number of updates per second
     /// </summary>
     public unsafe float DetailUpdateRate
     {
@@ -424,7 +420,7 @@ public partial class FluidSurfaceComponent : BmSDK.Engine.PrimitiveComponent, Bm
     }
 
     /// <summary>
-    /// FloatProperty: NormalLength
+    /// The length of the visualized normals, when bShowSimulationNormals is turned on
     /// </summary>
     public unsafe float NormalLength
     {
@@ -433,7 +429,7 @@ public partial class FluidSurfaceComponent : BmSDK.Engine.PrimitiveComponent, Bm
     }
 
     /// <summary>
-    /// FloatProperty: TestRippleSpeed
+    /// Angular speed of the test ripple
     /// </summary>
     public unsafe float TestRippleSpeed
     {
@@ -442,7 +438,7 @@ public partial class FluidSurfaceComponent : BmSDK.Engine.PrimitiveComponent, Bm
     }
 
     /// <summary>
-    /// FloatProperty: TestRippleFrequency
+    /// Number of seconds between each pling on the test ripple. 0 makes it continuous.
     /// </summary>
     public unsafe float TestRippleFrequency
     {
@@ -451,7 +447,7 @@ public partial class FluidSurfaceComponent : BmSDK.Engine.PrimitiveComponent, Bm
     }
 
     /// <summary>
-    /// FloatProperty: TestRippleRadius
+    /// Radius of the test ripple, in world space
     /// </summary>
     public unsafe float TestRippleRadius
     {
@@ -459,80 +455,53 @@ public partial class FluidSurfaceComponent : BmSDK.Engine.PrimitiveComponent, Bm
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 544); }
     }
 
-    /// <summary>
-    /// FloatProperty: FluidWidth
-    /// </summary>
     public unsafe float FluidWidth
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 548); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 548); }
     }
 
-    /// <summary>
-    /// FloatProperty: FluidHeight
-    /// </summary>
     public unsafe float FluidHeight
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 552); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 552); }
     }
 
-    /// <summary>
-    /// FloatProperty: TestRippleTime
-    /// </summary>
     public unsafe float TestRippleTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 556); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 556); }
     }
 
-    /// <summary>
-    /// FloatProperty: TestRippleAngle
-    /// </summary>
     public unsafe float TestRippleAngle
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 560); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 560); }
     }
 
-    /// <summary>
-    /// FloatProperty: DeactivationTimer
-    /// </summary>
     public unsafe float DeactivationTimer
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 564); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 564); }
     }
 
-    /// <summary>
-    /// FloatProperty: ViewDistance
-    /// </summary>
     public unsafe float ViewDistance
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 568); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 568); }
     }
 
-    /// <summary>
-    /// StructProperty: SimulationPosition
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 SimulationPosition
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 572);
 
-    /// <summary>
-    /// StructProperty: DetailPosition
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 DetailPosition
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 584);
 
-    /// <summary>
-    /// StructProperty: EditorViewPosition
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 EditorViewPosition
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 596);
 
     /// <summary>
-    /// ArrayProperty: ClampMap
+    /// Stores a 1 for each clamped vertex that should not be simulated, and a 0 for each vertex that should be simulated.
     /// </summary>
     public unsafe BmSDK.TArray<byte> ClampMap
     {
@@ -540,9 +509,6 @@ public partial class FluidSurfaceComponent : BmSDK.Engine.PrimitiveComponent, Bm
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 608); }
     }
 
-    /// <summary>
-    /// ArrayProperty: ShadowMaps
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.ShadowMap2D> ShadowMaps
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.ShadowMap2D>>(Ptr + 620); }
@@ -550,13 +516,13 @@ public partial class FluidSurfaceComponent : BmSDK.Engine.PrimitiveComponent, Bm
     }
 
     /// <summary>
-    /// StructProperty: LightMap
+    /// Reference to the texture lightmap resource.
     /// </summary>
     public unsafe ref BmSDK.Engine.EngineTypes.FLightMapRef LightMap
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.EngineTypes.FLightMapRef>(Ptr + 632);
 
     /// <summary>
-    /// StructProperty: FluidSimulation
+    /// All transient member variables are contained inside the FFluidSurfaceInfo object.
     /// </summary>
     public unsafe System.IntPtr FluidSimulation
     {

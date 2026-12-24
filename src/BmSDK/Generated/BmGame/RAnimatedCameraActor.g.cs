@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RAnimatedCameraActor<br/>
-/// (size = 908)
-/// (flags = 144704146)
-/// </summary>
 public partial class RAnimatedCameraActor : BmSDK.BmGame.RCameraActor, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RAnimatedCameraActor : BmSDK.BmGame.RCameraActor, BmSDK.IGa
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_Tick;
-    /// <summary>
-    /// Function: Tick
-    /// </summary>
     public unsafe override void Tick(float DeltaTime)
     {
         if (__name_Tick.Index == 0) __name_Tick = new("Tick");
@@ -93,9 +82,6 @@ public partial class RAnimatedCameraActor : BmSDK.BmGame.RCameraActor, BmSDK.IGa
     }
 
     private static BmSDK.FName __name_OnAnimEnd;
-    /// <summary>
-    /// Function: OnAnimEnd
-    /// </summary>
     public unsafe override void OnAnimEnd(BmSDK.Engine.AnimNodeSequence SeqNode, float PlayedTime, float ExcessTime)
     {
         if (__name_OnAnimEnd.Index == 0) __name_OnAnimEnd = new("OnAnimEnd");
@@ -109,9 +95,6 @@ public partial class RAnimatedCameraActor : BmSDK.BmGame.RCameraActor, BmSDK.IGa
     }
 
     private static BmSDK.Function __fn_SetFOV;
-    /// <summary>
-    /// Function: SetFOV
-    /// </summary>
     public unsafe virtual void SetFOV(float DesiredValue, float TimeToChange)
     {
         if (__fn_SetFOV?.IsValid != true) __fn_SetFOV = this.FindFunction("SetFOV", true);
@@ -124,9 +107,6 @@ public partial class RAnimatedCameraActor : BmSDK.BmGame.RCameraActor, BmSDK.IGa
     }
 
     private static BmSDK.Function __fn_SetGameSpeed;
-    /// <summary>
-    /// Function: SetGameSpeed
-    /// </summary>
     public unsafe virtual void SetGameSpeed(float DesiredValue, float TimeToChange)
     {
         if (__fn_SetGameSpeed?.IsValid != true) __fn_SetGameSpeed = this.FindFunction("SetGameSpeed", true);
@@ -139,9 +119,6 @@ public partial class RAnimatedCameraActor : BmSDK.BmGame.RCameraActor, BmSDK.IGa
     }
 
     private static BmSDK.FName __name_GetCameraView;
-    /// <summary>
-    /// Function: GetCameraView
-    /// </summary>
     public unsafe override void GetCameraView(float DeltaTime, out BmSDK.GameObject.FTPOV OutPOV)
     {
         if (__name_GetCameraView.Index == 0) __name_GetCameraView = new("GetCameraView");
@@ -154,9 +131,6 @@ public partial class RAnimatedCameraActor : BmSDK.BmGame.RCameraActor, BmSDK.IGa
     }
 
     private static BmSDK.Function __fn_GetCameraDummyRotation;
-    /// <summary>
-    /// Function: GetCameraDummyRotation
-    /// </summary>
     public unsafe virtual BmSDK.Rotator GetCameraDummyRotation()
     {
         if (__fn_GetCameraDummyRotation?.IsValid != true) __fn_GetCameraDummyRotation = this.FindFunction("GetCameraDummyRotation", true);
@@ -167,9 +141,6 @@ public partial class RAnimatedCameraActor : BmSDK.BmGame.RCameraActor, BmSDK.IGa
     }
 
     private static BmSDK.Function __fn_RotateQuat;
-    /// <summary>
-    /// Function: RotateQuat
-    /// </summary>
     public unsafe virtual BmSDK.GameObject.FQuat RotateQuat(BmSDK.GameObject.FQuat Q, int YawAmount)
     {
         if (__fn_RotateQuat?.IsValid != true) __fn_RotateQuat = this.FindFunction("RotateQuat", true);
@@ -182,9 +153,6 @@ public partial class RAnimatedCameraActor : BmSDK.BmGame.RCameraActor, BmSDK.IGa
     }
 
     private static BmSDK.FName __name_PostInitAnimTree;
-    /// <summary>
-    /// Function: PostInitAnimTree
-    /// </summary>
     public unsafe override void PostInitAnimTree(BmSDK.Engine.SkeletalMeshComponent SkelComp)
     {
         if (__name_PostInitAnimTree.Index == 0) __name_PostInitAnimTree = new("PostInitAnimTree");
@@ -195,99 +163,66 @@ public partial class RAnimatedCameraActor : BmSDK.BmGame.RCameraActor, BmSDK.IGa
         return;
     }
 
-    /// <summary>
-    /// ComponentProperty: CameraMesh
-    /// </summary>
     public unsafe BmSDK.Engine.SkeletalMeshComponent CameraMesh
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.SkeletalMeshComponent>(Ptr + 864); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 864); }
     }
 
-    /// <summary>
-    /// ObjectProperty: AnimNode
-    /// </summary>
     public unsafe BmSDK.Engine.AnimNodeSequence AnimNode
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AnimNodeSequence>(Ptr + 868); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 868); }
     }
 
-    /// <summary>
-    /// ObjectProperty: MirrorNode
-    /// </summary>
     public unsafe BmSDK.Engine.AnimNodeMirror MirrorNode
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AnimNodeMirror>(Ptr + 872); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 872); }
     }
 
-    /// <summary>
-    /// FloatProperty: CurrGameSpeed
-    /// </summary>
     public unsafe float CurrGameSpeed
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 876); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 876); }
     }
 
-    /// <summary>
-    /// FloatProperty: DestGameSpeed
-    /// </summary>
     public unsafe float DestGameSpeed
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 880); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 880); }
     }
 
-    /// <summary>
-    /// FloatProperty: GameSpeedChangeTime
-    /// </summary>
     public unsafe float GameSpeedChangeTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 884); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 884); }
     }
 
-    /// <summary>
-    /// FloatProperty: StoredGameSpeed
-    /// </summary>
     public unsafe float StoredGameSpeed
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 888); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 888); }
     }
 
-    /// <summary>
-    /// FloatProperty: CurrCamFOV
-    /// </summary>
     public unsafe float CurrCamFOV
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 892); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 892); }
     }
 
-    /// <summary>
-    /// FloatProperty: DestCamFOV
-    /// </summary>
     public unsafe float DestCamFOV
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 896); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 896); }
     }
 
-    /// <summary>
-    /// FloatProperty: FOVChangeTime
-    /// </summary>
     public unsafe float FOVChangeTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 900); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 900); }
     }
 
-    /// <summary>
-    /// FloatProperty: StoredFOV
-    /// </summary>
     public unsafe float StoredFOV
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 904); }

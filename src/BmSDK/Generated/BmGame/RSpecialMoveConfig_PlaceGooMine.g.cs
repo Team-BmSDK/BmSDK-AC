@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RSpecialMoveConfig_PlaceGooMine<br/>
-/// (size = 412)
-/// (flags = 4114)
-/// </summary>
 public partial class RSpecialMoveConfig_PlaceGooMine : BmSDK.BmGame.RSpecialMoveConfig_PlaceActor, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,51 +70,33 @@ public partial class RSpecialMoveConfig_PlaceGooMine : BmSDK.BmGame.RSpecialMove
         where TComponent : class, Framework.IScriptComponent<RSpecialMoveConfig_PlaceGooMine>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// ObjectProperty: GelSpraySound
-    /// </summary>
     public unsafe BmSDK.Engine.SoundCue GelSpraySound
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.SoundCue>(Ptr + 376); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 376); }
     }
 
-    /// <summary>
-    /// ObjectProperty: AkGelSpraySound
-    /// </summary>
     public unsafe BmSDK.Engine.AkEvent AkGelSpraySound
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AkEvent>(Ptr + 380); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 380); }
     }
 
-    /// <summary>
-    /// StructProperty: GelDummyOffset
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 GelDummyOffset
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 384);
 
-    /// <summary>
-    /// FloatProperty: SprayLength
-    /// </summary>
     public unsafe float SprayLength
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 396); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 396); }
     }
 
-    /// <summary>
-    /// BoolProperty: bIgnoreExplosionReaction
-    /// </summary>
     public unsafe bool bIgnoreExplosionReaction
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 400) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 400); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 400); }
     }
 
-    /// <summary>
-    /// NameProperty: ExtraMoveCameraAnim
-    /// </summary>
     public unsafe BmSDK.FName ExtraMoveCameraAnim
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 404); }

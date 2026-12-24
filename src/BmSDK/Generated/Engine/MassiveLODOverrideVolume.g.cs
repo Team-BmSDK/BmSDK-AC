@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: MassiveLODOverrideVolume<br/>
-/// (size = 472)
-/// (flags = 142606482)
+/// Forces lowest detail massive LOD's to be displayed when the viewer is inside the volume.
 /// </summary>
 public partial class MassiveLODOverrideVolume : BmSDK.Engine.Volume, BmSDK.IGameObject
 {

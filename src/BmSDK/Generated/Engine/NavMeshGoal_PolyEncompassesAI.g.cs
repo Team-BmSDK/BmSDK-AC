@@ -1,12 +1,10 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: NavMeshGoal_PolyEncompassesAI<br/>
-/// (size = 76)
-/// (flags = 134217874)
+/// this goal will throw out polygons which can't fully fit the entity searching
+/// this is useful for open-ended path searches (e.g. find any poly outside of a radius) because
+/// an edge may support the entity allowing the traversal to enter a polygon, but the entity might not necessarily fully
+/// fit inside the polygon, even though he could move through it
 /// </summary>
 public partial class NavMeshGoal_PolyEncompassesAI : BmSDK.Engine.NavMeshPathGoalEvaluator, BmSDK.IGameObject
 {
@@ -79,9 +77,6 @@ public partial class NavMeshGoal_PolyEncompassesAI : BmSDK.Engine.NavMeshPathGoa
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_Recycle;
-    /// <summary>
-    /// Function: Recycle
-    /// </summary>
     public unsafe override void Recycle()
     {
         if (__name_Recycle.Index == 0) __name_Recycle = new("Recycle");
@@ -92,7 +87,7 @@ public partial class NavMeshGoal_PolyEncompassesAI : BmSDK.Engine.NavMeshPathGoa
     }
 
     /// <summary>
-    /// StructProperty: OverrideExtentToCheck
+    /// This is what we are going to check and make certain we have enough space to spawn this size of extent
     /// </summary>
     public unsafe ref System.Numerics.Vector3 OverrideExtentToCheck
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 64);

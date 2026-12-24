@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RSecurityLaserDoor<br/>
-/// (size = 520)
-/// (flags = 8389138)
-/// </summary>
 public partial class RSecurityLaserDoor : BmSDK.BmGame.RSecurityLaserDoorBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RSecurityLaserDoor : BmSDK.BmGame.RSecurityLaserDoorBase, B
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_Tick;
-    /// <summary>
-    /// Function: Tick
-    /// </summary>
     public unsafe override void Tick(float DeltaTime)
     {
         if (__name_Tick.Index == 0) __name_Tick = new("Tick");
@@ -93,9 +82,6 @@ public partial class RSecurityLaserDoor : BmSDK.BmGame.RSecurityLaserDoorBase, B
     }
 
     private static BmSDK.Function __fn_Close;
-    /// <summary>
-    /// Function: Close
-    /// </summary>
     public unsafe virtual void Close()
     {
         if (__fn_Close?.IsValid != true) __fn_Close = this.FindFunction("Close", true);
@@ -106,9 +92,6 @@ public partial class RSecurityLaserDoor : BmSDK.BmGame.RSecurityLaserDoorBase, B
     }
 
     private static BmSDK.Function __fn_Open;
-    /// <summary>
-    /// Function: Open
-    /// </summary>
     public unsafe virtual void Open()
     {
         if (__fn_Open?.IsValid != true) __fn_Open = this.FindFunction("Open", true);
@@ -119,9 +102,6 @@ public partial class RSecurityLaserDoor : BmSDK.BmGame.RSecurityLaserDoorBase, B
     }
 
     private static BmSDK.FName __name_PostBeginPlay;
-    /// <summary>
-    /// Function: PostBeginPlay
-    /// </summary>
     public unsafe override void PostBeginPlay()
     {
         if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
@@ -132,9 +112,6 @@ public partial class RSecurityLaserDoor : BmSDK.BmGame.RSecurityLaserDoorBase, B
     }
 
     private static BmSDK.Function __fn_LockDoor;
-    /// <summary>
-    /// Function: LockDoor
-    /// </summary>
     public unsafe virtual void LockDoor(bool bLocked)
     {
         if (__fn_LockDoor?.IsValid != true) __fn_LockDoor = this.FindFunction("LockDoor", true);
@@ -146,9 +123,6 @@ public partial class RSecurityLaserDoor : BmSDK.BmGame.RSecurityLaserDoorBase, B
     }
 
     private static BmSDK.Function __fn_IsPlayingAnim;
-    /// <summary>
-    /// Function: IsPlayingAnim
-    /// </summary>
     public unsafe virtual bool IsPlayingAnim(BmSDK.FName AnimName = default)
     {
         if (__fn_IsPlayingAnim?.IsValid != true) __fn_IsPlayingAnim = this.FindFunction("IsPlayingAnim", true);
@@ -159,54 +133,36 @@ public partial class RSecurityLaserDoor : BmSDK.BmGame.RSecurityLaserDoorBase, B
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 8);
     }
 
-    /// <summary>
-    /// NameProperty: OpenAnimation
-    /// </summary>
     public unsafe BmSDK.FName OpenAnimation
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 496); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 496); }
     }
 
-    /// <summary>
-    /// NameProperty: CloseAnimation
-    /// </summary>
     public unsafe BmSDK.FName CloseAnimation
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 504); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 504); }
     }
 
-    /// <summary>
-    /// BoolProperty: bOpen
-    /// </summary>
     public unsafe bool bOpen
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 512) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 512); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 512); }
     }
 
-    /// <summary>
-    /// BoolProperty: bQueueOpen
-    /// </summary>
     public unsafe bool bQueueOpen
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 512) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 512); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 512); }
     }
 
-    /// <summary>
-    /// BoolProperty: bQueueClose
-    /// </summary>
     public unsafe bool bQueueClose
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 512) & 4) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 512); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 512); }
     }
 
-    /// <summary>
-    /// FloatProperty: SlightDelay
-    /// </summary>
     public unsafe float SlightDelay
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 516); }

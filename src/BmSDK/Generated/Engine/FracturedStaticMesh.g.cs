@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: FracturedStaticMesh<br/>
-/// (size = 672)
-/// (flags = 268443840)
-/// </summary>
 public partial class FracturedStaticMesh : BmSDK.Engine.StaticMesh, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

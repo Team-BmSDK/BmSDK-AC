@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: ParticleModuleRotationOverLifetime<br/>
-/// (size = 88)
-/// (flags = 142610578)
-/// </summary>
 public partial class ParticleModuleRotationOverLifetime : BmSDK.Engine.ParticleModuleRotationBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,13 +71,15 @@ public partial class ParticleModuleRotationOverLifetime : BmSDK.Engine.ParticleM
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// StructProperty: RotationOverLife
+    /// The rotation of the particle (1.0 = 360 degrees).
+    /// The value is retrieved using the RelativeTime of the particle.
     /// </summary>
     public unsafe ref BmSDK.DistributionFloat.FRawDistributionFloat RotationOverLife
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.DistributionFloat.FRawDistributionFloat>(Ptr + 56);
 
     /// <summary>
-    /// BoolProperty: Scale
+    /// If TRUE, the particle rotation is multiplied by the value retrieved from RotationOverLife.
+    /// If FALSE, the particle rotation is incremented by the value retrieved from RotationOverLife.
     /// </summary>
     public unsafe bool Scale
     {

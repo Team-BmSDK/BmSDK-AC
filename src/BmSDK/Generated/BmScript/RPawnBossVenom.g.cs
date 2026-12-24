@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RPawnBossVenom<br/>
-/// (size = 3884)
-/// (flags = 10485814)
-/// </summary>
 public partial class RPawnBossVenom : BmSDK.BmGame.RPawnBossVenomBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RPawnBossVenom : BmSDK.BmGame.RPawnBossVenomBase, BmSDK.IGa
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_GroupAttackHit;
-    /// <summary>
-    /// Function: GroupAttackHit
-    /// </summary>
     public unsafe override BmSDK.BmGame.RPawnCombat.DamageResult GroupAttackHit()
     {
         if (__name_GroupAttackHit.Index == 0) __name_GroupAttackHit = new("GroupAttackHit");
@@ -92,9 +81,6 @@ public partial class RPawnBossVenom : BmSDK.BmGame.RPawnBossVenomBase, BmSDK.IGa
     }
 
     private static BmSDK.FName __name_IsInBeatUp;
-    /// <summary>
-    /// Function: IsInBeatUp
-    /// </summary>
     public unsafe override bool IsInBeatUp()
     {
         if (__name_IsInBeatUp.Index == 0) __name_IsInBeatUp = new("IsInBeatUp");
@@ -105,9 +91,6 @@ public partial class RPawnBossVenom : BmSDK.BmGame.RPawnBossVenomBase, BmSDK.IGa
     }
 
     private static BmSDK.FName __name_PairedAnimsSuccessfullyLoaded;
-    /// <summary>
-    /// Function: PairedAnimsSuccessfullyLoaded
-    /// </summary>
     public unsafe override void PairedAnimsSuccessfullyLoaded()
     {
         if (__name_PairedAnimsSuccessfullyLoaded.Index == 0) __name_PairedAnimsSuccessfullyLoaded = new("PairedAnimsSuccessfullyLoaded");
@@ -118,9 +101,6 @@ public partial class RPawnBossVenom : BmSDK.BmGame.RPawnBossVenomBase, BmSDK.IGa
     }
 
     private static BmSDK.FName __name_CreateWeaponConfigUnarmed;
-    /// <summary>
-    /// Function: CreateWeaponConfigUnarmed
-    /// </summary>
     public unsafe override BmSDK.BmGame.RWeaponConfig CreateWeaponConfigUnarmed(BmSDK.GameObject NewOwner)
     {
         if (__name_CreateWeaponConfigUnarmed.Index == 0) __name_CreateWeaponConfigUnarmed = new("CreateWeaponConfigUnarmed");
@@ -132,9 +112,6 @@ public partial class RPawnBossVenom : BmSDK.BmGame.RPawnBossVenomBase, BmSDK.IGa
     }
 
     private static BmSDK.FName __name_CreateBasicWeaponConfig;
-    /// <summary>
-    /// Function: CreateBasicWeaponConfig
-    /// </summary>
     public unsafe override BmSDK.BmGame.RWeaponConfig CreateBasicWeaponConfig(BmSDK.GameObject NewOwner, BmSDK.TArray<BmSDK.Engine.AnimSet> AnimSets, BmSDK.Engine.AnimSet TurnAnimSet = default)
     {
         if (__name_CreateBasicWeaponConfig.Index == 0) __name_CreateBasicWeaponConfig = new("CreateBasicWeaponConfig");
@@ -148,9 +125,6 @@ public partial class RPawnBossVenom : BmSDK.BmGame.RPawnBossVenomBase, BmSDK.IGa
     }
 
     private static BmSDK.Function __fn_CreateVenomHenchmenWeaponConfig;
-    /// <summary>
-    /// Function: CreateVenomHenchmenWeaponConfig
-    /// </summary>
     public unsafe static BmSDK.BmGame.RWeaponConfig CreateVenomHenchmenWeaponConfig(BmSDK.GameObject NewOwner, BmSDK.Engine.AnimSet CombatAnimSet)
     {
         if (__fn_CreateVenomHenchmenWeaponConfig?.IsValid != true) __fn_CreateVenomHenchmenWeaponConfig = StaticClass().DefaultObject.FindFunction("CreateVenomHenchmenWeaponConfig", true);
@@ -163,9 +137,6 @@ public partial class RPawnBossVenom : BmSDK.BmGame.RPawnBossVenomBase, BmSDK.IGa
     }
 
     private static BmSDK.Function __fn_CreateCombatWeaponConfig;
-    /// <summary>
-    /// Function: CreateCombatWeaponConfig
-    /// </summary>
     public unsafe virtual BmSDK.BmGame.RWeaponConfig CreateCombatWeaponConfig(BmSDK.GameObject NewOwner, BmSDK.Engine.AnimSet CombatAnimSet)
     {
         if (__fn_CreateCombatWeaponConfig?.IsValid != true) __fn_CreateCombatWeaponConfig = this.FindFunction("CreateCombatWeaponConfig", true);
@@ -178,9 +149,6 @@ public partial class RPawnBossVenom : BmSDK.BmGame.RPawnBossVenomBase, BmSDK.IGa
     }
 
     private static BmSDK.FName __name_PlaySound_Falling;
-    /// <summary>
-    /// Function: PlaySound_Falling
-    /// </summary>
     public unsafe override void PlaySound_Falling()
     {
         if (__name_PlaySound_Falling.Index == 0) __name_PlaySound_Falling = new("PlaySound_Falling");
@@ -191,9 +159,6 @@ public partial class RPawnBossVenom : BmSDK.BmGame.RPawnBossVenomBase, BmSDK.IGa
     }
 
     private static BmSDK.FName __name_ShockwaveTriggered;
-    /// <summary>
-    /// Function: ShockwaveTriggered
-    /// </summary>
     public unsafe override void ShockwaveTriggered()
     {
         if (__name_ShockwaveTriggered.Index == 0) __name_ShockwaveTriggered = new("ShockwaveTriggered");
@@ -204,9 +169,6 @@ public partial class RPawnBossVenom : BmSDK.BmGame.RPawnBossVenomBase, BmSDK.IGa
     }
 
     private static BmSDK.FName __name_PawnBumped;
-    /// <summary>
-    /// Function: PawnBumped
-    /// </summary>
     public unsafe override void PawnBumped(BmSDK.Engine.Actor Other)
     {
         if (__name_PawnBumped.Index == 0) __name_PawnBumped = new("PawnBumped");
@@ -218,9 +180,6 @@ public partial class RPawnBossVenom : BmSDK.BmGame.RPawnBossVenomBase, BmSDK.IGa
     }
 
     private static BmSDK.FName __name_GetDeathTip;
-    /// <summary>
-    /// Function: GetDeathTip
-    /// </summary>
     public unsafe override BmSDK.FString GetDeathTip()
     {
         if (__name_GetDeathTip.Index == 0) __name_GetDeathTip = new("GetDeathTip");
@@ -231,9 +190,6 @@ public partial class RPawnBossVenom : BmSDK.BmGame.RPawnBossVenomBase, BmSDK.IGa
     }
 
     private static BmSDK.FName __name_GetRightStrikeHitReaction;
-    /// <summary>
-    /// Function: GetRightStrikeHitReaction
-    /// </summary>
     public unsafe override void GetRightStrikeHitReaction(out BmSDK.FName HitReaction, out BmSDK.FName PoseName, BmSDK.Class dmgType)
     {
         if (__name_GetRightStrikeHitReaction.Index == 0) __name_GetRightStrikeHitReaction = new("GetRightStrikeHitReaction");
@@ -247,9 +203,6 @@ public partial class RPawnBossVenom : BmSDK.BmGame.RPawnBossVenomBase, BmSDK.IGa
     }
 
     private static BmSDK.FName __name_GetLeftStrikeHitReaction;
-    /// <summary>
-    /// Function: GetLeftStrikeHitReaction
-    /// </summary>
     public unsafe override void GetLeftStrikeHitReaction(out BmSDK.FName HitReaction, out BmSDK.FName PoseName, BmSDK.Class dmgType)
     {
         if (__name_GetLeftStrikeHitReaction.Index == 0) __name_GetLeftStrikeHitReaction = new("GetLeftStrikeHitReaction");
@@ -263,9 +216,6 @@ public partial class RPawnBossVenom : BmSDK.BmGame.RPawnBossVenomBase, BmSDK.IGa
     }
 
     private static BmSDK.FName __name_GetRearStrikeHitReaction;
-    /// <summary>
-    /// Function: GetRearStrikeHitReaction
-    /// </summary>
     public unsafe override void GetRearStrikeHitReaction(out BmSDK.FName HitReaction, out BmSDK.FName PoseName, BmSDK.Class dmgType)
     {
         if (__name_GetRearStrikeHitReaction.Index == 0) __name_GetRearStrikeHitReaction = new("GetRearStrikeHitReaction");
@@ -279,9 +229,6 @@ public partial class RPawnBossVenom : BmSDK.BmGame.RPawnBossVenomBase, BmSDK.IGa
     }
 
     private static BmSDK.FName __name_GetFrontStrikeHitReaction;
-    /// <summary>
-    /// Function: GetFrontStrikeHitReaction
-    /// </summary>
     public unsafe override void GetFrontStrikeHitReaction(out BmSDK.FName HitReaction, out BmSDK.FName PoseName, BmSDK.Class dmgType)
     {
         if (__name_GetFrontStrikeHitReaction.Index == 0) __name_GetFrontStrikeHitReaction = new("GetFrontStrikeHitReaction");
@@ -295,9 +242,6 @@ public partial class RPawnBossVenom : BmSDK.BmGame.RPawnBossVenomBase, BmSDK.IGa
     }
 
     private static BmSDK.FName __name_GetRightExplosionHitReaction;
-    /// <summary>
-    /// Function: GetRightExplosionHitReaction
-    /// </summary>
     public unsafe override void GetRightExplosionHitReaction(bool bThresholdReached, out BmSDK.FName HitReaction, out BmSDK.FName PoseName)
     {
         if (__name_GetRightExplosionHitReaction.Index == 0) __name_GetRightExplosionHitReaction = new("GetRightExplosionHitReaction");
@@ -311,9 +255,6 @@ public partial class RPawnBossVenom : BmSDK.BmGame.RPawnBossVenomBase, BmSDK.IGa
     }
 
     private static BmSDK.FName __name_GetLeftExplosionHitReaction;
-    /// <summary>
-    /// Function: GetLeftExplosionHitReaction
-    /// </summary>
     public unsafe override void GetLeftExplosionHitReaction(bool bThresholdReached, out BmSDK.FName HitReaction, out BmSDK.FName PoseName)
     {
         if (__name_GetLeftExplosionHitReaction.Index == 0) __name_GetLeftExplosionHitReaction = new("GetLeftExplosionHitReaction");
@@ -327,9 +268,6 @@ public partial class RPawnBossVenom : BmSDK.BmGame.RPawnBossVenomBase, BmSDK.IGa
     }
 
     private static BmSDK.FName __name_GetRearExplosionHitReaction;
-    /// <summary>
-    /// Function: GetRearExplosionHitReaction
-    /// </summary>
     public unsafe override void GetRearExplosionHitReaction(bool bThresholdReached, out BmSDK.FName HitReaction, out BmSDK.FName PoseName)
     {
         if (__name_GetRearExplosionHitReaction.Index == 0) __name_GetRearExplosionHitReaction = new("GetRearExplosionHitReaction");
@@ -343,9 +281,6 @@ public partial class RPawnBossVenom : BmSDK.BmGame.RPawnBossVenomBase, BmSDK.IGa
     }
 
     private static BmSDK.FName __name_GetFrontExplosionHitReaction;
-    /// <summary>
-    /// Function: GetFrontExplosionHitReaction
-    /// </summary>
     public unsafe override void GetFrontExplosionHitReaction(bool bThresholdReached, out BmSDK.FName HitReaction, out BmSDK.FName PoseName)
     {
         if (__name_GetFrontExplosionHitReaction.Index == 0) __name_GetFrontExplosionHitReaction = new("GetFrontExplosionHitReaction");
@@ -359,9 +294,6 @@ public partial class RPawnBossVenom : BmSDK.BmGame.RPawnBossVenomBase, BmSDK.IGa
     }
 
     private static BmSDK.FName __name_GetWallHitReaction;
-    /// <summary>
-    /// Function: GetWallHitReaction
-    /// </summary>
     public unsafe override void GetWallHitReaction(bool bThresholdReached, out BmSDK.FName HitReaction, out BmSDK.FName PoseName)
     {
         if (__name_GetWallHitReaction.Index == 0) __name_GetWallHitReaction = new("GetWallHitReaction");
@@ -375,9 +307,6 @@ public partial class RPawnBossVenom : BmSDK.BmGame.RPawnBossVenomBase, BmSDK.IGa
     }
 
     private static BmSDK.FName __name_SetStunnedPfx;
-    /// <summary>
-    /// Function: SetStunnedPfx
-    /// </summary>
     public unsafe override void SetStunnedPfx(bool bOn)
     {
         if (__name_SetStunnedPfx.Index == 0) __name_SetStunnedPfx = new("SetStunnedPfx");
@@ -389,9 +318,6 @@ public partial class RPawnBossVenom : BmSDK.BmGame.RPawnBossVenomBase, BmSDK.IGa
     }
 
     private static BmSDK.Function __fn_SetHealthValues;
-    /// <summary>
-    /// Function: SetHealthValues
-    /// </summary>
     public unsafe virtual void SetHealthValues()
     {
         if (__fn_SetHealthValues?.IsValid != true) __fn_SetHealthValues = this.FindFunction("SetHealthValues", true);
@@ -402,9 +328,6 @@ public partial class RPawnBossVenom : BmSDK.BmGame.RPawnBossVenomBase, BmSDK.IGa
     }
 
     private static BmSDK.FName __name_BlockAttack;
-    /// <summary>
-    /// Function: BlockAttack
-    /// </summary>
     public unsafe override void BlockAttack(BmSDK.BmGame.RPawnCombat Attacker, BmSDK.Class dmgType)
     {
         if (__name_BlockAttack.Index == 0) __name_BlockAttack = new("BlockAttack");
@@ -417,9 +340,6 @@ public partial class RPawnBossVenom : BmSDK.BmGame.RPawnBossVenomBase, BmSDK.IGa
     }
 
     private static BmSDK.FName __name_PrepareToBlockAttack;
-    /// <summary>
-    /// Function: PrepareToBlockAttack
-    /// </summary>
     public unsafe override void PrepareToBlockAttack(BmSDK.BmGame.RPawnCombat NewAttacker)
     {
         if (__name_PrepareToBlockAttack.Index == 0) __name_PrepareToBlockAttack = new("PrepareToBlockAttack");
@@ -431,9 +351,6 @@ public partial class RPawnBossVenom : BmSDK.BmGame.RPawnBossVenomBase, BmSDK.IGa
     }
 
     private static BmSDK.FName __name_CanBlockDamageType;
-    /// <summary>
-    /// Function: CanBlockDamageType
-    /// </summary>
     public unsafe override bool CanBlockDamageType(BmSDK.BmGame.RPawnCombat Attacker, BmSDK.Class dmgType)
     {
         if (__name_CanBlockDamageType.Index == 0) __name_CanBlockDamageType = new("CanBlockDamageType");
@@ -446,9 +363,6 @@ public partial class RPawnBossVenom : BmSDK.BmGame.RPawnBossVenomBase, BmSDK.IGa
     }
 
     private static BmSDK.FName __name_CanBlock;
-    /// <summary>
-    /// Function: CanBlock
-    /// </summary>
     public unsafe override bool CanBlock()
     {
         if (__name_CanBlock.Index == 0) __name_CanBlock = new("CanBlock");
@@ -459,9 +373,6 @@ public partial class RPawnBossVenom : BmSDK.BmGame.RPawnBossVenomBase, BmSDK.IGa
     }
 
     private static BmSDK.FName __name_PlayCombatBark;
-    /// <summary>
-    /// Function: PlayCombatBark
-    /// </summary>
     public unsafe override void PlayCombatBark(BmSDK.FString EventName, bool bUseWeapon, BmSDK.BmGame.RBMWeapon OverrideWeapon = default, BmSDK.FString OverrideWeaponName = default)
     {
         if (__name_PlayCombatBark.Index == 0) __name_PlayCombatBark = new("PlayCombatBark");
@@ -476,9 +387,6 @@ public partial class RPawnBossVenom : BmSDK.BmGame.RPawnBossVenomBase, BmSDK.IGa
     }
 
     private static BmSDK.FName __name_CanRedirect;
-    /// <summary>
-    /// Function: CanRedirect
-    /// </summary>
     public unsafe override bool CanRedirect()
     {
         if (__name_CanRedirect.Index == 0) __name_CanRedirect = new("CanRedirect");
@@ -489,9 +397,6 @@ public partial class RPawnBossVenom : BmSDK.BmGame.RPawnBossVenomBase, BmSDK.IGa
     }
 
     private static BmSDK.FName __name_GetClampedTargetDirection;
-    /// <summary>
-    /// Function: GetClampedTargetDirection
-    /// </summary>
     public unsafe override System.Numerics.Vector3 GetClampedTargetDirection(System.Numerics.Vector3 Heading, System.Numerics.Vector3 TargetPos, float MaxYawDelta)
     {
         if (__name_GetClampedTargetDirection.Index == 0) __name_GetClampedTargetDirection = new("GetClampedTargetDirection");
@@ -505,9 +410,6 @@ public partial class RPawnBossVenom : BmSDK.BmGame.RPawnBossVenomBase, BmSDK.IGa
     }
 
     private static BmSDK.FName __name_IsVulnerableToPawn;
-    /// <summary>
-    /// Function: IsVulnerableToPawn
-    /// </summary>
     public unsafe override bool IsVulnerableToPawn(BmSDK.BmGame.RPawnCombat Attacker)
     {
         if (__name_IsVulnerableToPawn.Index == 0) __name_IsVulnerableToPawn = new("IsVulnerableToPawn");
@@ -519,9 +421,6 @@ public partial class RPawnBossVenom : BmSDK.BmGame.RPawnBossVenomBase, BmSDK.IGa
     }
 
     private static BmSDK.FName __name_HitDisruptableLaserGrid;
-    /// <summary>
-    /// Function: HitDisruptableLaserGrid
-    /// </summary>
     public unsafe override bool HitDisruptableLaserGrid()
     {
         if (__name_HitDisruptableLaserGrid.Index == 0) __name_HitDisruptableLaserGrid = new("HitDisruptableLaserGrid");
@@ -532,9 +431,6 @@ public partial class RPawnBossVenom : BmSDK.BmGame.RPawnBossVenomBase, BmSDK.IGa
     }
 
     private static BmSDK.FName __name_SpawnSpecialAttack;
-    /// <summary>
-    /// Function: SpawnSpecialAttack
-    /// </summary>
     public unsafe override bool SpawnSpecialAttack(BmSDK.BmGame.RPawnPlayerCombat PlayerPawn, BmSDK.Class dmgType)
     {
         if (__name_SpawnSpecialAttack.Index == 0) __name_SpawnSpecialAttack = new("SpawnSpecialAttack");
@@ -547,9 +443,6 @@ public partial class RPawnBossVenom : BmSDK.BmGame.RPawnBossVenomBase, BmSDK.IGa
     }
 
     private static BmSDK.Function __fn_GetSpecialAttack;
-    /// <summary>
-    /// Function: GetSpecialAttack
-    /// </summary>
     public unsafe virtual BmSDK.Class GetSpecialAttack(BmSDK.BmGame.RPawnPlayerCombat PlayerPawn, BmSDK.Class dmgType)
     {
         if (__fn_GetSpecialAttack?.IsValid != true) __fn_GetSpecialAttack = this.FindFunction("GetSpecialAttack", true);
@@ -562,9 +455,6 @@ public partial class RPawnBossVenom : BmSDK.BmGame.RPawnBossVenomBase, BmSDK.IGa
     }
 
     private static BmSDK.FName __name_GetDeadThugPickupPoint;
-    /// <summary>
-    /// Function: GetDeadThugPickupPoint
-    /// </summary>
     public unsafe override System.Numerics.Vector3 GetDeadThugPickupPoint(BmSDK.BmGame.RPawnCombat DeadThug)
     {
         if (__name_GetDeadThugPickupPoint.Index == 0) __name_GetDeadThugPickupPoint = new("GetDeadThugPickupPoint");
@@ -576,9 +466,6 @@ public partial class RPawnBossVenom : BmSDK.BmGame.RPawnBossVenomBase, BmSDK.IGa
     }
 
     private static BmSDK.FName __name_GetDeadThug;
-    /// <summary>
-    /// Function: GetDeadThug
-    /// </summary>
     public unsafe override BmSDK.BmGame.RPawnCombat GetDeadThug(float SearchRange)
     {
         if (__name_GetDeadThug.Index == 0) __name_GetDeadThug = new("GetDeadThug");
@@ -590,9 +477,6 @@ public partial class RPawnBossVenom : BmSDK.BmGame.RPawnBossVenomBase, BmSDK.IGa
     }
 
     private static BmSDK.Function __fn_NormalSpeed;
-    /// <summary>
-    /// Function: NormalSpeed
-    /// </summary>
     public unsafe virtual void NormalSpeed()
     {
         if (__fn_NormalSpeed?.IsValid != true) __fn_NormalSpeed = this.FindFunction("NormalSpeed", true);
@@ -603,9 +487,6 @@ public partial class RPawnBossVenom : BmSDK.BmGame.RPawnBossVenomBase, BmSDK.IGa
     }
 
     private static BmSDK.FName __name_PlayAdditiveBatarangReaction;
-    /// <summary>
-    /// Function: PlayAdditiveBatarangReaction
-    /// </summary>
     public unsafe override void PlayAdditiveBatarangReaction()
     {
         if (__name_PlayAdditiveBatarangReaction.Index == 0) __name_PlayAdditiveBatarangReaction = new("PlayAdditiveBatarangReaction");
@@ -616,9 +497,6 @@ public partial class RPawnBossVenom : BmSDK.BmGame.RPawnBossVenomBase, BmSDK.IGa
     }
 
     private static BmSDK.FName __name_GetBatarangHitPS;
-    /// <summary>
-    /// Function: GetBatarangHitPS
-    /// </summary>
     public unsafe virtual BmSDK.Engine.ParticleSystem GetBatarangHitPS()
     {
         if (__name_GetBatarangHitPS.Index == 0) __name_GetBatarangHitPS = new("GetBatarangHitPS");
@@ -629,9 +507,6 @@ public partial class RPawnBossVenom : BmSDK.BmGame.RPawnBossVenomBase, BmSDK.IGa
     }
 
     private static BmSDK.FName __name_PlayBatarangHitFX;
-    /// <summary>
-    /// Function: PlayBatarangHitFX
-    /// </summary>
     public unsafe override void PlayBatarangHitFX()
     {
         if (__name_PlayBatarangHitFX.Index == 0) __name_PlayBatarangHitFX = new("PlayBatarangHitFX");
@@ -642,9 +517,6 @@ public partial class RPawnBossVenom : BmSDK.BmGame.RPawnBossVenomBase, BmSDK.IGa
     }
 
     private static BmSDK.FName __name_HitByBatarang;
-    /// <summary>
-    /// Function: HitByBatarang
-    /// </summary>
     public unsafe override BmSDK.BmGame.RPawnCombat.DamageResult HitByBatarang(int Damage, BmSDK.Engine.Controller InstigatedBy, System.Numerics.Vector3 HitLocation, System.Numerics.Vector3 Momentum, BmSDK.Class DamageType, BmSDK.Engine.Actor.FTraceHitInfo HitInfo = default, BmSDK.Engine.Actor DamageCauser = default)
     {
         if (__name_HitByBatarang.Index == 0) __name_HitByBatarang = new("HitByBatarang");
@@ -662,9 +534,6 @@ public partial class RPawnBossVenom : BmSDK.BmGame.RPawnBossVenomBase, BmSDK.IGa
     }
 
     private static BmSDK.FName __name_DamagedBy;
-    /// <summary>
-    /// Function: DamagedBy
-    /// </summary>
     public unsafe override BmSDK.BmGame.RPawnCombat.DamageResult DamagedBy(BmSDK.BmGame.RPawnCombat.FDamageInfo DmgInfo)
     {
         if (__name_DamagedBy.Index == 0) __name_DamagedBy = new("DamagedBy");
@@ -676,9 +545,6 @@ public partial class RPawnBossVenom : BmSDK.BmGame.RPawnBossVenomBase, BmSDK.IGa
     }
 
     private static BmSDK.FName __name_GetRECHitReactionAnimName;
-    /// <summary>
-    /// Function: GetRECHitReactionAnimName
-    /// </summary>
     public unsafe override BmSDK.FName GetRECHitReactionAnimName()
     {
         if (__name_GetRECHitReactionAnimName.Index == 0) __name_GetRECHitReactionAnimName = new("GetRECHitReactionAnimName");
@@ -689,9 +555,6 @@ public partial class RPawnBossVenom : BmSDK.BmGame.RPawnBossVenomBase, BmSDK.IGa
     }
 
     private static BmSDK.FName __name_GetRECHitReactionAnimset;
-    /// <summary>
-    /// Function: GetRECHitReactionAnimset
-    /// </summary>
     public unsafe override BmSDK.Engine.AnimSet GetRECHitReactionAnimset()
     {
         if (__name_GetRECHitReactionAnimset.Index == 0) __name_GetRECHitReactionAnimset = new("GetRECHitReactionAnimset");
@@ -702,9 +565,6 @@ public partial class RPawnBossVenom : BmSDK.BmGame.RPawnBossVenomBase, BmSDK.IGa
     }
 
     private static BmSDK.FName __name_PlayDying;
-    /// <summary>
-    /// Function: PlayDying
-    /// </summary>
     public unsafe override void PlayDying(BmSDK.Class DamageType, System.Numerics.Vector3 HitLoc)
     {
         if (__name_PlayDying.Index == 0) __name_PlayDying = new("PlayDying");
@@ -717,9 +577,6 @@ public partial class RPawnBossVenom : BmSDK.BmGame.RPawnBossVenomBase, BmSDK.IGa
     }
 
     private static BmSDK.FName __name_Destroyed;
-    /// <summary>
-    /// Function: Destroyed
-    /// </summary>
     public unsafe override void Destroyed()
     {
         if (__name_Destroyed.Index == 0) __name_Destroyed = new("Destroyed");
@@ -730,9 +587,6 @@ public partial class RPawnBossVenom : BmSDK.BmGame.RPawnBossVenomBase, BmSDK.IGa
     }
 
     private static BmSDK.FName __name_Tick;
-    /// <summary>
-    /// Function: Tick
-    /// </summary>
     public unsafe override void Tick(float DeltaTime)
     {
         if (__name_Tick.Index == 0) __name_Tick = new("Tick");
@@ -744,9 +598,6 @@ public partial class RPawnBossVenom : BmSDK.BmGame.RPawnBossVenomBase, BmSDK.IGa
     }
 
     private static BmSDK.FName __name_StopAttackingFX;
-    /// <summary>
-    /// Function: StopAttackingFX
-    /// </summary>
     public unsafe override void StopAttackingFX(bool bSuccessfulCounter = default)
     {
         if (__name_StopAttackingFX.Index == 0) __name_StopAttackingFX = new("StopAttackingFX");
@@ -758,9 +609,6 @@ public partial class RPawnBossVenom : BmSDK.BmGame.RPawnBossVenomBase, BmSDK.IGa
     }
 
     private static BmSDK.FName __name_StartAttackingFX;
-    /// <summary>
-    /// Function: StartAttackingFX
-    /// </summary>
     public unsafe override void StartAttackingFX(int CTypeInt, BmSDK.BmGame.RPlayerController PC = default)
     {
         if (__name_StartAttackingFX.Index == 0) __name_StartAttackingFX = new("StartAttackingFX");
@@ -773,9 +621,6 @@ public partial class RPawnBossVenom : BmSDK.BmGame.RPawnBossVenomBase, BmSDK.IGa
     }
 
     private static BmSDK.FName __name_PostInitCharacter;
-    /// <summary>
-    /// Function: PostInitCharacter
-    /// </summary>
     public unsafe override void PostInitCharacter()
     {
         if (__name_PostInitCharacter.Index == 0) __name_PostInitCharacter = new("PostInitCharacter");
@@ -786,9 +631,6 @@ public partial class RPawnBossVenom : BmSDK.BmGame.RPawnBossVenomBase, BmSDK.IGa
     }
 
     private static BmSDK.FName __name_PostBeginPlay;
-    /// <summary>
-    /// Function: PostBeginPlay
-    /// </summary>
     public unsafe override void PostBeginPlay()
     {
         if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
@@ -799,9 +641,6 @@ public partial class RPawnBossVenom : BmSDK.BmGame.RPawnBossVenomBase, BmSDK.IGa
     }
 
     private static BmSDK.Function __fn_CastShadowOn;
-    /// <summary>
-    /// Function: CastShadowOn
-    /// </summary>
     public unsafe virtual void CastShadowOn()
     {
         if (__fn_CastShadowOn?.IsValid != true) __fn_CastShadowOn = this.FindFunction("CastShadowOn", true);
@@ -812,9 +651,6 @@ public partial class RPawnBossVenom : BmSDK.BmGame.RPawnBossVenomBase, BmSDK.IGa
     }
 
     private static BmSDK.Function __fn_CastShadowOff;
-    /// <summary>
-    /// Function: CastShadowOff
-    /// </summary>
     public unsafe virtual void CastShadowOff()
     {
         if (__fn_CastShadowOff?.IsValid != true) __fn_CastShadowOff = this.FindFunction("CastShadowOff", true);
@@ -825,9 +661,6 @@ public partial class RPawnBossVenom : BmSDK.BmGame.RPawnBossVenomBase, BmSDK.IGa
     }
 
     private static BmSDK.FName __name_DeactivateCollision;
-    /// <summary>
-    /// Function: DeactivateCollision
-    /// </summary>
     public unsafe override void DeactivateCollision()
     {
         if (__name_DeactivateCollision.Index == 0) __name_DeactivateCollision = new("DeactivateCollision");
@@ -838,9 +671,6 @@ public partial class RPawnBossVenom : BmSDK.BmGame.RPawnBossVenomBase, BmSDK.IGa
     }
 
     private static BmSDK.Function __fn_ActivateCollisionRight;
-    /// <summary>
-    /// Function: ActivateCollisionRight
-    /// </summary>
     public unsafe virtual void ActivateCollisionRight()
     {
         if (__fn_ActivateCollisionRight?.IsValid != true) __fn_ActivateCollisionRight = this.FindFunction("ActivateCollisionRight", true);
@@ -851,9 +681,6 @@ public partial class RPawnBossVenom : BmSDK.BmGame.RPawnBossVenomBase, BmSDK.IGa
     }
 
     private static BmSDK.Function __fn_ActivateCollisionLeft;
-    /// <summary>
-    /// Function: ActivateCollisionLeft
-    /// </summary>
     public unsafe virtual void ActivateCollisionLeft()
     {
         if (__fn_ActivateCollisionLeft?.IsValid != true) __fn_ActivateCollisionLeft = this.FindFunction("ActivateCollisionLeft", true);
@@ -864,9 +691,6 @@ public partial class RPawnBossVenom : BmSDK.BmGame.RPawnBossVenomBase, BmSDK.IGa
     }
 
     private static BmSDK.Function __fn_EndExhausted;
-    /// <summary>
-    /// Function: EndExhausted
-    /// </summary>
     public unsafe virtual void EndExhausted()
     {
         if (__fn_EndExhausted?.IsValid != true) __fn_EndExhausted = this.FindFunction("EndExhausted", true);
@@ -877,9 +701,6 @@ public partial class RPawnBossVenom : BmSDK.BmGame.RPawnBossVenomBase, BmSDK.IGa
     }
 
     private static BmSDK.Function __fn_StartExhausted;
-    /// <summary>
-    /// Function: StartExhausted
-    /// </summary>
     public unsafe virtual void StartExhausted()
     {
         if (__fn_StartExhausted?.IsValid != true) __fn_StartExhausted = this.FindFunction("StartExhausted", true);
@@ -890,9 +711,6 @@ public partial class RPawnBossVenom : BmSDK.BmGame.RPawnBossVenomBase, BmSDK.IGa
     }
 
     private static BmSDK.FName __name_StopLookAtBatman;
-    /// <summary>
-    /// Function: StopLookAtBatman
-    /// </summary>
     public unsafe override void StopLookAtBatman()
     {
         if (__name_StopLookAtBatman.Index == 0) __name_StopLookAtBatman = new("StopLookAtBatman");
@@ -903,9 +721,6 @@ public partial class RPawnBossVenom : BmSDK.BmGame.RPawnBossVenomBase, BmSDK.IGa
     }
 
     private static BmSDK.FName __name_LookAtBatman;
-    /// <summary>
-    /// Function: LookAtBatman
-    /// </summary>
     public unsafe override void LookAtBatman()
     {
         if (__name_LookAtBatman.Index == 0) __name_LookAtBatman = new("LookAtBatman");
@@ -916,9 +731,6 @@ public partial class RPawnBossVenom : BmSDK.BmGame.RPawnBossVenomBase, BmSDK.IGa
     }
 
     private static BmSDK.Function __fn_KillVenom;
-    /// <summary>
-    /// Function: KillVenom
-    /// </summary>
     public unsafe virtual void KillVenom()
     {
         if (__fn_KillVenom?.IsValid != true) __fn_KillVenom = this.FindFunction("KillVenom", true);
@@ -928,18 +740,12 @@ public partial class RPawnBossVenom : BmSDK.BmGame.RPawnBossVenomBase, BmSDK.IGa
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: BMRidingAnimset
-    /// </summary>
     public unsafe BmSDK.Engine.AnimSet BMRidingAnimset
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AnimSet>(Ptr + 3876); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 3876); }
     }
 
-    /// <summary>
-    /// ObjectProperty: BMRedirectAnimset
-    /// </summary>
     public unsafe BmSDK.Engine.AnimSet BMRedirectAnimset
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AnimSet>(Ptr + 3880); }

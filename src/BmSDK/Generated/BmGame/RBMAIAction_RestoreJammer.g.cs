@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RBMAIAction_RestoreJammer<br/>
-/// (size = 592)
-/// (flags = 8388626)
-/// </summary>
 public partial class RBMAIAction_RestoreJammer : BmSDK.BmGame.RBMAIAction_RestoreSpecial, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBMAIAction_RestoreJammer : BmSDK.BmGame.RBMAIAction_Restor
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_RestoreFinished;
-    /// <summary>
-    /// Function: RestoreFinished
-    /// </summary>
     public unsafe override void RestoreFinished()
     {
         if (__name_RestoreFinished.Index == 0) __name_RestoreFinished = new("RestoreFinished");

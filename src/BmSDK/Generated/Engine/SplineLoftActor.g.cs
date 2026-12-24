@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: SplineLoftActor<br/>
-/// (size = 580)
-/// (flags = 142606994)
-/// </summary>
 public partial class SplineLoftActor : BmSDK.Engine.SplineActor, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -80,7 +72,7 @@ public partial class SplineLoftActor : BmSDK.Engine.SplineActor, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_UpdateSplineParams;
     /// <summary>
-    /// Function: UpdateSplineParams
+    /// Quick function that updates params/positions of the spline mesh components
     /// </summary>
     public unsafe virtual void UpdateSplineParams()
     {
@@ -100,7 +92,7 @@ public partial class SplineLoftActor : BmSDK.Engine.SplineActor, BmSDK.IGameObje
 
     private static BmSDK.Function __fn_ClearLoftMesh;
     /// <summary>
-    /// Function: ClearLoftMesh
+    /// Clear any static mesh assigned to this spline actor
     /// </summary>
     public unsafe virtual void ClearLoftMesh()
     {
@@ -119,7 +111,7 @@ public partial class SplineLoftActor : BmSDK.Engine.SplineActor, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// FloatProperty: ScaleX
+    /// Size that mesh should be along its local X axis at this node on spline.
     /// </summary>
     public unsafe float ScaleX
     {
@@ -128,7 +120,7 @@ public partial class SplineLoftActor : BmSDK.Engine.SplineActor, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// FloatProperty: ScaleY
+    /// Size that mesh should be along its local Y axis at this node on spline.
     /// </summary>
     public unsafe float ScaleY
     {
@@ -137,7 +129,7 @@ public partial class SplineLoftActor : BmSDK.Engine.SplineActor, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// ArrayProperty: SplineMeshComps
+    /// Components used to render deformed meshes along each connection spline to other nodes
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.SplineMeshComponent> SplineMeshComps
     {
@@ -146,7 +138,8 @@ public partial class SplineLoftActor : BmSDK.Engine.SplineActor, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// ObjectProperty: DeformMesh
+    /// Mesh to deform along spline
+    /// This must be set to have a visual mesh viewable in the world
     /// </summary>
     public unsafe BmSDK.Engine.StaticMesh DeformMesh
     {
@@ -155,7 +148,7 @@ public partial class SplineLoftActor : BmSDK.Engine.SplineActor, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// ArrayProperty: DeformMeshMaterials
+    /// Materials to override with for this instance
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.MaterialInterface> DeformMeshMaterials
     {
@@ -164,7 +157,7 @@ public partial class SplineLoftActor : BmSDK.Engine.SplineActor, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// FloatProperty: Roll
+    /// Roll around spline at this node, in degrees
     /// </summary>
     public unsafe float Roll
     {
@@ -173,19 +166,19 @@ public partial class SplineLoftActor : BmSDK.Engine.SplineActor, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// StructProperty: WorldXDir
+    /// Axis (in world space) used to determine the X axis for the mesh along the spline
     /// </summary>
     public unsafe ref System.Numerics.Vector3 WorldXDir
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 548);
 
     /// <summary>
-    /// StructProperty: Offset
+    /// Offset in X and Y for the mesh along the spline. Note the offset is applied BEFORE scaling and roll
     /// </summary>
     public unsafe ref System.Numerics.Vector2 Offset
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector2>(Ptr + 560);
 
     /// <summary>
-    /// BoolProperty: bSmoothInterpRollAndScale
+    /// If TRUE, will use smooth interpolation (ease in/out) for Scale and Roll along this section of spline. If FALSE, uses linear
     /// </summary>
     public unsafe bool bSmoothInterpRollAndScale
     {
@@ -194,7 +187,7 @@ public partial class SplineLoftActor : BmSDK.Engine.SplineActor, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// BoolProperty: bAcceptsLights
+    /// If TRUE, generated SplineMeshComponents will accept lights
     /// </summary>
     public unsafe bool bAcceptsLights
     {
@@ -203,7 +196,7 @@ public partial class SplineLoftActor : BmSDK.Engine.SplineActor, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// ComponentProperty: MeshLightEnvironment
+    /// Light environment used to light dynamically moving spline
     /// </summary>
     public unsafe BmSDK.Engine.DynamicLightEnvironmentComponent MeshLightEnvironment
     {
@@ -212,7 +205,7 @@ public partial class SplineLoftActor : BmSDK.Engine.SplineActor, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// FloatProperty: MeshMaxDrawDistance
+    /// The maximum distance at which these meshes will be drawn
     /// </summary>
     public unsafe float MeshMaxDrawDistance
     {

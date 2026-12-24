@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: ParticleModuleTypeDataApexSprite<br/>
-/// (size = 112)
-/// (flags = 134230162)
-/// </summary>
 public partial class ParticleModuleTypeDataApexSprite : BmSDK.Engine.ParticleModuleTypeDataApex, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

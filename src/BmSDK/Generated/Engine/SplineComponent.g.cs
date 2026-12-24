@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: SplineComponent<br/>
-/// (size = 456)
-/// (flags = 2290090130)
-/// </summary>
 public partial class SplineComponent : BmSDK.Engine.PrimitiveComponent, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,13 +71,14 @@ public partial class SplineComponent : BmSDK.Engine.PrimitiveComponent, BmSDK.IG
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// StructProperty: SplineInfo
+    /// Actual data for spline. Locations and tangents are in world space.
     /// </summary>
     public unsafe ref BmSDK.GameObject.FInterpCurveVector SplineInfo
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FInterpCurveVector>(Ptr + 404);
 
     /// <summary>
-    /// FloatProperty: SplineCurviness
+    /// This is how curvy this spline is. 1.0f is straight and anything below that is curvy!
+    /// We are doing a simplistic calculate of: vsize(points) / Length Of Spline
     /// </summary>
     public unsafe float SplineCurviness
     {
@@ -94,13 +87,13 @@ public partial class SplineComponent : BmSDK.Engine.PrimitiveComponent, BmSDK.IG
     }
 
     /// <summary>
-    /// StructProperty: SplineColor
+    /// Color of spline
     /// </summary>
     public unsafe ref BmSDK.GameObject.FColor SplineColor
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FColor>(Ptr + 424);
 
     /// <summary>
-    /// FloatProperty: SplineDrawRes
+    /// Resolution to draw spline at
     /// </summary>
     public unsafe float SplineDrawRes
     {
@@ -109,7 +102,7 @@ public partial class SplineComponent : BmSDK.Engine.PrimitiveComponent, BmSDK.IG
     }
 
     /// <summary>
-    /// FloatProperty: SplineArrowSize
+    /// Size of arrow on end of spline. If zero, no arrow drawn
     /// </summary>
     public unsafe float SplineArrowSize
     {
@@ -118,7 +111,7 @@ public partial class SplineComponent : BmSDK.Engine.PrimitiveComponent, BmSDK.IG
     }
 
     /// <summary>
-    /// BoolProperty: bSplineDisabled
+    /// If TRUE, this spline is for whatever reason disabled, and will be drawn in red.
     /// </summary>
     public unsafe bool bSplineDisabled
     {
@@ -127,7 +120,7 @@ public partial class SplineComponent : BmSDK.Engine.PrimitiveComponent, BmSDK.IG
     }
 
     /// <summary>
-    /// StructProperty: SplineReparamTable
+    /// Input, distance along curve, output, parameter that puts you there.
     /// </summary>
     public unsafe ref BmSDK.GameObject.FInterpCurveFloat SplineReparamTable
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FInterpCurveFloat>(Ptr + 440);

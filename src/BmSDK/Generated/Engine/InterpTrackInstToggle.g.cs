@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: InterpTrackInstToggle<br/>
-/// (size = 56)
-/// (flags = 134217874)
-/// </summary>
 public partial class InterpTrackInstToggle : BmSDK.Engine.InterpTrackInst, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,9 +70,6 @@ public partial class InterpTrackInstToggle : BmSDK.Engine.InterpTrackInst, BmSDK
         where TComponent : class, Framework.IScriptComponent<InterpTrackInstToggle>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// ByteProperty: Action
-    /// </summary>
     public unsafe BmSDK.Engine.InterpTrackToggle.ETrackToggleAction Action
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.InterpTrackToggle.ETrackToggleAction>(Ptr + 44); }
@@ -88,7 +77,8 @@ public partial class InterpTrackInstToggle : BmSDK.Engine.InterpTrackInst, BmSDK
     }
 
     /// <summary>
-    /// FloatProperty: LastUpdatePosition
+    /// Position we were in last time we evaluated.
+    /// During UpdateTrack, toggles between this time and the current time will be processed.
     /// </summary>
     public unsafe float LastUpdatePosition
     {
@@ -97,7 +87,7 @@ public partial class InterpTrackInstToggle : BmSDK.Engine.InterpTrackInst, BmSDK
     }
 
     /// <summary>
-    /// BoolProperty: bSavedActiveState
+    /// Cached 'active' state for the toggleable actor before we possessed it; restored when Matinee exits
     /// </summary>
     public unsafe bool bSavedActiveState
     {

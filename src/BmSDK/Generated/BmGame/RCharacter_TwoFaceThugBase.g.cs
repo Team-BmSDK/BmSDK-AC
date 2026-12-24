@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// ABSTRACT Class: RCharacter_TwoFaceThugBase<br/>
-/// (size = 584)
-/// (flags = 19)
-/// </summary>
 public partial class RCharacter_TwoFaceThugBase : BmSDK.BmGame.RCharacter_JokerThug, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

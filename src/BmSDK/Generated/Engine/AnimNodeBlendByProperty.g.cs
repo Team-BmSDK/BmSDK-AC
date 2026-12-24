@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: AnimNodeBlendByProperty<br/>
-/// (size = 316)
-/// (flags = 144703634)
+/// Looks at a specific property of the Pawn and will blend between two inputs based on its value
 /// </summary>
 public partial class AnimNodeBlendByProperty : BmSDK.Engine.AnimNodeBlendList, BmSDK.IGameObject
 {
@@ -79,7 +74,7 @@ public partial class AnimNodeBlendByProperty : BmSDK.Engine.AnimNodeBlendList, B
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// NameProperty: PropertyName
+    /// Property Name to look up
     /// </summary>
     public unsafe BmSDK.FName PropertyName
     {
@@ -88,7 +83,7 @@ public partial class AnimNodeBlendByProperty : BmSDK.Engine.AnimNodeBlendList, B
     }
 
     /// <summary>
-    /// BoolProperty: bUseOwnersBase
+    /// If Property should be looked up on the Owner's base instead of the Owner.
     /// </summary>
     public unsafe bool bUseOwnersBase
     {
@@ -97,7 +92,7 @@ public partial class AnimNodeBlendByProperty : BmSDK.Engine.AnimNodeBlendList, B
     }
 
     /// <summary>
-    /// BoolProperty: bForceUpdate
+    /// Force an update on the node
     /// </summary>
     public unsafe bool bForceUpdate
     {
@@ -106,7 +101,7 @@ public partial class AnimNodeBlendByProperty : BmSDK.Engine.AnimNodeBlendList, B
     }
 
     /// <summary>
-    /// BoolProperty: bUseSpecificBlendTimes
+    /// Use BlendToChild1Time/BlendToChild2Time instead of BlendTime?
     /// </summary>
     public unsafe bool bUseSpecificBlendTimes
     {
@@ -115,7 +110,7 @@ public partial class AnimNodeBlendByProperty : BmSDK.Engine.AnimNodeBlendList, B
     }
 
     /// <summary>
-    /// BoolProperty: bSynchronizeNodesInEditor
+    /// When moving the slider, keep nodes with same property in sync.
     /// </summary>
     public unsafe bool bSynchronizeNodesInEditor
     {
@@ -124,7 +119,7 @@ public partial class AnimNodeBlendByProperty : BmSDK.Engine.AnimNodeBlendList, B
     }
 
     /// <summary>
-    /// NameProperty: CachedPropertyName
+    /// Name of cached property. Used to detect changes and invalidating the cached property.
     /// </summary>
     public unsafe BmSDK.FName CachedPropertyName
     {
@@ -133,7 +128,7 @@ public partial class AnimNodeBlendByProperty : BmSDK.Engine.AnimNodeBlendList, B
     }
 
     /// <summary>
-    /// StructProperty: CachedFloatProperty
+    /// Cached property object pointer. Avoids slow FindField on a per tick basis, and cast.
     /// </summary>
     public unsafe System.IntPtr CachedFloatProperty
     {
@@ -141,18 +136,12 @@ public partial class AnimNodeBlendByProperty : BmSDK.Engine.AnimNodeBlendList, B
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 280); }
     }
 
-    /// <summary>
-    /// StructProperty: CachedBoolProperty
-    /// </summary>
     public unsafe System.IntPtr CachedBoolProperty
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<System.IntPtr>(Ptr + 284); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 284); }
     }
 
-    /// <summary>
-    /// StructProperty: CachedByteProperty
-    /// </summary>
     public unsafe System.IntPtr CachedByteProperty
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<System.IntPtr>(Ptr + 288); }
@@ -160,7 +149,7 @@ public partial class AnimNodeBlendByProperty : BmSDK.Engine.AnimNodeBlendList, B
     }
 
     /// <summary>
-    /// ObjectProperty: CachedOwner
+    /// Track Owner changes
     /// </summary>
     public unsafe BmSDK.Engine.Actor CachedOwner
     {
@@ -168,45 +157,30 @@ public partial class AnimNodeBlendByProperty : BmSDK.Engine.AnimNodeBlendList, B
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 292); }
     }
 
-    /// <summary>
-    /// FloatProperty: BlendTime
-    /// </summary>
     public unsafe float BlendTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 296); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 296); }
     }
 
-    /// <summary>
-    /// FloatProperty: FloatPropMin
-    /// </summary>
     public unsafe float FloatPropMin
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 300); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 300); }
     }
 
-    /// <summary>
-    /// FloatProperty: FloatPropMax
-    /// </summary>
     public unsafe float FloatPropMax
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 304); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 304); }
     }
 
-    /// <summary>
-    /// FloatProperty: BlendToChild1Time
-    /// </summary>
     public unsafe float BlendToChild1Time
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 308); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 308); }
     }
 
-    /// <summary>
-    /// FloatProperty: BlendToChild2Time
-    /// </summary>
     public unsafe float BlendToChild2Time
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 312); }

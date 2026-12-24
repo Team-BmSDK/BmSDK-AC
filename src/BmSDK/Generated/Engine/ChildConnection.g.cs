@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: ChildConnection<br/>
-/// (size = 20056)
-/// (flags = 268435596)
-/// </summary>
 public partial class ChildConnection : BmSDK.Engine.NetConnection, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

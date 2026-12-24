@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: SkelControlLookAt<br/>
-/// (size = 304)
-/// (flags = 142606482)
+/// Controller that rotates a single bone to 'look at' a given target.
 /// </summary>
 public partial class SkelControlLookAt : BmSDK.Engine.SkelControlBase, BmSDK.IGameObject
 {
@@ -79,13 +74,13 @@ public partial class SkelControlLookAt : BmSDK.Engine.SkelControlBase, BmSDK.IGa
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// StructProperty: TargetLocation
+    /// Position in world space that this bone is looking at.
     /// </summary>
     public unsafe ref System.Numerics.Vector3 TargetLocation
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 172);
 
     /// <summary>
-    /// ByteProperty: TargetLocationSpace
+    /// Reference frame that TargetLocation is defined in.
     /// </summary>
     public unsafe BmSDK.Engine.SkelControlBase.EBoneControlSpace TargetLocationSpace
     {
@@ -94,7 +89,7 @@ public partial class SkelControlLookAt : BmSDK.Engine.SkelControlBase, BmSDK.IGa
     }
 
     /// <summary>
-    /// ByteProperty: LookAtAxis
+    /// Axis of the controlled bone that you wish to point at the TargetLocation.
     /// </summary>
     public unsafe BmSDK.GameObject.EAxis LookAtAxis
     {
@@ -103,7 +98,7 @@ public partial class SkelControlLookAt : BmSDK.Engine.SkelControlBase, BmSDK.IGa
     }
 
     /// <summary>
-    /// ByteProperty: UpAxis
+    /// Axis of bone to point upwards. Cannot be the same as LookAtAxis.
     /// </summary>
     public unsafe BmSDK.GameObject.EAxis UpAxis
     {
@@ -112,7 +107,7 @@ public partial class SkelControlLookAt : BmSDK.Engine.SkelControlBase, BmSDK.IGa
     }
 
     /// <summary>
-    /// ByteProperty: AllowRotationSpace
+    /// Rotation space to check limits within
     /// </summary>
     public unsafe BmSDK.Engine.SkelControlBase.EBoneControlSpace AllowRotationSpace
     {
@@ -121,7 +116,7 @@ public partial class SkelControlLookAt : BmSDK.Engine.SkelControlBase, BmSDK.IGa
     }
 
     /// <summary>
-    /// NameProperty: TargetSpaceBoneName
+    /// Name of bone used if TargetLocationSpace is BCS_OtherBoneSpace.
     /// </summary>
     public unsafe BmSDK.FName TargetSpaceBoneName
     {
@@ -130,7 +125,7 @@ public partial class SkelControlLookAt : BmSDK.Engine.SkelControlBase, BmSDK.IGa
     }
 
     /// <summary>
-    /// BoolProperty: bInvertLookAtAxis
+    /// Whether to invert the LookAtAxis, so it points away from the TargetLocation.
     /// </summary>
     public unsafe bool bInvertLookAtAxis
     {
@@ -139,7 +134,7 @@ public partial class SkelControlLookAt : BmSDK.Engine.SkelControlBase, BmSDK.IGa
     }
 
     /// <summary>
-    /// BoolProperty: bDefineUpAxis
+    /// If you want to also define which axis should try to point 'up' (world +Z).
     /// </summary>
     public unsafe bool bDefineUpAxis
     {
@@ -148,7 +143,7 @@ public partial class SkelControlLookAt : BmSDK.Engine.SkelControlBase, BmSDK.IGa
     }
 
     /// <summary>
-    /// BoolProperty: bInvertUpAxis
+    /// Whether to invert the UpAxis, so it points down instead.
     /// </summary>
     public unsafe bool bInvertUpAxis
     {
@@ -157,7 +152,7 @@ public partial class SkelControlLookAt : BmSDK.Engine.SkelControlBase, BmSDK.IGa
     }
 
     /// <summary>
-    /// BoolProperty: bEnableLimit
+    /// If true, only allow a certain adjustment from the reference pose of the bone.
     /// </summary>
     public unsafe bool bEnableLimit
     {
@@ -166,7 +161,7 @@ public partial class SkelControlLookAt : BmSDK.Engine.SkelControlBase, BmSDK.IGa
     }
 
     /// <summary>
-    /// BoolProperty: bLimitBasedOnRefPose
+    /// By default limit is based on ref pose of the character
     /// </summary>
     public unsafe bool bLimitBasedOnRefPose
     {
@@ -175,7 +170,7 @@ public partial class SkelControlLookAt : BmSDK.Engine.SkelControlBase, BmSDK.IGa
     }
 
     /// <summary>
-    /// BoolProperty: bDisableBeyondLimit
+    /// Interp back to zero strength if limit surpassed
     /// </summary>
     public unsafe bool bDisableBeyondLimit
     {
@@ -184,7 +179,7 @@ public partial class SkelControlLookAt : BmSDK.Engine.SkelControlBase, BmSDK.IGa
     }
 
     /// <summary>
-    /// BoolProperty: bNotifyBeyondLimit
+    /// Call event to notify owner of limit break
     /// </summary>
     public unsafe bool bNotifyBeyondLimit
     {
@@ -193,7 +188,7 @@ public partial class SkelControlLookAt : BmSDK.Engine.SkelControlBase, BmSDK.IGa
     }
 
     /// <summary>
-    /// BoolProperty: bShowLimit
+    /// If true, draw a cone in the editor to indicate the maximum allowed movement of the bone.
     /// </summary>
     public unsafe bool bShowLimit
     {
@@ -202,7 +197,7 @@ public partial class SkelControlLookAt : BmSDK.Engine.SkelControlBase, BmSDK.IGa
     }
 
     /// <summary>
-    /// BoolProperty: bAllowRotationX
+    /// Per rotation axis filtering
     /// </summary>
     public unsafe bool bAllowRotationX
     {
@@ -210,18 +205,12 @@ public partial class SkelControlLookAt : BmSDK.Engine.SkelControlBase, BmSDK.IGa
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 196); var newMask = value ? (currentMask | 256) : (currentMask & ~256); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 196); }
     }
 
-    /// <summary>
-    /// BoolProperty: bAllowRotationY
-    /// </summary>
     public unsafe bool bAllowRotationY
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 196) & 512) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 196); var newMask = value ? (currentMask | 512) : (currentMask & ~512); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 196); }
     }
 
-    /// <summary>
-    /// BoolProperty: bAllowRotationZ
-    /// </summary>
     public unsafe bool bAllowRotationZ
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 196) & 1024) != 0; }
@@ -229,7 +218,7 @@ public partial class SkelControlLookAt : BmSDK.Engine.SkelControlBase, BmSDK.IGa
     }
 
     /// <summary>
-    /// FloatProperty: TargetLocationInterpSpeed
+    /// Interpolation speed for TargetLocation to DesiredTargetLocation
     /// </summary>
     public unsafe float TargetLocationInterpSpeed
     {
@@ -238,19 +227,19 @@ public partial class SkelControlLookAt : BmSDK.Engine.SkelControlBase, BmSDK.IGa
     }
 
     /// <summary>
-    /// StructProperty: DesiredTargetLocation
+    /// Interpolation target for TargetLocation
     /// </summary>
     public unsafe ref System.Numerics.Vector3 DesiredTargetLocation
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 204);
 
     /// <summary>
-    /// StructProperty: ActorSpaceLookAtTarget
+    /// Actor Space Look At Normal. So interpolation done is relative to the owner
     /// </summary>
     public unsafe ref System.Numerics.Vector3 ActorSpaceLookAtTarget
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 216);
 
     /// <summary>
-    /// FloatProperty: MaxAngle
+    /// The maximum rotation applied from the reference pose of the bone, in degrees.
     /// </summary>
     public unsafe float MaxAngle
     {
@@ -259,7 +248,7 @@ public partial class SkelControlLookAt : BmSDK.Engine.SkelControlBase, BmSDK.IGa
     }
 
     /// <summary>
-    /// FloatProperty: OuterMaxAngle
+    /// The outer maximum rotation applied from the reference pose of the bone, in degrees, that allows bone to stay in the MaxAngle
     /// </summary>
     public unsafe float OuterMaxAngle
     {
@@ -268,7 +257,7 @@ public partial class SkelControlLookAt : BmSDK.Engine.SkelControlBase, BmSDK.IGa
     }
 
     /// <summary>
-    /// FloatProperty: DeadZoneAngle
+    /// Allowed error between the current look direction and the desired look direction.
     /// </summary>
     public unsafe float DeadZoneAngle
     {
@@ -276,9 +265,6 @@ public partial class SkelControlLookAt : BmSDK.Engine.SkelControlBase, BmSDK.IGa
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 236); }
     }
 
-    /// <summary>
-    /// NameProperty: AllowRotationOtherBoneName
-    /// </summary>
     public unsafe BmSDK.FName AllowRotationOtherBoneName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 240); }
@@ -286,7 +272,7 @@ public partial class SkelControlLookAt : BmSDK.Engine.SkelControlBase, BmSDK.IGa
     }
 
     /// <summary>
-    /// FloatProperty: LookAtAlpha
+    /// LookAtAlpha allows to cancel head look when going beyond boundaries
     /// </summary>
     public unsafe float LookAtAlpha
     {
@@ -294,18 +280,12 @@ public partial class SkelControlLookAt : BmSDK.Engine.SkelControlBase, BmSDK.IGa
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 248); }
     }
 
-    /// <summary>
-    /// FloatProperty: LookAtAlphaTarget
-    /// </summary>
     public unsafe float LookAtAlphaTarget
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 252); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 252); }
     }
 
-    /// <summary>
-    /// FloatProperty: LookAtAlphaBlendTimeToGo
-    /// </summary>
     public unsafe float LookAtAlphaBlendTimeToGo
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 256); }
@@ -313,25 +293,26 @@ public partial class SkelControlLookAt : BmSDK.Engine.SkelControlBase, BmSDK.IGa
     }
 
     /// <summary>
-    /// StructProperty: LimitLookDir
+    /// internal, used to draw base orientation for limits
     /// </summary>
     public unsafe ref System.Numerics.Vector3 LimitLookDir
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 260);
 
     /// <summary>
-    /// StructProperty: BaseLookDir
+    /// Internal, base look dir, without skel controller's influence.
     /// </summary>
     public unsafe ref System.Numerics.Vector3 BaseLookDir
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 272);
 
     /// <summary>
-    /// StructProperty: BaseBonePos
+    /// Internal, base bone position in component space.
     /// </summary>
     public unsafe ref System.Numerics.Vector3 BaseBonePos
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 284);
 
     /// <summary>
-    /// FloatProperty: LastCalcTime
+    /// Keep track of when the controller was last calculated.
+    /// We need this to make sure BaseLookDir is accurate, when using CanLookAt().
     /// </summary>
     public unsafe float LastCalcTime
     {
@@ -340,7 +321,7 @@ public partial class SkelControlLookAt : BmSDK.Engine.SkelControlBase, BmSDK.IGa
     }
 
     /// <summary>
-    /// IntProperty: ControlBoneIndex
+    /// Cached control bone index - which one index is this skelcontrol for
     /// </summary>
     public unsafe int ControlBoneIndex
     {

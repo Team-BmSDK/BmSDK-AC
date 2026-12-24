@@ -1,12 +1,8 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: SceneCaptureReflectComponent<br/>
-/// (size = 156)
-/// (flags = 134217874)
+/// Captures the reflection of the current view to a
+/// 2D texture render target.
 /// </summary>
 public partial class SceneCaptureReflectComponent : BmSDK.Engine.SceneCaptureComponent, BmSDK.IGameObject
 {
@@ -79,7 +75,7 @@ public partial class SceneCaptureReflectComponent : BmSDK.Engine.SceneCaptureCom
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// ObjectProperty: TextureTarget
+    /// render target resource to set as target for capture
     /// </summary>
     public unsafe BmSDK.Engine.TextureRenderTarget2D TextureTarget
     {
@@ -88,7 +84,7 @@ public partial class SceneCaptureReflectComponent : BmSDK.Engine.SceneCaptureCom
     }
 
     /// <summary>
-    /// FloatProperty: ScaleFOV
+    /// scale field of view so that there can be some overdraw
     /// </summary>
     public unsafe float ScaleFOV
     {
@@ -96,36 +92,24 @@ public partial class SceneCaptureReflectComponent : BmSDK.Engine.SceneCaptureCom
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 144); }
     }
 
-    /// <summary>
-    /// FloatProperty: FarClip
-    /// </summary>
     public unsafe float FarClip
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 148); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 148); }
     }
 
-    /// <summary>
-    /// BoolProperty: bOnlyShowReflectionObjects
-    /// </summary>
     public unsafe bool bOnlyShowReflectionObjects
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 152) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 152); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 152); }
     }
 
-    /// <summary>
-    /// BoolProperty: bIsViewReflect
-    /// </summary>
     public unsafe bool bIsViewReflect
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 152) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 152); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 152); }
     }
 
-    /// <summary>
-    /// BoolProperty: bEnableCapeDepthBiasHack
-    /// </summary>
     public unsafe bool bEnableCapeDepthBiasHack
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 152) & 4) != 0; }

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RFractureManager<br/>
-/// (size = 492)
-/// (flags = 8388626)
-/// </summary>
 public partial class RFractureManager : BmSDK.Engine.FractureManager, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RFractureManager : BmSDK.Engine.FractureManager, BmSDK.IGam
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_SpawnChunkDestroyEffect;
-    /// <summary>
-    /// Function: SpawnChunkDestroyEffect
-    /// </summary>
     public unsafe override void SpawnChunkDestroyEffect(BmSDK.Engine.ParticleSystem Effect, BmSDK.GameObject.FBox ChunkBox, System.Numerics.Vector3 ChunkDir, float Scale)
     {
         if (__name_SpawnChunkDestroyEffect.Index == 0) __name_SpawnChunkDestroyEffect = new("SpawnChunkDestroyEffect");

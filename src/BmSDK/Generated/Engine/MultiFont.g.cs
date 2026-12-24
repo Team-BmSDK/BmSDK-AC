@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: MultiFont<br/>
-/// (size = 328)
-/// (flags = 134217874)
+/// A font class that stores multiple font pages for different resolutions
 /// </summary>
 public partial class MultiFont : BmSDK.Engine.Font, BmSDK.IGameObject
 {
@@ -79,7 +74,7 @@ public partial class MultiFont : BmSDK.Engine.Font, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// ArrayProperty: ResolutionTestTable
+    /// Holds a list of resolutions that map to a given set of font pages
     /// </summary>
     public unsafe BmSDK.TArray<float> ResolutionTestTable
     {

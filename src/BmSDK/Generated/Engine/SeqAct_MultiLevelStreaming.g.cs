@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: SeqAct_MultiLevelStreaming<br/>
-/// (size = 240)
-/// (flags = 134226066)
+/// Kismet action exposing loading and unloading of multiple levels at once.
 /// </summary>
 public partial class SeqAct_MultiLevelStreaming : BmSDK.Engine.SeqAct_LevelStreamingBase, BmSDK.IGameObject
 {
@@ -79,7 +74,7 @@ public partial class SeqAct_MultiLevelStreaming : BmSDK.Engine.SeqAct_LevelStrea
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// ArrayProperty: Levels
+    /// Array of levels to load/ unload
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.SeqAct_MultiLevelStreaming.FLevelStreamingNameCombo> Levels
     {
@@ -88,7 +83,7 @@ public partial class SeqAct_MultiLevelStreaming : BmSDK.Engine.SeqAct_LevelStrea
     }
 
     /// <summary>
-    /// BoolProperty: bUnloadAllOtherLevels
+    /// Should any levels not contained in Levels be unloaded?
     /// </summary>
     public unsafe bool bUnloadAllOtherLevels
     {
@@ -96,23 +91,17 @@ public partial class SeqAct_MultiLevelStreaming : BmSDK.Engine.SeqAct_LevelStrea
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 236); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 236); }
     }
 
-    /// <summary>
-    /// BoolProperty: bStatusIsOk
-    /// </summary>
     public unsafe bool bStatusIsOk
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 236) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 236); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 236); }
     }
 
-    /// <summary>
-    /// Struct: FLevelStreamingNameCombo
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 12)]
     public partial record struct FLevelStreamingNameCombo
     {
         /// <summary>
-        /// ObjectProperty: Level
+        /// Cached LevelStreaming object that is going to be loaded/ unloaded on request.
         /// </summary>
         public unsafe BmSDK.Engine.LevelStreaming Level
         {
@@ -121,7 +110,7 @@ public partial class SeqAct_MultiLevelStreaming : BmSDK.Engine.SeqAct_LevelStrea
         }
 
         /// <summary>
-        /// NameProperty: LevelName
+        /// LevelStreaming object name.
         /// </summary>
         public unsafe BmSDK.FName LevelName
         {

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RPawnPlayerNightwingBase<br/>
-/// (size = 6012)
-/// (flags = 144703670)
-/// </summary>
 public partial class RPawnPlayerNightwingBase : BmSDK.BmGame.RPawnPlayer, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RPawnPlayerNightwingBase : BmSDK.BmGame.RPawnPlayer, BmSDK.
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_UpdateGetRicochetTarget;
-    /// <summary>
-    /// Function: UpdateGetRicochetTarget
-    /// </summary>
     public unsafe virtual BmSDK.Engine.Actor UpdateGetRicochetTarget(int maxIterations, BmSDK.BmGame.RInventoryGadget Gadget)
     {
         if (__fn_UpdateGetRicochetTarget?.IsValid != true) __fn_UpdateGetRicochetTarget = this.FindFunction("UpdateGetRicochetTarget", true);
@@ -101,9 +90,6 @@ public partial class RPawnPlayerNightwingBase : BmSDK.BmGame.RPawnPlayer, BmSDK.
     }
 
     private static BmSDK.Function __fn_StartGetRicochetTarget;
-    /// <summary>
-    /// Function: StartGetRicochetTarget
-    /// </summary>
     public unsafe virtual void StartGetRicochetTarget(System.Numerics.Vector3 CameraLoc, BmSDK.Rotator CameraRot, System.Numerics.Vector3 launchPos)
     {
         if (__fn_StartGetRicochetTarget?.IsValid != true) __fn_StartGetRicochetTarget = this.FindFunction("StartGetRicochetTarget", true);
@@ -123,132 +109,87 @@ public partial class RPawnPlayerNightwingBase : BmSDK.BmGame.RPawnPlayer, BmSDK.
         return;
     }
 
-    /// <summary>
-    /// NameProperty: TargetClass
-    /// </summary>
     public unsafe BmSDK.FName TargetClass
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 5956); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 5956); }
     }
 
-    /// <summary>
-    /// BoolProperty: GettingTarget
-    /// </summary>
     public unsafe bool GettingTarget
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 5964) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 5964); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 5964); }
     }
 
-    /// <summary>
-    /// IntProperty: RicochetRay
-    /// </summary>
     public unsafe int RicochetRay
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 5968); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 5968); }
     }
 
-    /// <summary>
-    /// IntProperty: RicochetNumRays
-    /// </summary>
     public unsafe int RicochetNumRays
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 5972); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 5972); }
     }
 
-    /// <summary>
-    /// FloatProperty: RicochetMaxRange
-    /// </summary>
     public unsafe float RicochetMaxRange
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 5976); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 5976); }
     }
 
-    /// <summary>
-    /// IntProperty: RicochetMaxBounces
-    /// </summary>
     public unsafe int RicochetMaxBounces
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 5980); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 5980); }
     }
 
-    /// <summary>
-    /// FloatProperty: RicochetMaxAngle
-    /// </summary>
     public unsafe float RicochetMaxAngle
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 5984); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 5984); }
     }
 
-    /// <summary>
-    /// IntProperty: RicochetMaxExtraTargets
-    /// </summary>
     public unsafe int RicochetMaxExtraTargets
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 5988); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 5988); }
     }
 
-    /// <summary>
-    /// FloatProperty: RicochetExtraTargetMaxDist
-    /// </summary>
     public unsafe float RicochetExtraTargetMaxDist
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 5992); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 5992); }
     }
 
-    /// <summary>
-    /// ArrayProperty: RicochetBouncePoints
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.BmGame.RPawnPlayerNightwingBase.FNwStickBouncePoint> RicochetBouncePoints
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RPawnPlayerNightwingBase.FNwStickBouncePoint>>(Ptr + 5996); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 5996); }
     }
 
-    /// <summary>
-    /// IntProperty: RicochetNumTargets
-    /// </summary>
     public unsafe int RicochetNumTargets
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 6008); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 6008); }
     }
 
-    /// <summary>
-    /// Struct: FNwStickBouncePoint
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 28)]
     public partial record struct FNwStickBouncePoint
     {
-        /// <summary>
-        /// StructProperty: Location
-        /// </summary>
         public unsafe System.Numerics.Vector3 Location
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// StructProperty: Normal
-        /// </summary>
         public unsafe System.Numerics.Vector3 Normal
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(Ptr + 12); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 12); }; }
         }
 
-        /// <summary>
-        /// ObjectProperty: Pawn
-        /// </summary>
         public unsafe BmSDK.Engine.Pawn Pawn
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Pawn>(Ptr + 24); }; }

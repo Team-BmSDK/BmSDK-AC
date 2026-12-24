@@ -1,12 +1,11 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: AccessControl<br/>
-/// (size = 640)
-/// (flags = 8388662)
+/// AccessControl is a helper class for GameInfo.
+/// The AccessControl class determines whether or not the player is allowed to
+/// login in the PreLogin() function, controls whether or not a player can enter
+/// as a spectator or a game administrator, and handles authentication of
+/// clients with the online subsystem (including the listen server host).
 /// </summary>
 public partial class AccessControl : BmSDK.Engine.Info, BmSDK.IGameObject
 {
@@ -79,9 +78,6 @@ public partial class AccessControl : BmSDK.Engine.Info, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_IsIDBanned;
-    /// <summary>
-    /// Function: IsIDBanned
-    /// </summary>
     public unsafe virtual bool IsIDBanned(out BmSDK.Engine.OnlineSubsystem.FUniqueNetId NetId)
     {
         if (__fn_IsIDBanned?.IsValid != true) __fn_IsIDBanned = this.FindFunction("IsIDBanned", true);
@@ -93,9 +89,6 @@ public partial class AccessControl : BmSDK.Engine.Info, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_CheckIPPolicy;
-    /// <summary>
-    /// Function: CheckIPPolicy
-    /// </summary>
     public unsafe virtual bool CheckIPPolicy(BmSDK.FString Address)
     {
         if (__fn_CheckIPPolicy?.IsValid != true) __fn_CheckIPPolicy = this.FindFunction("CheckIPPolicy", true);
@@ -107,9 +100,9 @@ public partial class AccessControl : BmSDK.Engine.Info, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_ValidLogin;
-    /// <summary>
-    /// Function: ValidLogin
-    /// </summary>
+    /// <returns>
+    /// TRUE if the specified username + password match the admin username/password
+    /// </returns>
     public unsafe virtual bool ValidLogin(BmSDK.FString UserName, BmSDK.FString Password)
     {
         if (__fn_ValidLogin?.IsValid != true) __fn_ValidLogin = this.FindFunction("ValidLogin", true);
@@ -123,8 +116,14 @@ public partial class AccessControl : BmSDK.Engine.Info, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_ParseAdminOptions;
     /// <summary>
-    /// Function: ParseAdminOptions
+    /// Parses the specified string for admin auto-login options
     /// </summary>
+    /// <param name="Options">
+    /// a string containing key/pair options from the URL (?key=value,?key=value)
+    /// </param>
+    /// <returns>
+    /// TRUE if the options contained name and password which were valid for admin login.
+    /// </returns>
     public unsafe virtual bool ParseAdminOptions(BmSDK.FString Options)
     {
         if (__fn_ParseAdminOptions?.IsValid != true) __fn_ParseAdminOptions = this.FindFunction("ParseAdminOptions", true);
@@ -136,9 +135,6 @@ public partial class AccessControl : BmSDK.Engine.Info, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_AdminExited;
-    /// <summary>
-    /// Function: AdminExited
-    /// </summary>
     public unsafe virtual void AdminExited(BmSDK.Engine.PlayerController P)
     {
         if (__name_AdminExited.Index == 0) __name_AdminExited = new("AdminExited");
@@ -150,9 +146,6 @@ public partial class AccessControl : BmSDK.Engine.Info, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_AdminEntered;
-    /// <summary>
-    /// Function: AdminEntered
-    /// </summary>
     public unsafe virtual void AdminEntered(BmSDK.Engine.PlayerController P)
     {
         if (__name_AdminEntered.Index == 0) __name_AdminEntered = new("AdminEntered");
@@ -164,9 +157,6 @@ public partial class AccessControl : BmSDK.Engine.Info, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_AdminLogout;
-    /// <summary>
-    /// Function: AdminLogout
-    /// </summary>
     public unsafe virtual bool AdminLogout(BmSDK.Engine.PlayerController P)
     {
         if (__fn_AdminLogout?.IsValid != true) __fn_AdminLogout = this.FindFunction("AdminLogout", true);
@@ -178,9 +168,6 @@ public partial class AccessControl : BmSDK.Engine.Info, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_AdminLogin;
-    /// <summary>
-    /// Function: AdminLogin
-    /// </summary>
     public unsafe virtual bool AdminLogin(BmSDK.Engine.PlayerController P, BmSDK.FString Password)
     {
         if (__fn_AdminLogin?.IsValid != true) __fn_AdminLogin = this.FindFunction("AdminLogin", true);
@@ -193,9 +180,6 @@ public partial class AccessControl : BmSDK.Engine.Info, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_KickPlayer;
-    /// <summary>
-    /// Function: KickPlayer
-    /// </summary>
     public unsafe virtual bool KickPlayer(BmSDK.Engine.PlayerController C, BmSDK.FString KickReason)
     {
         if (__fn_KickPlayer?.IsValid != true) __fn_KickPlayer = this.FindFunction("KickPlayer", true);
@@ -208,9 +192,6 @@ public partial class AccessControl : BmSDK.Engine.Info, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_ForceKickPlayer;
-    /// <summary>
-    /// Function: ForceKickPlayer
-    /// </summary>
     public unsafe virtual bool ForceKickPlayer(BmSDK.Engine.PlayerController C, BmSDK.FString KickReason)
     {
         if (__fn_ForceKickPlayer?.IsValid != true) __fn_ForceKickPlayer = this.FindFunction("ForceKickPlayer", true);
@@ -223,9 +204,6 @@ public partial class AccessControl : BmSDK.Engine.Info, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_KickBan;
-    /// <summary>
-    /// Function: KickBan
-    /// </summary>
     public unsafe virtual void KickBan(BmSDK.FString Target)
     {
         if (__fn_KickBan?.IsValid != true) __fn_KickBan = this.FindFunction("KickBan", true);
@@ -237,9 +215,6 @@ public partial class AccessControl : BmSDK.Engine.Info, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_Kick;
-    /// <summary>
-    /// Function: Kick
-    /// </summary>
     public unsafe virtual void Kick(BmSDK.FString Target)
     {
         if (__fn_Kick?.IsValid != true) __fn_Kick = this.FindFunction("Kick", true);
@@ -252,8 +227,15 @@ public partial class AccessControl : BmSDK.Engine.Info, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_GetControllerFromString;
     /// <summary>
-    /// Function: GetControllerFromString
+    /// Takes a string and tries to find the matching controller associated with it. First it searches as if the string is the
+    /// player's name. If it doesn't find a match, it attempts to resolve itself using the target as the player id.
     /// </summary>
+    /// <param name="Target">
+    /// The search key
+    /// </param>
+    /// <returns>
+    /// the controller associated with the key. NONE is a valid return and means not found.
+    /// </returns>
     public unsafe virtual BmSDK.Engine.Controller GetControllerFromString(BmSDK.FString Target)
     {
         if (__fn_GetControllerFromString?.IsValid != true) __fn_GetControllerFromString = this.FindFunction("GetControllerFromString", true);
@@ -266,8 +248,14 @@ public partial class AccessControl : BmSDK.Engine.Info, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_IsAdmin;
     /// <summary>
-    /// Function: IsAdmin
+    /// Checks whether or not the specified PlayerController is an admin
     /// </summary>
+    /// <param name="P">
+    /// The PlayerController to check
+    /// </param>
+    /// <returns>
+    /// TRUE if the specified player has admin privileges.
+    /// </returns>
     public unsafe virtual bool IsAdmin(BmSDK.Engine.PlayerController P)
     {
         if (__fn_IsAdmin?.IsValid != true) __fn_IsAdmin = this.FindFunction("IsAdmin", true);
@@ -279,7 +267,7 @@ public partial class AccessControl : BmSDK.Engine.Info, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: IPPolicies
+    /// Contains policies for allowing/denying IP addresses
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.FString> IPPolicies
     {
@@ -288,7 +276,7 @@ public partial class AccessControl : BmSDK.Engine.Info, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: BannedIDs
+    /// Contains the list of banned UIDs
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.OnlineSubsystem.FUniqueNetId> BannedIDs
     {
@@ -297,7 +285,7 @@ public partial class AccessControl : BmSDK.Engine.Info, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StrProperty: IPBanned
+    /// Various localized strings
     /// </summary>
     public unsafe BmSDK.FString IPBanned
     {
@@ -305,63 +293,42 @@ public partial class AccessControl : BmSDK.Engine.Info, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 452); }
     }
 
-    /// <summary>
-    /// StrProperty: WrongPassword
-    /// </summary>
     public unsafe BmSDK.FString WrongPassword
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 464); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 464); }
     }
 
-    /// <summary>
-    /// StrProperty: NeedPassword
-    /// </summary>
     public unsafe BmSDK.FString NeedPassword
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 476); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 476); }
     }
 
-    /// <summary>
-    /// StrProperty: SessionBanned
-    /// </summary>
     public unsafe BmSDK.FString SessionBanned
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 488); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 488); }
     }
 
-    /// <summary>
-    /// StrProperty: KickedMsg
-    /// </summary>
     public unsafe BmSDK.FString KickedMsg
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 500); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 500); }
     }
 
-    /// <summary>
-    /// StrProperty: DefaultKickReason
-    /// </summary>
     public unsafe BmSDK.FString DefaultKickReason
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 512); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 512); }
     }
 
-    /// <summary>
-    /// StrProperty: IdleKickReason
-    /// </summary>
     public unsafe BmSDK.FString IdleKickReason
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 524); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 524); }
     }
 
-    /// <summary>
-    /// ClassProperty: AdminClass
-    /// </summary>
     public unsafe BmSDK.Class AdminClass
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Class>(Ptr + 536); }
@@ -369,7 +336,7 @@ public partial class AccessControl : BmSDK.Engine.Info, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StrProperty: AdminPassword
+    /// Password required for admin privileges
     /// </summary>
     public unsafe BmSDK.FString AdminPassword
     {
@@ -378,7 +345,7 @@ public partial class AccessControl : BmSDK.Engine.Info, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StrProperty: GamePassword
+    /// Password required to enter the game
     /// </summary>
     public unsafe BmSDK.FString GamePassword
     {
@@ -386,69 +353,42 @@ public partial class AccessControl : BmSDK.Engine.Info, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 552); }
     }
 
-    /// <summary>
-    /// InlineArray{StrProperty}: ACDisplayText
-    /// </summary>
     public InlineArray<BmSDK.FString> ACDisplayText => new(3, Ptr + 564, 12, this);
 
-    /// <summary>
-    /// StrProperty: ACDisplayText
-    /// </summary>
     public unsafe BmSDK.FString ACDisplayText_0
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 564); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 564); }
     }
-    /// <summary>
-    /// StrProperty: ACDisplayText
-    /// </summary>
     public unsafe BmSDK.FString ACDisplayText_1
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 576); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 576); }
     }
-    /// <summary>
-    /// StrProperty: ACDisplayText
-    /// </summary>
     public unsafe BmSDK.FString ACDisplayText_2
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 588); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 588); }
     }
 
-    /// <summary>
-    /// InlineArray{StrProperty}: ACDescText
-    /// </summary>
     public InlineArray<BmSDK.FString> ACDescText => new(3, Ptr + 600, 12, this);
 
-    /// <summary>
-    /// StrProperty: ACDescText
-    /// </summary>
     public unsafe BmSDK.FString ACDescText_0
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 600); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 600); }
     }
-    /// <summary>
-    /// StrProperty: ACDescText
-    /// </summary>
     public unsafe BmSDK.FString ACDescText_1
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 612); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 612); }
     }
-    /// <summary>
-    /// StrProperty: ACDescText
-    /// </summary>
     public unsafe BmSDK.FString ACDescText_2
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 624); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 624); }
     }
 
-    /// <summary>
-    /// BoolProperty: bDontAddDefaultAdmin
-    /// </summary>
     public unsafe bool bDontAddDefaultAdmin
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 636) & 1) != 0; }

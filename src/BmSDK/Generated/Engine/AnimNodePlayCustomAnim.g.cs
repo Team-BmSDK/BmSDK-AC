@@ -1,12 +1,10 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: AnimNodePlayCustomAnim<br/>
-/// (size = 252)
-/// (flags = 144703634)
+/// Gives code control to override an AnimTree branch, with a custom animation.
+/// . Normal branch is the normal tree branch (for example Human upper body).
+/// . Custom branch must be connected to an AnimNodeSequence.
+/// This node can then take over the upper body to play a cutom animation given various parameters.
 /// </summary>
 public partial class AnimNodePlayCustomAnim : BmSDK.Engine.AnimNodeBlend, BmSDK.IGameObject
 {
@@ -79,7 +77,7 @@ public partial class AnimNodePlayCustomAnim : BmSDK.Engine.AnimNodeBlend, BmSDK.
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// BoolProperty: bIsPlayingCustomAnim
+    /// True, when we're playing a custom animation
     /// </summary>
     public unsafe bool bIsPlayingCustomAnim
     {
@@ -88,7 +86,7 @@ public partial class AnimNodePlayCustomAnim : BmSDK.Engine.AnimNodeBlend, BmSDK.
     }
 
     /// <summary>
-    /// FloatProperty: CustomPendingBlendOutTime
+    /// save blend out time when playing a one shot animation.
     /// </summary>
     public unsafe float CustomPendingBlendOutTime
     {

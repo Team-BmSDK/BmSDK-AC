@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: ActorFactorySpotLightMovable<br/>
-/// (size = 96)
-/// (flags = 8400918)
-/// </summary>
 public partial class ActorFactorySpotLightMovable : BmSDK.Engine.ActorFactorySpotLight, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

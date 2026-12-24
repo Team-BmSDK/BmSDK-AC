@@ -1,12 +1,8 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// ABSTRACT Class: EngineTypes<br/>
-/// (size = 44)
-/// (flags = 134217875)
+/// This will hold all of our enums and types and such that we need to
+/// use in multiple files where the enum can'y be mapped to a specific file.
 /// </summary>
 public partial class EngineTypes : BmSDK.GameObject, BmSDK.IGameObject
 {
@@ -74,23 +70,17 @@ public partial class EngineTypes : BmSDK.GameObject, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// Struct: FMaterialReferenceList
+    /// used by matinee material parameter tracks to hold material references to modify
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 16)]
     public partial record struct FMaterialReferenceList
     {
-        /// <summary>
-        /// ObjectProperty: TargetMaterial
-        /// </summary>
         public unsafe BmSDK.Engine.MaterialInterface TargetMaterial
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.MaterialInterface>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// ArrayProperty: AffectedMaterialRefs
-        /// </summary>
         public unsafe BmSDK.TArray<BmSDK.Engine.EngineTypes.FPrimitiveMaterialRef> AffectedMaterialRefs
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.EngineTypes.FPrimitiveMaterialRef>>(Ptr + 4); }; }
@@ -99,23 +89,17 @@ public partial class EngineTypes : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FPrimitiveMaterialRef
+    /// reference to a specific material in a PrimitiveComponent
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 8)]
     public partial record struct FPrimitiveMaterialRef
     {
-        /// <summary>
-        /// ComponentProperty: Primitive
-        /// </summary>
         public unsafe BmSDK.Engine.PrimitiveComponent Primitive
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.PrimitiveComponent>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// IntProperty: MaterialIndex
-        /// </summary>
         public unsafe int MaterialIndex
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 4); }; }
@@ -124,13 +108,13 @@ public partial class EngineTypes : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FRootMotionCurve
+    /// Contains precomputed curve of root motion for a particular animation
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 28)]
     public partial record struct FRootMotionCurve
     {
         /// <summary>
-        /// NameProperty: AnimName
+        /// Name of the animation this curve is associated with
         /// </summary>
         public unsafe BmSDK.FName AnimName
         {
@@ -139,7 +123,7 @@ public partial class EngineTypes : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// StructProperty: Curve
+        /// List of vectors offset from the start of the curve
         /// </summary>
         public unsafe BmSDK.GameObject.FInterpCurveVector Curve
         {
@@ -148,7 +132,7 @@ public partial class EngineTypes : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// FloatProperty: MaxCurveTime
+        /// The max input value of the curve
         /// </summary>
         public unsafe float MaxCurveTime
         {
@@ -158,13 +142,14 @@ public partial class EngineTypes : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FSwarmDebugOptions
+    /// Debug options for Swarm
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 4)]
     public partial record struct FSwarmDebugOptions
     {
         /// <summary>
-        /// BoolProperty: bDistributionEnabled
+        /// If TRUE, Swarm will distribute jobs.
+        /// If FALSE, only the local machine will execute the jobs.
         /// </summary>
         public unsafe bool bDistributionEnabled
         {
@@ -173,7 +158,8 @@ public partial class EngineTypes : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bForceContentExport
+        /// If TRUE, Swarm will force content to re-export rather than using the cached version.
+        /// If FALSE, Swarm will attempt to use the cached version.
         /// </summary>
         public unsafe bool bForceContentExport
         {
@@ -181,9 +167,6 @@ public partial class EngineTypes : BmSDK.GameObject, BmSDK.IGameObject
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: bInitialized
-        /// </summary>
         public unsafe bool bInitialized
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 4) != 0; }; }
@@ -192,13 +175,14 @@ public partial class EngineTypes : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FLightmassDebugOptions
+    /// Debug options for Lightmass
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 20)]
     public partial record struct FLightmassDebugOptions
     {
         /// <summary>
-        /// BoolProperty: bDebugMode
+        /// If FALSE, UnrealLightmass.exe is launched automatically (default)
+        /// If TRUE, it must be launched manually (e.g. through a debugger) with the -debug command line parameter.
         /// </summary>
         public unsafe bool bDebugMode
         {
@@ -207,7 +191,7 @@ public partial class EngineTypes : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bStatsEnabled
+        /// If TRUE, all participating Lightmass agents will report back detailed stats to the log.
         /// </summary>
         public unsafe bool bStatsEnabled
         {
@@ -216,7 +200,7 @@ public partial class EngineTypes : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bGatherBSPSurfacesAcrossComponents
+        /// If TRUE, BSP surfaces split across model components are joined into 1 mapping
         /// </summary>
         public unsafe bool bGatherBSPSurfacesAcrossComponents
         {
@@ -225,7 +209,7 @@ public partial class EngineTypes : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// FloatProperty: CoplanarTolerance
+        /// The tolerance level used when gathering BSP surfaces.
         /// </summary>
         public unsafe float CoplanarTolerance
         {
@@ -234,7 +218,7 @@ public partial class EngineTypes : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bUseDeterministicLighting
+        /// If TRUE, deterministic lighting mode will be used.
         /// </summary>
         public unsafe bool bUseDeterministicLighting
         {
@@ -243,7 +227,8 @@ public partial class EngineTypes : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bUseImmediateImport
+        /// If TRUE, Lightmass will import mappings immediately as they complete.
+        /// It will not process them, however.
         /// </summary>
         public unsafe bool bUseImmediateImport
         {
@@ -252,7 +237,8 @@ public partial class EngineTypes : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bImmediateProcessMappings
+        /// If TRUE, Lightmass will process appropriate mappings as they are imported.
+        /// <br/>NOTE: Requires ImmediateMode be enabled to actually work.
         /// </summary>
         public unsafe bool bImmediateProcessMappings
         {
@@ -261,7 +247,7 @@ public partial class EngineTypes : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bSortMappings
+        /// If TRUE, Lightmass will sort mappings by texel cost.
         /// </summary>
         public unsafe bool bSortMappings
         {
@@ -270,7 +256,7 @@ public partial class EngineTypes : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bDumpBinaryFiles
+        /// If TRUE, the generate coefficients will be dumped to binary files.
         /// </summary>
         public unsafe bool bDumpBinaryFiles
         {
@@ -279,7 +265,8 @@ public partial class EngineTypes : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bDebugMaterials
+        /// If TRUE, Lightmass will write out BMPs for each generated material property
+        /// sample to &lt;GAME&gt;\ScreenShots\Materials.
         /// </summary>
         public unsafe bool bDebugMaterials
         {
@@ -288,7 +275,7 @@ public partial class EngineTypes : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bPadMappings
+        /// If TRUE, Lightmass will pad the calculated mappings to reduce/eliminate seams.
         /// </summary>
         public unsafe bool bPadMappings
         {
@@ -297,7 +284,8 @@ public partial class EngineTypes : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bDebugPaddings
+        /// If TRUE, will fill padding of mappings with a color rather than the sampled edges.
+        /// Means nothing if bPadMappings is not enabled...
         /// </summary>
         public unsafe bool bDebugPaddings
         {
@@ -306,7 +294,8 @@ public partial class EngineTypes : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bOnlyCalcDebugTexelMappings
+        /// If TRUE, only the mapping containing a debug texel will be calculated, all others
+        /// will be set to white
         /// </summary>
         public unsafe bool bOnlyCalcDebugTexelMappings
         {
@@ -315,7 +304,7 @@ public partial class EngineTypes : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bUseRandomColors
+        /// If TRUE, color lightmaps a random color
         /// </summary>
         public unsafe bool bUseRandomColors
         {
@@ -324,7 +313,7 @@ public partial class EngineTypes : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bColorBordersGreen
+        /// If TRUE, a green border will be placed around the edges of mappings
         /// </summary>
         public unsafe bool bColorBordersGreen
         {
@@ -333,7 +322,8 @@ public partial class EngineTypes : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bColorByExecutionTime
+        /// If TRUE, Lightmass will overwrite lightmap data with a shade of red relating to
+        /// how long it took to calculate the mapping (Red = Time / ExecutionTimeDivisor)
         /// </summary>
         public unsafe bool bColorByExecutionTime
         {
@@ -342,7 +332,7 @@ public partial class EngineTypes : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// FloatProperty: ExecutionTimeDivisor
+        /// The amount of time that will be count as full red when bColorByExecutionTime is enabled
         /// </summary>
         public unsafe float ExecutionTimeDivisor
         {
@@ -350,9 +340,6 @@ public partial class EngineTypes : BmSDK.GameObject, BmSDK.IGameObject
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 12); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: bInitialized
-        /// </summary>
         public unsafe bool bInitialized
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 16) & 1) != 0; }; }
@@ -361,13 +348,13 @@ public partial class EngineTypes : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FLightmassPrimitiveSettings
+    /// Per-object settings for Lightmass
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 28)]
     public partial record struct FLightmassPrimitiveSettings
     {
         /// <summary>
-        /// BoolProperty: bUseTwoSidedLighting
+        /// If TRUE, this object will be lit as if it receives light from both sides of its polygons.
         /// </summary>
         public unsafe bool bUseTwoSidedLighting
         {
@@ -376,7 +363,7 @@ public partial class EngineTypes : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bShadowIndirectOnly
+        /// If TRUE, this object will only shadow indirect lighting.
         /// </summary>
         public unsafe bool bShadowIndirectOnly
         {
@@ -385,7 +372,7 @@ public partial class EngineTypes : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bUseEmissiveForStaticLighting
+        /// If TRUE, allow using the emissive for static lighting.
         /// </summary>
         public unsafe bool bUseEmissiveForStaticLighting
         {
@@ -394,7 +381,7 @@ public partial class EngineTypes : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// FloatProperty: EmissiveLightFalloffExponent
+        /// Direct lighting falloff exponent for mesh area lights created from emissive areas on this primitive.
         /// </summary>
         public unsafe float EmissiveLightFalloffExponent
         {
@@ -403,7 +390,9 @@ public partial class EngineTypes : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// FloatProperty: EmissiveLightExplicitInfluenceRadius
+        /// Direct lighting influence radius.
+        /// The default is 0, which means the influence radius should be automatically generated based on the emissive light brightness.
+        /// Values greater than 0 override the automatic method.
         /// </summary>
         public unsafe float EmissiveLightExplicitInfluenceRadius
         {
@@ -412,7 +401,7 @@ public partial class EngineTypes : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// FloatProperty: EmissiveBoost
+        /// Scales the emissive contribution of all materials applied to this object.
         /// </summary>
         public unsafe float EmissiveBoost
         {
@@ -421,7 +410,7 @@ public partial class EngineTypes : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// FloatProperty: DiffuseBoost
+        /// Scales the diffuse contribution of all materials applied to this object.
         /// </summary>
         public unsafe float DiffuseBoost
         {
@@ -430,7 +419,7 @@ public partial class EngineTypes : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// FloatProperty: SpecularBoost
+        /// Scales the specular contribution of all materials applied to this object.
         /// </summary>
         public unsafe float SpecularBoost
         {
@@ -439,7 +428,7 @@ public partial class EngineTypes : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// FloatProperty: FullyOccludedSamplesFraction
+        /// Fraction of samples taken that must be occluded in order to reach full occlusion.
         /// </summary>
         public unsafe float FullyOccludedSamplesFraction
         {
@@ -449,32 +438,23 @@ public partial class EngineTypes : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FLightmassDirectionalLightSettings
+    /// Direcitonal light settings for Lightmass
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 16)]
     public partial record struct FLightmassDirectionalLightSettings
     {
-        /// <summary>
-        /// FloatProperty: IndirectLightingScale
-        /// </summary>
         public unsafe float IndirectLightingScale
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: IndirectLightingSaturation
-        /// </summary>
         public unsafe float IndirectLightingSaturation
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 4); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 4); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: ShadowExponent
-        /// </summary>
         public unsafe float ShadowExponent
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 8); }; }
@@ -482,7 +462,7 @@ public partial class EngineTypes : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// FloatProperty: LightSourceAngle
+        /// Angle that the directional light's emissive surface extends relative to a receiver, affects penumbra sizes.
         /// </summary>
         public unsafe float LightSourceAngle
         {
@@ -492,32 +472,23 @@ public partial class EngineTypes : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FLightmassPointLightSettings
+    /// Point/spot settings for Lightmass
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 16)]
     public partial record struct FLightmassPointLightSettings
     {
-        /// <summary>
-        /// FloatProperty: IndirectLightingScale
-        /// </summary>
         public unsafe float IndirectLightingScale
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: IndirectLightingSaturation
-        /// </summary>
         public unsafe float IndirectLightingSaturation
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 4); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 4); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: ShadowExponent
-        /// </summary>
         public unsafe float ShadowExponent
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 8); }; }
@@ -525,7 +496,7 @@ public partial class EngineTypes : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// FloatProperty: LightSourceRadius
+        /// The radius of the light's emissive surface, not the light's influence.
         /// </summary>
         public unsafe float LightSourceRadius
         {
@@ -535,13 +506,13 @@ public partial class EngineTypes : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FLightmassLightSettings
+    /// Per-light settings for Lightmass
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 12)]
     public partial record struct FLightmassLightSettings
     {
         /// <summary>
-        /// FloatProperty: IndirectLightingScale
+        /// Scale factor for the indirect lighting
         /// </summary>
         public unsafe float IndirectLightingScale
         {
@@ -550,7 +521,7 @@ public partial class EngineTypes : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// FloatProperty: IndirectLightingSaturation
+        /// 0 will be completely desaturated, 1 will be unchanged
         /// </summary>
         public unsafe float IndirectLightingSaturation
         {
@@ -559,7 +530,7 @@ public partial class EngineTypes : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// FloatProperty: ShadowExponent
+        /// Controls the falloff of shadow penumbras
         /// </summary>
         public unsafe float ShadowExponent
         {
@@ -568,14 +539,11 @@ public partial class EngineTypes : BmSDK.GameObject, BmSDK.IGameObject
         }
     }
 
-    /// <summary>
-    /// Struct: FDominantShadowInfo
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 176)]
     public partial record struct FDominantShadowInfo
     {
         /// <summary>
-        /// StructProperty: WorldToLight
+        /// Transform from world space to the coordinate space that the DominantLightShadowMap entries are stored in.
         /// </summary>
         public unsafe BmSDK.GameObject.FMatrix WorldToLight
         {
@@ -584,7 +552,7 @@ public partial class EngineTypes : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// StructProperty: LightToWorld
+        /// Inverse of WorldToLight
         /// </summary>
         public unsafe BmSDK.GameObject.FMatrix LightToWorld
         {
@@ -593,7 +561,7 @@ public partial class EngineTypes : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// StructProperty: LightSpaceImportanceBounds
+        /// Bounding box of the area that the DominantLightShadowMap entries are stored for, in the coordinate space defined by WorldToLight.
         /// </summary>
         public unsafe BmSDK.GameObject.FBox LightSpaceImportanceBounds
         {
@@ -602,7 +570,7 @@ public partial class EngineTypes : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// IntProperty: ShadowMapSizeX
+        /// Dimensions of DominantLightShadowMap
         /// </summary>
         public unsafe int ShadowMapSizeX
         {
@@ -610,9 +578,6 @@ public partial class EngineTypes : BmSDK.GameObject, BmSDK.IGameObject
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 156); }; }
         }
 
-        /// <summary>
-        /// IntProperty: ShadowMapSizeY
-        /// </summary>
         public unsafe int ShadowMapSizeY
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 160); }; }
@@ -621,7 +586,7 @@ public partial class EngineTypes : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Enum: ELightingBuildQuality
+    /// Lighting build quality enumeration
     /// </summary>
     public enum ELightingBuildQuality : byte
     {
@@ -629,19 +594,16 @@ public partial class EngineTypes : BmSDK.GameObject, BmSDK.IGameObject
         Quality_Medium = 1,
         Quality_High = 2,
         Quality_Production = 3,
+        /// <summary>
+        /// this MUST be placed just before Quality_MAX...
+        /// </summary>
         Quality_NoGlobalIllumination = 4,
         Quality_MAX = 5,
     }
 
-    /// <summary>
-    /// Struct: FLightMapRef
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 4)]
     public partial record struct FLightMapRef
     {
-        /// <summary>
-        /// StructProperty: Reference
-        /// </summary>
         public unsafe System.IntPtr Reference
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<System.IntPtr>(Ptr + 0); }; }
@@ -649,9 +611,6 @@ public partial class EngineTypes : BmSDK.GameObject, BmSDK.IGameObject
         }
     }
 
-    /// <summary>
-    /// Enum: EMobileAmbientOcclusionSource
-    /// </summary>
     public enum EMobileAmbientOcclusionSource : byte
     {
         MAOS_Disabled = 0,
@@ -662,9 +621,6 @@ public partial class EngineTypes : BmSDK.GameObject, BmSDK.IGameObject
         MAOS_MAX = 5,
     }
 
-    /// <summary>
-    /// Enum: EMobileSpecularMask
-    /// </summary>
     public enum EMobileSpecularMask : byte
     {
         MSM_Constant = 0,
@@ -678,50 +634,83 @@ public partial class EngineTypes : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Enum: EMobileEnvironmentBlendMode
+    /// Possible environment map blend modes
     /// </summary>
     public enum EMobileEnvironmentBlendMode : byte
     {
+        /// <summary>
+        /// Add environment map to base color
+        /// </summary>
         MEBM_Add = 0,
+        /// <summary>
+        /// Lerp between base color and environment color
+        /// </summary>
         MEBM_Lerp = 1,
         MEBM_MAX = 2,
     }
 
     /// <summary>
-    /// Enum: EMobileEmissiveColorSource
+    /// Possible sources for mobile emissive color
     /// </summary>
     public enum EMobileEmissiveColorSource : byte
     {
+        /// <summary>
+        /// Emissive texture color
+        /// </summary>
         MECS_EmissiveTexture = 0,
+        /// <summary>
+        /// Base texture color
+        /// </summary>
         MECS_BaseTexture = 1,
+        /// <summary>
+        /// Constant color specified in the material properties
+        /// </summary>
         MECS_Constant = 2,
         MECS_MAX = 3,
     }
 
     /// <summary>
-    /// Enum: EMobileTexCoordsSource
+    /// Possible vertex texture coordinate sets that may used to sample textures on mobile platforms
     /// </summary>
     public enum EMobileTexCoordsSource : byte
     {
+        /// <summary>
+        /// First texture coordinate from mesh vertex
+        /// </summary>
         MTCS_TexCoords0 = 0,
+        /// <summary>
+        /// Second texture coordinate from mesh vertex
+        /// </summary>
         MTCS_TexCoords1 = 1,
+        /// <summary>
+        /// Third texture coordinate from mesh vertex
+        /// </summary>
         MTCS_TexCoords2 = 2,
+        /// <summary>
+        /// Forth texture coordinate from mesh vertex
+        /// </summary>
         MTCS_TexCoords3 = 3,
         MTCS_MAX = 4,
     }
 
     /// <summary>
-    /// Enum: EMobileTextureBlendFactorSource
+    /// Possible options for blend factor source for blending between textures
     /// </summary>
     public enum EMobileTextureBlendFactorSource : byte
     {
+        /// <summary>
+        /// From the vertex color's red channel
+        /// </summary>
         MTBFS_VertexColor = 0,
+        /// <summary>
+        /// From the mask texture's alpha
+        /// </summary>
         MTBFS_MaskTexture = 1,
         MTBFS_MAX = 2,
     }
 
     /// <summary>
-    /// Enum: EMobileValueSource
+    /// Possible sources for mask values and such
     /// </summary>
     public enum EMobileValueSource : byte
     {
@@ -742,9 +731,6 @@ public partial class EngineTypes : BmSDK.GameObject, BmSDK.IGameObject
         MVS_MAX = 14,
     }
 
-    /// <summary>
-    /// Enum: EMobileTextureTransformTarget
-    /// </summary>
     public enum EMobileTextureTransformTarget : byte
     {
         MTTT_BaseTexture = 0,
@@ -753,20 +739,26 @@ public partial class EngineTypes : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Enum: EMaterialTessellationMode
+    /// This is used by the drawing passes to determine tessellation policy, so changes here need to be supported in native code.
     /// </summary>
     public enum EMaterialTessellationMode : byte
     {
+        /// <summary>
+        /// Tessellation disabled
+        /// </summary>
         MTM_NoTessellation = 0,
+        /// <summary>
+        /// Simple tessellation
+        /// </summary>
         MTM_FlatTessellation = 1,
+        /// <summary>
+        /// Simple Spline based tessellation
+        /// </summary>
         MTM_PNTriangles = 2,
         MTM_PhongTessellation = 3,
         MTM_MAX = 4,
     }
 
-    /// <summary>
-    /// Enum: EMaterialLightingModel
-    /// </summary>
     public enum EMaterialLightingModel : byte
     {
         MLM_Phong = 0,
@@ -779,7 +771,7 @@ public partial class EngineTypes : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Enum: EBlendMode
+    /// Note: This is mirrored in Lightmass, be sure to update the blend mode structure and logic there if this changes.
     /// </summary>
     public enum EBlendMode : byte
     {
@@ -795,13 +787,13 @@ public partial class EngineTypes : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FLocalizedSubtitle
+    /// A subtitle localized to a specific language.
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 28)]
     public partial record struct FLocalizedSubtitle
     {
         /// <summary>
-        /// StrProperty: LanguageExt
+        /// The 3-letter language for this subtitle
         /// </summary>
         public unsafe BmSDK.FString LanguageExt
         {
@@ -810,7 +802,8 @@ public partial class EngineTypes : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// ArrayProperty: Subtitles
+        /// Subtitle cues. If empty, use SoundNodeWave's SpokenText as the subtitle. Will often be empty,
+        /// as the contents of the subtitle is commonly identical to what is spoken.
         /// </summary>
         public unsafe BmSDK.TArray<BmSDK.Engine.EngineTypes.FSubtitleCue> Subtitles
         {
@@ -819,7 +812,7 @@ public partial class EngineTypes : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bMature
+        /// TRUE if this sound is considered to contain mature content.
         /// </summary>
         public unsafe bool bMature
         {
@@ -828,7 +821,7 @@ public partial class EngineTypes : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bManualWordWrap
+        /// TRUE if the subtitles have been split manually.
         /// </summary>
         public unsafe bool bManualWordWrap
         {
@@ -838,13 +831,13 @@ public partial class EngineTypes : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FSubtitleCue
+    /// A line of subtitle text and the time at which it should be displayed.
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 16)]
     public partial record struct FSubtitleCue
     {
         /// <summary>
-        /// StrProperty: Text
+        /// The text too appear in the subtitle.
         /// </summary>
         public unsafe BmSDK.FString Text
         {
@@ -853,7 +846,7 @@ public partial class EngineTypes : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// FloatProperty: Time
+        /// The time at which the subtitle is to be displayed, in seconds relative to the beginning of the line.
         /// </summary>
         public unsafe float Time
         {
@@ -862,18 +855,33 @@ public partial class EngineTypes : BmSDK.GameObject, BmSDK.IGameObject
         }
     }
 
-    /// <summary>
-    /// Enum: EPathFindingError
-    /// </summary>
     public enum EPathFindingError : byte
     {
         PATHERROR_None = 0,
+        /// <summary>
+        /// could not determine starting poly
+        /// </summary>
         PATHERROR_STARTPOLYNOTFOUND = 1,
         PATHERROR_STARTPOLYEDGESTOOSHORT = 2,
+        /// <summary>
+        /// could not determine poly containing our goal
+        /// </summary>
         PATHERROR_GOALPOLYNOTFOUND = 3,
+        /// <summary>
+        /// could not determine which pylon we are in
+        /// </summary>
         PATHERROR_ANCHORPYLONNOTFOUND = 4,
+        /// <summary>
+        /// found start and end polys, but could not construct a path between that suits our parameters
+        /// </summary>
         PATHERROR_NOPATHFOUND = 5,
+        /// <summary>
+        /// ComputeValidFinalDestination was unable to build a good offset from goal to move to
+        /// </summary>
         PATHERROR_COMPUTEVALIDFINALDEST_FAIL = 6,
+        /// <summary>
+        /// GetNextMoveLocation was unable to determine the next move point
+        /// </summary>
         PATHERROR_GETNEXTMOVELOCATION_FAIL = 7,
         PATHERROR_NoMesh = 8,
         PATHERROR_NotInMesh = 9,

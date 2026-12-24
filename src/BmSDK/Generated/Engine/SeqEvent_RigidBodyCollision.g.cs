@@ -1,12 +1,9 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: SeqEvent_RigidBodyCollision<br/>
-/// (size = 232)
-/// (flags = 134217874)
+/// Activated when an receives the OnRigidBodyCollision notification from the physics system.
+/// Originator: the actor that was just sitting there
+/// Instigator: the actor that did the colliding
 /// </summary>
 public partial class SeqEvent_RigidBodyCollision : BmSDK.Engine.SequenceEvent, BmSDK.IGameObject
 {
@@ -79,7 +76,7 @@ public partial class SeqEvent_RigidBodyCollision : BmSDK.Engine.SequenceEvent, B
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// FloatProperty: MinCollisionVelocity
+    /// Minimum impact speed (along contact normal) for this event to fire.
     /// </summary>
     public unsafe float MinCollisionVelocity
     {

@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: MatineePawn<br/>
-/// (size = 1096)
-/// (flags = 142607030)
+/// used only to preview in Matinee
 /// </summary>
 public partial class MatineePawn : BmSDK.Engine.Pawn, BmSDK.IGameObject
 {
@@ -79,7 +74,7 @@ public partial class MatineePawn : BmSDK.Engine.Pawn, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// ObjectProperty: PreviewMesh
+    /// Preview Mesh
     /// </summary>
     public unsafe BmSDK.Engine.SkeletalMesh PreviewMesh
     {

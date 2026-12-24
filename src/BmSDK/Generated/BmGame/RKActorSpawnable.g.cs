@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RKActorSpawnable<br/>
-/// (size = 700)
-/// (flags = 142606994)
-/// </summary>
 public partial class RKActorSpawnable : BmSDK.Engine.KActor, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RKActorSpawnable : BmSDK.Engine.KActor, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_OnToggleDoDamage;
-    /// <summary>
-    /// Function: OnToggleDoDamage
-    /// </summary>
     public unsafe virtual void OnToggleDoDamage(BmSDK.BmGame.RSeqAct_ToggleDoDamage ToggleAction)
     {
         if (__fn_OnToggleDoDamage?.IsValid != true) __fn_OnToggleDoDamage = this.FindFunction("OnToggleDoDamage", true);
@@ -92,18 +81,12 @@ public partial class RKActorSpawnable : BmSDK.Engine.KActor, BmSDK.IGameObject
         return;
     }
 
-    /// <summary>
-    /// BoolProperty: bDoDamage
-    /// </summary>
     public unsafe bool bDoDamage
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 696) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 696); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 696); }
     }
 
-    /// <summary>
-    /// BoolProperty: bInstantKO
-    /// </summary>
     public unsafe bool bInstantKO
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 696) & 2) != 0; }

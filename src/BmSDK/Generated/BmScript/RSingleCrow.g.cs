@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RSingleCrow<br/>
-/// (size = 716)
-/// (flags = 8389138)
-/// </summary>
 public partial class RSingleCrow : BmSDK.BmScript.RCrows, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RSingleCrow : BmSDK.BmScript.RCrows, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_PlayRandomIdle;
-    /// <summary>
-    /// Function: PlayRandomIdle
-    /// </summary>
     public unsafe override void PlayRandomIdle(int crowIndex)
     {
         if (__name_PlayRandomIdle.Index == 0) __name_PlayRandomIdle = new("PlayRandomIdle");
@@ -93,9 +82,6 @@ public partial class RSingleCrow : BmSDK.BmScript.RCrows, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_PostBeginPlay;
-    /// <summary>
-    /// Function: PostBeginPlay
-    /// </summary>
     public unsafe override void PostBeginPlay()
     {
         if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
@@ -105,18 +91,12 @@ public partial class RSingleCrow : BmSDK.BmScript.RCrows, BmSDK.IGameObject
         return;
     }
 
-    /// <summary>
-    /// BoolProperty: bIsSpecialScarecrowCrow
-    /// </summary>
     public unsafe bool bIsSpecialScarecrowCrow
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 708) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 708); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 708); }
     }
 
-    /// <summary>
-    /// ComponentProperty: straw
-    /// </summary>
     public unsafe BmSDK.Engine.SkeletalMeshComponent straw
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.SkeletalMeshComponent>(Ptr + 712); }

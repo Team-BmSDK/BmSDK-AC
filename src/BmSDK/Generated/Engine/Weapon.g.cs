@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// ABSTRACT Class: Weapon<br/>
-/// (size = 668)
-/// (flags = 142606519)
+/// Base Weapon implementation.
 /// </summary>
 public partial class Weapon : BmSDK.Engine.Inventory, BmSDK.IGameObject
 {
@@ -74,9 +69,6 @@ public partial class Weapon : BmSDK.Engine.Inventory, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_CacheAIController;
-    /// <summary>
-    /// Function: CacheAIController
-    /// </summary>
     public unsafe virtual void CacheAIController()
     {
         if (__fn_CacheAIController?.IsValid != true) __fn_CacheAIController = this.FindFunction("CacheAIController", true);
@@ -87,9 +79,6 @@ public partial class Weapon : BmSDK.Engine.Inventory, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_WeaponIsDown;
-    /// <summary>
-    /// Function: WeaponIsDown
-    /// </summary>
     public unsafe virtual void WeaponIsDown()
     {
         if (__name_WeaponIsDown.Index == 0) __name_WeaponIsDown = new("WeaponIsDown");
@@ -101,7 +90,7 @@ public partial class Weapon : BmSDK.Engine.Inventory, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_StillFiring;
     /// <summary>
-    /// Function: StillFiring
+    /// This function returns true if the weapon is still firing in a given mode
     /// </summary>
     public unsafe virtual bool StillFiring(byte FireMode)
     {
@@ -115,8 +104,15 @@ public partial class Weapon : BmSDK.Engine.Inventory, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_ShouldRefire;
     /// <summary>
-    /// Function: ShouldRefire
+    /// Check if current fire mode can/should keep on firing.
+    /// This is called from a firing state after each shot is fired
+    /// to decide if the weapon should fire again, or stop and go to the active state.
+    /// The default behavior, implemented here, is keep on firing while player presses fire
+    /// and there is enough ammo. (Auto Fire).
     /// </summary>
+    /// <returns>
+    /// true to fire again, false to stop firing and return to Active State.
+    /// </returns>
     public unsafe virtual bool ShouldRefire()
     {
         if (__fn_ShouldRefire?.IsValid != true) __fn_ShouldRefire = this.FindFunction("ShouldRefire", true);
@@ -128,7 +124,7 @@ public partial class Weapon : BmSDK.Engine.Inventory, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_NotifyWeaponFinishedFiring;
     /// <summary>
-    /// Function: NotifyWeaponFinishedFiring
+    /// AI function to handle a firing sequence (ie burst/melee strike/etc) being finished
     /// </summary>
     public unsafe virtual void NotifyWeaponFinishedFiring(byte FireMode)
     {
@@ -142,7 +138,7 @@ public partial class Weapon : BmSDK.Engine.Inventory, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_NotifyWeaponFired;
     /// <summary>
-    /// Function: NotifyWeaponFired
+    /// AI function to handle a single shot being fired
     /// </summary>
     public unsafe virtual void NotifyWeaponFired(byte FireMode)
     {
@@ -155,9 +151,6 @@ public partial class Weapon : BmSDK.Engine.Inventory, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_HandleFinishedFiring;
-    /// <summary>
-    /// Function: HandleFinishedFiring
-    /// </summary>
     public unsafe virtual void HandleFinishedFiring()
     {
         if (__fn_HandleFinishedFiring?.IsValid != true) __fn_HandleFinishedFiring = this.FindFunction("HandleFinishedFiring", true);
@@ -169,8 +162,12 @@ public partial class Weapon : BmSDK.Engine.Inventory, BmSDK.IGameObject
 
     private static BmSDK.FName __name_TryPutDown;
     /// <summary>
-    /// Function: TryPutDown
+    /// Put Down current weapon
+    /// Once the weapon is put down, the InventoryManager will switch to InvManager.PendingWeapon.
     /// </summary>
+    /// <returns>
+    /// returns true if the weapon can be put down.
+    /// </returns>
     public unsafe virtual bool TryPutDown()
     {
         if (__name_TryPutDown.Index == 0) __name_TryPutDown = new("TryPutDown");
@@ -182,7 +179,7 @@ public partial class Weapon : BmSDK.Engine.Inventory, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_GetPhysicalFireStartLoc;
     /// <summary>
-    /// Function: GetPhysicalFireStartLoc
+    /// This function returns the world location for spawning the projectile, pulled in to the Pawn's collision along the AimDir direction.
     /// </summary>
     public unsafe virtual System.Numerics.Vector3 GetPhysicalFireStartLoc(System.Numerics.Vector3 AimDir = default)
     {
@@ -203,7 +200,7 @@ public partial class Weapon : BmSDK.Engine.Inventory, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_GetMuzzleLoc;
     /// <summary>
-    /// Function: GetMuzzleLoc
+    /// This function returns the world location for spawning the visual effects
     /// </summary>
     public unsafe virtual System.Numerics.Vector3 GetMuzzleLoc()
     {
@@ -216,7 +213,8 @@ public partial class Weapon : BmSDK.Engine.Inventory, BmSDK.IGameObject
 
     private static BmSDK.FName __name_CustomFire;
     /// <summary>
-    /// Function: CustomFire
+    /// If the weapon isn't an instant hit, or a simple projectile, it should use the tyoe EWFT_Custom. In those cases
+    /// this function will be called. It should be subclassed by the custom weapon.
     /// </summary>
     public unsafe virtual void CustomFire()
     {
@@ -229,7 +227,9 @@ public partial class Weapon : BmSDK.Engine.Inventory, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_ProjectileFire;
     /// <summary>
-    /// Function: ProjectileFire
+    /// Fires a projectile.
+    /// Spawns the projectile, but also increment the flash count for remote client effects.
+    /// Network: Local Player and Server
     /// </summary>
     public unsafe virtual BmSDK.Engine.Projectile ProjectileFire()
     {
@@ -242,8 +242,21 @@ public partial class Weapon : BmSDK.Engine.Inventory, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_ProcessInstantHit;
     /// <summary>
-    /// Function: ProcessInstantHit
+    /// Processes a successful 'Instant Hit' trace and eventually spawns any effects.
+    /// Network: LocalPlayer and Server
     /// </summary>
+    /// <param name="FiringMode">
+    /// index of firing mode being used
+    /// </param>
+    /// <param name="Impact">
+    /// hit information
+    /// </param>
+    /// <param name="NumHits">
+    /// opt): number of hits to apply using this impact
+    /// this is useful for handling multiple nearby impacts of multihit weapons (e.g. shotguns)
+    /// without having to execute the entire damage code path for each one
+    /// an omitted or &lt;= 0 value indicates a single hit
+    /// </param>
     public unsafe virtual void ProcessInstantHit(byte FiringMode, BmSDK.Engine.Actor.FImpactInfo Impact, int NumHits = default)
     {
         if (__fn_ProcessInstantHit?.IsValid != true) __fn_ProcessInstantHit = this.FindFunction("ProcessInstantHit", true);
@@ -258,7 +271,11 @@ public partial class Weapon : BmSDK.Engine.Inventory, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_InstantFire;
     /// <summary>
-    /// Function: InstantFire
+    /// Performs an 'Instant Hit' shot.
+    /// Also, sets up replication for remote clients,
+    /// and processes all the impacts to deal proper damage and play effects.
+    /// <para/>
+    /// Network: Local Player and Server
     /// </summary>
     public unsafe virtual void InstantFire()
     {
@@ -271,7 +288,7 @@ public partial class Weapon : BmSDK.Engine.Inventory, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_PassThroughDamage;
     /// <summary>
-    /// Function: PassThroughDamage
+    /// returns true if should pass trace through this hitactor
     /// </summary>
     public unsafe static bool PassThroughDamage(BmSDK.Engine.Actor HitActor)
     {
@@ -285,8 +302,31 @@ public partial class Weapon : BmSDK.Engine.Inventory, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_CalcWeaponFire;
     /// <summary>
-    /// Function: CalcWeaponFire
+    /// Simulate an instant hit shot.
+    /// This doesn't deal any damage nor trigger any effect. It just simulates a shot and returns
+    /// the hit information, to be post-processed later.
+    /// <para/>
+    /// ImpactList returns a list of ImpactInfo containing all listed impacts during the simulation.
+    /// CalcWeaponFire however returns one impact (return variable) being the first geometry impact
+    /// straight, with no direction change. If you were to do refraction, reflection, bullet penetration
+    /// or something like that, this would return exactly when the crosshair sees:
+    /// The first 'real geometry' impact, skipping invisible triggers and volumes.
+    /// <para/>
+    /// Output: ImpactList list of all impacts that occured during simulation
+    /// <br/>Note: if an impact didn't occur, and impact is still returned, with its HitLocation being the EndTrace value.
     /// </summary>
+    /// <param name="StartTrace">
+    /// world location to start trace from
+    /// </param>
+    /// <param name="EndTrace">
+    /// world location to end trace at
+    /// </param>
+    /// <param name="Extent">
+    /// extent of trace performed
+    /// </param>
+    /// <returns>
+    /// first 'real geometry' impact that occured.
+    /// </returns>
     public unsafe virtual BmSDK.Engine.Actor.FImpactInfo CalcWeaponFire(System.Numerics.Vector3 StartTrace, System.Numerics.Vector3 EndTrace, out BmSDK.TArray<BmSDK.Engine.Actor.FImpactInfo> ImpactList, System.Numerics.Vector3 Extent)
     {
         if (__fn_CalcWeaponFire?.IsValid != true) __fn_CalcWeaponFire = this.FindFunction("CalcWeaponFire", true);
@@ -301,9 +341,9 @@ public partial class Weapon : BmSDK.Engine.Inventory, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_GetTraceOwner;
-    /// <summary>
-    /// Function: GetTraceOwner
-    /// </summary>
+    /// <returns>
+    /// the actor that 'owns' this weapon's traces (i.e. can't be hit by them)
+    /// </returns>
     public unsafe virtual BmSDK.Engine.Actor GetTraceOwner()
     {
         if (__fn_GetTraceOwner?.IsValid != true) __fn_GetTraceOwner = this.FindFunction("GetTraceOwner", true);
@@ -315,8 +355,13 @@ public partial class Weapon : BmSDK.Engine.Inventory, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_GetTraceRange;
     /// <summary>
-    /// Function: GetTraceRange
+    /// Range of weapon
+    /// Used for Traces (CalcWeaponFire, InstantFire, ProjectileFire, AdjustAim...)
+    /// State scoped accessor function. Override in proper state
     /// </summary>
+    /// <returns>
+    /// range of weapon, to be used mainly for traces.
+    /// </returns>
     public unsafe virtual float GetTraceRange()
     {
         if (__fn_GetTraceRange?.IsValid != true) __fn_GetTraceRange = this.FindFunction("GetTraceRange", true);
@@ -328,7 +373,8 @@ public partial class Weapon : BmSDK.Engine.Inventory, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_GetAdjustedAim;
     /// <summary>
-    /// Function: GetAdjustedAim
+    /// GetAdjustedAim begins a chain of function class that allows the weapon, the pawn and the controller to make
+    /// on the fly adjustments to where this weapon is pointing.
     /// </summary>
     public unsafe virtual BmSDK.Rotator GetAdjustedAim(System.Numerics.Vector3 StartFireLoc)
     {
@@ -342,7 +388,12 @@ public partial class Weapon : BmSDK.Engine.Inventory, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_FireAmmunition;
     /// <summary>
-    /// Function: FireAmmunition
+    /// Perform all logic associated with firing a shot
+    /// <br/>- Fires ammunition (instant hit or spawn projectile)
+    /// <br/>- Consumes ammunition
+    /// <br/>- Plays any associated effects (fire sound and whatnot)
+    /// <para/>
+    /// Network: LocalPlayer and Server
     /// </summary>
     public unsafe virtual void FireAmmunition()
     {
@@ -355,7 +406,8 @@ public partial class Weapon : BmSDK.Engine.Inventory, BmSDK.IGameObject
 
     private static BmSDK.FName __name_FireModeUpdated;
     /// <summary>
-    /// Function: FireModeUpdated
+    /// Event called when Pawn.FiringMode has been changed.
+    /// bViaReplication indicates if this was the result of a replication call.
     /// </summary>
     public unsafe virtual void FireModeUpdated(byte FiringMode, bool bViaReplication)
     {
@@ -370,7 +422,8 @@ public partial class Weapon : BmSDK.Engine.Inventory, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_SetCurrentFireMode;
     /// <summary>
-    /// Function: SetCurrentFireMode
+    /// Set current firing mode.
+    /// Network: Local Player and Server.
     /// </summary>
     public unsafe virtual void SetCurrentFireMode(byte FiringModeNum)
     {
@@ -384,8 +437,13 @@ public partial class Weapon : BmSDK.Engine.Inventory, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_SendToFiringState;
     /// <summary>
-    /// Function: SendToFiringState
+    /// Send weapon to proper firing state
+    /// Also sets the CurrentFireMode.
+    /// Network: LocalPlayer and Server
     /// </summary>
+    /// <param name="FireModeNum">
+    /// Fire Mode.
+    /// </param>
     public unsafe virtual void SendToFiringState(byte FireModeNum)
     {
         if (__fn_SendToFiringState?.IsValid != true) __fn_SendToFiringState = this.FindFunction("SendToFiringState", true);
@@ -398,7 +456,8 @@ public partial class Weapon : BmSDK.Engine.Inventory, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_ForceEndFire;
     /// <summary>
-    /// Function: ForceEndFire
+    /// Clear all pending fires.
+    /// This is non replicated flag.
     /// </summary>
     public unsafe virtual void ForceEndFire()
     {
@@ -411,7 +470,9 @@ public partial class Weapon : BmSDK.Engine.Inventory, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_EndFire;
     /// <summary>
-    /// Function: EndFire
+    /// Like BeginFire, this function puts a client and the server in sync and shuts down the
+    /// firing sequence on both.
+    /// Network: LocalPlayer and Server
     /// </summary>
     public unsafe virtual void EndFire(byte FireModeNum)
     {
@@ -425,7 +486,8 @@ public partial class Weapon : BmSDK.Engine.Inventory, BmSDK.IGameObject
 
     private static BmSDK.FName __name_ServerStopFire;
     /// <summary>
-    /// Function: ServerStopFire
+    /// When StopFire is called on a client, ServerStopFire is used to initiate the sequence on the server.
+    /// Network: Dedicated Server only, or Listen Server for remote clients.
     /// </summary>
     public unsafe virtual void ServerStopFire(byte FireModeNum)
     {
@@ -439,7 +501,8 @@ public partial class Weapon : BmSDK.Engine.Inventory, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_StopFire;
     /// <summary>
-    /// Function: StopFire
+    /// This initiates the shutdown of a weapon that is firing.
+    /// Network: Local Player
     /// </summary>
     public unsafe virtual void StopFire(byte FireModeNum)
     {
@@ -453,7 +516,9 @@ public partial class Weapon : BmSDK.Engine.Inventory, BmSDK.IGameObject
 
     private static BmSDK.FName __name_BeginFire;
     /// <summary>
-    /// Function: BeginFire
+    /// BeginFire is the point at which the server and client sync up their code path. It's job is to set
+    /// the weapon in to the firing state.
+    /// Network: LocalPlayer and Server
     /// </summary>
     public unsafe virtual void BeginFire(byte FireModeNum)
     {
@@ -467,7 +532,11 @@ public partial class Weapon : BmSDK.Engine.Inventory, BmSDK.IGameObject
 
     private static BmSDK.FName __name_ServerStartFire;
     /// <summary>
-    /// Function: ServerStartFire
+    /// When StartFire() is called on a client, it replicates the start by calling ServerStartFire. This
+    /// begins the event on server. Server side actors (such as bots) should not call ServerStartFire directly and should
+    /// instead call StartFire().
+    /// <para/>
+    /// Network: Dedicated Server only, or Listen Server for remote clients.
     /// </summary>
     public unsafe virtual void ServerStartFire(byte FireModeNum)
     {
@@ -481,7 +550,10 @@ public partial class Weapon : BmSDK.Engine.Inventory, BmSDK.IGameObject
 
     private static BmSDK.FName __name_StartFire;
     /// <summary>
-    /// Function: StartFire
+    /// Called on the LocalPlayer, Fire sends the shoot request to the server (ServerStartFire)
+    /// and them simulates the firing effects locally.
+    /// Call path: PlayerController::StartFire -&gt; Pawn::StartFire -&gt; InventoryManager::StartFire
+    /// Network: LocalPlayer
     /// </summary>
     public unsafe virtual void StartFire(byte FireModeNum)
     {
@@ -495,8 +567,16 @@ public partial class Weapon : BmSDK.Engine.Inventory, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_ClientWeaponSet;
     /// <summary>
-    /// Function: ClientWeaponSet
+    /// is called by the server to tell the client about potential weapon changes after the player runs over
+    /// a weapon (the client decides whether to actually switch weapons or not.
+    /// Network: LocalPlayer
     /// </summary>
+    /// <param name="bOptionalSet">
+    /// Set to true if the switch is optional. (simple weapon pickup and weight against current weapon).
+    /// </param>
+    /// <param name="bDoNotActivate">
+    /// Override, do not activate this weapon. It's just been received in the inventory.
+    /// </param>
     public unsafe virtual void ClientWeaponSet(bool bOptionalSet, bool bDoNotActivate = default)
     {
         if (__fn_ClientWeaponSet?.IsValid != true) __fn_ClientWeaponSet = this.FindFunction("ClientWeaponSet", true);
@@ -509,9 +589,6 @@ public partial class Weapon : BmSDK.Engine.Inventory, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_ClientGivenTo;
-    /// <summary>
-    /// Function: ClientGivenTo
-    /// </summary>
     public unsafe override void ClientGivenTo(BmSDK.Engine.Pawn NewOwner, bool bDoNotActivate)
     {
         if (__name_ClientGivenTo.Index == 0) __name_ClientGivenTo = new("ClientGivenTo");
@@ -525,7 +602,8 @@ public partial class Weapon : BmSDK.Engine.Inventory, BmSDK.IGameObject
 
     private static BmSDK.FName __name_DetachWeapon;
     /// <summary>
-    /// Function: DetachWeapon
+    /// Detach weapon components from instigator. Perform any clean up.
+    /// Should be subclassed.
     /// </summary>
     public unsafe virtual void DetachWeapon()
     {
@@ -538,7 +616,8 @@ public partial class Weapon : BmSDK.Engine.Inventory, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_ClearFlashLocation;
     /// <summary>
-    /// Function: ClearFlashLocation
+    /// Reset flash location variable. and call stop firing.
+    /// Network: Server only
     /// </summary>
     public unsafe virtual void ClearFlashLocation()
     {
@@ -551,7 +630,9 @@ public partial class Weapon : BmSDK.Engine.Inventory, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_SetFlashLocation;
     /// <summary>
-    /// Function: SetFlashLocation
+    /// This function sets up the Location of a hit to be replicated to all remote clients.
+    /// <para/>
+    /// Network: Server only
     /// </summary>
     public unsafe virtual void SetFlashLocation(System.Numerics.Vector3 HitLocation)
     {
@@ -565,7 +646,10 @@ public partial class Weapon : BmSDK.Engine.Inventory, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_ClearFlashCount;
     /// <summary>
-    /// Function: ClearFlashCount
+    /// Clear flashCount variable on Pawn. and call WeaponStoppedFiring event.
+    /// Call this on the server and local player.
+    /// <para/>
+    /// Network: Server or Local Player
     /// </summary>
     public unsafe virtual void ClearFlashCount()
     {
@@ -578,7 +662,11 @@ public partial class Weapon : BmSDK.Engine.Inventory, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_IncrementFlashCount;
     /// <summary>
-    /// Function: IncrementFlashCount
+    /// Increment Pawn's FlashCount variable.
+    /// This is used to play weapon fire effects on remote clients.
+    /// Call this on the server and local player.
+    /// <para/>
+    /// Network: Server and Local Player
     /// </summary>
     public unsafe virtual void IncrementFlashCount()
     {
@@ -591,7 +679,7 @@ public partial class Weapon : BmSDK.Engine.Inventory, BmSDK.IGameObject
 
     private static BmSDK.FName __name_WeaponEmpty;
     /// <summary>
-    /// Function: WeaponEmpty
+    /// Called when the weapon runs out of ammo during firing
     /// </summary>
     public unsafe virtual void WeaponEmpty()
     {
@@ -604,7 +692,7 @@ public partial class Weapon : BmSDK.Engine.Inventory, BmSDK.IGameObject
 
     private static BmSDK.FName __name_DenyPickupQuery;
     /// <summary>
-    /// Function: DenyPickupQuery
+    /// When you pickup an weapon, the inventory system has a chance to restrict the pickup.
     /// </summary>
     public unsafe override bool DenyPickupQuery(BmSDK.Class ItemClass, BmSDK.Engine.Actor Pickup)
     {
@@ -619,7 +707,7 @@ public partial class Weapon : BmSDK.Engine.Inventory, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_PutDownWeapon;
     /// <summary>
-    /// Function: PutDownWeapon
+    /// This function is called to put a weapon down
     /// </summary>
     public unsafe virtual void PutDownWeapon()
     {
@@ -632,7 +720,9 @@ public partial class Weapon : BmSDK.Engine.Inventory, BmSDK.IGameObject
 
     private static BmSDK.FName __name_Activate;
     /// <summary>
-    /// Function: Activate
+    /// All inventory use the Activate() function when an item is selected for use.
+    /// For weapons, this function starts the Equipping process. If the weapon is the inactive state,
+    /// it will go to the 'WeaponEquipping' followed by 'Active' state, and ready to be fired.
     /// </summary>
     public unsafe virtual void Activate()
     {
@@ -645,7 +735,8 @@ public partial class Weapon : BmSDK.Engine.Inventory, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_TimeWeaponEquipping;
     /// <summary>
-    /// Function: TimeWeaponEquipping
+    /// Sets the timing for equipping a weapon.
+    /// The WeaponEquipped event is trigged when expired
     /// </summary>
     public unsafe virtual void TimeWeaponEquipping()
     {
@@ -658,7 +749,7 @@ public partial class Weapon : BmSDK.Engine.Inventory, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_TimeWeaponPutDown;
     /// <summary>
-    /// Function: TimeWeaponPutDown
+    /// Sets the timing for putting a weapon down. The WeaponIsDown event is trigged when expired
     /// </summary>
     public unsafe virtual void TimeWeaponPutDown()
     {
@@ -670,9 +761,6 @@ public partial class Weapon : BmSDK.Engine.Inventory, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_RefireCheckTimer;
-    /// <summary>
-    /// Function: RefireCheckTimer
-    /// </summary>
     public unsafe virtual void RefireCheckTimer()
     {
         if (__name_RefireCheckTimer.Index == 0) __name_RefireCheckTimer = new("RefireCheckTimer");
@@ -684,8 +772,15 @@ public partial class Weapon : BmSDK.Engine.Inventory, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_TimeWeaponFiring;
     /// <summary>
-    /// Function: TimeWeaponFiring
+    /// Sets the timing for the firing state on server and local client.
+    /// By default, a constant looping Rate Of Fire (ROF) is set up.
+    /// When the delay has expired, the RefireCheckTimer event is triggered.
+    /// <para/>
+    /// Network: LocalPlayer and Server
     /// </summary>
+    /// <param name="FireModeNum">
+    /// Fire Mode.
+    /// </param>
     public unsafe virtual void TimeWeaponFiring(byte FireModeNum)
     {
         if (__fn_TimeWeaponFiring?.IsValid != true) __fn_TimeWeaponFiring = this.FindFunction("TimeWeaponFiring", true);
@@ -698,8 +793,14 @@ public partial class Weapon : BmSDK.Engine.Inventory, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_GetFireInterval;
     /// <summary>
-    /// Function: GetFireInterval
+    /// Returns interval in seconds between each shot, for the firing state of FireModeNum firing mode.
     /// </summary>
+    /// <param name="FireModeNum">
+    /// fire mode
+    /// </param>
+    /// <returns>
+    /// Period in seconds of firing mode
+    /// </returns>
     public unsafe virtual float GetFireInterval(byte FireModeNum)
     {
         if (__fn_GetFireInterval?.IsValid != true) __fn_GetFireInterval = this.FindFunction("GetFireInterval", true);
@@ -712,7 +813,8 @@ public partial class Weapon : BmSDK.Engine.Inventory, BmSDK.IGameObject
 
     private static BmSDK.FName __name_StopFireEffects;
     /// <summary>
-    /// Function: StopFireEffects
+    /// Main function to stop any active effects
+    /// This is called from Pawn::WeaponStoppedFiring
     /// </summary>
     public unsafe virtual void StopFireEffects(byte FireModeNum)
     {
@@ -726,7 +828,8 @@ public partial class Weapon : BmSDK.Engine.Inventory, BmSDK.IGameObject
 
     private static BmSDK.FName __name_PlayFireEffects;
     /// <summary>
-    /// Function: PlayFireEffects
+    /// Main function to play Weapon fire effects.
+    /// This is called from Pawn::WeaponFired in the base implementation.
     /// </summary>
     public unsafe virtual void PlayFireEffects(byte FireModeNum, System.Numerics.Vector3 HitLocation = default)
     {
@@ -741,7 +844,8 @@ public partial class Weapon : BmSDK.Engine.Inventory, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_StopWeaponAnimation;
     /// <summary>
-    /// Function: StopWeaponAnimation
+    /// Stops an animation on the weapon mesh
+    /// Network: Local Player and clients
     /// </summary>
     public unsafe virtual void StopWeaponAnimation()
     {
@@ -754,7 +858,7 @@ public partial class Weapon : BmSDK.Engine.Inventory, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_GetWeaponAnimNodeSeq;
     /// <summary>
-    /// Function: GetWeaponAnimNodeSeq
+    /// Returns the AnimNodeSequence the weapon is using to play animations.
     /// </summary>
     public unsafe virtual BmSDK.Engine.AnimNodeSequence GetWeaponAnimNodeSeq()
     {
@@ -767,8 +871,13 @@ public partial class Weapon : BmSDK.Engine.Inventory, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_GetWeaponRating;
     /// <summary>
-    /// Function: GetWeaponRating
+    /// Returns a weight reflecting the desire to use the
+    /// given weapon, used for AI and player best weapon
+    /// selection.
     /// </summary>
+    /// <returns>
+    /// weapon rating (range -1.f to 1.f)
+    /// </returns>
     public unsafe virtual float GetWeaponRating()
     {
         if (__fn_GetWeaponRating?.IsValid != true) __fn_GetWeaponRating = this.FindFunction("GetWeaponRating", true);
@@ -779,9 +888,6 @@ public partial class Weapon : BmSDK.Engine.Inventory, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_GetAIRating;
-    /// <summary>
-    /// Function: GetAIRating
-    /// </summary>
     public unsafe virtual float GetAIRating()
     {
         if (__fn_GetAIRating?.IsValid != true) __fn_GetAIRating = this.FindFunction("GetAIRating", true);
@@ -793,8 +899,11 @@ public partial class Weapon : BmSDK.Engine.Inventory, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_AddSpread;
     /// <summary>
-    /// Function: AddSpread
+    /// Adds any fire spread offset to the passed in rotator
     /// </summary>
+    /// <returns>
+    /// the adjusted aim direction
+    /// </returns>
     public unsafe virtual BmSDK.Rotator AddSpread(BmSDK.Rotator BaseAim)
     {
         if (__fn_AddSpread?.IsValid != true) __fn_AddSpread = this.FindFunction("AddSpread", true);
@@ -807,7 +916,8 @@ public partial class Weapon : BmSDK.Engine.Inventory, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_GetProjectileClass;
     /// <summary>
-    /// Function: GetProjectileClass
+    /// Returns the type of projectile to spawn. We use a function so subclasses can
+    /// override it if needed (case in point, homing rockets).
     /// </summary>
     public unsafe virtual BmSDK.Class GetProjectileClass()
     {
@@ -819,9 +929,6 @@ public partial class Weapon : BmSDK.Engine.Inventory, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_ClearPendingFire;
-    /// <summary>
-    /// Function: ClearPendingFire
-    /// </summary>
     public unsafe virtual void ClearPendingFire(int FireMode)
     {
         if (__fn_ClearPendingFire?.IsValid != true) __fn_ClearPendingFire = this.FindFunction("ClearPendingFire", true);
@@ -833,9 +940,6 @@ public partial class Weapon : BmSDK.Engine.Inventory, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_SetPendingFire;
-    /// <summary>
-    /// Function: SetPendingFire
-    /// </summary>
     public unsafe virtual void SetPendingFire(int FireMode)
     {
         if (__fn_SetPendingFire?.IsValid != true) __fn_SetPendingFire = this.FindFunction("SetPendingFire", true);
@@ -847,9 +951,6 @@ public partial class Weapon : BmSDK.Engine.Inventory, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_PendingFire;
-    /// <summary>
-    /// Function: PendingFire
-    /// </summary>
     public unsafe virtual bool PendingFire(int FireMode)
     {
         if (__fn_PendingFire?.IsValid != true) __fn_PendingFire = this.FindFunction("PendingFire", true);
@@ -861,9 +962,6 @@ public partial class Weapon : BmSDK.Engine.Inventory, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_GetPendingFireLength;
-    /// <summary>
-    /// Function: GetPendingFireLength
-    /// </summary>
     public unsafe virtual int GetPendingFireLength()
     {
         if (__fn_GetPendingFireLength?.IsValid != true) __fn_GetPendingFireLength = this.FindFunction("GetPendingFireLength", true);
@@ -875,7 +973,7 @@ public partial class Weapon : BmSDK.Engine.Inventory, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_HasAnyAmmo;
     /// <summary>
-    /// Function: HasAnyAmmo
+    /// returns true if this weapon has any ammo left, regardless of the actual firing mode.
     /// </summary>
     public unsafe virtual bool HasAnyAmmo()
     {
@@ -888,8 +986,17 @@ public partial class Weapon : BmSDK.Engine.Inventory, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_HasAmmo;
     /// <summary>
-    /// Function: HasAmmo
+    /// This function checks to see if the weapon has any ammo available for a given fire mode.
     /// </summary>
+    /// <param name="FireModeNum">
+    /// The Fire Mode to Test For
+    /// </param>
+    /// <param name="Amount">
+    /// Optional] Check to see if this amount is available.
+    /// </param>
+    /// <returns>
+    /// true if ammo is available for Firemode FireModeNum.
+    /// </returns>
     public unsafe virtual bool HasAmmo(byte FireModeNum, int Amount = default)
     {
         if (__fn_HasAmmo?.IsValid != true) __fn_HasAmmo = this.FindFunction("HasAmmo", true);
@@ -903,7 +1010,8 @@ public partial class Weapon : BmSDK.Engine.Inventory, BmSDK.IGameObject
 
     private static BmSDK.FName __name_ConsumeAmmo;
     /// <summary>
-    /// Function: ConsumeAmmo
+    /// Consumes ammunition when firing a shot.
+    /// Subclass me to define weapon ammunition consumption.
     /// </summary>
     public unsafe virtual void ConsumeAmmo(byte FireModeNum)
     {
@@ -917,7 +1025,7 @@ public partial class Weapon : BmSDK.Engine.Inventory, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_GetWeaponDebug;
     /// <summary>
-    /// Function: GetWeaponDebug
+    /// Retrieves important weapon debug information as an array of strings. That can then be dumped or displayed on HUD.
     /// </summary>
     public unsafe virtual void GetWeaponDebug(out BmSDK.TArray<BmSDK.FString> DebugInfo)
     {
@@ -931,8 +1039,15 @@ public partial class Weapon : BmSDK.Engine.Inventory, BmSDK.IGameObject
 
     private static BmSDK.FName __name_DisplayDebug;
     /// <summary>
-    /// Function: DisplayDebug
+    /// list important Weapon variables on canvas. HUD will call DisplayDebug() on the current ViewTarget when
+    /// the ShowDebug exec is used
+    /// <para/>
+    /// Input: out_YL - Height of the current font
+    /// Input: out_YPos - Y position on Canvas. out_YPos += out_YL, gives position to draw text for next debug line.
     /// </summary>
+    /// <param name="HUD">
+    /// HUD with canvas to draw on
+    /// </param>
     public unsafe override void DisplayDebug(BmSDK.Engine.HUD HUD, out float out_YL, out float out_YPos)
     {
         if (__name_DisplayDebug.Index == 0) __name_DisplayDebug = new("DisplayDebug");
@@ -947,7 +1062,7 @@ public partial class Weapon : BmSDK.Engine.Inventory, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_DenyClientWeaponSet;
     /// <summary>
-    /// Function: DenyClientWeaponSet
+    /// Returns true if this weapon wants to deny a ClientWeaponSwitch call
     /// </summary>
     public unsafe virtual bool DenyClientWeaponSet()
     {
@@ -960,7 +1075,7 @@ public partial class Weapon : BmSDK.Engine.Inventory, BmSDK.IGameObject
 
     private static BmSDK.FName __name_IsFiring;
     /// <summary>
-    /// Function: IsFiring
+    /// Returns true if the weapon is firing, used by AI
     /// </summary>
     public unsafe virtual bool IsFiring()
     {
@@ -973,7 +1088,7 @@ public partial class Weapon : BmSDK.Engine.Inventory, BmSDK.IGameObject
 
     private static BmSDK.FName __name_ClientWeaponThrown;
     /// <summary>
-    /// Function: ClientWeaponThrown
+    /// This function is called when the client needs to discard the weapon
     /// </summary>
     public unsafe virtual void ClientWeaponThrown()
     {
@@ -986,7 +1101,7 @@ public partial class Weapon : BmSDK.Engine.Inventory, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_CanThrow;
     /// <summary>
-    /// Function: CanThrow
+    /// Returns true if this item can be thrown out.
     /// </summary>
     public unsafe virtual bool CanThrow()
     {
@@ -999,8 +1114,14 @@ public partial class Weapon : BmSDK.Engine.Inventory, BmSDK.IGameObject
 
     private static BmSDK.FName __name_DropFrom;
     /// <summary>
-    /// Function: DropFrom
+    /// Drop this weapon out in to the world
     /// </summary>
+    /// <param name="StartLocation">
+    /// The World Location to drop this item from
+    /// </param>
+    /// <param name="StartVelocity">
+    /// The initial velocity for the item when dropped
+    /// </param>
     public unsafe override void DropFrom(System.Numerics.Vector3 StartLocation, System.Numerics.Vector3 StartVelocity)
     {
         if (__name_DropFrom.Index == 0) __name_DropFrom = new("DropFrom");
@@ -1014,7 +1135,7 @@ public partial class Weapon : BmSDK.Engine.Inventory, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_HolderDied;
     /// <summary>
-    /// Function: HolderDied
+    /// Pawn holding this weapon as active weapon just died.
     /// </summary>
     public unsafe virtual void HolderDied()
     {
@@ -1027,7 +1148,8 @@ public partial class Weapon : BmSDK.Engine.Inventory, BmSDK.IGameObject
 
     private static BmSDK.FName __name_ItemRemovedFromInvManager;
     /// <summary>
-    /// Function: ItemRemovedFromInvManager
+    /// A notification call when this weapon is removed from the Inventory of a pawn
+    /// <br/>See: Inventory::ItemRemovedFromInvManager
     /// </summary>
     public unsafe override void ItemRemovedFromInvManager()
     {
@@ -1040,7 +1162,7 @@ public partial class Weapon : BmSDK.Engine.Inventory, BmSDK.IGameObject
 
     private static BmSDK.FName __name_Destroyed;
     /// <summary>
-    /// Function: Destroyed
+    /// Event called when weapon actor is destroyed
     /// </summary>
     public unsafe override void Destroyed()
     {
@@ -1052,7 +1174,7 @@ public partial class Weapon : BmSDK.Engine.Inventory, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ByteProperty: CurrentFireMode
+    /// Current FireMode
     /// </summary>
     public unsafe byte CurrentFireMode
     {
@@ -1061,7 +1183,7 @@ public partial class Weapon : BmSDK.Engine.Inventory, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: FiringStatesArray
+    /// Array of firing states defining available firemodes
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.FName> FiringStatesArray
     {
@@ -1070,7 +1192,7 @@ public partial class Weapon : BmSDK.Engine.Inventory, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: WeaponFireTypes
+    /// Defines the type of fire (see Enum above) for each mode
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.Weapon.EWeaponFireType> WeaponFireTypes
     {
@@ -1079,7 +1201,7 @@ public partial class Weapon : BmSDK.Engine.Inventory, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: WeaponProjectiles
+    /// The Class of Projectile to spawn
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Class> WeaponProjectiles
     {
@@ -1088,7 +1210,7 @@ public partial class Weapon : BmSDK.Engine.Inventory, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: FireInterval
+    /// Holds the amount of time a single shot takes
     /// </summary>
     public unsafe BmSDK.TArray<float> FireInterval
     {
@@ -1097,7 +1219,7 @@ public partial class Weapon : BmSDK.Engine.Inventory, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: Spread
+    /// How much of a spread between shots
     /// </summary>
     public unsafe BmSDK.TArray<float> Spread
     {
@@ -1106,7 +1228,7 @@ public partial class Weapon : BmSDK.Engine.Inventory, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: InstantHitDamage
+    /// How much damage does a given instanthit shot do
     /// </summary>
     public unsafe BmSDK.TArray<float> InstantHitDamage
     {
@@ -1115,7 +1237,7 @@ public partial class Weapon : BmSDK.Engine.Inventory, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: InstantHitMomentum
+    /// momentum transfer scaling for instant hit damage
     /// </summary>
     public unsafe BmSDK.TArray<float> InstantHitMomentum
     {
@@ -1124,7 +1246,7 @@ public partial class Weapon : BmSDK.Engine.Inventory, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: InstantHitDamageTypes
+    /// DamageTypes for Instant Hit Weapons
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Class> InstantHitDamageTypes
     {
@@ -1133,7 +1255,7 @@ public partial class Weapon : BmSDK.Engine.Inventory, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: EquipTime
+    /// How long does it take to Equip this weapon
     /// </summary>
     public unsafe float EquipTime
     {
@@ -1142,7 +1264,7 @@ public partial class Weapon : BmSDK.Engine.Inventory, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: PutDownTime
+    /// How long does it take to put this weapon down
     /// </summary>
     public unsafe float PutDownTime
     {
@@ -1151,13 +1273,13 @@ public partial class Weapon : BmSDK.Engine.Inventory, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StructProperty: FireOffset
+    /// Holds an offest for spawning protectile effects.
     /// </summary>
     public unsafe ref System.Numerics.Vector3 FireOffset
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 612);
 
     /// <summary>
-    /// BoolProperty: bWeaponPutDown
+    /// Set to put weapon down at the end of a state. Typically used to change weapons on state changes (weapon up, stopped firing...)
     /// </summary>
     public unsafe bool bWeaponPutDown
     {
@@ -1166,7 +1288,7 @@ public partial class Weapon : BmSDK.Engine.Inventory, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bCanThrow
+    /// Can player toss his weapon out? Typically false for default inventory.
     /// </summary>
     public unsafe bool bCanThrow
     {
@@ -1175,7 +1297,7 @@ public partial class Weapon : BmSDK.Engine.Inventory, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bWasOptionalSet
+    /// Set from ClientWeaponSet() when it has to go through PendingClientWeaponSet, to preserve those variables.
     /// </summary>
     public unsafe bool bWasOptionalSet
     {
@@ -1184,7 +1306,7 @@ public partial class Weapon : BmSDK.Engine.Inventory, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bWasDoNotActivate
+    /// Set from ClientWeaponSet() when it has to go through PendingClientWeaponSet, to preserve those variables.
     /// </summary>
     public unsafe bool bWasDoNotActivate
     {
@@ -1192,18 +1314,12 @@ public partial class Weapon : BmSDK.Engine.Inventory, BmSDK.IGameObject
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 624); var newMask = value ? (currentMask | 8) : (currentMask & ~8); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 624); }
     }
 
-    /// <summary>
-    /// BoolProperty: bInstantHit
-    /// </summary>
     public unsafe bool bInstantHit
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 624) & 16) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 624); var newMask = value ? (currentMask | 16) : (currentMask & ~16); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 624); }
     }
 
-    /// <summary>
-    /// BoolProperty: bMeleeWeapon
-    /// </summary>
     public unsafe bool bMeleeWeapon
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 624) & 32) != 0; }
@@ -1211,7 +1327,7 @@ public partial class Weapon : BmSDK.Engine.Inventory, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: WeaponRange
+    /// Range of Weapon, used for Traces (InstantFire, ProjectileFire, AdjustAim...)
     /// </summary>
     public unsafe float WeaponRange
     {
@@ -1220,7 +1336,7 @@ public partial class Weapon : BmSDK.Engine.Inventory, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ComponentProperty: Mesh
+    /// Weapon Mesh
     /// </summary>
     public unsafe BmSDK.Engine.MeshComponent Mesh
     {
@@ -1229,7 +1345,7 @@ public partial class Weapon : BmSDK.Engine.Inventory, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: DefaultAnimSpeed
+    /// When no duration is specified, speed to play anims.
     /// </summary>
     public unsafe float DefaultAnimSpeed
     {
@@ -1238,7 +1354,7 @@ public partial class Weapon : BmSDK.Engine.Inventory, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: Priority
+    /// Configurable weapon priority. Ties (mod weapons) are broken by GroupWeight
     /// </summary>
     public unsafe float Priority
     {
@@ -1247,7 +1363,7 @@ public partial class Weapon : BmSDK.Engine.Inventory, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: AIController
+    /// Current AI controlling this weapon
     /// </summary>
     public unsafe BmSDK.Engine.AIController AIController
     {
@@ -1255,18 +1371,12 @@ public partial class Weapon : BmSDK.Engine.Inventory, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 644); }
     }
 
-    /// <summary>
-    /// ArrayProperty: ShouldFireOnRelease
-    /// </summary>
     public unsafe BmSDK.TArray<byte> ShouldFireOnRelease
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<byte>>(Ptr + 648); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 648); }
     }
 
-    /// <summary>
-    /// FloatProperty: AIRating
-    /// </summary>
     public unsafe float AIRating
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 660); }
@@ -1274,7 +1384,7 @@ public partial class Weapon : BmSDK.Engine.Inventory, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: CachedMaxRange
+    /// Cache MaxRange of weapon
     /// </summary>
     public unsafe float CachedMaxRange
     {
@@ -1283,7 +1393,10 @@ public partial class Weapon : BmSDK.Engine.Inventory, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Enum: EWeaponFireType
+    /// This enum defines the firing type for the weapon.
+    /// EWFT_InstantHit - The weapon traces a shot to determine a hit and immediately causes an effect
+    /// EWFT_Projectile - The weapon spawns a new projectile pointed at the crosshair
+    /// EWFT_Custom - Requires a custom fire sequence
     /// </summary>
     public enum EWeaponFireType : byte
     {

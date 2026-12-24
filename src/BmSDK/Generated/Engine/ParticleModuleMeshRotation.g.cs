@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: ParticleModuleMeshRotation<br/>
-/// (size = 88)
-/// (flags = 142610578)
-/// </summary>
 public partial class ParticleModuleMeshRotation : BmSDK.Engine.ParticleModuleRotationBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,13 +71,14 @@ public partial class ParticleModuleMeshRotation : BmSDK.Engine.ParticleModuleRot
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// StructProperty: StartRotation
+    /// Initial rotation in ROTATIONS PER SECOND (1 = 360 degrees).
+    /// The value is retrieved using the EmitterTime.
     /// </summary>
     public unsafe ref BmSDK.DistributionVector.FRawDistributionVector StartRotation
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.DistributionVector.FRawDistributionVector>(Ptr + 56);
 
     /// <summary>
-    /// BoolProperty: bInheritParent
+    /// If TRUE, apply the parents rotation as well.
     /// </summary>
     public unsafe bool bInheritParent
     {

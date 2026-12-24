@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RRbStealthTakeDownStage_DoubleHeadPDLC<br/>
-/// (size = 1156)
-/// (flags = 8388626)
-/// </summary>
 public partial class RRbStealthTakeDownStage_DoubleHeadPDLC : BmSDK.BmScript.RRbStealthTakeDownStage_DoubleHead, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

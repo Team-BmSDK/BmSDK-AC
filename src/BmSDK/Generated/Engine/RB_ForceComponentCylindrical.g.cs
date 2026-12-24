@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: RB_ForceComponentCylindrical<br/>
-/// (size = 476)
-/// (flags = 2290102418)
-/// </summary>
 public partial class RB_ForceComponentCylindrical : BmSDK.Engine.RB_ForceComponent, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RB_ForceComponentCylindrical : BmSDK.Engine.RB_ForceCompone
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_Clone;
-    /// <summary>
-    /// Function: Clone
-    /// </summary>
     public unsafe override BmSDK.Engine.RB_ForceComponent Clone()
     {
         if (__name_Clone.Index == 0) __name_Clone = new("Clone");
@@ -91,90 +80,60 @@ public partial class RB_ForceComponentCylindrical : BmSDK.Engine.RB_ForceCompone
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.RB_ForceComponent>(paramsPtr + 0);
     }
 
-    /// <summary>
-    /// ComponentProperty: RenderComponentCylinder
-    /// </summary>
     public unsafe BmSDK.Engine.DrawCylinderComponent RenderComponentCylinder
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.DrawCylinderComponent>(Ptr + 436); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 436); }
     }
 
-    /// <summary>
-    /// FloatProperty: RadialStrength
-    /// </summary>
     public unsafe float RadialStrength
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 440); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 440); }
     }
 
-    /// <summary>
-    /// FloatProperty: RotationalStrength
-    /// </summary>
     public unsafe float RotationalStrength
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 444); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 444); }
     }
 
-    /// <summary>
-    /// FloatProperty: LiftStrength
-    /// </summary>
     public unsafe float LiftStrength
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 448); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 448); }
     }
 
-    /// <summary>
-    /// FloatProperty: LiftFalloffHeight
-    /// </summary>
     public unsafe float LiftFalloffHeight
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 452); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 452); }
     }
 
-    /// <summary>
-    /// FloatProperty: EscapeVelocity
-    /// </summary>
     public unsafe float EscapeVelocity
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 456); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 456); }
     }
 
-    /// <summary>
-    /// FloatProperty: ForceRadius
-    /// </summary>
     public unsafe float ForceRadius
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 460); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 460); }
     }
 
-    /// <summary>
-    /// FloatProperty: ForceTopRadius
-    /// </summary>
     public unsafe float ForceTopRadius
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 464); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 464); }
     }
 
-    /// <summary>
-    /// FloatProperty: ForceHeight
-    /// </summary>
     public unsafe float ForceHeight
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 468); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 468); }
     }
 
-    /// <summary>
-    /// FloatProperty: HeightOffset
-    /// </summary>
     public unsafe float HeightOffset
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 472); }

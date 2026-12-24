@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: ParticleSystemComponent<br/>
-/// (size = 696)
-/// (flags = 2290094226)
-/// </summary>
 public partial class ParticleSystemComponent : BmSDK.Engine.PrimitiveComponent, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -80,8 +72,15 @@ public partial class ParticleSystemComponent : BmSDK.Engine.PrimitiveComponent, 
 
     private static BmSDK.Function __fn_SetActive;
     /// <summary>
-    /// Function: SetActive
+    /// calls ActivateSystem() or DeactivateSystem() only if the component is not already activated/deactivated
+    /// necessary because ActivateSystem() resets already active emitters so it shouldn't be called multiple times on looping effects
     /// </summary>
+    /// <param name="bNowActive">
+    /// whether the system should be active
+    /// </param>
+    /// <param name="bFlagAsJustAttached">
+    /// if TRUE, then pass the 'JustAttached' value into the ActivateSystem call
+    /// </param>
     public unsafe virtual void SetActive(bool bNowActive, bool bFlagAsJustAttached = default)
     {
         if (__fn_SetActive?.IsValid != true) __fn_SetActive = this.FindFunction("SetActive", true);
@@ -101,9 +100,6 @@ public partial class ParticleSystemComponent : BmSDK.Engine.PrimitiveComponent, 
     }
 
     private static BmSDK.Function __fn_SetSpawnScale;
-    /// <summary>
-    /// Function: SetSpawnScale
-    /// </summary>
     public unsafe virtual void SetSpawnScale(float Value)
     {
         if (__fn_SetSpawnScale?.IsValid != true) __fn_SetSpawnScale = this.FindFunction("SetSpawnScale", true);
@@ -122,9 +118,6 @@ public partial class ParticleSystemComponent : BmSDK.Engine.PrimitiveComponent, 
     }
 
     private static BmSDK.Function __fn_GetSpawnScale;
-    /// <summary>
-    /// Function: GetSpawnScale
-    /// </summary>
     public unsafe virtual float GetSpawnScale()
     {
         if (__fn_GetSpawnScale?.IsValid != true) __fn_GetSpawnScale = this.FindFunction("GetSpawnScale", true);
@@ -142,9 +135,6 @@ public partial class ParticleSystemComponent : BmSDK.Engine.PrimitiveComponent, 
     }
 
     private static BmSDK.Function __fn_SetMaterialParameter;
-    /// <summary>
-    /// Function: SetMaterialParameter
-    /// </summary>
     public unsafe virtual void SetMaterialParameter(BmSDK.FName ParameterName, BmSDK.Engine.MaterialInterface Param)
     {
         if (__fn_SetMaterialParameter?.IsValid != true) __fn_SetMaterialParameter = this.FindFunction("SetMaterialParameter", true);
@@ -164,9 +154,6 @@ public partial class ParticleSystemComponent : BmSDK.Engine.PrimitiveComponent, 
     }
 
     private static BmSDK.Function __fn_SetVectorParameter;
-    /// <summary>
-    /// Function: SetVectorParameter
-    /// </summary>
     public unsafe virtual void SetVectorParameter(BmSDK.FName ParameterName, System.Numerics.Vector3 Param)
     {
         if (__fn_SetVectorParameter?.IsValid != true) __fn_SetVectorParameter = this.FindFunction("SetVectorParameter", true);
@@ -186,9 +173,6 @@ public partial class ParticleSystemComponent : BmSDK.Engine.PrimitiveComponent, 
     }
 
     private static BmSDK.Function __fn_SetFloatParameter;
-    /// <summary>
-    /// Function: SetFloatParameter
-    /// </summary>
     public unsafe virtual void SetFloatParameter(BmSDK.FName ParameterName, float Param)
     {
         if (__fn_SetFloatParameter?.IsValid != true) __fn_SetFloatParameter = this.FindFunction("SetFloatParameter", true);
@@ -208,9 +192,6 @@ public partial class ParticleSystemComponent : BmSDK.Engine.PrimitiveComponent, 
     }
 
     private static BmSDK.Function __fn_SetBaseVelocityRadial;
-    /// <summary>
-    /// Function: SetBaseVelocityRadial
-    /// </summary>
     public unsafe virtual void SetBaseVelocityRadial(System.Numerics.Vector3 pos, float velInner, float velOuter, float Radius)
     {
         if (__fn_SetBaseVelocityRadial?.IsValid != true) __fn_SetBaseVelocityRadial = this.FindFunction("SetBaseVelocityRadial", true);
@@ -233,8 +214,17 @@ public partial class ParticleSystemComponent : BmSDK.Engine.PrimitiveComponent, 
 
     private static BmSDK.Function __fn_SetBeamTargetTangent;
     /// <summary>
-    /// Function: SetBeamTargetTangent
+    /// Set the beam target tangent
     /// </summary>
+    /// <param name="EmitterIndex">
+    /// The index of the emitter to set it on
+    /// </param>
+    /// <param name="NewTangentPoint">
+    /// The value to set it to
+    /// </param>
+    /// <param name="TargetIndex">
+    /// Which beam within the emitter to set it on
+    /// </param>
     public unsafe virtual void SetBeamTargetTangent(int EmitterIndex, System.Numerics.Vector3 NewTangentPoint, int TargetIndex)
     {
         if (__fn_SetBeamTargetTangent?.IsValid != true) __fn_SetBeamTargetTangent = this.FindFunction("SetBeamTargetTangent", true);
@@ -256,8 +246,17 @@ public partial class ParticleSystemComponent : BmSDK.Engine.PrimitiveComponent, 
 
     private static BmSDK.Function __fn_SetBeamTargetPoint;
     /// <summary>
-    /// Function: SetBeamTargetPoint
+    /// Set the beam target point
     /// </summary>
+    /// <param name="EmitterIndex">
+    /// The index of the emitter to set it on
+    /// </param>
+    /// <param name="NewTargetPoint">
+    /// The value to set it to
+    /// </param>
+    /// <param name="TargetIndex">
+    /// Which beam within the emitter to set it on
+    /// </param>
     public unsafe virtual void SetBeamTargetPoint(int EmitterIndex, System.Numerics.Vector3 NewTargetPoint, int TargetIndex)
     {
         if (__fn_SetBeamTargetPoint?.IsValid != true) __fn_SetBeamTargetPoint = this.FindFunction("SetBeamTargetPoint", true);
@@ -279,8 +278,17 @@ public partial class ParticleSystemComponent : BmSDK.Engine.PrimitiveComponent, 
 
     private static BmSDK.Function __fn_SetBeamSourceTangent;
     /// <summary>
-    /// Function: SetBeamSourceTangent
+    /// Set the beam source tangent
     /// </summary>
+    /// <param name="EmitterIndex">
+    /// The index of the emitter to set it on
+    /// </param>
+    /// <param name="NewTangentPoint">
+    /// The value to set it to
+    /// </param>
+    /// <param name="SourceIndex">
+    /// Which beam within the emitter to set it on
+    /// </param>
     public unsafe virtual void SetBeamSourceTangent(int EmitterIndex, System.Numerics.Vector3 NewTangentPoint, int SourceIndex)
     {
         if (__fn_SetBeamSourceTangent?.IsValid != true) __fn_SetBeamSourceTangent = this.FindFunction("SetBeamSourceTangent", true);
@@ -301,9 +309,6 @@ public partial class ParticleSystemComponent : BmSDK.Engine.PrimitiveComponent, 
     }
 
     private static BmSDK.Function __fn_SetBeamSourceActor;
-    /// <summary>
-    /// Function: SetBeamSourceActor
-    /// </summary>
     public unsafe virtual void SetBeamSourceActor(int EmitterIndex, BmSDK.Engine.Actor Actor)
     {
         if (__fn_SetBeamSourceActor?.IsValid != true) __fn_SetBeamSourceActor = this.FindFunction("SetBeamSourceActor", true);
@@ -324,8 +329,17 @@ public partial class ParticleSystemComponent : BmSDK.Engine.PrimitiveComponent, 
 
     private static BmSDK.Function __fn_SetBeamSourcePoint;
     /// <summary>
-    /// Function: SetBeamSourcePoint
+    /// Set the beam source point
     /// </summary>
+    /// <param name="EmitterIndex">
+    /// The index of the emitter to set it on
+    /// </param>
+    /// <param name="NewSourcePoint">
+    /// The value to set it to
+    /// </param>
+    /// <param name="SourceIndex">
+    /// Which beam within the emitter to set it on
+    /// </param>
     public unsafe virtual void SetBeamSourcePoint(int EmitterIndex, System.Numerics.Vector3 NewSourcePoint, int SourceIndex)
     {
         if (__fn_SetBeamSourcePoint?.IsValid != true) __fn_SetBeamSourcePoint = this.FindFunction("SetBeamSourcePoint", true);
@@ -346,9 +360,6 @@ public partial class ParticleSystemComponent : BmSDK.Engine.PrimitiveComponent, 
     }
 
     private static BmSDK.Function __fn_RewindEmitterInstances;
-    /// <summary>
-    /// Function: RewindEmitterInstances
-    /// </summary>
     public unsafe virtual void RewindEmitterInstances()
     {
         if (__fn_RewindEmitterInstances?.IsValid != true) __fn_RewindEmitterInstances = this.FindFunction("RewindEmitterInstances", true);
@@ -367,8 +378,18 @@ public partial class ParticleSystemComponent : BmSDK.Engine.PrimitiveComponent, 
 
     private static BmSDK.Function __fn_SetKillOnCompleted;
     /// <summary>
-    /// Function: SetKillOnCompleted
+    /// SetKillOnDeactivate is used to set the KillOnCompleted( flag. If true, when
+    /// the particle system is completed, it will immediately kill the emitter
+    /// instance.
+    /// <para/>
+    /// Set this to true for cached ParticleSystems
     /// </summary>
+    /// <param name="EmitterIndex">
+    /// The index of the emitter to set it on
+    /// </param>
+    /// <param name="bKill">
+    /// The value to set it to
+    /// </param>
     public unsafe virtual void SetKillOnCompleted(int EmitterIndex, bool bKill)
     {
         if (__fn_SetKillOnCompleted?.IsValid != true) __fn_SetKillOnCompleted = this.FindFunction("SetKillOnCompleted", true);
@@ -389,8 +410,19 @@ public partial class ParticleSystemComponent : BmSDK.Engine.PrimitiveComponent, 
 
     private static BmSDK.Function __fn_SetKillOnDeactivate;
     /// <summary>
-    /// Function: SetKillOnDeactivate
+    /// SetKillOnDeactivate is used to set the KillOnDeactivate flag. If true, when
+    /// the particle system is deactivated, it will immediately kill the emitter
+    /// instance. If false, the emitter instance live particles will complete their
+    /// lifetime.
+    /// <para/>
+    /// Set this to true for cached ParticleSystems
     /// </summary>
+    /// <param name="EmitterIndex">
+    /// The index of the emitter to set it on
+    /// </param>
+    /// <param name="bKill">
+    /// value to set KillOnDeactivate to
+    /// </param>
     public unsafe virtual void SetKillOnDeactivate(int EmitterIndex, bool bKill)
     {
         if (__fn_SetKillOnDeactivate?.IsValid != true) __fn_SetKillOnDeactivate = this.FindFunction("SetKillOnDeactivate", true);
@@ -410,9 +442,6 @@ public partial class ParticleSystemComponent : BmSDK.Engine.PrimitiveComponent, 
     }
 
     private static BmSDK.Function __fn_ForceKillParticlesWithEvents;
-    /// <summary>
-    /// Function: ForceKillParticlesWithEvents
-    /// </summary>
     public unsafe virtual void ForceKillParticlesWithEvents()
     {
         if (__fn_ForceKillParticlesWithEvents?.IsValid != true) __fn_ForceKillParticlesWithEvents = this.FindFunction("ForceKillParticlesWithEvents", true);
@@ -430,9 +459,6 @@ public partial class ParticleSystemComponent : BmSDK.Engine.PrimitiveComponent, 
     }
 
     private static BmSDK.Function __fn_KillParticlesForced;
-    /// <summary>
-    /// Function: KillParticlesForced
-    /// </summary>
     public unsafe virtual void KillParticlesForced()
     {
         if (__fn_KillParticlesForced?.IsValid != true) __fn_KillParticlesForced = this.FindFunction("KillParticlesForced", true);
@@ -450,9 +476,6 @@ public partial class ParticleSystemComponent : BmSDK.Engine.PrimitiveComponent, 
     }
 
     private static BmSDK.Function __fn_DeactivateSystem;
-    /// <summary>
-    /// Function: DeactivateSystem
-    /// </summary>
     public unsafe virtual void DeactivateSystem()
     {
         if (__fn_DeactivateSystem?.IsValid != true) __fn_DeactivateSystem = this.FindFunction("DeactivateSystem", true);
@@ -470,9 +493,6 @@ public partial class ParticleSystemComponent : BmSDK.Engine.PrimitiveComponent, 
     }
 
     private static BmSDK.Function __fn_ActivateSystem;
-    /// <summary>
-    /// Function: ActivateSystem
-    /// </summary>
     public unsafe virtual void ActivateSystem(bool bFlagAsJustAttached = default, bool DontUpdateTransform = default)
     {
         if (__fn_ActivateSystem?.IsValid != true) __fn_ActivateSystem = this.FindFunction("ActivateSystem", true);
@@ -492,9 +512,6 @@ public partial class ParticleSystemComponent : BmSDK.Engine.PrimitiveComponent, 
     }
 
     private static BmSDK.Function __fn_SetTemplate;
-    /// <summary>
-    /// Function: SetTemplate
-    /// </summary>
     public unsafe virtual void SetTemplate(BmSDK.Engine.ParticleSystem NewTemplate)
     {
         if (__fn_SetTemplate?.IsValid != true) __fn_SetTemplate = this.FindFunction("SetTemplate", true);
@@ -514,7 +531,7 @@ public partial class ParticleSystemComponent : BmSDK.Engine.PrimitiveComponent, 
 
     private static BmSDK.FName __name_OnSystemFinished;
     /// <summary>
-    /// Function: OnSystemFinished
+    /// Called when the particle system is done
     /// </summary>
     public unsafe virtual void OnSystemFinished(BmSDK.Engine.ParticleSystemComponent PSystem)
     {
@@ -527,59 +544,41 @@ public partial class ParticleSystemComponent : BmSDK.Engine.PrimitiveComponent, 
     }
 
     /// <summary>
-    /// Struct: FParticleEventKismetData
+    /// Kismet particle event data.
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 68)]
     public partial record struct FParticleEventKismetData
     {
-        /// <summary>
-        /// IntProperty: Type
-        /// </summary>
         public unsafe int Type
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// NameProperty: EventName
-        /// </summary>
         public unsafe BmSDK.FName EventName
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 4); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 4); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: EmitterTime
-        /// </summary>
         public unsafe float EmitterTime
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 12); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 12); }; }
         }
 
-        /// <summary>
-        /// StructProperty: Location
-        /// </summary>
         public unsafe System.Numerics.Vector3 Location
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(Ptr + 16); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 16); }; }
         }
 
-        /// <summary>
-        /// StructProperty: Direction
-        /// </summary>
         public unsafe System.Numerics.Vector3 Direction
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(Ptr + 28); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 28); }; }
         }
 
-        /// <summary>
-        /// StructProperty: Velocity
-        /// </summary>
         public unsafe System.Numerics.Vector3 Velocity
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(Ptr + 40); }; }
@@ -587,7 +586,7 @@ public partial class ParticleSystemComponent : BmSDK.Engine.PrimitiveComponent, 
         }
 
         /// <summary>
-        /// BoolProperty: UsePSysCompLocation
+        /// If TRUE, use the particle system component location as spawn location.
         /// </summary>
         public unsafe bool UsePSysCompLocation
         {
@@ -596,7 +595,7 @@ public partial class ParticleSystemComponent : BmSDK.Engine.PrimitiveComponent, 
         }
 
         /// <summary>
-        /// StructProperty: Normal
+        /// Normal vector in coordinate system of the returner. Zero=none.
         /// </summary>
         public unsafe System.Numerics.Vector3 Normal
         {
@@ -606,59 +605,41 @@ public partial class ParticleSystemComponent : BmSDK.Engine.PrimitiveComponent, 
     }
 
     /// <summary>
-    /// Struct: FParticleEventCollideData
+    /// Collision particle event data.
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 84)]
     public partial record struct FParticleEventCollideData
     {
-        /// <summary>
-        /// IntProperty: Type
-        /// </summary>
         public unsafe int Type
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// NameProperty: EventName
-        /// </summary>
         public unsafe BmSDK.FName EventName
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 4); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 4); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: EmitterTime
-        /// </summary>
         public unsafe float EmitterTime
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 12); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 12); }; }
         }
 
-        /// <summary>
-        /// StructProperty: Location
-        /// </summary>
         public unsafe System.Numerics.Vector3 Location
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(Ptr + 16); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 16); }; }
         }
 
-        /// <summary>
-        /// StructProperty: Direction
-        /// </summary>
         public unsafe System.Numerics.Vector3 Direction
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(Ptr + 28); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 28); }; }
         }
 
-        /// <summary>
-        /// StructProperty: Velocity
-        /// </summary>
         public unsafe System.Numerics.Vector3 Velocity
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(Ptr + 40); }; }
@@ -666,7 +647,7 @@ public partial class ParticleSystemComponent : BmSDK.Engine.PrimitiveComponent, 
         }
 
         /// <summary>
-        /// FloatProperty: ParticleTime
+        /// The particle time at collision.
         /// </summary>
         public unsafe float ParticleTime
         {
@@ -675,7 +656,7 @@ public partial class ParticleSystemComponent : BmSDK.Engine.PrimitiveComponent, 
         }
 
         /// <summary>
-        /// StructProperty: Normal
+        /// Normal vector in coordinate system of the returner. Zero=none.
         /// </summary>
         public unsafe System.Numerics.Vector3 Normal
         {
@@ -684,7 +665,7 @@ public partial class ParticleSystemComponent : BmSDK.Engine.PrimitiveComponent, 
         }
 
         /// <summary>
-        /// FloatProperty: Time
+        /// Time until hit, if line check.
         /// </summary>
         public unsafe float Time
         {
@@ -693,7 +674,7 @@ public partial class ParticleSystemComponent : BmSDK.Engine.PrimitiveComponent, 
         }
 
         /// <summary>
-        /// IntProperty: Item
+        /// Primitive data item which was hit, INDEX_NONE=none.
         /// </summary>
         public unsafe int Item
         {
@@ -702,7 +683,7 @@ public partial class ParticleSystemComponent : BmSDK.Engine.PrimitiveComponent, 
         }
 
         /// <summary>
-        /// NameProperty: BoneName
+        /// Name of bone we hit (for skeletal meshes).
         /// </summary>
         public unsafe BmSDK.FName BoneName
         {
@@ -712,59 +693,41 @@ public partial class ParticleSystemComponent : BmSDK.Engine.PrimitiveComponent, 
     }
 
     /// <summary>
-    /// Struct: FParticleEventDeathData
+    /// Killed particle event data.
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 56)]
     public partial record struct FParticleEventDeathData
     {
-        /// <summary>
-        /// IntProperty: Type
-        /// </summary>
         public unsafe int Type
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// NameProperty: EventName
-        /// </summary>
         public unsafe BmSDK.FName EventName
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 4); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 4); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: EmitterTime
-        /// </summary>
         public unsafe float EmitterTime
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 12); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 12); }; }
         }
 
-        /// <summary>
-        /// StructProperty: Location
-        /// </summary>
         public unsafe System.Numerics.Vector3 Location
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(Ptr + 16); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 16); }; }
         }
 
-        /// <summary>
-        /// StructProperty: Direction
-        /// </summary>
         public unsafe System.Numerics.Vector3 Direction
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(Ptr + 28); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 28); }; }
         }
 
-        /// <summary>
-        /// StructProperty: Velocity
-        /// </summary>
         public unsafe System.Numerics.Vector3 Velocity
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(Ptr + 40); }; }
@@ -772,7 +735,7 @@ public partial class ParticleSystemComponent : BmSDK.Engine.PrimitiveComponent, 
         }
 
         /// <summary>
-        /// FloatProperty: ParticleTime
+        /// The particle time at its death.
         /// </summary>
         public unsafe float ParticleTime
         {
@@ -782,59 +745,41 @@ public partial class ParticleSystemComponent : BmSDK.Engine.PrimitiveComponent, 
     }
 
     /// <summary>
-    /// Struct: FParticleEventSpawnData
+    /// Spawn particle event data.
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 52)]
     public partial record struct FParticleEventSpawnData
     {
-        /// <summary>
-        /// IntProperty: Type
-        /// </summary>
         public unsafe int Type
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// NameProperty: EventName
-        /// </summary>
         public unsafe BmSDK.FName EventName
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 4); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 4); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: EmitterTime
-        /// </summary>
         public unsafe float EmitterTime
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 12); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 12); }; }
         }
 
-        /// <summary>
-        /// StructProperty: Location
-        /// </summary>
         public unsafe System.Numerics.Vector3 Location
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(Ptr + 16); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 16); }; }
         }
 
-        /// <summary>
-        /// StructProperty: Direction
-        /// </summary>
         public unsafe System.Numerics.Vector3 Direction
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(Ptr + 28); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 28); }; }
         }
 
-        /// <summary>
-        /// StructProperty: Velocity
-        /// </summary>
         public unsafe System.Numerics.Vector3 Velocity
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(Ptr + 40); }; }
@@ -843,13 +788,13 @@ public partial class ParticleSystemComponent : BmSDK.Engine.PrimitiveComponent, 
     }
 
     /// <summary>
-    /// Struct: FParticleEventData
+    /// The base class for all particle event data.
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 52)]
     public partial record struct FParticleEventData
     {
         /// <summary>
-        /// IntProperty: Type
+        /// The type of event that was generated.
         /// </summary>
         public unsafe int Type
         {
@@ -858,7 +803,7 @@ public partial class ParticleSystemComponent : BmSDK.Engine.PrimitiveComponent, 
         }
 
         /// <summary>
-        /// NameProperty: EventName
+        /// The name of the event.
         /// </summary>
         public unsafe BmSDK.FName EventName
         {
@@ -867,7 +812,7 @@ public partial class ParticleSystemComponent : BmSDK.Engine.PrimitiveComponent, 
         }
 
         /// <summary>
-        /// FloatProperty: EmitterTime
+        /// The emitter time at the event.
         /// </summary>
         public unsafe float EmitterTime
         {
@@ -876,7 +821,7 @@ public partial class ParticleSystemComponent : BmSDK.Engine.PrimitiveComponent, 
         }
 
         /// <summary>
-        /// StructProperty: Location
+        /// The location of the event.
         /// </summary>
         public unsafe System.Numerics.Vector3 Location
         {
@@ -885,7 +830,7 @@ public partial class ParticleSystemComponent : BmSDK.Engine.PrimitiveComponent, 
         }
 
         /// <summary>
-        /// StructProperty: Direction
+        /// The direction of the particle at the time of the event.
         /// </summary>
         public unsafe System.Numerics.Vector3 Direction
         {
@@ -894,7 +839,7 @@ public partial class ParticleSystemComponent : BmSDK.Engine.PrimitiveComponent, 
         }
 
         /// <summary>
-        /// StructProperty: Velocity
+        /// The velocity at the time of the event.
         /// </summary>
         public unsafe System.Numerics.Vector3 Velocity
         {
@@ -904,37 +849,63 @@ public partial class ParticleSystemComponent : BmSDK.Engine.PrimitiveComponent, 
     }
 
     /// <summary>
-    /// Enum: EParticleEventType
+    /// Event type
     /// </summary>
     public enum EParticleEventType : byte
     {
+        /// <summary>
+        /// Any - allow any event
+        /// </summary>
         EPET_Any = 0,
+        /// <summary>
+        /// Spawn - a particle spawn event
+        /// </summary>
         EPET_Spawn = 1,
+        /// <summary>
+        /// Death - a particle death event
+        /// </summary>
         EPET_Death = 2,
+        /// <summary>
+        /// Collision - a particle collision event
+        /// </summary>
         EPET_Collision = 3,
+        /// <summary>
+        /// Kismet - an event generated by Kismet
+        /// </summary>
         EPET_Kismet = 4,
         EPET_MAX = 5,
     }
 
     /// <summary>
-    /// Enum: ParticleReplayState
+    /// Particle system replay state
     /// </summary>
     public enum ParticleReplayState : byte
     {
+        /// <summary>
+        /// Replay system is disabled. Particles are simulated and rendered normally.
+        /// </summary>
         PRS_Disabled = 0,
+        /// <summary>
+        /// Capture all particle data to the clip specified by ReplayClipIDNumber. The frame to capture
+        /// must be specified using the ReplayFrameIndex
+        /// </summary>
         PRS_Capturing = 1,
+        /// <summary>
+        /// Replay captured particle state from the clip specified by ReplayClipIDNumber. The frame to play
+        /// must be specified using the ReplayFrameIndex
+        /// </summary>
         PRS_Replaying = 2,
         PRS_MAX = 3,
     }
 
     /// <summary>
-    /// Struct: FParticleSysParam
+    /// Struct used for a particular named instance parameter for this ParticleSystemComponent.
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 60)]
     public partial record struct FParticleSysParam
     {
         /// <summary>
-        /// NameProperty: Name
+        /// The name of the parameter
         /// </summary>
         public unsafe BmSDK.FName Name
         {
@@ -943,7 +914,15 @@ public partial class ParticleSystemComponent : BmSDK.Engine.PrimitiveComponent, 
         }
 
         /// <summary>
-        /// ByteProperty: ParamType
+        /// The type of parameters
+        /// PSPT_None - There is no data type
+        /// PSPT_Scalar - Use the scalar value
+        /// PSPT_ScalarRand - Select a scalar value in the range [Scalar_Low..Scalar)
+        /// PSPT_Vector - Use the vector value
+        /// PSPT_VectorRand - Select a vector value in the range [Vector_Low..Vector)
+        /// PSPT_Color - Use the color value
+        /// PSPT_Actor - Use the actor value
+        /// PSPT_Material - Use the material value
         /// </summary>
         public unsafe BmSDK.Engine.ParticleSystemComponent.EParticleSysParamType ParamType
         {
@@ -951,72 +930,48 @@ public partial class ParticleSystemComponent : BmSDK.Engine.PrimitiveComponent, 
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 8); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: Scalar
-        /// </summary>
         public unsafe float Scalar
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 12); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 12); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: Scalar_Low
-        /// </summary>
         public unsafe float Scalar_Low
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 16); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 16); }; }
         }
 
-        /// <summary>
-        /// StructProperty: Vector
-        /// </summary>
         public unsafe System.Numerics.Vector3 Vector
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(Ptr + 20); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 20); }; }
         }
 
-        /// <summary>
-        /// StructProperty: Vector_Low
-        /// </summary>
         public unsafe System.Numerics.Vector3 Vector_Low
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(Ptr + 32); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 32); }; }
         }
 
-        /// <summary>
-        /// StructProperty: Color
-        /// </summary>
         public unsafe BmSDK.GameObject.FColor Color
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.GameObject.FColor>(Ptr + 44); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 44); }; }
         }
 
-        /// <summary>
-        /// ObjectProperty: Actor
-        /// </summary>
         public unsafe BmSDK.Engine.Actor Actor
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Actor>(Ptr + 48); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 48); }; }
         }
 
-        /// <summary>
-        /// ObjectProperty: Material
-        /// </summary>
         public unsafe BmSDK.Engine.MaterialInterface Material
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.MaterialInterface>(Ptr + 52); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 52); }; }
         }
 
-        /// <summary>
-        /// StructProperty: VectorArray
-        /// </summary>
         public unsafe System.IntPtr VectorArray
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<System.IntPtr>(Ptr + 56); }; }
@@ -1025,7 +980,7 @@ public partial class ParticleSystemComponent : BmSDK.Engine.PrimitiveComponent, 
     }
 
     /// <summary>
-    /// Enum: EParticleSysParamType
+    /// Enum for specifying type of a name instance parameter.
     /// </summary>
     public enum EParticleSysParamType : byte
     {
@@ -1042,13 +997,13 @@ public partial class ParticleSystemComponent : BmSDK.Engine.PrimitiveComponent, 
     }
 
     /// <summary>
-    /// Struct: FViewParticleEmitterInstanceMotionBlurInfo
+    /// Stores motion blur transform info for emitter instances
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 60)]
     public partial record struct FViewParticleEmitterInstanceMotionBlurInfo
     {
         /// <summary>
-        /// StructProperty: EmitterInstanceMBInfoMap
+        /// Maps unique emitter instance via ptr to its particle motion blur info
         /// </summary>
         public unsafe BmSDK.GameObject.FMap_Mirror EmitterInstanceMBInfoMap
         {
@@ -1058,13 +1013,13 @@ public partial class ParticleSystemComponent : BmSDK.Engine.PrimitiveComponent, 
     }
 
     /// <summary>
-    /// Struct: FParticleEmitterInstanceMotionBlurInfo
+    /// Stores motion blur transform info for particles
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 60)]
     public partial record struct FParticleEmitterInstanceMotionBlurInfo
     {
         /// <summary>
-        /// StructProperty: ParticleMBInfoMap
+        /// Maps unique particle Id to its motion blur info
         /// </summary>
         public unsafe BmSDK.GameObject.FMap_Mirror ParticleMBInfoMap
         {
@@ -1073,17 +1028,11 @@ public partial class ParticleSystemComponent : BmSDK.Engine.PrimitiveComponent, 
         }
     }
 
-    /// <summary>
-    /// Struct: FParticleEmitterInstance
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 0)]
     public partial record struct FParticleEmitterInstance
     {
     }
 
-    /// <summary>
-    /// ObjectProperty: Template
-    /// </summary>
     public unsafe BmSDK.Engine.ParticleSystem Template
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.ParticleSystem>(Ptr + 404); }
@@ -1091,7 +1040,7 @@ public partial class ParticleSystemComponent : BmSDK.Engine.PrimitiveComponent, 
     }
 
     /// <summary>
-    /// ClassProperty: LightEnvironmentClass
+    /// Class of the light environment that will get created for lit particle systems.
     /// </summary>
     public unsafe BmSDK.Class LightEnvironmentClass
     {
@@ -1099,9 +1048,6 @@ public partial class ParticleSystemComponent : BmSDK.Engine.PrimitiveComponent, 
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 408); }
     }
 
-    /// <summary>
-    /// ArrayProperty: EmitterInstances
-    /// </summary>
     public unsafe BmSDK.TArray<System.IntPtr> EmitterInstances
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<System.IntPtr>>(Ptr + 412); }
@@ -1109,7 +1055,8 @@ public partial class ParticleSystemComponent : BmSDK.Engine.PrimitiveComponent, 
     }
 
     /// <summary>
-    /// ArrayProperty: SMComponents
+    /// The static mesh components for a mesh emitter.
+    /// This is to prevent the SMCs from being garbage collected.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.StaticMeshComponent> SMComponents
     {
@@ -1118,7 +1065,8 @@ public partial class ParticleSystemComponent : BmSDK.Engine.PrimitiveComponent, 
     }
 
     /// <summary>
-    /// ArrayProperty: SMMaterialInterfaces
+    /// The static mesh MaterialInterfaces for a mesh emitter.
+    /// This is to prevent them from being garbage collected.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.MaterialInterface> SMMaterialInterfaces
     {
@@ -1127,7 +1075,8 @@ public partial class ParticleSystemComponent : BmSDK.Engine.PrimitiveComponent, 
     }
 
     /// <summary>
-    /// ArrayProperty: SkelMeshComponents
+    /// The skeletal mesh components used with the socket location module.
+    /// This is to prevent them from being garbage collected.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.SkeletalMeshComponent> SkelMeshComponents
     {
@@ -1135,9 +1084,6 @@ public partial class ParticleSystemComponent : BmSDK.Engine.PrimitiveComponent, 
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 448); }
     }
 
-    /// <summary>
-    /// ComponentProperty: ParticleAkComponent
-    /// </summary>
     public unsafe BmSDK.Engine.AkComponent ParticleAkComponent
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AkComponent>(Ptr + 460); }
@@ -1145,7 +1091,7 @@ public partial class ParticleSystemComponent : BmSDK.Engine.PrimitiveComponent, 
     }
 
     /// <summary>
-    /// ArrayProperty: ViewMBInfoArray
+    /// Emitter instance motion blur info stored per view
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.ParticleSystemComponent.FViewParticleEmitterInstanceMotionBlurInfo> ViewMBInfoArray
     {
@@ -1154,7 +1100,7 @@ public partial class ParticleSystemComponent : BmSDK.Engine.PrimitiveComponent, 
     }
 
     /// <summary>
-    /// BoolProperty: bAutoActivate
+    /// If true, activate on creation.
     /// </summary>
     public unsafe bool bAutoActivate
     {
@@ -1162,36 +1108,24 @@ public partial class ParticleSystemComponent : BmSDK.Engine.PrimitiveComponent, 
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 476); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 476); }
     }
 
-    /// <summary>
-    /// BoolProperty: bWasCompleted
-    /// </summary>
     public unsafe bool bWasCompleted
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 476) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 476); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 476); }
     }
 
-    /// <summary>
-    /// BoolProperty: bSuppressSpawning
-    /// </summary>
     public unsafe bool bSuppressSpawning
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 476) & 4) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 476); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 476); }
     }
 
-    /// <summary>
-    /// BoolProperty: bWasDeactivated
-    /// </summary>
     public unsafe bool bWasDeactivated
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 476) & 8) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 476); var newMask = value ? (currentMask | 8) : (currentMask & ~8); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 476); }
     }
 
-    /// <summary>
-    /// BoolProperty: bResetOnDetach
-    /// </summary>
     public unsafe bool bResetOnDetach
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 476) & 16) != 0; }
@@ -1199,7 +1133,7 @@ public partial class ParticleSystemComponent : BmSDK.Engine.PrimitiveComponent, 
     }
 
     /// <summary>
-    /// BoolProperty: bUpdateOnDedicatedServer
+    /// whether to update the particle system on dedicated servers
     /// </summary>
     public unsafe bool bUpdateOnDedicatedServer
     {
@@ -1208,7 +1142,7 @@ public partial class ParticleSystemComponent : BmSDK.Engine.PrimitiveComponent, 
     }
 
     /// <summary>
-    /// BoolProperty: bJustAttached
+    /// Indicates that the component has not been ticked since being attached.
     /// </summary>
     public unsafe bool bJustAttached
     {
@@ -1217,7 +1151,11 @@ public partial class ParticleSystemComponent : BmSDK.Engine.PrimitiveComponent, 
     }
 
     /// <summary>
-    /// BoolProperty: bIsActive
+    /// INTERNAL
+    /// Set to TRUE when InitParticles has been called.
+    /// Set to FALSE when ResetParticles has been called.
+    /// Used to quick-out of Tick and Render calls
+    /// (when caching PSysComps and emitter instances).
     /// </summary>
     public unsafe bool bIsActive
     {
@@ -1225,18 +1163,12 @@ public partial class ParticleSystemComponent : BmSDK.Engine.PrimitiveComponent, 
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 476); var newMask = value ? (currentMask | 128) : (currentMask & ~128); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 476); }
     }
 
-    /// <summary>
-    /// BoolProperty: bIsPaused
-    /// </summary>
     public unsafe bool bIsPaused
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 476) & 256) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 476); var newMask = value ? (currentMask | 256) : (currentMask & ~256); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 476); }
     }
 
-    /// <summary>
-    /// BoolProperty: bWarmingUp
-    /// </summary>
     public unsafe bool bWarmingUp
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 476) & 512) != 0; }
@@ -1244,7 +1176,16 @@ public partial class ParticleSystemComponent : BmSDK.Engine.PrimitiveComponent, 
     }
 
     /// <summary>
-    /// BoolProperty: bIsCachedInPool
+    /// bCanBeCachedInPool
+    /// <para/>
+    /// If this is true, when the PSC completes it will do the following:
+    /// bHidden = TRUE
+    /// <para/>
+    /// This is used for Particles which are cached in a pool where you need
+    /// to make certain to NOT kill off the EmitterInstances so we do not
+    /// re allocate.
+    /// <para/>
+    /// See: ActivateSystem() where it rewinds the indiv emitters if they need it
     /// </summary>
     public unsafe bool bIsCachedInPool
     {
@@ -1253,7 +1194,7 @@ public partial class ParticleSystemComponent : BmSDK.Engine.PrimitiveComponent, 
     }
 
     /// <summary>
-    /// BoolProperty: bOverrideLODMethod
+    /// indicates that the component's LODMethod overrides the Template's
     /// </summary>
     public unsafe bool bOverrideLODMethod
     {
@@ -1262,7 +1203,8 @@ public partial class ParticleSystemComponent : BmSDK.Engine.PrimitiveComponent, 
     }
 
     /// <summary>
-    /// BoolProperty: bSkipUpdateDynamicDataDuringTick
+    /// Flag indicating that dynamic updating of render data should NOT occur during Tick.
+    /// This is used primarily to allow for warming up and simulated effects to a certain state.
     /// </summary>
     public unsafe bool bSkipUpdateDynamicDataDuringTick
     {
@@ -1271,7 +1213,7 @@ public partial class ParticleSystemComponent : BmSDK.Engine.PrimitiveComponent, 
     }
 
     /// <summary>
-    /// BoolProperty: bUpdateComponentInTick
+    /// Set this to TRUE to have the PSysComponent update during the tick if 'dirty'.
     /// </summary>
     public unsafe bool bUpdateComponentInTick
     {
@@ -1280,7 +1222,7 @@ public partial class ParticleSystemComponent : BmSDK.Engine.PrimitiveComponent, 
     }
 
     /// <summary>
-    /// BoolProperty: bDeferredBeamUpdate
+    /// Set this to TRUE to have beam emitters defer their update until the data is being passed to the render thread.
     /// </summary>
     public unsafe bool bDeferredBeamUpdate
     {
@@ -1289,7 +1231,7 @@ public partial class ParticleSystemComponent : BmSDK.Engine.PrimitiveComponent, 
     }
 
     /// <summary>
-    /// BoolProperty: bForcedInActive
+    /// This is set when any of our "don't tick me" timeout values have fired
     /// </summary>
     public unsafe bool bForcedInActive
     {
@@ -1298,7 +1240,7 @@ public partial class ParticleSystemComponent : BmSDK.Engine.PrimitiveComponent, 
     }
 
     /// <summary>
-    /// BoolProperty: bIsWarmingUp
+    /// This is set when the particle system component is warming up
     /// </summary>
     public unsafe bool bIsWarmingUp
     {
@@ -1307,7 +1249,7 @@ public partial class ParticleSystemComponent : BmSDK.Engine.PrimitiveComponent, 
     }
 
     /// <summary>
-    /// BoolProperty: bIsViewRelevanceDirty
+    /// If TRUE, the ViewRelevanceFlags are dirty and should be recached
     /// </summary>
     public unsafe bool bIsViewRelevanceDirty
     {
@@ -1316,7 +1258,7 @@ public partial class ParticleSystemComponent : BmSDK.Engine.PrimitiveComponent, 
     }
 
     /// <summary>
-    /// BoolProperty: bRecacheViewRelevance
+    /// If TRUE, the VRF were updated and should be passed to the proxy.
     /// </summary>
     public unsafe bool bRecacheViewRelevance
     {
@@ -1324,9 +1266,6 @@ public partial class ParticleSystemComponent : BmSDK.Engine.PrimitiveComponent, 
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 476); var newMask = value ? (currentMask | 262144) : (currentMask & ~262144); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 476); }
     }
 
-    /// <summary>
-    /// BoolProperty: bLODUpdatePending
-    /// </summary>
     public unsafe bool bLODUpdatePending
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 476) & 524288) != 0; }
@@ -1334,7 +1273,7 @@ public partial class ParticleSystemComponent : BmSDK.Engine.PrimitiveComponent, 
     }
 
     /// <summary>
-    /// BoolProperty: bSkipSpawnCountCheck
+    /// Check the spawn count and govern if needed
     /// </summary>
     public unsafe bool bSkipSpawnCountCheck
     {
@@ -1342,14 +1281,12 @@ public partial class ParticleSystemComponent : BmSDK.Engine.PrimitiveComponent, 
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 476); var newMask = value ? (currentMask | 1048576) : (currentMask & ~1048576); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 476); }
     }
 
-    /// <summary>
-    /// StructProperty: DynamicLocalSpawnLocation
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 DynamicLocalSpawnLocation
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 480);
 
     /// <summary>
-    /// ArrayProperty: InstanceParameters
+    /// Array holding name instance parameters for this ParticleSystemComponent.
+    /// Parameters can be used in Cascade using DistributionFloat/VectorParticleParameters.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.ParticleSystemComponent.FParticleSysParam> InstanceParameters
     {
@@ -1357,30 +1294,18 @@ public partial class ParticleSystemComponent : BmSDK.Engine.PrimitiveComponent, 
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 492); }
     }
 
-    /// <summary>
-    /// StructProperty: OldPosition
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 OldPosition
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 504);
 
-    /// <summary>
-    /// StructProperty: PartSysVelocity
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 PartSysVelocity
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 516);
 
-    /// <summary>
-    /// FloatProperty: WarmupTime
-    /// </summary>
     public unsafe float WarmupTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 528); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 528); }
     }
 
-    /// <summary>
-    /// IntProperty: LODLevel
-    /// </summary>
     public unsafe int LODLevel
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 532); }
@@ -1388,7 +1313,8 @@ public partial class ParticleSystemComponent : BmSDK.Engine.PrimitiveComponent, 
     }
 
     /// <summary>
-    /// FloatProperty: SecondsBeforeInactive
+    /// Number of seconds of emitter not being rendered that need to pass before it
+    /// no longer gets ticked/ becomes inactive.
     /// </summary>
     public unsafe float SecondsBeforeInactive
     {
@@ -1397,7 +1323,7 @@ public partial class ParticleSystemComponent : BmSDK.Engine.PrimitiveComponent, 
     }
 
     /// <summary>
-    /// FloatProperty: TimeSinceLastForceUpdateTransform
+    /// Tracks the time since the last forced UpdateTransform.
     /// </summary>
     public unsafe float TimeSinceLastForceUpdateTransform
     {
@@ -1406,7 +1332,8 @@ public partial class ParticleSystemComponent : BmSDK.Engine.PrimitiveComponent, 
     }
 
     /// <summary>
-    /// FloatProperty: MaxTimeBeforeForceUpdateTransform
+    /// Time between forced UpdateTransforms for systems that use dynamically calculated bounds,
+    /// Which is effectively how often the bounds are shrunk.
     /// </summary>
     public unsafe float MaxTimeBeforeForceUpdateTransform
     {
@@ -1415,7 +1342,7 @@ public partial class ParticleSystemComponent : BmSDK.Engine.PrimitiveComponent, 
     }
 
     /// <summary>
-    /// IntProperty: EditorLODLevel
+    /// INTERNAL. Used by the editor to set the LODLevel
     /// </summary>
     public unsafe int EditorLODLevel
     {
@@ -1424,7 +1351,7 @@ public partial class ParticleSystemComponent : BmSDK.Engine.PrimitiveComponent, 
     }
 
     /// <summary>
-    /// FloatProperty: AccumTickTime
+    /// Used to accumulate total tick time to determine whether system can be skipped ticking if not visible.
     /// </summary>
     public unsafe float AccumTickTime
     {
@@ -1433,7 +1360,7 @@ public partial class ParticleSystemComponent : BmSDK.Engine.PrimitiveComponent, 
     }
 
     /// <summary>
-    /// ByteProperty: LODMethod
+    /// The method of LOD level determination to utilize for this particle system
     /// </summary>
     public unsafe BmSDK.Engine.ParticleSystem.ParticleSystemLODMethod LODMethod
     {
@@ -1442,7 +1369,7 @@ public partial class ParticleSystemComponent : BmSDK.Engine.PrimitiveComponent, 
     }
 
     /// <summary>
-    /// ByteProperty: ReplayState
+    /// Current particle 'replay state'. This setting controls whether we're currently simulating/rendering particles normally, or whether we should capture or playback particle replay data instead.
     /// </summary>
     public unsafe BmSDK.Engine.ParticleSystemComponent.ParticleReplayState ReplayState
     {
@@ -1450,18 +1377,12 @@ public partial class ParticleSystemComponent : BmSDK.Engine.PrimitiveComponent, 
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 557); }
     }
 
-    /// <summary>
-    /// NameProperty: BeamOverrideSourceName
-    /// </summary>
     public unsafe BmSDK.FName BeamOverrideSourceName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 560); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 560); }
     }
 
-    /// <summary>
-    /// FloatProperty: BeamOverrideCustomBoneBlend
-    /// </summary>
     public unsafe float BeamOverrideCustomBoneBlend
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 568); }
@@ -1469,7 +1390,7 @@ public partial class ParticleSystemComponent : BmSDK.Engine.PrimitiveComponent, 
     }
 
     /// <summary>
-    /// ArrayProperty: CachedViewRelevanceFlags
+    /// The view relevance flags for each LODLevel.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.PrimitiveComponent.FMaterialViewRelevance> CachedViewRelevanceFlags
     {
@@ -1477,14 +1398,11 @@ public partial class ParticleSystemComponent : BmSDK.Engine.PrimitiveComponent, 
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 572); }
     }
 
-    /// <summary>
-    /// StructProperty: IncomingLight
-    /// </summary>
     public unsafe ref BmSDK.GameObject.FLinearColor IncomingLight
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FLinearColor>(Ptr + 584);
 
     /// <summary>
-    /// ArrayProperty: ReplayClips
+    /// Array of replay clips for this particle system component. These are serialized to disk. You really should never add anything to this in the editor. It's exposed so that you can delete clips if you need to, but be careful when doing so!
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.ParticleSystemReplay> ReplayClips
     {
@@ -1493,7 +1411,7 @@ public partial class ParticleSystemComponent : BmSDK.Engine.PrimitiveComponent, 
     }
 
     /// <summary>
-    /// IntProperty: ReplayClipIDNumber
+    /// Clip ID number we're either playing back or capturing to, depending on the value of ReplayState.
     /// </summary>
     public unsafe int ReplayClipIDNumber
     {
@@ -1502,7 +1420,7 @@ public partial class ParticleSystemComponent : BmSDK.Engine.PrimitiveComponent, 
     }
 
     /// <summary>
-    /// IntProperty: ReplayFrameIndex
+    /// The current replay frame for playback
     /// </summary>
     public unsafe int ReplayFrameIndex
     {
@@ -1511,7 +1429,7 @@ public partial class ParticleSystemComponent : BmSDK.Engine.PrimitiveComponent, 
     }
 
     /// <summary>
-    /// FloatProperty: AccumLODDistanceCheckTime
+    /// LOD updating...
     /// </summary>
     public unsafe float AccumLODDistanceCheckTime
     {
@@ -1520,7 +1438,7 @@ public partial class ParticleSystemComponent : BmSDK.Engine.PrimitiveComponent, 
     }
 
     /// <summary>
-    /// ArrayProperty: SpawnEvents
+    /// The Spawn events that occurred in this PSysComp.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.ParticleSystemComponent.FParticleEventSpawnData> SpawnEvents
     {
@@ -1529,7 +1447,7 @@ public partial class ParticleSystemComponent : BmSDK.Engine.PrimitiveComponent, 
     }
 
     /// <summary>
-    /// ArrayProperty: DeathEvents
+    /// The Death events that occurred in this PSysComp.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.ParticleSystemComponent.FParticleEventDeathData> DeathEvents
     {
@@ -1538,7 +1456,7 @@ public partial class ParticleSystemComponent : BmSDK.Engine.PrimitiveComponent, 
     }
 
     /// <summary>
-    /// ArrayProperty: CollisionEvents
+    /// The Collision events that occurred in this PSysComp.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.ParticleSystemComponent.FParticleEventCollideData> CollisionEvents
     {
@@ -1547,7 +1465,7 @@ public partial class ParticleSystemComponent : BmSDK.Engine.PrimitiveComponent, 
     }
 
     /// <summary>
-    /// ArrayProperty: KismetEvents
+    /// The Kismet events that occurred for this PSysComp.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.ParticleSystemComponent.FParticleEventKismetData> KismetEvents
     {
@@ -1556,7 +1474,7 @@ public partial class ParticleSystemComponent : BmSDK.Engine.PrimitiveComponent, 
     }
 
     /// <summary>
-    /// StructProperty: ReleaseResourcesFence
+    /// Command fence used to shut down properly
     /// </summary>
     public unsafe System.IntPtr ReleaseResourcesFence
     {
@@ -1565,7 +1483,7 @@ public partial class ParticleSystemComponent : BmSDK.Engine.PrimitiveComponent, 
     }
 
     /// <summary>
-    /// FloatProperty: CustomTimeDilation
+    /// Scales DeltaTime in UParticleSystemComponent::Tick(...)
     /// </summary>
     public unsafe float CustomTimeDilation
     {
@@ -1574,7 +1492,7 @@ public partial class ParticleSystemComponent : BmSDK.Engine.PrimitiveComponent, 
     }
 
     /// <summary>
-    /// FloatProperty: EmitterDelay
+    /// This is created at start up and then added to each emitter
     /// </summary>
     public unsafe float EmitterDelay
     {
@@ -1582,9 +1500,6 @@ public partial class ParticleSystemComponent : BmSDK.Engine.PrimitiveComponent, 
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 680); }
     }
 
-    /// <summary>
-    /// DelegateProperty: __OnSystemFinished__Delegate
-    /// </summary>
     public unsafe System.IntPtr __OnSystemFinished__Delegate
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<System.IntPtr>(Ptr + 684); }

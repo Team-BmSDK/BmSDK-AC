@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RHudExtensionRoomName<br/>
-/// (size = 140)
-/// (flags = 18)
-/// </summary>
 public partial class RHudExtensionRoomName : BmSDK.BmGame.RHudExtension, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RHudExtensionRoomName : BmSDK.BmGame.RHudExtension, BmSDK.I
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_ShowRoomName;
-    /// <summary>
-    /// Function: ShowRoomName
-    /// </summary>
     public unsafe virtual void ShowRoomName(BmSDK.FString roomName, BmSDK.TArray<BmSDK.FString> RiddleList)
     {
         if (__fn_ShowRoomName?.IsValid != true) __fn_ShowRoomName = this.FindFunction("ShowRoomName", true);
@@ -94,9 +83,6 @@ public partial class RHudExtensionRoomName : BmSDK.BmGame.RHudExtension, BmSDK.I
     }
 
     private static BmSDK.Function __fn_TriggerRoomName;
-    /// <summary>
-    /// Function: TriggerRoomName
-    /// </summary>
     public unsafe virtual void TriggerRoomName(BmSDK.FString roomName)
     {
         if (__fn_TriggerRoomName?.IsValid != true) __fn_TriggerRoomName = this.FindFunction("TriggerRoomName", true);
@@ -108,9 +94,6 @@ public partial class RHudExtensionRoomName : BmSDK.BmGame.RHudExtension, BmSDK.I
     }
 
     private static BmSDK.FName __name_Close;
-    /// <summary>
-    /// Function: Close
-    /// </summary>
     public unsafe override void Close()
     {
         if (__name_Close.Index == 0) __name_Close = new("Close");
@@ -121,9 +104,6 @@ public partial class RHudExtensionRoomName : BmSDK.BmGame.RHudExtension, BmSDK.I
     }
 
     private static BmSDK.FName __name_Init;
-    /// <summary>
-    /// Function: Init
-    /// </summary>
     public unsafe override bool Init(BmSDK.BmGame.RPlayerController _RPC, BmSDK.FString _ExtensionName, BmSDK.FString _ExtensionPath)
     {
         if (__name_Init.Index == 0) __name_Init = new("Init");
@@ -136,18 +116,12 @@ public partial class RHudExtensionRoomName : BmSDK.BmGame.RHudExtension, BmSDK.I
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 28);
     }
 
-    /// <summary>
-    /// ObjectProperty: MovieInfo
-    /// </summary>
     public unsafe BmSDK.GFxUI.SwfMovie MovieInfo
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.GFxUI.SwfMovie>(Ptr + 132); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 132); }
     }
 
-    /// <summary>
-    /// IntProperty: NumRiddles
-    /// </summary>
     public unsafe int NumRiddles
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 136); }

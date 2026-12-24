@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// ABSTRACT Class: AnimObject<br/>
-/// (size = 80)
-/// (flags = 142606483)
-/// </summary>
 public partial class AnimObject : BmSDK.GameObject, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -74,7 +66,7 @@ public partial class AnimObject : BmSDK.GameObject, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// IntProperty: DrawWidth
+    /// For editor use.
     /// </summary>
     public unsafe int DrawWidth
     {
@@ -83,7 +75,7 @@ public partial class AnimObject : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// IntProperty: DrawHeight
+    /// for editor use
     /// </summary>
     public unsafe int DrawHeight
     {
@@ -92,7 +84,7 @@ public partial class AnimObject : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// IntProperty: NodePosX
+    /// for editor use.
     /// </summary>
     public unsafe int NodePosX
     {
@@ -101,7 +93,7 @@ public partial class AnimObject : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// IntProperty: NodePosY
+    /// For editor use.
     /// </summary>
     public unsafe int NodePosY
     {
@@ -110,7 +102,7 @@ public partial class AnimObject : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// IntProperty: OutDrawY
+    /// for editor use.
     /// </summary>
     public unsafe int OutDrawY
     {
@@ -119,7 +111,8 @@ public partial class AnimObject : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StrProperty: CategoryDesc
+    /// Editor category for this object. Determines which animtree submenu this object
+    /// should be placed in
     /// </summary>
     public unsafe BmSDK.FString CategoryDesc
     {
@@ -128,7 +121,7 @@ public partial class AnimObject : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ComponentProperty: SkelComponent
+    /// SkeletalMeshComponent owner
     /// </summary>
     public unsafe BmSDK.Engine.SkeletalMeshComponent SkelComponent
     {

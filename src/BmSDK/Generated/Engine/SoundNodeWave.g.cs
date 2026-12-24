@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: SoundNodeWave<br/>
-/// (size = 452)
-/// (flags = 134223026)
+/// Sound node that contains sample data
 /// </summary>
 public partial class SoundNodeWave : BmSDK.Engine.SoundNode, BmSDK.IGameObject
 {
@@ -79,7 +74,7 @@ public partial class SoundNodeWave : BmSDK.Engine.SoundNode, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// IntProperty: CompressionQuality
+    /// Platform agnostic compression quality. 1..100 with 1 being best compression and 100 being best quality
     /// </summary>
     public unsafe int CompressionQuality
     {
@@ -88,7 +83,7 @@ public partial class SoundNodeWave : BmSDK.Engine.SoundNode, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bForceRealTimeDecompression
+    /// If set, forces wave data to be decompressed during playback instead of upfront on platforms that have a choice.
     /// </summary>
     public unsafe bool bForceRealTimeDecompression
     {
@@ -97,7 +92,7 @@ public partial class SoundNodeWave : BmSDK.Engine.SoundNode, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bLoopingSound
+    /// If set, the compressor does everything required to make this a seamlessly looping sound
     /// </summary>
     public unsafe bool bLoopingSound
     {
@@ -106,7 +101,7 @@ public partial class SoundNodeWave : BmSDK.Engine.SoundNode, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bDynamicResource
+    /// Whether to free the resource data after it has been uploaded to the hardware
     /// </summary>
     public unsafe bool bDynamicResource
     {
@@ -115,7 +110,7 @@ public partial class SoundNodeWave : BmSDK.Engine.SoundNode, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bUseTTS
+    /// Set to true to speak SpokenText using TTS
     /// </summary>
     public unsafe bool bUseTTS
     {
@@ -123,9 +118,6 @@ public partial class SoundNodeWave : BmSDK.Engine.SoundNode, BmSDK.IGameObject
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 64); var newMask = value ? (currentMask | 8) : (currentMask & ~8); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 64); }
     }
 
-    /// <summary>
-    /// BoolProperty: bLinearRollOff
-    /// </summary>
     public unsafe bool bLinearRollOff
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 64) & 16) != 0; }
@@ -133,7 +125,7 @@ public partial class SoundNodeWave : BmSDK.Engine.SoundNode, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bProcedural
+    /// Set to true for programmatically-generated, streamed audio. Not used from the editor; you should use SoundNodeWaveStreaming.uc for this.
     /// </summary>
     public unsafe bool bProcedural
     {
@@ -142,7 +134,7 @@ public partial class SoundNodeWave : BmSDK.Engine.SoundNode, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bMature
+    /// TRUE if this sound is considered to contain mature content.
     /// </summary>
     public unsafe bool bMature
     {
@@ -151,7 +143,7 @@ public partial class SoundNodeWave : BmSDK.Engine.SoundNode, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bManualWordWrap
+    /// TRUE if the subtitles have been split manually.
     /// </summary>
     public unsafe bool bManualWordWrap
     {
@@ -159,9 +151,6 @@ public partial class SoundNodeWave : BmSDK.Engine.SoundNode, BmSDK.IGameObject
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 64); var newMask = value ? (currentMask | 128) : (currentMask & ~128); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 64); }
     }
 
-    /// <summary>
-    /// BoolProperty: bDataIsStreamed
-    /// </summary>
     public unsafe bool bDataIsStreamed
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 64) & 256) != 0; }
@@ -169,7 +158,7 @@ public partial class SoundNodeWave : BmSDK.Engine.SoundNode, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ByteProperty: TTSSpeaker
+    /// Speaker to use for TTS
     /// </summary>
     public unsafe BmSDK.Engine.AudioDevice.ETTSSpeaker TTSSpeaker
     {
@@ -178,7 +167,7 @@ public partial class SoundNodeWave : BmSDK.Engine.SoundNode, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ByteProperty: DecompressionType
+    /// Type of buffer this wave uses. Set once on load
     /// </summary>
     public unsafe BmSDK.Engine.SoundNodeWave.EDecompressionType DecompressionType
     {
@@ -187,7 +176,7 @@ public partial class SoundNodeWave : BmSDK.Engine.SoundNode, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StrProperty: SpokenText
+    /// A localized version of the text that is actually spoken in the audio.
     /// </summary>
     public unsafe BmSDK.FString SpokenText
     {
@@ -195,45 +184,30 @@ public partial class SoundNodeWave : BmSDK.Engine.SoundNode, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 72); }
     }
 
-    /// <summary>
-    /// FloatProperty: VolumeDB
-    /// </summary>
     public unsafe float VolumeDB
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 84); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 84); }
     }
 
-    /// <summary>
-    /// FloatProperty: MinRange
-    /// </summary>
     public unsafe float MinRange
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 88); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 88); }
     }
 
-    /// <summary>
-    /// FloatProperty: MaxRange
-    /// </summary>
     public unsafe float MaxRange
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 92); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 92); }
     }
 
-    /// <summary>
-    /// IntProperty: DialogPriority
-    /// </summary>
     public unsafe int DialogPriority
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 96); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 96); }
     }
 
-    /// <summary>
-    /// IntProperty: DialogMode
-    /// </summary>
     public unsafe int DialogMode
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 100); }
@@ -241,7 +215,7 @@ public partial class SoundNodeWave : BmSDK.Engine.SoundNode, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: Volume
+    /// Playback volume of sound 0 to 1
     /// </summary>
     public unsafe float Volume
     {
@@ -250,7 +224,7 @@ public partial class SoundNodeWave : BmSDK.Engine.SoundNode, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: Pitch
+    /// Playback pitch for sound 0.4 to 2.0
     /// </summary>
     public unsafe float Pitch
     {
@@ -259,7 +233,7 @@ public partial class SoundNodeWave : BmSDK.Engine.SoundNode, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: Duration
+    /// Duration of sound in seconds.
     /// </summary>
     public unsafe float Duration
     {
@@ -268,7 +242,7 @@ public partial class SoundNodeWave : BmSDK.Engine.SoundNode, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// IntProperty: NumChannels
+    /// Number of channels of multichannel data; 1 or 2 for regular mono and stereo files
     /// </summary>
     public unsafe int NumChannels
     {
@@ -277,7 +251,7 @@ public partial class SoundNodeWave : BmSDK.Engine.SoundNode, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// IntProperty: SampleRate
+    /// Cached sample rate for displaying in the tools
     /// </summary>
     public unsafe int SampleRate
     {
@@ -286,7 +260,7 @@ public partial class SoundNodeWave : BmSDK.Engine.SoundNode, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: ChannelOffsets
+    /// Offsets into the bulk data for the source wav data
     /// </summary>
     public unsafe BmSDK.TArray<int> ChannelOffsets
     {
@@ -295,7 +269,7 @@ public partial class SoundNodeWave : BmSDK.Engine.SoundNode, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: ChannelSizes
+    /// Sizes of the bulk data for the source wav data
     /// </summary>
     public unsafe BmSDK.TArray<int> ChannelSizes
     {
@@ -304,13 +278,13 @@ public partial class SoundNodeWave : BmSDK.Engine.SoundNode, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StructProperty: RawData
+    /// Uncompressed wav data 16 bit in mono or stereo - stereo not allowed for multichannel data
     /// </summary>
     public unsafe ref BmSDK.GameObject.FUntypedBulkData_Mirror RawData
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FUntypedBulkData_Mirror>(Ptr + 148);
 
     /// <summary>
-    /// StructProperty: VorbisDecompressor
+    /// Async worker that decompresses the vorbis data on a different thread
     /// </summary>
     public unsafe System.IntPtr VorbisDecompressor
     {
@@ -319,7 +293,7 @@ public partial class SoundNodeWave : BmSDK.Engine.SoundNode, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StructProperty: RawPCMData
+    /// Pointer to 16 bit PCM data - used to decompress data to and preview sounds
     /// </summary>
     public unsafe System.IntPtr RawPCMData
     {
@@ -328,7 +302,7 @@ public partial class SoundNodeWave : BmSDK.Engine.SoundNode, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// IntProperty: RawPCMDataSize
+    /// Size of RawPCMData, or what RawPCMData would be if the sound was fully decompressed
     /// </summary>
     public unsafe int RawPCMDataSize
     {
@@ -337,25 +311,25 @@ public partial class SoundNodeWave : BmSDK.Engine.SoundNode, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StructProperty: CompressedPCData
+    /// Cached ogg vorbis data.
     /// </summary>
     public unsafe ref BmSDK.GameObject.FUntypedBulkData_Mirror CompressedPCData
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FUntypedBulkData_Mirror>(Ptr + 204);
 
     /// <summary>
-    /// StructProperty: CompressedXbox360Data
+    /// Cached cooked Xbox 360 data to speed up iteration times.
     /// </summary>
     public unsafe ref BmSDK.GameObject.FUntypedBulkData_Mirror CompressedXbox360Data
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FUntypedBulkData_Mirror>(Ptr + 248);
 
     /// <summary>
-    /// StructProperty: CompressedPS3Data
+    /// Cached cooked PS3 data to speed up iteration times.
     /// </summary>
     public unsafe ref BmSDK.GameObject.FUntypedBulkData_Mirror CompressedPS3Data
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FUntypedBulkData_Mirror>(Ptr + 292);
 
     /// <summary>
-    /// IntProperty: ResourceID
+    /// Resource index to cross reference with buffers
     /// </summary>
     public unsafe int ResourceID
     {
@@ -364,7 +338,7 @@ public partial class SoundNodeWave : BmSDK.Engine.SoundNode, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// IntProperty: ResourceSize
+    /// Size of resource copied from the bulk data
     /// </summary>
     public unsafe int ResourceSize
     {
@@ -373,7 +347,7 @@ public partial class SoundNodeWave : BmSDK.Engine.SoundNode, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StructProperty: ResourceData
+    /// Memory containing the data copied from the compressed bulk data
     /// </summary>
     public unsafe System.IntPtr ResourceData
     {
@@ -382,7 +356,8 @@ public partial class SoundNodeWave : BmSDK.Engine.SoundNode, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: Subtitles
+    /// Subtitle cues. If empty, use SpokenText as the subtitle. Will often be empty,
+    /// as the contents of the subtitle is commonly identical to what is spoken.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.EngineTypes.FSubtitleCue> Subtitles
     {
@@ -391,7 +366,7 @@ public partial class SoundNodeWave : BmSDK.Engine.SoundNode, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StrProperty: Comment
+    /// Provides contextual information for the sound to the translator.
     /// </summary>
     public unsafe BmSDK.FString Comment
     {
@@ -399,9 +374,6 @@ public partial class SoundNodeWave : BmSDK.Engine.SoundNode, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 360); }
     }
 
-    /// <summary>
-    /// StrProperty: Effect
-    /// </summary>
     public unsafe BmSDK.FString Effect
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 372); }
@@ -409,7 +381,8 @@ public partial class SoundNodeWave : BmSDK.Engine.SoundNode, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: LocalizedSubtitles
+    /// The array of the subtitles for each language. Generated at cook time.
+    /// The index for a specific language extenstion can be retrieved via the Localization_GetLanguageExtensionIndex function in UnMisc.cpp.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.EngineTypes.FLocalizedSubtitle> LocalizedSubtitles
     {
@@ -417,27 +390,18 @@ public partial class SoundNodeWave : BmSDK.Engine.SoundNode, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 384); }
     }
 
-    /// <summary>
-    /// NameProperty: StreamFilenameURL
-    /// </summary>
     public unsafe BmSDK.FName StreamFilenameURL
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 396); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 396); }
     }
 
-    /// <summary>
-    /// StrProperty: FaceFXGroupName
-    /// </summary>
     public unsafe BmSDK.FString FaceFXGroupName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 404); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 404); }
     }
 
-    /// <summary>
-    /// StrProperty: FaceFXAnimName
-    /// </summary>
     public unsafe BmSDK.FString FaceFXAnimName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 416); }
@@ -445,7 +409,7 @@ public partial class SoundNodeWave : BmSDK.Engine.SoundNode, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StrProperty: SourceFilePath
+    /// Path to the resource used to construct this sound node wave
     /// </summary>
     public unsafe BmSDK.FString SourceFilePath
     {
@@ -454,7 +418,7 @@ public partial class SoundNodeWave : BmSDK.Engine.SoundNode, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StrProperty: SourceFileTimestamp
+    /// Date/Time-stamp of the file from the last import
     /// </summary>
     public unsafe BmSDK.FString SourceFileTimestamp
     {
@@ -462,9 +426,6 @@ public partial class SoundNodeWave : BmSDK.Engine.SoundNode, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 440); }
     }
 
-    /// <summary>
-    /// Enum: EDecompressionType
-    /// </summary>
     public enum EDecompressionType : byte
     {
         DTYPE_Setup = 0,

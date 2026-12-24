@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RAnimNotify_BeginFixGroup<br/>
-/// (size = 52)
-/// (flags = 134230162)
-/// </summary>
 public partial class RAnimNotify_BeginFixGroup : BmSDK.Engine.AnimNotify, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,9 +70,6 @@ public partial class RAnimNotify_BeginFixGroup : BmSDK.Engine.AnimNotify, BmSDK.
         where TComponent : class, Framework.IScriptComponent<RAnimNotify_BeginFixGroup>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// NameProperty: GroupName
-    /// </summary>
     public unsafe BmSDK.FName GroupName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 44); }

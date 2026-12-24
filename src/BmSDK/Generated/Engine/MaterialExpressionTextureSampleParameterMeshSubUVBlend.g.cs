@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: MaterialExpressionTextureSampleParameterMeshSubUVBlend<br/>
-/// (size = 136)
-/// (flags = 134226066)
-/// </summary>
 public partial class MaterialExpressionTextureSampleParameterMeshSubUVBlend : BmSDK.Engine.MaterialExpressionTextureSampleParameterMeshSubUV, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

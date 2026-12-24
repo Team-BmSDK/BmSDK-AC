@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: DOFAndBloomEffect<br/>
-/// (size = 160)
-/// (flags = 134217874)
+/// Depth of Field post process effect
 /// </summary>
 public partial class DOFAndBloomEffect : BmSDK.Engine.DOFEffect, BmSDK.IGameObject
 {
@@ -79,7 +74,7 @@ public partial class DOFAndBloomEffect : BmSDK.Engine.DOFEffect, BmSDK.IGameObje
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// FloatProperty: BloomScale
+    /// A scale applied to blooming colors.
     /// </summary>
     public unsafe float BloomScale
     {
@@ -88,7 +83,7 @@ public partial class DOFAndBloomEffect : BmSDK.Engine.DOFEffect, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// FloatProperty: BloomThreshold
+    /// Any component of a pixel's color must be larger than this to contribute bloom.
     /// </summary>
     public unsafe float BloomThreshold
     {
@@ -97,13 +92,15 @@ public partial class DOFAndBloomEffect : BmSDK.Engine.DOFEffect, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// StructProperty: BloomTint
+    /// Multiplies against the bloom color.
     /// </summary>
     public unsafe ref BmSDK.GameObject.FColor BloomTint
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FColor>(Ptr + 140);
 
     /// <summary>
-    /// FloatProperty: BloomScreenBlendThreshold
+    /// Scene color luminance must be less than this to receive bloom.
+    /// This behaves like Photoshop's screen blend mode and prevents over-saturation from adding bloom to already bright areas.
+    /// The default value of 1 means that a pixel with a luminance of 1 won't receive any bloom, but a pixel with a luminance of .5 will receive half bloom.
     /// </summary>
     public unsafe float BloomScreenBlendThreshold
     {
@@ -112,7 +109,7 @@ public partial class DOFAndBloomEffect : BmSDK.Engine.DOFEffect, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// FloatProperty: SceneMultiplier
+    /// A multiplier applied to all reads of scene color.
     /// </summary>
     public unsafe float SceneMultiplier
     {
@@ -121,7 +118,7 @@ public partial class DOFAndBloomEffect : BmSDK.Engine.DOFEffect, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// FloatProperty: BlurBloomKernelSize
+    /// the radius of the bloom effect 0..64
     /// </summary>
     public unsafe float BlurBloomKernelSize
     {
@@ -129,27 +126,18 @@ public partial class DOFAndBloomEffect : BmSDK.Engine.DOFEffect, BmSDK.IGameObje
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 152); }
     }
 
-    /// <summary>
-    /// BoolProperty: bEnableSeparateBloom
-    /// </summary>
     public unsafe bool bEnableSeparateBloom
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 156) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 156); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 156); }
     }
 
-    /// <summary>
-    /// BoolProperty: bEnableReferenceDOF
-    /// </summary>
     public unsafe bool bEnableReferenceDOF
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 156) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 156); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 156); }
     }
 
-    /// <summary>
-    /// BoolProperty: bEnableDepthOfFieldHQ
-    /// </summary>
     public unsafe bool bEnableDepthOfFieldHQ
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 156) & 4) != 0; }

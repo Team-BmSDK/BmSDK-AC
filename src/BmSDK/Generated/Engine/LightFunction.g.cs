@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: LightFunction<br/>
-/// (size = 64)
-/// (flags = 134230162)
-/// </summary>
 public partial class LightFunction : BmSDK.GameObject, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,23 +70,18 @@ public partial class LightFunction : BmSDK.GameObject, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<LightFunction>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// ObjectProperty: SourceMaterial
-    /// </summary>
     public unsafe BmSDK.Engine.MaterialInterface SourceMaterial
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.MaterialInterface>(Ptr + 44); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 44); }
     }
 
-    /// <summary>
-    /// StructProperty: Scale
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 Scale
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 48);
 
     /// <summary>
-    /// FloatProperty: DisabledBrightness
+    /// Brightness factor applied to the light when the light function is specified but disabled, for example in scene captures that use SceneCapView_LitNoShadows.
+    /// This should be set to the average brightness of the light function material's emissive input, which should be between 0 and 1.
     /// </summary>
     public unsafe float DisabledBrightness
     {

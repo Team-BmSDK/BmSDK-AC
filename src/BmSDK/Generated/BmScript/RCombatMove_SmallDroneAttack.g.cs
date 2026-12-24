@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RCombatMove_SmallDroneAttack<br/>
-/// (size = 640)
-/// (flags = 8388626)
-/// </summary>
 public partial class RCombatMove_SmallDroneAttack : BmSDK.BmGame.RCombatMove_VillainCloseAttack, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RCombatMove_SmallDroneAttack : BmSDK.BmGame.RCombatMove_Vil
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_DamagePawn;
-    /// <summary>
-    /// Function: DamagePawn
-    /// </summary>
     public unsafe override BmSDK.BmGame.RPawnCombat.DamageResult DamagePawn(BmSDK.BmGame.RPawnCombat DamageReceiver)
     {
         if (__name_DamagePawn.Index == 0) __name_DamagePawn = new("DamagePawn");
@@ -93,9 +82,6 @@ public partial class RCombatMove_SmallDroneAttack : BmSDK.BmGame.RCombatMove_Vil
     }
 
     private static BmSDK.FName __name_DamageCollisionBetween;
-    /// <summary>
-    /// Function: DamageCollisionBetween
-    /// </summary>
     public unsafe override void DamageCollisionBetween(BmSDK.BmGame.RPawnCombat Pawn1, BmSDK.BmGame.RPawnCombat Pawn2, System.Numerics.Vector3 DamageDir)
     {
         if (__name_DamageCollisionBetween.Index == 0) __name_DamageCollisionBetween = new("DamageCollisionBetween");
@@ -109,9 +95,6 @@ public partial class RCombatMove_SmallDroneAttack : BmSDK.BmGame.RCombatMove_Vil
     }
 
     private static BmSDK.FName __name_GetDamageAmount;
-    /// <summary>
-    /// Function: GetDamageAmount
-    /// </summary>
     public unsafe override float GetDamageAmount()
     {
         if (__name_GetDamageAmount.Index == 0) __name_GetDamageAmount = new("GetDamageAmount");
@@ -122,9 +105,6 @@ public partial class RCombatMove_SmallDroneAttack : BmSDK.BmGame.RCombatMove_Vil
     }
 
     private static BmSDK.FName __name_GetHitPS;
-    /// <summary>
-    /// Function: GetHitPS
-    /// </summary>
     public unsafe override BmSDK.Engine.ParticleSystem GetHitPS()
     {
         if (__name_GetHitPS.Index == 0) __name_GetHitPS = new("GetHitPS");
@@ -135,9 +115,6 @@ public partial class RCombatMove_SmallDroneAttack : BmSDK.BmGame.RCombatMove_Vil
     }
 
     private static BmSDK.FName __name_ChooseAttack;
-    /// <summary>
-    /// Function: ChooseAttack
-    /// </summary>
     public unsafe override void ChooseAttack()
     {
         if (__name_ChooseAttack.Index == 0) __name_ChooseAttack = new("ChooseAttack");
@@ -148,9 +125,6 @@ public partial class RCombatMove_SmallDroneAttack : BmSDK.BmGame.RCombatMove_Vil
     }
 
     private static BmSDK.FName __name_Initialise;
-    /// <summary>
-    /// Function: Initialise
-    /// </summary>
     public unsafe override void Initialise()
     {
         if (__name_Initialise.Index == 0) __name_Initialise = new("Initialise");
@@ -160,9 +134,6 @@ public partial class RCombatMove_SmallDroneAttack : BmSDK.BmGame.RCombatMove_Vil
         return;
     }
 
-    /// <summary>
-    /// FloatProperty: CloseAttackRange
-    /// </summary>
     public unsafe float CloseAttackRange
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 636); }

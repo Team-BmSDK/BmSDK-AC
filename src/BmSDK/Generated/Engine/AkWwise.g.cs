@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// ABSTRACT Class: AkWwise<br/>
-/// (size = 68)
-/// (flags = 134217875)
-/// </summary>
 public partial class AkWwise : BmSDK.GameObject, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -74,9 +66,6 @@ public partial class AkWwise : BmSDK.GameObject, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_FullReset;
-    /// <summary>
-    /// Function: FullReset
-    /// </summary>
     public unsafe static void FullReset()
     {
         if (__fn_FullReset?.IsValid != true) __fn_FullReset = StaticClass().DefaultObject.FindFunction("FullReset", true);
@@ -94,9 +83,6 @@ public partial class AkWwise : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_ResetSurveillanceDialogue;
-    /// <summary>
-    /// Function: ResetSurveillanceDialogue
-    /// </summary>
     public unsafe static void ResetSurveillanceDialogue()
     {
         if (__fn_ResetSurveillanceDialogue?.IsValid != true) __fn_ResetSurveillanceDialogue = StaticClass().DefaultObject.FindFunction("ResetSurveillanceDialogue", true);
@@ -114,9 +100,6 @@ public partial class AkWwise : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_NotifySurveillanceDialogue;
-    /// <summary>
-    /// Function: NotifySurveillanceDialogue
-    /// </summary>
     public unsafe static void NotifySurveillanceDialogue(BmSDK.Engine.Actor Speaker, float SurvRange, int SurvConversation = default)
     {
         if (__fn_NotifySurveillanceDialogue?.IsValid != true) __fn_NotifySurveillanceDialogue = StaticClass().DefaultObject.FindFunction("NotifySurveillanceDialogue", true);
@@ -137,9 +120,6 @@ public partial class AkWwise : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_StartCustomAudioEvent;
-    /// <summary>
-    /// Function: StartCustomAudioEvent
-    /// </summary>
     public unsafe static BmSDK.Engine.AkWwise.FAkSoundHandle StartCustomAudioEvent(BmSDK.Engine.Actor Parent, BmSDK.FString EventName)
     {
         if (__fn_StartCustomAudioEvent?.IsValid != true) __fn_StartCustomAudioEvent = StaticClass().DefaultObject.FindFunction("StartCustomAudioEvent", true);
@@ -159,9 +139,6 @@ public partial class AkWwise : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_UnregisterMusicCallback;
-    /// <summary>
-    /// Function: UnregisterMusicCallback
-    /// </summary>
     public unsafe static void UnregisterMusicCallback(BmSDK.GameObject CallbackOwner)
     {
         if (__fn_UnregisterMusicCallback?.IsValid != true) __fn_UnregisterMusicCallback = StaticClass().DefaultObject.FindFunction("UnregisterMusicCallback", true);
@@ -180,9 +157,6 @@ public partial class AkWwise : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_RegisterMusicCallback;
-    /// <summary>
-    /// Function: RegisterMusicCallback
-    /// </summary>
     public unsafe static bool RegisterMusicCallback(int CallbackFlags, System.IntPtr MusicCallbackDelegate, bool UnregisterOnStop = default)
     {
         if (__fn_RegisterMusicCallback?.IsValid != true) __fn_RegisterMusicCallback = StaticClass().DefaultObject.FindFunction("RegisterMusicCallback", true);
@@ -203,9 +177,6 @@ public partial class AkWwise : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_SetMusicGameplayState;
-    /// <summary>
-    /// Function: SetMusicGameplayState
-    /// </summary>
     public unsafe static void SetMusicGameplayState(BmSDK.FString GameplayName)
     {
         if (__fn_SetMusicGameplayState?.IsValid != true) __fn_SetMusicGameplayState = StaticClass().DefaultObject.FindFunction("SetMusicGameplayState", true);
@@ -224,9 +195,6 @@ public partial class AkWwise : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_CancelAudioCallbacks;
-    /// <summary>
-    /// Function: CancelAudioCallbacks
-    /// </summary>
     public unsafe static void CancelAudioCallbacks(BmSDK.GameObject OwnerObject)
     {
         if (__fn_CancelAudioCallbacks?.IsValid != true) __fn_CancelAudioCallbacks = StaticClass().DefaultObject.FindFunction("CancelAudioCallbacks", true);
@@ -245,9 +213,6 @@ public partial class AkWwise : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_IsSoundHandleValid;
-    /// <summary>
-    /// Function: IsSoundHandleValid
-    /// </summary>
     public unsafe static bool IsSoundHandleValid(out BmSDK.Engine.AkWwise.FAkSoundHandle SoundHandleToTest)
     {
         if (__fn_IsSoundHandleValid?.IsValid != true) __fn_IsSoundHandleValid = StaticClass().DefaultObject.FindFunction("IsSoundHandleValid", true);
@@ -266,9 +231,6 @@ public partial class AkWwise : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_StartCollisionAudioEvent;
-    /// <summary>
-    /// Function: StartCollisionAudioEvent
-    /// </summary>
     public unsafe static void StartCollisionAudioEvent(BmSDK.Engine.AkEvent CollisionEvent, BmSDK.Engine.Actor CollidingActor, System.Numerics.Vector3 CollisionPosition, float CollisionVelocity, float CollisionStrength)
     {
         if (__fn_StartCollisionAudioEvent?.IsValid != true) __fn_StartCollisionAudioEvent = StaticClass().DefaultObject.FindFunction("StartCollisionAudioEvent", true);
@@ -291,9 +253,6 @@ public partial class AkWwise : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_SetGlobalAudioState;
-    /// <summary>
-    /// Function: SetGlobalAudioState
-    /// </summary>
     public unsafe static void SetGlobalAudioState(BmSDK.Engine.AkStateName StateName)
     {
         if (__fn_SetGlobalAudioState?.IsValid != true) __fn_SetGlobalAudioState = StaticClass().DefaultObject.FindFunction("SetGlobalAudioState", true);
@@ -312,9 +271,6 @@ public partial class AkWwise : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_SetGlobalStickyParameterEx;
-    /// <summary>
-    /// Function: SetGlobalStickyParameterEx
-    /// </summary>
     public unsafe static void SetGlobalStickyParameterEx(BmSDK.Engine.AkParameterName ParamName, float ParamValue, float NewReleaseValue, float NewReleaseTime, float NewSustainTime, float NewAttackTime, bool AllowPause)
     {
         if (__fn_SetGlobalStickyParameterEx?.IsValid != true) __fn_SetGlobalStickyParameterEx = StaticClass().DefaultObject.FindFunction("SetGlobalStickyParameterEx", true);
@@ -339,9 +295,6 @@ public partial class AkWwise : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_SetGlobalStickyParameter;
-    /// <summary>
-    /// Function: SetGlobalStickyParameter
-    /// </summary>
     public unsafe static void SetGlobalStickyParameter(BmSDK.Engine.AkParameterName ParamName, float ParamValue)
     {
         if (__fn_SetGlobalStickyParameter?.IsValid != true) __fn_SetGlobalStickyParameter = StaticClass().DefaultObject.FindFunction("SetGlobalStickyParameter", true);
@@ -361,9 +314,6 @@ public partial class AkWwise : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_SetGlobalAudioParameter;
-    /// <summary>
-    /// Function: SetGlobalAudioParameter
-    /// </summary>
     public unsafe static void SetGlobalAudioParameter(BmSDK.Engine.AkParameterName ParamName, float ParamValue)
     {
         if (__fn_SetGlobalAudioParameter?.IsValid != true) __fn_SetGlobalAudioParameter = StaticClass().DefaultObject.FindFunction("SetGlobalAudioParameter", true);
@@ -383,9 +333,6 @@ public partial class AkWwise : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_StopGlobalAudioEvent;
-    /// <summary>
-    /// Function: StopGlobalAudioEvent
-    /// </summary>
     public unsafe static void StopGlobalAudioEvent(out BmSDK.Engine.AkWwise.FAkSoundHandle SoundHandle, bool QuickStop = default)
     {
         if (__fn_StopGlobalAudioEvent?.IsValid != true) __fn_StopGlobalAudioEvent = StaticClass().DefaultObject.FindFunction("StopGlobalAudioEvent", true);
@@ -405,9 +352,6 @@ public partial class AkWwise : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_StartGlobalAudioEvent;
-    /// <summary>
-    /// Function: StartGlobalAudioEvent
-    /// </summary>
     public unsafe static BmSDK.Engine.AkWwise.FAkSoundHandle StartGlobalAudioEvent(BmSDK.Engine.AkEvent AudioEvent, BmSDK.Engine.AkWwise.EGlobalAudioSourceID GlobalSource, System.IntPtr SoundCallbackDelegate = default, int SoundCallbackFlags = default)
     {
         if (__fn_StartGlobalAudioEvent?.IsValid != true) __fn_StartGlobalAudioEvent = StaticClass().DefaultObject.FindFunction("StartGlobalAudioEvent", true);
@@ -429,9 +373,6 @@ public partial class AkWwise : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_AkMusicCallback;
-    /// <summary>
-    /// Function: AkMusicCallback
-    /// </summary>
     public unsafe virtual void AkMusicCallback(int CallbackFlags, int MarkerID)
     {
         if (__name_AkMusicCallback.Index == 0) __name_AkMusicCallback = new("AkMusicCallback");
@@ -443,18 +384,12 @@ public partial class AkWwise : BmSDK.GameObject, BmSDK.IGameObject
         return;
     }
 
-    /// <summary>
-    /// DelegateProperty: __AkSoundCallback__Delegate
-    /// </summary>
     public unsafe System.IntPtr __AkSoundCallback__Delegate
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<System.IntPtr>(Ptr + 44); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 44); }
     }
 
-    /// <summary>
-    /// DelegateProperty: __AkMusicCallback__Delegate
-    /// </summary>
     public unsafe System.IntPtr __AkMusicCallback__Delegate
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<System.IntPtr>(Ptr + 56); }
@@ -462,9 +397,6 @@ public partial class AkWwise : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_AkSoundCallback;
-    /// <summary>
-    /// Function: AkSoundCallback
-    /// </summary>
     public unsafe virtual void AkSoundCallback(int CallbackFlags, BmSDK.Engine.AkWwise.FAkSoundHandle SoundHandle, int MarkerID)
     {
         if (__name_AkSoundCallback.Index == 0) __name_AkSoundCallback = new("AkSoundCallback");
@@ -477,78 +409,51 @@ public partial class AkWwise : BmSDK.GameObject, BmSDK.IGameObject
         return;
     }
 
-    /// <summary>
-    /// Struct: FAkPhysicsInfo
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 32)]
     public partial record struct FAkPhysicsInfo
     {
-        /// <summary>
-        /// ObjectProperty: ImpactSound
-        /// </summary>
         public unsafe BmSDK.Engine.AkEvent ImpactSound
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AkEvent>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// ObjectProperty: CollapseSound
-        /// </summary>
         public unsafe BmSDK.Engine.AkEvent CollapseSound
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AkEvent>(Ptr + 4); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 4); }; }
         }
 
-        /// <summary>
-        /// ObjectProperty: SlideSound
-        /// </summary>
         public unsafe BmSDK.Engine.AkEvent SlideSound
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AkEvent>(Ptr + 8); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 8); }; }
         }
 
-        /// <summary>
-        /// ObjectProperty: RollSound
-        /// </summary>
         public unsafe BmSDK.Engine.AkEvent RollSound
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AkEvent>(Ptr + 12); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 12); }; }
         }
 
-        /// <summary>
-        /// ObjectProperty: FlapSound
-        /// </summary>
         public unsafe BmSDK.Engine.AkEvent FlapSound
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AkEvent>(Ptr + 16); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 16); }; }
         }
 
-        /// <summary>
-        /// ObjectProperty: ParticleSound
-        /// </summary>
         public unsafe BmSDK.Engine.AkEvent ParticleSound
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AkEvent>(Ptr + 20); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 20); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: InstantaneousTimeout
-        /// </summary>
         public unsafe float InstantaneousTimeout
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 24); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 24); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: ContinuousTimeout
-        /// </summary>
         public unsafe float ContinuousTimeout
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 28); }; }
@@ -556,9 +461,6 @@ public partial class AkWwise : BmSDK.GameObject, BmSDK.IGameObject
         }
     }
 
-    /// <summary>
-    /// Enum: EAkPhysicsNotifyType
-    /// </summary>
     public enum EAkPhysicsNotifyType : byte
     {
         AK_PHYS_NOTIFY_IMPACT = 0,
@@ -570,51 +472,33 @@ public partial class AkWwise : BmSDK.GameObject, BmSDK.IGameObject
         AK_PHYS_NOTIFY_MAX = 6,
     }
 
-    /// <summary>
-    /// Struct: FAkEnvelopeSettings
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 20)]
     public partial record struct FAkEnvelopeSettings
     {
-        /// <summary>
-        /// FloatProperty: SustainValue
-        /// </summary>
         public unsafe float SustainValue
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: ReleaseValue
-        /// </summary>
         public unsafe float ReleaseValue
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 4); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 4); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: AttackDuration
-        /// </summary>
         public unsafe float AttackDuration
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 8); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 8); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: SustainDuration
-        /// </summary>
         public unsafe float SustainDuration
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 12); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 12); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: ReleaseDuration
-        /// </summary>
         public unsafe float ReleaseDuration
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 16); }; }
@@ -622,9 +506,6 @@ public partial class AkWwise : BmSDK.GameObject, BmSDK.IGameObject
         }
     }
 
-    /// <summary>
-    /// Enum: EAkIOStreamPriorities
-    /// </summary>
     public enum EAkIOStreamPriorities : byte
     {
         AKIO_PRIORITY_HIGH = 0,
@@ -635,9 +516,6 @@ public partial class AkWwise : BmSDK.GameObject, BmSDK.IGameObject
         AKIO_PRIORITY_MAX = 5,
     }
 
-    /// <summary>
-    /// Enum: EDialogueHelperType
-    /// </summary>
     public enum EDialogueHelperType : byte
     {
         DialogueHelper_None = 0,
@@ -656,9 +534,6 @@ public partial class AkWwise : BmSDK.GameObject, BmSDK.IGameObject
         DialogueHelper_MAX = 13,
     }
 
-    /// <summary>
-    /// Enum: EAkGameSyncType
-    /// </summary>
     public enum EAkGameSyncType : byte
     {
         AK_GS_GENERAL = 0,
@@ -672,9 +547,6 @@ public partial class AkWwise : BmSDK.GameObject, BmSDK.IGameObject
         AK_GS_MAX = 8,
     }
 
-    /// <summary>
-    /// Enum: EGlobalAudioSourceID
-    /// </summary>
     public enum EGlobalAudioSourceID : byte
     {
         AK_INVALID_SOURCE_ID = 0,
@@ -690,9 +562,6 @@ public partial class AkWwise : BmSDK.GameObject, BmSDK.IGameObject
         AK_MAX = 10,
     }
 
-    /// <summary>
-    /// Enum: EListenerID
-    /// </summary>
     public enum EListenerID : byte
     {
         AK_LISTENER_PLAYER_1 = 0,
@@ -701,24 +570,15 @@ public partial class AkWwise : BmSDK.GameObject, BmSDK.IGameObject
         AK_LISTENER_MAX = 3,
     }
 
-    /// <summary>
-    /// Struct: FAkSourceSpatial
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 24)]
     public partial record struct FAkSourceSpatial
     {
-        /// <summary>
-        /// StructProperty: TransformedPosition
-        /// </summary>
         public unsafe System.Numerics.Vector3 TransformedPosition
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// StructProperty: TransformedOrientation
-        /// </summary>
         public unsafe System.Numerics.Vector3 TransformedOrientation
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(Ptr + 12); }; }
@@ -726,69 +586,45 @@ public partial class AkWwise : BmSDK.GameObject, BmSDK.IGameObject
         }
     }
 
-    /// <summary>
-    /// Struct: FAkEnvironmentInfo
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 36)]
     public partial record struct FAkEnvironmentInfo
     {
-        /// <summary>
-        /// StructProperty: EnvSettings
-        /// </summary>
         public unsafe BmSDK.Engine.AkWwise.FAkEnvironmentSettings EnvSettings
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AkWwise.FAkEnvironmentSettings>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: WetMixLevel
-        /// </summary>
         public unsafe float WetMixLevel
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 12); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 12); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: DryMixLevel
-        /// </summary>
         public unsafe float DryMixLevel
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 16); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 16); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: WetMixLevelAux
-        /// </summary>
         public unsafe float WetMixLevelAux
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 20); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 20); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: DryMixLevelAux
-        /// </summary>
         public unsafe float DryMixLevelAux
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 24); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 24); }; }
         }
 
-        /// <summary>
-        /// IntProperty: ListenerEnvironmentCount
-        /// </summary>
         public unsafe int ListenerEnvironmentCount
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 28); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 28); }; }
         }
 
-        /// <summary>
-        /// IntProperty: RefCount
-        /// </summary>
         public unsafe int RefCount
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 32); }; }
@@ -796,33 +632,21 @@ public partial class AkWwise : BmSDK.GameObject, BmSDK.IGameObject
         }
     }
 
-    /// <summary>
-    /// Struct: FAkEnvironmentSettings
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 12)]
     public partial record struct FAkEnvironmentSettings
     {
-        /// <summary>
-        /// ObjectProperty: EnvironmentName
-        /// </summary>
         public unsafe BmSDK.Engine.AkEnvironmentName EnvironmentName
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AkEnvironmentName>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: WetMixAdjust
-        /// </summary>
         public unsafe float WetMixAdjust
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 4); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 4); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: DryMixAdjust
-        /// </summary>
         public unsafe float DryMixAdjust
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 8); }; }
@@ -830,24 +654,15 @@ public partial class AkWwise : BmSDK.GameObject, BmSDK.IGameObject
         }
     }
 
-    /// <summary>
-    /// Struct: FAkSoundLoop
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 16)]
     public partial record struct FAkSoundLoop
     {
-        /// <summary>
-        /// ObjectProperty: SoundEvent
-        /// </summary>
         public unsafe BmSDK.Engine.AkEvent SoundEvent
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AkEvent>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// StructProperty: SoundHandle
-        /// </summary>
         public unsafe BmSDK.Engine.AkWwise.FAkSoundHandle SoundHandle
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AkWwise.FAkSoundHandle>(Ptr + 4); }; }
@@ -855,33 +670,21 @@ public partial class AkWwise : BmSDK.GameObject, BmSDK.IGameObject
         }
     }
 
-    /// <summary>
-    /// Struct: FAkSoundHandle
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 12)]
     public partial record struct FAkSoundHandle
     {
-        /// <summary>
-        /// IntProperty: EventInstanceID
-        /// </summary>
         public unsafe int EventInstanceID
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// IntProperty: OriginalEventID
-        /// </summary>
         public unsafe int OriginalEventID
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 4); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 4); }; }
         }
 
-        /// <summary>
-        /// IntProperty: SourceID
-        /// </summary>
         public unsafe int SourceID
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 8); }; }

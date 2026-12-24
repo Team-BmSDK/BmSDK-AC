@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: InterpTrackHeadTracking<br/>
-/// (size = 180)
-/// (flags = 134226066)
-/// </summary>
 public partial class InterpTrackHeadTracking : BmSDK.Engine.InterpTrack, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,7 +71,7 @@ public partial class InterpTrackHeadTracking : BmSDK.Engine.InterpTrack, BmSDK.I
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// ArrayProperty: HeadTrackingTrack
+    /// Array of keys .
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.InterpTrackHeadTracking.FHeadTrackingKey> HeadTrackingTrack
     {
@@ -88,7 +80,7 @@ public partial class InterpTrackHeadTracking : BmSDK.Engine.InterpTrack, BmSDK.I
     }
 
     /// <summary>
-    /// ArrayProperty: TrackControllerName
+    /// SkelControlLookAt name in the AnimTree of the SkeletalMesh
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.FName> TrackControllerName
     {
@@ -97,7 +89,7 @@ public partial class InterpTrackHeadTracking : BmSDK.Engine.InterpTrack, BmSDK.I
     }
 
     /// <summary>
-    /// FloatProperty: LookAtActorRadius
+    /// Will pick up actor within this radius
     /// </summary>
     public unsafe float LookAtActorRadius
     {
@@ -106,7 +98,7 @@ public partial class InterpTrackHeadTracking : BmSDK.Engine.InterpTrack, BmSDK.I
     }
 
     /// <summary>
-    /// BoolProperty: bDisableBeyondLimit
+    /// Interp back to zero strength if limit surpassed
     /// </summary>
     public unsafe bool bDisableBeyondLimit
     {
@@ -115,7 +107,7 @@ public partial class InterpTrackHeadTracking : BmSDK.Engine.InterpTrack, BmSDK.I
     }
 
     /// <summary>
-    /// BoolProperty: bLookAtPawns
+    /// Quick check box for allowing it to look Pawn - due to Pawn not being listed in the Actor class
     /// </summary>
     public unsafe bool bLookAtPawns
     {
@@ -124,7 +116,7 @@ public partial class InterpTrackHeadTracking : BmSDK.Engine.InterpTrack, BmSDK.I
     }
 
     /// <summary>
-    /// FloatProperty: MaxLookAtTime
+    /// How long can one person to look at one
     /// </summary>
     public unsafe float MaxLookAtTime
     {
@@ -133,7 +125,7 @@ public partial class InterpTrackHeadTracking : BmSDK.Engine.InterpTrack, BmSDK.I
     }
 
     /// <summary>
-    /// FloatProperty: MinLookAtTime
+    /// At least this time to look at one
     /// </summary>
     public unsafe float MinLookAtTime
     {
@@ -142,7 +134,7 @@ public partial class InterpTrackHeadTracking : BmSDK.Engine.InterpTrack, BmSDK.I
     }
 
     /// <summary>
-    /// FloatProperty: MaxInterestTime
+    /// Once entered the radius, how long do I really care to lok ? This affects rating. It will give benefit to the person who just entered
     /// </summary>
     public unsafe float MaxInterestTime
     {
@@ -151,7 +143,7 @@ public partial class InterpTrackHeadTracking : BmSDK.Engine.InterpTrack, BmSDK.I
     }
 
     /// <summary>
-    /// ArrayProperty: ActorClassesToLookAt
+    /// Actor classes to look at as 0 index being the highest priority if you have anything specific
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Class> ActorClassesToLookAt
     {
@@ -160,7 +152,7 @@ public partial class InterpTrackHeadTracking : BmSDK.Engine.InterpTrack, BmSDK.I
     }
 
     /// <summary>
-    /// ArrayProperty: TargetBoneNames
+    /// Target Bone Names, where to look at - priority from top to bottom, if not found, it will continue search
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.FName> TargetBoneNames
     {
@@ -169,23 +161,17 @@ public partial class InterpTrackHeadTracking : BmSDK.Engine.InterpTrack, BmSDK.I
     }
 
     /// <summary>
-    /// Struct: FHeadTrackingKey
+    /// Information for one toggle in the track.
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 8)]
     public partial record struct FHeadTrackingKey
     {
-        /// <summary>
-        /// FloatProperty: Time
-        /// </summary>
         public unsafe float Time
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// ByteProperty: Action
-        /// </summary>
         public unsafe BmSDK.Engine.InterpTrackHeadTracking.EHeadTrackingAction Action
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.InterpTrackHeadTracking.EHeadTrackingAction>(Ptr + 4); }; }
@@ -194,11 +180,17 @@ public partial class InterpTrackHeadTracking : BmSDK.Engine.InterpTrack, BmSDK.I
     }
 
     /// <summary>
-    /// Enum: EHeadTrackingAction
+    /// HeadTracking actions
     /// </summary>
     public enum EHeadTrackingAction : byte
     {
+        /// <summary>
+        /// Disable Head Tracking
+        /// </summary>
         EHTA_DisableHeadTracking = 0,
+        /// <summary>
+        /// Enable Head Tracking
+        /// </summary>
         EHTA_EnableHeadTracking = 1,
         EHTA_MAX = 2,
     }

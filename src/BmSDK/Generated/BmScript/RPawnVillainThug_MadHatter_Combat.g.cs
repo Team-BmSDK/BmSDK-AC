@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RPawnVillainThug_MadHatter_Combat<br/>
-/// (size = 3568)
-/// (flags = 10485814)
-/// </summary>
 public partial class RPawnVillainThug_MadHatter_Combat : BmSDK.BmGame.RPawnVillainThug, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RPawnVillainThug_MadHatter_Combat : BmSDK.BmGame.RPawnVilla
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_ShouldCombatantLockDoors;
-    /// <summary>
-    /// Function: ShouldCombatantLockDoors
-    /// </summary>
     public unsafe override bool ShouldCombatantLockDoors()
     {
         if (__name_ShouldCombatantLockDoors.Index == 0) __name_ShouldCombatantLockDoors = new("ShouldCombatantLockDoors");
@@ -92,9 +81,6 @@ public partial class RPawnVillainThug_MadHatter_Combat : BmSDK.BmGame.RPawnVilla
     }
 
     private static BmSDK.Function __fn_DoDespawnFX;
-    /// <summary>
-    /// Function: DoDespawnFX
-    /// </summary>
     public unsafe virtual void DoDespawnFX()
     {
         if (__fn_DoDespawnFX?.IsValid != true) __fn_DoDespawnFX = this.FindFunction("DoDespawnFX", true);
@@ -105,9 +91,6 @@ public partial class RPawnVillainThug_MadHatter_Combat : BmSDK.BmGame.RPawnVilla
     }
 
     private static BmSDK.FName __name_Destroyed;
-    /// <summary>
-    /// Function: Destroyed
-    /// </summary>
     public unsafe override void Destroyed()
     {
         if (__name_Destroyed.Index == 0) __name_Destroyed = new("Destroyed");
@@ -118,9 +101,6 @@ public partial class RPawnVillainThug_MadHatter_Combat : BmSDK.BmGame.RPawnVilla
     }
 
     private static BmSDK.FName __name_DestroySelf;
-    /// <summary>
-    /// Function: DestroySelf
-    /// </summary>
     public unsafe override void DestroySelf()
     {
         if (__name_DestroySelf.Index == 0) __name_DestroySelf = new("DestroySelf");
@@ -131,9 +111,6 @@ public partial class RPawnVillainThug_MadHatter_Combat : BmSDK.BmGame.RPawnVilla
     }
 
     private static BmSDK.FName __name_Died;
-    /// <summary>
-    /// Function: Died
-    /// </summary>
     public unsafe override bool Died(BmSDK.Engine.Controller Killer, BmSDK.Class DamageType, System.Numerics.Vector3 HitLocation)
     {
         if (__name_Died.Index == 0) __name_Died = new("Died");
@@ -147,9 +124,6 @@ public partial class RPawnVillainThug_MadHatter_Combat : BmSDK.BmGame.RPawnVilla
     }
 
     private static BmSDK.FName __name_AwardXP;
-    /// <summary>
-    /// Function: AwardXP
-    /// </summary>
     public unsafe override void AwardXP(BmSDK.Class DamageType)
     {
         if (__name_AwardXP.Index == 0) __name_AwardXP = new("AwardXP");
@@ -161,9 +135,6 @@ public partial class RPawnVillainThug_MadHatter_Combat : BmSDK.BmGame.RPawnVilla
     }
 
     private static BmSDK.FName __name_DamagedBy;
-    /// <summary>
-    /// Function: DamagedBy
-    /// </summary>
     public unsafe override BmSDK.BmGame.RPawnCombat.DamageResult DamagedBy(BmSDK.BmGame.RPawnCombat.FDamageInfo DmgInfo)
     {
         if (__name_DamagedBy.Index == 0) __name_DamagedBy = new("DamagedBy");
@@ -175,9 +146,6 @@ public partial class RPawnVillainThug_MadHatter_Combat : BmSDK.BmGame.RPawnVilla
     }
 
     private static BmSDK.FName __name_Tick;
-    /// <summary>
-    /// Function: Tick
-    /// </summary>
     public unsafe override void Tick(float UpdateTime)
     {
         if (__name_Tick.Index == 0) __name_Tick = new("Tick");
@@ -189,9 +157,6 @@ public partial class RPawnVillainThug_MadHatter_Combat : BmSDK.BmGame.RPawnVilla
     }
 
     private static BmSDK.FName __name_CanPlayBark;
-    /// <summary>
-    /// Function: CanPlayBark
-    /// </summary>
     public unsafe override bool CanPlayBark()
     {
         if (__name_CanPlayBark.Index == 0) __name_CanPlayBark = new("CanPlayBark");
@@ -202,9 +167,6 @@ public partial class RPawnVillainThug_MadHatter_Combat : BmSDK.BmGame.RPawnVilla
     }
 
     private static BmSDK.FName __name_PlaySound_Falling;
-    /// <summary>
-    /// Function: PlaySound_Falling
-    /// </summary>
     public unsafe override void PlaySound_Falling()
     {
         if (__name_PlaySound_Falling.Index == 0) __name_PlaySound_Falling = new("PlaySound_Falling");
@@ -214,18 +176,12 @@ public partial class RPawnVillainThug_MadHatter_Combat : BmSDK.BmGame.RPawnVilla
         return;
     }
 
-    /// <summary>
-    /// BoolProperty: bStarted
-    /// </summary>
     public unsafe bool bStarted
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 3564) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 3564); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 3564); }
     }
 
-    /// <summary>
-    /// BoolProperty: bDoneDespawnFX
-    /// </summary>
     public unsafe bool bDoneDespawnFX
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 3564) & 2) != 0; }

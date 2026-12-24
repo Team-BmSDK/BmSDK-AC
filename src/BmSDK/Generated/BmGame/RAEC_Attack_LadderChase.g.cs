@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RAEC_Attack_LadderChase<br/>
-/// (size = 484)
-/// (flags = 8388626)
-/// </summary>
 public partial class RAEC_Attack_LadderChase : BmSDK.BmGame.RAEC_SubGroup, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RAEC_Attack_LadderChase : BmSDK.BmGame.RAEC_SubGroup, BmSDK
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_DropPriorityDueToVantageEscape;
-    /// <summary>
-    /// Function: DropPriorityDueToVantageEscape
-    /// </summary>
     public unsafe virtual void DropPriorityDueToVantageEscape()
     {
         if (__fn_DropPriorityDueToVantageEscape?.IsValid != true) __fn_DropPriorityDueToVantageEscape = this.FindFunction("DropPriorityDueToVantageEscape", true);
@@ -92,9 +81,6 @@ public partial class RAEC_Attack_LadderChase : BmSDK.BmGame.RAEC_SubGroup, BmSDK
     }
 
     private static BmSDK.Function __fn_TopOfLadderChecked;
-    /// <summary>
-    /// Function: TopOfLadderChecked
-    /// </summary>
     public unsafe virtual void TopOfLadderChecked()
     {
         if (__fn_TopOfLadderChecked?.IsValid != true) __fn_TopOfLadderChecked = this.FindFunction("TopOfLadderChecked", true);
@@ -105,9 +91,6 @@ public partial class RAEC_Attack_LadderChase : BmSDK.BmGame.RAEC_SubGroup, BmSDK
     }
 
     private static BmSDK.Function __fn_ClearTestRequests;
-    /// <summary>
-    /// Function: ClearTestRequests
-    /// </summary>
     public unsafe virtual void ClearTestRequests()
     {
         if (__fn_ClearTestRequests?.IsValid != true) __fn_ClearTestRequests = this.FindFunction("ClearTestRequests", true);
@@ -118,9 +101,6 @@ public partial class RAEC_Attack_LadderChase : BmSDK.BmGame.RAEC_SubGroup, BmSDK
     }
 
     private static BmSDK.Function __fn_PrepChaseWithLadder;
-    /// <summary>
-    /// Function: PrepChaseWithLadder
-    /// </summary>
     public unsafe virtual void PrepChaseWithLadder(BmSDK.BmGame.RLadder NewDangerLadder, System.Numerics.Vector3 NewChasePoint)
     {
         if (__fn_PrepChaseWithLadder?.IsValid != true) __fn_PrepChaseWithLadder = this.FindFunction("PrepChaseWithLadder", true);
@@ -133,9 +113,6 @@ public partial class RAEC_Attack_LadderChase : BmSDK.BmGame.RAEC_SubGroup, BmSDK
     }
 
     private static BmSDK.FName __name_RemoveChild;
-    /// <summary>
-    /// Function: RemoveChild
-    /// </summary>
     public unsafe override void RemoveChild(BmSDK.BmGame.RAlertEventCoordinatorBase RemAEC)
     {
         if (__name_RemoveChild.Index == 0) __name_RemoveChild = new("RemoveChild");
@@ -147,9 +124,6 @@ public partial class RAEC_Attack_LadderChase : BmSDK.BmGame.RAEC_SubGroup, BmSDK
     }
 
     private static BmSDK.FName __name_PreStreamOut;
-    /// <summary>
-    /// Function: PreStreamOut
-    /// </summary>
     public unsafe override void PreStreamOut()
     {
         if (__name_PreStreamOut.Index == 0) __name_PreStreamOut = new("PreStreamOut");
@@ -159,33 +133,21 @@ public partial class RAEC_Attack_LadderChase : BmSDK.BmGame.RAEC_SubGroup, BmSDK
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: DangerLadder
-    /// </summary>
     public unsafe BmSDK.BmGame.RLadder DangerLadder
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RLadder>(Ptr + 452); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 452); }
     }
 
-    /// <summary>
-    /// StructProperty: ChasePoint
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 ChasePoint
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 456);
 
-    /// <summary>
-    /// ArrayProperty: NavRequest
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.BmGame.RNavigationHandle> NavRequest
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RNavigationHandle>>(Ptr + 468); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 468); }
     }
 
-    /// <summary>
-    /// BoolProperty: bSuckerSent
-    /// </summary>
     public unsafe bool bSuckerSent
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 480) & 1) != 0; }

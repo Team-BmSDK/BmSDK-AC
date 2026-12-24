@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RBMAIAction_GunStartle<br/>
-/// (size = 604)
-/// (flags = 8388626)
-/// </summary>
 public partial class RBMAIAction_GunStartle : BmSDK.BmGame.RBMAIAction, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBMAIAction_GunStartle : BmSDK.BmGame.RBMAIAction, BmSDK.IG
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_ActionTick;
-    /// <summary>
-    /// Function: ActionTick
-    /// </summary>
     public unsafe override BmSDK.BmGame.RBMAIAction.ActionTickResult ActionTick(float DeltaTime)
     {
         if (__name_ActionTick.Index == 0) __name_ActionTick = new("ActionTick");
@@ -93,9 +82,6 @@ public partial class RBMAIAction_GunStartle : BmSDK.BmGame.RBMAIAction, BmSDK.IG
     }
 
     private static BmSDK.Function __fn_PlayStartleAnim;
-    /// <summary>
-    /// Function: PlayStartleAnim
-    /// </summary>
     public unsafe virtual void PlayStartleAnim()
     {
         if (__fn_PlayStartleAnim?.IsValid != true) __fn_PlayStartleAnim = this.FindFunction("PlayStartleAnim", true);
@@ -106,9 +92,6 @@ public partial class RBMAIAction_GunStartle : BmSDK.BmGame.RBMAIAction, BmSDK.IG
     }
 
     private static BmSDK.Function __fn_GunStop;
-    /// <summary>
-    /// Function: GunStop
-    /// </summary>
     public unsafe virtual void GunStop()
     {
         if (__fn_GunStop?.IsValid != true) __fn_GunStop = this.FindFunction("GunStop", true);
@@ -119,9 +102,6 @@ public partial class RBMAIAction_GunStartle : BmSDK.BmGame.RBMAIAction, BmSDK.IG
     }
 
     private static BmSDK.Function __fn_GunStart;
-    /// <summary>
-    /// Function: GunStart
-    /// </summary>
     public unsafe virtual void GunStart()
     {
         if (__fn_GunStart?.IsValid != true) __fn_GunStart = this.FindFunction("GunStart", true);
@@ -132,9 +112,6 @@ public partial class RBMAIAction_GunStartle : BmSDK.BmGame.RBMAIAction, BmSDK.IG
     }
 
     private static BmSDK.FName __name_OnDeactivate;
-    /// <summary>
-    /// Function: OnDeactivate
-    /// </summary>
     public unsafe override void OnDeactivate()
     {
         if (__name_OnDeactivate.Index == 0) __name_OnDeactivate = new("OnDeactivate");
@@ -145,9 +122,6 @@ public partial class RBMAIAction_GunStartle : BmSDK.BmGame.RBMAIAction, BmSDK.IG
     }
 
     private static BmSDK.FName __name_OnActivate;
-    /// <summary>
-    /// Function: OnActivate
-    /// </summary>
     public unsafe override void OnActivate()
     {
         if (__name_OnActivate.Index == 0) __name_OnActivate = new("OnActivate");
@@ -158,9 +132,6 @@ public partial class RBMAIAction_GunStartle : BmSDK.BmGame.RBMAIAction, BmSDK.IG
     }
 
     private static BmSDK.Function __fn_SetStartleLoc;
-    /// <summary>
-    /// Function: SetStartleLoc
-    /// </summary>
     public unsafe virtual void SetStartleLoc(System.Numerics.Vector3 NewLoc)
     {
         if (__fn_SetStartleLoc?.IsValid != true) __fn_SetStartleLoc = this.FindFunction("SetStartleLoc", true);
@@ -171,30 +142,18 @@ public partial class RBMAIAction_GunStartle : BmSDK.BmGame.RBMAIAction, BmSDK.IG
         return;
     }
 
-    /// <summary>
-    /// StructProperty: StartleLoc
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 StartleLoc
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 572);
 
-    /// <summary>
-    /// StructProperty: StartleAnimID
-    /// </summary>
     public unsafe ref BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId StartleAnimID
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId>(Ptr + 584);
 
-    /// <summary>
-    /// FloatProperty: PauseTime
-    /// </summary>
     public unsafe float PauseTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 588); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 588); }
     }
 
-    /// <summary>
-    /// StructProperty: StoredRot
-    /// </summary>
     public unsafe ref BmSDK.Rotator StoredRot
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Rotator>(Ptr + 592);
 }

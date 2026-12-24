@@ -1,12 +1,8 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// ABSTRACT Class: EmitterCameraLensEffectBase<br/>
-/// (size = 476)
-/// (flags = 142606995)
+/// Base class for Camera Lens Effects. Needed so we can have AnimNotifies be able to show camera effects
+/// in a nice drop down
 /// </summary>
 public partial class EmitterCameraLensEffectBase : BmSDK.Engine.Emitter, BmSDK.IGameObject
 {
@@ -75,7 +71,7 @@ public partial class EmitterCameraLensEffectBase : BmSDK.Engine.Emitter, BmSDK.I
 
     private static BmSDK.Function __fn_UpdateLocation;
     /// <summary>
-    /// Function: UpdateLocation
+    /// Given updated camera information, adjust this effect to display appropriately.
     /// </summary>
     public unsafe virtual void UpdateLocation(out System.Numerics.Vector3 CamLoc, out BmSDK.Rotator CamRot, float CamFOVDeg)
     {
@@ -98,7 +94,7 @@ public partial class EmitterCameraLensEffectBase : BmSDK.Engine.Emitter, BmSDK.I
 
     private static BmSDK.Function __fn_ActivateLensEffect;
     /// <summary>
-    /// Function: ActivateLensEffect
+    /// This will actually activate the lens Effect. We want this separated from PostBeginPlay so we can cache these emitters
     /// </summary>
     public unsafe virtual void ActivateLensEffect()
     {
@@ -110,9 +106,6 @@ public partial class EmitterCameraLensEffectBase : BmSDK.Engine.Emitter, BmSDK.I
     }
 
     private static BmSDK.FName __name_PostBeginPlay;
-    /// <summary>
-    /// Function: PostBeginPlay
-    /// </summary>
     public unsafe override void PostBeginPlay()
     {
         if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
@@ -124,7 +117,7 @@ public partial class EmitterCameraLensEffectBase : BmSDK.Engine.Emitter, BmSDK.I
 
     private static BmSDK.FName __name_NotifyRetriggered;
     /// <summary>
-    /// Function: NotifyRetriggered
+    /// Called when this emitter is re-triggered, for bAllowMultipleInstances=FALSE emitters.
     /// </summary>
     public unsafe virtual void NotifyRetriggered()
     {
@@ -137,7 +130,7 @@ public partial class EmitterCameraLensEffectBase : BmSDK.Engine.Emitter, BmSDK.I
 
     private static BmSDK.Function __fn_RegisterCamera;
     /// <summary>
-    /// Function: RegisterCamera
+    /// Tell the emitter what camera it is attached to.
     /// </summary>
     public unsafe virtual void RegisterCamera(BmSDK.Engine.Camera C)
     {
@@ -150,9 +143,6 @@ public partial class EmitterCameraLensEffectBase : BmSDK.Engine.Emitter, BmSDK.I
     }
 
     private static BmSDK.FName __name_Destroyed;
-    /// <summary>
-    /// Function: Destroyed
-    /// </summary>
     public unsafe override void Destroyed()
     {
         if (__name_Destroyed.Index == 0) __name_Destroyed = new("Destroyed");
@@ -163,7 +153,7 @@ public partial class EmitterCameraLensEffectBase : BmSDK.Engine.Emitter, BmSDK.I
     }
 
     /// <summary>
-    /// ObjectProperty: PS_CameraEffect
+    /// Particle System to use
     /// </summary>
     public unsafe BmSDK.Engine.ParticleSystem PS_CameraEffect
     {
@@ -172,7 +162,7 @@ public partial class EmitterCameraLensEffectBase : BmSDK.Engine.Emitter, BmSDK.I
     }
 
     /// <summary>
-    /// ObjectProperty: PS_CameraEffectNonExtremeContent
+    /// The effect to use for non extreme content
     /// </summary>
     public unsafe BmSDK.Engine.ParticleSystem PS_CameraEffectNonExtremeContent
     {
@@ -181,7 +171,7 @@ public partial class EmitterCameraLensEffectBase : BmSDK.Engine.Emitter, BmSDK.I
     }
 
     /// <summary>
-    /// FloatProperty: BaseFOV
+    /// In order to get the particle effect looking correct we need to have a base FOV which we just to move the particle closer/further from the camera
     /// </summary>
     public unsafe float BaseFOV
     {
@@ -190,7 +180,8 @@ public partial class EmitterCameraLensEffectBase : BmSDK.Engine.Emitter, BmSDK.I
     }
 
     /// <summary>
-    /// FloatProperty: DistFromCamera
+    /// How far in front of the camera this emitter should live, assuming an FOV of 80 degrees.
+    /// Note that the actual distance will be automatically adjusted to account for the actual FOV.
     /// </summary>
     public unsafe float DistFromCamera
     {
@@ -199,7 +190,7 @@ public partial class EmitterCameraLensEffectBase : BmSDK.Engine.Emitter, BmSDK.I
     }
 
     /// <summary>
-    /// BoolProperty: bAllowMultipleInstances
+    /// TRUE if multiple instances of this emitter can exist simultaneously, FALSE otherwise.
     /// </summary>
     public unsafe bool bAllowMultipleInstances
     {
@@ -208,7 +199,8 @@ public partial class EmitterCameraLensEffectBase : BmSDK.Engine.Emitter, BmSDK.I
     }
 
     /// <summary>
-    /// ArrayProperty: EmittersToTreatAsSame
+    /// If an emitter class in this array is currently playing, do not play this effect.
+    /// Useful for preventing multiple similar or expensive camera effects from playing simultaneously.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Class> EmittersToTreatAsSame
     {
@@ -217,7 +209,7 @@ public partial class EmitterCameraLensEffectBase : BmSDK.Engine.Emitter, BmSDK.I
     }
 
     /// <summary>
-    /// ObjectProperty: BaseCamera
+    /// Camera this emitter is attached to, will be notified when emitter is destroyed
     /// </summary>
     public unsafe BmSDK.Engine.Camera BaseCamera
     {

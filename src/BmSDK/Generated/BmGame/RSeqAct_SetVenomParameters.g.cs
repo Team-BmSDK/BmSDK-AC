@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RSeqAct_SetVenomParameters<br/>
-/// (size = 216)
-/// (flags = 134226066)
-/// </summary>
 public partial class RSeqAct_SetVenomParameters : BmSDK.Engine.SequenceAction, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RSeqAct_SetVenomParameters : BmSDK.Engine.SequenceAction, B
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_GetObjClassVersion;
-    /// <summary>
-    /// Function: GetObjClassVersion
-    /// </summary>
     public unsafe static int GetObjClassVersion()
     {
         if (__fn_GetObjClassVersion?.IsValid != true) __fn_GetObjClassVersion = StaticClass().DefaultObject.FindFunction("GetObjClassVersion", true);
@@ -92,9 +81,6 @@ public partial class RSeqAct_SetVenomParameters : BmSDK.Engine.SequenceAction, B
     }
 
     private static BmSDK.Function __fn_SetParameters;
-    /// <summary>
-    /// Function: SetParameters
-    /// </summary>
     public unsafe virtual void SetParameters()
     {
         if (__fn_SetParameters?.IsValid != true) __fn_SetParameters = this.FindFunction("SetParameters", true);
@@ -104,27 +90,18 @@ public partial class RSeqAct_SetVenomParameters : BmSDK.Engine.SequenceAction, B
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: Venom
-    /// </summary>
     public unsafe BmSDK.BmGame.RPawnBossVenomBase Venom
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPawnBossVenomBase>(Ptr + 204); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 204); }
     }
 
-    /// <summary>
-    /// FloatProperty: MaxAttackDelay
-    /// </summary>
     public unsafe float MaxAttackDelay
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 208); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 208); }
     }
 
-    /// <summary>
-    /// IntProperty: TauntLevel
-    /// </summary>
     public unsafe int TauntLevel
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 212); }

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: Texture2DDynamic<br/>
-/// (size = 232)
-/// (flags = 134217874)
-/// </summary>
 public partial class Texture2DDynamic : BmSDK.Engine.Texture, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,7 +71,7 @@ public partial class Texture2DDynamic : BmSDK.Engine.Texture, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// IntProperty: SizeX
+    /// The width of the texture.
     /// </summary>
     public unsafe int SizeX
     {
@@ -88,7 +80,7 @@ public partial class Texture2DDynamic : BmSDK.Engine.Texture, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// IntProperty: SizeY
+    /// The height of the texture.
     /// </summary>
     public unsafe int SizeY
     {
@@ -97,7 +89,7 @@ public partial class Texture2DDynamic : BmSDK.Engine.Texture, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ByteProperty: Format
+    /// The format of the texture.
     /// </summary>
     public unsafe BmSDK.Engine.Texture.EPixelFormat Format
     {
@@ -106,7 +98,7 @@ public partial class Texture2DDynamic : BmSDK.Engine.Texture, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// IntProperty: NumMips
+    /// The number of mip-maps in the texture.
     /// </summary>
     public unsafe int NumMips
     {
@@ -115,7 +107,7 @@ public partial class Texture2DDynamic : BmSDK.Engine.Texture, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bIsResolveTarget
+    /// Whether the texture can be used as a resolve target.
     /// </summary>
     public unsafe bool bIsResolveTarget
     {

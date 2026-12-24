@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: RParticleModuleLighting<br/>
-/// (size = 60)
-/// (flags = 134221970)
-/// </summary>
 public partial class RParticleModuleLighting : BmSDK.Engine.ParticleModuleColorBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,9 +70,6 @@ public partial class RParticleModuleLighting : BmSDK.Engine.ParticleModuleColorB
         where TComponent : class, Framework.IScriptComponent<RParticleModuleLighting>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// FloatProperty: Strength
-    /// </summary>
     public unsafe float Strength
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 56); }

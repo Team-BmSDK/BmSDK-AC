@@ -1,12 +1,8 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// ABSTRACT Class: InterpTrack<br/>
-/// (size = 112)
-/// (flags = 8595)
+/// Abstract base class for a track of interpolated data. Contains the actual data.
+/// The Outer of an InterpTrack is the InterpGroup.
 /// </summary>
 public partial class InterpTrack : BmSDK.GameObject, BmSDK.IGameObject
 {
@@ -74,24 +70,33 @@ public partial class InterpTrack : BmSDK.GameObject, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// Enum: ETrackActiveCondition
+    /// Required condition for this track to be enabled
     /// </summary>
     public enum ETrackActiveCondition : byte
     {
+        /// <summary>
+        /// Track is always active
+        /// </summary>
         ETAC_Always = 0,
+        /// <summary>
+        /// Track is active when extreme content (gore) is enabled
+        /// </summary>
         ETAC_GoreEnabled = 1,
+        /// <summary>
+        /// Track is active when extreme content (gore) is disabled
+        /// </summary>
         ETAC_GoreDisabled = 2,
         ETAC_MAX = 3,
     }
 
     /// <summary>
-    /// Struct: FSubTrackGroup
+    /// A small structure holding data for grouping subtracks. (For UI drawing purposes)
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 28)]
     public partial record struct FSubTrackGroup
     {
         /// <summary>
-        /// StrProperty: GroupName
+        /// Name of the subtrack group
         /// </summary>
         public unsafe BmSDK.FString GroupName
         {
@@ -100,7 +105,7 @@ public partial class InterpTrack : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// ArrayProperty: TrackIndices
+        /// Indices to tracks in the parent track subtrack array.
         /// </summary>
         public unsafe BmSDK.TArray<int> TrackIndices
         {
@@ -109,7 +114,7 @@ public partial class InterpTrack : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bIsCollapsed
+        /// If this group is collapsed
         /// </summary>
         public unsafe bool bIsCollapsed
         {
@@ -118,7 +123,7 @@ public partial class InterpTrack : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// BoolProperty: bIsSelected
+        /// If this group is selected
         /// </summary>
         public unsafe bool bIsSelected
         {
@@ -128,13 +133,13 @@ public partial class InterpTrack : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FSupportedSubTrackInfo
+    /// Helper struct for creating sub tracks supported by this track
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 20)]
     public partial record struct FSupportedSubTrackInfo
     {
         /// <summary>
-        /// ClassProperty: SupportedClass
+        /// The sub track class which is supported by this track
         /// </summary>
         public unsafe BmSDK.Class SupportedClass
         {
@@ -143,7 +148,7 @@ public partial class InterpTrack : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// StrProperty: SubTrackName
+        /// The name of the subtrack
         /// </summary>
         public unsafe BmSDK.FString SubTrackName
         {
@@ -152,7 +157,7 @@ public partial class InterpTrack : BmSDK.GameObject, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// IntProperty: GroupIndex
+        /// Index into the any subtrack group this subtrack belongs to (can be -1 for no group)
         /// </summary>
         public unsafe int GroupIndex
         {
@@ -161,9 +166,6 @@ public partial class InterpTrack : BmSDK.GameObject, BmSDK.IGameObject
         }
     }
 
-    /// <summary>
-    /// StructProperty: VfTable_FInterpEdInputInterface
-    /// </summary>
     public unsafe System.IntPtr VfTable_FInterpEdInputInterface
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<System.IntPtr>(Ptr + 44); }
@@ -171,7 +173,7 @@ public partial class InterpTrack : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StructProperty: CurveEdVTable
+    /// FCurveEdInterface virtual function table.
     /// </summary>
     public unsafe System.IntPtr CurveEdVTable
     {
@@ -180,7 +182,7 @@ public partial class InterpTrack : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: SubTracks
+    /// A list of subtracks that belong to this track
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.InterpTrack> SubTracks
     {
@@ -189,7 +191,7 @@ public partial class InterpTrack : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: SubTrackGroups
+    /// A list of subtrack groups (for editor UI organization only)
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.InterpTrack.FSubTrackGroup> SubTrackGroups
     {
@@ -198,7 +200,7 @@ public partial class InterpTrack : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: SupportedSubTracks
+    /// A list of supported tracks that can be a subtrack of this track.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.InterpTrack.FSupportedSubTrackInfo> SupportedSubTracks
     {
@@ -206,9 +208,6 @@ public partial class InterpTrack : BmSDK.GameObject, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 76); }
     }
 
-    /// <summary>
-    /// ClassProperty: TrackInstClass
-    /// </summary>
     public unsafe BmSDK.Class TrackInstClass
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Class>(Ptr + 88); }
@@ -216,7 +215,7 @@ public partial class InterpTrack : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ByteProperty: ActiveCondition
+    /// Sets the condition that must be met for this track to be enabled
     /// </summary>
     public unsafe BmSDK.Engine.InterpTrack.ETrackActiveCondition ActiveCondition
     {
@@ -225,7 +224,7 @@ public partial class InterpTrack : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StrProperty: TrackTitle
+    /// Title of track type.
     /// </summary>
     public unsafe BmSDK.FString TrackTitle
     {
@@ -234,7 +233,7 @@ public partial class InterpTrack : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bOnePerGroup
+    /// Whether there may only be one of this track in an InterpGroup.
     /// </summary>
     public unsafe bool bOnePerGroup
     {
@@ -243,7 +242,7 @@ public partial class InterpTrack : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bDirGroupOnly
+    /// If this track can only exist inside the Director group.
     /// </summary>
     public unsafe bool bDirGroupOnly
     {
@@ -252,7 +251,7 @@ public partial class InterpTrack : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bDisableTrack
+    /// Whether or not this track should actually update the target actor.
     /// </summary>
     public unsafe bool bDisableTrack
     {
@@ -261,7 +260,7 @@ public partial class InterpTrack : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bIsAnimControlTrack
+    /// If true, the Actor this track is working on will have BeginAnimControl/FinishAnimControl called on it.
     /// </summary>
     public unsafe bool bIsAnimControlTrack
     {
@@ -270,7 +269,7 @@ public partial class InterpTrack : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bSubTrackOnly
+    /// If this track can only exist as a sub track.
     /// </summary>
     public unsafe bool bSubTrackOnly
     {
@@ -279,7 +278,7 @@ public partial class InterpTrack : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bVisible
+    /// Whether or not this track is visible in the editor.
     /// </summary>
     public unsafe bool bVisible
     {
@@ -288,7 +287,7 @@ public partial class InterpTrack : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bIsSelected
+    /// Whether or not this track is selected in the editor.
     /// </summary>
     public unsafe bool bIsSelected
     {
@@ -297,7 +296,7 @@ public partial class InterpTrack : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bIsRecording
+    /// Whether or not this track is recording in the editor.
     /// </summary>
     public unsafe bool bIsRecording
     {
@@ -306,7 +305,7 @@ public partial class InterpTrack : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bIsCollapsed
+    /// If this track is collapsed. (Only applies to tracks with subtracks).
     /// </summary>
     public unsafe bool bIsCollapsed
     {

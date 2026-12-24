@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: MaterialExpressionBlurTextureSample<br/>
-/// (size = 164)
-/// (flags = 134226066)
-/// </summary>
 public partial class MaterialExpressionBlurTextureSample : BmSDK.Engine.MaterialExpression, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,9 +70,6 @@ public partial class MaterialExpressionBlurTextureSample : BmSDK.Engine.Material
         where TComponent : class, Framework.IScriptComponent<MaterialExpressionBlurTextureSample>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// Enum: ESampleBlurType
-    /// </summary>
     public enum ESampleBlurType : byte
     {
         SampleBlur_PoissonDisc = 0,
@@ -88,48 +77,30 @@ public partial class MaterialExpressionBlurTextureSample : BmSDK.Engine.Material
         SampleBlur_MAX = 2,
     }
 
-    /// <summary>
-    /// ObjectProperty: Texture
-    /// </summary>
     public unsafe BmSDK.Engine.Texture Texture
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Texture>(Ptr + 92); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 92); }
     }
 
-    /// <summary>
-    /// StructProperty: Coordinates
-    /// </summary>
     public unsafe ref BmSDK.Engine.MaterialExpression.FExpressionInput Coordinates
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.MaterialExpression.FExpressionInput>(Ptr + 96);
 
-    /// <summary>
-    /// StructProperty: SampleRadius
-    /// </summary>
     public unsafe ref BmSDK.Engine.MaterialExpression.FExpressionInput SampleRadius
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.MaterialExpression.FExpressionInput>(Ptr + 124);
 
-    /// <summary>
-    /// ByteProperty: SampleBlurType
-    /// </summary>
     public unsafe BmSDK.Engine.MaterialExpressionBlurTextureSample.ESampleBlurType SampleBlurType
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.MaterialExpressionBlurTextureSample.ESampleBlurType>(Ptr + 152); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 152); }
     }
 
-    /// <summary>
-    /// IntProperty: SampleNum
-    /// </summary>
     public unsafe int SampleNum
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 156); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 156); }
     }
 
-    /// <summary>
-    /// FloatProperty: SampleRadiusDefault
-    /// </summary>
     public unsafe float SampleRadiusDefault
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 160); }

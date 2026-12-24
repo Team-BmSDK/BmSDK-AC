@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RBMBehaviour_Flee<br/>
-/// (size = 432)
-/// (flags = 8210)
-/// </summary>
 public partial class RBMBehaviour_Flee : BmSDK.BmGame.RBMBehaviour, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBMBehaviour_Flee : BmSDK.BmGame.RBMBehaviour, BmSDK.IGameO
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_OnDeactivate;
-    /// <summary>
-    /// Function: OnDeactivate
-    /// </summary>
     public unsafe override void OnDeactivate()
     {
         if (__name_OnDeactivate.Index == 0) __name_OnDeactivate = new("OnDeactivate");
@@ -92,9 +81,6 @@ public partial class RBMBehaviour_Flee : BmSDK.BmGame.RBMBehaviour, BmSDK.IGameO
     }
 
     private static BmSDK.Function __fn_RagdollDrop;
-    /// <summary>
-    /// Function: RagdollDrop
-    /// </summary>
     public unsafe virtual void RagdollDrop()
     {
         if (__fn_RagdollDrop?.IsValid != true) __fn_RagdollDrop = this.FindFunction("RagdollDrop", true);
@@ -105,9 +91,6 @@ public partial class RBMBehaviour_Flee : BmSDK.BmGame.RBMBehaviour, BmSDK.IGameO
     }
 
     private static BmSDK.Function __fn_FailedToFlee;
-    /// <summary>
-    /// Function: FailedToFlee
-    /// </summary>
     public unsafe virtual void FailedToFlee()
     {
         if (__fn_FailedToFlee?.IsValid != true) __fn_FailedToFlee = this.FindFunction("FailedToFlee", true);
@@ -118,9 +101,6 @@ public partial class RBMBehaviour_Flee : BmSDK.BmGame.RBMBehaviour, BmSDK.IGameO
     }
 
     private static BmSDK.Function __fn_ReachedFleePoint;
-    /// <summary>
-    /// Function: ReachedFleePoint
-    /// </summary>
     public unsafe virtual void ReachedFleePoint(BmSDK.BmGame.RNavigationHandle Nav)
     {
         if (__fn_ReachedFleePoint?.IsValid != true) __fn_ReachedFleePoint = this.FindFunction("ReachedFleePoint", true);
@@ -132,9 +112,6 @@ public partial class RBMBehaviour_Flee : BmSDK.BmGame.RBMBehaviour, BmSDK.IGameO
     }
 
     private static BmSDK.Function __fn_StartPathingToFleePoint;
-    /// <summary>
-    /// Function: StartPathingToFleePoint
-    /// </summary>
     public unsafe virtual void StartPathingToFleePoint()
     {
         if (__fn_StartPathingToFleePoint?.IsValid != true) __fn_StartPathingToFleePoint = this.FindFunction("StartPathingToFleePoint", true);
@@ -145,9 +122,6 @@ public partial class RBMBehaviour_Flee : BmSDK.BmGame.RBMBehaviour, BmSDK.IGameO
     }
 
     private static BmSDK.Function __fn_SetFleePoint;
-    /// <summary>
-    /// Function: SetFleePoint
-    /// </summary>
     public unsafe virtual bool SetFleePoint()
     {
         if (__fn_SetFleePoint?.IsValid != true) __fn_SetFleePoint = this.FindFunction("SetFleePoint", true);
@@ -158,9 +132,6 @@ public partial class RBMBehaviour_Flee : BmSDK.BmGame.RBMBehaviour, BmSDK.IGameO
     }
 
     private static BmSDK.Function __fn_SetFleePointFromKismet;
-    /// <summary>
-    /// Function: SetFleePointFromKismet
-    /// </summary>
     public unsafe virtual bool SetFleePointFromKismet()
     {
         if (__fn_SetFleePointFromKismet?.IsValid != true) __fn_SetFleePointFromKismet = this.FindFunction("SetFleePointFromKismet", true);
@@ -171,9 +142,6 @@ public partial class RBMBehaviour_Flee : BmSDK.BmGame.RBMBehaviour, BmSDK.IGameO
     }
 
     private static BmSDK.Function __fn_SetupMultiNavHandleWrapper;
-    /// <summary>
-    /// Function: SetupMultiNavHandleWrapper
-    /// </summary>
     public unsafe virtual void SetupMultiNavHandleWrapper()
     {
         if (__fn_SetupMultiNavHandleWrapper?.IsValid != true) __fn_SetupMultiNavHandleWrapper = this.FindFunction("SetupMultiNavHandleWrapper", true);
@@ -184,9 +152,6 @@ public partial class RBMBehaviour_Flee : BmSDK.BmGame.RBMBehaviour, BmSDK.IGameO
     }
 
     private static BmSDK.FName __name_OnActivate;
-    /// <summary>
-    /// Function: OnActivate
-    /// </summary>
     public unsafe override void OnActivate()
     {
         if (__name_OnActivate.Index == 0) __name_OnActivate = new("OnActivate");
@@ -196,81 +161,54 @@ public partial class RBMBehaviour_Flee : BmSDK.BmGame.RBMBehaviour, BmSDK.IGameO
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: GRI
-    /// </summary>
     public unsafe BmSDK.BmGame.RGameRI GRI
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RGameRI>(Ptr + 396); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 396); }
     }
 
-    /// <summary>
-    /// ObjectProperty: FleePoint
-    /// </summary>
     public unsafe BmSDK.BmGame.RFleePoint FleePoint
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RFleePoint>(Ptr + 400); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 400); }
     }
 
-    /// <summary>
-    /// ObjectProperty: FleeSearch
-    /// </summary>
     public unsafe BmSDK.BmGame.RMultiNavHandleWrapper FleeSearch
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RMultiNavHandleWrapper>(Ptr + 404); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 404); }
     }
 
-    /// <summary>
-    /// ObjectProperty: NavHandle
-    /// </summary>
     public unsafe BmSDK.BmGame.RNavigationHandle NavHandle
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RNavigationHandle>(Ptr + 408); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 408); }
     }
 
-    /// <summary>
-    /// ArrayProperty: KismetFleePoints
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.BmGame.RFleePoint> KismetFleePoints
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RFleePoint>>(Ptr + 412); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 412); }
     }
 
-    /// <summary>
-    /// BoolProperty: bInstantUse
-    /// </summary>
     public unsafe bool bInstantUse
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 424) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 424); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 424); }
     }
 
-    /// <summary>
-    /// BoolProperty: bSetRunPose
-    /// </summary>
     public unsafe bool bSetRunPose
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 424) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 424); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 424); }
     }
 
-    /// <summary>
-    /// BoolProperty: bScared
-    /// </summary>
     public unsafe bool bScared
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 424) & 4) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 424); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 424); }
     }
 
-    /// <summary>
-    /// FloatProperty: TimeSinceBark
-    /// </summary>
     public unsafe float TimeSinceBark
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 428); }

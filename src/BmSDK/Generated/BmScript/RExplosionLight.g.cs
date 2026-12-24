@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RExplosionLight<br/>
-/// (size = 449)
-/// (flags = 8388626)
-/// </summary>
 public partial class RExplosionLight : BmSDK.Engine.Actor, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RExplosionLight : BmSDK.Engine.Actor, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_FastStartSlowEnd;
-    /// <summary>
-    /// Function: FastStartSlowEnd
-    /// </summary>
     public unsafe virtual void FastStartSlowEnd()
     {
         if (__fn_FastStartSlowEnd?.IsValid != true) __fn_FastStartSlowEnd = this.FindFunction("FastStartSlowEnd", true);
@@ -92,9 +81,6 @@ public partial class RExplosionLight : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_UpdateLight;
-    /// <summary>
-    /// Function: UpdateLight
-    /// </summary>
     public unsafe virtual void UpdateLight(float DeltaTime, System.Numerics.Vector3 Loc)
     {
         if (__fn_UpdateLight?.IsValid != true) __fn_UpdateLight = this.FindFunction("UpdateLight", true);
@@ -107,9 +93,6 @@ public partial class RExplosionLight : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_StartLight;
-    /// <summary>
-    /// Function: StartLight
-    /// </summary>
     public unsafe virtual void StartLight()
     {
         if (__fn_StartLight?.IsValid != true) __fn_StartLight = this.FindFunction("StartLight", true);
@@ -119,9 +102,6 @@ public partial class RExplosionLight : BmSDK.Engine.Actor, BmSDK.IGameObject
         return;
     }
 
-    /// <summary>
-    /// Enum: ELifeType
-    /// </summary>
     public enum ELifeType : byte
     {
         EL_None = 0,
@@ -129,54 +109,36 @@ public partial class RExplosionLight : BmSDK.Engine.Actor, BmSDK.IGameObject
         EL_MAX = 2,
     }
 
-    /// <summary>
-    /// FloatProperty: Lifetime
-    /// </summary>
     public unsafe float Lifetime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 428); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 428); }
     }
 
-    /// <summary>
-    /// FloatProperty: CurrentTime
-    /// </summary>
     public unsafe float CurrentTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 432); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 432); }
     }
 
-    /// <summary>
-    /// FloatProperty: InitialBrightness
-    /// </summary>
     public unsafe float InitialBrightness
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 436); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 436); }
     }
 
-    /// <summary>
-    /// ObjectProperty: PointLightArch
-    /// </summary>
     public unsafe BmSDK.Engine.PointLight PointLightArch
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.PointLight>(Ptr + 440); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 440); }
     }
 
-    /// <summary>
-    /// ComponentProperty: PointLightComp
-    /// </summary>
     public unsafe BmSDK.Engine.PointLightComponent PointLightComp
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.PointLightComponent>(Ptr + 444); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 444); }
     }
 
-    /// <summary>
-    /// ByteProperty: LifeType
-    /// </summary>
     public unsafe BmSDK.BmScript.RExplosionLight.ELifeType LifeType
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmScript.RExplosionLight.ELifeType>(Ptr + 448); }

@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: GameUISceneClient<br/>
-/// (size = 324)
-/// (flags = 134217886)
+/// UISceneClient used when playing a game.
 /// </summary>
 public partial class GameUISceneClient : BmSDK.Engine.UISceneClient, BmSDK.IGameObject
 {
@@ -80,8 +75,14 @@ public partial class GameUISceneClient : BmSDK.Engine.UISceneClient, BmSDK.IGame
 
     private static BmSDK.Function __fn_NotifyPlayerRemoved;
     /// <summary>
-    /// Function: NotifyPlayerRemoved
+    /// Called when a player has been removed from the list of active players (i.e. split-screen players)
     /// </summary>
+    /// <param name="PlayerIndex">
+    /// the index [into the GamePlayers array] where the player was located
+    /// </param>
+    /// <param name="RemovedPlayer">
+    /// the player that was removed
+    /// </param>
     public unsafe virtual void NotifyPlayerRemoved(int PlayerIndex, BmSDK.Engine.LocalPlayer RemovedPlayer)
     {
         if (__fn_NotifyPlayerRemoved?.IsValid != true) __fn_NotifyPlayerRemoved = this.FindFunction("NotifyPlayerRemoved", true);
@@ -95,8 +96,14 @@ public partial class GameUISceneClient : BmSDK.Engine.UISceneClient, BmSDK.IGame
 
     private static BmSDK.Function __fn_NotifyPlayerAdded;
     /// <summary>
-    /// Function: NotifyPlayerAdded
+    /// Called when a new player has been added to the list of active players (i.e. split-screen join)
     /// </summary>
+    /// <param name="PlayerIndex">
+    /// the index [into the GamePlayers array] where the player was inserted
+    /// </param>
+    /// <param name="AddedPlayer">
+    /// the player that was added
+    /// </param>
     public unsafe virtual void NotifyPlayerAdded(int PlayerIndex, BmSDK.Engine.LocalPlayer AddedPlayer)
     {
         if (__fn_NotifyPlayerAdded?.IsValid != true) __fn_NotifyPlayerAdded = this.FindFunction("NotifyPlayerAdded", true);
@@ -110,7 +117,7 @@ public partial class GameUISceneClient : BmSDK.Engine.UISceneClient, BmSDK.IGame
 
     private static BmSDK.FName __name_NotifyGameSessionEnded;
     /// <summary>
-    /// Function: NotifyGameSessionEnded
+    /// Called when the current map is being unloaded. Cleans up any references which would prevent garbage collection.
     /// </summary>
     public unsafe virtual void NotifyGameSessionEnded()
     {
@@ -123,8 +130,22 @@ public partial class GameUISceneClient : BmSDK.Engine.UISceneClient, BmSDK.IGame
 
     private static BmSDK.FName __name_NotifyClientTravel;
     /// <summary>
-    /// Function: NotifyClientTravel
+    /// Called when the local player is about to travel to a new URL. This callback should be used to perform any preparation
+    /// tasks, such as updating status text and such. All cleanup should be done from NotifyGameSessionEnded, as that function
+    /// will be called in some cases where NotifyClientTravel is not.
     /// </summary>
+    /// <param name="TravellingPlayer">
+    /// the player that received the call to ClientTravel
+    /// </param>
+    /// <param name="TravelURL">
+    /// a string containing the mapname (or IP address) to travel to, along with option key/value pairs
+    /// </param>
+    /// <param name="TravelType">
+    /// indicates whether the player will clear previously added URL options or not.
+    /// </param>
+    /// <param name="bIsSeamlessTravel">
+    /// indicates whether seamless travelling will be used.
+    /// </param>
     public unsafe virtual void NotifyClientTravel(BmSDK.Engine.PlayerController TravellingPlayer, BmSDK.FString TravelURL, BmSDK.Engine.Actor.ETravelType TravelType, bool bIsSeamlessTravel)
     {
         if (__name_NotifyClientTravel.Index == 0) __name_NotifyClientTravel = new("NotifyClientTravel");
@@ -140,8 +161,16 @@ public partial class GameUISceneClient : BmSDK.Engine.UISceneClient, BmSDK.IGame
 
     private static BmSDK.Function __fn_PauseGame;
     /// <summary>
-    /// Function: PauseGame
+    /// Wrapper for pausing the game.
     /// </summary>
+    /// <param name="bDesiredPauseState">
+    /// TRUE indicates that the game should be paused.
+    /// </param>
+    /// <param name="PlayerIndex">
+    /// the index [into Engine GamePlayers array] for the player that should be used for pausing the game; can
+    /// affect whether the game is actually paused or not (i.e. if the player is an admin in a multi-player match,
+    /// for example).
+    /// </param>
     public unsafe virtual void PauseGame(bool bDesiredPauseState, int PlayerIndex = default)
     {
         if (__fn_PauseGame?.IsValid != true) __fn_PauseGame = this.FindFunction("PauseGame", true);
@@ -155,7 +184,8 @@ public partial class GameUISceneClient : BmSDK.Engine.UISceneClient, BmSDK.IGame
 
     private static BmSDK.Function __fn_CanUnpauseInternalUI;
     /// <summary>
-    /// Function: CanUnpauseInternalUI
+    /// Callback which allows the UI to prevent unpausing if scenes which require pausing are still active.
+    /// <br/>See: PlayerController.SetPause
     /// </summary>
     public unsafe virtual bool CanUnpauseInternalUI()
     {
@@ -175,7 +205,7 @@ public partial class GameUISceneClient : BmSDK.Engine.UISceneClient, BmSDK.IGame
 
     private static BmSDK.Function __fn_RequestInputProcessingUpdate;
     /// <summary>
-    /// Function: RequestInputProcessingUpdate
+    /// Triggers a call to UpdateInputProcessingStatus on the next Tick().
     /// </summary>
     public unsafe virtual void RequestInputProcessingUpdate()
     {
@@ -194,7 +224,7 @@ public partial class GameUISceneClient : BmSDK.Engine.UISceneClient, BmSDK.IGame
     }
 
     /// <summary>
-    /// FloatProperty: LatestDeltaTime
+    /// Cached DeltaTime value from the last Tick() call
     /// </summary>
     public unsafe float LatestDeltaTime
     {
@@ -203,7 +233,7 @@ public partial class GameUISceneClient : BmSDK.Engine.UISceneClient, BmSDK.IGame
     }
 
     /// <summary>
-    /// StructProperty: DoubleClickStartTime
+    /// The time (in seconds) that the last "key down" event was recieved from a key that can trigger double-click events
     /// </summary>
     public unsafe double DoubleClickStartTime
     {
@@ -212,19 +242,22 @@ public partial class GameUISceneClient : BmSDK.Engine.UISceneClient, BmSDK.IGame
     }
 
     /// <summary>
-    /// StructProperty: DoubleClickStartPosition
+    /// The location of the mouse the last time a key press was received. Used to determine when to simulate a double-click
+    /// event.
     /// </summary>
     public unsafe ref BmSDK.GameObject.FIntPoint DoubleClickStartPosition
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FIntPoint>(Ptr + 228);
 
     /// <summary>
-    /// StructProperty: InitialPressedKeys
+    /// map of controllerID to list of keys which were pressed when the UI began processing input
+    /// used to ignore the initial "release" key event from keys which were already pressed when the UI began processing input.
     /// </summary>
     public unsafe ref BmSDK.GameObject.FMap_Mirror InitialPressedKeys
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FMap_Mirror>(Ptr + 236);
 
     /// <summary>
-    /// BoolProperty: bUpdateInputProcessingStatus
+    /// Indicates that the input processing status of the UI has potentially changed; causes UpdateInputProcessingStatus to be called
+    /// in the next Tick().
     /// </summary>
     public unsafe bool bUpdateInputProcessingStatus
     {
@@ -233,7 +266,8 @@ public partial class GameUISceneClient : BmSDK.Engine.UISceneClient, BmSDK.IGame
     }
 
     /// <summary>
-    /// BoolProperty: bUpdateSceneViewportSizes
+    /// Indicates that the viewport size being used by one or more scenes is out of date; triggers a call to NotifyViewportResized during the
+    /// next tick.
     /// </summary>
     public unsafe bool bUpdateSceneViewportSizes
     {
@@ -242,7 +276,7 @@ public partial class GameUISceneClient : BmSDK.Engine.UISceneClient, BmSDK.IGame
     }
 
     /// <summary>
-    /// BoolProperty: bEnableDebugInput
+    /// Controls whether debug input commands are accepted
     /// </summary>
     public unsafe bool bEnableDebugInput
     {
@@ -251,7 +285,7 @@ public partial class GameUISceneClient : BmSDK.Engine.UISceneClient, BmSDK.IGame
     }
 
     /// <summary>
-    /// BoolProperty: bRenderDebugInfo
+    /// Controls whether debug information about the scene is rendered
     /// </summary>
     public unsafe bool bRenderDebugInfo
     {
@@ -260,7 +294,8 @@ public partial class GameUISceneClient : BmSDK.Engine.UISceneClient, BmSDK.IGame
     }
 
     /// <summary>
-    /// BoolProperty: bCaptureUnprocessedInput
+    /// Controls whether the UI system should prevent the game from recieving input whenever it's active. For games with
+    /// interactive menus that remain on-screen during gameplay, you'll want to change this value to FALSE.
     /// </summary>
     public unsafe bool bCaptureUnprocessedInput
     {
@@ -269,7 +304,7 @@ public partial class GameUISceneClient : BmSDK.Engine.UISceneClient, BmSDK.IGame
     }
 
     /// <summary>
-    /// ArrayProperty: NavAliases
+    /// The list of navigation aliases to check input support for
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.FName> NavAliases
     {
@@ -278,7 +313,7 @@ public partial class GameUISceneClient : BmSDK.Engine.UISceneClient, BmSDK.IGame
     }
 
     /// <summary>
-    /// ArrayProperty: AxisInputKeys
+    /// The list of axis input keys to check input support for
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.FName> AxisInputKeys
     {

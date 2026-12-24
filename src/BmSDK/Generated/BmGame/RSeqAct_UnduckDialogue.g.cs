@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RSeqAct_UnduckDialogue<br/>
-/// (size = 220)
-/// (flags = 134226066)
-/// </summary>
 public partial class RSeqAct_UnduckDialogue : BmSDK.Engine.SeqAct_Latent, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

@@ -1,12 +1,8 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: CameraShake<br/>
-/// (size = 168)
-/// (flags = 134221970)
+/// Object that encapsulates parameters for defining a camera shake.
+/// a code-driven (oscillating) screen shake.
 /// </summary>
 public partial class CameraShake : BmSDK.GameObject, BmSDK.IGameObject
 {
@@ -79,32 +75,23 @@ public partial class CameraShake : BmSDK.GameObject, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// Struct: FVOscillator
+    /// Defines vector oscillation.
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 36)]
     public partial record struct FVOscillator
     {
-        /// <summary>
-        /// StructProperty: X
-        /// </summary>
         public unsafe BmSDK.Engine.CameraShake.FFOscillator X
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.CameraShake.FFOscillator>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// StructProperty: Y
-        /// </summary>
         public unsafe BmSDK.Engine.CameraShake.FFOscillator Y
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.CameraShake.FFOscillator>(Ptr + 12); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 12); }; }
         }
 
-        /// <summary>
-        /// StructProperty: Z
-        /// </summary>
         public unsafe BmSDK.Engine.CameraShake.FFOscillator Z
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.CameraShake.FFOscillator>(Ptr + 24); }; }
@@ -113,32 +100,23 @@ public partial class CameraShake : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FROscillator
+    /// Defines rotator oscillation.
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 36)]
     public partial record struct FROscillator
     {
-        /// <summary>
-        /// StructProperty: Pitch
-        /// </summary>
         public unsafe BmSDK.Engine.CameraShake.FFOscillator Pitch
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.CameraShake.FFOscillator>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// StructProperty: Yaw
-        /// </summary>
         public unsafe BmSDK.Engine.CameraShake.FFOscillator Yaw
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.CameraShake.FFOscillator>(Ptr + 12); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 12); }; }
         }
 
-        /// <summary>
-        /// StructProperty: Roll
-        /// </summary>
         public unsafe BmSDK.Engine.CameraShake.FFOscillator Roll
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.CameraShake.FFOscillator>(Ptr + 24); }; }
@@ -147,32 +125,23 @@ public partial class CameraShake : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FFOscillator
+    /// Defines oscillation of a single number.
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 12)]
     public partial record struct FFOscillator
     {
-        /// <summary>
-        /// FloatProperty: Amplitude
-        /// </summary>
         public unsafe float Amplitude
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: Frequency
-        /// </summary>
         public unsafe float Frequency
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 4); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 4); }; }
         }
 
-        /// <summary>
-        /// ByteProperty: InitialOffset
-        /// </summary>
         public unsafe BmSDK.Engine.CameraShake.EInitialOscillatorOffset InitialOffset
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.CameraShake.EInitialOscillatorOffset>(Ptr + 8); }; }
@@ -181,17 +150,24 @@ public partial class CameraShake : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Enum: EInitialOscillatorOffset
+    /// Shake start offset parameter
     /// </summary>
     public enum EInitialOscillatorOffset : byte
     {
+        /// <summary>
+        /// Start with random offset (default)
+        /// </summary>
         EOO_OffsetRandom = 0,
+        /// <summary>
+        /// Start with zero offset
+        /// </summary>
         EOO_OffsetZero = 1,
         EOO_MAX = 2,
     }
 
     /// <summary>
-    /// BoolProperty: bSingleInstance
+    /// TRUE to only allow a single instance of this shake to play at any given time.
+    /// Subsequents attempts to play this shake will simply restart the timer.
     /// </summary>
     public unsafe bool bSingleInstance
     {
@@ -200,7 +176,8 @@ public partial class CameraShake : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bRandomAnimSegment
+    /// If TRUE, play a random snippet of the animation of length Duration. Implies bLoop and bRandomStartTime = TRUE for the CameraAnim.
+    /// If FALSE, play the full anim once, non-looped.
     /// </summary>
     public unsafe bool bRandomAnimSegment
     {
@@ -209,7 +186,7 @@ public partial class CameraShake : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: OscillationDuration
+    /// Duration in seconds of current screen shake. &lt;0 means indefinite, 0 means no oscillation
     /// </summary>
     public unsafe float OscillationDuration
     {
@@ -217,18 +194,12 @@ public partial class CameraShake : BmSDK.GameObject, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 48); }
     }
 
-    /// <summary>
-    /// FloatProperty: OscillationBlendInTime
-    /// </summary>
     public unsafe float OscillationBlendInTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 52); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 52); }
     }
 
-    /// <summary>
-    /// FloatProperty: OscillationBlendOutTime
-    /// </summary>
     public unsafe float OscillationBlendOutTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 56); }
@@ -236,26 +207,23 @@ public partial class CameraShake : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StructProperty: RotOscillation
+    /// Rotational oscillation
     /// </summary>
     public unsafe ref BmSDK.Engine.CameraShake.FROscillator RotOscillation
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.CameraShake.FROscillator>(Ptr + 60);
 
     /// <summary>
-    /// StructProperty: LocOscillation
+    /// Positional oscillation
     /// </summary>
     public unsafe ref BmSDK.Engine.CameraShake.FVOscillator LocOscillation
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.CameraShake.FVOscillator>(Ptr + 96);
 
     /// <summary>
-    /// StructProperty: FOVOscillation
+    /// FOV oscillation
     /// </summary>
     public unsafe ref BmSDK.Engine.CameraShake.FFOscillator FOVOscillation
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.CameraShake.FFOscillator>(Ptr + 132);
 
-    /// <summary>
-    /// ObjectProperty: Anim
-    /// </summary>
     public unsafe BmSDK.Engine.CameraAnim Anim
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.CameraAnim>(Ptr + 144); }
@@ -263,7 +231,7 @@ public partial class CameraShake : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: AnimPlayRate
+    /// Scalar defining how fast to play the anim.
     /// </summary>
     public unsafe float AnimPlayRate
     {
@@ -272,7 +240,7 @@ public partial class CameraShake : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: AnimScale
+    /// Scalar defining how "intense" to play the anim.
     /// </summary>
     public unsafe float AnimScale
     {
@@ -281,7 +249,7 @@ public partial class CameraShake : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: AnimBlendInTime
+    /// Linear blend-in time.
     /// </summary>
     public unsafe float AnimBlendInTime
     {
@@ -290,7 +258,7 @@ public partial class CameraShake : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: AnimBlendOutTime
+    /// Linear blend-out time.
     /// </summary>
     public unsafe float AnimBlendOutTime
     {
@@ -299,7 +267,7 @@ public partial class CameraShake : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: RandomAnimSegmentDuration
+    /// When bRandomAnimSegment=true, this defines how long the anim should play.
     /// </summary>
     public unsafe float RandomAnimSegmentDuration
     {

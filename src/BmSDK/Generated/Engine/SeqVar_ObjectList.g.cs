@@ -1,12 +1,18 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: SeqVar_ObjectList<br/>
-/// (size = 168)
-/// (flags = 134217874)
+/// An ObjectList Var is derived from the SeqVar_Object Variable so it may be used
+/// by Actions as if it were just another ObjectVar. For Actions that modify
+/// a pointed to ObjectVar Kismet object when in fact they are pointing to an
+/// ObjectList, the behavior will be semi undefined and probably will not do what
+/// they expect.
+/// <para/>
+/// For Actions that take a set of pointed to ObjectVars and then do an action
+/// TO the actual UObject (e.g. an ExampleGamePawn), then the ObjectList will
+/// return the set of Objects it has and the action will just work.
+/// <para/>
+/// Also, SeqVar_ObjectList objects are not persistent. ObjectLists (for now) are
+/// meant to be runtime list storage.
 /// </summary>
 public partial class SeqVar_ObjectList : BmSDK.Engine.SeqVar_Object, BmSDK.IGameObject
 {
@@ -79,9 +85,6 @@ public partial class SeqVar_ObjectList : BmSDK.Engine.SeqVar_Object, BmSDK.IGame
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_SetObjectValue;
-    /// <summary>
-    /// Function: SetObjectValue
-    /// </summary>
     public unsafe override void SetObjectValue(BmSDK.GameObject NewValue)
     {
         if (__name_SetObjectValue.Index == 0) __name_SetObjectValue = new("SetObjectValue");
@@ -93,9 +96,6 @@ public partial class SeqVar_ObjectList : BmSDK.Engine.SeqVar_Object, BmSDK.IGame
     }
 
     private static BmSDK.FName __name_GetObjectValue;
-    /// <summary>
-    /// Function: GetObjectValue
-    /// </summary>
     public unsafe override BmSDK.GameObject GetObjectValue()
     {
         if (__name_GetObjectValue.Index == 0) __name_GetObjectValue = new("GetObjectValue");
@@ -106,7 +106,7 @@ public partial class SeqVar_ObjectList : BmSDK.Engine.SeqVar_Object, BmSDK.IGame
     }
 
     /// <summary>
-    /// ArrayProperty: ObjList
+    /// this is our list of objects which this kismet variable holds
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.GameObject> ObjList
     {

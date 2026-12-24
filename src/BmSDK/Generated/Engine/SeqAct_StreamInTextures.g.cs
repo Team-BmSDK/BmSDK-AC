@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: SeqAct_StreamInTextures<br/>
-/// (size = 264)
-/// (flags = 134226066)
-/// </summary>
 public partial class SeqAct_StreamInTextures : BmSDK.Engine.SeqAct_Latent, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -80,8 +72,14 @@ public partial class SeqAct_StreamInTextures : BmSDK.Engine.SeqAct_Latent, BmSDK
 
     private static BmSDK.Function __fn_GetObjClassVersion;
     /// <summary>
-    /// Function: GetObjClassVersion
+    /// Return the version number for this class. Child classes should increment this method by calling Super then adding
+    /// a individual class version to the result. When a class is first created, the number should be 0; each time one of the
+    /// link arrays is modified (VariableLinks, OutputLinks, InputLinks, etc.), the number that is added to the result of
+    /// Super.GetObjClassVersion() should be incremented by 1.
     /// </summary>
+    /// <returns>
+    /// the version number for this specific class.
+    /// </returns>
     public unsafe static int GetObjClassVersion()
     {
         if (__fn_GetObjClassVersion?.IsValid != true) __fn_GetObjClassVersion = StaticClass().DefaultObject.FindFunction("GetObjClassVersion", true);
@@ -92,7 +90,7 @@ public partial class SeqAct_StreamInTextures : BmSDK.Engine.SeqAct_Latent, BmSDK
     }
 
     /// <summary>
-    /// BoolProperty: bLocationBased
+    /// Whether we should stream in textures based on location or usage. If TRUE, textures surrounding the attached actors will start to stream in. If FALSE, textures used by the attached actors will start to stream in.
     /// </summary>
     public unsafe bool bLocationBased
     {
@@ -101,7 +99,7 @@ public partial class SeqAct_StreamInTextures : BmSDK.Engine.SeqAct_Latent, BmSDK
     }
 
     /// <summary>
-    /// BoolProperty: bStreamingActive
+    /// Is this streaming currently active?
     /// </summary>
     public unsafe bool bStreamingActive
     {
@@ -110,7 +108,7 @@ public partial class SeqAct_StreamInTextures : BmSDK.Engine.SeqAct_Latent, BmSDK
     }
 
     /// <summary>
-    /// FloatProperty: Seconds
+    /// Number of seconds to force the streaming system to stream in all of the target's textures or enforce bForceMiplevelsToBeResident
     /// </summary>
     public unsafe float Seconds
     {
@@ -119,7 +117,7 @@ public partial class SeqAct_StreamInTextures : BmSDK.Engine.SeqAct_Latent, BmSDK
     }
 
     /// <summary>
-    /// FloatProperty: StopTimestamp
+    /// Timestamp for when we should stop the forced texture streaming.
     /// </summary>
     public unsafe float StopTimestamp
     {
@@ -128,7 +126,7 @@ public partial class SeqAct_StreamInTextures : BmSDK.Engine.SeqAct_Latent, BmSDK
     }
 
     /// <summary>
-    /// ArrayProperty: LocationActors
+    /// Textures surrounding the LocationActors will begin to stream in
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.GameObject> LocationActors
     {
@@ -137,7 +135,7 @@ public partial class SeqAct_StreamInTextures : BmSDK.Engine.SeqAct_Latent, BmSDK
     }
 
     /// <summary>
-    /// ArrayProperty: ForceMaterials
+    /// Array of Materials to set bForceMiplevelsToBeResident on their textures for the duration of this action.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.MaterialInterface> ForceMaterials
     {
@@ -146,13 +144,13 @@ public partial class SeqAct_StreamInTextures : BmSDK.Engine.SeqAct_Latent, BmSDK
     }
 
     /// <summary>
-    /// StructProperty: CinematicTextureGroups
+    /// Texture groups that will use extra (higher resolution) mip-levels.
     /// </summary>
     public unsafe ref BmSDK.Engine.Texture.FTextureGroupContainer CinematicTextureGroups
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.Texture.FTextureGroupContainer>(Ptr + 256);
 
     /// <summary>
-    /// IntProperty: SelectedCinematicTextureGroups
+    /// Internal bitfield representing the selection in CinematicTextureGropus.
     /// </summary>
     public unsafe int SelectedCinematicTextureGroups
     {

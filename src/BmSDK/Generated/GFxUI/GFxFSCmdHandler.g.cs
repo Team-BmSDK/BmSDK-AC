@@ -1,12 +1,8 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.GFxUI;
 
 /// <summary>
-/// ABSTRACT Class: GFxFSCmdHandler<br/>
-/// (size = 44)
-/// (flags = 134217875)
+/// GFxFSCmdHandler handles fscommand() calls from ActionScript, calling the
+/// FSCommand script event.
 /// </summary>
 public partial class GFxFSCmdHandler : BmSDK.GameObject, BmSDK.IGameObject
 {
@@ -75,8 +71,17 @@ public partial class GFxFSCmdHandler : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.FName __name_FSCommand;
     /// <summary>
-    /// Function: FSCommand
+    /// Called when receive an fscommand() call from ActionScript
     /// </summary>
+    /// <param name="Movie">
+    /// The movie which generated the fscommand().
+    /// </param>
+    /// <param name="Cmd">
+    /// The command
+    /// </param>
+    /// <param name="Arg">
+    /// The arguments
+    /// </param>
     public unsafe virtual bool FSCommand(BmSDK.GFxUI.GFxMoviePlayer Movie, BmSDK.GFxUI.GFxEvent_FSCommand Event, BmSDK.FString Cmd, BmSDK.FString Arg)
     {
         if (__name_FSCommand.Index == 0) __name_FSCommand = new("FSCommand");

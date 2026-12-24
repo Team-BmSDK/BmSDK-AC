@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// ABSTRACT Class: RGrappleProjectile<br/>
-/// (size = 568)
-/// (flags = 8388627)
-/// </summary>
 public partial class RGrappleProjectile : BmSDK.BmGame.RProjectileWithRope, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -74,9 +66,6 @@ public partial class RGrappleProjectile : BmSDK.BmGame.RProjectileWithRope, BmSD
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_Hide;
-    /// <summary>
-    /// Function: Hide
-    /// </summary>
     public unsafe override void Hide(bool NewHidden)
     {
         if (__name_Hide.Index == 0) __name_Hide = new("Hide");
@@ -88,9 +77,6 @@ public partial class RGrappleProjectile : BmSDK.BmGame.RProjectileWithRope, BmSD
     }
 
     private static BmSDK.FName __name_ReachedDest;
-    /// <summary>
-    /// Function: ReachedDest
-    /// </summary>
     public unsafe override void ReachedDest()
     {
         if (__name_ReachedDest.Index == 0) __name_ReachedDest = new("ReachedDest");
@@ -101,9 +87,6 @@ public partial class RGrappleProjectile : BmSDK.BmGame.RProjectileWithRope, BmSD
     }
 
     private static BmSDK.FName __name_Fire;
-    /// <summary>
-    /// Function: Fire
-    /// </summary>
     public unsafe override void Fire(System.Numerics.Vector3 To)
     {
         if (__name_Fire.Index == 0) __name_Fire = new("Fire");
@@ -114,9 +97,6 @@ public partial class RGrappleProjectile : BmSDK.BmGame.RProjectileWithRope, BmSD
         return;
     }
 
-    /// <summary>
-    /// StructProperty: AttachOffset
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 AttachOffset
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 556);
 }

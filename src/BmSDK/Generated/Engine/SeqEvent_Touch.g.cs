@@ -1,12 +1,11 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: SeqEvent_Touch<br/>
-/// (size = 268)
-/// (flags = 134217874)
+/// Activated when an actor touches another actor. Will be called on both actors, first on the actor that
+/// was originally touched, then on the actor that did the touching
+/// <para/>
+/// Originator: the actor that owns this event
+/// Instigator: the actor that was touched
 /// </summary>
 public partial class SeqEvent_Touch : BmSDK.Engine.SequenceEvent, BmSDK.IGameObject
 {
@@ -80,8 +79,14 @@ public partial class SeqEvent_Touch : BmSDK.Engine.SequenceEvent, BmSDK.IGameObj
 
     private static BmSDK.Function __fn_GetObjClassVersion;
     /// <summary>
-    /// Function: GetObjClassVersion
+    /// Return the version number for this class. Child classes should increment this method by calling Super then adding
+    /// a individual class version to the result. When a class is first created, the number should be 0; each time one of the
+    /// link arrays is modified (VariableLinks, OutputLinks, InputLinks, etc.), the number that is added to the result of
+    /// Super.GetObjClassVersion() should be incremented by 1.
     /// </summary>
+    /// <returns>
+    /// the version number for this specific class.
+    /// </returns>
     public unsafe static int GetObjClassVersion()
     {
         if (__fn_GetObjClassVersion?.IsValid != true) __fn_GetObjClassVersion = StaticClass().DefaultObject.FindFunction("GetObjClassVersion", true);
@@ -93,8 +98,11 @@ public partial class SeqEvent_Touch : BmSDK.Engine.SequenceEvent, BmSDK.IGameObj
 
     private static BmSDK.Function __fn_NotifyTouchingPawnDied;
     /// <summary>
-    /// Function: NotifyTouchingPawnDied
+    /// notification that the given Pawn has died while touching an Actor with this event connected to it
     /// </summary>
+    /// <param name="P">
+    /// the pawn that died
+    /// </param>
     public unsafe virtual void NotifyTouchingPawnDied(BmSDK.Engine.Pawn P)
     {
         if (__fn_NotifyTouchingPawnDied?.IsValid != true) __fn_NotifyTouchingPawnDied = this.FindFunction("NotifyTouchingPawnDied", true);
@@ -106,9 +114,6 @@ public partial class SeqEvent_Touch : BmSDK.Engine.SequenceEvent, BmSDK.IGameObj
     }
 
     private static BmSDK.FName __name_Toggled;
-    /// <summary>
-    /// Function: Toggled
-    /// </summary>
     public unsafe override void Toggled()
     {
         if (__name_Toggled.Index == 0) __name_Toggled = new("Toggled");
@@ -119,9 +124,6 @@ public partial class SeqEvent_Touch : BmSDK.Engine.SequenceEvent, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_CheckUnTouchActivate;
-    /// <summary>
-    /// Function: CheckUnTouchActivate
-    /// </summary>
     public unsafe virtual bool CheckUnTouchActivate(BmSDK.Engine.Actor InOriginator, BmSDK.Engine.Actor InInstigator, bool bTest = default)
     {
         if (__fn_CheckUnTouchActivate?.IsValid != true) __fn_CheckUnTouchActivate = this.FindFunction("CheckUnTouchActivate", true);
@@ -142,9 +144,6 @@ public partial class SeqEvent_Touch : BmSDK.Engine.SequenceEvent, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_CheckTouchActivate;
-    /// <summary>
-    /// Function: CheckTouchActivate
-    /// </summary>
     public unsafe virtual bool CheckTouchActivate(BmSDK.Engine.Actor InOriginator, BmSDK.Engine.Actor InInstigator, bool bTest = default)
     {
         if (__fn_CheckTouchActivate?.IsValid != true) __fn_CheckTouchActivate = this.FindFunction("CheckTouchActivate", true);
@@ -165,7 +164,7 @@ public partial class SeqEvent_Touch : BmSDK.Engine.SequenceEvent, BmSDK.IGameObj
     }
 
     /// <summary>
-    /// ArrayProperty: ClassProximityTypes
+    /// List of class types that are considered valid for this event
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Class> ClassProximityTypes
     {
@@ -174,7 +173,7 @@ public partial class SeqEvent_Touch : BmSDK.Engine.SequenceEvent, BmSDK.IGameObj
     }
 
     /// <summary>
-    /// ArrayProperty: IgnoredClassProximityTypes
+    /// List of class types that are considered valid for this event
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Class> IgnoredClassProximityTypes
     {
@@ -183,7 +182,7 @@ public partial class SeqEvent_Touch : BmSDK.Engine.SequenceEvent, BmSDK.IGameObj
     }
 
     /// <summary>
-    /// BoolProperty: bForceOverlapping
+    /// Force the player to be overlapping at the time of activation?
     /// </summary>
     public unsafe bool bForceOverlapping
     {
@@ -192,7 +191,8 @@ public partial class SeqEvent_Touch : BmSDK.Engine.SequenceEvent, BmSDK.IGameObj
     }
 
     /// <summary>
-    /// BoolProperty: bUseInstigator
+    /// Use Instigator, not actual Actor.
+    /// For projectiles, it returns the instigator.
     /// </summary>
     public unsafe bool bUseInstigator
     {
@@ -201,7 +201,7 @@ public partial class SeqEvent_Touch : BmSDK.Engine.SequenceEvent, BmSDK.IGameObj
     }
 
     /// <summary>
-    /// BoolProperty: bAllowDeadPawns
+    /// whether dead (Health &lt; 0) pawns can be considered touching
     /// </summary>
     public unsafe bool bAllowDeadPawns
     {
@@ -210,7 +210,7 @@ public partial class SeqEvent_Touch : BmSDK.Engine.SequenceEvent, BmSDK.IGameObj
     }
 
     /// <summary>
-    /// ArrayProperty: TouchedList
+    /// List of all actors that have activated this touch event, so that untouch may be properly fired.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.Actor> TouchedList
     {

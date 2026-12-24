@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: MaterialExpressionDisplacementSampleLerp<br/>
-/// (size = 132)
-/// (flags = 134226066)
-/// </summary>
 public partial class MaterialExpressionDisplacementSampleLerp : BmSDK.Engine.MaterialExpressionTextureSample, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,18 +70,12 @@ public partial class MaterialExpressionDisplacementSampleLerp : BmSDK.Engine.Mat
         where TComponent : class, Framework.IScriptComponent<MaterialExpressionDisplacementSampleLerp>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// FloatProperty: Min
-    /// </summary>
     public unsafe float Min
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 124); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 124); }
     }
 
-    /// <summary>
-    /// FloatProperty: Max
-    /// </summary>
     public unsafe float Max
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 128); }

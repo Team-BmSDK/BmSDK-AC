@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RCombatMove_CatwomanGroupAttack<br/>
-/// (size = 584)
-/// (flags = 142606482)
-/// </summary>
 public partial class RCombatMove_CatwomanGroupAttack : BmSDK.BmGame.RCombatMove_PlayerSpecial, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RCombatMove_CatwomanGroupAttack : BmSDK.BmGame.RCombatMove_
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_DisarmEnemy;
-    /// <summary>
-    /// Function: DisarmEnemy
-    /// </summary>
     public unsafe virtual void DisarmEnemy(BmSDK.BmGame.RPawnVillain Victim, System.Numerics.Vector3 Impulse)
     {
         if (__fn_DisarmEnemy?.IsValid != true) __fn_DisarmEnemy = this.FindFunction("DisarmEnemy", true);
@@ -94,9 +83,6 @@ public partial class RCombatMove_CatwomanGroupAttack : BmSDK.BmGame.RCombatMove_
     }
 
     private static BmSDK.Function __fn_WhipSnapLast;
-    /// <summary>
-    /// Function: WhipSnapLast
-    /// </summary>
     public unsafe virtual void WhipSnapLast()
     {
         if (__fn_WhipSnapLast?.IsValid != true) __fn_WhipSnapLast = this.FindFunction("WhipSnapLast", true);
@@ -107,9 +93,6 @@ public partial class RCombatMove_CatwomanGroupAttack : BmSDK.BmGame.RCombatMove_
     }
 
     private static BmSDK.Function __fn_WhipSnap;
-    /// <summary>
-    /// Function: WhipSnap
-    /// </summary>
     public unsafe virtual void WhipSnap()
     {
         if (__fn_WhipSnap?.IsValid != true) __fn_WhipSnap = this.FindFunction("WhipSnap", true);
@@ -120,9 +103,6 @@ public partial class RCombatMove_CatwomanGroupAttack : BmSDK.BmGame.RCombatMove_
     }
 
     private static BmSDK.Function __fn_IsValidTarget;
-    /// <summary>
-    /// Function: IsValidTarget
-    /// </summary>
     public unsafe virtual bool IsValidTarget(BmSDK.BmGame.RPawnVillain Enemy)
     {
         if (__fn_IsValidTarget?.IsValid != true) __fn_IsValidTarget = this.FindFunction("IsValidTarget", true);
@@ -134,9 +114,6 @@ public partial class RCombatMove_CatwomanGroupAttack : BmSDK.BmGame.RCombatMove_
     }
 
     private static BmSDK.FName __name_ExitMove;
-    /// <summary>
-    /// Function: ExitMove
-    /// </summary>
     public unsafe override void ExitMove()
     {
         if (__name_ExitMove.Index == 0) __name_ExitMove = new("ExitMove");
@@ -147,9 +124,6 @@ public partial class RCombatMove_CatwomanGroupAttack : BmSDK.BmGame.RCombatMove_
     }
 
     private static BmSDK.FName __name_GetHitReactionLocation;
-    /// <summary>
-    /// Function: GetHitReactionLocation
-    /// </summary>
     public unsafe override System.Numerics.Vector3 GetHitReactionLocation()
     {
         if (__name_GetHitReactionLocation.Index == 0) __name_GetHitReactionLocation = new("GetHitReactionLocation");
@@ -160,9 +134,6 @@ public partial class RCombatMove_CatwomanGroupAttack : BmSDK.BmGame.RCombatMove_
     }
 
     private static BmSDK.FName __name_MoveOverridenForPawn;
-    /// <summary>
-    /// Function: MoveOverridenForPawn
-    /// </summary>
     public unsafe override void MoveOverridenForPawn(BmSDK.BmGame.RPawnCombat OverridenPawn, BmSDK.BmGame.RCombatMove NewMove)
     {
         if (__name_MoveOverridenForPawn.Index == 0) __name_MoveOverridenForPawn = new("MoveOverridenForPawn");
@@ -175,9 +146,6 @@ public partial class RCombatMove_CatwomanGroupAttack : BmSDK.BmGame.RCombatMove_
     }
 
     private static BmSDK.FName __name_CanBeTargettedByPlayer;
-    /// <summary>
-    /// Function: CanBeTargettedByPlayer
-    /// </summary>
     public unsafe override bool CanBeTargettedByPlayer(BmSDK.BmGame.RPawnCombat TestPawn, BmSDK.Class DamageType)
     {
         if (__name_CanBeTargettedByPlayer.Index == 0) __name_CanBeTargettedByPlayer = new("CanBeTargettedByPlayer");
@@ -190,9 +158,6 @@ public partial class RCombatMove_CatwomanGroupAttack : BmSDK.BmGame.RCombatMove_
     }
 
     private static BmSDK.FName __name_CanReceiveAttackFromPawn;
-    /// <summary>
-    /// Function: CanReceiveAttackFromPawn
-    /// </summary>
     public unsafe override bool CanReceiveAttackFromPawn(BmSDK.BmGame.RPawnCombat TestPawn, BmSDK.BmGame.RPawnCombat NewAttacker)
     {
         if (__name_CanReceiveAttackFromPawn.Index == 0) __name_CanReceiveAttackFromPawn = new("CanReceiveAttackFromPawn");
@@ -205,9 +170,6 @@ public partial class RCombatMove_CatwomanGroupAttack : BmSDK.BmGame.RCombatMove_
     }
 
     private static BmSDK.FName __name_InitialiseSimulated;
-    /// <summary>
-    /// Function: InitialiseSimulated
-    /// </summary>
     public unsafe override void InitialiseSimulated()
     {
         if (__name_InitialiseSimulated.Index == 0) __name_InitialiseSimulated = new("InitialiseSimulated");
@@ -218,9 +180,6 @@ public partial class RCombatMove_CatwomanGroupAttack : BmSDK.BmGame.RCombatMove_
     }
 
     private static BmSDK.FName __name_Initialise;
-    /// <summary>
-    /// Function: Initialise
-    /// </summary>
     public unsafe override void Initialise()
     {
         if (__name_Initialise.Index == 0) __name_Initialise = new("Initialise");
@@ -231,9 +190,6 @@ public partial class RCombatMove_CatwomanGroupAttack : BmSDK.BmGame.RCombatMove_
     }
 
     private static BmSDK.Function __fn_DisarmDirection;
-    /// <summary>
-    /// Function: DisarmDirection
-    /// </summary>
     public unsafe virtual void DisarmDirection(int DisarmDir)
     {
         if (__fn_DisarmDirection?.IsValid != true) __fn_DisarmDirection = this.FindFunction("DisarmDirection", true);
@@ -251,33 +207,21 @@ public partial class RCombatMove_CatwomanGroupAttack : BmSDK.BmGame.RCombatMove_
         return;
     }
 
-    /// <summary>
-    /// StructProperty: BatmanAnimID
-    /// </summary>
     public unsafe ref BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId BatmanAnimID
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId>(Ptr + 560);
 
-    /// <summary>
-    /// FloatProperty: MaxDisarmRadius
-    /// </summary>
     public unsafe float MaxDisarmRadius
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 564); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 564); }
     }
 
-    /// <summary>
-    /// IntProperty: NumSuccessfulHits
-    /// </summary>
     public unsafe int NumSuccessfulHits
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 568); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 568); }
     }
 
-    /// <summary>
-    /// ArrayProperty: HitTargets
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.BmGame.RPawnCombat> HitTargets
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RPawnCombat>>(Ptr + 572); }

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RBMBehaviour_HitReactionShocked<br/>
-/// (size = 444)
-/// (flags = 8210)
-/// </summary>
 public partial class RBMBehaviour_HitReactionShocked : BmSDK.BmGame.RBMBehaviour, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBMBehaviour_HitReactionShocked : BmSDK.BmGame.RBMBehaviour
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_CanHitLaserGrid;
-    /// <summary>
-    /// Function: CanHitLaserGrid
-    /// </summary>
     public unsafe override bool CanHitLaserGrid()
     {
         if (__name_CanHitLaserGrid.Index == 0) __name_CanHitLaserGrid = new("CanHitLaserGrid");
@@ -92,9 +81,6 @@ public partial class RBMBehaviour_HitReactionShocked : BmSDK.BmGame.RBMBehaviour
     }
 
     private static BmSDK.Function __fn_KillCheck;
-    /// <summary>
-    /// Function: KillCheck
-    /// </summary>
     public unsafe virtual bool KillCheck()
     {
         if (__fn_KillCheck?.IsValid != true) __fn_KillCheck = this.FindFunction("KillCheck", true);
@@ -105,9 +91,6 @@ public partial class RBMBehaviour_HitReactionShocked : BmSDK.BmGame.RBMBehaviour
     }
 
     private static BmSDK.FName __name_OnDeactivate;
-    /// <summary>
-    /// Function: OnDeactivate
-    /// </summary>
     public unsafe override void OnDeactivate()
     {
         if (__name_OnDeactivate.Index == 0) __name_OnDeactivate = new("OnDeactivate");
@@ -118,9 +101,6 @@ public partial class RBMBehaviour_HitReactionShocked : BmSDK.BmGame.RBMBehaviour
     }
 
     private static BmSDK.Function __fn_Initialise;
-    /// <summary>
-    /// Function: Initialise
-    /// </summary>
     public unsafe virtual void Initialise(System.Numerics.Vector3 HitLoc, System.Numerics.Vector3 HitNorm, BmSDK.Engine.Actor HitAct, float BlendSpd = default, bool bKill = default, BmSDK.Class NewDmgType = default)
     {
         if (__fn_Initialise?.IsValid != true) __fn_Initialise = this.FindFunction("Initialise", true);
@@ -136,75 +116,48 @@ public partial class RBMBehaviour_HitReactionShocked : BmSDK.BmGame.RBMBehaviour
         return;
     }
 
-    /// <summary>
-    /// FloatProperty: ShockTime
-    /// </summary>
     public unsafe float ShockTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 396); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 396); }
     }
 
-    /// <summary>
-    /// StructProperty: HitLocation
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 HitLocation
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 400);
 
-    /// <summary>
-    /// StructProperty: HitNormal
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 HitNormal
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 412);
 
-    /// <summary>
-    /// ObjectProperty: HitActor
-    /// </summary>
     public unsafe BmSDK.Engine.Actor HitActor
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Actor>(Ptr + 424); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 424); }
     }
 
-    /// <summary>
-    /// ObjectProperty: HitDoor
-    /// </summary>
     public unsafe BmSDK.BmGame.RDisruptableObjectDoor HitDoor
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RDisruptableObjectDoor>(Ptr + 428); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 428); }
     }
 
-    /// <summary>
-    /// FloatProperty: BlendSpeed
-    /// </summary>
     public unsafe float BlendSpeed
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 432); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 432); }
     }
 
-    /// <summary>
-    /// ClassProperty: dmgType
-    /// </summary>
     public unsafe BmSDK.Class dmgType
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Class>(Ptr + 436); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 436); }
     }
 
-    /// <summary>
-    /// BoolProperty: bKillOnDeactivate
-    /// </summary>
     public unsafe bool bKillOnDeactivate
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 440) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 440); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 440); }
     }
 
-    /// <summary>
-    /// BoolProperty: bStoredCanHitLaserGrid
-    /// </summary>
     public unsafe bool bStoredCanHitLaserGrid
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 440) & 2) != 0; }

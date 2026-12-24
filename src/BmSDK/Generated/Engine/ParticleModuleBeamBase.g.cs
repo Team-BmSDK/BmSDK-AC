@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// ABSTRACT Class: ParticleModuleBeamBase<br/>
-/// (size = 56)
-/// (flags = 134221971)
+/// The base class for all Beam modules.
 /// </summary>
 public partial class ParticleModuleBeamBase : BmSDK.Engine.ParticleModule, BmSDK.IGameObject
 {
@@ -74,26 +69,57 @@ public partial class ParticleModuleBeamBase : BmSDK.Engine.ParticleModule, BmSDK
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// Enum: Beam2SourceTargetTangentMethod
+    /// The method to use in determining the source/target tangent.
     /// </summary>
     public enum Beam2SourceTargetTangentMethod : byte
     {
+        /// <summary>
+        /// Direct - a direct line between source and target.
+        /// </summary>
         PEB2STTM_Direct = 0,
+        /// <summary>
+        /// UserSet - use the user set value.
+        /// </summary>
         PEB2STTM_UserSet = 1,
+        /// <summary>
+        /// Distribution - use the distribution.
+        /// </summary>
         PEB2STTM_Distribution = 2,
+        /// <summary>
+        /// Emitter - use the emitter direction.
+        /// </summary>
         PEB2STTM_Emitter = 3,
         PEB2STTM_MAX = 4,
     }
 
     /// <summary>
-    /// Enum: Beam2SourceTargetMethod
+    /// The method to use in determining the source/target.
     /// </summary>
     public enum Beam2SourceTargetMethod : byte
     {
+        /// <summary>
+        /// Default - use the distribution.
+        /// This is the fallback for when other modes can't be resolved.
+        /// </summary>
         PEB2STM_Default = 0,
+        /// <summary>
+        /// UserSet - use the user set value.
+        /// Primarily intended for weapon effects.
+        /// </summary>
         PEB2STM_UserSet = 1,
+        /// <summary>
+        /// Emitter - use the emitter position as the source/target.
+        /// </summary>
         PEB2STM_Emitter = 2,
+        /// <summary>
+        /// Particle - use the particles from a given emitter in the system.
+        /// The name of the emitter should be set in &lt;Source/Target&gt;Name.
+        /// </summary>
         PEB2STM_Particle = 3,
+        /// <summary>
+        /// Actor - use the actor as the source/target.
+        /// The name of the actor should be set in &lt;Source/Target&gt;Name.
+        /// </summary>
         PEB2STM_Actor = 4,
         PEB2STM_ActorBox = 5,
         PEB2STM_ActorBones = 6,

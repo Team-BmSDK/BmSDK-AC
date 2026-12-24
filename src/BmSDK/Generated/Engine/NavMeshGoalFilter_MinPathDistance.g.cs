@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: NavMeshGoalFilter_MinPathDistance<br/>
-/// (size = 60)
-/// (flags = 134217874)
-/// </summary>
 public partial class NavMeshGoalFilter_MinPathDistance : BmSDK.Engine.NavMeshGoal_Filter, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,9 +70,6 @@ public partial class NavMeshGoalFilter_MinPathDistance : BmSDK.Engine.NavMeshGoa
         where TComponent : class, Framework.IScriptComponent<NavMeshGoalFilter_MinPathDistance>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// IntProperty: MinDistancePathShouldBe
-    /// </summary>
     public unsafe int MinDistancePathShouldBe
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 56); }

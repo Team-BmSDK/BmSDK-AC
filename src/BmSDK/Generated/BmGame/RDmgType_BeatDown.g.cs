@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RDmgType_BeatDown<br/>
-/// (size = 140)
-/// (flags = 18)
-/// </summary>
 public partial class RDmgType_BeatDown : BmSDK.BmGame.RDmgType_Strike, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// ABSTRACT Class: DOFEffect<br/>
-/// (size = 132)
-/// (flags = 134217875)
+/// Depth of Field post process effect
 /// </summary>
 public partial class DOFEffect : BmSDK.Engine.PostProcessEffect, BmSDK.IGameObject
 {
@@ -74,17 +69,23 @@ public partial class DOFEffect : BmSDK.Engine.PostProcessEffect, BmSDK.IGameObje
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// Enum: EFocusType
+    /// control how the focus point is determined
     /// </summary>
     public enum EFocusType : byte
     {
+        /// <summary>
+        /// use distance from the view
+        /// </summary>
         FOCUS_Distance = 0,
+        /// <summary>
+        /// use a world space point
+        /// </summary>
         FOCUS_Position = 1,
         FOCUS_MAX = 2,
     }
 
     /// <summary>
-    /// FloatProperty: FalloffExponent
+    /// exponent to apply to blur amount after it has been normalized to [0,1]
     /// </summary>
     public unsafe float FalloffExponent
     {
@@ -93,7 +94,7 @@ public partial class DOFEffect : BmSDK.Engine.PostProcessEffect, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// FloatProperty: BlurKernelSize
+    /// affects the radius of the DepthOfField bohek / how blurry the scene gets
     /// </summary>
     public unsafe float BlurKernelSize
     {
@@ -102,7 +103,7 @@ public partial class DOFEffect : BmSDK.Engine.PostProcessEffect, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// FloatProperty: MaxNearBlurAmount
+    /// [0,1] value for clamping how much blur to apply to items in front of the focus plane
     /// </summary>
     public unsafe float MaxNearBlurAmount
     {
@@ -111,7 +112,7 @@ public partial class DOFEffect : BmSDK.Engine.PostProcessEffect, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// FloatProperty: MinBlurAmount
+    /// [0,1] value for clamping how much blur to apply
     /// </summary>
     public unsafe float MinBlurAmount
     {
@@ -120,7 +121,7 @@ public partial class DOFEffect : BmSDK.Engine.PostProcessEffect, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// FloatProperty: MaxFarBlurAmount
+    /// [0,1] value for clamping how much blur to apply to items behind the focus plane
     /// </summary>
     public unsafe float MaxFarBlurAmount
     {
@@ -128,14 +129,11 @@ public partial class DOFEffect : BmSDK.Engine.PostProcessEffect, BmSDK.IGameObje
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 100); }
     }
 
-    /// <summary>
-    /// StructProperty: ModulateBlurColor
-    /// </summary>
     public unsafe ref BmSDK.GameObject.FColor ModulateBlurColor
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FColor>(Ptr + 104);
 
     /// <summary>
-    /// ByteProperty: FocusType
+    /// control how the focus point is determined
     /// </summary>
     public unsafe BmSDK.Engine.DOFEffect.EFocusType FocusType
     {
@@ -144,7 +142,7 @@ public partial class DOFEffect : BmSDK.Engine.PostProcessEffect, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// FloatProperty: FocusInnerRadius
+    /// inner focus radius
     /// </summary>
     public unsafe float FocusInnerRadius
     {
@@ -153,7 +151,7 @@ public partial class DOFEffect : BmSDK.Engine.PostProcessEffect, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// FloatProperty: FocusDistance
+    /// used when FOCUS_Distance is enabled
     /// </summary>
     public unsafe float FocusDistance
     {
@@ -162,7 +160,7 @@ public partial class DOFEffect : BmSDK.Engine.PostProcessEffect, BmSDK.IGameObje
     }
 
     /// <summary>
-    /// StructProperty: FocusPosition
+    /// used when FOCUS_Position is enabled
     /// </summary>
     public unsafe ref System.Numerics.Vector3 FocusPosition
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 120);

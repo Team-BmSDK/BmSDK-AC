@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RBMBehaviour_DebugGrenadeTrial<br/>
-/// (size = 400)
-/// (flags = 8210)
-/// </summary>
 public partial class RBMBehaviour_DebugGrenadeTrial : BmSDK.BmGame.RBMBehaviour, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBMBehaviour_DebugGrenadeTrial : BmSDK.BmGame.RBMBehaviour,
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_GetObjClassVersion;
-    /// <summary>
-    /// Function: GetObjClassVersion
-    /// </summary>
     public unsafe static int GetObjClassVersion()
     {
         if (__fn_GetObjClassVersion?.IsValid != true) __fn_GetObjClassVersion = StaticClass().DefaultObject.FindFunction("GetObjClassVersion", true);
@@ -92,9 +81,6 @@ public partial class RBMBehaviour_DebugGrenadeTrial : BmSDK.BmGame.RBMBehaviour,
     }
 
     private static BmSDK.Function __fn_DebugKickPoint;
-    /// <summary>
-    /// Function: DebugKickPoint
-    /// </summary>
     public unsafe virtual void DebugKickPoint()
     {
         if (__fn_DebugKickPoint?.IsValid != true) __fn_DebugKickPoint = this.FindFunction("DebugKickPoint", true);
@@ -105,9 +91,6 @@ public partial class RBMBehaviour_DebugGrenadeTrial : BmSDK.BmGame.RBMBehaviour,
     }
 
     private static BmSDK.Function __fn_SpawnGrenade;
-    /// <summary>
-    /// Function: SpawnGrenade
-    /// </summary>
     public unsafe virtual void SpawnGrenade()
     {
         if (__fn_SpawnGrenade?.IsValid != true) __fn_SpawnGrenade = this.FindFunction("SpawnGrenade", true);
@@ -117,9 +100,6 @@ public partial class RBMBehaviour_DebugGrenadeTrial : BmSDK.BmGame.RBMBehaviour,
         return;
     }
 
-    /// <summary>
-    /// StructProperty: ThrowAnimID
-    /// </summary>
     public unsafe ref BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId ThrowAnimID
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId>(Ptr + 396);
 }

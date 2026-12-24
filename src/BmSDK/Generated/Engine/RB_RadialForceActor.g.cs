@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: RB_RadialForceActor<br/>
-/// (size = 460)
-/// (flags = 142606994)
+/// DO NOT USE, try the NxForceField classes instead!
 /// </summary>
 public partial class RB_RadialForceActor : BmSDK.Engine.RigidBodyBase, BmSDK.IGameObject
 {
@@ -80,7 +75,7 @@ public partial class RB_RadialForceActor : BmSDK.Engine.RigidBodyBase, BmSDK.IGa
 
     private static BmSDK.Function __fn_OnToggle;
     /// <summary>
-    /// Function: OnToggle
+    /// Handling Toggle event from Kismet.
     /// </summary>
     public unsafe virtual void OnToggle(BmSDK.Engine.SeqAct_Toggle inAction)
     {
@@ -93,7 +88,7 @@ public partial class RB_RadialForceActor : BmSDK.Engine.RigidBodyBase, BmSDK.IGa
     }
 
     /// <summary>
-    /// ComponentProperty: RenderComponent
+    /// Used to preview the radius of the force.
     /// </summary>
     public unsafe BmSDK.Engine.DrawSphereComponent RenderComponent
     {
@@ -102,7 +97,7 @@ public partial class RB_RadialForceActor : BmSDK.Engine.RigidBodyBase, BmSDK.IGa
     }
 
     /// <summary>
-    /// FloatProperty: ForceStrength
+    /// Strength of the force applied by this actor. Positive forces are applied outwards.
     /// </summary>
     public unsafe float ForceStrength
     {
@@ -111,7 +106,7 @@ public partial class RB_RadialForceActor : BmSDK.Engine.RigidBodyBase, BmSDK.IGa
     }
 
     /// <summary>
-    /// FloatProperty: ForceRadius
+    /// Radius of influence of the force.
     /// </summary>
     public unsafe float ForceRadius
     {
@@ -120,7 +115,7 @@ public partial class RB_RadialForceActor : BmSDK.Engine.RigidBodyBase, BmSDK.IGa
     }
 
     /// <summary>
-    /// FloatProperty: SwirlStrength
+    /// How strongly objects orbit around Z axis of actor.
     /// </summary>
     public unsafe float SwirlStrength
     {
@@ -129,7 +124,7 @@ public partial class RB_RadialForceActor : BmSDK.Engine.RigidBodyBase, BmSDK.IGa
     }
 
     /// <summary>
-    /// FloatProperty: SpinTorque
+    /// How strongly to spin objects around their local Z.
     /// </summary>
     public unsafe float SpinTorque
     {
@@ -138,7 +133,7 @@ public partial class RB_RadialForceActor : BmSDK.Engine.RigidBodyBase, BmSDK.IGa
     }
 
     /// <summary>
-    /// ByteProperty: ForceFalloff
+    /// Way in which the force falls off as objects are further away from the location.
     /// </summary>
     public unsafe BmSDK.Engine.PrimitiveComponent.ERadialImpulseFalloff ForceFalloff
     {
@@ -147,7 +142,7 @@ public partial class RB_RadialForceActor : BmSDK.Engine.RigidBodyBase, BmSDK.IGa
     }
 
     /// <summary>
-    /// ByteProperty: RadialForceMode
+    /// Indicates which type of force mode is used.
     /// </summary>
     public unsafe BmSDK.Engine.RB_RadialForceActor.ERadialForceType RadialForceMode
     {
@@ -156,7 +151,7 @@ public partial class RB_RadialForceActor : BmSDK.Engine.RigidBodyBase, BmSDK.IGa
     }
 
     /// <summary>
-    /// BoolProperty: bForceActive
+    /// Indicates whether the force is active at the moment.
     /// </summary>
     public unsafe bool bForceActive
     {
@@ -165,7 +160,7 @@ public partial class RB_RadialForceActor : BmSDK.Engine.RigidBodyBase, BmSDK.IGa
     }
 
     /// <summary>
-    /// BoolProperty: bForceApplyToCloth
+    /// Apply force field to cloth
     /// </summary>
     public unsafe bool bForceApplyToCloth
     {
@@ -174,7 +169,7 @@ public partial class RB_RadialForceActor : BmSDK.Engine.RigidBodyBase, BmSDK.IGa
     }
 
     /// <summary>
-    /// BoolProperty: bForceApplyToFluid
+    /// Apply force field to fluid
     /// </summary>
     public unsafe bool bForceApplyToFluid
     {
@@ -183,7 +178,7 @@ public partial class RB_RadialForceActor : BmSDK.Engine.RigidBodyBase, BmSDK.IGa
     }
 
     /// <summary>
-    /// BoolProperty: bForceApplyToRigidBodies
+    /// Apply force field to rigid bodies
     /// </summary>
     public unsafe bool bForceApplyToRigidBodies
     {
@@ -192,7 +187,7 @@ public partial class RB_RadialForceActor : BmSDK.Engine.RigidBodyBase, BmSDK.IGa
     }
 
     /// <summary>
-    /// BoolProperty: bForceApplyToProjectiles
+    /// Apply force field to projectiles like rockets
     /// </summary>
     public unsafe bool bForceApplyToProjectiles
     {
@@ -201,17 +196,20 @@ public partial class RB_RadialForceActor : BmSDK.Engine.RigidBodyBase, BmSDK.IGa
     }
 
     /// <summary>
-    /// StructProperty: CollideWithChannels
+    /// Which types of object to apply this force field to
     /// </summary>
     public unsafe ref BmSDK.Engine.PrimitiveComponent.FRBCollisionChannelContainer CollideWithChannels
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.PrimitiveComponent.FRBCollisionChannelContainer>(Ptr + 456);
 
-    /// <summary>
-    /// Enum: ERadialForceType
-    /// </summary>
     public enum ERadialForceType : byte
     {
+        /// <summary>
+        /// Use as a force
+        /// </summary>
         RFT_Force = 0,
+        /// <summary>
+        /// Use as an impulse, gets deactivated when applied once
+        /// </summary>
         RFT_Impulse = 1,
         RFT_MAX = 2,
     }

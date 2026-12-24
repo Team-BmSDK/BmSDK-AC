@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: InterpTrackFaceFX<br/>
-/// (size = 168)
-/// (flags = 134226066)
-/// </summary>
 public partial class InterpTrackFaceFX : BmSDK.Engine.InterpTrack, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,15 +70,9 @@ public partial class InterpTrackFaceFX : BmSDK.Engine.InterpTrack, BmSDK.IGameOb
         where TComponent : class, Framework.IScriptComponent<InterpTrackFaceFX>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// Struct: FFaceFXDialogueEventKey
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 4)]
     public partial record struct FFaceFXDialogueEventKey
     {
-        /// <summary>
-        /// ObjectProperty: FaceFXDialogueEvent
-        /// </summary>
         public unsafe BmSDK.Engine.RDialogueEvent FaceFXDialogueEvent
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.RDialogueEvent>(Ptr + 0); }; }
@@ -95,13 +81,15 @@ public partial class InterpTrackFaceFX : BmSDK.Engine.InterpTrack, BmSDK.IGameOb
     }
 
     /// <summary>
-    /// Struct: FFaceFXSoundCueKey
+    /// Structure used for holding information for one FaceFX animation played by the track.
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 4)]
     public partial record struct FFaceFXSoundCueKey
     {
         /// <summary>
-        /// ObjectProperty: FaceFXSoundCue
+        /// Sound cue associated with this key's FaceFX sequence. Currently this is maintained automatically by
+        /// the editor and saved out when the map is saved to disk. The game requires the sound cue reference
+        /// in order to play FaceFX animations with audio.
         /// </summary>
         public unsafe BmSDK.Engine.SoundCue FaceFXSoundCue
         {
@@ -111,7 +99,7 @@ public partial class InterpTrackFaceFX : BmSDK.Engine.InterpTrack, BmSDK.IGameOb
     }
 
     /// <summary>
-    /// ArrayProperty: FaceFXAnimSets
+    /// Extra sets of animation that you wish to use on this Group's Actor during the matinee sequence.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.FaceFXAnimSet> FaceFXAnimSets
     {
@@ -120,7 +108,7 @@ public partial class InterpTrackFaceFX : BmSDK.Engine.InterpTrack, BmSDK.IGameOb
     }
 
     /// <summary>
-    /// ArrayProperty: FaceFXSeqs
+    /// Track of different animations to play and when to start playing them.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.InterpTrackFaceFX.FFaceFXTrackKey> FaceFXSeqs
     {
@@ -129,7 +117,7 @@ public partial class InterpTrackFaceFX : BmSDK.Engine.InterpTrack, BmSDK.IGameOb
     }
 
     /// <summary>
-    /// ObjectProperty: CachedActorFXAsset
+    /// In Matinee, cache a pointer to the Actor's FaceFXAsset, so we can get info like anim lengths.
     /// </summary>
     public unsafe BmSDK.Engine.FaceFXAsset CachedActorFXAsset
     {
@@ -138,7 +126,7 @@ public partial class InterpTrackFaceFX : BmSDK.Engine.InterpTrack, BmSDK.IGameOb
     }
 
     /// <summary>
-    /// ArrayProperty: FaceFXSoundCueKeys
+    /// One key for each key in the associated FaceFX track's array of keys
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.InterpTrackFaceFX.FFaceFXSoundCueKey> FaceFXSoundCueKeys
     {
@@ -146,18 +134,12 @@ public partial class InterpTrackFaceFX : BmSDK.Engine.InterpTrack, BmSDK.IGameOb
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 140); }
     }
 
-    /// <summary>
-    /// ArrayProperty: FaceFXDialogueEventKeys
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.InterpTrackFaceFX.FFaceFXDialogueEventKey> FaceFXDialogueEventKeys
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.InterpTrackFaceFX.FFaceFXDialogueEventKey>>(Ptr + 152); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 152); }
     }
 
-    /// <summary>
-    /// BoolProperty: bAlwaysPlayOnFirstUpdate
-    /// </summary>
     public unsafe bool bAlwaysPlayOnFirstUpdate
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 164) & 1) != 0; }
@@ -165,13 +147,13 @@ public partial class InterpTrackFaceFX : BmSDK.Engine.InterpTrack, BmSDK.IGameOb
     }
 
     /// <summary>
-    /// Struct: FFaceFXTrackKey
+    /// Structure used for holding information for one FaceFX animation played by the track.
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 28)]
     public partial record struct FFaceFXTrackKey
     {
         /// <summary>
-        /// FloatProperty: StartTime
+        /// Position in the Matinee sequence to start playing this FaceFX animation.
         /// </summary>
         public unsafe float StartTime
         {
@@ -180,7 +162,7 @@ public partial class InterpTrackFaceFX : BmSDK.Engine.InterpTrack, BmSDK.IGameOb
         }
 
         /// <summary>
-        /// StrProperty: FaceFXGroupName
+        /// Name of FaceFX group containing sequence to play.
         /// </summary>
         public unsafe BmSDK.FString FaceFXGroupName
         {
@@ -189,7 +171,7 @@ public partial class InterpTrackFaceFX : BmSDK.Engine.InterpTrack, BmSDK.IGameOb
         }
 
         /// <summary>
-        /// StrProperty: FaceFXSeqName
+        /// Name of FaceFX sequence to play.
         /// </summary>
         public unsafe BmSDK.FString FaceFXSeqName
         {

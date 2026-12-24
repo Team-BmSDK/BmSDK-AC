@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: TextureMovie<br/>
-/// (size = 284)
-/// (flags = 134217874)
+/// Movie texture support base class.
 /// </summary>
 public partial class TextureMovie : BmSDK.Engine.Texture, BmSDK.IGameObject
 {
@@ -80,7 +75,7 @@ public partial class TextureMovie : BmSDK.Engine.Texture, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_Stop;
     /// <summary>
-    /// Function: Stop
+    /// Stops movie playback.
     /// </summary>
     public unsafe virtual void Stop()
     {
@@ -100,7 +95,7 @@ public partial class TextureMovie : BmSDK.Engine.Texture, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_Pause;
     /// <summary>
-    /// Function: Pause
+    /// Pauses the movie.
     /// </summary>
     public unsafe virtual void Pause()
     {
@@ -120,7 +115,7 @@ public partial class TextureMovie : BmSDK.Engine.Texture, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_Play;
     /// <summary>
-    /// Function: Play
+    /// Plays the movie and also unpauses.
     /// </summary>
     public unsafe virtual void Play()
     {
@@ -139,17 +134,23 @@ public partial class TextureMovie : BmSDK.Engine.Texture, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Enum: EMovieStreamSource
+    /// Select streaming movie from memory or from file for playback
     /// </summary>
     public enum EMovieStreamSource : byte
     {
+        /// <summary>
+        /// stream directly from file
+        /// </summary>
         MovieStream_File = 0,
+        /// <summary>
+        /// load movie contents to memory
+        /// </summary>
         MovieStream_Memory = 1,
         MovieStream_MAX = 2,
     }
 
     /// <summary>
-    /// IntProperty: SizeX
+    /// The width of the texture.
     /// </summary>
     public unsafe int SizeX
     {
@@ -158,7 +159,7 @@ public partial class TextureMovie : BmSDK.Engine.Texture, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// IntProperty: SizeY
+    /// The height of the texture.
     /// </summary>
     public unsafe int SizeY
     {
@@ -167,7 +168,7 @@ public partial class TextureMovie : BmSDK.Engine.Texture, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ByteProperty: Format
+    /// The format of the texture data.
     /// </summary>
     public unsafe BmSDK.Engine.Texture.EPixelFormat Format
     {
@@ -176,7 +177,7 @@ public partial class TextureMovie : BmSDK.Engine.Texture, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ByteProperty: AddressX
+    /// The addressing mode to use for the X axis.
     /// </summary>
     public unsafe BmSDK.Engine.Texture.TextureAddress AddressX
     {
@@ -185,7 +186,7 @@ public partial class TextureMovie : BmSDK.Engine.Texture, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ByteProperty: AddressY
+    /// The addressing mode to use for the Y axis.
     /// </summary>
     public unsafe BmSDK.Engine.Texture.TextureAddress AddressY
     {
@@ -194,7 +195,7 @@ public partial class TextureMovie : BmSDK.Engine.Texture, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ByteProperty: MovieStreamSource
+    /// Select streaming movie from memory or from file for playback
     /// </summary>
     public unsafe BmSDK.Engine.TextureMovie.EMovieStreamSource MovieStreamSource
     {
@@ -203,7 +204,7 @@ public partial class TextureMovie : BmSDK.Engine.Texture, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ClassProperty: DecoderClass
+    /// Class type of Decoder that will be used to decode Data.
     /// </summary>
     public unsafe BmSDK.Class DecoderClass
     {
@@ -212,7 +213,7 @@ public partial class TextureMovie : BmSDK.Engine.Texture, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: Decoder
+    /// Instance of decoder.
     /// </summary>
     public unsafe BmSDK.Engine.CodecMovie Decoder
     {
@@ -221,7 +222,7 @@ public partial class TextureMovie : BmSDK.Engine.Texture, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: Paused
+    /// Whether the movie is currently paused.
     /// </summary>
     public unsafe bool Paused
     {
@@ -230,7 +231,7 @@ public partial class TextureMovie : BmSDK.Engine.Texture, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: Stopped
+    /// Whether the movie is currently stopped.
     /// </summary>
     public unsafe bool Stopped
     {
@@ -239,7 +240,7 @@ public partial class TextureMovie : BmSDK.Engine.Texture, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: Looping
+    /// Whether the movie should loop when it reaches the end.
     /// </summary>
     public unsafe bool Looping
     {
@@ -248,7 +249,7 @@ public partial class TextureMovie : BmSDK.Engine.Texture, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: AutoPlay
+    /// Whether the movie should automatically start playing when it is loaded.
     /// </summary>
     public unsafe bool AutoPlay
     {
@@ -257,13 +258,13 @@ public partial class TextureMovie : BmSDK.Engine.Texture, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StructProperty: Data
+    /// Raw compressed data as imported.
     /// </summary>
     public unsafe ref BmSDK.GameObject.FUntypedBulkData_Mirror Data
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FUntypedBulkData_Mirror>(Ptr + 236);
 
     /// <summary>
-    /// StructProperty: ReleaseCodecFence
+    /// Set in order to synchronize codec access to this movie texture resource from the render thread
     /// </summary>
     public unsafe System.IntPtr ReleaseCodecFence
     {

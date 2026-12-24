@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RSeqAct_HelpTextDLC<br/>
-/// (size = 361)
-/// (flags = 8210)
-/// </summary>
 public partial class RSeqAct_HelpTextDLC : BmSDK.BmGame.RSeqAct_HelpText, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RSeqAct_HelpTextDLC : BmSDK.BmGame.RSeqAct_HelpText, BmSDK.
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_GetLine;
-    /// <summary>
-    /// Function: GetLine
-    /// </summary>
     public unsafe override BmSDK.BmGame.RHUDPrompt.FHelpLine GetLine(int I)
     {
         if (__name_GetLine.Index == 0) __name_GetLine = new("GetLine");
@@ -93,9 +82,6 @@ public partial class RSeqAct_HelpTextDLC : BmSDK.BmGame.RSeqAct_HelpText, BmSDK.
     }
 
     private static BmSDK.FName __name_Update;
-    /// <summary>
-    /// Function: Update
-    /// </summary>
     public unsafe override bool Update(float DeltaTime)
     {
         if (__name_Update.Index == 0) __name_Update = new("Update");
@@ -107,9 +93,6 @@ public partial class RSeqAct_HelpTextDLC : BmSDK.BmGame.RSeqAct_HelpText, BmSDK.
     }
 
     private static BmSDK.FName __name_Activated;
-    /// <summary>
-    /// Function: Activated
-    /// </summary>
     public unsafe override void Activated()
     {
         if (__name_Activated.Index == 0) __name_Activated = new("Activated");
@@ -120,9 +103,6 @@ public partial class RSeqAct_HelpTextDLC : BmSDK.BmGame.RSeqAct_HelpText, BmSDK.
     }
 
     private static BmSDK.FName __name_ActionPerformed;
-    /// <summary>
-    /// Function: ActionPerformed
-    /// </summary>
     public unsafe override void ActionPerformed(BmSDK.BmGame.RGameInfo.EGameAction Action)
     {
         if (__name_ActionPerformed.Index == 0) __name_ActionPerformed = new("ActionPerformed");
@@ -134,9 +114,6 @@ public partial class RSeqAct_HelpTextDLC : BmSDK.BmGame.RSeqAct_HelpText, BmSDK.
     }
 
     private static BmSDK.FName __name_ActionPerformedDLC;
-    /// <summary>
-    /// Function: ActionPerformedDLC
-    /// </summary>
     public unsafe virtual void ActionPerformedDLC(BmSDK.BmScript.RSeqAct_HelpTextDLC.EGameActionDLC Action)
     {
         if (__name_ActionPerformedDLC.Index == 0) __name_ActionPerformedDLC = new("ActionPerformedDLC");
@@ -147,27 +124,18 @@ public partial class RSeqAct_HelpTextDLC : BmSDK.BmGame.RSeqAct_HelpText, BmSDK.
         return;
     }
 
-    /// <summary>
-    /// ArrayProperty: ActionsRequiredDLC
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.BmScript.RSeqAct_HelpTextDLC.EGameActionDLC> ActionsRequiredDLC
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmScript.RSeqAct_HelpTextDLC.EGameActionDLC>>(Ptr + 348); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 348); }
     }
 
-    /// <summary>
-    /// ByteProperty: RequiredGadgetActionDLC
-    /// </summary>
     public unsafe BmSDK.BmScript.RSeqAct_HelpTextDLC.EGameActionDLC RequiredGadgetActionDLC
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmScript.RSeqAct_HelpTextDLC.EGameActionDLC>(Ptr + 360); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 360); }
     }
 
-    /// <summary>
-    /// Enum: EGameActionDLC
-    /// </summary>
     public enum EGameActionDLC : byte
     {
         GA_DLC_Ready_Shield = 0,

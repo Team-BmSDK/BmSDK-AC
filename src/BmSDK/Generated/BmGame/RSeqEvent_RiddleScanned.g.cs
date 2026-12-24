@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RSeqEvent_RiddleScanned<br/>
-/// (size = 228)
-/// (flags = 18)
-/// </summary>
 public partial class RSeqEvent_RiddleScanned : BmSDK.Engine.SequenceEvent, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RSeqEvent_RiddleScanned : BmSDK.Engine.SequenceEvent, BmSDK
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_GetObjClassVersion;
-    /// <summary>
-    /// Function: GetObjClassVersion
-    /// </summary>
     public unsafe static int GetObjClassVersion()
     {
         if (__fn_GetObjClassVersion?.IsValid != true) __fn_GetObjClassVersion = StaticClass().DefaultObject.FindFunction("GetObjClassVersion", true);
@@ -92,9 +81,6 @@ public partial class RSeqEvent_RiddleScanned : BmSDK.Engine.SequenceEvent, BmSDK
     }
 
     private static BmSDK.Function __fn_ShouldActivateForAnyPickupScanned;
-    /// <summary>
-    /// Function: ShouldActivateForAnyPickupScanned
-    /// </summary>
     public unsafe virtual bool ShouldActivateForAnyPickupScanned()
     {
         if (__fn_ShouldActivateForAnyPickupScanned?.IsValid != true) __fn_ShouldActivateForAnyPickupScanned = this.FindFunction("ShouldActivateForAnyPickupScanned", true);
@@ -105,9 +91,6 @@ public partial class RSeqEvent_RiddleScanned : BmSDK.Engine.SequenceEvent, BmSDK
     }
 
     private static BmSDK.Function __fn_PickupActor;
-    /// <summary>
-    /// Function: PickupActor
-    /// </summary>
     public unsafe virtual BmSDK.BmGame.RPickupBase PickupActor()
     {
         if (__fn_PickupActor?.IsValid != true) __fn_PickupActor = this.FindFunction("PickupActor", true);
@@ -118,9 +101,6 @@ public partial class RSeqEvent_RiddleScanned : BmSDK.Engine.SequenceEvent, BmSDK
     }
 
     private static BmSDK.Function __fn_RiddleActor;
-    /// <summary>
-    /// Function: RiddleActor
-    /// </summary>
     public unsafe virtual BmSDK.BmGame.RRiddleBase RiddleActor()
     {
         if (__fn_RiddleActor?.IsValid != true) __fn_RiddleActor = this.FindFunction("RiddleActor", true);

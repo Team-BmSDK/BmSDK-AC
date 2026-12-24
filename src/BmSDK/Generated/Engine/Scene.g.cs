@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: Scene<br/>
-/// (size = 44)
-/// (flags = 134217874)
+/// script exposed scene enums
 /// </summary>
 public partial class Scene : BmSDK.GameObject, BmSDK.IGameObject
 {
@@ -79,7 +74,7 @@ public partial class Scene : BmSDK.GameObject, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// Enum: EDetailMode
+    /// Detail mode for primitive component rendering.
     /// </summary>
     public enum EDetailMode : byte
     {
@@ -90,16 +85,32 @@ public partial class Scene : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Enum: ESceneDepthPriorityGroup
+    /// A priority for sorting scene elements by depth.
+    /// Elements with higher priority occlude elements with lower priority, disregarding distance.
     /// </summary>
     public enum ESceneDepthPriorityGroup : byte
     {
+        /// <summary>
+        /// unreal ed background scene DGP
+        /// </summary>
         SDPG_UnrealEdBackground = 0,
+        /// <summary>
+        /// world scene DPG
+        /// </summary>
         SDPG_World = 1,
         SDPG_Highlight = 2,
         SDPG_HighlightXray = 3,
+        /// <summary>
+        /// foreground scene DPG
+        /// </summary>
         SDPG_Foreground = 4,
+        /// <summary>
+        /// unreal ed scene DPG
+        /// </summary>
         SDPG_UnrealEdForeground = 5,
+        /// <summary>
+        /// after all scene rendering
+        /// </summary>
         SDPG_PostProcess = 6,
         SDPG_MAX = 7,
     }

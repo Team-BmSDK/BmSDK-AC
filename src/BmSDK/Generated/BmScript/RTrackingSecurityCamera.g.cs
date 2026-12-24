@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RTrackingSecurityCamera<br/>
-/// (size = 652)
-/// (flags = 8389138)
-/// </summary>
 public partial class RTrackingSecurityCamera : BmSDK.BmGame.RTrackingSecurityCameraBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RTrackingSecurityCamera : BmSDK.BmGame.RTrackingSecurityCam
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_PostBeginPlay;
-    /// <summary>
-    /// Function: PostBeginPlay
-    /// </summary>
     public unsafe override void PostBeginPlay()
     {
         if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
@@ -92,9 +81,6 @@ public partial class RTrackingSecurityCamera : BmSDK.BmGame.RTrackingSecurityCam
     }
 
     private static BmSDK.FName __name_InitAlreadyHitByBatarang;
-    /// <summary>
-    /// Function: InitAlreadyHitByBatarang
-    /// </summary>
     public unsafe override void InitAlreadyHitByBatarang()
     {
         if (__name_InitAlreadyHitByBatarang.Index == 0) __name_InitAlreadyHitByBatarang = new("InitAlreadyHitByBatarang");
@@ -105,9 +91,6 @@ public partial class RTrackingSecurityCamera : BmSDK.BmGame.RTrackingSecurityCam
     }
 
     private static BmSDK.FName __name_TakeDamage;
-    /// <summary>
-    /// Function: TakeDamage
-    /// </summary>
     public unsafe override void TakeDamage(int Damage, BmSDK.Engine.Controller InstigatedBy, System.Numerics.Vector3 HitLocation, System.Numerics.Vector3 Momentum, BmSDK.Class DamageType, BmSDK.Engine.Actor.FTraceHitInfo HitInfo = default, BmSDK.Engine.Actor DamageCauser = default)
     {
         if (__name_TakeDamage.Index == 0) __name_TakeDamage = new("TakeDamage");
@@ -125,9 +108,6 @@ public partial class RTrackingSecurityCamera : BmSDK.BmGame.RTrackingSecurityCam
     }
 
     private static BmSDK.Function __fn_TriggerCameraUpdate;
-    /// <summary>
-    /// Function: TriggerCameraUpdate
-    /// </summary>
     public unsafe virtual void TriggerCameraUpdate(bool bAllDestroyed)
     {
         if (__fn_TriggerCameraUpdate?.IsValid != true) __fn_TriggerCameraUpdate = this.FindFunction("TriggerCameraUpdate", true);
@@ -139,9 +119,6 @@ public partial class RTrackingSecurityCamera : BmSDK.BmGame.RTrackingSecurityCam
     }
 
     private static BmSDK.FName __name_SetInvestigateHighlighted;
-    /// <summary>
-    /// Function: SetInvestigateHighlighted
-    /// </summary>
     public unsafe override void SetInvestigateHighlighted(BmSDK.Engine.MaterialInstanceConstant highMat, bool On)
     {
         if (__name_SetInvestigateHighlighted.Index == 0) __name_SetInvestigateHighlighted = new("SetInvestigateHighlighted");
@@ -154,9 +131,6 @@ public partial class RTrackingSecurityCamera : BmSDK.BmGame.RTrackingSecurityCam
     }
 
     private static BmSDK.FName __name_StopDisabledSound;
-    /// <summary>
-    /// Function: StopDisabledSound
-    /// </summary>
     public unsafe virtual void StopDisabledSound()
     {
         if (__name_StopDisabledSound.Index == 0) __name_StopDisabledSound = new("StopDisabledSound");
@@ -167,9 +141,6 @@ public partial class RTrackingSecurityCamera : BmSDK.BmGame.RTrackingSecurityCam
     }
 
     private static BmSDK.FName __name_StartDisabledSound;
-    /// <summary>
-    /// Function: StartDisabledSound
-    /// </summary>
     public unsafe virtual void StartDisabledSound()
     {
         if (__name_StartDisabledSound.Index == 0) __name_StartDisabledSound = new("StartDisabledSound");
@@ -179,54 +150,36 @@ public partial class RTrackingSecurityCamera : BmSDK.BmGame.RTrackingSecurityCam
         return;
     }
 
-    /// <summary>
-    /// ComponentProperty: SecurityCamera
-    /// </summary>
     public unsafe BmSDK.Engine.StaticMeshComponent SecurityCamera
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.StaticMeshComponent>(Ptr + 612); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 612); }
     }
 
-    /// <summary>
-    /// ComponentProperty: BrokenSecurityCamera
-    /// </summary>
     public unsafe BmSDK.Engine.StaticMeshComponent BrokenSecurityCamera
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.StaticMeshComponent>(Ptr + 616); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 616); }
     }
 
-    /// <summary>
-    /// ComponentProperty: CameraBase
-    /// </summary>
     public unsafe BmSDK.Engine.StaticMeshComponent CameraBase
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.StaticMeshComponent>(Ptr + 620); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 620); }
     }
 
-    /// <summary>
-    /// StrProperty: pickupUniqueName
-    /// </summary>
     public unsafe BmSDK.FString pickupUniqueName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 624); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 624); }
     }
 
-    /// <summary>
-    /// StrProperty: locatedFlagName
-    /// </summary>
     public unsafe BmSDK.FString locatedFlagName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 636); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 636); }
     }
 
-    /// <summary>
-    /// BoolProperty: bIsTurret
-    /// </summary>
     public unsafe bool bIsTurret
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 648) & 1) != 0; }

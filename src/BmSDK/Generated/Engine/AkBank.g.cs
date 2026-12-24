@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: AkBank<br/>
-/// (size = 148)
-/// (flags = 134217874)
-/// </summary>
 public partial class AkBank : BmSDK.Engine.AkAssetBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,123 +70,81 @@ public partial class AkBank : BmSDK.Engine.AkAssetBase, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<AkBank>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// BoolProperty: IncludeBankInAssetPack
-    /// </summary>
     public unsafe bool IncludeBankInAssetPack
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 52) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 52); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 52); }
     }
 
-    /// <summary>
-    /// BoolProperty: MaxStreamPriority
-    /// </summary>
     public unsafe bool MaxStreamPriority
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 52) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 52); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 52); }
     }
 
-    /// <summary>
-    /// BoolProperty: ShouldBeLoaded
-    /// </summary>
     public unsafe bool ShouldBeLoaded
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 52) & 4) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 52); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 52); }
     }
 
-    /// <summary>
-    /// BoolProperty: DoNotFreeBulkData
-    /// </summary>
     public unsafe bool DoNotFreeBulkData
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 52) & 8) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 52); var newMask = value ? (currentMask | 8) : (currentMask & ~8); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 52); }
     }
 
-    /// <summary>
-    /// ByteProperty: BankLoadType
-    /// </summary>
     public unsafe BmSDK.Engine.AkBank.EAkBankLoadType BankLoadType
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.AkBank.EAkBankLoadType>(Ptr + 56); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 56); }
     }
 
-    /// <summary>
-    /// IntProperty: LoadCounter
-    /// </summary>
     public unsafe int LoadCounter
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 60); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 60); }
     }
 
-    /// <summary>
-    /// IntProperty: HookCounter
-    /// </summary>
     public unsafe int HookCounter
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 64); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 64); }
     }
 
-    /// <summary>
-    /// IntProperty: PreloadStreamsCounter
-    /// </summary>
     public unsafe int PreloadStreamsCounter
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 68); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 68); }
     }
 
-    /// <summary>
-    /// StructProperty: LockedMemory
-    /// </summary>
     public unsafe System.IntPtr LockedMemory
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<System.IntPtr>(Ptr + 72); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 72); }
     }
 
-    /// <summary>
-    /// StructProperty: LoadedBankData
-    /// </summary>
     public unsafe ref BmSDK.GameObject.FUntypedBulkData_Mirror LoadedBankData
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FUntypedBulkData_Mirror>(Ptr + 76);
 
-    /// <summary>
-    /// ArrayProperty: StoredBankData
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.GameObject.FUntypedBulkData_Mirror> StoredBankData
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.GameObject.FUntypedBulkData_Mirror>>(Ptr + 120); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 120); }
     }
 
-    /// <summary>
-    /// ArrayProperty: Languages
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.FString> Languages
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.FString>>(Ptr + 132); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 132); }
     }
 
-    /// <summary>
-    /// IntProperty: BanksCooked
-    /// </summary>
     public unsafe int BanksCooked
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 144); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 144); }
     }
 
-    /// <summary>
-    /// Enum: EAkBankLoadType
-    /// </summary>
     public enum EAkBankLoadType : byte
     {
         AK_BANK_LOAD_NONE = 0,

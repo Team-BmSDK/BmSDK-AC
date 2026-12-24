@@ -1,12 +1,8 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: RB_Handle<br/>
-/// (size = 176)
-/// (flags = 142614674)
+/// Utility object for moving actors around.
+/// Note - it really doesn't care which actor its a component of - you can use it to pick its owner up or anything else.
 /// </summary>
 public partial class RB_Handle : BmSDK.Engine.ActorComponent, BmSDK.IGameObject
 {
@@ -79,9 +75,6 @@ public partial class RB_Handle : BmSDK.Engine.ActorComponent, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_SetOrientation;
-    /// <summary>
-    /// Function: SetOrientation
-    /// </summary>
     public unsafe virtual void SetOrientation(out BmSDK.GameObject.FQuat NewOrientation)
     {
         if (__fn_SetOrientation?.IsValid != true) __fn_SetOrientation = this.FindFunction("SetOrientation", true);
@@ -100,9 +93,6 @@ public partial class RB_Handle : BmSDK.Engine.ActorComponent, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_SetLocation;
-    /// <summary>
-    /// Function: SetLocation
-    /// </summary>
     public unsafe virtual void SetLocation(System.Numerics.Vector3 NewLocation)
     {
         if (__fn_SetLocation?.IsValid != true) __fn_SetLocation = this.FindFunction("SetLocation", true);
@@ -121,9 +111,6 @@ public partial class RB_Handle : BmSDK.Engine.ActorComponent, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_ReleaseComponent;
-    /// <summary>
-    /// Function: ReleaseComponent
-    /// </summary>
     public unsafe virtual void ReleaseComponent()
     {
         if (__fn_ReleaseComponent?.IsValid != true) __fn_ReleaseComponent = this.FindFunction("ReleaseComponent", true);
@@ -141,9 +128,6 @@ public partial class RB_Handle : BmSDK.Engine.ActorComponent, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_GrabComponent;
-    /// <summary>
-    /// Function: GrabComponent
-    /// </summary>
     public unsafe virtual void GrabComponent(BmSDK.Engine.PrimitiveComponent Component, BmSDK.FName InBoneName, System.Numerics.Vector3 GrabLocation, bool bConstrainRotation)
     {
         if (__fn_GrabComponent?.IsValid != true) __fn_GrabComponent = this.FindFunction("GrabComponent", true);
@@ -164,18 +148,12 @@ public partial class RB_Handle : BmSDK.Engine.ActorComponent, BmSDK.IGameObject
         return;
     }
 
-    /// <summary>
-    /// ComponentProperty: GrabbedComponent
-    /// </summary>
     public unsafe BmSDK.Engine.PrimitiveComponent GrabbedComponent
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.PrimitiveComponent>(Ptr + 72); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 72); }
     }
 
-    /// <summary>
-    /// NameProperty: GrabbedBoneName
-    /// </summary>
     public unsafe BmSDK.FName GrabbedBoneName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 76); }
@@ -183,7 +161,7 @@ public partial class RB_Handle : BmSDK.Engine.ActorComponent, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// IntProperty: SceneIndex
+    /// Physics scene index.
     /// </summary>
     public unsafe int SceneIndex
     {
@@ -192,7 +170,7 @@ public partial class RB_Handle : BmSDK.Engine.ActorComponent, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bInHardware
+    /// Whether we are in the hardware or software scene.
     /// </summary>
     public unsafe bool bInHardware
     {
@@ -200,54 +178,36 @@ public partial class RB_Handle : BmSDK.Engine.ActorComponent, BmSDK.IGameObject
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 88); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 88); }
     }
 
-    /// <summary>
-    /// BoolProperty: bRotationConstrained
-    /// </summary>
     public unsafe bool bRotationConstrained
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 88) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 88); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 88); }
     }
 
-    /// <summary>
-    /// BoolProperty: bInterpolating
-    /// </summary>
     public unsafe bool bInterpolating
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 88) & 4) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 88); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 88); }
     }
 
-    /// <summary>
-    /// StructProperty: HandleData
-    /// </summary>
     public unsafe System.IntPtr HandleData
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<System.IntPtr>(Ptr + 92); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 92); }
     }
 
-    /// <summary>
-    /// StructProperty: KinActorData
-    /// </summary>
     public unsafe System.IntPtr KinActorData
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<System.IntPtr>(Ptr + 96); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 96); }
     }
 
-    /// <summary>
-    /// FloatProperty: LinearDamping
-    /// </summary>
     public unsafe float LinearDamping
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 100); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 100); }
     }
 
-    /// <summary>
-    /// FloatProperty: LinearStiffness
-    /// </summary>
     public unsafe float LinearStiffness
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 104); }
@@ -255,29 +215,23 @@ public partial class RB_Handle : BmSDK.Engine.ActorComponent, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StructProperty: LinearStiffnessScale3D
+    /// Scales the handle spring stiffness along each axis (in local space of handle)
     /// </summary>
     public unsafe ref System.Numerics.Vector3 LinearStiffnessScale3D
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 108);
 
     /// <summary>
-    /// StructProperty: LinearDampingScale3D
+    /// Scales the handle spring damping along each axis (in local space of handle)
     /// </summary>
     public unsafe ref System.Numerics.Vector3 LinearDampingScale3D
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 120);
 
-    /// <summary>
-    /// FloatProperty: AngularDamping
-    /// </summary>
     public unsafe float AngularDamping
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 132); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 132); }
     }
 
-    /// <summary>
-    /// FloatProperty: AngularStiffness
-    /// </summary>
     public unsafe float AngularStiffness
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 136); }
@@ -285,19 +239,19 @@ public partial class RB_Handle : BmSDK.Engine.ActorComponent, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StructProperty: Destination
+    /// for smooth linear interpolation of RB_Handle location
     /// </summary>
     public unsafe ref System.Numerics.Vector3 Destination
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 140);
 
     /// <summary>
-    /// StructProperty: StepSize
+    /// step size in units/sec
     /// </summary>
     public unsafe ref System.Numerics.Vector3 StepSize
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 152);
 
     /// <summary>
-    /// StructProperty: Location
+    /// current location
     /// </summary>
     public unsafe ref System.Numerics.Vector3 Location
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 164);

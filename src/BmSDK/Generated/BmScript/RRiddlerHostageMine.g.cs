@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RRiddlerHostageMine<br/>
-/// (size = 596)
-/// (flags = 8389138)
-/// </summary>
 public partial class RRiddlerHostageMine : BmSDK.BmScript.RThugMine, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RRiddlerHostageMine : BmSDK.BmScript.RThugMine, BmSDK.IGame
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_ExplodeFx;
-    /// <summary>
-    /// Function: ExplodeFx
-    /// </summary>
     public unsafe override void ExplodeFx()
     {
         if (__name_ExplodeFx.Index == 0) __name_ExplodeFx = new("ExplodeFx");
@@ -92,9 +81,6 @@ public partial class RRiddlerHostageMine : BmSDK.BmScript.RThugMine, BmSDK.IGame
     }
 
     private static BmSDK.FName __name_SetInXrayMode;
-    /// <summary>
-    /// Function: SetInXrayMode
-    /// </summary>
     public unsafe override void SetInXrayMode(bool On, bool bForceOff)
     {
         if (__name_SetInXrayMode.Index == 0) __name_SetInXrayMode = new("SetInXrayMode");
@@ -107,9 +93,6 @@ public partial class RRiddlerHostageMine : BmSDK.BmScript.RThugMine, BmSDK.IGame
     }
 
     private static BmSDK.FName __name_BlowUp;
-    /// <summary>
-    /// Function: BlowUp
-    /// </summary>
     public unsafe override void BlowUp(bool bByJammerGadget = default)
     {
         if (__name_BlowUp.Index == 0) __name_BlowUp = new("BlowUp");
@@ -121,9 +104,6 @@ public partial class RRiddlerHostageMine : BmSDK.BmScript.RThugMine, BmSDK.IGame
     }
 
     private static BmSDK.FName __name_SetDangerEffects;
-    /// <summary>
-    /// Function: SetDangerEffects
-    /// </summary>
     public unsafe override void SetDangerEffects(float NewSpeed)
     {
         if (__name_SetDangerEffects.Index == 0) __name_SetDangerEffects = new("SetDangerEffects");
@@ -135,9 +115,6 @@ public partial class RRiddlerHostageMine : BmSDK.BmScript.RThugMine, BmSDK.IGame
     }
 
     private static BmSDK.FName __name_StopTick;
-    /// <summary>
-    /// Function: StopTick
-    /// </summary>
     public unsafe override void StopTick()
     {
         if (__name_StopTick.Index == 0) __name_StopTick = new("StopTick");
@@ -148,9 +125,6 @@ public partial class RRiddlerHostageMine : BmSDK.BmScript.RThugMine, BmSDK.IGame
     }
 
     private static BmSDK.FName __name_Tick;
-    /// <summary>
-    /// Function: Tick
-    /// </summary>
     public unsafe override void Tick(float DeltaTime)
     {
         if (__name_Tick.Index == 0) __name_Tick = new("Tick");
@@ -161,69 +135,42 @@ public partial class RRiddlerHostageMine : BmSDK.BmScript.RThugMine, BmSDK.IGame
         return;
     }
 
-    /// <summary>
-    /// ComponentProperty: BombLight
-    /// </summary>
     public unsafe BmSDK.Engine.SpotLightComponent BombLight
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.SpotLightComponent>(Ptr + 548); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 548); }
     }
 
-    /// <summary>
-    /// ObjectProperty: OwnerPawn
-    /// </summary>
     public unsafe BmSDK.BmGame.RPawnFriendly OwnerPawn
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPawnFriendly>(Ptr + 552); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 552); }
     }
 
-    /// <summary>
-    /// BoolProperty: bDangerLight
-    /// </summary>
     public unsafe bool bDangerLight
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 556) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 556); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 556); }
     }
 
-    /// <summary>
-    /// BoolProperty: bDetachLightWithOwner
-    /// </summary>
     public unsafe bool bDetachLightWithOwner
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 556) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 556); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 556); }
     }
 
-    /// <summary>
-    /// StructProperty: RedLight
-    /// </summary>
     public unsafe ref BmSDK.GameObject.FColor RedLight
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FColor>(Ptr + 560);
 
-    /// <summary>
-    /// StructProperty: GreenLight
-    /// </summary>
     public unsafe ref BmSDK.GameObject.FColor GreenLight
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FColor>(Ptr + 564);
 
-    /// <summary>
-    /// StructProperty: AttachRot
-    /// </summary>
     public unsafe ref BmSDK.Rotator AttachRot
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Rotator>(Ptr + 568);
 
-    /// <summary>
-    /// StructProperty: AttachVec
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 AttachVec
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 580);
 
-    /// <summary>
-    /// ObjectProperty: ExplodeRumble
-    /// </summary>
     public unsafe BmSDK.Engine.ForceFeedbackWaveform ExplodeRumble
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.ForceFeedbackWaveform>(Ptr + 592); }

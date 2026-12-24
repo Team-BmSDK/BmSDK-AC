@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RReachSpec<br/>
-/// (size = 116)
-/// (flags = 134217874)
-/// </summary>
 public partial class RReachSpec : BmSDK.Engine.ReachSpec, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,9 +70,6 @@ public partial class RReachSpec : BmSDK.Engine.ReachSpec, BmSDK.IGameObject
         where TComponent : class, Framework.IScriptComponent<RReachSpec>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// ArrayProperty: PathBlockers
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.GameObject> PathBlockers
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.GameObject>>(Ptr + 104); }

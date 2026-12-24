@@ -1,12 +1,8 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: LightEnvironmentComponent<br/>
-/// (size = 96)
-/// (flags = 142606482)
+/// This is used by the scene management to isolate lights and primitives.
+/// For lighting and actor or component use a DynamicLightEnvironmentComponent.
 /// </summary>
 public partial class LightEnvironmentComponent : BmSDK.Engine.ActorComponent, BmSDK.IGameObject
 {
@@ -80,7 +76,7 @@ public partial class LightEnvironmentComponent : BmSDK.Engine.ActorComponent, Bm
 
     private static BmSDK.Function __fn_IsEnabled;
     /// <summary>
-    /// Function: IsEnabled
+    /// Returns whether the light environment is enabled
     /// </summary>
     public unsafe virtual bool IsEnabled()
     {
@@ -100,8 +96,11 @@ public partial class LightEnvironmentComponent : BmSDK.Engine.ActorComponent, Bm
 
     private static BmSDK.Function __fn_SetEnabled;
     /// <summary>
-    /// Function: SetEnabled
+    /// Changes the value of bEnabled.
     /// </summary>
+    /// <param name="bNewEnabled">
+    /// The value to assign to bEnabled.
+    /// </param>
     public unsafe virtual void SetEnabled(bool bNewEnabled)
     {
         if (__fn_SetEnabled?.IsValid != true) __fn_SetEnabled = this.FindFunction("SetEnabled", true);
@@ -120,7 +119,7 @@ public partial class LightEnvironmentComponent : BmSDK.Engine.ActorComponent, Bm
     }
 
     /// <summary>
-    /// BoolProperty: bEnabled
+    /// Whether the light environment is used or treated the same as a LightEnvironment=NULL reference.
     /// </summary>
     public unsafe bool bEnabled
     {
@@ -129,7 +128,7 @@ public partial class LightEnvironmentComponent : BmSDK.Engine.ActorComponent, Bm
     }
 
     /// <summary>
-    /// BoolProperty: bForceNonCompositeDynamicLights
+    /// Whether the light environment should override GSystemSettings.bUseCompositeDynamicLights, and never composite dynamic lights into the light environment.
     /// </summary>
     public unsafe bool bForceNonCompositeDynamicLights
     {
@@ -138,7 +137,8 @@ public partial class LightEnvironmentComponent : BmSDK.Engine.ActorComponent, Bm
     }
 
     /// <summary>
-    /// BoolProperty: bAllowDynamicShadowsOnTranslucency
+    /// Whether lit translucency using this light environment is allowed to receive dynamic shadows from the static environment.
+    /// When FALSE, cheaper on/off shadowing will be applied based on the distance to the dominant shadow transition.
     /// </summary>
     public unsafe bool bAllowDynamicShadowsOnTranslucency
     {
@@ -147,7 +147,7 @@ public partial class LightEnvironmentComponent : BmSDK.Engine.ActorComponent, Bm
     }
 
     /// <summary>
-    /// BoolProperty: bAllowPreShadow
+    /// Whether primitives using this light environment will create a preshadow (dynamic shadow from the static environment onto a dynamic object).
     /// </summary>
     public unsafe bool bAllowPreShadow
     {
@@ -156,7 +156,7 @@ public partial class LightEnvironmentComponent : BmSDK.Engine.ActorComponent, Bm
     }
 
     /// <summary>
-    /// BoolProperty: bTranslucencyShadowed
+    /// Contains the shadow factor used on translucency using this light environment when bAllowDynamicShadowsOnTranslucency is FALSE.
     /// </summary>
     public unsafe bool bTranslucencyShadowed
     {
@@ -165,7 +165,7 @@ public partial class LightEnvironmentComponent : BmSDK.Engine.ActorComponent, Bm
     }
 
     /// <summary>
-    /// FloatProperty: DominantShadowFactor
+    /// Shadowing factor applied to AffectingDominantLight.
     /// </summary>
     public unsafe float DominantShadowFactor
     {
@@ -174,7 +174,7 @@ public partial class LightEnvironmentComponent : BmSDK.Engine.ActorComponent, Bm
     }
 
     /// <summary>
-    /// ComponentProperty: AffectingDominantLight
+    /// The single dominant light that is allowed to affect this light environment.
     /// </summary>
     public unsafe BmSDK.Engine.LightComponent AffectingDominantLight
     {
@@ -183,7 +183,7 @@ public partial class LightEnvironmentComponent : BmSDK.Engine.ActorComponent, Bm
     }
 
     /// <summary>
-    /// ArrayProperty: AffectedComponents
+    /// Array of primitive components which are using this light environment and currently attached.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.PrimitiveComponent> AffectedComponents
     {

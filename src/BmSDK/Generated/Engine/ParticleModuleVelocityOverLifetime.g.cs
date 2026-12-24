@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: ParticleModuleVelocityOverLifetime<br/>
-/// (size = 92)
-/// (flags = 142610578)
-/// </summary>
 public partial class ParticleModuleVelocityOverLifetime : BmSDK.Engine.ParticleModuleVelocityBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,13 +71,15 @@ public partial class ParticleModuleVelocityOverLifetime : BmSDK.Engine.ParticleM
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// StructProperty: VelOverLife
+    /// The scaling value applied to the velocity.
+    /// Value is retrieved using the RelativeTime of the particle.
     /// </summary>
     public unsafe ref BmSDK.DistributionVector.FRawDistributionVector VelOverLife
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.DistributionVector.FRawDistributionVector>(Ptr + 60);
 
     /// <summary>
-    /// BoolProperty: Absolute
+    /// If true, the velocity will be SET to the value from the above dist.
+    /// If false, the velocity will be scaled by the above dist.
     /// </summary>
     public unsafe bool Absolute
     {

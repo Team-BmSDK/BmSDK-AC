@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RSeqAct_PlayRandomLine<br/>
-/// (size = 280)
-/// (flags = 134226066)
-/// </summary>
 public partial class RSeqAct_PlayRandomLine : BmSDK.Engine.SeqAct_Latent, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RSeqAct_PlayRandomLine : BmSDK.Engine.SeqAct_Latent, BmSDK.
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_GetObjClassVersion;
-    /// <summary>
-    /// Function: GetObjClassVersion
-    /// </summary>
     public unsafe static int GetObjClassVersion()
     {
         if (__fn_GetObjClassVersion?.IsValid != true) __fn_GetObjClassVersion = StaticClass().DefaultObject.FindFunction("GetObjClassVersion", true);
@@ -92,9 +81,6 @@ public partial class RSeqAct_PlayRandomLine : BmSDK.Engine.SeqAct_Latent, BmSDK.
     }
 
     private static BmSDK.Function __fn_SetLineToPlay;
-    /// <summary>
-    /// Function: SetLineToPlay
-    /// </summary>
     public unsafe virtual void SetLineToPlay(BmSDK.Engine.RDialogueLine Line)
     {
         if (__fn_SetLineToPlay?.IsValid != true) __fn_SetLineToPlay = this.FindFunction("SetLineToPlay", true);
@@ -105,9 +91,6 @@ public partial class RSeqAct_PlayRandomLine : BmSDK.Engine.SeqAct_Latent, BmSDK.
         return;
     }
 
-    /// <summary>
-    /// Enum: eRandomLineState
-    /// </summary>
     public enum eRandomLineState : byte
     {
         eRandomLine_None = 0,
@@ -121,9 +104,6 @@ public partial class RSeqAct_PlayRandomLine : BmSDK.Engine.SeqAct_Latent, BmSDK.
         eRandomLine_MAX = 8,
     }
 
-    /// <summary>
-    /// Enum: WhichSpeaker
-    /// </summary>
     public enum WhichSpeaker : byte
     {
         Speaker_Any = 0,
@@ -137,108 +117,72 @@ public partial class RSeqAct_PlayRandomLine : BmSDK.Engine.SeqAct_Latent, BmSDK.
         Speaker_MAX = 8,
     }
 
-    /// <summary>
-    /// ArrayProperty: OurTargets
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.Actor> OurTargets
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.Actor>>(Ptr + 220); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 220); }
     }
 
-    /// <summary>
-    /// IntProperty: PickedTarget
-    /// </summary>
     public unsafe int PickedTarget
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 232); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 232); }
     }
 
-    /// <summary>
-    /// ByteProperty: WhichSpeakerCharacter
-    /// </summary>
     public unsafe BmSDK.BmGame.RSeqAct_PlayRandomLine.WhichSpeaker WhichSpeakerCharacter
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RSeqAct_PlayRandomLine.WhichSpeaker>(Ptr + 236); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 236); }
     }
 
-    /// <summary>
-    /// ByteProperty: LoadingState
-    /// </summary>
     public unsafe BmSDK.BmGame.RSeqAct_PlayRandomLine.eRandomLineState LoadingState
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RSeqAct_PlayRandomLine.eRandomLineState>(Ptr + 237); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 237); }
     }
 
-    /// <summary>
-    /// BoolProperty: bIsSpeaking
-    /// </summary>
     public unsafe bool bIsSpeaking
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 240) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 240); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 240); }
     }
 
-    /// <summary>
-    /// BoolProperty: bFail
-    /// </summary>
     public unsafe bool bFail
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 240) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 240); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 240); }
     }
 
-    /// <summary>
-    /// BoolProperty: bPackageLoading
-    /// </summary>
     public unsafe bool bPackageLoading
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 240) & 4) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 240); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 240); }
     }
 
-    /// <summary>
-    /// BoolProperty: bPreloadedStreams
-    /// </summary>
     public unsafe bool bPreloadedStreams
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 240) & 8) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 240); var newMask = value ? (currentMask | 8) : (currentMask & ~8); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 240); }
     }
 
-    /// <summary>
-    /// NameProperty: CharacterName
-    /// </summary>
     public unsafe BmSDK.FName CharacterName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 244); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 244); }
     }
 
-    /// <summary>
-    /// ObjectProperty: LineToPlay
-    /// </summary>
     public unsafe BmSDK.Engine.RDialogueLine LineToPlay
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.RDialogueLine>(Ptr + 252); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 252); }
     }
 
-    /// <summary>
-    /// StrProperty: AllPackageName
-    /// </summary>
     public unsafe BmSDK.FString AllPackageName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 256); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 256); }
     }
 
-    /// <summary>
-    /// StrProperty: FactionPackageName
-    /// </summary>
     public unsafe BmSDK.FString FactionPackageName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 268); }

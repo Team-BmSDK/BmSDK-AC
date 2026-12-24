@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: ParticleSystem<br/>
-/// (size = 296)
-/// (flags = 144703634)
-/// </summary>
 public partial class ParticleSystem : BmSDK.GameObject, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,14 +71,12 @@ public partial class ParticleSystem : BmSDK.GameObject, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// Struct: FLODSoloTrack
+    /// Temporary array for tracking 'solo' emitter mode.
+    /// Entry will be true if emitter was enabled
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 12)]
     public partial record struct FLODSoloTrack
     {
-        /// <summary>
-        /// ArrayProperty: SoloEnableSetting
-        /// </summary>
         public unsafe BmSDK.TArray<byte> SoloEnableSetting
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<byte>>(Ptr + 0); }; }
@@ -95,24 +85,34 @@ public partial class ParticleSystem : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Enum: EParticleSystemOcclusionBoundsMethod
+    /// Occlusion method enumeration
     /// </summary>
     public enum EParticleSystemOcclusionBoundsMethod : byte
     {
+        /// <summary>
+        /// Don't determine occlusion on this particle system
+        /// </summary>
         EPSOBM_None = 0,
+        /// <summary>
+        /// Use the bounds of the particle system component when determining occlusion
+        /// </summary>
         EPSOBM_ParticleBounds = 1,
+        /// <summary>
+        /// Use the custom occlusion bounds when determining occlusion
+        /// </summary>
         EPSOBM_CustomBounds = 2,
         EPSOBM_MAX = 3,
     }
 
     /// <summary>
-    /// Struct: FParticleSystemLOD
+    /// Structure containing per-LOD settings that pertain to the entire UParticleSystem.
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 4)]
     public partial record struct FParticleSystemLOD
     {
         /// <summary>
-        /// BoolProperty: bLit
+        /// Boolean to indicate whether the particle system accepts lights or not.
+        /// This must not be changed in-game, it can only be changed safely in the editor through Cascade.
         /// </summary>
         public unsafe bool bLit
         {
@@ -121,9 +121,6 @@ public partial class ParticleSystem : BmSDK.GameObject, BmSDK.IGameObject
         }
     }
 
-    /// <summary>
-    /// Enum: ParticleSystemLODMethod
-    /// </summary>
     public enum ParticleSystemLODMethod : byte
     {
         PARTICLESYSTEMLODMETHOD_Automatic = 0,
@@ -132,9 +129,6 @@ public partial class ParticleSystem : BmSDK.GameObject, BmSDK.IGameObject
         PARTICLESYSTEMLODMETHOD_MAX = 3,
     }
 
-    /// <summary>
-    /// ByteProperty: SystemUpdateMode
-    /// </summary>
     public unsafe BmSDK.Engine.ParticleSystem.EParticleSystemUpdateMode SystemUpdateMode
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.ParticleSystem.EParticleSystemUpdateMode>(Ptr + 44); }
@@ -142,7 +136,10 @@ public partial class ParticleSystem : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ByteProperty: LODMethod
+    /// The method of LOD level determination to utilize for this particle system
+    /// PARTICLESYSTEMLODMETHOD_Automatic - Automatically set the LOD level, checking every LODDistanceCheckTime seconds.
+    /// PARTICLESYSTEMLODMETHOD_DirectSet - LOD level is directly set by the game code.
+    /// PARTICLESYSTEMLODMETHOD_ActivateAutomatic - LOD level is determined at Activation time, then left alone unless directly set by game code.
     /// </summary>
     public unsafe BmSDK.Engine.ParticleSystem.ParticleSystemLODMethod LODMethod
     {
@@ -151,7 +148,9 @@ public partial class ParticleSystem : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ByteProperty: OcclusionBoundsMethod
+    /// Which occlusion bounds method to use for this particle system.
+    /// EPSOBM_None - Don't determine occlusion for this system.
+    /// EPSOBM_ParticleBounds - Use the bounds of the component when determining occlusion.
     /// </summary>
     public unsafe BmSDK.Engine.ParticleSystem.EParticleSystemOcclusionBoundsMethod OcclusionBoundsMethod
     {
@@ -160,7 +159,7 @@ public partial class ParticleSystem : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: UpdateTime_FPS
+    /// the frame per second to update at in FixedTime mode
     /// </summary>
     public unsafe float UpdateTime_FPS
     {
@@ -169,7 +168,7 @@ public partial class ParticleSystem : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: UpdateTime_Delta
+    /// internal
     /// </summary>
     public unsafe float UpdateTime_Delta
     {
@@ -178,7 +177,7 @@ public partial class ParticleSystem : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: WarmupTime
+    /// the time to warm-up the particle system when first rendered
     /// </summary>
     public unsafe float WarmupTime
     {
@@ -187,7 +186,7 @@ public partial class ParticleSystem : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: Emitters
+    /// internal - the array of emitters in the system
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.ParticleEmitter> Emitters
     {
@@ -196,7 +195,7 @@ public partial class ParticleSystem : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ComponentProperty: PreviewComponent
+    /// The component used to preview the particle system in Cascade
     /// </summary>
     public unsafe BmSDK.Engine.ParticleSystemComponent PreviewComponent
     {
@@ -205,13 +204,13 @@ public partial class ParticleSystem : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StructProperty: ThumbnailAngle
+    /// The angle to use when rendering the thumbnail image
     /// </summary>
     public unsafe ref BmSDK.Rotator ThumbnailAngle
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Rotator>(Ptr + 76);
 
     /// <summary>
-    /// FloatProperty: ThumbnailDistance
+    /// The distance to place the system when rendering the thumbnail image
     /// </summary>
     public unsafe float ThumbnailDistance
     {
@@ -220,7 +219,7 @@ public partial class ParticleSystem : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: ThumbnailWarmup
+    /// The time to warm-up the system for the thumbnail image
     /// </summary>
     public unsafe float ThumbnailWarmup
     {
@@ -229,7 +228,7 @@ public partial class ParticleSystem : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bLit
+    /// Deprecated, ParticleSystemLOD::bLit is used instead.
     /// </summary>
     public unsafe bool bLit
     {
@@ -238,7 +237,7 @@ public partial class ParticleSystem : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bOrientZAxisTowardCamera
+    /// If true, the system's Z axis will be oriented toward the camera
     /// </summary>
     public unsafe bool bOrientZAxisTowardCamera
     {
@@ -247,7 +246,9 @@ public partial class ParticleSystem : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bRegenerateLODDuplicate
+    /// Internal value that tracks the regenerate LOD levels preference.
+    /// If TRUE, when autoregenerating LOD levels in code, the low level will
+    /// be a duplicate of the high.
     /// </summary>
     public unsafe bool bRegenerateLODDuplicate
     {
@@ -255,9 +256,6 @@ public partial class ParticleSystem : BmSDK.GameObject, BmSDK.IGameObject
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 96); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 96); }
     }
 
-    /// <summary>
-    /// BoolProperty: bEnableParticleDistanceCulling
-    /// </summary>
     public unsafe bool bEnableParticleDistanceCulling
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 96) & 8) != 0; }
@@ -265,7 +263,7 @@ public partial class ParticleSystem : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bUseFixedRelativeBoundingBox
+    /// Whether to use the fixed relative bounding box or calculate it every frame.
     /// </summary>
     public unsafe bool bUseFixedRelativeBoundingBox
     {
@@ -274,7 +272,7 @@ public partial class ParticleSystem : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bShouldResetPeakCounts
+    /// EDITOR ONLY: Indicates that Cascade would like to have the PeakActiveParticles count reset
     /// </summary>
     public unsafe bool bShouldResetPeakCounts
     {
@@ -283,7 +281,7 @@ public partial class ParticleSystem : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bHasPhysics
+    /// Set during load time to indicate that physics is used...
     /// </summary>
     public unsafe bool bHasPhysics
     {
@@ -292,7 +290,7 @@ public partial class ParticleSystem : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bUseRealtimeThumbnail
+    /// Inidicates the old 'real-time' thumbnail rendering should be used
     /// </summary>
     public unsafe bool bUseRealtimeThumbnail
     {
@@ -301,7 +299,7 @@ public partial class ParticleSystem : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: ThumbnailImageOutOfDate
+    /// Internal: Indicates the PSys thumbnail image is out of date
     /// </summary>
     public unsafe bool ThumbnailImageOutOfDate
     {
@@ -310,7 +308,8 @@ public partial class ParticleSystem : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bSkipSpawnCountCheck
+    /// When TRUE, do NOT perform the spawning limiter check.
+    /// Intended for effects used in pre-rendered cinematics.
     /// </summary>
     public unsafe bool bSkipSpawnCountCheck
     {
@@ -319,7 +318,8 @@ public partial class ParticleSystem : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bUseDelayRange
+    /// If TRUE, select the emitter delay from the range
+    /// [DelayLow..Delay]
     /// </summary>
     public unsafe bool bUseDelayRange
     {
@@ -327,36 +327,24 @@ public partial class ParticleSystem : BmSDK.GameObject, BmSDK.IGameObject
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 96); var newMask = value ? (currentMask | 1024) : (currentMask & ~1024); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 96); }
     }
 
-    /// <summary>
-    /// BoolProperty: bUseMobilePointSprites
-    /// </summary>
     public unsafe bool bUseMobilePointSprites
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 96) & 2048) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 96); var newMask = value ? (currentMask | 2048) : (currentMask & ~2048); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 96); }
     }
 
-    /// <summary>
-    /// BoolProperty: bLoadIfPhysXLevel0
-    /// </summary>
     public unsafe bool bLoadIfPhysXLevel0
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 96) & 4096) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 96); var newMask = value ? (currentMask | 4096) : (currentMask & ~4096); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 96); }
     }
 
-    /// <summary>
-    /// BoolProperty: bLoadIfPhysXLevel1
-    /// </summary>
     public unsafe bool bLoadIfPhysXLevel1
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 96) & 8192) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 96); var newMask = value ? (currentMask | 8192) : (currentMask & ~8192); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 96); }
     }
 
-    /// <summary>
-    /// BoolProperty: bLoadIfPhysXLevel2
-    /// </summary>
     public unsafe bool bLoadIfPhysXLevel2
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 96) & 16384) != 0; }
@@ -364,7 +352,7 @@ public partial class ParticleSystem : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: CurveEdSetup
+    /// Used for curve editor to remember curve-editing setup.
     /// </summary>
     public unsafe BmSDK.Engine.InterpCurveEdSetup CurveEdSetup
     {
@@ -373,7 +361,7 @@ public partial class ParticleSystem : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: LODDistanceCheckTime
+    /// How often (in seconds) the system should perform the LOD distance check.
     /// </summary>
     public unsafe float LODDistanceCheckTime
     {
@@ -382,7 +370,17 @@ public partial class ParticleSystem : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: LODDistances
+    /// The array of distances for each LOD level in the system.
+    /// Used when LODMethod is set to PARTICLESYSTEMLODMETHOD_Automatic.
+    /// <para/>
+    /// Example: System with 3 LOD levels
+    /// LODDistances(0) = 0.0
+    /// LODDistances(1) = 2500.0
+    /// LODDistances(2) = 5000.0
+    /// <para/>
+    /// In this case, when the system is [ 0.0 .. 2499.9] from the camera, LOD level 0 will be used.
+    /// [2500.0 .. 4999.9] from the camera, LOD level 1 will be used.
+    /// [5000.0 .. INFINITY] from the camera, LOD level 2 will be used.
     /// </summary>
     public unsafe BmSDK.TArray<float> LODDistances
     {
@@ -391,7 +389,7 @@ public partial class ParticleSystem : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// IntProperty: EditorLODSetting
+    /// LOD setting for intepolation (set by Cascade) Range [0..100]
     /// </summary>
     public unsafe int EditorLODSetting
     {
@@ -399,9 +397,6 @@ public partial class ParticleSystem : BmSDK.GameObject, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 120); }
     }
 
-    /// <summary>
-    /// ArrayProperty: LODSettings
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.ParticleSystem.FParticleSystemLOD> LODSettings
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.ParticleSystem.FParticleSystemLOD>>(Ptr + 124); }
@@ -409,13 +404,14 @@ public partial class ParticleSystem : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StructProperty: FixedRelativeBoundingBox
+    /// Fixed relative bounding box for particle system.
     /// </summary>
     public unsafe ref BmSDK.GameObject.FBox FixedRelativeBoundingBox
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FBox>(Ptr + 136);
 
     /// <summary>
-    /// FloatProperty: SecondsBeforeInactive
+    /// Number of seconds of emitter not being rendered that need to pass before it
+    /// no longer gets ticked/ becomes inactive.
     /// </summary>
     public unsafe float SecondsBeforeInactive
     {
@@ -423,50 +419,35 @@ public partial class ParticleSystem : BmSDK.GameObject, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 164); }
     }
 
-    /// <summary>
-    /// StrProperty: FloorMesh
-    /// </summary>
     public unsafe BmSDK.FString FloorMesh
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 168); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 168); }
     }
 
-    /// <summary>
-    /// StructProperty: FloorPosition
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 FloorPosition
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 180);
 
-    /// <summary>
-    /// StructProperty: FloorRotation
-    /// </summary>
     public unsafe ref BmSDK.Rotator FloorRotation
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Rotator>(Ptr + 192);
 
-    /// <summary>
-    /// FloatProperty: FloorScale
-    /// </summary>
     public unsafe float FloorScale
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 204); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 204); }
     }
 
-    /// <summary>
-    /// StructProperty: FloorScale3D
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 FloorScale3D
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 208);
 
     /// <summary>
-    /// StructProperty: BackgroundColor
+    /// The background color to display in Cascade
     /// </summary>
     public unsafe ref BmSDK.GameObject.FColor BackgroundColor
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FColor>(Ptr + 220);
 
     /// <summary>
-    /// ObjectProperty: ThumbnailImage
+    /// Internal: The PSys thumbnail image
     /// </summary>
     public unsafe BmSDK.Engine.Texture2D ThumbnailImage
     {
@@ -475,7 +456,7 @@ public partial class ParticleSystem : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: Delay
+    /// How long this Particle system should delay when ActivateSystem is called on it.
     /// </summary>
     public unsafe float Delay
     {
@@ -484,7 +465,7 @@ public partial class ParticleSystem : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: DelayLow
+    /// The low end of the emitter delay if using a range.
     /// </summary>
     public unsafe float DelayLow
     {
@@ -493,13 +474,13 @@ public partial class ParticleSystem : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StructProperty: MacroUVPosition
+    /// Local space position that UVs generated with the ParticleMacroUV material node will be centered on.
     /// </summary>
     public unsafe ref System.Numerics.Vector3 MacroUVPosition
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 236);
 
     /// <summary>
-    /// FloatProperty: MacroUVRadius
+    /// World space radius that UVs generated with the ParticleMacroUV material node will tile based on.
     /// </summary>
     public unsafe float MacroUVRadius
     {
@@ -508,23 +489,17 @@ public partial class ParticleSystem : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StructProperty: CustomOcclusionBounds
+    /// The occlusion bounds to use if OcclusionBoundsMethod is set to EPSOBM_CustomBounds
     /// </summary>
     public unsafe ref BmSDK.GameObject.FBox CustomOcclusionBounds
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FBox>(Ptr + 252);
 
-    /// <summary>
-    /// ArrayProperty: SoloTracking
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.ParticleSystem.FLODSoloTrack> SoloTracking
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.ParticleSystem.FLODSoloTrack>>(Ptr + 280); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 280); }
     }
 
-    /// <summary>
-    /// ObjectProperty: PhysxParticleSystemRef
-    /// </summary>
     public unsafe BmSDK.Engine.ParticleSystem PhysxParticleSystemRef
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.ParticleSystem>(Ptr + 292); }
@@ -532,11 +507,18 @@ public partial class ParticleSystem : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Enum: EParticleSystemUpdateMode
+    /// ParticleSystemUpdateMode
+    /// Enumeration indicating the method by which the system should be updated
     /// </summary>
     public enum EParticleSystemUpdateMode : byte
     {
+        /// <summary>
+        /// RealTime - update via the delta time passed in
+        /// </summary>
         EPSUM_RealTime = 0,
+        /// <summary>
+        /// FixedTime - update via a fixed time step
+        /// </summary>
         EPSUM_FixedTime = 1,
         EPSUM_MAX = 2,
     }

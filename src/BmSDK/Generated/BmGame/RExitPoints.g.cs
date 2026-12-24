@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RExitPoints<br/>
-/// (size = 76)
-/// (flags = 134217874)
-/// </summary>
 public partial class RExitPoints : BmSDK.GameObject, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RExitPoints : BmSDK.GameObject, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_ShowDebug;
-    /// <summary>
-    /// Function: ShowDebug
-    /// </summary>
     public unsafe virtual void ShowDebug(BmSDK.Engine.Actor DebugActor, bool bPerm = default)
     {
         if (__fn_ShowDebug?.IsValid != true) __fn_ShowDebug = this.FindFunction("ShowDebug", true);
@@ -93,24 +82,15 @@ public partial class RExitPoints : BmSDK.GameObject, BmSDK.IGameObject
         return;
     }
 
-    /// <summary>
-    /// Struct: FExitPointPair
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 24)]
     public partial record struct FExitPointPair
     {
-        /// <summary>
-        /// ArrayProperty: TargetEdges
-        /// </summary>
         public unsafe BmSDK.TArray<System.Numerics.Vector3> TargetEdges
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<System.Numerics.Vector3>>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// StructProperty: ViewEdge
-        /// </summary>
         public unsafe System.Numerics.Vector3 ViewEdge
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(Ptr + 12); }; }
@@ -118,33 +98,21 @@ public partial class RExitPoints : BmSDK.GameObject, BmSDK.IGameObject
         }
     }
 
-    /// <summary>
-    /// StructProperty: PerimeterCenter
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 PerimeterCenter
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 44);
 
-    /// <summary>
-    /// FloatProperty: PerimeterRadius
-    /// </summary>
     public unsafe float PerimeterRadius
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 56); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 56); }
     }
 
-    /// <summary>
-    /// FloatProperty: ViewRange
-    /// </summary>
     public unsafe float ViewRange
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 60); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 60); }
     }
 
-    /// <summary>
-    /// ArrayProperty: ExitPoints
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.BmGame.RExitPoints.FExitPointPair> ExitPoints
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.BmGame.RExitPoints.FExitPointPair>>(Ptr + 64); }

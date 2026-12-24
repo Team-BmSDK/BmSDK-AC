@@ -1,12 +1,10 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: StaticMeshCollectionActor<br/>
-/// (size = 448)
-/// (flags = 142606998)
+/// This is a special type of actor used as the container for a large number of StaticMeshComponents on the console. This
+/// actor is created only during the console cooking process so cannot be placed by designers in the editor. It replaces
+/// multiple normal StaticMeshActors in content which has been cooked for the a console platform, becoming the owner for
+/// those StaticMeshActors' StaticMeshComponent.
 /// </summary>
 public partial class StaticMeshCollectionActor : BmSDK.Engine.StaticMeshActorBase, BmSDK.IGameObject
 {
@@ -79,7 +77,7 @@ public partial class StaticMeshCollectionActor : BmSDK.Engine.StaticMeshActorBas
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// ArrayProperty: StaticMeshComponents
+    /// Since the components array is only serialized during make, we need to store the components we contain in a separate array.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.StaticMeshComponent> StaticMeshComponents
     {
@@ -88,7 +86,8 @@ public partial class StaticMeshCollectionActor : BmSDK.Engine.StaticMeshActorBas
     }
 
     /// <summary>
-    /// IntProperty: MaxStaticMeshComponents
+    /// The maximum number of StaticMeshComponents that can be attached to this actor. Once this number has been reached, a
+    /// new StaticMeshCollectionActor will be created.
     /// </summary>
     public unsafe int MaxStaticMeshComponents
     {

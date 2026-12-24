@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RBMBehaviour_NinjaSpawn<br/>
-/// (size = 412)
-/// (flags = 8210)
-/// </summary>
 public partial class RBMBehaviour_NinjaSpawn : BmSDK.BmGame.RBMBehaviour, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBMBehaviour_NinjaSpawn : BmSDK.BmGame.RBMBehaviour, BmSDK.
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_OnDeactivate;
-    /// <summary>
-    /// Function: OnDeactivate
-    /// </summary>
     public unsafe override void OnDeactivate()
     {
         if (__name_OnDeactivate.Index == 0) __name_OnDeactivate = new("OnDeactivate");
@@ -92,9 +81,6 @@ public partial class RBMBehaviour_NinjaSpawn : BmSDK.BmGame.RBMBehaviour, BmSDK.
     }
 
     private static BmSDK.Function __fn_GotoCombat;
-    /// <summary>
-    /// Function: GotoCombat
-    /// </summary>
     public unsafe virtual void GotoCombat()
     {
         if (__fn_GotoCombat?.IsValid != true) __fn_GotoCombat = this.FindFunction("GotoCombat", true);
@@ -105,9 +91,6 @@ public partial class RBMBehaviour_NinjaSpawn : BmSDK.BmGame.RBMBehaviour, BmSDK.
     }
 
     private static BmSDK.Function __fn_SmashWindow;
-    /// <summary>
-    /// Function: SmashWindow
-    /// </summary>
     public unsafe virtual void SmashWindow()
     {
         if (__fn_SmashWindow?.IsValid != true) __fn_SmashWindow = this.FindFunction("SmashWindow", true);
@@ -118,9 +101,6 @@ public partial class RBMBehaviour_NinjaSpawn : BmSDK.BmGame.RBMBehaviour, BmSDK.
     }
 
     private static BmSDK.FName __name_Tick;
-    /// <summary>
-    /// Function: Tick
-    /// </summary>
     public unsafe override void Tick(float DeltaTime)
     {
         if (__name_Tick.Index == 0) __name_Tick = new("Tick");
@@ -132,9 +112,6 @@ public partial class RBMBehaviour_NinjaSpawn : BmSDK.BmGame.RBMBehaviour, BmSDK.
     }
 
     private static BmSDK.FName __name_CanBeHitInCombat;
-    /// <summary>
-    /// Function: CanBeHitInCombat
-    /// </summary>
     public unsafe override bool CanBeHitInCombat(BmSDK.BmGame.RDamageType DamageType)
     {
         if (__name_CanBeHitInCombat.Index == 0) __name_CanBeHitInCombat = new("CanBeHitInCombat");
@@ -146,9 +123,6 @@ public partial class RBMBehaviour_NinjaSpawn : BmSDK.BmGame.RBMBehaviour, BmSDK.
     }
 
     private static BmSDK.FName __name_OnActivate;
-    /// <summary>
-    /// Function: OnActivate
-    /// </summary>
     public unsafe override void OnActivate()
     {
         if (__name_OnActivate.Index == 0) __name_OnActivate = new("OnActivate");
@@ -158,36 +132,24 @@ public partial class RBMBehaviour_NinjaSpawn : BmSDK.BmGame.RBMBehaviour, BmSDK.
         return;
     }
 
-    /// <summary>
-    /// IntProperty: AnimType
-    /// </summary>
     public unsafe int AnimType
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 396); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 396); }
     }
 
-    /// <summary>
-    /// BoolProperty: bHasAnimated
-    /// </summary>
     public unsafe bool bHasAnimated
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 400) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 400); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 400); }
     }
 
-    /// <summary>
-    /// ObjectProperty: AnimationPoint
-    /// </summary>
     public unsafe BmSDK.Engine.Actor AnimationPoint
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Actor>(Ptr + 404); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 404); }
     }
 
-    /// <summary>
-    /// ObjectProperty: Window
-    /// </summary>
     public unsafe BmSDK.BmGame.RFractureWall Window
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RFractureWall>(Ptr + 408); }

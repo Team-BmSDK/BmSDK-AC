@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RBMBehaviour_Flee_PredHostage<br/>
-/// (size = 416)
-/// (flags = 8210)
-/// </summary>
 public partial class RBMBehaviour_Flee_PredHostage : BmSDK.BmGame.RBMBehaviour_ActionQueue, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBMBehaviour_Flee_PredHostage : BmSDK.BmGame.RBMBehaviour_A
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_FailedToFlee;
-    /// <summary>
-    /// Function: FailedToFlee
-    /// </summary>
     public unsafe virtual void FailedToFlee()
     {
         if (__fn_FailedToFlee?.IsValid != true) __fn_FailedToFlee = this.FindFunction("FailedToFlee", true);
@@ -92,9 +81,6 @@ public partial class RBMBehaviour_Flee_PredHostage : BmSDK.BmGame.RBMBehaviour_A
     }
 
     private static BmSDK.FName __name_NotifyFailed;
-    /// <summary>
-    /// Function: NotifyFailed
-    /// </summary>
     public unsafe override void NotifyFailed(BmSDK.BmGame.RBMAIAction FinishedAction)
     {
         if (__name_NotifyFailed.Index == 0) __name_NotifyFailed = new("NotifyFailed");
@@ -106,9 +92,6 @@ public partial class RBMBehaviour_Flee_PredHostage : BmSDK.BmGame.RBMBehaviour_A
     }
 
     private static BmSDK.FName __name_NotifyFinished;
-    /// <summary>
-    /// Function: NotifyFinished
-    /// </summary>
     public unsafe override void NotifyFinished(BmSDK.BmGame.RBMAIAction FinishedAction)
     {
         if (__name_NotifyFinished.Index == 0) __name_NotifyFinished = new("NotifyFinished");
@@ -120,9 +103,6 @@ public partial class RBMBehaviour_Flee_PredHostage : BmSDK.BmGame.RBMBehaviour_A
     }
 
     private static BmSDK.Function __fn_SetFleePoint;
-    /// <summary>
-    /// Function: SetFleePoint
-    /// </summary>
     public unsafe virtual bool SetFleePoint()
     {
         if (__fn_SetFleePoint?.IsValid != true) __fn_SetFleePoint = this.FindFunction("SetFleePoint", true);
@@ -133,9 +113,6 @@ public partial class RBMBehaviour_Flee_PredHostage : BmSDK.BmGame.RBMBehaviour_A
     }
 
     private static BmSDK.Function __fn_SetupMultiNavHandleWrapper;
-    /// <summary>
-    /// Function: SetupMultiNavHandleWrapper
-    /// </summary>
     public unsafe virtual void SetupMultiNavHandleWrapper()
     {
         if (__fn_SetupMultiNavHandleWrapper?.IsValid != true) __fn_SetupMultiNavHandleWrapper = this.FindFunction("SetupMultiNavHandleWrapper", true);
@@ -146,9 +123,6 @@ public partial class RBMBehaviour_Flee_PredHostage : BmSDK.BmGame.RBMBehaviour_A
     }
 
     private static BmSDK.FName __name_OnDeactivate;
-    /// <summary>
-    /// Function: OnDeactivate
-    /// </summary>
     public unsafe override void OnDeactivate()
     {
         if (__name_OnDeactivate.Index == 0) __name_OnDeactivate = new("OnDeactivate");
@@ -159,9 +133,6 @@ public partial class RBMBehaviour_Flee_PredHostage : BmSDK.BmGame.RBMBehaviour_A
     }
 
     private static BmSDK.FName __name_OnActivate;
-    /// <summary>
-    /// Function: OnActivate
-    /// </summary>
     public unsafe override void OnActivate()
     {
         if (__name_OnActivate.Index == 0) __name_OnActivate = new("OnActivate");
@@ -171,42 +142,27 @@ public partial class RBMBehaviour_Flee_PredHostage : BmSDK.BmGame.RBMBehaviour_A
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: GRI
-    /// </summary>
     public unsafe BmSDK.BmGame.RGameRI GRI
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RGameRI>(Ptr + 396); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 396); }
     }
 
-    /// <summary>
-    /// ObjectProperty: FleePoint
-    /// </summary>
     public unsafe BmSDK.BmGame.RPredHostageFleePoint FleePoint
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPredHostageFleePoint>(Ptr + 400); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 400); }
     }
 
-    /// <summary>
-    /// ObjectProperty: FleeSearch
-    /// </summary>
     public unsafe BmSDK.BmGame.RMultiNavHandleWrapper FleeSearch
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RMultiNavHandleWrapper>(Ptr + 404); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 404); }
     }
 
-    /// <summary>
-    /// StructProperty: StumbleAnimID
-    /// </summary>
     public unsafe ref BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId StumbleAnimID
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.BmGame.RAnimUtil_PosePlayer.FTransitionId>(Ptr + 408);
 
-    /// <summary>
-    /// BoolProperty: bFinishedStumble
-    /// </summary>
     public unsafe bool bFinishedStumble
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 412) & 1) != 0; }

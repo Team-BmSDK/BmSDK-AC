@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.IpDrv;
 
-/// <summary>
-/// Class: TcpNetDriver<br/>
-/// (size = 416)
-/// (flags = 268435596)
-/// </summary>
 public partial class TcpNetDriver : BmSDK.Engine.NetDriver, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

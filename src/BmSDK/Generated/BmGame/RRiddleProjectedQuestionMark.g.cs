@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RRiddleProjectedQuestionMark<br/>
-/// (size = 464)
-/// (flags = 8389138)
-/// </summary>
 public partial class RRiddleProjectedQuestionMark : BmSDK.BmGame.RRiddleBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RRiddleProjectedQuestionMark : BmSDK.BmGame.RRiddleBase, Bm
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_PostBeginPlay;
-    /// <summary>
-    /// Function: PostBeginPlay
-    /// </summary>
     public unsafe override void PostBeginPlay()
     {
         if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
@@ -92,9 +81,6 @@ public partial class RRiddleProjectedQuestionMark : BmSDK.BmGame.RRiddleBase, Bm
     }
 
     private static BmSDK.FName __name_CheckVisibility;
-    /// <summary>
-    /// Function: CheckVisibility
-    /// </summary>
     public unsafe override bool CheckVisibility(BmSDK.GameObject.FTPOV CameraPOV, out BmSDK.BmGame.RRiddleBase.FVisibilityResult ReasonItFailed)
     {
         if (__name_CheckVisibility.Index == 0) __name_CheckVisibility = new("CheckVisibility");
@@ -107,9 +93,6 @@ public partial class RRiddleProjectedQuestionMark : BmSDK.BmGame.RRiddleBase, Bm
     }
 
     private static BmSDK.FName __name_RiddleReScanned;
-    /// <summary>
-    /// Function: RiddleReScanned
-    /// </summary>
     public unsafe override void RiddleReScanned(BmSDK.BmGame.RPlayerController PC)
     {
         if (__name_RiddleReScanned.Index == 0) __name_RiddleReScanned = new("RiddleReScanned");
@@ -121,9 +104,6 @@ public partial class RRiddleProjectedQuestionMark : BmSDK.BmGame.RRiddleBase, Bm
     }
 
     private static BmSDK.FName __name_RiddleFound;
-    /// <summary>
-    /// Function: RiddleFound
-    /// </summary>
     public unsafe override void RiddleFound(BmSDK.BmGame.RPlayerController PC)
     {
         if (__name_RiddleFound.Index == 0) __name_RiddleFound = new("RiddleFound");
@@ -135,9 +115,6 @@ public partial class RRiddleProjectedQuestionMark : BmSDK.BmGame.RRiddleBase, Bm
     }
 
     private static BmSDK.FName __name_GetObjectName;
-    /// <summary>
-    /// Function: GetObjectName
-    /// </summary>
     public unsafe override BmSDK.FString GetObjectName()
     {
         if (__name_GetObjectName.Index == 0) __name_GetObjectName = new("GetObjectName");
@@ -148,9 +125,6 @@ public partial class RRiddleProjectedQuestionMark : BmSDK.BmGame.RRiddleBase, Bm
     }
 
     private static BmSDK.Function __fn_GetRiddle;
-    /// <summary>
-    /// Function: GetRiddle
-    /// </summary>
     public unsafe virtual BmSDK.FString GetRiddle()
     {
         if (__fn_GetRiddle?.IsValid != true) __fn_GetRiddle = this.FindFunction("GetRiddle", true);
@@ -160,54 +134,36 @@ public partial class RRiddleProjectedQuestionMark : BmSDK.BmGame.RRiddleBase, Bm
         return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(paramsPtr + 0);
     }
 
-    /// <summary>
-    /// IntProperty: RiddleIndex
-    /// </summary>
     public unsafe int RiddleIndex
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 440); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 440); }
     }
 
-    /// <summary>
-    /// IntProperty: CityStoryId
-    /// </summary>
     public unsafe int CityStoryId
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 444); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 444); }
     }
 
-    /// <summary>
-    /// BoolProperty: bOnlyInXray
-    /// </summary>
     public unsafe bool bOnlyInXray
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 448) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 448); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 448); }
     }
 
-    /// <summary>
-    /// ObjectProperty: FarPoint
-    /// </summary>
     public unsafe BmSDK.Engine.Actor FarPoint
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Actor>(Ptr + 452); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 452); }
     }
 
-    /// <summary>
-    /// ObjectProperty: IgnoreForVisibilityCheck
-    /// </summary>
     public unsafe BmSDK.Engine.Actor IgnoreForVisibilityCheck
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Actor>(Ptr + 456); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 456); }
     }
 
-    /// <summary>
-    /// FloatProperty: ConeAngle
-    /// </summary>
     public unsafe float ConeAngle
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 460); }

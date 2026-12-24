@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: MaterialExpressionConstant3Vector<br/>
-/// (size = 120)
-/// (flags = 134226066)
-/// </summary>
 public partial class MaterialExpressionConstant3Vector : BmSDK.Engine.MaterialExpression, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,33 +70,21 @@ public partial class MaterialExpressionConstant3Vector : BmSDK.Engine.MaterialEx
         where TComponent : class, Framework.IScriptComponent<MaterialExpressionConstant3Vector>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// StructProperty: Colour
-    /// </summary>
     public unsafe ref BmSDK.GameObject.FLinearColor Colour
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FLinearColor>(Ptr + 92);
 
-    /// <summary>
-    /// FloatProperty: R
-    /// </summary>
     public unsafe float R
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 108); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 108); }
     }
 
-    /// <summary>
-    /// FloatProperty: G
-    /// </summary>
     public unsafe float G
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 112); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 112); }
     }
 
-    /// <summary>
-    /// FloatProperty: B
-    /// </summary>
     public unsafe float B
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 116); }

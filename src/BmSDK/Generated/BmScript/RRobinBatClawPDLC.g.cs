@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RRobinBatClawPDLC<br/>
-/// (size = 1280)
-/// (flags = 8388658)
-/// </summary>
 public partial class RRobinBatClawPDLC : BmSDK.BmScript.RRobinBatClaw, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RRobinBatClawPDLC : BmSDK.BmScript.RRobinBatClaw, BmSDK.IGa
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_GadgetUsed;
-    /// <summary>
-    /// Function: GadgetUsed
-    /// </summary>
     public unsafe override void GadgetUsed()
     {
         if (__name_GadgetUsed.Index == 0) __name_GadgetUsed = new("GadgetUsed");
@@ -92,9 +81,6 @@ public partial class RRobinBatClawPDLC : BmSDK.BmScript.RRobinBatClaw, BmSDK.IGa
     }
 
     private static BmSDK.FName __name_FireGadgetCombat;
-    /// <summary>
-    /// Function: FireGadgetCombat
-    /// </summary>
     public unsafe override bool FireGadgetCombat()
     {
         if (__name_FireGadgetCombat.Index == 0) __name_FireGadgetCombat = new("FireGadgetCombat");
@@ -105,9 +91,6 @@ public partial class RRobinBatClawPDLC : BmSDK.BmScript.RRobinBatClaw, BmSDK.IGa
     }
 
     private static BmSDK.Function __fn_GetPromptName;
-    /// <summary>
-    /// Function: GetPromptName
-    /// </summary>
     public unsafe static BmSDK.FName GetPromptName()
     {
         if (__fn_GetPromptName?.IsValid != true) __fn_GetPromptName = StaticClass().DefaultObject.FindFunction("GetPromptName", true);
@@ -118,9 +101,6 @@ public partial class RRobinBatClawPDLC : BmSDK.BmScript.RRobinBatClaw, BmSDK.IGa
     }
 
     private static BmSDK.FName __name_GetGadgetClassNameForHUD;
-    /// <summary>
-    /// Function: GetGadgetClassNameForHUD
-    /// </summary>
     public unsafe override BmSDK.FName GetGadgetClassNameForHUD()
     {
         if (__name_GetGadgetClassNameForHUD.Index == 0) __name_GetGadgetClassNameForHUD = new("GetGadgetClassNameForHUD");
@@ -131,9 +111,6 @@ public partial class RRobinBatClawPDLC : BmSDK.BmScript.RRobinBatClaw, BmSDK.IGa
     }
 
     private static BmSDK.FName __name_StartPullMove;
-    /// <summary>
-    /// Function: StartPullMove
-    /// </summary>
     public unsafe override void StartPullMove()
     {
         if (__name_StartPullMove.Index == 0) __name_StartPullMove = new("StartPullMove");
@@ -144,9 +121,6 @@ public partial class RRobinBatClawPDLC : BmSDK.BmScript.RRobinBatClaw, BmSDK.IGa
     }
 
     private static BmSDK.FName __name_CheckAutoTarget;
-    /// <summary>
-    /// Function: CheckAutoTarget
-    /// </summary>
     public unsafe override bool CheckAutoTarget(BmSDK.Engine.Actor Target, out System.Numerics.Vector3 TargetPosition, out float OverridePriority, out float OverrideMaxRange)
     {
         if (__name_CheckAutoTarget.Index == 0) __name_CheckAutoTarget = new("CheckAutoTarget");
@@ -161,9 +135,6 @@ public partial class RRobinBatClawPDLC : BmSDK.BmScript.RRobinBatClaw, BmSDK.IGa
     }
 
     private static BmSDK.FName __name_CheckFreeLine;
-    /// <summary>
-    /// Function: CheckFreeLine
-    /// </summary>
     public unsafe virtual bool CheckFreeLine(BmSDK.Engine.Actor Target)
     {
         if (__name_CheckFreeLine.Index == 0) __name_CheckFreeLine = new("CheckFreeLine");
@@ -175,9 +146,6 @@ public partial class RRobinBatClawPDLC : BmSDK.BmScript.RRobinBatClaw, BmSDK.IGa
     }
 
     private static BmSDK.FName __name_UpdateHarpoonTarget;
-    /// <summary>
-    /// Function: UpdateHarpoonTarget
-    /// </summary>
     public unsafe override bool UpdateHarpoonTarget(bool bInFlight = default)
     {
         if (__name_UpdateHarpoonTarget.Index == 0) __name_UpdateHarpoonTarget = new("UpdateHarpoonTarget");
@@ -189,9 +157,6 @@ public partial class RRobinBatClawPDLC : BmSDK.BmScript.RRobinBatClaw, BmSDK.IGa
     }
 
     private static BmSDK.FName __name_UpdateTarget;
-    /// <summary>
-    /// Function: UpdateTarget
-    /// </summary>
     public unsafe override void UpdateTarget()
     {
         if (__name_UpdateTarget.Index == 0) __name_UpdateTarget = new("UpdateTarget");
@@ -202,9 +167,6 @@ public partial class RRobinBatClawPDLC : BmSDK.BmScript.RRobinBatClaw, BmSDK.IGa
     }
 
     private static BmSDK.FName __name_UnTouchedZipKickTargetVolume;
-    /// <summary>
-    /// Function: UnTouchedZipKickTargetVolume
-    /// </summary>
     public unsafe virtual void UnTouchedZipKickTargetVolume(BmSDK.BmScript.RZipKickTargetVolume V)
     {
         if (__name_UnTouchedZipKickTargetVolume.Index == 0) __name_UnTouchedZipKickTargetVolume = new("UnTouchedZipKickTargetVolume");
@@ -216,9 +178,6 @@ public partial class RRobinBatClawPDLC : BmSDK.BmScript.RRobinBatClaw, BmSDK.IGa
     }
 
     private static BmSDK.FName __name_TouchedZipKickTargetVolume;
-    /// <summary>
-    /// Function: TouchedZipKickTargetVolume
-    /// </summary>
     public unsafe virtual void TouchedZipKickTargetVolume(BmSDK.BmScript.RZipKickTargetVolume V)
     {
         if (__name_TouchedZipKickTargetVolume.Index == 0) __name_TouchedZipKickTargetVolume = new("TouchedZipKickTargetVolume");
@@ -230,9 +189,6 @@ public partial class RRobinBatClawPDLC : BmSDK.BmScript.RRobinBatClaw, BmSDK.IGa
     }
 
     private static BmSDK.FName __name_DoFireMove;
-    /// <summary>
-    /// Function: DoFireMove
-    /// </summary>
     public unsafe override void DoFireMove()
     {
         if (__name_DoFireMove.Index == 0) __name_DoFireMove = new("DoFireMove");
@@ -242,105 +198,69 @@ public partial class RRobinBatClawPDLC : BmSDK.BmScript.RRobinBatClaw, BmSDK.IGa
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: HarpoonYankDummyMove
-    /// </summary>
     public unsafe BmSDK.BmGame.RSpecialMoveConfig HarpoonYankDummyMove
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RSpecialMoveConfig>(Ptr + 1224); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1224); }
     }
 
-    /// <summary>
-    /// ObjectProperty: HarpoonFireAtDummyMove
-    /// </summary>
     public unsafe BmSDK.BmGame.RSpecialMoveConfig HarpoonFireAtDummyMove
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RSpecialMoveConfig>(Ptr + 1228); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1228); }
     }
 
-    /// <summary>
-    /// FloatProperty: EnemyRange
-    /// </summary>
     public unsafe float EnemyRange
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 1232); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1232); }
     }
 
-    /// <summary>
-    /// FloatProperty: PlayerCheckHeight
-    /// </summary>
     public unsafe float PlayerCheckHeight
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 1236); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1236); }
     }
 
-    /// <summary>
-    /// FloatProperty: TargetCheckHeight
-    /// </summary>
     public unsafe float TargetCheckHeight
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 1240); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1240); }
     }
 
-    /// <summary>
-    /// StructProperty: TargetCheckExtent
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 TargetCheckExtent
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 1244);
 
-    /// <summary>
-    /// FloatProperty: MinDummyTargetDistance
-    /// </summary>
     public unsafe float MinDummyTargetDistance
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 1256); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1256); }
     }
 
-    /// <summary>
-    /// FloatProperty: CornerOffset
-    /// </summary>
     public unsafe float CornerOffset
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 1260); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1260); }
     }
 
-    /// <summary>
-    /// BoolProperty: bDebugLineChecks
-    /// </summary>
     public unsafe bool bDebugLineChecks
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1264) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1264); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 1264); }
     }
 
-    /// <summary>
-    /// FloatProperty: BumpCheckHeight
-    /// </summary>
     public unsafe float BumpCheckHeight
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 1268); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1268); }
     }
 
-    /// <summary>
-    /// FloatProperty: OverrideEnemyRange
-    /// </summary>
     public unsafe float OverrideEnemyRange
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 1272); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1272); }
     }
 
-    /// <summary>
-    /// FloatProperty: FireTiming
-    /// </summary>
     public unsafe float FireTiming
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 1276); }

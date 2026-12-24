@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: ParticleModuleRequired<br/>
-/// (size = 180)
-/// (flags = 142610578)
-/// </summary>
 public partial class ParticleModuleRequired : BmSDK.Engine.ParticleModule, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,20 +70,23 @@ public partial class ParticleModuleRequired : BmSDK.Engine.ParticleModule, BmSDK
         where TComponent : class, Framework.IScriptComponent<ParticleModuleRequired>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// Enum: EEmitterNormalsMode
-    /// </summary>
     public enum EEmitterNormalsMode : byte
     {
+        /// <summary>
+        /// Default mode, normals are based on the camera facing geometry.
+        /// </summary>
         ENM_CameraFacing = 0,
+        /// <summary>
+        /// Normals are generated from a sphere centered at NormalsSphereCenter.
+        /// </summary>
         ENM_Spherical = 1,
+        /// <summary>
+        /// Normals are generated from a cylinder going through NormalsSphereCenter, in the direction NormalsCylinderDirection.
+        /// </summary>
         ENM_Cylindrical = 2,
         ENM_MAX = 3,
     }
 
-    /// <summary>
-    /// Enum: EParticleSortMode
-    /// </summary>
     public enum EParticleSortMode : byte
     {
         PSORTMODE_None = 0,
@@ -103,7 +98,7 @@ public partial class ParticleModuleRequired : BmSDK.Engine.ParticleModule, BmSDK
     }
 
     /// <summary>
-    /// ObjectProperty: Material
+    /// The material to utilize for the emitter at this LOD level.
     /// </summary>
     public unsafe BmSDK.Engine.MaterialInterface Material
     {
@@ -112,7 +107,13 @@ public partial class ParticleModuleRequired : BmSDK.Engine.ParticleModule, BmSDK
     }
 
     /// <summary>
-    /// ByteProperty: ScreenAlignment
+    /// The screen alignment to utilize for the emitter at this LOD level.
+    /// One of the following:
+    /// PSA_Square - Uniform scale (via SizeX) facing the camera
+    /// PSA_Rectangle - Non-uniform scale (via SizeX and SizeY) facing the camera
+    /// PSA_Velocity - Orient the particle towards both the camera and the direction
+    /// the particle is moving. Non-uniform scaling is allowed.
+    /// PSA_TypeSpecific - Use the alignment method indicated int he type data module.
     /// </summary>
     public unsafe BmSDK.Engine.ParticleSpriteEmitter.EParticleScreenAlignment ScreenAlignment
     {
@@ -121,7 +122,12 @@ public partial class ParticleModuleRequired : BmSDK.Engine.ParticleModule, BmSDK
     }
 
     /// <summary>
-    /// ByteProperty: SortMode
+    /// The sorting mode to use for this emitter.
+    /// PSORTMODE_None - No sorting required.
+    /// PSORTMODE_ViewProjDepth - Sort by view projected depth of the particle.
+    /// PSORTMODE_DistanceToView - Sort by distance of particle to view in world space.
+    /// PSORTMODE_Age_OldestFirst - Sort by age, oldest drawn first.
+    /// PSORTMODE_Age_NewestFirst - Sort by age, newest drawn first.
     /// </summary>
     public unsafe BmSDK.Engine.ParticleModuleRequired.EParticleSortMode SortMode
     {
@@ -130,7 +136,7 @@ public partial class ParticleModuleRequired : BmSDK.Engine.ParticleModule, BmSDK
     }
 
     /// <summary>
-    /// ByteProperty: ParticleBurstMethod
+    /// The method to utilize when burst-emitting particles
     /// </summary>
     public unsafe BmSDK.Engine.ParticleEmitter.EParticleBurstMethod ParticleBurstMethod
     {
@@ -139,7 +145,17 @@ public partial class ParticleModuleRequired : BmSDK.Engine.ParticleModule, BmSDK
     }
 
     /// <summary>
-    /// ByteProperty: InterpolationMethod
+    /// The interpolation method to used for the SubUV image selection.
+    /// One of the following:
+    /// PSUVIM_None - Do not apply SubUV modules to this emitter.
+    /// PSUVIM_Linear - Smoothly transition between sub-images in the given order,
+    /// with no blending between the current and the next
+    /// PSUVIM_Linear_Blend - Smoothly transition between sub-images in the given order,
+    /// blending between the current and the next
+    /// PSUVIM_Random - Pick the next image at random, with no blending between
+    /// the current and the next
+    /// PSUVIM_Random_Blend - Pick the next image at random, blending between the current
+    /// and the next
     /// </summary>
     public unsafe BmSDK.Engine.ParticleEmitter.EParticleSubUVInterpMethod InterpolationMethod
     {
@@ -148,7 +164,7 @@ public partial class ParticleModuleRequired : BmSDK.Engine.ParticleModule, BmSDK
     }
 
     /// <summary>
-    /// ByteProperty: EmitterNormalsMode
+    /// Normal generation mode for this emitter LOD.
     /// </summary>
     public unsafe BmSDK.Engine.ParticleModuleRequired.EEmitterNormalsMode EmitterNormalsMode
     {
@@ -157,7 +173,7 @@ public partial class ParticleModuleRequired : BmSDK.Engine.ParticleModule, BmSDK
     }
 
     /// <summary>
-    /// BoolProperty: bUseLocalSpace
+    /// If TRUE, update the emitter in local space
     /// </summary>
     public unsafe bool bUseLocalSpace
     {
@@ -166,7 +182,7 @@ public partial class ParticleModuleRequired : BmSDK.Engine.ParticleModule, BmSDK
     }
 
     /// <summary>
-    /// BoolProperty: bKillOnDeactivate
+    /// If TRUE, kill the emitter when the particle system is deactivated
     /// </summary>
     public unsafe bool bKillOnDeactivate
     {
@@ -175,7 +191,7 @@ public partial class ParticleModuleRequired : BmSDK.Engine.ParticleModule, BmSDK
     }
 
     /// <summary>
-    /// BoolProperty: bKillOnCompleted
+    /// If TRUE, kill the emitter when it completes
     /// </summary>
     public unsafe bool bKillOnCompleted
     {
@@ -184,7 +200,7 @@ public partial class ParticleModuleRequired : BmSDK.Engine.ParticleModule, BmSDK
     }
 
     /// <summary>
-    /// BoolProperty: bRequiresSorting
+    /// Whether this emitter requires sorting as specified by artist.
     /// </summary>
     public unsafe bool bRequiresSorting
     {
@@ -192,9 +208,6 @@ public partial class ParticleModuleRequired : BmSDK.Engine.ParticleModule, BmSDK
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 68); var newMask = value ? (currentMask | 8) : (currentMask & ~8); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 68); }
     }
 
-    /// <summary>
-    /// BoolProperty: bUseDynamicLocalSpace
-    /// </summary>
     public unsafe bool bUseDynamicLocalSpace
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 68) & 16) != 0; }
@@ -202,7 +215,14 @@ public partial class ParticleModuleRequired : BmSDK.Engine.ParticleModule, BmSDK
     }
 
     /// <summary>
-    /// BoolProperty: bUseLegacyEmitterTime
+    /// If TRUE, the EmitterTime for the emitter will be calculated by
+    /// modulating the SecondsSinceCreation by the EmitterDuration. As
+    /// this can lead to issues w/ looping and variable duration, a new
+    /// approach has been implemented.
+    /// If FALSE, this new approach is utilized, and the EmitterTime is
+    /// simply incremented by DeltaTime each tick. When the emitter
+    /// loops, it adjusts the EmitterTime by the current EmitterDuration
+    /// resulting in proper looping/delay behavior.
     /// </summary>
     public unsafe bool bUseLegacyEmitterTime
     {
@@ -211,7 +231,8 @@ public partial class ParticleModuleRequired : BmSDK.Engine.ParticleModule, BmSDK
     }
 
     /// <summary>
-    /// BoolProperty: bEmitterDurationUseRange
+    /// If TRUE, select the emitter duration from the range
+    /// [EmitterDurationLow..EmitterDuration]
     /// </summary>
     public unsafe bool bEmitterDurationUseRange
     {
@@ -220,7 +241,7 @@ public partial class ParticleModuleRequired : BmSDK.Engine.ParticleModule, BmSDK
     }
 
     /// <summary>
-    /// BoolProperty: bDurationRecalcEachLoop
+    /// If TRUE, recalculate the emitter duration on each loop.
     /// </summary>
     public unsafe bool bDurationRecalcEachLoop
     {
@@ -229,7 +250,8 @@ public partial class ParticleModuleRequired : BmSDK.Engine.ParticleModule, BmSDK
     }
 
     /// <summary>
-    /// BoolProperty: bEmitterDelayUseRange
+    /// If TRUE, select the emitter delay from the range
+    /// [EmitterDelayLow..EmitterDelay]
     /// </summary>
     public unsafe bool bEmitterDelayUseRange
     {
@@ -238,7 +260,7 @@ public partial class ParticleModuleRequired : BmSDK.Engine.ParticleModule, BmSDK
     }
 
     /// <summary>
-    /// BoolProperty: bDelayFirstLoopOnly
+    /// If TRUE, the emitter will be delayed only on the first loop.
     /// </summary>
     public unsafe bool bDelayFirstLoopOnly
     {
@@ -247,7 +269,7 @@ public partial class ParticleModuleRequired : BmSDK.Engine.ParticleModule, BmSDK
     }
 
     /// <summary>
-    /// BoolProperty: bScaleUV
+    /// Whether to scale the UV or not - ie, the model wasn't setup with sub uvs
     /// </summary>
     public unsafe bool bScaleUV
     {
@@ -256,7 +278,7 @@ public partial class ParticleModuleRequired : BmSDK.Engine.ParticleModule, BmSDK
     }
 
     /// <summary>
-    /// BoolProperty: bDirectUV
+    /// SUB-UV RELATIVE INTERNAL MEMBERS
     /// </summary>
     public unsafe bool bDirectUV
     {
@@ -265,7 +287,8 @@ public partial class ParticleModuleRequired : BmSDK.Engine.ParticleModule, BmSDK
     }
 
     /// <summary>
-    /// BoolProperty: bUseMaxDrawCount
+    /// If TRUE, use the MaxDrawCount to limit the number of particles rendered.
+    /// <br/>NOTE: This does not limit the number spawned/updated, only what is drawn.
     /// </summary>
     public unsafe bool bUseMaxDrawCount
     {
@@ -274,7 +297,8 @@ public partial class ParticleModuleRequired : BmSDK.Engine.ParticleModule, BmSDK
     }
 
     /// <summary>
-    /// FloatProperty: EmitterDuration
+    /// How long, in seconds, the emitter will run before looping.
+    /// If set to 0, the emitter will never loop.
     /// </summary>
     public unsafe float EmitterDuration
     {
@@ -283,7 +307,7 @@ public partial class ParticleModuleRequired : BmSDK.Engine.ParticleModule, BmSDK
     }
 
     /// <summary>
-    /// FloatProperty: EmitterDurationLow
+    /// The low end of the emitter duration if using a range.
     /// </summary>
     public unsafe float EmitterDurationLow
     {
@@ -292,7 +316,8 @@ public partial class ParticleModuleRequired : BmSDK.Engine.ParticleModule, BmSDK
     }
 
     /// <summary>
-    /// IntProperty: EmitterLoops
+    /// The number of times to loop the emitter.
+    /// 0 indicates loop continuously
     /// </summary>
     public unsafe int EmitterLoops
     {
@@ -301,13 +326,13 @@ public partial class ParticleModuleRequired : BmSDK.Engine.ParticleModule, BmSDK
     }
 
     /// <summary>
-    /// StructProperty: SpawnRate
+    /// The rate at which to spawn particles
     /// </summary>
     public unsafe ref BmSDK.DistributionFloat.FRawDistributionFloat SpawnRate
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.DistributionFloat.FRawDistributionFloat>(Ptr + 84);
 
     /// <summary>
-    /// ArrayProperty: BurstList
+    /// The array of burst entries.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.ParticleEmitter.FParticleBurst> BurstList
     {
@@ -316,7 +341,7 @@ public partial class ParticleModuleRequired : BmSDK.Engine.ParticleModule, BmSDK
     }
 
     /// <summary>
-    /// FloatProperty: EmitterDelay
+    /// Indicates the time (in seconds) that this emitter should be delayed in the particle system.
     /// </summary>
     public unsafe float EmitterDelay
     {
@@ -325,7 +350,7 @@ public partial class ParticleModuleRequired : BmSDK.Engine.ParticleModule, BmSDK
     }
 
     /// <summary>
-    /// FloatProperty: EmitterDelayLow
+    /// The low end of the emitter delay if using a range.
     /// </summary>
     public unsafe float EmitterDelayLow
     {
@@ -334,7 +359,7 @@ public partial class ParticleModuleRequired : BmSDK.Engine.ParticleModule, BmSDK
     }
 
     /// <summary>
-    /// IntProperty: SubImages_Horizontal
+    /// The number of sub-images horizontally in the texture
     /// </summary>
     public unsafe int SubImages_Horizontal
     {
@@ -343,7 +368,7 @@ public partial class ParticleModuleRequired : BmSDK.Engine.ParticleModule, BmSDK
     }
 
     /// <summary>
-    /// IntProperty: SubImages_Vertical
+    /// The number of sub-images vertically in the texture
     /// </summary>
     public unsafe int SubImages_Vertical
     {
@@ -352,7 +377,9 @@ public partial class ParticleModuleRequired : BmSDK.Engine.ParticleModule, BmSDK
     }
 
     /// <summary>
-    /// FloatProperty: RandomImageTime
+    /// The amount of time (particle-relative, 0.0 to 1.0) to 'lock' on a random sub image
+    /// <br/>0.0 = change every frame
+    /// <br/>1.0 = select a random image at spawn and hold for the life of the particle
     /// </summary>
     public unsafe float RandomImageTime
     {
@@ -361,7 +388,7 @@ public partial class ParticleModuleRequired : BmSDK.Engine.ParticleModule, BmSDK
     }
 
     /// <summary>
-    /// IntProperty: RandomImageChanges
+    /// The number of times to change a random image over the life of the particle.
     /// </summary>
     public unsafe int RandomImageChanges
     {
@@ -370,7 +397,8 @@ public partial class ParticleModuleRequired : BmSDK.Engine.ParticleModule, BmSDK
     }
 
     /// <summary>
-    /// IntProperty: MaxDrawCount
+    /// The maximum number of particles to DRAW for this emitter.
+    /// If set to 0, it will use whatever number are present.
     /// </summary>
     public unsafe int MaxDrawCount
     {
@@ -379,7 +407,14 @@ public partial class ParticleModuleRequired : BmSDK.Engine.ParticleModule, BmSDK
     }
 
     /// <summary>
-    /// FloatProperty: DownsampleThresholdScreenFraction
+    /// Fraction of the screen that the particle system's bounds must be larger than for the emitter to be rendered downsampled.
+    /// The default is 0, which means downsampling is not allowed.
+    /// A value of .5 means that the particle system's bounds must take up half of the screen or more before the emitter will be rendered at a lower resolution.
+    /// Downsampled translucency renders significantly faster than full resolution, except that there is a fairly large constant overhead for every emitter that is downsampled.
+    /// For this reason, it's best to only use downsampling on emitters that are known to have a fillrate cost larger than the constant overhead.
+    /// A value of .5 is usually a good tradeoff when downsampling is desired.
+    /// The quality of downsampled translucency is also affected, high frequency details will be lost and opaque edges in front of the translucency will appear more aliased.
+    /// <br/>Note: This functionality uses the bounding radius so it's important that the particle system's bounds are accurate, use bUseFixedRelativeBoundingBox if necessary.
     /// </summary>
     public unsafe float DownsampleThresholdScreenFraction
     {
@@ -388,13 +423,16 @@ public partial class ParticleModuleRequired : BmSDK.Engine.ParticleModule, BmSDK
     }
 
     /// <summary>
-    /// StructProperty: NormalsSphereCenter
+    /// When EmitterNormalsMode is ENM_Spherical, particle normals are created to face away from NormalsSphereCenter.
+    /// NormalsSphereCenter is in local space.
     /// </summary>
     public unsafe ref System.Numerics.Vector3 NormalsSphereCenter
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 156);
 
     /// <summary>
-    /// StructProperty: NormalsCylinderDirection
+    /// When EmitterNormalsMode is ENM_Cylindrical,
+    /// particle normals are created to face away from the cylinder going through NormalsSphereCenter in the direction NormalsCylinderDirection.
+    /// NormalsCylinderDirection is in local space.
     /// </summary>
     public unsafe ref System.Numerics.Vector3 NormalsCylinderDirection
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 168);

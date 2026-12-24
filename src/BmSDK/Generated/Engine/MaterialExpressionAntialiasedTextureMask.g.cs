@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: MaterialExpressionAntialiasedTextureMask<br/>
-/// (size = 141)
-/// (flags = 134226066)
-/// </summary>
 public partial class MaterialExpressionAntialiasedTextureMask : BmSDK.Engine.MaterialExpressionTextureSampleParameter2D, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,9 +70,6 @@ public partial class MaterialExpressionAntialiasedTextureMask : BmSDK.Engine.Mat
         where TComponent : class, Framework.IScriptComponent<MaterialExpressionAntialiasedTextureMask>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// Enum: ETextureColorChannel
-    /// </summary>
     public enum ETextureColorChannel : byte
     {
         TCC_Red = 0,
@@ -90,18 +79,12 @@ public partial class MaterialExpressionAntialiasedTextureMask : BmSDK.Engine.Mat
         TCC_MAX = 4,
     }
 
-    /// <summary>
-    /// FloatProperty: Threshold
-    /// </summary>
     public unsafe float Threshold
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 136); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 136); }
     }
 
-    /// <summary>
-    /// ByteProperty: Channel
-    /// </summary>
     public unsafe BmSDK.Engine.MaterialExpressionAntialiasedTextureMask.ETextureColorChannel Channel
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.MaterialExpressionAntialiasedTextureMask.ETextureColorChannel>(Ptr + 140); }

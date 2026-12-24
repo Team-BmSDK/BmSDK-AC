@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RPawnVillainClayfaceDroneSmall<br/>
-/// (size = 3680)
-/// (flags = 10485814)
-/// </summary>
 public partial class RPawnVillainClayfaceDroneSmall : BmSDK.BmScript.RPawnVillainClayfaceDrone, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RPawnVillainClayfaceDroneSmall : BmSDK.BmScript.RPawnVillai
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_PlaySound_ImpactAI;
-    /// <summary>
-    /// Function: PlaySound_ImpactAI
-    /// </summary>
     public unsafe override void PlaySound_ImpactAI(bool bIsStrike, bool bFinishingBlow, bool bIsHeadImpact, bool bIsPunch, bool bIsStrong, bool bIsBlocked, bool bCanEmote = default)
     {
         if (__name_PlaySound_ImpactAI.Index == 0) __name_PlaySound_ImpactAI = new("PlaySound_ImpactAI");
@@ -99,9 +88,6 @@ public partial class RPawnVillainClayfaceDroneSmall : BmSDK.BmScript.RPawnVillai
     }
 
     private static BmSDK.FName __name_Tick;
-    /// <summary>
-    /// Function: Tick
-    /// </summary>
     public unsafe override void Tick(float UpdateTime)
     {
         if (__name_Tick.Index == 0) __name_Tick = new("Tick");
@@ -113,9 +99,6 @@ public partial class RPawnVillainClayfaceDroneSmall : BmSDK.BmScript.RPawnVillai
     }
 
     private static BmSDK.FName __name_FindContactName;
-    /// <summary>
-    /// Function: FindContactName
-    /// </summary>
     public unsafe override BmSDK.Engine.AkEvent FindContactName(BmSDK.BmGame.RAnimNotify_Footstep.EFoot Foot, BmSDK.BmGame.RAnimNotify_Footstep.EContactType Contact)
     {
         if (__name_FindContactName.Index == 0) __name_FindContactName = new("FindContactName");
@@ -128,9 +111,6 @@ public partial class RPawnVillainClayfaceDroneSmall : BmSDK.BmScript.RPawnVillai
     }
 
     private static BmSDK.FName __name_CanRedirect;
-    /// <summary>
-    /// Function: CanRedirect
-    /// </summary>
     public unsafe override bool CanRedirect()
     {
         if (__name_CanRedirect.Index == 0) __name_CanRedirect = new("CanRedirect");
@@ -141,9 +121,6 @@ public partial class RPawnVillainClayfaceDroneSmall : BmSDK.BmScript.RPawnVillai
     }
 
     private static BmSDK.Function __fn_SpecialCounter;
-    /// <summary>
-    /// Function: SpecialCounter
-    /// </summary>
     public unsafe virtual void SpecialCounter()
     {
         if (__fn_SpecialCounter?.IsValid != true) __fn_SpecialCounter = this.FindFunction("SpecialCounter", true);
@@ -154,9 +131,6 @@ public partial class RPawnVillainClayfaceDroneSmall : BmSDK.BmScript.RPawnVillai
     }
 
     private static BmSDK.FName __name_CantCombo;
-    /// <summary>
-    /// Function: CantCombo
-    /// </summary>
     public unsafe override bool CantCombo()
     {
         if (__name_CantCombo.Index == 0) __name_CantCombo = new("CantCombo");
@@ -167,9 +141,6 @@ public partial class RPawnVillainClayfaceDroneSmall : BmSDK.BmScript.RPawnVillai
     }
 
     private static BmSDK.FName __name_IsFrozen;
-    /// <summary>
-    /// Function: IsFrozen
-    /// </summary>
     public unsafe override bool IsFrozen()
     {
         if (__name_IsFrozen.Index == 0) __name_IsFrozen = new("IsFrozen");
@@ -180,9 +151,6 @@ public partial class RPawnVillainClayfaceDroneSmall : BmSDK.BmScript.RPawnVillai
     }
 
     private static BmSDK.FName __name_DamagedBy;
-    /// <summary>
-    /// Function: DamagedBy
-    /// </summary>
     public unsafe override BmSDK.BmGame.RPawnCombat.DamageResult DamagedBy(BmSDK.BmGame.RPawnCombat.FDamageInfo DmgInfo)
     {
         if (__name_DamagedBy.Index == 0) __name_DamagedBy = new("DamagedBy");
@@ -194,9 +162,6 @@ public partial class RPawnVillainClayfaceDroneSmall : BmSDK.BmScript.RPawnVillai
     }
 
     private static BmSDK.Function __fn_StartSplitDeath;
-    /// <summary>
-    /// Function: StartSplitDeath
-    /// </summary>
     public unsafe virtual BmSDK.BmGame.RPawnCombat.DamageResult StartSplitDeath(BmSDK.Engine.ParticleSystem DeathEffect, bool bVomitDeath, BmSDK.BmGame.RPawnCombat.FDamageInfo DmgInfo)
     {
         if (__fn_StartSplitDeath?.IsValid != true) __fn_StartSplitDeath = this.FindFunction("StartSplitDeath", true);
@@ -210,9 +175,6 @@ public partial class RPawnVillainClayfaceDroneSmall : BmSDK.BmScript.RPawnVillai
     }
 
     private static BmSDK.Function __fn_SplitMesh;
-    /// <summary>
-    /// Function: SplitMesh
-    /// </summary>
     public unsafe virtual void SplitMesh(bool bVomitDeath = default)
     {
         if (__fn_SplitMesh?.IsValid != true) __fn_SplitMesh = this.FindFunction("SplitMesh", true);
@@ -224,9 +186,6 @@ public partial class RPawnVillainClayfaceDroneSmall : BmSDK.BmScript.RPawnVillai
     }
 
     private static BmSDK.FName __name_SetInXrayMode;
-    /// <summary>
-    /// Function: SetInXrayMode
-    /// </summary>
     public unsafe override void SetInXrayMode(bool show, bool bForceOff)
     {
         if (__name_SetInXrayMode.Index == 0) __name_SetInXrayMode = new("SetInXrayMode");
@@ -239,9 +198,6 @@ public partial class RPawnVillainClayfaceDroneSmall : BmSDK.BmScript.RPawnVillai
     }
 
     private static BmSDK.Function __fn_StartKnockbackRagdoll;
-    /// <summary>
-    /// Function: StartKnockbackRagdoll
-    /// </summary>
     public unsafe virtual BmSDK.BmGame.RPawnCombat.DamageResult StartKnockbackRagdoll()
     {
         if (__fn_StartKnockbackRagdoll?.IsValid != true) __fn_StartKnockbackRagdoll = this.FindFunction("StartKnockbackRagdoll", true);
@@ -252,9 +208,6 @@ public partial class RPawnVillainClayfaceDroneSmall : BmSDK.BmScript.RPawnVillai
     }
 
     private static BmSDK.FName __name_CanReceiveAttackFromPawn;
-    /// <summary>
-    /// Function: CanReceiveAttackFromPawn
-    /// </summary>
     public unsafe override bool CanReceiveAttackFromPawn(BmSDK.BmGame.RPawnCombat NewAttacker)
     {
         if (__name_CanReceiveAttackFromPawn.Index == 0) __name_CanReceiveAttackFromPawn = new("CanReceiveAttackFromPawn");
@@ -266,9 +219,6 @@ public partial class RPawnVillainClayfaceDroneSmall : BmSDK.BmScript.RPawnVillai
     }
 
     private static BmSDK.FName __name_ShouldGoRagdoll;
-    /// <summary>
-    /// Function: ShouldGoRagdoll
-    /// </summary>
     public unsafe override bool ShouldGoRagdoll(BmSDK.Class dmgType, float DamageAmount)
     {
         if (__name_ShouldGoRagdoll.Index == 0) __name_ShouldGoRagdoll = new("ShouldGoRagdoll");
@@ -281,9 +231,6 @@ public partial class RPawnVillainClayfaceDroneSmall : BmSDK.BmScript.RPawnVillai
     }
 
     private static BmSDK.FName __name_GetFreezeBlastPriority;
-    /// <summary>
-    /// Function: GetFreezeBlastPriority
-    /// </summary>
     public unsafe override float GetFreezeBlastPriority()
     {
         if (__name_GetFreezeBlastPriority.Index == 0) __name_GetFreezeBlastPriority = new("GetFreezeBlastPriority");
@@ -294,9 +241,6 @@ public partial class RPawnVillainClayfaceDroneSmall : BmSDK.BmScript.RPawnVillai
     }
 
     private static BmSDK.Function __fn_ReplacementPuddleReady;
-    /// <summary>
-    /// Function: ReplacementPuddleReady
-    /// </summary>
     public unsafe virtual void ReplacementPuddleReady()
     {
         if (__fn_ReplacementPuddleReady?.IsValid != true) __fn_ReplacementPuddleReady = this.FindFunction("ReplacementPuddleReady", true);
@@ -307,9 +251,6 @@ public partial class RPawnVillainClayfaceDroneSmall : BmSDK.BmScript.RPawnVillai
     }
 
     private static BmSDK.Function __fn_QueueVerticalDeath;
-    /// <summary>
-    /// Function: QueueVerticalDeath
-    /// </summary>
     public unsafe virtual void QueueVerticalDeath()
     {
         if (__fn_QueueVerticalDeath?.IsValid != true) __fn_QueueVerticalDeath = this.FindFunction("QueueVerticalDeath", true);
@@ -320,9 +261,6 @@ public partial class RPawnVillainClayfaceDroneSmall : BmSDK.BmScript.RPawnVillai
     }
 
     private static BmSDK.Function __fn_QueueHorizontalDeath;
-    /// <summary>
-    /// Function: QueueHorizontalDeath
-    /// </summary>
     public unsafe virtual void QueueHorizontalDeath()
     {
         if (__fn_QueueHorizontalDeath?.IsValid != true) __fn_QueueHorizontalDeath = this.FindFunction("QueueHorizontalDeath", true);
@@ -333,9 +271,6 @@ public partial class RPawnVillainClayfaceDroneSmall : BmSDK.BmScript.RPawnVillai
     }
 
     private static BmSDK.FName __name_StopFreezeBlastTorsoEffect;
-    /// <summary>
-    /// Function: StopFreezeBlastTorsoEffect
-    /// </summary>
     public unsafe override void StopFreezeBlastTorsoEffect(bool bPlayBreakEffect = default, float Delay = default)
     {
         if (__name_StopFreezeBlastTorsoEffect.Index == 0) __name_StopFreezeBlastTorsoEffect = new("StopFreezeBlastTorsoEffect");
@@ -348,9 +283,6 @@ public partial class RPawnVillainClayfaceDroneSmall : BmSDK.BmScript.RPawnVillai
     }
 
     private static BmSDK.FName __name_GetRagdollClass;
-    /// <summary>
-    /// Function: GetRagdollClass
-    /// </summary>
     public unsafe override BmSDK.Class GetRagdollClass()
     {
         if (__name_GetRagdollClass.Index == 0) __name_GetRagdollClass = new("GetRagdollClass");
@@ -361,9 +293,6 @@ public partial class RPawnVillainClayfaceDroneSmall : BmSDK.BmScript.RPawnVillai
     }
 
     private static BmSDK.Function __fn_NotifyDeath;
-    /// <summary>
-    /// Function: NotifyDeath
-    /// </summary>
     public unsafe virtual void NotifyDeath()
     {
         if (__fn_NotifyDeath?.IsValid != true) __fn_NotifyDeath = this.FindFunction("NotifyDeath", true);
@@ -374,9 +303,6 @@ public partial class RPawnVillainClayfaceDroneSmall : BmSDK.BmScript.RPawnVillai
     }
 
     private static BmSDK.Function __fn_AnimatedDeath;
-    /// <summary>
-    /// Function: AnimatedDeath
-    /// </summary>
     public unsafe virtual void AnimatedDeath()
     {
         if (__fn_AnimatedDeath?.IsValid != true) __fn_AnimatedDeath = this.FindFunction("AnimatedDeath", true);
@@ -387,9 +313,6 @@ public partial class RPawnVillainClayfaceDroneSmall : BmSDK.BmScript.RPawnVillai
     }
 
     private static BmSDK.FName __name_Died;
-    /// <summary>
-    /// Function: Died
-    /// </summary>
     public unsafe override bool Died(BmSDK.Engine.Controller Killer, BmSDK.Class DamageType, System.Numerics.Vector3 HitLocation)
     {
         if (__name_Died.Index == 0) __name_Died = new("Died");
@@ -402,36 +325,24 @@ public partial class RPawnVillainClayfaceDroneSmall : BmSDK.BmScript.RPawnVillai
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 20);
     }
 
-    /// <summary>
-    /// BoolProperty: bSplatDeath
-    /// </summary>
     public unsafe bool bSplatDeath
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 3668) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 3668); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 3668); }
     }
 
-    /// <summary>
-    /// BoolProperty: bDontRepeat
-    /// </summary>
     public unsafe bool bDontRepeat
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 3668) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 3668); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 3668); }
     }
 
-    /// <summary>
-    /// ByteProperty: ForcedDeathType
-    /// </summary>
     public unsafe BmSDK.BmGame.RPawnPlayerCombat.StrikeDamageDirection ForcedDeathType
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPawnPlayerCombat.StrikeDamageDirection>(Ptr + 3672); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 3672); }
     }
 
-    /// <summary>
-    /// ObjectProperty: SpecialCounterRumble
-    /// </summary>
     public unsafe BmSDK.Engine.ForceFeedbackWaveform SpecialCounterRumble
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.ForceFeedbackWaveform>(Ptr + 3676); }

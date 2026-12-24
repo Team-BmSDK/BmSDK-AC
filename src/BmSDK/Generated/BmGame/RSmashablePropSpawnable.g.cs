@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RSmashablePropSpawnable<br/>
-/// (size = 848)
-/// (flags = 8389138)
-/// </summary>
 public partial class RSmashablePropSpawnable : BmSDK.BmGame.RSmashableProp, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

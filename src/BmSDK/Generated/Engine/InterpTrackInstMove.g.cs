@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: InterpTrackInstMove<br/>
-/// (size = 160)
-/// (flags = 134217874)
-/// </summary>
 public partial class InterpTrackInstMove : BmSDK.Engine.InterpTrackInst, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,25 +71,25 @@ public partial class InterpTrackInstMove : BmSDK.Engine.InterpTrackInst, BmSDK.I
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// StructProperty: ResetLocation
+    /// Saved position. Used in editor for resetting when quitting Matinee.
     /// </summary>
     public unsafe ref System.Numerics.Vector3 ResetLocation
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 44);
 
     /// <summary>
-    /// StructProperty: ResetRotation
+    /// Saved rotation. Used in editor for resetting when quitting Matinee.
     /// </summary>
     public unsafe ref BmSDK.Rotator ResetRotation
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Rotator>(Ptr + 56);
 
     /// <summary>
-    /// StructProperty: InitialTM
+    /// Transform of group's actor when sequence was started. This is used to reset sequence and also as basis when using IMF_RelativeToInitial.
     /// </summary>
     public unsafe ref BmSDK.GameObject.FMatrix InitialTM
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FMatrix>(Ptr + 80);
 
     /// <summary>
-    /// StructProperty: InitialQuat
+    /// Orientation of group's actor when sequence was started. @see InitialTM
     /// </summary>
     public unsafe ref BmSDK.GameObject.FQuat InitialQuat
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FQuat>(Ptr + 144);

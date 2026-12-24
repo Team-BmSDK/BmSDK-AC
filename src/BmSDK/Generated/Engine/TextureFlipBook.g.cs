@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: TextureFlipBook<br/>
-/// (size = 392)
-/// (flags = 134217874)
+/// FlipBook texture support base class.
 /// </summary>
 public partial class TextureFlipBook : BmSDK.Engine.Texture2D, BmSDK.IGameObject
 {
@@ -79,7 +74,26 @@ public partial class TextureFlipBook : BmSDK.Engine.Texture2D, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// Enum: TextureFlipBookMethod
+    /// FlipBookMethod
+    /// <para/>
+    /// This defines the order by which the images should be 'flipped through'
+    /// TFBM_UL_ROW Start upper-left, go across to the the right, go to
+    /// the next row down left-most and repeat.
+    /// TFBM_UL_COL Start upper-left, go down to the bottom, pop to the
+    /// top of the next column to the right and repeat.
+    /// TFBM_UR_ROW Start upper-right, go across to the the left, go to
+    /// the next row down right-most and repeat.
+    /// TFBM_UR_COL Start upper-right, go down to the bottom, pop to the
+    /// top of the next column to the left and repeat.
+    /// TFBM_LL_ROW Start lower-left, go across to the the right, go to
+    /// the next row up left-most and repeat.
+    /// TFBM_LL_COL Start lower-left, go up to the top, pop to the
+    /// bottom of the next column to the right and repeat.
+    /// TFBM_LR_ROW Start lower-right, go across to the the left, go to
+    /// the next row up left-most and repeat.
+    /// TFBM_LR_COL Start lower-right, go up to the top, pop to the
+    /// bottom of the next column to the left and repeat.
+    /// TFBM_RANDOM Randomly select the next image
     /// </summary>
     public enum TextureFlipBookMethod : byte
     {
@@ -95,9 +109,6 @@ public partial class TextureFlipBook : BmSDK.Engine.Texture2D, BmSDK.IGameObject
         TFBM_MAX = 9,
     }
 
-    /// <summary>
-    /// StructProperty: VfTable_FTickableObject
-    /// </summary>
     public unsafe System.IntPtr VfTable_FTickableObject
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<System.IntPtr>(Ptr + 328); }
@@ -105,7 +116,7 @@ public partial class TextureFlipBook : BmSDK.Engine.Texture2D, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: TimeIntoMovie
+    /// Time into the movie in seconds.
     /// </summary>
     public unsafe float TimeIntoMovie
     {
@@ -114,7 +125,7 @@ public partial class TextureFlipBook : BmSDK.Engine.Texture2D, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: TimeSinceLastFrame
+    /// Time that has passed since the last frame. Will be adjusted by decoder to combat drift.
     /// </summary>
     public unsafe float TimeSinceLastFrame
     {
@@ -123,7 +134,7 @@ public partial class TextureFlipBook : BmSDK.Engine.Texture2D, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: HorizontalScale
+    /// The horizontal scale factor
     /// </summary>
     public unsafe float HorizontalScale
     {
@@ -132,7 +143,7 @@ public partial class TextureFlipBook : BmSDK.Engine.Texture2D, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: VerticalScale
+    /// The vertical scale factor
     /// </summary>
     public unsafe float VerticalScale
     {
@@ -141,7 +152,7 @@ public partial class TextureFlipBook : BmSDK.Engine.Texture2D, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bPaused
+    /// Whether the movie is currently paused.
     /// </summary>
     public unsafe bool bPaused
     {
@@ -150,7 +161,7 @@ public partial class TextureFlipBook : BmSDK.Engine.Texture2D, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bStopped
+    /// Whether the movie is currently stopped.
     /// </summary>
     public unsafe bool bStopped
     {
@@ -159,7 +170,7 @@ public partial class TextureFlipBook : BmSDK.Engine.Texture2D, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bLooping
+    /// Whether the movie should loop when it reaches the end.
     /// </summary>
     public unsafe bool bLooping
     {
@@ -168,7 +179,7 @@ public partial class TextureFlipBook : BmSDK.Engine.Texture2D, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bAutoPlay
+    /// Whether the movie should automatically start playing when it is loaded.
     /// </summary>
     public unsafe bool bAutoPlay
     {
@@ -177,7 +188,7 @@ public partial class TextureFlipBook : BmSDK.Engine.Texture2D, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// IntProperty: HorizontalImages
+    /// The horizontal and vertical sub-image count
     /// </summary>
     public unsafe int HorizontalImages
     {
@@ -185,18 +196,12 @@ public partial class TextureFlipBook : BmSDK.Engine.Texture2D, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 352); }
     }
 
-    /// <summary>
-    /// IntProperty: VerticalImages
-    /// </summary>
     public unsafe int VerticalImages
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 356); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 356); }
     }
 
-    /// <summary>
-    /// ByteProperty: FBMethod
-    /// </summary>
     public unsafe BmSDK.Engine.TextureFlipBook.TextureFlipBookMethod FBMethod
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.TextureFlipBook.TextureFlipBookMethod>(Ptr + 360); }
@@ -204,7 +209,7 @@ public partial class TextureFlipBook : BmSDK.Engine.Texture2D, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: FrameRate
+    /// The time to display a single frame
     /// </summary>
     public unsafe float FrameRate
     {
@@ -212,9 +217,6 @@ public partial class TextureFlipBook : BmSDK.Engine.Texture2D, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 364); }
     }
 
-    /// <summary>
-    /// FloatProperty: FrameTime
-    /// </summary>
     public unsafe float FrameTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 368); }
@@ -222,7 +224,7 @@ public partial class TextureFlipBook : BmSDK.Engine.Texture2D, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// IntProperty: CurrentRow
+    /// The current sub-image row
     /// </summary>
     public unsafe int CurrentRow
     {
@@ -231,7 +233,7 @@ public partial class TextureFlipBook : BmSDK.Engine.Texture2D, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// IntProperty: CurrentColumn
+    /// The current sub-image column
     /// </summary>
     public unsafe int CurrentColumn
     {
@@ -240,7 +242,7 @@ public partial class TextureFlipBook : BmSDK.Engine.Texture2D, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: RenderOffsetU
+    /// The current sub-image row for the render-thread
     /// </summary>
     public unsafe float RenderOffsetU
     {
@@ -249,7 +251,7 @@ public partial class TextureFlipBook : BmSDK.Engine.Texture2D, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: RenderOffsetV
+    /// The current sub-image column for the render-thread
     /// </summary>
     public unsafe float RenderOffsetV
     {
@@ -258,7 +260,7 @@ public partial class TextureFlipBook : BmSDK.Engine.Texture2D, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StructProperty: ReleaseResourcesFence
+    /// Command fence used to shut down properly
     /// </summary>
     public unsafe System.IntPtr ReleaseResourcesFence
     {

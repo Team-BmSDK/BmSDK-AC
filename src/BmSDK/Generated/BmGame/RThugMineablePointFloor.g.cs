@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RThugMineablePointFloor<br/>
-/// (size = 448)
-/// (flags = 142606994)
-/// </summary>
 public partial class RThugMineablePointFloor : BmSDK.BmGame.RThugMineablePointBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RThugMineablePointFloor : BmSDK.BmGame.RThugMineablePointBa
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_GetStandPoint;
-    /// <summary>
-    /// Function: GetStandPoint
-    /// </summary>
     public unsafe override System.Numerics.Vector3 GetStandPoint()
     {
         if (__name_GetStandPoint.Index == 0) __name_GetStandPoint = new("GetStandPoint");

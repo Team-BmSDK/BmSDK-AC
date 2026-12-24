@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RBMBehaviour_CombatLieutenant<br/>
-/// (size = 800)
-/// (flags = 134226066)
-/// </summary>
 public partial class RBMBehaviour_CombatLieutenant : BmSDK.BmGame.RBMBehaviour_CombatAI, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBMBehaviour_CombatLieutenant : BmSDK.BmGame.RBMBehaviour_C
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_StopAiming;
-    /// <summary>
-    /// Function: StopAiming
-    /// </summary>
     public unsafe virtual void StopAiming()
     {
         if (__fn_StopAiming?.IsValid != true) __fn_StopAiming = this.FindFunction("StopAiming", true);
@@ -92,9 +81,6 @@ public partial class RBMBehaviour_CombatLieutenant : BmSDK.BmGame.RBMBehaviour_C
     }
 
     private static BmSDK.Function __fn_PlayHitReaction;
-    /// <summary>
-    /// Function: PlayHitReaction
-    /// </summary>
     public unsafe virtual void PlayHitReaction(BmSDK.BmGame.RPawnCombat.FDamageInfo DmgInfo)
     {
         if (__fn_PlayHitReaction?.IsValid != true) __fn_PlayHitReaction = this.FindFunction("PlayHitReaction", true);
@@ -106,9 +92,6 @@ public partial class RBMBehaviour_CombatLieutenant : BmSDK.BmGame.RBMBehaviour_C
     }
 
     private static BmSDK.FName __name_BaseTick;
-    /// <summary>
-    /// Function: BaseTick
-    /// </summary>
     public unsafe override void BaseTick(float DeltaTime)
     {
         if (__name_BaseTick.Index == 0) __name_BaseTick = new("BaseTick");
@@ -120,9 +103,6 @@ public partial class RBMBehaviour_CombatLieutenant : BmSDK.BmGame.RBMBehaviour_C
     }
 
     private static BmSDK.Function __fn_SpawnJumpAttack;
-    /// <summary>
-    /// Function: SpawnJumpAttack
-    /// </summary>
     public unsafe virtual void SpawnJumpAttack()
     {
         if (__fn_SpawnJumpAttack?.IsValid != true) __fn_SpawnJumpAttack = this.FindFunction("SpawnJumpAttack", true);
@@ -133,9 +113,6 @@ public partial class RBMBehaviour_CombatLieutenant : BmSDK.BmGame.RBMBehaviour_C
     }
 
     private static BmSDK.FName __name_OnActivate;
-    /// <summary>
-    /// Function: OnActivate
-    /// </summary>
     public unsafe override void OnActivate()
     {
         if (__name_OnActivate.Index == 0) __name_OnActivate = new("OnActivate");
@@ -146,9 +123,6 @@ public partial class RBMBehaviour_CombatLieutenant : BmSDK.BmGame.RBMBehaviour_C
     }
 
     private static BmSDK.FName __name_IsCurrentCombatantWhileTaunting;
-    /// <summary>
-    /// Function: IsCurrentCombatantWhileTaunting
-    /// </summary>
     public unsafe override bool IsCurrentCombatantWhileTaunting()
     {
         if (__name_IsCurrentCombatantWhileTaunting.Index == 0) __name_IsCurrentCombatantWhileTaunting = new("IsCurrentCombatantWhileTaunting");
@@ -159,9 +133,6 @@ public partial class RBMBehaviour_CombatLieutenant : BmSDK.BmGame.RBMBehaviour_C
     }
 
     private static BmSDK.FName __name_ShouldCombatantLockDoors;
-    /// <summary>
-    /// Function: ShouldCombatantLockDoors
-    /// </summary>
     public unsafe override bool ShouldCombatantLockDoors()
     {
         if (__name_ShouldCombatantLockDoors.Index == 0) __name_ShouldCombatantLockDoors = new("ShouldCombatantLockDoors");
@@ -172,9 +143,6 @@ public partial class RBMBehaviour_CombatLieutenant : BmSDK.BmGame.RBMBehaviour_C
     }
 
     private static BmSDK.FName __name_GetAttackPriority;
-    /// <summary>
-    /// Function: GetAttackPriority
-    /// </summary>
     public unsafe override int GetAttackPriority(bool bForceAttack)
     {
         if (__name_GetAttackPriority.Index == 0) __name_GetAttackPriority = new("GetAttackPriority");
@@ -186,9 +154,6 @@ public partial class RBMBehaviour_CombatLieutenant : BmSDK.BmGame.RBMBehaviour_C
     }
 
     private static BmSDK.FName __name_ShouldUseEnvironment;
-    /// <summary>
-    /// Function: ShouldUseEnvironment
-    /// </summary>
     public unsafe override bool ShouldUseEnvironment(float DeltaTime, bool bForceCheck)
     {
         if (__name_ShouldUseEnvironment.Index == 0) __name_ShouldUseEnvironment = new("ShouldUseEnvironment");
@@ -201,9 +166,6 @@ public partial class RBMBehaviour_CombatLieutenant : BmSDK.BmGame.RBMBehaviour_C
     }
 
     private static BmSDK.FName __name_SpawnEvade;
-    /// <summary>
-    /// Function: SpawnEvade
-    /// </summary>
     public unsafe override bool SpawnEvade(System.Numerics.Vector3 DangerOrigin, System.Numerics.Vector3 DangerDirection)
     {
         if (__name_SpawnEvade.Index == 0) __name_SpawnEvade = new("SpawnEvade");
@@ -216,9 +178,6 @@ public partial class RBMBehaviour_CombatLieutenant : BmSDK.BmGame.RBMBehaviour_C
     }
 
     private static BmSDK.FName __name_GetMovementForce;
-    /// <summary>
-    /// Function: GetMovementForce
-    /// </summary>
     public unsafe override System.Numerics.Vector3 GetMovementForce(System.Numerics.Vector3 SourceLocation = default)
     {
         if (__name_GetMovementForce.Index == 0) __name_GetMovementForce = new("GetMovementForce");
@@ -236,81 +195,54 @@ public partial class RBMBehaviour_CombatLieutenant : BmSDK.BmGame.RBMBehaviour_C
         return BmSDK.Framework.MarshalUtil.ToManaged<System.Numerics.Vector3>(paramsPtr + 12);
     }
 
-    /// <summary>
-    /// FloatProperty: MoveTowardsPlayerForce
-    /// </summary>
     public unsafe float MoveTowardsPlayerForce
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 764); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 764); }
     }
 
-    /// <summary>
-    /// FloatProperty: MinMoveTowardsPlayerForce
-    /// </summary>
     public unsafe float MinMoveTowardsPlayerForce
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 768); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 768); }
     }
 
-    /// <summary>
-    /// FloatProperty: MaxMoveTowardsPlayerForce
-    /// </summary>
     public unsafe float MaxMoveTowardsPlayerForce
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 772); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 772); }
     }
 
-    /// <summary>
-    /// FloatProperty: MoveTowardsPlayerForceMinCombatants
-    /// </summary>
     public unsafe float MoveTowardsPlayerForceMinCombatants
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 776); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 776); }
     }
 
-    /// <summary>
-    /// FloatProperty: MoveTowardsPlayerForceMaxCombatants
-    /// </summary>
     public unsafe float MoveTowardsPlayerForceMaxCombatants
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 780); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 780); }
     }
 
-    /// <summary>
-    /// FloatProperty: HitTargetRadius
-    /// </summary>
     public unsafe float HitTargetRadius
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 784); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 784); }
     }
 
-    /// <summary>
-    /// BoolProperty: bLastHitLeft
-    /// </summary>
     public unsafe bool bLastHitLeft
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 788) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 788); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 788); }
     }
 
-    /// <summary>
-    /// FloatProperty: AttackTimer
-    /// </summary>
     public unsafe float AttackTimer
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 792); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 792); }
     }
 
-    /// <summary>
-    /// FloatProperty: JumpAttackTimer
-    /// </summary>
     public unsafe float JumpAttackTimer
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 796); }

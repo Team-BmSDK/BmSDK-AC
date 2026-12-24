@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// ABSTRACT Class: Projectile<br/>
-/// (size = 488)
-/// (flags = 142606483)
+/// A delayed-hit projectile that moves around for some time after it is created.
 /// </summary>
 public partial class Projectile : BmSDK.Engine.Actor, BmSDK.IGameObject
 {
@@ -75,7 +70,7 @@ public partial class Projectile : BmSDK.Engine.Actor, BmSDK.IGameObject
 
     private static BmSDK.FName __name_ApplyFluidSurfaceImpact;
     /// <summary>
-    /// Function: ApplyFluidSurfaceImpact
+    /// Called when this actor touches a fluid surface
     /// </summary>
     public unsafe override void ApplyFluidSurfaceImpact(BmSDK.Engine.FluidSurfaceActor Fluid, System.Numerics.Vector3 HitLocation)
     {
@@ -89,9 +84,6 @@ public partial class Projectile : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_FellOutOfWorld;
-    /// <summary>
-    /// Function: FellOutOfWorld
-    /// </summary>
     public unsafe override void FellOutOfWorld(BmSDK.Class dmgType)
     {
         if (__name_FellOutOfWorld.Index == 0) __name_FellOutOfWorld = new("FellOutOfWorld");
@@ -103,9 +95,6 @@ public partial class Projectile : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_Explode;
-    /// <summary>
-    /// Function: Explode
-    /// </summary>
     public unsafe virtual void Explode(System.Numerics.Vector3 HitLocation, System.Numerics.Vector3 HitNormal)
     {
         if (__name_Explode.Index == 0) __name_Explode = new("Explode");
@@ -118,9 +107,6 @@ public partial class Projectile : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_EncroachedBy;
-    /// <summary>
-    /// Function: EncroachedBy
-    /// </summary>
     public unsafe override void EncroachedBy(BmSDK.Engine.Actor Other)
     {
         if (__name_EncroachedBy.Index == 0) __name_EncroachedBy = new("EncroachedBy");
@@ -132,9 +118,6 @@ public partial class Projectile : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_HitWall;
-    /// <summary>
-    /// Function: HitWall
-    /// </summary>
     public unsafe override void HitWall(System.Numerics.Vector3 HitNormal, BmSDK.Engine.Actor Wall, BmSDK.Engine.PrimitiveComponent WallComp)
     {
         if (__name_HitWall.Index == 0) __name_HitWall = new("HitWall");
@@ -148,9 +131,6 @@ public partial class Projectile : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_ProcessTouch;
-    /// <summary>
-    /// Function: ProcessTouch
-    /// </summary>
     public unsafe virtual void ProcessTouch(BmSDK.Engine.Actor Other, System.Numerics.Vector3 HitLocation, System.Numerics.Vector3 HitNormal)
     {
         if (__name_ProcessTouch.Index == 0) __name_ProcessTouch = new("ProcessTouch");
@@ -164,9 +144,6 @@ public partial class Projectile : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_Touch;
-    /// <summary>
-    /// Function: Touch
-    /// </summary>
     public unsafe override void Touch(BmSDK.Engine.Actor Other, BmSDK.Engine.PrimitiveComponent OtherComp, System.Numerics.Vector3 HitLocation, System.Numerics.Vector3 HitNormal)
     {
         if (__name_Touch.Index == 0) __name_Touch = new("Touch");
@@ -182,7 +159,7 @@ public partial class Projectile : BmSDK.Engine.Actor, BmSDK.IGameObject
 
     private static BmSDK.FName __name_HurtRadius;
     /// <summary>
-    /// Function: HurtRadius
+    /// Hurt locally authoritative actors within the radius.
     /// </summary>
     public unsafe override bool HurtRadius(float DamageAmount, float InDamageRadius, BmSDK.Class DamageType, float Momentum, System.Numerics.Vector3 HurtOrigin, BmSDK.Engine.Actor IgnoredActor = default, BmSDK.Engine.Controller InstigatedByController = default, bool bDoFullDamage = default)
     {
@@ -203,7 +180,7 @@ public partial class Projectile : BmSDK.Engine.Actor, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_ProjectileHurtRadius;
     /// <summary>
-    /// Function: ProjectileHurtRadius
+    /// Adjusts HurtOrigin up to avoid world geometry, so more traces to actors around explosion will succeed
     /// </summary>
     public unsafe virtual bool ProjectileHurtRadius(System.Numerics.Vector3 HurtOrigin, System.Numerics.Vector3 HitNormal)
     {
@@ -217,9 +194,6 @@ public partial class Projectile : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_Reset;
-    /// <summary>
-    /// Function: Reset
-    /// </summary>
     public unsafe override void Reset()
     {
         if (__name_Reset.Index == 0) __name_Reset = new("Reset");
@@ -230,9 +204,6 @@ public partial class Projectile : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_CanSplash;
-    /// <summary>
-    /// Function: CanSplash
-    /// </summary>
     public unsafe override bool CanSplash()
     {
         if (__name_CanSplash.Index == 0) __name_CanSplash = new("CanSplash");
@@ -244,7 +215,7 @@ public partial class Projectile : BmSDK.Engine.Actor, BmSDK.IGameObject
 
     private static BmSDK.FName __name_GetTeamNum;
     /// <summary>
-    /// Function: GetTeamNum
+    /// Queries the Instigator and returns his current team index.
     /// </summary>
     public unsafe override byte GetTeamNum()
     {
@@ -264,7 +235,7 @@ public partial class Projectile : BmSDK.Engine.Actor, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_Init;
     /// <summary>
-    /// Function: Init
+    /// initialize velocity and rotation of projectile
     /// </summary>
     public unsafe virtual void Init(System.Numerics.Vector3 Direction)
     {
@@ -277,9 +248,6 @@ public partial class Projectile : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_PostBeginPlay;
-    /// <summary>
-    /// Function: PostBeginPlay
-    /// </summary>
     public unsafe override void PostBeginPlay()
     {
         if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
@@ -290,9 +258,6 @@ public partial class Projectile : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_PreBeginPlay;
-    /// <summary>
-    /// Function: PreBeginPlay
-    /// </summary>
     public unsafe override void PreBeginPlay()
     {
         if (__name_PreBeginPlay.Index == 0) __name_PreBeginPlay = new("PreBeginPlay");
@@ -303,9 +268,6 @@ public partial class Projectile : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_EncroachingOn;
-    /// <summary>
-    /// Function: EncroachingOn
-    /// </summary>
     public unsafe override bool EncroachingOn(BmSDK.Engine.Actor Other)
     {
         if (__name_EncroachingOn.Index == 0) __name_EncroachingOn = new("EncroachingOn");
@@ -317,7 +279,7 @@ public partial class Projectile : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: Speed
+    /// Initial speed of projectile.
     /// </summary>
     public unsafe float Speed
     {
@@ -326,7 +288,7 @@ public partial class Projectile : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: MaxSpeed
+    /// Limit on speed of projectile (0 means no limit).
     /// </summary>
     public unsafe float MaxSpeed
     {
@@ -335,7 +297,7 @@ public partial class Projectile : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bSwitchToZeroCollision
+    /// If collisionextent nonzero, and hit actor with bBlockNonZeroExtents=0, switch to zero extent collision.
     /// </summary>
     public unsafe bool bSwitchToZeroCollision
     {
@@ -344,7 +306,7 @@ public partial class Projectile : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bBlockedByInstigator
+    /// If false, instigator does not collide with this projectile
     /// </summary>
     public unsafe bool bBlockedByInstigator
     {
@@ -352,9 +314,6 @@ public partial class Projectile : BmSDK.Engine.Actor, BmSDK.IGameObject
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 436); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 436); }
     }
 
-    /// <summary>
-    /// BoolProperty: bBegunPlay
-    /// </summary>
     public unsafe bool bBegunPlay
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 436) & 4) != 0; }
@@ -362,7 +321,7 @@ public partial class Projectile : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bRotationFollowsVelocity
+    /// If true, this projectile will have its rotation updated each frame to match its velocity
     /// </summary>
     public unsafe bool bRotationFollowsVelocity
     {
@@ -371,7 +330,7 @@ public partial class Projectile : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: ZeroCollider
+    /// The actor that the switch to zero collision occurred on (WorldInfo in the case of BSP).
     /// </summary>
     public unsafe BmSDK.Engine.Actor ZeroCollider
     {
@@ -380,7 +339,7 @@ public partial class Projectile : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ComponentProperty: ZeroColliderComponent
+    /// The component that the switch to zero collision occurred on (NULL in the case of BSP).
     /// </summary>
     public unsafe BmSDK.Engine.PrimitiveComponent ZeroColliderComponent
     {
@@ -389,7 +348,7 @@ public partial class Projectile : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: Damage
+    /// Damage done by the projectile
     /// </summary>
     public unsafe float Damage
     {
@@ -398,7 +357,7 @@ public partial class Projectile : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: DamageRadius
+    /// Radius of effect in which damage is applied.
     /// </summary>
     public unsafe float DamageRadius
     {
@@ -407,7 +366,7 @@ public partial class Projectile : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: MomentumTransfer
+    /// Momentum magnitude imparted by impacting projectile.
     /// </summary>
     public unsafe float MomentumTransfer
     {
@@ -415,9 +374,6 @@ public partial class Projectile : BmSDK.Engine.Actor, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 456); }
     }
 
-    /// <summary>
-    /// ClassProperty: MyDamageType
-    /// </summary>
     public unsafe BmSDK.Class MyDamageType
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Class>(Ptr + 460); }
@@ -425,7 +381,7 @@ public partial class Projectile : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: SpawnSound
+    /// Sound made when projectile is spawned.
     /// </summary>
     public unsafe BmSDK.Engine.SoundCue SpawnSound
     {
@@ -434,7 +390,7 @@ public partial class Projectile : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: ImpactSound
+    /// Sound made when projectile hits something.
     /// </summary>
     public unsafe BmSDK.Engine.SoundCue ImpactSound
     {
@@ -443,7 +399,7 @@ public partial class Projectile : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: InstigatorController
+    /// explosion effects
     /// </summary>
     public unsafe BmSDK.Engine.Controller InstigatorController
     {
@@ -452,7 +408,7 @@ public partial class Projectile : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: ImpactedActor
+    /// Actor hit or touched by this projectile. Gets full damage, even if radius effect projectile, and then ignored in HurtRadius
     /// </summary>
     public unsafe BmSDK.Engine.Actor ImpactedActor
     {
@@ -461,7 +417,7 @@ public partial class Projectile : BmSDK.Engine.Actor, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: NetCullDistanceSquared
+    /// Projectile not relevant to client if further from viewer than this
     /// </summary>
     public unsafe float NetCullDistanceSquared
     {
@@ -469,9 +425,6 @@ public partial class Projectile : BmSDK.Engine.Actor, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 480); }
     }
 
-    /// <summary>
-    /// ComponentProperty: CylinderComponent
-    /// </summary>
     public unsafe BmSDK.Engine.CylinderComponent CylinderComponent
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.CylinderComponent>(Ptr + 484); }

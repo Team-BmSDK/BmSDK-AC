@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RCombatMove_LieutenantMFAReaction<br/>
-/// (size = 528)
-/// (flags = 8388626)
-/// </summary>
 public partial class RCombatMove_LieutenantMFAReaction : BmSDK.BmGame.RCombatMove_LieutenantSledgehammerAttack, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RCombatMove_LieutenantMFAReaction : BmSDK.BmGame.RCombatMov
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_ExitMoveNaturally;
-    /// <summary>
-    /// Function: ExitMoveNaturally
-    /// </summary>
     public unsafe override void ExitMoveNaturally()
     {
         if (__name_ExitMoveNaturally.Index == 0) __name_ExitMoveNaturally = new("ExitMoveNaturally");
@@ -92,9 +81,6 @@ public partial class RCombatMove_LieutenantMFAReaction : BmSDK.BmGame.RCombatMov
     }
 
     private static BmSDK.FName __name_CombatAnimHitEnd;
-    /// <summary>
-    /// Function: CombatAnimHitEnd
-    /// </summary>
     public unsafe override void CombatAnimHitEnd()
     {
         if (__name_CombatAnimHitEnd.Index == 0) __name_CombatAnimHitEnd = new("CombatAnimHitEnd");
@@ -105,9 +91,6 @@ public partial class RCombatMove_LieutenantMFAReaction : BmSDK.BmGame.RCombatMov
     }
 
     private static BmSDK.FName __name_CombatAnimHit;
-    /// <summary>
-    /// Function: CombatAnimHit
-    /// </summary>
     public unsafe override void CombatAnimHit()
     {
         if (__name_CombatAnimHit.Index == 0) __name_CombatAnimHit = new("CombatAnimHit");
@@ -118,9 +101,6 @@ public partial class RCombatMove_LieutenantMFAReaction : BmSDK.BmGame.RCombatMov
     }
 
     private static BmSDK.FName __name_GetAnimInfo;
-    /// <summary>
-    /// Function: GetAnimInfo
-    /// </summary>
     public unsafe override void GetAnimInfo(out BmSDK.FName AnimName, out float DurationScale)
     {
         if (__name_GetAnimInfo.Index == 0) __name_GetAnimInfo = new("GetAnimInfo");
@@ -133,9 +113,6 @@ public partial class RCombatMove_LieutenantMFAReaction : BmSDK.BmGame.RCombatMov
     }
 
     private static BmSDK.FName __name_CanRespondToDamageType;
-    /// <summary>
-    /// Function: CanRespondToDamageType
-    /// </summary>
     public unsafe override bool CanRespondToDamageType(BmSDK.Class dmgType)
     {
         if (__name_CanRespondToDamageType.Index == 0) __name_CanRespondToDamageType = new("CanRespondToDamageType");
@@ -147,9 +124,6 @@ public partial class RCombatMove_LieutenantMFAReaction : BmSDK.BmGame.RCombatMov
     }
 
     private static BmSDK.FName __name_Initialise;
-    /// <summary>
-    /// Function: Initialise
-    /// </summary>
     public unsafe override void Initialise()
     {
         if (__name_Initialise.Index == 0) __name_Initialise = new("Initialise");
@@ -159,18 +133,12 @@ public partial class RCombatMove_LieutenantMFAReaction : BmSDK.BmGame.RCombatMov
         return;
     }
 
-    /// <summary>
-    /// IntProperty: SuccesiveMFAHits
-    /// </summary>
     public unsafe int SuccesiveMFAHits
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 520); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 520); }
     }
 
-    /// <summary>
-    /// BoolProperty: bSpawnJumpAtEndOfMove
-    /// </summary>
     public unsafe bool bSpawnJumpAtEndOfMove
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 524) & 1) != 0; }

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RJokerGunGadgetBase<br/>
-/// (size = 984)
-/// (flags = 142606514)
-/// </summary>
 public partial class RJokerGunGadgetBase : BmSDK.BmGame.RInventoryGadget, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RJokerGunGadgetBase : BmSDK.BmGame.RInventoryGadget, BmSDK.
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_GetShouldKnockHelmetOff;
-    /// <summary>
-    /// Function: GetShouldKnockHelmetOff
-    /// </summary>
     public unsafe virtual bool GetShouldKnockHelmetOff(BmSDK.FName BoneName)
     {
         if (__fn_GetShouldKnockHelmetOff?.IsValid != true) __fn_GetShouldKnockHelmetOff = this.FindFunction("GetShouldKnockHelmetOff", true);
@@ -100,9 +89,6 @@ public partial class RJokerGunGadgetBase : BmSDK.BmGame.RInventoryGadget, BmSDK.
     }
 
     private static BmSDK.Function __fn_GetWritheAnimName;
-    /// <summary>
-    /// Function: GetWritheAnimName
-    /// </summary>
     public unsafe virtual BmSDK.FName GetWritheAnimName(BmSDK.FName BoneName)
     {
         if (__fn_GetWritheAnimName?.IsValid != true) __fn_GetWritheAnimName = this.FindFunction("GetWritheAnimName", true);
@@ -121,9 +107,6 @@ public partial class RJokerGunGadgetBase : BmSDK.BmGame.RInventoryGadget, BmSDK.
     }
 
     private static BmSDK.Function __fn_CalculateFireGunHitResult;
-    /// <summary>
-    /// Function: CalculateFireGunHitResult
-    /// </summary>
     public unsafe virtual bool CalculateFireGunHitResult(BmSDK.Rotator FireRotation, System.Numerics.Vector3 FirePosition, out BmSDK.TArray<BmSDK.Engine.Actor.FImpactInfo> OutImpactInfo, float CheckBoxExtent = default)
     {
         if (__fn_CalculateFireGunHitResult?.IsValid != true) __fn_CalculateFireGunHitResult = this.FindFunction("CalculateFireGunHitResult", true);
@@ -144,18 +127,12 @@ public partial class RJokerGunGadgetBase : BmSDK.BmGame.RInventoryGadget, BmSDK.
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 40);
     }
 
-    /// <summary>
-    /// FloatProperty: FireRange
-    /// </summary>
     public unsafe float FireRange
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 968); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 968); }
     }
 
-    /// <summary>
-    /// ArrayProperty: InstantKillBoneNames
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.FName> InstantKillBoneNames
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.FName>>(Ptr + 972); }

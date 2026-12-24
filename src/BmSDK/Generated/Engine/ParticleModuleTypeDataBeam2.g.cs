@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: ParticleModuleTypeDataBeam2<br/>
-/// (size = 196)
-/// (flags = 142610578)
-/// </summary>
 public partial class ParticleModuleTypeDataBeam2 : BmSDK.Engine.ParticleModuleTypeDataBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,9 +70,6 @@ public partial class ParticleModuleTypeDataBeam2 : BmSDK.Engine.ParticleModuleTy
         where TComponent : class, Framework.IScriptComponent<ParticleModuleTypeDataBeam2>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// Enum: EBeamTaperMethod
-    /// </summary>
     public enum EBeamTaperMethod : byte
     {
         PEBTM_None = 0,
@@ -89,14 +78,11 @@ public partial class ParticleModuleTypeDataBeam2 : BmSDK.Engine.ParticleModuleTy
         PEBTM_MAX = 3,
     }
 
-    /// <summary>
-    /// Struct: FBeamTargetData
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 12)]
     public partial record struct FBeamTargetData
     {
         /// <summary>
-        /// NameProperty: TargetName
+        /// Name of the target.
         /// </summary>
         public unsafe BmSDK.FName TargetName
         {
@@ -105,7 +91,7 @@ public partial class ParticleModuleTypeDataBeam2 : BmSDK.Engine.ParticleModuleTy
         }
 
         /// <summary>
-        /// FloatProperty: TargetPercentage
+        /// Percentage chance the target will be selected (100 = always).
         /// </summary>
         public unsafe float TargetPercentage
         {
@@ -115,7 +101,10 @@ public partial class ParticleModuleTypeDataBeam2 : BmSDK.Engine.ParticleModuleTy
     }
 
     /// <summary>
-    /// ByteProperty: BeamMethod
+    /// The method with which to form the beam(s). Must be one of the following:
+    /// PEB2M_Distance - Use the distance property to emit a beam along the X-axis of the emitter.
+    /// PEB2M_Target - Emit a beam from the source to the supplied target.
+    /// PEB2M_Branch - Currently unimplemented.
     /// </summary>
     public unsafe BmSDK.Engine.ParticleModuleTypeDataBeam2.EBeam2Method BeamMethod
     {
@@ -124,7 +113,10 @@ public partial class ParticleModuleTypeDataBeam2 : BmSDK.Engine.ParticleModuleTy
     }
 
     /// <summary>
-    /// ByteProperty: TaperMethod
+    /// Tapering mode - one of the following:
+    /// PEBTM_None - No tapering is applied
+    /// PEBTM_Full - Taper the beam relative to source--&gt;target, regardless of current beam length
+    /// PEBTM_Partial - Taper the beam relative to source--&gt;location, 0=source,1=endpoint
     /// </summary>
     public unsafe BmSDK.Engine.ParticleModuleTypeDataBeam2.EBeamTaperMethod TaperMethod
     {
@@ -133,7 +125,7 @@ public partial class ParticleModuleTypeDataBeam2 : BmSDK.Engine.ParticleModuleTy
     }
 
     /// <summary>
-    /// IntProperty: TextureTile
+    /// The number of times to tile the texture along each beam
     /// </summary>
     public unsafe int TextureTile
     {
@@ -142,7 +134,7 @@ public partial class ParticleModuleTypeDataBeam2 : BmSDK.Engine.ParticleModuleTy
     }
 
     /// <summary>
-    /// FloatProperty: TextureTileDistance
+    /// The distance per texture tile
     /// </summary>
     public unsafe float TextureTileDistance
     {
@@ -151,7 +143,7 @@ public partial class ParticleModuleTypeDataBeam2 : BmSDK.Engine.ParticleModuleTy
     }
 
     /// <summary>
-    /// IntProperty: Sheets
+    /// The number of sheets to render
     /// </summary>
     public unsafe int Sheets
     {
@@ -160,7 +152,7 @@ public partial class ParticleModuleTypeDataBeam2 : BmSDK.Engine.ParticleModuleTy
     }
 
     /// <summary>
-    /// IntProperty: MaxBeamCount
+    /// The number of live beams
     /// </summary>
     public unsafe int MaxBeamCount
     {
@@ -169,7 +161,8 @@ public partial class ParticleModuleTypeDataBeam2 : BmSDK.Engine.ParticleModuleTy
     }
 
     /// <summary>
-    /// FloatProperty: Speed
+    /// The speed at which the beam should move from source to target when firing up.
+    /// '0' indicates instantaneous
     /// </summary>
     public unsafe float Speed
     {
@@ -178,7 +171,9 @@ public partial class ParticleModuleTypeDataBeam2 : BmSDK.Engine.ParticleModuleTy
     }
 
     /// <summary>
-    /// IntProperty: InterpolationPoints
+    /// Indicates whether the beam should be interpolated.
+    /// &lt;= 0 --&gt; no
+    /// &gt; 0 --&gt; yes (and is equal to the number of interpolation steps that should be taken.
     /// </summary>
     public unsafe int InterpolationPoints
     {
@@ -187,7 +182,7 @@ public partial class ParticleModuleTypeDataBeam2 : BmSDK.Engine.ParticleModuleTy
     }
 
     /// <summary>
-    /// BoolProperty: bAlwaysOn
+    /// If true, there will ALWAYS be a beam...
     /// </summary>
     public unsafe bool bAlwaysOn
     {
@@ -195,36 +190,24 @@ public partial class ParticleModuleTypeDataBeam2 : BmSDK.Engine.ParticleModuleTy
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 84); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 84); }
     }
 
-    /// <summary>
-    /// BoolProperty: RenderGeometry
-    /// </summary>
     public unsafe bool RenderGeometry
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 84) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 84); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 84); }
     }
 
-    /// <summary>
-    /// BoolProperty: RenderDirectLine
-    /// </summary>
     public unsafe bool RenderDirectLine
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 84) & 4) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 84); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 84); }
     }
 
-    /// <summary>
-    /// BoolProperty: RenderLines
-    /// </summary>
     public unsafe bool RenderLines
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 84) & 8) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 84); var newMask = value ? (currentMask | 8) : (currentMask & ~8); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 84); }
     }
 
-    /// <summary>
-    /// BoolProperty: RenderTessellation
-    /// </summary>
     public unsafe bool RenderTessellation
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 84) & 16) != 0; }
@@ -232,7 +215,12 @@ public partial class ParticleModuleTypeDataBeam2 : BmSDK.Engine.ParticleModuleTy
     }
 
     /// <summary>
-    /// IntProperty: UpVectorStepSize
+    /// The approach to use for determining the Up vector(s) for the beam.
+    /// <para/>
+    /// 0 indicates that the Up vector should be calculated at EVERY point in the beam.
+    /// 1 indicates a single Up vector should be determined at the start of the beam and used at every point.
+    /// N indicates an Up vector should be calculated every N points of the beam and interpolated between them.
+    /// [NOTE: This mode is currently unsupported.]
     /// </summary>
     public unsafe int UpVectorStepSize
     {
@@ -241,7 +229,8 @@ public partial class ParticleModuleTypeDataBeam2 : BmSDK.Engine.ParticleModuleTy
     }
 
     /// <summary>
-    /// NameProperty: BranchParentName
+    /// The name of the emitter to branch from (if mode is PEB2M_Branch)
+    /// MUST BE IN THE SAME PARTICLE SYSTEM!
     /// </summary>
     public unsafe BmSDK.FName BranchParentName
     {
@@ -250,35 +239,33 @@ public partial class ParticleModuleTypeDataBeam2 : BmSDK.Engine.ParticleModuleTy
     }
 
     /// <summary>
-    /// StructProperty: Distance
+    /// The distance along the X-axis to stretch the beam
+    /// Distance is only used if BeamMethod is PEB2M_Distance
     /// </summary>
     public unsafe ref BmSDK.DistributionFloat.FRawDistributionFloat Distance
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.DistributionFloat.FRawDistributionFloat>(Ptr + 100);
 
     /// <summary>
-    /// StructProperty: TaperFactor
+    /// Tapering factor, 0 = source of beam, 1 = target
     /// </summary>
     public unsafe ref BmSDK.DistributionFloat.FRawDistributionFloat TaperFactor
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.DistributionFloat.FRawDistributionFloat>(Ptr + 128);
 
     /// <summary>
-    /// StructProperty: TaperScale
+    /// Tapering scaling
+    /// This is intended to be either a constant, uniform or a ParticleParam.
+    /// If a curve is used, 0/1 mapping of source/target... which could be integrated into
+    /// the taper factor itself, and therefore makes no sense.
     /// </summary>
     public unsafe ref BmSDK.DistributionFloat.FRawDistributionFloat TaperScale
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.DistributionFloat.FRawDistributionFloat>(Ptr + 156);
 
-    /// <summary>
-    /// ArrayProperty: BonePairs
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.SkeletalMeshComponent.FBonePair> BonePairs
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.SkeletalMeshComponent.FBonePair>>(Ptr + 184); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 184); }
     }
 
-    /// <summary>
-    /// Enum: EBeam2Method
-    /// </summary>
     public enum EBeam2Method : byte
     {
         PEB2M_Distance = 0,

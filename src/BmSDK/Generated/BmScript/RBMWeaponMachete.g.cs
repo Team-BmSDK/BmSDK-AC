@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RBMWeaponMachete<br/>
-/// (size = 960)
-/// (flags = 8388658)
-/// </summary>
 public partial class RBMWeaponMachete : BmSDK.BmScript.RBMWeaponKnifeBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: GameEngine<br/>
-/// (size = 1888)
-/// (flags = 142606494)
+/// The game subsystem.
 /// </summary>
 public partial class GameEngine : BmSDK.Engine._Engine, BmSDK.IGameObject
 {
@@ -80,7 +75,7 @@ public partial class GameEngine : BmSDK.Engine._Engine, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_GetDLCManager;
     /// <summary>
-    /// Function: GetDLCManager
+    /// Returns the DLC manager object pointer. This will be null for PIE
     /// </summary>
     public unsafe static BmSDK.Engine.DownloadableContentManager GetDLCManager()
     {
@@ -100,7 +95,7 @@ public partial class GameEngine : BmSDK.Engine._Engine, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_GetDLCEnumerator;
     /// <summary>
-    /// Function: GetDLCEnumerator
+    /// Returns the DLC enumerator object pointer. This will be null for PIE
     /// </summary>
     public unsafe static BmSDK.Engine.DownloadableContentEnumerator GetDLCEnumerator()
     {
@@ -120,7 +115,7 @@ public partial class GameEngine : BmSDK.Engine._Engine, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_GetOnlineSubsystem;
     /// <summary>
-    /// Function: GetOnlineSubsystem
+    /// Returns the global online subsytem pointer. This will be null for PIE
     /// </summary>
     public unsafe static BmSDK.Engine.OnlineSubsystem GetOnlineSubsystem()
     {
@@ -139,13 +134,13 @@ public partial class GameEngine : BmSDK.Engine._Engine, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FNamedNetDriver
+    /// Struct to hold a UNetDriver and an assoicated name
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 12)]
     public partial record struct FNamedNetDriver
     {
         /// <summary>
-        /// NameProperty: NetDriverName
+        /// The name associated with the driver
         /// </summary>
         public unsafe BmSDK.FName NetDriverName
         {
@@ -154,7 +149,7 @@ public partial class GameEngine : BmSDK.Engine._Engine, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// StructProperty: NetDriver
+        /// A pointer to a UNetDriver
         /// </summary>
         public unsafe System.IntPtr NetDriver
         {
@@ -164,13 +159,13 @@ public partial class GameEngine : BmSDK.Engine._Engine, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FFullyLoadedPackagesInfo
+    /// Struct to help hold information about packages needing to be fully-loaded for DLC, etc
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 40)]
     public partial record struct FFullyLoadedPackagesInfo
     {
         /// <summary>
-        /// ByteProperty: FullyLoadType
+        /// When to load these packages
         /// </summary>
         public unsafe BmSDK.Engine.GameEngine.EFullyLoadPackageType FullyLoadType
         {
@@ -179,7 +174,7 @@ public partial class GameEngine : BmSDK.Engine._Engine, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// StrProperty: Tag
+        /// When this map or gametype is loaded, the packages in the following array will be loaded and added to root, then removed from root when map is unloaded
         /// </summary>
         public unsafe BmSDK.FString Tag
         {
@@ -188,7 +183,7 @@ public partial class GameEngine : BmSDK.Engine._Engine, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// ArrayProperty: PackagesToLoad
+        /// The list of packages that will be fully loaded when the above Map is loaded
         /// </summary>
         public unsafe BmSDK.TArray<BmSDK.FName> PackagesToLoad
         {
@@ -197,7 +192,7 @@ public partial class GameEngine : BmSDK.Engine._Engine, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// ArrayProperty: LoadedObjects
+        /// List of objects that were loaded, for faster cleanup
         /// </summary>
         public unsafe BmSDK.TArray<BmSDK.GameObject> LoadedObjects
         {
@@ -206,46 +201,49 @@ public partial class GameEngine : BmSDK.Engine._Engine, BmSDK.IGameObject
         }
     }
 
-    /// <summary>
-    /// Enum: EFullyLoadPackageType
-    /// </summary>
     public enum EFullyLoadPackageType : byte
     {
+        /// <summary>
+        /// Load the packages when the map in Tag is loaded
+        /// </summary>
         FULLYLOAD_Map = 0,
+        /// <summary>
+        /// Load the packages before the game class in Tag is loaded. The Game name MUST be specified in the URL (game=Package.GameName). Useful for loading packages needed to load the game type (a DLC game type, for instance)
+        /// </summary>
         FULLYLOAD_Game_PreLoadClass = 1,
+        /// <summary>
+        /// Load the packages after the game class in Tag is loaded. Will work no matter how game is specified in UWorld::SetGameInfo. Useful for modifying shipping gametypes by loading more packages (mutators, for instance)
+        /// </summary>
         FULLYLOAD_Game_PostLoadClass = 2,
+        /// <summary>
+        /// Fully load the package as long as the DLC is loaded
+        /// </summary>
         FULLYLOAD_Always = 3,
+        /// <summary>
+        /// Load the package for a mutator that is active
+        /// </summary>
         FULLYLOAD_Mutator = 4,
         FULLYLOAD_MAX = 5,
     }
 
     /// <summary>
-    /// Struct: FLevelStreamingStatus
+    /// level streaming updates that should be applied immediately after committing the map change
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 12)]
     public partial record struct FLevelStreamingStatus
     {
-        /// <summary>
-        /// NameProperty: PackageName
-        /// </summary>
         public unsafe BmSDK.FName PackageName
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 0); }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: bShouldBeLoaded
-        /// </summary>
         public unsafe bool bShouldBeLoaded
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 8) & 1) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 8); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 8); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: bShouldBeVisible
-        /// </summary>
         public unsafe bool bShouldBeVisible
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 8) & 2) != 0; }; }
@@ -253,9 +251,6 @@ public partial class GameEngine : BmSDK.Engine._Engine, BmSDK.IGameObject
         }
     }
 
-    /// <summary>
-    /// ObjectProperty: GPendingLevel
-    /// </summary>
     public unsafe BmSDK.Engine.PendingLevel GPendingLevel
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.PendingLevel>(Ptr + 1552); }
@@ -263,7 +258,7 @@ public partial class GameEngine : BmSDK.Engine._Engine, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StrProperty: PendingLevelPlayerControllerClassName
+    /// The name of the class to spawn as the temporary pending level player controller
     /// </summary>
     public unsafe BmSDK.FString PendingLevelPlayerControllerClassName
     {
@@ -272,38 +267,29 @@ public partial class GameEngine : BmSDK.Engine._Engine, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StructProperty: LastURL
+    /// URL the last time we travelled
     /// </summary>
     public unsafe ref BmSDK.Engine.GameEngine.FURL LastURL
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.GameEngine.FURL>(Ptr + 1568);
 
     /// <summary>
-    /// StructProperty: LastRemoteURL
+    /// last server we connected to (for "reconnect" command)
     /// </summary>
     public unsafe ref BmSDK.Engine.GameEngine.FURL LastRemoteURL
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.GameEngine.FURL>(Ptr + 1636);
 
-    /// <summary>
-    /// ArrayProperty: ServerActors
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.FString> ServerActors
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.FString>>(Ptr + 1704); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1704); }
     }
 
-    /// <summary>
-    /// StrProperty: TravelURL
-    /// </summary>
     public unsafe BmSDK.FString TravelURL
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 1716); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1716); }
     }
 
-    /// <summary>
-    /// ByteProperty: TravelType
-    /// </summary>
     public unsafe byte TravelType
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<byte>(Ptr + 1728); }
@@ -311,7 +297,8 @@ public partial class GameEngine : BmSDK.Engine._Engine, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bWorldWasLoadedThisTick
+    /// set for one tick after completely loading and initializing a new world
+    /// (regardless of whether it's LoadMap() or seamless travel)
     /// </summary>
     public unsafe bool bWorldWasLoadedThisTick
     {
@@ -320,7 +307,7 @@ public partial class GameEngine : BmSDK.Engine._Engine, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bShouldCommitPendingMapChange
+    /// If TRUE, commit map change the next frame.
     /// </summary>
     public unsafe bool bShouldCommitPendingMapChange
     {
@@ -329,7 +316,8 @@ public partial class GameEngine : BmSDK.Engine._Engine, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bClearAnimSetLinkupCachesOnLoadMap
+    /// If true - clear all AnimSet LinkupCaches during map load.
+    /// You need to do this is the set of skeletal meshes that you are playing anims on is not bounded.
     /// </summary>
     public unsafe bool bClearAnimSetLinkupCachesOnLoadMap
     {
@@ -338,7 +326,7 @@ public partial class GameEngine : BmSDK.Engine._Engine, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: OnlineSubsystem
+    /// The singleton online interface for all game code to use
     /// </summary>
     public unsafe BmSDK.Engine.OnlineSubsystem OnlineSubsystem
     {
@@ -347,7 +335,7 @@ public partial class GameEngine : BmSDK.Engine._Engine, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: DLCEnumerator
+    /// The singleton interface that enumerates available DLC
     /// </summary>
     public unsafe BmSDK.Engine.DownloadableContentEnumerator DLCEnumerator
     {
@@ -356,7 +344,7 @@ public partial class GameEngine : BmSDK.Engine._Engine, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StrProperty: DownloadableContentEnumeratorClassName
+    /// The name of the class to use for the DLC enumeration
     /// </summary>
     public unsafe BmSDK.FString DownloadableContentEnumeratorClassName
     {
@@ -365,7 +353,7 @@ public partial class GameEngine : BmSDK.Engine._Engine, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: DLCManager
+    /// The singleton interface that manages the installation and removal of DLC
     /// </summary>
     public unsafe BmSDK.Engine.DownloadableContentManager DLCManager
     {
@@ -374,7 +362,7 @@ public partial class GameEngine : BmSDK.Engine._Engine, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StrProperty: DownloadableContentManagerClassName
+    /// The name of the class to use for the DLC manager
     /// </summary>
     public unsafe BmSDK.FString DownloadableContentManagerClassName
     {
@@ -382,18 +370,12 @@ public partial class GameEngine : BmSDK.Engine._Engine, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1760); }
     }
 
-    /// <summary>
-    /// ObjectProperty: AdManager
-    /// </summary>
     public unsafe BmSDK.Engine.InGameAdManager AdManager
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.InGameAdManager>(Ptr + 1772); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1772); }
     }
 
-    /// <summary>
-    /// StrProperty: InGameAdManagerClassName
-    /// </summary>
     public unsafe BmSDK.FString InGameAdManagerClassName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 1776); }
@@ -401,7 +383,8 @@ public partial class GameEngine : BmSDK.Engine._Engine, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: LevelsToLoadForPendingMapChange
+    /// Array of package/ level names that need to be loaded for the pending map change. First level in that array is
+    /// going to be made a fake persistent one by using ULevelStreamingPersistent.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.FName> LevelsToLoadForPendingMapChange
     {
@@ -409,9 +392,6 @@ public partial class GameEngine : BmSDK.Engine._Engine, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1788); }
     }
 
-    /// <summary>
-    /// ArrayProperty: LevelsToNotMakeVisibleOnMapChange
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.FName> LevelsToNotMakeVisibleOnMapChange
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.FName>>(Ptr + 1800); }
@@ -419,7 +399,7 @@ public partial class GameEngine : BmSDK.Engine._Engine, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: LoadedLevelsForPendingMapChange
+    /// Array of already loaded levels. The ordering is arbitrary and depends on what is already loaded and such.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.Level> LoadedLevelsForPendingMapChange
     {
@@ -428,7 +408,7 @@ public partial class GameEngine : BmSDK.Engine._Engine, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StrProperty: PendingMapChangeFailureDescription
+    /// Human readable error string for any failure during a map change request. Empty if there were no failures.
     /// </summary>
     public unsafe BmSDK.FString PendingMapChangeFailureDescription
     {
@@ -437,7 +417,7 @@ public partial class GameEngine : BmSDK.Engine._Engine, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// FloatProperty: MaxDeltaTime
+    /// Maximium delta time the engine uses to populate GDeltaTime. If 0, unbound.
     /// </summary>
     public unsafe float MaxDeltaTime
     {
@@ -445,9 +425,6 @@ public partial class GameEngine : BmSDK.Engine._Engine, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1836); }
     }
 
-    /// <summary>
-    /// ArrayProperty: PendingLevelStreamingStatusUpdates
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.GameEngine.FLevelStreamingStatus> PendingLevelStreamingStatusUpdates
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.GameEngine.FLevelStreamingStatus>>(Ptr + 1840); }
@@ -455,7 +432,7 @@ public partial class GameEngine : BmSDK.Engine._Engine, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: ObjectReferencers
+    /// Handles to object references; used by the engine to e.g. the prevent objects from being garbage collected.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.ObjectReferencer> ObjectReferencers
     {
@@ -464,7 +441,7 @@ public partial class GameEngine : BmSDK.Engine._Engine, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: PackagesToFullyLoad
+    /// A list of tag/array pairs that is used at LoadMap time to fully load packages that may be needed for the map/game with DLC, but we can't use DynamicLoadObject to load from the packages
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.GameEngine.FFullyLoadedPackagesInfo> PackagesToFullyLoad
     {
@@ -473,7 +450,7 @@ public partial class GameEngine : BmSDK.Engine._Engine, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ArrayProperty: NamedNetDrivers
+    /// A list of named UNetDrivers
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.GameEngine.FNamedNetDriver> NamedNetDrivers
     {
@@ -482,13 +459,13 @@ public partial class GameEngine : BmSDK.Engine._Engine, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// Struct: FURL
+    /// URL structure.
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 68)]
     public partial record struct FURL
     {
         /// <summary>
-        /// StrProperty: Protocol
+        /// Protocol, i.e. "unreal" or "http".
         /// </summary>
         public unsafe BmSDK.FString Protocol
         {
@@ -497,7 +474,7 @@ public partial class GameEngine : BmSDK.Engine._Engine, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// StrProperty: Host
+        /// Optional hostname, i.e. "204.157.115.40" or "unreal.epicgames.com", blank if local.
         /// </summary>
         public unsafe BmSDK.FString Host
         {
@@ -506,7 +483,7 @@ public partial class GameEngine : BmSDK.Engine._Engine, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// IntProperty: Port
+        /// Optional host port.
         /// </summary>
         public unsafe int Port
         {
@@ -515,7 +492,7 @@ public partial class GameEngine : BmSDK.Engine._Engine, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// StrProperty: Map
+        /// Map name, i.e. "SkyCity", default is "Index".
         /// </summary>
         public unsafe BmSDK.FString Map
         {
@@ -524,7 +501,7 @@ public partial class GameEngine : BmSDK.Engine._Engine, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// ArrayProperty: Op
+        /// Options.
         /// </summary>
         public unsafe BmSDK.TArray<BmSDK.FString> Op
         {
@@ -533,7 +510,7 @@ public partial class GameEngine : BmSDK.Engine._Engine, BmSDK.IGameObject
         }
 
         /// <summary>
-        /// StrProperty: Portal
+        /// Portal to enter through, default is "".
         /// </summary>
         public unsafe BmSDK.FString Portal
         {
@@ -541,9 +518,6 @@ public partial class GameEngine : BmSDK.Engine._Engine, BmSDK.IGameObject
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 52); }; }
         }
 
-        /// <summary>
-        /// IntProperty: Valid
-        /// </summary>
         public unsafe int Valid
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 64); }; }

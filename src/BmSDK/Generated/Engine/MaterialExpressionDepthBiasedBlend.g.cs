@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: MaterialExpressionDepthBiasedBlend<br/>
-/// (size = 184)
-/// (flags = 134226066)
-/// </summary>
 public partial class MaterialExpressionDepthBiasedBlend : BmSDK.Engine.MaterialExpression, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,7 +71,7 @@ public partial class MaterialExpressionDepthBiasedBlend : BmSDK.Engine.MaterialE
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// BoolProperty: bNormalize
+    /// normalize the depth values to [near,far] -&gt; [0,1]
     /// </summary>
     public unsafe bool bNormalize
     {
@@ -88,7 +80,7 @@ public partial class MaterialExpressionDepthBiasedBlend : BmSDK.Engine.MaterialE
     }
 
     /// <summary>
-    /// FloatProperty: BiasScale
+    /// The bias scale value
     /// </summary>
     public unsafe float BiasScale
     {
@@ -97,19 +89,23 @@ public partial class MaterialExpressionDepthBiasedBlend : BmSDK.Engine.MaterialE
     }
 
     /// <summary>
-    /// StructProperty: RGB
+    /// The source color input
     /// </summary>
     public unsafe ref BmSDK.Engine.MaterialExpression.FExpressionInput RGB
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.MaterialExpression.FExpressionInput>(Ptr + 100);
 
     /// <summary>
-    /// StructProperty: Alpha
+    /// The source alpha input
+    /// NOT REQUIRED
     /// </summary>
     public unsafe ref BmSDK.Engine.MaterialExpression.FExpressionInput Alpha
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.MaterialExpression.FExpressionInput>(Ptr + 128);
 
     /// <summary>
-    /// StructProperty: Bias
+    /// The depth bias input
+    /// This can be a constant, texture sample, etc.
+    /// <para/>
+    /// NOTE: No bias expression indicates a bias of 1.0f.
     /// </summary>
     public unsafe ref BmSDK.Engine.MaterialExpression.FExpressionInput Bias
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.MaterialExpression.FExpressionInput>(Ptr + 156);

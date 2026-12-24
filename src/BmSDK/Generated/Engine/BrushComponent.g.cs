@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: BrushComponent<br/>
-/// (size = 488)
-/// (flags = 2155884946)
-/// </summary>
 public partial class BrushComponent : BmSDK.Engine.PrimitiveComponent, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,14 +71,11 @@ public partial class BrushComponent : BmSDK.Engine.PrimitiveComponent, BmSDK.IGa
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// Struct: FKCachedConvexData_Mirror
+    /// Mirror for FKCachedConvexData struct.
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 12)]
     public partial record struct FKCachedConvexData_Mirror
     {
-        /// <summary>
-        /// ArrayProperty: CachedConvexElements
-        /// </summary>
         public unsafe BmSDK.TArray<int> CachedConvexElements
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<int>>(Ptr + 0); }; }
@@ -94,9 +83,6 @@ public partial class BrushComponent : BmSDK.Engine.PrimitiveComponent, BmSDK.IGa
         }
     }
 
-    /// <summary>
-    /// ObjectProperty: Brush
-    /// </summary>
     public unsafe BmSDK.Engine.Model Brush
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Model>(Ptr + 404); }
@@ -104,13 +90,13 @@ public partial class BrushComponent : BmSDK.Engine.PrimitiveComponent, BmSDK.IGa
     }
 
     /// <summary>
-    /// StructProperty: BrushAggGeom
+    /// Simplified collision data for the mesh.
     /// </summary>
     public unsafe ref BmSDK.Engine.KMeshProps.FKAggregateGeom BrushAggGeom
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.KMeshProps.FKAggregateGeom>(Ptr + 408);
 
     /// <summary>
-    /// StructProperty: BrushPhysDesc
+    /// Physics engine shapes created for this BrushComponent.
     /// </summary>
     public unsafe System.IntPtr BrushPhysDesc
     {
@@ -119,13 +105,14 @@ public partial class BrushComponent : BmSDK.Engine.PrimitiveComponent, BmSDK.IGa
     }
 
     /// <summary>
-    /// StructProperty: CachedPhysBrushData
+    /// Cached brush convex-mesh data for use with the physics engine.
     /// </summary>
     public unsafe ref BmSDK.Engine.BrushComponent.FKCachedConvexData_Mirror CachedPhysBrushData
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.BrushComponent.FKCachedConvexData_Mirror>(Ptr + 468);
 
     /// <summary>
-    /// IntProperty: CachedPhysBrushDataVersion
+    /// Indicates version that CachedPhysBrushData was created at.
+    /// Compared against CurrentCachedPhysDataVersion.
     /// </summary>
     public unsafe int CachedPhysBrushDataVersion
     {
@@ -134,7 +121,8 @@ public partial class BrushComponent : BmSDK.Engine.PrimitiveComponent, BmSDK.IGa
     }
 
     /// <summary>
-    /// BoolProperty: bBlockComplexCollisionTrace
+    /// Normally a blocking volume is considered 'pure simplified collision', so when tracing for complex collision, never collide
+    /// This flag overrides that behaviour
     /// </summary>
     public unsafe bool bBlockComplexCollisionTrace
     {

@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// ABSTRACT Class: ParticleModuleTrailBase<br/>
-/// (size = 56)
-/// (flags = 134221971)
+/// Provides the base class for Trail emitter modules
 /// </summary>
 public partial class ParticleModuleTrailBase : BmSDK.Engine.ParticleModule, BmSDK.IGameObject
 {

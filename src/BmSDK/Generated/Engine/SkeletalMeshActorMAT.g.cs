@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: SkeletalMeshActorMAT<br/>
-/// (size = 508)
-/// (flags = 142606482)
+/// Advanced version of SkeletalMeshCinematicActor which uses an AnimTree instead of having a single AnimNodeSequence defined in its defaultproperties
 /// </summary>
 public partial class SkeletalMeshActorMAT : BmSDK.Engine.SkeletalMeshCinematicActor, BmSDK.IGameObject
 {
@@ -80,7 +75,7 @@ public partial class SkeletalMeshActorMAT : BmSDK.Engine.SkeletalMeshCinematicAc
 
     private static BmSDK.FName __name_SetSkelControlScale;
     /// <summary>
-    /// Function: SetSkelControlScale
+    /// Called each frame by Matinee to update the scaling on a SkelControl.
     /// </summary>
     public unsafe override void SetSkelControlScale(BmSDK.FName SkelControlName, float Scale)
     {
@@ -95,7 +90,7 @@ public partial class SkeletalMeshActorMAT : BmSDK.Engine.SkeletalMeshCinematicAc
 
     private static BmSDK.FName __name_SetMorphWeight;
     /// <summary>
-    /// Function: SetMorphWeight
+    /// Called each frame by Matinee to update the weight of a particular MorphNodeWeight.
     /// </summary>
     public unsafe override void SetMorphWeight(BmSDK.FName MorphNodeName, float MorphWeight)
     {
@@ -110,7 +105,7 @@ public partial class SkeletalMeshActorMAT : BmSDK.Engine.SkeletalMeshCinematicAc
 
     private static BmSDK.FName __name_FinishAnimControl;
     /// <summary>
-    /// Function: FinishAnimControl
+    /// Called when we are done with the AnimControl track.
     /// </summary>
     public unsafe override void FinishAnimControl(BmSDK.Engine.InterpGroup InInterpGroup)
     {
@@ -124,7 +119,7 @@ public partial class SkeletalMeshActorMAT : BmSDK.Engine.SkeletalMeshCinematicAc
 
     private static BmSDK.Function __fn_MAT_SetAnimPosition;
     /// <summary>
-    /// Function: MAT_SetAnimPosition
+    /// Update AnimTree from track info
     /// </summary>
     public unsafe virtual void MAT_SetAnimPosition(BmSDK.FName SlotName, int ChannelIndex, BmSDK.FName InAnimSeqName, float InPosition, bool bFireNotifies, bool bLooping, bool bEnableRootMotion)
     {
@@ -151,7 +146,7 @@ public partial class SkeletalMeshActorMAT : BmSDK.Engine.SkeletalMeshCinematicAc
 
     private static BmSDK.FName __name_SetAnimPosition;
     /// <summary>
-    /// Function: SetAnimPosition
+    /// Called each from while the Matinee action is running, with the desired sequence name and position we want to be at.
     /// </summary>
     public unsafe override void SetAnimPosition(BmSDK.FName SlotName, int ChannelIndex, BmSDK.FName InAnimSeqName, float InPosition, bool bFireNotifies, bool bLooping, bool bEnableRootMotion)
     {
@@ -170,9 +165,6 @@ public partial class SkeletalMeshActorMAT : BmSDK.Engine.SkeletalMeshCinematicAc
     }
 
     private static BmSDK.Function __fn_ClearAnimNodes;
-    /// <summary>
-    /// Function: ClearAnimNodes
-    /// </summary>
     public unsafe virtual void ClearAnimNodes()
     {
         if (__fn_ClearAnimNodes?.IsValid != true) __fn_ClearAnimNodes = this.FindFunction("ClearAnimNodes", true);
@@ -183,9 +175,6 @@ public partial class SkeletalMeshActorMAT : BmSDK.Engine.SkeletalMeshCinematicAc
     }
 
     private static BmSDK.Function __fn_CacheAnimNodes;
-    /// <summary>
-    /// Function: CacheAnimNodes
-    /// </summary>
     public unsafe virtual void CacheAnimNodes()
     {
         if (__fn_CacheAnimNodes?.IsValid != true) __fn_CacheAnimNodes = this.FindFunction("CacheAnimNodes", true);
@@ -196,9 +185,6 @@ public partial class SkeletalMeshActorMAT : BmSDK.Engine.SkeletalMeshCinematicAc
     }
 
     private static BmSDK.FName __name_PostInitAnimTree;
-    /// <summary>
-    /// Function: PostInitAnimTree
-    /// </summary>
     public unsafe override void PostInitAnimTree(BmSDK.Engine.SkeletalMeshComponent SkelComp)
     {
         if (__name_PostInitAnimTree.Index == 0) __name_PostInitAnimTree = new("PostInitAnimTree");
@@ -210,9 +196,6 @@ public partial class SkeletalMeshActorMAT : BmSDK.Engine.SkeletalMeshCinematicAc
     }
 
     private static BmSDK.FName __name_Destroyed;
-    /// <summary>
-    /// Function: Destroyed
-    /// </summary>
     public unsafe override void Destroyed()
     {
         if (__name_Destroyed.Index == 0) __name_Destroyed = new("Destroyed");
@@ -223,9 +206,6 @@ public partial class SkeletalMeshActorMAT : BmSDK.Engine.SkeletalMeshCinematicAc
     }
 
     private static BmSDK.Function __fn_MAT_SetSkelControlScale;
-    /// <summary>
-    /// Function: MAT_SetSkelControlScale
-    /// </summary>
     public unsafe virtual void MAT_SetSkelControlScale(BmSDK.FName SkelControlName, float Scale)
     {
         if (__fn_MAT_SetSkelControlScale?.IsValid != true) __fn_MAT_SetSkelControlScale = this.FindFunction("MAT_SetSkelControlScale", true);
@@ -245,9 +225,6 @@ public partial class SkeletalMeshActorMAT : BmSDK.Engine.SkeletalMeshCinematicAc
     }
 
     private static BmSDK.Function __fn_MAT_SetMorphWeight;
-    /// <summary>
-    /// Function: MAT_SetMorphWeight
-    /// </summary>
     public unsafe virtual void MAT_SetMorphWeight(BmSDK.FName MorphNodeName, float MorphWeight)
     {
         if (__fn_MAT_SetMorphWeight?.IsValid != true) __fn_MAT_SetMorphWeight = this.FindFunction("MAT_SetMorphWeight", true);
@@ -267,7 +244,7 @@ public partial class SkeletalMeshActorMAT : BmSDK.Engine.SkeletalMeshCinematicAc
     }
 
     /// <summary>
-    /// ArrayProperty: SlotNodes
+    /// Array of Slots
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.AnimNodeSlot> SlotNodes
     {

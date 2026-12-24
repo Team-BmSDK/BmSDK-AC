@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: NavMeshPath_EnforceTwoWayEdges<br/>
-/// (size = 64)
-/// (flags = 134217874)
+/// only allows edges which have a corresponding edge back (filters out one-way situations)
 /// </summary>
 public partial class NavMeshPath_EnforceTwoWayEdges : BmSDK.Engine.NavMeshPathConstraint, BmSDK.IGameObject
 {

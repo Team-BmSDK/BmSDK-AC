@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// ABSTRACT Class: SequenceObject<br/>
-/// (size = 120)
-/// (flags = 134217875)
+/// Base class for all Kismet related objects.
 /// </summary>
 public partial class SequenceObject : BmSDK.StateObject, BmSDK.IGameObject
 {
@@ -75,8 +70,14 @@ public partial class SequenceObject : BmSDK.StateObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_GetObjClassVersion;
     /// <summary>
-    /// Function: GetObjClassVersion
+    /// Return the version number for this class. Child classes should increment this method by calling Super then adding
+    /// a individual class version to the result. When a class is first created, the number should be 0; each time one of the
+    /// link arrays is modified (VariableLinks, OutputLinks, InputLinks, etc.), the number that is added to the result of
+    /// Super.GetObjClassVersion() should be incremented by 1.
     /// </summary>
+    /// <returns>
+    /// the version number for this specific class.
+    /// </returns>
     public unsafe static int GetObjClassVersion()
     {
         if (__fn_GetObjClassVersion?.IsValid != true) __fn_GetObjClassVersion = StaticClass().DefaultObject.FindFunction("GetObjClassVersion", true);
@@ -88,8 +89,11 @@ public partial class SequenceObject : BmSDK.StateObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_IsPastingIntoLevelSequenceAllowed;
     /// <summary>
-    /// Function: IsPastingIntoLevelSequenceAllowed
+    /// Determines whether objects of this class are allowed to be pasted into level sequences.
     /// </summary>
+    /// <returns>
+    /// TRUE if this sequence object can be pasted into level sequences.
+    /// </returns>
     public unsafe virtual bool IsPastingIntoLevelSequenceAllowed()
     {
         if (__fn_IsPastingIntoLevelSequenceAllowed?.IsValid != true) __fn_IsPastingIntoLevelSequenceAllowed = this.FindFunction("IsPastingIntoLevelSequenceAllowed", true);
@@ -101,8 +105,11 @@ public partial class SequenceObject : BmSDK.StateObject, BmSDK.IGameObject
 
     private static BmSDK.FName __name_IsValidLevelSequenceObject;
     /// <summary>
-    /// Function: IsValidLevelSequenceObject
+    /// Determines whether this class should be displayed in the list of available ops in the level kismet editor.
     /// </summary>
+    /// <returns>
+    /// TRUE if this sequence object should be available for use in the level kismet editor
+    /// </returns>
     public unsafe virtual bool IsValidLevelSequenceObject()
     {
         if (__name_IsValidLevelSequenceObject.Index == 0) __name_IsValidLevelSequenceObject = new("IsValidLevelSequenceObject");
@@ -114,7 +121,7 @@ public partial class SequenceObject : BmSDK.StateObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_GetWorldInfo;
     /// <summary>
-    /// Function: GetWorldInfo
+    /// Returns the current world's WorldInfo, useful for spawning actors and such.
     /// </summary>
     public unsafe virtual BmSDK.Engine.WorldInfo GetWorldInfo()
     {
@@ -134,8 +141,15 @@ public partial class SequenceObject : BmSDK.StateObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_ScriptLog;
     /// <summary>
-    /// Function: ScriptLog
+    /// Writes out the specified text to a dedicated scripting log file.
     /// </summary>
+    /// <param name="LogText">
+    /// the text to print
+    /// </param>
+    /// <param name="bWarning">
+    /// true if this is a warning message.
+    /// Warning messages are also sent to the normal game log and appear onscreen if Engine's configurable bOnScreenKismetWarnings is true
+    /// </param>
     public unsafe virtual void ScriptLog(BmSDK.FString LogText, bool bWarning = default)
     {
         if (__fn_ScriptLog?.IsValid != true) __fn_ScriptLog = this.FindFunction("ScriptLog", true);
@@ -155,7 +169,7 @@ public partial class SequenceObject : BmSDK.StateObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// IntProperty: ObjInstanceVersion
+    /// Class vs instance version, for offering updates in the Kismet editor
     /// </summary>
     public unsafe int ObjInstanceVersion
     {
@@ -164,7 +178,7 @@ public partial class SequenceObject : BmSDK.StateObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: ParentSequence
+    /// Sequence that contains this object
     /// </summary>
     public unsafe BmSDK.Engine.Sequence ParentSequence
     {
@@ -173,7 +187,7 @@ public partial class SequenceObject : BmSDK.StateObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// IntProperty: ObjPosX
+    /// Visual position of this object within a sequence
     /// </summary>
     public unsafe int ObjPosX
     {
@@ -182,7 +196,7 @@ public partial class SequenceObject : BmSDK.StateObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// IntProperty: ObjPosY
+    /// Visual position of this object within a sequence
     /// </summary>
     public unsafe int ObjPosY
     {
@@ -191,7 +205,7 @@ public partial class SequenceObject : BmSDK.StateObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StrProperty: ObjName
+    /// Text label that describes this object
     /// </summary>
     public unsafe BmSDK.FString ObjName
     {
@@ -200,7 +214,8 @@ public partial class SequenceObject : BmSDK.StateObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StrProperty: ObjCategory
+    /// Editor category for this object. Determines which kismet submenu this object
+    /// should be placed in
     /// </summary>
     public unsafe BmSDK.FString ObjCategory
     {
@@ -209,19 +224,16 @@ public partial class SequenceObject : BmSDK.StateObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StructProperty: ObjColor
+    /// Color used to draw the object
     /// </summary>
     public unsafe ref BmSDK.GameObject.FColor ObjColor
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FColor>(Ptr + 88);
 
-    /// <summary>
-    /// StructProperty: ObjTitleColor
-    /// </summary>
     public unsafe ref BmSDK.GameObject.FColor ObjTitleColor
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FColor>(Ptr + 92);
 
     /// <summary>
-    /// StrProperty: ObjComment
+    /// User editable text comment
     /// </summary>
     public unsafe BmSDK.FString ObjComment
     {
@@ -230,7 +242,7 @@ public partial class SequenceObject : BmSDK.StateObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bDeletable
+    /// Whether or not this object is deletable.
     /// </summary>
     public unsafe bool bDeletable
     {
@@ -239,7 +251,7 @@ public partial class SequenceObject : BmSDK.StateObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bDrawFirst
+    /// Should this object be drawn in the first pass?
     /// </summary>
     public unsafe bool bDrawFirst
     {
@@ -248,7 +260,7 @@ public partial class SequenceObject : BmSDK.StateObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bDrawLast
+    /// Should this object be drawn in the last pass?
     /// </summary>
     public unsafe bool bDrawLast
     {
@@ -257,7 +269,7 @@ public partial class SequenceObject : BmSDK.StateObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bOutputObjCommentToScreen
+    /// Should this object display ObjComment when activated?
     /// </summary>
     public unsafe bool bOutputObjCommentToScreen
     {
@@ -266,7 +278,7 @@ public partial class SequenceObject : BmSDK.StateObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bSuppressAutoComment
+    /// Should we suppress the 'auto' comment text - values of properties flagged with the 'autocomment' metadata string.
     /// </summary>
     public unsafe bool bSuppressAutoComment
     {
@@ -275,7 +287,7 @@ public partial class SequenceObject : BmSDK.StateObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// IntProperty: DrawWidth
+    /// Cached drawing dimensions
     /// </summary>
     public unsafe int DrawWidth
     {
@@ -284,7 +296,7 @@ public partial class SequenceObject : BmSDK.StateObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// IntProperty: DrawHeight
+    /// Cached drawing dimensions
     /// </summary>
     public unsafe int DrawHeight
     {

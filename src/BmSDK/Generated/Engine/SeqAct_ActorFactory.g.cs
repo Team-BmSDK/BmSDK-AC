@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: SeqAct_ActorFactory<br/>
-/// (size = 300)
-/// (flags = 136323218)
-/// </summary>
 public partial class SeqAct_ActorFactory : BmSDK.Engine.SeqAct_Latent, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -80,8 +72,14 @@ public partial class SeqAct_ActorFactory : BmSDK.Engine.SeqAct_Latent, BmSDK.IGa
 
     private static BmSDK.Function __fn_GetObjClassVersion;
     /// <summary>
-    /// Function: GetObjClassVersion
+    /// Return the version number for this class. Child classes should increment this method by calling Super then adding
+    /// a individual class version to the result. When a class is first created, the number should be 0; each time one of the
+    /// link arrays is modified (VariableLinks, OutputLinks, InputLinks, etc.), the number that is added to the result of
+    /// Super.GetObjClassVersion() should be incremented by 1.
     /// </summary>
+    /// <returns>
+    /// the version number for this specific class.
+    /// </returns>
     public unsafe static int GetObjClassVersion()
     {
         if (__fn_GetObjClassVersion?.IsValid != true) __fn_GetObjClassVersion = StaticClass().DefaultObject.FindFunction("GetObjClassVersion", true);
@@ -92,7 +90,7 @@ public partial class SeqAct_ActorFactory : BmSDK.Engine.SeqAct_Latent, BmSDK.IGa
     }
 
     /// <summary>
-    /// BoolProperty: bEnabled
+    /// Is this factory enabled?
     /// </summary>
     public unsafe bool bEnabled
     {
@@ -101,7 +99,7 @@ public partial class SeqAct_ActorFactory : BmSDK.Engine.SeqAct_Latent, BmSDK.IGa
     }
 
     /// <summary>
-    /// BoolProperty: bIsSpawning
+    /// Is this factory currently in the process of spawning?
     /// </summary>
     public unsafe bool bIsSpawning
     {
@@ -110,7 +108,7 @@ public partial class SeqAct_ActorFactory : BmSDK.Engine.SeqAct_Latent, BmSDK.IGa
     }
 
     /// <summary>
-    /// BoolProperty: bCheckSpawnCollision
+    /// Prevent spawning at locations with bBlockActors
     /// </summary>
     public unsafe bool bCheckSpawnCollision
     {
@@ -119,7 +117,7 @@ public partial class SeqAct_ActorFactory : BmSDK.Engine.SeqAct_Latent, BmSDK.IGa
     }
 
     /// <summary>
-    /// ObjectProperty: Factory
+    /// Type of actor factory to use when creating the actor
     /// </summary>
     public unsafe BmSDK.Engine.ActorFactory Factory
     {
@@ -128,7 +126,7 @@ public partial class SeqAct_ActorFactory : BmSDK.Engine.SeqAct_Latent, BmSDK.IGa
     }
 
     /// <summary>
-    /// ByteProperty: PointSelection
+    /// Method of spawn point selection
     /// </summary>
     public unsafe BmSDK.Engine.SeqAct_ActorFactory.EPointSelection PointSelection
     {
@@ -137,7 +135,7 @@ public partial class SeqAct_ActorFactory : BmSDK.Engine.SeqAct_Latent, BmSDK.IGa
     }
 
     /// <summary>
-    /// ArrayProperty: SpawnPoints
+    /// Set of points where Objects will be spawned
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.Actor> SpawnPoints
     {
@@ -146,7 +144,7 @@ public partial class SeqAct_ActorFactory : BmSDK.Engine.SeqAct_Latent, BmSDK.IGa
     }
 
     /// <summary>
-    /// ArrayProperty: SpawnLocations
+    /// The position where Objects will be spawned, if SpawnPoints is empty
     /// </summary>
     public unsafe BmSDK.TArray<System.Numerics.Vector3> SpawnLocations
     {
@@ -155,7 +153,7 @@ public partial class SeqAct_ActorFactory : BmSDK.Engine.SeqAct_Latent, BmSDK.IGa
     }
 
     /// <summary>
-    /// ArrayProperty: SpawnOrientations
+    /// The orientation of spawned Objects, if SpawnPoints is empty
     /// </summary>
     public unsafe BmSDK.TArray<System.Numerics.Vector3> SpawnOrientations
     {
@@ -164,7 +162,7 @@ public partial class SeqAct_ActorFactory : BmSDK.Engine.SeqAct_Latent, BmSDK.IGa
     }
 
     /// <summary>
-    /// IntProperty: SpawnCount
+    /// Number of actors to create
     /// </summary>
     public unsafe int SpawnCount
     {
@@ -173,7 +171,7 @@ public partial class SeqAct_ActorFactory : BmSDK.Engine.SeqAct_Latent, BmSDK.IGa
     }
 
     /// <summary>
-    /// FloatProperty: SpawnDelay
+    /// Delay applied after creating an actor before creating the next one
     /// </summary>
     public unsafe float SpawnDelay
     {
@@ -182,7 +180,7 @@ public partial class SeqAct_ActorFactory : BmSDK.Engine.SeqAct_Latent, BmSDK.IGa
     }
 
     /// <summary>
-    /// IntProperty: LastSpawnIdx
+    /// Last index used to spawn at, for PS_Normal/PS_Reverse
     /// </summary>
     public unsafe int LastSpawnIdx
     {
@@ -191,7 +189,7 @@ public partial class SeqAct_ActorFactory : BmSDK.Engine.SeqAct_Latent, BmSDK.IGa
     }
 
     /// <summary>
-    /// IntProperty: SpawnedCount
+    /// Number of actors spawned so far
     /// </summary>
     public unsafe int SpawnedCount
     {
@@ -200,7 +198,7 @@ public partial class SeqAct_ActorFactory : BmSDK.Engine.SeqAct_Latent, BmSDK.IGa
     }
 
     /// <summary>
-    /// FloatProperty: RemainingDelay
+    /// Remaining time before attempting the next spawn
     /// </summary>
     public unsafe float RemainingDelay
     {
@@ -208,22 +206,25 @@ public partial class SeqAct_ActorFactory : BmSDK.Engine.SeqAct_Latent, BmSDK.IGa
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 284); }
     }
 
-    /// <summary>
-    /// ArrayProperty: SpawnScales
-    /// </summary>
     public unsafe BmSDK.TArray<System.Numerics.Vector3> SpawnScales
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<System.Numerics.Vector3>>(Ptr + 288); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 288); }
     }
 
-    /// <summary>
-    /// Enum: EPointSelection
-    /// </summary>
     public enum EPointSelection : byte
     {
+        /// <summary>
+        /// Try each spawn point in a linear method
+        /// </summary>
         PS_Normal = 0,
+        /// <summary>
+        /// Pick the first available randomly selected point
+        /// </summary>
         PS_Random = 1,
+        /// <summary>
+        /// PS_Normal, but in reverse
+        /// </summary>
         PS_Reverse = 2,
         PS_MAX = 3,
     }

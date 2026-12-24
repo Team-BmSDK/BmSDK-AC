@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: MaterialExpressionConstant<br/>
-/// (size = 96)
-/// (flags = 134226066)
-/// </summary>
 public partial class MaterialExpressionConstant : BmSDK.Engine.MaterialExpression, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,9 +70,6 @@ public partial class MaterialExpressionConstant : BmSDK.Engine.MaterialExpressio
         where TComponent : class, Framework.IScriptComponent<MaterialExpressionConstant>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// FloatProperty: R
-    /// </summary>
     public unsafe float R
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 92); }

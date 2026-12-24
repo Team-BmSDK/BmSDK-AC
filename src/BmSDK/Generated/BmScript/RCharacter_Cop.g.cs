@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RCharacter_Cop<br/>
-/// (size = 472)
-/// (flags = 67108882)
-/// </summary>
 public partial class RCharacter_Cop : BmSDK.BmGame.RCharacter_CopBase, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

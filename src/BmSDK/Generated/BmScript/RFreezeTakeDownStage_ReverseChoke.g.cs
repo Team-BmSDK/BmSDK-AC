@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RFreezeTakeDownStage_ReverseChoke<br/>
-/// (size = 1128)
-/// (flags = 8388626)
-/// </summary>
 public partial class RFreezeTakeDownStage_ReverseChoke : BmSDK.BmScript.RFreezeTakeDownStage, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RFreezeTakeDownStage_ReverseChoke : BmSDK.BmScript.RFreezeT
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_ResetCamera;
-    /// <summary>
-    /// Function: ResetCamera
-    /// </summary>
     public unsafe virtual void ResetCamera()
     {
         if (__fn_ResetCamera?.IsValid != true) __fn_ResetCamera = this.FindFunction("ResetCamera", true);
@@ -92,9 +81,6 @@ public partial class RFreezeTakeDownStage_ReverseChoke : BmSDK.BmScript.RFreezeT
     }
 
     private static BmSDK.FName __name_FinishAttackVictim;
-    /// <summary>
-    /// Function: FinishAttackVictim
-    /// </summary>
     public unsafe override bool FinishAttackVictim()
     {
         if (__name_FinishAttackVictim.Index == 0) __name_FinishAttackVictim = new("FinishAttackVictim");
@@ -105,9 +91,6 @@ public partial class RFreezeTakeDownStage_ReverseChoke : BmSDK.BmScript.RFreezeT
     }
 
     private static BmSDK.FName __name_End;
-    /// <summary>
-    /// Function: End
-    /// </summary>
     public unsafe override void End(bool bLastStage = default)
     {
         if (__name_End.Index == 0) __name_End = new("End");
@@ -119,9 +102,6 @@ public partial class RFreezeTakeDownStage_ReverseChoke : BmSDK.BmScript.RFreezeT
     }
 
     private static BmSDK.FName __name_Begin;
-    /// <summary>
-    /// Function: Begin
-    /// </summary>
     public unsafe override void Begin()
     {
         if (__name_Begin.Index == 0) __name_Begin = new("Begin");
@@ -132,9 +112,6 @@ public partial class RFreezeTakeDownStage_ReverseChoke : BmSDK.BmScript.RFreezeT
     }
 
     private static BmSDK.FName __name_GetReferencePosition;
-    /// <summary>
-    /// Function: GetReferencePosition
-    /// </summary>
     public unsafe override void GetReferencePosition(out System.Numerics.Vector3 ReferencePosition, out BmSDK.Rotator ReferenceRotation)
     {
         if (__name_GetReferencePosition.Index == 0) __name_GetReferencePosition = new("GetReferencePosition");
@@ -146,36 +123,24 @@ public partial class RFreezeTakeDownStage_ReverseChoke : BmSDK.BmScript.RFreezeT
         return;
     }
 
-    /// <summary>
-    /// ByteProperty: TakedownFeatureType
-    /// </summary>
     public unsafe BmSDK.BmGame.RPlayerController.ETakedownFeature_Type TakedownFeatureType
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RPlayerController.ETakedownFeature_Type>(Ptr + 1096); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1096); }
     }
 
-    /// <summary>
-    /// ArrayProperty: PlayerAnimationsByType
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.FName> PlayerAnimationsByType
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.FName>>(Ptr + 1100); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1100); }
     }
 
-    /// <summary>
-    /// ArrayProperty: PlayerAnimationsByTypeWhenBlocked
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.FName> PlayerAnimationsByTypeWhenBlocked
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.FName>>(Ptr + 1112); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1112); }
     }
 
-    /// <summary>
-    /// BoolProperty: IsBlockedByWall
-    /// </summary>
     public unsafe bool IsBlockedByWall
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1124) & 1) != 0; }

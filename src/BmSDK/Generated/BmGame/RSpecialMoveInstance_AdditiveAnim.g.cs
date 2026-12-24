@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RSpecialMoveInstance_AdditiveAnim<br/>
-/// (size = 576)
-/// (flags = 8388626)
-/// </summary>
 public partial class RSpecialMoveInstance_AdditiveAnim : BmSDK.BmGame.RSpecialMoveInstance, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: PackageMapSeekFree<br/>
-/// (size = 180)
-/// (flags = 268435592)
-/// </summary>
 public partial class PackageMapSeekFree : BmSDK.Engine.PackageMapLevel, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

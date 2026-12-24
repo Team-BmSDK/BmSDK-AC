@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: InterpTrackInstParticleReplay<br/>
-/// (size = 48)
-/// (flags = 134217874)
-/// </summary>
 public partial class InterpTrackInstParticleReplay : BmSDK.Engine.InterpTrackInst, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,7 +71,8 @@ public partial class InterpTrackInstParticleReplay : BmSDK.Engine.InterpTrackIns
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// FloatProperty: LastUpdatePosition
+    /// Position we were in last time we evaluated.
+    /// During UpdateTrack, events between this time and the current time will be processed.
     /// </summary>
     public unsafe float LastUpdatePosition
     {

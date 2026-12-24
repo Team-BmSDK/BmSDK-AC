@@ -1,12 +1,12 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// ABSTRACT Class: Pawn<br/>
-/// (size = 1092)
-/// (flags = 142609079)
+/// Pawn, the base class of all actors that can be controlled by players or AI.
+/// <para/>
+/// Pawns are the physical representations of players and creatures in a level.
+/// Pawns have a mesh, collision, and physics. Pawns can take damage, make sounds,
+/// and hold weapons and other inventory. In short, they are responsible for all
+/// physical interaction between the player or AI and the world.
 /// </summary>
 public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, BmSDK.IGameObject
 {
@@ -75,7 +75,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
 
     private static BmSDK.FName __name_OnSetVelocity;
     /// <summary>
-    /// Function: OnSetVelocity
+    /// Handler for the SeqAct_SetVelocity action. Allows level designer to impart a velocity on the actor.
     /// </summary>
     public unsafe override void OnSetVelocity(BmSDK.Engine.SeqAct_SetVelocity Action)
     {
@@ -89,7 +89,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
 
     private static BmSDK.Function __fn_SetScalarParameterInterp;
     /// <summary>
-    /// Function: SetScalarParameterInterp
+    /// Set a ScalarParameter to Interpolate
     /// </summary>
     public unsafe virtual void SetScalarParameterInterp(out BmSDK.Engine.Pawn.FScalarParameterInterpStruct ScalarParameterInterp)
     {
@@ -109,9 +109,6 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     private static BmSDK.FName __name_PreventedWalkingOverLedge;
-    /// <summary>
-    /// Function: PreventedWalkingOverLedge
-    /// </summary>
     public unsafe virtual void PreventedWalkingOverLedge()
     {
         if (__name_PreventedWalkingOverLedge.Index == 0) __name_PreventedWalkingOverLedge = new("PreventedWalkingOverLedge");
@@ -122,9 +119,6 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     private static BmSDK.Function __fn_ZeroMovementVariables;
-    /// <summary>
-    /// Function: ZeroMovementVariables
-    /// </summary>
     public unsafe virtual void ZeroMovementVariables()
     {
         if (__fn_ZeroMovementVariables?.IsValid != true) __fn_ZeroMovementVariables = this.FindFunction("ZeroMovementVariables", true);
@@ -135,9 +129,6 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     private static BmSDK.Function __fn_ClearPathStep;
-    /// <summary>
-    /// Function: ClearPathStep
-    /// </summary>
     public unsafe virtual void ClearPathStep()
     {
         if (__fn_ClearPathStep?.IsValid != true) __fn_ClearPathStep = this.FindFunction("ClearPathStep", true);
@@ -155,9 +146,6 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     private static BmSDK.Function __fn_IncrementPathChild;
-    /// <summary>
-    /// Function: IncrementPathChild
-    /// </summary>
     public unsafe virtual void IncrementPathChild(int Cnt, BmSDK.Engine.Canvas C)
     {
         if (__fn_IncrementPathChild?.IsValid != true) __fn_IncrementPathChild = this.FindFunction("IncrementPathChild", true);
@@ -177,9 +165,6 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     private static BmSDK.Function __fn_IncrementPathStep;
-    /// <summary>
-    /// Function: IncrementPathStep
-    /// </summary>
     public unsafe virtual void IncrementPathStep(int Cnt, BmSDK.Engine.Canvas C)
     {
         if (__fn_IncrementPathStep?.IsValid != true) __fn_IncrementPathStep = this.FindFunction("IncrementPathStep", true);
@@ -199,9 +184,6 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     private static BmSDK.Function __fn_ClearConstraints;
-    /// <summary>
-    /// Function: ClearConstraints
-    /// </summary>
     public unsafe virtual void ClearConstraints()
     {
         if (__fn_ClearConstraints?.IsValid != true) __fn_ClearConstraints = this.FindFunction("ClearConstraints", true);
@@ -220,7 +202,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
 
     private static BmSDK.Function __fn_SoakPause;
     /// <summary>
-    /// Function: SoakPause
+    /// For AI debugging
     /// </summary>
     public unsafe virtual void SoakPause()
     {
@@ -232,9 +214,6 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     private static BmSDK.FName __name_BecomeViewTarget;
-    /// <summary>
-    /// Function: BecomeViewTarget
-    /// </summary>
     public unsafe override void BecomeViewTarget(BmSDK.Engine.PlayerController PC)
     {
         if (__name_BecomeViewTarget.Index == 0) __name_BecomeViewTarget = new("BecomeViewTarget");
@@ -246,9 +225,6 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     private static BmSDK.Function __fn_MessagePlayer;
-    /// <summary>
-    /// Function: MessagePlayer
-    /// </summary>
     public unsafe virtual void MessagePlayer(BmSDK.FString msg)
     {
         if (__fn_MessagePlayer?.IsValid != true) __fn_MessagePlayer = this.FindFunction("MessagePlayer", true);
@@ -261,7 +237,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
 
     private static BmSDK.FName __name_OnTeleport;
     /// <summary>
-    /// Function: OnTeleport
+    /// Kismet teleport handler, overridden so that updating rotation properly updates our Controller as well
     /// </summary>
     public unsafe override void OnTeleport(BmSDK.Engine.SeqAct_Teleport Action)
     {
@@ -274,9 +250,6 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     private static BmSDK.Function __fn_EmitOnTeleport;
-    /// <summary>
-    /// Function: EmitOnTeleport
-    /// </summary>
     public unsafe virtual void EmitOnTeleport()
     {
         if (__fn_EmitOnTeleport?.IsValid != true) __fn_EmitOnTeleport = this.FindFunction("EmitOnTeleport", true);
@@ -287,9 +260,6 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     private static BmSDK.Function __fn_OnSetMaterialInstance;
-    /// <summary>
-    /// Function: OnSetMaterialInstance
-    /// </summary>
     public unsafe virtual void OnSetMaterialInstance(BmSDK.Engine.RSeqAct_SetMaterialInstance Action)
     {
         if (__fn_OnSetMaterialInstance?.IsValid != true) __fn_OnSetMaterialInstance = this.FindFunction("OnSetMaterialInstance", true);
@@ -301,9 +271,6 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     private static BmSDK.Function __fn_OnSetMaterial;
-    /// <summary>
-    /// Function: OnSetMaterial
-    /// </summary>
     public unsafe virtual void OnSetMaterial(BmSDK.Engine.SeqAct_SetMaterial Action)
     {
         if (__fn_OnSetMaterial?.IsValid != true) __fn_OnSetMaterial = this.FindFunction("OnSetMaterial", true);
@@ -316,7 +283,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
 
     private static BmSDK.FName __name_DoKismetAttachment;
     /// <summary>
-    /// Function: DoKismetAttachment
+    /// Performs actual attachment. Can be subclassed for class specific behaviors.
     /// </summary>
     public unsafe override void DoKismetAttachment(BmSDK.Engine.Actor Attachment, BmSDK.Engine.SeqAct_AttachToActor Action)
     {
@@ -330,9 +297,6 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     private static BmSDK.FName __name_SpawnedByKismet;
-    /// <summary>
-    /// Function: SpawnedByKismet
-    /// </summary>
     public unsafe override void SpawnedByKismet()
     {
         if (__name_SpawnedByKismet.Index == 0) __name_SpawnedByKismet = new("SpawnedByKismet");
@@ -343,9 +307,9 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     private static BmSDK.Function __fn_GetCollisionExtent;
-    /// <summary>
-    /// Function: GetCollisionExtent
-    /// </summary>
+    /// <returns>
+    /// a vector representing the box around this pawn's cylinder collision component, for use with traces
+    /// </returns>
     public unsafe virtual System.Numerics.Vector3 GetCollisionExtent()
     {
         if (__fn_GetCollisionExtent?.IsValid != true) __fn_GetCollisionExtent = this.FindFunction("GetCollisionExtent", true);
@@ -357,8 +321,12 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
 
     private static BmSDK.Function __fn_GetCollisionHeight;
     /// <summary>
-    /// Function: GetCollisionHeight
+    /// Returns the collision height of our cylinder
+    /// collision component.
     /// </summary>
+    /// <returns>
+    /// collision height of our pawn
+    /// </returns>
     public unsafe virtual float GetCollisionHeight()
     {
         if (__fn_GetCollisionHeight?.IsValid != true) __fn_GetCollisionHeight = this.FindFunction("GetCollisionHeight", true);
@@ -370,8 +338,12 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
 
     private static BmSDK.Function __fn_GetCollisionRadius;
     /// <summary>
-    /// Function: GetCollisionRadius
+    /// Returns the collision radius of our cylinder
+    /// collision component.
     /// </summary>
+    /// <returns>
+    /// the collision radius of our pawn
+    /// </returns>
     public unsafe virtual float GetCollisionRadius()
     {
         if (__fn_GetCollisionRadius?.IsValid != true) __fn_GetCollisionRadius = this.FindFunction("GetCollisionRadius", true);
@@ -382,9 +354,6 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     private static BmSDK.FName __name_CheatFly;
-    /// <summary>
-    /// Function: CheatFly
-    /// </summary>
     public unsafe virtual bool CheatFly()
     {
         if (__name_CheatFly.Index == 0) __name_CheatFly = new("CheatFly");
@@ -395,9 +364,6 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     private static BmSDK.FName __name_CheatGhost;
-    /// <summary>
-    /// Function: CheatGhost
-    /// </summary>
     public unsafe virtual bool CheatGhost()
     {
         if (__name_CheatGhost.Index == 0) __name_CheatGhost = new("CheatGhost");
@@ -409,7 +375,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
 
     private static BmSDK.FName __name_CheatWalk;
     /// <summary>
-    /// Function: CheatWalk
+    /// Cheats - invoked by CheatManager
     /// </summary>
     public unsafe virtual bool CheatWalk()
     {
@@ -422,8 +388,15 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
 
     private static BmSDK.FName __name_PlayWeaponSwitch;
     /// <summary>
-    /// Function: PlayWeaponSwitch
+    /// Player just changed weapon. Called from InventoryManager::ChangedWeapon().
+    /// Network: Local Player and Server.
     /// </summary>
+    /// <param name="OldWeapon">
+    /// Old weapon held by Pawn.
+    /// </param>
+    /// <param name="NewWeapon">
+    /// New weapon held by Pawn.
+    /// </param>
     public unsafe virtual void PlayWeaponSwitch(BmSDK.Engine.Weapon OldWeapon, BmSDK.Engine.Weapon NewWeapon)
     {
         if (__name_PlayWeaponSwitch.Index == 0) __name_PlayWeaponSwitch = new("PlayWeaponSwitch");
@@ -436,9 +409,6 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     private static BmSDK.Function __fn_TossInventory;
-    /// <summary>
-    /// Function: TossInventory
-    /// </summary>
     public unsafe virtual void TossInventory(BmSDK.Engine.Inventory Inv, System.Numerics.Vector3 ForceVelocity = default)
     {
         if (__fn_TossInventory?.IsValid != true) __fn_TossInventory = this.FindFunction("TossInventory", true);
@@ -452,7 +422,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
 
     private static BmSDK.Function __fn_ThrowActiveWeapon;
     /// <summary>
-    /// Function: ThrowActiveWeapon
+    /// Toss active weapon using default settings (location+velocity).
     /// </summary>
     public unsafe virtual void ThrowActiveWeapon(bool bDestroyWeap = default)
     {
@@ -466,7 +436,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
 
     private static BmSDK.FName __name_DrawHUD;
     /// <summary>
-    /// Function: DrawHUD
+    /// Hook called from HUD actor. Gives access to HUD and Canvas
     /// </summary>
     public unsafe virtual void DrawHUD(BmSDK.Engine.HUD H)
     {
@@ -480,7 +450,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
 
     private static BmSDK.Function __fn_FindInventoryType;
     /// <summary>
-    /// Function: FindInventoryType
+    /// returns the inventory item of the requested class if it exists in this Pawn's inventory
     /// </summary>
     public unsafe virtual BmSDK.Engine.Inventory FindInventoryType(BmSDK.Class DesiredClass, bool bAllowSubclass = default)
     {
@@ -494,9 +464,6 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     private static BmSDK.Function __fn_CreateInventory;
-    /// <summary>
-    /// Function: CreateInventory
-    /// </summary>
     public unsafe virtual BmSDK.Engine.Inventory CreateInventory(BmSDK.Class NewInvClass, bool bDoNotActivate = default)
     {
         if (__fn_CreateInventory?.IsValid != true) __fn_CreateInventory = this.FindFunction("CreateInventory", true);
@@ -510,7 +477,8 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
 
     private static BmSDK.FName __name_AddDefaultInventory;
     /// <summary>
-    /// Function: AddDefaultInventory
+    /// Add Pawn default Inventory.
+    /// Called from GameInfo.AddDefaultInventory()
     /// </summary>
     public unsafe virtual void AddDefaultInventory()
     {
@@ -523,7 +491,8 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
 
     private static BmSDK.Function __fn_CanThrowWeapon;
     /// <summary>
-    /// Function: CanThrowWeapon
+    /// toss out a weapon
+    /// check before throwing
     /// </summary>
     public unsafe virtual bool CanThrowWeapon()
     {
@@ -535,9 +504,6 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     private static BmSDK.Function __fn_Suicide;
-    /// <summary>
-    /// Function: Suicide
-    /// </summary>
     public unsafe virtual void Suicide()
     {
         if (__fn_Suicide?.IsValid != true) __fn_Suicide = this.FindFunction("Suicide", true);
@@ -548,9 +514,6 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     private static BmSDK.FName __name_PlayLanded;
-    /// <summary>
-    /// Function: PlayLanded
-    /// </summary>
     public unsafe virtual void PlayLanded(float ImpactVel)
     {
         if (__name_PlayLanded.Index == 0) __name_PlayLanded = new("PlayLanded");
@@ -563,7 +526,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
 
     private static BmSDK.Function __fn_CannotJumpNow;
     /// <summary>
-    /// Function: CannotJumpNow
+    /// Animation group checks (usually implemented in subclass)
     /// </summary>
     public unsafe virtual bool CannotJumpNow()
     {
@@ -576,7 +539,9 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
 
     private static BmSDK.FName __name_PlayFootStepSound;
     /// <summary>
-    /// Function: PlayFootStepSound
+    /// called by AnimNotify_Footstep
+    /// <para/>
+    /// FootDown specifies which foot hit
     /// </summary>
     public unsafe virtual void PlayFootStepSound(int FootDown)
     {
@@ -589,9 +554,6 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     private static BmSDK.FName __name_TornOff;
-    /// <summary>
-    /// Function: TornOff
-    /// </summary>
     public unsafe override void TornOff()
     {
         if (__name_TornOff.Index == 0) __name_TornOff = new("TornOff");
@@ -603,7 +565,8 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
 
     private static BmSDK.FName __name_PlayDying;
     /// <summary>
-    /// Function: PlayDying
+    /// PlayDying() is called on server/standalone game when killed
+    /// and also on net client when pawn gets bTearOff set to true (and bPlayedDeath is false)
     /// </summary>
     public unsafe virtual void PlayDying(BmSDK.Class DamageType, System.Numerics.Vector3 HitLoc)
     {
@@ -617,9 +580,6 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     private static BmSDK.Function __fn_SetDyingPhysics;
-    /// <summary>
-    /// Function: SetDyingPhysics
-    /// </summary>
     public unsafe virtual void SetDyingPhysics()
     {
         if (__fn_SetDyingPhysics?.IsValid != true) __fn_SetDyingPhysics = this.FindFunction("SetDyingPhysics", true);
@@ -631,7 +591,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
 
     private static BmSDK.Function __fn_TurnOff;
     /// <summary>
-    /// Function: TurnOff
+    /// Freeze pawn - stop sounds, animations, physics, weapon firing
     /// </summary>
     public unsafe virtual void TurnOff()
     {
@@ -643,9 +603,6 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     private static BmSDK.Function __fn_PlayHit;
-    /// <summary>
-    /// Function: PlayHit
-    /// </summary>
     public unsafe virtual void PlayHit(float Damage, BmSDK.Engine.Controller InstigatedBy, System.Numerics.Vector3 HitLocation, BmSDK.Class DamageType, System.Numerics.Vector3 Momentum, BmSDK.Engine.Actor.FTraceHitInfo HitInfo)
     {
         if (__fn_PlayHit?.IsValid != true) __fn_PlayHit = this.FindFunction("PlayHit", true);
@@ -662,9 +619,6 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     private static BmSDK.FName __name_PlayDyingSound;
-    /// <summary>
-    /// Function: PlayDyingSound
-    /// </summary>
     public unsafe virtual void PlayDyingSound()
     {
         if (__name_PlayDyingSound.Index == 0) __name_PlayDyingSound = new("PlayDyingSound");
@@ -676,7 +630,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
 
     private static BmSDK.Function __fn_DoJump;
     /// <summary>
-    /// Function: DoJump
+    /// Player Jumped
     /// </summary>
     public unsafe virtual bool DoJump(bool bUpdating)
     {
@@ -689,9 +643,6 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     private static BmSDK.FName __name_TakeDrowningDamage;
-    /// <summary>
-    /// Function: TakeDrowningDamage
-    /// </summary>
     public unsafe virtual void TakeDrowningDamage()
     {
         if (__name_TakeDrowningDamage.Index == 0) __name_TakeDrowningDamage = new("TakeDrowningDamage");
@@ -702,9 +653,6 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     private static BmSDK.FName __name_BreathTimer;
-    /// <summary>
-    /// Function: BreathTimer
-    /// </summary>
     public unsafe virtual void BreathTimer()
     {
         if (__name_BreathTimer.Index == 0) __name_BreathTimer = new("BreathTimer");
@@ -715,9 +663,6 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     private static BmSDK.Function __fn_TouchingWaterVolume;
-    /// <summary>
-    /// Function: TouchingWaterVolume
-    /// </summary>
     public unsafe virtual bool TouchingWaterVolume()
     {
         if (__fn_TouchingWaterVolume?.IsValid != true) __fn_TouchingWaterVolume = this.FindFunction("TouchingWaterVolume", true);
@@ -728,9 +673,6 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     private static BmSDK.FName __name_HeadVolumeChange;
-    /// <summary>
-    /// Function: HeadVolumeChange
-    /// </summary>
     public unsafe virtual void HeadVolumeChange(BmSDK.Engine.PhysicsVolume newHeadVolume)
     {
         if (__name_HeadVolumeChange.Index == 0) __name_HeadVolumeChange = new("HeadVolumeChange");
@@ -743,7 +685,8 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
 
     private static BmSDK.FName __name_TickSpecial;
     /// <summary>
-    /// Function: TickSpecial
+    /// Called if bScriptTickSpecial is set
+    /// This tick function is called after physics has executed
     /// </summary>
     public unsafe virtual void TickSpecial(float DeltaTime)
     {
@@ -756,9 +699,6 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     private static BmSDK.FName __name_Landed;
-    /// <summary>
-    /// Function: Landed
-    /// </summary>
     public unsafe override void Landed(System.Numerics.Vector3 HitNormal, BmSDK.Engine.Actor FloorActor)
     {
         if (__name_Landed.Index == 0) __name_Landed = new("Landed");
@@ -771,9 +711,6 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     private static BmSDK.FName __name_AnimationTriggerCallback;
-    /// <summary>
-    /// Function: AnimationTriggerCallback
-    /// </summary>
     public unsafe override void AnimationTriggerCallback(BmSDK.FName TagName, BmSDK.TArray<BmSDK.FString> Params, BmSDK.Engine.AnimSet TagAnimSet, float Time)
     {
         if (__name_AnimationTriggerCallback.Index == 0) __name_AnimationTriggerCallback = new("AnimationTriggerCallback");
@@ -788,9 +725,6 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     private static BmSDK.FName __name_Falling;
-    /// <summary>
-    /// Function: Falling
-    /// </summary>
     public unsafe override void Falling()
     {
         if (__name_Falling.Index == 0) __name_Falling = new("Falling");
@@ -801,9 +735,6 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     private static BmSDK.Function __fn_DelayTriggerDeath;
-    /// <summary>
-    /// Function: DelayTriggerDeath
-    /// </summary>
     public unsafe virtual void DelayTriggerDeath()
     {
         if (__fn_DelayTriggerDeath?.IsValid != true) __fn_DelayTriggerDeath = this.FindFunction("DelayTriggerDeath", true);
@@ -815,8 +746,20 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
 
     private static BmSDK.FName __name_Died;
     /// <summary>
-    /// Function: Died
+    /// This pawn has died.
     /// </summary>
+    /// <param name="Killer">
+    /// Who killed this pawn
+    /// </param>
+    /// <param name="DamageType">
+    /// What killed it
+    /// </param>
+    /// <param name="HitLocation">
+    /// Where did the hit occur
+    /// </param>
+    /// <returns>
+    /// true if allowed
+    /// </returns>
     public unsafe virtual bool Died(BmSDK.Engine.Controller Killer, BmSDK.Class DamageType, System.Numerics.Vector3 HitLocation)
     {
         if (__name_Died.Index == 0) __name_Died = new("Died");
@@ -831,7 +774,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
 
     private static BmSDK.Function __fn_ThrowWeaponOnDeath;
     /// <summary>
-    /// Function: ThrowWeaponOnDeath
+    /// called to throw any weapon(s) that should be thrown on death
     /// </summary>
     public unsafe virtual void ThrowWeaponOnDeath()
     {
@@ -844,7 +787,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
 
     private static BmSDK.FName __name_GetTeamNum;
     /// <summary>
-    /// Function: GetTeamNum
+    /// Queries the PRI and returns our current team index.
     /// </summary>
     public unsafe override byte GetTeamNum()
     {
@@ -863,9 +806,6 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     private static BmSDK.FName __name_TakeDamage;
-    /// <summary>
-    /// Function: TakeDamage
-    /// </summary>
     public unsafe override void TakeDamage(int Damage, BmSDK.Engine.Controller InstigatedBy, System.Numerics.Vector3 HitLocation, System.Numerics.Vector3 Momentum, BmSDK.Class DamageType, BmSDK.Engine.Actor.FTraceHitInfo HitInfo = default, BmSDK.Engine.Actor DamageCauser = default)
     {
         if (__name_TakeDamage.Index == 0) __name_TakeDamage = new("TakeDamage");
@@ -883,9 +823,6 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     private static BmSDK.Function __fn_SetKillInstigator;
-    /// <summary>
-    /// Function: SetKillInstigator
-    /// </summary>
     public unsafe virtual BmSDK.Engine.Controller SetKillInstigator(BmSDK.Engine.Controller InstigatedBy, BmSDK.Class DamageType)
     {
         if (__fn_SetKillInstigator?.IsValid != true) __fn_SetKillInstigator = this.FindFunction("SetKillInstigator", true);
@@ -899,7 +836,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
 
     private static BmSDK.Function __fn_NotifyTakeHit;
     /// <summary>
-    /// Function: NotifyTakeHit
+    /// sends any notifications to anything that needs to know this pawn has taken damage
     /// </summary>
     public unsafe virtual void NotifyTakeHit(BmSDK.Engine.Controller InstigatedBy, System.Numerics.Vector3 HitLocation, int Damage, BmSDK.Class DamageType, System.Numerics.Vector3 Momentum)
     {
@@ -916,9 +853,6 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     private static BmSDK.FName __name_HealDamage;
-    /// <summary>
-    /// Function: HealDamage
-    /// </summary>
     public unsafe override bool HealDamage(int Amount, BmSDK.Engine.Controller Healer, BmSDK.Class DamageType)
     {
         if (__name_HealDamage.Index == 0) __name_HealDamage = new("HealDamage");
@@ -933,7 +867,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
 
     private static BmSDK.FName __name_AdjustDamage;
     /// <summary>
-    /// Function: AdjustDamage
+    /// adjust damage based on inventory, other attributes
     /// </summary>
     public unsafe virtual void AdjustDamage(out int InDamage, out System.Numerics.Vector3 Momentum, BmSDK.Engine.Controller InstigatedBy, System.Numerics.Vector3 HitLocation, BmSDK.Class DamageType, BmSDK.Engine.Actor.FTraceHitInfo HitInfo, BmSDK.Engine.Actor DamageCauser)
     {
@@ -952,9 +886,6 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     private static BmSDK.Function __fn_SetMovementPhysics;
-    /// <summary>
-    /// Function: SetMovementPhysics
-    /// </summary>
     public unsafe virtual void SetMovementPhysics()
     {
         if (__fn_SetMovementPhysics?.IsValid != true) __fn_SetMovementPhysics = this.FindFunction("SetMovementPhysics", true);
@@ -965,9 +896,6 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     private static BmSDK.FName __name_Gasp;
-    /// <summary>
-    /// Function: Gasp
-    /// </summary>
     public unsafe virtual void Gasp()
     {
         if (__name_Gasp.Index == 0) __name_Gasp = new("Gasp");
@@ -979,8 +907,12 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
 
     private static BmSDK.FName __name_OnGiveInventory;
     /// <summary>
-    /// Function: OnGiveInventory
+    /// Iterates through the list of item classes specified in the action
+    /// and creates instances that are addeed to this Pawn's inventory.
     /// </summary>
+    /// <param name="inAction">
+    /// scripted action that was activated
+    /// </param>
     public unsafe virtual void OnGiveInventory(BmSDK.Engine.SeqAct_GiveInventory inAction)
     {
         if (__name_OnGiveInventory.Index == 0) __name_OnGiveInventory = new("OnGiveInventory");
@@ -993,8 +925,13 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
 
     private static BmSDK.Function __fn_OnAssignController;
     /// <summary>
-    /// Function: OnAssignController
+    /// Deletes the current controller if it exists and creates a new one
+    /// using the specified class.
+    /// Event called from Kismet.
     /// </summary>
+    /// <param name="inAction">
+    /// scripted action that was activated
+    /// </param>
     public unsafe virtual void OnAssignController(BmSDK.Engine.SeqAct_AssignController inAction)
     {
         if (__fn_OnAssignController?.IsValid != true) __fn_OnAssignController = this.FindFunction("OnAssignController", true);
@@ -1006,9 +943,6 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     private static BmSDK.FName __name_ReceivedNewEvent;
-    /// <summary>
-    /// Function: ReceivedNewEvent
-    /// </summary>
     public unsafe override void ReceivedNewEvent(BmSDK.Engine.SequenceEvent Evt)
     {
         if (__name_ReceivedNewEvent.Index == 0) __name_ReceivedNewEvent = new("ReceivedNewEvent");
@@ -1021,7 +955,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
 
     private static BmSDK.Function __fn_SpawnDefaultController;
     /// <summary>
-    /// Function: SpawnDefaultController
+    /// Spawn default controller for this Pawn, get possessed by it.
     /// </summary>
     public unsafe virtual void SpawnDefaultController()
     {
@@ -1033,9 +967,6 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     private static BmSDK.FName __name_PostBeginPlay;
-    /// <summary>
-    /// Function: PostBeginPlay
-    /// </summary>
     public unsafe override void PostBeginPlay()
     {
         if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
@@ -1046,9 +977,6 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     private static BmSDK.FName __name_PreBeginPlay;
-    /// <summary>
-    /// Function: PreBeginPlay
-    /// </summary>
     public unsafe override void PreBeginPlay()
     {
         if (__name_PreBeginPlay.Index == 0) __name_PreBeginPlay = new("PreBeginPlay");
@@ -1059,9 +987,6 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     private static BmSDK.FName __name_Destroyed;
-    /// <summary>
-    /// Function: Destroyed
-    /// </summary>
     public unsafe override void Destroyed()
     {
         if (__name_Destroyed.Index == 0) __name_Destroyed = new("Destroyed");
@@ -1073,8 +998,11 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
 
     private static BmSDK.Function __fn_DetachFromController;
     /// <summary>
-    /// Function: DetachFromController
+    /// Call this function to detach safely pawn from its controller
     /// </summary>
+    /// <param name="bDestroyController">
+    /// if true, then destroy controller. (only AI Controllers, not players)
+    /// </param>
     public unsafe virtual void DetachFromController(bool bDestroyController = default)
     {
         if (__fn_DetachFromController?.IsValid != true) __fn_DetachFromController = this.FindFunction("DetachFromController", true);
@@ -1087,7 +1015,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
 
     private static BmSDK.FName __name_CrushedBy;
     /// <summary>
-    /// Function: CrushedBy
+    /// Called for pawns that have bCanBeBaseForPawns=false when another pawn becomes based on them
     /// </summary>
     public unsafe virtual void CrushedBy(BmSDK.Engine.Pawn OtherPawn)
     {
@@ -1101,7 +1029,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
 
     private static BmSDK.Function __fn_CanBeBaseForPawn;
     /// <summary>
-    /// Function: CanBeBaseForPawn
+    /// Are we allowing this Pawn to be based on us?
     /// </summary>
     public unsafe virtual bool CanBeBaseForPawn(BmSDK.Engine.Pawn aPawn)
     {
@@ -1115,7 +1043,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
 
     private static BmSDK.FName __name_BaseChange;
     /// <summary>
-    /// Function: BaseChange
+    /// Event called after actor's base changes.
     /// </summary>
     public unsafe override void BaseChange()
     {
@@ -1128,7 +1056,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
 
     private static BmSDK.FName __name_StuckOnPawn;
     /// <summary>
-    /// Function: StuckOnPawn
+    /// Called when pawn cylinder embedded in another pawn. (Collision bug that needs to be fixed).
     /// </summary>
     public unsafe virtual void StuckOnPawn(BmSDK.Engine.Pawn OtherPawn)
     {
@@ -1142,7 +1070,8 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
 
     private static BmSDK.FName __name_JumpOffPawn;
     /// <summary>
-    /// Function: JumpOffPawn
+    /// Base change - if new base is pawn or decoration, damage based on relative mass and old velocity
+    /// Also, non-players will jump off pawns immediately
     /// </summary>
     public unsafe virtual void JumpOffPawn()
     {
@@ -1154,9 +1083,6 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     private static BmSDK.FName __name_gibbedBy;
-    /// <summary>
-    /// Function: gibbedBy
-    /// </summary>
     public unsafe virtual void gibbedBy(BmSDK.Engine.Actor Other)
     {
         if (__name_gibbedBy.Index == 0) __name_gibbedBy = new("gibbedBy");
@@ -1168,9 +1094,6 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     private static BmSDK.FName __name_EncroachedBy;
-    /// <summary>
-    /// Function: EncroachedBy
-    /// </summary>
     public unsafe override void EncroachedBy(BmSDK.Engine.Actor Other)
     {
         if (__name_EncroachedBy.Index == 0) __name_EncroachedBy = new("EncroachedBy");
@@ -1182,9 +1105,6 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     private static BmSDK.FName __name_EncroachingOn;
-    /// <summary>
-    /// Function: EncroachingOn
-    /// </summary>
     public unsafe override bool EncroachingOn(BmSDK.Engine.Actor Other)
     {
         if (__name_EncroachingOn.Index == 0) __name_EncroachingOn = new("EncroachingOn");
@@ -1196,9 +1116,6 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     private static BmSDK.FName __name_FaceRotation;
-    /// <summary>
-    /// Function: FaceRotation
-    /// </summary>
     public unsafe virtual void FaceRotation(BmSDK.Rotator NewRotation, float DeltaTime)
     {
         if (__name_FaceRotation.Index == 0) __name_FaceRotation = new("FaceRotation");
@@ -1212,7 +1129,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
 
     private static BmSDK.Function __fn_UpdatePawnRotation;
     /// <summary>
-    /// Function: UpdatePawnRotation
+    /// Script function callable from C++ to update the Pawn's rotation, and goes through the FaceRotation logic to apply rotation constraints
     /// </summary>
     public unsafe virtual void UpdatePawnRotation(BmSDK.Rotator NewRotation)
     {
@@ -1225,9 +1142,6 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     private static BmSDK.Function __fn_ClientSetRotation;
-    /// <summary>
-    /// Function: ClientSetRotation
-    /// </summary>
     public unsafe virtual void ClientSetRotation(BmSDK.Rotator NewRotation)
     {
         if (__fn_ClientSetRotation?.IsValid != true) __fn_ClientSetRotation = this.FindFunction("ClientSetRotation", true);
@@ -1239,9 +1153,6 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     private static BmSDK.Function __fn_ClientRestart;
-    /// <summary>
-    /// Function: ClientRestart
-    /// </summary>
     public unsafe virtual void ClientRestart()
     {
         if (__fn_ClientRestart?.IsValid != true) __fn_ClientRestart = this.FindFunction("ClientRestart", true);
@@ -1252,9 +1163,6 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     private static BmSDK.FName __name_Restart;
-    /// <summary>
-    /// Function: Restart
-    /// </summary>
     public unsafe virtual void Restart()
     {
         if (__name_Restart.Index == 0) __name_Restart = new("Restart");
@@ -1265,9 +1173,6 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     private static BmSDK.FName __name_TakeFallingDamage;
-    /// <summary>
-    /// Function: TakeFallingDamage
-    /// </summary>
     public unsafe virtual void TakeFallingDamage()
     {
         if (__name_TakeFallingDamage.Index == 0) __name_TakeFallingDamage = new("TakeFallingDamage");
@@ -1278,9 +1183,6 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     private static BmSDK.FName __name_KilledBy;
-    /// <summary>
-    /// Function: KilledBy
-    /// </summary>
     public unsafe override void KilledBy(BmSDK.Engine.Pawn EventInstigator)
     {
         if (__name_KilledBy.Index == 0) __name_KilledBy = new("KilledBy");
@@ -1293,8 +1195,13 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
 
     private static BmSDK.FName __name_StartCrouch;
     /// <summary>
-    /// Function: StartCrouch
+    /// Event called from native code when Pawn starts crouching.
+    /// Called on non owned Pawns through bIsCrouched replication.
+    /// Network: ALL
     /// </summary>
+    /// <param name="HeightAdjust">
+    /// height difference in unreal units between default collision height, and actual crouched cylinder height.
+    /// </param>
     public unsafe virtual void StartCrouch(float HeightAdjust)
     {
         if (__name_StartCrouch.Index == 0) __name_StartCrouch = new("StartCrouch");
@@ -1307,8 +1214,13 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
 
     private static BmSDK.FName __name_EndCrouch;
     /// <summary>
-    /// Function: EndCrouch
+    /// Event called from native code when Pawn stops crouching.
+    /// Called on non owned Pawns through bIsCrouched replication.
+    /// Network: ALL
     /// </summary>
+    /// <param name="HeightAdjust">
+    /// height difference in unreal units between default collision height, and actual crouched cylinder height.
+    /// </param>
     public unsafe virtual void EndCrouch(float HeightAdjust)
     {
         if (__name_EndCrouch.Index == 0) __name_EndCrouch = new("EndCrouch");
@@ -1321,8 +1233,12 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
 
     private static BmSDK.Function __fn_ShouldCrouch;
     /// <summary>
-    /// Function: ShouldCrouch
+    /// Controller is requesting that pawn crouches.
+    /// This is not guaranteed as it depends if crouching collision cylinder can fit when Pawn is located.
     /// </summary>
+    /// <param name="bCrouch">
+    /// true if Pawn should crouch.
+    /// </param>
     public unsafe virtual void ShouldCrouch(bool bCrouch)
     {
         if (__fn_ShouldCrouch?.IsValid != true) __fn_ShouldCrouch = this.FindFunction("ShouldCrouch", true);
@@ -1335,7 +1251,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
 
     private static BmSDK.Function __fn_UnCrouch;
     /// <summary>
-    /// Function: UnCrouch
+    /// Makes sure a Pawn is not crouching, telling it to stand if necessary.
     /// </summary>
     public unsafe virtual void UnCrouch()
     {
@@ -1347,9 +1263,6 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     private static BmSDK.FName __name_OutsideWorldBounds;
-    /// <summary>
-    /// Function: OutsideWorldBounds
-    /// </summary>
     public unsafe override void OutsideWorldBounds()
     {
         if (__name_OutsideWorldBounds.Index == 0) __name_OutsideWorldBounds = new("OutsideWorldBounds");
@@ -1360,9 +1273,6 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     private static BmSDK.FName __name_FellOutOfWorld;
-    /// <summary>
-    /// Function: FellOutOfWorld
-    /// </summary>
     public unsafe override void FellOutOfWorld(BmSDK.Class dmgType)
     {
         if (__name_FellOutOfWorld.Index == 0) __name_FellOutOfWorld = new("FellOutOfWorld");
@@ -1374,9 +1284,6 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     private static BmSDK.Function __fn_ClientMessage;
-    /// <summary>
-    /// Function: ClientMessage
-    /// </summary>
     public unsafe virtual void ClientMessage(BmSDK.FString S, BmSDK.FName Type = default)
     {
         if (__fn_ClientMessage?.IsValid != true) __fn_ClientMessage = this.FindFunction("ClientMessage", true);
@@ -1389,9 +1296,6 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     private static BmSDK.Function __fn_HandlePickup;
-    /// <summary>
-    /// Function: HandlePickup
-    /// </summary>
     public unsafe virtual void HandlePickup(BmSDK.Engine.Inventory Inv)
     {
         if (__fn_HandlePickup?.IsValid != true) __fn_HandlePickup = this.FindFunction("HandlePickup", true);
@@ -1403,9 +1307,6 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     private static BmSDK.Function __fn_InGodMode;
-    /// <summary>
-    /// Function: InGodMode
-    /// </summary>
     public unsafe virtual bool InGodMode()
     {
         if (__fn_InGodMode?.IsValid != true) __fn_InGodMode = this.FindFunction("InGodMode", true);
@@ -1417,8 +1318,16 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
 
     private static BmSDK.Function __fn_GetAdjustedAimFor;
     /// <summary>
-    /// Function: GetAdjustedAimFor
+    /// Adjusts weapon aiming direction.
+    /// Gives Pawn a chance to modify its aiming. For example aim error, auto aiming, adhesion, AI help...
+    /// Requested by weapon prior to firing.
     /// </summary>
+    /// <param name="W">
+    /// weapon about to fire
+    /// </param>
+    /// <param name="StartFireLoc">
+    /// world location of weapon fire start trace, or projectile spawn loc.
+    /// </param>
     public unsafe virtual BmSDK.Rotator GetAdjustedAimFor(BmSDK.Engine.Weapon W, System.Numerics.Vector3 StartFireLoc)
     {
         if (__fn_GetAdjustedAimFor?.IsValid != true) __fn_GetAdjustedAimFor = this.FindFunction("GetAdjustedAimFor", true);
@@ -1432,7 +1341,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
 
     private static BmSDK.Function __fn_InFreeCam;
     /// <summary>
-    /// Function: InFreeCam
+    /// return true if player is viewing this Pawn in FreeCam
     /// </summary>
     public unsafe virtual bool InFreeCam()
     {
@@ -1445,8 +1354,11 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
 
     private static BmSDK.Function __fn_GetBaseAimRotation;
     /// <summary>
-    /// Function: GetBaseAimRotation
+    /// returns base Aim Rotation without any adjustment (no aim error, no autolock, no adhesion.. just clean initial aim rotation!)
     /// </summary>
+    /// <returns>
+    /// base Aim rotation.
+    /// </returns>
     public unsafe virtual BmSDK.Rotator GetBaseAimRotation()
     {
         if (__fn_GetBaseAimRotation?.IsValid != true) __fn_GetBaseAimRotation = this.FindFunction("GetBaseAimRotation", true);
@@ -1458,8 +1370,11 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
 
     private static BmSDK.Function __fn_GetWeaponStartTraceLocation;
     /// <summary>
-    /// Function: GetWeaponStartTraceLocation
+    /// Return world location to start a weapon fire trace from.
     /// </summary>
+    /// <returns>
+    /// World location where to start weapon fire traces from
+    /// </returns>
     public unsafe virtual System.Numerics.Vector3 GetWeaponStartTraceLocation(BmSDK.Engine.Weapon CurrentWeapon = default)
     {
         if (__fn_GetWeaponStartTraceLocation?.IsValid != true) __fn_GetWeaponStartTraceLocation = this.FindFunction("GetWeaponStartTraceLocation", true);
@@ -1471,9 +1386,6 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     private static BmSDK.Function __fn_GetPawnViewLocLocal;
-    /// <summary>
-    /// Function: GetPawnViewLocLocal
-    /// </summary>
     public unsafe virtual System.Numerics.Vector3 GetPawnViewLocLocal()
     {
         if (__fn_GetPawnViewLocLocal?.IsValid != true) __fn_GetPawnViewLocLocal = this.FindFunction("GetPawnViewLocLocal", true);
@@ -1485,8 +1397,11 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
 
     private static BmSDK.Function __fn_GetPawnViewLocation;
     /// <summary>
-    /// Function: GetPawnViewLocation
+    /// returns the Eye location of the Pawn.
     /// </summary>
+    /// <returns>
+    /// Pawn's eye location
+    /// </returns>
     public unsafe virtual System.Numerics.Vector3 GetPawnViewLocation()
     {
         if (__fn_GetPawnViewLocation?.IsValid != true) __fn_GetPawnViewLocation = this.FindFunction("GetPawnViewLocation", true);
@@ -1504,9 +1419,9 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     private static BmSDK.Function __fn_GetViewRotation;
-    /// <summary>
-    /// Function: GetViewRotation
-    /// </summary>
+    /// <returns>
+    /// the rotation the Pawn is looking
+    /// </returns>
     public unsafe virtual BmSDK.Rotator GetViewRotation()
     {
         if (__fn_GetViewRotation?.IsValid != true) __fn_GetViewRotation = this.FindFunction("GetViewRotation", true);
@@ -1525,7 +1440,14 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
 
     private static BmSDK.FName __name_GetActorEyesViewPoint;
     /// <summary>
-    /// Function: GetActorEyesViewPoint
+    /// returns the point of view of the actor.
+    /// note that this doesn't mean the camera, but the 'eyes' of the actor.
+    /// For example, for a Pawn, this would define the eye height location,
+    /// and view rotation (which is different from the pawn rotation which has a zeroed pitch component).
+    /// A camera first person view will typically use this view point. Most traces (weapon, AI) will be done from this view point.
+    /// <para/>
+    /// Output: out_Location, location of view point
+    /// Output: out_Rotation, view rotation of actor.
     /// </summary>
     public unsafe override void GetActorEyesViewPoint(out System.Numerics.Vector3 out_Location, out BmSDK.Rotator out_Rotation)
     {
@@ -1540,8 +1462,15 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
 
     private static BmSDK.Function __fn_ProcessViewRotation;
     /// <summary>
-    /// Function: ProcessViewRotation
+    /// Called from PlayerController UpdateRotation() -&gt; ProcessViewRotation() to (pre)process player ViewRotation
+    /// adds delta rot (player input), applies any limits and post-processing
+    /// returns the final ViewRotation set on PlayerController
+    /// <para/>
+    /// Input: out_DeltaRot, delta rotation to be applied on ViewRotation. Represents player's input.
     /// </summary>
+    /// <param name="DeltaTime">
+    /// time since last frame
+    /// </param>
     public unsafe virtual void ProcessViewRotation(float DeltaTime, out BmSDK.Rotator out_ViewRotation, out BmSDK.Rotator out_DeltaRot)
     {
         if (__fn_ProcessViewRotation?.IsValid != true) __fn_ProcessViewRotation = this.FindFunction("ProcessViewRotation", true);
@@ -1556,7 +1485,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
 
     private static BmSDK.Function __fn_IsPlayerPawn;
     /// <summary>
-    /// Function: IsPlayerPawn
+    /// return true if controlled by a Player (AI or human) on local machine (any controller on server, localclient's pawn on client)
     /// </summary>
     public unsafe virtual bool IsPlayerPawn()
     {
@@ -1575,9 +1504,9 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     private static BmSDK.Function __fn_IsLocallyControlled;
-    /// <summary>
-    /// Function: IsLocallyControlled
-    /// </summary>
+    /// <returns>
+    /// - true if controlled by local (not network) player
+    /// </returns>
     public unsafe virtual bool IsLocallyControlled(BmSDK.Engine.Controller PawnController = default)
     {
         if (__fn_IsLocallyControlled?.IsValid != true) __fn_IsLocallyControlled = this.FindFunction("IsLocallyControlled", true);
@@ -1596,9 +1525,12 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     private static BmSDK.Function __fn_IsHumanControlled;
-    /// <summary>
-    /// Function: IsHumanControlled
-    /// </summary>
+    /// <param name="PawnController">
+    /// optional parameter so you can pass a controller that is associated with this pawn but is not attached to it
+    /// </param>
+    /// <returns>
+    /// - true if controlled by a real live human on the local machine. On client, only local player's pawn returns true
+    /// </returns>
     public unsafe virtual bool IsHumanControlled(BmSDK.Engine.Controller PawnController = default)
     {
         if (__fn_IsHumanControlled?.IsValid != true) __fn_IsHumanControlled = this.FindFunction("IsHumanControlled", true);
@@ -1617,9 +1549,6 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     private static BmSDK.FName __name_CanSplash;
-    /// <summary>
-    /// Function: CanSplash
-    /// </summary>
     public unsafe override bool CanSplash()
     {
         if (__name_CanSplash.Index == 0) __name_CanSplash = new("CanSplash");
@@ -1631,8 +1560,12 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
 
     private static BmSDK.Function __fn_SetWalking;
     /// <summary>
-    /// Function: SetWalking
+    /// Called every frame from PlayerInput or PlayerController::MoveAutonomous()
+    /// Sets bIsWalking flag, which defines if the Pawn is walking or not (affects velocity)
     /// </summary>
+    /// <param name="bNewIsWalking">
+    /// new walking state.
+    /// </param>
     public unsafe virtual void SetWalking(bool bNewIsWalking)
     {
         if (__fn_SetWalking?.IsValid != true) __fn_SetWalking = this.FindFunction("SetWalking", true);
@@ -1644,9 +1577,6 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     private static BmSDK.Function __fn_DropToGround;
-    /// <summary>
-    /// Function: DropToGround
-    /// </summary>
     public unsafe virtual void DropToGround()
     {
         if (__fn_DropToGround?.IsValid != true) __fn_DropToGround = this.FindFunction("DropToGround", true);
@@ -1658,8 +1588,12 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
 
     private static BmSDK.Function __fn_GetDefaultCameraMode;
     /// <summary>
-    /// Function: GetDefaultCameraMode
+    /// returns default camera mode when viewing this pawn.
+    /// Mainly called when controller possesses this pawn.
     /// </summary>
+    /// <returns>
+    /// default camera view player should use when controlling this pawn.
+    /// </returns>
     public unsafe virtual BmSDK.FName GetDefaultCameraMode(BmSDK.Engine.PlayerController RequestedBy)
     {
         if (__fn_GetDefaultCameraMode?.IsValid != true) __fn_GetDefaultCameraMode = this.FindFunction("GetDefaultCameraMode", true);
@@ -1671,9 +1605,6 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     private static BmSDK.FName __name_UnPossessed;
-    /// <summary>
-    /// Function: UnPossessed
-    /// </summary>
     public unsafe virtual void UnPossessed()
     {
         if (__name_UnPossessed.Index == 0) __name_UnPossessed = new("UnPossessed");
@@ -1685,7 +1616,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
 
     private static BmSDK.Function __fn_UpdateControllerOnPossess;
     /// <summary>
-    /// Function: UpdateControllerOnPossess
+    /// update controller - normally, just change its rotation to match pawn rotation
     /// </summary>
     public unsafe virtual void UpdateControllerOnPossess(bool bVehicleTransition)
     {
@@ -1699,7 +1630,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
 
     private static BmSDK.FName __name_PossessedBy;
     /// <summary>
-    /// Function: PossessedBy
+    /// Pawn is possessed by Controller
     /// </summary>
     public unsafe virtual void PossessedBy(BmSDK.Engine.Controller C, bool bVehicleTransition)
     {
@@ -1714,7 +1645,9 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
 
     private static BmSDK.FName __name_NotifyTeamChanged;
     /// <summary>
-    /// Function: NotifyTeamChanged
+    /// Called when PlayerReplicationInfo is replicated to this pawn, or PlayerReplicationInfo team property changes.
+    /// <para/>
+    /// Network: client
     /// </summary>
     public unsafe virtual void NotifyTeamChanged()
     {
@@ -1726,9 +1659,6 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     private static BmSDK.FName __name_PlayTeleportEffect;
-    /// <summary>
-    /// Function: PlayTeleportEffect
-    /// </summary>
     public unsafe override void PlayTeleportEffect(bool bOut, bool bSound)
     {
         if (__name_PlayTeleportEffect.Index == 0) __name_PlayTeleportEffect = new("PlayTeleportEffect");
@@ -1741,9 +1671,6 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     private static BmSDK.FName __name_GetHumanReadableName;
-    /// <summary>
-    /// Function: GetHumanReadableName
-    /// </summary>
     public unsafe override BmSDK.FString GetHumanReadableName()
     {
         if (__name_GetHumanReadableName.Index == 0) __name_GetHumanReadableName = new("GetHumanReadableName");
@@ -1755,7 +1682,13 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
 
     private static BmSDK.Function __fn_WeaponStoppedFiring;
     /// <summary>
-    /// Function: WeaponStoppedFiring
+    /// Called when a pawn's weapon has stopped firing and is responsibile for
+    /// delegating the destruction of all of the different effects.
+    /// <para/>
+    /// bViaReplication denotes if this call in as the result of the
+    /// flashcount/flashlocation being replicated.
+    /// <para/>
+    /// Network: ALL
     /// </summary>
     public unsafe virtual void WeaponStoppedFiring(BmSDK.Engine.Weapon InWeapon, bool bViaReplication)
     {
@@ -1770,7 +1703,14 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
 
     private static BmSDK.Function __fn_WeaponFired;
     /// <summary>
-    /// Function: WeaponFired
+    /// Called when a pawn's weapon has fired and is responsibile for
+    /// delegating the creation of all of the different effects.
+    /// <para/>
+    /// bViaReplication denotes if this call in as the result of the
+    /// flashcount/flashlocation being replicated. It's used filter out
+    /// when to make the effects.
+    /// <para/>
+    /// Network: ALL
     /// </summary>
     public unsafe virtual void WeaponFired(BmSDK.Engine.Weapon InWeapon, bool bViaReplication, System.Numerics.Vector3 HitLocation = default)
     {
@@ -1786,7 +1726,12 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
 
     private static BmSDK.Function __fn_FlashLocationUpdated;
     /// <summary>
-    /// Function: FlashLocationUpdated
+    /// Called when FlashLocation has been updated.
+    /// Trigger appropritate events based on FlashLocation's value.
+    /// == (0,0,0) means Weapon Stopped firing
+    /// != (0,0,0) means Weapon just fired
+    /// <para/>
+    /// Network: ALL
     /// </summary>
     public unsafe virtual void FlashLocationUpdated(BmSDK.Engine.Weapon InWeapon, System.Numerics.Vector3 InFlashLocation, bool bViaReplication)
     {
@@ -1802,7 +1747,8 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
 
     private static BmSDK.Function __fn_ClearFlashLocation;
     /// <summary>
-    /// Function: ClearFlashLocation
+    /// Reset flash location variable. and call stop firing.
+    /// Network: Server only
     /// </summary>
     public unsafe virtual void ClearFlashLocation(BmSDK.Engine.Weapon InWeapon)
     {
@@ -1816,7 +1762,10 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
 
     private static BmSDK.Function __fn_SetFlashLocation;
     /// <summary>
-    /// Function: SetFlashLocation
+    /// This function sets up the Location of a hit to be replicated to all remote clients.
+    /// It is also responsible for fudging a shot at (0,0,0).
+    /// <para/>
+    /// Network: Server only (unless using client-side hit detection)
     /// </summary>
     public unsafe virtual void SetFlashLocation(BmSDK.Engine.Weapon InWeapon, byte InFiringMode, System.Numerics.Vector3 NewLoc)
     {
@@ -1832,7 +1781,10 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
 
     private static BmSDK.Function __fn_ClearFlashCount;
     /// <summary>
-    /// Function: ClearFlashCount
+    /// Clear flashCount variable. and call WeaponStoppedFiring event.
+    /// Call this on the server and local player.
+    /// <para/>
+    /// Network: Server or Local Player
     /// </summary>
     public unsafe virtual void ClearFlashCount(BmSDK.Engine.Weapon InWeapon)
     {
@@ -1846,7 +1798,12 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
 
     private static BmSDK.Function __fn_FlashCountUpdated;
     /// <summary>
-    /// Function: FlashCountUpdated
+    /// Called when FlashCount has been updated.
+    /// Trigger appropritate events based on FlashCount's value.
+    /// = 0 means Weapon Stopped firing
+    /// &gt; 0 means Weapon just fired
+    /// <para/>
+    /// Network: ALL
     /// </summary>
     public unsafe virtual void FlashCountUpdated(BmSDK.Engine.Weapon InWeapon, byte InFlashCount, bool bViaReplication)
     {
@@ -1862,7 +1819,10 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
 
     private static BmSDK.Function __fn_IncrementFlashCount;
     /// <summary>
-    /// Function: IncrementFlashCount
+    /// This function's responsibility is to signal clients that non-instant hit shot
+    /// has been fired. Call this on the server and local player.
+    /// <para/>
+    /// Network: Server and Local Player
     /// </summary>
     public unsafe virtual void IncrementFlashCount(BmSDK.Engine.Weapon InWeapon, byte InFiringMode)
     {
@@ -1877,7 +1837,9 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
 
     private static BmSDK.Function __fn_FiringModeUpdated;
     /// <summary>
-    /// Function: FiringModeUpdated
+    /// Called when FiringMode has been updated.
+    /// <para/>
+    /// Network: ALL
     /// </summary>
     public unsafe virtual void FiringModeUpdated(BmSDK.Engine.Weapon InWeapon, byte InFiringMode, bool bViaReplication)
     {
@@ -1893,7 +1855,8 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
 
     private static BmSDK.Function __fn_SetFiringMode;
     /// <summary>
-    /// Function: SetFiringMode
+    /// Set firing mode replication for remote clients trigger update notification.
+    /// Network: LocalPlayer and Server
     /// </summary>
     public unsafe virtual void SetFiringMode(BmSDK.Engine.Weapon InWeapon, byte InFiringMode)
     {
@@ -1908,7 +1871,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
 
     private static BmSDK.Function __fn_GetWeaponFiringMode;
     /// <summary>
-    /// Function: GetWeaponFiringMode
+    /// Return FiringMode currently in use by weapon InWeapon
     /// </summary>
     public unsafe virtual byte GetWeaponFiringMode(BmSDK.Engine.Weapon InWeapon)
     {
@@ -1922,8 +1885,13 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
 
     private static BmSDK.FName __name_StopFire;
     /// <summary>
-    /// Function: StopFire
+    /// Pawn stops firing!
+    /// i.e. player releases fire button, this may not stop weapon firing right away. (for example press button once for a burst fire)
+    /// Network: Local Player
     /// </summary>
+    /// <param name="FireModeNum">
+    /// fire mode number
+    /// </param>
     public unsafe virtual void StopFire(byte FireModeNum)
     {
         if (__name_StopFire.Index == 0) __name_StopFire = new("StopFire");
@@ -1936,8 +1904,13 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
 
     private static BmSDK.FName __name_StartFire;
     /// <summary>
-    /// Function: StartFire
+    /// Pawn starts firing!
+    /// Called from PlayerController::StartFiring
+    /// Network: Local Player
     /// </summary>
+    /// <param name="FireModeNum">
+    /// fire mode number
+    /// </param>
     public unsafe virtual void StartFire(byte FireModeNum)
     {
         if (__name_StartFire.Index == 0) __name_StartFire = new("StartFire");
@@ -1949,9 +1922,6 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     private static BmSDK.Function __fn_StopFiring;
-    /// <summary>
-    /// Function: StopFiring
-    /// </summary>
     public unsafe virtual bool StopFiring()
     {
         if (__fn_StopFiring?.IsValid != true) __fn_StopFiring = this.FindFunction("StopFiring", true);
@@ -1963,7 +1933,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
 
     private static BmSDK.FName __name_Reset;
     /// <summary>
-    /// Function: Reset
+    /// reset actor to initial state - used when restarting level without reloading.
     /// </summary>
     public unsafe override void Reset()
     {
@@ -1975,9 +1945,6 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     private static BmSDK.Function __fn_PlayerChangedTeam;
-    /// <summary>
-    /// Function: PlayerChangedTeam
-    /// </summary>
     public unsafe virtual void PlayerChangedTeam()
     {
         if (__fn_PlayerChangedTeam?.IsValid != true) __fn_PlayerChangedTeam = this.FindFunction("PlayerChangedTeam", true);
@@ -1988,9 +1955,6 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     private static BmSDK.Function __fn_SetBaseEyeheight;
-    /// <summary>
-    /// Function: SetBaseEyeheight
-    /// </summary>
     public unsafe virtual void SetBaseEyeheight()
     {
         if (__fn_SetBaseEyeheight?.IsValid != true) __fn_SetBaseEyeheight = this.FindFunction("SetBaseEyeheight", true);
@@ -2001,9 +1965,6 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     private static BmSDK.FName __name_SpecialMoveThruEdge;
-    /// <summary>
-    /// Function: SpecialMoveThruEdge
-    /// </summary>
     public unsafe virtual bool SpecialMoveThruEdge(BmSDK.Engine.Pylon.ENavMeshEdgeType Type, int Dir, System.Numerics.Vector3 MoveStart, System.Numerics.Vector3 MoveDest, BmSDK.Engine.Actor RelActor = default, int RelItem = default)
     {
         if (__name_SpecialMoveThruEdge.Index == 0) __name_SpecialMoveThruEdge = new("SpecialMoveThruEdge");
@@ -2021,7 +1982,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
 
     private static BmSDK.FName __name_SpecialMoveTo;
     /// <summary>
-    /// Function: SpecialMoveTo
+    /// Give pawn the chance to do something special moving between points
     /// </summary>
     public unsafe virtual bool SpecialMoveTo(BmSDK.Engine.NavigationPoint Start, BmSDK.Engine.NavigationPoint End, BmSDK.Engine.Actor Next)
     {
@@ -2036,9 +1997,6 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     private static BmSDK.FName __name_GetBoundingCylinder;
-    /// <summary>
-    /// Function: GetBoundingCylinder
-    /// </summary>
     public unsafe override void GetBoundingCylinder(out float CollisionRadius, out float CollisionHeight)
     {
         if (__name_GetBoundingCylinder.Index == 0) __name_GetBoundingCylinder = new("GetBoundingCylinder");
@@ -2058,9 +2016,6 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     private static BmSDK.Function __fn_SetPushesRigidBodies;
-    /// <summary>
-    /// Function: SetPushesRigidBodies
-    /// </summary>
     public unsafe virtual void SetPushesRigidBodies(bool NewPush)
     {
         if (__fn_SetPushesRigidBodies?.IsValid != true) __fn_SetPushesRigidBodies = this.FindFunction("SetPushesRigidBodies", true);
@@ -2079,9 +2034,6 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     private static BmSDK.Function __fn_ForceCrouch;
-    /// <summary>
-    /// Function: ForceCrouch
-    /// </summary>
     public unsafe virtual void ForceCrouch()
     {
         if (__fn_ForceCrouch?.IsValid != true) __fn_ForceCrouch = this.FindFunction("ForceCrouch", true);
@@ -2099,9 +2051,6 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     private static BmSDK.Function __fn_ReachedDestination;
-    /// <summary>
-    /// Function: ReachedDestination
-    /// </summary>
     public unsafe virtual bool ReachedDestination(BmSDK.Engine.Actor Goal)
     {
         if (__fn_ReachedDestination?.IsValid != true) __fn_ReachedDestination = this.FindFunction("ReachedDestination", true);
@@ -2120,9 +2069,6 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     private static BmSDK.Function __fn_SetAnchor;
-    /// <summary>
-    /// Function: SetAnchor
-    /// </summary>
     public unsafe virtual void SetAnchor(BmSDK.Engine.NavigationPoint NewAnchor)
     {
         if (__fn_SetAnchor?.IsValid != true) __fn_SetAnchor = this.FindFunction("SetAnchor", true);
@@ -2142,8 +2088,11 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
 
     private static BmSDK.Function __fn_SetRemoteViewPitch;
     /// <summary>
-    /// Function: SetRemoteViewPitch
+    /// Set Pawn ViewPitch, so we can see where remote clients are looking.
     /// </summary>
+    /// <param name="NewRemoteViewPitch">
+    /// Pitch component to replicate to remote (non owned) clients.
+    /// </param>
     public unsafe virtual void SetRemoteViewPitch(int NewRemoteViewPitch)
     {
         if (__fn_SetRemoteViewPitch?.IsValid != true) __fn_SetRemoteViewPitch = this.FindFunction("SetRemoteViewPitch", true);
@@ -2163,7 +2112,9 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
 
     private static BmSDK.Function __fn_IsValidEnemyTargetFor;
     /// <summary>
-    /// Function: IsValidEnemyTargetFor
+    /// returns if we are a valid enemy for PRI
+    /// checks things like whether we're alive, teammates, etc
+    /// works on clients and servers
     /// </summary>
     public unsafe virtual bool IsValidEnemyTargetFor(BmSDK.Engine.PlayerReplicationInfo PRI, bool bNoPRIisEnemy)
     {
@@ -2185,7 +2136,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
 
     private static BmSDK.FName __name_ReplicatedEvent;
     /// <summary>
-    /// Function: ReplicatedEvent
+    /// Check on various replicated data and act accordingly.
     /// </summary>
     public unsafe override void ReplicatedEvent(BmSDK.FName VarName)
     {
@@ -2199,7 +2150,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
 
     private static BmSDK.FName __name_SetSkelControlScale;
     /// <summary>
-    /// Function: SetSkelControlScale
+    /// Called each frame by Matinee to update the scaling on a SkelControl.
     /// </summary>
     public unsafe override void SetSkelControlScale(BmSDK.FName SkelControlName, float Scale)
     {
@@ -2214,7 +2165,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
 
     private static BmSDK.FName __name_SetMorphWeight;
     /// <summary>
-    /// Function: SetMorphWeight
+    /// Called each frame by Matinee to update the weight of a particular MorphNodeWeight.
     /// </summary>
     public unsafe override void SetMorphWeight(BmSDK.FName MorphNodeName, float MorphWeight)
     {
@@ -2229,7 +2180,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
 
     private static BmSDK.FName __name_GetActorFaceFXAsset;
     /// <summary>
-    /// Function: GetActorFaceFXAsset
+    /// Used by Matinee in-game to mount FaceFXAnimSets before playing animations.
     /// </summary>
     public unsafe override BmSDK.Engine.FaceFXAsset GetActorFaceFXAsset()
     {
@@ -2241,9 +2192,6 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     private static BmSDK.FName __name_IsInConversation;
-    /// <summary>
-    /// Function: IsInConversation
-    /// </summary>
     public unsafe virtual bool IsInConversation()
     {
         if (__name_IsInConversation.Index == 0) __name_IsInConversation = new("IsInConversation");
@@ -2261,9 +2209,6 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     private static BmSDK.FName __name_IsEmoting;
-    /// <summary>
-    /// Function: IsEmoting
-    /// </summary>
     public unsafe virtual bool IsEmoting()
     {
         if (__name_IsEmoting.Index == 0) __name_IsEmoting = new("IsEmoting");
@@ -2274,9 +2219,6 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     private static BmSDK.FName __name_IsSpeaking;
-    /// <summary>
-    /// Function: IsSpeaking
-    /// </summary>
     public unsafe virtual bool IsSpeaking()
     {
         if (__name_IsSpeaking.Index == 0) __name_IsSpeaking = new("IsSpeaking");
@@ -2295,7 +2237,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
 
     private static BmSDK.Function __fn_OnPlayFaceFXAnim;
     /// <summary>
-    /// Function: OnPlayFaceFXAnim
+    /// Function for handling the SeqAct_PlayFaceFXAnim Kismet action working on this Actor.
     /// </summary>
     public unsafe virtual void OnPlayFaceFXAnim(BmSDK.Engine.SeqAct_PlayFaceFXAnim inAction)
     {
@@ -2309,7 +2251,8 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
 
     private static BmSDK.FName __name_CanActorPlayFaceFXAnim;
     /// <summary>
-    /// Function: CanActorPlayFaceFXAnim
+    /// Returns FALSE??? if Actor can play facefx
+    /// Implement in sub-class.
     /// </summary>
     public unsafe override bool CanActorPlayFaceFXAnim()
     {
@@ -2322,7 +2265,8 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
 
     private static BmSDK.FName __name_IsActorPlayingFaceFXAnim;
     /// <summary>
-    /// Function: IsActorPlayingFaceFXAnim
+    /// Returns TRUE if Actor is playing a FaceFX anim.
+    /// Implement in sub-class.
     /// </summary>
     public unsafe override bool IsActorPlayingFaceFXAnim()
     {
@@ -2335,7 +2279,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
 
     private static BmSDK.FName __name_StopActorFaceFXAnim;
     /// <summary>
-    /// Function: StopActorFaceFXAnim
+    /// Stop any matinee FaceFX animations on this Actor.
     /// </summary>
     public unsafe override void StopActorFaceFXAnim()
     {
@@ -2348,7 +2292,8 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
 
     private static BmSDK.FName __name_PlayActorFaceFXAnim;
     /// <summary>
-    /// Function: PlayActorFaceFXAnim
+    /// Play FaceFX animations on this Actor.
+    /// Returns TRUE if succeeded, if failed, a log warning will be issued.
     /// </summary>
     public unsafe override bool PlayActorFaceFXAnim(BmSDK.Engine.FaceFXAnimSet AnimSet, BmSDK.FString GroupName, BmSDK.FString SeqName, BmSDK.Engine.RDialogueEvent DialogueEvent)
     {
@@ -2364,9 +2309,6 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     private static BmSDK.FName __name_MAT_FinishAIGroup;
-    /// <summary>
-    /// Function: MAT_FinishAIGroup
-    /// </summary>
     public unsafe virtual void MAT_FinishAIGroup()
     {
         if (__name_MAT_FinishAIGroup.Index == 0) __name_MAT_FinishAIGroup = new("MAT_FinishAIGroup");
@@ -2377,9 +2319,6 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     private static BmSDK.Function __fn_MAT_BeginAIGroup;
-    /// <summary>
-    /// Function: MAT_BeginAIGroup
-    /// </summary>
     public unsafe virtual void MAT_BeginAIGroup(System.Numerics.Vector3 StartLoc, BmSDK.Rotator StartRot)
     {
         if (__fn_MAT_BeginAIGroup?.IsValid != true) __fn_MAT_BeginAIGroup = this.FindFunction("MAT_BeginAIGroup", true);
@@ -2393,8 +2332,12 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
 
     private static BmSDK.FName __name_InterpolationFinished;
     /// <summary>
-    /// Function: InterpolationFinished
+    /// called when a SeqAct_Interp action finished interpolating this Actor
+    /// <br/>Note: this function is called on clients for actors that are interpolated clientside via MatineeActor
     /// </summary>
+    /// <param name="InterpAction">
+    /// the SeqAct_Interp that was affecting the Actor
+    /// </param>
     public unsafe override void InterpolationFinished(BmSDK.Engine.SeqAct_Interp InterpAction)
     {
         if (__name_InterpolationFinished.Index == 0) __name_InterpolationFinished = new("InterpolationFinished");
@@ -2407,8 +2350,12 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
 
     private static BmSDK.FName __name_InterpolationStarted;
     /// <summary>
-    /// Function: InterpolationStarted
+    /// called when a SeqAct_Interp action starts interpolating this Actor via matinee
+    /// <br/>Note: this function is called on clients for actors that are interpolated clientside via MatineeActor
     /// </summary>
+    /// <param name="InterpAction">
+    /// the SeqAct_Interp that is affecting the Actor
+    /// </param>
     public unsafe override void InterpolationStarted(BmSDK.Engine.SeqAct_Interp InterpAction, BmSDK.Engine.InterpGroupInst GroupInst)
     {
         if (__name_InterpolationStarted.Index == 0) __name_InterpolationStarted = new("InterpolationStarted");
@@ -2421,9 +2368,6 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     private static BmSDK.Function __fn_MAT_SetSkelControlScale;
-    /// <summary>
-    /// Function: MAT_SetSkelControlScale
-    /// </summary>
     public unsafe virtual void MAT_SetSkelControlScale(BmSDK.FName SkelControlName, float Scale)
     {
         if (__fn_MAT_SetSkelControlScale?.IsValid != true) __fn_MAT_SetSkelControlScale = this.FindFunction("MAT_SetSkelControlScale", true);
@@ -2443,9 +2387,6 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     private static BmSDK.Function __fn_MAT_SetMorphWeight;
-    /// <summary>
-    /// Function: MAT_SetMorphWeight
-    /// </summary>
     public unsafe virtual void MAT_SetMorphWeight(BmSDK.FName MorphNodeName, float MorphWeight)
     {
         if (__fn_MAT_SetMorphWeight?.IsValid != true) __fn_MAT_SetMorphWeight = this.FindFunction("MAT_SetMorphWeight", true);
@@ -2466,7 +2407,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
 
     private static BmSDK.Function __fn_MAT_SetAnimPosition;
     /// <summary>
-    /// Function: MAT_SetAnimPosition
+    /// Update AnimTree from track info
     /// </summary>
     public unsafe virtual void MAT_SetAnimPosition(BmSDK.FName SlotName, int ChannelIndex, BmSDK.FName InAnimSeqName, float InPosition, bool bFireNotifies, bool bLooping, bool bEnableRootMotion)
     {
@@ -2493,7 +2434,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
 
     private static BmSDK.FName __name_SetAnimPosition;
     /// <summary>
-    /// Function: SetAnimPosition
+    /// Called each from while the Matinee action is running, with the desired sequence name and position we want to be at.
     /// </summary>
     public unsafe override void SetAnimPosition(BmSDK.FName SlotName, int ChannelIndex, BmSDK.FName InAnimSeqName, float InPosition, bool bFireNotifies, bool bLooping, bool bEnableRootMotion)
     {
@@ -2513,7 +2454,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
 
     private static BmSDK.Function __fn_MAT_FinishAnimControl;
     /// <summary>
-    /// Function: MAT_FinishAnimControl
+    /// End AnimControl. Release required AnimSets
     /// </summary>
     public unsafe virtual void MAT_FinishAnimControl(BmSDK.Engine.InterpGroup InInterpGroup)
     {
@@ -2534,7 +2475,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
 
     private static BmSDK.FName __name_FinishAnimControl;
     /// <summary>
-    /// Function: FinishAnimControl
+    /// Called when we are done with the AnimControl track.
     /// </summary>
     public unsafe override void FinishAnimControl(BmSDK.Engine.InterpGroup InInterpGroup)
     {
@@ -2548,7 +2489,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
 
     private static BmSDK.Function __fn_MAT_BeginAnimControl;
     /// <summary>
-    /// Function: MAT_BeginAnimControl
+    /// Start AnimControl. Add required AnimSets.
     /// </summary>
     public unsafe virtual void MAT_BeginAnimControl(BmSDK.Engine.InterpGroup InInterpGroup)
     {
@@ -2569,7 +2510,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
 
     private static BmSDK.FName __name_BeginAnimControl;
     /// <summary>
-    /// Function: BeginAnimControl
+    /// Called when we start an AnimControl track operating on this Actor. Supplied is the set of AnimSets we are going to want to play from.
     /// </summary>
     public unsafe override void BeginAnimControl(BmSDK.Engine.InterpGroup InInterpGroup)
     {
@@ -2582,9 +2523,6 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     private static BmSDK.Function __fn_RestoreAnimSetsToDefault;
-    /// <summary>
-    /// Function: RestoreAnimSetsToDefault
-    /// </summary>
     public unsafe virtual bool RestoreAnimSetsToDefault()
     {
         if (__fn_RestoreAnimSetsToDefault?.IsValid != true) __fn_RestoreAnimSetsToDefault = this.FindFunction("RestoreAnimSetsToDefault", true);
@@ -2596,7 +2534,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
 
     private static BmSDK.FName __name_AnimSetListUpdated;
     /// <summary>
-    /// Function: AnimSetListUpdated
+    /// Called after UpdateAnimSetList does its job
     /// </summary>
     public unsafe virtual void AnimSetListUpdated()
     {
@@ -2609,7 +2547,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
 
     private static BmSDK.FName __name_BuildScriptAnimSetList;
     /// <summary>
-    /// Function: BuildScriptAnimSetList
+    /// Build AnimSet list Script version, called by UpdateAnimSetList()
     /// </summary>
     public unsafe virtual void BuildScriptAnimSetList()
     {
@@ -2622,7 +2560,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
 
     private static BmSDK.Function __fn_UpdateAnimSetList;
     /// <summary>
-    /// Function: UpdateAnimSetList
+    /// Update list of AnimSets for this Pawn
     /// </summary>
     public unsafe virtual void UpdateAnimSetList()
     {
@@ -2642,7 +2580,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
 
     private static BmSDK.Function __fn_ClearAnimNodes;
     /// <summary>
-    /// Function: ClearAnimNodes
+    /// Remove references to the saved nodes
     /// </summary>
     public unsafe virtual void ClearAnimNodes()
     {
@@ -2655,7 +2593,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
 
     private static BmSDK.Function __fn_CacheAnimNodes;
     /// <summary>
-    /// Function: CacheAnimNodes
+    /// Save off commonly used nodes so the tree doesn't need to be iterated over often
     /// </summary>
     public unsafe virtual void CacheAnimNodes()
     {
@@ -2674,9 +2612,6 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     private static BmSDK.FName __name_PostInitAnimTree;
-    /// <summary>
-    /// Function: PostInitAnimTree
-    /// </summary>
     public unsafe override void PostInitAnimTree(BmSDK.Engine.SkeletalMeshComponent SkelComp)
     {
         if (__name_PostInitAnimTree.Index == 0) __name_PostInitAnimTree = new("PostInitAnimTree");
@@ -2689,7 +2624,9 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
 
     private static BmSDK.Function __fn_CheckDesiredRotation;
     /// <summary>
-    /// Function: CheckDesiredRotation
+    /// CheckDesiredRotation function
+    /// Check to see if DesiredRotation is met, and it need to be clear or not
+    /// This is called by physicsRotation to make sure it needs to be cleared
     /// </summary>
     public unsafe virtual void CheckDesiredRotation()
     {
@@ -2709,7 +2646,9 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
 
     private static BmSDK.Function __fn_ResetDesiredRotation;
     /// <summary>
-    /// Function: ResetDesiredRotation
+    /// ResetDesiredRotation function
+    /// Clear RotationRate/Flag to go back to default behavior
+    /// Unless it's locked.
     /// </summary>
     public unsafe virtual void ResetDesiredRotation()
     {
@@ -2729,8 +2668,23 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
 
     private static BmSDK.Function __fn_SetDesiredRotation;
     /// <summary>
-    /// Function: SetDesiredRotation
+    /// SetDesiredRotation function
     /// </summary>
+    /// <param name="TargetDesiredRotation">
+    /// DesiredRotation you want
+    /// </param>
+    /// <param name="InLockDesiredRotation">
+    /// I'd like to lock up DesiredRotation, please nobody else can touch it until I say it's done
+    /// </param>
+    /// <param name="InUnlockWhenReached">
+    /// When you lock, set this to TRUE if you want it to be auto Unlock when reached desired rotation
+    /// </param>
+    /// <param name="InterpolationTime">
+    /// Give interpolation time to get to the desired rotation - Ignore default RotationRate, but use this to get there
+    /// </param>
+    /// <returns>
+    /// TRUE if properly set, otherwise, return FALSE
+    /// </returns>
     public unsafe virtual bool SetDesiredRotation(BmSDK.Rotator TargetDesiredRotation, bool InLockDesiredRotation = default, bool InUnlockWhenReached = default, float InterpolationTime = default, bool bResetRotationRate = default)
     {
         if (__fn_SetDesiredRotation?.IsValid != true) __fn_SetDesiredRotation = this.FindFunction("SetDesiredRotation", true);
@@ -2752,14 +2706,11 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 28);
     }
 
-    /// <summary>
-    /// Struct: FScalarParameterInterpStruct
-    /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 20)]
     public partial record struct FScalarParameterInterpStruct
     {
         /// <summary>
-        /// NameProperty: ParameterName
+        /// Name of parameter to change
         /// </summary>
         public unsafe BmSDK.FName ParameterName
         {
@@ -2768,7 +2719,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
         }
 
         /// <summary>
-        /// FloatProperty: ParameterValue
+        /// Desired Parameter Value
         /// </summary>
         public unsafe float ParameterValue
         {
@@ -2777,7 +2728,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
         }
 
         /// <summary>
-        /// FloatProperty: InterpTime
+        /// Desired Interpolation Time
         /// </summary>
         public unsafe float InterpTime
         {
@@ -2786,7 +2737,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
         }
 
         /// <summary>
-        /// FloatProperty: WarmupTime
+        /// Time before interpolation starts
         /// </summary>
         public unsafe float WarmupTime
         {
@@ -2796,7 +2747,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     /// <summary>
-    /// Enum: EPathSearchType
+    /// AI basics.
     /// </summary>
     public enum EPathSearchType : byte
     {
@@ -2807,27 +2758,18 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
         PST_MAX = 4,
     }
 
-    /// <summary>
-    /// StructProperty: VfTable_IInterface_Speaker
-    /// </summary>
     public unsafe System.IntPtr VfTable_IInterface_Speaker
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<System.IntPtr>(Ptr + 428); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 428); }
     }
 
-    /// <summary>
-    /// FloatProperty: MaxStepHeight
-    /// </summary>
     public unsafe float MaxStepHeight
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 432); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 432); }
     }
 
-    /// <summary>
-    /// FloatProperty: MaxJumpHeight
-    /// </summary>
     public unsafe float MaxJumpHeight
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 436); }
@@ -2835,7 +2777,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     /// <summary>
-    /// FloatProperty: WalkableFloorZ
+    /// minimum z value for floor normal (if less, not a walkable floor for this pawn)
     /// </summary>
     public unsafe float WalkableFloorZ
     {
@@ -2844,7 +2786,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     /// <summary>
-    /// FloatProperty: LedgeCheckThreshold
+    /// Used in determining if pawn is going off ledge. If the ledge is "shorter" than this value then the pawn will be able to walk off it.
     /// </summary>
     public unsafe float LedgeCheckThreshold
     {
@@ -2852,14 +2794,11 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 444); }
     }
 
-    /// <summary>
-    /// StructProperty: PartialLedgeMoveDir
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 PartialLedgeMoveDir
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 448);
 
     /// <summary>
-    /// ObjectProperty: Controller
+    /// Controller currently possessing this Pawn
     /// </summary>
     public unsafe BmSDK.Engine.Controller Controller
     {
@@ -2868,7 +2807,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     /// <summary>
-    /// ObjectProperty: NextPawn
+    /// Chained pawn list
     /// </summary>
     public unsafe BmSDK.Engine.Pawn NextPawn
     {
@@ -2877,7 +2816,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     /// <summary>
-    /// FloatProperty: NetRelevancyTime
+    /// Used for cacheing net relevancy test
     /// </summary>
     public unsafe float NetRelevancyTime
     {
@@ -2885,18 +2824,12 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 468); }
     }
 
-    /// <summary>
-    /// ObjectProperty: LastRealViewer
-    /// </summary>
     public unsafe BmSDK.Engine.PlayerController LastRealViewer
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.PlayerController>(Ptr + 472); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 472); }
     }
 
-    /// <summary>
-    /// ObjectProperty: LastViewer
-    /// </summary>
     public unsafe BmSDK.Engine.Actor LastViewer
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Actor>(Ptr + 476); }
@@ -2904,7 +2837,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     /// <summary>
-    /// BoolProperty: bScriptTickSpecial
+    /// If true, call the script TickSpecial() event.
     /// </summary>
     public unsafe bool bScriptTickSpecial
     {
@@ -2913,7 +2846,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     /// <summary>
-    /// BoolProperty: bUpAndOut
+    /// used by swimming
     /// </summary>
     public unsafe bool bUpAndOut
     {
@@ -2922,7 +2855,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     /// <summary>
-    /// BoolProperty: bIsWalking
+    /// currently walking (can't jump, affects animations)
     /// </summary>
     public unsafe bool bIsWalking
     {
@@ -2931,7 +2864,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     /// <summary>
-    /// BoolProperty: bWantsToCrouch
+    /// if true crouched (physics will automatically reduce collision height to CrouchHeight)
     /// </summary>
     public unsafe bool bWantsToCrouch
     {
@@ -2940,7 +2873,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     /// <summary>
-    /// BoolProperty: bIsCrouched
+    /// set by physics to specify that pawn is currently crouched
     /// </summary>
     public unsafe bool bIsCrouched
     {
@@ -2949,7 +2882,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     /// <summary>
-    /// BoolProperty: bTryToUncrouch
+    /// when auto-crouch during movement, continually try to uncrouch
     /// </summary>
     public unsafe bool bTryToUncrouch
     {
@@ -2958,7 +2891,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     /// <summary>
-    /// BoolProperty: bCanCrouch
+    /// if true, this pawn is capable of crouching
     /// </summary>
     public unsafe bool bCanCrouch
     {
@@ -2967,7 +2900,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     /// <summary>
-    /// BoolProperty: bCrawler
+    /// crawling - pitch and roll based on surface pawn is on
     /// </summary>
     public unsafe bool bCrawler
     {
@@ -2976,7 +2909,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     /// <summary>
-    /// BoolProperty: bReducedSpeed
+    /// Used by movement natives to slow pawn as it reaches its destination to prevent overshooting
     /// </summary>
     public unsafe bool bReducedSpeed
     {
@@ -2984,9 +2917,6 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 480); var newMask = value ? (currentMask | 256) : (currentMask & ~256); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 480); }
     }
 
-    /// <summary>
-    /// BoolProperty: bJumpCapable
-    /// </summary>
     public unsafe bool bJumpCapable
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 480) & 512) != 0; }
@@ -2994,7 +2924,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     /// <summary>
-    /// BoolProperty: bCanJump
+    /// movement capabilities - used by AI
     /// </summary>
     public unsafe bool bCanJump
     {
@@ -3002,45 +2932,30 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 480); var newMask = value ? (currentMask | 1024) : (currentMask & ~1024); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 480); }
     }
 
-    /// <summary>
-    /// BoolProperty: bCanWalk
-    /// </summary>
     public unsafe bool bCanWalk
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 480) & 2048) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 480); var newMask = value ? (currentMask | 2048) : (currentMask & ~2048); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 480); }
     }
 
-    /// <summary>
-    /// BoolProperty: bCanSwim
-    /// </summary>
     public unsafe bool bCanSwim
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 480) & 4096) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 480); var newMask = value ? (currentMask | 4096) : (currentMask & ~4096); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 480); }
     }
 
-    /// <summary>
-    /// BoolProperty: bCanFly
-    /// </summary>
     public unsafe bool bCanFly
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 480) & 8192) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 480); var newMask = value ? (currentMask | 8192) : (currentMask & ~8192); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 480); }
     }
 
-    /// <summary>
-    /// BoolProperty: bCanClimbLadders
-    /// </summary>
     public unsafe bool bCanClimbLadders
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 480) & 16384) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 480); var newMask = value ? (currentMask | 16384) : (currentMask & ~16384); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 480); }
     }
 
-    /// <summary>
-    /// BoolProperty: bCanStrafe
-    /// </summary>
     public unsafe bool bCanStrafe
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 480) & 32768) != 0; }
@@ -3048,7 +2963,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     /// <summary>
-    /// BoolProperty: bAvoidLedges
+    /// don't get too close to ledges
     /// </summary>
     public unsafe bool bAvoidLedges
     {
@@ -3057,7 +2972,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     /// <summary>
-    /// BoolProperty: bStopAtLedges
+    /// if bAvoidLedges and bStopAtLedges, Pawn doesn't try to walk along the edge at all
     /// </summary>
     public unsafe bool bStopAtLedges
     {
@@ -3066,7 +2981,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     /// <summary>
-    /// BoolProperty: bAllowLedgeOverhang
+    /// if TRUE then allow the pawn to hang off ledges based on the cylinder extent
     /// </summary>
     public unsafe bool bAllowLedgeOverhang
     {
@@ -3075,7 +2990,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     /// <summary>
-    /// BoolProperty: bPartiallyOverLedge
+    /// if TRUE pawn was over a ledge without falling, allows us to handle case if player stops
     /// </summary>
     public unsafe bool bPartiallyOverLedge
     {
@@ -3084,7 +2999,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     /// <summary>
-    /// BoolProperty: bSimulateGravity
+    /// simulate gravity for this pawn on network clients when predicting position (true if pawn is walking or falling)
     /// </summary>
     public unsafe bool bSimulateGravity
     {
@@ -3093,7 +3008,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     /// <summary>
-    /// BoolProperty: bIgnoreForces
+    /// if true, not affected by external forces
     /// </summary>
     public unsafe bool bIgnoreForces
     {
@@ -3102,7 +3017,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     /// <summary>
-    /// BoolProperty: bCanWalkOffLedges
+    /// Can still fall off ledges, even when walking (for Player Controlled pawns)
     /// </summary>
     public unsafe bool bCanWalkOffLedges
     {
@@ -3111,7 +3026,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     /// <summary>
-    /// BoolProperty: bCanBeBaseForPawns
+    /// all your 'base', are belong to us
     /// </summary>
     public unsafe bool bCanBeBaseForPawns
     {
@@ -3120,7 +3035,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     /// <summary>
-    /// BoolProperty: bSimGravityDisabled
+    /// used on network clients
     /// </summary>
     public unsafe bool bSimGravityDisabled
     {
@@ -3129,7 +3044,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     /// <summary>
-    /// BoolProperty: bDirectHitWall
+    /// always call pawn hitwall directly (no controller notifyhitwall)
     /// </summary>
     public unsafe bool bDirectHitWall
     {
@@ -3138,7 +3053,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     /// <summary>
-    /// BoolProperty: bPushesRigidBodies
+    /// Will do a check to find nearby PHYS_RigidBody actors and will give them a 'soft' push.
     /// </summary>
     public unsafe bool bPushesRigidBodies
     {
@@ -3147,7 +3062,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     /// <summary>
-    /// BoolProperty: bForceFloorCheck
+    /// force the pawn in PHYS_Walking to do a check for a valid floor even if he hasn't moved. Cleared after next floor check.
     /// </summary>
     public unsafe bool bForceFloorCheck
     {
@@ -3156,7 +3071,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     /// <summary>
-    /// BoolProperty: bForceKeepAnchor
+    /// Force ValidAnchor function to accept any non-NULL anchor as valid (used to override when we want to set anchor for path finding)
     /// </summary>
     public unsafe bool bForceKeepAnchor
     {
@@ -3164,9 +3079,6 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 480); var newMask = value ? (currentMask | 268435456) : (currentMask & ~268435456); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 480); }
     }
 
-    /// <summary>
-    /// BoolProperty: bRootMotionOverridesFallingXY
-    /// </summary>
     public unsafe bool bRootMotionOverridesFallingXY
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 480) & 536870912) != 0; }
@@ -3174,7 +3086,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     /// <summary>
-    /// BoolProperty: bCanMantle
+    /// can this pawn mantle over cover
     /// </summary>
     public unsafe bool bCanMantle
     {
@@ -3183,7 +3095,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     /// <summary>
-    /// BoolProperty: bCanClimbUp
+    /// can this pawn climb up cover wall
     /// </summary>
     public unsafe bool bCanClimbUp
     {
@@ -3192,7 +3104,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     /// <summary>
-    /// BoolProperty: bCanClimbCeilings
+    /// can this pawn climb ceiling nodes
     /// </summary>
     public unsafe bool bCanClimbCeilings
     {
@@ -3201,7 +3113,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     /// <summary>
-    /// BoolProperty: bCanSwatTurn
+    /// can this pawn swat turn between cover
     /// </summary>
     public unsafe bool bCanSwatTurn
     {
@@ -3210,7 +3122,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     /// <summary>
-    /// BoolProperty: bCanLeap
+    /// can this pawn use LeapReachSpec
     /// </summary>
     public unsafe bool bCanLeap
     {
@@ -3219,7 +3131,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     /// <summary>
-    /// BoolProperty: bCanCoverSlip
+    /// can this pawn coverslip
     /// </summary>
     public unsafe bool bCanCoverSlip
     {
@@ -3228,7 +3140,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     /// <summary>
-    /// BoolProperty: bDisplayPathErrors
+    /// if set, display "MAP HAS PATHING ERRORS" and message in the log when a Pawn fails a full path search
     /// </summary>
     public unsafe bool bDisplayPathErrors
     {
@@ -3237,7 +3149,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     /// <summary>
-    /// BoolProperty: bCanPickupInventory
+    /// if true, will pickup inventory when touching pickup actors
     /// </summary>
     public unsafe bool bCanPickupInventory
     {
@@ -3246,7 +3158,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     /// <summary>
-    /// BoolProperty: bAmbientCreature
+    /// AIs will ignore me
     /// </summary>
     public unsafe bool bAmbientCreature
     {
@@ -3255,7 +3167,8 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     /// <summary>
-    /// BoolProperty: bLOSHearing
+    /// can hear sounds from line-of-sight sources (which are close enough to hear)
+    /// bLOSHearing=true is like UT/Unreal hearing
     /// </summary>
     public unsafe bool bLOSHearing
     {
@@ -3264,7 +3177,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     /// <summary>
-    /// BoolProperty: bMuffledHearing
+    /// can hear sounds through walls (but muffled - sound distance increased to double plus 4x the distance through walls
     /// </summary>
     public unsafe bool bMuffledHearing
     {
@@ -3273,7 +3186,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     /// <summary>
-    /// BoolProperty: bDontPossess
+    /// if true, Pawn won't be possessed at game start
     /// </summary>
     public unsafe bool bDontPossess
     {
@@ -3282,7 +3195,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     /// <summary>
-    /// BoolProperty: bRollToDesired
+    /// Update roll when turning to desired rotation (normally false)
     /// </summary>
     public unsafe bool bRollToDesired
     {
@@ -3291,7 +3204,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     /// <summary>
-    /// BoolProperty: bStationary
+    /// pawn can't move
     /// </summary>
     public unsafe bool bStationary
     {
@@ -3300,7 +3213,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     /// <summary>
-    /// BoolProperty: bCachedRelevant
+    /// network relevancy caching flag
     /// </summary>
     public unsafe bool bCachedRelevant
     {
@@ -3309,7 +3222,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     /// <summary>
-    /// BoolProperty: bNoWeaponFiring
+    /// TRUE indicates that weapon firing is disabled for this pawn
     /// </summary>
     public unsafe bool bNoWeaponFiring
     {
@@ -3318,7 +3231,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     /// <summary>
-    /// BoolProperty: bModifyReachSpecCost
+    /// pawn should call virtual function to modify reach spec costs
     /// </summary>
     public unsafe bool bModifyReachSpecCost
     {
@@ -3327,7 +3240,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     /// <summary>
-    /// BoolProperty: bModifyNavPointDest
+    /// pawn should call virtual function to modify destination location when moving to nav point
     /// </summary>
     public unsafe bool bModifyNavPointDest
     {
@@ -3336,7 +3249,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     /// <summary>
-    /// BoolProperty: bPathfindsAsVehicle
+    /// set if Pawn counts as a vehicle for pathfinding checks (so don't use bBlockedForVehicles nodes, etc)
     /// </summary>
     public unsafe bool bPathfindsAsVehicle
     {
@@ -3345,7 +3258,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     /// <summary>
-    /// BoolProperty: bRunPhysicsWithNoController
+    /// When there is no Controller, Walking Physics abort and force a velocity and acceleration of 0. Set this to TRUE to override.
     /// </summary>
     public unsafe bool bRunPhysicsWithNoController
     {
@@ -3354,7 +3267,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     /// <summary>
-    /// BoolProperty: bForceMaxAccel
+    /// ignores Acceleration component, and forces max AccelRate to drive Pawn at full velocity.
     /// </summary>
     public unsafe bool bForceMaxAccel
     {
@@ -3363,7 +3276,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     /// <summary>
-    /// BoolProperty: bLimitFallAccel
+    /// should acceleration be limited (by a factor of GroundSpeed and AirControl) when in PHYS_Falling?
     /// </summary>
     public unsafe bool bLimitFallAccel
     {
@@ -3372,7 +3285,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     /// <summary>
-    /// BoolProperty: bReplicateHealthToAll
+    /// if true, replicate this Pawn's health to all clients; otherwise, only if owned by or ViewTarget of a client
     /// </summary>
     public unsafe bool bReplicateHealthToAll
     {
@@ -3381,7 +3294,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     /// <summary>
-    /// BoolProperty: bForceRMVelocity
+    /// this flag forces APawn::CalcVelocity() to just use RMVelocity directly
     /// </summary>
     public unsafe bool bForceRMVelocity
     {
@@ -3390,7 +3303,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     /// <summary>
-    /// BoolProperty: bForceRegularVelocity
+    /// this flag forces APawn::CalcVelocity() to never use root motion derived velocity
     /// </summary>
     public unsafe bool bForceRegularVelocity
     {
@@ -3399,7 +3312,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     /// <summary>
-    /// BoolProperty: bPlayedDeath
+    /// set when death animation has been played (used in network games)
     /// </summary>
     public unsafe bool bPlayedDeath
     {
@@ -3408,7 +3321,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     /// <summary>
-    /// BoolProperty: bDesiredRotationSet
+    /// DesiredRotation is set by somebody - Pawn's default behavior (using direction for desiredrotation) does not work
     /// </summary>
     public unsafe bool bDesiredRotationSet
     {
@@ -3417,7 +3330,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     /// <summary>
-    /// BoolProperty: bLockDesiredRotation
+    /// Do not overwrite current DesiredRotation
     /// </summary>
     public unsafe bool bLockDesiredRotation
     {
@@ -3426,7 +3339,9 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     /// <summary>
-    /// BoolProperty: bUnlockWhenReached
+    /// Unlock DesiredRotation when Reached to the destination
+    /// This is used when bLockDesiredRotation=TRUE
+    /// This will set bLockDesiredRotation = FALSE when reached to DesiredRotation
     /// </summary>
     public unsafe bool bUnlockWhenReached
     {
@@ -3434,36 +3349,24 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 484); var newMask = value ? (currentMask | 67108864) : (currentMask & ~67108864); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 484); }
     }
 
-    /// <summary>
-    /// BoolProperty: bCanTraverse
-    /// </summary>
     public unsafe bool bCanTraverse
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 484) & 134217728) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 484); var newMask = value ? (currentMask | 134217728) : (currentMask & ~134217728); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 484); }
     }
 
-    /// <summary>
-    /// BoolProperty: bUseSimplePhysWalking
-    /// </summary>
     public unsafe bool bUseSimplePhysWalking
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 484) & 268435456) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 484); var newMask = value ? (currentMask | 268435456) : (currentMask & ~268435456); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 484); }
     }
 
-    /// <summary>
-    /// BoolProperty: bUseComplexStepUpCode
-    /// </summary>
     public unsafe bool bUseComplexStepUpCode
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 484) & 536870912) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 484); var newMask = value ? (currentMask | 536870912) : (currentMask & ~536870912); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 484); }
     }
 
-    /// <summary>
-    /// BoolProperty: bIsBatman
-    /// </summary>
     public unsafe bool bIsBatman
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 484) & 1073741824) != 0; }
@@ -3471,7 +3374,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     /// <summary>
-    /// BoolProperty: bNeedsBaseTickedFirst
+    /// Controls whether the pawn needs the base ticked before this one can be ticked
     /// </summary>
     public unsafe bool bNeedsBaseTickedFirst
     {
@@ -3480,7 +3383,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     /// <summary>
-    /// BoolProperty: bRootMotionFromInterpCurve
+    /// NOTE: Currently assumes blending isn't altering the root bone
     /// </summary>
     public unsafe bool bRootMotionFromInterpCurve
     {
@@ -3489,7 +3392,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     /// <summary>
-    /// BoolProperty: bDebugShowCameraLocation
+    /// debug
     /// </summary>
     public unsafe bool bDebugShowCameraLocation
     {
@@ -3497,9 +3400,6 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 488); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 488); }
     }
 
-    /// <summary>
-    /// BoolProperty: bAllowSlideOffEdges
-    /// </summary>
     public unsafe bool bAllowSlideOffEdges
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 488) & 4) != 0; }
@@ -3507,7 +3407,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     /// <summary>
-    /// ByteProperty: WalkingPhysics
+    /// Physics to use when walking. Typically set to PHYS_Walking or PHYS_NavMeshWalking
     /// </summary>
     public unsafe BmSDK.Engine.Actor.EPhysics WalkingPhysics
     {
@@ -3515,9 +3415,6 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 492); }
     }
 
-    /// <summary>
-    /// ByteProperty: PathSearchType
-    /// </summary>
     public unsafe BmSDK.Engine.Pawn.EPathSearchType PathSearchType
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Pawn.EPathSearchType>(Ptr + 493); }
@@ -3525,7 +3422,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     /// <summary>
-    /// ByteProperty: RemoteViewPitch
+    /// replicated to we can see where remote clients are looking
     /// </summary>
     public unsafe byte RemoteViewPitch
     {
@@ -3534,7 +3431,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     /// <summary>
-    /// ByteProperty: FlashCount
+    /// increased when weapon fires. 0 = not firing. 1 - 255 = firing
     /// </summary>
     public unsafe byte FlashCount
     {
@@ -3543,7 +3440,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     /// <summary>
-    /// ByteProperty: FiringMode
+    /// firing mode used when firing
     /// </summary>
     public unsafe byte FiringMode
     {
@@ -3552,7 +3449,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     /// <summary>
-    /// FloatProperty: UncrouchTime
+    /// when auto-crouch during movement, continually try to uncrouch once this decrements to zero
     /// </summary>
     public unsafe float UncrouchTime
     {
@@ -3561,7 +3458,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     /// <summary>
-    /// FloatProperty: CrouchHeight
+    /// CollisionHeight when crouching
     /// </summary>
     public unsafe float CrouchHeight
     {
@@ -3570,7 +3467,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     /// <summary>
-    /// FloatProperty: CrouchRadius
+    /// CollisionRadius when crouching
     /// </summary>
     public unsafe float CrouchRadius
     {
@@ -3579,7 +3476,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     /// <summary>
-    /// IntProperty: FullHeight
+    /// cached for pathfinding
     /// </summary>
     public unsafe int FullHeight
     {
@@ -3588,7 +3485,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     /// <summary>
-    /// FloatProperty: NonPreferredVehiclePathMultiplier
+    /// Pawn multiplies cost of NavigationPoints that don't have bPreferredVehiclePath set by this number
     /// </summary>
     public unsafe float NonPreferredVehiclePathMultiplier
     {
@@ -3597,7 +3494,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     /// <summary>
-    /// ObjectProperty: PathConstraintList
+    /// List of search constraints for pathing
     /// </summary>
     public unsafe BmSDK.Engine.PathConstraint PathConstraintList
     {
@@ -3605,27 +3502,18 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 520); }
     }
 
-    /// <summary>
-    /// ObjectProperty: PathGoalList
-    /// </summary>
     public unsafe BmSDK.Engine.PathGoalEvaluator PathGoalList
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.PathGoalEvaluator>(Ptr + 524); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 524); }
     }
 
-    /// <summary>
-    /// FloatProperty: DesiredSpeed
-    /// </summary>
     public unsafe float DesiredSpeed
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 528); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 528); }
     }
 
-    /// <summary>
-    /// FloatProperty: MaxDesiredSpeed
-    /// </summary>
     public unsafe float MaxDesiredSpeed
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 532); }
@@ -3633,7 +3521,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     /// <summary>
-    /// FloatProperty: HearingThreshold
+    /// max distance at which a makenoise(1.0) loudness sound can be heard
     /// </summary>
     public unsafe float HearingThreshold
     {
@@ -3642,7 +3530,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     /// <summary>
-    /// FloatProperty: Alertness
+    /// -1 to 1 -&gt;Used within specific states for varying reaction to stimuli
     /// </summary>
     public unsafe float Alertness
     {
@@ -3651,7 +3539,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     /// <summary>
-    /// FloatProperty: SightRadius
+    /// Maximum seeing distance.
     /// </summary>
     public unsafe float SightRadius
     {
@@ -3660,7 +3548,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     /// <summary>
-    /// FloatProperty: PeripheralVision
+    /// Cosine of limits of peripheral vision.
     /// </summary>
     public unsafe float PeripheralVision
     {
@@ -3669,7 +3557,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     /// <summary>
-    /// FloatProperty: AvgPhysicsTime
+    /// Physics updating time monitoring (for AI monitoring reaching destinations)
     /// </summary>
     public unsafe float AvgPhysicsTime
     {
@@ -3678,7 +3566,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     /// <summary>
-    /// FloatProperty: Mass
+    /// Mass of this pawn.
     /// </summary>
     public unsafe float Mass
     {
@@ -3687,7 +3575,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     /// <summary>
-    /// FloatProperty: Buoyancy
+    /// Water buoyancy. A ratio (1.0 = neutral buoyancy, 0.0 = no buoyancy)
     /// </summary>
     public unsafe float Buoyancy
     {
@@ -3696,7 +3584,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     /// <summary>
-    /// FloatProperty: MeleeRange
+    /// Max range for melee attack (not including collision radii)
     /// </summary>
     public unsafe float MeleeRange
     {
@@ -3705,7 +3593,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     /// <summary>
-    /// ObjectProperty: Anchor
+    /// current nearest path;
     /// </summary>
     public unsafe BmSDK.Engine.NavigationPoint Anchor
     {
@@ -3714,7 +3602,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     /// <summary>
-    /// IntProperty: AnchorItem
+    /// Used to index into nav mesh polys
     /// </summary>
     public unsafe int AnchorItem
     {
@@ -3723,7 +3611,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     /// <summary>
-    /// ObjectProperty: LastAnchor
+    /// recent nearest path
     /// </summary>
     public unsafe BmSDK.Engine.NavigationPoint LastAnchor
     {
@@ -3732,7 +3620,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     /// <summary>
-    /// FloatProperty: FindAnchorFailedTime
+    /// last time a FindPath() attempt failed to find an anchor.
     /// </summary>
     public unsafe float FindAnchorFailedTime
     {
@@ -3741,7 +3629,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     /// <summary>
-    /// FloatProperty: LastValidAnchorTime
+    /// last time a valid anchor was found
     /// </summary>
     public unsafe float LastValidAnchorTime
     {
@@ -3750,7 +3638,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     /// <summary>
-    /// FloatProperty: DestinationOffset
+    /// used to vary destination over NavigationPoints
     /// </summary>
     public unsafe float DestinationOffset
     {
@@ -3759,7 +3647,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     /// <summary>
-    /// FloatProperty: NextPathRadius
+    /// radius of next path in route
     /// </summary>
     public unsafe float NextPathRadius
     {
@@ -3768,14 +3656,11 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     /// <summary>
-    /// StructProperty: SerpentineDir
+    /// serpentine direction
     /// </summary>
     public unsafe ref System.Numerics.Vector3 SerpentineDir
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 596);
 
-    /// <summary>
-    /// FloatProperty: SerpentineDist
-    /// </summary>
     public unsafe float SerpentineDist
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 608); }
@@ -3783,7 +3668,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     /// <summary>
-    /// FloatProperty: SerpentineTime
+    /// how long to stay straight before strafing again
     /// </summary>
     public unsafe float SerpentineTime
     {
@@ -3792,7 +3677,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     /// <summary>
-    /// FloatProperty: SpawnTime
+    /// worldinfo time when this pawn was spawned
     /// </summary>
     public unsafe float SpawnTime
     {
@@ -3801,7 +3686,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     /// <summary>
-    /// IntProperty: MaxPitchLimit
+    /// limit on view pitching
     /// </summary>
     public unsafe int MaxPitchLimit
     {
@@ -3810,7 +3695,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     /// <summary>
-    /// FloatProperty: GroundSpeed
+    /// The maximum ground speed.
     /// </summary>
     public unsafe float GroundSpeed
     {
@@ -3819,7 +3704,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     /// <summary>
-    /// FloatProperty: WaterSpeed
+    /// The maximum swimming speed.
     /// </summary>
     public unsafe float WaterSpeed
     {
@@ -3828,7 +3713,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     /// <summary>
-    /// FloatProperty: AirSpeed
+    /// The maximum flying speed.
     /// </summary>
     public unsafe float AirSpeed
     {
@@ -3837,7 +3722,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     /// <summary>
-    /// FloatProperty: LadderSpeed
+    /// Ladder climbing speed
     /// </summary>
     public unsafe float LadderSpeed
     {
@@ -3846,7 +3731,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     /// <summary>
-    /// FloatProperty: AccelRate
+    /// max acceleration rate
     /// </summary>
     public unsafe float AccelRate
     {
@@ -3855,7 +3740,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     /// <summary>
-    /// FloatProperty: JumpZ
+    /// vertical acceleration w/ jump
     /// </summary>
     public unsafe float JumpZ
     {
@@ -3864,7 +3749,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     /// <summary>
-    /// FloatProperty: OutofWaterZ
+    /// z velocity applied when pawn tries to get out of water
     /// </summary>
     public unsafe float OutofWaterZ
     {
@@ -3873,7 +3758,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     /// <summary>
-    /// FloatProperty: MaxOutOfWaterStepHeight
+    /// Maximum step height for getting out of water
     /// </summary>
     public unsafe float MaxOutOfWaterStepHeight
     {
@@ -3882,7 +3767,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     /// <summary>
-    /// FloatProperty: AirControl
+    /// amount of AirControl available to the pawn
     /// </summary>
     public unsafe float AirControl
     {
@@ -3891,7 +3776,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     /// <summary>
-    /// FloatProperty: WalkingPct
+    /// pct. of running speed that walking speed is
     /// </summary>
     public unsafe float WalkingPct
     {
@@ -3900,7 +3785,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     /// <summary>
-    /// FloatProperty: MovementSpeedModifier
+    /// a modifier that can be used to override the movement speed.
     /// </summary>
     public unsafe float MovementSpeedModifier
     {
@@ -3909,7 +3794,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     /// <summary>
-    /// FloatProperty: CrouchedPct
+    /// pct. of running speed that crouched walking speed is
     /// </summary>
     public unsafe float CrouchedPct
     {
@@ -3918,7 +3803,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     /// <summary>
-    /// FloatProperty: MaxFallSpeed
+    /// max speed pawn can land without taking damage
     /// </summary>
     public unsafe float MaxFallSpeed
     {
@@ -3927,7 +3812,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     /// <summary>
-    /// FloatProperty: AIMaxFallSpeedFactor
+    /// AI will take paths that require a landing velocity less than (MaxFallSpeed * AIMaxFallSpeedFactor)
     /// </summary>
     public unsafe float AIMaxFallSpeedFactor
     {
@@ -3936,7 +3821,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     /// <summary>
-    /// FloatProperty: BaseEyeHeight
+    /// Base eye height above collision center.
     /// </summary>
     public unsafe float BaseEyeHeight
     {
@@ -3945,7 +3830,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     /// <summary>
-    /// FloatProperty: EyeHeight
+    /// Current eye height, adjusted for bobbing and stairs.
     /// </summary>
     public unsafe float EyeHeight
     {
@@ -3954,13 +3839,13 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     /// <summary>
-    /// StructProperty: Floor
+    /// Normal of floor pawn is standing on (only used by PHYS_Spider and PHYS_Walking)
     /// </summary>
     public unsafe ref System.Numerics.Vector3 Floor
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 688);
 
     /// <summary>
-    /// FloatProperty: SplashTime
+    /// time of last splash
     /// </summary>
     public unsafe float SplashTime
     {
@@ -3969,7 +3854,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     /// <summary>
-    /// ObjectProperty: HeadVolume
+    /// physics volume of head
     /// </summary>
     public unsafe BmSDK.Engine.PhysicsVolume HeadVolume
     {
@@ -3978,7 +3863,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     /// <summary>
-    /// IntProperty: Health
+    /// amount of health this Pawn has
     /// </summary>
     public unsafe int Health
     {
@@ -3987,7 +3872,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     /// <summary>
-    /// IntProperty: HealthMax
+    /// normal maximum health of Pawn - defaults to default.Health unless explicitly set otherwise
     /// </summary>
     public unsafe int HealthMax
     {
@@ -3996,7 +3881,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     /// <summary>
-    /// FloatProperty: BreathTime
+    /// used for getting BreathTimer() messages (for no air, etc.)
     /// </summary>
     public unsafe float BreathTime
     {
@@ -4005,7 +3890,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     /// <summary>
-    /// FloatProperty: UnderWaterTime
+    /// how much time pawn can go without air (in seconds)
     /// </summary>
     public unsafe float UnderWaterTime
     {
@@ -4014,7 +3899,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     /// <summary>
-    /// FloatProperty: LastPainTime
+    /// last time pawn played a takehit animation (updated in PlayHit())
     /// </summary>
     public unsafe float LastPainTime
     {
@@ -4022,9 +3907,6 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 724); }
     }
 
-    /// <summary>
-    /// FloatProperty: KismetDeathDelayTime
-    /// </summary>
     public unsafe float KismetDeathDelayTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 728); }
@@ -4032,89 +3914,59 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     /// <summary>
-    /// StructProperty: RMVelocity
+    /// RootMotion derived velocity calculated by APawn::CalcVelocity() (used when replaying client moves in net games (since can't rely on animation when replaying moves))
     /// </summary>
     public unsafe ref System.Numerics.Vector3 RMVelocity
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 732);
 
-    /// <summary>
-    /// StructProperty: noise1spot
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 noise1spot
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 744);
 
-    /// <summary>
-    /// FloatProperty: noise1time
-    /// </summary>
     public unsafe float noise1time
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 756); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 756); }
     }
 
-    /// <summary>
-    /// ObjectProperty: noise1other
-    /// </summary>
     public unsafe BmSDK.Engine.Pawn noise1other
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Pawn>(Ptr + 760); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 760); }
     }
 
-    /// <summary>
-    /// FloatProperty: noise1loudness
-    /// </summary>
     public unsafe float noise1loudness
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 764); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 764); }
     }
 
-    /// <summary>
-    /// StructProperty: noise2spot
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 noise2spot
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 768);
 
-    /// <summary>
-    /// FloatProperty: noise2time
-    /// </summary>
     public unsafe float noise2time
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 780); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 780); }
     }
 
-    /// <summary>
-    /// ObjectProperty: noise2other
-    /// </summary>
     public unsafe BmSDK.Engine.Pawn noise2other
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Pawn>(Ptr + 784); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 784); }
     }
 
-    /// <summary>
-    /// FloatProperty: noise2loudness
-    /// </summary>
     public unsafe float noise2loudness
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 788); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 788); }
     }
 
-    /// <summary>
-    /// FloatProperty: SoundDampening
-    /// </summary>
     public unsafe float SoundDampening
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 792); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 792); }
     }
 
-    /// <summary>
-    /// FloatProperty: DamageScaling
-    /// </summary>
     public unsafe float DamageScaling
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 796); }
@@ -4122,7 +3974,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     /// <summary>
-    /// StrProperty: MenuName
+    /// Name used for this pawn type in menus (e.g. player selection)
     /// </summary>
     public unsafe BmSDK.FString MenuName
     {
@@ -4131,7 +3983,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     /// <summary>
-    /// ClassProperty: ControllerClass
+    /// default class to use when pawn is controlled by AI
     /// </summary>
     public unsafe BmSDK.Class ControllerClass
     {
@@ -4139,9 +3991,6 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 812); }
     }
 
-    /// <summary>
-    /// ObjectProperty: PlayerReplicationInfo
-    /// </summary>
     public unsafe BmSDK.Engine.PlayerReplicationInfo PlayerReplicationInfo
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.PlayerReplicationInfo>(Ptr + 816); }
@@ -4149,7 +3998,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     /// <summary>
-    /// ObjectProperty: OnLadder
+    /// ladder currently being climbed
     /// </summary>
     public unsafe BmSDK.Engine.LadderVolume OnLadder
     {
@@ -4158,7 +4007,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     /// <summary>
-    /// NameProperty: LandMovementState
+    /// PlayerControllerState to use when moving on land or air
     /// </summary>
     public unsafe BmSDK.FName LandMovementState
     {
@@ -4167,7 +4016,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     /// <summary>
-    /// NameProperty: WaterMovementState
+    /// PlayerControllerState to use when moving in water
     /// </summary>
     public unsafe BmSDK.FName WaterMovementState
     {
@@ -4176,7 +4025,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     /// <summary>
-    /// ObjectProperty: LastStartSpot
+    /// used to avoid spawn camping
     /// </summary>
     public unsafe BmSDK.Engine.PlayerStart LastStartSpot
     {
@@ -4184,9 +4033,6 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 840); }
     }
 
-    /// <summary>
-    /// FloatProperty: LastStartTime
-    /// </summary>
     public unsafe float LastStartTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 844); }
@@ -4194,13 +4040,13 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     /// <summary>
-    /// StructProperty: TakeHitLocation
+    /// location of last hit (for playing hit/death anims)
     /// </summary>
     public unsafe ref System.Numerics.Vector3 TakeHitLocation
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 848);
 
     /// <summary>
-    /// ClassProperty: HitDamageType
+    /// damage type of last hit (for playing hit/death anims)
     /// </summary>
     public unsafe BmSDK.Class HitDamageType
     {
@@ -4209,23 +4055,17 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     /// <summary>
-    /// StructProperty: TearOffMomentum
+    /// momentum to apply when torn off (bTearOff == true)
     /// </summary>
     public unsafe ref System.Numerics.Vector3 TearOffMomentum
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 864);
 
-    /// <summary>
-    /// ComponentProperty: Mesh
-    /// </summary>
     public unsafe BmSDK.Engine.SkeletalMeshComponent Mesh
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.SkeletalMeshComponent>(Ptr + 876); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 876); }
     }
 
-    /// <summary>
-    /// ComponentProperty: CylinderComponent
-    /// </summary>
     public unsafe BmSDK.Engine.CylinderComponent CylinderComponent
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.CylinderComponent>(Ptr + 880); }
@@ -4233,7 +4073,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     /// <summary>
-    /// FloatProperty: RBPushRadius
+    /// Unreal units
     /// </summary>
     public unsafe float RBPushRadius
     {
@@ -4241,18 +4081,12 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 884); }
     }
 
-    /// <summary>
-    /// FloatProperty: RBPushStrength
-    /// </summary>
     public unsafe float RBPushStrength
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 888); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 888); }
     }
 
-    /// <summary>
-    /// ObjectProperty: DrivenVehicle
-    /// </summary>
     public unsafe BmSDK.Engine.Vehicle DrivenVehicle
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Vehicle>(Ptr + 892); }
@@ -4260,7 +4094,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     /// <summary>
-    /// FloatProperty: AlwaysRelevantDistanceSquared
+    /// always relevant to other clients if closer than this distance to viewer, and have controller
     /// </summary>
     public unsafe float AlwaysRelevantDistanceSquared
     {
@@ -4269,7 +4103,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     /// <summary>
-    /// FloatProperty: VehicleCheckRadius
+    /// Radius that is checked for nearby vehicles when pressing use
     /// </summary>
     public unsafe float VehicleCheckRadius
     {
@@ -4278,7 +4112,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     /// <summary>
-    /// ObjectProperty: LastHitBy
+    /// give kill credit to this guy if hit momentum causes pawn to fall to his death
     /// </summary>
     public unsafe BmSDK.Engine.Controller LastHitBy
     {
@@ -4286,18 +4120,12 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 904); }
     }
 
-    /// <summary>
-    /// FloatProperty: ViewPitchMin
-    /// </summary>
     public unsafe float ViewPitchMin
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 908); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 908); }
     }
 
-    /// <summary>
-    /// FloatProperty: ViewPitchMax
-    /// </summary>
     public unsafe float ViewPitchMax
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 912); }
@@ -4305,7 +4133,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     /// <summary>
-    /// IntProperty: AllowedYawError
+    /// Max difference between pawn's Rotation.Yaw and DesiredRotation.Yaw for pawn to be considered as having reached its desired rotation
     /// </summary>
     public unsafe int AllowedYawError
     {
@@ -4314,13 +4142,13 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     /// <summary>
-    /// StructProperty: DesiredRotation
+    /// In future I will uncomment this change. Currently Actor has the variable.
     /// </summary>
     public unsafe ref BmSDK.Rotator DesiredRotation
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Rotator>(Ptr + 920);
 
     /// <summary>
-    /// ClassProperty: InventoryManagerClass
+    /// Inventory Manager
     /// </summary>
     public unsafe BmSDK.Class InventoryManagerClass
     {
@@ -4328,9 +4156,6 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 932); }
     }
 
-    /// <summary>
-    /// ObjectProperty: InvManager
-    /// </summary>
     public unsafe BmSDK.Engine.InventoryManager InvManager
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.InventoryManager>(Ptr + 936); }
@@ -4338,7 +4163,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     /// <summary>
-    /// ObjectProperty: Weapon
+    /// Weapon currently held by Pawn
     /// </summary>
     public unsafe BmSDK.Engine.Weapon Weapon
     {
@@ -4347,19 +4172,21 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     /// <summary>
-    /// StructProperty: FlashLocation
+    /// Hit Location of instant hit weapons. vect(0,0,0) = not firing.
     /// </summary>
     public unsafe ref System.Numerics.Vector3 FlashLocation
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 944);
 
     /// <summary>
-    /// StructProperty: LastFiringFlashLocation
+    /// last FlashLocation that was an actual shot, i.e. not counting clears to (0,0,0)
+    /// this is used to make sure we set unique values to FlashLocation for consecutive shots even when there was a clear in between,
+    /// so that if a client missed the clear due to low net update rate, it still gets the new firing location
     /// </summary>
     public unsafe ref System.Numerics.Vector3 LastFiringFlashLocation
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 956);
 
     /// <summary>
-    /// IntProperty: ShotCount
+    /// tracks the number of consecutive shots. Note that this is not replicated, so it's not correct on remote clients. It's only updated when the pawn is relevant.
     /// </summary>
     public unsafe int ShotCount
     {
@@ -4368,7 +4195,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     /// <summary>
-    /// ComponentProperty: PreRagdollCollisionComponent
+    /// set in InitRagdoll() to old CollisionComponent (since it must be Mesh for ragdolls) so that TermRagdoll() can restore it
     /// </summary>
     public unsafe BmSDK.Engine.PrimitiveComponent PreRagdollCollisionComponent
     {
@@ -4377,7 +4204,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     /// <summary>
-    /// ObjectProperty: PhysicsPushBody
+    /// Physics object created to create contacts with physics objects, used to push them around.
     /// </summary>
     public unsafe BmSDK.Engine.RB_BodyInstance PhysicsPushBody
     {
@@ -4386,7 +4213,8 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     /// <summary>
-    /// IntProperty: FailedLandingCount
+    /// Hack: count of times processLanded() was called but it failed without changing physics for some reason
+    /// so we can detect and avoid a rare case where Pawns get stuck in that state
     /// </summary>
     public unsafe int FailedLandingCount
     {
@@ -4394,15 +4222,9 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 980); }
     }
 
-    /// <summary>
-    /// StructProperty: walkFailPoint
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 walkFailPoint
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 984);
 
-    /// <summary>
-    /// ObjectProperty: LinkedCullPawn
-    /// </summary>
     public unsafe BmSDK.Engine.Actor LinkedCullPawn
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Actor>(Ptr + 996); }
@@ -4410,7 +4232,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     /// <summary>
-    /// ArrayProperty: SlotNodes
+    /// Array of Slots
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.AnimNodeSlot> SlotNodes
     {
@@ -4419,7 +4241,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     /// <summary>
-    /// ArrayProperty: InterpGroupList
+    /// List of Matinee InterpGroup controlling this actor.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.InterpGroup> InterpGroupList
     {
@@ -4428,7 +4250,7 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
     }
 
     /// <summary>
-    /// ObjectProperty: MIC_PawnMat
+    /// General material used to control common pawn material parameters (e.g. burning)
     /// </summary>
     public unsafe BmSDK.Engine.MaterialInstanceConstant MIC_PawnMat
     {
@@ -4436,51 +4258,33 @@ public partial class Pawn : BmSDK.Engine.Actor, BmSDK.Engine.Interface_Speaker, 
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1024); }
     }
 
-    /// <summary>
-    /// ObjectProperty: MIC_PawnHair
-    /// </summary>
     public unsafe BmSDK.Engine.MaterialInstanceConstant MIC_PawnHair
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.MaterialInstanceConstant>(Ptr + 1028); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1028); }
     }
 
-    /// <summary>
-    /// ArrayProperty: ScalarParameterInterpArray
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.Pawn.FScalarParameterInterpStruct> ScalarParameterInterpArray
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.Pawn.FScalarParameterInterpStruct>>(Ptr + 1032); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1032); }
     }
 
-    /// <summary>
-    /// StructProperty: RootMotionInterpCurve
-    /// </summary>
     public unsafe ref BmSDK.Engine.EngineTypes.FRootMotionCurve RootMotionInterpCurve
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.EngineTypes.FRootMotionCurve>(Ptr + 1044);
 
-    /// <summary>
-    /// FloatProperty: RootMotionInterpRate
-    /// </summary>
     public unsafe float RootMotionInterpRate
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 1072); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1072); }
     }
 
-    /// <summary>
-    /// FloatProperty: RootMotionInterpCurrentTime
-    /// </summary>
     public unsafe float RootMotionInterpCurrentTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 1076); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1076); }
     }
 
-    /// <summary>
-    /// StructProperty: RootMotionInterpCurveLastValue
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 RootMotionInterpCurveLastValue
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 1080);
 }

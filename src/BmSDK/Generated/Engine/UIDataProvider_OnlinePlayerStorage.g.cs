@@ -1,12 +1,8 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: UIDataProvider_OnlinePlayerStorage<br/>
-/// (size = 112)
-/// (flags = 134217886)
+/// This class is responsible for mapping properties in an OnlineGameSettings
+/// object to something that the UI system can consume.
 /// </summary>
 public partial class UIDataProvider_OnlinePlayerStorage : BmSDK.Engine.UIDataProvider_OnlinePlayerDataBase, BmSDK.IGameObject
 {
@@ -80,7 +76,7 @@ public partial class UIDataProvider_OnlinePlayerStorage : BmSDK.Engine.UIDataPro
 
     private static BmSDK.Function __fn_OnStorageDeviceChange;
     /// <summary>
-    /// Function: OnStorageDeviceChange
+    /// Verifies that the device for all of the installed DLC is still valid and reboots the game if not
     /// </summary>
     public unsafe virtual void OnStorageDeviceChange()
     {
@@ -93,8 +89,11 @@ public partial class UIDataProvider_OnlinePlayerStorage : BmSDK.Engine.UIDataPro
 
     private static BmSDK.Function __fn_OnDeviceSelectionComplete;
     /// <summary>
-    /// Function: OnDeviceSelectionComplete
+    /// Called once the user has selected their device
     /// </summary>
+    /// <param name="bWasSuccessful">
+    /// true if the async action completed without error, false if there was an error
+    /// </param>
     public unsafe virtual void OnDeviceSelectionComplete(bool bWasSuccessful)
     {
         if (__fn_OnDeviceSelectionComplete?.IsValid != true) __fn_OnDeviceSelectionComplete = this.FindFunction("OnDeviceSelectionComplete", true);
@@ -107,7 +106,7 @@ public partial class UIDataProvider_OnlinePlayerStorage : BmSDK.Engine.UIDataPro
 
     private static BmSDK.FName __name_RefreshStorageData;
     /// <summary>
-    /// Function: RefreshStorageData
+    /// Reads this user's storage data from the online subsystem.
     /// </summary>
     public unsafe virtual void RefreshStorageData()
     {
@@ -120,8 +119,11 @@ public partial class UIDataProvider_OnlinePlayerStorage : BmSDK.Engine.UIDataPro
 
     private static BmSDK.Function __fn_OnLoginChange;
     /// <summary>
-    /// Function: OnLoginChange
+    /// Executes a refetching of the storage data when the login for this player changes
     /// </summary>
+    /// <param name="LocalUserNum">
+    /// the player that logged in/out
+    /// </param>
     public unsafe virtual void OnLoginChange(byte LocalUserNum)
     {
         if (__fn_OnLoginChange?.IsValid != true) __fn_OnLoginChange = this.FindFunction("OnLoginChange", true);
@@ -134,8 +136,11 @@ public partial class UIDataProvider_OnlinePlayerStorage : BmSDK.Engine.UIDataPro
 
     private static BmSDK.Function __fn_OnReadStorageComplete;
     /// <summary>
-    /// Function: OnReadStorageComplete
+    /// Handles the notification that the async read of the storage data is done
     /// </summary>
+    /// <param name="bWasSuccessful">
+    /// whether the call succeeded or not
+    /// </param>
     public unsafe virtual void OnReadStorageComplete(byte LocalUserNum, bool bWasSuccessful)
     {
         if (__fn_OnReadStorageComplete?.IsValid != true) __fn_OnReadStorageComplete = this.FindFunction("OnReadStorageComplete", true);
@@ -149,7 +154,7 @@ public partial class UIDataProvider_OnlinePlayerStorage : BmSDK.Engine.UIDataPro
 
     private static BmSDK.FName __name_OnUnregister;
     /// <summary>
-    /// Function: OnUnregister
+    /// Clears our delegate for getting login change notifications
     /// </summary>
     public unsafe override void OnUnregister()
     {
@@ -162,8 +167,11 @@ public partial class UIDataProvider_OnlinePlayerStorage : BmSDK.Engine.UIDataPro
 
     private static BmSDK.FName __name_OnRegister;
     /// <summary>
-    /// Function: OnRegister
+    /// Binds the player to this provider. Starts the async friends list gathering
     /// </summary>
+    /// <param name="InPlayer">
+    /// the player that we are retrieving friends for
+    /// </param>
     public unsafe override void OnRegister(BmSDK.Engine.LocalPlayer InPlayer)
     {
         if (__name_OnRegister.Index == 0) __name_OnRegister = new("OnRegister");
@@ -176,8 +184,14 @@ public partial class UIDataProvider_OnlinePlayerStorage : BmSDK.Engine.UIDataPro
 
     private static BmSDK.FName __name_ClearReadCompleteDelegate;
     /// <summary>
-    /// Function: ClearReadCompleteDelegate
+    /// Clears the delegate used to notify the gameplay code that the last read request has completed
     /// </summary>
+    /// <param name="PlayerInterface">
+    /// is the OnlinePlayerInterface used
+    /// </param>
+    /// <param name="LocalUserNum">
+    /// which user to stop watching for read complete notifications
+    /// </param>
     public unsafe virtual void ClearReadCompleteDelegate(BmSDK.Engine.OnlinePlayerInterface PlayerInterface, byte LocalUserNum)
     {
         if (__name_ClearReadCompleteDelegate.Index == 0) __name_ClearReadCompleteDelegate = new("ClearReadCompleteDelegate");
@@ -191,8 +205,14 @@ public partial class UIDataProvider_OnlinePlayerStorage : BmSDK.Engine.UIDataPro
 
     private static BmSDK.FName __name_AddReadCompleteDelegate;
     /// <summary>
-    /// Function: AddReadCompleteDelegate
+    /// Sets the delegate used to notify the gameplay code that the last read request has completed
     /// </summary>
+    /// <param name="PlayerInterface">
+    /// is the OnlinePlayerInterface used
+    /// </param>
+    /// <param name="LocalUserNum">
+    /// which user to watch for read complete notifications
+    /// </param>
     public unsafe virtual void AddReadCompleteDelegate(BmSDK.Engine.OnlinePlayerInterface PlayerInterface, byte LocalUserNum)
     {
         if (__name_AddReadCompleteDelegate.Index == 0) __name_AddReadCompleteDelegate = new("AddReadCompleteDelegate");
@@ -206,8 +226,17 @@ public partial class UIDataProvider_OnlinePlayerStorage : BmSDK.Engine.UIDataPro
 
     private static BmSDK.FName __name_GetData;
     /// <summary>
-    /// Function: GetData
+    /// Fetches the requested object from the online layer's cache
     /// </summary>
+    /// <param name="PlayerInterface">
+    /// is the OnlinePlayerInterface used
+    /// </param>
+    /// <param name="LocalUserNum">
+    /// the user that we are writing the data for
+    /// </param>
+    /// <returns>
+    /// true if the call succeeds, false otherwise
+    /// </returns>
     public unsafe virtual bool GetData(BmSDK.Engine.OnlinePlayerInterface PlayerInterface, byte LocalUserNum, BmSDK.Engine.OnlinePlayerStorage PlayerStorage)
     {
         if (__name_GetData.Index == 0) __name_GetData = new("GetData");
@@ -222,8 +251,23 @@ public partial class UIDataProvider_OnlinePlayerStorage : BmSDK.Engine.UIDataPro
 
     private static BmSDK.FName __name_ReadData;
     /// <summary>
-    /// Function: ReadData
+    /// Reads the data
     /// </summary>
+    /// <param name="PlayerInterface">
+    /// is the OnlinePlayerInterface used
+    /// </param>
+    /// <param name="LocalUserNum">
+    /// the user that we are reading the data for
+    /// </param>
+    /// <param name="DeviceID">
+    /// device for local read of player data (-1 for no device)
+    /// </param>
+    /// <param name="PlayerStorage">
+    /// the object to copy the results to and contains the list of items to read
+    /// </param>
+    /// <returns>
+    /// true if the call succeeds, false otherwise
+    /// </returns>
     public unsafe virtual bool ReadData(BmSDK.Engine.OnlinePlayerInterface PlayerInterface, byte LocalUserNum, int DeviceID, BmSDK.Engine.OnlinePlayerStorage PlayerStorage)
     {
         if (__name_ReadData.Index == 0) __name_ReadData = new("ReadData");
@@ -238,13 +282,13 @@ public partial class UIDataProvider_OnlinePlayerStorage : BmSDK.Engine.UIDataPro
     }
 
     /// <summary>
-    /// Struct: FPlayerStorageArrayProvider
+    /// Keeps a list of providers for each storage settings id
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 16)]
     public partial record struct FPlayerStorageArrayProvider
     {
         /// <summary>
-        /// IntProperty: PlayerStorageId
+        /// The storage settings id that this provider is for
         /// </summary>
         public unsafe int PlayerStorageId
         {
@@ -252,9 +296,6 @@ public partial class UIDataProvider_OnlinePlayerStorage : BmSDK.Engine.UIDataPro
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// NameProperty: PlayerStorageName
-        /// </summary>
         public unsafe BmSDK.FName PlayerStorageName
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 4); }; }
@@ -262,7 +303,7 @@ public partial class UIDataProvider_OnlinePlayerStorage : BmSDK.Engine.UIDataPro
         }
 
         /// <summary>
-        /// ObjectProperty: Provider
+        /// The provider object to expose the data with
         /// </summary>
         public unsafe BmSDK.Engine.UIDataProvider_OnlinePlayerStorageArray Provider
         {
@@ -272,7 +313,7 @@ public partial class UIDataProvider_OnlinePlayerStorage : BmSDK.Engine.UIDataPro
     }
 
     /// <summary>
-    /// ObjectProperty: Profile
+    /// The storage settings that are used to load/save with the online subsystem
     /// </summary>
     public unsafe BmSDK.Engine.OnlinePlayerStorage Profile
     {
@@ -281,7 +322,7 @@ public partial class UIDataProvider_OnlinePlayerStorage : BmSDK.Engine.UIDataPro
     }
 
     /// <summary>
-    /// NameProperty: ProviderName
+    /// For displaying in the provider tree
     /// </summary>
     public unsafe BmSDK.FName ProviderName
     {
@@ -290,7 +331,8 @@ public partial class UIDataProvider_OnlinePlayerStorage : BmSDK.Engine.UIDataPro
     }
 
     /// <summary>
-    /// BoolProperty: bWasErrorLastRead
+    /// If there was an error, it was possible the read was already in progress. This
+    /// indicates to re-read upon a good completion
     /// </summary>
     public unsafe bool bWasErrorLastRead
     {
@@ -299,7 +341,7 @@ public partial class UIDataProvider_OnlinePlayerStorage : BmSDK.Engine.UIDataPro
     }
 
     /// <summary>
-    /// ArrayProperty: PlayerStorageArrayProviders
+    /// The list of mappings from settings id to their provider
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.UIDataProvider_OnlinePlayerStorage.FPlayerStorageArrayProvider> PlayerStorageArrayProviders
     {
@@ -308,7 +350,7 @@ public partial class UIDataProvider_OnlinePlayerStorage : BmSDK.Engine.UIDataPro
     }
 
     /// <summary>
-    /// IntProperty: DeviceStorageSizeNeeded
+    /// The amount of storage needed for this game
     /// </summary>
     public unsafe int DeviceStorageSizeNeeded
     {

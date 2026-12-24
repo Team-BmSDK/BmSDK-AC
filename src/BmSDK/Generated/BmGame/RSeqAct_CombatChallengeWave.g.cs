@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RSeqAct_CombatChallengeWave<br/>
-/// (size = 256)
-/// (flags = 8210)
-/// </summary>
 public partial class RSeqAct_CombatChallengeWave : BmSDK.Engine.SeqAct_Latent, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RSeqAct_CombatChallengeWave : BmSDK.Engine.SeqAct_Latent, B
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_GetObjClassVersion;
-    /// <summary>
-    /// Function: GetObjClassVersion
-    /// </summary>
     public unsafe static int GetObjClassVersion()
     {
         if (__fn_GetObjClassVersion?.IsValid != true) __fn_GetObjClassVersion = StaticClass().DefaultObject.FindFunction("GetObjClassVersion", true);
@@ -92,9 +81,6 @@ public partial class RSeqAct_CombatChallengeWave : BmSDK.Engine.SeqAct_Latent, B
     }
 
     private static BmSDK.Function __fn_GetGadgetVariationScore;
-    /// <summary>
-    /// Function: GetGadgetVariationScore
-    /// </summary>
     public unsafe virtual int GetGadgetVariationScore(int num_variations, BmSDK.BmGame.RPlayerControllerCombat RPCC)
     {
         if (__fn_GetGadgetVariationScore?.IsValid != true) __fn_GetGadgetVariationScore = this.FindFunction("GetGadgetVariationScore", true);
@@ -107,9 +93,6 @@ public partial class RSeqAct_CombatChallengeWave : BmSDK.Engine.SeqAct_Latent, B
     }
 
     private static BmSDK.Function __fn_GetVariationScore;
-    /// <summary>
-    /// Function: GetVariationScore
-    /// </summary>
     public unsafe virtual int GetVariationScore(int num_variations)
     {
         if (__fn_GetVariationScore?.IsValid != true) __fn_GetVariationScore = this.FindFunction("GetVariationScore", true);
@@ -121,9 +104,6 @@ public partial class RSeqAct_CombatChallengeWave : BmSDK.Engine.SeqAct_Latent, B
     }
 
     private static BmSDK.FName __name_Update;
-    /// <summary>
-    /// Function: Update
-    /// </summary>
     public unsafe override bool Update(float DeltaTime)
     {
         if (__name_Update.Index == 0) __name_Update = new("Update");
@@ -135,9 +115,6 @@ public partial class RSeqAct_CombatChallengeWave : BmSDK.Engine.SeqAct_Latent, B
     }
 
     private static BmSDK.Function __fn_WaveCompleteDoneCallback;
-    /// <summary>
-    /// Function: WaveCompleteDoneCallback
-    /// </summary>
     public unsafe virtual void WaveCompleteDoneCallback()
     {
         if (__fn_WaveCompleteDoneCallback?.IsValid != true) __fn_WaveCompleteDoneCallback = this.FindFunction("WaveCompleteDoneCallback", true);
@@ -148,9 +125,6 @@ public partial class RSeqAct_CombatChallengeWave : BmSDK.Engine.SeqAct_Latent, B
     }
 
     private static BmSDK.FName __name_IntroDoneCallback;
-    /// <summary>
-    /// Function: IntroDoneCallback
-    /// </summary>
     public unsafe virtual void IntroDoneCallback()
     {
         if (__name_IntroDoneCallback.Index == 0) __name_IntroDoneCallback = new("IntroDoneCallback");
@@ -161,9 +135,6 @@ public partial class RSeqAct_CombatChallengeWave : BmSDK.Engine.SeqAct_Latent, B
     }
 
     private static BmSDK.FName __name_Activated;
-    /// <summary>
-    /// Function: Activated
-    /// </summary>
     public unsafe override void Activated()
     {
         if (__name_Activated.Index == 0) __name_Activated = new("Activated");
@@ -173,63 +144,42 @@ public partial class RSeqAct_CombatChallengeWave : BmSDK.Engine.SeqAct_Latent, B
         return;
     }
 
-    /// <summary>
-    /// BoolProperty: bExit
-    /// </summary>
     public unsafe bool bExit
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 220) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 220); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 220); }
     }
 
-    /// <summary>
-    /// BoolProperty: bWaitingForToExit
-    /// </summary>
     public unsafe bool bWaitingForToExit
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 220) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 220); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 220); }
     }
 
-    /// <summary>
-    /// BoolProperty: bIsSplitscreenLogic
-    /// </summary>
     public unsafe bool bIsSplitscreenLogic
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 220) & 4) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 220); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 220); }
     }
 
-    /// <summary>
-    /// StrProperty: WaveString
-    /// </summary>
     public unsafe BmSDK.FString WaveString
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 224); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 224); }
     }
 
-    /// <summary>
-    /// ArrayProperty: StartingScore
-    /// </summary>
     public unsafe BmSDK.TArray<int> StartingScore
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<int>>(Ptr + 236); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 236); }
     }
 
-    /// <summary>
-    /// IntProperty: iCurrentWaveNumber
-    /// </summary>
     public unsafe int iCurrentWaveNumber
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 248); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 248); }
     }
 
-    /// <summary>
-    /// FloatProperty: SummaryTimer
-    /// </summary>
     public unsafe float SummaryTimer
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 252); }

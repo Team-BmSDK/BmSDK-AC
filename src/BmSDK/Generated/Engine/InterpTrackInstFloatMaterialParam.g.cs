@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: InterpTrackInstFloatMaterialParam<br/>
-/// (size = 60)
-/// (flags = 134217874)
-/// </summary>
 public partial class InterpTrackInstFloatMaterialParam : BmSDK.Engine.InterpTrackInst, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,9 +70,6 @@ public partial class InterpTrackInstFloatMaterialParam : BmSDK.Engine.InterpTrac
         where TComponent : class, Framework.IScriptComponent<InterpTrackInstFloatMaterialParam>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// ArrayProperty: MICInfos
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.InterpTrackInstFloatMaterialParam.FFloatMaterialParamMICData> MICInfos
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.InterpTrackInstFloatMaterialParam.FFloatMaterialParamMICData>>(Ptr + 44); }
@@ -88,7 +77,7 @@ public partial class InterpTrackInstFloatMaterialParam : BmSDK.Engine.InterpTrac
     }
 
     /// <summary>
-    /// ObjectProperty: InstancedTrack
+    /// track we are an instance of - used in the editor to propagate changes to the track's Materials array immediately
     /// </summary>
     public unsafe BmSDK.Engine.InterpTrackFloatMaterialParam InstancedTrack
     {
@@ -97,13 +86,14 @@ public partial class InterpTrackInstFloatMaterialParam : BmSDK.Engine.InterpTrac
     }
 
     /// <summary>
-    /// Struct: FFloatMaterialParamMICData
+    /// list of MICs we are using and optionally also the original value of the parameter we're editing
+    /// array size should match owner track's Materials array
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 24)]
     public partial record struct FFloatMaterialParamMICData
     {
         /// <summary>
-        /// ArrayProperty: MICs
+        /// MICs we're using to set the desired parameter on PrimitiveComponents - size of array should match track's AffectedMaterialRefs
         /// </summary>
         public unsafe BmSDK.TArray<BmSDK.Engine.MaterialInstanceConstant> MICs
         {
@@ -112,7 +102,7 @@ public partial class InterpTrackInstFloatMaterialParam : BmSDK.Engine.InterpTrac
         }
 
         /// <summary>
-        /// ArrayProperty: MICResetFloats
+        /// saved values for restoring state when exiting Matinee - size of array should match MICs
         /// </summary>
         public unsafe BmSDK.TArray<float> MICResetFloats
         {

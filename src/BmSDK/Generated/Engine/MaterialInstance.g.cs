@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// ABSTRACT Class: MaterialInstance<br/>
-/// (size = 176)
-/// (flags = 134217875)
-/// </summary>
 public partial class MaterialInstance : BmSDK.Engine.MaterialInterface, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -74,9 +66,6 @@ public partial class MaterialInstance : BmSDK.Engine.MaterialInterface, BmSDK.IG
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_SetTextureParameterValue;
-    /// <summary>
-    /// Function: SetTextureParameterValue
-    /// </summary>
     public unsafe virtual void SetTextureParameterValue(BmSDK.FName ParameterName, BmSDK.Engine.Texture Value)
     {
         if (__name_SetTextureParameterValue.Index == 0) __name_SetTextureParameterValue = new("SetTextureParameterValue");
@@ -96,9 +85,6 @@ public partial class MaterialInstance : BmSDK.Engine.MaterialInterface, BmSDK.IG
     }
 
     private static BmSDK.FName __name_SetScalarParameterValue;
-    /// <summary>
-    /// Function: SetScalarParameterValue
-    /// </summary>
     public unsafe virtual void SetScalarParameterValue(BmSDK.FName ParameterName, float Value)
     {
         if (__name_SetScalarParameterValue.Index == 0) __name_SetScalarParameterValue = new("SetScalarParameterValue");
@@ -118,9 +104,6 @@ public partial class MaterialInstance : BmSDK.Engine.MaterialInterface, BmSDK.IG
     }
 
     private static BmSDK.FName __name_SetVectorParameterValue;
-    /// <summary>
-    /// Function: SetVectorParameterValue
-    /// </summary>
     public unsafe virtual void SetVectorParameterValue(BmSDK.FName ParameterName, out BmSDK.GameObject.FLinearColor Value)
     {
         if (__name_SetVectorParameterValue.Index == 0) __name_SetVectorParameterValue = new("SetVectorParameterValue");
@@ -140,9 +123,6 @@ public partial class MaterialInstance : BmSDK.Engine.MaterialInterface, BmSDK.IG
     }
 
     private static BmSDK.FName __name_SetParent;
-    /// <summary>
-    /// Function: SetParent
-    /// </summary>
     public unsafe virtual void SetParent(BmSDK.Engine.MaterialInterface NewParent)
     {
         if (__name_SetParent.Index == 0) __name_SetParent = new("SetParent");
@@ -160,9 +140,6 @@ public partial class MaterialInstance : BmSDK.Engine.MaterialInterface, BmSDK.IG
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: Parent
-    /// </summary>
     public unsafe BmSDK.Engine.MaterialInterface Parent
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.MaterialInterface>(Ptr + 96); }
@@ -170,7 +147,7 @@ public partial class MaterialInstance : BmSDK.Engine.MaterialInterface, BmSDK.IG
     }
 
     /// <summary>
-    /// ObjectProperty: PhysMaterialMask
+    /// A 1 bit monochrome texture that represents a mask for what physical material should be used if the collided texel is black or white.
     /// </summary>
     public unsafe BmSDK.Engine.Texture2D PhysMaterialMask
     {
@@ -179,7 +156,7 @@ public partial class MaterialInstance : BmSDK.Engine.MaterialInterface, BmSDK.IG
     }
 
     /// <summary>
-    /// IntProperty: PhysMaterialMaskUVChannel
+    /// The UV channel to use for the PhysMaterialMask.
     /// </summary>
     public unsafe int PhysMaterialMaskUVChannel
     {
@@ -188,7 +165,7 @@ public partial class MaterialInstance : BmSDK.Engine.MaterialInterface, BmSDK.IG
     }
 
     /// <summary>
-    /// ObjectProperty: BlackPhysicalMaterial
+    /// The physical material to use when a black pixel in the PhysMaterialMask texture is hit.
     /// </summary>
     public unsafe BmSDK.Engine.PhysicalMaterial BlackPhysicalMaterial
     {
@@ -197,7 +174,7 @@ public partial class MaterialInstance : BmSDK.Engine.MaterialInterface, BmSDK.IG
     }
 
     /// <summary>
-    /// ObjectProperty: WhitePhysicalMaterial
+    /// The physical material to use when a white pixel in the PhysMaterialMask texture is hit.
     /// </summary>
     public unsafe BmSDK.Engine.PhysicalMaterial WhitePhysicalMaterial
     {
@@ -206,7 +183,7 @@ public partial class MaterialInstance : BmSDK.Engine.MaterialInterface, BmSDK.IG
     }
 
     /// <summary>
-    /// BoolProperty: bHasStaticPermutationResource
+    /// indicates whether the instance has static permutation resources (which are required when static parameters are present)
     /// </summary>
     public unsafe bool bHasStaticPermutationResource
     {
@@ -215,7 +192,7 @@ public partial class MaterialInstance : BmSDK.Engine.MaterialInterface, BmSDK.IG
     }
 
     /// <summary>
-    /// BoolProperty: bStaticPermutationDirty
+    /// indicates whether the static permutation resource needs to be updated on PostEditChange()
     /// </summary>
     public unsafe bool bStaticPermutationDirty
     {
@@ -223,9 +200,6 @@ public partial class MaterialInstance : BmSDK.Engine.MaterialInterface, BmSDK.IG
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 116); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 116); }
     }
 
-    /// <summary>
-    /// BoolProperty: ReentrantFlag
-    /// </summary>
     public unsafe bool ReentrantFlag
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 116) & 4) != 0; }
@@ -233,7 +207,7 @@ public partial class MaterialInstance : BmSDK.Engine.MaterialInterface, BmSDK.IG
     }
 
     /// <summary>
-    /// BoolProperty: bNeedsMaterialFlattening
+    /// This instance is dirty and needs to be flattened upon save or some other good time (like closing the MIC editor)
     /// </summary>
     public unsafe bool bNeedsMaterialFlattening
     {
@@ -242,12 +216,20 @@ public partial class MaterialInstance : BmSDK.Engine.MaterialInterface, BmSDK.IG
     }
 
     /// <summary>
-    /// InlineArray{StructProperty}: StaticParameters
+    /// The set of static parameters that this instance will be compiled with.
+    /// This is indexed by EMaterialShaderPlatform.
+    /// Only the first entry is ever used now that SM2 is no longer supported,
+    /// But the member is kept as an array to make adding future material platforms easier.
+    /// The second entry is to work around the script compile error from having an array with one element.
     /// </summary>
     public InlineArray<System.IntPtr> StaticParameters => new(2, Ptr + 120, 4, this);
 
     /// <summary>
-    /// StructProperty: StaticParameters
+    /// The set of static parameters that this instance will be compiled with.
+    /// This is indexed by EMaterialShaderPlatform.
+    /// Only the first entry is ever used now that SM2 is no longer supported,
+    /// But the member is kept as an array to make adding future material platforms easier.
+    /// The second entry is to work around the script compile error from having an array with one element.
     /// </summary>
     public unsafe System.IntPtr StaticParameters_0
     {
@@ -255,7 +237,11 @@ public partial class MaterialInstance : BmSDK.Engine.MaterialInterface, BmSDK.IG
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 120); }
     }
     /// <summary>
-    /// StructProperty: StaticParameters
+    /// The set of static parameters that this instance will be compiled with.
+    /// This is indexed by EMaterialShaderPlatform.
+    /// Only the first entry is ever used now that SM2 is no longer supported,
+    /// But the member is kept as an array to make adding future material platforms easier.
+    /// The second entry is to work around the script compile error from having an array with one element.
     /// </summary>
     public unsafe System.IntPtr StaticParameters_1
     {
@@ -264,12 +250,20 @@ public partial class MaterialInstance : BmSDK.Engine.MaterialInterface, BmSDK.IG
     }
 
     /// <summary>
-    /// InlineArray{StructProperty}: StaticPermutationResources
+    /// The material resources for this instance.
+    /// This is indexed by EMaterialShaderPlatform.
+    /// Only the first entry is ever used now that SM2 is no longer supported,
+    /// But the member is kept as an array to make adding future material platforms easier.
+    /// The second entry is to work around the script compile error from having an array with one element.
     /// </summary>
     public InlineArray<System.IntPtr> StaticPermutationResources => new(2, Ptr + 128, 4, this);
 
     /// <summary>
-    /// StructProperty: StaticPermutationResources
+    /// The material resources for this instance.
+    /// This is indexed by EMaterialShaderPlatform.
+    /// Only the first entry is ever used now that SM2 is no longer supported,
+    /// But the member is kept as an array to make adding future material platforms easier.
+    /// The second entry is to work around the script compile error from having an array with one element.
     /// </summary>
     public unsafe System.IntPtr StaticPermutationResources_0
     {
@@ -277,7 +271,11 @@ public partial class MaterialInstance : BmSDK.Engine.MaterialInterface, BmSDK.IG
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 128); }
     }
     /// <summary>
-    /// StructProperty: StaticPermutationResources
+    /// The material resources for this instance.
+    /// This is indexed by EMaterialShaderPlatform.
+    /// Only the first entry is ever used now that SM2 is no longer supported,
+    /// But the member is kept as an array to make adding future material platforms easier.
+    /// The second entry is to work around the script compile error from having an array with one element.
     /// </summary>
     public unsafe System.IntPtr StaticPermutationResources_1
     {
@@ -286,12 +284,12 @@ public partial class MaterialInstance : BmSDK.Engine.MaterialInterface, BmSDK.IG
     }
 
     /// <summary>
-    /// InlineArray{StructProperty}: Resources
+    /// Second resource is used when selected.
     /// </summary>
     public InlineArray<System.IntPtr> Resources => new(3, Ptr + 136, 4, this);
 
     /// <summary>
-    /// StructProperty: Resources
+    /// Second resource is used when selected.
     /// </summary>
     public unsafe System.IntPtr Resources_0
     {
@@ -299,7 +297,7 @@ public partial class MaterialInstance : BmSDK.Engine.MaterialInterface, BmSDK.IG
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 136); }
     }
     /// <summary>
-    /// StructProperty: Resources
+    /// Second resource is used when selected.
     /// </summary>
     public unsafe System.IntPtr Resources_1
     {
@@ -307,7 +305,7 @@ public partial class MaterialInstance : BmSDK.Engine.MaterialInterface, BmSDK.IG
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 140); }
     }
     /// <summary>
-    /// StructProperty: Resources
+    /// Second resource is used when selected.
     /// </summary>
     public unsafe System.IntPtr Resources_2
     {
@@ -316,7 +314,7 @@ public partial class MaterialInstance : BmSDK.Engine.MaterialInterface, BmSDK.IG
     }
 
     /// <summary>
-    /// ArrayProperty: ReferencedTextures
+    /// Legacy texture references, now handled by FMaterial.
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.Texture> ReferencedTextures
     {
@@ -324,9 +322,6 @@ public partial class MaterialInstance : BmSDK.Engine.MaterialInterface, BmSDK.IG
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 148); }
     }
 
-    /// <summary>
-    /// ArrayProperty: ReferencedTextureGuids
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.GameObject.FGuid> ReferencedTextureGuids
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.GameObject.FGuid>>(Ptr + 160); }
@@ -334,7 +329,7 @@ public partial class MaterialInstance : BmSDK.Engine.MaterialInterface, BmSDK.IG
     }
 
     /// <summary>
-    /// StructProperty: ParentLightingGuid
+    /// Unique ID for this material, used for caching during distributed lighting
     /// </summary>
     public unsafe ref BmSDK.GameObject.FGuid ParentLightingGuid
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FGuid>(Ptr + 172);

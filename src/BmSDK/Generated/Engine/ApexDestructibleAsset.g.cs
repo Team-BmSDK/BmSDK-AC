@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: ApexDestructibleAsset<br/>
-/// (size = 268)
-/// (flags = 142606482)
+/// This class fully describes an APEX destructible asset and associated propreties
 /// </summary>
 public partial class ApexDestructibleAsset : BmSDK.Engine.ApexAsset, BmSDK.IGameObject
 {
@@ -79,13 +74,15 @@ public partial class ApexDestructibleAsset : BmSDK.Engine.ApexAsset, BmSDK.IGame
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// Struct: FNxDestructibleParameters
+    /// Parameters that apply to a destructible actor
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 128)]
     public partial record struct FNxDestructibleParameters
     {
         /// <summary>
-        /// FloatProperty: DamageThreshold
+        /// The damage amount which will cause a chunk to fracture (break free) from the destructible.
+        /// This is obtained from the damage value passed into the NxDestructibleActor::applyDamage,
+        /// or NxDestructibleActor::applyRadiusDamage, or via impact (see 'forceToDamage', below).
         /// </summary>
         public unsafe float DamageThreshold
         {
@@ -94,7 +91,10 @@ public partial class ApexDestructibleAsset : BmSDK.Engine.ApexAsset, BmSDK.IGame
         }
 
         /// <summary>
-        /// FloatProperty: DamageToRadius
+        /// Controls the distance into the destructible to propagate damage. The damage applied to the chunk
+        /// is multiplied by DamageSpread, to get the propagation distance. All chunks within the radius
+        /// will have damage applied to them. The damage applied to each chunk varies with distance to the damage
+        /// application position. Full damage is taken at zero distance, and zero damage at the damage radius.
         /// </summary>
         public unsafe float DamageToRadius
         {
@@ -103,7 +103,9 @@ public partial class ApexDestructibleAsset : BmSDK.Engine.ApexAsset, BmSDK.IGame
         }
 
         /// <summary>
-        /// FloatProperty: DamageCap
+        /// Limits the amount of damage applied to a chunk. This is useful for preventing the entire destructible
+        /// from getting pulverized by a very large application of damage. This can easily happen when impact damage is
+        /// used, and the damage amount is proportional to the impact force (see forceToDamage).
         /// </summary>
         public unsafe float DamageCap
         {
@@ -112,7 +114,10 @@ public partial class ApexDestructibleAsset : BmSDK.Engine.ApexAsset, BmSDK.IGame
         }
 
         /// <summary>
-        /// FloatProperty: ForceToDamage
+        /// If a chunk is at a depth which has NX_DESTRUCTIBLE_TAKE_IMPACT_DAMAGE set (see DepthParameters),
+        /// then when a chunk has a collision in the NxScene, it will take damage equal to ImpactDamage mulitplied by
+        /// the impact force.
+        /// The default value is zero, which effectively disables impact damage.
         /// </summary>
         public unsafe float ForceToDamage
         {
@@ -121,7 +126,9 @@ public partial class ApexDestructibleAsset : BmSDK.Engine.ApexAsset, BmSDK.IGame
         }
 
         /// <summary>
-        /// FloatProperty: ImpactVelocityThreshold
+        /// Large impact force may be reported if rigid bodies are spawned inside one another. In this case the realative velocity of the two
+        /// objects will be low. This variable allows the user to set a minimum velocity threshold for impacts to ensure that the objects are
+        /// moving at a min velocity in order for the impact force to be considered.
         /// </summary>
         public unsafe float ImpactVelocityThreshold
         {
@@ -130,7 +137,11 @@ public partial class ApexDestructibleAsset : BmSDK.Engine.ApexAsset, BmSDK.IGame
         }
 
         /// <summary>
-        /// FloatProperty: MaterialStrength
+        /// When a chunk takes impact damage due to physical contact (see DepthParameters), this parameter
+        /// is the maximum impulse the contact can generate. Weak materials such as glass may have this set to a low value, so that
+        /// heavier objects will pass through them during fracture.
+        /// N.B.: Setting this parameter to 0 disables the impulse cap; that is, zero is interpreted as infinite.
+        /// Default value = 0.0f.
         /// </summary>
         public unsafe float MaterialStrength
         {
@@ -139,7 +150,13 @@ public partial class ApexDestructibleAsset : BmSDK.Engine.ApexAsset, BmSDK.IGame
         }
 
         /// <summary>
-        /// FloatProperty: DamageToPercentDeformation
+        /// Damage applied to chunks may deform (move) a chunk without fracturing it, if damageToPercentDeformation is
+        /// positive. The damage applied to the chunk is multiplied by damageToPercentDeformation, and the resulting
+        /// "percent deformation" is used to translate and rotate the chunk. The translation is the "percent deformation"
+        /// times the size of the chunk, in the direction given by the 'direction' paramater in applyDamage
+        /// (see NxDestructibleActor). For radius damage, the direction is always radial from the impact position.
+        /// The rotation appplied is the "percent deformation" times one radian.
+        /// The default value is zero, which disables deformation.
         /// </summary>
         public unsafe float DamageToPercentDeformation
         {
@@ -148,7 +165,8 @@ public partial class ApexDestructibleAsset : BmSDK.Engine.ApexAsset, BmSDK.IGame
         }
 
         /// <summary>
-        /// FloatProperty: DeformationPercentLimit
+        /// If a chunk's percent deformation (see damageToPercentDeformation) exceeds deformationPercentLimit in
+        /// either translation or rotation, then the chunk will fracture.
         /// </summary>
         public unsafe float DeformationPercentLimit
         {
@@ -157,7 +175,8 @@ public partial class ApexDestructibleAsset : BmSDK.Engine.ApexAsset, BmSDK.IGame
         }
 
         /// <summary>
-        /// BoolProperty: bFormExtendedStructures
+        /// If initially static, the destructible will become part of an extended support structure if it is
+        /// in contact with another static destructible that also has this flag set.
         /// </summary>
         public unsafe bool bFormExtendedStructures
         {
@@ -166,7 +185,8 @@ public partial class ApexDestructibleAsset : BmSDK.Engine.ApexAsset, BmSDK.IGame
         }
 
         /// <summary>
-        /// IntProperty: SupportDepth
+        /// The chunk hierarchy depth at which to create a support graph. Higher depth levels give more detailed support,
+        /// but will give a higher computational load. Chunks below the support depth will never be supported.
         /// </summary>
         public unsafe int SupportDepth
         {
@@ -175,7 +195,10 @@ public partial class ApexDestructibleAsset : BmSDK.Engine.ApexAsset, BmSDK.IGame
         }
 
         /// <summary>
-        /// IntProperty: DebrisDepth
+        /// The chunk hierarchy depth at which chunks are considered to be "debris." Chunks at this depth or
+        /// below will be considered for various debris settings, such as debrisLifetime.
+        /// Negative values indicate that no chunk depth is considered debris.
+        /// Default value is -1.
         /// </summary>
         public unsafe int DebrisDepth
         {
@@ -184,7 +207,10 @@ public partial class ApexDestructibleAsset : BmSDK.Engine.ApexAsset, BmSDK.IGame
         }
 
         /// <summary>
-        /// IntProperty: EssentialDepth
+        /// The chunk hierarchy depth up to which chunks will always be processed. These chunks are considered
+        /// to be essential either for gameplay or visually.
+        /// The minimum value is 0, meaning the level 0 chunk is always considered essential.
+        /// Default value is 0.
         /// </summary>
         public unsafe int EssentialDepth
         {
@@ -193,7 +219,12 @@ public partial class ApexDestructibleAsset : BmSDK.Engine.ApexAsset, BmSDK.IGame
         }
 
         /// <summary>
-        /// FloatProperty: DebrisLifetimeMin
+        /// "Debris chunks" (see debrisDepth, above) will be destroyed after a time (in seconds)
+        /// separated from non-debris chunks. The actual lifetime is interpolated between these
+        /// two values, based upon the module's LOD setting. To disable lifetime, clear the
+        /// NX_DESTRUCTIBLE_DEBRIS_TIMEOUT flag in the flags field.
+        /// If debrisLifetimeMax &lt; debrisLifetimeMin, the mean of the two is used for both.
+        /// Default debrisLifetimeMin = 1.0, debrisLifetimeMax = 10.0f.
         /// </summary>
         public unsafe float DebrisLifetimeMin
         {
@@ -201,9 +232,6 @@ public partial class ApexDestructibleAsset : BmSDK.Engine.ApexAsset, BmSDK.IGame
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 48); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: DebrisLifetimeMax
-        /// </summary>
         public unsafe float DebrisLifetimeMax
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 52); }; }
@@ -211,7 +239,12 @@ public partial class ApexDestructibleAsset : BmSDK.Engine.ApexAsset, BmSDK.IGame
         }
 
         /// <summary>
-        /// FloatProperty: DebrisMaxSeparationMin
+        /// "Debris chunks" (see debrisDepth, above) will be destroyed if they are separated from
+        /// their origin by a distance greater than maxSeparation. The actual maxSeparation is
+        /// interpolated between these two values, based upon the module's LOD setting. To disable
+        /// maxSeparation, clear the NX_DESTRUCTIBLE_DEBRIS_MAX_SEPARATION flag in the flags field.
+        /// If debrisMaxSeparationMax &lt; debrisMaxSeparationMin, the mean of the two is used for both.
+        /// Default debrisMaxSeparationMin = 1.0, debrisMaxSeparationMax = 10.0f.
         /// </summary>
         public unsafe float DebrisMaxSeparationMin
         {
@@ -219,9 +252,6 @@ public partial class ApexDestructibleAsset : BmSDK.Engine.ApexAsset, BmSDK.IGame
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 56); }; }
         }
 
-        /// <summary>
-        /// FloatProperty: DebrisMaxSeparationMax
-        /// </summary>
         public unsafe float DebrisMaxSeparationMax
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 60); }; }
@@ -229,7 +259,13 @@ public partial class ApexDestructibleAsset : BmSDK.Engine.ApexAsset, BmSDK.IGame
         }
 
         /// <summary>
-        /// StructProperty: ValidBounds
+        /// "Debris chunks" (see debrisDepth, above) will be destroyed if they are separated from
+        /// their origin by a distance greater than maxSeparation multiplied by the original
+        /// destructible asset size. The actual maxSeparation is interpolated between these
+        /// two values, based upon the module's LOD setting. To disable maxSeparation, clear the
+        /// NX_DESTRUCTIBLE_DEBRIS_MAX_SEPARATION flag in the flags field.
+        /// If debrisMaxSeparationMax &lt; debrisMaxSeparationMin, the mean of the two is used for both.
+        /// Default debrisMaxSeparationMin = 1.0, debrisMaxSeparationMax = 10.0f.
         /// </summary>
         public unsafe BmSDK.GameObject.FBox ValidBounds
         {
@@ -238,7 +274,8 @@ public partial class ApexDestructibleAsset : BmSDK.Engine.ApexAsset, BmSDK.IGame
         }
 
         /// <summary>
-        /// FloatProperty: MaxChunkSpeed
+        /// If greater than 0, the chunks' speeds will not be allowed to exceed this value. Use 0
+        /// to disable this feature (this is the default).
         /// </summary>
         public unsafe float MaxChunkSpeed
         {
@@ -247,7 +284,11 @@ public partial class ApexDestructibleAsset : BmSDK.Engine.ApexAsset, BmSDK.IGame
         }
 
         /// <summary>
-        /// FloatProperty: MassScaleExponent
+        /// See MassScale. Values less than 1 have the
+        /// effect of reducing the ratio of different masses. The closer MassScaleExponent is to zero, the
+        /// more the ratio will be "flattened." This helps PhysX converge when there is a very large number
+        /// of interacting rigid bodies (such as a pile of destructible chunks).
+        /// Valid range: [0,1]. Default = 0.5.
         /// </summary>
         public unsafe float MassScaleExponent
         {
@@ -256,7 +297,7 @@ public partial class ApexDestructibleAsset : BmSDK.Engine.ApexAsset, BmSDK.IGame
         }
 
         /// <summary>
-        /// StructProperty: Flags
+        /// A collection of flags defined in NxDestructibleParametersFlag.
         /// </summary>
         public unsafe BmSDK.Engine.ApexDestructibleAsset.FNxDestructibleParametersFlag Flags
         {
@@ -265,7 +306,8 @@ public partial class ApexDestructibleAsset : BmSDK.Engine.ApexAsset, BmSDK.IGame
         }
 
         /// <summary>
-        /// FloatProperty: GrbVolumeLimit
+        /// The relative volume (chunk volume / whole destructible volume) below which GRBs are used
+        /// instead of RBs to represent chunks in the physics scene.
         /// </summary>
         public unsafe float GrbVolumeLimit
         {
@@ -274,7 +316,7 @@ public partial class ApexDestructibleAsset : BmSDK.Engine.ApexAsset, BmSDK.IGame
         }
 
         /// <summary>
-        /// FloatProperty: GrbParticleSpacing
+        /// Spacing of particle grid used to represent rigid bodies in GRB
         /// </summary>
         public unsafe float GrbParticleSpacing
         {
@@ -283,7 +325,8 @@ public partial class ApexDestructibleAsset : BmSDK.Engine.ApexAsset, BmSDK.IGame
         }
 
         /// <summary>
-        /// FloatProperty: FractureImpulseScale
+        /// Scale factor used to apply an impulse force along the normal of chunk when fractured. This is used
+        /// in order to "push" the pieces out as they fracture.
         /// </summary>
         public unsafe float FractureImpulseScale
         {
@@ -292,7 +335,9 @@ public partial class ApexDestructibleAsset : BmSDK.Engine.ApexAsset, BmSDK.IGame
         }
 
         /// <summary>
-        /// ArrayProperty: DepthParameters
+        /// Parameters that apply to every chunk at a given level.
+        /// the element [0] of the array applies to the level 0 (unfractured) chunk, element [1] applies
+        /// to the level 1 chunks, etc.
         /// </summary>
         public unsafe BmSDK.TArray<BmSDK.Engine.ApexDestructibleAsset.FNxDestructibleDepthParameters> DepthParameters
         {
@@ -302,13 +347,15 @@ public partial class ApexDestructibleAsset : BmSDK.Engine.ApexAsset, BmSDK.IGame
     }
 
     /// <summary>
-    /// Struct: FNxDestructibleParametersFlag
+    /// Flags that apply to a destructible actor
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 4)]
     public partial record struct FNxDestructibleParametersFlag
     {
         /// <summary>
-        /// BoolProperty: ACCUMULATE_DAMAGE
+        /// If set, chunks will "remember" damage applied to them, so that many applications of a damage amount
+        /// below damageThreshold will eventually fracture the chunk. If not set, a single application of
+        /// damage must exceed damageThreshold in order to fracture the chunk.
         /// </summary>
         public unsafe bool ACCUMULATE_DAMAGE
         {
@@ -317,7 +364,11 @@ public partial class ApexDestructibleAsset : BmSDK.Engine.ApexAsset, BmSDK.IGame
         }
 
         /// <summary>
-        /// BoolProperty: ASSET_DEFINED_SUPPORT
+        /// If set, then chunks which are tagged as "support" chunks (via NxDestructibleChunkDesc::isSupportChunk)
+        /// will have environmental support in static destructibles.
+        /// <para/>
+        /// Note: if both ASSET_DEFINED_SUPPORT and WORLD_SUPPORT are set, then chunks must be tagged as
+        /// "support" chunks AND overlap the NxScene's static geometry in order to be environmentally supported.
         /// </summary>
         public unsafe bool ASSET_DEFINED_SUPPORT
         {
@@ -326,7 +377,11 @@ public partial class ApexDestructibleAsset : BmSDK.Engine.ApexAsset, BmSDK.IGame
         }
 
         /// <summary>
-        /// BoolProperty: WORLD_SUPPORT
+        /// If set, then chunks which overlap the NxScene's static geometry will have environmental support in
+        /// static destructibles.
+        /// <para/>
+        /// Note: if both ASSET_DEFINED_SUPPORT and WORLD_SUPPORT are set, then chunks must be tagged as
+        /// "support" chunks AND overlap the NxScene's static geometry in order to be environmentally supported.
         /// </summary>
         public unsafe bool WORLD_SUPPORT
         {
@@ -335,7 +390,9 @@ public partial class ApexDestructibleAsset : BmSDK.Engine.ApexAsset, BmSDK.IGame
         }
 
         /// <summary>
-        /// BoolProperty: DEBRIS_TIMEOUT
+        /// Whether or not chunks at or deeper than the "debris" depth (see NxDestructibleParameters::debrisDepth)
+        /// will time out. The lifetime is a value between NxDestructibleParameters::debrisLifetimeMin and
+        /// NxDestructibleParameters::debrisLifetimeMax, based upon the destructible module's LOD setting.
         /// </summary>
         public unsafe bool DEBRIS_TIMEOUT
         {
@@ -344,7 +401,10 @@ public partial class ApexDestructibleAsset : BmSDK.Engine.ApexAsset, BmSDK.IGame
         }
 
         /// <summary>
-        /// BoolProperty: DEBRIS_MAX_SEPARATION
+        /// Whether or not chunks at or deeper than the "debris" depth (see NxDestructibleParameters::debrisDepth)
+        /// will be removed if they separate too far from their origins. The maxSeparation is a value between
+        /// NxDestructibleParameters::debrisMaxSeparationMin and NxDestructibleParameters::debrisMaxSeparationMax,
+        /// based upon the destructible module's LOD setting.
         /// </summary>
         public unsafe bool DEBRIS_MAX_SEPARATION
         {
@@ -353,7 +413,11 @@ public partial class ApexDestructibleAsset : BmSDK.Engine.ApexAsset, BmSDK.IGame
         }
 
         /// <summary>
-        /// BoolProperty: CRUMBLE_SMALLEST_CHUNKS
+        /// If set, the smallest chunks may be further broken down, either by fluid crumbles (if a crumble particle
+        /// system is specified in the NxDestructibleActorDesc), or by simply removing the chunk if no crumble
+        /// particle system is specified. Note: the "smallest chunks" are normally defined to be the deepest level
+        /// of the fracture hierarchy. However, they may be taken from higher levels of the hierarchy if
+        /// NxModuleDestructible::setMaxChunkDepthOffset is called with a non-zero value.
         /// </summary>
         public unsafe bool CRUMBLE_SMALLEST_CHUNKS
         {
@@ -362,7 +426,10 @@ public partial class ApexDestructibleAsset : BmSDK.Engine.ApexAsset, BmSDK.IGame
         }
 
         /// <summary>
-        /// BoolProperty: ACCURATE_RAYCASTS
+        /// If set, the NxDestructibleActor::rayCast function will search within the nearest visible chunk hit
+        /// for collisions with child chunks. This is used to get a better raycast position and normal, in
+        /// case the parent collision volume does not tightly fit the graphics mesh. The returned chunk index
+        /// will always be that of the visible parent that is intersected, however.
         /// </summary>
         public unsafe bool ACCURATE_RAYCASTS
         {
@@ -371,7 +438,9 @@ public partial class ApexDestructibleAsset : BmSDK.Engine.ApexAsset, BmSDK.IGame
         }
 
         /// <summary>
-        /// BoolProperty: USE_VALID_BOUNDS
+        /// If set, the ValidBounds field of NxDestructibleParameters will be used. These bounds are translated
+        /// (but not scaled or rotated) to the origin of the destructible actor. If a chunk or chunk island moves
+        /// outside of those bounds, it is destroyed.
         /// </summary>
         public unsafe bool USE_VALID_BOUNDS
         {
@@ -381,13 +450,15 @@ public partial class ApexDestructibleAsset : BmSDK.Engine.ApexAsset, BmSDK.IGame
     }
 
     /// <summary>
-    /// Struct: FNxDestructibleDepthParameters
+    /// Flags that may be set for all chunks at a particular depth in the fracture hierarchy
     /// </summary>
     [StructLayout(LayoutKind.Explicit, Size = 4)]
     public partial record struct FNxDestructibleDepthParameters
     {
         /// <summary>
-        /// BoolProperty: TAKE_IMPACT_DAMAGE
+        /// Chunks at this hierarchy depth level may take impact damage if this flag is set.
+        /// Note, NxDestructibleParameters::forceToDamage must also be positive for this
+        /// to take effect.
         /// </summary>
         public unsafe bool TAKE_IMPACT_DAMAGE
         {
@@ -396,7 +467,7 @@ public partial class ApexDestructibleAsset : BmSDK.Engine.ApexAsset, BmSDK.IGame
         }
 
         /// <summary>
-        /// BoolProperty: IGNORE_POSE_UPDATES
+        /// Chunks at this depth should have pose updates ignored.
         /// </summary>
         public unsafe bool IGNORE_POSE_UPDATES
         {
@@ -405,7 +476,7 @@ public partial class ApexDestructibleAsset : BmSDK.Engine.ApexAsset, BmSDK.IGame
         }
 
         /// <summary>
-        /// BoolProperty: IGNORE_RAYCAST_CALLBACKS
+        /// Chunks at this depth should be ignored in raycast callbacks.
         /// </summary>
         public unsafe bool IGNORE_RAYCAST_CALLBACKS
         {
@@ -414,7 +485,7 @@ public partial class ApexDestructibleAsset : BmSDK.Engine.ApexAsset, BmSDK.IGame
         }
 
         /// <summary>
-        /// BoolProperty: IGNORE_CONTACT_CALLBACKS
+        /// Chunks at this depth should be ignored in contact callbacks.
         /// </summary>
         public unsafe bool IGNORE_CONTACT_CALLBACKS
         {
@@ -423,7 +494,7 @@ public partial class ApexDestructibleAsset : BmSDK.Engine.ApexAsset, BmSDK.IGame
         }
 
         /// <summary>
-        /// BoolProperty: USER_FLAG_0
+        /// User defined flags.
         /// </summary>
         public unsafe bool USER_FLAG_0
         {
@@ -431,27 +502,18 @@ public partial class ApexDestructibleAsset : BmSDK.Engine.ApexAsset, BmSDK.IGame
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 16) : (currentMask & ~16); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: USER_FLAG_1
-        /// </summary>
         public unsafe bool USER_FLAG_1
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 32) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 32) : (currentMask & ~32); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: USER_FLAG_2
-        /// </summary>
         public unsafe bool USER_FLAG_2
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 64) != 0; }; }
             set { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0); var newMask = value ? (currentMask | 64) : (currentMask & ~64); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 0); }; }
         }
 
-        /// <summary>
-        /// BoolProperty: USER_FLAG_3
-        /// </summary>
         public unsafe bool USER_FLAG_3
         {
             get { fixed (void* thisPtr = &this) { IntPtr Ptr = (IntPtr)thisPtr; return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 0) & 128) != 0; }; }
@@ -460,7 +522,7 @@ public partial class ApexDestructibleAsset : BmSDK.Engine.ApexAsset, BmSDK.IGame
     }
 
     /// <summary>
-    /// StructProperty: MApexAsset
+    /// MApexAsset is a pointer to the Apex asset interface for this destructible asset
     /// </summary>
     public unsafe System.IntPtr MApexAsset
     {
@@ -469,7 +531,7 @@ public partial class ApexDestructibleAsset : BmSDK.Engine.ApexAsset, BmSDK.IGame
     }
 
     /// <summary>
-    /// ArrayProperty: Materials
+    /// Materials contains an array of Materials which can be remapped relative to this asset
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.MaterialInterface> Materials
     {
@@ -478,7 +540,7 @@ public partial class ApexDestructibleAsset : BmSDK.Engine.ApexAsset, BmSDK.IGame
     }
 
     /// <summary>
-    /// ArrayProperty: FractureMaterials
+    /// Fracture effects for each fracture level
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.FractureMaterial> FractureMaterials
     {
@@ -487,7 +549,7 @@ public partial class ApexDestructibleAsset : BmSDK.Engine.ApexAsset, BmSDK.IGame
     }
 
     /// <summary>
-    /// ObjectProperty: DefaultPhysMaterial
+    /// Default physical material to use for this asset. If the actor has a physical material defined in its mesh component, that will be used instead.
     /// </summary>
     public unsafe BmSDK.Engine.PhysicalMaterial DefaultPhysMaterial
     {
@@ -496,7 +558,7 @@ public partial class ApexDestructibleAsset : BmSDK.Engine.ApexAsset, BmSDK.IGame
     }
 
     /// <summary>
-    /// StructProperty: MDestructibleThumbnailComponent
+    /// Make the Destructible Thumbnail component singular
     /// </summary>
     public unsafe System.IntPtr MDestructibleThumbnailComponent
     {
@@ -504,9 +566,6 @@ public partial class ApexDestructibleAsset : BmSDK.Engine.ApexAsset, BmSDK.IGame
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 124); }
     }
 
-    /// <summary>
-    /// BoolProperty: bHasUniqueAssetMaterialNames
-    /// </summary>
     public unsafe bool bHasUniqueAssetMaterialNames
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 128) & 1) != 0; }
@@ -514,7 +573,7 @@ public partial class ApexDestructibleAsset : BmSDK.Engine.ApexAsset, BmSDK.IGame
     }
 
     /// <summary>
-    /// BoolProperty: bDynamic
+    /// Whether or not the destructible starts life as a dynamic actor
     /// </summary>
     public unsafe bool bDynamic
     {
@@ -522,18 +581,12 @@ public partial class ApexDestructibleAsset : BmSDK.Engine.ApexAsset, BmSDK.IGame
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 128); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 128); }
     }
 
-    /// <summary>
-    /// ObjectProperty: CrumbleEmitter
-    /// </summary>
     public unsafe BmSDK.Engine.ApexGenericAsset CrumbleEmitter
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.ApexGenericAsset>(Ptr + 132); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 132); }
     }
 
-    /// <summary>
-    /// ObjectProperty: DustEmitter
-    /// </summary>
     public unsafe BmSDK.Engine.ApexGenericAsset DustEmitter
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.ApexGenericAsset>(Ptr + 136); }
@@ -541,7 +594,7 @@ public partial class ApexDestructibleAsset : BmSDK.Engine.ApexAsset, BmSDK.IGame
     }
 
     /// <summary>
-    /// StructProperty: DestructibleParameters
+    /// Parameters controlling the destruction properties.
     /// </summary>
     public unsafe ref BmSDK.Engine.ApexDestructibleAsset.FNxDestructibleParameters DestructibleParameters
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.ApexDestructibleAsset.FNxDestructibleParameters>(Ptr + 140);

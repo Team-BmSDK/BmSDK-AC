@@ -1,12 +1,7 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: SceneCapture2DComponent<br/>
-/// (size = 288)
-/// (flags = 134217874)
+/// Allows a scene capture to a 2D texture render target
 /// </summary>
 public partial class SceneCapture2DComponent : BmSDK.Engine.SceneCaptureComponent, BmSDK.IGameObject
 {
@@ -79,7 +74,7 @@ public partial class SceneCapture2DComponent : BmSDK.Engine.SceneCaptureComponen
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// ObjectProperty: TextureTarget
+    /// render target resource to set as target for capture
     /// </summary>
     public unsafe BmSDK.Engine.TextureRenderTarget2D TextureTarget
     {
@@ -88,7 +83,7 @@ public partial class SceneCapture2DComponent : BmSDK.Engine.SceneCaptureComponen
     }
 
     /// <summary>
-    /// FloatProperty: FieldOfView
+    /// horizontal field of view
     /// </summary>
     public unsafe float FieldOfView
     {
@@ -97,7 +92,7 @@ public partial class SceneCapture2DComponent : BmSDK.Engine.SceneCaptureComponen
     }
 
     /// <summary>
-    /// FloatProperty: NearPlane
+    /// near plane clip distance
     /// </summary>
     public unsafe float NearPlane
     {
@@ -106,7 +101,7 @@ public partial class SceneCapture2DComponent : BmSDK.Engine.SceneCaptureComponen
     }
 
     /// <summary>
-    /// FloatProperty: FarPlane
+    /// far plane clip distance: &lt;= 0 means no far plane
     /// </summary>
     public unsafe float FarPlane
     {
@@ -115,7 +110,7 @@ public partial class SceneCapture2DComponent : BmSDK.Engine.SceneCaptureComponen
     }
 
     /// <summary>
-    /// BoolProperty: bUpdateMatrices
+    /// set to false to disable automatic updates of the view/proj matrices
     /// </summary>
     public unsafe bool bUpdateMatrices
     {
@@ -124,13 +119,13 @@ public partial class SceneCapture2DComponent : BmSDK.Engine.SceneCaptureComponen
     }
 
     /// <summary>
-    /// StructProperty: ViewMatrix
+    /// view matrix used for rendering
     /// </summary>
     public unsafe ref BmSDK.GameObject.FMatrix ViewMatrix
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FMatrix>(Ptr + 160);
 
     /// <summary>
-    /// StructProperty: ProjMatrix
+    /// projection matrix used for rendering
     /// </summary>
     public unsafe ref BmSDK.GameObject.FMatrix ProjMatrix
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FMatrix>(Ptr + 224);

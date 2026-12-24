@@ -1,12 +1,8 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// ABSTRACT Class: OnlineStats<br/>
-/// (size = 56)
-/// (flags = 134217907)
+/// Base class for stats read and write objects. Contains common structures
+/// and methods used by both read and write objects.
 /// </summary>
 public partial class OnlineStats : BmSDK.GameObject, BmSDK.IGameObject
 {
@@ -74,7 +70,7 @@ public partial class OnlineStats : BmSDK.GameObject, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// ArrayProperty: ViewIdMappings
+    /// Provides metadata view ids so that we can present their human readable form
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.Settings.FStringIdToStringMapping> ViewIdMappings
     {

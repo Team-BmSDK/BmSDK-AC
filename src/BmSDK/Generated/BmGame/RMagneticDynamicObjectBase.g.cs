@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RMagneticDynamicObjectBase<br/>
-/// (size = 1008)
-/// (flags = 142606482)
-/// </summary>
 public partial class RMagneticDynamicObjectBase : BmSDK.BmGame.RHarpoonDragPhysicsBase, BmSDK.BmGame.RMagneticBlastInterface, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RMagneticDynamicObjectBase : BmSDK.BmGame.RHarpoonDragPhysi
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_GetMagTargetTangent;
-    /// <summary>
-    /// Function: GetMagTargetTangent
-    /// </summary>
     public unsafe virtual System.Numerics.Vector3 GetMagTargetTangent()
     {
         if (__fn_GetMagTargetTangent?.IsValid != true) __fn_GetMagTargetTangent = this.FindFunction("GetMagTargetTangent", true);
@@ -92,9 +81,6 @@ public partial class RMagneticDynamicObjectBase : BmSDK.BmGame.RHarpoonDragPhysi
     }
 
     private static BmSDK.Function __fn_IsSecondaryTarget;
-    /// <summary>
-    /// Function: IsSecondaryTarget
-    /// </summary>
     public unsafe virtual bool IsSecondaryTarget()
     {
         if (__fn_IsSecondaryTarget?.IsValid != true) __fn_IsSecondaryTarget = this.FindFunction("IsSecondaryTarget", true);
@@ -105,9 +91,6 @@ public partial class RMagneticDynamicObjectBase : BmSDK.BmGame.RHarpoonDragPhysi
     }
 
     private static BmSDK.Function __fn_IsMagActive;
-    /// <summary>
-    /// Function: IsMagActive
-    /// </summary>
     public unsafe virtual bool IsMagActive()
     {
         if (__fn_IsMagActive?.IsValid != true) __fn_IsMagActive = this.FindFunction("IsMagActive", true);
@@ -118,9 +101,6 @@ public partial class RMagneticDynamicObjectBase : BmSDK.BmGame.RHarpoonDragPhysi
     }
 
     private static BmSDK.FName __name_Tick;
-    /// <summary>
-    /// Function: Tick
-    /// </summary>
     public unsafe override void Tick(float DeltaTime)
     {
         if (__name_Tick.Index == 0) __name_Tick = new("Tick");
@@ -132,9 +112,6 @@ public partial class RMagneticDynamicObjectBase : BmSDK.BmGame.RHarpoonDragPhysi
     }
 
     private static BmSDK.Function __fn_GetMagLocation;
-    /// <summary>
-    /// Function: GetMagLocation
-    /// </summary>
     public unsafe virtual System.Numerics.Vector3 GetMagLocation()
     {
         if (__fn_GetMagLocation?.IsValid != true) __fn_GetMagLocation = this.FindFunction("GetMagLocation", true);
@@ -145,9 +122,6 @@ public partial class RMagneticDynamicObjectBase : BmSDK.BmGame.RHarpoonDragPhysi
     }
 
     private static BmSDK.Function __fn_SetMagnetStrength;
-    /// <summary>
-    /// Function: SetMagnetStrength
-    /// </summary>
     public unsafe virtual float SetMagnetStrength(BmSDK.BmGame.RMagneticBlastReceiver REC, float MagStr, System.Numerics.Vector3 MagPos, float DeltaTime, bool bInitialImpulse, BmSDK.BmGame.RMagneticSurfaceSMBase Surface)
     {
         if (__fn_SetMagnetStrength?.IsValid != true) __fn_SetMagnetStrength = this.FindFunction("SetMagnetStrength", true);
@@ -164,9 +138,6 @@ public partial class RMagneticDynamicObjectBase : BmSDK.BmGame.RHarpoonDragPhysi
     }
 
     private static BmSDK.Function __fn_GetActor;
-    /// <summary>
-    /// Function: GetActor
-    /// </summary>
     public unsafe virtual BmSDK.Engine.Actor GetActor()
     {
         if (__fn_GetActor?.IsValid != true) __fn_GetActor = this.FindFunction("GetActor", true);
@@ -177,9 +148,6 @@ public partial class RMagneticDynamicObjectBase : BmSDK.BmGame.RHarpoonDragPhysi
     }
 
     private static BmSDK.FName __name_GetActorThoughts;
-    /// <summary>
-    /// Function: GetActorThoughts
-    /// </summary>
     public unsafe override void GetActorThoughts(out BmSDK.TArray<BmSDK.Engine.Actor.FThought> ThoughtList, out System.Numerics.Vector3 ThoughtLocationOverride, BmSDK.FString IndentString = default)
     {
         if (__name_GetActorThoughts.Index == 0) __name_GetActorThoughts = new("GetActorThoughts");
@@ -193,9 +161,6 @@ public partial class RMagneticDynamicObjectBase : BmSDK.BmGame.RHarpoonDragPhysi
     }
 
     private static BmSDK.FName __name_PostBeginPlay;
-    /// <summary>
-    /// Function: PostBeginPlay
-    /// </summary>
     public unsafe override void PostBeginPlay()
     {
         if (__name_PostBeginPlay.Index == 0) __name_PostBeginPlay = new("PostBeginPlay");
@@ -206,9 +171,6 @@ public partial class RMagneticDynamicObjectBase : BmSDK.BmGame.RHarpoonDragPhysi
     }
 
     private static BmSDK.Function __fn_UpdateSavedPosition;
-    /// <summary>
-    /// Function: UpdateSavedPosition
-    /// </summary>
     public unsafe virtual void UpdateSavedPosition()
     {
         if (__fn_UpdateSavedPosition?.IsValid != true) __fn_UpdateSavedPosition = this.FindFunction("UpdateSavedPosition", true);
@@ -219,9 +181,6 @@ public partial class RMagneticDynamicObjectBase : BmSDK.BmGame.RHarpoonDragPhysi
     }
 
     private static BmSDK.FName __name_SetInvestigateHighlighted;
-    /// <summary>
-    /// Function: SetInvestigateHighlighted
-    /// </summary>
     public unsafe override void SetInvestigateHighlighted(BmSDK.Engine.MaterialInstanceConstant highMat, bool On)
     {
         if (__name_SetInvestigateHighlighted.Index == 0) __name_SetInvestigateHighlighted = new("SetInvestigateHighlighted");
@@ -234,9 +193,6 @@ public partial class RMagneticDynamicObjectBase : BmSDK.BmGame.RHarpoonDragPhysi
     }
 
     private static BmSDK.Function __fn_GetMass;
-    /// <summary>
-    /// Function: GetMass
-    /// </summary>
     public unsafe virtual float GetMass()
     {
         if (__fn_GetMass?.IsValid != true) __fn_GetMass = this.FindFunction("GetMass", true);
@@ -254,9 +210,6 @@ public partial class RMagneticDynamicObjectBase : BmSDK.BmGame.RHarpoonDragPhysi
     }
 
     private static BmSDK.Function __fn_SetMassScale;
-    /// <summary>
-    /// Function: SetMassScale
-    /// </summary>
     public unsafe virtual void SetMassScale(float MassScale)
     {
         if (__fn_SetMassScale?.IsValid != true) __fn_SetMassScale = this.FindFunction("SetMassScale", true);
@@ -274,153 +227,102 @@ public partial class RMagneticDynamicObjectBase : BmSDK.BmGame.RHarpoonDragPhysi
         return;
     }
 
-    /// <summary>
-    /// FloatProperty: MassFactor
-    /// </summary>
     public unsafe float MassFactor
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 916); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 916); }
     }
 
-    /// <summary>
-    /// FloatProperty: OverrideAttractImpulse
-    /// </summary>
     public unsafe float OverrideAttractImpulse
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 920); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 920); }
     }
 
-    /// <summary>
-    /// FloatProperty: OverrideRepelImpulse
-    /// </summary>
     public unsafe float OverrideRepelImpulse
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 924); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 924); }
     }
 
-    /// <summary>
-    /// FloatProperty: OverrideAttractForce
-    /// </summary>
     public unsafe float OverrideAttractForce
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 928); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 928); }
     }
 
-    /// <summary>
-    /// FloatProperty: OverrideRepelForce
-    /// </summary>
     public unsafe float OverrideRepelForce
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 932); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 932); }
     }
 
-    /// <summary>
-    /// ObjectProperty: OverrideImpulseVolume
-    /// </summary>
     public unsafe BmSDK.BmGame.RMagneticBlastVolume OverrideImpulseVolume
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RMagneticBlastVolume>(Ptr + 936); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 936); }
     }
 
-    /// <summary>
-    /// BoolProperty: bOnlyReactToMagneticSurface
-    /// </summary>
     public unsafe bool bOnlyReactToMagneticSurface
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 940) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 940); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 940); }
     }
 
-    /// <summary>
-    /// BoolProperty: bApplyDampening
-    /// </summary>
     public unsafe bool bApplyDampening
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 940) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 940); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 940); }
     }
 
-    /// <summary>
-    /// BoolProperty: bDebugMass
-    /// </summary>
     public unsafe bool bDebugMass
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 940) & 4) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 940); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 940); }
     }
 
-    /// <summary>
-    /// FloatProperty: MaxAcceleration
-    /// </summary>
     public unsafe float MaxAcceleration
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 944); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 944); }
     }
 
-    /// <summary>
-    /// FloatProperty: MinMagStrength
-    /// </summary>
     public unsafe float MinMagStrength
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 948); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 948); }
     }
 
-    /// <summary>
-    /// FloatProperty: LastMagStr
-    /// </summary>
     public unsafe float LastMagStr
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 952); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 952); }
     }
 
-    /// <summary>
-    /// ArrayProperty: Forces
-    /// </summary>
     public unsafe BmSDK.TArray<System.Numerics.Vector3> Forces
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<System.Numerics.Vector3>>(Ptr + 956); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 956); }
     }
 
-    /// <summary>
-    /// ArrayProperty: Impulses
-    /// </summary>
     public unsafe BmSDK.TArray<System.Numerics.Vector3> Impulses
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<System.Numerics.Vector3>>(Ptr + 968); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 968); }
     }
 
-    /// <summary>
-    /// ArrayProperty: ReturnLocators
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.Actor> ReturnLocators
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.Engine.Actor>>(Ptr + 980); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 980); }
     }
 
-    /// <summary>
-    /// IntProperty: CurrentSavedLocation
-    /// </summary>
     public unsafe int CurrentSavedLocation
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 992); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 992); }
     }
 
-    /// <summary>
-    /// StructProperty: StartLocation
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 StartLocation
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 996);
 }

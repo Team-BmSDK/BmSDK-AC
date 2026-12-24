@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// ABSTRACT Class: ParticleModuleAccelerationBase<br/>
-/// (size = 60)
-/// (flags = 134221971)
-/// </summary>
 public partial class ParticleModuleAccelerationBase : BmSDK.Engine.ParticleModule, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -74,7 +66,7 @@ public partial class ParticleModuleAccelerationBase : BmSDK.Engine.ParticleModul
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// BoolProperty: bAlwaysInWorldSpace
+    /// If true, then treat the acceleration as world-space
     /// </summary>
     public unsafe bool bAlwaysInWorldSpace
     {

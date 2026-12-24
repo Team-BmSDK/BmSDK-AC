@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RGFxMovieFrontMost<br/>
-/// (size = 524)
-/// (flags = 134217874)
-/// </summary>
 public partial class RGFxMovieFrontMost : BmSDK.BmGame.RGFxMovie, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RGFxMovieFrontMost : BmSDK.BmGame.RGFxMovie, BmSDK.IGameObj
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_PromptClicked;
-    /// <summary>
-    /// Function: PromptClicked
-    /// </summary>
     public unsafe virtual void PromptClicked(int PromptId)
     {
         if (__fn_PromptClicked?.IsValid != true) __fn_PromptClicked = this.FindFunction("PromptClicked", true);
@@ -93,9 +82,6 @@ public partial class RGFxMovieFrontMost : BmSDK.BmGame.RGFxMovie, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_SetPromptMode;
-    /// <summary>
-    /// Function: SetPromptMode
-    /// </summary>
     public unsafe virtual void SetPromptMode(bool bLeft, bool bVertical)
     {
         if (__fn_SetPromptMode?.IsValid != true) __fn_SetPromptMode = this.FindFunction("SetPromptMode", true);
@@ -108,9 +94,6 @@ public partial class RGFxMovieFrontMost : BmSDK.BmGame.RGFxMovie, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_SetMainPromptAtY;
-    /// <summary>
-    /// Function: SetMainPromptAtY
-    /// </summary>
     public unsafe virtual void SetMainPromptAtY(float atY)
     {
         if (__fn_SetMainPromptAtY?.IsValid != true) __fn_SetMainPromptAtY = this.FindFunction("SetMainPromptAtY", true);
@@ -122,9 +105,6 @@ public partial class RGFxMovieFrontMost : BmSDK.BmGame.RGFxMovie, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_ReFetchAndBuildPrompts;
-    /// <summary>
-    /// Function: ReFetchAndBuildPrompts
-    /// </summary>
     public unsafe virtual void ReFetchAndBuildPrompts()
     {
         if (__fn_ReFetchAndBuildPrompts?.IsValid != true) __fn_ReFetchAndBuildPrompts = this.FindFunction("ReFetchAndBuildPrompts", true);
@@ -135,9 +115,6 @@ public partial class RGFxMovieFrontMost : BmSDK.BmGame.RGFxMovie, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_RebuildPrompts;
-    /// <summary>
-    /// Function: RebuildPrompts
-    /// </summary>
     public unsafe virtual void RebuildPrompts()
     {
         if (__fn_RebuildPrompts?.IsValid != true) __fn_RebuildPrompts = this.FindFunction("RebuildPrompts", true);
@@ -148,9 +125,6 @@ public partial class RGFxMovieFrontMost : BmSDK.BmGame.RGFxMovie, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_SetMainPrompt;
-    /// <summary>
-    /// Function: SetMainPrompt
-    /// </summary>
     public unsafe virtual void SetMainPrompt(int Id, BmSDK.FString Label, float Alpha, float TextAlpha)
     {
         if (__fn_SetMainPrompt?.IsValid != true) __fn_SetMainPrompt = this.FindFunction("SetMainPrompt", true);
@@ -165,9 +139,6 @@ public partial class RGFxMovieFrontMost : BmSDK.BmGame.RGFxMovie, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_SetPrompt;
-    /// <summary>
-    /// Function: SetPrompt
-    /// </summary>
     public unsafe virtual void SetPrompt(int Id, BmSDK.FString Label, float Alpha, float TextAlpha)
     {
         if (__fn_SetPrompt?.IsValid != true) __fn_SetPrompt = this.FindFunction("SetPrompt", true);
@@ -182,9 +153,6 @@ public partial class RGFxMovieFrontMost : BmSDK.BmGame.RGFxMovie, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_ReLayoutPrompts;
-    /// <summary>
-    /// Function: ReLayoutPrompts
-    /// </summary>
     public unsafe virtual void ReLayoutPrompts()
     {
         if (__fn_ReLayoutPrompts?.IsValid != true) __fn_ReLayoutPrompts = this.FindFunction("ReLayoutPrompts", true);
@@ -195,9 +163,6 @@ public partial class RGFxMovieFrontMost : BmSDK.BmGame.RGFxMovie, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_ClearPrompts;
-    /// <summary>
-    /// Function: ClearPrompts
-    /// </summary>
     public unsafe virtual void ClearPrompts()
     {
         if (__fn_ClearPrompts?.IsValid != true) __fn_ClearPrompts = this.FindFunction("ClearPrompts", true);
@@ -208,9 +173,6 @@ public partial class RGFxMovieFrontMost : BmSDK.BmGame.RGFxMovie, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_TriggerSavingError;
-    /// <summary>
-    /// Function: TriggerSavingError
-    /// </summary>
     public unsafe virtual void TriggerSavingError()
     {
         if (__fn_TriggerSavingError?.IsValid != true) __fn_TriggerSavingError = this.FindFunction("TriggerSavingError", true);
@@ -221,9 +183,6 @@ public partial class RGFxMovieFrontMost : BmSDK.BmGame.RGFxMovie, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_IsSaving;
-    /// <summary>
-    /// Function: IsSaving
-    /// </summary>
     public unsafe virtual int IsSaving()
     {
         if (__fn_IsSaving?.IsValid != true) __fn_IsSaving = this.FindFunction("IsSaving", true);
@@ -241,9 +200,6 @@ public partial class RGFxMovieFrontMost : BmSDK.BmGame.RGFxMovie, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_ShowLoadingPrompt;
-    /// <summary>
-    /// Function: ShowLoadingPrompt
-    /// </summary>
     public unsafe virtual void ShowLoadingPrompt(bool bShow, bool bForceOff = default)
     {
         if (__fn_ShowLoadingPrompt?.IsValid != true) __fn_ShowLoadingPrompt = this.FindFunction("ShowLoadingPrompt", true);
@@ -256,9 +212,6 @@ public partial class RGFxMovieFrontMost : BmSDK.BmGame.RGFxMovie, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_ShowSkipPrompt;
-    /// <summary>
-    /// Function: ShowSkipPrompt
-    /// </summary>
     public unsafe virtual void ShowSkipPrompt(bool bShow, bool bForceOff = default)
     {
         if (__fn_ShowSkipPrompt?.IsValid != true) __fn_ShowSkipPrompt = this.FindFunction("ShowSkipPrompt", true);
@@ -271,9 +224,6 @@ public partial class RGFxMovieFrontMost : BmSDK.BmGame.RGFxMovie, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_ToggleSavingIcon;
-    /// <summary>
-    /// Function: ToggleSavingIcon
-    /// </summary>
     public unsafe virtual void ToggleSavingIcon(bool bShow)
     {
         if (__fn_ToggleSavingIcon?.IsValid != true) __fn_ToggleSavingIcon = this.FindFunction("ToggleSavingIcon", true);
@@ -285,9 +235,6 @@ public partial class RGFxMovieFrontMost : BmSDK.BmGame.RGFxMovie, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_SetSimpleFade;
-    /// <summary>
-    /// Function: SetSimpleFade
-    /// </summary>
     public unsafe virtual void SetSimpleFade(float Opacity, int RGB = default)
     {
         if (__fn_SetSimpleFade?.IsValid != true) __fn_SetSimpleFade = this.FindFunction("SetSimpleFade", true);
@@ -300,9 +247,6 @@ public partial class RGFxMovieFrontMost : BmSDK.BmGame.RGFxMovie, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_FadeInRGB;
-    /// <summary>
-    /// Function: FadeInRGB
-    /// </summary>
     public unsafe virtual void FadeInRGB(float OverSecs, int RGB = default)
     {
         if (__fn_FadeInRGB?.IsValid != true) __fn_FadeInRGB = this.FindFunction("FadeInRGB", true);
@@ -315,9 +259,6 @@ public partial class RGFxMovieFrontMost : BmSDK.BmGame.RGFxMovie, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_FadeOutRGB;
-    /// <summary>
-    /// Function: FadeOutRGB
-    /// </summary>
     public unsafe virtual void FadeOutRGB(float OverSecs, int RGB = default)
     {
         if (__fn_FadeOutRGB?.IsValid != true) __fn_FadeOutRGB = this.FindFunction("FadeOutRGB", true);
@@ -330,9 +271,6 @@ public partial class RGFxMovieFrontMost : BmSDK.BmGame.RGFxMovie, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_FadeAnimatedDone_CB;
-    /// <summary>
-    /// Function: FadeAnimatedDone_CB
-    /// </summary>
     public unsafe virtual void FadeAnimatedDone_CB(bool bBlackscreen)
     {
         if (__fn_FadeAnimatedDone_CB?.IsValid != true) __fn_FadeAnimatedDone_CB = this.FindFunction("FadeAnimatedDone_CB", true);
@@ -344,9 +282,6 @@ public partial class RGFxMovieFrontMost : BmSDK.BmGame.RGFxMovie, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_FadeCallbackMe;
-    /// <summary>
-    /// Function: FadeCallbackMe
-    /// </summary>
     public unsafe virtual void FadeCallbackMe(BmSDK.BmGame.RGFxMovie CallMeBack)
     {
         if (__fn_FadeCallbackMe?.IsValid != true) __fn_FadeCallbackMe = this.FindFunction("FadeCallbackMe", true);
@@ -358,9 +293,6 @@ public partial class RGFxMovieFrontMost : BmSDK.BmGame.RGFxMovie, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_TriggerFadeIn;
-    /// <summary>
-    /// Function: TriggerFadeIn
-    /// </summary>
     public unsafe virtual void TriggerFadeIn(BmSDK.BmGame.RGFxMovieFrontMost.AnimatedFadeType FadeType)
     {
         if (__fn_TriggerFadeIn?.IsValid != true) __fn_TriggerFadeIn = this.FindFunction("TriggerFadeIn", true);
@@ -372,9 +304,6 @@ public partial class RGFxMovieFrontMost : BmSDK.BmGame.RGFxMovie, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_TriggerFadeOut;
-    /// <summary>
-    /// Function: TriggerFadeOut
-    /// </summary>
     public unsafe virtual void TriggerFadeOut(BmSDK.BmGame.RGFxMovieFrontMost.AnimatedFadeType FadeType, bool bInstantly)
     {
         if (__fn_TriggerFadeOut?.IsValid != true) __fn_TriggerFadeOut = this.FindFunction("TriggerFadeOut", true);
@@ -387,9 +316,6 @@ public partial class RGFxMovieFrontMost : BmSDK.BmGame.RGFxMovie, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_SetSubtitles;
-    /// <summary>
-    /// Function: SetSubtitles
-    /// </summary>
     public unsafe virtual void SetSubtitles(BmSDK.FString TheText, int Justification, int TextColour = default)
     {
         if (__fn_SetSubtitles?.IsValid != true) __fn_SetSubtitles = this.FindFunction("SetSubtitles", true);
@@ -403,9 +329,6 @@ public partial class RGFxMovieFrontMost : BmSDK.BmGame.RGFxMovie, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_SetSubtitles_set;
-    /// <summary>
-    /// Function: SetSubtitles_set
-    /// </summary>
     public unsafe virtual void SetSubtitles_set(BmSDK.FString TheText, int Justification, int TextColour)
     {
         if (__fn_SetSubtitles_set?.IsValid != true) __fn_SetSubtitles_set = this.FindFunction("SetSubtitles_set", true);
@@ -419,9 +342,6 @@ public partial class RGFxMovieFrontMost : BmSDK.BmGame.RGFxMovie, BmSDK.IGameObj
     }
 
     private static BmSDK.FName __name_SetToolTip;
-    /// <summary>
-    /// Function: SetToolTip
-    /// </summary>
     public unsafe override void SetToolTip(BmSDK.FString TheText = default)
     {
         if (__name_SetToolTip.Index == 0) __name_SetToolTip = new("SetToolTip");
@@ -433,9 +353,6 @@ public partial class RGFxMovieFrontMost : BmSDK.BmGame.RGFxMovie, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_FadeInMC;
-    /// <summary>
-    /// Function: FadeInMC
-    /// </summary>
     public unsafe virtual void FadeInMC(BmSDK.FString FadeName)
     {
         if (__fn_FadeInMC?.IsValid != true) __fn_FadeInMC = this.FindFunction("FadeInMC", true);
@@ -447,9 +364,6 @@ public partial class RGFxMovieFrontMost : BmSDK.BmGame.RGFxMovie, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_FadeOutMC;
-    /// <summary>
-    /// Function: FadeOutMC
-    /// </summary>
     public unsafe virtual void FadeOutMC(BmSDK.FString FadeName, bool bInstantly)
     {
         if (__fn_FadeOutMC?.IsValid != true) __fn_FadeOutMC = this.FindFunction("FadeOutMC", true);
@@ -462,9 +376,6 @@ public partial class RGFxMovieFrontMost : BmSDK.BmGame.RGFxMovie, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_ShowSafeFrame;
-    /// <summary>
-    /// Function: ShowSafeFrame
-    /// </summary>
     public unsafe virtual void ShowSafeFrame(bool bShow)
     {
         if (__fn_ShowSafeFrame?.IsValid != true) __fn_ShowSafeFrame = this.FindFunction("ShowSafeFrame", true);
@@ -476,9 +387,6 @@ public partial class RGFxMovieFrontMost : BmSDK.BmGame.RGFxMovie, BmSDK.IGameObj
     }
 
     private static BmSDK.FName __name_Init;
-    /// <summary>
-    /// Function: Init
-    /// </summary>
     public unsafe override void Init(BmSDK.Engine.LocalPlayer LocPlay = default)
     {
         if (__name_Init.Index == 0) __name_Init = new("Init");
@@ -490,9 +398,6 @@ public partial class RGFxMovieFrontMost : BmSDK.BmGame.RGFxMovie, BmSDK.IGameObj
     }
 
     private static BmSDK.Function __fn_ShouldFade;
-    /// <summary>
-    /// Function: ShouldFade
-    /// </summary>
     public unsafe virtual bool ShouldFade()
     {
         if (__fn_ShouldFade?.IsValid != true) __fn_ShouldFade = this.FindFunction("ShouldFade", true);
@@ -509,9 +414,6 @@ public partial class RGFxMovieFrontMost : BmSDK.BmGame.RGFxMovie, BmSDK.IGameObj
         return BmSDK.Framework.MarshalUtil.ToManaged<bool>(paramsPtr + 0);
     }
 
-    /// <summary>
-    /// Enum: SubtitleJustify
-    /// </summary>
     public enum SubtitleJustify : byte
     {
         SUBS_LeftAlign = 0,
@@ -520,36 +422,24 @@ public partial class RGFxMovieFrontMost : BmSDK.BmGame.RGFxMovie, BmSDK.IGameObj
         SUBS_MAX = 3,
     }
 
-    /// <summary>
-    /// ArrayProperty: FadeNames
-    /// </summary>
     public unsafe BmSDK.TArray<BmSDK.FString> FadeNames
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.TArray<BmSDK.FString>>(Ptr + 496); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 496); }
     }
 
-    /// <summary>
-    /// ObjectProperty: OnFadedMovieToCallback
-    /// </summary>
     public unsafe BmSDK.BmGame.RGFxMovie OnFadedMovieToCallback
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RGFxMovie>(Ptr + 508); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 508); }
     }
 
-    /// <summary>
-    /// StrProperty: SubtitlesLast
-    /// </summary>
     public unsafe BmSDK.FString SubtitlesLast
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FString>(Ptr + 512); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 512); }
     }
 
-    /// <summary>
-    /// Enum: AnimatedFadeType
-    /// </summary>
     public enum AnimatedFadeType : byte
     {
         AF_Fade_Bats = 0,

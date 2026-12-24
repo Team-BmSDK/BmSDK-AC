@@ -1,12 +1,8 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// Class: DominantDirectionalLightMovable<br/>
-/// (size = 444)
-/// (flags = 142606482)
+/// Version of DominantDirectionalLight that can be rotated in game and doesn't generate precomputed lighting or shadowing.
+/// There can only be one dominant directional light in a given level.
 /// </summary>
 public partial class DominantDirectionalLightMovable : BmSDK.Engine.DominantDirectionalLight, BmSDK.IGameObject
 {

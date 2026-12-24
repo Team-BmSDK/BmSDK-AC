@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: RB_ConstraintInstance<br/>
-/// (size = 156)
-/// (flags = 142606482)
-/// </summary>
 public partial class RB_ConstraintInstance : BmSDK.GameObject, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -80,7 +72,7 @@ public partial class RB_ConstraintInstance : BmSDK.GameObject, BmSDK.IGameObject
 
     private static BmSDK.Function __fn_SetAngularDOFLimitScale;
     /// <summary>
-    /// Function: SetAngularDOFLimitScale
+    /// Scale Angular Limit Constraints (as defined in RB_ConstraintSetup)
     /// </summary>
     public unsafe virtual void SetAngularDOFLimitScale(float InSwing1LimitScale, float InSwing2LimitScale, float InTwistLimitScale, BmSDK.Engine.RB_ConstraintSetup InSetup)
     {
@@ -103,9 +95,6 @@ public partial class RB_ConstraintInstance : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_SetAngularDriveParams;
-    /// <summary>
-    /// Function: SetAngularDriveParams
-    /// </summary>
     public unsafe virtual void SetAngularDriveParams(float InSpring, float InDamping, float InForceLimit)
     {
         if (__fn_SetAngularDriveParams?.IsValid != true) __fn_SetAngularDriveParams = this.FindFunction("SetAngularDriveParams", true);
@@ -126,9 +115,6 @@ public partial class RB_ConstraintInstance : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_SetAngularVelocityDrive;
-    /// <summary>
-    /// Function: SetAngularVelocityDrive
-    /// </summary>
     public unsafe virtual void SetAngularVelocityDrive(bool bEnableSwingDrive, bool bEnableTwistDrive)
     {
         if (__fn_SetAngularVelocityDrive?.IsValid != true) __fn_SetAngularVelocityDrive = this.FindFunction("SetAngularVelocityDrive", true);
@@ -148,9 +134,6 @@ public partial class RB_ConstraintInstance : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_SetAngularPositionDrive;
-    /// <summary>
-    /// Function: SetAngularPositionDrive
-    /// </summary>
     public unsafe virtual void SetAngularPositionDrive(bool bEnableSwingDrive, bool bEnableTwistDrive)
     {
         if (__fn_SetAngularPositionDrive?.IsValid != true) __fn_SetAngularPositionDrive = this.FindFunction("SetAngularPositionDrive", true);
@@ -170,9 +153,6 @@ public partial class RB_ConstraintInstance : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_SetLinearVelocityDrive;
-    /// <summary>
-    /// Function: SetLinearVelocityDrive
-    /// </summary>
     public unsafe virtual void SetLinearVelocityDrive(bool bEnableXDrive, bool bEnableYDrive, bool bEnableZDrive)
     {
         if (__fn_SetLinearVelocityDrive?.IsValid != true) __fn_SetLinearVelocityDrive = this.FindFunction("SetLinearVelocityDrive", true);
@@ -193,9 +173,6 @@ public partial class RB_ConstraintInstance : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_SetLinearPositionDrive;
-    /// <summary>
-    /// Function: SetLinearPositionDrive
-    /// </summary>
     public unsafe virtual void SetLinearPositionDrive(bool bEnableXDrive, bool bEnableYDrive, bool bEnableZDrive)
     {
         if (__fn_SetLinearPositionDrive?.IsValid != true) __fn_SetLinearPositionDrive = this.FindFunction("SetLinearPositionDrive", true);
@@ -216,9 +193,6 @@ public partial class RB_ConstraintInstance : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     private static BmSDK.Function __fn_TermConstraint;
-    /// <summary>
-    /// Function: TermConstraint
-    /// </summary>
     public unsafe virtual void TermConstraint()
     {
         if (__fn_TermConstraint?.IsValid != true) __fn_TermConstraint = this.FindFunction("TermConstraint", true);
@@ -236,7 +210,9 @@ public partial class RB_ConstraintInstance : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ObjectProperty: Owner
+    /// Actor that owns this constraint instance.
+    /// Could be a ConstraintActor, or an actor using a PhysicsAsset containing this constraint.
+    /// Due to the way the ConstraintInstance pooling works, this MUST BE FIRST PROPERTY OF THE CLASS.
     /// </summary>
     public unsafe BmSDK.Engine.Actor Owner
     {
@@ -245,7 +221,7 @@ public partial class RB_ConstraintInstance : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// ComponentProperty: OwnerComponent
+    /// PrimitiveComponent containing this constraint.
     /// </summary>
     public unsafe BmSDK.Engine.PrimitiveComponent OwnerComponent
     {
@@ -254,7 +230,8 @@ public partial class RB_ConstraintInstance : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// IntProperty: ConstraintIndex
+    /// Indicates position of this constraint within the array in an PhysicsAssetInstance.
+    /// Will correspond to RB_ConstraintSetup position in PhysicsAsset.
     /// </summary>
     public unsafe int ConstraintIndex
     {
@@ -263,7 +240,7 @@ public partial class RB_ConstraintInstance : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// IntProperty: SceneIndex
+    /// Physics scene index.
     /// </summary>
     public unsafe int SceneIndex
     {
@@ -272,7 +249,7 @@ public partial class RB_ConstraintInstance : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bInHardware
+    /// Whether we are in the hardware or software scene.
     /// </summary>
     public unsafe bool bInHardware
     {
@@ -280,99 +257,66 @@ public partial class RB_ConstraintInstance : BmSDK.GameObject, BmSDK.IGameObject
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 60); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 60); }
     }
 
-    /// <summary>
-    /// BoolProperty: bLinearXPositionDrive
-    /// </summary>
     public unsafe bool bLinearXPositionDrive
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 60) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 60); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 60); }
     }
 
-    /// <summary>
-    /// BoolProperty: bLinearXVelocityDrive
-    /// </summary>
     public unsafe bool bLinearXVelocityDrive
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 60) & 4) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 60); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 60); }
     }
 
-    /// <summary>
-    /// BoolProperty: bLinearYPositionDrive
-    /// </summary>
     public unsafe bool bLinearYPositionDrive
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 60) & 8) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 60); var newMask = value ? (currentMask | 8) : (currentMask & ~8); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 60); }
     }
 
-    /// <summary>
-    /// BoolProperty: bLinearYVelocityDrive
-    /// </summary>
     public unsafe bool bLinearYVelocityDrive
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 60) & 16) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 60); var newMask = value ? (currentMask | 16) : (currentMask & ~16); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 60); }
     }
 
-    /// <summary>
-    /// BoolProperty: bLinearZPositionDrive
-    /// </summary>
     public unsafe bool bLinearZPositionDrive
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 60) & 32) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 60); var newMask = value ? (currentMask | 32) : (currentMask & ~32); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 60); }
     }
 
-    /// <summary>
-    /// BoolProperty: bLinearZVelocityDrive
-    /// </summary>
     public unsafe bool bLinearZVelocityDrive
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 60) & 64) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 60); var newMask = value ? (currentMask | 64) : (currentMask & ~64); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 60); }
     }
 
-    /// <summary>
-    /// BoolProperty: bSwingPositionDrive
-    /// </summary>
     public unsafe bool bSwingPositionDrive
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 60) & 128) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 60); var newMask = value ? (currentMask | 128) : (currentMask & ~128); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 60); }
     }
 
-    /// <summary>
-    /// BoolProperty: bSwingVelocityDrive
-    /// </summary>
     public unsafe bool bSwingVelocityDrive
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 60) & 256) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 60); var newMask = value ? (currentMask | 256) : (currentMask & ~256); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 60); }
     }
 
-    /// <summary>
-    /// BoolProperty: bTwistPositionDrive
-    /// </summary>
     public unsafe bool bTwistPositionDrive
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 60) & 512) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 60); var newMask = value ? (currentMask | 512) : (currentMask & ~512); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 60); }
     }
 
-    /// <summary>
-    /// BoolProperty: bTwistVelocityDrive
-    /// </summary>
     public unsafe bool bTwistVelocityDrive
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 60) & 1024) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 60); var newMask = value ? (currentMask | 1024) : (currentMask & ~1024); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 60); }
     }
 
-    /// <summary>
-    /// BoolProperty: bAngularSlerpDrive
-    /// </summary>
     public unsafe bool bAngularSlerpDrive
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 60) & 2048) != 0; }
@@ -380,7 +324,7 @@ public partial class RB_ConstraintInstance : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// BoolProperty: bTerminated
+    /// Indicates that this constraint has been terminated
     /// </summary>
     public unsafe bool bTerminated
     {
@@ -389,7 +333,7 @@ public partial class RB_ConstraintInstance : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StructProperty: ConstraintData
+    /// Internal use. Physics-engine representation of this constraint.
     /// </summary>
     public unsafe System.IntPtr ConstraintData
     {
@@ -397,78 +341,51 @@ public partial class RB_ConstraintInstance : BmSDK.GameObject, BmSDK.IGameObject
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 64); }
     }
 
-    /// <summary>
-    /// StructProperty: LinearPositionTarget
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 LinearPositionTarget
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 68);
 
-    /// <summary>
-    /// StructProperty: LinearVelocityTarget
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 LinearVelocityTarget
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 80);
 
-    /// <summary>
-    /// FloatProperty: LinearDriveSpring
-    /// </summary>
     public unsafe float LinearDriveSpring
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 92); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 92); }
     }
 
-    /// <summary>
-    /// FloatProperty: LinearDriveDamping
-    /// </summary>
     public unsafe float LinearDriveDamping
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 96); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 96); }
     }
 
-    /// <summary>
-    /// FloatProperty: LinearDriveForceLimit
-    /// </summary>
     public unsafe float LinearDriveForceLimit
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 100); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 100); }
     }
 
-    /// <summary>
-    /// StructProperty: AngularPositionTarget
-    /// </summary>
     public unsafe ref BmSDK.GameObject.FQuat AngularPositionTarget
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FQuat>(Ptr + 112);
 
     /// <summary>
-    /// StructProperty: AngularVelocityTarget
+    /// Revolutions per second
     /// </summary>
     public unsafe ref System.Numerics.Vector3 AngularVelocityTarget
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 128);
 
-    /// <summary>
-    /// FloatProperty: AngularDriveSpring
-    /// </summary>
     public unsafe float AngularDriveSpring
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 140); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 140); }
     }
 
-    /// <summary>
-    /// FloatProperty: AngularDriveDamping
-    /// </summary>
     public unsafe float AngularDriveDamping
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 144); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 144); }
     }
 
-    /// <summary>
-    /// FloatProperty: AngularDriveForceLimit
-    /// </summary>
     public unsafe float AngularDriveForceLimit
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 148); }
@@ -476,7 +393,8 @@ public partial class RB_ConstraintInstance : BmSDK.GameObject, BmSDK.IGameObject
     }
 
     /// <summary>
-    /// StructProperty: DummyKinActor
+    /// If bMakeKinForBody1 is true, this is the kinematic body that is made for Body1.
+    /// Due to the way the ConstraintInstance pooling works, this MUST BE LAST PROPERTY OF THE CLASS.
     /// </summary>
     public unsafe System.IntPtr DummyKinActor
     {

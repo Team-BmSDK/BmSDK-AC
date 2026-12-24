@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// ABSTRACT Class: DistributionVectorParameterBase<br/>
-/// (size = 143)
-/// (flags = 142618771)
-/// </summary>
 public partial class DistributionVectorParameterBase : BmSDK.Engine.DistributionVectorConstant, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -73,63 +65,36 @@ public partial class DistributionVectorParameterBase : BmSDK.Engine.Distribution
         where TComponent : class, Framework.IScriptComponent<DistributionVectorParameterBase>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// NameProperty: ParameterName
-    /// </summary>
     public unsafe BmSDK.FName ParameterName
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.FName>(Ptr + 84); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 84); }
     }
 
-    /// <summary>
-    /// StructProperty: MinInput
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 MinInput
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 92);
 
-    /// <summary>
-    /// StructProperty: MaxInput
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 MaxInput
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 104);
 
-    /// <summary>
-    /// StructProperty: MinOutput
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 MinOutput
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 116);
 
-    /// <summary>
-    /// StructProperty: MaxOutput
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 MaxOutput
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 128);
 
-    /// <summary>
-    /// InlineArray{ByteProperty}: ParamModes
-    /// </summary>
     public InlineArray<BmSDK.Engine.DistributionFloatParameterBase.DistributionParamMode> ParamModes => new(3, Ptr + 140, 1, this);
 
-    /// <summary>
-    /// ByteProperty: ParamModes
-    /// </summary>
     public unsafe BmSDK.Engine.DistributionFloatParameterBase.DistributionParamMode ParamModes_0
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.DistributionFloatParameterBase.DistributionParamMode>(Ptr + 140); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 140); }
     }
-    /// <summary>
-    /// ByteProperty: ParamModes
-    /// </summary>
     public unsafe BmSDK.Engine.DistributionFloatParameterBase.DistributionParamMode ParamModes_1
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.DistributionFloatParameterBase.DistributionParamMode>(Ptr + 141); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 141); }
     }
-    /// <summary>
-    /// ByteProperty: ParamModes
-    /// </summary>
     public unsafe BmSDK.Engine.DistributionFloatParameterBase.DistributionParamMode ParamModes_2
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.DistributionFloatParameterBase.DistributionParamMode>(Ptr + 142); }

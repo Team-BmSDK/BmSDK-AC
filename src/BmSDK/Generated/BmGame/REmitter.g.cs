@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: REmitter<br/>
-/// (size = 444)
-/// (flags = 142606482)
-/// </summary>
 public partial class REmitter : BmSDK.Engine.Emitter, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class REmitter : BmSDK.Engine.Emitter, BmSDK.IGameObject
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.Function __fn_GoIntoStasis;
-    /// <summary>
-    /// Function: GoIntoStasis
-    /// </summary>
     public unsafe virtual void GoIntoStasis()
     {
         if (__fn_GoIntoStasis?.IsValid != true) __fn_GoIntoStasis = this.FindFunction("GoIntoStasis", true);
@@ -92,9 +81,6 @@ public partial class REmitter : BmSDK.Engine.Emitter, BmSDK.IGameObject
     }
 
     private static BmSDK.FName __name_OnParticleSystemFinished;
-    /// <summary>
-    /// Function: OnParticleSystemFinished
-    /// </summary>
     public unsafe override void OnParticleSystemFinished(BmSDK.Engine.ParticleSystemComponent FinishedComponent)
     {
         if (__name_OnParticleSystemFinished.Index == 0) __name_OnParticleSystemFinished = new("OnParticleSystemFinished");
@@ -105,18 +91,12 @@ public partial class REmitter : BmSDK.Engine.Emitter, BmSDK.IGameObject
         return;
     }
 
-    /// <summary>
-    /// BoolProperty: bResetTemplateOnFinish
-    /// </summary>
     public unsafe bool bResetTemplateOnFinish
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 440) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 440); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 440); }
     }
 
-    /// <summary>
-    /// BoolProperty: bPutIntoStasisOnFinish
-    /// </summary>
     public unsafe bool bPutIntoStasisOnFinish
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 440) & 2) != 0; }

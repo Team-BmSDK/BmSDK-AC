@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: SeqVar_Bool<br/>
-/// (size = 132)
-/// (flags = 134217874)
-/// </summary>
 public partial class SeqVar_Bool : BmSDK.Engine.SequenceVariable, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,9 +70,6 @@ public partial class SeqVar_Bool : BmSDK.Engine.SequenceVariable, BmSDK.IGameObj
         where TComponent : class, Framework.IScriptComponent<SeqVar_Bool>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// IntProperty: bValue
-    /// </summary>
     public unsafe int bValue
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 128); }

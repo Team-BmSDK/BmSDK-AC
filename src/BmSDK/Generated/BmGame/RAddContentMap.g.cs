@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RAddContentMap<br/>
-/// (size = 52)
-/// (flags = 18)
-/// </summary>
 public partial class RAddContentMap : BmSDK.BmGame.RAdditionalContent, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,9 +70,6 @@ public partial class RAddContentMap : BmSDK.BmGame.RAdditionalContent, BmSDK.IGa
         where TComponent : class, Framework.IScriptComponent<RAddContentMap>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// IntProperty: IntTest
-    /// </summary>
     public unsafe int IntTest
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 48); }

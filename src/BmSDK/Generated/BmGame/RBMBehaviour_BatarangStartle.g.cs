@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RBMBehaviour_BatarangStartle<br/>
-/// (size = 464)
-/// (flags = 8210)
-/// </summary>
 public partial class RBMBehaviour_BatarangStartle : BmSDK.BmGame.RBMBehaviour_BaseStartle, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBMBehaviour_BatarangStartle : BmSDK.BmGame.RBMBehaviour_Ba
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_SetThreatLocation;
-    /// <summary>
-    /// Function: SetThreatLocation
-    /// </summary>
     public unsafe override void SetThreatLocation(System.Numerics.Vector3 NewLoc)
     {
         if (__name_SetThreatLocation.Index == 0) __name_SetThreatLocation = new("SetThreatLocation");

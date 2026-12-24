@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RBatarang_Controllable<br/>
-/// (size = 1352)
-/// (flags = 8388658)
-/// </summary>
 public partial class RBatarang_Controllable : BmSDK.BmGame.RBatarang, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,9 +71,6 @@ public partial class RBatarang_Controllable : BmSDK.BmGame.RBatarang, BmSDK.IGam
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     private static BmSDK.FName __name_DrawAimingHUD;
-    /// <summary>
-    /// Function: DrawAimingHUD
-    /// </summary>
     public unsafe override void DrawAimingHUD(BmSDK.Engine.HUD H)
     {
         if (__name_DrawAimingHUD.Index == 0) __name_DrawAimingHUD = new("DrawAimingHUD");
@@ -93,9 +82,6 @@ public partial class RBatarang_Controllable : BmSDK.BmGame.RBatarang, BmSDK.IGam
     }
 
     private static BmSDK.FName __name_GetReversePromptName;
-    /// <summary>
-    /// Function: GetReversePromptName
-    /// </summary>
     public unsafe virtual BmSDK.FString GetReversePromptName()
     {
         if (__name_GetReversePromptName.Index == 0) __name_GetReversePromptName = new("GetReversePromptName");
@@ -106,9 +92,6 @@ public partial class RBatarang_Controllable : BmSDK.BmGame.RBatarang, BmSDK.IGam
     }
 
     private static BmSDK.FName __name_GetHelpPrompt;
-    /// <summary>
-    /// Function: GetHelpPrompt
-    /// </summary>
     public unsafe override void GetHelpPrompt(BmSDK.BmGame.RHUDPrompt HelpPrompt, bool bKismetHelpOn)
     {
         if (__name_GetHelpPrompt.Index == 0) __name_GetHelpPrompt = new("GetHelpPrompt");
@@ -121,9 +104,6 @@ public partial class RBatarang_Controllable : BmSDK.BmGame.RBatarang, BmSDK.IGam
     }
 
     private static BmSDK.FName __name_CheckAutoTarget;
-    /// <summary>
-    /// Function: CheckAutoTarget
-    /// </summary>
     public unsafe override bool CheckAutoTarget(BmSDK.Engine.Actor BatarangTarget, out System.Numerics.Vector3 BatarangTargetPosition, out float OverridePriority, out float OverrideMaxRange)
     {
         if (__name_CheckAutoTarget.Index == 0) __name_CheckAutoTarget = new("CheckAutoTarget");
@@ -138,9 +118,6 @@ public partial class RBatarang_Controllable : BmSDK.BmGame.RBatarang, BmSDK.IGam
     }
 
     private static BmSDK.FName __name_PlayerTick;
-    /// <summary>
-    /// Function: PlayerTick
-    /// </summary>
     public unsafe override void PlayerTick(float DeltaTime)
     {
         if (__name_PlayerTick.Index == 0) __name_PlayerTick = new("PlayerTick");
@@ -152,9 +129,6 @@ public partial class RBatarang_Controllable : BmSDK.BmGame.RBatarang, BmSDK.IGam
     }
 
     private static BmSDK.FName __name_GetPotentialTargetPositions;
-    /// <summary>
-    /// Function: GetPotentialTargetPositions
-    /// </summary>
     public unsafe override bool GetPotentialTargetPositions(BmSDK.Engine.Actor Target, out System.Numerics.Vector3 InTargetPosition, out BmSDK.TArray<System.Numerics.Vector3> PotentialTargetPositions)
     {
         if (__name_GetPotentialTargetPositions.Index == 0) __name_GetPotentialTargetPositions = new("GetPotentialTargetPositions");
@@ -168,9 +142,6 @@ public partial class RBatarang_Controllable : BmSDK.BmGame.RBatarang, BmSDK.IGam
     }
 
     private static BmSDK.FName __name_UnequipSelf;
-    /// <summary>
-    /// Function: UnequipSelf
-    /// </summary>
     public unsafe override bool UnequipSelf()
     {
         if (__name_UnequipSelf.Index == 0) __name_UnequipSelf = new("UnequipSelf");
@@ -181,9 +152,6 @@ public partial class RBatarang_Controllable : BmSDK.BmGame.RBatarang, BmSDK.IGam
     }
 
     private static BmSDK.Function __fn_CancelChargingRoundTheBackarang;
-    /// <summary>
-    /// Function: CancelChargingRoundTheBackarang
-    /// </summary>
     public unsafe virtual void CancelChargingRoundTheBackarang()
     {
         if (__fn_CancelChargingRoundTheBackarang?.IsValid != true) __fn_CancelChargingRoundTheBackarang = this.FindFunction("CancelChargingRoundTheBackarang", true);
@@ -194,9 +162,6 @@ public partial class RBatarang_Controllable : BmSDK.BmGame.RBatarang, BmSDK.IGam
     }
 
     private static BmSDK.Function __fn_StopChargingRoundTheBackarang;
-    /// <summary>
-    /// Function: StopChargingRoundTheBackarang
-    /// </summary>
     public unsafe virtual void StopChargingRoundTheBackarang(bool NoThrow = default)
     {
         if (__fn_StopChargingRoundTheBackarang?.IsValid != true) __fn_StopChargingRoundTheBackarang = this.FindFunction("StopChargingRoundTheBackarang", true);
@@ -208,9 +173,6 @@ public partial class RBatarang_Controllable : BmSDK.BmGame.RBatarang, BmSDK.IGam
     }
 
     private static BmSDK.Function __fn_StartChargingRoundTheBackarang;
-    /// <summary>
-    /// Function: StartChargingRoundTheBackarang
-    /// </summary>
     public unsafe virtual void StartChargingRoundTheBackarang()
     {
         if (__fn_StartChargingRoundTheBackarang?.IsValid != true) __fn_StartChargingRoundTheBackarang = this.FindFunction("StartChargingRoundTheBackarang", true);
@@ -221,9 +183,6 @@ public partial class RBatarang_Controllable : BmSDK.BmGame.RBatarang, BmSDK.IGam
     }
 
     private static BmSDK.FName __name_FireGadgetCombat;
-    /// <summary>
-    /// Function: FireGadgetCombat
-    /// </summary>
     public unsafe override bool FireGadgetCombat()
     {
         if (__name_FireGadgetCombat.Index == 0) __name_FireGadgetCombat = new("FireGadgetCombat");
@@ -234,9 +193,6 @@ public partial class RBatarang_Controllable : BmSDK.BmGame.RBatarang, BmSDK.IGam
     }
 
     private static BmSDK.FName __name_CatchBatarang;
-    /// <summary>
-    /// Function: CatchBatarang
-    /// </summary>
     public unsafe override void CatchBatarang(BmSDK.BmGame.RBatarangProjectile CatchProjectile)
     {
         if (__name_CatchBatarang.Index == 0) __name_CatchBatarang = new("CatchBatarang");
@@ -248,9 +204,6 @@ public partial class RBatarang_Controllable : BmSDK.BmGame.RBatarang, BmSDK.IGam
     }
 
     private static BmSDK.Function __fn_PlayElectrifiedCatchEffect;
-    /// <summary>
-    /// Function: PlayElectrifiedCatchEffect
-    /// </summary>
     public unsafe virtual void PlayElectrifiedCatchEffect()
     {
         if (__fn_PlayElectrifiedCatchEffect?.IsValid != true) __fn_PlayElectrifiedCatchEffect = this.FindFunction("PlayElectrifiedCatchEffect", true);
@@ -261,9 +214,6 @@ public partial class RBatarang_Controllable : BmSDK.BmGame.RBatarang, BmSDK.IGam
     }
 
     private static BmSDK.FName __name_GetGadgetHelpStage;
-    /// <summary>
-    /// Function: GetGadgetHelpStage
-    /// </summary>
     public unsafe override int GetGadgetHelpStage()
     {
         if (__name_GetGadgetHelpStage.Index == 0) __name_GetGadgetHelpStage = new("GetGadgetHelpStage");
@@ -274,9 +224,6 @@ public partial class RBatarang_Controllable : BmSDK.BmGame.RBatarang, BmSDK.IGam
     }
 
     private static BmSDK.FName __name_ProjectileDestroyed;
-    /// <summary>
-    /// Function: ProjectileDestroyed
-    /// </summary>
     public unsafe override void ProjectileDestroyed()
     {
         if (__name_ProjectileDestroyed.Index == 0) __name_ProjectileDestroyed = new("ProjectileDestroyed");
@@ -287,9 +234,6 @@ public partial class RBatarang_Controllable : BmSDK.BmGame.RBatarang, BmSDK.IGam
     }
 
     private static BmSDK.FName __name_GetProjectilePrompt;
-    /// <summary>
-    /// Function: GetProjectilePrompt
-    /// </summary>
     public unsafe override void GetProjectilePrompt(BmSDK.BmGame.RHUDPrompt HelpPrompt, bool bKismetHelpOn)
     {
         if (__name_GetProjectilePrompt.Index == 0) __name_GetProjectilePrompt = new("GetProjectilePrompt");
@@ -302,9 +246,6 @@ public partial class RBatarang_Controllable : BmSDK.BmGame.RBatarang, BmSDK.IGam
     }
 
     private static BmSDK.Function __fn_GetPromptName;
-    /// <summary>
-    /// Function: GetPromptName
-    /// </summary>
     public unsafe static BmSDK.FName GetPromptName()
     {
         if (__fn_GetPromptName?.IsValid != true) __fn_GetPromptName = StaticClass().DefaultObject.FindFunction("GetPromptName", true);
@@ -315,9 +256,6 @@ public partial class RBatarang_Controllable : BmSDK.BmGame.RBatarang, BmSDK.IGam
     }
 
     private static BmSDK.FName __name_ThrowBatarangHand;
-    /// <summary>
-    /// Function: ThrowBatarangHand
-    /// </summary>
     public unsafe override void ThrowBatarangHand(BmSDK.FName LaunchBone)
     {
         if (__name_ThrowBatarangHand.Index == 0) __name_ThrowBatarangHand = new("ThrowBatarangHand");
@@ -328,135 +266,90 @@ public partial class RBatarang_Controllable : BmSDK.BmGame.RBatarang, BmSDK.IGam
         return;
     }
 
-    /// <summary>
-    /// ObjectProperty: CatchBatarangMove
-    /// </summary>
     public unsafe BmSDK.BmGame.RSpecialMoveConfig CatchBatarangMove
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RSpecialMoveConfig>(Ptr + 1292); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1292); }
     }
 
-    /// <summary>
-    /// ObjectProperty: CatchBatarangGargoyleMove
-    /// </summary>
     public unsafe BmSDK.BmGame.RSpecialMoveConfig CatchBatarangGargoyleMove
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RSpecialMoveConfig>(Ptr + 1296); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1296); }
     }
 
-    /// <summary>
-    /// ObjectProperty: CatchBatarangRailingMove
-    /// </summary>
     public unsafe BmSDK.BmGame.RSpecialMoveConfig CatchBatarangRailingMove
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RSpecialMoveConfig>(Ptr + 1300); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1300); }
     }
 
-    /// <summary>
-    /// ObjectProperty: CatchBatarangWireMove
-    /// </summary>
     public unsafe BmSDK.BmGame.RSpecialMoveConfig CatchBatarangWireMove
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RSpecialMoveConfig>(Ptr + 1304); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1304); }
     }
 
-    /// <summary>
-    /// ObjectProperty: CatchBatarangCoverMove
-    /// </summary>
     public unsafe BmSDK.BmGame.RSpecialMoveConfig CatchBatarangCoverMove
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RSpecialMoveConfig>(Ptr + 1308); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1308); }
     }
 
-    /// <summary>
-    /// ObjectProperty: Projectile
-    /// </summary>
     public unsafe BmSDK.BmGame.RBatarangProjectile_Controllable Projectile
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.BmGame.RBatarangProjectile_Controllable>(Ptr + 1312); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1312); }
     }
 
-    /// <summary>
-    /// ComponentProperty: ElectrifiedCatchParticles
-    /// </summary>
     public unsafe BmSDK.Engine.ParticleSystemComponent ElectrifiedCatchParticles
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.ParticleSystemComponent>(Ptr + 1316); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1316); }
     }
 
-    /// <summary>
-    /// BoolProperty: bCanUseRoundTheBackarang
-    /// </summary>
     public unsafe bool bCanUseRoundTheBackarang
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1320) & 1) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1320); var newMask = value ? (currentMask | 1) : (currentMask & ~1); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 1320); }
     }
 
-    /// <summary>
-    /// BoolProperty: FireRoundTheBackarang
-    /// </summary>
     public unsafe bool FireRoundTheBackarang
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1320) & 2) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1320); var newMask = value ? (currentMask | 2) : (currentMask & ~2); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 1320); }
     }
 
-    /// <summary>
-    /// BoolProperty: bChargingRoundTheBackarang
-    /// </summary>
     public unsafe bool bChargingRoundTheBackarang
     {
         get { return (BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1320) & 4) != 0; }
         set { var currentMask = BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 1320); var newMask = value ? (currentMask | 4) : (currentMask & ~4); BmSDK.Framework.MarshalUtil.ToUnmanaged<int>(newMask, Ptr + 1320); }
     }
 
-    /// <summary>
-    /// ObjectProperty: ChargingRoundTheBackarang
-    /// </summary>
     public unsafe BmSDK.Engine.Actor ChargingRoundTheBackarang
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Engine.Actor>(Ptr + 1324); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1324); }
     }
 
-    /// <summary>
-    /// FloatProperty: RoundTheBackarangCharge
-    /// </summary>
     public unsafe float RoundTheBackarangCharge
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 1328); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1328); }
     }
 
-    /// <summary>
-    /// FloatProperty: RoundTheBackarangChargeTime
-    /// </summary>
     public unsafe float RoundTheBackarangChargeTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 1332); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1332); }
     }
 
-    /// <summary>
-    /// ClassProperty: RoundTheBackarangProjectileClass
-    /// </summary>
     public unsafe BmSDK.Class RoundTheBackarangProjectileClass
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<BmSDK.Class>(Ptr + 1336); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 1336); }
     }
 
-    /// <summary>
-    /// StructProperty: LockOnSound
-    /// </summary>
     public unsafe ref BmSDK.Engine.AkWwise.FAkSoundHandle LockOnSound
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.Engine.AkWwise.FAkSoundHandle>(Ptr + 1340);
 }

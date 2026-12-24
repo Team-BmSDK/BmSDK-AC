@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmScript;
 
-/// <summary>
-/// Class: RBreakableTV_CRT<br/>
-/// (size = 472)
-/// (flags = 8389138)
-/// </summary>
 public partial class RBreakableTV_CRT : BmSDK.BmGame.RBreakableTV, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;

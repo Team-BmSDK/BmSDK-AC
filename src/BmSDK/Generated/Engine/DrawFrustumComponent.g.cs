@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
-/// <summary>
-/// Class: DrawFrustumComponent<br/>
-/// (size = 428)
-/// (flags = 2155884946)
-/// </summary>
 public partial class DrawFrustumComponent : BmSDK.Engine.PrimitiveComponent, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -79,13 +71,14 @@ public partial class DrawFrustumComponent : BmSDK.Engine.PrimitiveComponent, BmS
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
     /// <summary>
-    /// StructProperty: FrustumColor
+    /// Color to draw the wireframe frustum.
     /// </summary>
     public unsafe ref BmSDK.GameObject.FColor FrustumColor
         => ref BmSDK.Framework.MarshalUtil.AsRef<BmSDK.GameObject.FColor>(Ptr + 404);
 
     /// <summary>
-    /// FloatProperty: FrustumAngle
+    /// Angle of longest dimension of view shape.
+    /// If the angle is 0 then an orthographic projection is used
     /// </summary>
     public unsafe float FrustumAngle
     {
@@ -94,7 +87,7 @@ public partial class DrawFrustumComponent : BmSDK.Engine.PrimitiveComponent, BmS
     }
 
     /// <summary>
-    /// FloatProperty: FrustumAspectRatio
+    /// Ratio of horizontal size over vertical size.
     /// </summary>
     public unsafe float FrustumAspectRatio
     {
@@ -103,7 +96,7 @@ public partial class DrawFrustumComponent : BmSDK.Engine.PrimitiveComponent, BmS
     }
 
     /// <summary>
-    /// FloatProperty: FrustumStartDist
+    /// Distance from origin to start drawing the frustum.
     /// </summary>
     public unsafe float FrustumStartDist
     {
@@ -112,7 +105,7 @@ public partial class DrawFrustumComponent : BmSDK.Engine.PrimitiveComponent, BmS
     }
 
     /// <summary>
-    /// FloatProperty: FrustumEndDist
+    /// Distance from origin to stop drawing the frustum.
     /// </summary>
     public unsafe float FrustumEndDist
     {
@@ -121,7 +114,7 @@ public partial class DrawFrustumComponent : BmSDK.Engine.PrimitiveComponent, BmS
     }
 
     /// <summary>
-    /// ObjectProperty: Texture
+    /// optional texture to show on the near plane
     /// </summary>
     public unsafe BmSDK.Engine.Texture Texture
     {

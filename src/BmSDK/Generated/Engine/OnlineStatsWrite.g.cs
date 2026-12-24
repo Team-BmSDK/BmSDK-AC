@@ -1,12 +1,8 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.Engine;
 
 /// <summary>
-/// ABSTRACT Class: OnlineStatsWrite<br/>
-/// (size = 120)
-/// (flags = 134217907)
+/// Stats class that accumulates the stats data before submitting it to the
+/// online subsytem for storage.
 /// </summary>
 public partial class OnlineStatsWrite : BmSDK.Engine.OnlineStats, BmSDK.IGameObject
 {
@@ -75,8 +71,15 @@ public partial class OnlineStatsWrite : BmSDK.Engine.OnlineStats, BmSDK.IGameObj
 
     private static BmSDK.Function __fn_SetIntStat;
     /// <summary>
-    /// Function: SetIntStat
+    /// Sets a stat of type SDT_Int to the value specified. Does nothing
+    /// if the stat is not of the right type.
     /// </summary>
+    /// <param name="StatId">
+    /// the stat to change the value of
+    /// </param>
+    /// <param name="Value">
+    /// the new value to assign to the stat
+    /// </param>
     public unsafe virtual void SetIntStat(int StatId, int Value)
     {
         if (__fn_SetIntStat?.IsValid != true) __fn_SetIntStat = this.FindFunction("SetIntStat", true);
@@ -97,7 +100,7 @@ public partial class OnlineStatsWrite : BmSDK.Engine.OnlineStats, BmSDK.IGameObj
 
     private static BmSDK.FName __name_OnStatsWriteComplete;
     /// <summary>
-    /// Function: OnStatsWriteComplete
+    /// Delegate used to notify the caller when stats write has completed
     /// </summary>
     public unsafe virtual void OnStatsWriteComplete()
     {
@@ -109,7 +112,7 @@ public partial class OnlineStatsWrite : BmSDK.Engine.OnlineStats, BmSDK.IGameObj
     }
 
     /// <summary>
-    /// ArrayProperty: StatMappings
+    /// Maps the stat's column num to the human readable stat name
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.Settings.FStringIdToStringMapping> StatMappings
     {
@@ -118,7 +121,7 @@ public partial class OnlineStatsWrite : BmSDK.Engine.OnlineStats, BmSDK.IGameObj
     }
 
     /// <summary>
-    /// ArrayProperty: Properties
+    /// The array of properties to publish to the stats view
     /// </summary>
     public unsafe BmSDK.TArray<BmSDK.Engine.Settings.FSettingsProperty> Properties
     {
@@ -127,7 +130,7 @@ public partial class OnlineStatsWrite : BmSDK.Engine.OnlineStats, BmSDK.IGameObj
     }
 
     /// <summary>
-    /// ArrayProperty: ViewIds
+    /// This array contains the list of views to write the properties to
     /// </summary>
     public unsafe BmSDK.TArray<int> ViewIds
     {
@@ -136,7 +139,7 @@ public partial class OnlineStatsWrite : BmSDK.Engine.OnlineStats, BmSDK.IGameObj
     }
 
     /// <summary>
-    /// ArrayProperty: ArbitratedViewIds
+    /// This array contains the list of views to write the properties to for arbitrated matches
     /// </summary>
     public unsafe BmSDK.TArray<int> ArbitratedViewIds
     {
@@ -145,7 +148,7 @@ public partial class OnlineStatsWrite : BmSDK.Engine.OnlineStats, BmSDK.IGameObj
     }
 
     /// <summary>
-    /// IntProperty: RatingId
+    /// This is the property id that is used to rate on
     /// </summary>
     public unsafe int RatingId
     {
@@ -153,9 +156,6 @@ public partial class OnlineStatsWrite : BmSDK.Engine.OnlineStats, BmSDK.IGameObj
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 104); }
     }
 
-    /// <summary>
-    /// DelegateProperty: __OnStatsWriteComplete__Delegate
-    /// </summary>
     public unsafe System.IntPtr __OnStatsWriteComplete__Delegate
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<System.IntPtr>(Ptr + 108); }

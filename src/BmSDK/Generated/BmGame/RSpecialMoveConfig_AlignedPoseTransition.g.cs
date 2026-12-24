@@ -1,13 +1,5 @@
-#pragma warning disable CS0108
-#pragma warning disable CS1591
-
 namespace BmSDK.BmGame;
 
-/// <summary>
-/// Class: RSpecialMoveConfig_AlignedPoseTransition<br/>
-/// (size = 352)
-/// (flags = 4114)
-/// </summary>
 public partial class RSpecialMoveConfig_AlignedPoseTransition : BmSDK.BmGame.RSpecialMoveConfig_PoseTransition, BmSDK.IGameObject
 {
     static BmSDK.Class s_staticClass = null;
@@ -78,24 +70,15 @@ public partial class RSpecialMoveConfig_AlignedPoseTransition : BmSDK.BmGame.RSp
         where TComponent : class, Framework.IScriptComponent<RSpecialMoveConfig_AlignedPoseTransition>
         => ((GameObject)this).DetachScriptComponents(typeof(TComponent));
 
-    /// <summary>
-    /// StructProperty: Offset
-    /// </summary>
     public unsafe ref System.Numerics.Vector3 Offset
         => ref BmSDK.Framework.MarshalUtil.AsRef<System.Numerics.Vector3>(Ptr + 332);
 
-    /// <summary>
-    /// IntProperty: YawOffset
-    /// </summary>
     public unsafe int YawOffset
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<int>(Ptr + 344); }
         set { BmSDK.Framework.MarshalUtil.ToUnmanaged(value, Ptr + 344); }
     }
 
-    /// <summary>
-    /// FloatProperty: CameraLagTime
-    /// </summary>
     public unsafe float CameraLagTime
     {
         get { return BmSDK.Framework.MarshalUtil.ToManaged<float>(Ptr + 348); }
