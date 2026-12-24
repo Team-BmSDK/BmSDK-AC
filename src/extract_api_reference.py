@@ -16,8 +16,8 @@ from pathlib import Path
 PACKAGES = ["Core", "Engine", "GFxUI", "IpDrv", "OnlineSubsystemPC", "WinDrv"]
 OUTPUT = Path(__file__).with_name("api-reference.json")
 
-# Their documented behaviour doesn't match what the function does in Arkham City
-MISLEADING = {
+IGNORED = {
+    # Their documented behaviour doesn't match what the function does in Arkham City
     "Actor.DebugFreezeGame",
     "Actor.ForceNetRelevant",
     "Actor.OnToggleHidden",
@@ -29,6 +29,9 @@ MISLEADING = {
     "PlayerController.AddDebugText",
     "PlayerController.DrawDebugTextList",
     "PlayerController.ReloadProfileSettings",
+    # Their comment doesn't describe them
+    "CameraAnim.BaseFOV",
+    "GameInfo.GameClassShortName",
 }
 
 TOKEN = re.compile(
@@ -39,39 +42,36 @@ TOKEN = re.compile(
     |\n|[{};,]|[^\S\n]+|[^\s{};,/"']+|.""",
     re.S | re.M | re.X,
 )
-BOILERPLATE = re.compile(r"copyright|^epic =|^class declaration$|^end standby cheat vars$|^the$", re.I)
+BOILERPLATE = re.compile(r"copyright|^epic =|^class declaration$", re.I)
 # Epic's own function docs start with a banner too
 EPIC_DOC = re.compile(r"/\*+\s*epic =", re.I)
 LICENSE = re.compile(r".*Licensees may use this file.*ANY PURPOSE\.?", re.S)
 BANNER = re.compile(r"([-=*~/#])\1{7,}")
-CODE = re.compile(
-    r"^(?:var|const|native|simulated|final|static|function|event|delegate|struct|enum)\b.*[;({]$"
-    r"|^[\w.\[\]]+\s*(?:=.*|\(.*\));$"
-)
 TAGS = {
-    **dict.fromkeys(["param", "params", "paramn", "parameter", "arapm"], "param"),
-    **dict.fromkeys(["return", "returns", "erturn"], "return"),
-    **dict.fromkeys(["todo", "fixme", "debug", "name"], "drop"),
+    **dict.fromkeys(["param", "params", "paramn"], "param"),
+    **dict.fromkeys(["return", "returns"], "return"),
+    **dict.fromkeys(["todo", "fixme", "name"], "drop"),
 }
 
+NOTE_WORDS = "(?:note|see)"
 # The ways of writing a list item: "- text", "0.5 = text" and "Name: text" or "ENUM_Value text"
 LIST_STYLES = [
     re.compile(r"-\s*[A-Za-z(]"),
-    re.compile(r"(?:-?[\d.f]+|[<>] ?\d+) ?[=:]"),
+    re.compile(r"[<>]? ?[\d.]+ ?[=:]"),
     re.compile(
-        r"(?!(?:note|see|warning|example|usage|network)\b)[a-z]\w*"
+        rf"(?!{NOTE_WORDS}\b)[a-z]\w*"
         r"(?:(?: \d+| \([^)]*\))? ?(?::(?!:)|=|--? ) ?|_\w+ )\S",
         re.I,
     ),
 ]
-# Lines that never continue the previous one: code, numbered items, enum values and notes
+# Lines that never continue the previous one: code, enum values and notes
 OWN_LINE = re.compile(
-    r"[{}]|//|\[\d+\]|[|=!<>]|\d+[.)]\s|[a-z]+_\w+,?$|[\w.]+\(.*\);$"
-    r"|(?:note|see|warning|example|usage|network):",
+    r"[{}|=!<>]|[a-z]+_\w+,?$|[\w.]+\(.*\);$"
+    rf"|{NOTE_WORDS}:",
     re.I,
 )
 OPEN_END = re.compile(
-    r"(?:\b(?:a|and|be|between|during|for|from|not|of|or|since|that|the|to|upon|we)|e\.g\.|i\.e\.)$"
+    r"(?:\b(?:and|be|between|during|for|not|or|since|that|the|to|we)|e\.g\.|i\.e\.)$"
 )
 CONTINUATION = re.compile(r"[Aa]nd\b|[Ww]hich\b|(?:from|that)\b|\S+\.$")
 # In comments without capitals or full stops, these can also start a sentence
@@ -83,7 +83,7 @@ def comment_lines(raw):
         raw = LICENSE.sub("", re.sub(r"^/\*+|\*+/$", "", raw))
         lines = [re.sub(r"^\s*/?\*+", "", line) for line in raw.split("\n")]
     else:
-        lines = [re.sub(r"^\s*//+[!<*]*|\*+/\s*$", "", line) for line in raw.split("\n")]
+        lines = [re.sub(r"^\s*//+", "", line) for line in raw.split("\n")]
     lines = [re.sub(r"\s+", " ", line).strip() for line in lines]
     # Typos and HTML paragraphs
     lines = [re.sub(r"^(?:[\w.]|<p>)$", "", line) for line in lines]
@@ -93,8 +93,6 @@ def comment_lines(raw):
         if not BOILERPLATE.search(line)
         and not (BANNER.search(line) and not re.search(r"\w{2}", line))
     ]
-    if all(CODE.search(line) for line in lines if line):
-        return []
     # Some blocks consist of line comments; elsewhere the slashes belong to code examples
     if all(line.startswith("//") for line in lines if line):
         lines = [line.lstrip("/ ") for line in lines]
@@ -112,7 +110,7 @@ def is_wrapped(paragraph, previous, line, width):
     """
     if OPEN_END.search(previous):
         return True
-    if list_style(line) or OWN_LINE.match(line) or previous.endswith((":", "{", "}")):
+    if list_style(line) or OWN_LINE.match(line) or previous.endswith(":"):
         return False
     if previous.endswith(",") and line[0].islower():
         return True
@@ -155,7 +153,7 @@ def reflow(text):
 
 def make_doc(raw, name, params=()):
     """Splits a comment into its description, parameter docs and return value doc."""
-    title = rf"^::\w+(?:\(\))?$|^(?:class\s+|::)?{name}\s*(?:\.uc\b\s*[:-]?|[:.-]+(?=\s|$)|\(\)$|$)\s*"
+    title = rf"^(?:class\s+|::)?{name}\s*(?:\.uc\b\s*[:-]?|[:.-]+(?=\s|$)|\(\)$|$)\s*"
     lines = comment_lines(raw)
     while lines and not (first := re.sub(title, "", lines[0], count=1, flags=re.I)):
         lines.pop(0)
@@ -168,8 +166,6 @@ def make_doc(raw, name, params=()):
         if tag := re.match(r"@\s*(\w+)[:.]?\s*(?:[-:]\s+)?(.*)", line):
             word, line = tag.groups()
             kind = TAGS.get(word.lower())
-            if word.lower() in known:
-                kind, line = "param", f"{word} {line}"
             if kind == "param":
                 target = []
                 if match := re.match(r"\W*(?:(?:in|out|optional)\b\W*)*(\w+)[^\w(]*(.*)", line, re.I):
@@ -192,7 +188,7 @@ def make_doc(raw, name, params=()):
 
     doc = {
         "comment": text(description),
-        "params": {param: text(lines) for param, lines in param_docs.items() if text(lines)},
+        "params": {param: text(lines) for param, lines in param_docs.items()},
         "returns": text(returns),
     }
     return {key: value for key, value in doc.items() if value}
@@ -201,7 +197,7 @@ def make_doc(raw, name, params=()):
 @dataclass
 class Statement:
     above: str
-    detached: bool
+    is_heading: bool
     indent: int
     header: str = ""
     trailing: str = ""
@@ -212,7 +208,7 @@ class Statement:
         is_line = above.startswith("//")
         # Apart from class headers, these are headings for a group of members
         is_banner = BANNER.search(above) and not EPIC_DOC.match(above)
-        if kind != "class" and (is_banner or is_line and self.detached):
+        if kind != "class" and (is_banner or is_line and self.is_heading):
             above = ""
         doc = make_doc(above, name, params)
         trailing = make_doc(self.trailing, name, params)
@@ -287,8 +283,10 @@ def split_statements(tokens, end=";"):
     # A line comment above several variables is a heading for all of them
     for first, second in pairwise(statements):
         is_group = first.header.startswith("var") and second.header.startswith("var")
-        if is_group and not (first.trailing or second.above or second.trailing or second.detached):
-            first.detached = True
+        if is_group and not (
+            first.trailing or second.above or second.trailing or second.is_heading
+        ):
+            first.is_heading = True
     return statements
 
 
@@ -331,7 +329,7 @@ def parse(text):
                 class_name = name
                 result.update(statement.doc(kind, name))
                 continue
-            if f"{class_name}.{name}" in MISLEADING:
+            if f"{class_name}.{name}" in IGNORED:
                 continue
             entry = result.setdefault(kind, {}).setdefault(name, {})
             entry.update(statement.doc(kind, name, params))
@@ -374,9 +372,7 @@ def prune(node):
 
 
 def read_source(path):
-    data = path.read_bytes()
-    is_utf16 = data[:2] in (b"\xff\xfe", b"\xfe\xff")
-    return data.decode("utf-16" if is_utf16 else "cp1252", "replace")
+    return path.read_bytes().decode("cp1252", "replace")
 
 
 def self_check():

@@ -1848,11 +1848,7 @@
           "comment": "returns true if did not hit world geometry"
         },
         "FindSpot": {
-          "comment": "Tries to position a box to avoid overlapping world geometry.\nIf no overlap, the box is placed at SpotLocation, otherwise the position is adjusted",
-          "params": {
-            "BoxExtent": "is the collision extent (X and Y=CollisionRadius, Z=CollisionHeight)",
-            "SpotLocation": "is the position where the box should be placed. Contains the adjusted location if it is adjusted."
-          },
+          "comment": "Tries to position a box to avoid overlapping world geometry.\nIf no overlap, the box is placed at SpotLocation, otherwise the position is adjusted\n- Parameter: BoxExtent is the collision extent (X and Y=CollisionRadius, Z=CollisionHeight)\n- Parameter: SpotLocation is the position where the box should be placed. Contains the adjusted location if it is adjusted.",
           "returns": "true if successful in finding a valid non-world geometry overlapping location"
         },
         "IsBlockedBy": {
@@ -8010,7 +8006,7 @@
           "comment": "Returns true if the specified pawn is visible within our peripheral vision. If the pawn is not our current enemy then LineOfSightTo() will be called instead."
         },
         "CanSeeByPoints": {
-          "comment": "Returns true if the test location is visible within our peripheral vision (from view location)."
+          "comment": "::CanSee\n\nReturns true if the test location is visible within our peripheral vision (from view location)."
         },
         "PickTarget": {
           "comment": "Evaluates pawns in the local area and returns the one that is closest to the specified FireDir."
@@ -14704,7 +14700,7 @@
       "comment": "- Class: Engine.GameStats\n- Parent: Engine.Info\n\nthe GameStats object is used to send individual stat events to the stats server. Each game should spawn a GameStats object if it wishes to have stat logging.",
       "properties": {
         "bShowBots": {
-          "comment": "FIXME - remove before ship!!!"
+          "comment": "!! FIXME - remove before ship!!!"
         }
       },
       "functions": {
@@ -18295,6 +18291,9 @@
         }
       },
       "functions": {
+        "SetTemplate": {
+          "comment": "native noexport event SetTemplate(LensFlare NewTemplate);"
+        },
         "OnToggle": {
           "comment": "Handling Toggle event from Kismet."
         }
@@ -20489,7 +20488,7 @@
           "comment": "This will interrogate all of the parameter and see what the max duration needed for them is. Useful for setting the Duration / or knowing how long this MITV will take"
         },
         "CheckForVectorParameterConflicts": {
-          "comment": "This will check for conflict between LinearColor and Vector Parameters"
+          "comment": "**This will check for conflict between LinearColor and Vector Parameters **/"
         }
       }
     },
@@ -50802,23 +50801,13 @@
           }
         },
         "ApplyPriorityEffect": {
-          "comment": "Apply any depth effects based on the priority of the scene just opened.",
-          "params": {
-            "bRequestedBlurState": "What should the blur state for this scene be",
-            "bRequestedHiddenState": "What should the visibility for this scene be"
-          }
+          "comment": "Apply any depth effects based on the priority of the scene just opened.\n\nBrequestedblurstate: What should the blur state for this scene be Brequestedhiddenstate: What should the visibility for this scene be"
         },
         "ApplyPriorityBlurEffect": {
-          "comment": "Applies the priority blur effect to this movie.",
-          "params": {
-            "bRemoveEffect": "will be true if we want to remove the effect"
-          }
+          "comment": "Applies the priority blur effect to this movie.\n\nBremoveeffect: will be true if we want to remove the effect"
         },
         "ApplyPriorityVisibilityEffect": {
-          "comment": "Applies the priority visibility effect to this movie.",
-          "params": {
-            "bRemoveEffect": "will be true if we want to remove the effect"
-          }
+          "comment": "Applies the priority visibility effect to this movie.\n\nBremoveeffect: will be true if we want to remove the effect"
         },
         "UpdateSplitscreenLayout": {
           "comment": "Update the splitscreen layout object, if it is set"
@@ -57326,7 +57315,7 @@
       "comment": "WebResponse is used by WebApplication to handle most aspects of sending http information to the client. It serves as a bridge between WebApplication and WebConnection.",
       "properties": {
         "headers": {
-          "comment": "The correct order of sending a response is:\n\n1. define content:\nAddHeader(...), Subst(...), ClearSubst(...), LoadParsedUHTM(...), headers, CharSet,\n2. HTTPResponse(...)\n(optional, implies a 200 return when not explicitly send)\n3. SendStandardHeaders(...)\n(optional, implied by SendText(...))\n4. send content:\nIncludeUHTM(...), SendText(...)\n\nheaders send before the content"
+          "comment": "The correct order of sending a response is:\n\n1. define content:\nAddHeader(...), Subst(...), ClearSubst(...), LoadParsedUHTM(...), headers, CharSet, 2. HTTPResponse(...)\n(optional, implies a 200 return when not explicitly send)\n3. SendStandardHeaders(...)\n(optional, implied by SendText(...))\n4. send content:\nIncludeUHTM(...), SendText(...)\n\nheaders send before the content"
         },
         "ReplacementMap": {
           "comment": "C++ placeholder."
